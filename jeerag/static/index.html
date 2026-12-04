@@ -21,6 +21,7 @@
   <link rel="stylesheet" href="/static/css/components.css">
   <link rel="stylesheet" href="/static/css/chat.css">
   <link rel="stylesheet" href="/static/css/panels.css">
+  <link rel="stylesheet" href="/static/css/research.css">
 
   <script defer src="/static/vendor/purify.min.js"></script>
   <script defer src="/static/vendor/katex.min.js"></script>
@@ -39,7 +40,7 @@
       </span>
       <div class="brand-txt">
         <b>JEE Notes RAG</b>
-        <span class="sub">Ambarish Sir's scanned notes</span>
+        <span class="sub">Your evidence-first study workspace</span>
       </div>
     </div>
 
@@ -48,6 +49,7 @@
     <div class="spacer"></div>
 
     <nav class="actions" aria-label="App actions">
+      <button id="btnNewChat" class="btn ghost new-chat" title="Start a new chat" aria-label="New chat"><span data-icon="plus"></span><span class="new-chat-label">New chat</span></button>
       <button id="btnPalette" class="icon" title="Command palette (Ctrl K)" aria-label="Command palette" data-icon="cmd"></button>
       <button id="btnSearch"  class="icon" title="Search notes" aria-label="Search notes" data-icon="search"></button>
       <button id="btnStats"   class="icon" title="Study stats" aria-label="Study stats" data-icon="chart"></button>
@@ -62,20 +64,19 @@
   <!-- ================= Chat log ================= -->
   <main id="log" aria-live="polite" aria-label="Chat">
     <section id="welcome" class="welcome">
-      <div class="hero-orb" aria-hidden="true">
-        <span class="orb-ring"></span><span class="orb-ring r2"></span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-             stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12 2.5-6h5"/></svg>
+      <div class="workspace-eyebrow"><span class="workspace-dot" aria-hidden="true"></span> JEE STUDY WORKSPACE <span class="edition">PHYSICS + MATHS</span></div>
+      <h1>Go beyond the answer.<br><span class="hero-accent">Understand the why.</span></h1>
+      <p class="lede">Turn Ambarish Sir's notes into clear explanations. Explore the reasoning, follow the evidence, and check the original scan.</p>
+      <div class="research-principles" aria-label="How it works">
+        <span><b>01</b> Search your notes</span><span><b>02</b> Connect the concepts</span><span><b>03</b> Verify the source</span>
       </div>
-      <h1>Ask your notes <span class="hl-mark">anything</span></h1>
-      <p class="lede">Answers cite <em>(file, p.N)</em> with the original diagrams and rendered math.</p>
-      <div class="chips" role="list">
-        <button class="chip" role="listitem" data-q="Cone of static friction — derive the self-locking condition">Cone of static friction — self-locking</button>
-        <button class="chip" role="listitem" data-q="Explain Bernoulli's theorem and its limitations">Bernoulli's theorem + limitations</button>
-        <button class="chip" role="listitem" data-q="Compare SHM and general oscillations in a table">SHM vs oscillations (table)</button>
-        <button class="chip" role="listitem" data-q="Surface energy and surface tension — derivation">Surface energy derivation</button>
+      <div class="starter-heading"><h2>A good question is a great start</h2><span>Try a study prompt ↘</span></div>
+      <div class="chips">
+        <button class="chip starter" data-q="Cone of static friction — derive the self-locking condition"><span class="starter-type">DERIVE <span aria-hidden="true">↗</span></span><strong>When does friction lock a system?</strong><span>Build the self-locking condition, step by step.</span></button>
+        <button class="chip starter" data-q="Explain Bernoulli's theorem and its limitations"><span class="starter-type">UNDERSTAND <span aria-hidden="true">↗</span></span><strong>Where does Bernoulli break down?</strong><span>Connect the theorem to its assumptions.</span></button>
+        <button class="chip starter" data-q="Compare SHM and general oscillations in a table"><span class="starter-type">COMPARE <span aria-hidden="true">↗</span></span><strong>Not every oscillation is SHM.</strong><span>See the differences in a side-by-side table.</span></button>
+        <button class="chip starter" data-q="Find JEE Advanced previous year questions about rotational motion and related official answer keys"><span class="starter-type">PRACTISE <span aria-hidden="true">↗</span></span><strong>Put rotational motion to the test.</strong><span>Find past-year questions and official keys.</span></button>
       </div>
-      <p class="hint-row"><span><kbd>Enter</kbd> send</span><span><kbd>Shift</kbd><kbd>Enter</kbd> newline</span><span><kbd>Ctrl</kbd><kbd>K</kbd> commands</span></p>
       <p class="credit">Notes by <a href="https://www.youtube.com/@ambarishphysics" target="_blank" rel="noopener">Ambarish Sir</a>, indexed locally for personal study</p>
     </section>
   </main>
@@ -87,9 +88,18 @@
 
   <!-- ================= Composer ================= -->
   <footer id="composer">
+    <div class="research-toolbar">
+      <div class="mode-switch" role="group" aria-label="Retrieval depth" aria-describedby="modeHint">
+        <button type="button" data-mode="quick" aria-pressed="false">Quick</button>
+        <button type="button" data-mode="auto" aria-pressed="true">Adaptive</button>
+        <button type="button" data-mode="deep" aria-pressed="false"><span data-icon="sparkles"></span> Deep research</button>
+      </div>
+      <label class="scope-control"><span>Sources</span><select id="searchScope" aria-label="Source scope"><option value="">Auto</option><option value="notes">Notes only</option><option value="pyq">PYQ only</option></select></label>
+    </div>
+    <p id="modeHint" class="mode-hint">Adapts the search strategy to your question.</p>
     <div class="comp" role="form" aria-label="Ask a question">
       <button id="btnFigures" class="icon subtle" title="Find figures in your notes" aria-label="Find figures" data-icon="image"></button>
-      <textarea id="q" rows="1" placeholder="Ask anything from your notes…" spellcheck="true"></textarea>
+      <textarea id="q" rows="1" aria-label="Your question" maxlength="2000" placeholder="What would you like to understand?" spellcheck="true"></textarea>
       <button id="sendBtn" class="send" aria-label="Ask">
         <svg id="icSend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
              stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 14-7-4.5 14L11 13l-6-1Z"/></svg>
@@ -97,7 +107,7 @@
         <span id="sendLabel">Ask</span>
       </button>
     </div>
-    <p class="hint">Answers come only from the notes — always check the cited scan. <kbd>Enter</kbd> to send.</p>
+    <p class="hint">Grounded in your sources, not infallible. Always check the cited scan. <span><kbd>Enter</kbd> send · <kbd>Shift + Enter</kbd> newline</span></p>
   </footer>
 
   <!-- ================= Right drawer: citations / search ================= -->

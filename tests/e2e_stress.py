@@ -98,7 +98,10 @@ def sse_events(path, body, timeout=30):
 
 
 def start_server(data_dir):
-    env = dict(os.environ, JEERAG_DATA_DIR=str(data_dir), JEERAG_PORT=str(PORT))
+    # Hermetic: ignore a developer's config.json so LLM-backed paths are not
+    # exercised by a suite that asserts no-LLM behavior.
+    env = dict(os.environ, JEERAG_DATA_DIR=str(data_dir), JEERAG_PORT=str(PORT),
+               JEERAG_CONFIG=str(Path(data_dir) / "no-llm-config.json"))
     p = subprocess.Popen(
         [sys.executable, "-m", "jeerag.webapp"], cwd=str(ROOT), env=env,
         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -315,9 +318,17 @@ def run_iteration(iteration_num):
             names2 = [e for e, _ in evs2]
             check("context" in names2 and "done" in names2, f"iter{iteration_num} chat options events")
 
-            # chat empty question - chat_stream doesn't return 400 (only answer does)
+            # Empty/blank questions are rejected before opening an SSE stream
             code, _ = req("POST", "/api/chat", {"question": ""})
-            check(code == 200, f"iter{iteration_num} chat empty question returns 200 (streams empty context)")
+            check(code == 400, f"iter{iteration_num} chat empty question 400")
+            code, _ = req("POST", "/api/chat", {"question": "   "})
+            check(code == 400, f"iter{iteration_num} chat blank question 400")
+            code, _ = req("POST", "/api/chat", {})
+            check(code == 400, f"iter{iteration_num} chat missing question 400")
+            code, _ = req("POST", "/api/chat", {"question": "q", "mode": "bogus"})
+            check(code == 400, f"iter{iteration_num} chat bad mode 400")
+            code, _ = req("POST", "/api/chat", {"question": "q", "kind": "bogus"})
+            check(code == 400, f"iter{iteration_num} chat bad kind 400")
 
             # ===== 7. Cards =====
             code, card = req("POST", "/api/cards",

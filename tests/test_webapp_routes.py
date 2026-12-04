@@ -50,6 +50,7 @@ def main():
         data_dir = Path(td)
         make_index(data_dir)
         env = dict(os.environ, JEERAG_DATA_DIR=str(data_dir),
+                   JEERAG_CONFIG=str(data_dir / "config.json"),
                    JEERAG_PORT=str(PORT))
         p = subprocess.Popen(
             [sys.executable, "-m", "jeerag.webapp"], cwd=str(ROOT), env=env,
@@ -130,7 +131,28 @@ def main():
             assert a["passages"], a
             code, a2 = req("POST", "/api/answer", {"question": "  "})
             assert code == 400, a2
-            print("answer: PASS")
+            for mode in ("quick", "deep"):
+                code, deep = req("POST", "/api/answer", {
+                    "question": "moment of inertia", "mode": mode, "kind": "notes"})
+                assert code == 200 and deep["passages"], deep
+                assert deep["mode"] == mode and deep["kind"] == "notes", deep
+                assert deep["evidence"]["label"] == "UNASSESSED", deep
+                assert deep["query_variants"] and "elapsed_ms" in deep, deep
+                assert deep["pyq"] == [], deep
+            code, empty = req("POST", "/api/answer", {
+                "question": "xyznonexistent", "mode": "deep", "kind": "notes"})
+            assert code == 200 and empty["evidence"]["label"] == "EMPTY", empty
+            # Empty optional controls fall back to defaults, not a 400.
+            code, default = req("POST", "/api/answer",
+                                {"question": "moment of inertia", "mode": "",
+                                 "kind": ""})
+            assert code == 200 and default["mode"] == "auto", default
+            assert default["kind"] is None, default
+            for path in ("/api/chat", "/api/answer"):
+                for payload in ({"question": " "}, {"question": "q", "mode": "bad"},
+                                {"question": "q", "kind": "bad"}, []):
+                    assert req("POST", path, payload)[0] == 400
+            print("answer + depth/scope validation: PASS")
 
             # --- SSE chat (no LLM → context + no_llm + done) ---
             r = urllib.request.Request(
@@ -141,7 +163,8 @@ def main():
                 body = resp.read().decode()
             events = [ln.split(": ", 1)[1] for ln in body.splitlines()
                       if ln.startswith("event: ")]
-            assert events == ["context", "no_llm", "done"], events
+            assert events[0] == "status", events
+            assert [e for e in events if e != "status"] == ["context", "no_llm", "done"], events
             ctx = json.loads(body.split("event: context\ndata: ", 1)[1]
                              .split("\n\n", 1)[0])
             assert "pyq" in ctx, ctx  # enrichment slot present, [] when quiet
@@ -173,6 +196,9 @@ def main():
             # --- static + index ---
             code, idx = req("GET", "/")
             assert code == 200 and b"JEE Notes RAG" in idx, "index.html broken"
+            for asset in ("/static/css/research.css", "/static/js/research.js"):
+                assert req("GET", asset)[0] == 200, asset
+            assert b'Deep research' in idx and b'aria-label="Your question"' in idx
             print("static: PASS")
 
             print("\nALL WEBAPP ROUTE TESTS PASS")

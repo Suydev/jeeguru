@@ -116,7 +116,13 @@ def t_index_stats():
 def t_search_notes_advanced(query: str, k: int = 8, kind: str | None = None,
                             mode: str = "auto", rerank: bool = False,
                             fusion: str = "rrf", contextual: bool = False):
-    """Advanced search with agentic follow-loop."""
+    """Advanced search with corrective retrieval and evidence diagnostics.
+
+    ``mode='deep'`` fuses complementary queries, reranks a bounded pool and
+    checks the selected passages against the original question, retrying weak
+    or empty searches. ``evidence.label`` is UNASSESSED when no LLM is
+    configured — retrieval is never presented as verified in that case.
+    """
     try:
         res = advanced_retrieve.advanced_search(
             query, k=k, kind=kind, mode=mode, use_loop=True,
@@ -128,6 +134,9 @@ def t_search_notes_advanced(query: str, k: int = 8, kind: str | None = None,
             "loops": res.get("loops", 1),
             "query_variants": res.get("query_variants", []),
             "reranked": res.get("reranked", False),
+            "evidence": res.get("evidence", {"label": "UNASSESSED",
+                                             "grades": []}),
+            "trace": res.get("trace", []),
         }
     except Exception as e:
         return {"error": f"{type(e).__name__}: {e}"}
@@ -219,25 +228,39 @@ def t_evaluate_answer(question: str, answer: str,
 
 def t_rag_answer(question: str, k: int = 8):
     """One-shot RAG answer: retrieve passages, then answer with the
-    configured LLM. Without an LLM endpoint it returns passages + a note."""
+    configured LLM. Without an LLM endpoint it returns passages + a note.
+
+    The answer is generated from the SAME selected passages returned to the
+    caller — never from a second, potentially different retrieval pass.
+    """
     cfg = retrieve.config.load()
     try:
         res = advanced_retrieve.advanced_search(
             question, k=int(k), kind=None, mode="auto", use_loop=True)
-        hits, diags = res["passages"], res["diagrams"]
-        method = res.get("method", "advanced")
     except Exception:
         hits = retrieve.search(question, int(k))
-        diags, method = retrieve.diagrams_for(hits), "basic_bm25"
-    out = {"question": question, "method": method,
-           "passages": hits, "diagrams": diags, "answer": None}
+        res = {"passages": hits, "diagrams": retrieve.diagrams_for(hits),
+               "method": "basic_bm25", "loops": 1, "trace": [],
+               "evidence": {"label": "UNASSESSED" if hits else "EMPTY",
+                            "grades": []}}
+    hits, diags = res["passages"], res["diagrams"]
+    out = {"question": question, "method": res.get("method", "advanced"),
+           "loops": res.get("loops", 1), "passages": hits, "diagrams": diags,
+           "query_variants": res.get("query_variants", []),
+           "evidence": res.get("evidence", {"label": "UNASSESSED",
+                                            "grades": []}),
+           "trace": res.get("trace", []),
+           "answer": None}
     if not (cfg.get("llm_base_url") or "").strip():
         out["note"] = "no LLM configured — passages only"
         return out
     try:
         from .llm.manager import llm_manager
-        ctx, _ = advanced_retrieve.build_advanced_context(
-            question, k=len(hits), cfg=cfg)
+        ctx = "\n\n---\n\n".join(
+            f"[{h['file']} | {h.get('topic', '')} | p.{h['page']}]\n"
+            + advanced_retrieve.distill_passage(
+                h.get("text", ""), question, max_chars=1200)
+            for h in hits)
         sys_prompt = (str(cfg.get("llm_system_prompt") or "").strip()
                       or ("You are a JEE tutor. Answer ONLY from the provided "
                           "excerpts from the student's scanned notes. Cite "
@@ -330,15 +353,19 @@ TOOLS = {
     },
     "search_notes_advanced": {
         "fn": t_search_notes_advanced,
-        "description": "Advanced search with agentic follow-loop: query expansion, "
-                       "RAG-Fusion multi-query + RRF, BM25-HyDE, CRAG relevance "
-                       "re-grading, context distillation, query routing, "
-                       "cross-encoder reranking, and contextual retrieval. "
-                       "Loops up to 3 times to improve results.",
+        "description": "Advanced corrective retrieval: query expansion, "
+                       "RAG-Fusion multi-query + RRF, BM25-HyDE, bounded "
+                       "cross-encoder reranking, and CRAG relevance checks "
+                       "against the original question. mode='deep' fuses and "
+                       "reranks a bounded pool, then retries weak evidence up "
+                       "to two rounds. Returns evidence/trace diagnostics; "
+                       "UNASSESSED means no LLM verified the results.",
         "schema": {"type": "object", "properties": {
             "query": {"type": "string", "description": "search terms"},
             "k": {"type": "integer", "default": 8, "description": "how many passages"},
-            "kind": {"type": "string", "description": "filter by kind: 'notes' or 'pyq'"}},
+            "kind": {"type": "string", "description": "filter by kind: 'notes' or 'pyq'"},
+            "mode": {"type": "string", "enum": ["auto", "deep"],
+                     "description": "deep = fusion + rerank + corrective rounds"}},
             "required": ["query"]},
     },
     "search_notes_reranked": {

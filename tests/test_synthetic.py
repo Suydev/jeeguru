@@ -178,7 +178,11 @@ def main():
         assert all("fusion" in h for h in fused), fused
         print("convex_combination_fusion: PASS")
 
-        env = dict(os.environ, JEERAG_DATA_DIR=str(data_dir))
+        # Isolate from the developer's config.json: an LLM endpoint configured on
+        # this machine must not turn the synthetic "no LLM" checks into calls
+        # to a real provider.
+        env = dict(os.environ, JEERAG_DATA_DIR=str(data_dir),
+                   JEERAG_CONFIG=str(data_dir / "no-llm-config.json"))
         c = McpClient(env)
         try:
             init = c.call("initialize", {"protocolVersion": "2025-06-18",

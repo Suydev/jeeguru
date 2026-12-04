@@ -44,11 +44,11 @@ export const api = {
  *         done {} · no_llm {message} · error {message}
  * Returns when the stream ends; throws on HTTP/abort errors.
  */
-export async function sseChat({ question, history, signal, onEvent }) {
+export async function sseChat({ question, history, mode = 'auto', kind = null, signal, onEvent }) {
   const res = await fetch('/api/chat', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ question, history }),
+    body: JSON.stringify({ question, history, mode, kind }),
     signal,
   });
   if (!res.ok || !res.body) throw new Error(`HTTP ${res.status}`);

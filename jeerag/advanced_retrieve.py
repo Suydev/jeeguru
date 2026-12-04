@@ -30,9 +30,9 @@ Techniques implemented (researched from GitHub advanced-RAG repos)
 6. **Query routing** — detects PYQ-style questions and routes to
    ``kind='pyq'``; otherwise searches notes (falls back to pyq).
 
-7. **Agentic follow-loop** — ``AgentLoop`` orchestrates
-   finish → rethink → creativity → patch → research → apply → test e2e →
-   finish with a bounded retry budget.
+7. **Corrective retrieval loop** — ``AgentLoop`` checks evidence against
+   the original question and retries weak or empty searches within a bounded
+   budget. Deep mode combines multi-query recall and reranking in each round.
 
 Usage::
 
@@ -52,7 +52,8 @@ import sqlite3
 import time
 from typing import Iterable
 
-from . import config, retrieve, llm, rerank, contextual_retrieval
+from . import config, retrieve, llm, contextual_retrieval
+from . import rerank as reranker
 from .rerank import convex_combination_fusion
 
 RRF_K = 60  # RRF constant; higher = less influence from top rank
@@ -127,12 +128,36 @@ SYNONYM_TABLE: dict[str, list[str]] = {
 
 NOISE_TERMS = {"jee", "notes", "physics", "maths", "question", "answer", "formula"}
 
+# Words after which capital "I" is a pronoun, not moment of inertia.
+_PRONOUN_I_CONTEXT = {
+    "can", "could", "should", "would", "do", "does", "did", "if", "when",
+    "where", "why", "how", "may", "might", "must", "will", "shall", "let",
+    "help", "tell", "show", "explain", "give", "am", "was", "were",
+}
+
+
+def _synonym_key_matches(query: str, key: str) -> bool:
+    """Match a synonym key as a whole word, with care for ambiguous abbreviations.
+
+    Case-insensitive word-boundary matching is right for domain phrases, but
+    "I" (moment of inertia) and "DE" (differential equation) collide with the
+    pronoun and the name "de Broglie". Those need contextual/case-aware rules.
+    """
+    if key == "i":
+        for m in re.finditer(r"(?<!\w)I(?!\w)", query):
+            before = re.findall(r"[A-Za-z]+", query[:m.start()].lower())
+            if not before or before[-1] not in _PRONOUN_I_CONTEXT:
+                return True
+        return False
+    if key == "de":
+        return re.search(r"(?<!\w)DE(?!\w)", query) is not None
+    return re.search(r"(?<!\w)" + re.escape(key) + r"(?!\w)", query.lower()) is not None
+
 
 def _synonym_terms(query: str) -> list[str]:
-    low = query.lower()
     extra: list[str] = []
     for key, syns in SYNONYM_TABLE.items():
-        if key in low:
+        if _synonym_key_matches(query, key):
             for s in syns:
                 if s not in NOISE_TERMS and s not in extra:
                     extra.append(s)
@@ -292,8 +317,12 @@ def reciprocal_rank_fusion(
     scores: dict[tuple[str, int], float] = {}
     best: dict[tuple[str, int], dict] = {}
     for lst in lists:
+        seen = set()
         for rank, hit in enumerate(lst):
             key = (hit["file"], hit["page"])
+            if key in seen:
+                continue
+            seen.add(key)
             scores[key] = scores.get(key, 0.0) + 1.0 / (k + rank + 1)
             if key not in best:
                 best[key] = dict(hit)
@@ -408,8 +437,10 @@ def crag_grade_passages(question: str, passages: list[dict], cfg: dict) -> dict:
     Returns {"label": "RELEVANT"/"AMBIGUOUS"/"IRRELEVANT",
              "grades": [...], "should_rewrite": bool}
     """
-    if not llm.configured(cfg) or not passages:
-        return {"label": "RELEVANT", "grades": [], "should_rewrite": False}
+    if not passages:
+        return {"label": "EMPTY", "grades": [], "should_rewrite": True}
+    if not llm.configured(cfg):
+        return {"label": "UNASSESSED", "grades": [], "should_rewrite": False}
 
     grades = []
     for h in passages[:5]:
@@ -417,12 +448,11 @@ def crag_grade_passages(question: str, passages: list[dict], cfg: dict) -> dict:
             [{"role": "user", "content": CRAG_EVAL_PROMPT.format(
                 question=question, document=h.get("text", "")[:1200])}],
             cfg, temperature=0)
-        label = "IRRELEVANT"
-        for cand in ("RELEVANT", "AMBIGUOUS", "IRRELEVANT"):
-            if cand in text.upper():
-                label = cand
-                break
+        match = re.match(r"^\s*(RELEVANT|AMBIGUOUS|IRRELEVANT)\b", text.upper())
+        label = match.group(1) if match else "UNASSESSED"
         grades.append({"file": h.get("file"), "page": h.get("page"), "label": label})
+        if label == "UNASSESSED":
+            break  # unavailable/malformed grader: do not repeat a failing call
 
     relevant = sum(1 for g in grades if g["label"] == "RELEVANT")
     ambiguous = sum(1 for g in grades if g["label"] == "AMBIGUOUS")
@@ -431,12 +461,15 @@ def crag_grade_passages(question: str, passages: list[dict], cfg: dict) -> dict:
     if relevant > 0:
         label = "RELEVANT"
         should_rewrite = False
-    elif ambiguous > 0 and irrelevant == len(grades):
+    elif ambiguous > 0:
         label = "AMBIGUOUS"
         should_rewrite = True
-    else:
+    elif irrelevant == len(grades):
         label = "IRRELEVANT"
         should_rewrite = True
+    else:
+        label = "UNASSESSED"
+        should_rewrite = False
 
     return {"label": label, "grades": grades, "should_rewrite": should_rewrite,
             "counts": {"relevant": relevant, "ambiguous": ambiguous, "irrelevant": irrelevant}}
@@ -488,21 +521,22 @@ def distill_passage(text: str, query: str, max_chars: int = 700) -> str:
     if not sentences:
         return text[:max_chars]
     scored = []
-    for s in sentences:
+    for i, s in enumerate(sentences):
         st = {t.lower() for t in re.findall(r"[A-Za-z]{4,}", s)}
-        overlap = len(query_terms & st)
-        scored.append((overlap, s))
+        scored.append((len(query_terms & st), i, s))
     scored.sort(key=lambda x: x[0], reverse=True)
     kept = []
     used = 0
-    for overlap, s in scored:
+    for overlap, i, s in scored:
         if used + len(s) + 1 > max_chars:
-            break
-        kept.append(s)
+            if not kept:
+                kept.append((i, s[:max_chars]))
+                break
+            continue
+        kept.append((i, s))
         used += len(s) + 1
-    if not kept:
-        kept = [sentences[0][:max_chars]]
-    return " ".join(kept)
+    # Preserve derivation order, not relevance-score order.
+    return " ".join(s for _, s in sorted(kept))
 
 
 # ---------------------------------------------------------------------------
@@ -510,18 +544,11 @@ def distill_passage(text: str, query: str, max_chars: int = 700) -> str:
 # ---------------------------------------------------------------------------
 
 class AgentLoop:
-    """Orchestrates the follow-loop: finish → rethink → creativity → patch
-    → research → apply → test e2e → finish, with a bounded retry budget.
+    """Bounded corrective retrieval, not answer generation.
 
-    Each loop iteration:
-      1. finish   — produce an answer from current context
-      2. rethink  — grade retrieved passages; if weak, mark for retry
-      3. creativity — generate a new query variant (HyDE / paraphrase / route switch)
-      4. patch    — re-run retrieval with the new variant
-      5. research — (no-op locally; the LLM has internal knowledge)
-      6. apply    — merge new results into context
-      7. test e2e — re-grade; if still weak and budget remains, loop again
-      8. finish   — return best answer found
+    Retrieve candidates, check relevance to the original question, and rewrite
+    weak/empty searches. Return the best evidence set and a trace of all rounds.
+    Failed graders are reported as unassessed, never as verified evidence.
     """
 
     def __init__(self, cfg: dict, max_loops: int = MAX_LOOPS,
@@ -539,114 +566,79 @@ class AgentLoop:
         self.contextual = contextual
 
     def run(self, query: str, k: int = 8, kind: str | None = None,
-            mode: str = "auto") -> dict:
-        """Run the full agentic follow-loop.
-
-        Returns the best result dict found across all loop iterations.
-        """
-        best: dict | None = None
+            mode: str = "auto", on_progress=None) -> dict:
+        """Retrieve, check against the ORIGINAL question, and retry within budget."""
+        best = None
         best_grade = -1
         self.loop_count = 0
         self.trace = []
+        original_query = query
+        current_kind, current_mode = kind, mode
+        explored = []
 
-        current_kind = kind
-        current_mode = mode
-
-        while self.loop_count < self.max_loops:
+        for _ in range(max(1, self.max_loops)):
             self.loop_count += 1
-            loop_start = time.time()
-
-            # --- finish: retrieve with current strategy (no nested loop) ---
+            loop_start = time.monotonic()
             result = advanced_search(
                 query, k=k, kind=current_kind, mode=current_mode,
                 cfg=self.cfg, use_loop=False,
                 rerank=self.rerank, fusion=self.fusion,
-                contextual=self.contextual)
-            elapsed = time.time() - loop_start
-
-            # --- rethink: grade top passages (enhanced CRAG 3-class) ---
+                contextual=self.contextual, on_progress=on_progress)
+            explored.extend(v for v in result.get("query_variants", []) if v not in explored)
+            if on_progress and self.crag_enabled:
+                on_progress("checking", f"Checking evidence · round {self.loop_count}")
             if self.crag_enabled:
-                crag = crag_grade_passages(query, result["passages"], self.cfg)
-                grade_map = {"RELEVANT": 5, "AMBIGUOUS": 3, "IRRELEVANT": 0}
-                grade = grade_map.get(crag["label"], 0)
-                crag_info = crag
+                crag_info = crag_grade_passages(original_query, result["passages"], self.cfg)
+                grade = {"RELEVANT": 5, "AMBIGUOUS": 3, "UNASSESSED": 1}.get(crag_info["label"], 0)
             else:
-                grade = self._grade_result(query, result["passages"])
-                crag_info = {"label": "SKIPPED", "grades": []}
-
+                grade = 1
+                crag_info = {"label": "UNASSESSED" if result["passages"] else "EMPTY", "grades": []}
+            result["evidence"] = crag_info
             self.trace.append({
-                "loop": self.loop_count,
-                "method": result["method"],
-                "kind": current_kind,
-                "mode": current_mode,
-                "grade": grade,
-                "crag": crag_info,
-                "elapsed": round(elapsed, 2),
+                "loop": self.loop_count, "query": query,
+                "method": result["method"], "kind": current_kind,
+                "mode": current_mode, "grade": grade, "crag": crag_info,
+                "elapsed": round(time.monotonic() - loop_start, 2),
                 "n_passages": len(result["passages"]),
             })
-
-            # Keep the best result so far.
-            if grade > best_grade:
-                best_grade = grade
-                best = result
-
-            # If good enough, finish early.
-            if grade >= 4 or len(result["passages"]) == 0:
-                best = result
+            # Never discard useful evidence in favour of an empty retry.
+            if best is None or (result["passages"] and
+                                (grade > best_grade or not best["passages"])):
+                best_grade, best = grade, result
+            if grade >= 4 or crag_info["label"] == "UNASSESSED" or not self.crag_enabled:
                 break
-
-            # --- creativity: decide next strategy ---
-            if self.crag_enabled and crag_info.get("should_rewrite"):
-                # CRAG says results are weak → rewrite the query
-                query = crag_rewrite_query(query, self.cfg)
-                current_kind, current_mode = kind, "direct"
+            if self.loop_count >= self.max_loops:
+                break
+            if on_progress:
+                on_progress("retrying", "Evidence is limited · refining the search")
+            rewritten = crag_rewrite_query(original_query, self.cfg)
+            if rewritten != query:
+                query = rewritten
+                current_mode = "deep" if mode == "deep" else "direct"
             else:
                 current_kind, current_mode = self._choose_next_strategy(
-                    query, result, current_kind, current_mode
-                )
+                    query, result, current_kind, current_mode)
 
-        # If loop exhausted without a good grade, return best found.
-        if best is None:
-            best = result
         best["loops"] = self.loop_count
         best["trace"] = self.trace
+        best["query_variants"] = explored
         best["crag_enabled"] = self.crag_enabled
         return best
-
-    def _grade_result(self, query: str, passages: list[dict]) -> int:
-        """Grade the overall result quality (0–5)."""
-        if not passages:
-            return 0
-        if not llm.configured(self.cfg):
-            return 3  # neutral when no LLM
-        # Grade the top passage; use average if multiple.
-        grades = []
-        for h in passages[:3]:
-            grades.append(grade_relevance(query, h.get("text", ""), self.cfg))
-        return sum(grades) // len(grades) if grades else 0
 
     def _choose_next_strategy(
         self, query: str, result: dict,
         current_kind: str | None, current_mode: str
     ) -> tuple[str | None, str]:
         """Creativity step: pick a different strategy for the next loop."""
-        method = result["method"]
-        variants = result.get("query_variants", [])
-
-        # Creativity: switch strategy based on what failed.
+        # Switch strategy based on what failed.
         if current_mode == "direct":
             # Try HyDE next (answer-shaped matching).
             return current_kind, "hyde"
         if current_mode == "hyde":
             # Try RAG-Fusion next (multi-query + RRF).
             return current_kind, "rag_fusion"
-        if current_mode == "rag_fusion":
-            # Try switching kind (notes <-> pyq).
-            new_kind = "pyq" if current_kind != "pyq" else None
-            return new_kind, "direct"
-        # Fallback: toggle kind.
-        new_kind = "pyq" if current_kind != "pyq" else None
-        return new_kind, "direct"
+        # Respect an explicitly selected corpus, including on retries.
+        return current_kind, "direct"
 
 
 # ---------------------------------------------------------------------------
@@ -663,6 +655,7 @@ def advanced_search(
     rerank: bool | None = None,
     fusion: str | None = None,
     contextual: bool | None = None,
+    on_progress=None,
 ) -> dict:
     """Advanced retrieval: query expansion + multi-query RAG + RRF (+ HyDE + CRAG).
 
@@ -687,6 +680,8 @@ def advanced_search(
         - ``"hyde"``: always BM25-HyDE.
         - ``"direct"``: plain BM25 with domain expansion only.
         - ``"rerank"``: two-stage BM25 recall → LLM cross-encoder rerank.
+        - ``"deep"``: multi-query RRF recall → bounded rerank → up to two
+          corrective rounds (if ``use_loop`` and CRAG are enabled).
     cfg : dict | None
         Runtime config.
     use_loop : bool
@@ -697,14 +692,15 @@ def advanced_search(
         Override config ``fusion_method``: "rrf" or "convex_combination".
     contextual : bool | None
         Override config ``contextual_retrieval``. Use context-augmented search.
+    on_progress : callable | None
+        Optional callback ``(stage, message)`` for retrieval diagnostics.
 
     Returns
     -------
     dict with keys: ``passages``, ``diagrams``, ``method``, ``query_variants``,
     ``reranked``, ``loops``, ``trace``.
     """
-    cfg = cfg or config.load()
-    cfg = dict(cfg)
+    cfg = dict(config.load() if cfg is None else cfg)
 
     # Resolve overrides against config defaults
     do_rerank = cfg.get("rerank_enabled", False) if rerank is None else rerank
@@ -712,6 +708,16 @@ def advanced_search(
     do_contextual = cfg.get("contextual_retrieval", False) if contextual is None else contextual
     do_crag = cfg.get("crag_enabled", True)
 
+    # Enter the loop BEFORE doing any work: each round retrieves exactly once.
+    if use_loop and llm.configured(cfg):
+        loop = AgentLoop(cfg, max_loops=2 if mode == "deep" else MAX_LOOPS,
+                         crag_enabled=do_crag, rerank=do_rerank,
+                         fusion=do_fusion, contextual=do_contextual)
+        return loop.run(query, k=k, kind=kind, mode=mode, on_progress=on_progress)
+
+    if on_progress:
+        on_progress("searching", "Expanding queries and searching the index" if mode == "deep"
+                    else "Searching the local index")
     # --- Step 1: domain expansion (always, cheap) ---
     domain_variants = expand_query_domain(query)
 
@@ -721,10 +727,24 @@ def advanced_search(
             kind = "pyq"
 
     # --- Step 3: choose technique ---
-    if mode == "rerank" or do_rerank:
+    if mode == "deep":
+        # Fuse complementary searches BEFORE reranking, rather than replacing
+        # multi-query recall with a single BM25 query. Bound expensive LLM work.
+        pool_size = min(max(k * 2, 12), 24)
+        result = _rag_fusion_search(query, pool_size, kind, cfg, domain_variants,
+                                    fusion="rrf", grade=False)
+        if on_progress:
+            on_progress("reranking", f"Ranking {len(result['passages'])} candidate passages")
+        result["recall_pool"] = len(result["passages"])
+        result["passages"] = reranker.rerank_passages(
+            query, result["passages"], cfg, top_n=k, on_progress=on_progress)
+        result["diagrams"] = retrieve.diagrams_for(result["passages"], limit=k)
+        result["method"] = "deep_fusion_rerank"
+        result["reranked"] = bool(result["passages"])
+    elif mode == "rerank" or do_rerank:
         # Two-stage: BM25 recall pool → LLM cross-encoder rerank
         try:
-            result = rerank.two_stage_retrieve(
+            result = reranker.two_stage_retrieve(
                 query, k=k, kind=kind, cfg=cfg,
                 recall_pool=cfg.get("rerank_recall_pool", 50))
         except Exception:
@@ -766,13 +786,8 @@ def advanced_search(
             result["method"] += "_contextual"
             result["contextual"] = True
 
-    # --- Step 4: wrap in agentic follow-loop if requested ---
-    if use_loop and llm.configured(cfg):
-        loop = AgentLoop(cfg, max_loops=MAX_LOOPS, crag_enabled=do_crag,
-                         rerank=do_rerank, fusion=do_fusion,
-                         contextual=do_contextual)
-        return loop.run(query, k=k, kind=kind, mode=mode)
-
+    result.setdefault("evidence", {"label": "UNASSESSED" if result["passages"] else "EMPTY",
+                                   "grades": []})
     result.setdefault("loops", 1)
     result.setdefault("trace", [])
     result["crag"] = do_crag
@@ -839,7 +854,8 @@ def _hyde_search(query: str, k: int, kind: str | None, cfg: dict) -> dict:
 
 
 def _rag_fusion_search(query: str, k: int, kind: str | None, cfg: dict,
-                       domain_variants: list[str], fusion: str = "rrf") -> dict:
+                       domain_variants: list[str], fusion: str = "rrf",
+                       grade: bool = True) -> dict:
     """Multi-query RAG + RRF fusion.
 
     Query variants come from:
@@ -883,11 +899,11 @@ def _rag_fusion_search(query: str, k: int, kind: str | None, cfg: dict,
     else:
         fused = reciprocal_rank_fusion(per_query, k=RRF_K, top_n=k * 2)
 
-    if llm.configured(cfg):
+    if grade and llm.configured(cfg):
         kept = []
         for h in fused:
-            grade = grade_relevance(query, h.get("text", ""), cfg)
-            if grade >= 3 or len(kept) < 3:
+            relevance = grade_relevance(query, h.get("text", ""), cfg)
+            if relevance >= 3 or len(kept) < 3:
                 kept.append(h)
             if len(kept) >= k:
                 break
@@ -898,9 +914,7 @@ def _rag_fusion_search(query: str, k: int, kind: str | None, cfg: dict,
     else:
         fused = fused[:k]
 
-    for h in fused:
-        h["text"] = distill_passage(h.get("text", ""), query)
-
+    # Keep original OCR for source inspection; distill only when building context.
     diags = retrieve.diagrams_for(fused, limit=k)
     return {
         "passages": fused,

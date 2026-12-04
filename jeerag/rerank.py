@@ -71,23 +71,30 @@ def _fallback_rerank_score(question: str, passage: str) -> float:
 
 
 def rerank_passages(question: str, hits: list[dict], cfg: dict,
-                    top_n: int = 8) -> list[dict]:
+                    top_n: int = 8, on_progress=None) -> list[dict]:
     """Rerank ``hits`` by relevance to ``question``.
 
     Uses the LLM as a cross-encoder when configured; falls back to keyword
     overlap otherwise. Returns hits sorted by descending relevance with a
-    ``rerank_score`` field added (0-5 via LLM, 0.0-1.0 via fallback).
+    ``rerank_score`` field added (0-5 for both LLM and keyword fallback).
+    Scores are ranking heuristics, not calibrated confidence probabilities.
     """
     if not hits:
         return hits
 
     scored = []
-    for h in hits:
+    use_llm = llm.configured(cfg)
+    for i, h in enumerate(hits):
+        if on_progress:
+            on_progress("reranking", f"Ranking passage {i + 1} of {len(hits)}")
         text = h.get("text", "")
-        score = _llm_rerank_score(question, text, cfg)
+        score = _llm_rerank_score(question, text, cfg) if use_llm else None
+        # An unavailable endpoint should not cost one timeout per candidate.
+        if score is None:
+            use_llm = False
         source = "llm"
         if score is None:
-            score = _fallback_rerank_score(question, text)
+            score = 5 * _fallback_rerank_score(question, text)
             source = "fallback"
         scored.append((score, source, h))
 

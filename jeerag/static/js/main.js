@@ -11,6 +11,7 @@ import {
   figuresFromDraft, wirePanels, refreshDeckBadge,
 } from './panels.js';
 import { initChat, ask, newChat } from './chat.js';
+import { initResearch } from './research.js';
 import { initPalette, openPalette, closePalette, wirePalette, paletteOpen } from './palette.js';
 
 const $ = (id) => document.getElementById(id);
@@ -38,6 +39,7 @@ stage('panels', wirePanels);
 
 /* ---------- header actions ---------- */
 stage('header', () => {
+  $('btnNewChat').addEventListener('click', newChat);
   $('btnPalette').addEventListener('click', openPalette);
   $('btnSearch').addEventListener('click', () => openSearch());
   $('btnStats').addEventListener('click', openStats);
@@ -49,6 +51,7 @@ stage('header', () => {
 });
 
 /* ---------- chat ---------- */
+stage('research', initResearch);
 stage('chat', initChat);
 
 /* ---------- welcome chips → ask directly ---------- */

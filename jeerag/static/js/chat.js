@@ -7,6 +7,7 @@ import { el, iconEl, copyText } from './ui.js';
 import { renderRich, mdToHtml, sanitize, enhance, renderMath } from './markdown.js';
 import { toast } from './toasts.js';
 import { store } from './store.js';
+import { retrievalOptions, progressView, evidenceDetails } from './research.js';
 import { showPage, saveToDeck, showCitations, markOpenedCitations } from './panels.js';
 
 const $ = (id) => document.getElementById(id);
@@ -38,6 +39,10 @@ function setState(s) {
   $('icSend').hidden = busy;
   $('icStop').hidden = !busy;
   $('sendBtn').classList.toggle('stop', busy);
+  $('sendBtn').setAttribute('aria-label', busy ? 'Stop generating' : 'Ask');
+  $('btnNewChat').disabled = busy;
+  $('searchScope').disabled = busy;
+  for (const b of document.querySelectorAll('[data-mode]')) b.disabled = busy;
 }
 
 function ensureThread() {
@@ -53,6 +58,8 @@ function showWelcome() {
   thread?.remove();
   thread = null;
   if (welcomeTpl) log.prepend(welcomeTpl);
+  stick = true;
+  log.scrollTo({ top: 0, behavior: 'instant' });
 }
 
 function autoScroll() {
@@ -119,35 +126,6 @@ function sourcesRow(ctx) {
   }
   markOpenedCitations(row);
   return row;
-}
-
-/** Collapsible retrieval details (rendered once, after the stream). */
-function ctxDetails(ctx) {
-  const ps = ctx.passages || [];
-  const pyq = ctx.pyq || [];
-  if (!ps.length && !pyq.length) return null;
-  const det = el('details', { class: 'ctx' },
-    el('summary', {}, iconEl('chevR'),
-      el('span', { text: `${ps.length} passages · ${pyq.length ? pyq.length + ' PYQ · ' : ''}${ctx.method || 'bm25'}` })),
-  );
-  const inner = el('div', {});
-  if (pyq.length) {
-    inner.append(el('div', { class: 'p-meta pyq-head', text: 'PAST-YEAR QUESTIONS & OFFICIAL KEYS' }));
-    for (const p of pyq.slice(0, 6)) {
-      inner.append(el('div', { class: 'p-item pyq-item' },
-        el('div', { class: 'p-meta', text: `${p.file} · p.${p.page}` }),
-        el('div', { class: 'p-text', text: (p.text || '').slice(0, 400) + ((p.text || '').length > 400 ? '…' : '') }),
-      ));
-    }
-  }
-  for (const p of ps.slice(0, 10)) {
-    inner.append(el('div', { class: 'p-item' },
-      el('div', { class: 'p-meta', text: `${p.file} · p.${p.page} · ${p.topic || ''}` }),
-      el('div', { class: 'p-text', text: (p.text || '').slice(0, 400) + ((p.text || '').length > 400 ? '…' : '') }),
-    ));
-  }
-  det.append(inner);
-  return det;
 }
 
 /* ==========================================================================
@@ -222,16 +200,21 @@ function queuePaint() {
 async function runStream(question) {
   const { msg, bubble } = assistantShell();
   skeletonInto(bubble);
+  const progress = progressView();
+  msg.insertBefore(progress, bubble);
   ensureThread().append(msg);
   autoScroll();
 
-  active = { bubble, msg, answer: '', ctx: null, question };
+  const session = { bubble, msg, answer: '', ctx: null, question };
+  active = session;
   controller = new AbortController();
   setState('retrieving');
   const whoNote = msg.querySelector('.who-note');
 
   const finalize = (stopped = false) => {
-    const { answer, ctx, question: q, note } = active;
+    if (active !== session) return;
+    const { answer, ctx, question: q, note } = session;
+    progress.remove();
     bubble.replaceChildren();
     if (answer) {
       try {
@@ -249,12 +232,15 @@ async function runStream(question) {
     if (ctx) {
       try {
         msg.append(sourcesRow(ctx));
-        bubble.append(ctxDetails(ctx) ?? '');
+        const evidence = msg.querySelector('.evidence-panel');
+        if (evidence && !answer) evidence.open = true;
       } catch (e) {
         console.warn('[chat] sources render failed:', e);
       }
     }
-    if (stopped && answer) bubble.append(el('p', { class: 'small', text: '⏹ Stopped by user — partial answer kept.' }));
+    if (stopped && answer) bubble.append(el('p', { class: 'small', text: 'Stopped by you — partial answer kept.' }));
+    if (answer && note) bubble.append(note);
+    if (!answer) msg.append(el('div', { class: 'acts' }, regenAction()));
 
     if (answer) {
       try {
@@ -271,7 +257,7 @@ async function runStream(question) {
       history.push({ role: 'assistant', content: answer });
     }
 
-    msgs.push({ role: 'assistant', content: answer, q, ctx: ctx ? trimCtx(ctx) : null });
+    msgs.push({ role: 'assistant', content: answer, q, note: note?.textContent || (stopped ? 'Search stopped.' : ''), ctx: ctx ? trimCtx(ctx) : null });
     persist();
     active = null;
     controller = null;
@@ -283,10 +269,16 @@ async function runStream(question) {
     await sseChat({
       question,
       history,
+      ...retrievalOptions(),
       signal: controller.signal,
       onEvent(ev, data) {
-        if (ev === 'context') {
+        if (active !== session) return;
+        if (ev === 'status') {
+          progress.querySelector('.progress-message').textContent = data.message || 'Searching…';
+          autoScroll();
+        } else if (ev === 'context') {
           active.ctx = data;
+          progress.replaceWith(evidenceDetails(data));
           setState('thinking');
           thinkingInto(bubble);
           if (whoNote) {
@@ -312,15 +304,14 @@ async function runStream(question) {
         }
       },
     });
-    if (active) finalize(false); // stream closed without a done event
+    if (active === session) finalize(false); // stream closed without a done event
   } catch (e) {
+    if (active !== session) return;
     if (e.name === 'AbortError') {
-      if (active) finalize(true); // keep partial content
-    } else if (active) {
-      bubble.append(el('p', { class: 'small', text: `Connection error: ${e.message}` }));
-      active = null;
-      controller = null;
-      setState('idle');
+      finalize(true); // keep partial content and evidence
+    } else {
+      active.note = el('p', { class: 'small', text: `Connection error: ${e.message}. Please try again.` });
+      finalize(false);
     }
   }
 }
@@ -328,8 +319,15 @@ async function runStream(question) {
 function trimCtx(ctx) {
   return {
     method: ctx.method,
+    mode: ctx.mode,
+    kind: ctx.kind,
     loops: ctx.loops,
-    passages: (ctx.passages || []).slice(0, 8).map((p) => ({
+    elapsed_ms: ctx.elapsed_ms,
+    evidence: ctx.evidence,
+    warning: ctx.warning,
+    query_variants: (ctx.query_variants || []).slice(0, 24),
+    trace: (ctx.trace || []).slice(0, 3),
+    passages: (ctx.passages || []).slice(0, 12).map((p) => ({
       file: p.file, page: p.page, topic: p.topic, text: (p.text || '').slice(0, 280),
     })),
     pyq: (ctx.pyq || []).slice(0, 6),
@@ -342,11 +340,14 @@ function trimCtx(ctx) {
 export function ask(text) {
   const t = (text ?? '').trim();
   if (!t || chatState !== 'idle') return;
+  stick = true;
   ensureThread().append(userMsg(t));
   msgs.push({ role: 'user', content: t });
   lastQuestion = t;
   persist();
   autoScroll();
+  clearTimeout(draftTimer);
+  store.del('draft');
   qBox.value = '';
   resizeBox();
   runStream(t);
@@ -355,7 +356,7 @@ export function ask(text) {
 export function regenerate() {
   if (chatState !== 'idle' || !lastQuestion) return;
   // drop the trailing pair + its message bubble
-  if (history.length >= 2) history.splice(-2);
+  if (msgs.at(-1)?.role === 'assistant' && msgs.at(-1)?.content && history.length >= 2) history.splice(-2);
   for (let i = msgs.length - 1; i >= 0; i--) {
     if (msgs[i].role === 'assistant') { msgs.splice(i, 1); break; }
   }
@@ -376,9 +377,13 @@ export function newChat() {
   history = [];
   msgs = [];
   lastQuestion = '';
+  clearTimeout(draftTimer);
   store.del('draft');
   qBox.value = '';
+  resizeBox();
+  persist();
   showWelcome();
+  qBox.focus();
   if (snapshot.length) {
     toast('Started a new chat', { type: 'ok', action: { label: 'Undo', onClick: () => restore(snapshot) } });
   }
@@ -389,7 +394,7 @@ export function newChat() {
    ========================================================================== */
 
 function persist() {
-  store.set('chat', msgs.slice(-30).map(({ role, content, q, ctx }) => ({ role, content, q, ctx })));
+  store.set('chat', msgs.slice(-30).map(({ role, content, q, ctx, note }) => ({ role, content, q, ctx, note })));
 }
 
 function renderRestored(m) {
@@ -400,10 +405,10 @@ function renderRestored(m) {
   }
   const { msg, bubble } = assistantShell();
   if (m.content) renderRich(bubble, m.content);
-  else bubble.append(el('p', { class: 'small', text: '(no answer text)' }));
+  else bubble.append(el('p', { class: 'small', text: m.note || 'Retrieved sources are available below.' }));
   if (m.ctx) {
     msg.append(sourcesRow(m.ctx));
-    bubble.append(ctxDetails(m.ctx) ?? '');
+    msg.insertBefore(evidenceDetails(m.ctx, !m.content), bubble);
     if (m.content) {
       msg.append(el('div', { class: 'acts' },
         copyAction(m.content),
@@ -416,9 +421,8 @@ function renderRestored(m) {
 }
 
 export function restore(snapshot = store.get('chat', [])) {
+  if (chatState !== 'idle') return;
   const src = Array.isArray(snapshot) ? snapshot : [];
-  thread?.replaceChildren();
-  thread = null;
   showWelcome();
   msgs = [];
   history = [];
@@ -431,13 +435,17 @@ export function restore(snapshot = store.get('chat', [])) {
         || typeof m.content !== 'string') { dropped += 1; continue; }
       renderRestored(m); // one poisoned entry must not kill the rest or the boot
       msgs.push(m);
-      if (m.content) history.push({ role: m.role, content: m.content });
+      if (m.role === 'assistant' && m.content) {
+        const question = m.q || [...msgs].reverse().find(p => p.role === 'user')?.content;
+        if (question) history.push({ role: 'user', content: question }, { role: 'assistant', content: m.content });
+      }
     } catch (e) {
       dropped += 1;
       console.warn('[chat] dropped unrenderable saved message:', e);
     }
   }
-  if (dropped) persist(); // write back the cleaned list
+  lastQuestion = [...msgs].reverse().find(m => m.role === 'user')?.content || '';
+  persist(); // persist cleaned history, including an Undo snapshot
   log.scrollTo({ top: log.scrollHeight, behavior: 'instant' });
 }
 
@@ -463,7 +471,7 @@ export function initChat() {
     if (chatState === 'idle') ask(qBox.value); else stopGeneration();
   });
   qBox.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' && !e.shiftKey) {
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
       e.preventDefault();
       if (chatState === 'idle') ask(qBox.value);
     }

@@ -33,7 +33,9 @@ Homepage = "https://github.com/suydev/jeerag"
 jeerag = "jeerag.cli:main"
 
 [tool.setuptools]
-packages = ["jeerag", "jeerag.llm"]
+packages = ["jeerag", "jeerag.llm", "jeerag.llm.providers"]
 
 [tool.setuptools.package-data]
-jeerag = ["static/*.html"]
+jeerag = ["static/*.html", "static/*.webmanifest", "static/css/*.css",
+          "static/js/*.js", "static/icons/*.png", "static/vendor/*.js",
+          "static/vendor/*.css", "static/vendor/fonts/*"]

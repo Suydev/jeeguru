@@ -47,13 +47,51 @@ from any OpenAI-compatible endpoint you configure.
 `/api/config` · `/api/providers` (LLM endpoint health) · `/api/health`
 (liveness + index + LLM state) · `/pdfpage/<file>/<n>.png` · `/diagrams/<path>`
 
-`POST /api/chat` (SSE stream; the `context` event carries
-`{passages, diagrams, pyq, method, loops}` — `pyq` is the related
+`POST /api/chat` (SSE stream; `status` events report retrieval progress and the
+`context` event carries `{passages, diagrams, pyq, method, loops, mode, kind,
+query_variants, trace, evidence, elapsed_ms}` — `pyq` is the related
 past-year-question / official-answer-key enrichment) · `/api/answer`
 (one-shot JSON, same pipeline) · `/api/config` (settings; also accepts
 `llm_temperature`, `llm_top_p`, `llm_max_tokens`, `llm_system_prompt`,
 `llm_provider`, `llm_providers`) · `/api/cards` (add/grade/delete) ·
 `DELETE /api/cards?id=`
+
+### Choose how deeply to search
+
+The chat composer offers three retrieval modes, plus **Auto / Notes only / PYQ
+only** source scope. Your selection is remembered on this device.
+
+| Mode | Retrieval behavior |
+| --- | --- |
+| **Quick** | Local BM25 + domain synonyms; no LLM calls during retrieval. |
+| **Adaptive** (default) | Chooses HyDE or multi-query fusion and checks relevance when an LLM is available. |
+| **Deep research** | Expands and decomposes complex questions, searches complementary phrasings, fuses results with RRF, then reranks the combined pool. Checks the top passages against the original question and retries weak/empty searches, up to two rounds. |
+
+Deep research reranks at most 24 candidates per round and checks up to five
+passages. It makes more calls to your configured endpoint, so expect additional
+latency and token usage. Without an endpoint, it falls back to domain expansion
+and keyword reranking; evidence is explicitly **Not assessed**, not verified.
+Quick mode still uses your LLM to write an answer if one is configured.
+
+Each response includes an expandable **retrieval evidence** panel: queries
+explored, elapsed retrieval time, relevance checks, and source excerpts that
+open the scanned page. These are search diagnostics, **not model reasoning or
+confidence scores**. A relevant passage does not guarantee a correct or complete
+answer. The answer prompt uses the same selected passages shown in the UI (with
+bounded, sentence-order-preserving context distillation), not a second search.
+
+Both answer endpoints accept the same controls:
+
+```json
+{"question": "Compare SHM and general oscillations", "mode": "deep", "kind": "notes"}
+```
+
+`mode` is `quick`, `auto`, or `deep`; `kind` is `notes`, `pyq`, or `null` (automatic
+routing with related-PYQ enrichment). Explicit scopes are retained on retries.
+SSE `status` events have `{stage, message}`; clients may ignore them. `context`
+arrives before answer tokens, including when no LLM is configured. A failed
+advanced search returns keyword matches with a `warning` rather than silently
+claiming that evidence was checked.
 
 ### Past-year questions (PYQ) & official answer keys
 
