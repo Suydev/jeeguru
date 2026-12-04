@@ -21,3 +21,18 @@ jobs:
         run: python -m compileall jeerag
       - name: Retrieval smoke (synthetic index)
         run: python tests/test_synthetic.py
+      - name: Advanced retrieval and answer regression tests
+        run: |
+          python -m unittest discover -s tests -p test_advanced_retrieve.py -v
+          python -m unittest discover -s tests -p test_answer_pipeline.py -v
+          python -m unittest discover -s tests -p test_mcp_answer.py -v
+          python tests/test_webapp_routes.py
+      - name: End-to-end HTTP stress (one iteration)
+        run: python tests/e2e_stress.py 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Frontend transport and syntax checks
+        run: |
+          node --test tests/frontend_api.test.mjs
+          for f in jeerag/static/js/*.js; do node --check "$f"; done
