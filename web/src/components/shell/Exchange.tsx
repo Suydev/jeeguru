@@ -129,8 +129,7 @@ export function ExchangeView({
   const running = data.phase === 'running'
   const hasAnswer =
     data.variants.length > 0 || (running && data.liveText.trim().length > 0)
-  const canWalk =
-    data.phase === 'done' && Boolean(data.interactiveWalk) && Boolean(onOpenWalk)
+  const canWalk = data.phase === 'done' && Boolean(onOpenWalk)
 
   return (
     <article className="mt-12" data-exchange={data.id}>
