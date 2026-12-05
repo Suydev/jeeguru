@@ -1,4 +1,5 @@
-import { ArrowUp } from 'lucide-react'
+import { ArrowUp, Square } from 'lucide-react'
+import type { RefObject } from 'react'
 import { BorderBeam } from 'border-beam'
 import { VoiceBeam } from 'voice-glow'
 
@@ -18,6 +19,8 @@ export interface ComposerProps {
   onScopeChange: (s: Scope) => void
   busy: boolean
   onSend: () => void
+  onStop?: () => void
+  inputRef?: RefObject<HTMLTextAreaElement | null>
 }
 
 /**
@@ -36,10 +39,13 @@ export function Composer({
   onScopeChange,
   busy,
   onSend,
+  onStop,
+  inputRef,
 }: ComposerProps) {
   const box = (
     <div className="rounded-lg border border-input bg-raised">
       <Textarea
+        ref={inputRef}
         value={value}
         onChange={(e) => onValueChange(e.target.value)}
         onKeyDown={(e) => {
@@ -88,15 +94,22 @@ export function Composer({
 
         <div className="flex-1" />
 
-        <Button
-          onClick={onSend}
-          disabled={busy || value.trim().length === 0}
-          size="sm"
-          aria-label="Send question"
-        >
-          <ArrowUp data-icon="inline-start" />
-          Ask
-        </Button>
+        {busy && onStop ? (
+          <Button onClick={onStop} size="sm" variant="outline" aria-label="Stop generating">
+            <Square data-icon="inline-start" />
+            Stop
+          </Button>
+        ) : (
+          <Button
+            onClick={onSend}
+            disabled={busy || value.trim().length === 0}
+            size="sm"
+            aria-label="Send question"
+          >
+            <ArrowUp data-icon="inline-start" />
+            Ask
+          </Button>
+        )}
       </div>
     </div>
   )

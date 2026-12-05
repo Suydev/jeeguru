@@ -1,0 +1,257 @@
+#!/usr/bin/env python3
+"""Phase 2 gate — Playwright checks against the BUILT app (vite preview).
+
+Covers: the two golden fixtures (Bernoulli derivation, AC-resonance
+solution) rendering perfectly at desktop + phone widths, the honest
+generation-failure state (fixture twin AND a real one, via a second
+backend whose LLM endpoint is unreachable), a live end-to-end answer
+against the local backend, and /api/search through the proxy.
+
+Run:  /tmp/pw-venv/bin/python tests/run_checks.py
+Starts its own preview servers on 4173/4174 and a bad-LLM backend on
+8614; the healthy backend must already be on 8613.
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+import urllib.request
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+WEB = Path(__file__).resolve().parent.parent
+SHOTS = WEB.parent / "shots"
+SHOTS.mkdir(exist_ok=True)
+BASE = "http://127.0.0.1:4173"
+FAILBASE = "http://127.0.0.1:4174"
+
+RESULTS = []
+
+
+def check(name: str, ok: bool, detail: str = ""):
+    RESULTS.append((name, ok, detail))
+    print(f"{'PASS' if ok else 'FAIL'}  {name}  {detail}")
+
+
+def wait_http(url: str, timeout=60):
+    t0 = time.time()
+    while time.time() - t0 < timeout:
+        try:
+            with urllib.request.urlopen(url, timeout=3) as r:
+                if r.status < 500:
+                    return True
+        except Exception:
+            time.sleep(1)
+    return False
+
+
+def article_text(page) -> str:
+    return page.locator("article").first.inner_text()
+
+
+PLACEHOLDER = re.compile(r"(?<![\w.])[PC]\d{1,2}\b|ρ\d")
+
+
+def fixture_checks(page, slug: str, min_katex: int, min_display: int):
+    page.goto(f"{BASE}/#/fixture/{slug}", wait_until="networkidle")
+    page.wait_for_selector(".katex", timeout=30000)
+    page.wait_for_timeout(600)
+    n_katex = page.locator(".katex").count()
+    n_display = page.locator(".katex-display").count()
+    text = article_text(page)
+    check(f"{slug}: KaTeX nodes >= {min_katex}", n_katex >= min_katex, f"got {n_katex}")
+    check(f"{slug}: display blocks >= {min_display}", n_display >= min_display, f"got {n_display}")
+    check(f"{slug}: no PYQ-CHOICE leak", "PYQ-CHOICE" not in text)
+    check(f"{slug}: no placeholder tokens", not PLACEHOLDER.search(text),
+          PLACEHOLDER.search(text).group(0) if PLACEHOLDER.search(text) else "")
+    raw_tex = [t for t in ("\\frac", "\\boxed", "\\begin{aligned}", "$$") if t in text]
+    check(f"{slug}: no raw TeX in visible text", not raw_tex, str(raw_tex))
+    check(f"{slug}: verdict block", page.locator('[data-block="verdict"]').count() == 1)
+    pills = page.locator('button[aria-label^="Citation"]').count()
+    check(f"{slug}: citation pills >= 3", pills >= 3, f"got {pills}")
+    line = page.locator("article button", has_text="passages cited").first
+    check(f"{slug}: evidence line present", line.count() == 1)
+
+
+def main():
+    procs = []
+    try:
+        # bad-LLM backend on 8614 (retrieval fine, generation unreachable)
+        cfg = json.loads((Path.home() / "workspace/jeerag-run/config.json").read_text())
+        cfg["llm_base_url"] = "http://127.0.0.1:9/v1"
+        cfg["port"] = 8614
+        bad = Path("/tmp/jeerag-badllm.json")
+        bad.write_text(json.dumps(cfg))
+        env = dict(os.environ, JEERAG_CONFIG=str(bad))
+        procs.append(subprocess.Popen(
+            [str(Path.home() / "workspace/jeerag-run/.venv/bin/python"), "-m", "jeerag.webapp"],
+            cwd=Path.home() / "workspace/jeerag-run", env=env,
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL))
+        # previews
+        procs.append(subprocess.Popen(
+            ["npm", "run", "preview", "--", "--port", "4173", "--host", "127.0.0.1", "--bypass-lock"],
+            cwd=WEB, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL))
+        env2 = dict(os.environ, JEERAG_API_TARGET="http://127.0.0.1:8614")
+        procs.append(subprocess.Popen(
+            ["npm", "run", "preview", "--", "--port", "4174", "--host", "127.0.0.1", "--bypass-lock"],
+            cwd=WEB, env=env2, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL))
+        for url in ("http://127.0.0.1:8613/api/health", "http://127.0.0.1:8614/api/health",
+                    BASE + "/", FAILBASE + "/"):
+            if not wait_http(url):
+                check(f"server up: {url}", False)
+                return 1
+        print("servers up")
+
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch()
+            errors: list[str] = []
+
+            def watch(page):
+                page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
+                page.on("pageerror", lambda e: errors.append(str(e)))
+
+            # ——— golden fixture 1: Bernoulli (desktop) ———
+            page = browser.new_page(viewport={"width": 1280, "height": 900})
+            watch(page)
+            fixture_checks(page, "bernoulli", min_katex=15, min_display=5)
+            check("bernoulli: pitfall block",
+                  page.locator('[data-block="pitfall"]').count() == 1)
+            check("bernoulli: limitations block",
+                  page.locator('[data-block="limitations"]').count() == 1)
+            page.screenshot(path=SHOTS / "p2-fixture-bernoulli.png", full_page=True)
+
+            # drawer from a pill click, then mark checked → evidence line updates
+            page.locator('button[aria-label^="Citation"]').first.click()
+            page.wait_for_selector("text=Cited (", timeout=10000)
+            check("drawer: cited rows mention the fluid dynamics notes",
+                  page.locator("text=FLUID DYNAMICS").count() >= 1)
+            page.screenshot(path=SHOTS / "p2-drawer-open.png")
+            page.locator("button", has_text="Mark checked").first.click()
+            page.wait_for_timeout(300)
+            page.keyboard.press("Escape")
+            page.wait_for_timeout(400)
+            line_text = page.locator("article button", has_text="passages cited").first.inner_text()
+            check("evidence line: 1 checked after marking", "1 of" in line_text, line_text.replace("\n", " "))
+            page.close()
+
+            # ——— golden fixture 2: AC resonance (desktop) ———
+            page = browser.new_page(viewport={"width": 1280, "height": 900})
+            watch(page)
+            fixture_checks(page, "ac-resonance", min_katex=15, min_display=4)
+            body = article_text(page)
+            check("ac: PYQ chosen line", "1 PYQ chosen" in page.locator("article").inner_text())
+            check("ac: practice section", "practice from your papers" in body.lower())
+            check("ac: chosen paper listed", "JEE Advanced Question Paper 2023" in body)
+            page.screenshot(path=SHOTS / "p2-fixture-ac.png", full_page=True)
+            page.close()
+
+            # ——— fixture failure twin ———
+            page = browser.new_page(viewport={"width": 1280, "height": 900})
+            watch(page)
+            page.goto(f"{BASE}/#/fixture/bernoulli-fail", wait_until="networkidle")
+            page.wait_for_timeout(500)
+            text = article_text(page)
+            check("fail-fixture: plain-words failure", "can't be reached" in text)
+            check("fail-fixture: passages labelled",
+                  "retrieved passages, not a generated answer" in text.lower())
+            check("fail-fixture: retry offered",
+                  page.locator("button", has_text="Retry").count() == 1)
+            check("fail-fixture: no dressed-up answer (no katex)",
+                  page.locator("article .katex").count() == 0)
+            page.screenshot(path=SHOTS / "p2-fixture-fail.png", full_page=True)
+            page.close()
+
+            # ——— Bernoulli at phone width ———
+            page = browser.new_page(viewport={"width": 390, "height": 844})
+            watch(page)
+            page.goto(f"{BASE}/#/fixture/bernoulli", wait_until="networkidle")
+            page.wait_for_selector(".katex", timeout=30000)
+            page.wait_for_timeout(500)
+            overflow = page.evaluate(
+                "document.documentElement.scrollWidth - document.documentElement.clientWidth")
+            check("mobile: no page-level horizontal overflow", overflow <= 1, f"overflow {overflow}px")
+            check("mobile: KaTeX present", page.locator(".katex").count() >= 15)
+            page.screenshot(path=SHOTS / "p2-fixture-bernoulli-mobile.png", full_page=True)
+            page.close()
+
+            # ——— live end-to-end against the real backend ———
+            page = browser.new_page(viewport={"width": 1280, "height": 900})
+            watch(page)
+            page.goto(BASE + "/", wait_until="networkidle")
+            q = ("Derive Bernoulli's equation for the streamline flow of an "
+                 "incompressible fluid, stating every assumption, and give its limitations.")
+            page.fill("textarea", q)
+            page.click('button[aria-label="Send question"]')
+            deadline = time.time() + 240
+            outcome = None
+            while time.time() < deadline:
+                if page.locator("button", has_text="Regenerate").count():
+                    outcome = "answer"
+                    break
+                if page.locator("article", has_text="can't be reached").count():
+                    outcome = "failed"
+                    break
+                page.wait_for_timeout(2000)
+            check("live: terminal state reached", outcome is not None, str(outcome))
+            if outcome == "answer":
+                text = article_text(page)
+                check("live: KaTeX nodes >= 8", page.locator("article .katex").count() >= 8,
+                      f"got {page.locator('article .katex').count()}")
+                check("live: verdict block", page.locator('[data-block="verdict"]').count() == 1)
+                check("live: no placeholder tokens", not PLACEHOLDER.search(text))
+                check("live: no PYQ-CHOICE leak", "PYQ-CHOICE" not in text)
+                check("live: citation pills >= 1",
+                      page.locator('button[aria-label^="Citation"]').count() >= 1)
+                page.locator("article button", has_text="passages cited").first.click()
+                page.wait_for_selector("text=Cited (", timeout=10000)
+                check("live: drawer cited rows >= 1",
+                      page.locator("text=FLUID DYNAMICS").count() >= 1)
+                page.keyboard.press("Escape")
+            page.screenshot(path=SHOTS / "p2-live-answer.png", full_page=True)
+            # /api/search through the same origin (proxy wiring)
+            n = page.evaluate(
+                "fetch('/api/search?q=bernoulli').then(r=>r.json()).then(j=>(j.passages||[]).length)")
+            check("live: /api/search returns passages", (n or 0) > 0, f"got {n}")
+            page.close()
+
+            # ——— real generation failure (unreachable LLM backend) ———
+            page = browser.new_page(viewport={"width": 1280, "height": 900})
+            watch(page)
+            page.goto(FAILBASE + "/", wait_until="networkidle")
+            page.fill("textarea", "Explain the photoelectric effect and Einstein's equation from my notes")
+            page.click('button[aria-label="Send question"]')
+            deadline = time.time() + 180
+            seen = False
+            while time.time() < deadline:
+                if page.locator("article", has_text="can't be reached").count():
+                    seen = True
+                    break
+                page.wait_for_timeout(2000)
+            check("real-failure: plain-words state shown", seen)
+            if seen:
+                text = article_text(page)
+                check("real-failure: passages labelled as passages",
+                      "retrieved passages, not a generated answer" in text.lower())
+                check("real-failure: no internal error names",
+                      "LLMManagerError" not in text and "Error:" not in text.split("passages")[0])
+            page.screenshot(path=SHOTS / "p2-live-failure.png", full_page=True)
+            page.close()
+
+            real_errors = [e for e in errors if "favicon" not in e]
+            check("zero console/page errors across all pages", not real_errors,
+                  "; ".join(real_errors[:3]))
+            browser.close()
+    finally:
+        for p in procs:
+            p.terminate()
+
+    failed = [r for r in RESULTS if not r[1]]
+    print(f"\n{len(RESULTS) - len(failed)}/{len(RESULTS)} checks passed")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

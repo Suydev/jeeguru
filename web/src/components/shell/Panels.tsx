@@ -2,16 +2,12 @@ import { useState } from 'react'
 import {
   BarChart3,
   FileText,
-  Image as ImageIcon,
-  Layers,
   Plus,
   Settings,
 } from 'lucide-react'
 import { toast } from 'sonner'
 import { VoiceBeam } from 'voice-glow'
-import { ImageGeneration } from 'img-fx'
 
-import { Button } from '@/components/ui/button'
 import {
   Command,
   CommandDialog,
@@ -28,13 +24,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog'
-import {
-  Drawer,
-  DrawerContent,
-  DrawerDescription,
-  DrawerHeader,
-  DrawerTitle,
-} from '@/components/ui/drawer'
 import { Label } from '@/components/ui/label'
 import {
   Sheet,
@@ -295,125 +284,5 @@ export function SettingsDialog({
         </Tabs>
       </DialogContent>
     </Dialog>
-  )
-}
-
-/* ————— Sources (Drawer — the single audit home, §5.3) ————— */
-
-const CITED = [
-  {
-    file: '20 ROTATION — ROLLING AND SLIPPING',
-    page: 16,
-    teaser:
-      'Total kinetic energy of a rolling body is the sum of translational KE of the centre of mass and rotational KE about it…',
-  },
-  {
-    file: '21 ANGULAR MOMENTUM AND 3D ROTATION NOTES',
-    page: 9,
-    teaser:
-      'For rolling without slipping the contact point is instantaneously at rest, so v = ωR holds at every instant…',
-  },
-]
-
-export function SourcesDrawer({
-  open,
-  onOpenChange,
-}: {
-  open: boolean
-  onOpenChange: (open: boolean) => void
-}) {
-  return (
-    <Drawer open={open} onOpenChange={onOpenChange}>
-      <DrawerContent className="max-h-[86dvh]">
-        <DrawerHeader className="text-left">
-          <DrawerTitle>Sources</DrawerTitle>
-          <DrawerDescription>
-            Everything this answer used, from your own notes.
-          </DrawerDescription>
-        </DrawerHeader>
-        <div className="overflow-y-auto px-4 pb-6">
-          <Tabs defaultValue="cited">
-            <TabsList>
-              <TabsTrigger value="cited">Cited (2)</TabsTrigger>
-              <TabsTrigger value="retrieved">Also retrieved (6)</TabsTrigger>
-              <TabsTrigger value="diagrams">Diagrams (1)</TabsTrigger>
-              <TabsTrigger value="details">Retrieval details</TabsTrigger>
-            </TabsList>
-
-            <TabsContent value="cited" className="space-y-3 pt-4">
-              {CITED.map((c, i) => (
-                <div
-                  key={c.file}
-                  className="rounded-lg border border-border bg-panel p-3"
-                >
-                  <p className="text-ui font-medium">
-                    <span className="mr-2 font-mono text-meta text-citation">
-                      [{i + 1}]
-                    </span>
-                    {c.file} · p.{c.page}
-                  </p>
-                  <p className="mt-1 text-ui text-ink-2">{c.teaser}</p>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    className="mt-1 -ml-2 text-citation"
-                    onClick={() =>
-                      toast('Page viewer arrives in Phase 3', {
-                        description: `${c.file} · p.${c.page}`,
-                      })
-                    }
-                  >
-                    Open p.{c.page} →
-                  </Button>
-                </div>
-              ))}
-            </TabsContent>
-
-            <TabsContent value="retrieved" className="pt-4">
-              <p className="text-ui text-ink-2">
-                Six more passages were retrieved but not cited — they never
-                inflate the headline counts. The full list lands with the
-                Phase 2 evidence layer.
-              </p>
-            </TabsContent>
-
-            <TabsContent value="diagrams" className="pt-4">
-              <figure className="max-w-sm">
-                <div className="overflow-hidden rounded-lg border border-border bg-white p-2">
-                  <ImageGeneration preset="pixels-organic">
-                    <img
-                      src="/samples/fbd.svg"
-                      alt="Free-body diagram of a block: applied force F to the right, static friction f_s to the left, normal reaction N up, weight mg down"
-                      className="w-full"
-                    />
-                  </ImageGeneration>
-                </div>
-                <figcaption className="mt-2 text-meta text-ink-2">
-                  11 FRICTION NOTES · p.24 — FBD of the block: friction opposes
-                  the applied force, up to its limiting value. (Sample figure
-                  in the Phase 1 shell.)
-                </figcaption>
-              </figure>
-            </TabsContent>
-
-            <TabsContent value="details" className="pt-4">
-              <div className="space-y-1 font-mono text-meta text-ink-2">
-                <p>method · rag_fusion_rrf</p>
-                <p>scope · notes + pyq</p>
-                <p>mode · adaptive (5 query variants, deduped)</p>
-                <p className="flex items-center gap-1.5 pt-2 font-sans text-ink-3">
-                  <ImageIcon className="size-3.5" /> Provenance lives here, at
-                  the bottom — never above the passages.
-                </p>
-                <p className="flex items-center gap-1.5 font-sans text-ink-3">
-                  <Layers className="size-3.5" /> Shell fixture values; live
-                  details arrive in Phase 2.
-                </p>
-              </div>
-            </TabsContent>
-          </Tabs>
-        </div>
-      </DrawerContent>
-    </Drawer>
   )
 }

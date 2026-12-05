@@ -1,0 +1,168 @@
+/**
+ * api — the jeerag backend contract, unchanged (REACT-PWA-PLAN:
+ * Architecture). /api/chat streams SSE: status → context → delta* →
+ * done | error | no_llm. /api/answer is the one-shot JSON twin;
+ * /api/search serves passage search. Base path is relative — vite's
+ * dev/preview proxy targets the local backend (JEERAG_API_TARGET),
+ * and Phase 5's vercel.json routes the same paths in production.
+ */
+
+export interface Passage {
+  file: string
+  page: number
+  topic?: string
+  subject?: string
+  text: string
+  score?: number
+}
+
+export interface DiagramRef {
+  file: string
+  page: number
+  url: string
+  path?: string
+}
+
+export interface Evidence {
+  label: string
+  grades?: unknown[]
+}
+
+export interface ChatContext {
+  passages: Passage[]
+  diagrams: DiagramRef[]
+  /** retrieval's candidate PYQs — the LLM's chosen set arrives in `done` */
+  pyq: Passage[]
+  evidence: Evidence
+  method: string
+  query_variants: string[]
+  elapsed_ms: number
+  loops: number
+  mode: string
+  kind: string | null
+}
+
+export interface PyqPick {
+  file: string
+  page: number
+}
+
+export type ChatEvent =
+  | { type: 'status'; stage: string; message: string }
+  | { type: 'context'; ctx: ChatContext }
+  | { type: 'delta'; t: string }
+  | { type: 'done'; pyqChoice: PyqPick[] }
+  | { type: 'error'; message: string }
+  | { type: 'no_llm'; message: string }
+
+export interface ChatRequest {
+  question: string
+  mode: 'quick' | 'auto' | 'deep'
+  kind: 'notes' | 'pyq' | null
+  history: { role: 'user' | 'assistant'; content: string }[]
+}
+
+/**
+ * Stream one chat turn. Yields events as they arrive; throws only on
+ * transport failure (network down, non-200) — generation failure is an
+ * `error` EVENT with a student-facing message, by backend design.
+ */
+export async function* streamChat(
+  req: ChatRequest,
+  signal: AbortSignal,
+): AsyncGenerator<ChatEvent> {
+  const res = await fetch('/api/chat', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(req),
+    signal,
+  })
+  if (!res.ok || !res.body) {
+    throw new Error(`chat request failed (${res.status})`)
+  }
+  const reader = res.body.getReader()
+  const decoder = new TextDecoder()
+  let buf = ''
+  for (;;) {
+    const { done, value } = await reader.read()
+    if (done) break
+    buf += decoder.decode(value, { stream: true })
+    let idx
+    while ((idx = buf.indexOf('\n\n')) >= 0) {
+      const frame = buf.slice(0, idx)
+      buf = buf.slice(idx + 2)
+      const ev = parseFrame(frame)
+      if (ev) yield ev
+    }
+  }
+  if (buf.trim()) {
+    const ev = parseFrame(buf)
+    if (ev) yield ev
+  }
+}
+
+function parseFrame(frame: string): ChatEvent | null {
+  let event = 'message'
+  let data = ''
+  for (const line of frame.split('\n')) {
+    if (line.startsWith('event:')) event = line.slice(6).trim()
+    else if (line.startsWith('data:')) data += line.slice(5).trim()
+  }
+  if (!data) return null
+  let payload: Record<string, unknown>
+  try {
+    payload = JSON.parse(data) as Record<string, unknown>
+  } catch {
+    return null
+  }
+  switch (event) {
+    case 'status':
+      return {
+        type: 'status',
+        stage: String(payload.stage ?? ''),
+        message: String(payload.message ?? ''),
+      }
+    case 'context':
+      return { type: 'context', ctx: payload as unknown as ChatContext }
+    case 'delta':
+      return { type: 'delta', t: String(payload.t ?? '') }
+    case 'done':
+      return {
+        type: 'done',
+        pyqChoice: (payload.pyq_choice as PyqPick[] | undefined) ?? [],
+      }
+    case 'error':
+      return { type: 'error', message: String(payload.message ?? '') }
+    case 'no_llm':
+      return { type: 'no_llm', message: String(payload.message ?? '') }
+    default:
+      return null
+  }
+}
+
+export interface SearchResult {
+  passages: Passage[]
+  diagrams: DiagramRef[]
+  method?: string
+}
+
+export async function searchNotes(
+  q: string,
+  kind?: 'notes' | 'pyq',
+  signal?: AbortSignal,
+): Promise<SearchResult> {
+  const params = new URLSearchParams({ q })
+  if (kind) params.set('kind', kind)
+  const res = await fetch(`/api/search?${params.toString()}`, { signal })
+  if (!res.ok) throw new Error(`search failed (${res.status})`)
+  return (await res.json()) as SearchResult
+}
+
+export async function fetchHealth(signal?: AbortSignal): Promise<{
+  index?: { files: number; pages: number; chunks: number; diagrams: number }
+  llm?: { configured: boolean; model?: string }
+}> {
+  const res = await fetch('/api/health', { signal })
+  if (!res.ok) throw new Error(`health failed (${res.status})`)
+  return res.json()
+}

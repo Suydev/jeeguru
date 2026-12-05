@@ -2,9 +2,11 @@ import {
   CommandPalette,
   PastChatsSheet,
   SettingsDialog,
-  SourcesDrawer,
   StatsDialog,
 } from '@/components/shell/Panels'
+import { SourcesPanel } from '@/components/shell/SourcesPanel'
+import type { ChatContext } from '@/lib/api'
+import type { Citation } from '@/lib/answerPipeline'
 
 export interface PanelsMountProps {
   paletteOpen: boolean
@@ -17,14 +19,19 @@ export interface PanelsMountProps {
   onSettingsChange: (open: boolean) => void
   sourcesOpen: boolean
   onSourcesChange: (open: boolean) => void
+  sourcesCtx: ChatContext | null
+  sourcesCitations: Citation[]
+  sourcesOpenedKeys: string[]
+  sourcesFocusKey: string | null
+  onMarkChecked: (key: string) => void
   onNewChat: () => void
 }
 
 /**
- * All overlay surfaces in one lazy chunk: dialogs, the palette, the sheet
- * and the drawer are on-demand UI, so none of their code (cmdk, Base UI
- * overlays, img-fx, voice-glow) rides in the shell chunk. App mounts this
- * on the first open request.
+ * All overlay surfaces in one lazy chunk: dialogs, the palette, the
+ * sheet and the sources panel are on-demand UI, so none of their code
+ * (cmdk, Base UI overlays, img-fx, voice-glow) rides in the shell
+ * chunk. App mounts this on the first open request.
  */
 export default function PanelsMount(props: PanelsMountProps) {
   return (
@@ -46,9 +53,14 @@ export default function PanelsMount(props: PanelsMountProps) {
         open={props.settingsOpen}
         onOpenChange={props.onSettingsChange}
       />
-      <SourcesDrawer
+      <SourcesPanel
         open={props.sourcesOpen}
         onOpenChange={props.onSourcesChange}
+        ctx={props.sourcesCtx}
+        citations={props.sourcesCitations}
+        openedKeys={props.sourcesOpenedKeys}
+        focusKey={props.sourcesFocusKey}
+        onMarkChecked={props.onMarkChecked}
       />
     </>
   )

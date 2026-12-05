@@ -1,0 +1,37 @@
+import type { ChatContext, PyqPick } from '@/lib/api'
+import type { OrbState } from 'thinking-orbs'
+
+export type ExchangePhase =
+  | 'running'
+  | 'done'
+  | 'failed'
+  | 'no-llm'
+  | 'stopped'
+
+export interface ExchangeData {
+  id: number
+  question: string
+  /** eyebrow fragments, e.g. 'Adaptive' / 'Notes + PYQ' */
+  modeLabel: string
+  scopeLabel: string
+  /** the composer choices this exchange was asked with */
+  modeKey: 'quick' | 'adaptive' | 'deep'
+  scopeKey: 'notes' | 'notes-pyq'
+  phase: ExchangePhase
+  /** truthful status line while running — the backend's own words */
+  statusText: string
+  orbState: OrbState
+  ctx: ChatContext | null
+  /** completed generations, oldest first — regenerate appends, never overwrites (QA B6) */
+  variants: string[]
+  variantIdx: number
+  /** in-flight generation buffer (not yet a variant) */
+  liveText: string
+  /** the variant currently being regenerated, if any */
+  regenerating: boolean
+  pyqChoice: PyqPick[]
+  /** student-facing failure words — never an internal error name (QA B1) */
+  errorMessage: string | null
+  /** citation keys ("file|page") the student has checked — the OMR bubbles */
+  openedKeys: string[]
+}

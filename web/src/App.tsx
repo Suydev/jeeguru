@@ -1,25 +1,36 @@
 import {
   Suspense,
   lazy,
+  useCallback,
   useEffect,
+  useMemo,
   useRef,
   useState,
   type CSSProperties,
 } from 'react'
 import { toast } from 'sonner'
 
-import { Skeleton } from '@/components/ui/skeleton'
 import { Toaster } from '@/components/ui/sonner'
 import { Composer, type Mode, type Scope } from '@/components/shell/Composer'
-import {
-  DemoExchange,
-  type DemoStage,
-} from '@/components/shell/DemoExchange'
 import { TopBar } from '@/components/shell/TopBar'
+import { streamChat } from '@/lib/api'
+import { prepareAnswer } from '@/lib/answerPipeline'
+import type { ExchangeData } from '@/lib/exchange'
+import type { OrbState } from 'thinking-orbs'
 
 const PanelsMount = lazy(async () => {
   const m = await import('@/components/shell/PanelsMount')
   return { default: m.default }
+})
+
+const ExchangeView = lazy(async () => {
+  const m = await import('@/components/shell/Exchange')
+  return { default: m.ExchangeView }
+})
+
+const FixturePage = lazy(async () => {
+  const m = await import('@/components/shell/FixturePage')
+  return { default: m.FixturePage }
 })
 
 const STARTERS = [
@@ -29,38 +40,65 @@ const STARTERS = [
   { kind: 'Practise', prompt: 'Give me a JEE Advanced style problem on rotational mechanics' },
 ]
 
-const STAGE_ORDER: DemoStage[] = ['searching', 'solving', 'composing', 'done']
-
-// The fixture exchange carries the KaTeX renderer — lazy, so the shell
-// chunk stays under budget and maths loads with the first answer
-// (COMPONENT-LIBRARIES.md, conflict #1; the plan's Phase 4 rule).
-const FixtureExchange = lazy(async () => {
-  const m = await import('@/components/shell/Exchange')
-  return { default: m.FixtureExchange }
-})
-
-function FixtureFallback() {
-  return (
-    <div className="mt-12 space-y-3" aria-hidden>
-      <Skeleton className="h-5 w-40" />
-      <Skeleton className="h-7 w-3/4" />
-      <Skeleton className="h-px w-full" />
-      <Skeleton className="h-4 w-56" />
-      <Skeleton className="h-24 w-full" />
-      <Skeleton className="h-16 w-2/3" />
-    </div>
-  )
+const MODE_LABEL: Record<Mode, string> = {
+  quick: 'Quick',
+  adaptive: 'Adaptive',
+  deep: 'Deep research',
+}
+const MODE_API: Record<Mode, 'quick' | 'auto' | 'deep'> = {
+  quick: 'quick',
+  adaptive: 'auto',
+  deep: 'deep',
+}
+const SCOPE_LABEL: Record<Scope, string> = {
+  notes: 'Notes',
+  'notes-pyq': 'Notes + PYQ',
 }
 
+/** backend stage → orb state: the orb only ever shows what the
+    pipeline is actually doing (§8, no fake progress) */
+function orbForStage(stage: string): OrbState {
+  switch (stage) {
+    case 'planning':
+    case 'searching':
+      return 'searching'
+    case 'checking':
+    case 'reranking':
+    case 'retrying':
+      return 'solving'
+    default:
+      return 'working'
+  }
+}
+
+const UNREACHABLE =
+  "The teacher can't be reached right now — please try again in a moment."
+
 export default function App() {
+  // Golden-fixture harness (#/fixture/<id>) — the Phase 2 gate renders
+  // the two QA answers through this exact pipeline.
+  if (typeof window !== 'undefined' && window.location.hash.startsWith('#/fixture/')) {
+    return (
+      <Suspense fallback={null}>
+        <FixturePage />
+      </Suspense>
+    )
+  }
+  return <Shell />
+}
+
+function Shell() {
   const [panelsMounted, setPanelsMounted] = useState(false)
   const [paletteOpen, setPaletteOpen] = useState(false)
   const [pastChatsOpen, setPastChatsOpen] = useState(false)
   const [statsOpen, setStatsOpen] = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [sourcesOpen, setSourcesOpen] = useState(false)
+  const [sourcesTarget, setSourcesTarget] = useState<{
+    exchangeId: number
+    focusKey: string | null
+  } | null>(null)
 
-  // Overlay surfaces live in a lazy chunk; mount it on first use.
   const opener =
     (set: (open: boolean) => void) =>
     () => {
@@ -71,15 +109,15 @@ export default function App() {
   const openPastChats = opener(setPastChatsOpen)
   const openStats = opener(setStatsOpen)
   const openSettings = opener(setSettingsOpen)
-  const openSources = opener(setSourcesOpen)
 
   const [draft, setDraft] = useState('')
   const [mode, setMode] = useState<Mode>('adaptive')
   const [scope, setScope] = useState<Scope>('notes-pyq')
-  const [demo, setDemo] = useState<{ question: string; stage: DemoStage } | null>(
-    null,
-  )
-  const timers = useRef<ReturnType<typeof setTimeout>[]>([])
+  const [exchanges, setExchanges] = useState<ExchangeData[]>([])
+  const controllers = useRef(new Map<number, AbortController>())
+  const nextId = useRef(1)
+  const composerRef = useRef<HTMLTextAreaElement>(null)
+  const scrollRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -93,9 +131,9 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKey)
   }, [])
 
-  useEffect(
-    () => () => {
-      timers.current.forEach(clearTimeout)
+  const patch = useCallback(
+    (id: number, fn: (e: ExchangeData) => ExchangeData) => {
+      setExchanges((xs) => xs.map((x) => (x.id === id ? fn(x) : x)))
     },
     [],
   )
@@ -103,25 +141,244 @@ export default function App() {
   const send = () => {
     const question = draft.trim()
     if (!question) return
-    timers.current.forEach(clearTimeout)
-    timers.current = []
+    const id = nextId.current++
+    const ex: ExchangeData = {
+      id,
+      question,
+      modeLabel: MODE_LABEL[mode],
+      scopeLabel: SCOPE_LABEL[scope],
+      modeKey: mode,
+      scopeKey: scope,
+      phase: 'running',
+      statusText: 'Preparing your evidence search',
+      orbState: 'searching',
+      ctx: null,
+      variants: [],
+      variantIdx: 0,
+      liveText: '',
+      regenerating: false,
+      pyqChoice: [],
+      errorMessage: null,
+      openedKeys: [],
+    }
+    setExchanges((xs) => [...xs, ex])
     setDraft('')
-    setDemo({ question, stage: 'searching' })
-    STAGE_ORDER.slice(1).forEach((stage, i) => {
-      timers.current.push(
-        setTimeout(() => setDemo({ question, stage }), 950 * (i + 1)),
-      )
+    requestAnimationFrame(() => {
+      scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight })
     })
+    // run after state lands so runGeneration reads the fresh list
+    setTimeout(() => {
+      setExchanges((xs) => {
+        void runGenerationWith(xs, id, false)
+        return xs
+      })
+    }, 0)
   }
 
+  // runGeneration closes over `exchanges`; this indirection lets send()
+  // start generation against the just-created list.
+  const runGenerationWith = async (
+    xs: ExchangeData[],
+    id: number,
+    regenerate: boolean,
+  ) => {
+    const ex = xs.find((x) => x.id === id)
+    if (!ex) return
+    const history = xs
+      .filter((x) => x.id !== id && x.variants.length > 0)
+      .flatMap((x) => [
+        { role: 'user' as const, content: x.question },
+        { role: 'assistant' as const, content: x.variants[x.variantIdx] ?? '' },
+      ])
+    const ctrl = new AbortController()
+    controllers.current.set(id, ctrl)
+    let live = ''
+    let flushTimer: ReturnType<typeof setTimeout> | null = null
+    const flush = () => {
+      flushTimer = null
+      const text = live
+      patch(id, (e) => ({ ...e, liveText: text }))
+    }
+    const queueFlush = () => {
+      if (!flushTimer) flushTimer = setTimeout(flush, 50)
+    }
+    try {
+      for await (const ev of streamChat(
+        {
+          question: ex.question,
+          mode: MODE_API[ex.modeKey],
+          kind: ex.scopeKey === 'notes' ? 'notes' : null,
+          history,
+        },
+        ctrl.signal,
+      )) {
+        switch (ev.type) {
+          case 'status':
+            patch(id, (e) => ({
+              ...e,
+              statusText: ev.message,
+              orbState: orbForStage(ev.stage),
+            }))
+            break
+          case 'context':
+            patch(id, (e) => ({
+              ...e,
+              ctx: ev.ctx,
+              statusText: `Reading ${ev.ctx.passages.length} passages · ${ev.ctx.diagrams.length} diagrams…`,
+              orbState: 'solving' as OrbState,
+            }))
+            break
+          case 'delta':
+            live += ev.t
+            queueFlush()
+            patch(id, (e) =>
+              e.orbState === 'composing'
+                ? e
+                : { ...e, orbState: 'composing' as OrbState, statusText: 'Writing the answer…' },
+            )
+            break
+          case 'done': {
+            if (flushTimer) clearTimeout(flushTimer)
+            const finalText = live
+            patch(id, (e) => ({
+              ...e,
+              phase: 'done',
+              regenerating: false,
+              liveText: '',
+              variants: [...e.variants, finalText],
+              variantIdx: e.variants.length,
+              pyqChoice: ev.pyqChoice,
+            }))
+            break
+          }
+          case 'error':
+            if (flushTimer) clearTimeout(flushTimer)
+            if (regenerate) {
+              patch(id, (e) => ({ ...e, regenerating: false, liveText: '' }))
+              toast("Couldn't write another version", { description: ev.message })
+            } else {
+              patch(id, (e) => ({
+                ...e,
+                phase: 'failed',
+                errorMessage: ev.message,
+                liveText: '',
+              }))
+            }
+            break
+          case 'no_llm':
+            if (flushTimer) clearTimeout(flushTimer)
+            patch(id, (e) => ({
+              ...e,
+              phase: 'no-llm',
+              errorMessage: ev.message,
+              liveText: '',
+            }))
+            break
+        }
+      }
+      patch(id, (e) => {
+        if (e.phase !== 'running' && !e.regenerating) return e
+        if (regenerate) return { ...e, regenerating: false, liveText: '' }
+        return { ...e, phase: 'failed', errorMessage: UNREACHABLE, liveText: '' }
+      })
+    } catch {
+      if (flushTimer) clearTimeout(flushTimer)
+      if (ctrl.signal.aborted) {
+        patch(id, (e) => {
+          if (regenerate) return { ...e, regenerating: false, liveText: '' }
+          const partial = live.trim()
+          return {
+            ...e,
+            phase: 'stopped',
+            liveText: '',
+            variants: partial ? [...e.variants, live] : e.variants,
+            variantIdx: partial ? e.variants.length : e.variantIdx,
+          }
+        })
+      } else if (regenerate) {
+        patch(id, (e) => ({ ...e, regenerating: false, liveText: '' }))
+        toast("Couldn't write another version", { description: UNREACHABLE })
+      } else {
+        patch(id, (e) => ({
+          ...e,
+          phase: 'failed',
+          errorMessage: UNREACHABLE,
+          liveText: '',
+        }))
+      }
+    } finally {
+      controllers.current.delete(id)
+    }
+  }
+
+  const regenerate = (id: number) => {
+    patch(id, (e) => ({ ...e, regenerating: true, liveText: '' }))
+    void runGenerationWith(exchanges, id, true)
+  }
+
+  const retry = (id: number) => {
+    patch(id, (e) => ({
+      ...e,
+      phase: 'running',
+      errorMessage: null,
+      statusText: 'Preparing your evidence search',
+      orbState: 'searching',
+    }))
+    void runGenerationWith(exchanges, id, false)
+  }
+
+  const stopRunning = () => {
+    for (const [, ctrl] of controllers.current) ctrl.abort()
+  }
+  const anyRunning = exchanges.some(
+    (e) => e.phase === 'running' || e.regenerating,
+  )
+
   const newChat = () => {
-    timers.current.forEach(clearTimeout)
-    timers.current = []
-    setDemo(null)
+    stopRunning()
+    setExchanges([])
     setDraft('')
     toast('Started a new chat', {
       description: 'The previous chat was archived to Past chats.',
     })
+  }
+
+  const openSourcesFor = useCallback(
+    (exchangeId: number, focusKey: string | null = null) => {
+      setPanelsMounted(true)
+      setSourcesTarget({ exchangeId, focusKey })
+      setSourcesOpen(true)
+    },
+    [],
+  )
+
+  const sourcesExchange = useMemo(
+    () => exchanges.find((x) => x.id === sourcesTarget?.exchangeId) ?? null,
+    [exchanges, sourcesTarget],
+  )
+  const sourcesCitations = useMemo(() => {
+    if (!sourcesExchange?.ctx) return []
+    const text =
+      sourcesExchange.variants[sourcesExchange.variantIdx] ?? ''
+    return prepareAnswer(text, sourcesExchange.ctx.passages).citations
+  }, [sourcesExchange])
+
+  const markChecked = useCallback(
+    (key: string) => {
+      if (!sourcesTarget) return
+      patch(sourcesTarget.exchangeId, (e) =>
+        e.openedKeys.includes(key)
+          ? e
+          : { ...e, openedKeys: [...e.openedKeys, key] },
+      )
+    },
+    [sourcesTarget, patch],
+  )
+
+  const editQuestion = (q: string) => {
+    setDraft(q)
+    composerRef.current?.focus()
+    scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight })
   }
 
   return (
@@ -139,44 +396,60 @@ export default function App() {
         onOpenSettings={openSettings}
       />
 
-      <main className="flex-1 overflow-y-auto">
+      <main ref={scrollRef} className="flex-1 overflow-y-auto">
         <div className="mx-auto w-full max-w-[800px] px-4 pt-10 pb-12 sm:px-6">
-          {/* Welcome — DESIGN-DIRECTION §8: one screen, no slop. */}
-          <p className="text-meta font-medium tracking-[0.08em] text-ink-2 uppercase">
-            Your notes · Your teacher
-          </p>
-          <h1 className="mt-2 font-serif text-display font-semibold tracking-[-0.02em]">
-            Ask your notes anything.
-          </h1>
-          <p className="mt-2 max-w-[62ch] text-ui text-ink-2">
-            Every answer is taught from your own scanned notes and JEE papers —
-            and shows you the exact page it came from.
-          </p>
-          <p className="mt-4 text-meta text-ink-3">
-            Search your notes → Connect the concept → Verify on the page
-          </p>
+          {exchanges.length === 0 && (
+            <>
+              <p className="text-meta font-medium tracking-[0.08em] text-ink-2 uppercase">
+                Your notes · Your teacher
+              </p>
+              <h1 className="mt-2 font-serif text-display font-semibold tracking-[-0.02em]">
+                Ask your notes anything.
+              </h1>
+              <p className="mt-2 max-w-[62ch] text-ui text-ink-2">
+                Every answer is taught from your own scanned notes and JEE
+                papers — and shows you the exact page it came from.
+              </p>
+              <p className="mt-4 text-meta text-ink-3">
+                Search your notes → Connect the concept → Verify on the page
+              </p>
+              <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {STARTERS.map((s) => (
+                  <button
+                    key={s.kind}
+                    type="button"
+                    onClick={() => setDraft(s.prompt)}
+                    className="rounded-lg border border-border bg-panel p-3 text-left transition-colors duration-state hover:border-border-strong hover:bg-raised"
+                  >
+                    <span className="text-meta font-medium tracking-[0.08em] text-highlight uppercase">
+                      {s.kind}
+                    </span>
+                    <span className="mt-1 block text-ui">{s.prompt}</span>
+                  </button>
+                ))}
+              </div>
+            </>
+          )}
 
-          <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {STARTERS.map((s) => (
-              <button
-                key={s.kind}
-                type="button"
-                onClick={() => setDraft(s.prompt)}
-                className="rounded-lg border border-border bg-panel p-3 text-left transition-colors duration-state hover:border-border-strong hover:bg-raised"
-              >
-                <span className="text-meta font-medium tracking-[0.08em] text-highlight uppercase">
-                  {s.kind}
-                </span>
-                <span className="mt-1 block text-ui">{s.prompt}</span>
-              </button>
+          <Suspense fallback={null}>
+            {exchanges.map((ex, i) => (
+              <ExchangeView
+                key={ex.id}
+                data={ex}
+                miniEligible={i === exchanges.length - 1}
+                onOpenSources={(id, focusKey) =>
+                  openSourcesFor(id, focusKey ?? null)
+                }
+                onOpenCitation={(id, c) => openSourcesFor(id, c.key)}
+                onRegenerate={regenerate}
+                onRetry={retry}
+                onEdit={editQuestion}
+                onVariantChange={(id, idx) =>
+                  patch(id, (e) => ({ ...e, variantIdx: idx }))
+                }
+              />
             ))}
-          </div>
-
-          <Suspense fallback={<FixtureFallback />}>
-            <FixtureExchange onOpenSources={openSources} />
           </Suspense>
-
-          {demo && <DemoExchange question={demo.question} stage={demo.stage} />}
         </div>
       </main>
 
@@ -187,8 +460,10 @@ export default function App() {
         onModeChange={setMode}
         scope={scope}
         onScopeChange={setScope}
-        busy={demo !== null && demo.stage !== 'done'}
+        busy={anyRunning}
         onSend={send}
+        onStop={stopRunning}
+        inputRef={composerRef}
       />
 
       {panelsMounted && (
@@ -204,6 +479,11 @@ export default function App() {
             onSettingsChange={setSettingsOpen}
             sourcesOpen={sourcesOpen}
             onSourcesChange={setSourcesOpen}
+            sourcesCtx={sourcesExchange?.ctx ?? null}
+            sourcesCitations={sourcesCitations}
+            sourcesOpenedKeys={sourcesExchange?.openedKeys ?? []}
+            sourcesFocusKey={sourcesTarget?.focusKey ?? null}
+            onMarkChecked={markChecked}
             onNewChat={newChat}
           />
         </Suspense>

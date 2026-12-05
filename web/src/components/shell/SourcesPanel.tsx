@@ -1,0 +1,275 @@
+import { useEffect, useRef, useState } from 'react'
+import { Check } from 'lucide-react'
+import { ImageGeneration } from 'img-fx'
+
+import { Button } from '@/components/ui/button'
+import {
+  Drawer,
+  DrawerContent,
+  DrawerDescription,
+  DrawerHeader,
+  DrawerTitle,
+} from '@/components/ui/drawer'
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+} from '@/components/ui/sheet'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import type { ChatContext, Passage } from '@/lib/api'
+import type { Citation } from '@/lib/answerPipeline'
+import { cn } from '@/lib/utils'
+
+export interface SourcesPanelProps {
+  open: boolean
+  onOpenChange: (open: boolean) => void
+  ctx: ChatContext | null
+  citations: Citation[]
+  openedKeys: string[]
+  focusKey: string | null
+  onMarkChecked: (key: string) => void
+}
+
+function useDesktop(): boolean {
+  const [desktop, setDesktop] = useState(
+    () => typeof window !== 'undefined' && window.innerWidth >= 640,
+  )
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 640px)')
+    const fn = () => setDesktop(mq.matches)
+    mq.addEventListener('change', fn)
+    return () => mq.removeEventListener('change', fn)
+  }, [])
+  return desktop
+}
+
+function excerpt(text: string, chars: number): string {
+  if (text.length <= chars) return text
+  const cut = text.slice(0, chars)
+  const boundary = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf(' '))
+  return cut.slice(0, boundary > chars * 0.6 ? boundary + 1 : chars) + '…'
+}
+
+function PanelBody({
+  ctx,
+  citations,
+  openedKeys,
+  focusKey,
+  onMarkChecked,
+}: Omit<SourcesPanelProps, 'open' | 'onOpenChange'>) {
+  const focusRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (focusKey) {
+      const t = setTimeout(
+        () => focusRef.current?.scrollIntoView({ block: 'center' }),
+        250,
+      )
+      return () => clearTimeout(t)
+    }
+  }, [focusKey])
+
+  if (!ctx) {
+    return (
+      <p className="px-4 pb-6 text-ui text-ink-2">
+        Ask a question first — its sources will live here.
+      </p>
+    )
+  }
+
+  const citedKeys = new Set(citations.map((c) => c.key))
+  const passageByKey = new Map<string, Passage>(
+    ctx.passages.map((p) => [`${p.file}|${p.page}`, p]),
+  )
+  const alsoRetrieved = ctx.passages.filter(
+    (p) => !citedKeys.has(`${p.file}|${p.page}`),
+  )
+  // diagrams deduped by source page (QA D2) — one card per file+page
+  const seen = new Set<string>()
+  const diagrams = ctx.diagrams.filter((d) => {
+    const k = `${d.file}|${d.page}|${d.url}`
+    if (seen.has(k)) return false
+    seen.add(k)
+    return true
+  })
+
+  const citedRow = (c: Citation) => {
+    const p: Passage | undefined = passageByKey.get(c.key)
+    const opened = openedKeys.includes(c.key)
+    return (
+      <div
+        key={c.key}
+        ref={focusKey === c.key ? focusRef : undefined}
+        className={cn(
+          'rounded-lg border bg-panel p-3',
+          focusKey === c.key ? 'border-citation/60' : 'border-border',
+        )}
+      >
+        <p className="text-ui font-medium">
+          <span className="mr-2 font-mono text-meta text-citation">
+            [{c.n}]
+          </span>
+          {c.file} · p.{c.page}
+        </p>
+        {p ? (
+          <p className="mt-1 text-ui text-ink-2">{excerpt(p.text, 600)}</p>
+        ) : (
+          <p className="mt-1 text-ui text-ink-2">
+            Cited in the answer; this page wasn't in the retrieved set.
+          </p>
+        )}
+        <Button
+          variant="ghost"
+          size="sm"
+          className="mt-1 -ml-2 text-citation"
+          disabled={opened}
+          onClick={() => onMarkChecked(c.key)}
+        >
+          {opened ? (
+            <>
+              <Check data-icon="inline-start" /> Checked
+            </>
+          ) : (
+            'Mark checked'
+          )}
+        </Button>
+      </div>
+    )
+  }
+
+  return (
+    <div className="overflow-y-auto px-4 pb-6">
+      <Tabs defaultValue="cited">
+        <TabsList>
+          <TabsTrigger value="cited">Cited ({citations.length})</TabsTrigger>
+          <TabsTrigger value="retrieved">
+            Also retrieved ({alsoRetrieved.length})
+          </TabsTrigger>
+          <TabsTrigger value="diagrams">
+            Diagrams ({diagrams.length})
+          </TabsTrigger>
+          <TabsTrigger value="details">Retrieval details</TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="cited" className="space-y-3 pt-4">
+          {citations.length === 0 && (
+            <p className="text-ui text-ink-2">
+              This answer cited no pages from your notes.
+            </p>
+          )}
+          {citations.map(citedRow)}
+        </TabsContent>
+
+        <TabsContent value="retrieved" className="space-y-2 pt-4">
+          {alsoRetrieved.length === 0 && (
+            <p className="text-ui text-ink-2">
+              Nothing else was retrieved for this answer.
+            </p>
+          )}
+          {alsoRetrieved.map((p) => (
+            <div
+              key={`${p.file}|${p.page}`}
+              className="rounded-lg border border-border bg-panel p-3"
+            >
+              <p className="text-ui font-medium">
+                {p.file} · p.{p.page}
+              </p>
+              <p className="mt-1 line-clamp-2 text-ui text-ink-2">{p.text}</p>
+            </div>
+          ))}
+          <p className="pt-1 text-meta text-ink-3">
+            Retrieved but not cited — these never inflate the counts on the
+            evidence line.
+          </p>
+        </TabsContent>
+
+        <TabsContent value="diagrams" className="pt-4">
+          {diagrams.length === 0 && (
+            <p className="text-ui text-ink-2">
+              No diagrams on the cited pages.
+            </p>
+          )}
+          <div className="grid grid-cols-2 gap-3">
+            {diagrams.map((d) => (
+              <figure key={`${d.file}|${d.page}|${d.url}`}>
+                <div className="overflow-hidden rounded-lg border border-border bg-white p-1.5">
+                  <ImageGeneration preset="pixels-organic">
+                    <img
+                      src={d.url}
+                      alt={`Diagram from ${d.file}, page ${d.page}`}
+                      className="w-full"
+                      loading="lazy"
+                    />
+                  </ImageGeneration>
+                </div>
+                <figcaption className="mt-1.5 text-meta text-ink-2">
+                  {d.file} · p.{d.page}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </TabsContent>
+
+        <TabsContent value="details" className="pt-4">
+          <div className="space-y-1 font-mono text-meta text-ink-2">
+            <p>method · {ctx.method}</p>
+            <p>mode · {ctx.mode}</p>
+            <p>scope · {ctx.kind ?? 'notes + pyq'}</p>
+            <p>retrieval · {(ctx.elapsed_ms / 1000).toFixed(1)}s · {ctx.loops} round{ctx.loops === 1 ? '' : 's'}</p>
+            <p>evidence · {ctx.evidence?.label ?? 'UNASSESSED'}</p>
+            {ctx.query_variants?.length > 0 && (
+              <>
+                <p className="pt-2 font-sans text-ink-3">Query variants</p>
+                {ctx.query_variants.map((v, i) => (
+                  <p key={i}>· {v}</p>
+                ))}
+              </>
+            )}
+            <p className="pt-2 font-sans text-ink-3">
+              Provenance lives here, at the bottom — never above the
+              passages.
+            </p>
+          </div>
+        </TabsContent>
+      </Tabs>
+    </div>
+  )
+}
+
+/**
+ * The single audit home (§5.3): right-side sheet on desktop, bottom
+ * sheet on mobile — one drawer, one job.
+ */
+export function SourcesPanel(props: SourcesPanelProps) {
+  const desktop = useDesktop()
+  const { open, onOpenChange } = props
+  if (desktop) {
+    return (
+      <Sheet open={open} onOpenChange={onOpenChange}>
+        <SheetContent side="right" className="w-[430px] max-w-[92vw] sm:max-w-[430px]">
+          <SheetHeader>
+            <SheetTitle>Sources</SheetTitle>
+            <SheetDescription>
+              Everything this answer used, from your own notes.
+            </SheetDescription>
+          </SheetHeader>
+          <PanelBody {...props} />
+        </SheetContent>
+      </Sheet>
+    )
+  }
+  return (
+    <Drawer open={open} onOpenChange={onOpenChange}>
+      <DrawerContent className="max-h-[86dvh]">
+        <DrawerHeader className="text-left">
+          <DrawerTitle>Sources</DrawerTitle>
+          <DrawerDescription>
+            Everything this answer used, from your own notes.
+          </DrawerDescription>
+        </DrawerHeader>
+        <PanelBody {...props} />
+      </DrawerContent>
+    </Drawer>
+  )
+}

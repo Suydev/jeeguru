@@ -5,6 +5,17 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
+// The Python backend (jeerag.webapp) serves /api, /diagrams and
+// /pdfpage; in dev/preview we proxy to the local instance. Phase 5's
+// vercel.json routes the same paths in production — the client only
+// ever sees relative URLs.
+const apiTarget = process.env.JEERAG_API_TARGET ?? 'http://127.0.0.1:8613'
+const proxy = {
+  '/api': apiTarget,
+  '/diagrams': apiTarget,
+  '/pdfpage': apiTarget,
+}
+
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [
@@ -45,4 +56,6 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
+  server: { proxy },
+  preview: { proxy },
 })

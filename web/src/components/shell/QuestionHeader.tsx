@@ -6,9 +6,11 @@ import { Button } from '@/components/ui/button'
 export function QuestionHeader({
   eyebrow,
   question,
+  onEdit,
 }: {
   eyebrow: string
   question: string
+  onEdit?: () => void
 }) {
   return (
     <div>
@@ -24,9 +26,11 @@ export function QuestionHeader({
             aria-label="Edit question"
             className="text-ink-3"
             onClick={() =>
-              toast('Edit arrives in Phase 2', {
-                description: 'Re-running from an edited question forks the chat.',
-              })
+              onEdit
+                ? onEdit()
+                : toast('Edit arrives in Phase 2', {
+                    description: 'Re-running from an edited question forks the chat.',
+                  })
             }
           >
             <Pencil />
