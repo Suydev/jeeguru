@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 
 import { AnswerBody } from '@/lib/AnswerMarkdown'
 import { prepareAnswer, type Citation } from '@/lib/answerPipeline'
+import type { Passage } from '@/lib/api'
 
 /**
  * The one maths-aware renderer for the Interactive Solution.
@@ -11,11 +12,11 @@ import { prepareAnswer, type Citation } from '@/lib/answerPipeline'
  * the answer body can never disagree about how maths looks.
  *
  * Citations are not interactive inside the walk: evidence lives in the
- * strip below the board, so pills render but open nothing.
+ * strip under the board, so pills render but open nothing.
  */
+const NO_PASSAGES: Passage[] = []
+const NO_OPENED_KEYS = new Set<string>()
 const ignoreCitation = (_: Citation): void => {}
-const NO_PASSAGES = [] as const
-const NO_OPENED_KEYS: ReadonlySet<string> = new Set<string>()
 
 export function SolutionRichText({
   text,
@@ -24,14 +25,14 @@ export function SolutionRichText({
   text: string
   className?: string
 }) {
-  const prepared = useMemo(() => prepareAnswer(text, []), [text])
+  const prepared = useMemo(() => prepareAnswer(text, NO_PASSAGES), [text])
 
   return (
     <div className={className}>
       <AnswerBody
         prepared={prepared}
-        passages={NO_PASSAGES as unknown as never[]}
-        openedKeys={NO_OPENED_KEYS as Set<string>}
+        passages={NO_PASSAGES}
+        openedKeys={NO_OPENED_KEYS}
         onOpenCitation={ignoreCitation}
       />
     </div>

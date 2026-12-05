@@ -34,6 +34,11 @@ const FixturePage = lazy(async () => {
   return { default: m.FixturePage }
 })
 
+const InteractiveSolutionWalk = lazy(async () => {
+  const m = await import('@/components/solution')
+  return { default: m.InteractiveSolutionWalk }
+})
+
 const STARTERS = [
   { kind: 'Derive', prompt: 'Derive the time period of a conical pendulum' },
   { kind: 'Understand', prompt: 'Explain why static friction is self-adjusting' },
@@ -115,6 +120,7 @@ function Shell() {
   const [mode, setMode] = useState<Mode>('adaptive')
   const [scope, setScope] = useState<Scope>('notes-pyq')
   const [exchanges, setExchanges] = useState<ExchangeData[]>([])
+  const [walkExchangeId, setWalkExchangeId] = useState<number | null>(null)
   const store = useChatStore()
   const controllers = useRef(new Map<number, AbortController>())
   const nextId = useRef(1)
@@ -456,6 +462,7 @@ function Shell() {
                   openSourcesFor(id, focusKey ?? null)
                 }
                 onOpenCitation={(id, c) => openSourcesFor(id, c.key)}
+                onOpenWalk={setWalkExchangeId}
                 onRegenerate={regenerate}
                 onRetry={retry}
                 onEdit={editQuestion}
@@ -467,6 +474,23 @@ function Shell() {
           </Suspense>
         </div>
       </main>
+
+      {walkExchangeId !== null && (() => {
+        const ex = exchanges.find((e) => e.id === walkExchangeId)
+        if (!ex?.interactiveWalk) return null
+        return (
+          <Suspense fallback={null}>
+            <InteractiveSolutionWalk
+              walk={ex.interactiveWalk}
+              onBackToAnswer={() => setWalkExchangeId(null)}
+              onOpenNotes={(evidence) => {
+                setWalkExchangeId(null)
+                openSourcesFor(ex.id, evidence[0] ? `${evidence[0].file}|${evidence[0].page}` : null)
+              }}
+            />
+          </Suspense>
+        )
+      })()}
 
       <Composer
         value={draft}

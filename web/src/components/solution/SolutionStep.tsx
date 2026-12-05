@@ -81,7 +81,7 @@ export function SolutionStep({
       data-step-id={step.id}
       aria-current={isActive ? 'step' : undefined}
       className={cn(
-        'rounded-xl border p-4 transition-colors duration-200 sm:p-5',
+        'rounded-xl border p-4 transition-colors duration-dialog sm:p-5',
         isActive
           ? 'border-border-strong bg-card'
           : 'border-border bg-card opacity-55',
@@ -91,7 +91,7 @@ export function SolutionStep({
         <span
           aria-hidden="true"
           className={cn(
-            'flex size-7 flex-none items-center justify-center rounded-full border text-meta tabular-nums transition-colors duration-120',
+            'flex size-7 flex-none items-center justify-center rounded-full border text-meta tabular-nums transition-colors duration-state',
             isActive
               ? 'border-highlight bg-highlight text-on-highlight'
               : 'border-border-strong bg-raised text-ink-2',

@@ -1,3 +1,4 @@
+export { InteractiveSolutionWalk } from './InteractiveSolutionWalk'
 export { SolutionStep } from './SolutionStep'
 export { SolutionMcqStep } from './SolutionMcqStep'
 export { SolutionRichText } from './SolutionRichText'

@@ -77,7 +77,7 @@ export function SolutionMcqStep({
               aria-pressed={chosen}
               onClick={() => setSelected(idx)}
               className={cn(
-                'flex w-full items-start gap-3 rounded-lg border px-3 py-3 text-left transition-colors duration-120',
+                'flex w-full items-start gap-3 rounded-lg border px-3 py-3 text-left transition-colors duration-state',
                 !submitted &&
                   !chosen &&
                   'border-border bg-raised hover:border-border-strong',
