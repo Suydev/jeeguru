@@ -332,14 +332,21 @@ function classify(heading: string): BlockKind {
 /**
  * The model writes the anatomy two ways: `## 1. Verdict` headings, or
  * bold lead-in paragraphs (`**Verdict** — …`). Promote the lead-ins of
- * known blocks to headings so both forms get the same anatomy. A bold
- * lead-in whose label classifies to no known block is left alone.
+ * known blocks to headings so both forms get the same anatomy. The
+ * promotion is deliberately strict — the label must classify to a
+ * known block AND carry the lead-in punctuation (a full stop inside
+ * the bold, or an em dash after it) — so an ordinary bold phrase like
+ * "**Assumptions used in the derivation**" never becomes a section.
  */
 function promoteBoldLeadIns(markdown: string): string {
   return markdown.replace(
-    /(^|\n\n)\*\*([^*]{2,44})\*\*\s*[—–-]?\s*/g,
-    (m, pre: string, label: string) =>
-      classify(label) !== 'other' ? `${pre}## ${label.trim()}\n\n` : m,
+    /(^|\n\n)\*\*([^*]{2,44})\*\*(\s*[—–]\s*)?/g,
+    (m, pre: string, rawLabel: string, dash?: string) => {
+      const label = rawLabel.trim().replace(/\.$/, '')
+      const stopInside = rawLabel.trim().endsWith('.')
+      if (classify(label) === 'other' || (!stopInside && !dash)) return m
+      return `${pre}## ${label}\n\n`
+    },
   )
 }
 

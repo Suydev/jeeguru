@@ -212,6 +212,12 @@
   white-space: nowrap;
 }
 
+/* derivations read as one flush-left aligned block (§7), not centred */
+.md section[data-block='derivation'] .katex-display {
+  text-align: left;
+  padding-left: 1em;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -242,6 +242,13 @@ export const AnswerBody = memo(function AnswerBody({
     openedKeys,
     onOpenCitation,
   })
+  // headings render through the same inline pipeline — a citation or a
+  // maths span inside a heading must become a pill / KaTeX, never raw
+  // link syntax (the Bernoulli fixture's "Limitations (p.25)" heading)
+  const headingComponents: Components = {
+    ...components,
+    p: ({ children }) => <>{children}</>,
+  }
   const sections = splitSections(prepared.markdown)
   return (
     <div className="md font-serif text-body">
@@ -250,7 +257,12 @@ export const AnswerBody = memo(function AnswerBody({
           <>
             {s.heading && (
               <h3 className="mt-6 mb-2 font-serif text-question font-semibold first:mt-0">
-                {s.heading}
+                <ReactMarkdown
+                  remarkPlugins={[remarkGfm]}
+                  components={headingComponents}
+                >
+                  {s.heading}
+                </ReactMarkdown>
               </h3>
             )}
             <SectionBody body={s.body} components={components} />

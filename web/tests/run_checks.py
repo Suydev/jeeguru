@@ -69,6 +69,8 @@ def fixture_checks(page, slug: str, min_katex: int, min_display: int):
           PLACEHOLDER.search(text).group(0) if PLACEHOLDER.search(text) else "")
     raw_tex = [t for t in ("\\frac", "\\boxed", "\\begin{aligned}", "$$") if t in text]
     check(f"{slug}: no raw TeX in visible text", not raw_tex, str(raw_tex))
+    leaked = [t for t in ("cite.invalid", "jeemath.invalid", "JEEMATH") if t in text]
+    check(f"{slug}: no leaked pipeline links", not leaked, str(leaked))
     check(f"{slug}: verdict block", page.locator('[data-block="verdict"]').count() == 1)
     pills = page.locator('button[aria-label^="Citation"]').count()
     check(f"{slug}: citation pills >= 3", pills >= 3, f"got {pills}")
@@ -121,6 +123,18 @@ def main():
                   page.locator('[data-block="pitfall"]').count() == 1)
             check("bernoulli: limitations block",
                   page.locator('[data-block="limitations"]').count() == 1)
+            blocks = page.evaluate(
+                "[...document.querySelectorAll('article section')].map(s => s.dataset.block)")
+            check("bernoulli: exact anatomy sequence",
+                  blocks == ["verdict", "given", "principle", "derivation",
+                             "substitution", "limitations", "pitfall"],
+                  str(blocks))
+            align = page.evaluate(
+                """() => { const s = [...document.querySelectorAll('article section')]
+                     .find(x => x.dataset.block === 'derivation');
+                     const d = s && s.querySelector('.katex-display');
+                     return d ? getComputedStyle(d).textAlign : 'none' }""")
+            check("bernoulli: derivation flush-left (§7)", align == "left", str(align))
             page.screenshot(path=SHOTS / "p2-fixture-bernoulli.png", full_page=True)
 
             # drawer from a pill click, then mark checked → evidence line updates
