@@ -1,5 +1,7 @@
 import { ArrowLeft } from 'lucide-react'
 
+import { AnswerBody } from '@/lib/AnswerMarkdown'
+import { prepareAnswer, type Citation } from '@/lib/answerPipeline'
 import { Button } from '@/components/ui/button'
 import type {
   SolutionLanguage,
@@ -7,14 +9,7 @@ import type {
   StuckBranchData,
   StuckBranchRenderer,
 } from './types'
-import { SolutionRichText } from './SolutionRichText'
 
-/**
- * The simpler-explanation branch for "Stuck on a step?". Content comes in
- * as data (`branch`) or via a render prop (`renderBranch`). It never
- * invents an explanation: with neither supplied it says so plainly and
- * returns the student to the exact same step.
- */
 export function StuckBranchView({
   suggestion,
   branch,
@@ -32,31 +27,18 @@ export function StuckBranchView({
   renderBranch?: StuckBranchRenderer
   onBack: () => void
 }) {
-  const backLabel = `Back to step ${stepIndex + 1}`
-
   if (renderBranch) {
     return (
-      <section className="rounded-xl border border-border-strong bg-card p-4 sm:p-5">
-        <Button
-          type="button"
-          variant="ghost"
-          size="sm"
-          className="mb-4 text-ink-2"
-          onClick={onBack}
-        >
-          <ArrowLeft data-icon="inline-start" />
-          {backLabel}
-        </Button>
+      <div className="rounded-xl border border-border-strong bg-card p-4 sm:p-5">
         {renderBranch({ suggestion, step, stepIndex, language, onBack })}
-      </section>
+      </div>
     )
   }
 
-  const title =
-    language === 'hi' && branch?.titleHi
-      ? branch.titleHi
-      : (branch?.title ?? suggestion)
-  const body = language === 'hi' && branch?.bodyHi ? branch.bodyHi : branch?.body
+  const body =
+    language === 'hi' && branch?.bodyHi ? branch.bodyHi : branch?.body
+  const prepared = body ? prepareAnswer(body, []) : null
+  const noopCitation = (_c: Citation) => undefined
 
   return (
     <section className="rounded-xl border border-border-strong bg-card p-4 sm:p-5">
@@ -68,23 +50,30 @@ export function StuckBranchView({
         onClick={onBack}
       >
         <ArrowLeft data-icon="inline-start" />
-        {backLabel}
+        Back to step {stepIndex + 1}
       </Button>
 
-      <p className="mb-2 text-meta font-medium uppercase tracking-[0.08em] text-highlight">
+      <p className="text-meta font-medium tracking-[0.08em] text-highlight uppercase">
         Simpler explanation
       </p>
-      <h3 className="font-serif text-question font-semibold">{title}</h3>
+      <h3 className="mt-2 font-serif text-question font-semibold">
+        {branch?.title ?? suggestion}
+      </h3>
 
-      {body ? (
+      {prepared ? (
         <div className="mt-3 font-serif text-body">
-          <SolutionRichText text={body} />
+          <AnswerBody
+            prepared={prepared}
+            passages={[]}
+            openedKeys={new Set()}
+            onOpenCitation={noopCitation}
+          />
         </div>
       ) : (
         <p className="mt-3 text-ui text-ink-2">
-          A simpler explanation for this one has not been generated yet. Nothing
-          is invented here — head back to the step and ask it in your own words
-          to get a fresh walk.
+          No simpler explanation was generated for this question. The walk will
+          not invent one here; go back to the step and ask again with more
+          context.
         </p>
       )}
     </section>

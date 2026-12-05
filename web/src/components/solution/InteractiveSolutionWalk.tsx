@@ -9,27 +9,28 @@ import {
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 
 import { Button } from '@/components/ui/button'
+import { AnswerBody } from '@/lib/AnswerMarkdown'
+import { prepareAnswer, type Citation } from '@/lib/answerPipeline'
 import { cn } from '@/lib/utils'
+import { MCQStep } from './MCQStep'
+import { SolutionStepCard } from './SolutionStepCard'
+import { StuckBranchView } from './StuckBranchView'
+import { useSolutionProgress } from './useSolutionProgress'
 import type {
   InteractiveSolutionWalk as InteractiveSolutionWalkData,
-  InteractiveSolutionWalkProps,
-  SolutionEvidenceChip,
   SolutionLanguage,
+  StuckBranchRenderer,
 } from './types'
-import { SolutionStep } from './SolutionStep'
-import { SolutionMcqStep } from './SolutionMcqStep'
-import { StuckBranchView } from './StuckBranchView'
-import { SolutionRichText } from './SolutionRichText'
-import { useSolutionProgress } from './useSolutionProgress'
 
-function dedupeEvidence(evidence: SolutionEvidenceChip[]): SolutionEvidenceChip[] {
-  const seen = new Set<string>()
-  return evidence.filter((chip) => {
-    const key = `${chip.file}|${chip.page}`
-    if (seen.has(key)) return false
-    seen.add(key)
-    return true
-  })
+function canShowMcqAfterStep(
+  walk: InteractiveSolutionWalkData,
+  stepId: string,
+  completedMcqIds: Set<string>,
+) {
+  return (
+    walk.mcq?.afterStepId === stepId &&
+    !completedMcqIds.has(walk.mcq.step.id)
+  )
 }
 
 function ProgressSegments({
@@ -47,7 +48,7 @@ function ProgressSegments({
         <div
           key={idx}
           className={cn(
-            'h-1.5 flex-1 rounded-full bg-raised transition-colors duration-panel',
+            'h-1.5 flex-1 rounded-full bg-raised',
             idx <= maxUnlockedIndex && 'bg-border-strong',
             idx === activeIndex && 'bg-highlight',
           )}
@@ -59,32 +60,26 @@ function ProgressSegments({
 
 function LanguageToggle({
   language,
-  onChange,
+  onLanguageChange,
 }: {
   language: SolutionLanguage
-  onChange: (language: SolutionLanguage) => void
+  onLanguageChange: (language: SolutionLanguage) => void
 }) {
-  const options: [SolutionLanguage, string][] = [
-    ['en', 'English'],
-    ['hi', 'Hinglish'],
-  ]
   return (
-    <div
-      role="group"
-      aria-label="Step language"
-      className="inline-flex rounded-lg border border-border bg-raised p-0.5"
-    >
-      {options.map(([value, label]) => (
+    <div className="inline-flex rounded-lg border border-border bg-raised p-0.5">
+      {([
+        ['en', 'English'],
+        ['hi', 'Hinglish'],
+      ] as const).map(([value, label]) => (
         <button
           key={value}
           type="button"
-          aria-pressed={language === value}
-          onClick={() => onChange(value)}
+          onClick={() => onLanguageChange(value)}
           className={cn(
             'rounded-md px-2.5 py-1 text-meta transition-colors duration-state',
             language === value
               ? 'bg-highlight text-on-highlight'
-              : 'text-ink-2 hover:bg-muted hover:text-foreground',
+              : 'text-ink-2 hover:bg-muted',
           )}
         >
           {label}
@@ -94,102 +89,19 @@ function LanguageToggle({
   )
 }
 
-function EvidenceStrip({ evidence }: { evidence: SolutionEvidenceChip[] }) {
-  if (!evidence.length) return null
-  return (
-    <div className="mt-4 border-t border-border pt-3">
-      <div className="mb-2 flex items-center gap-1.5 text-meta text-success">
-        <CheckCircle2 className="size-3.5" aria-hidden="true" />
-        Evidence linked
-      </div>
-      <ul className="flex flex-wrap gap-2">
-        {evidence.map((chip) => (
-          <li
-            key={`${chip.file}-${chip.page}`}
-            className="rounded-md border border-border bg-raised px-2 py-1 text-meta text-ink-2"
-          >
-            {chip.file} · p.{chip.page}
-          </li>
-        ))}
-      </ul>
-    </div>
-  )
-}
-
-function QuestionRail({
-  walk,
-  activeIndex,
-  pageCount,
-  onOpenNotes,
-  onStuck,
-}: {
-  walk: InteractiveSolutionWalkData
-  activeIndex: number
-  pageCount: number
-  onOpenNotes: () => void
-  onStuck: (suggestion: string) => void
-}) {
-  return (
-    <aside className="grid gap-3 lg:content-start">
-      <section className="rounded-xl border border-border bg-card p-4">
-        <p className="text-meta font-medium uppercase tracking-[0.08em] text-ink-2">
-          Question
-        </p>
-        <div className="mt-2 font-serif text-body text-foreground">
-          <SolutionRichText text={walk.question} />
-        </div>
-      </section>
-
-      <section className="rounded-xl border border-border bg-card p-4">
-        <p className="text-meta font-medium uppercase tracking-[0.08em] text-ink-2">
-          Your notes from this lesson
-        </p>
-        <div className="mt-3 flex items-center gap-3">
-          <div className="flex size-14 shrink-0 items-center justify-center rounded-lg border border-border bg-raised">
-            <BookOpen className="size-5 text-ink-2" aria-hidden="true" />
-          </div>
-          <div className="min-w-0">
-            <p className="text-ui font-medium">Saved as a revisable artefact</p>
-            <button
-              type="button"
-              onClick={onOpenNotes}
-              className="mt-1 text-meta font-medium text-citation hover:underline"
-            >
-              Open notes · {pageCount} {pageCount === 1 ? 'page' : 'pages'}
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <section className="rounded-xl border border-border bg-card p-4">
-        <p className="text-meta font-medium uppercase tracking-[0.08em] text-ink-2">
-          Stuck on step {activeIndex + 1}?
-        </p>
-        <div className="mt-3 grid gap-2">
-          {walk.stuckSuggestions.slice(0, 3).map((suggestion) => (
-            <button
-              key={suggestion}
-              type="button"
-              onClick={() => onStuck(suggestion)}
-              className="rounded-lg border border-border bg-raised px-3 py-2 text-left text-ui text-ink-2 transition-colors duration-state hover:border-border-strong hover:text-foreground"
-            >
-              {suggestion}
-            </button>
-          ))}
-        </div>
-        <p className="mt-3 text-meta text-ink-3">Suggested from your notes</p>
-      </section>
-    </aside>
-  )
-}
-
 export function InteractiveSolutionWalk({
   walk,
   onOpenNotes,
   onBackToAnswer,
   renderStuckBranch,
   className,
-}: InteractiveSolutionWalkProps) {
+}: {
+  walk: InteractiveSolutionWalkData
+  onOpenNotes: (evidence: { file: string; page: number }[]) => void
+  onBackToAnswer?: () => void
+  renderStuckBranch?: StuckBranchRenderer
+  className?: string
+}) {
   const reduce = useReducedMotion()
   const [branchSuggestion, setBranchSuggestion] = useState<string | null>(null)
 
@@ -203,41 +115,51 @@ export function InteractiveSolutionWalk({
     hasResumableProgress,
     language,
     setLanguage,
+    completedMcqIds,
     markMcqComplete,
-    isMcqComplete,
-  } = useSolutionProgress({ walkId: walk.walkId, totalSteps: walk.steps.length })
+  } = useSolutionProgress({
+    walkId: walk.walkId,
+    totalSteps: walk.steps.length,
+  })
 
-  const evidence = useMemo(() => dedupeEvidence(walk.evidence), [walk.evidence])
-  const pageCount = evidence.length
+  const activeStep = walk.steps[activeIndex]
+  const activeStepId = activeStep?.id
+  const total = walk.steps.length
+  const isLast = activeIndex === total - 1
+  const showMcq =
+    activeStepId && canShowMcqAfterStep(walk, activeStepId, completedMcqIds)
+
+  const insightText =
+    language === 'hi' && walk.insightHi ? walk.insightHi : walk.insight
+  const preparedInsight = useMemo(
+    () => prepareAnswer(insightText, []),
+    [insightText],
+  )
+  const noopCitation = (_c: Citation) => undefined
+
+  const uniqueEvidence = useMemo(() => {
+    const seen = new Set<string>()
+    return walk.evidence.filter((chip) => {
+      const key = `${chip.file}|${chip.page}`
+      if (seen.has(key)) return false
+      seen.add(key)
+      return true
+    })
+  }, [walk.evidence])
 
   if (!walk.steps.length) {
     return (
       <section className="rounded-xl border border-border bg-card p-5">
         <p className="text-ui text-ink-2">
-          This answer doesn’t have a step-by-step walk yet.
+          This answer does not have a step-by-step walk yet.
         </p>
       </section>
     )
   }
 
-  const total = walk.steps.length
-  const activeStep = walk.steps[Math.min(activeIndex, total - 1)]
-  const isLast = activeIndex >= total - 1
-  const mcqHere =
-    walk.mcq && walk.mcq.afterStepId === activeStep.id ? walk.mcq : undefined
-  const mcqBlocksAdvance = Boolean(mcqHere) && !isMcqComplete(mcqHere!.step.id)
-
-  const insightText =
-    language === 'hi' && walk.insightHi ? walk.insightHi : walk.insight
-
-  if (branchSuggestion) {
+  if (branchSuggestion && activeStep) {
     return (
-      <div
-        className={cn(
-          'grid gap-4 lg:grid-cols-[minmax(0,1fr)_300px]',
-          className,
-        )}
-      >
+      <div className={cn('grid gap-4 lg:grid-cols-[minmax(0,1fr)_300px]', className)}>
         <StuckBranchView
           suggestion={branchSuggestion}
           branch={walk.stuckBranches?.[branchSuggestion]}
@@ -250,8 +172,7 @@ export function InteractiveSolutionWalk({
         <QuestionRail
           walk={walk}
           activeIndex={activeIndex}
-          pageCount={pageCount}
-          onOpenNotes={() => onOpenNotes(evidence)}
+          onOpenNotes={() => onOpenNotes(uniqueEvidence)}
           onStuck={setBranchSuggestion}
         />
       </div>
@@ -259,9 +180,7 @@ export function InteractiveSolutionWalk({
   }
 
   return (
-    <div
-      className={cn('grid gap-4 lg:grid-cols-[minmax(0,1fr)_300px]', className)}
-    >
+    <div className={cn('grid gap-4 lg:grid-cols-[minmax(0,1fr)_300px]', className)}>
       <section className="min-w-0 rounded-xl border border-border bg-panel p-3 sm:p-4">
         <div className="mb-4 flex flex-wrap items-center gap-3">
           {onBackToAnswer && (
@@ -270,6 +189,7 @@ export function InteractiveSolutionWalk({
               Back to answer
             </Button>
           )}
+
           <div className="min-w-[160px] flex-1">
             <ProgressSegments
               total={total}
@@ -277,10 +197,12 @@ export function InteractiveSolutionWalk({
               maxUnlockedIndex={maxUnlockedIndex}
             />
           </div>
+
           <p className="text-meta text-ink-2 tabular-nums">
             Step {activeIndex + 1} of {total}
           </p>
-          <LanguageToggle language={language} onChange={setLanguage} />
+
+          <LanguageToggle language={language} onLanguageChange={setLanguage} />
         </div>
 
         <AnimatePresence mode="wait">
@@ -291,27 +213,27 @@ export function InteractiveSolutionWalk({
             exit={reduce ? { opacity: 0 } : { opacity: 0, x: -12 }}
             transition={{ duration: reduce ? 0.01 : 0.2 }}
           >
-            <SolutionStep
+            <SolutionStepCard
               step={activeStep}
               index={activeIndex}
+              active
               language={language}
-              isActive
             />
           </motion.div>
         </AnimatePresence>
 
-        {mcqHere && (
+        {showMcq && walk.mcq && (
           <div className="mt-4">
-            <SolutionMcqStep
-              step={mcqHere.step}
+            <MCQStep
+              step={walk.mcq.step}
               language={language}
-              alreadyCompleted={isMcqComplete(mcqHere.step.id)}
-              onComplete={() => markMcqComplete(mcqHere.step.id)}
+              completed={completedMcqIds.has(walk.mcq.step.id)}
+              onComplete={() => markMcqComplete(walk.mcq!.step.id)}
             />
           </div>
         )}
 
-        {isLast && !mcqBlocksAdvance && (
+        {isLast && !showMcq && (
           <motion.div
             initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -319,16 +241,18 @@ export function InteractiveSolutionWalk({
             className="mt-4 rounded-xl border border-highlight/60 bg-highlight/10 p-4"
           >
             <div className="flex gap-3">
-              <Lightbulb
-                className="mt-0.5 size-5 shrink-0 text-highlight"
-                aria-hidden="true"
-              />
-              <div className="min-w-0">
-                <p className="text-meta font-medium uppercase tracking-[0.08em] text-highlight">
+              <Lightbulb className="mt-1 size-5 shrink-0 text-highlight" />
+              <div>
+                <p className="text-meta font-medium tracking-[0.08em] text-highlight uppercase">
                   Key insight
                 </p>
-                <div className="mt-1 font-serif text-body text-foreground">
-                  <SolutionRichText text={insightText} />
+                <div className="mt-1 font-serif text-body">
+                  <AnswerBody
+                    prepared={preparedInsight}
+                    passages={[]}
+                    openedKeys={new Set()}
+                    onOpenCitation={noopCitation}
+                  />
                 </div>
               </div>
             </div>
@@ -344,35 +268,132 @@ export function InteractiveSolutionWalk({
           >
             Back
           </Button>
+
           <Button variant="outline" size="sm" onClick={startOver}>
             <RotateCcw data-icon="inline-start" />
             Start over
           </Button>
-          {hasResumableProgress && maxUnlockedIndex > activeIndex && (
+
+          {hasResumableProgress && (
             <Button variant="outline" size="sm" onClick={resume}>
               Resume
             </Button>
           )}
+
           <div className="flex-1" />
+
           <Button
             size="sm"
             onClick={goNext}
-            disabled={isLast || mcqBlocksAdvance}
+            disabled={isLast || Boolean(showMcq)}
           >
             {isLast ? 'Finished' : 'Next step'}
           </Button>
         </div>
 
-        <EvidenceStrip evidence={evidence} />
+        <EvidenceStrip evidence={uniqueEvidence} />
       </section>
 
       <QuestionRail
         walk={walk}
         activeIndex={activeIndex}
-        pageCount={pageCount}
-        onOpenNotes={() => onOpenNotes(evidence)}
+        onOpenNotes={() => onOpenNotes(uniqueEvidence)}
         onStuck={setBranchSuggestion}
       />
     </div>
+  )
+}
+
+function EvidenceStrip({
+  evidence,
+}: {
+  evidence: { file: string; page: number }[]
+}) {
+  if (!evidence.length) return null
+
+  return (
+    <div className="mt-4 border-t border-border pt-3">
+      <div className="mb-2 flex items-center gap-2 text-meta text-success">
+        <CheckCircle2 className="size-3.5" />
+        Evidence linked
+      </div>
+      <div className="flex flex-wrap gap-2">
+        {evidence.map((chip) => (
+          <span
+            key={`${chip.file}-${chip.page}`}
+            className="rounded-md border border-border bg-raised px-2 py-1 text-meta text-ink-2"
+          >
+            {chip.file} · p.{chip.page}
+          </span>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function QuestionRail({
+  walk,
+  activeIndex,
+  onOpenNotes,
+  onStuck,
+}: {
+  walk: InteractiveSolutionWalkData
+  activeIndex: number
+  onOpenNotes: () => void
+  onStuck: (suggestion: string) => void
+}) {
+  const pages = new Set(walk.evidence.map((e) => `${e.file}|${e.page}`)).size
+
+  return (
+    <aside className="grid gap-3 lg:content-start">
+      <section className="rounded-xl border border-border bg-card p-4">
+        <p className="text-meta font-medium tracking-[0.08em] text-ink-2 uppercase">
+          Question
+        </p>
+        <p className="mt-2 text-ui font-medium">{walk.question}</p>
+      </section>
+
+      <section className="rounded-xl border border-border bg-card p-4">
+        <p className="text-meta font-medium tracking-[0.08em] text-ink-2 uppercase">
+          Your notes from this lesson
+        </p>
+        <div className="mt-3 flex items-center gap-3">
+          <div className="flex size-14 items-center justify-center rounded-lg border border-border bg-raised">
+            <BookOpen className="size-5 text-ink-2" />
+          </div>
+          <div className="min-w-0">
+            <p className="text-ui font-medium">Every step saved for revision</p>
+            <button
+              type="button"
+              onClick={onOpenNotes}
+              className="mt-1 text-meta font-medium text-citation hover:underline"
+            >
+              Open notes · {pages} {pages === 1 ? 'page' : 'pages'}
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section className="rounded-xl border border-border bg-card p-4">
+        <p className="text-meta font-medium tracking-[0.08em] text-ink-2 uppercase">
+          Stuck on step {activeIndex + 1}?
+        </p>
+        <div className="mt-3 grid gap-2">
+          {walk.stuckSuggestions.slice(0, 3).map((suggestion) => (
+            <button
+              key={suggestion}
+              type="button"
+              onClick={() => onStuck(suggestion)}
+              className="rounded-lg border border-border bg-raised px-3 py-2 text-left text-ui text-ink-2 transition-colors duration-state hover:border-border-strong hover:text-ink-1"
+            >
+              {suggestion}
+            </button>
+          ))}
+        </div>
+        <p className="mt-3 text-meta text-ink-3">
+          Suggested from your notes
+        </p>
+      </section>
+    </aside>
   )
 }
