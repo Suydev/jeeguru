@@ -145,8 +145,8 @@ function Shell() {
     [],
   )
 
-  const send = () => {
-    const question = draft.trim()
+  const send = (prompt?: string) => {
+    const question = (prompt ?? draft).trim()
     if (!question) return
     const id = nextId.current++
     const ex: ExchangeData = {
@@ -500,6 +500,7 @@ function Shell() {
             sourcesFocusKey={sourcesTarget?.focusKey ?? null}
             onMarkChecked={markChecked}
             onNewChat={newChat}
+            onAskFromPalette={(prompt) => send(prompt)}
             chats={store.chats}
             activeChatId={store.activeId}
             chatsEvicted={store.evictedCount}

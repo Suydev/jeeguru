@@ -1,4 +1,5 @@
 import type { ChatContext, PyqPick } from '@/lib/api'
+import type { InteractiveSolutionWalkData } from '@/components/solution'
 import type { OrbState } from 'thinking-orbs'
 
 export type ExchangePhase =
@@ -22,7 +23,7 @@ export interface ExchangeData {
   statusText: string
   orbState: OrbState
   ctx: ChatContext | null
-  /** completed generations, oldest first — regenerate appends, never overwrites (QA B6) */
+  /** completed generations, oldest first — regenerate appends, never overwrites */
   variants: string[]
   variantIdx: number
   /** in-flight generation buffer (not yet a variant) */
@@ -30,8 +31,13 @@ export interface ExchangeData {
   /** the variant currently being regenerated, if any */
   regenerating: boolean
   pyqChoice: PyqPick[]
-  /** student-facing failure words — never an internal error name (QA B1) */
+  /** student-facing failure words — never an internal error name */
   errorMessage: string | null
   /** citation keys ("file|page") the student has checked — the OMR bubbles */
   openedKeys: string[]
+  /**
+   * Structured Interactive Solution walk, when the backend or parent has
+   * generated one. The answer UI never fabricates this from prose.
+   */
+  interactiveWalk?: InteractiveSolutionWalkData
 }

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
+  BookOpenCheck,
   ChevronLeft,
   ChevronRight,
   Copy,
@@ -23,7 +24,6 @@ const GRADE_BADGE: Record<string, { label: string; warn?: boolean }> = {
   AMBIGUOUS: { label: 'Match: Unclear', warn: true },
   IRRELEVANT: { label: 'No matches', warn: true },
   EMPTY: { label: 'No matches', warn: true },
-  // UNASSESSED → no badge: never dress up an unmade judgement (§5.2)
 }
 
 function PassagesOnly({
@@ -34,6 +34,7 @@ function PassagesOnly({
   onOpenSources: () => void
 }) {
   if (!passages.length) return null
+
   return (
     <div className="mt-4">
       <p className="text-meta font-medium tracking-[0.08em] text-ink-2 uppercase">
@@ -42,7 +43,7 @@ function PassagesOnly({
       <div className="mt-2 space-y-2">
         {passages.slice(0, 5).map((p) => (
           <div
-            key={`${p.file}|${p.page}`}
+            key={`${p.file}|${p.page}|${p.text.slice(0, 32)}`}
             className="rounded-lg border border-border bg-panel p-3"
           >
             <p className="text-ui font-medium">
@@ -73,6 +74,7 @@ export interface ExchangeViewProps {
   onRetry: (exchangeId: number) => void
   onEdit: (question: string) => void
   onVariantChange: (exchangeId: number, idx: number) => void
+  onOpenWalk?: (exchangeId: number) => void
 }
 
 export function ExchangeView({
@@ -84,6 +86,7 @@ export function ExchangeView({
   onRetry,
   onEdit,
   onVariantChange,
+  onOpenWalk,
 }: ExchangeViewProps) {
   const headerRef = useRef<HTMLDivElement>(null)
   const [headerGone, setHeaderGone] = useState(false)
@@ -91,10 +94,15 @@ export function ExchangeView({
   useEffect(() => {
     const el = headerRef.current
     if (!el) return
+
     const io = new IntersectionObserver(
-      ([e]) => setHeaderGone(!e.isIntersecting && e.boundingClientRect.top < 0),
+      ([entry]) =>
+        setHeaderGone(
+          !entry.isIntersecting && entry.boundingClientRect.top < 0,
+        ),
       { threshold: 0 },
     )
+
     io.observe(el)
     return () => io.disconnect()
   }, [])
@@ -104,6 +112,7 @@ export function ExchangeView({
     data.phase === 'running' && !data.regenerating
       ? data.liveText
       : (data.variants[data.variantIdx] ?? data.liveText)
+
   const prepared = useMemo(
     () =>
       prepareAnswer(currentText, passages, {
@@ -111,13 +120,17 @@ export function ExchangeView({
       }),
     [currentText, passages, data.phase],
   )
+
   const citedCount = prepared.citations.length
   const openedCount = prepared.citations.filter((c) =>
     data.openedKeys.includes(c.key),
   ).length
   const grade = data.ctx ? GRADE_BADGE[data.ctx.evidence?.label ?? ''] : undefined
   const running = data.phase === 'running'
-  const hasAnswer = data.variants.length > 0 || (running && data.liveText.trim().length > 0)
+  const hasAnswer =
+    data.variants.length > 0 || (running && data.liveText.trim().length > 0)
+  const canWalk =
+    data.phase === 'done' && Boolean(data.interactiveWalk) && Boolean(onOpenWalk)
 
   return (
     <article className="mt-12" data-exchange={data.id}>
@@ -129,7 +142,6 @@ export function ExchangeView({
         />
       </div>
 
-      {/* sticky mini-question bar (§3.2) — pins while the answer is read */}
       {miniEligible && headerGone && (
         <div className="fixed inset-x-0 top-[52px] z-30 border-b border-border bg-background">
           <div className="mx-auto flex h-10 w-full max-w-[800px] items-center gap-3 px-4 sm:px-6">
@@ -143,8 +155,6 @@ export function ExchangeView({
         </div>
       )}
 
-      {/* the evidence line (§3.3/§5.2): status while running, sources
-          summary when complete — one line, never a panel */}
       {running ? (
         <div
           className="mt-3 flex h-8 items-center gap-2.5 text-meta text-ink-2"
@@ -153,7 +163,7 @@ export function ExchangeView({
           <ThinkingOrb
             state={data.orbState}
             size={32}
-            color="#F5C84B"
+            color="var(--highlight)"
             aria-label={data.statusText}
           />
           <span>{data.statusText}</span>
@@ -169,29 +179,36 @@ export function ExchangeView({
             {data.pyqChoice.length > 0 &&
               ` · ${data.pyqChoice.length} PYQ chosen`}
           </span>
+
           {grade && (
             <span
               className={cn(
                 'inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-medium',
                 grade.warn
                   ? 'border-highlight/50 text-highlight'
-                  : 'border-success/40 text-success',
+                  : 'border-[color:var(--success-solid)] text-[color:var(--success-text)]',
               )}
             >
               {grade.label}
             </span>
           )}
+
           {citedCount > 0 && (
-            <span className={openedCount === citedCount ? 'text-success' : undefined}>
+            <span
+              className={
+                openedCount === citedCount
+                  ? 'text-[color:var(--success-text)]'
+                  : undefined
+              }
+            >
               ✓ {openedCount} of {citedCount} checked
             </span>
           )}
+
           <span className="text-citation">Sources →</span>
         </button>
       ) : null}
 
-      {/* failure states (§8.7/§8.8): plain words in the answer position,
-          passages labelled as passages — never a dressed-up error */}
       {data.phase === 'failed' && (
         <div className="mt-4" role="alert">
           <p className="font-serif text-body">
@@ -216,6 +233,7 @@ export function ExchangeView({
           />
         </div>
       )}
+
       {data.phase === 'no-llm' && (
         <div className="mt-4">
           <p className="font-serif text-body">
@@ -229,7 +247,6 @@ export function ExchangeView({
         </div>
       )}
 
-      {/* the answer itself — flat page region, no bubble (§3.4) */}
       {hasAnswer && data.phase !== 'failed' && data.phase !== 'no-llm' && (
         <div className="mt-4">
           <AnswerBody
@@ -252,7 +269,6 @@ export function ExchangeView({
         </div>
       )}
 
-      {/* LLM-chosen practice set (full exam cards are Phase 3) */}
       {data.phase === 'done' && data.pyqChoice.length > 0 && (
         <div className="mt-6">
           <p className="text-meta font-medium tracking-[0.08em] text-ink-2 uppercase">
@@ -271,10 +287,19 @@ export function ExchangeView({
         </div>
       )}
 
-      {/* answer actions (§3.4): Copy · Regenerate + variant carousel.
-          Save to Deck / Listen are Phase 3 surfaces — absent, not faked. */}
       {data.phase !== 'running' && data.variants.length > 0 && (
         <div className="mt-6 flex flex-wrap items-center gap-1 border-t border-border pt-2">
+          {canWalk && (
+            <Button
+              variant="ghost"
+              size="sm"
+              className="text-highlight"
+              onClick={() => onOpenWalk?.(data.id)}
+            >
+              <BookOpenCheck data-icon="inline-start" /> Walk me through it
+            </Button>
+          )}
+
           <Button
             variant="ghost"
             size="sm"
@@ -288,6 +313,7 @@ export function ExchangeView({
           >
             <Copy data-icon="inline-start" /> Copy
           </Button>
+
           <Button
             variant="ghost"
             size="sm"
@@ -297,6 +323,7 @@ export function ExchangeView({
           >
             <RotateCcw data-icon="inline-start" /> Regenerate
           </Button>
+
           {data.variants.length > 1 && (
             <span className="ml-1 inline-flex items-center gap-0.5 text-meta text-ink-2">
               <Button
@@ -320,6 +347,7 @@ export function ExchangeView({
               </Button>
             </span>
           )}
+
           {data.regenerating && (
             <span className="ml-2 text-meta text-ink-2">
               Writing another version…

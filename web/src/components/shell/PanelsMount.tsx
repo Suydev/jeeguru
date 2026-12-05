@@ -26,6 +26,7 @@ export interface PanelsMountProps {
   sourcesFocusKey: string | null
   onMarkChecked: (key: string) => void
   onNewChat: () => void
+  onAskFromPalette?: (prompt: string) => void
   chats: ChatSummary[]
   activeChatId: string
   chatsEvicted: number
@@ -36,9 +37,8 @@ export interface PanelsMountProps {
 }
 
 /**
- * All overlay surfaces in one lazy chunk: dialogs, the palette, the
- * sheet and the sources panel are on-demand UI, so none of their code
- * rides in the shell chunk. App mounts this on the first open request.
+ * All overlay surfaces in one lazy chunk: dialogs, palette, Past Chats and
+ * Sources are on-demand UI, so none of this rides in the first shell chunk.
  */
 export default function PanelsMount(props: PanelsMountProps) {
   return (
@@ -50,7 +50,9 @@ export default function PanelsMount(props: PanelsMountProps) {
         onOpenPastChats={() => props.onPastChatsChange(true)}
         onOpenStats={() => props.onStatsChange(true)}
         onOpenSettings={() => props.onSettingsChange(true)}
+        onAskFromPalette={props.onAskFromPalette}
       />
+
       <PastChatsSheet
         open={props.pastChatsOpen}
         onOpenChange={props.onPastChatsChange}
@@ -62,11 +64,14 @@ export default function PanelsMount(props: PanelsMountProps) {
         onDeleteChat={props.onDeleteChat}
         onClearAll={props.onClearChats}
       />
+
       <StatsDialog open={props.statsOpen} onOpenChange={props.onStatsChange} />
+
       <SettingsDialog
         open={props.settingsOpen}
         onOpenChange={props.onSettingsChange}
       />
+
       <SourcesPanel
         open={props.sourcesOpen}
         onOpenChange={props.onSourcesChange}
