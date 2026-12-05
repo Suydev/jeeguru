@@ -36,6 +36,19 @@ export const api = {
   recent: (limit = 10) => jget(`/api/recent?limit=${limit}`),
   page: (file, page) => jget(`/api/page?file=${enc(file)}&page=${page}`),
   providers: () => jget('/api/providers'),
+  answer: (question, kind = null) => jpost('/api/answer', { question, kind }),
+  /** Linearised speech text (for the speechSynthesis fallback). */
+  ttsText: (text) => jpost('/api/tts', { text, mode: 'text' }),
+  /** Synthesised MP3 of the answer, maths linearised server-side. */
+  ttsAudio: async (text) => {
+    const res = await fetch('/api/tts', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text }),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return res.blob();
+  },
 };
 
 /**

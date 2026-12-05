@@ -1,100 +1,103 @@
 /* ==========================================================================
-   tokens.css — design tokens: themes, accents, type, space, elevation
-   "The student's own working": ink ground, graph-paper grid, one
-   highlighter accent, citations in their own blue.
+   tokens.css — design tokens (Design Direction §6/§7)
+   Warm paper-tinted ladder, ONE accent (highlighter yellow), citation blue
+   as the only semantic colour. Legacy variable names are kept as aliases
+   so older rules keep working; new code uses the canonical names.
    ========================================================================== */
 
 :root {
-  /* dark theme (default) — ink */
-  --bg: #0e1116;
-  --panel: #161c24;
-  --panel-2: #1a212b;
-  --raised: #202836;
-  --border: rgba(255, 255, 255, 0.07);
+  /* canonical ladder — dark (ink & paper) */
+  --bg-0: #131110;
+  --bg-1: #1a1815;
+  --bg-2: #211e1a;
+  --bg-3: #2a2621;
+  --text-1: #ece9e2;
+  --text-2: #a9a49b;
+  --text-3: #8b867e;          /* quietest legal text (≥4.5:1 on panels) */
+  --text-disabled: #6e6a63;
+  --border: rgba(255, 255, 255, 0.08);
   --border-strong: rgba(255, 255, 255, 0.14);
-  --fg: #e9edf3;
-  --dim: #98a2b3;
-  --faint: #5d6577;
-  --danger: #f87171;
-  --ok: #34d399;
-  --warn: #fbbf24;
+  --border-interactive: #6b665e;
+  --accent: #f5c84b;
+  --accent-hover: #ffd66b;
+  --on-accent: #201a05;
+  --citation: #93b4e8;
+  --success-text: #7ac99a;
+  --success-solid: #277145;
+  --error-text: #ff9d97;
+  --error-solid: #b33838;
 
-  /* highlighter (the one attention accent) + citation blue */
-  --hl: #f5c84b;
-  --hl-ink: #221a03;
-  --cite: #8ab6f9;
-  --grid: rgba(138, 182, 249, 0.055);
+  /* legacy aliases */
+  --bg: var(--bg-0);
+  --panel: var(--bg-1);
+  --panel-2: var(--bg-2);
+  --raised: var(--bg-3);
+  --fg: var(--text-1);
+  --dim: var(--text-2);
+  --faint: var(--text-3);
+  --acc: var(--accent);
+  --acc-fg: var(--on-accent);
+  --cite: var(--citation);
+  --hl: var(--accent);
+  --hl-ink: var(--on-accent);
+  --danger: var(--error-text);
+  --ok: var(--success-text);
+  --warn: var(--accent);
+  --grid: transparent;
 
-  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.35);
-  --shadow-2: 0 12px 32px -12px rgba(0, 0, 0, 0.55);
-  --shadow-3: 0 24px 64px -24px rgba(0, 0, 0, 0.7);
+  --acc-soft: color-mix(in srgb, var(--accent) 14%, transparent);
+  --acc-softer: color-mix(in srgb, var(--accent) 7%, transparent);
+  --acc-line: color-mix(in srgb, var(--accent) 35%, transparent);
+  --grad: var(--accent); /* gradients deleted; flat accent where referenced */
+
+  /* the single permitted shadow — overlays only */
+  --shadow-1: none;
+  --shadow-2: 0 8px 28px rgba(0, 0, 0, 0.28), 0 1px 2px rgba(0, 0, 0, 0.20);
+  --shadow-3: 0 8px 28px rgba(0, 0, 0, 0.28), 0 1px 2px rgba(0, 0, 0, 0.20);
 
   color-scheme: dark;
 }
 
 [data-theme="light"] {
-  --bg: #f2f4f7;
-  --panel: #ffffff;
-  --panel-2: #f6f8fa;
-  --raised: #ffffff;
-  --border: rgba(15, 23, 42, 0.09);
-  --border-strong: rgba(15, 23, 42, 0.18);
-  --fg: #0f172a;
-  --dim: #5b6577;
-  --faint: #94a3b8;
-  --danger: #dc2626;
-  --ok: #059669;
-  --warn: #d97706;
-
-  --hl: #ffd84d;
-  --hl-ink: #221a03;
-  --cite: #1d6fd6;
-  --grid: rgba(29, 111, 214, 0.05);
-
-  --shadow-1: 0 1px 2px rgba(15, 23, 42, 0.06);
-  --shadow-2: 0 12px 32px -12px rgba(15, 23, 42, 0.18);
-  --shadow-3: 0 24px 64px -24px rgba(15, 23, 42, 0.28);
-
+  --bg-0: #f6f1e8;
+  --bg-1: #fdfbf6;
+  --bg-2: #efe8da;
+  --bg-3: #e7ddcb;
+  --text-1: #221d14;
+  --text-2: #57503f;
+  --text-3: #6e675a;
+  --text-disabled: #a39a86;
+  --border: rgba(34, 29, 20, 0.10);
+  --border-strong: rgba(34, 29, 20, 0.20);
+  --border-interactive: #8a8172;
+  --accent: #9a7b1e;          /* darkened so accent text/fills hold on paper */
+  --accent-hover: #86691a;
+  --on-accent: #ffffff;
+  --citation: #1d6fd6;
+  --success-text: #1e7a46;
+  --success-solid: #277145;
+  --error-text: #b33838;
+  --error-solid: #b33838;
   color-scheme: light;
 }
 
-/* ---- accents (soft variants derive automatically via color-mix) ----
-   "teal" is retained as the accent id for JS compatibility; its value is
-   now the highlighter yellow. */
-:root, [data-accent="teal"]   { --acc: #f5c84b; --acc-fg: #221a03; }
-[data-accent="indigo"]        { --acc: #818cf8; --acc-fg: #10123a; }
-[data-accent="rose"]          { --acc: #fb7185; --acc-fg: #340b10; }
-[data-accent="amber"]         { --acc: #fbbf24; --acc-fg: #2a1c02; }
-
-[data-theme="light"][data-accent="teal"]   { --acc: #8a6d1f; --acc-fg: #ffffff; }
-[data-theme="light"][data-accent="indigo"] { --acc: #4f46e5; --acc-fg: #ffffff; }
-[data-theme="light"][data-accent="rose"]   { --acc: #e11d48; --acc-fg: #ffffff; }
-[data-theme="light"][data-accent="amber"]  { --acc: #b45309; --acc-fg: #ffffff; }
-
-:root {
-  --acc-soft: color-mix(in srgb, var(--acc) 14%, transparent);
-  --acc-softer: color-mix(in srgb, var(--acc) 7%, transparent);
-  --acc-line: color-mix(in srgb, var(--acc) 35%, transparent);
-  /* near-flat block: tonal shift only, no foreign hue */
-  --grad: linear-gradient(135deg, var(--acc), color-mix(in srgb, var(--acc) 86%, var(--fg)));
-}
-
-/* ---- type ---- */
+/* ---- type: five sizes, closed set (§7) ---- */
 :root {
   --font: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "STIX Two Text", "Georgia", "Times New Roman", serif;
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
-  --fs-0: 15px;      /* body */
-  --fs--1: 13px;     /* small */
-  --fs--2: 11.5px;   /* chips, captions */
-  --fs-1: 17px;      /* h2 */
-  --fs-2: 22px;      /* h1 welcome */
-  --fs-3: 30px;      /* hero */
+  --fs-0: 16px;      /* answer body / reading */
+  --fs--1: 13px;     /* UI text */
+  --fs--2: 12px;     /* meta, chips, captions */
+  --fs-1: 20px;      /* question header, dialog titles */
+  --fs-2: 20px;
+  --fs-3: 28px;      /* welcome headline only */
 
-  --r-s: 8px;
-  --r-m: 12px;
-  --r-l: 16px;
-  --r-xl: 22px;
+  /* radii: closed set 6 / 10 / 14 / pill */
+  --r-s: 6px;
+  --r-m: 10px;
+  --r-l: 10px;
+  --r-xl: 14px;
 
   --z-top: 20;
   --z-drawer: 30;
@@ -103,8 +106,9 @@
   --z-toast: 60;
   --z-pageview: 70;
 
+  /* motion: state feedback only (§7) */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --t-fast: 140ms;
-  --t-med: 240ms;
-  --t-slow: 380ms;
+  --t-fast: 120ms;
+  --t-med: 160ms;
+  --t-slow: 200ms;
 }

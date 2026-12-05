@@ -18,6 +18,7 @@ DEFAULTS = {
     # a small cap (the old 512) can be exhausted with zero answer text.
     "llm_max_tokens": 8192,
     "llm_vision_model": "",
+    "tts_voice": "en-IN-NeerjaNeural",  # Edge neural voice for Listen buttons
     "spaced_repeat": True,
     # Retrieval improvements (research-backed, arxiv:2604.01733)
     "rerank_enabled": False,           # LLM cross-encoder rerank after BM25

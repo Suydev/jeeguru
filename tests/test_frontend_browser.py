@@ -80,14 +80,20 @@ class FrontendBrowserTests(unittest.TestCase):
         page.locator("#searchScope").select_option("notes")
         page.locator("#q").fill("moment of inertia")
         page.locator("#q").press("Enter")
-        self.expect(page.locator(".evidence-source").first).to_be_visible()
-        self.expect(page.locator(".evidence-badge")).to_have_text("Not assessed")
+        # the question is a header now, and the evidence is ONE line that
+        # opens the sources drawer — there is no evidence panel any more
+        self.expect(page.locator(".qmsg .q-text")).to_have_text("moment of inertia")
+        self.expect(page.locator(".evidence-line.done")).to_be_visible()
+        self.expect(page.locator(".ev-grade")).to_have_text("Not assessed")
         self.expect(page.locator(".assistant .bubble")).to_contain_text("No LLM endpoint configured")
         self.expect(page.locator("#sendBtn")).to_have_attribute("aria-label", "Ask")
+        page.locator(".evidence-line.done").click()
+        self.expect(page.locator(".src-row").first).to_be_visible()
+        page.keyboard.press("Escape")
         page.reload()
         self.expect(page.locator('[data-mode="deep"]')).to_have_attribute("aria-pressed", "true")
         self.expect(page.locator("#searchScope")).to_have_value("notes")
-        self.expect(page.locator(".evidence-source").first).to_be_visible()
+        self.expect(page.locator(".evidence-line.done")).to_be_visible()
         page.locator("#btnNewChat").click()
         page.reload()
         self.expect(page.locator("#welcome")).to_be_visible()
@@ -118,11 +124,13 @@ class FrontendBrowserTests(unittest.TestCase):
         self.page.locator("#q").fill("friction")
         self.page.locator("#q").press("Enter")
         self.expect(self.page.locator(".assistant .bubble strong")).to_have_text("Friction")
-        self.page.locator(".evidence-panel summary").click()
+        self.expect(self.page.locator(".ev-grade")).to_have_text("Match: Partial")
+        self.expect(self.page.locator(".evidence-line.live")).to_have_count(0)
+        # the audit trail lives in the drawer; hostile strings stay text
+        self.page.locator(".evidence-line.done").click()
+        self.page.locator(".drawer-details summary").click()
         self.expect(self.page.locator(".query-token")).to_have_text("<script>bad()</script>")
-        self.expect(self.page.locator(".evidence-source img")).to_have_count(0)
-        self.expect(self.page.locator(".evidence-badge")).to_have_text("Partial evidence")
-        self.expect(self.page.locator(".research-progress")).to_have_count(0)
+        self.expect(self.page.locator(".src-row img")).to_have_count(0)
 
 
 if __name__ == "__main__":

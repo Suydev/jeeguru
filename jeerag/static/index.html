@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0e1116">
+  <meta name="theme-color" content="#131110">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="JEE RAG">
   <meta name="description" content="Ask questions over Ambarish Sir's scanned JEE physics & maths notes — retrieval, LaTeX, diagrams, spaced repetition.">
   <link rel="manifest" href="/static/manifest.webmanifest">
-  <link rel="icon" href="/static/icons/icon-192.png" sizes="192x192">
-  <link rel="apple-touch-icon" href="/static/icons/icon-192.png">
+  <link rel="icon" href="/static/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/static/icons/icon.svg">
   <title>JEE Notes RAG — Ambarish Sir</title>
 
   <link rel="stylesheet" href="/static/vendor/katex.min.css">
@@ -61,11 +61,17 @@
     </nav>
   </header>
 
+  <!-- ================= Sticky mini-question bar ================= -->
+  <div id="minibar" hidden>
+    <span class="mb-q"></span>
+    <span class="mb-chip"></span>
+  </div>
+
   <!-- ================= Chat log ================= -->
   <main id="log" aria-live="polite" aria-label="Chat">
     <section id="welcome" class="welcome">
       <div class="workspace-eyebrow"><span class="workspace-dot" aria-hidden="true"></span> JEE STUDY WORKSPACE <span class="edition">PHYSICS + MATHS</span></div>
-      <h1>Go beyond the answer.<br><span class="hero-accent">Understand the why.</span></h1>
+      <h1>Go beyond the answer. Understand the why.</h1>
       <p class="lede">Turn Ambarish Sir's notes into clear explanations. Explore the reasoning, follow the evidence, and check the original scan.</p>
       <div class="research-principles" aria-label="How it works">
         <span><b>01</b> Search your notes</span><span><b>02</b> Connect the concepts</span><span><b>03</b> Verify the source</span>
@@ -124,16 +130,40 @@
   <div id="pageview" hidden role="dialog" aria-modal="true" aria-label="Scanned page">
     <div class="pv-inner">
       <div class="pv-bar">
-        <span id="pvCap" class="pill">page</span>
+        <button id="pvBack" class="btn ghost small-p" type="button">‹ Back to answer</button>
+        <div class="pv-titles">
+          <span id="pvCap">page</span>
+          <span id="pvTopic"></span>
+        </div>
         <span class="spacer"></span>
         <button id="pvPrev" class="icon" aria-label="Previous page" data-icon="chevL"></button>
         <button id="pvNext" class="icon" aria-label="Next page" data-icon="chevR"></button>
         <button id="pvClose" class="icon" aria-label="Close viewer" data-icon="x"></button>
       </div>
+      <div id="pvExcerpt" class="pv-excerpt" hidden></div>
+      <div id="pvCited" class="pv-cited" hidden></div>
       <div class="pv-stage"><div id="pvLoad" class="spinner" hidden></div>
+        <div id="pvNote" class="pv-note" hidden></div>
         <img id="pvImg" alt="Scanned note page"></div>
     </div>
   </div>
+
+  <!-- ================= Solution sidebar ================= -->
+  <aside id="solbar" role="dialog" aria-label="Solution" hidden>
+    <div class="sol-head">
+      <div class="sol-titles">
+        <div class="sol-eyebrow" id="solEyebrow">Solution</div>
+        <div class="sol-title" id="solTitle"></div>
+      </div>
+      <button class="icon" id="solClose" aria-label="Close solution" data-icon="x"></button>
+    </div>
+    <div class="sol-tabs" role="tablist" aria-label="Solution views">
+      <button type="button" role="tab" data-sol-tab="solution" aria-selected="true">Solution</button>
+      <button type="button" role="tab" data-sol-tab="notes" aria-selected="false">From your notes</button>
+      <button type="button" role="tab" data-sol-tab="diagrams" aria-selected="false">Diagrams</button>
+    </div>
+    <div class="sol-body" id="solBody"></div>
+  </aside>
 
   <!-- ================= Settings ================= -->
   <div id="modal-settings" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="setTitle">
@@ -149,7 +179,18 @@
             <button role="radio" data-theme-set="dark" aria-checked="true">Dark</button>
             <button role="radio" data-theme-set="light" aria-checked="false">Light</button>
           </div>
-          <div class="swatches" id="accents" role="radiogroup" aria-label="Accent colour"></div>
+        </section>
+        <section>
+          <h3>Voice</h3>
+          <div class="set-row">
+            <div>
+              <div class="set-label">Listen to answers</div>
+              <p class="small">Show a Listen button on answers and solutions, with the maths read aloud in words. Stored on this device only.</p>
+            </div>
+            <button type="button" class="switch" id="setVoice" role="switch" aria-checked="true" aria-label="Listen to answers"><span class="knob"></span></button>
+          </div>
+          <label class="field"><span>Voice (Edge TTS)</span>
+            <input id="s_voice" type="text" placeholder="en-IN-NeerjaNeural" autocomplete="off" spellcheck="false"></label>
         </section>
         <section>
           <h3>LLM endpoint</h3>

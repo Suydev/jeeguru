@@ -263,11 +263,13 @@ def t_rag_answer(question: str, k: int = 8):
                 h.get("text", ""), question, max_chars=1200)
             for h in hits)
         sys_prompt = (str(cfg.get("llm_system_prompt") or "").strip()
-                      or ("You are a JEE tutor. Answer ONLY from the provided "
-                          "excerpts from the student's scanned notes. Cite "
-                          "sources as (filename, p.N). Write math in LaTeX "
-                          "($...$, $$...$$). If the excerpts don't cover the "
-                          "question, say so."))
+                      or ("You are a JEE tutor teaching from the student's "
+                          "own notes. Answer ONLY from the provided excerpts "
+                          "from those notes, concept first and result last, "
+                          "and cite the page you teach from as (filename, "
+                          "p.N). Write math in LaTeX ($...$, $$...$$), the "
+                          "final value in $$\\boxed{...}$$. If the excerpts "
+                          "don't cover the question, say so."))
         messages = [{"role": "system", "content": sys_prompt},
                     {"role": "user", "content":
                      f"NOTES EXCERPTS:\n{ctx}\n\nQUESTION: {question}"}]

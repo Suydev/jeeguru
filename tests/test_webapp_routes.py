@@ -193,6 +193,17 @@ def main():
                        for q in rc["queries"]), rc
             print("recent: PASS", len(rc["queries"]), "queries")
 
+            # --- tts: validation + linearised text mode (no network) ---
+            code, t = req("POST", "/api/tts", {"text": "   "})
+            assert code == 400 and "error" in t, t
+            code, t = req("POST", "/api/tts", {
+                "text": "The ratio is $\\frac{1}{3}$ (NOTES.pdf, p.21).",
+                "mode": "text"})
+            assert code == 200 and t["ok"], t
+            assert t["text"] == "The ratio is 1 over 3.", t
+            assert t["voice"] == "en-IN-NeerjaNeural", t
+            print("tts validation + text mode: PASS")
+
             # --- static + index ---
             code, idx = req("GET", "/")
             assert code == 200 and b"JEE Notes RAG" in idx, "index.html broken"

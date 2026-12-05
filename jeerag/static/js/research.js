@@ -1,14 +1,16 @@
-/* Retrieval controls and evidence inspection. All corpus/model text is textContent. */
+/* Retrieval controls + the evidence line. The evidence panel is gone:
+   one line under the question header carries the retrieval status while
+   searching and the sources summary afterwards; the full audit trail
+   lives in the sources drawer (panels.js). All corpus text is textContent. */
 import { el, iconEl } from './ui.js';
 import { store } from './store.js';
-import { showPage } from './panels.js';
 
 const MODES = {
-  quick: 'Keyword search with domain synonyms. No LLM calls during retrieval.',
-  auto: 'Adapts the search strategy to your question.',
-  deep: 'Expands, fuses, reranks and checks evidence. More LLM calls; may take longer.',
+  quick: 'A fast keyword search of your notes.',
+  auto: 'Adapts the search to your question.',
+  deep: 'Expands the search, cross-checks the evidence and re-reads — deeper, slower.',
 };
-const LABELS = { quick: 'Quick search', auto: 'Adaptive search', deep: 'Deep research' };
+const LABELS = { quick: 'Quick', auto: 'Adaptive', deep: 'Deep research' };
 let mode = 'auto';
 
 export function initResearch() {
@@ -35,57 +37,80 @@ export function retrievalOptions() {
   return { mode, kind: document.getElementById('searchScope').value || null };
 }
 
-export function progressView(message = 'Preparing your evidence search') {
-  return el('div', { class: 'research-progress', role: 'status' },
-    el('span', { class: 'pulse', 'aria-hidden': 'true' }),
-    el('div', {}, el('strong', { text: 'Research in progress' }),
-      el('span', { class: 'progress-message', text: message })));
+export function modeLabel(m) { return LABELS[m] || 'Adaptive'; }
+
+export function scopeLabel(kind) {
+  return kind === 'notes' ? 'Notes' : kind === 'pyq' ? 'PYQ' : 'Notes + PYQ';
 }
 
-const EVIDENCE = {
-  RELEVANT: ['Relevant evidence found', 'The model found supporting material in the checked passages. This is a relevance check, not a guarantee that the answer is correct.'],
-  AMBIGUOUS: ['Partial evidence', 'The checked passages are only partially relevant. Some parts of your question may not be covered.'],
-  IRRELEVANT: ['Weak evidence', 'The checked passages did not support the question, even after refinement. Try a chapter name or a more specific concept.'],
+/** While retrieval runs, the evidence line is a single status line. */
+export function progressView(message = 'Searching your notes…') {
+  return el('div', { class: 'evidence-line live', role: 'status' },
+    el('span', { class: 'pulse', 'aria-hidden': 'true' }),
+    el('span', { class: 'progress-message', text: message }));
+}
+
+/* Retrieval-match grades. This grades how well the retrieved passages
+   match the question — it is NOT a judgement of the answer's correctness,
+   and the label always says so ("Match:", never "Answer:"). */
+export const EVIDENCE = {
+  RELEVANT: ['Match: Strong', 'The checked passages support this question well. A match grade is about retrieval, not a guarantee the answer is right.'],
+  AMBIGUOUS: ['Match: Partial', 'The checked passages only partly cover the question. Some parts may not be covered by your notes.'],
+  IRRELEVANT: ['Match: Weak', 'The checked passages did not support the question, even after refinement. Try a chapter name or a more specific concept.'],
   EMPTY: ['No matches', 'No passages were found. Try a broader concept, a different source scope, or check that your PDFs are indexed.'],
-  UNASSESSED: ['Not assessed', 'Relevance has not been verified. Without a configured LLM, deep search uses domain expansion and keyword reranking only.'],
+  UNASSESSED: ['Not assessed', 'The match has not been verified. Without a configured LLM, search uses domain expansion and keyword reranking only.'],
 };
 
-export function evidenceDetails(ctx, open = false) {
-  const ps = ctx.passages || [];
-  const pyq = ctx.pyq || [];
-  const label = ctx.evidence?.label || (ps.length ? 'UNASSESSED' : 'EMPTY');
-  const [badge, caveat] = EVIDENCE[label] || EVIDENCE.UNASSESSED;
-  const variants = ctx.query_variants || [];
-  const metrics = [`${ps.length} passages`, `${variants.length || 1} queries`];
-  if (Number.isFinite(ctx.elapsed_ms)) metrics.push(`${(ctx.elapsed_ms / 1000).toFixed(1)}s`);
-  const det = el('details', { class: 'evidence-panel', open },
-    el('summary', {},
-      el('span', { class: 'evidence-title' }, iconEl('search'), LABELS[ctx.mode] || 'Retrieval evidence'),
-      el('span', { class: 'evidence-metrics', text: metrics.join(' · ') }),
-      el('span', { class: `evidence-badge ${['EMPTY', 'IRRELEVANT', 'AMBIGUOUS'].includes(label) ? 'limited' : ''}`, text: badge })));
-  const body = el('div', { class: 'evidence-body' },
-    el('p', { class: 'evidence-caveat', text: ctx.warning || caveat }));
-  if (variants.length) {
-    body.append(el('h3', { text: 'Queries explored' }),
-      el('div', { class: 'query-list' }, variants.slice(0, 24).map(q => el('span', { class: 'query-token', text: q }))));
+export function gradeInfo(ctx) {
+  const label = ctx?.evidence?.label || ((ctx?.passages?.length || ctx?.pyq?.length) ? 'UNASSESSED' : 'EMPTY');
+  const [text, caveat] = EVIDENCE[label] || EVIDENCE.UNASSESSED;
+  return { label, text, caveat };
+}
+
+function openedCount(ctx) {
+  const m = store.get('opened', {});
+  if (!m || typeof m !== 'object') return { k: 0, n: 0 };
+  const all = [...(ctx.passages || []), ...(ctx.pyq || [])];
+  const k = all.filter((p) => m[`${p.file}#p${p.page}`]).length;
+  return { k, n: all.length };
+}
+
+/**
+ * The completed evidence line: thumbnail stack · cited counts · match
+ * grade · checked progress. It is the tap target for the sources drawer.
+ * Counts are CITED counts (from the answer's own citation pills) whenever
+ * a citeCtx is supplied — never inflated with merely-retrieved items.
+ */
+export function evidenceLine(ctx, citeCtx = null) {
+  const cited = citeCtx ? citeCtx.list.filter((e) => e.used) : null;
+  const pc = cited ? cited.filter((e) => !e.isPyq).length : (ctx.passages || []).length;
+  const qc = cited ? cited.filter((e) => e.isPyq).length : (ctx.pyq || []).length;
+  const retrieved = (ctx.passages || []).length + (ctx.pyq || []).length;
+  const parts = [];
+  if (cited && pc + qc === 0 && retrieved > 0) {
+    parts.push(`${retrieved} retrieved · none cited`);
+  } else {
+    if (pc) parts.push(`${pc} passage${pc === 1 ? '' : 's'}`);
+    if (qc) parts.push(`${qc} PYQ`);
+    if (!pc && !qc) parts.push('no sources');
   }
-  if (ctx.trace?.length) {
-    body.append(el('h3', { text: 'Evidence checks' }),
-      el('ol', { class: 'research-rounds' }, ctx.trace.map(t => el('li', {
-        text: `Round ${t.loop} · ${t.n_passages} passages · ${EVIDENCE[t.crag?.label]?.[0] || 'Not assessed'} · ${t.elapsed}s`,
-      }))));
+  const grade = gradeInfo(ctx);
+  const { k, n } = openedCount(ctx);
+
+  const line = el('button', { class: 'evidence-line done', type: 'button',
+    'aria-label': 'Open the sources drawer',
+    onclick: () => window.dispatchEvent(new CustomEvent('open-citations',
+      { detail: { ctx, citeCtx } })) });
+  const thumbs = el('span', { class: 'ev-thumbs', 'aria-hidden': 'true' });
+  for (const d of (ctx.diagrams || []).slice(0, 3)) {
+    const img = el('img', { src: d.url, alt: '', loading: 'lazy' });
+    img.addEventListener('error', () => img.remove());
+    thumbs.append(img);
   }
-  body.append(el('h3', { text: 'Source excerpts · open to verify the scan' }));
-  if (!ps.length && !pyq.length) body.append(el('p', { class: 'evidence-empty', text: EVIDENCE.EMPTY[1] }));
-  const sources = el('div', { class: 'evidence-sources' });
-  for (const p of [...ps, ...pyq].slice(0, 18)) {
-    const grade = (ctx.evidence?.grades || []).find(g => g.file === p.file && g.page === p.page);
-    sources.append(el('button', { class: 'evidence-source', type: 'button', onclick: () => showPage(p.file, p.page) },
-      el('strong', { text: `${p.file} · p.${p.page}` }),
-      el('p', { text: (p.text || '').slice(0, 400) }),
-      el('small', { text: grade ? (EVIDENCE[grade.label]?.[0] || 'Not assessed') : (p.topic || 'Open original scan ↗') })));
-  }
-  body.append(sources);
-  det.append(body);
-  return det;
+  if (thumbs.childNodes.length) line.append(thumbs);
+  line.append(el('span', { class: 'ev-counts', text: parts.join(' · ') }));
+  line.append(el('span', { class: `ev-grade g-${grade.label.toLowerCase()}`, text: grade.text }));
+  if (n > 0) line.append(el('span', { class: 'ev-checked', text: `✓ ${k} of ${n} checked` }));
+  line.append(iconEl('chevR'));
+  return line;
 }
