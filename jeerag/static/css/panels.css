@@ -90,6 +90,29 @@
 .also-row:hover { border-color: var(--border-strong); color: var(--fg); }
 .also-row .pl { color: var(--cite); font-weight: 600; }
 .also-row .pt { margin-left: auto; color: var(--faint); }
+
+/* ---------- past chats (drawer list) ---------- */
+.hist-row {
+  display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
+  padding: 10px 12px; margin-bottom: 9px; cursor: pointer;
+  background: var(--panel-2); border: 1px solid var(--border); border-radius: var(--r-m);
+  color: var(--fg); font: inherit;
+}
+.hist-row:hover { border-color: var(--border-strong); }
+.hist-row:focus-visible { outline: 2px solid var(--border-interactive); outline-offset: 1px; }
+.hist-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.hist-title {
+  font: 600 var(--fs--1)/1.35 var(--font); color: var(--text-1);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.hist-meta { font: 500 var(--fs--2)/1.4 var(--font); color: var(--faint); }
+.hist-del {
+  flex: none; display: grid; place-items: center; padding: 7px; cursor: pointer;
+  background: transparent; border: 1px solid transparent; border-radius: var(--r-s);
+  color: var(--faint);
+}
+.hist-del svg { width: 16px; height: 16px; }
+.hist-del:hover { color: var(--danger); border-color: var(--border); background: var(--panel); }
 .drawer-details { border-top: 1px solid var(--border); padding-top: 12px; }
 .drawer-details > summary { cursor: pointer; font: 600 var(--fs--1) var(--font); color: var(--text-2); list-style: none; }
 .drawer-details > summary::-webkit-details-marker { display: none; }

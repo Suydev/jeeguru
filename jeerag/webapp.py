@@ -68,6 +68,106 @@ def _query_cache_put(key: str, result: dict) -> None:
             _query_cache.popitem(last=False)
 
 
+# --- full-answer cache (exact match, TTL 24h, disk-persisted) --------------
+# A repeated identical first-turn question (same normalised wording, mode
+# and scope) skips BOTH retrieval and generation: the stored retrieval
+# payload and the finished answer text are replayed verbatim. Only
+# successful generations with no conversation history are cached —
+# history-shaped answers depend on the thread and are never reused.
+# Entries persist as one JSON file per key under the data dir — which on
+# the hosted deployment lives in /tmp, so a warm serverless instance
+# hits them too, and test rigs with their own data dir stay isolated.
+ANSWER_CACHE_TTL = QUERY_CACHE_TTL  # 24h, same horizon as the retrieval layer
+ANSWER_CACHE_MAX = 60                # in-memory entries
+ANSWER_CACHE_FILES_MAX = 200         # on-disk entries
+_answer_cache = collections.OrderedDict()  # key -> (timestamp, payload)
+_answer_cache_lock = threading.Lock()
+
+
+def _answer_cache_dir() -> Path:
+    d = DATA_DIR / "answer-cache"
+    d.mkdir(parents=True, exist_ok=True)
+    return d
+
+
+def _answer_cache_clear() -> None:
+    """Drop every cached answer (memory + disk). Used by tests."""
+    with _answer_cache_lock:
+        _answer_cache.clear()
+    try:
+        for f in _answer_cache_dir().glob("*.json"):
+            f.unlink(missing_ok=True)
+    except Exception:
+        pass
+
+
+def answer_cache_key(question: str, mode: str | None, kind: str | None) -> str:
+    """Normalised (question, mode, scope) key: wording variants that
+    normalise identically (case / spacing / punctuation) share an entry."""
+    norm = re.sub(r"\s+", " ", str(question).strip().lower())
+    norm = re.sub(r"[^\w\s]", "", norm)
+    raw = f"{mode or 'auto'}\x00{kind or ''}\x00{norm}"
+    return hashlib.sha256(raw.encode()).hexdigest()
+
+
+def _answer_cache_get(key: str) -> dict | None:
+    """Return the cached {ctx, answer} payload, or None on miss/expiry."""
+    now = time.time()
+    with _answer_cache_lock:
+        entry = _answer_cache.get(key)
+        if entry is not None:
+            ts, payload = entry
+            if now - ts <= ANSWER_CACHE_TTL:
+                _answer_cache.move_to_end(key)
+                _metrics_inc("cache_hits")
+                return payload
+            _answer_cache.pop(key, None)
+    # cold memory (fresh instance) — fall back to the disk copy
+    try:
+        fpath = _answer_cache_dir() / f"{key}.json"
+        if fpath.exists():
+            doc = json.loads(fpath.read_text())
+            if now - float(doc.get("ts", 0)) <= ANSWER_CACHE_TTL:
+                payload = doc["payload"]
+                with _answer_cache_lock:
+                    _answer_cache[key] = (float(doc["ts"]), payload)
+                _metrics_inc("cache_hits")
+                return payload
+            fpath.unlink(missing_ok=True)
+    except Exception:
+        pass
+    _metrics_inc("cache_misses")
+    return None
+
+
+def _answer_cache_put(key: str, payload: dict) -> None:
+    """Store {ctx, answer} in memory and (best-effort) under /tmp."""
+    ts = time.time()
+    with _answer_cache_lock:
+        _answer_cache[key] = (ts, payload)
+        while len(_answer_cache) > ANSWER_CACHE_MAX:
+            _answer_cache.popitem(last=False)
+    try:
+        d = _answer_cache_dir()
+        (d / f"{key}.json").write_text(
+            json.dumps({"ts": ts, "payload": payload}, default=str))
+        files = sorted(d.glob("*.json"), key=lambda p: p.stat().st_mtime)
+        for old in files[: max(0, len(files) - ANSWER_CACHE_FILES_MAX)]:
+            old.unlink(missing_ok=True)
+    except Exception:
+        pass
+
+
+def _cached_ctx(hit: dict) -> dict:
+    """The stored retrieval payload, adjusted for replay: the lookup was
+    ~free, and the method line says the answer came from the cache."""
+    ctx = dict(hit["ctx"])
+    ctx["elapsed_ms"] = 0
+    if ctx.get("method") and "(cached)" not in str(ctx["method"]):
+        ctx["method"] = f"{ctx['method']} (cached)"
+    return ctx
+
+
 # --- Metrics / observability ------------------------------------------------
 # Counters and timers for observability. These are in-memory only and reset
 # on restart; for production they should be pushed to Prometheus/Promscale.
@@ -434,11 +534,13 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self, *a):
         pass
 
-    def _json(self, obj, code=200):
+    def _json(self, obj, code=200, headers=None, cache_control=None):
         body = json.dumps(obj, default=str).encode()
         self.send_response(code)
         self.send_header("Content-Type", "application/json")
-        self.send_header("Cache-Control", "no-store")
+        self.send_header("Cache-Control", cache_control or "no-store")
+        for k, v in (headers or {}).items():
+            self.send_header(k, v)
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
@@ -530,8 +632,11 @@ class Handler(BaseHTTPRequestHandler):
                 reranked = False
             from .tracker import log_query
             log_query(q, hits, "search")
+            # Search results are corpus-global (never per-user): a short
+            # shared cache lets repeat searches skip the function entirely.
             self._json({"passages": hits, "diagrams": diags,
-                        "method": method, "reranked": reranked})
+                        "method": method, "reranked": reranked},
+                       cache_control="public, max-age=300, s-maxage=300")
         elif u.path == "/api/pyq":
             # past-year questions + official answer keys (kind='pyq' corpus)
             qs = parse_qs(u.query)
@@ -676,17 +781,41 @@ class Handler(BaseHTTPRequestHandler):
 
     @staticmethod
     def _cache_control(p) -> str:
-        """Cache class by content stability: vendored assets immutable,
-        app code/html must revalidate, derived images 1 day."""
+        """Cache class by content stability: vendored assets and icons are
+        immutable for a year; the HTML shell must revalidate; app code gets
+        a day of browser caching plus a week of stale-while-revalidate,
+        with ETag revalidation (see _file) once stale. On the hosted
+        deployment every /static/* request is a function invocation, so a
+        warm browser cache is what keeps repeat visits off the function;
+        derived images (diagrams, page renders) cache for a day."""
         try:
             rel = p.resolve().relative_to(STATIC.resolve()).as_posix()
         except Exception:
             return "public, max-age=86400"  # /diagrams/, /pdfpage/ renders
         if rel.startswith(("vendor/", "icons/")) or rel == "manifest.webmanifest":
             return "public, max-age=31536000, immutable"
-        return "no-cache"
+        if rel == "index.html":
+            return "no-cache"
+        return "public, max-age=86400, stale-while-revalidate=604800"
+
+    @staticmethod
+    def _etag_for(p) -> str:
+        """Cheap validator from size + mtime — no file read needed."""
+        try:
+            st = Path(p).stat()
+            return f'"{st.st_size:x}-{st.st_mtime_ns:x}"'
+        except Exception:
+            return ""
 
     def _file(self, p, ctype):
+        p = Path(p)
+        etag = self._etag_for(p)
+        if etag and etag in (self.headers.get("If-None-Match") or ""):
+            self.send_response(304)
+            self.send_header("ETag", etag)
+            self.send_header("Cache-Control", self._cache_control(p))
+            self.end_headers()
+            return
         try:
             body = p.read_bytes()
         except Exception:
@@ -694,7 +823,9 @@ class Handler(BaseHTTPRequestHandler):
             return
         self.send_response(200)
         self.send_header("Content-Type", ctype)
-        self.send_header("Cache-Control", self._cache_control(Path(p)))
+        self.send_header("Cache-Control", self._cache_control(p))
+        if etag:
+            self.send_header("ETag", etag)
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
@@ -807,6 +938,20 @@ class Handler(BaseHTTPRequestHandler):
             self._json({"error": "question required"}, 400)
             return
         cfg = config.load()
+        # Answer cache: first-turn questions only (history-shaped answers
+        # depend on the thread). A hit skips retrieval AND generation.
+        cache_key = None
+        if not (body.get("history") or []):
+            cache_key = answer_cache_key(
+                question, body.get("mode") or "auto", body.get("kind") or None)
+            hit = _answer_cache_get(cache_key)
+            if hit is not None:
+                from .tracker import log_query
+                log_query(question, hit["ctx"].get("passages", []), "answer")
+                self._json({**_cached_ctx(hit), "question": question,
+                            "answer": hit["answer"]},
+                           headers={"X-Jeerag-Cache": "hit"})
+                return
         res = answer_retrieval(question, cfg, body)
         hits, diags, pyq = res["passages"], res["diagrams"], res["pyq"]
         from .tracker import log_query
@@ -831,6 +976,8 @@ class Handler(BaseHTTPRequestHandler):
             out["generation_failed"] = True
             out["note"] = (f"answer generation unavailable "
                            f"({type(e).__name__}: {e}) — passages only")
+        if cache_key and out.get("answer"):
+            _answer_cache_put(cache_key, {"ctx": res, "answer": out["answer"]})
         self._json(out)
 
     def chat_stream(self, body):
@@ -838,10 +985,20 @@ class Handler(BaseHTTPRequestHandler):
         history = body.get("history") or []
         cfg = config.load()
         _metrics_inc("requests_total")
+        # Answer cache: first-turn, tool-free questions only. A hit replays
+        # the stored context + answer, skipping retrieval and generation.
+        cache_key = None
+        cache_hit = None
+        if not history and not body.get("tools"):
+            cache_key = answer_cache_key(
+                question, body.get("mode") or "auto", body.get("kind") or None)
+            cache_hit = _answer_cache_get(cache_key)
         # Open SSE before retrieval so the UI can report actual search stages.
         self.send_response(200)
         self.send_header("Content-Type", "text/event-stream")
         self.send_header("Cache-Control", "no-cache")
+        if cache_hit is not None:
+            self.send_header("X-Jeerag-Cache", "hit")
         self.end_headers()
 
         def send(ev, data):
@@ -855,6 +1012,14 @@ class Handler(BaseHTTPRequestHandler):
             send("status", {"stage": stage, "message": message})
 
         progress("planning", "Preparing your evidence search")
+        if cache_hit is not None:
+            ctx = _cached_ctx(cache_hit)
+            send("context", ctx)
+            from .tracker import log_query
+            log_query(question, ctx.get("passages", []), "chat")
+            send("delta", {"t": cache_hit["answer"]})
+            send("done", {})
+            return
         try:
             res = answer_retrieval(question, cfg, body, on_progress=progress)
         except Exception as e:
@@ -937,6 +1102,8 @@ class Handler(BaseHTTPRequestHandler):
             final_turn = False
             final_done = False
             delivered = False
+            answer_parts = []  # exact delta payloads, for the answer cache
+            stream_ok = True   # False if the stream broke mid-answer
             while True:
                 buf = ""
                 saw_marker = False
@@ -960,6 +1127,7 @@ class Handler(BaseHTTPRequestHandler):
                             elif m:
                                 pass  # suppress stray markers in the final turn
                             else:
+                                answer_parts.append(line + "\n")
                                 send("delta", {"t": line + "\n"})
                     if buf:
                         m = tool_re.match(buf) if (use_tools and not final_turn) else None
@@ -974,12 +1142,14 @@ class Handler(BaseHTTPRequestHandler):
                         elif m:
                             pass
                         else:
+                            answer_parts.append(buf)
                             send("delta", {"t": buf})
                 except SystemExit:
                     raise
                 except Exception:
                     if not had_output and tool_rounds == 0:
                         raise
+                    stream_ok = False  # partial answer — never cache it
                     break
                 if not use_tools:
                     break
@@ -998,6 +1168,10 @@ class Handler(BaseHTTPRequestHandler):
             if use_tools and tool_rounds > 0 and not delivered:
                 send("delta", {"t": "(tool results could not be turned into an answer by the model)\n"})
 
+            if cache_key and stream_ok:
+                full = "".join(answer_parts)
+                if full.strip():
+                    _answer_cache_put(cache_key, {"ctx": res, "answer": full})
             _metrics_inc("llm_latency_ms", (time.time() - llm_t0) * 1000)
             send("done", {})
         except SystemExit:

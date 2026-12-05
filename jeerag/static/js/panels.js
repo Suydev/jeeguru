@@ -5,6 +5,7 @@
    ========================================================================== */
 
 import { api } from './api.js';
+import { loadChats, removeChat } from './history.js';
 import { el, esc, iconEl, overlayStack } from './ui.js';
 import { renderRich, renderMath } from './markdown.js';
 import { toast } from './toasts.js';
@@ -19,7 +20,7 @@ const shortFile = (f) => String(f || '').replace(/\.pdf$/i, '');
    Drawer (sources / notes search / figures) — the single audit home
    ========================================================================== */
 
-let drawerMode = null; // 'citations' | 'search'
+let drawerMode = null; // 'citations' | 'search' | 'history'
 let drawerOpen = false;
 
 function closeDrawer() {
@@ -240,6 +241,50 @@ function passageRow(p, badge = '') {
         onclick: () => showPage(p.file, p.page) }, iconEl('doc'), `Open p.${p.page}`),
     ),
   );
+}
+
+/** Past chats: the on-device archive (history.js). Clicking a row
+    restores the conversation through chat.js's normal render path. */
+export function openPastChats() {
+  const body = $('drawerBody');
+  body.replaceChildren();
+  openDrawer('history', 'Past chats');
+  const chats = loadChats();
+  const sec = el('div', { class: 'drawer-sec' },
+    el('h3', {}, el('span', { text: 'Saved on this device' }),
+      el('span', { class: 'count', text: String(chats.length) })));
+  if (!chats.length) {
+    sec.append(el('p', { class: 'small',
+      text: 'No past chats yet. When you start a new chat, the conversation you leave is saved here automatically.' }));
+  }
+  for (const c of chats) {
+    const when = new Date(c.updatedAt || c.createdAt || 0);
+    const meta = `${when.toLocaleDateString([], { day: 'numeric', month: 'short', year: 'numeric' })}`
+      + ` · ${when.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`
+      + ` · ${c.exchanges} question${c.exchanges === 1 ? '' : 's'}`;
+    const del = el('button', { class: 'hist-del', type: 'button',
+      'aria-label': `Delete chat: ${c.title}`, title: 'Delete this chat' }, iconEl('trash'));
+    del.addEventListener('click', (e) => {
+      e.stopPropagation();
+      removeChat(store, c.id);
+      openPastChats(); // re-render the list in place
+      toast('Chat deleted', { type: 'ok' });
+    });
+    const open = () => {
+      closeDrawer();
+      window.dispatchEvent(new CustomEvent('restore-chat', { detail: c }));
+    };
+    const row = el('div', { class: 'hist-row', role: 'button', tabindex: '0',
+      'aria-label': `Restore chat: ${c.title}`,
+      onclick: open,
+      onkeydown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } } },
+      el('span', { class: 'hist-main' },
+        el('span', { class: 'hist-title', text: c.title }),
+        el('span', { class: 'hist-meta', text: meta })),
+      del);
+    sec.append(row);
+  }
+  body.append(sec);
 }
 
 export function openSearch({ tab = 'notes', initial = '' } = {}) {
@@ -806,6 +851,31 @@ let curAudio = null;
 let curBtn = null;
 let curUrl = null;
 
+/* Fetched-audio memo: repeat Listen clicks on the same answer never
+   re-POST /api/tts — the audio blob (and, for the fallback, the
+   linearised speech text) is kept for the session, newest 8 answers.
+   The server caches too, keyed by sha256(voice + linearised text); this
+   layer saves the round trip itself. Object URLs are minted per play
+   from the memoised blob, so stopListen can still revoke them. */
+const ttsMemo = new Map(); // key -> {blob?, spoken?}
+const TTS_MEMO_MAX = 8;
+
+export function ttsMemoKey(text) {
+  let h = 0x811c9dc5; // FNV-1a
+  const s = String(text || '');
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 0x01000193);
+  }
+  return `${s.length}:${(h >>> 0).toString(16)}`;
+}
+
+function memoPut(key, entry) {
+  ttsMemo.delete(key);
+  ttsMemo.set(key, entry);
+  while (ttsMemo.size > TTS_MEMO_MAX) ttsMemo.delete(ttsMemo.keys().next().value);
+}
+
 export function stopListen() {
   if (curAudio) { try { curAudio.pause(); } catch { /* noop */ } curAudio = null; }
   if (curUrl) { URL.revokeObjectURL(curUrl); curUrl = null; }
@@ -824,9 +894,15 @@ export async function toggleListen(btn, text) {
   curBtn = btn;
   btn.classList.add('busy');
   btn.childNodes.forEach((n) => { if (n.nodeType === 3) n.textContent = ' Loading…'; });
+  const key = ttsMemoKey(text);
   try {
-    const blob = await api.ttsAudio(text);
-    curUrl = URL.createObjectURL(blob);
+    let entry = ttsMemo.get(key);
+    if (!entry?.blob) {
+      const blob = await api.ttsAudio(text);
+      entry = { ...(entry || {}), blob };
+      memoPut(key, entry);
+    }
+    curUrl = URL.createObjectURL(entry.blob);
     curAudio = new Audio(curUrl);
     curAudio.addEventListener('ended', stopListen);
     await curAudio.play();
@@ -834,8 +910,13 @@ export async function toggleListen(btn, text) {
   } catch {
     // endpoint unavailable → the browser's own voice, same linearised words
     try {
-      const { text: spoken } = await api.ttsText(text);
-      const u = new SpeechSynthesisUtterance(spoken);
+      let entry = ttsMemo.get(key);
+      if (!entry?.spoken) {
+        const { text: spoken } = await api.ttsText(text);
+        entry = { ...(entry || {}), spoken };
+        memoPut(key, entry);
+      }
+      const u = new SpeechSynthesisUtterance(entry.spoken);
       u.addEventListener('end', stopListen);
       speechSynthesis.speak(u);
       btn.classList.add('playing');

@@ -153,5 +153,48 @@ class AdvancedRetrievalTests(unittest.TestCase):
         self.assertIn("Then calculate", distilled)
 
 
+class VariantDedupeTests(unittest.TestCase):
+    """The fusion search set is deduplicated and capped (cost control):
+    before, domain + LLM + step-back + decomposition variants stacked to
+    ~9 searched sub-queries per round; now at most MAX_FUSION_VARIANTS."""
+
+    def test_exact_and_punctuation_variants_collapse(self):
+        out = rag.dedupe_variants([
+            "limiting friction formula",
+            "Limiting friction formula!",
+            "limiting  friction   formula",
+            "angle of repose derivation",
+        ])
+        self.assertEqual(out, ["limiting friction formula",
+                               "angle of repose derivation"])
+
+    def test_near_identical_variants_collapse(self):
+        out = rag.dedupe_variants([
+            "derive time period of simple pendulum",
+            "derive the time period of simple pendulum",
+            "derive time period of a conical pendulum",
+        ])
+        self.assertEqual(len(out), 2)
+        self.assertEqual(out[0], "derive time period of simple pendulum")
+
+    def test_cap_is_enforced_and_original_stays_first(self):
+        variants = [f"topic {i} completely different wording {i}" for i in range(9)]
+        out = rag.dedupe_variants(variants)
+        self.assertEqual(len(out), rag.MAX_FUSION_VARIANTS)
+        self.assertEqual(out[0], variants[0])
+
+    def test_fusion_searches_only_the_deduped_set(self):
+        many = [f"variant {i} unique terms {i}" for i in range(8)]
+        with patch.object(rag, "expand_query_domain", return_value=["q"]), \
+             patch.object(rag, "generate_query_variants", return_value=many), \
+             patch.object(rag, "step_back_query", return_value=""), \
+             patch.object(rag, "decompose_query", return_value=[]), \
+             patch.object(rag, "_search_variant", return_value=[]) as search, \
+             patch.object(rag.llm, "configured", return_value=False):
+            out = rag._rag_fusion_search("q", 4, None, CFG, ["q"], grade=False)
+        self.assertLessEqual(search.call_count, rag.MAX_FUSION_VARIANTS)
+        self.assertLessEqual(len(out["query_variants"]), rag.MAX_FUSION_VARIANTS)
+
+
 if __name__ == "__main__":
     unittest.main()

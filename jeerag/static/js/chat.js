@@ -5,6 +5,7 @@
    ========================================================================== */
 
 import { sseChat } from './api.js';
+import { archiveChat } from './history.js';
 import { el, iconEl, copyText } from './ui.js';
 import { renderRich, mdToHtml, sanitize, enhance, renderMath, makeCiteCtx } from './markdown.js';
 import { toast } from './toasts.js';
@@ -25,6 +26,10 @@ let chatState = 'idle';
 let controller = null;
 let thread = null;
 let lastQuestion = '';
+
+/** Id of the Past-chats archive entry this conversation belongs to
+    (set when restored from the archive, or after its first archive). */
+let currentChatId = null;
 
 /** Completed user/assistant pairs, sent to the LLM as context. */
 let history = [];
@@ -552,10 +557,20 @@ export function stopGeneration() {
   if (controller) controller.abort();
 }
 
+/** Archive the current conversation into Past chats (no-op when empty).
+    Re-archiving a restored chat updates its entry in place. */
+export function archiveCurrentChat() {
+  if (!msgs.length) return;
+  const entry = archiveChat(store, { id: currentChatId, msgs: snapshotMsgs() });
+  if (entry) currentChatId = entry.id;
+}
+
 export function newChat() {
   if (chatState !== 'idle') return;
   stopListen();
-  const snapshot = msgs;
+  const had = msgs.length > 0;
+  archiveCurrentChat();
+  currentChatId = null;
   history = [];
   msgs = [];
   lastQuestion = '';
@@ -566,8 +581,8 @@ export function newChat() {
   persist();
   showWelcome();
   qBox.focus();
-  if (snapshot.length) {
-    toast('Started a new chat', { type: 'ok', action: { label: 'Undo', onClick: () => restore(snapshot) } });
+  if (had) {
+    toast('Saved to Past chats', { type: 'ok' });
   }
 }
 
@@ -575,13 +590,19 @@ export function newChat() {
    persistence + restore
    ========================================================================== */
 
-function persist() {
-  store.set('chat', msgs.slice(-30).map((m) => (m.role === 'user'
+/** The persisted shape of the current conversation — the same objects
+    the boot restore renders, and what Past chats archives verbatim. */
+function snapshotMsgs() {
+  return msgs.slice(-30).map((m) => (m.role === 'user'
     ? { role: 'user', content: m.content, mode: m.mode, kind: m.kind }
     : {
       role: 'assistant', content: m.content, q: m.q, ctx: m.ctx, note: m.note,
       noteKind: m.noteKind || null, variants: m.variants || [], vi: m.vi || 0,
-    })));
+    }));
+}
+
+function persist() {
+  store.set('chat', snapshotMsgs());
 }
 
 function renderRestored(m) {
@@ -632,6 +653,16 @@ export function restore(snapshot = store.get('chat', [])) {
   lastQuestion = [...msgs].reverse().find((m) => m.role === 'user')?.content || '';
   persist(); // persist cleaned history, including an Undo snapshot
   log.scrollTo({ top: log.scrollHeight, behavior: 'instant' });
+}
+
+/** Restore an archived conversation from Past chats, through the same
+    render path as the boot restore. The conversation being replaced is
+    archived first, so switching chats never loses one. */
+export function restoreChat(entry) {
+  if (chatState !== 'idle' || !entry || !Array.isArray(entry.msgs)) return;
+  archiveCurrentChat();
+  currentChatId = entry.id;
+  restore(entry.msgs);
 }
 
 /* ==========================================================================
@@ -686,6 +717,13 @@ export function initChat() {
   qBox.addEventListener('input', () => { resizeBox(); saveDraft(); });
   qBox.value = store.get('draft', '') || '';
   resizeBox();
+
+  // Past chats: archive on unload (when idle — a mid-stream unload keeps
+  // only completed exchanges), and restore on the drawer's event.
+  window.addEventListener('beforeunload', () => {
+    if (chatState === 'idle') archiveCurrentChat();
+  });
+  window.addEventListener('restore-chat', (e) => restoreChat(e.detail));
 
   log.addEventListener('scroll', () => {
     const gap = log.scrollHeight - log.scrollTop - log.clientHeight;

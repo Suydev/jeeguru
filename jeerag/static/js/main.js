@@ -7,7 +7,7 @@ import { el, iconEl, countUp, overlayStack, hydrateIcons } from './ui.js';
 import { initTheme, toggleTheme, currentTheme } from './theme.js';
 import { toast } from './toasts.js';
 import {
-  openSearch, openSettings, openStats, openDeck,
+  openSearch, openSettings, openStats, openDeck, openPastChats,
   figuresFromDraft, wirePanels, refreshDeckBadge,
 } from './panels.js';
 import { initChat, ask, newChat } from './chat.js';
@@ -40,6 +40,7 @@ stage('panels', wirePanels);
 /* ---------- header actions ---------- */
 stage('header', () => {
   $('btnNewChat').addEventListener('click', newChat);
+  $('btnHistory').addEventListener('click', openPastChats);
   $('btnPalette').addEventListener('click', openPalette);
   $('btnSearch').addEventListener('click', () => openSearch());
   $('btnStats').addEventListener('click', openStats);
@@ -86,6 +87,7 @@ async function loadStats() {
 function buildPaletteActions() {
   return [
     { id: 'new', label: 'New chat', group: 'Chat', icon: 'plus', keywords: 'clear reset conversation', run: newChat },
+    { id: 'past', label: 'Past chats', group: 'Chat', icon: 'history', keywords: 'previous conversations archive saved restore', run: openPastChats },
     ...chipActions,
     { id: 'search', label: 'Search notes', group: 'Go to', icon: 'search', keywords: 'find bm25 passages', run: () => openSearch() },
     { id: 'figures', label: 'Find figures', group: 'Go to', icon: 'image', keywords: 'diagram caption gallery', run: () => openSearch({ tab: 'figures' }) },

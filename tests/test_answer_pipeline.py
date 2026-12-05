@@ -15,6 +15,9 @@ RESULT = {"passages": HITS, "diagrams": [], "method": "deep_fusion_rerank",
 
 class AnswerPipelineTests(unittest.TestCase):
     def handler(self):
+        # The answer cache is a cross-call layer by design; each route
+        # under test here must start from a cold cache.
+        webapp._answer_cache_clear()
         handler = webapp.Handler.__new__(webapp.Handler)
         handler._json = Mock()
         handler.send_response = Mock()

@@ -204,8 +204,8 @@ button:disabled, select:disabled { cursor: not-allowed; opacity: 0.6; }
 @media (max-width: 720px) {
   #topbar { padding: 10px 12px; gap: 6px; }
   .actions { gap: 3px; }
-  .new-chat-label, #btnPalette { display: none; }
-  .new-chat { padding: 8px; }
+  .new-chat-label, .past-chats-label, #btnPalette { display: none; }
+  .new-chat, .past-chats { padding: 8px; }
   .brand-txt b { font-size: 13px; }
   .logo { width: 28px; height: 28px; border-radius: 9px; }
   .welcome { margin-top: 0; padding: 12px 4px 20px; gap: 14px; }

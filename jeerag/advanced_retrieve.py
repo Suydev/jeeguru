@@ -59,6 +59,7 @@ from .rerank import convex_combination_fusion
 RRF_K = 60  # RRF constant; higher = less influence from top rank
 MAX_LOOPS = 3  # agentic follow-loop budget
 CONVEX_ALPHA = 0.5  # convex combination: equal weight to BM25 + dense
+MAX_FUSION_VARIANTS = 5  # searched sub-queries per fusion round (was up to 9)
 
 
 # ---------------------------------------------------------------------------
@@ -853,6 +854,35 @@ def _hyde_search(query: str, k: int, kind: str | None, cfg: dict) -> dict:
     }
 
 
+def _variant_tokens(text: str) -> frozenset:
+    return frozenset(re.sub(r"[^\w\s]", " ", text.lower()).split())
+
+
+def dedupe_variants(variants: list[str], cap: int = MAX_FUSION_VARIANTS) -> list[str]:
+    """Drop near-identical sub-queries and cap the searched set.
+
+    Fusion used to search every generated variant: domain expansion, LLM
+    paraphrases, step-back and decomposition stacked up to ~9 BM25
+    searches per round (7 observed live), several of them token-identical
+    or one word apart. A variant is dropped when its token set overlaps a
+    kept variant with Jaccard >= 0.85; survivors are capped, order (and
+    therefore the original query, first) preserved.
+    """
+    kept: list[str] = []
+    kept_tokens: list[frozenset] = []
+    for v in variants:
+        toks = _variant_tokens(v)
+        if not toks:
+            continue
+        if any(len(toks & kt) / len(toks | kt) >= 0.85 for kt in kept_tokens):
+            continue
+        kept.append(v)
+        kept_tokens.append(toks)
+        if len(kept) >= cap:
+            break
+    return kept
+
+
 def _rag_fusion_search(query: str, k: int, kind: str | None, cfg: dict,
                        domain_variants: list[str], fusion: str = "rrf",
                        grade: bool = True) -> dict:
@@ -884,6 +914,9 @@ def _rag_fusion_search(query: str, k: int, kind: str | None, cfg: dict,
         for s in subs:
             if s.lower() != query.lower() and s not in variants:
                 variants.append(s)
+
+    # Cost cap: search only the deduplicated survivors (<= MAX_FUSION_VARIANTS).
+    variants = dedupe_variants(variants)
 
     per_query: list[list[dict]] = []
     for v in variants:

@@ -99,6 +99,37 @@ class FrontendBrowserTests(unittest.TestCase):
         self.expect(page.locator("#welcome")).to_be_visible()
         self.expect(page.locator(".thread")).to_have_count(0)
 
+    def test_past_chats_archive_restore_and_delete(self):
+        page = self.page
+        # the empty state is honest — nothing invented, nothing hidden
+        page.locator("#btnHistory").click()
+        self.expect(page.locator("#drawerTitle")).to_have_text("Past chats")
+        self.expect(page.locator("#drawerBody")).to_contain_text("No past chats yet")
+        page.keyboard.press("Escape")
+        # ask a question (retrieval-only rig: no LLM endpoint configured)
+        page.locator("#q").fill("moment of inertia")
+        page.locator("#q").press("Enter")
+        self.expect(page.locator(".evidence-line.done")).to_be_visible()
+        self.expect(page.locator(".assistant .bubble")).to_contain_text("No LLM endpoint configured")
+        # starting a new chat archives the conversation automatically
+        page.locator("#btnNewChat").click()
+        self.expect(page.locator("#welcome")).to_be_visible()
+        page.locator("#btnHistory").click()
+        row = page.locator(".hist-row")
+        self.expect(row).to_have_count(1)
+        self.expect(row.locator(".hist-title")).to_have_text("moment of inertia")
+        self.expect(row.locator(".hist-meta")).to_contain_text("1 question")
+        # restoring re-renders the exchange through the normal render path
+        row.click()
+        self.expect(page.locator(".qmsg .q-text")).to_have_text("moment of inertia")
+        self.expect(page.locator(".evidence-line.done")).to_be_visible()
+        self.expect(page.locator(".assistant .bubble")).to_contain_text("No LLM endpoint configured")
+        # delete removes the entry for good
+        page.locator("#btnHistory").click()
+        page.locator(".hist-del").click()
+        self.expect(page.locator(".hist-row")).to_have_count(0)
+        self.expect(page.locator("#drawerBody")).to_contain_text("No past chats yet")
+
     def test_mobile_and_desktop_layout_in_both_themes(self):
         for width in (360, 390, 768, 1280):
             for theme in ("dark", "light"):
