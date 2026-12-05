@@ -1,0 +1,124 @@
+import { ArrowUp } from 'lucide-react'
+import { BorderBeam } from 'border-beam'
+import { VoiceBeam } from 'voice-glow'
+
+import { Button } from '@/components/ui/button'
+import { Textarea } from '@/components/ui/textarea'
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+
+export type Mode = 'quick' | 'adaptive' | 'deep'
+export type Scope = 'notes' | 'notes-pyq'
+
+export interface ComposerProps {
+  value: string
+  onValueChange: (v: string) => void
+  mode: Mode
+  onModeChange: (m: Mode) => void
+  scope: Scope
+  onScopeChange: (s: Scope) => void
+  busy: boolean
+  onSend: () => void
+}
+
+/**
+ * Docked composer (DESIGN-DIRECTION §2): raised surface with the solid
+ * interactive border as its boundary — never floating, never a shadow.
+ * While the pipeline runs, a gold border-beam frames it (the one place
+ * the effect carries meaning); voice-glow wraps it as the future Listen
+ * surface, inactive in the shell.
+ */
+export function Composer({
+  value,
+  onValueChange,
+  mode,
+  onModeChange,
+  scope,
+  onScopeChange,
+  busy,
+  onSend,
+}: ComposerProps) {
+  const box = (
+    <div className="rounded-lg border border-input bg-raised">
+      <Textarea
+        value={value}
+        onChange={(e) => onValueChange(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault()
+            onSend()
+          }
+        }}
+        placeholder="Ask anything from your notes…"
+        rows={2}
+        aria-label="Ask a question"
+        className="max-h-40 min-h-[52px] resize-none border-0 bg-transparent text-ui shadow-none focus-visible:ring-0"
+      />
+      <div className="flex flex-wrap items-center gap-2 px-2 pb-2">
+        <ToggleGroup
+          variant="outline"
+          size="sm"
+          spacing={0}
+          value={[mode]}
+          onValueChange={(v) => {
+            const next = (v as string[])[0]
+            if (next) onModeChange(next as Mode)
+          }}
+          aria-label="Retrieval depth"
+        >
+          <ToggleGroupItem value="quick">Quick</ToggleGroupItem>
+          <ToggleGroupItem value="adaptive">Adaptive</ToggleGroupItem>
+          <ToggleGroupItem value="deep">Deep research</ToggleGroupItem>
+        </ToggleGroup>
+
+        <ToggleGroup
+          variant="outline"
+          size="sm"
+          spacing={0}
+          value={[scope]}
+          onValueChange={(v) => {
+            const next = (v as string[])[0]
+            if (next) onScopeChange(next as Scope)
+          }}
+          aria-label="Source scope"
+          className="hidden sm:flex"
+        >
+          <ToggleGroupItem value="notes">Notes</ToggleGroupItem>
+          <ToggleGroupItem value="notes-pyq">Notes + PYQ</ToggleGroupItem>
+        </ToggleGroup>
+
+        <div className="flex-1" />
+
+        <Button
+          onClick={onSend}
+          disabled={busy || value.trim().length === 0}
+          size="sm"
+          aria-label="Send question"
+        >
+          <ArrowUp data-icon="inline-start" />
+          Ask
+        </Button>
+      </div>
+    </div>
+  )
+
+  return (
+    <div className="flex-none border-t border-border bg-background">
+      <div className="mx-auto w-full max-w-[800px] px-3 pt-3 pb-2 sm:px-6">
+        <VoiceBeam active={false}>
+          {busy ? (
+            <BorderBeam colorVariant="gold" active={busy}>
+              {box}
+            </BorderBeam>
+          ) : (
+            box
+          )}
+        </VoiceBeam>
+        <p className="mt-2 hidden text-center text-meta text-ink-3 sm:block">
+          Enter to send · Shift+Enter for a new line · Ctrl+K for commands —
+          grounded in your sources, not infallible. Always check the cited
+          scan.
+        </p>
+      </div>
+    </div>
+  )
+}
