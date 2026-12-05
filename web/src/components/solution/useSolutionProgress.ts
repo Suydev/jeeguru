@@ -1,24 +1,45 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+
 import type { SolutionLanguage } from './types'
 
-const VERSION = 1
+const STORAGE_VERSION = 1
+const LANGUAGE_KEY = `jeerag:solution-language:v${STORAGE_VERSION}`
 
 interface PersistedProgress {
   version: number
   activeIndex: number
   maxUnlockedIndex: number
-  language: SolutionLanguage
-  completedMcqIds: string[]
+  attemptedMcqIds: string[]
 }
 
-function clamp(n: number, min: number, max: number) {
-  return Math.min(max, Math.max(min, n))
+function clamp(value: number, min: number, max: number) {
+  return Math.min(max, Math.max(min, value))
+}
+
+function lastIndex(totalSteps: number) {
+  return Math.max(0, totalSteps - 1)
 }
 
 export function solutionProgressKey(walkId: string) {
-  return `jeerag:interactive-solution:v${VERSION}:${walkId}`
+  return `jeerag:interactive-solution:v${STORAGE_VERSION}:${walkId}`
 }
 
+function readLanguage(): SolutionLanguage {
+  try {
+    return window.localStorage.getItem(LANGUAGE_KEY) === 'hi' ? 'hi' : 'en'
+  } catch {
+    return 'en'
+  }
+}
+
+/**
+ * Walk position, attempted checkpoints and language preference.
+ *
+ * Position is per walk and versioned by walkId; language is global,
+ * because the student's reading preference is not per question.
+ * Storage failures (private browsing, quota) degrade to in-memory state
+ * rather than breaking the walk.
+ */
 export function useSolutionProgress({
   walkId,
   totalSteps,
@@ -30,91 +51,120 @@ export function useSolutionProgress({
 
   const [activeIndex, setActiveIndexState] = useState(0)
   const [maxUnlockedIndex, setMaxUnlockedIndex] = useState(0)
-  const [language, setLanguage] = useState<SolutionLanguage>('en')
-  const [completedMcqIds, setCompletedMcqIds] = useState<Set<string>>(
+  const [attemptedMcqIds, setAttemptedMcqIds] = useState<Set<string>>(
     () => new Set(),
   )
-  const [hasResumableProgress, setHasResumableProgress] = useState(false)
+  const [resumeIndex, setResumeIndex] = useState(0)
+  const [language, setLanguageState] = useState<SolutionLanguage>(readLanguage)
+
+  /** Blocks the save effect until the restore pass for this walk has run. */
+  const hydrated = useRef(false)
 
   useEffect(() => {
+    hydrated.current = false
+    const max = lastIndex(totalSteps)
+
+    let restored: PersistedProgress | null = null
     try {
       const raw = window.localStorage.getItem(storageKey)
-      if (!raw) {
-        setActiveIndexState(0)
-        setMaxUnlockedIndex(0)
-        setLanguage('en')
-        setCompletedMcqIds(new Set())
-        setHasResumableProgress(false)
-        return
+      if (raw) {
+        const parsed = JSON.parse(raw) as Partial<PersistedProgress>
+        if (parsed.version === STORAGE_VERSION) {
+          restored = {
+            version: STORAGE_VERSION,
+            activeIndex: clamp(Number(parsed.activeIndex ?? 0) || 0, 0, max),
+            maxUnlockedIndex: clamp(
+              Number(parsed.maxUnlockedIndex ?? 0) || 0,
+              0,
+              max,
+            ),
+            attemptedMcqIds: Array.isArray(parsed.attemptedMcqIds)
+              ? parsed.attemptedMcqIds.filter(
+                  (id): id is string => typeof id === 'string',
+                )
+              : [],
+          }
+        }
       }
-
-      const parsed = JSON.parse(raw) as Partial<PersistedProgress>
-      if (parsed.version !== VERSION) return
-
-      const max = Math.max(0, totalSteps - 1)
-      const nextActive = clamp(Number(parsed.activeIndex ?? 0), 0, max)
-      const nextUnlocked = clamp(
-        Number(parsed.maxUnlockedIndex ?? nextActive),
-        0,
-        max,
-      )
-
-      setActiveIndexState(nextActive)
-      setMaxUnlockedIndex(Math.max(nextActive, nextUnlocked))
-      setLanguage(parsed.language === 'hi' ? 'hi' : 'en')
-      setCompletedMcqIds(new Set(parsed.completedMcqIds ?? []))
-      setHasResumableProgress(nextActive > 0 || nextUnlocked > 0)
     } catch {
-      setHasResumableProgress(false)
+      restored = null
     }
+
+    const nextActive = restored?.activeIndex ?? 0
+    const nextUnlocked = Math.max(nextActive, restored?.maxUnlockedIndex ?? 0)
+
+    setActiveIndexState(nextActive)
+    setMaxUnlockedIndex(nextUnlocked)
+    setAttemptedMcqIds(new Set(restored?.attemptedMcqIds ?? []))
+    setResumeIndex(nextActive)
+    hydrated.current = true
   }, [storageKey, totalSteps])
 
   useEffect(() => {
-    const payload: PersistedProgress = {
-      version: VERSION,
-      activeIndex,
-      maxUnlockedIndex,
-      language,
-      completedMcqIds: Array.from(completedMcqIds),
+    if (!hydrated.current) return
+    try {
+      const payload: PersistedProgress = {
+        version: STORAGE_VERSION,
+        activeIndex,
+        maxUnlockedIndex,
+        attemptedMcqIds: Array.from(attemptedMcqIds),
+      }
+      window.localStorage.setItem(storageKey, JSON.stringify(payload))
+    } catch {
+      // Keep walking; position simply will not survive this session.
     }
-    window.localStorage.setItem(storageKey, JSON.stringify(payload))
-  }, [activeIndex, completedMcqIds, language, maxUnlockedIndex, storageKey])
+  }, [activeIndex, attemptedMcqIds, maxUnlockedIndex, storageKey])
+
+  const setLanguage = useCallback((next: SolutionLanguage) => {
+    setLanguageState(next)
+    try {
+      window.localStorage.setItem(LANGUAGE_KEY, next)
+    } catch {
+      // Preference stays for this session only.
+    }
+  }, [])
 
   const setActiveIndex = useCallback(
-    (idx: number) => {
-      const safe = clamp(idx, 0, Math.max(0, totalSteps - 1))
+    (index: number) => {
+      const safe = clamp(index, 0, lastIndex(totalSteps))
       setActiveIndexState(safe)
-      setMaxUnlockedIndex((v) => Math.max(v, safe))
+      setMaxUnlockedIndex((prev) => Math.max(prev, safe))
     },
     [totalSteps],
   )
 
   const goBack = useCallback(() => {
-    setActiveIndex((activeIndex || 0) - 1)
+    setActiveIndex(activeIndex - 1)
   }, [activeIndex, setActiveIndex])
 
   const goNext = useCallback(() => {
-    setActiveIndex((activeIndex || 0) + 1)
+    setActiveIndex(activeIndex + 1)
   }, [activeIndex, setActiveIndex])
 
   const startOver = useCallback(() => {
     setActiveIndexState(0)
     setMaxUnlockedIndex(0)
-    setCompletedMcqIds(new Set())
-    setHasResumableProgress(false)
+    setAttemptedMcqIds(new Set())
+    setResumeIndex(0)
   }, [])
 
   const resume = useCallback(() => {
-    setActiveIndex(maxUnlockedIndex)
-  }, [maxUnlockedIndex])
+    setActiveIndex(Math.max(resumeIndex, maxUnlockedIndex))
+  }, [maxUnlockedIndex, resumeIndex, setActiveIndex])
 
-  const markMcqComplete = useCallback((id: string) => {
-    setCompletedMcqIds((prev) => {
+  const markMcqAttempted = useCallback((id: string) => {
+    setAttemptedMcqIds((prev) => {
+      if (prev.has(id)) return prev
       const next = new Set(prev)
       next.add(id)
       return next
     })
   }, [])
+
+  const isMcqAttempted = useCallback(
+    (id: string) => attemptedMcqIds.has(id),
+    [attemptedMcqIds],
+  )
 
   return {
     activeIndex,
@@ -124,10 +174,11 @@ export function useSolutionProgress({
     goNext,
     startOver,
     resume,
-    hasResumableProgress,
+    /** True when a previous session left the student past step 1. */
+    canResume: resumeIndex > 0 && activeIndex !== resumeIndex,
     language,
     setLanguage,
-    completedMcqIds,
-    markMcqComplete,
+    markMcqAttempted,
+    isMcqAttempted,
   }
 }

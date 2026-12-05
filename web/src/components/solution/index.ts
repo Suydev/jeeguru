@@ -1,13 +1,14 @@
-export { InteractiveSolutionWalk } from './InteractiveSolutionWalk'
-export { SolutionStepCard } from './SolutionStepCard'
-export { MCQStep } from './MCQStep'
+export { SolutionStep } from './SolutionStep'
+export { SolutionMcqStep } from './SolutionMcqStep'
+export { SolutionRichText } from './SolutionRichText'
 export { StuckBranchView } from './StuckBranchView'
 export {
   useSolutionProgress,
   solutionProgressKey,
 } from './useSolutionProgress'
 export type {
-  InteractiveSolutionWalk as InteractiveSolutionWalkData,
+  InteractiveSolutionWalkData,
+  InteractiveSolutionWalkProps,
   SolutionStep as SolutionStepData,
   SolutionMcqStep as SolutionMcqStepData,
   SolutionDiagram,
