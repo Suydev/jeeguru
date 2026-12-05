@@ -31,7 +31,7 @@ function CorpusPill() {
       className="ml-1 hidden items-center rounded-full border border-border bg-raised px-2.5 py-1 font-mono text-meta text-ink-2 tabular-nums lg:inline-flex"
       title="Indexed on this device"
     >
-      {nf.format(stats.pdfs)} PDFs · {nf.format(stats.pages)} pages ·{' '}
+      {nf.format(stats.files)} PDFs · {nf.format(stats.pages)} pages ·{' '}
       {nf.format(stats.diagrams)} diagrams
     </span>
   )

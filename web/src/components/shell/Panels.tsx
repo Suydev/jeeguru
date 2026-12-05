@@ -25,13 +25,6 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog'
 import { Label } from '@/components/ui/label'
-import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle,
-} from '@/components/ui/sheet'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Switch } from '@/components/ui/switch'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
@@ -103,44 +96,6 @@ export function CommandPalette({
         </CommandList>
       </Command>
     </CommandDialog>
-  )
-}
-
-/* ————— Past chats (Sheet) ————— */
-
-export function PastChatsSheet({
-  open,
-  onOpenChange,
-}: {
-  open: boolean
-  onOpenChange: (open: boolean) => void
-}) {
-  return (
-    <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent side="right" className="w-[86vw] sm:max-w-sm">
-        <SheetHeader>
-          <SheetTitle>Past chats</SheetTitle>
-          <SheetDescription>
-            Conversations are kept on this device.
-          </SheetDescription>
-        </SheetHeader>
-        <div className="px-4 pb-6">
-          <p className="text-ui text-ink-2">
-            No past chats yet. When you start a new chat, the previous one is
-            archived here — title, date and length — and restores exactly as
-            it was.
-          </p>
-          <div className="mt-6 space-y-3" aria-hidden>
-            <Skeleton className="h-12 w-full" />
-            <Skeleton className="h-12 w-4/5" />
-            <Skeleton className="h-12 w-3/5" />
-          </div>
-          <p className="mt-3 text-meta text-ink-3">
-            Preview of the archived-chat rows (Phase 3 wires the real store).
-          </p>
-        </div>
-      </SheetContent>
-    </Sheet>
   )
 }
 

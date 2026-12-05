@@ -1,75 +1,73 @@
 import { useEffect, useState } from 'react'
 
+import { fetchHealth } from '@/lib/api'
+
 export interface CorpusStats {
-  pdfs: number
+  files: number
   pages: number
   diagrams: number
 }
 
-type State =
-  | { status: 'loading'; stats: null }
-  | { status: 'ready'; stats: CorpusStats }
-  | { status: 'unavailable'; stats: null }
+export type CorpusState =
+  | { status: 'loading'; stats: null; llmConfigured: boolean | null }
+  | { status: 'ready'; stats: CorpusStats; llmConfigured: boolean | null }
+  | { status: 'unavailable'; stats: null; llmConfigured: boolean | null }
 
-function readNumber(source: Record<string, unknown>, keys: string[]) {
-  for (const key of keys) {
-    const value = source[key]
-    if (typeof value === 'number' && Number.isFinite(value) && value >= 0) {
-      return value
-    }
-  }
-  return null
+function finite(n: unknown): n is number {
+  return typeof n === 'number' && Number.isFinite(n) && n >= 0
 }
 
 /**
- * Real corpus counts from the backend. The index is rebuilt whenever notes
- * are added, so these numbers are never hard-coded in the UI. When the
- * endpoint is missing or malformed the hook reports `unavailable` and the
- * caller renders nothing — no invented totals.
+ * Real index counts from /api/health. The index is rebuilt whenever notes
+ * are added, so these numbers are never hard-coded. A missing endpoint or
+ * an unexpected body reports 'unavailable' and the caller renders nothing —
+ * never a remembered or invented total.
  */
-export function useCorpusStats(): State {
-  const [state, setState] = useState<State>({ status: 'loading', stats: null })
+export function useCorpusStats(): CorpusState {
+  const [state, setState] = useState<CorpusState>({
+    status: 'loading',
+    stats: null,
+    llmConfigured: null,
+  })
 
   useEffect(() => {
     const ctrl = new AbortController()
 
-    const run = async () => {
+    void (async () => {
       try {
-        const res = await fetch('/api/health', {
-          signal: ctrl.signal,
-          headers: { accept: 'application/json' },
+        const health = await fetchHealth(ctrl.signal)
+        const index = health.index
+        const llmConfigured =
+          typeof health.llm?.configured === 'boolean'
+            ? health.llm.configured
+            : null
+
+        if (
+          !index ||
+          !finite(index.files) ||
+          !finite(index.pages) ||
+          !finite(index.diagrams)
+        ) {
+          setState({ status: 'unavailable', stats: null, llmConfigured })
+          return
+        }
+
+        setState({
+          status: 'ready',
+          stats: {
+            files: index.files,
+            pages: index.pages,
+            diagrams: index.diagrams,
+          },
+          llmConfigured,
         })
-        if (!res.ok) {
-          setState({ status: 'unavailable', stats: null })
-          return
-        }
-
-        const raw = (await res.json()) as Record<string, unknown>
-        const nested =
-          raw.corpus && typeof raw.corpus === 'object'
-            ? (raw.corpus as Record<string, unknown>)
-            : raw.index && typeof raw.index === 'object'
-              ? (raw.index as Record<string, unknown>)
-              : raw
-
-        const pdfs = readNumber(nested, ['pdfs', 'files', 'documents'])
-        const pages = readNumber(nested, ['pages', 'page_count'])
-        const diagrams = readNumber(nested, ['diagrams', 'figures'])
-
-        if (pdfs === null || pages === null || diagrams === null) {
-          setState({ status: 'unavailable', stats: null })
-          return
-        }
-
-        setState({ status: 'ready', stats: { pdfs, pages, diagrams } })
       } catch {
         if (!ctrl.signal.aborted) {
-          setState({ status: 'unavailable', stats: null })
+          setState({ status: 'unavailable', stats: null, llmConfigured: null })
         }
       }
-    }
+    })()
 
-    void run()
     return () => ctrl.abort()
   }, [])
 

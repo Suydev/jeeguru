@@ -16,6 +16,7 @@ import { TopBar } from '@/components/shell/TopBar'
 import { streamChat } from '@/lib/api'
 import { prepareAnswer } from '@/lib/answerPipeline'
 import type { ExchangeData } from '@/lib/exchange'
+import { useChatStore } from '@/lib/useChatStore'
 import type { OrbState } from 'thinking-orbs'
 
 const PanelsMount = lazy(async () => {
@@ -114,6 +115,7 @@ function Shell() {
   const [mode, setMode] = useState<Mode>('adaptive')
   const [scope, setScope] = useState<Scope>('notes-pyq')
   const [exchanges, setExchanges] = useState<ExchangeData[]>([])
+  const store = useChatStore()
   const controllers = useRef(new Map<number, AbortController>())
   const nextId = useRef(1)
   const composerRef = useRef<HTMLTextAreaElement>(null)
@@ -130,6 +132,11 @@ function Shell() {
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [])
+
+  // Autosave the live chat to this device's store (debounced inside).
+  useEffect(() => {
+    store.remember(exchanges)
+  }, [exchanges, store])
 
   const patch = useCallback(
     (id: number, fn: (e: ExchangeData) => ExchangeData) => {
@@ -336,11 +343,19 @@ function Shell() {
 
   const newChat = () => {
     stopRunning()
+    store.startNewChat(exchanges)
     setExchanges([])
     setDraft('')
-    toast('Started a new chat', {
-      description: 'The previous chat was archived to Past chats.',
-    })
+    toast('Started a new chat')
+  }
+
+  const restoreChat = (id: string) => {
+    const chat = store.openChat(id)
+    if (chat) {
+      stopRunning()
+      setExchanges(chat.exchanges)
+      nextId.current = Math.max(0, ...chat.exchanges.map((e) => e.id)) + 1
+    }
   }
 
   const openSourcesFor = useCallback(
@@ -485,6 +500,13 @@ function Shell() {
             sourcesFocusKey={sourcesTarget?.focusKey ?? null}
             onMarkChecked={markChecked}
             onNewChat={newChat}
+            chats={store.chats}
+            activeChatId={store.activeId}
+            chatsEvicted={store.evictedCount}
+            chatStorageAvailable={store.storageAvailable}
+            onOpenChat={restoreChat}
+            onDeleteChat={store.deleteChat}
+            onClearChats={store.clearAll}
           />
         </Suspense>
       )}

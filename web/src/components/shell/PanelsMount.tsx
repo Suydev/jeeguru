@@ -1,12 +1,13 @@
 import {
   CommandPalette,
-  PastChatsSheet,
   SettingsDialog,
   StatsDialog,
 } from '@/components/shell/Panels'
+import { PastChatsSheet } from '@/components/shell/PastChatsSheet'
 import { SourcesPanel } from '@/components/shell/SourcesPanel'
 import type { ChatContext } from '@/lib/api'
 import type { Citation } from '@/lib/answerPipeline'
+import type { ChatSummary } from '@/lib/chatStore'
 
 export interface PanelsMountProps {
   paletteOpen: boolean
@@ -25,13 +26,19 @@ export interface PanelsMountProps {
   sourcesFocusKey: string | null
   onMarkChecked: (key: string) => void
   onNewChat: () => void
+  chats: ChatSummary[]
+  activeChatId: string
+  chatsEvicted: number
+  chatStorageAvailable: boolean
+  onOpenChat: (id: string) => void
+  onDeleteChat: (id: string) => void
+  onClearChats: () => void
 }
 
 /**
  * All overlay surfaces in one lazy chunk: dialogs, the palette, the
  * sheet and the sources panel are on-demand UI, so none of their code
- * (cmdk, Base UI overlays, img-fx, voice-glow) rides in the shell
- * chunk. App mounts this on the first open request.
+ * rides in the shell chunk. App mounts this on the first open request.
  */
 export default function PanelsMount(props: PanelsMountProps) {
   return (
@@ -47,6 +54,13 @@ export default function PanelsMount(props: PanelsMountProps) {
       <PastChatsSheet
         open={props.pastChatsOpen}
         onOpenChange={props.onPastChatsChange}
+        chats={props.chats}
+        activeId={props.activeChatId}
+        evictedCount={props.chatsEvicted}
+        storageAvailable={props.chatStorageAvailable}
+        onOpenChat={props.onOpenChat}
+        onDeleteChat={props.onDeleteChat}
+        onClearAll={props.onClearChats}
       />
       <StatsDialog open={props.statsOpen} onOpenChange={props.onStatsChange} />
       <SettingsDialog
