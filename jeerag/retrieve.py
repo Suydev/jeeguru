@@ -64,21 +64,35 @@ def search(question: str, k: int | None = None, kind: str | None = None):
 
 
 def related_pyq(question: str, k: int = 4, limit: int = 3):
-    """Past-year-question / official-key chunks that clearly match a question.
+    """Past-year-question / official-key chunks that plausibly match.
 
     Searches ``kind='pyq'`` only — official JEE papers and answer keys fetched
     via ``python -m jeerag.pyq_sources`` and indexed with ``--kind pyq``.  fts5
-    bm25 scores are lower-is-better (negative); rows at the constant fallback
-    score -9.0 are topic-name guesses and are used only when nothing stronger
-    matched.  Returns ``[]`` when nothing plausibly matches so note-only
-    questions don't get PYQ noise injected.
+    bm25 scores are lower-is-better (negative).  These hits are CANDIDATES
+    only — the relevance floor below drops the junk, and the generating LLM
+    makes the final call on which (if any) appear with its answer (see
+    ``webapp.parse_pyq_choice``):
+
+    * rows at the constant fallback score -9.0 are topic-name GUESSES from
+      :func:`search`, not matches — always dropped;
+    * if the best genuine match is very weak (score above -2.5), nothing
+      plausibly matches — return ``[]``;
+    * hits far weaker than the best (score above 35% of the best score's
+      magnitude) are cut — lexical overlap tails are how unrelated papers
+      (an AC-resonance question under a Bernoulli answer) got stapled on.
     """
-    hits = [h for h in search(question, k=k, kind="pyq") if h["score"] < 0]
-    strong = [h for h in hits if h["score"] != -9.0] or hits
-    strong.sort(key=lambda h: h["score"])
+    hits = [h for h in search(question, k=k, kind="pyq")
+            if h["score"] < 0 and h["score"] != -9.0]
+    if not hits:
+        return []
+    hits.sort(key=lambda h: h["score"])
+    best = hits[0]["score"]
+    if best > -2.5:
+        return []
+    keep = [h for h in hits if h["score"] <= best * 0.35]
     return [{"file": h["file"], "page": h["page"], "topic": h["topic"],
              "score": h["score"], "text": h["text"][:280]}
-            for h in strong[:limit]]
+            for h in keep[:limit]]
 
 
 def build_context(hits, max_chars=9000):

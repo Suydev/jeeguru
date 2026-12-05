@@ -6,12 +6,13 @@ import json
 import mimetypes
 import os
 import re
+import shutil
 import tempfile
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import parse_qs, quote, urlparse
 
 from . import __version__
 from . import config, retrieve, advanced_retrieve, speech
@@ -241,7 +242,11 @@ def metrics_snapshot() -> dict:
 
 
 def pdf_path_for(name):
-    """Resolve an indexed PDF by file name (absolute path, else notes_dir)."""
+    """Resolve an indexed PDF by file name (absolute path, else notes_dir).
+
+    Hosted builds carry no corpus on disk, so as a last resort the PDF is
+    fetched on demand from the public repo and cached (see _fetch_repo_pdf)
+    — page images then render for notes and papers alike."""
     con = retrieve.connect()
     row = con.execute("SELECT path FROM files WHERE file=?", (name,)).fetchone()
     con.close()
@@ -250,7 +255,115 @@ def pdf_path_for(name):
         if p.exists():
             return p
     p = Path(config.load()["notes_dir"]) / name
-    return p if p.exists() else None
+    if p.exists():
+        return p
+    return _fetch_repo_pdf(name)
+
+
+# --- on-demand PDF fetch ----------------------------------------------------
+# The corpus PDFs are public in the GitHub repo (notes/, papers/). When a
+# page image is requested for a file that isn't on local disk, fetch just
+# that one PDF, cache it under the data dir (/tmp on the hosted build, so
+# the cache is per warm instance), and render from the cache thereafter.
+# Failures are negatively cached for a few minutes so a missing file
+# doesn't trigger a download attempt on every page view.
+_REPO_RAW = "https://raw.githubusercontent.com/Suydev/jeerag/master"
+_REPO_CDN = "https://cdn.jsdelivr.net/gh/Suydev/jeerag@master"
+_PDF_CACHE_MAX_BYTES = 350 * 1024 * 1024
+_PDF_FETCH_FAIL_TTL = 600  # seconds
+_pdf_fetch_locks: dict[str, threading.Lock] = {}
+_pdf_fetch_locks_guard = threading.Lock()
+_pdf_fetch_failed: dict[str, float] = {}
+
+
+def _pdf_cache_dir() -> Path:
+    d = DATA_DIR / "pdf-cache"
+    d.mkdir(parents=True, exist_ok=True)
+    return d
+
+
+def _repo_candidates(name: str, kind: str | None) -> list[str]:
+    """Repo-relative paths a corpus file can live at, most likely first."""
+    enc = quote(name)
+    if kind == "notes":
+        return [f"notes/{enc}"]
+    if kind == "pyq":
+        out = [f"papers/jee-main/{enc}"]
+        m = re.search(r"(20\d{2})", name)
+        if m:
+            out.append(f"papers/jee-adv/{m.group(1)}/{enc}")
+        out += [f"papers/jee-adv/Books/{enc}", f"papers/jee-adv/{enc}",
+                f"papers/{enc}"]
+        return out
+    return [f"notes/{enc}", f"papers/jee-main/{enc}", f"papers/{enc}"]
+
+
+def _pdf_cache_evict() -> None:
+    try:
+        files = sorted((p for p in _pdf_cache_dir().glob("*.pdf")),
+                       key=lambda p: p.stat().st_mtime)
+        total = sum(p.stat().st_size for p in files)
+        for p in files:
+            if total <= _PDF_CACHE_MAX_BYTES:
+                break
+            total -= p.stat().st_size
+            p.unlink(missing_ok=True)
+    except Exception:
+        pass
+
+
+def _fetch_repo_pdf(name: str):
+    """Download one corpus PDF from the public repo into the local cache.
+
+    Returns the cached Path, or None when no candidate URL serves a valid
+    PDF. Concurrent requests for the same file share one download."""
+    if not name or "/" in name or "\\" in name:
+        return None
+    dest = _pdf_cache_dir() / name
+    if dest.exists() and dest.stat().st_size > 0:
+        return dest
+    failed_at = _pdf_fetch_failed.get(name)
+    if failed_at and time.time() - failed_at < _PDF_FETCH_FAIL_TTL:
+        return None
+    with _pdf_fetch_locks_guard:
+        lock = _pdf_fetch_locks.setdefault(name, threading.Lock())
+    with lock:
+        if dest.exists() and dest.stat().st_size > 0:
+            return dest
+        kind = None
+        try:
+            con = retrieve.connect()
+            row = con.execute("SELECT kind FROM files WHERE file=?",
+                              (name,)).fetchone()
+            con.close()
+            kind = row["kind"] if row else None
+        except Exception:
+            pass
+        import urllib.request
+        for rel in _repo_candidates(name, kind):
+            for base in (_REPO_RAW, _REPO_CDN):
+                tmp = None
+                try:
+                    req = urllib.request.Request(
+                        f"{base}/{rel}",
+                        headers={"User-Agent": "jeerag-page-renderer"})
+                    with urllib.request.urlopen(req, timeout=60) as resp:
+                        head = resp.read(5)
+                        if head != b"%PDF-":
+                            continue
+                        tmp = dest.with_name(dest.name + ".part")
+                        with open(tmp, "wb") as fh:
+                            fh.write(head)
+                            shutil.copyfileobj(resp, fh, 1024 * 256)
+                    tmp.replace(dest)
+                    _pdf_cache_evict()
+                    return dest
+                except Exception:
+                    if tmp is not None:
+                        tmp.unlink(missing_ok=True)
+                    continue
+        _pdf_fetch_failed[name] = time.time()
+        return None
 
 
 def render_page(name, page, dpi=PAGE_DPI):
@@ -517,8 +630,47 @@ def build_messages(question: str, history, cfg: dict, ctx_text: str, diags,
                  "official JEE papers; 'Answer Qn: XYZ' lines are the official "
                  "final answers — cite them as (filename, p.N)):\n"
                  + "\n".join(lines) + "\n\n")
+        # Retrieval proposes; the model decides. Only the named candidates
+        # are rendered as practice cards under the answer — an unnamed or
+        # absent choice means the student sees no PYQs at all.
+        user += ("DECIDE THE PRACTICE SET: after your final answer block, "
+                 "print exactly one line 'PYQ-CHOICE: <file> p.<page>' "
+                 "(multiple entries separated by '; ') naming ONLY the "
+                 "past-year questions above that genuinely practise the "
+                 "concept this answer teaches — same topic, same method. "
+                 "Shared words are not enough. If none genuinely fit, print "
+                 "'PYQ-CHOICE: none'. Never name a file or page that is not "
+                 "listed above.\n\n")
+    user += ("Never replace an equation, symbol or value with a placeholder "
+             "token (P4, C0, ρ0 and the like standing where maths belongs) — "
+             "always write the real LaTeX, reconstructing clean maths from "
+             "the garbled OCR when needed.\n\n")
     messages.append({"role": "user", "content": user + f"QUESTION: {question}"})
     return messages
+
+
+_PYQ_CHOICE_RE = re.compile(r"^PYQ-CHOICE:\s*(.+?)\s*$", re.M)
+_PYQ_PICK_RE = re.compile(r"(.+?\.pdf)\s+p\.(\d{1,4})", re.I)
+
+
+def parse_pyq_choice(answer: str, candidates: list):
+    """Split the model's PYQ-CHOICE line off a finished answer.
+
+    Returns ``(clean_answer, chosen)`` — chosen is the sublist of
+    ``candidates`` the model named (a pick counts only when its file AND
+    page match a real candidate; anything invented is ignored). No line,
+    or 'none', means no PYQs are shown with the answer: retrieval
+    proposes, the LLM decides, and undecided means none."""
+    if not answer:
+        return answer, []
+    m = _PYQ_CHOICE_RE.search(answer)
+    if not m:
+        return answer, []
+    clean = (answer[:m.start()] + answer[m.end():]).strip()
+    named = {(f.strip(), int(p)) for f, p in _PYQ_PICK_RE.findall(m.group(1))}
+    chosen = [c for c in candidates
+              if (c["file"], int(c["page"])) in named]
+    return clean, chosen
 
 
 def _max_tokens(cfg: dict):
@@ -968,16 +1120,24 @@ class Handler(BaseHTTPRequestHandler):
             messages = build_messages(question, body.get("history") or [],
                                       cfg, ctx, diags, pyq=pyq, evidence=res.get("evidence"))
             temp = float(cfg.get("llm_temperature", 0.2))
-            out["answer"] = "".join(
+            raw = "".join(
                 llm_manager(cfg).chat(messages, temp, _max_tokens(cfg))).strip()
-        except Exception as e:
+            clean, chosen = parse_pyq_choice(raw, pyq)
+            out["answer"] = clean
+            out["pyq_candidates"] = pyq
+            out["pyq"] = chosen
+        except Exception:
             # Retrieval succeeded — degrade to passages-only (like the
             # no-LLM case above) instead of surfacing a raw provider error.
+            # The note stays student-facing: no internal error class names.
             out["generation_failed"] = True
-            out["note"] = (f"answer generation unavailable "
-                           f"({type(e).__name__}: {e}) — passages only")
+            out["note"] = "answer generation unavailable — passages only"
         if cache_key and out.get("answer"):
-            _answer_cache_put(cache_key, {"ctx": res, "answer": out["answer"]})
+            # Cache the answer with the CHOSEN pyq set, so a hit replays
+            # the same practice cards the original response carried.
+            cache_ctx = {**res, "pyq": out["pyq"],
+                         "pyq_candidates": out.get("pyq_candidates", pyq)}
+            _answer_cache_put(cache_key, {"ctx": cache_ctx, "answer": out["answer"]})
         self._json(out)
 
     def chat_stream(self, body):
@@ -1018,7 +1178,9 @@ class Handler(BaseHTTPRequestHandler):
             from .tracker import log_query
             log_query(question, ctx.get("passages", []), "chat")
             send("delta", {"t": cache_hit["answer"]})
-            send("done", {})
+            # The cached ctx's pyq IS the chosen set (see answer_json).
+            send("done", {"pyq_choice": [{"file": p["file"], "page": p["page"]}
+                                         for p in ctx.get("pyq", [])]})
             return
         try:
             res = answer_retrieval(question, cfg, body, on_progress=progress)
@@ -1168,18 +1330,24 @@ class Handler(BaseHTTPRequestHandler):
             if use_tools and tool_rounds > 0 and not delivered:
                 send("delta", {"t": "(tool results could not be turned into an answer by the model)\n"})
 
-            if cache_key and stream_ok:
-                full = "".join(answer_parts)
-                if full.strip():
-                    _answer_cache_put(cache_key, {"ctx": res, "answer": full})
+            full = "".join(answer_parts)
+            clean, chosen = parse_pyq_choice(full, pyq)
+            if cache_key and stream_ok and clean.strip():
+                cache_ctx = {**res, "pyq": chosen,
+                             "pyq_candidates": pyq}
+                _answer_cache_put(cache_key, {"ctx": cache_ctx, "answer": clean})
             _metrics_inc("llm_latency_ms", (time.time() - llm_t0) * 1000)
-            send("done", {})
+            send("done", {"pyq_choice": [{"file": c["file"], "page": c["page"]}
+                                         for c in chosen]})
         except SystemExit:
             raise
-        except Exception as e:
+        except Exception:
             _metrics_inc("requests_errors")
             _metrics_inc("llm_requests_errors")
-            send("error", {"message": f"{type(e).__name__}: {e}"})
+            # Student-facing only — internal error class names never
+            # reach the answer area (the client renders its outage state).
+            send("error", {"message": "The teacher can't be reached right "
+                                      "now — please try again in a moment."})
 
 
 def serve(port=None):
