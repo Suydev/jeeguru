@@ -7,7 +7,7 @@ name = "jeerag"
 version = "0.1.0"
 description = "RAG over scanned JEE physics/maths notes: BM25 search, diagram crops, MCP server, web chat"
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 license = { file = "LICENSE" }
 authors = [{ name = "suydev" }]
 keywords = ["rag", "mcp", "retrieval", "ocr", "physics", "jee"]
@@ -21,6 +21,7 @@ dependencies = [
     "pillow>=10.0",
     "numpy>=1.24",
     "pytesseract>=0.3.10",
+    "edge-tts==7.4.2",
 ]
 
 [project.optional-dependencies]
