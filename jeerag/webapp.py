@@ -1052,6 +1052,8 @@ class Handler(BaseHTTPRequestHandler):
             self.answer_json(body)
         elif u.path == "/api/tts":
             self.tts_route(body)
+        elif u.path == "/api/solution-walk":
+            self.solution_walk_route(body)
         elif u.path == "/api/contextualize_index":
             lim = body.get("limit")
             try:
@@ -1079,6 +1081,35 @@ class Handler(BaseHTTPRequestHandler):
             self._json({"ok": ok, "deleted": bool(ok)}, 200 if ok else 404)
         else:
             self.send_error(404)
+
+    def solution_walk_route(self, body):
+        """POST /api/solution-walk — Interactive Solution walk for one answer.
+
+        Body: {question, answer, passages?, scope?}. The walk is a second
+        pass over the answer's own evidence — see jeerag.walk. Status codes
+        carry the honest states the frontend parses: 400 for a malformed
+        request, 501 when no teacher is configured (walks unsupported on
+        this server), 502 when generation itself failed.
+        """
+        _metrics_inc("requests_total")
+        from . import walk as walk_mod
+        cfg = config.load()
+        try:
+            self._json(walk_mod.walk_for_request(body, cfg))
+        except ValueError as e:
+            _metrics_inc("requests_errors")
+            self._json({"error": str(e)}, 400)
+        except RuntimeError as e:
+            _metrics_inc("requests_errors")
+            msg = str(e)
+            if msg == "no_llm":
+                # 501: the frontend reads this as "this server does not
+                # generate walks", not as a failure to retry.
+                self._json(
+                    {"error": "No teacher is configured, so step-by-step "
+                              "walks cannot be generated."}, 501)
+            else:
+                self._json({"error": msg}, 502)
 
     def answer_json(self, body):
         """POST /api/answer — one-shot JSON RAG answer (curl / scripting / agents).
