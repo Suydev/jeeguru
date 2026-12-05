@@ -1,0 +1,9 @@
+# Corpus files are NOT bundled into the Vercel function (500 MB limit).
+# They stay in the repo as the source of truth and are reached at runtime:
+# - data/index.db is small and stays bundled (cold start copies it), but the
+#   diagram PNGs are served via the /diagrams jsDelivr rewrite in vercel.json
+# - notes/ and papers/ PDFs are fetched on demand from this repo by
+#   jeerag's /pdfpage renderer; vercel_app.py points notes_dir at /tmp
+notes/
+papers/
+data/diagrams/
