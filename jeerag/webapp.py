@@ -684,7 +684,11 @@ class Handler(BaseHTTPRequestHandler):
             out["answer"] = "".join(
                 llm_manager(cfg).chat(messages, temp, _max_tokens(cfg))).strip()
         except Exception as e:
-            out["error"] = f"{type(e).__name__}: {e}"
+            # Retrieval succeeded — degrade to passages-only (like the
+            # no-LLM case above) instead of surfacing a raw provider error.
+            out["generation_failed"] = True
+            out["note"] = (f"answer generation unavailable "
+                           f"({type(e).__name__}: {e}) — passages only")
         self._json(out)
 
     def chat_stream(self, body):

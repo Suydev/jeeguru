@@ -38,6 +38,20 @@ class McpRagAnswerTests(unittest.TestCase):
         self.assertIn("Selected evidence on limiting friction.", prompt)
         self.assertIn("selected.pdf", prompt)
 
+    def test_answer_degrades_to_passages_when_generation_fails(self):
+        manager = Mock()
+        manager.chat.side_effect = RuntimeError("no provider produced output")
+        with patch.object(mcp_server.retrieve.config, "load", return_value=CFG), \
+             patch.object(mcp_server.advanced_retrieve, "advanced_search",
+                          return_value=dict(RESULT)), \
+             patch("jeerag.llm.manager.llm_manager", return_value=manager):
+            out = mcp_server.t_rag_answer("friction", k=4)
+        self.assertEqual(out["passages"], HITS)
+        self.assertIsNone(out["answer"])
+        self.assertTrue(out["generation_failed"])
+        self.assertIn("answer generation unavailable", out["note"])
+        self.assertNotIn("error", out)
+
     def test_offline_answer_has_no_llm_note_and_evidence(self):
         with patch.object(mcp_server.retrieve.config, "load", return_value={}), \
              patch.object(mcp_server.advanced_retrieve, "advanced_search",

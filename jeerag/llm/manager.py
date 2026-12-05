@@ -165,7 +165,7 @@ class LLMManager:
         self,
         messages: list[dict],
         temperature: float | None = None,
-        max_tokens: int = 512,
+        max_tokens: int = 8192,
     ) -> str:
         return "".join(self.chat(messages, temperature, max_tokens)).strip()
 

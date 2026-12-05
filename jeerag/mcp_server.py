@@ -31,6 +31,7 @@ Resources
 from __future__ import annotations
 
 import base64
+import inspect
 import json
 import sys
 import time
@@ -275,7 +276,11 @@ def t_rag_answer(question: str, k: int = 8):
             messages, float(cfg.get("llm_temperature", 0.2)),
             int(mt) if mt else None)).strip()
     except Exception as e:
-        out["error"] = f"{type(e).__name__}: {e}"
+        # Retrieval succeeded — degrade to passages-only (like the
+        # no-LLM case above) instead of surfacing a raw provider error.
+        out["generation_failed"] = True
+        out["note"] = (f"answer generation unavailable "
+                       f"({type(e).__name__}: {e}) — passages only")
     return out
 
 
@@ -642,19 +647,35 @@ def run_sdk():
             return run_stdio()
     server = _Server("jeerag", instructions=INSTRUCTIONS)
     for name, spec in TOOLS.items():
-        def _wrap(_fn=spec["fn"], **_kw):
-            out = _fn(**_kw)
-            if isinstance(out, dict) and "__image__" in out:
-                from mcp.types import ImageContent
-                return ImageContent(type="image",
-                                    data=base64.b64encode(out["__image__"].read_bytes()).decode(),
-                                    mimeType="image/png")
-            return out
-
-        _wrap.__name__ = name
-        _wrap.__doc__ = spec["description"]
-        server.tool(name=name)(_wrap)
+        server.tool(name=name)(_sdk_tool(name, spec))
     server.run()
+
+
+def _sdk_tool(name, spec):
+    """Build the SDK-facing callable for one TOOLS entry.
+
+    A factory rather than a ``_fn`` default parameter: MCP SDK v2
+    rejects tool parameters whose names start with an underscore, and
+    the wrapper must not leak its captured fn into the tool schema.
+    The wrapper advertises the wrapped fn's own signature so the SDK
+    builds the same argument schema the stdio path implies. Converts
+    ``__image__`` results to ImageContent, like the stdio path.
+    """
+    fn = spec["fn"]
+
+    def _tool(**kwargs):
+        out = fn(**kwargs)
+        if isinstance(out, dict) and "__image__" in out:
+            from mcp.types import ImageContent
+            return ImageContent(type="image",
+                                data=base64.b64encode(out["__image__"].read_bytes()).decode(),
+                                mimeType="image/png")
+        return out
+
+    _tool.__name__ = name
+    _tool.__doc__ = spec["description"]
+    _tool.__signature__ = inspect.signature(fn)
+    return _tool
 
 
 if __name__ == "__main__":

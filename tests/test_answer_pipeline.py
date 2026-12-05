@@ -53,6 +53,23 @@ class AnswerPipelineTests(unittest.TestCase):
                 else:
                     self.assertEqual(handler._json.call_args.args[0]["passages"], HITS)
 
+    def test_json_answer_degrades_to_passages_when_generation_fails(self):
+        handler = self.handler()
+        manager = Mock()
+        manager.chat.side_effect = RuntimeError("no provider produced output")
+        with patch.object(webapp.config, "load", return_value=CFG), \
+             patch.object(webapp.advanced_retrieve, "advanced_search", return_value=dict(RESULT)), \
+             patch.object(webapp, "_related_pyq", return_value=[]), \
+             patch("jeerag.tracker.log_query"), \
+             patch("jeerag.llm.manager.llm_manager", return_value=manager):
+            handler.answer_json({"question": "friction", "mode": "deep", "kind": "notes"})
+        out = handler._json.call_args.args[0]
+        self.assertEqual(out["passages"], HITS)
+        self.assertIsNone(out["answer"])
+        self.assertTrue(out["generation_failed"])
+        self.assertIn("answer generation unavailable", out["note"])
+        self.assertNotIn("error", out)
+
     def test_quick_disables_expensive_retrieval(self):
         with patch.object(webapp.advanced_retrieve, "advanced_search", return_value=dict(RESULT)) as search, \
              patch.object(webapp, "_related_pyq", return_value=[]):

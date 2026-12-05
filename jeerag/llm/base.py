@@ -59,7 +59,7 @@ class LLMProvider:
         self,
         messages: list[dict],
         temperature: float = 0.1,
-        max_tokens: int = 512,
+        max_tokens: int = 8192,
     ) -> str:
         """Non-streaming completion (default drains stream_chat)."""
         return "".join(self.stream_chat(messages, temperature, max_tokens)).strip()

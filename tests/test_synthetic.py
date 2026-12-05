@@ -186,7 +186,9 @@ def main():
         c = McpClient(env)
         try:
             init = c.call("initialize", {"protocolVersion": "2025-06-18",
-                                         "capabilities": {}})
+                                         "capabilities": {},
+                                         "clientInfo": {"name": "test",
+                                                        "version": "0"}})
             assert init["serverInfo"]["name"] == "jeerag", init
             tools = c.call("tools/list")["tools"]
             names = {t["name"] for t in tools}

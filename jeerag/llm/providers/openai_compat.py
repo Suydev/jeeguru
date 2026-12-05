@@ -9,11 +9,13 @@ Uses the native /v1/chat/completions endpoint for every provider.
 """
 from __future__ import annotations
 
+import base64
 import json
 import time
 from http.client import HTTPConnection, HTTPSConnection
 from typing import Iterator
 from urllib.parse import urlparse
+from urllib.request import getproxies, proxy_bypass
 
 from ..base import LLMProvider, LLMProviderError
 
@@ -24,24 +26,68 @@ READ_TIMEOUT = 60
 FIRST_EVENT_TIMEOUT = 15  # upstreams that accept but send no SSE events
 
 
+def _proxy_for(parsed) -> str:
+    """Proxy URL for the target from the standard *_PROXY environment.
+
+    Honours http_proxy/https_proxy in either case, the all_proxy
+    fallback, and the no_proxy bypass list. Returns '' when the target
+    should be reached directly — including when no proxy is configured.
+    """
+    try:
+        if proxy_bypass(parsed.hostname or ""):
+            return ""
+    except Exception:
+        pass
+    proxies = getproxies()
+    return proxies.get(parsed.scheme) or proxies.get("all") or ""
+
+
+def _proxy_auth(p) -> dict:
+    """Proxy-Authorization header for a credentialed proxy URL."""
+    if p.username:
+        cred = base64.b64encode(
+            f"{p.username}:{p.password or ''}".encode()).decode()
+        return {"Proxy-Authorization": f"Basic {cred}"}
+    return {}
+
+
 def _open_connection(url: str, timeout: int):
+    """Open a connection to ``url``'s origin, via the env proxy if any.
+
+    Returns ``(connection, request_target, extra_headers)``. HTTPS goes
+    through a CONNECT tunnel, so its request target stays origin-form;
+    plain HTTP through a proxy needs the absolute URI as the target and
+    any proxy credentials as a header. With no proxy configured this is
+    exactly the direct connection it replaces.
+    """
     parsed = urlparse(url)
-    if parsed.scheme == "https":
-        return HTTPSConnection(parsed.hostname, parsed.port or 443, timeout=timeout)
-    return HTTPConnection(parsed.hostname, parsed.port or 80, timeout=timeout)
+    scheme = parsed.scheme or "http"
+    host = parsed.hostname
+    port = parsed.port or (443 if scheme == "https" else 80)
+    path = parsed.path + ("?" + parsed.query if parsed.query else "")
+    proxy = _proxy_for(parsed)
+    if not proxy:
+        cls = HTTPSConnection if scheme == "https" else HTTPConnection
+        return cls(host, port, timeout=timeout), path, {}
+    p = urlparse(proxy if "://" in proxy else f"http://{proxy}")
+    if scheme == "https":
+        conn = HTTPSConnection(p.hostname, p.port or 3128, timeout=timeout)
+        conn.set_tunnel(host, port, headers=_proxy_auth(p))
+        return conn, path, {}
+    conn = HTTPConnection(p.hostname, p.port or 3128, timeout=timeout)
+    return conn, url, _proxy_auth(p)
 
 
 def _post_streaming(url: str, headers: dict, payload: dict,
                     connect_timeout: int, read_timeout: int,
                     first_event_timeout: int):
     """POST JSON; return (http.client response, connection). Sets per-read timeout."""
-    parsed = urlparse(url)
-    path = parsed.path + ("?" + parsed.query if parsed.query else "")
     body = json.dumps(payload).encode()
     headers = dict(headers)
     headers["Content-Length"] = str(len(body))
 
-    conn = _open_connection(url, connect_timeout)
+    conn, path, extra = _open_connection(url, connect_timeout)
+    headers.update(extra)
     try:
         conn.request("POST", path, body=body, headers=headers)
         resp = conn.getresponse()
@@ -61,12 +107,11 @@ def _post_streaming(url: str, headers: dict, payload: dict,
 def _post_complete(url: str, headers: dict, payload: dict,
                    connect_timeout: int, read_timeout: int) -> tuple[int, str]:
     """Non-streaming POST; return (status, body_text)."""
-    parsed = urlparse(url)
-    path = parsed.path + ("?" + parsed.query if parsed.query else "")
     body = json.dumps(payload).encode()
     headers = dict(headers)
     headers["Content-Length"] = str(len(body))
-    conn = _open_connection(url, connect_timeout)
+    conn, path, extra = _open_connection(url, connect_timeout)
+    headers.update(extra)
     try:
         conn.request("POST", path, body=body, headers=headers)
         resp = conn.getresponse()

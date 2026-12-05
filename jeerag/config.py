@@ -14,6 +14,9 @@ DEFAULTS = {
     "llm_model": "",
     "llm_api_key": "",
     "llm_keys": [],
+    # Reasoning models spend output tokens thinking before any content;
+    # a small cap (the old 512) can be exhausted with zero answer text.
+    "llm_max_tokens": 8192,
     "llm_vision_model": "",
     "spaced_repeat": True,
     # Retrieval improvements (research-backed, arxiv:2604.01733)

@@ -68,7 +68,7 @@ def stream_chat(messages, cfg=None, temperature=0.2, max_tokens=None):
     return mgr.stream_chat(messages, temperature=temperature, max_tokens=max_tokens)
 
 
-def complete(messages, cfg=None, temperature=0.1, max_tokens=512):
+def complete(messages, cfg=None, temperature=0.1, max_tokens=8192):
     mgr = llm_manager(cfg)
     return mgr.complete(messages, temperature=temperature, max_tokens=max_tokens)
 
