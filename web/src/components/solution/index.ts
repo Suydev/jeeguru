@@ -1,4 +1,7 @@
 export { InteractiveSolutionWalk } from './InteractiveSolutionWalk'
+export { InteractiveSolutionPanel } from './InteractiveSolutionPanel'
+export { useInteractiveWalk } from './useInteractiveWalk'
+export type { WalkState } from './useInteractiveWalk'
 export { SolutionStep } from './SolutionStep'
 export { SolutionMcqStep } from './SolutionMcqStep'
 export { SolutionRichText } from './SolutionRichText'
@@ -18,4 +21,5 @@ export type {
   StuckBranchData,
   StuckBranchRenderer,
   StuckBranchRenderArgs,
+  WalkIncomplete,
 } from './types'

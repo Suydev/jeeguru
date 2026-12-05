@@ -34,9 +34,9 @@ const FixturePage = lazy(async () => {
   return { default: m.FixturePage }
 })
 
-const InteractiveSolutionWalk = lazy(async () => {
+const InteractiveSolutionPanel = lazy(async () => {
   const m = await import('@/components/solution')
-  return { default: m.InteractiveSolutionWalk }
+  return { default: m.InteractiveSolutionPanel }
 })
 
 const STARTERS = [
@@ -462,7 +462,12 @@ function Shell() {
                   openSourcesFor(id, focusKey ?? null)
                 }
                 onOpenCitation={(id, c) => openSourcesFor(id, c.key)}
-                onOpenWalk={setWalkExchangeId}
+                onOpenWalk={
+                  ex.phase === 'done' &&
+                  (ex.variants[ex.variantIdx] ?? '').trim().length > 0
+                    ? setWalkExchangeId
+                    : undefined
+                }
                 onRegenerate={regenerate}
                 onRetry={retry}
                 onEdit={editQuestion}
@@ -477,11 +482,17 @@ function Shell() {
 
       {walkExchangeId !== null && (() => {
         const ex = exchanges.find((e) => e.id === walkExchangeId)
-        if (!ex?.interactiveWalk) return null
+        if (!ex) return null
         return (
           <Suspense fallback={null}>
-            <InteractiveSolutionWalk
-              walk={ex.interactiveWalk}
+            <InteractiveSolutionPanel
+              request={{
+                question: ex.question,
+                answer: ex.variants[ex.variantIdx] ?? '',
+                passages: ex.ctx?.passages ?? [],
+                scope: ex.scopeKey,
+              }}
+              seed={ex.interactiveWalk}
               onBackToAnswer={() => setWalkExchangeId(null)}
               onOpenNotes={(evidence) => {
                 setWalkExchangeId(null)
