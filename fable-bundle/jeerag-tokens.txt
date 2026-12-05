@@ -1,0 +1,229 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/inter";
+@import "@fontsource/stix-two-text/400.css";
+@import "@fontsource/stix-two-text/600.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * jeerag design tokens — DESIGN-DIRECTION.md §6/§7.
+ * Warm paper-tinted dark ladder, one accent (highlighter #F5C84B), one
+ * semantic colour (citation blue). The shadcn variables below are mapped
+ * onto these tokens; no stock shadcn colours survive anywhere.
+ */
+:root {
+  /* — the ladder — */
+  --bg-0: #131110; /* canvas */
+  --bg-1: #1a1815; /* panel: top bar, drawer, cards */
+  --bg-2: #211e1a; /* raised: composer, inputs, hover on bg-1 */
+  --bg-3: #2a2621; /* overlay: dialogs, menus */
+  /* — text roles — */
+  --text-1: #ece9e2;
+  --text-2: #a9a49b;
+  --text-3: #8b867e;
+  --text-disabled: #6e6a63;
+  /* — borders — */
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --border-interactive: #6b665e;
+  /* — the one accent — */
+  --highlight: #f5c84b;
+  --highlight-hover: #ffd66b;
+  --on-highlight: #201a05;
+  /* — the one semantic colour — */
+  --citation: #93b4e8;
+  /* — states — */
+  --success-text: #7ac99a;
+  --success-solid: #277145;
+  --error-text: #ff9d97;
+  --error-solid: #b33838;
+  /* — the single permitted shadow (overlays only) — */
+  --overlay-shadow: 0 8px 28px rgba(0, 0, 0, 0.28), 0 1px 2px rgba(0, 0, 0, 0.2);
+
+  /* — shadcn variable mapping (components consume these) — */
+  --background: var(--bg-0);
+  --foreground: var(--text-1);
+  --card: var(--bg-1);
+  --card-foreground: var(--text-1);
+  --popover: var(--bg-3);
+  --popover-foreground: var(--text-1);
+  --primary: var(--highlight);
+  --primary-foreground: var(--on-highlight);
+  --secondary: var(--bg-2);
+  --secondary-foreground: var(--text-1);
+  --muted: var(--bg-2);
+  --muted-foreground: var(--text-2);
+  --accent: var(--bg-2); /* shadcn's hover-surface role, NOT the highlight */
+  --accent-foreground: var(--text-1);
+  --destructive: var(--error-solid);
+  --input: var(--border-interactive);
+  --ring: var(--highlight);
+  --chart-1: var(--highlight);
+  --chart-2: var(--citation);
+  --chart-3: var(--text-2);
+  --chart-4: var(--success-text);
+  --chart-5: var(--text-3);
+  --radius: 0.625rem; /* 10px → sm 6px, lg 10px, xl 14px (closed set) */
+  --sidebar: var(--bg-1);
+  --sidebar-foreground: var(--text-1);
+  --sidebar-primary: var(--highlight);
+  --sidebar-primary-foreground: var(--on-highlight);
+  --sidebar-accent: var(--bg-2);
+  --sidebar-accent-foreground: var(--text-1);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--highlight);
+
+  color-scheme: dark;
+}
+
+/* jeerag ships one theme; .dark carries the same tokens. */
+.dark {
+  --background: var(--bg-0);
+  --foreground: var(--text-1);
+  --card: var(--bg-1);
+  --card-foreground: var(--text-1);
+  --popover: var(--bg-3);
+  --popover-foreground: var(--text-1);
+  --primary: var(--highlight);
+  --primary-foreground: var(--on-highlight);
+  --secondary: var(--bg-2);
+  --secondary-foreground: var(--text-1);
+  --muted: var(--bg-2);
+  --muted-foreground: var(--text-2);
+  --accent: var(--bg-2);
+  --accent-foreground: var(--text-1);
+  --destructive: var(--error-solid);
+  --border: rgba(255, 255, 255, 0.08);
+  --input: var(--border-interactive);
+  --ring: var(--highlight);
+}
+
+@theme inline {
+  --font-sans: "Inter Variable", ui-sans-system, system-ui, sans-serif;
+  --font-heading: var(--font-sans);
+  --font-serif: "STIX Two Text", Georgia, serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* jeerag token colours, exposed as utilities */
+  --color-panel: var(--bg-1);
+  --color-raised: var(--bg-2);
+  --color-overlay: var(--bg-3);
+  --color-ink-2: var(--text-2);
+  --color-ink-3: var(--text-3);
+  --color-ink-disabled: var(--text-disabled);
+  --color-border-strong: var(--border-strong);
+  --color-border-interactive: var(--border-interactive);
+  --color-highlight: var(--highlight);
+  --color-highlight-hover: var(--highlight-hover);
+  --color-on-highlight: var(--on-highlight);
+  --color-citation: var(--citation);
+  --color-success: var(--success-text);
+  --color-success-solid: var(--success-solid);
+  --color-error: var(--error-text);
+  --color-error-solid: var(--error-solid);
+
+  --radius-sm: calc(var(--radius) * 0.6); /* 6px */
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius); /* 10px */
+  --radius-xl: calc(var(--radius) * 1.4); /* 14px */
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* closed type scale — DESIGN-DIRECTION §7 */
+  --text-meta: 0.75rem; /* 12px */
+  --text-meta--line-height: 1.4;
+  --text-ui: 0.8125rem; /* 13px */
+  --text-ui--line-height: 1.5;
+  --text-body: 1rem; /* 16px */
+  --text-body--line-height: 1.66;
+  --text-question: 1.25rem; /* 20px */
+  --text-question--line-height: 1.35;
+  --text-display: 1.75rem; /* 28px */
+  --text-display--line-height: 1.15;
+
+  /* motion tokens — state feedback only, never entrances */
+  --duration-state: 120ms;
+  --duration-panel: 160ms;
+  --duration-dialog: 200ms;
+
+  --shadow-overlay: var(--overlay-shadow);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  ::selection {
+    background: var(--highlight);
+    color: var(--on-highlight);
+  }
+}
+
+/* KaTeX treatment — DESIGN-DIRECTION §7 */
+.md .katex {
+  font-size: 1.08em;
+  line-height: 1.2;
+}
+.katex-display {
+  margin: 0.75em 0;
+  padding: 0.25em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.katex-display .katex {
+  font-size: 1.21em;
+  white-space: nowrap;
+}
+
+/* derivations read as one flush-left aligned block (§7), not centred */
+.md section[data-block='derivation'] .katex-display {
+  text-align: left;
+  padding-left: 1em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
