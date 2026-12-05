@@ -2,37 +2,145 @@ name: CI
 
 on:
   push:
-    branches: [master]
+    branches:
+      - master
   pull_request:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  smoke:
+  backend:
+    name: Backend
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Check out repository
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
         with:
           python-version: "3.11"
-      - name: Install (code only, no data)
-        run: pip install .
-      - name: CLI smoke
-        run: jeerag --help
-      - name: Syntax check all modules
-        run: python -m compileall jeerag
-      - name: Retrieval smoke (synthetic index)
+          cache: pip
+
+      - name: Install package
+        run: python -m pip install .
+
+      - name: Verify CLI module
+        run: python -m jeerag.cli --help
+
+      - name: Verify installed console entry point
+        run: |
+          python - <<'PY'
+          from importlib.metadata import distribution
+
+          dist = distribution("jeerag")
+          matches = [
+              entry
+              for entry in dist.entry_points
+              if entry.group == "console_scripts" and entry.name == "jeerag"
+          ]
+
+          assert len(matches) == 1, (
+              f"Expected one jeerag console entry point, found {len(matches)}"
+          )
+          assert matches[0].value == "jeerag.cli:main", matches[0].value
+          print(f"jeerag entry point: {matches[0].value}")
+          PY
+
+      - name: Check Python syntax
+        run: python -m compileall -q jeerag
+
+      - name: Run retrieval smoke test
         run: python tests/test_synthetic.py
-      - name: Advanced retrieval and answer regression tests
-        run: |
-          python -m unittest discover -s tests -p test_advanced_retrieve.py -v
-          python -m unittest discover -s tests -p test_answer_pipeline.py -v
-          python -m unittest discover -s tests -p test_mcp_answer.py -v
-          python tests/test_webapp_routes.py
-      - name: End-to-end HTTP stress (one iteration)
+
+      - name: Run Interactive Solution walk tests
+        run: python -m unittest tests.test_walk -v
+
+      - name: Run advanced retrieval tests
+        run: python -m unittest discover -s tests -p "test_advanced_retrieve.py" -v
+
+      - name: Run answer pipeline tests
+        run: python -m unittest discover -s tests -p "test_answer_pipeline.py" -v
+
+      - name: Run MCP answer tests
+        run: python -m unittest discover -s tests -p "test_mcp_answer.py" -v
+
+      - name: Run HTTP route tests
+        run: python tests/test_webapp_routes.py
+
+      - name: Run HTTP stress test
         run: python tests/e2e_stress.py 1
-      - uses: actions/setup-node@v4
+
+  legacy-frontend:
+    name: Legacy frontend transport
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
         with:
-          node-version: '22'
-      - name: Frontend transport and syntax checks
+          node-version: "22"
+
+      - name: Test SSE transport
+        run: node --test tests/frontend_api.test.mjs
+
+      - name: Check legacy JavaScript syntax
+        shell: bash
         run: |
-          node --test tests/frontend_api.test.mjs
-          for f in jeerag/static/js/*.js; do node --check "$f"; done
+          shopt -s nullglob
+          files=(jeerag/static/js/*.js)
+
+          if ((${#files[@]} == 0)); then
+            echo "No legacy JavaScript files found."
+            exit 0
+          fi
+
+          for file in "${files[@]}"; do
+            node --check "$file"
+          done
+
+  react-pwa:
+    name: React PWA
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    defaults:
+      run:
+        working-directory: web
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install exact dependencies
+        run: npm ci
+
+      - name: Run TypeScript and production build
+        run: npm run build
+
+      - name: Run lint
+        run: npm run lint
+
+      # NOTE: web/tests/run_checks.py is a local gate harness, not a CI step.
+      # It imports Playwright (never installed here), reads this dev VM's
+      # ~/workspace/jeerag-run/config.json and .venv, and requires a healthy
+      # backend already running on 127.0.0.1:8613 plus a live LLM gateway.
+      # It cannot pass on a clean runner, so it stays a local-only check.
