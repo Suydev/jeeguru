@@ -26,9 +26,13 @@ export interface ComposerProps {
 /**
  * Docked composer (DESIGN-DIRECTION §2): raised surface with the solid
  * interactive border as its boundary — never floating, never a shadow.
- * While the pipeline runs, a gold border-beam frames it (the one place
- * the effect carries meaning); voice-glow wraps it as the future Listen
- * surface, inactive in the shell.
+ * While the pipeline runs, a gold border-beam frames it; voice-glow wraps
+ * it as the future Listen surface, inactive in the shell.
+ *
+ * Both controls stay reachable on a phone: the mode group keeps its full
+ * labels on wide screens and short ones below `sm`, and the scope group is
+ * never hidden — losing Notes vs Notes + PYQ silently changes what the
+ * answer is grounded in.
  */
 export function Composer({
   value,
@@ -42,6 +46,8 @@ export function Composer({
   onStop,
   inputRef,
 }: ComposerProps) {
+  const canSend = !busy && value.trim().length > 0
+
   const box = (
     <div className="rounded-lg border border-input bg-raised">
       <Textarea
@@ -51,7 +57,7 @@ export function Composer({
         onKeyDown={(e) => {
           if (e.key === 'Enter' && !e.shiftKey) {
             e.preventDefault()
-            onSend()
+            if (canSend) onSend()
           }
         }}
         placeholder="Ask anything from your notes…"
@@ -59,7 +65,8 @@ export function Composer({
         aria-label="Ask a question"
         className="max-h-40 min-h-[52px] resize-none border-0 bg-transparent text-ui shadow-none focus-visible:ring-0"
       />
-      <div className="flex flex-wrap items-center gap-2 px-2 pb-2">
+
+      <div className="flex flex-wrap items-center gap-1.5 px-2 pb-2 sm:gap-2">
         <ToggleGroup
           variant="outline"
           size="sm"
@@ -73,7 +80,10 @@ export function Composer({
         >
           <ToggleGroupItem value="quick">Quick</ToggleGroupItem>
           <ToggleGroupItem value="adaptive">Adaptive</ToggleGroupItem>
-          <ToggleGroupItem value="deep">Deep research</ToggleGroupItem>
+          <ToggleGroupItem value="deep">
+            <span className="hidden sm:inline">Deep research</span>
+            <span className="sm:hidden">Deep</span>
+          </ToggleGroupItem>
         </ToggleGroup>
 
         <ToggleGroup
@@ -86,23 +96,30 @@ export function Composer({
             if (next) onScopeChange(next as Scope)
           }}
           aria-label="Source scope"
-          className="hidden sm:flex"
         >
           <ToggleGroupItem value="notes">Notes</ToggleGroupItem>
-          <ToggleGroupItem value="notes-pyq">Notes + PYQ</ToggleGroupItem>
+          <ToggleGroupItem value="notes-pyq">
+            <span className="hidden sm:inline">Notes + PYQ</span>
+            <span className="sm:hidden">+ PYQ</span>
+          </ToggleGroupItem>
         </ToggleGroup>
 
         <div className="flex-1" />
 
         {busy && onStop ? (
-          <Button onClick={onStop} size="sm" variant="outline" aria-label="Stop generating">
+          <Button
+            onClick={onStop}
+            size="sm"
+            variant="outline"
+            aria-label="Stop generating"
+          >
             <Square data-icon="inline-start" />
             Stop
           </Button>
         ) : (
           <Button
             onClick={onSend}
-            disabled={busy || value.trim().length === 0}
+            disabled={!canSend}
             size="sm"
             aria-label="Send question"
           >
@@ -130,6 +147,9 @@ export function Composer({
           Enter to send · Shift+Enter for a new line · Ctrl+K for commands —
           grounded in your sources, not infallible. Always check the cited
           scan.
+        </p>
+        <p className="mt-2 text-center text-meta text-ink-3 sm:hidden">
+          Grounded in your sources. Always check the cited scan.
         </p>
       </div>
     </div>
