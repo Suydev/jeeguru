@@ -1,4 +1,5 @@
 """Shared retrieval core over the SQLite FTS5 index."""
+import logging
 import os
 import re
 import sqlite3
@@ -9,6 +10,8 @@ from . import config, semantic
 # Hybrid retrieval tuning. Reciprocal Rank Fusion with the standard
 # Cormack-Clarke k=60 blends the lexical and semantic rankings; the pool
 # size caps how many top-cosine rows join the FTS list before fusion.
+_log = logging.getLogger("jeerag.retrieve")
+
 HYBRID_RRF_K = 60
 DEFAULT_HYBRID_POOL = 32
 DEFAULT_PYQ_SEMANTIC_THRESHOLD = 0.55
@@ -60,14 +63,69 @@ def _lexical_terms(text: str) -> set[str]:
     return {term.casefold() for term in _TOKEN_RE.findall(text or "")}
 
 
+class IndexSchemaError(sqlite3.OperationalError):
+    """The index lacks a table or column this module queries (P1)."""
+
+
+class IndexQueryError(sqlite3.OperationalError):
+    """A real database error during FTS search, not a malformed query (P2)."""
+
+
+# Tables/columns this module queries. semantic_* are optional (an index built
+# with hybrid retrieval off has none), but when present they must be whole.
+_REQUIRED_SCHEMA = {
+    "files": ("file", "chapter", "topic", "subject", "kind", "pages",
+              "text_pages", "ocr_pages"),
+    "chunks": ("text", "topic", "subject", "file", "page"),
+    "pages": ("file", "page", "source", "text"),
+    "diagrams": ("file", "page", "path"),
+}
+_OPTIONAL_SCHEMA = {
+    "semantic_model": ("key", "value"),
+    "semantic_vectors": ("rowid", "vec"),
+}
+# sqlite messages for a malformed FTS5 MATCH expression (public result: []).
+_MALFORMED_FTS_MARKERS = ("fts5: syntax error", "unterminated string",
+                          "unknown special query")
+
+
+def _schema_problems(con) -> list[str]:
+    """PRAGMA/sqlite_master only; never scans data."""
+    sql = {r[0]: (r[1] or "") for r in con.execute(
+        "SELECT name, sql FROM sqlite_master WHERE type='table'")}
+    problems = []
+    for table, cols in {**_REQUIRED_SCHEMA, **_OPTIONAL_SCHEMA}.items():
+        if table not in sql:
+            if table in _REQUIRED_SCHEMA:
+                problems.append(f"missing table '{table}'")
+            continue
+        have = {r[1] for r in con.execute(f"PRAGMA table_info({table})")}
+        missing = [c for c in cols if c not in have]
+        if missing:
+            problems.append(f"table '{table}' missing column(s) {', '.join(missing)}")
+    if "chunks" in sql and "fts5" not in sql["chunks"].lower():
+        problems.append("table 'chunks' is not an FTS5 virtual table")
+    return problems
+
+
 def connect():
-    con = sqlite3.connect(db_path(), timeout=30)
+    path = db_path()
+    con = sqlite3.connect(path, timeout=30)
     con.row_factory = sqlite3.Row
-    # Migration: add kind column to existing files tables that lack it
-    cols = {r[1] for r in con.execute("PRAGMA table_info(files)")}
-    if "kind" not in cols:
-        con.execute("ALTER TABLE files ADD COLUMN kind TEXT DEFAULT 'notes'")
-        con.commit()
+    tables = {r[0] for r in con.execute(
+        "SELECT name FROM sqlite_master WHERE type='table'")}
+    if "files" in tables:
+        # Migration: add kind column to existing files tables that lack it
+        cols = {r[1] for r in con.execute("PRAGMA table_info(files)")}
+        if "kind" not in cols:
+            con.execute("ALTER TABLE files ADD COLUMN kind TEXT DEFAULT 'notes'")
+            con.commit()
+    problems = _schema_problems(con)
+    if problems:
+        con.close()
+        raise IndexSchemaError(
+            f"jeerag index at {path} is not a usable index: "
+            + "; ".join(problems) + ". Rebuild it with the indexer.")
     return con
 
 
@@ -121,10 +179,14 @@ def search(question: str, k: int | None = None, kind: str | None = None):
             hits = run_fts("AND")
             if not hits and len(terms) > 1:
                 hits = run_fts("OR")
-        except sqlite3.OperationalError:
-            # Preserve the existing public behaviour for malformed FTS input.
-            # A later robustness round should surface this distinction to the
-            # caller instead of making it look like an empty corpus.
+        except sqlite3.OperationalError as e:
+            # Malformed FTS input keeps its public behaviour: no matches.
+            # Anything else (corrupt FTS index, missing table) is a real
+            # database error and must not masquerade as an empty corpus.
+            if not any(m in str(e) for m in _MALFORMED_FTS_MARKERS):
+                con.close()
+                _log.error("FTS search failed on %s: %s", db_path(), e)
+                raise IndexQueryError(f"index search failed: {e}") from e
             hits = []
 
     # Hybrid retrieval. When the knob is on AND the index carries built

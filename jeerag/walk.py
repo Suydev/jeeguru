@@ -268,6 +268,16 @@ def _walk_llm_cfg(cfg):
     out['llm_first_event_timeout']=_n('llm_walk_first_event_timeout',20)
     return out
 
+# P4: total budget across attempts. Vercel maxDuration is 300 s; one attempt can take
+# connect 30 s + first-event 20 s + streaming with 85 s idle reads, so the retry may
+# only START within the first 150 s, leaving room for one attempt before the cut.
+WALK_TOTAL_BUDGET=150
+_clock=time.monotonic
+
+def _walk_total_budget(cfg):
+    try: return float(cfg.get('llm_walk_total_budget') or WALK_TOTAL_BUDGET)
+    except (TypeError,ValueError): return float(WALK_TOTAL_BUDGET)
+
 # (passage_limit, passage_chars, answer_chars): the full attempt, then the reduced retry (A).
 WALK_PLANS=((8,800,4500),(4,500,3000))
 MIN_SALVAGE_STEPS=2
@@ -309,7 +319,11 @@ def generate_walk(question,answer,passages,diagrams,kind=None,cfg=None,attempt=N
     from . import llm
     if not llm.configured(cfg): raise RuntimeError('no_llm')
     errors=[]
-    for plan,max_tokens in zip(WALK_PLANS,(_walk_tokens(cfg),_retry_walk_tokens(cfg))):
+    deadline=_clock()+_walk_total_budget(cfg)
+    for i,(plan,max_tokens) in enumerate(zip(WALK_PLANS,(_walk_tokens(cfg),_retry_walk_tokens(cfg)))):
+        # P4: the reduced retry starts only while the total walk budget remains;
+        # once it is spent, fail fast with the honest error below.
+        if i and _clock()>=deadline: break
         try:
             walk=_walk_attempt(llm,question,answer,passages,diagrams,cfg,key[:16],attempt,student_context,plan,max_tokens)
             cache_put(key,walk)
