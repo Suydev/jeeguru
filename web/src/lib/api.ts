@@ -189,20 +189,34 @@ export async function fetchHealth(signal?: AbortSignal): Promise<{
   return res.json()
 }
 
-export interface PyqPracticeResult {
-  passages: Passage[]
-  diagrams: DiagramRef[]
-  method?: string
-  reranked?: boolean
+export interface PyqBankOption {
+  id: string
+  text: string
 }
 
-export async function searchPyqPractice(query: string, signal?: AbortSignal): Promise<PyqPracticeResult> {
+export interface PyqBankQuestion {
+  qid: string
+  exam?: string
+  year?: number
+  paper_title?: string
+  subject?: string
+  chapter?: string
+  topic?: string
+  type?: string
+  stem_text?: string
+  options?: PyqBankOption[]
+  answer_text?: string
+  solution_available?: boolean
+}
+
+export async function searchPyqBank(query: string, signal?: AbortSignal): Promise<PyqBankQuestion[]> {
   const q = query.trim()
-  if (!q) return { passages: [], diagrams: [] }
-  const res = await fetch(`/api/search?q=${encodeURIComponent(q)}&kind=pyq&k=10`, {
+  if (!q) return []
+  const res = await fetch(`/api/pyq?q=${encodeURIComponent(q)}&k=10`, {
     signal,
     headers: { accept: 'application/json' },
   })
   if (!res.ok) throw new Error('PYQ search failed')
-  return (await res.json()) as PyqPracticeResult
+  const body = (await res.json()) as { questions?: PyqBankQuestion[] }
+  return Array.isArray(body.questions) ? body.questions : []
 }
