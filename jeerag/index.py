@@ -332,11 +332,56 @@ def build_semantic_vectors(con) -> int:
     return semantic.build_vectors(con, dim=dim, max_vocab=max_vocab)
 
 
+def purge_kind(con, kind: str = "pyq") -> dict:
+    """Drop the text/index rows belonging to files of ``kind``.
+
+    The legacy OCR PYQ papers (kind='pyq') are superseded by the pyq-bank
+    question store, so the index build purges their text instead of adding
+    to it: files/done/pages/chunks rows for those files. Diagram rows and
+    diagram image files are deliberately NOT touched, for any kind: the
+    PYQ papers' diagram renders are the candidate source for the bank's
+    diagram references, and that matching is still an open question.
+    Semantic vectors are rebuilt over the surviving chunks and the DB is
+    VACUUMed. Returns per-table delete counts; all zeros (a no-op) when no
+    file of ``kind`` is indexed.
+    """
+    files = [r[0] for r in con.execute(
+        "SELECT file FROM files WHERE kind=?", (kind,))]
+    counts = {"files": 0, "chunks": 0, "pages": 0, "done": 0, "vectors": 0}
+    if not files:
+        return counts
+    marks = ",".join("?" * len(files))
+    for table in ("chunks", "pages", "done"):
+        counts[table] = con.execute(
+            f"DELETE FROM {table} WHERE file IN ({marks})", files).rowcount
+    counts["files"] = con.execute(
+        "DELETE FROM files WHERE kind=?", (kind,)).rowcount
+    con.commit()
+    if con.execute(
+            "SELECT 1 FROM sqlite_master WHERE name='semantic_vectors'"
+    ).fetchone():
+        cfg = _config.load()
+        try:
+            dim = int(cfg.get("hybrid_vector_dim", semantic.DEFAULT_DIM))
+            max_vocab = int(cfg.get(
+                "hybrid_vector_vocab", semantic.DEFAULT_MAX_VOCAB))
+        except (TypeError, ValueError) as exc:
+            raise ValueError(
+                "hybrid vector dimensions must be integers") from exc
+        counts["vectors"] = semantic.build_vectors(
+            con, dim=dim, max_vocab=max_vocab)
+    con.commit()
+    con.execute("VACUUM")
+    return counts
+
+
 def main():
     import argparse
     ap = argparse.ArgumentParser(description="Build/resume the jeerag FTS5 index")
     ap.add_argument("substring", nargs="?", help="optional substring filter on PDF file names")
     ap.add_argument("--kind", default=DEFAULT_KIND, help="kind tag for indexed files (notes|pyq)")
+    ap.add_argument("--purge-pyq", action="store_true",
+                    help="drop all legacy OCR PYQ (kind='pyq') rows and exit")
     ap.add_argument("--notes-dir", default=None, help="override notes directory")
     ap.add_argument("--recursive", action="store_true", help="search subdirectories for PDFs")
     args = ap.parse_args()
@@ -345,6 +390,14 @@ def main():
     kind = args.kind
     globber = notes_dir.rglob if args.recursive else notes_dir.glob
     con = init_db()
+    if args.purge_pyq:
+        before = con.execute("SELECT COUNT(*) FROM chunks").fetchone()[0]
+        counts = purge_kind(con, "pyq")
+        after = con.execute("SELECT COUNT(*) FROM chunks").fetchone()[0]
+        con.close()
+        print(f"[purge-pyq] {counts} chunks {before} -> {after}", flush=True)
+        print("ALL DONE", flush=True)
+        return
     files = sorted(
         (p for p in globber("*.pdf") if not args.substring or args.substring.lower() in p.name.lower()),
         key=lambda p: (int(m.group(1)) if (m := re.match(r"^(\d+)", p.stem)) else 999, p.name))
