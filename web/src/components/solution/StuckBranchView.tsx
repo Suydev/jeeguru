@@ -1,87 +1,26 @@
 import { ArrowLeft } from 'lucide-react'
+import { motion } from 'motion/react'
 
 import { Button } from '@/components/ui/button'
-import { SolutionRichText } from './SolutionRichText'
-import type {
-  SolutionLanguage,
-  SolutionStep,
-  StuckBranchData,
-  StuckBranchRenderer,
-} from './types'
+import type { SolutionLanguage, StuckDetour } from './types'
 
-/**
- * The simpler-explanation branch. Content is supplied by the app, either
- * as 'branch' data or through 'renderBranch'; this view never writes an
- * explanation of its own. "Back to step N" returns to the exact step the
- * student left, and the board restores its scroll position.
- */
-export function StuckBranchView({
-  suggestion,
-  branch,
-  step,
-  stepIndex,
-  language,
-  renderBranch,
-  onBack,
-}: {
-  suggestion: string
-  branch?: StuckBranchData
-  step: SolutionStep
-  stepIndex: number
+export function StuckBranchView({ branch, language, onClose }: {
+  branch: StuckDetour
   language: SolutionLanguage
-  renderBranch?: StuckBranchRenderer
-  onBack: () => void
+  onClose: () => void
 }) {
-  const backLabel = `Back to step ${stepIndex + 1}`
-
-  if (renderBranch) {
-    return (
-      <section className="rounded-xl border border-border-strong bg-card p-4 sm:p-5">
-        {renderBranch({ suggestion, step, stepIndex, language, onBack })}
-      </section>
-    )
-  }
-
-  const title =
-    (language === 'hi' && branch?.titleHi ? branch.titleHi : branch?.title) ??
-    suggestion
-
-  const body = language === 'hi' && branch?.bodyHi ? branch.bodyHi : branch?.body
-
-  return (
-    <section
-      aria-label="Simpler explanation"
-      className="rounded-xl border border-border-strong bg-card p-4 sm:p-5"
-    >
-      <Button
-        type="button"
-        variant="ghost"
-        size="sm"
-        className="mb-4 -ml-2 text-ink-2"
-        onClick={onBack}
-      >
-        <ArrowLeft data-icon="inline-start" />
-        {backLabel}
-      </Button>
-
-      <p className="text-meta font-medium tracking-[0.08em] text-highlight uppercase">
-        Simpler explanation
-      </p>
-
-      <h3 className="mt-2 font-serif text-question font-semibold">{title}</h3>
-
-      {body ? (
-        <SolutionRichText
-          text={body}
-          className="mt-3 font-serif text-body"
-        />
-      ) : (
-        <p className="mt-3 text-body text-ink-2">
-          No simpler explanation has been generated for this question yet.
-          Go back to the step, or ask a focused follow-up from the
-          composer.
-        </p>
-      )}
-    </section>
-  )
+  const title = language === 'hi' ? branch.titleHi ?? branch.title : branch.title
+  const body = language === 'hi' ? branch.bodyHi ?? branch.body : branch.body
+  return <motion.section role="dialog" aria-modal="true" data-stuck-detour
+    initial={{ opacity: 0, filter: 'blur(5px)' }}
+    animate={{ opacity: 1, filter: 'blur(0px)' }}
+    exit={{ opacity: 0 }} transition={{ duration: 0.16 }}
+    className="absolute inset-x-3 bottom-3 z-30 rounded-xl border border-border-interactive bg-[color:var(--bg-2)] p-4 shadow-lg">
+    <p className="text-meta font-semibold uppercase tracking-[0.12em] text-ink-3">Stuck here? A simpler way</p>
+    <h3 className="mt-1 font-serif text-body">{title}</h3>
+    <p className="mt-2 text-ui leading-relaxed text-ink-2">{body}</p>
+    <Button size="sm" variant="outline" className="mt-4" onClick={onClose}>
+      <ArrowLeft data-icon="inline-start" /> Back to the solution
+    </Button>
+  </motion.section>
 }

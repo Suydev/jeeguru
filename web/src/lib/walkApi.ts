@@ -1,20 +1,17 @@
 import type {
+  BoardLine,
+  BoardLineRole,
+  CheckInGate,
   InteractiveSolutionWalkData,
   SolutionEvidenceChip,
-  SolutionMcqStepData as SolutionMcqStep,
-  SolutionStepData as SolutionStep,
-  StuckBranchData,
-} from '@/components/solution'
+  SolutionGate,
+  SolutionStep,
+  StuckDetour,
+  WalkAttempt,
+  WalkNotes,
+  YourTurnGate,
+} from '@/components/solution/types'
 import type { Passage } from '@/lib/api'
-
-/**
- * Client seam for the structured Interactive Solution walk.
- *
- * The walk is generated server-side from the same retrieved passages as
- * the answer. This module only validates and narrows what comes back —
- * it never derives steps from answer prose, and never fills a missing
- * field with something plausible.
- */
 
 export class WalkUnsupportedError extends Error {
   constructor() {
@@ -32,205 +29,249 @@ export class WalkFailedError extends Error {
 
 export interface WalkRequest {
   question: string
-  /** The answer this walk explains, so the server stays consistent with it. */
   answer: string
   passages: Passage[]
   scope: 'notes' | 'notes-pyq'
+  attempt?: WalkAttempt
+  studentContext?: { nextQuestion?: string }
 }
+
+const ROLES = new Set<BoardLineRole>([
+  'given', 'find', 'derivation', 'correct', 'wrong', 'key-point',
+])
 
 function str(v: unknown): string | undefined {
-  return typeof v === 'string' && v.trim().length > 0 ? v : undefined
+  return typeof v === 'string' && v.trim() ? v.trim() : undefined
 }
 
-function strList(v: unknown): string[] {
-  return Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string' && x.trim().length > 0) : []
+function strings(v: unknown, limit = 12): string[] {
+  return Array.isArray(v)
+    ? v.filter((x): x is string => typeof x === 'string' && Boolean(x.trim()))
+        .map((x) => x.trim()).slice(0, limit)
+    : []
+}
+
+function record(v: unknown): Record<string, unknown> | undefined {
+  return v && typeof v === 'object' && !Array.isArray(v)
+    ? v as Record<string, unknown>
+    : undefined
+}
+
+function parseLine(v: unknown, fallbackId: string): BoardLine | undefined {
+  const r = record(v)
+  if (!r) return
+  const text = str(r.text)
+  const tex = str(r.tex)
+  if (!text && !tex) return
+  const role = str(r.role) as BoardLineRole | undefined
+  const line: BoardLine = {
+    id: str(r.id) ?? fallbackId,
+    role: role && ROLES.has(role) ? role : 'derivation',
+  }
+  if (text) line.text = text
+  if (tex) line.tex = tex
+  line.textHi = str(r.textHi ?? r.text_hi)
+  line.narration = str(r.narration)
+  line.narrationHi = str(r.narrationHi ?? r.narration_hi)
+  line.referBackLineId = str(r.referBackLineId ?? r.refer_back_line_id)
+  return line
 }
 
 function parseDiagram(v: unknown): SolutionStep['diagram'] {
-  if (!v || typeof v !== 'object') return undefined
-  const raw = v as Record<string, unknown>
-  const src = str(raw.src) ?? str(raw.url)
-  if (!src) return undefined
-  return { src, caption: str(raw.caption) }
+  const r = record(v)
+  const src = r && (str(r.src) ?? str(r.url))
+  return src ? { src, caption: str(r?.caption) } : undefined
+}
+
+function parseStuck(v: unknown, lineIds: Set<string>): StuckDetour | undefined {
+  const r = record(v)
+  if (!r) return
+  const title = str(r.title)
+  const body = str(r.body)
+  const lineId = str(r.lineId ?? r.line_id)
+  if (!title || !body || !lineId || !lineIds.has(lineId)) return
+  return {
+    lineId,
+    title,
+    titleHi: str(r.titleHi ?? r.title_hi),
+    body,
+    bodyHi: str(r.bodyHi ?? r.body_hi),
+  }
+}
+
+function parseGate(v: unknown): SolutionGate | undefined {
+  const r = record(v)
+  if (!r) return
+  const type = str(r.type)
+  const id = str(r.id)
+  const prompt = str(r.prompt)
+  if (!id || !prompt) return
+  if (type === 'check-in') {
+    const gate: CheckInGate = {
+      id,
+      type: 'check-in',
+      prompt,
+      promptHi: str(r.promptHi ?? r.prompt_hi),
+    }
+    return gate
+  }
+  if (type !== 'your-turn') return
+  const options = strings(r.options, 5)
+  const correctIndex = typeof r.correctIndex === 'number'
+    ? r.correctIndex
+    : typeof r.correct_index === 'number' ? r.correct_index : -1
+  if (options.length < 2 || correctIndex < 0 || correctIndex >= options.length) return
+  const gate: YourTurnGate = {
+    id,
+    type: 'your-turn',
+    prompt,
+    options,
+    correctIndex,
+    promptHi: str(r.promptHi ?? r.prompt_hi),
+    hint: str(r.hint),
+    hintHi: str(r.hintHi ?? r.hint_hi),
+    wrongExplanation: str(r.wrongExplanation ?? r.wrong_explanation),
+    wrongExplanationHi: str(r.wrongExplanationHi ?? r.wrong_explanation_hi),
+    correctExplanation: str(r.correctExplanation ?? r.correct_explanation),
+    correctExplanationHi: str(r.correctExplanationHi ?? r.correct_explanation_hi),
+  }
+  const optionsHi = strings(r.optionsHi ?? r.options_hi, 5)
+  if (optionsHi.length === options.length) gate.optionsHi = optionsHi
+  return gate
 }
 
 function parseSteps(v: unknown): SolutionStep[] {
   if (!Array.isArray(v)) return []
   const steps: SolutionStep[] = []
-
-  v.forEach((raw, i) => {
-    if (!raw || typeof raw !== 'object') return
-    const r = raw as Record<string, unknown>
-    const statement = str(r.statement)
-    // A step with no statement is not a step. Dropped, not patched.
-    if (!statement) return
-
-    steps.push({
-      id: str(r.id) ?? `step-${i + 1}`,
-      statement,
-      statementHi: str(r.statementHi ?? r.statement_hi),
-      equations: strList(r.equations),
+  v.slice(0, 16).forEach((value, stepIndex) => {
+    const r = record(value)
+    if (!r || !Array.isArray(r.lines)) return
+    const id = str(r.id) ?? `s${stepIndex + 1}`
+    const lines = r.lines
+      .map((line, lineIndex) => parseLine(line, `${id}-l${lineIndex + 1}`))
+      .filter((line): line is BoardLine => Boolean(line))
+    if (!lines.length) return
+    const lineIds = new Set(lines.map((line) => line.id))
+    const step: SolutionStep = {
+      id,
+      lines,
+      title: str(r.title),
+      titleHi: str(r.titleHi ?? r.title_hi),
       diagram: parseDiagram(r.diagram),
-      annotation: str(r.annotation),
-      annotationHi: str(r.annotationHi ?? r.annotation_hi),
-    })
+      stuck: parseStuck(r.stuck, lineIds),
+      gate: parseGate(r.gate),
+    }
+    steps.push(step)
   })
-
+  const ids = new Set(steps.flatMap((step) => step.lines.map((line) => line.id)))
+  steps.forEach((step) => step.lines.forEach((line) => {
+    if (line.referBackLineId && !ids.has(line.referBackLineId)) {
+      delete line.referBackLineId
+    }
+  }))
   return steps
 }
 
 function parseEvidence(v: unknown): SolutionEvidenceChip[] {
   if (!Array.isArray(v)) return []
   const out: SolutionEvidenceChip[] = []
-
-  for (const raw of v) {
-    if (!raw || typeof raw !== 'object') continue
-    const r = raw as Record<string, unknown>
-    const file = str(r.file)
-    const page = typeof r.page === 'number' && Number.isFinite(r.page) ? r.page : null
-    if (!file || page === null) continue
-    out.push({ file, page })
-  }
-
+  v.forEach((value) => {
+    const r = record(value)
+    const file = r && str(r.file)
+    const page = r && typeof r.page === 'number' && Number.isFinite(r.page) ? r.page : undefined
+    if (file && page !== undefined) out.push({ file, page })
+  })
   return out
 }
 
-function parseMcq(v: unknown): InteractiveSolutionWalkData['mcq'] {
-  if (!v || typeof v !== 'object') return undefined
-  const r = v as Record<string, unknown>
-  const afterStepId = str(r.afterStepId ?? r.after_step_id)
-  const rawStep = r.step
-  if (!afterStepId || !rawStep || typeof rawStep !== 'object') return undefined
-
-  const s = rawStep as Record<string, unknown>
-  const prompt = str(s.prompt)
-  const options = strList(s.options)
-  const correctIndex =
-    typeof s.correctIndex === 'number'
-      ? s.correctIndex
-      : typeof s.correct_index === 'number'
-        ? s.correct_index
-        : -1
-
-  // A checkpoint without a real key is worse than no checkpoint.
-  if (!prompt || options.length < 2) return undefined
-  if (correctIndex < 0 || correctIndex >= options.length) return undefined
-
-  const step: SolutionMcqStep = {
-    id: str(s.id) ?? `${afterStepId}-check`,
-    prompt,
-    promptHi: str(s.promptHi ?? s.prompt_hi),
-    options,
-    optionsHi: strList(s.optionsHi ?? s.options_hi),
-    correctIndex,
-    explanation: str(s.explanation),
-    explanationHi: str(s.explanationHi ?? s.explanation_hi),
-  }
-
-  if (step.optionsHi && step.optionsHi.length !== options.length) {
-    step.optionsHi = undefined
-  }
-
-  return { afterStepId, step }
-}
-
-function parseBranches(v: unknown): Record<string, StuckBranchData> | undefined {
-  if (!v || typeof v !== 'object' || Array.isArray(v)) return undefined
-  const out: Record<string, StuckBranchData> = {}
-
-  for (const [key, raw] of Object.entries(v as Record<string, unknown>)) {
-    if (!raw || typeof raw !== 'object') continue
-    const r = raw as Record<string, unknown>
-    const body = str(r.body)
-    if (!body) continue
-    out[key] = {
-      body,
-      bodyHi: str(r.bodyHi ?? r.body_hi),
-      title: str(r.title),
-      titleHi: str(r.titleHi ?? r.title_hi),
-    }
-  }
-
-  return Object.keys(out).length > 0 ? out : undefined
-}
-
-export function parseWalk(
-  payload: unknown,
-  fallbackQuestion: string,
-): InteractiveSolutionWalkData {
-  if (!payload || typeof payload !== 'object') {
-    throw new WalkFailedError('The walk came back in a form jeerag could not read.')
-  }
-
-  const r = payload as Record<string, unknown>
-  const steps = parseSteps(r.steps)
-
-  if (steps.length === 0) {
-    throw new WalkFailedError('No usable steps were generated for this question.')
-  }
-
-  const expected =
-    typeof r.expectedSteps === 'number'
-      ? r.expectedSteps
-      : typeof r.expected_steps === 'number'
-        ? r.expected_steps
-        : undefined
-
-  const truncated = Boolean(r.truncated) || (expected !== undefined && steps.length < expected)
-
+function parseNotes(v: unknown, evidence: SolutionEvidenceChip[], keyPoints: string[]): WalkNotes {
+  const r = record(v)
   return {
+    answer: str(r?.answer),
+    method: str(r?.method),
+    keyFormula: str(r?.keyFormula ?? r?.key_formula),
+    keyPoints: strings(r?.keyPoints ?? r?.key_points, 8).length
+      ? strings(r?.keyPoints ?? r?.key_points, 8) : keyPoints,
+    evidence: parseEvidence(r?.evidence).length ? parseEvidence(r?.evidence) : evidence,
+  }
+}
+
+export function parseWalk(payload: unknown, fallbackQuestion: string): InteractiveSolutionWalkData {
+  const r = record(payload)
+  if (!r) throw new WalkFailedError('The walk came back in a form jeerag could not read.')
+  const steps = parseSteps(r.steps)
+  if (!steps.length) throw new WalkFailedError('No usable steps were generated for this question.')
+  const evidence = parseEvidence(r.evidence)
+  const keyPoints = strings(r.keyPoints ?? r.key_points, 8)
+  const openingRaw = record(r.opening)
+  const attemptRaw = record(openingRaw?.attempt)
+  const endingRaw = record(r.ending)
+  const expected = typeof r.expectedSteps === 'number' ? r.expectedSteps
+    : typeof r.expected_steps === 'number' ? r.expected_steps : undefined
+  const truncated = Boolean(r.truncated) || (expected !== undefined && steps.length < expected)
+  const walk: InteractiveSolutionWalkData = {
+    schemaVersion: 2,
     walkId: str(r.walkId ?? r.walk_id) ?? `walk-${Date.now().toString(36)}`,
     question: str(r.question) ?? fallbackQuestion,
+    opening: {
+      intro: str(openingRaw?.intro),
+      introHi: str(openingRaw?.introHi ?? openingRaw?.intro_hi),
+      attemptEcho: str(openingRaw?.attemptEcho ?? openingRaw?.attempt_echo),
+      attempt: attemptRaw ? {
+        markedAnswer: str(attemptRaw.markedAnswer ?? attemptRaw.marked_answer),
+        correctAnswer: str(attemptRaw.correctAnswer ?? attemptRaw.correct_answer),
+        correct: typeof attemptRaw.correct === 'boolean' ? attemptRaw.correct : undefined,
+      } : undefined,
+    },
     steps,
+    keyPoints,
+    keyPointsHi: strings(r.keyPointsHi ?? r.key_points_hi, 8),
     insight: str(r.insight) ?? '',
     insightHi: str(r.insightHi ?? r.insight_hi),
-    evidence: parseEvidence(r.evidence),
-    stuckSuggestions: strList(r.stuckSuggestions ?? r.stuck_suggestions).slice(0, 3),
-    stuckBranches: parseBranches(r.stuckBranches ?? r.stuck_branches),
-    mcq: parseMcq(r.mcq),
-    incomplete: truncated
-      ? {
-          message:
-            str(r.truncatedMessage) ??
-            'The walk stopped before the last step was written.',
-          expectedSteps: expected,
-        }
-      : undefined,
+    evidence,
+    notes: parseNotes(r.notes, evidence, keyPoints),
+    ending: {
+      confidencePrompt: str(endingRaw?.confidencePrompt ?? endingRaw?.confidence_prompt) ?? 'How sure are you now?',
+      nextQuestion: str(endingRaw?.nextQuestion ?? endingRaw?.next_question),
+    },
+    incomplete: truncated ? {
+      message: str(r.truncatedMessage ?? r.truncated_message) ?? 'The walk stopped before the last step was written.',
+      expectedSteps: expected,
+    } : undefined,
   }
+  const alternateRaw = Array.isArray(r.alternateSolutions) ? r.alternateSolutions : []
+  const alternateSolutions = alternateRaw.flatMap((value, index) => {
+    const item = record(value); const label = str(item?.label)
+    return label ? [{ id: str(item?.id) ?? `alternate-${index + 1}`, label }] : []
+  }).slice(0, 3)
+  if (alternateSolutions.length) walk.alternateSolutions = alternateSolutions
+  return walk
 }
 
-export async function fetchWalk(
-  req: WalkRequest,
-  signal?: AbortSignal,
-): Promise<InteractiveSolutionWalkData> {
-  let res: Response
+export async function fetchWalk(req: WalkRequest, signal?: AbortSignal): Promise<InteractiveSolutionWalkData> {
+  let response: Response
   try {
-    res = await fetch('/api/solution-walk', {
-      method: 'POST',
-      signal,
+    response = await fetch('/api/solution-walk', {
+      method: 'POST', signal,
       headers: { 'content-type': 'application/json', accept: 'application/json' },
       body: JSON.stringify(req),
     })
   } catch {
     throw new WalkFailedError('Could not reach the server to build the walk.')
   }
-
-  if (res.status === 404 || res.status === 501) throw new WalkUnsupportedError()
-
-  if (!res.ok) {
-    throw new WalkFailedError(
-      res.status >= 500
-        ? 'The server could not build the walk this time.'
-        : 'The walk request was rejected.',
-    )
+  if (response.status === 404 || response.status === 501) throw new WalkUnsupportedError()
+  if (!response.ok) {
+    let message = response.status >= 500
+      ? 'The server could not build the walk this time.' : 'The walk request was rejected.'
+    try {
+      const body = await response.json() as { error?: unknown }
+      if (str(body.error)) message = str(body.error) as string
+    } catch { /* keep the honest status-based message */ }
+    throw new WalkFailedError(message)
   }
-
-  let body: unknown
-  try {
-    body = await res.json()
-  } catch {
+  try { return parseWalk(await response.json(), req.question) }
+  catch (error) {
+    if (error instanceof WalkFailedError) throw error
     throw new WalkFailedError('The walk came back in a form jeerag could not read.')
   }
-
-  return parseWalk(body, req.question)
 }

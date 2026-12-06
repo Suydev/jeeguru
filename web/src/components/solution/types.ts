@@ -1,34 +1,71 @@
 import type { ReactNode } from 'react'
 
+export type SolutionLanguage = 'en' | 'hi'
+export type BoardLineRole =
+  | 'given'
+  | 'find'
+  | 'derivation'
+  | 'correct'
+  | 'wrong'
+  | 'key-point'
+
 export interface SolutionDiagram {
   src: string
   caption?: string
 }
 
-export interface SolutionStep {
+export interface BoardLine {
   id: string
-  /** Tutor-voice line. May contain $...$ / $$...$$ maths spans. */
-  statement: string
-  /** Hinglish variant; the renderer falls back to `statement`. */
-  statementHi?: string
-  /** Raw TeX, one display block each. Invalid TeX is dropped, never shown raw. */
-  equations?: string[]
-  /** A real corpus figure only. Absent means no diagram is drawn. */
-  diagram?: SolutionDiagram
-  /** Short margin note attached to this line. */
-  annotation?: string
-  annotationHi?: string
+  role: BoardLineRole
+  text?: string
+  textHi?: string
+  tex?: string
+  narration?: string
+  narrationHi?: string
+  referBackLineId?: string
 }
 
-export interface SolutionMcqStep {
+export interface YourTurnGate {
   id: string
+  type: 'your-turn'
   prompt: string
   promptHi?: string
   options: string[]
   optionsHi?: string[]
   correctIndex: number
-  explanation?: string
-  explanationHi?: string
+  hint?: string
+  hintHi?: string
+  wrongExplanation?: string
+  wrongExplanationHi?: string
+  correctExplanation?: string
+  correctExplanationHi?: string
+}
+
+export interface CheckInGate {
+  id: string
+  type: 'check-in'
+  prompt: string
+  promptHi?: string
+}
+
+export type SolutionGate = YourTurnGate | CheckInGate
+
+export interface StuckDetour {
+  lineId: string
+  title: string
+  titleHi?: string
+  body: string
+  bodyHi?: string
+}
+
+export interface SolutionStep {
+  id: string
+  title?: string
+  titleHi?: string
+  lines: BoardLine[]
+  diagram?: SolutionDiagram
+  stuck?: StuckDetour
+  gate?: SolutionGate
 }
 
 export interface SolutionEvidenceChip {
@@ -36,60 +73,75 @@ export interface SolutionEvidenceChip {
   page: number
 }
 
-export interface StuckBranchData {
-  title?: string
-  titleHi?: string
-  /** Supplied by the app. The view never writes this itself. */
-  body: string
-  bodyHi?: string
+export interface WalkAttempt {
+  markedAnswer?: string
+  correctAnswer?: string
+  correct?: boolean
 }
 
-/**
- * Set when generation stopped early. The board keeps the steps that were
- * written, says so in plain words, and offers a retry — it never pads the
- * walk to the expected length.
- */
+export interface WalkOpening {
+  intro?: string
+  introHi?: string
+  attemptEcho?: string
+  attempt?: WalkAttempt
+}
+
+export interface WalkNotes {
+  answer?: string
+  method?: string
+  keyFormula?: string
+  keyPoints: string[]
+  evidence: SolutionEvidenceChip[]
+}
+
+export interface WalkEnding {
+  confidencePrompt: string
+  nextQuestion?: string
+}
+
+export interface AlternateSolution {
+  id: string
+  label: string
+}
+
 export interface WalkIncomplete {
   message: string
   expectedSteps?: number
 }
 
 export interface InteractiveSolutionWalkData {
+  schemaVersion: 2
   walkId: string
   question: string
+  opening: WalkOpening
   steps: SolutionStep[]
+  keyPoints: string[]
+  keyPointsHi?: string[]
   insight: string
   insightHi?: string
   evidence: SolutionEvidenceChip[]
-  stuckSuggestions: string[]
-  /** Branch content keyed by the exact suggestion text. */
-  stuckBranches?: Record<string, StuckBranchData>
-  /** Optional checkpoint, shown after the named step. */
-  mcq?: {
-    afterStepId: string
-    step: SolutionMcqStep
-  }
+  notes: WalkNotes
+  ending: WalkEnding
+  alternateSolutions?: AlternateSolution[]
   incomplete?: WalkIncomplete
 }
 
-export type SolutionLanguage = 'en' | 'hi'
-
+export type StuckBranchData = StuckDetour
 export interface StuckBranchRenderArgs {
-  suggestion: string
-  step: SolutionStep
-  stepIndex: number
+  branch: StuckDetour
   language: SolutionLanguage
-  onBack: () => void
+  onClose: () => void
 }
-
 export type StuckBranchRenderer = (args: StuckBranchRenderArgs) => ReactNode
 
 export interface InteractiveSolutionWalkProps {
   walk: InteractiveSolutionWalkData
   onOpenNotes: (evidence: SolutionEvidenceChip[]) => void
   onBackToAnswer?: () => void
-  /** Shown only when `walk.incomplete` is set. */
   onRetryGeneration?: () => void
   renderStuckBranch?: StuckBranchRenderer
   className?: string
 }
+
+/** Compatibility alias used by exchange serialisation. */
+export type SolutionMcqStep = YourTurnGate

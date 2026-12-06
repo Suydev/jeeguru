@@ -1,185 +1,83 @@
-import { useMemo, type ReactNode } from 'react'
-import { motion, useReducedMotion } from 'motion/react'
+import { Check, X } from 'lucide-react'
+import { motion } from 'motion/react'
 
-import { DiagramFigure } from '@/components/shell/DiagramFigure'
-import { texLooksValid } from '@/lib/answerPipeline'
-import type { DiagramSlide } from '@/lib/diagramViewer'
 import { cn } from '@/lib/utils'
 import { SolutionRichText } from './SolutionRichText'
-import type { SolutionLanguage, SolutionStep as SolutionStepData } from './types'
+import type { BoardLine, SolutionLanguage } from './types'
 
-/** Write-on order within a step: statement, then equation, then diagram. */
-const REVEAL = { statement: 0, equations: 0.12, annotation: 0.16, diagram: 0.2 }
+const ROLE_CLASS: Record<BoardLine['role'], string> = {
+  given: 'border-l-2 border-border-strong text-ink-2',
+  find: 'border-l-2 border-border-strong text-foreground',
+  derivation: 'text-foreground',
+  correct: 'border border-[color:var(--success-solid)]/50 bg-[color:var(--success-solid)]/15 text-[color:var(--success-text)]',
+  wrong: 'border border-[color:var(--error-solid)]/50 bg-[color:var(--error-solid)]/15 text-[color:var(--error-text)]',
+  'key-point': 'border border-[color:var(--highlight)]/55 text-foreground',
+}
 
-function Reveal({
-  delay,
-  reduce,
-  children,
-  className,
-}: {
-  delay: number
-  reduce: boolean
-  children: ReactNode
-  className?: string
-}) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: reduce ? 0 : 5 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{
-        duration: reduce ? 0 : 0.16,
-        delay: reduce ? 0 : delay,
-        ease: 'easeOut',
-      }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  )
+const ROLE_LABEL: Partial<Record<BoardLine['role'], string>> = {
+  given: 'Given',
+  find: 'Find',
+  'key-point': 'Key point',
 }
 
 export function SolutionStep({
-  step,
-  index,
+  line,
   language,
-  isActive,
-  gallery,
+  active,
+  instant,
+  crossedOut = false,
 }: {
-  step: SolutionStepData
-  index: number
+  line: BoardLine
   language: SolutionLanguage
-  isActive: boolean
-  /**
-   * Every figure in this walk, in step order, so the viewer can swipe
-   * between them. Omitted, the step's own figure opens alone.
-   */
-  gallery?: DiagramSlide[]
+  active: boolean
+  instant: boolean
+  crossedOut?: boolean
 }) {
-  const reduce = useReducedMotion() === true
-
-  const statement =
-    language === 'hi' && step.statementHi ? step.statementHi : step.statement
-
-  const annotation =
-    language === 'hi' && step.annotationHi ? step.annotationHi : step.annotation
-
-  /**
-   * Equations are split by whether the shared TeX check accepts them.
-   * Valid ones are typeset; the rest are shown as raw TeX with a label,
-   * because silently dropping a line the tutor wrote would hide data.
-   */
-  const { typeset, raw } = useMemo(() => {
-    const typesetTex: string[] = []
-    const rawTex: string[] = []
-
-    for (const tex of step.equations ?? []) {
-      if (typeof tex !== 'string' || tex.trim().length === 0) continue
-      if (texLooksValid(tex)) typesetTex.push(tex.trim())
-      else rawTex.push(tex.trim())
-    }
-
-    return {
-      typeset: typesetTex.map((tex) => `$$\n${tex}\n$$`).join('\n\n'),
-      raw: rawTex,
-    }
-  }, [step.equations])
-
-  const slide = useMemo<DiagramSlide | null>(() => {
-    if (!step.diagram) return null
-    return {
-      src: step.diagram.src,
-      title: `Step ${index + 1}`,
-      description:
-        step.diagram.caption ?? 'Source scan. Zoom and pan only.',
-      alt: step.diagram.caption ?? `Diagram for step ${index + 1}`,
-    }
-  }, [step.diagram, index])
+  const text = language === 'hi' ? line.textHi ?? line.text : line.text
+  const spokenLength = (line.narrationHi ?? line.narration ?? text ?? line.tex ?? '').length
+  const duration = instant ? 0 : Math.min(12, Math.max(3.2, spokenLength / 12))
+  const isCorrect = line.role === 'correct'
+  const isWrong = line.role === 'wrong'
 
   return (
-    <article
-      data-step-id={step.id}
-      aria-current={isActive ? 'step' : undefined}
+    <motion.div
+      id={`walk-line-${line.id}`}
+      data-walk-line={line.id}
+      data-line-role={line.role}
+      data-active-line={active || undefined}
+      initial={instant ? false : { opacity: 0, clipPath: 'inset(0 100% 0 0)' }}
+      animate={{ opacity: 1, clipPath: 'inset(0 0% 0 0)' }}
+      transition={{ duration, ease: 'linear' }}
       className={cn(
-        'rounded-xl border p-4 transition-colors duration-dialog sm:p-5',
-        isActive
-          ? 'border-border-strong bg-card'
-          : 'border-border bg-card opacity-55',
+        'relative rounded-lg px-3 py-2.5 scroll-mt-28',
+        ROLE_CLASS[line.role],
+        line.referBackLineId && 'decoration-dotted underline underline-offset-4 decoration-[color:var(--citation)]',
+        crossedOut && 'line-through opacity-65',
       )}
     >
-      <div className="flex items-start gap-3">
+      {active && (
         <span
           aria-hidden="true"
-          className={cn(
-            'flex size-7 flex-none items-center justify-center rounded-full border text-meta tabular-nums transition-colors duration-state',
-            isActive
-              ? 'border-highlight bg-highlight text-on-highlight'
-              : 'border-border-strong bg-raised text-ink-2',
-          )}
-        >
-          {index + 1}
-        </span>
-
-        <div className="min-w-0 flex-1 space-y-3">
-          <Reveal delay={REVEAL.statement} reduce={reduce}>
-            <SolutionRichText
-              text={statement}
-              className="font-serif text-body"
-            />
-          </Reveal>
-
-          {typeset.length > 0 && (
-            <Reveal delay={REVEAL.equations} reduce={reduce}>
-              <div className="rounded-lg bg-muted px-4 py-3">
-                <SolutionRichText text={typeset} className="font-serif" />
-              </div>
-            </Reveal>
-          )}
-
-          {raw.map((tex, i) => (
-            <Reveal
-              key={`${step.id}-raw-${i}`}
-              delay={REVEAL.equations}
-              reduce={reduce}
-            >
-              <div className="rounded-lg border border-border bg-muted px-4 py-3">
-                <p className="mb-1 text-meta text-ink-3">
-                  This line could not be typeset — shown exactly as written.
-                </p>
-                <code className="block overflow-x-auto whitespace-pre text-ui">
-                  {tex}
-                </code>
-              </div>
-            </Reveal>
-          ))}
-
-          {annotation && (
-            <Reveal delay={REVEAL.annotation} reduce={reduce}>
-              <div className="border-l-2 border-border-strong pl-3">
-                <p className="mb-1 text-meta font-medium tracking-[0.08em] text-ink-3 uppercase">
-                  Tutor note
-                </p>
-                <SolutionRichText
-                  text={annotation}
-                  className="font-serif text-body text-ink-2"
-                />
-              </div>
-            </Reveal>
-          )}
-
-          {/* No diagram means no diagram. Never a placeholder frame. */}
-          {slide && (
-            <Reveal delay={REVEAL.diagram} reduce={reduce}>
-              <DiagramFigure
-                slide={slide}
-                gallery={gallery}
-                caption={step.diagram?.caption}
-                plateClassName="bg-background"
-                imgClassName="max-h-72 object-contain"
-              />
-            </Reveal>
-          )}
+          className="pointer-events-none absolute -inset-3 -z-10 rounded-[2rem] bg-[radial-gradient(circle,var(--bg-2)_0%,transparent_68%)] blur-md"
+        />
+      )}
+      {ROLE_LABEL[line.role] && (
+        <p className={cn(
+          'mb-1 text-[0.65rem] font-semibold uppercase tracking-[0.12em]',
+          line.role === 'key-point' ? 'text-[color:var(--highlight)] underline decoration-2 underline-offset-4' : 'text-ink-3',
+        )}>
+          {ROLE_LABEL[line.role]}
+        </p>
+      )}
+      <div className="flex items-start gap-2">
+        {isCorrect && <Check className="mt-0.5 size-4 shrink-0" aria-hidden="true" />}
+        {isWrong && <X className="mt-0.5 size-4 shrink-0" aria-hidden="true" />}
+        <div className="min-w-0 flex-1">
+          {text && <SolutionRichText text={text} className="walk-board-copy" />}
+          {line.tex && <SolutionRichText text={`$$${line.tex}$$`} className="mt-1 walk-board-equation" />}
         </div>
       </div>
-    </article>
+      {!instant && active && <span className="walk-pen-spark" aria-hidden="true" />}
+    </motion.div>
   )
 }

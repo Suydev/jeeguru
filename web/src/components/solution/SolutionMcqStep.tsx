@@ -1,164 +1,101 @@
-import { useState } from 'react'
-import { Check, X } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { Check, Volume2, X } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
-import { SolutionRichText } from './SolutionRichText'
-import type { SolutionLanguage, SolutionMcqStep as SolutionMcqStepData } from './types'
+import type { CheckInGate, SolutionLanguage, YourTurnGate } from './types'
 
-/**
- * Checkpoint inside the board. The walk is blocked until the student
- * submits an answer; a wrong attempt reveals the correct option and the
- * explanation, then unlocks. Attempting is the gate, not being right.
- */
-export function SolutionMcqStep({
-  step,
-  language,
-  alreadyAttempted,
-  onAttempt,
-  onContinue,
-}: {
-  step: SolutionMcqStepData
+async function speak(text: string) {
+  try {
+    const response = await fetch('/api/tts', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ text }),
+    })
+    if (!response.ok) return
+    const audio = new Audio(URL.createObjectURL(await response.blob()))
+    await audio.play()
+  } catch { /* Audio is an enhancement; the gate remains usable. */ }
+}
+
+export function SolutionMcqStep({ gate, language, onResolved }: {
+  gate: YourTurnGate
   language: SolutionLanguage
-  alreadyAttempted: boolean
-  onAttempt: () => void
-  onContinue: () => void
+  onResolved: () => void
 }) {
-  const [selected, setSelected] = useState<number | null>(
-    alreadyAttempted ? step.correctIndex : null,
-  )
-  const [submitted, setSubmitted] = useState(alreadyAttempted)
+  const [disabled, setDisabled] = useState<number[]>([])
+  const [wrong, setWrong] = useState<number | null>(null)
+  const [correcting, setCorrecting] = useState(false)
+  const timer = useRef<number | null>(null)
+  const prompt = language === 'hi' ? gate.promptHi ?? gate.prompt : gate.prompt
+  const options = language === 'hi' && gate.optionsHi ? gate.optionsHi : gate.options
 
-  const prompt = language === 'hi' && step.promptHi ? step.promptHi : step.prompt
+  useEffect(() => () => { if (timer.current) window.clearTimeout(timer.current) }, [])
 
-  const options =
-    language === 'hi' &&
-    step.optionsHi &&
-    step.optionsHi.length === step.options.length
-      ? step.optionsHi
-      : step.options
-
-  const explanation =
-    language === 'hi' && step.explanationHi
-      ? step.explanationHi
-      : step.explanation
-
-  const isCorrect = submitted && selected === step.correctIndex
-
-  function submit() {
-    if (selected === null) return
-    setSubmitted(true)
-    onAttempt()
+  const choose = (index: number) => {
+    if (disabled.includes(index) || wrong !== null) return
+    if (index === gate.correctIndex) { onResolved(); return }
+    setDisabled((old) => [...old, index])
+    setWrong(index)
+    setCorrecting(false)
+    timer.current = window.setTimeout(() => {
+      setCorrecting(true)
+      if (gate.options.length === 2) {
+        timer.current = window.setTimeout(onResolved, 900)
+      } else {
+        timer.current = window.setTimeout(() => {
+          setWrong(null)
+          setCorrecting(false)
+        }, 900)
+      }
+    }, 5000)
   }
 
+  const hint = language === 'hi' ? gate.hintHi ?? gate.hint : gate.hint
   return (
-    <section
-      aria-label="Checkpoint question"
-      className="rounded-xl border border-border-strong bg-card p-4 sm:p-5"
-    >
-      <p className="mb-2 text-meta font-medium tracking-[0.08em] text-highlight uppercase">
-        Checkpoint
-      </p>
-
-      <SolutionRichText text={prompt} className="font-serif text-body" />
-
-      <div className="mt-4 grid gap-2">
-        {options.map((option, idx) => {
-          const chosen = selected === idx
-          const correctOption = idx === step.correctIndex
-          const showCorrect = submitted && correctOption
-          const showWrong = submitted && chosen && !correctOption
-
-          return (
-            <button
-              key={`${step.id}-option-${idx}`}
-              type="button"
-              disabled={submitted}
-              aria-pressed={chosen}
-              onClick={() => setSelected(idx)}
-              className={cn(
-                'flex w-full items-start gap-3 rounded-lg border px-3 py-3 text-left transition-colors duration-state',
-                !submitted &&
-                  !chosen &&
-                  'border-border bg-raised hover:border-border-strong',
-                !submitted && chosen && 'border-highlight bg-raised',
-                showCorrect &&
-                  'border-[color:var(--success-solid)] bg-raised',
-                showWrong && 'border-[color:var(--error-solid)] bg-raised',
-                submitted && !chosen && !correctOption && 'opacity-50',
-              )}
-            >
-              <span className="flex size-6 flex-none items-center justify-center rounded-full border border-border-strong text-meta">
-                {String.fromCharCode(65 + idx)}
-              </span>
-
-              <SolutionRichText
-                text={option}
-                className="min-w-0 flex-1 font-serif text-body"
-              />
-
-              {showCorrect && (
-                <Check
-                  aria-hidden="true"
-                  className="mt-0.5 size-4 flex-none text-[color:var(--success-text)]"
-                />
-              )}
-              {showWrong && (
-                <X
-                  aria-hidden="true"
-                  className="mt-0.5 size-4 flex-none text-[color:var(--error-text)]"
-                />
-              )}
-            </button>
-          )
-        })}
+    <div className="walk-overlay" role="dialog" aria-modal="true" data-gate="your-turn">
+      <p className="text-meta font-semibold uppercase tracking-[0.12em] text-[color:var(--highlight)]">Your turn</p>
+      <p className="mt-2 font-serif text-body">{prompt}</p>
+      <div className="mt-3 grid gap-2" role="radiogroup" aria-label={prompt}>
+        {options.map((option, index) => (
+          <button key={option} type="button" disabled={disabled.includes(index) || wrong !== null}
+            onClick={() => choose(index)}
+            className={cn('rounded-lg border border-border-interactive px-3 py-2 text-left text-ui',
+              disabled.includes(index) && 'opacity-45 line-through')}
+          >{option}</button>
+        ))}
       </div>
-
-      {submitted && (
-        <p
-          role="status"
-          className={cn(
-            'mt-4 text-ui',
-            isCorrect
-              ? 'text-[color:var(--success-text)]'
-              : 'text-[color:var(--error-text)]',
-          )}
-        >
-          {isCorrect
-            ? 'Correct.'
-            : `Not this one — option ${String.fromCharCode(65 + step.correctIndex)} is correct.`}
-        </p>
+      {wrong !== null && (
+        <div className={cn('mt-3 rounded-lg px-3 py-2', correcting
+          ? 'bg-[color:var(--success-solid)]/15 text-[color:var(--success-text)]'
+          : 'bg-[color:var(--error-solid)]/15 text-[color:var(--error-text)]')}
+          data-wrong-held={!correcting || undefined} data-wrong-corrected={correcting || undefined}>
+          {correcting ? <Check className="mr-2 inline size-4" /> : <X className="mr-2 inline size-4" />}
+          {correcting ? options[gate.correctIndex] : options[wrong]}
+        </div>
       )}
-
-      {submitted && explanation && (
-        <SolutionRichText
-          text={explanation}
-          className="mt-2 font-serif text-body text-ink-2"
-        />
-      )}
-
-      <div className="mt-4 flex items-center justify-between gap-3">
-        <p className="text-meta text-ink-3">
-          {submitted
-            ? 'Checkpoint cleared.'
-            : 'Answer this to continue the walk.'}
-        </p>
-
-        {submitted ? (
-          <Button type="button" size="sm" onClick={onContinue}>
-            Continue
-          </Button>
-        ) : (
-          <Button
-            type="button"
-            size="sm"
-            disabled={selected === null}
-            onClick={submit}
-          >
-            Check answer
-          </Button>
-        )}
-      </div>
-    </section>
+      {hint && <Button variant="ghost" size="sm" className="mt-3" onClick={() => void speak(hint)}>
+        <Volume2 data-icon="inline-start" /> Hear the hint
+      </Button>}
+    </div>
   )
+}
+
+export function SolutionCheckIn({ gate, language, onResolved }: {
+  gate: CheckInGate
+  language: SolutionLanguage
+  onResolved: (feedback?: string) => void
+}) {
+  const [details, setDetails] = useState(false)
+  const prompt = language === 'hi' ? gate.promptHi ?? gate.prompt : gate.prompt
+  const chips = ['Confusing', 'Too fast', 'Too slow', 'Maths looks wrong', 'Voice sounds off', 'Hard to read the board', 'Loved this part']
+  return <div className="walk-overlay" role="dialog" aria-modal="true" data-gate="check-in">
+    <p className="font-serif text-body">{prompt}</p>
+    {!details ? <div className="mt-3 flex flex-wrap gap-2">
+      <Button size="sm" onClick={() => onResolved('clear')}>Yes, go on</Button>
+      <Button size="sm" variant="outline" onClick={() => setDetails(true)}>Something isn't clear</Button>
+    </div> : <><p className="mt-2 text-ui text-ink-2">Pick what fits. The lesson waits for you.</p>
+      <div className="mt-3 flex flex-wrap gap-2">{chips.map((chip) =>
+        <Button key={chip} size="sm" variant="outline" onClick={() => onResolved(chip)}>{chip}</Button>)}</div></>}
+  </div>
 }

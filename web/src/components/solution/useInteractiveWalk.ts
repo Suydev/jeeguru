@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 
 import {
   WalkUnsupportedError,
@@ -8,76 +8,113 @@ import {
 import type { InteractiveSolutionWalkData } from './types'
 
 export type WalkState =
-  | { status: 'idle'; walk: null; error: null }
-  | { status: 'building'; walk: null; error: null }
-  | { status: 'ready'; walk: InteractiveSolutionWalkData; error: null }
-  | { status: 'unsupported'; walk: null; error: string }
-  | { status: 'failed'; walk: null; error: string }
+  | { status: 'idle'; walk: null; error: null; walkKey: null }
+  | { status: 'building'; walk: null; error: null; walkKey: string }
+  | { status: 'ready'; walk: InteractiveSolutionWalkData; error: null; walkKey: string }
+  | { status: 'unsupported'; walk: null; error: string; walkKey: string }
+  | { status: 'failed'; walk: null; error: string; walkKey: string }
+
+const walkCache = new Map<string, InteractiveSolutionWalkData>()
+const pendingWalks = new Map<string, Promise<InteractiveSolutionWalkData>>()
+
+/** A short, stable VALUE key for question + answer + scope + attempt. */
+export function walkRequestKey(req: WalkRequest | null): string | null {
+  if (!req) return null
+  const text = JSON.stringify([
+    req.question.trim(),
+    req.answer.trim(),
+    req.scope,
+    req.attempt?.markedAnswer ?? '',
+    req.attempt?.correctAnswer ?? '',
+  ])
+  // FNV-1a with two seeds. The key is also safe for localStorage names.
+  let a = 0x811c9dc5, b = 0x01000193 ^ text.length
+  for (let i = 0; i < text.length; i++) {
+    const c = text.charCodeAt(i)
+    a = Math.imul(a ^ c, 0x01000193)
+    b = Math.imul(b ^ c, 0x5bd1e995)
+  }
+  return `w${(a >>> 0).toString(36)}${(b >>> 0).toString(36)}`
+}
+
+function keyed(walk: InteractiveSolutionWalkData, key: string): InteractiveSolutionWalkData {
+  return walk.walkId === key ? walk : { ...walk, walkId: key }
+}
+
+function cachedState(key: string | null): WalkState {
+  const walk = key ? walkCache.get(key) : undefined
+  return walk && key
+    ? { status: 'ready', walk, error: null, walkKey: key }
+    : { status: 'idle', walk: null, error: null, walkKey: null }
+}
 
 /**
- * Requests one walk and reports exactly what happened. There is no cached
- * optimism and no skeleton walk: until the server returns real steps the
- * board is not rendered at all.
- *
- * `seed` lets a walk already attached to an exchange (restored from a
- * saved chat, say) skip the request entirely.
+ * Fetches once per value key, including across panel remounts. An identity-only
+ * request change cannot enter building or replace the player. In-flight work is
+ * shared rather than aborted when the panel temporarily unmounts.
  */
-export function useInteractiveWalk({
-  request,
-  seed,
-  enabled,
-}: {
+export function useInteractiveWalk({ request, seed, enabled }: {
   request: WalkRequest | null
   seed?: InteractiveSolutionWalkData
   enabled: boolean
 }) {
-  const [state, setState] = useState<WalkState>(
-    seed
-      ? { status: 'ready', walk: seed, error: null }
-      : { status: 'idle', walk: null, error: null },
-  )
+  const requestKey = useMemo(() => walkRequestKey(request), [request])
+  const seedKey = seed ? requestKey ?? seed.walkId : null
+  if (seed && seedKey && !walkCache.has(seedKey)) walkCache.set(seedKey, keyed(seed, seedKey))
+  const [state, setState] = useState<WalkState>(() => cachedState(seedKey ?? requestKey))
   const [attempt, setAttempt] = useState(0)
-  const ctrlRef = useRef<AbortController | null>(null)
 
   useEffect(() => {
-    if (seed) {
-      setState({ status: 'ready', walk: seed, error: null })
+    if (!seed || !seedKey) return
+    const walk = keyed(seed, seedKey)
+    walkCache.set(seedKey, walk)
+    setState((old) => old.status === 'ready' && old.walkKey === seedKey
+      ? old : { status: 'ready', walk, error: null, walkKey: seedKey })
+  }, [seed, seedKey])
+
+  useEffect(() => {
+    if (!enabled || seed || !request || !requestKey) return
+    const cached = walkCache.get(requestKey)
+    if (cached) {
+      setState((old) => old.status === 'ready' && old.walkKey === requestKey
+        ? old : { status: 'ready', walk: cached, error: null, walkKey: requestKey })
+      return
     }
-  }, [seed])
 
-  useEffect(() => {
-    if (seed || !enabled || !request) return
-
-    const ctrl = new AbortController()
-    ctrlRef.current = ctrl
-    setState({ status: 'building', walk: null, error: null })
-
-    void fetchWalk(request, ctrl.signal)
-      .then((walk) => {
-        if (ctrl.signal.aborted) return
-        setState({ status: 'ready', walk, error: null })
+    let active = true
+    setState((old) => old.status === 'building' && old.walkKey === requestKey
+      ? old : { status: 'building', walk: null, error: null, walkKey: requestKey })
+    let promise = pendingWalks.get(requestKey)
+    if (!promise) {
+      promise = fetchWalk(request).then((walk) => {
+        const value = keyed(walk, requestKey)
+        walkCache.set(requestKey, value)
+        pendingWalks.delete(requestKey)
+        return value
+      }, (error) => {
+        pendingWalks.delete(requestKey)
+        throw error
       })
-      .catch((err: unknown) => {
-        if (ctrl.signal.aborted) return
-        const message =
-          err instanceof Error ? err.message : 'The walk could not be built.'
-        setState(
-          err instanceof WalkUnsupportedError
-            ? { status: 'unsupported', walk: null, error: message }
-            : { status: 'failed', walk: null, error: message },
-        )
-      })
-
-    return () => ctrl.abort()
-    // `attempt` re-runs the effect on retry.
-  }, [enabled, request, seed, attempt])
-
-  useEffect(() => () => ctrlRef.current?.abort(), [])
+      pendingWalks.set(requestKey, promise)
+    }
+    void promise.then((walk) => {
+      if (active) setState({ status: 'ready', walk, error: null, walkKey: requestKey })
+    }, (err: unknown) => {
+      if (!active) return
+      const message = err instanceof Error ? err.message : 'The walk could not be built.'
+      setState(err instanceof WalkUnsupportedError
+        ? { status: 'unsupported', walk: null, error: message, walkKey: requestKey }
+        : { status: 'failed', walk: null, error: message, walkKey: requestKey })
+    })
+    return () => { active = false }
+  }, [attempt, enabled, request, requestKey, seed])
 
   const retry = useCallback(() => {
-    if (seed) return
+    if (!requestKey || seed) return
+    walkCache.delete(requestKey)
+    pendingWalks.delete(requestKey)
     setAttempt((n) => n + 1)
-  }, [seed])
+  }, [requestKey, seed])
 
   return { ...state, retry }
 }

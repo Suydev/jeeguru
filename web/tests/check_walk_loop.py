@@ -42,13 +42,21 @@ SSE = (
 WALK = {
     "walkId": "loop-proof",
     "question": "Which force balances weight?",
+    "opening": {"intro": "Draw the forces first."},
     "steps": [
-        {"id": "s1", "statement": "Draw the forces.", "equations": ["W=mg"]},
-        {"id": "s2", "statement": "Balance vertically.", "equations": ["N=mg"]},
+        {"id": "s1", "title": "Draw the forces", "lines": [
+            {"id": "s1-l1", "role": "given", "text": "The weight acts vertically downward.", "tex": "W=mg"},
+        ], "gate": {"id": "g1", "type": "your-turn", "prompt": "Which force balances the weight?",
+                    "options": ["Friction", "Normal reaction"], "correctIndex": 1}},
+        {"id": "s2", "title": "Balance vertically", "lines": [
+            {"id": "s2-l1", "role": "derivation", "text": "There is no vertical acceleration.", "tex": "N-mg=0"},
+            {"id": "s2-l2", "role": "correct", "text": "Therefore the normal reaction balances the weight.", "tex": "N=mg"},
+        ]},
     ],
     "insight": "Normal is perpendicular.",
     "evidence": [{"file": "MECHANICS.pdf", "page": 12}],
-    "stuckSuggestions": [],
+    "notes": {"answer": "Normal reaction"},
+    "ending": {"confidencePrompt": "How sure are you now?"},
 }
 INIT = """
 window.__walkRequests=[];
@@ -143,14 +151,19 @@ def run(page, label):
     check(NAME + ' [' + label + '] idle: step indicator holds at 1', not reset, 'reset rows=' + str(reset[:4]))
     check(NAME + ' [' + label + '] idle: one walk request', len(posts) == 1, 'requests=' + str(len(posts)))
 
-    # Phase 2: advance one step, idle again.
-    page.get_by_role('button', name='Next step').first.click()
+    # Phase 2: advance one step (resolve the your-turn gate), idle again.
+    page.wait_for_selector('[data-gate="your-turn"]', timeout=15000)
+    page.get_by_role('button', name='Normal reaction', exact=True).click()
+    page.wait_for_function("document.body.innerText.includes('Step 2 of 2')", timeout=15000)
+    pause = page.get_by_role('button', name='Pause', exact=True)
+    if pause.count():
+        pause.first.click()
     rows = sample(page, 16, posts)
     rebuilt = [r for r in rows if r[3]]
     held = all(r[2] for r in rows)
-    check(NAME + ' [' + label + '] after Next: building never reappears', not rebuilt, 'building rows=' + str(rebuilt[:4]))
-    check(NAME + ' [' + label + '] after Next: step 2 holds', held, 'rows=' + str(rows[:3]))
-    check(NAME + ' [' + label + '] after Next: still one walk request', len(posts) == 1, 'requests=' + str(len(posts)))
+    check(NAME + ' [' + label + '] after advance: building never reappears', not rebuilt, 'building rows=' + str(rebuilt[:4]))
+    check(NAME + ' [' + label + '] after advance: step 2 holds', held, 'rows=' + str(rows[:3]))
+    check(NAME + ' [' + label + '] after advance: still one walk request', len(posts) == 1, 'requests=' + str(len(posts)))
 
 
 def main():

@@ -19,6 +19,7 @@ export interface ComposerProps {
   onScopeChange: (s: Scope) => void
   busy: boolean
   onSend: () => void
+  onGuidedSend: () => void
   onStop?: () => void
   inputRef?: RefObject<HTMLTextAreaElement | null>
 }
@@ -43,6 +44,7 @@ export function Composer({
   onScopeChange,
   busy,
   onSend,
+  onGuidedSend,
   onStop,
   inputRef,
 }: ComposerProps) {
@@ -117,15 +119,26 @@ export function Composer({
             Stop
           </Button>
         ) : (
-          <Button
-            onClick={() => onSend()}
-            disabled={!canSend}
-            size="sm"
-            aria-label="Send question"
-          >
-            <ArrowUp data-icon="inline-start" />
-            Ask
-          </Button>
+          <>
+            <Button
+              onClick={onGuidedSend}
+              disabled={!canSend}
+              size="sm"
+              variant="outline"
+              aria-label="Teach me step by step"
+            >
+              Teach me step by step
+            </Button>
+            <Button
+              onClick={() => onSend()}
+              disabled={!canSend}
+              size="sm"
+              aria-label="Send question"
+            >
+              <ArrowUp data-icon="inline-start" />
+              Ask
+            </Button>
+          </>
         )}
       </div>
     </div>

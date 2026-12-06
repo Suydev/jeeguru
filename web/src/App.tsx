@@ -34,6 +34,11 @@ const FixturePage = lazy(async () => {
   return { default: m.FixturePage }
 })
 
+const WalkFixturePage = lazy(async () => {
+  const m = await import('@/components/solution/WalkFixturePage')
+  return { default: m.WalkFixturePage }
+})
+
 const InteractiveSolutionPanel = lazy(async () => {
   const m = await import('@/components/solution')
   return { default: m.InteractiveSolutionPanel }
@@ -81,6 +86,15 @@ const UNREACHABLE =
   "I couldn't write the answer this time. Please try again."
 
 export default function App() {
+  // Walk-fixture harness (#/fixture/walk) — the QIS gate drives the
+  // deterministic walk player through this route.
+  if (typeof window !== 'undefined' && window.location.hash === '#/fixture/walk') {
+    return (
+      <Suspense fallback={null}>
+        <WalkFixturePage />
+      </Suspense>
+    )
+  }
   // Golden-fixture harness (#/fixture/<id>) — the Phase 2 gate renders
   // the two QA answers through this exact pipeline.
   if (typeof window !== 'undefined' && window.location.hash.startsWith('#/fixture/')) {
@@ -542,6 +556,7 @@ function Shell() {
         onScopeChange={setScope}
         busy={anyRunning}
         onSend={send}
+        onGuidedSend={() => send(undefined, { autoWalk: true })}
         onStop={stopRunning}
         inputRef={composerRef}
       />
