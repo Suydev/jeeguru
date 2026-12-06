@@ -203,6 +203,61 @@ class LongQueryBackoffTests(unittest.TestCase):
             self.assertIn(("12 CIRCULAR MOTION NOTES T25J1-min.pdf", 7), keys)
 
 
+class GenericPairBudgetTests(unittest.TestCase):
+    """A generic early bigram must not exhaust the anchor budget.
+
+    Live failure: "Derive the time period of a conical pendulum" has content
+    terms [time, period, conical, pendulum]. The first pair "time period" is
+    generic (bm25 around -9.5, many compact hits) and used to fill all four
+    anchor slots before the specific pair "conical pendulum" (bm25 around
+    -12.5, two hits) was ever searched. Pairs must spend the budget in order
+    of discriminativeness (strongest bm25 first), not query order.
+    """
+    QUERY = "Derive the time period of a conical pendulum"
+
+    def _row(self, file, page, topic, text, score):
+        return {"file": file, "page": page, "topic": topic, "text": text,
+                "score": score, "retrieval_source": "fts",
+                "retrieval_strategy": "and", "lexical_strategy": "and"}
+
+    def _search(self, q, k, kind, cfg):
+        if q == "time period":
+            return [self._row(f"generic-{i}.pdf", i, "OSCILLATIONS NOTES",
+                              "the time period of oscillation is T", -9.5 + i * 0.01)
+                    for i in range(1, 9)]
+        if q == "conical pendulum":
+            return [self._row("12 CIRCULAR MOTION NOTES T25J1-min.pdf", 7,
+                              "CIRCULAR MOTION NOTES",
+                              "conical pendulum: resolve tension, T = 2pi sqrt(L cos/g)",
+                              -12.4),
+                    self._row("12 CIRCULAR MOTION NOTES T25J1-min.pdf", 6,
+                              "CIRCULAR MOTION NOTES",
+                              "CONICAL PENDULUM bob moves in a horizontal circle",
+                              -12.9)]
+        if q == self.QUERY:
+            return self._search("time period", k, kind, cfg)
+        return []
+
+    def test_specific_later_pair_wins_anchor_slots(self):
+        with patch.object(rag, "_search_variant", side_effect=self._search):
+            anchors = rag._phrase_anchor_hits(self.QUERY, 5, None, CFG)
+        keys = [(h["file"], h["page"]) for h in anchors]
+        self.assertEqual(keys[:2], [("12 CIRCULAR MOTION NOTES T25J1-min.pdf", 7),
+                                    ("12 CIRCULAR MOTION NOTES T25J1-min.pdf", 6)])
+        self.assertLessEqual(len(anchors), 4)
+
+    def test_direct_and_fusion_surface_the_specific_pair(self):
+        with patch.object(rag, "_search_variant", side_effect=self._search), \
+             patch.object(rag.retrieve, "diagrams_for", return_value=[]):
+            direct = rag._direct_search(self.QUERY, 5, None, CFG)
+            auto = rag._rag_fusion_search(self.QUERY, 5, None, CFG,
+                                          [self.QUERY], grade=False)
+        for result in (direct, auto):
+            keys = [(h["file"], h["page"]) for h in result["passages"][:5]]
+            self.assertIn(("12 CIRCULAR MOTION NOTES T25J1-min.pdf", 6), keys)
+            self.assertIn(("12 CIRCULAR MOTION NOTES T25J1-min.pdf", 7), keys)
+
+
 class PassingMentionCoverageTests(unittest.TestCase):
     CFG = {"retrieval_min_bm25_strong": -9.0}
 
@@ -285,6 +340,96 @@ class SingleTermCoverageTests(unittest.TestCase):
             "decay gives the sample age.")
         verdict = retrieve.no_coverage_verdict("carbon dating", [row], self.CFG)
         self.assertFalse(verdict["not_covered"], verdict)
+
+
+def _fts_row(file, page, topic, text, score):
+    return {"file": file, "page": page, "topic": topic, "text": text,
+            "score": score, "retrieval_source": "fts",
+            "retrieval_strategy": "and", "lexical_strategy": "and"}
+
+
+class ExamScopeFallbackTests(unittest.TestCase):
+    """An exam name in a topic ask must not strand retrieval in an empty scope.
+
+    Live failure: "Give me a JEE Advanced style problem on rotational
+    mechanics" was auto-routed to kind='pyq' by the bare exam name; the purged
+    index has zero pyq chunks, so every search was empty and the verdict said
+    "not covered" although rotation chapters exist in the notes.
+    """
+    ROT = _fts_row("18 ROTATIONAL STATICS T25J1-min.pdf", 17,
+                   "ROTATIONAL STATICS",
+                   "rotational mechanics problem: torque about the hinge, "
+                   "rotational equilibrium of the rod", -10.5)
+
+    def _search(self, q, k, kind, cfg):
+        return [] if kind == "pyq" else [dict(self.ROT)]
+
+    def _run(self, query):
+        with patch.object(rag, "_search_variant", side_effect=self._search), \
+             patch.object(rag.retrieve, "diagrams_for", return_value=[]), \
+             patch.object(rag.llm, "configured", return_value=False):
+            return rag.advanced_search(query, k=8, kind=None, mode="auto",
+                                       cfg=CFG, use_loop=False)
+
+    def test_exam_style_topic_ask_searches_notes(self):
+        q = "Give me a JEE Advanced style problem on rotational mechanics"
+        self.assertFalse(rag._looks_like_pyq(q))
+        out = self._run(q)
+        self.assertIn(("18 ROTATIONAL STATICS T25J1-min.pdf", 17),
+                      [(h["file"], h["page"]) for h in out["passages"]])
+
+    def test_empty_auto_routed_paper_scope_falls_back_unscoped(self):
+        q = "JEE Advanced 2023 paper rotational mechanics question"
+        self.assertTrue(rag._looks_like_pyq(q))  # genuine paper intent
+        out = self._run(q)
+        self.assertTrue(out["passages"])
+        self.assertEqual(out.get("kind_fallback"), "pyq_empty_to_unscoped")
+
+    def test_explicit_pyq_scope_is_never_widened(self):
+        with patch.object(rag, "_search_variant", side_effect=self._search), \
+             patch.object(rag.retrieve, "diagrams_for", return_value=[]), \
+             patch.object(rag.llm, "configured", return_value=False):
+            out = rag.advanced_search("rotational mechanics paper", k=8,
+                                      kind="pyq", mode="auto", cfg=CFG,
+                                      use_loop=False)
+        self.assertEqual(out["passages"], [])
+        self.assertNotIn("kind_fallback", out)
+
+
+class HydeAnchorTests(unittest.TestCase):
+    """HyDE (auto routes derive/what-is asks there) must keep phrase anchors.
+
+    Live failure: auto mode sent "Derive the time period of a conical
+    pendulum" to _hyde_search, which never consulted phrase anchors, so the
+    generic full-query hits filled k and Circular Motion p.6/p.7 vanished.
+    """
+    QUERY = "Derive the time period of a conical pendulum"
+    C7 = _fts_row("12 CIRCULAR MOTION NOTES T25J1-min.pdf", 7,
+                  "CIRCULAR MOTION NOTES",
+                  "conical pendulum: resolve tension, T = 2pi sqrt(L cos/g)", -12.4)
+    C6 = _fts_row("12 CIRCULAR MOTION NOTES T25J1-min.pdf", 6,
+                  "CIRCULAR MOTION NOTES",
+                  "CONICAL PENDULUM bob moves in a horizontal circle", -12.9)
+
+    def _search(self, q, k, kind, cfg):
+        if q == "conical pendulum":
+            return [dict(self.C7), dict(self.C6)]
+        if q in (self.QUERY, "time period"):
+            return [_fts_row(f"generic-{i}.pdf", i, "OSCILLATIONS NOTES",
+                             "the time period of oscillation is T", -9.5 + i * 0.01)
+                    for i in range(1, 9)]
+        return []
+
+    def test_hyde_prepends_specific_phrase_anchors(self):
+        with patch.object(rag, "_search_variant", side_effect=self._search), \
+             patch.object(rag.retrieve, "diagrams_for", return_value=[]), \
+             patch.object(rag.llm, "configured", return_value=False):
+            out = rag._hyde_search(self.QUERY, 5, None, CFG)
+        keys = [(h["file"], h["page"]) for h in out["passages"]]
+        self.assertEqual(len(keys), 5)
+        self.assertEqual(len(set(keys)), 5)
+        self.assertIn(("12 CIRCULAR MOTION NOTES T25J1-min.pdf", 7), keys)
+        self.assertIn(("12 CIRCULAR MOTION NOTES T25J1-min.pdf", 6), keys)
 
 
 if __name__ == "__main__":

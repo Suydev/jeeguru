@@ -552,14 +552,23 @@ def crag_rewrite_query(question: str, cfg: dict) -> str:
 # ---------------------------------------------------------------------------
 
 PYQ_HINTS = [
-    "202", "201", "200", "shift", "paper", "previous year", "pyq",
-    "jee main", "jee advanced", "january", "april", "session",
+    "shift", "paper", "previous year", "pyq", "january", "april",
+    "session",
 ]
 
 
 def _looks_like_pyq(query: str) -> bool:
+    """True when the ask wants exam-paper/PYQ scope, not just exam style.
+
+    A bare exam name ("JEE Advanced style problem") is a topic ask and must
+    still search notes. Paper intent needs an explicit paper/PYQ/session/shift
+    cue or a year-like token alongside the exam name.
+    """
     low = query.lower()
-    return any(h in low for h in PYQ_HINTS)
+    if any(h in low for h in PYQ_HINTS):
+        return True
+    mentions_exam = "jee main" in low or "jee advanced" in low
+    return mentions_exam and any(str(y) in low for y in range(2000, 2031))
 
 
 # ---------------------------------------------------------------------------
@@ -789,50 +798,63 @@ def advanced_search(
     domain_variants = expand_query_domain(query)
 
     # --- Step 2: route kind if not forced ---
+    auto_routed_pyq = False
     if kind is None:
         if _looks_like_pyq(query):
             kind = "pyq"
+            auto_routed_pyq = True
 
     # --- Step 3: choose technique ---
-    if mode == "deep":
-        # Fuse complementary searches BEFORE reranking, rather than replacing
-        # multi-query recall with a single BM25 query. Bound expensive LLM work.
-        pool_size = min(max(k * 2, 12), 24)
-        result = _rag_fusion_search(query, pool_size, kind, cfg, domain_variants,
-                                    fusion="rrf", grade=False)
-        if on_progress:
-            on_progress("reranking", f"Ranking {len(result['passages'])} candidate passages")
-        result["recall_pool"] = len(result["passages"])
-        result["passages"] = reranker.rerank_passages(
-            query, result["passages"], cfg, top_n=k, on_progress=on_progress)
-        result["diagrams"] = retrieve.diagrams_for(result["passages"], limit=k)
-        result["method"] = "deep_fusion_rerank"
-        result["reranked"] = bool(result["passages"])
-    elif mode == "rerank" or do_rerank:
-        # Two-stage: BM25 recall pool → LLM cross-encoder rerank
-        try:
-            result = reranker.two_stage_retrieve(
-                query, k=k, kind=kind, cfg=cfg,
-                recall_pool=cfg.get("rerank_recall_pool", 50))
-        except Exception:
-            # Rerank must never kill retrieval — fall back to domain BM25.
-            result = _direct_search(query, k, kind, cfg)
-            result["method"] += "_rerank_degraded"
-        result["query_variants"] = domain_variants
-    elif mode == "direct":
-        result = _direct_search(query, k, kind, cfg)
-    elif mode == "hyde":
-        result = _hyde_search(query, k, kind, cfg)
-    elif mode == "rag_fusion":
-        result = _rag_fusion_search(query, k, kind, cfg, domain_variants, fusion=do_fusion)
-    else:  # auto
+    def run_selected(selected_kind: str | None) -> dict:
+        if mode == "deep":
+            # Fuse complementary searches BEFORE reranking, rather than replacing
+            # multi-query recall with a single BM25 query. Bound expensive LLM work.
+            pool_size = min(max(k * 2, 12), 24)
+            selected = _rag_fusion_search(query, pool_size, selected_kind, cfg, domain_variants,
+                                          fusion="rrf", grade=False)
+            if on_progress:
+                on_progress("reranking", f"Ranking {len(selected['passages'])} candidate passages")
+            selected["recall_pool"] = len(selected["passages"])
+            selected["passages"] = reranker.rerank_passages(
+                query, selected["passages"], cfg, top_n=k, on_progress=on_progress)
+            selected["diagrams"] = retrieve.diagrams_for(selected["passages"], limit=k)
+            selected["method"] = "deep_fusion_rerank"
+            selected["reranked"] = bool(selected["passages"])
+            return selected
+        if mode == "rerank" or do_rerank:
+            # Two-stage: BM25 recall pool → LLM cross-encoder rerank
+            try:
+                selected = reranker.two_stage_retrieve(
+                    query, k=k, kind=selected_kind, cfg=cfg,
+                    recall_pool=cfg.get("rerank_recall_pool", 50))
+            except Exception:
+                # Rerank must never kill retrieval — fall back to domain BM25.
+                selected = _direct_search(query, k, selected_kind, cfg)
+                selected["method"] += "_rerank_degraded"
+            selected["query_variants"] = domain_variants
+            return selected
+        if mode == "direct":
+            return _direct_search(query, k, selected_kind, cfg)
+        if mode == "hyde":
+            return _hyde_search(query, k, selected_kind, cfg)
+        if mode == "rag_fusion":
+            return _rag_fusion_search(query, k, selected_kind, cfg, domain_variants, fusion=do_fusion)
+        # auto
         if len(query.split()) <= 4 or any(
             t in query.lower() for t in
             ["formula", "derive", "what is", "define"]
         ):
-            result = _hyde_search(query, k, kind, cfg)
-        else:
-            result = _rag_fusion_search(query, k, kind, cfg, domain_variants, fusion=do_fusion)
+            return _hyde_search(query, k, selected_kind, cfg)
+        return _rag_fusion_search(query, k, selected_kind, cfg, domain_variants, fusion=do_fusion)
+
+    result = run_selected(kind)
+    if auto_routed_pyq and not result.get("passages"):
+        # An inferred paper/PYQ scope is a hint, not a hard failure mode. On
+        # purged indexes the pyq chunks may be absent; fall back to unscoped
+        # notes search rather than telling the student the topic is uncovered.
+        kind = None
+        result = run_selected(None)
+        result["kind_fallback"] = "pyq_empty_to_unscoped"
 
     # --- Step 3b: contextual retrieval augmentation (prepend context to chunks) ---
     if do_contextual:
@@ -896,12 +918,18 @@ def _direct_search(query: str, k: int, kind: str | None, cfg: dict) -> dict:
 
 def _hyde_search(query: str, k: int, kind: str | None, cfg: dict) -> dict:
     hypothetical = hyde_query(query, cfg)
-    hits = _search_variant(query, k, kind, cfg)
+    anchors = _phrase_anchor_hits(query, k, kind, cfg)
+    hits = list(anchors)
+    seen = {_hit_key(h) for h in hits}
+    for h in _search_variant(query, k, kind, cfg):
+        key = _hit_key(h)
+        if key not in seen:
+            seen.add(key)
+            hits.append(h)
     if hypothetical != query:
         h2 = _search_variant(hypothetical, k, kind, cfg)
-        seen = {(h["file"], h["page"]) for h in hits}
         for h in h2:
-            key = (h["file"], h["page"])
+            key = _hit_key(h)
             if key not in seen:
                 seen.add(key)
                 hits.append(h)
@@ -951,21 +979,40 @@ def _phrase_anchor_hits(query: str, k: int, kind: str | None, cfg: dict) -> list
     terms = retrieve._query_terms(query)
     if len(terms) < 4:
         return []
-    anchors: list[dict] = []
-    seen: set[tuple] = set()
-    for a, b in zip(terms, terms[1:]):
-        phrase = f"{a} {b}"
-        for h in _search_variant(phrase, max(k, 8), kind, cfg):
-            key = _hit_key(h)
-            if key in seen:
-                continue
+    # Collect admissible candidates per adjacent pair first, then let the
+    # most discriminating pair spend the budget first. A generic early pair
+    # ("time period") admits many compact hits and used to exhaust the shared
+    # budget before a later, specific pair ("conical pendulum") was reached.
+    # BM25 magnitude is the structural proxy for specificity: rare phrase
+    # terms score far stronger (more negative) than common ones, so pairs are
+    # ordered by their best admitted bm25, query order breaking ties.
+    per_pair: list[tuple[float, int, list[dict]]] = []
+    for idx, (a, b) in enumerate(zip(terms, terms[1:])):
+        admitted: list[dict] = []
+        for h in _search_variant(f"{a} {b}", max(k, 8), kind, cfg):
             meta_terms = retrieve._lexical_terms(
                 f"{h.get('file', '')} {h.get('topic', '')}")
             span = retrieve._min_term_span(h.get("text", ""), {a, b})
             if ({a, b} <= meta_terms) or (span is not None and span <= 4):
-                seen.add(key)
-                anchors.append(dict(h))
-            if len(anchors) >= min(4, k):
+                admitted.append(dict(h))
+        if admitted:
+            scores = [h["score"] for h in admitted
+                      if isinstance(h.get("score"), (int, float))]
+            best = min(scores) if scores else 0.0  # semantic-only pairs last
+            per_pair.append((best, idx, admitted))
+    per_pair.sort(key=lambda item: (item[0], item[1]))
+
+    anchors: list[dict] = []
+    seen: set[tuple] = set()
+    budget = min(4, k)
+    for _best, _idx, admitted in per_pair:
+        for h in admitted:
+            key = _hit_key(h)
+            if key in seen:
+                continue
+            seen.add(key)
+            anchors.append(h)
+            if len(anchors) >= budget:
                 return anchors
     return anchors
 
