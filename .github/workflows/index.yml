@@ -4,6 +4,8 @@ on:
   push:
     paths:
       - 'papers/**'
+      - 'pyq-bank/**'
+      - 'jeerag/pyq_bank.py'
       - 'jeerag/index.py'
       - 'jeerag/retrieve.py'
       - 'jeerag/mcp_server.py'
@@ -40,17 +42,15 @@ jobs:
           pip install --upgrade pip
           pip install pymupdf numpy pillow pytesseract
 
-      - name: Index JEE Main papers (pyq)
+      - name: Purge legacy OCR PYQ rows (superseded by pyq-bank)
+        run: |
+          python -m jeerag.index --purge-pyq
+
+      - name: Build PYQ question bank (questions + questions_fts)
         env:
           JEERAG_NOTES_DIR: ${{ github.workspace }}/papers/jee-main
         run: |
-          python -m jeerag.index --kind pyq --notes-dir papers/jee-main --recursive
-
-      - name: Index JEE Advanced papers (pyq)
-        env:
-          JEERAG_NOTES_DIR: ${{ github.workspace }}/papers/jee-adv
-        run: |
-          python -m jeerag.index --kind pyq --notes-dir papers/jee-adv --recursive
+          python -m jeerag.pyq_bank --bank-dir pyq-bank
 
       - name: Show index stats
         env:
