@@ -142,10 +142,12 @@ function Shell() {
     return () => window.removeEventListener('keydown', onKey)
   }, [])
 
+  const rememberChat = store.remember
+
   // Autosave the live chat to this device's store (debounced inside).
   useEffect(() => {
-    store.remember(exchanges)
-  }, [exchanges, store])
+    rememberChat(exchanges)
+  }, [exchanges, rememberChat])
 
   const patch = useCallback(
     (id: number, fn: (e: ExchangeData) => ExchangeData) => {
@@ -352,6 +354,26 @@ function Shell() {
     (e) => e.phase === 'running' || e.regenerating,
   )
 
+  const walkExchange = useMemo(
+    () =>
+      walkExchangeId === null
+        ? null
+        : (exchanges.find((e) => e.id === walkExchangeId) ?? null),
+    [exchanges, walkExchangeId],
+  )
+  const walkRequest = useMemo(
+    () =>
+      walkExchange
+        ? {
+            question: walkExchange.question,
+            answer: walkExchange.variants[walkExchange.variantIdx] ?? '',
+            passages: walkExchange.ctx?.passages ?? [],
+            scope: walkExchange.scopeKey,
+          }
+        : null,
+    [walkExchange],
+  )
+
   const newChat = () => {
     stopRunning()
     store.startNewChat(exchanges)
@@ -492,28 +514,22 @@ function Shell() {
         </div>
       </main>
 
-      {walkExchangeId !== null && (() => {
-        const ex = exchanges.find((e) => e.id === walkExchangeId)
-        if (!ex) return null
-        return (
-          <Suspense fallback={null}>
-            <InteractiveSolutionPanel
-              request={{
-                question: ex.question,
-                answer: ex.variants[ex.variantIdx] ?? '',
-                passages: ex.ctx?.passages ?? [],
-                scope: ex.scopeKey,
-              }}
-              seed={ex.interactiveWalk}
-              onBackToAnswer={() => setWalkExchangeId(null)}
-              onOpenNotes={(evidence) => {
-                setWalkExchangeId(null)
-                openSourcesFor(ex.id, evidence[0] ? `${evidence[0].file}|${evidence[0].page}` : null)
-              }}
-            />
-          </Suspense>
-        )
-      })()}
+      {walkExchange && (
+        <Suspense fallback={null}>
+          <InteractiveSolutionPanel
+            request={walkRequest}
+            seed={walkExchange.interactiveWalk}
+            onBackToAnswer={() => setWalkExchangeId(null)}
+            onOpenNotes={(evidence) => {
+              setWalkExchangeId(null)
+              openSourcesFor(
+                walkExchange.id,
+                evidence[0] ? `${evidence[0].file}|${evidence[0].page}` : null,
+              )
+            }}
+          />
+        </Suspense>
+      )}
 
 
 
