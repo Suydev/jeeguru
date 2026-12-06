@@ -29,7 +29,7 @@ import {
 import { Label } from '@/components/ui/label'
 import { Switch } from '@/components/ui/switch'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { searchNotes, searchPyqPractice, type Passage } from '@/lib/api'
+import { searchNotes, searchPyqBank, type Passage, type PyqBankQuestion } from '@/lib/api'
 import { readableSource } from '@/lib/sourceText'
 import { setVoiceEnabled, voiceEnabled } from '@/lib/tts'
 
@@ -241,7 +241,7 @@ export function PyqPracticeDialog({
   onAsk: (question: string, walkAfterAnswer: boolean) => void
 }) {
   const [query, setQuery] = useState('')
-  const [results, setResults] = useState<Passage[]>([])
+  const [results, setResults] = useState<PyqBankQuestion[]>([])
   const [searching, setSearching] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -256,13 +256,8 @@ export function PyqPracticeDialog({
       setSearching(true)
       setError(null)
       try {
-        const result = await searchPyqPractice(query, ctrl.signal)
-        setResults(toHits(result.passages).map((h) => ({
-          file: h.file,
-          page: h.page,
-          text: h.text,
-          score: h.score ?? 0,
-        })))
+        const rows = await searchPyqBank(query, ctrl.signal)
+        setResults(rows)
       } catch (err) {
         if (!ctrl.signal.aborted) setError('PYQ search is unavailable right now.')
       } finally {
@@ -322,35 +317,45 @@ export function PyqPracticeDialog({
           {searching && <p className="text-ui text-ink-3">Searching past papers…</p>}
           {error && <p className="text-ui text-error">{error}</p>}
           {!searching && !error && query.trim().length >= 2 && results.length === 0 && (
-            <p className="text-ui text-ink-3">No readable PYQs matched this search.</p>
+            <p className="text-ui text-ink-3">No PYQs matched this search.</p>
           )}
-          {results.map((passage, index) => {
-            const { text, unclear } = readableSource(passage.text)
-            const readable = !unclear
-            const question = text.length > 560 ? `${text.slice(0, 560).trim()}…` : text
+          {results.map((q) => {
+            const stem = (q.stem_text ?? '').trim()
+            const question = stem.length > 560 ? `${stem.slice(0, 560).trim()}…` : stem
+            const options = Array.isArray(q.options) ? q.options : []
+            const askText = options.length
+              ? `${stem}\nOptions: ${options.map((o) => `(${o.id}) ${o.text}`).join('  ')}`
+              : stem
+            const meta = [q.paper_title, q.chapter, q.topic]
+              .filter((x): x is string => Boolean(x && x.trim()))
+              .join(' · ')
             return (
-              <div key={`${passage.file}|${passage.page}|${index}`} className="rounded-xl border border-border bg-panel p-4">
+              <div key={q.qid} className="rounded-xl border border-border bg-panel p-4">
                 <p className="text-meta font-medium tracking-[0.08em] text-ink-3 uppercase">
-                  {passage.file} · p.{passage.page}
+                  {meta}
                 </p>
                 <p className="mt-2 text-ui text-ink-2">
-                  {readable ? question : 'Could not be read cleanly from the source page.'}
+                  {question}
                 </p>
-                {!readable && <p className="mt-2 text-meta text-ink-3">Open the source page from an answer before attempting this question.</p>}
+                {options.length > 0 && (
+                  <ul className="mt-2 space-y-1 text-ui text-ink-2">
+                    {options.map((o) => (
+                      <li key={o.id}>({o.id}) {o.text}</li>
+                    ))}
+                  </ul>
+                )}
                 <div className="mt-3 flex flex-wrap gap-2">
                   <button
                     type="button"
-                    disabled={!readable}
-                    onClick={() => start(question, true)}
-                    className="h-8 rounded-lg bg-highlight px-3 text-ui font-medium text-on-highlight transition-colors duration-state hover:bg-highlight-hover disabled:cursor-not-allowed disabled:opacity-50"
+                    onClick={() => start(askText, true)}
+                    className="h-8 rounded-lg bg-highlight px-3 text-ui font-medium text-on-highlight transition-colors duration-state hover:bg-highlight-hover"
                   >
                     Walk me through it
                   </button>
                   <button
                     type="button"
-                    disabled={!readable}
-                    onClick={() => start(question, false)}
-                    className="h-8 rounded-lg border border-border-interactive px-3 text-ui text-foreground transition-colors duration-state hover:bg-raised disabled:cursor-not-allowed disabled:opacity-50"
+                    onClick={() => start(askText, false)}
+                    className="h-8 rounded-lg border border-border-interactive px-3 text-ui text-foreground transition-colors duration-state hover:bg-raised"
                   >
                     Ask for a solution
                   </button>
