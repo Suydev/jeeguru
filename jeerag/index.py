@@ -15,6 +15,7 @@ from PIL import Image
 from concurrent.futures import ProcessPoolExecutor
 
 from . import config as _config
+from . import semantic
 
 _cfg = _config.load()
 NOTES_DIR = Path(_cfg["notes_dir"])
@@ -313,6 +314,24 @@ def ingest_ocr_pages(pdf_path, ocr_pages, kind: str = DEFAULT_KIND):
     con.close()
 
 
+def build_semantic_vectors(con) -> int:
+    """Build the optional corpus-trained semantic index after ingestion.
+
+    With the knob disabled this returns before calling semantic.ensure_schema,
+    so an ordinary build produces exactly the pre-Round-4 database schema.
+    """
+    cfg = _config.load()
+    if not _config.truthy(cfg.get("hybrid_retrieval", False)):
+        return 0
+    try:
+        dim = int(cfg.get("hybrid_vector_dim", semantic.DEFAULT_DIM))
+        max_vocab = int(cfg.get(
+            "hybrid_vector_vocab", semantic.DEFAULT_MAX_VOCAB))
+    except (TypeError, ValueError) as exc:
+        raise ValueError("hybrid vector dimensions must be integers") from exc
+    return semantic.build_vectors(con, dim=dim, max_vocab=max_vocab)
+
+
 def main():
     import argparse
     ap = argparse.ArgumentParser(description="Build/resume the jeerag FTS5 index")
@@ -369,6 +388,16 @@ def main():
             con3.commit()
             con3.close()
         print(f"[done] {pdf.name}", flush=True)
+
+    # Build vectors only after every PDF transaction has committed, so rowids
+    # and vector rows describe one complete snapshot of the FTS corpus. A
+    # resumed builder deliberately rebuilds the full small semantic matrix:
+    # this avoids stale vectors for chunks added by the resumed run.
+    if _config.truthy(_config.load().get("hybrid_retrieval", False)):
+        print("[semantic] building corpus-trained vectors", flush=True)
+        count = build_semantic_vectors(con)
+        print(f"[semantic] stored {count} chunk vectors", flush=True)
+
     con.close()
     print("ALL DONE", flush=True)
 

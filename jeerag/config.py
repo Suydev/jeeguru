@@ -27,7 +27,28 @@ DEFAULTS = {
     "contextual_retrieval": False,     # prepend LLM context to chunks at query time
     "fusion_method": "rrf",            # "rrf" | "convex_combination"
     "crag_enabled": True,              # adaptive corrective retrieval
+    # Hybrid retrieval (Round 4): LSA vectors computed at index-build time,
+    # fused with BM25 inside retrieve.search(). Off by default so every
+    # index built before Round 4 keeps today's lexical-only behaviour.
+    "hybrid_retrieval": False,
+    "hybrid_vector_dim": 64,
+    "hybrid_vector_vocab": 4096,
+    "hybrid_semantic_pool": 32,
+    "hybrid_semantic_threshold_pyq": 0.55,
 }
+
+
+def truthy(value) -> bool:
+    """Interpret a config flag that may arrive as a JSON bool or a string.
+
+    ``load()`` passes environment overrides through verbatim, so a flag set
+    as ``JEERAG_HYBRID_RETRIEVAL=false`` arrives as the non-empty string
+    ``"false"``. Plain ``bool()`` would read that as enabled and silently
+    switch on hybrid retrieval for a user who asked for it to be off.
+    """
+    if isinstance(value, str):
+        return value.strip().casefold() in {"1", "true", "yes", "on"}
+    return bool(value)
 
 
 def load():

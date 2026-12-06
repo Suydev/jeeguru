@@ -4,7 +4,17 @@ import re
 import sqlite3
 from pathlib import Path
 
-from . import config
+from . import config, semantic
+
+# Hybrid retrieval tuning. Reciprocal Rank Fusion with the standard
+# Cormack-Clarke k=60 blends the lexical and semantic rankings; the pool
+# size caps how many top-cosine rows join the FTS list before fusion.
+HYBRID_RRF_K = 60
+DEFAULT_HYBRID_POOL = 32
+DEFAULT_PYQ_SEMANTIC_THRESHOLD = 0.55
+
+HYBRID_RETRIEVAL_SOURCE = "hybrid"
+SEMANTIC_RETRIEVAL_SOURCE = "semantic"
 
 _TOKEN_RE = re.compile(
     r"[A-Za-z0-9_\-\u0080-\u024F]+(?:\.\d+)?"
@@ -91,7 +101,8 @@ def search(question: str, k: int | None = None, kind: str | None = None):
         def run_fts(operator: str):
             query = sanitize_query(question, operator=operator)
             return [dict(row) for row in con.execute(
-                f"""SELECT c.text, c.topic, c.subject, c.file, c.page,
+                f"""SELECT c.rowid AS rowid, c.text, c.topic, c.subject,
+                           c.file, c.page,
                            bm25(chunks) AS score,
                            '{FTS_RETRIEVAL_SOURCE}' AS retrieval_source,
                            '{operator.lower()}' AS retrieval_strategy
@@ -115,12 +126,22 @@ def search(question: str, k: int | None = None, kind: str | None = None):
             # caller instead of making it look like an empty corpus.
             hits = []
 
+    # Hybrid retrieval. When the knob is on AND the index carries built
+    # vectors AND the question embeds, blend the semantic ranking into
+    # ``hits`` by reciprocal rank fusion. With the knob off, no vectors
+    # present, or no vocabulary overlap, the lexical ``hits`` list is
+    # returned untouched -- preserving the Round 1/2 behaviour exactly.
+    if config.truthy(cfg.get("hybrid_retrieval")):
+        hits = _blend_semantic(con, question, hits, k, kind, kind_clause,
+                               kind_params, cfg)
+
     if len(hits) < 3:  # topic-name fallback
         first = (re.findall(r"[A-Za-z]{4,}", question) or [""])[0]
         if first:
             params = [f"%{first}%"] + kind_params + [k]
             extra = [dict(row) for row in con.execute(
-                f"""SELECT c.text, c.topic, c.subject, c.file, c.page,
+                f"""SELECT c.rowid AS rowid, c.text, c.topic, c.subject,
+                           c.file, c.page,
                            {TOPIC_GUESS_SCORE} AS score,
                            '{TOPIC_GUESS_RETRIEVAL_SOURCE}' AS retrieval_source,
                            'topic_like' AS retrieval_strategy
@@ -136,6 +157,90 @@ def search(question: str, k: int | None = None, kind: str | None = None):
 
     con.close()
     return hits
+
+
+def _blend_semantic(con, question, fts_hits, k, kind, kind_clause,
+                    kind_params, cfg):
+    """Fuse FTS ranking with LSA cosine ranking by RRF.
+
+    Returns the lexical list unchanged when the index carries no vectors,
+    when no query term is in the model vocabulary, or when a scan returns
+    nothing. Semantic-only hits are tagged ``semantic`` (strategy
+    ``cosine``); hits present in both rankings are tagged ``hybrid``
+    (strategy ``fused``) and keep their lexical bm25 score so
+    ``related_pyq`` can still apply its relative tail cut.
+    """
+    model = semantic.SemanticModel.load(con)
+    if model is None:
+        return fts_hits
+    sem = semantic.semantic_scores(con, question, model=model)
+    if not sem:
+        return fts_hits
+
+    if kind:
+        kind_rowids = {
+            row[0] for row in con.execute(
+                "SELECT c.rowid FROM chunks c JOIN files f ON c.file = f.file"
+                " WHERE f.kind = ?", (kind,))
+        }
+        sem = {rid: score for rid, score in sem.items()
+               if rid in kind_rowids}
+        if not sem:
+            return fts_hits
+
+    try:
+        pool = int(cfg.get("hybrid_semantic_pool") or DEFAULT_HYBRID_POOL)
+    except (TypeError, ValueError):
+        pool = DEFAULT_HYBRID_POOL
+    top_sem = sorted(sem.items(), key=lambda kv: -kv[1])[:max(pool, k)]
+    sem_rank = {rid: idx for idx, (rid, _) in enumerate(top_sem)}
+    sem_scores = {rid: score for rid, score in top_sem}
+
+    by_rowid = {hit["rowid"]: dict(hit) for hit in fts_hits
+                if hit.get("rowid") is not None}
+    fts_rank = {rowid: idx for idx, rowid in enumerate(by_rowid)}
+
+    missing = [rid for rid in sem_rank if rid not in by_rowid]
+    if missing:
+        marks = ",".join("?" * len(missing))
+        rows = con.execute(
+            f"""SELECT c.rowid AS rowid, c.text, c.topic, c.subject,
+                       c.file, c.page
+               FROM chunks c JOIN files f ON c.file = f.file
+               WHERE c.rowid IN ({marks}){kind_clause}""",
+            (*missing, *kind_params),
+        ).fetchall()
+        for row in rows:
+            data = dict(row)
+            data["score"] = None  # no bm25 for a semantic-only row
+            data["retrieval_source"] = SEMANTIC_RETRIEVAL_SOURCE
+            data["retrieval_strategy"] = "cosine"
+            by_rowid[data["rowid"]] = data
+
+    fused = []
+    for rowid, hit in by_rowid.items():
+        rrf = 0.0
+        in_fts = rowid in fts_rank
+        in_sem = rowid in sem_rank
+        if in_fts:
+            rrf += 1.0 / (HYBRID_RRF_K + fts_rank[rowid] + 1)
+        if in_sem:
+            rrf += 1.0 / (HYBRID_RRF_K + sem_rank[rowid] + 1)
+        hit["rrf_score"] = rrf
+        if in_sem:
+            hit["semantic_score"] = sem_scores[rowid]
+        if in_fts and in_sem:
+            hit["retrieval_source"] = HYBRID_RETRIEVAL_SOURCE
+            hit["retrieval_strategy"] = "fused"
+        elif in_sem and hit.get("retrieval_source") not in (
+                FTS_RETRIEVAL_SOURCE, HYBRID_RETRIEVAL_SOURCE):
+            hit["retrieval_source"] = SEMANTIC_RETRIEVAL_SOURCE
+            hit["retrieval_strategy"] = "cosine"
+        # else: pure-FTS rows below the semantic pool keep their tags.
+        fused.append(hit)
+
+    fused.sort(key=lambda h: -h["rrf_score"])
+    return fused[:k]
 
 
 def evidence_hits(hits):
@@ -186,39 +291,54 @@ def related_pyq(question: str, k: int = 4, limit: int = 3):
     if not query_terms:
         return []
 
-    required_overlap = 2 if len(query_terms) >= 3 else 1
-    genuine = []
+    cfg = config.load()
+    try:
+        sem_threshold = float(cfg.get("hybrid_semantic_threshold_pyq")
+                              or DEFAULT_PYQ_SEMANTIC_THRESHOLD)
+    except (TypeError, ValueError):
+        sem_threshold = DEFAULT_PYQ_SEMANTIC_THRESHOLD
 
-    for hit in search(question, k=k, kind="pyq"):
-        # Topic fallback is explicitly labelled. Its constant score is no
-        # longer overloaded as both a source marker and a relevance signal.
-        if hit.get("retrieval_source") != FTS_RETRIEVAL_SOURCE:
+    required_overlap = 2 if len(query_terms) >= 3 else 1
+    lexical, semantic_only = [], []
+
+    for hit in search(question, k=max(k, 8), kind="pyq"):
+        # Topic-name fallback is always a guess, no matter how close it
+        # looks under any scoring signal.
+        src = hit.get("retrieval_source")
+        if src == TOPIC_GUESS_RETRIEVAL_SOURCE:
             continue
 
         score = hit.get("score")
-        if not isinstance(score, (int, float)) or score >= 0:
-            continue
-
+        has_bm25 = isinstance(score, (int, float)) and score < 0
         searchable = f"{hit.get('text', '')} {hit.get('topic', '')}"
         overlap = query_terms & _lexical_terms(searchable)
-        if len(overlap) < required_overlap:
+
+        if has_bm25 and len(overlap) >= required_overlap:
+            lexical.append(hit)
             continue
 
-        genuine.append(hit)
+        sem = hit.get("semantic_score")
+        if isinstance(sem, (int, float)) and sem >= sem_threshold:
+            semantic_only.append(hit)
 
-    if not genuine:
+    kept = []
+    if lexical:
+        # Preserve the Round 1 relative-tail behaviour for the lexical set.
+        lexical.sort(key=lambda hit: hit["score"])
+        best = lexical[0]["score"]
+        kept = [hit for hit in lexical if hit["score"] <= best * 0.35]
+
+    # Semantic admissions are already thresholded on cosine, so they are
+    # appended in semantic order rather than passed through the bm25 tail.
+    semantic_only.sort(key=lambda hit: -(hit.get("semantic_score") or 0.0))
+    kept.extend(semantic_only)
+
+    if not kept:
         return []
 
-    genuine.sort(key=lambda hit: hit["score"])
-    best = genuine[0]["score"]
-
-    # Relative quality controls the tail length; it no longer decides whether
-    # the best candidate is a genuine match.
-    keep = [hit for hit in genuine if hit["score"] <= best * 0.35]
-
     return [{"file": h["file"], "page": h["page"], "topic": h["topic"],
-             "score": h["score"], "text": h["text"][:280]}
-            for h in keep[:limit]]
+             "score": h.get("score"), "text": (h.get("text") or "")[:280]}
+            for h in kept[:limit]]
 
 
 def build_context(hits, max_chars=9000):
