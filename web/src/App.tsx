@@ -16,6 +16,7 @@ import { TopBar } from '@/components/shell/TopBar'
 import { streamChat } from '@/lib/api'
 import { prepareAnswer } from '@/lib/answerPipeline'
 import type { ExchangeData } from '@/lib/exchange'
+import { useDeckDue } from '@/lib/deckStore'
 import { useChatStore } from '@/lib/useChatStore'
 import type { OrbState } from 'thinking-orbs'
 
@@ -113,6 +114,7 @@ function Shell() {
   const [pastChatsOpen, setPastChatsOpen] = useState(false)
   const [pyqPracticeOpen, setPyqPracticeOpen] = useState(false)
   const [statsOpen, setStatsOpen] = useState(false)
+  const [deckOpen, setDeckOpen] = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [sourcesOpen, setSourcesOpen] = useState(false)
   const [sourcesTarget, setSourcesTarget] = useState<{
@@ -130,7 +132,9 @@ function Shell() {
   const openPastChats = opener(setPastChatsOpen)
   const openPyqPractice = opener(setPyqPracticeOpen)
   const openStats = opener(setStatsOpen)
+  const openDeck = opener(setDeckOpen)
   const openSettings = opener(setSettingsOpen)
+  const deckDue = useDeckDue()
 
   const [draft, setDraft] = useState('')
   const [mode, setMode] = useState<Mode>('adaptive')
@@ -454,6 +458,8 @@ function Shell() {
         onOpenPalette={openPalette}
         onOpenPastChats={openPastChats}
         onOpenPyqPractice={openPyqPractice}
+        onOpenDeck={openDeck}
+        deckDue={deckDue}
         onOpenStats={openStats}
         onOpenSettings={openSettings}
       />
@@ -573,6 +579,8 @@ function Shell() {
             onPastChatsChange={setPastChatsOpen}
             statsOpen={statsOpen}
             onStatsChange={setStatsOpen}
+            deckOpen={deckOpen}
+            onDeckChange={setDeckOpen}
             settingsOpen={settingsOpen}
             onSettingsChange={setSettingsOpen}
             sourcesOpen={sourcesOpen}

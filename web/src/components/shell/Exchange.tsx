@@ -4,6 +4,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Copy,
+  Layers,
   RotateCcw,
   Square,
   Volume2,
@@ -19,6 +20,53 @@ import type { ExchangeData } from '@/lib/exchange'
 import type { Passage, PyqPick } from '@/lib/api'
 import { cn } from '@/lib/utils'
 import { speakText, voiceEnabled, VOICE_EVENT } from '@/lib/tts'
+import {
+  answerInputFromExchange,
+  answerPayload,
+  isSaved,
+  pyqPayload,
+  saveFromAnswer,
+  saveFromPyq,
+  useDeckSnapshot,
+  type PyqSaveInput,
+} from '@/lib/deckStore'
+import type { SaveResult } from '@/lib/deckTypes'
+
+function SaveToDeckButton({
+  payload,
+  onSave,
+}: {
+  payload: Parameters<typeof isSaved>[0]
+  onSave: () => Promise<SaveResult>
+}) {
+  const [busy, setBusy] = useState(false)
+  // Re-render when the deck snapshot changes so the saved state tracks
+  // saves made from anywhere (this button, the deck itself).
+  useDeckSnapshot()
+  const saved = isSaved(payload)
+  return (
+    <Button
+      variant="ghost"
+      size="sm"
+      className="text-ink-2"
+      disabled={busy || saved}
+      onClick={async () => {
+        setBusy(true)
+        try {
+          const r = await onSave()
+          if (r.status === 'error') toast(r.message)
+          else if (r.status === 'saved') toast('Saved to Doubt Deck')
+          else toast('Already in your Doubt Deck')
+        } finally {
+          setBusy(false)
+        }
+      }}
+    >
+      <Layers data-icon="inline-start" />{' '}
+      {saved ? 'Saved to Doubt Deck' : 'Save to Doubt Deck'}
+    </Button>
+  )
+}
 
 const GRADE_BADGE: Record<string, { label: string; warn?: boolean }> = {
   STRONG: { label: 'Match: Strong' },
@@ -147,6 +195,21 @@ function PyqPracticeCard({
         >
           Walk me through it
         </Button>
+        <SaveToDeckButton
+          payload={pyqPayload({
+            stem: q.stem_text || '',
+            solution: q.solution_text ?? null,
+            topic: [q.exam, q.year, q.chapter].filter(Boolean).join(' · ') || null,
+          } satisfies PyqSaveInput)}
+          onSave={() =>
+            saveFromPyq({
+              stem: q.stem_text || '',
+              solution: q.solution_text ?? null,
+              topic:
+                [q.exam, q.year, q.chapter].filter(Boolean).join(' · ') || null,
+            })
+          }
+        />
         <Button
           type="button"
           variant="outline"
@@ -460,6 +523,11 @@ export function ExchangeView({
           >
             <Copy data-icon="inline-start" /> Copy
           </Button>
+
+          <SaveToDeckButton
+            payload={answerPayload(answerInputFromExchange(data))}
+            onSave={() => saveFromAnswer(answerInputFromExchange(data))}
+          />
 
           {voiceOn && (
             <Button

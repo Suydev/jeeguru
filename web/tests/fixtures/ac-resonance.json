@@ -1,105 +1,109 @@
 {
- "id": "ac-resonance",
- "question": "A series LCR circuit is connected to an AC source. Derive the condition for resonance, the resonant frequency, the current at resonance and the quality factor Q.",
- "answer": "## 1. **Verdict**\n\nFor a series LCR circuit, resonance occurs when the reactances cancel, so the impedance is purely resistive and minimum. The key results are\n\n$$\\boxed{\\;\\omega_0=\\frac{1}{\\sqrt{LC}},\\qquad Z_{\\min}=R,\\qquad I_0=\\frac{V_s}{R},\\qquad Q=\\frac{\\omega_0 L}{R}=\\frac{1}{\\omega_0 C R}=\\frac{1}{R}\\sqrt{\\frac{L}{C}}=\\frac{\\omega_0}{\\Delta\\omega}\\;} $$\n\n## 2. **Given / Find**\n\n- \\(R\\): resistance\n- \\(L\\): inductance\n- \\(C\\): capacitance\n- \\(\\omega\\): angular frequency of the source\n- \\(V_s\\): source voltage amplitude, or rms voltage if \\(I\\) is rms current\n\n**Find:** the resonance condition, resonant angular frequency \\(\\omega_0\\), current at resonance \\(I_0\\), and quality factor \\(Q\\).\n\n## 3. **Principle**\n\nIn a series LCR circuit the current is limited by the total impedance\n\n$$Z(\\omega)=\\sqrt{R^2+\\left(\\omega L-\\frac{1}{\\omega C}\\right)^2},\\qquad I(\\omega)=\\frac{V_s}{Z(\\omega)}.$$\n\nThe notes state that resonance occurs when the impedance is minimum, the current is maximum, and the current is in phase with the source voltage; equivalently, at resonance \\(Z\\) is real (58 ALTERNATING CURRENT NOTES T24J1-min.pdf, p.25).\n\n## 4. **Derivation**\n\n$$\\begin{aligned}\nZ(\\omega)&=\\sqrt{R^2+\\left(\\omega L-\\frac{1}{\\omega C}\\right)^2},\\qquad I(\\omega)=\\frac{V_s}{Z(\\omega)}\\\\[2pt]\nI\\text{ maximum}&\\iff Z\\text{ minimum}\\iff \\omega L-\\frac{1}{\\omega C}=0\\\\\n&\\Rightarrow \\omega_0=\\frac{1}{\\sqrt{LC}},\\qquad Z_{\\min}=R,\\qquad I_0=\\frac{V_s}{R}\\\\[2pt]\n\\text{Half power: }I&=\\frac{I_0}{\\sqrt2}\n\\Rightarrow R^2+\\left(\\omega L-\\frac{1}{\\omega C}\\right)^2=2R^2\\\\\n&\\Rightarrow \\left|\\omega L-\\frac{1}{\\omega C}\\right|=R\n\\Rightarrow \\Delta\\omega=\\omega_2-\\omega_1=\\frac{R}{L}\\\\[2pt]\nQ&=\\frac{\\omega_0}{\\Delta\\omega}\n=\\frac{\\omega_0 L}{R}\n=\\frac{1}{\\omega_0 C R}\n=\\frac{1}{R}\\sqrt{\\frac{L}{C}}\n\\end{aligned}$$\n\nThe half-power frequencies \\(\\omega_1,\\omega_2\\) are the frequencies at which the current falls to \\(I_0/\\sqrt2\\), and their separation is the bandwidth \\(\\Delta\\omega=R/L\\) (58 ALTERNATING CURRENT NOTES T24J1-min.pdf, p.26).\n\n## 5. **Substitution & result**\n\nNo numerical data are given, so the substitution is symbolic:\n\n$$\\omega=\\omega_0:\\qquad Z_{\\min}=R,\\qquad I_0=\\frac{V_s}{R},\\qquad Q=\\frac{\\omega_0 L}{R}=\\frac{1}{R}\\sqrt{\\frac{L}{C}}.$$\n\nThese are the boxed results above. **Sanity check:** if \\(R\\to0\\), then \\(Q\\to\\infty\\), the resonance peak becomes very sharp, and \\(\\Delta\\omega\\to0\\); if \\(R\\) is large, \\(Q\\) is small and the resonance is broad (58 ALTERNATING CURRENT NOTES T24J1-min.pdf, p.26).\n\n## 6. **Pitfall / Pattern**\n\n- Resonance is **not** \u201cmaximum voltage\u201d; it is **maximum current** because \\(X_L=X_C\\) makes \\(Z\\) minimum and purely resistive.\n- Do not confuse \\(\\omega_0=1/\\sqrt{LC}\\) with ordinary frequency: \\(f_0=\\omega_0/2\\pi\\).\n- A high \\(Q\\) means a **sharp, narrow** resonance; the cue is \u201chalf-power frequencies\u201d or \u201cbandwidth,\u201d giving \\(Q=\\omega_0/\\Delta\\omega\\).\n\nPYQ-CHOICE: JEE Advanced Question Paper 2023 Paper 1.pdf p.19; 1st Feb Shift-1.pdf p.7; JEE Main 2022 25 June - Shift 2 (1).pdf p.8",
- "context": {
-  "passages": [
-   {
-    "text": "JEE (Advanced) 2023 \n Paper 1 \n9/9\nQ.16 \nA series LCR circuit is connected to a 45 sin(\ud835\udf14\ud835\udc61) Volt source. The resonant angular frequency of \nthe circuit is 105 rad s\u22121 and current amplitude at resonance is \ud835\udc3c0. When the angular frequency of\nthe source is \ud835\udf14= 8 \u00d7 104 rad s\u22121, the current amplitude in the circuit is 0.05 \ud835\udc3c0. If \ud835\udc3f= 50 mH,\nmatch each entry in List-I with an appropriate value from List-II and choose the correct option. \nList-I \nList-II \n(P) \ud835\udc3c0 in mA\n(1) 44.4 \n(Q) The quality factor of the circuit  \n(2) 18 \n(R) The bandwidth of the circuit in rad s\u22121\n(3) 400 \n(S) The peak power dissipated at resonance in Watt \n(4) 2250 \n(5) 500 \n(A) \ud835\udc43\u21922, \ud835\udc44\u21923, \ud835\udc45\u21925, \ud835\udc46\u21921 \n(B) \ud835\udc43\u21923, \ud835\udc44\u21921, \ud835\udc45\u21924, \ud835\udc46\u21922 \n(C) \ud835\udc43\u21924, \ud835\udc44\u21925, \ud835\udc45\u21923, \ud835\udc46\u21921 \n(D) \ud835\udc43\u21924, \ud835\udc44\u21922, \ud835\udc45\u21921, \ud835\udc46\u21925 \nQ.17 \nA thin conducting rod MN of mass 20 gm, length 25 cm and resistance 10 \u03a9 is held on frictionless, \nlong, perfectly conducting vertical rails as shown in the figure. There is a uniform magnetic field \n\ud835\udc350 = 4 T directed perpendicular to the plane of the rod-rail arrangement. The rod is released from\nrest at time \ud835\udc61= 0 and it moves down along the rails. Assume air drag is negligible. Match each \nquantity in List-I with an appropriate value from List-II, and choose the correct option. \n[Given: The acceleration due to gravity \ud835\udc54= 10 m s\u22122 and \ud835\udc52\u22121 = 0.4]\nList-I \nList-II \n(P) At \ud835\udc61= 0.2 s, the magnitude of the induced emf in Volt  \n(1) 0.07 \n(Q) At \ud835\udc61= 0.2 s, the magnitude of the magnetic force in Newton \n(2) 0.14 \n(R) At \ud835\udc61= 0.2 s, the power dissipated as heat in Watt \n(3) 1.20 \n(S) The magnitude of terminal velocity of the rod in m s\u22121\n(4) 0.12 \n(5) 2.00 \n(A) \ud835\udc43\u21925, \ud835\udc44\u21922, \ud835\udc45\u21923, \ud835\udc46\u21921 \n(B) \ud835\udc43\u21923, \ud835\udc44\u21921, \ud835\udc45\u21924, \ud835\udc46\u21925 \n(C) \ud835\udc43\u21924, \ud835\udc44\u21923, \ud835\udc45\u21921, \ud835\udc46\u21922 \n(D) \ud835\udc43\u21923, \ud835\udc44\u21924, \ud835\udc45\u21922, \ud835\udc46\u21925 \nEND OF THE QUESTION PAPER\n[diagram on page 19: diagrams/JEE_Advanced_Question_Paper_2023_Paper_1/p19_1.png]",
-    "topic": "JEE Advanced 1",
-    "subject": "mixed",
-    "file": "JEE Advanced Question Paper 2023 Paper 1.pdf",
-    "page": 19,
-    "score": -40.96673242023479
-   },
-   {
-    "text": "7 \nSol. v = \n2\n2\n2\n1\uf02b\ngh\nk\nR\n\nWhere h = 60 sin30\u00ba = 30 cm\n\nk2 = \n2\n2\nR\n\nv = 2 ms\u20131 \n29. \nThe amplitude of a particle executing SHM is 3 \ncm. The displacement at which its kinetic energy \nwill be 25% more than the potential energy is: \n________ cm.\n\nOfficial Ans. by NTA (2)\n\nAllen Ans. (2) \nSol. KE = PE + 4\nPE\n\nKE = 5\n4 PE\n\n1\n2 m\uf0772 (A2 \u2013 x2) = 5\n4 \u00d7 1\n2 m\uf0772x2\n\n2\n2\n[v\nA\nx ]\n\uf03d\uf077\n\uf02d\n\nA2 \u2013 x2 = \n2\n5\n4 x\n\n2\n9\n4\nx = A2\n\n2\n3\n\uf03d\nx\nA\n\n\uf05c x = 2\n3 \u00d7 3cm\n\nx = 2 cm \n30. \nA series LCR circuit is connected to an ac source \nof 220V, 50Hz. The circuit contain a resistance  \nR = 100\uf057 and an inductor of inductive reactance \nXL = 79.6\uf020\uf057. The capacitance of the capacitor \nneeded to maximize the average rate at which \nenergy is supplied will be _________ \uf06dF.\n\nOfficial Ans. by NTA (40)\n\nAllen Ans. (40) \nSol. To maximize the average rate at which energy \nsupplied i.e. power will be maximum.\n\nSo in LCR circuit power will be maximum at the \ncondition of resonance and in resonance condition\n\nXL = XC\n\n79.6 = 1\n\uf077C\n\n\uf05c C = \n1\n2\n50\n79.6\n\uf070\uf0b4\n\uf0b4\n\n\uf05c \n40 F\n\uf03d\n\uf06d\nC\n\n$//(1\u00ae\nFor More Material Join: @JEEAdvanced_2024\nFor More Material Join: @JEEAdvanced_2024",
-    "topic": "1st Feb -1",
-    "subject": "mixed",
-    "file": "1st Feb Shift-1.pdf",
-    "page": 7,
-    "score": -38.264316528629976
-   },
-   {
-    "text": "AMBARISH SIR \nhttps://www.youtube.com/@ambarishphysics    \n            https://www.youtube.com/@thephysicsshelter\nAt\nvery high\nfrequencies\nthe induction reactance\nn\nall\nbecomes\nvery high\nand the\ncapacities reactance\nYue\nis\nvery low\nThese\neffects of\nresistance and capacitance are dominated\nby the inductor\nand\nthe circuit is said to be inductive\nThe\nvoltage lead the\nsource current by a placednearly 95\n2\nMART\nthis\nimpedance\nis\nminimum when\nmen\ni e\nul\nl we\non\nwellie\nAt this frequency\nthe\ncurrent\nis\nmaximum\nand in phase with\nsource voltage this\ncondition\nis\ncalled\nresonance\nThen at resonance\nWo\nYA\nIn\nIman\nV R\nF R\n6 0\n1\nIn general resonance in A.C intuits means that Z is real\nHALF POWER\nFREQUENIIES\nBANDWIDTH AND QUALITYFAITOR\nIn\nprevious section we\nsaw that\nmanimum\nCurrent in\na series CR\nliniuit\noceans when\nW Wo\nl fee\nWith this condition\nthe power\ndissipated in the limit\nis also\nmanimum on\nan\naverage\nWhen\nthe frequency\nis increased on\ndecreased\nbelow this number the power decreases\nFor purpose of certain electrical and\ncommunication engineering\napplications the tuquenties at\nwhich the power\nbecomes half\nare\nof\nsherial interest\nNow\nPman\nImaiR\nfor\nhalf power\nCurrent must decrease to\nIlr\nPd\nI\nThis requires that\nimpedance must increase A fold\nWe\ncan\nuse this to\ncalculate\nhalf\npower\nfrequencies\nAt\nresonance\nZ\nR\nthen at halfhours\n121\nRr\nYOUTUBE.COM/@THEPHYSICSSHELTER\n[diagram on page 25: /root/jeerag/data/diagrams/58_ALTERNATING_CURRENT_NOTES_T24J1_min/p25_1.png]",
-    "topic": "ALTERNATING CURRENT NOTES",
-    "subject": "physics",
-    "file": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
-    "page": 25,
-    "score": -32.79162274342786
-   },
-   {
-    "text": "8 \n          Final JEE-Main Exam June, 2022/29-06-2022/Evening Session \n9.\nIn a double slit experiment with monochromatic\nlight, fringes are obtained on a screen placed at\nsome distance from the plane of slits. If the screen\nis moved by 5 \u00d7 10\n\u20132 m towards the slits, the\nchange in fringe width is 3 \u00d7 10\n\u20133 cm. If the\ndistance between the slits is 1 mm, then the\nwavelength of the light will be ______nm.\nOfficial Ans. by NTA (600 )\nAllen Ans. (600)\nSol. E = OD\nd\n'E = O\nd 'D  \nO = 'E\n'\n.d\nD\n= \n\u0010\n\u0010\n\u0010\nu\nu u\nu\n5\n3\n2\n3 10\n1 10\n5 10\n= 60\u00d710\n\u20138  = 600 \u00d7 10\n\u20139m \n= 600nm \n10.\nAn inductor of 0.5 mH, a capacitor of 200 PF and a\nresistor of 2 : are connected in series with a 220 V\nac source. If the current is in phase with the emf,\nthe frequency of ac source will be___\u00d7 10\n2 Hz.\nOfficial Ans. by NTA (5)\nAllen Ans. (5 )\nSol. If Current is in phase  with emf then the frequency \nof source  \nS\n1\n2\nLC\n (Resonant frequency) \n\u0010\n\u0010\nS\nu\nu u\n3\n4\n1\n1\n2\n10\n2 10\n2\n= \nu\nu\nS\n1\n10 1000\n2\n=500 Hz \nALLEN",
-    "topic": "JEE Main 25 June - 2 (1)",
-    "subject": "mixed",
-    "file": "JEE Main 2022 25 June - Shift 2 (1).pdf",
-    "page": 8,
-    "score": -32.284779657822966
-   },
-   {
-    "text": "AMBARISH SIR \nhttps://www.youtube.com/@ambarishphysics    \n            https://www.youtube.com/@thephysicsshelter\nNohitter\nna\na\nfi ta\nR\nwh\nl we\nIR\nwe\nare interested in\nonly positive\nnot\ng\nthese\nequations\nwe\nRt\nEwi\n2L\nWiti\nAt\nFtw\n2L\nHere Wo\nlife\ni e\nresonance frequency\nBandwidth\nThe\ndifference of half power angular frequencies is called\nBandwidth\nThus\nB we\nowe\nRIL\nB W\nDW\nRIL\nIt is worth remembering that\nWo\nXxvi\nIf\nR a\nsaw\nwhirl is often the\nlase\nin\nactual\ncommunication\nintuits then\nwe\ncan approximately write\nWin\nWot R 2L\nand\nWi\nI Wo\nR 2L\ni e half power\nfrequentist\nmay be\nconsidered equidistant from\nresonance frequency\nQuality Factor\nThe ratio Woldw\nis\ncalled quality faiton\nthis\nis\nbecause\nif this faith is large the\nresonancepeak is\nvery\nsharp\nThus\na\nRk\ntext\ntf\nThus\nQ\nWsu\ntf\nQuality faiton is\ndimensionless\nRIL has dimension M\nT\nYOUTUBE.COM/@THEPHYSICSSHELTER",
-    "topic": "ALTERNATING CURRENT NOTES",
-    "subject": "physics",
-    "file": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
-    "page": 26,
-    "score": -29.432259614894683
-   }
-  ],
-  "diagrams": [
-   {
-    "file": "JEE Advanced Question Paper 2023 Paper 1.pdf",
-    "page": 19,
-    "path": "diagrams/JEE_Advanced_Question_Paper_2023_Paper_1/p19_1.png",
-    "url": "/diagrams/JEE_Advanced_Question_Paper_2023_Paper_1/p19_1.png"
-   },
-   {
-    "file": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
-    "page": 25,
-    "path": "diagrams/58_ALTERNATING_CURRENT_NOTES_T24J1_min/p25_1.png",
-    "url": "/diagrams/58_ALTERNATING_CURRENT_NOTES_T24J1_min/p25_1.png"
-   }
-  ],
-  "pyq": [
-   {
-    "file": "JEE Advanced Question Paper 2023 Paper 1.pdf",
-    "page": 19,
-    "topic": "JEE Advanced 1",
-    "score": -40.96673242023479,
-    "text": "JEE (Advanced) 2023 \n Paper 1 \n9/9\nQ.16 \nA series LCR circuit is connected to a 45 sin(\ud835\udf14\ud835\udc61) Volt source. The resonant angular frequency of \nthe circuit is 105 rad s\u22121 and current amplitude at resonance is \ud835\udc3c0. When the angular frequency of\nthe source is \ud835\udf14= 8 \u00d7 104 rad s\u22121, the curr"
-   },
-   {
-    "file": "1st Feb Shift-1.pdf",
-    "page": 7,
-    "topic": "1st Feb -1",
-    "score": -38.264316528629976,
-    "text": "7 \nSol. v = \n2\n2\n2\n1\uf02b\ngh\nk\nR\n\nWhere h = 60 sin30\u00ba = 30 cm\n\nk2 = \n2\n2\nR\n\nv = 2 ms\u20131 \n29. \nThe amplitude of a particle executing SHM is 3 \ncm. The displacement at which its kinetic energy \nwill be 25% more than the potential energy is: \n________ cm.\n\nOfficial Ans. by NTA (2)\n\nAllen"
-   },
-   {
-    "file": "JEE Main 2022 25 June - Shift 2 (1).pdf",
-    "page": 8,
-    "topic": "JEE Main 25 June - 2 (1)",
-    "score": -32.284779657822966,
-    "text": "8 \n          Final JEE-Main Exam June, 2022/29-06-2022/Evening Session \n9.\nIn a double slit experiment with monochromatic\nlight, fringes are obtained on a screen placed at\nsome distance from the plane of slits. If the screen\nis moved by 5 \u00d7 10\n\u20132 m towards the slits, the\nchange i"
-   }
-  ],
-  "evidence": {
-   "label": "UNASSESSED",
-   "grades": []
+  "id": "ac-resonance",
+  "question": "A series LCR circuit is connected to an AC source. Derive the condition for resonance, the resonant frequency, the current at resonance and the quality factor Q.",
+  "answer": "## 1. **Verdict**\n\nFor a series LCR circuit, resonance occurs when the reactances cancel, so the impedance is purely resistive and minimum. The key results are\n\n$$\\boxed{\\;\\omega_0=\\frac{1}{\\sqrt{LC}},\\qquad Z_{\\min}=R,\\qquad I_0=\\frac{V_s}{R},\\qquad Q=\\frac{\\omega_0 L}{R}=\\frac{1}{\\omega_0 C R}=\\frac{1}{R}\\sqrt{\\frac{L}{C}}=\\frac{\\omega_0}{\\Delta\\omega}\\;} $$\n\n## 2. **Given / Find**\n\n- \\(R\\): resistance\n- \\(L\\): inductance\n- \\(C\\): capacitance\n- \\(\\omega\\): angular frequency of the source\n- \\(V_s\\): source voltage amplitude, or rms voltage if \\(I\\) is rms current\n\n**Find:** the resonance condition, resonant angular frequency \\(\\omega_0\\), current at resonance \\(I_0\\), and quality factor \\(Q\\).\n\n## 3. **Principle**\n\nIn a series LCR circuit the current is limited by the total impedance\n\n$$Z(\\omega)=\\sqrt{R^2+\\left(\\omega L-\\frac{1}{\\omega C}\\right)^2},\\qquad I(\\omega)=\\frac{V_s}{Z(\\omega)}.$$\n\nThe notes state that resonance occurs when the impedance is minimum, the current is maximum, and the current is in phase with the source voltage; equivalently, at resonance \\(Z\\) is real (58 ALTERNATING CURRENT NOTES T24J1-min.pdf, p.25).\n\n## 4. **Derivation**\n\n$$\\begin{aligned}\nZ(\\omega)&=\\sqrt{R^2+\\left(\\omega L-\\frac{1}{\\omega C}\\right)^2},\\qquad I(\\omega)=\\frac{V_s}{Z(\\omega)}\\\\[2pt]\nI\\text{ maximum}&\\iff Z\\text{ minimum}\\iff \\omega L-\\frac{1}{\\omega C}=0\\\\\n&\\Rightarrow \\omega_0=\\frac{1}{\\sqrt{LC}},\\qquad Z_{\\min}=R,\\qquad I_0=\\frac{V_s}{R}\\\\[2pt]\n\\text{Half power: }I&=\\frac{I_0}{\\sqrt2}\n\\Rightarrow R^2+\\left(\\omega L-\\frac{1}{\\omega C}\\right)^2=2R^2\\\\\n&\\Rightarrow \\left|\\omega L-\\frac{1}{\\omega C}\\right|=R\n\\Rightarrow \\Delta\\omega=\\omega_2-\\omega_1=\\frac{R}{L}\\\\[2pt]\nQ&=\\frac{\\omega_0}{\\Delta\\omega}\n=\\frac{\\omega_0 L}{R}\n=\\frac{1}{\\omega_0 C R}\n=\\frac{1}{R}\\sqrt{\\frac{L}{C}}\n\\end{aligned}$$\n\nThe half-power frequencies \\(\\omega_1,\\omega_2\\) are the frequencies at which the current falls to \\(I_0/\\sqrt2\\), and their separation is the bandwidth \\(\\Delta\\omega=R/L\\) (58 ALTERNATING CURRENT NOTES T24J1-min.pdf, p.26).\n\n## 5. **Substitution & result**\n\nNo numerical data are given, so the substitution is symbolic:\n\n$$\\omega=\\omega_0:\\qquad Z_{\\min}=R,\\qquad I_0=\\frac{V_s}{R},\\qquad Q=\\frac{\\omega_0 L}{R}=\\frac{1}{R}\\sqrt{\\frac{L}{C}}.$$\n\nThese are the boxed results above. **Sanity check:** if \\(R\\to0\\), then \\(Q\\to\\infty\\), the resonance peak becomes very sharp, and \\(\\Delta\\omega\\to0\\); if \\(R\\) is large, \\(Q\\) is small and the resonance is broad (58 ALTERNATING CURRENT NOTES T24J1-min.pdf, p.26).\n\n## 6. **Pitfall / Pattern**\n\n- Resonance is **not** “maximum voltage”; it is **maximum current** because \\(X_L=X_C\\) makes \\(Z\\) minimum and purely resistive.\n- Do not confuse \\(\\omega_0=1/\\sqrt{LC}\\) with ordinary frequency: \\(f_0=\\omega_0/2\\pi\\).\n- A high \\(Q\\) means a **sharp, narrow** resonance; the cue is “half-power frequencies” or “bandwidth,” giving \\(Q=\\omega_0/\\Delta\\omega\\).\n\nPYQ-CHOICE: JEE Advanced Question Paper 2023 Paper 1.pdf p.19; 1st Feb Shift-1.pdf p.7; JEE Main 2022 25 June - Shift 2 (1).pdf p.8",
+  "context": {
+    "passages": [
+      {
+        "text": "JEE (Advanced) 2023 \n Paper 1 \n9/9\nQ.16 \nA series LCR circuit is connected to a 45 sin(𝜔𝑡) Volt source. The resonant angular frequency of \nthe circuit is 105 rad s−1 and current amplitude at resonance is 𝐼0. When the angular frequency of\nthe source is 𝜔= 8 × 104 rad s−1, the current amplitude in the circuit is 0.05 𝐼0. If 𝐿= 50 mH,\nmatch each entry in List-I with an appropriate value from List-II and choose the correct option. \nList-I \nList-II \n(P) 𝐼0 in mA\n(1) 44.4 \n(Q) The quality factor of the circuit  \n(2) 18 \n(R) The bandwidth of the circuit in rad s−1\n(3) 400 \n(S) The peak power dissipated at resonance in Watt \n(4) 2250 \n(5) 500 \n(A) 𝑃→2, 𝑄→3, 𝑅→5, 𝑆→1 \n(B) 𝑃→3, 𝑄→1, 𝑅→4, 𝑆→2 \n(C) 𝑃→4, 𝑄→5, 𝑅→3, 𝑆→1 \n(D) 𝑃→4, 𝑄→2, 𝑅→1, 𝑆→5 \nQ.17 \nA thin conducting rod MN of mass 20 gm, length 25 cm and resistance 10 Ω is held on frictionless, \nlong, perfectly conducting vertical rails as shown in the figure. There is a uniform magnetic field \n𝐵0 = 4 T directed perpendicular to the plane of the rod-rail arrangement. The rod is released from\nrest at time 𝑡= 0 and it moves down along the rails. Assume air drag is negligible. Match each \nquantity in List-I with an appropriate value from List-II, and choose the correct option. \n[Given: The acceleration due to gravity 𝑔= 10 m s−2 and 𝑒−1 = 0.4]\nList-I \nList-II \n(P) At 𝑡= 0.2 s, the magnitude of the induced emf in Volt  \n(1) 0.07 \n(Q) At 𝑡= 0.2 s, the magnitude of the magnetic force in Newton \n(2) 0.14 \n(R) At 𝑡= 0.2 s, the power dissipated as heat in Watt \n(3) 1.20 \n(S) The magnitude of terminal velocity of the rod in m s−1\n(4) 0.12 \n(5) 2.00 \n(A) 𝑃→5, 𝑄→2, 𝑅→3, 𝑆→1 \n(B) 𝑃→3, 𝑄→1, 𝑅→4, 𝑆→5 \n(C) 𝑃→4, 𝑄→3, 𝑅→1, 𝑆→2 \n(D) 𝑃→3, 𝑄→4, 𝑅→2, 𝑆→5 \nEND OF THE QUESTION PAPER\n[diagram on page 19: diagrams/JEE_Advanced_Question_Paper_2023_Paper_1/p19_1.png]",
+        "topic": "JEE Advanced 1",
+        "subject": "mixed",
+        "file": "JEE Advanced Question Paper 2023 Paper 1.pdf",
+        "page": 19,
+        "score": -40.96673242023479
+      },
+      {
+        "text": "7 \nSol. v = \n2\n2\n2\n1\ngh\nk\nR\n\nWhere h = 60 sin30º = 30 cm\n\nk2 = \n2\n2\nR\n\nv = 2 ms–1 \n29. \nThe amplitude of a particle executing SHM is 3 \ncm. The displacement at which its kinetic energy \nwill be 25% more than the potential energy is: \n________ cm.\n\nOfficial Ans. by NTA (2)\n\nAllen Ans. (2) \nSol. KE = PE + 4\nPE\n\nKE = 5\n4 PE\n\n1\n2 m2 (A2 – x2) = 5\n4 × 1\n2 m2x2\n\n2\n2\n[v\nA\nx ]\n\n\n\nA2 – x2 = \n2\n5\n4 x\n\n2\n9\n4\nx = A2\n\n2\n3\n\nx\nA\n\n x = 2\n3 × 3cm\n\nx = 2 cm \n30. \nA series LCR circuit is connected to an ac source \nof 220V, 50Hz. The circuit contain a resistance  \nR = 100 and an inductor of inductive reactance \nXL = 79.6. The capacitance of the capacitor \nneeded to maximize the average rate at which \nenergy is supplied will be _________ F.\n\nOfficial Ans. by NTA (40)\n\nAllen Ans. (40) \nSol. To maximize the average rate at which energy \nsupplied i.e. power will be maximum.\n\nSo in LCR circuit power will be maximum at the \ncondition of resonance and in resonance condition\n\nXL = XC\n\n79.6 = 1\nC\n\n C = \n1\n2\n50\n79.6\n\n\n\n \n40 F\n\n\nC\n\n$//(1®\nFor More Material Join: @JEEAdvanced_2024\nFor More Material Join: @JEEAdvanced_2024",
+        "topic": "1st Feb -1",
+        "subject": "mixed",
+        "file": "1st Feb Shift-1.pdf",
+        "page": 7,
+        "score": -38.264316528629976
+      },
+      {
+        "text": "AMBARISH SIR \nhttps://www.youtube.com/@ambarishphysics    \n            https://www.youtube.com/@thephysicsshelter\nAt\nvery high\nfrequencies\nthe induction reactance\nn\nall\nbecomes\nvery high\nand the\ncapacities reactance\nYue\nis\nvery low\nThese\neffects of\nresistance and capacitance are dominated\nby the inductor\nand\nthe circuit is said to be inductive\nThe\nvoltage lead the\nsource current by a placednearly 95\n2\nMART\nthis\nimpedance\nis\nminimum when\nmen\ni e\nul\nl we\non\nwellie\nAt this frequency\nthe\ncurrent\nis\nmaximum\nand in phase with\nsource voltage this\ncondition\nis\ncalled\nresonance\nThen at resonance\nWo\nYA\nIn\nIman\nV R\nF R\n6 0\n1\nIn general resonance in A.C intuits means that Z is real\nHALF POWER\nFREQUENIIES\nBANDWIDTH AND QUALITYFAITOR\nIn\nprevious section we\nsaw that\nmanimum\nCurrent in\na series CR\nliniuit\noceans when\nW Wo\nl fee\nWith this condition\nthe power\ndissipated in the limit\nis also\nmanimum on\nan\naverage\nWhen\nthe frequency\nis increased on\ndecreased\nbelow this number the power decreases\nFor purpose of certain electrical and\ncommunication engineering\napplications the tuquenties at\nwhich the power\nbecomes half\nare\nof\nsherial interest\nNow\nPman\nImaiR\nfor\nhalf power\nCurrent must decrease to\nIlr\nPd\nI\nThis requires that\nimpedance must increase A fold\nWe\ncan\nuse this to\ncalculate\nhalf\npower\nfrequencies\nAt\nresonance\nZ\nR\nthen at halfhours\n121\nRr\nYOUTUBE.COM/@THEPHYSICSSHELTER\n[diagram on page 25: /root/jeerag/data/diagrams/58_ALTERNATING_CURRENT_NOTES_T24J1_min/p25_1.png]",
+        "topic": "ALTERNATING CURRENT NOTES",
+        "subject": "physics",
+        "file": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
+        "page": 25,
+        "score": -32.79162274342786
+      },
+      {
+        "text": "8 \n          Final JEE-Main Exam June, 2022/29-06-2022/Evening Session \n9.\nIn a double slit experiment with monochromatic\nlight, fringes are obtained on a screen placed at\nsome distance from the plane of slits. If the screen\nis moved by 5 × 10\n–2 m towards the slits, the\nchange in fringe width is 3 × 10\n–3 cm. If the\ndistance between the slits is 1 mm, then the\nwavelength of the light will be ______nm.\nOfficial Ans. by NTA (600 )\nAllen Ans. (600)\nSol. E = OD\nd\n'E = O\nd 'D  \nO = 'E\n'\n.d\nD\n= \n\u0010\n\u0010\n\u0010\nu\nu u\nu\n5\n3\n2\n3 10\n1 10\n5 10\n= 60×10\n–8  = 600 × 10\n–9m \n= 600nm \n10.\nAn inductor of 0.5 mH, a capacitor of 200 PF and a\nresistor of 2 : are connected in series with a 220 V\nac source. If the current is in phase with the emf,\nthe frequency of ac source will be___× 10\n2 Hz.\nOfficial Ans. by NTA (5)\nAllen Ans. (5 )\nSol. If Current is in phase  with emf then the frequency \nof source  \nS\n1\n2\nLC\n (Resonant frequency) \n\u0010\n\u0010\nS\nu\nu u\n3\n4\n1\n1\n2\n10\n2 10\n2\n= \nu\nu\nS\n1\n10 1000\n2\n=500 Hz \nALLEN",
+        "topic": "JEE Main 25 June - 2 (1)",
+        "subject": "mixed",
+        "file": "JEE Main 2022 25 June - Shift 2 (1).pdf",
+        "page": 8,
+        "score": -32.284779657822966
+      },
+      {
+        "text": "AMBARISH SIR \nhttps://www.youtube.com/@ambarishphysics    \n            https://www.youtube.com/@thephysicsshelter\nNohitter\nna\na\nfi ta\nR\nwh\nl we\nIR\nwe\nare interested in\nonly positive\nnot\ng\nthese\nequations\nwe\nRt\nEwi\n2L\nWiti\nAt\nFtw\n2L\nHere Wo\nlife\ni e\nresonance frequency\nBandwidth\nThe\ndifference of half power angular frequencies is called\nBandwidth\nThus\nB we\nowe\nRIL\nB W\nDW\nRIL\nIt is worth remembering that\nWo\nXxvi\nIf\nR a\nsaw\nwhirl is often the\nlase\nin\nactual\ncommunication\nintuits then\nwe\ncan approximately write\nWin\nWot R 2L\nand\nWi\nI Wo\nR 2L\ni e half power\nfrequentist\nmay be\nconsidered equidistant from\nresonance frequency\nQuality Factor\nThe ratio Woldw\nis\ncalled quality faiton\nthis\nis\nbecause\nif this faith is large the\nresonancepeak is\nvery\nsharp\nThus\na\nRk\ntext\ntf\nThus\nQ\nWsu\ntf\nQuality faiton is\ndimensionless\nRIL has dimension M\nT\nYOUTUBE.COM/@THEPHYSICSSHELTER",
+        "topic": "ALTERNATING CURRENT NOTES",
+        "subject": "physics",
+        "file": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
+        "page": 26,
+        "score": -29.432259614894683
+      }
+    ],
+    "diagrams": [
+      {
+        "file": "JEE Advanced Question Paper 2023 Paper 1.pdf",
+        "page": 19,
+        "path": "diagrams/JEE_Advanced_Question_Paper_2023_Paper_1/p19_1.png",
+        "url": "/diagrams/JEE_Advanced_Question_Paper_2023_Paper_1/p19_1.png"
+      },
+      {
+        "file": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
+        "page": 25,
+        "path": "diagrams/58_ALTERNATING_CURRENT_NOTES_T24J1_min/p25_1.png",
+        "url": "/diagrams/58_ALTERNATING_CURRENT_NOTES_T24J1_min/p25_1.png"
+      }
+    ],
+    "pyq": [
+      {
+        "file": "JEE Advanced Question Paper 2023 Paper 1.pdf",
+        "page": 19,
+        "topic": "JEE Advanced 1",
+        "score": -40.96673242023479,
+        "text": "JEE (Advanced) 2023 \n Paper 1 \n9/9\nQ.16 \nA series LCR circuit is connected to a 45 sin(𝜔𝑡) Volt source. The resonant angular frequency of \nthe circuit is 105 rad s−1 and current amplitude at resonance is 𝐼0. When the angular frequency of\nthe source is 𝜔= 8 × 104 rad s−1, the curr"
+      },
+      {
+        "file": "1st Feb Shift-1.pdf",
+        "page": 7,
+        "topic": "1st Feb -1",
+        "score": -38.264316528629976,
+        "text": "7 \nSol. v = \n2\n2\n2\n1\ngh\nk\nR\n\nWhere h = 60 sin30º = 30 cm\n\nk2 = \n2\n2\nR\n\nv = 2 ms–1 \n29. \nThe amplitude of a particle executing SHM is 3 \ncm. The displacement at which its kinetic energy \nwill be 25% more than the potential energy is: \n________ cm.\n\nOfficial Ans. by NTA (2)\n\nAllen"
+      },
+      {
+        "file": "JEE Main 2022 25 June - Shift 2 (1).pdf",
+        "page": 8,
+        "topic": "JEE Main 25 June - 2 (1)",
+        "score": -32.284779657822966,
+        "text": "8 \n          Final JEE-Main Exam June, 2022/29-06-2022/Evening Session \n9.\nIn a double slit experiment with monochromatic\nlight, fringes are obtained on a screen placed at\nsome distance from the plane of slits. If the screen\nis moved by 5 × 10\n–2 m towards the slits, the\nchange i"
+      }
+    ],
+    "evidence": {
+      "label": "UNASSESSED",
+      "grades": []
+    },
+    "method": "hyde_bm25",
+    "query_variants": [
+      "A series LCR circuit is connected to an AC source. Derive the condition for resonance, the resonant frequency, the current at resonance and the quality factor Q.",
+      "At resonance, \\(X_L=X_C\\Rightarrow \\omega L=\\frac{1}{\\omega C}\\), giving \\(\\omega_0=\\frac{1}{\\sqrt{LC}}\\) and \\(f_0=\\frac{1}{2\\pi\\sqrt{LC}}\\). The impedance becomes purely resistive, \\(Z_{\\min}=R\\), so the current is maximum: \\(I_{\\max}=\\frac{V_{\\text{rms}}}{R}\\) (or \\(\\frac{V_0}{R}\\) for peak current). The quality factor is \\(Q=\\frac{\\omega_0 L}{R}=\\frac{1}{\\omega_0 C R}=\\frac{1}{R}\\sqrt{\\frac{L}{C}}\\), which measures the sharpness of resonance."
+    ],
+    "elapsed_ms": 46073,
+    "loops": 1,
+    "mode": "auto",
+    "kind": null
   },
-  "method": "hyde_bm25",
-  "query_variants": [
-   "A series LCR circuit is connected to an AC source. Derive the condition for resonance, the resonant frequency, the current at resonance and the quality factor Q.",
-   "At resonance, \\(X_L=X_C\\Rightarrow \\omega L=\\frac{1}{\\omega C}\\), giving \\(\\omega_0=\\frac{1}{\\sqrt{LC}}\\) and \\(f_0=\\frac{1}{2\\pi\\sqrt{LC}}\\). The impedance becomes purely resistive, \\(Z_{\\min}=R\\), so the current is maximum: \\(I_{\\max}=\\frac{V_{\\text{rms}}}{R}\\) (or \\(\\frac{V_0}{R}\\) for peak current). The quality factor is \\(Q=\\frac{\\omega_0 L}{R}=\\frac{1}{\\omega_0 C R}=\\frac{1}{R}\\sqrt{\\frac{L}{C}}\\), which measures the sharpness of resonance."
-  ],
-  "elapsed_ms": 46073,
-  "loops": 1,
-  "mode": "auto",
-  "kind": null
- },
- "pyqChoice": [
-  {
-   "file": "JEE Advanced Question Paper 2023 Paper 1.pdf",
-   "page": 19
-  }
- ]
+  "pyqChoice": [
+    {
+      "qid": "fixture-ac-resonance-1",
+      "exam": "JEE Advanced",
+      "year": 2023,
+      "paper_title": "JEE Advanced Question Paper 2023 Paper 1",
+      "chapter": "Alternating Current",
+      "stem_text": "A series LCR circuit is connected to an AC source. The resonant frequency of the circuit is:"
+    }
+  ]
 }

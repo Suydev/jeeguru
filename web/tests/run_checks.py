@@ -157,7 +157,7 @@ def main():
             fixture_checks(page, "ac-resonance", min_katex=15, min_display=4)
             body = article_text(page)
             check("ac: PYQ chosen line", "1 PYQ chosen" in page.locator("article").inner_text())
-            check("ac: practice section", "related pyqs" in body.lower())
+            check("ac: practice section", "practice from your papers" in body.lower())
             check("ac: walk entry on PYQ card",
                   page.locator("article button", has_text="Walk me through it").count() >= 1)
             check("ac: no extraction debris on cards",

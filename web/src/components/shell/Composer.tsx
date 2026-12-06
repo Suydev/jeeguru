@@ -80,9 +80,9 @@ export function Composer({
           }}
           aria-label="Retrieval depth"
         >
-          <ToggleGroupItem value="quick">Quick</ToggleGroupItem>
-          <ToggleGroupItem value="adaptive">Adaptive</ToggleGroupItem>
-          <ToggleGroupItem value="deep">
+          <ToggleGroupItem value="quick" className="aria-pressed:bg-highlight aria-pressed:text-on-highlight aria-pressed:font-semibold data-[state=on]:bg-highlight data-[state=on]:text-on-highlight data-[state=on]:font-semibold data-pressed:bg-highlight data-pressed:text-on-highlight">Quick</ToggleGroupItem>
+          <ToggleGroupItem value="adaptive" className="aria-pressed:bg-highlight aria-pressed:text-on-highlight aria-pressed:font-semibold data-[state=on]:bg-highlight data-[state=on]:text-on-highlight data-[state=on]:font-semibold data-pressed:bg-highlight data-pressed:text-on-highlight">Adaptive</ToggleGroupItem>
+          <ToggleGroupItem value="deep" className="aria-pressed:bg-highlight aria-pressed:text-on-highlight aria-pressed:font-semibold data-[state=on]:bg-highlight data-[state=on]:text-on-highlight data-[state=on]:font-semibold data-pressed:bg-highlight data-pressed:text-on-highlight">
             <span className="hidden sm:inline">Deep research</span>
             <span className="sm:hidden">Deep</span>
           </ToggleGroupItem>
@@ -99,8 +99,8 @@ export function Composer({
           }}
           aria-label="Source scope"
         >
-          <ToggleGroupItem value="notes">Notes</ToggleGroupItem>
-          <ToggleGroupItem value="notes-pyq">
+          <ToggleGroupItem value="notes" className="aria-pressed:bg-highlight aria-pressed:text-on-highlight aria-pressed:font-semibold data-[state=on]:bg-highlight data-[state=on]:text-on-highlight data-[state=on]:font-semibold data-pressed:bg-highlight data-pressed:text-on-highlight">Notes</ToggleGroupItem>
+          <ToggleGroupItem value="notes-pyq" className="aria-pressed:bg-highlight aria-pressed:text-on-highlight aria-pressed:font-semibold data-[state=on]:bg-highlight data-[state=on]:text-on-highlight data-[state=on]:font-semibold data-pressed:bg-highlight data-pressed:text-on-highlight">
             <span className="hidden sm:inline">Notes + PYQ</span>
             <span className="sm:hidden">+ PYQ</span>
           </ToggleGroupItem>

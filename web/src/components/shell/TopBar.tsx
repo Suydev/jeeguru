@@ -1,4 +1,4 @@
-import { BarChart3, BookOpenCheck, Plus, Search, Settings } from 'lucide-react'
+import { BarChart3, BookOpenCheck, Layers, Plus, Search, Settings } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
 import { useCorpusStats } from '@/lib/useCorpusStats'
@@ -8,6 +8,8 @@ export interface TopBarProps {
   onOpenPalette: () => void
   onOpenPastChats: () => void
   onOpenPyqPractice: () => void
+  onOpenDeck: () => void
+  deckDue?: number
   onOpenStats: () => void
   onOpenSettings: () => void
 }
@@ -42,6 +44,8 @@ export function TopBar({
   onOpenPalette,
   onOpenPastChats,
   onOpenPyqPractice,
+  onOpenDeck,
+  deckDue,
   onOpenStats,
   onOpenSettings,
 }: TopBarProps) {
@@ -113,6 +117,21 @@ export function TopBar({
         className="text-ink-2"
       >
         <Search />
+      </Button>
+
+      <Button
+        variant="ghost"
+        size="icon-sm"
+        onClick={onOpenDeck}
+        aria-label={deckDue ? `Doubt Deck, ${deckDue} due` : 'Doubt Deck'}
+        className="relative hidden text-ink-2 sm:inline-flex"
+      >
+        <Layers />
+        {deckDue ? (
+          <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-highlight px-1 font-mono text-[10px] font-semibold text-on-highlight tabular-nums">
+            {deckDue}
+          </span>
+        ) : null}
       </Button>
 
       <Button

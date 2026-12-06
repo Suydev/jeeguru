@@ -1,3 +1,4 @@
+import DeckPanel from '@/components/deck/DeckPanel'
 import {
   CommandPalette,
   PyqPracticeDialog,
@@ -20,6 +21,8 @@ export interface PanelsMountProps {
   onPastChatsChange: (open: boolean) => void
   statsOpen: boolean
   onStatsChange: (open: boolean) => void
+  deckOpen: boolean
+  onDeckChange: (open: boolean) => void
   settingsOpen: boolean
   onSettingsChange: (open: boolean) => void
   sourcesOpen: boolean
@@ -52,6 +55,7 @@ export default function PanelsMount(props: PanelsMountProps) {
         onOpenChange={props.onPaletteChange}
         onNewChat={props.onNewChat}
         onOpenPastChats={() => props.onPastChatsChange(true)}
+        onOpenDeck={() => props.onDeckChange(true)}
         onOpenStats={() => props.onStatsChange(true)}
         onOpenSettings={() => props.onSettingsChange(true)}
         onAskFromPalette={props.onAskFromPalette}
@@ -76,6 +80,8 @@ export default function PanelsMount(props: PanelsMountProps) {
       />
 
       <StatsDialog open={props.statsOpen} onOpenChange={props.onStatsChange} />
+
+      <DeckPanel open={props.deckOpen} onOpenChange={props.onDeckChange} />
 
       <SettingsDialog
         open={props.settingsOpen}
