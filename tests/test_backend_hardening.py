@@ -17,35 +17,33 @@ HITS = [{"file": "notes.pdf", "page": 3, "text": "Evidence on friction."}]
 RESULT = {"passages": HITS, "diagrams": [], "method": "deep_fusion_rerank",
           "loops": 1, "query_variants": ["friction"], "trace": [],
           "evidence": {"label": "RELEVANT", "grades": []}}
-CANDS = [{"file": "paper-a.pdf", "page": 4, "topic": "Friction",
-          "score": -12.0, "text": "A block on an incline…"},
-         {"file": "paper-b.pdf", "page": 7, "topic": "Friction",
-          "score": -9.5, "text": "A ladder against a wall…"}]
+CANDS = [{"qid": "bank-a", "paper_title": "Paper A", "topic": "Friction",
+          "score": -12.0, "stem_text": "A block on an incline…",
+          "options": [{"id": "A", "text": "mu N"}], "correct": ["A"],
+          "answer_text": "A", "solution_text": "Use limiting friction."},
+         {"qid": "bank-b", "paper_title": "Paper B", "topic": "Friction",
+          "score": -9.5, "stem_text": "A ladder against a wall…",
+          "options": [{"id": "A", "text": "wall reaction"}], "correct": ["A"],
+          "answer_text": "A", "solution_text": "Resolve forces."}]
 
 
-def hit(score, file="p.pdf", page=1, source=retrieve.FTS_RETRIEVAL_SOURCE,
-        text="limiting friction equal to mu times the normal reaction",
+def hit(score, qid="bank-p", text="limiting friction equal to mu times the normal reaction",
         topic="Limiting friction"):
-    # Stub rows speak the post-Round-1 spec: an explicit retrieval_source
-    # tag, and text/topic that lexically overlaps the shared test query
-    # ("why does limiting friction equal mu N" → terms limiting, friction,
-    # equal, mu; >= 2 shared terms required) so rows are genuine FTS
-    # candidates unless a test overrides source/text/topic on purpose.
-    return {"file": file, "page": page, "topic": topic, "score": score,
-            "text": text, "retrieval_source": source}
+    # Stub rows speak the bank-question spec: qid plus real question fields.
+    return {"qid": qid, "topic": topic, "chapter": topic, "score": score,
+            "stem_text": text, "solution_text": "", "options": [],
+            "correct": ["A"], "answer_text": "A", "lint_flags": []}
 
 
 class RelatedPyqFloorTests(unittest.TestCase):
     def run_floor(self, hits):
-        with patch.object(retrieve, "search", return_value=hits):
+        with patch("jeerag.pyq_bank.search_questions", return_value=hits):
             return retrieve.related_pyq("why does limiting friction equal mu N")
 
-    def test_topic_guess_sentinel_rows_are_dropped(self):
-        # search()'s topic-name guesses now carry an explicit source tag
-        # (and the sentinel score -9.0); even with full lexical overlap,
-        # the source tag alone disqualifies the row.
+    def test_non_overlapping_bank_rows_are_dropped(self):
         self.assertEqual(self.run_floor(
-            [hit(-9.0, source=retrieve.TOPIC_GUESS_RETRIEVAL_SOURCE)]), [])
+            [hit(-9.0, text="a fluid flow problem about drag and lift",
+                 topic="Fluid mechanics")]), [])
 
     def test_weak_best_match_returns_nothing(self):
         # "Weak" is now lexical, not a bm25 magnitude: each row shares only
@@ -54,22 +52,21 @@ class RelatedPyqFloorTests(unittest.TestCase):
         weak = "friction in a fluid flow problem about drag and lift"
         self.assertEqual(self.run_floor(
             [hit(-1.5, text=weak, topic="Fluid mechanics"),
-             hit(-1.0, "q.pdf", text=weak, topic="Fluid mechanics")]), [])
+             hit(-1.0, "bank-q", text=weak, topic="Fluid mechanics")]), [])
 
     def test_weak_tail_is_cut_relative_to_best(self):
-        out = self.run_floor([hit(-3.0, "c.pdf"), hit(-12.0), hit(-8.0, "b.pdf")])
-        self.assertEqual([h["file"] for h in out], ["p.pdf", "b.pdf"])
+        out = self.run_floor([hit(-3.0, "bank-c"), hit(-12.0), hit(-8.0, "bank-b")])
+        self.assertEqual([h["qid"] for h in out], ["bank-p", "bank-b"])
 
     def test_strong_matches_survive_in_score_order(self):
-        out = self.run_floor([hit(-9.5, "b.pdf", 7), hit(-12.0, "a.pdf", 4)])
-        self.assertEqual([(h["file"], h["page"]) for h in out],
-                         [("a.pdf", 4), ("b.pdf", 7)])
+        out = self.run_floor([hit(-9.5, "bank-b"), hit(-12.0, "bank-a")])
+        self.assertEqual([h["qid"] for h in out], ["bank-a", "bank-b"])
 
 
 class PyqChoiceParseTests(unittest.TestCase):
     def test_named_subset_wins_and_line_is_stripped(self):
         clean, chosen = webapp.parse_pyq_choice(
-            "The lesson.\nPYQ-CHOICE: paper-b.pdf p.7", CANDS)
+            "The lesson.\nPYQ-CHOICE: bank-b", CANDS)
         self.assertEqual(clean, "The lesson.")
         self.assertEqual(chosen, [CANDS[1]])
 
@@ -81,7 +78,7 @@ class PyqChoiceParseTests(unittest.TestCase):
 
     def test_invented_picks_are_ignored(self):
         clean, chosen = webapp.parse_pyq_choice(
-            "Text\nPYQ-CHOICE: made-up.pdf p.1; paper-a.pdf p.99", CANDS)
+            "Text\nPYQ-CHOICE: made-up; bank-z", CANDS)
         self.assertEqual(chosen, [])
         self.assertNotIn("PYQ-CHOICE", clean)
 
@@ -110,7 +107,7 @@ class AnswerRouteChoiceTests(unittest.TestCase):
     def test_llm_choice_limits_pyq_and_strips_line(self):
         manager = Mock()
         manager.chat.return_value = iter(
-            ["Friction caps at mu N.\nPYQ-CHOICE: paper-a.pdf p.4"])
+            ["Friction caps at mu N.\nPYQ-CHOICE: bank-a"])
         out = self.run_answer(self.handler(), manager)
         self.assertEqual(out["pyq"], [CANDS[0]])
         self.assertEqual(out["pyq_candidates"], CANDS)
@@ -139,7 +136,7 @@ class AnswerRouteChoiceTests(unittest.TestCase):
         handler = self.handler()
         manager = Mock()
         manager.chat.return_value = iter(
-            ["Friction caps at mu N.\nPYQ-CHOICE: paper-b.pdf p.7"])
+            ["Friction caps at mu N.\nPYQ-CHOICE: bank-b"])
         with patch.object(webapp.config, "load", return_value=CFG), \
              patch.object(webapp.advanced_retrieve, "advanced_search",
                           return_value=dict(RESULT)), \
@@ -149,7 +146,7 @@ class AnswerRouteChoiceTests(unittest.TestCase):
             handler.chat_stream({"question": "limiting friction", "mode": "auto"})
         stream = handler.wfile.getvalue().decode()
         done = json.loads(stream.split("event: done\ndata: ")[1].split("\n\n")[0])
-        self.assertEqual(done["pyq_choice"], [{"file": "paper-b.pdf", "page": 7}])
+        self.assertEqual(done["pyq_choice"], [CANDS[1]])
         # the streamed deltas are the client's business, but the cached /
         # final answer text must not carry the machine line
         self.assertIn("Friction caps", stream)

@@ -257,8 +257,11 @@ def run_iteration(iteration_num):
 
             # pyq real
             code, pq2 = req("GET", "/api/pyq?q=rolling+cylinder&k=5")
-            check(code == 200 and len(pq2.get("passages", [])) > 0, f"iter{iteration_num} pyq real results")
-            check(pq2.get("years", {}).get("2024") == 2, f"iter{iteration_num} pyq years rollup")
+            check(code == 200 and len(pq2.get("questions", [])) > 0, f"iter{iteration_num} pyq real results")
+            if pq2.get("questions"):
+                check("qid" in pq2["questions"][0] and "file" not in pq2["questions"][0],
+                      f"iter{iteration_num} pyq bank shape")
+            check(pq2.get("years", {}).get("2024") == 1, f"iter{iteration_num} pyq years rollup")
 
             # ===== 4. Formulas / diagrams / page / recent / providers =====
             code, f = req("GET", "/api/formulas?q=moment+of+inertia&k=3")

@@ -212,7 +212,9 @@ export function extractMath(text: string): {
 
 /* ————— PYQ-CHOICE strip ————— */
 
-/** Remove the model's trailing PYQ-CHOICE line (complete or partial). */
+/** Remove the model's trailing `PYQ-CHOICE: <bank-qid>` control line
+ * (complete or partial). The qid is delivered separately as a full bank
+ * record in the SSE done event and must never flash in answer prose. */
 export function stripPyqChoice(text: string, streaming = false): string {
   let t = text.replace(/^PYQ-CHOICE:.*$/m, '')
   if (streaming) {

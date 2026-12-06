@@ -261,84 +261,40 @@ def evidence_hits(hits):
     ]
 
 
-def related_pyq(question: str, k: int = 4, limit: int = 3):
-    """Past-year-question / official-key chunks that plausibly match.
+def related_pyq(question: str, k: int = 12, limit: int = 3):
+    """Return structured question-bank records related to ``question``.
 
-    Searches ``kind='pyq'`` only — official JEE papers and answer keys fetched
-    via ``python -m jeerag.pyq_sources`` and indexed with ``--kind pyq``.
-    FTS5 bm25 scores are lower-is-better and usually negative.
-
-    These hits remain CANDIDATES only. The generating LLM makes the final
-    choice about which, if any, appear with its answer (see
-    ``webapp.parse_pyq_choice``).
-
-    Candidate filtering has three separate jobs:
-
-    * topic-name guesses from :func:`search` are never eligible, regardless
-      of their numeric score;
-    * a genuine FTS row must overlap the meaningful query terms. For queries
-      with three or more terms, at least two terms must overlap; this blocks
-      one-common-word matches without imposing a corpus-size-dependent bm25
-      floor;
-    * hits far weaker than the best (score above 35% of the best score's
-      magnitude) are cut.
-
-    The old absolute ``-2.5`` floor mixed the second and third jobs. Its
-    magnitude depended on corpus size, so it rejected genuine matches in a
-    small index even when their lexical overlap was strong.
+    Practice questions are deliberately separate from the OCR/PDF ``chunks``
+    corpus. Notes remain the teaching/evidence source; question cards always
+    come from ``questions`` + ``questions_fts`` and therefore carry their real
+    stem, options, answer and solution rather than an OCR page excerpt.
+    The old relevance gate still applies, now over bank stems/solutions, so a
+    single shared word does not become a practice card.
     """
+    from . import pyq_bank
+
     query_terms = set(_query_terms(question))
     if not query_terms:
         return []
-
-    cfg = config.load()
-    try:
-        sem_threshold = float(cfg.get("hybrid_semantic_threshold_pyq")
-                              or DEFAULT_PYQ_SEMANTIC_THRESHOLD)
-    except (TypeError, ValueError):
-        sem_threshold = DEFAULT_PYQ_SEMANTIC_THRESHOLD
-
-    required_overlap = 2 if len(query_terms) >= 3 else 1
-    lexical, semantic_only = [], []
-
-    for hit in search(question, k=max(k, 8), kind="pyq"):
-        # Topic-name fallback is always a guess, no matter how close it
-        # looks under any scoring signal.
-        src = hit.get("retrieval_source")
-        if src == TOPIC_GUESS_RETRIEVAL_SOURCE:
-            continue
-
-        score = hit.get("score")
-        has_bm25 = isinstance(score, (int, float)) and score < 0
-        searchable = f"{hit.get('text', '')} {hit.get('topic', '')}"
-        overlap = query_terms & _lexical_terms(searchable)
-
-        if has_bm25 and len(overlap) >= required_overlap:
-            lexical.append(hit)
-            continue
-
-        sem = hit.get("semantic_score")
-        if isinstance(sem, (int, float)) and sem >= sem_threshold:
-            semantic_only.append(hit)
-
-    kept = []
-    if lexical:
-        # Preserve the Round 1 relative-tail behaviour for the lexical set.
-        lexical.sort(key=lambda hit: hit["score"])
-        best = lexical[0]["score"]
-        kept = [hit for hit in lexical if hit["score"] <= best * 0.35]
-
-    # Semantic admissions are already thresholded on cosine, so they are
-    # appended in semantic order rather than passed through the bm25 tail.
-    semantic_only.sort(key=lambda hit: -(hit.get("semantic_score") or 0.0))
-    kept.extend(semantic_only)
-
-    if not kept:
+    rows = pyq_bank.search_questions(question, limit=max(k, limit, 12), db_path=db_path())
+    if not rows:
         return []
-
-    return [{"file": h["file"], "page": h["page"], "topic": h["topic"],
-             "score": h.get("score"), "text": (h.get("text") or "")[:280]}
-            for h in kept[:limit]]
+    required_overlap = 2 if len(query_terms) >= 3 else 1
+    lexical = []
+    for row in rows:
+        searchable = " ".join(str(row.get(key) or "") for key in (
+            "stem_text", "solution_text", "subject", "chapter", "topic"))
+        if len(query_terms & _lexical_terms(searchable)) >= required_overlap:
+            lexical.append(row)
+    if not lexical:
+        return []
+    lexical.sort(key=lambda row: row.get("score") if isinstance(row.get("score"), (int, float)) else 0)
+    best = lexical[0].get("score")
+    if isinstance(best, (int, float)) and best < 0:
+        lexical = [row for row in lexical
+                   if isinstance(row.get("score"), (int, float))
+                   and row["score"] <= best * 0.35]
+    return lexical[:max(1, limit)]
 
 
 def build_context(hits, max_chars=9000):

@@ -88,8 +88,46 @@ def make_index(data_dir: Path):
                 ("An inclined mirror forms an image in a geometrical optics "
                  "question", "Rotational optics question", "physics",
                  "JEE Main 2023 Optics Question.pdf", 1))
+
+    # Structured PYQ bank (Round 8): practice questions live in their own
+    # tables and are never OCR chunks. Built with the real ingest so the
+    # schema under test is the shipped one.
     con.commit()
     con.close()
+    _make_bank(data_dir)
+
+
+def _make_bank(data_dir: Path):
+    import json as _json
+    from jeerag import pyq_bank
+
+    bank = data_dir / "bank"
+    (bank / "papers").mkdir(parents=True, exist_ok=True)
+    base = {
+        "exam": "jee-advanced", "sourceExam": "jee-advanced",
+        "paperKey": "jee-advanced-2024-paper-1",
+        "paperTitle": "JEE Advanced 2024 Paper 1", "year": 2024, "paper": 1,
+        "shift": None, "subject": "physics", "chapter": "Rotational Motion",
+        "topic": "Rolling motion", "unit": "Rotational Motion", "type": "mcq",
+        "difficulty": "medium", "marks": 4, "negMarks": 1, "images": [],
+        "solution": "<p>Use energy conservation.</p>",
+        "sourceUrl": "https://example.invalid/q",
+    }
+    rolling = dict(base, id="bank-rolling", content=(
+        "<p>A solid cylinder rolling down an inclined plane without "
+        "slipping. Find its acceleration.</p>"),
+        options=[{"id": "A", "text": "2g/3"}, {"id": "B", "text": "g/2"}],
+        correct=["A"], answer=None, answerSpec=None)
+    optics = dict(base, id="bank-optics", year=2023,
+                  paperKey="jee-main-2023", paperTitle="JEE Main 2023",
+                  exam="jee-main", sourceExam="jee-main", paper=None,
+                  chapter="Geometrical Optics", topic="Mirrors",
+                  content="<p>An inclined mirror forms an image.</p>",
+                  options=[{"id": "A", "text": "real"}, {"id": "B", "text": "virtual"}],
+                  correct=["B"], answer=None, answerSpec=None)
+    (bank / "papers" / "tiny.json").write_text(
+        _json.dumps({"bank-rolling": rolling, "bank-optics": optics}))
+    pyq_bank.ingest(bank, data_dir / "index.db")
 
 
 class McpClient:
@@ -183,11 +221,15 @@ def main():
         stats = retrieve.stats()
         assert isinstance(stats, dict) and stats, stats
 
-        # PYQ enrichment: a question touching the PYQ corpus gets related
-        # past-year chunks; a notes-only question gets silence.
+        # PYQ enrichment: a question touching the bank gets real bank
+        # QUESTION records (stem + options + official answer), never OCR
+        # chunk dicts; a notes-only question gets silence.
         pyq = retrieve.related_pyq("rolling cylinder on an inclined plane")
-        assert pyq and pyq[0]["file"] == "JEE Advanced 2024 Paper 1.pdf", pyq
+        assert pyq and pyq[0]["qid"] == "bank-rolling", pyq
         assert pyq[0]["score"] < 0, pyq
+        assert "file" not in pyq[0] and "page" not in pyq[0], pyq[0]
+        assert pyq[0]["options"] and pyq[0]["correct"] == ["A"], pyq[0]
+        assert "inclined plane" in pyq[0]["stem_text"], pyq[0]
 
         # A genuine, high-overlap PYQ match survives even when its bm25 score
         # is weaker than the old corpus-dependent -2.5 absolute floor.
@@ -197,18 +239,18 @@ def main():
 
         # One shared word is not enough for a three-term query, even when FTS
         # returns a negative-score row.
-        assert retrieve.related_pyq("inclined wavelength acceleration") == [], (
+        assert retrieve.related_pyq("cylinder wavelength frequency") == [], (
             "one-token PYQ noise"
         )
 
-        # Topic-name fallback rows have their own explicit provenance and are
-        # never promoted as genuine PYQ candidates.
+        # Topic-name fallback rows still exist for notes/PYQ chunk DISCOVERY,
+        # but the practice set no longer reads that corpus at all.
         guesses = retrieve.search("rotat", kind="pyq")
         assert guesses and all(
             h["retrieval_source"] == retrieve.TOPIC_GUESS_RETRIEVAL_SOURCE
             for h in guesses
         ), guesses
-        assert retrieve.related_pyq("rotat") == [], "topic guesses are not PYQs"
+        assert retrieve.related_pyq("rotat") == [], "stem-less prefix is not a PYQ"
 
         assert retrieve.related_pyq("moment of inertia") == [], "pyq noise"
         print("synthetic retrieval: PASS")

@@ -169,15 +169,12 @@ class HybridRetrievalTests(unittest.TestCase):
             guessed["text"], retrieve.build_context([guessed])
         )
 
-    def test_related_pyq_admits_semantic_recovery_but_not_below_threshold(self):
+    def test_semantic_pyq_chunks_do_not_become_practice_cards(self):
+        """Round 4 semantic chunk search stays available for discovery, but
+        Round 8 practice-card selection reads only the structured bank."""
         with tempfile.TemporaryDirectory() as td:
             data_dir = Path(td)
             make_index(data_dir, with_vectors=True)
-
-            with retrieval_config(data_dir, hybrid=False):
-                self.assertEqual(
-                    retrieve.related_pyq("bob stays attached"), []
-                )
 
             with retrieval_config(data_dir, hybrid=True):
                 candidates = retrieve.search(
@@ -189,14 +186,12 @@ class HybridRetrievalTests(unittest.TestCase):
                 )
                 self.assertEqual(correct["retrieval_source"], "semantic")
                 self.assertEqual(correct["retrieval_strategy"], "cosine")
-                recovered = retrieve.related_pyq("bob stays attached")
+                # This toy DB deliberately has no questions/questions_fts.
+                # OCR/semantic chunks must never leak through related_pyq.
+                self.assertEqual(retrieve.related_pyq("bob stays attached"), [])
 
-            self.assertEqual(
-                [hit["file"] for hit in recovered], ["correct-pyq.pdf"]
-            )
-            self.assertNotIn(
-                "off-topic-pyq.pdf", {hit["file"] for hit in recovered}
-            )
+            self.assertIn("off-topic-pyq.pdf",
+                          {hit["file"] for hit in candidates})
 
     def test_vectorless_index_is_byte_for_byte_same_search_shape(self):
         with tempfile.TemporaryDirectory() as td:

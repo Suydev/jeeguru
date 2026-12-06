@@ -16,9 +16,8 @@ import { QuestionHeader } from '@/components/shell/QuestionHeader'
 import { AnswerBody } from '@/lib/AnswerMarkdown'
 import { prepareAnswer, type Citation } from '@/lib/answerPipeline'
 import type { ExchangeData } from '@/lib/exchange'
-import type { Passage } from '@/lib/api'
+import type { Passage, PyqPick } from '@/lib/api'
 import { cn } from '@/lib/utils'
-import { readableSource } from '@/lib/sourceText'
 import { speakText, voiceEnabled, VOICE_EVENT } from '@/lib/tts'
 
 const GRADE_BADGE: Record<string, { label: string; warn?: boolean }> = {
@@ -69,6 +68,99 @@ function PassagesOnly({
   )
 }
 
+function PyqPracticeCard({
+  q,
+  onAskPyq,
+}: {
+  q: PyqPick
+  onAskPyq?: (question: string, walkAfterAnswer: boolean) => void
+}) {
+  const stem = prepareAnswer(q.stem_text || q.stem_html || '', [])
+  const solution = q.solution_text
+    ? prepareAnswer(q.solution_text, [])
+    : null
+  const correct = q.answer_text || (q.correct || []).join(', ')
+  const hasLint = (q.lint_flags || []).length > 0
+  return (
+    <div className="rounded-lg border border-border bg-panel p-3 text-ui">
+      <p className="text-meta text-ink-2">
+        {q.paper_title || q.exam || 'PYQ'}
+        {q.year ? ` · ${q.year}` : ''}
+        {q.chapter ? ` · ${q.chapter}` : ''}
+      </p>
+      {hasLint && (
+        <p className="mt-2 rounded-md border border-highlight/40 bg-highlight/10 px-2 py-1 text-meta text-highlight">
+          Formula lint flagged: {(q.lint_flags || []).join(', ')}. Displayed as bank text, not verified-clean.
+        </p>
+      )}
+      <div className="mt-2 font-serif text-body">
+        <AnswerBody
+          prepared={stem}
+          passages={[]}
+          openedKeys={new Set()}
+          onOpenCitation={() => undefined}
+        />
+      </div>
+      {(q.options || []).length > 0 && (
+        <div className="mt-3 space-y-1.5">
+          {(q.options || []).map((o) => (
+            <div key={o.id} className="flex gap-2 text-ui">
+              <span className="font-medium text-ink-2">{o.id}.</span>
+              <div className="min-w-0 flex-1">
+                <AnswerBody
+                  prepared={prepareAnswer(o.text || '', [])}
+                  passages={[]}
+                  openedKeys={new Set()}
+                  onOpenCitation={() => undefined}
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+      {correct && (
+        <p className="mt-3 text-ui">
+          <span className="font-medium">Correct answer:</span> {correct}
+        </p>
+      )}
+      {solution && (
+        <details className="mt-2">
+          <summary className="cursor-pointer text-ui font-medium text-citation">
+            Worked solution
+          </summary>
+          <div className="mt-2 border-t border-border pt-2">
+            <AnswerBody
+              prepared={solution}
+              passages={[]}
+              openedKeys={new Set()}
+              onOpenCitation={() => undefined}
+            />
+          </div>
+        </details>
+      )}
+      <div className="mt-3 flex flex-wrap gap-2">
+        <Button
+          type="button"
+          size="sm"
+          onClick={() => onAskPyq?.(q.stem_text || '', true)}
+          disabled={!onAskPyq}
+        >
+          Walk me through it
+        </Button>
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          onClick={() => onAskPyq?.(q.stem_text || '', false)}
+          disabled={!onAskPyq}
+        >
+          Ask for a solution
+        </Button>
+      </div>
+    </div>
+  )
+}
+
 export interface ExchangeViewProps {
   data: ExchangeData
   miniEligible: boolean
@@ -80,22 +172,6 @@ export interface ExchangeViewProps {
   onVariantChange: (exchangeId: number, idx: number) => void
   onOpenWalk?: (exchangeId: number) => void
   onAskPyq?: (question: string, walkAfterAnswer: boolean) => void
-}
-
-const pyqReadableState = readableSource
-
-function pyqQuestionTitle(p: Passage, index: number): string {
-  const raw = pyqReadableState(p.text).text
-  const match = raw.match(/(?:^|\s)(?:Q\.?\s*)?(\d{1,2})[.)]\s+/)
-  return match ? `Question ${match[1]}` : `PYQ ${index + 1}`
-}
-
-function pyqExcerpt(text: string): string {
-  const { text: clean } = pyqReadableState(text)
-  if (!clean) return 'Could not be read cleanly from the source page.'
-  const start = clean.search(/(?:^|\s)(?:Q\.?\s*)?\d{1,2}[.)]\s+/)
-  const excerpt = (start >= 0 ? clean.slice(start) : clean).trim()
-  return excerpt.length > 520 ? `${excerpt.slice(0, 520).trim()}…` : excerpt
 }
 
 export function ExchangeView({
@@ -194,10 +270,6 @@ export function ExchangeView({
   const hasAnswer =
     data.variants.length > 0 || (running && data.liveText.trim().length > 0)
   const canWalk = data.phase === 'done' && Boolean(onOpenWalk)
-  const pickedKeys = new Set(data.pyqChoice.map((p) => `${p.file}|${p.page}`))
-  const pyqPassages = data.ctx?.pyq?.length
-    ? data.ctx.pyq
-    : (data.ctx?.passages ?? []).filter((p) => pickedKeys.has(`${p.file}|${p.page}`))
 
 
   return (
@@ -349,84 +421,15 @@ export function ExchangeView({
         </div>
       )}
 
-      {data.phase === 'done' && pyqPassages.length > 0 && (
-        <div className="mt-6 rounded-xl border border-border bg-panel p-4">
-          <div className="flex items-start justify-between gap-3">
-            <div>
-              <p className="text-meta font-medium tracking-[0.08em] text-highlight uppercase">
-                Related PYQs
-              </p>
-              <h3 className="mt-1 font-serif text-body font-semibold">
-                Practise from past papers
-              </h3>
-            </div>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => onOpenSources(data.id)}
-            >
-              Sources
-            </Button>
-          </div>
-
-          <div className="mt-4 grid gap-3">
-            {pyqPassages.map((p, i) => {
-              const state = pyqReadableState(p.text)
-              const question = pyqExcerpt(p.text)
-              return (
-                <div
-                  key={`${p.file}|${p.page}|${i}`}
-                  className="rounded-lg border border-border bg-card p-3"
-                >
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="min-w-0">
-                      <p className="text-meta font-medium tracking-[0.08em] text-ink-3 uppercase">
-                        {p.file} · p.{p.page}
-                      </p>
-                      <h4 className="mt-1 text-ui font-medium">
-                        {pyqQuestionTitle(p, i)}
-                      </h4>
-                    </div>
-                    {state.unclear && (
-                      <span className="shrink-0 rounded-sm border border-border-strong bg-raised px-2 py-1 text-meta text-ink-2">
-                        Could not be read cleanly
-                      </span>
-                    )}
-                  </div>
-                  <p className="mt-2 whitespace-pre-line text-ui text-ink-2">
-                    {question}
-                  </p>
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    <Button
-                      type="button"
-                      size="sm"
-                      onClick={() => onAskPyq?.(question, true)}
-                      disabled={!onAskPyq || state.unclear}
-                    >
-                      Walk me through it
-                    </Button>
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      onClick={() => onAskPyq?.(question, false)}
-                      disabled={!onAskPyq || state.unclear}
-                    >
-                      Ask for a solution
-                    </Button>
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="sm"
-                      className="text-citation"
-                      onClick={() => onOpenSources(data.id, `${p.file}|${p.page}`)}
-                    >
-                      Open source page
-                    </Button>
-                  </div>
-                </div>
-              )
-            })}
+      {data.phase === 'done' && data.pyqChoice.length > 0 && (
+        <div className="mt-6">
+          <p className="text-meta font-medium tracking-[0.08em] text-ink-2 uppercase">
+            Practice from your papers
+          </p>
+          <div className="mt-2 space-y-2">
+            {data.pyqChoice.map((p) => (
+              <PyqPracticeCard key={p.qid} q={p} onAskPyq={onAskPyq} />
+            ))}
           </div>
         </div>
       )}

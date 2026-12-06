@@ -98,9 +98,10 @@ def main():
 
             # --- pyq: past-year questions + official keys (kind='pyq') ---
             code, pq = req("GET", "/api/pyq?q=rolling%20cylinder&k=5")
-            assert code == 200 and pq["passages"], pq
-            assert pq["passages"][0]["file"] == "JEE Advanced 2024 Paper 1.pdf", pq
-            assert pq["years"].get("2024") == 2, pq
+            assert code == 200 and pq["questions"], pq
+            assert pq["questions"][0]["qid"] == "bank-rolling", pq
+            assert "file" not in pq["questions"][0], pq
+            assert pq["years"].get("2024") == 1, pq
             code, pq2 = req("GET", "/api/pyq?q=")
             assert code == 200 and pq2["passages"] == [] and "hint" in pq2, pq2
             code, pq3 = req("GET", "/api/pyq?q=moment%20of%20inertia")

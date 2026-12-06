@@ -32,7 +32,7 @@ export interface ChatContext {
   passages: Passage[]
   diagrams: DiagramRef[]
   /** retrieval's candidate PYQs — the LLM's chosen set arrives in `done` */
-  pyq: Passage[]
+  pyq: PyqPick[]
   evidence: Evidence
   method: string
   query_variants: string[]
@@ -42,9 +42,31 @@ export interface ChatContext {
   kind: string | null
 }
 
+/** A chosen practice question — a full bank record, not an OCR excerpt. */
+export interface PyqOption {
+  id: string
+  text: string
+}
+
 export interface PyqPick {
-  file: string
-  page: number
+  qid: string
+  exam?: string
+  year?: number
+  paper_title?: string
+  subject?: string
+  chapter?: string
+  topic?: string
+  type?: string
+  stem_text?: string
+  stem_html?: string
+  options?: PyqOption[]
+  correct?: (string | number)[]
+  answer_text?: string
+  solution_text?: string
+  solution_available?: boolean
+  lint_flags?: string[]
+  has_image?: boolean
+  score?: number | null
 }
 
 export type ChatEvent =

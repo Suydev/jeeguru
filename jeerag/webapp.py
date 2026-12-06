@@ -7,6 +7,7 @@ import mimetypes
 import os
 import re
 import shutil
+import sqlite3
 import tempfile
 import threading
 import time
@@ -625,22 +626,30 @@ def build_messages(question: str, history, cfg: dict, ctx_text: str, diags,
     user = (f"NOTES EXCERPTS:\n{ctx_text}\n\n"
             f"DIAGRAMS ON THESE PAGES:\n{diag_note}\n\n")
     if pyq:
-        lines = [f"[{p['file']} | p.{p['page']}] {p['text']}" for p in pyq]
-        user += ("PAST-YEAR QUESTIONS AND OFFICIAL ANSWER KEYS (kind=pyq — "
-                 "official JEE papers; 'Answer Qn: XYZ' lines are the official "
-                 "final answers — cite them as (filename, p.N)):\n"
+        lines = []
+        for p in pyq:
+            opts = "; ".join(f"({o.get('id')}) {o.get('text', '')}"
+                             for o in (p.get("options") or []))
+            lines.append(
+                f"[qid {p['qid']} | {p.get('exam', '')} {p.get('year', '')} | "
+                f"{p.get('subject', '')} / {p.get('chapter', '')}] "
+                f"{p.get('stem_text', '')}"
+                + (f"\n  options: {opts}" if opts else "")
+                + (f"\n  official answer: {p.get('answer_text')}"
+                   if p.get("answer_text") else ""))
+        user += ("PAST-YEAR QUESTIONS FROM THE OFFICIAL BANK (each has a qid, "
+                 "the real stem, its options and the official answer):\n"
                  + "\n".join(lines) + "\n\n")
         # Retrieval proposes; the model decides. Only the named candidates
-        # are rendered as practice cards under the answer — an unnamed or
+        # are rendered as practice cards under the answer -- an unnamed or
         # absent choice means the student sees no PYQs at all.
         user += ("DECIDE THE PRACTICE SET: after your final answer block, "
-                 "print exactly one line 'PYQ-CHOICE: <file> p.<page>' "
-                 "(multiple entries separated by '; ') naming ONLY the "
-                 "past-year questions above that genuinely practise the "
-                 "concept this answer teaches — same topic, same method. "
-                 "Shared words are not enough. If none genuinely fit, print "
-                 "'PYQ-CHOICE: none'. Never name a file or page that is not "
-                 "listed above.\n\n")
+                 "print exactly one line 'PYQ-CHOICE: <qid>' (multiple qids "
+                 "separated by '; ') naming ONLY the past-year questions above "
+                 "that genuinely practise the concept this answer teaches -- "
+                 "same topic, same method. Shared words are not enough. If "
+                 "none genuinely fit, print 'PYQ-CHOICE: none'. Never write a "
+                 "qid that is not listed above.\n\n")
     user += ("Never replace an equation, symbol or value with a placeholder "
              "token (P4, C0, ρ0 and the like standing where maths belongs) — "
              "always write the real LaTeX, reconstructing clean maths from "
@@ -650,28 +659,26 @@ def build_messages(question: str, history, cfg: dict, ctx_text: str, diags,
 
 
 _PYQ_CHOICE_RE = re.compile(r"^PYQ-CHOICE:\s*(.+?)\s*$", re.M)
-_PYQ_PICK_RE = re.compile(r"(.+?\.pdf)\s+p\.(\d{1,4})", re.I)
+_PYQ_QID_RE = re.compile(r"[A-Za-z0-9_-]+")
 
 
 def parse_pyq_choice(answer: str, candidates: list):
     """Split the model's PYQ-CHOICE line off a finished answer.
 
-    Returns ``(clean_answer, chosen)`` — chosen is the sublist of
-    ``candidates`` the model named (a pick counts only when its file AND
-    page match a real candidate; anything invented is ignored). No line,
-    or 'none', means no PYQs are shown with the answer: retrieval
-    proposes, the LLM decides, and undecided means none."""
+    Returns ``(clean_answer, chosen)``: chosen is the sublist of bank-record
+    ``candidates`` the model named by ``qid``. A pick counts only when its qid
+    matches a real candidate; anything invented is ignored. No line, or
+    'none', means no PYQs are shown: retrieval proposes, the LLM decides,
+    and undecided means none."""
     if not answer:
         return answer, []
     m = _PYQ_CHOICE_RE.search(answer)
     if not m:
         return answer, []
     clean = (answer[:m.start()] + answer[m.end():]).strip()
-    named = {(f.strip(), int(p)) for f, p in _PYQ_PICK_RE.findall(m.group(1))}
-    chosen = [c for c in candidates
-              if (c["file"], int(c["page"])) in named]
+    named = set(_PYQ_QID_RE.findall(m.group(1))) - {"none"}
+    chosen = [c for c in candidates if c.get("qid") in named]
     return clean, chosen
-
 
 def _max_tokens(cfg: dict):
     """``llm_max_tokens`` from config as int | None."""
@@ -790,31 +797,56 @@ class Handler(BaseHTTPRequestHandler):
                         "method": method, "reranked": reranked},
                        cache_control="public, max-age=300, s-maxage=300")
         elif u.path == "/api/pyq":
-            # past-year questions + official answer keys (kind='pyq' corpus)
+            # Structured question-bank search. Notes/PDF chunks are never
+            # returned as question cards from this route.
+            from . import pyq_bank
             qs = parse_qs(u.query)
             q = qs.get("q", [""])[0]
             try:
-                k = max(1, min(int(qs.get("k", ["10"])[0]), 24))
+                k = max(1, min(int(qs.get("k", ["10"])[0]), 100))
             except ValueError:
                 k = 10
-            if not q.strip():
-                self._json({"passages": [], "diagrams": [], "years": [],
-                            "hint": "add ?q=<topic>, e.g. ?q=rotation&k=10"})
-                return
-            hits = retrieve.search(q, k=k, kind="pyq")
-            years: dict = {}
+            year = None
+            if qs.get("year", [""])[0]:
+                try:
+                    year = int(qs["year"][0])
+                except ValueError:
+                    self._json({"error": "year must be an integer"}, 400)
+                    return
+            filters = dict(year=year,
+                           subject=qs.get("subject", [None])[0],
+                           exam=qs.get("exam", [None])[0],
+                           chapter=qs.get("chapter", [None])[0],
+                           qtype=qs.get("type", [None])[0],
+                           db_path=retrieve.db_path())
+            has_filter = any(value not in (None, "") for key, value in filters.items()
+                             if key != "db_path")
+            # Preserve the search-box contract: blank and unfiltered returns
+            # a hint, not an arbitrary first page. Filters may list records.
+            if not q.strip() and not has_filter:
+                rows = []
+            else:
+                # Every meaningful term first; OR only as a recall fallback.
+                rows = pyq_bank.search_questions(q, k, operator="AND", **filters)
+                if not rows and q.strip():
+                    rows = pyq_bank.search_questions(q, k, operator="OR", **filters)
             con = retrieve.connect()
             try:
-                for r in con.execute(
-                        "SELECT chapter, COUNT(*) n FROM files "
-                        "WHERE kind='pyq' GROUP BY chapter ORDER BY chapter"):
-                    if r["chapter"]:
-                        years[r["chapter"]] = r["n"]
+                years = {str(r["year"]): r["n"] for r in con.execute(
+                    "SELECT year, COUNT(*) n FROM questions "
+                    "GROUP BY year ORDER BY year DESC")}
+            except sqlite3.OperationalError:
+                years = {}
             finally:
                 con.close()
-            self._json({"passages": hits,
-                        "diagrams": retrieve.diagrams_for(hits),
-                        "years": years})
+            payload = {"questions": rows, "passages": rows, "diagrams": [],
+                       "years": years}
+            if not q.strip() and not any((year, qs.get("subject", [None])[0],
+                                          qs.get("exam", [None])[0],
+                                          qs.get("chapter", [None])[0],
+                                          qs.get("type", [None])[0])):
+                payload["hint"] = "add ?q=<topic>, e.g. ?q=rotation&year=2024"
+            self._json(payload, cache_control="public, max-age=300, s-maxage=300")
         elif u.path == "/api/diagrams":
             q = parse_qs(u.query).get("q", [""])[0]
             try:
@@ -1210,8 +1242,7 @@ class Handler(BaseHTTPRequestHandler):
             log_query(question, ctx.get("passages", []), "chat")
             send("delta", {"t": cache_hit["answer"]})
             # The cached ctx's pyq IS the chosen set (see answer_json).
-            send("done", {"pyq_choice": [{"file": p["file"], "page": p["page"]}
-                                         for p in ctx.get("pyq", [])]})
+            send("done", {"pyq_choice": list(ctx.get("pyq", []))})
             return
         try:
             res = answer_retrieval(question, cfg, body, on_progress=progress)
@@ -1368,8 +1399,7 @@ class Handler(BaseHTTPRequestHandler):
                              "pyq_candidates": pyq}
                 _answer_cache_put(cache_key, {"ctx": cache_ctx, "answer": clean})
             _metrics_inc("llm_latency_ms", (time.time() - llm_t0) * 1000)
-            send("done", {"pyq_choice": [{"file": c["file"], "page": c["page"]}
-                                         for c in chosen]})
+            send("done", {"pyq_choice": chosen})
         except SystemExit:
             raise
         except Exception:
