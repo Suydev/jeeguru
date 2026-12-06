@@ -127,6 +127,70 @@ class _Handler(_JeeragHandler):
 
 
 # ---------------------------------------------------------------------------
+# React PWA (web/dist) — the Phase 5 swap the web build always assumed
+# ("Phase 5's vercel.json routes the same paths in production" —
+# web/vite.config.ts). vercel.json's buildCommand builds web/ during the
+# deployment build, so web/dist sits in the function bundle next to this
+# file. GET/HEAD requests for pages and built assets are served from it
+# here; every backend path (/api/*, /pdfpage/*, /diagrams/*, /static/*)
+# and all non-GET traffic still goes to jeerag's handler through the
+# bridge below. If web/dist is absent, _serve_dist returns None for
+# everything and the deployment behaves exactly as it did pre-swap.
+# ---------------------------------------------------------------------------
+
+_DIST = ROOT / "web" / "dist"
+_BACKEND_PREFIXES = ("/api/", "/pdfpage/", "/diagrams/", "/static/")
+_BACKEND_EXACT = {"/api", "/pdfpage", "/diagrams", "/static"}
+
+
+def _dist_file(rel: str):
+    """Resolve a dist-relative path to a file inside web/dist, or None."""
+    if not rel or not _DIST.is_dir():
+        return None
+    p = (_DIST / rel).resolve()
+    if not str(p).startswith(str(_DIST.resolve())) or not p.is_file():
+        return None
+    return p
+
+
+def _serve_dist(environ, start_response):
+    """Serve the React build for a GET/HEAD request; None = not ours."""
+    import mimetypes
+
+    path = environ.get("PATH_INFO", "/") or "/"
+    if path in _BACKEND_EXACT or path.startswith(_BACKEND_PREFIXES):
+        return None
+    target = _dist_file(path.lstrip("/"))
+    if target is None and "." not in path.rsplit("/", 1)[-1]:
+        # SPA route (including /): the app shell handles it client-side.
+        target = _dist_file("index.html")
+    if target is None:
+        return None
+    ctype = mimetypes.guess_type(str(target))[0] or "application/octet-stream"
+    if target.suffix in (".js", ".mjs"):
+        ctype = "text/javascript; charset=utf-8"
+    elif target.suffix == ".html":
+        ctype = "text/html; charset=utf-8"
+    elif target.suffix == ".css":
+        ctype = "text/css; charset=utf-8"
+    elif target.suffix == ".webmanifest":
+        ctype = "application/manifest+json"
+    data = target.read_bytes()
+    if target.name in ("index.html", "sw.js", "registerSW.js"):
+        cache = "no-cache"
+    elif "/assets/" in path:
+        cache = "public, max-age=31536000, immutable"
+    else:
+        cache = "public, max-age=3600"
+    headers = [("Content-Type", ctype),
+               ("Content-Length", str(len(data))),
+               ("Cache-Control", cache),
+               ("X-Jeerag-Adapter", "wsgi1-react")]
+    start_response("200 OK", headers)
+    return [b"" if environ.get("REQUEST_METHOD") == "HEAD" else data]
+
+
+# ---------------------------------------------------------------------------
 # WSGI bridge: environ -> raw HTTP -> _Handler -> raw HTTP -> WSGI response
 # ---------------------------------------------------------------------------
 
@@ -203,6 +267,10 @@ def _parse_response(raw: bytes):
 
 def app(environ, start_response):
     """WSGI entrypoint Vercel loads from app.py."""
+    if environ.get("REQUEST_METHOD", "GET") in ("GET", "HEAD"):
+        served = _serve_dist(environ, start_response)
+        if served is not None:
+            return served
     try:
         conn = _MemConn(_raw_request(environ))
         _Handler(conn, ("127.0.0.1", 0), _FakeServer())
