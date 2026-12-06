@@ -48,6 +48,20 @@ def make_index(data_dir: Path):
                 ("moment of inertia I = sum m r^2 about the axis; parallel axis "
                  "theorem shifts I by m d^2", "Rigid body rotation", "physics",
                  "rotation.pdf", 2))
+
+    # Deliberate one-term distractor. The normal AND pass for
+    # "moment of inertia" must not broaden merely because it found fewer than
+    # three rows.
+    con.execute("INSERT INTO chunks(text,topic,subject,file,page) VALUES(?,?,?,?,?)",
+                ("The moment of a force produces torque about a pivot",
+                 "Rigid body rotation", "physics", "rotation.pdf", 1))
+
+    # Topic-name-only discovery row. It is useful for finding a topic in UI,
+    # but must never become answer context or a diagram/evidence source.
+    con.execute("INSERT INTO chunks(text,topic,subject,file,page) VALUES(?,?,?,?,?)",
+                ("Unrelated introductory paragraph", "Rotation overview",
+                 "physics", "rotation.pdf", 3))
+
     # PYQ corpus: official question paper + official final answer key (kind='pyq')
     for f, chapter, topic, path in (
         ("JEE Advanced 2024 Paper 1.pdf", "2024", "JEE Advanced Question",
@@ -119,6 +133,50 @@ def main():
         h = hits[0]
         assert h["file"] == "rotation.pdf" and h["page"] == 2, h
         assert "inertia" in h["text"], h["text"]
+        assert h["retrieval_strategy"] == "and", hits
+
+        # R1: a successful strict pass stays strict. It must not add the
+        # one-word "moment" distractor merely to fill top_k.
+        assert not any(
+            hit["page"] == 1 and hit["retrieval_source"] == "fts"
+            for hit in hits
+        ), hits
+
+        # R1 recall fallback: no row contains both terms, so search retries
+        # with OR and returns the two individually matching rows.
+        broad = retrieve.search("inertia torque")
+        broad_fts = [
+            hit for hit in broad
+            if hit["retrieval_source"] == retrieve.FTS_RETRIEVAL_SOURCE
+        ]
+        assert broad_fts, broad
+        assert all(hit["retrieval_strategy"] == "or" for hit in broad_fts), broad
+        assert {hit["page"] for hit in broad_fts} >= {1, 2}, broad
+
+        # R4: topic fallback is explicitly a guess. Discovery callers may see
+        # it, but it is excluded from grounding context. The probe word is
+        # "Rigid": FTS matches it in only two chunk topics, so the result
+        # stays under the fallback threshold and the topic-name fallback
+        # actually fires, adding the page-3 row as a guess. ("Rotation"
+        # FTS-matches all three chunk topics, so the fallback never runs.)
+        guessed = retrieve.search("Rigid")
+        topic_guesses = [
+            hit for hit in guessed
+            if hit["retrieval_source"]
+            == retrieve.TOPIC_GUESS_RETRIEVAL_SOURCE
+        ]
+        assert topic_guesses, guessed
+        assert all(
+            hit["retrieval_strategy"] == "topic_like"
+            for hit in topic_guesses
+        ), topic_guesses
+
+        context = retrieve.build_context(guessed)
+        assert "Unrelated introductory paragraph" not in context, context
+        assert all(
+            hit not in retrieve.evidence_hits(guessed)
+            for hit in topic_guesses
+        ), retrieve.evidence_hits(guessed)
 
         topics = retrieve.topics()
         assert topics and topics[0]["file"] == "rotation.pdf", topics

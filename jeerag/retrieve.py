@@ -61,41 +61,99 @@ def connect():
     return con
 
 
-def sanitize_query(q: str) -> str:
-    return " OR ".join(f'"{term}"' for term in _query_terms(q))
+def sanitize_query(q: str, operator: str = "AND") -> str:
+    """Build a safe FTS5 query from student text.
+
+    The primary retrieval pass requires every meaningful term. Callers may
+    explicitly request ``OR`` for a recall fallback after the strict pass
+    returns no rows. Keeping that fallback explicit prevents a broad OR query
+    from silently becoming the normal ranking strategy.
+    """
+    operator = operator.upper()
+    if operator not in {"AND", "OR"}:
+        raise ValueError("operator must be AND or OR")
+    return f" {operator} ".join(
+        f'"{term.replace(chr(34), chr(34) * 2)}"'
+        for term in _query_terms(q)
+    )
 
 
 def search(question: str, k: int | None = None, kind: str | None = None):
     cfg = config.load()
     k = k or cfg["top_k"]
     con = connect()
-    q = sanitize_query(question)
     hits = []
     kind_clause = " AND f.kind = ?" if kind else ""
     kind_params = ([kind] if kind else [])
-    try:
-        hits = [dict(r) for r in con.execute(
-            f"""SELECT c.text, c.topic, c.subject, c.file, c.page,
-                       bm25(chunks) AS score, '{FTS_RETRIEVAL_SOURCE}' AS retrieval_source
-               FROM chunks c JOIN files f ON c.file = f.file
-               WHERE chunks MATCH ?{kind_clause} ORDER BY score LIMIT ?""",
-            (q, *kind_params, k))]
-    except sqlite3.OperationalError:
-        pass
+
+    terms = _query_terms(question)
+    if terms:
+        def run_fts(operator: str):
+            query = sanitize_query(question, operator=operator)
+            return [dict(row) for row in con.execute(
+                f"""SELECT c.text, c.topic, c.subject, c.file, c.page,
+                           bm25(chunks) AS score,
+                           '{FTS_RETRIEVAL_SOURCE}' AS retrieval_source,
+                           '{operator.lower()}' AS retrieval_strategy
+                   FROM chunks c JOIN files f ON c.file = f.file
+                   WHERE chunks MATCH ?{kind_clause}
+                   ORDER BY score LIMIT ?""",
+                (query, *kind_params, k),
+            )]
+
+        try:
+            # Precision first: all meaningful terms must occur in the same
+            # chunk. Only an empty strict result permits the broader recall
+            # pass. A short strict list is still evidence, not a reason to
+            # contaminate it with one-word matches.
+            hits = run_fts("AND")
+            if not hits and len(terms) > 1:
+                hits = run_fts("OR")
+        except sqlite3.OperationalError:
+            # Preserve the existing public behaviour for malformed FTS input.
+            # A later robustness round should surface this distinction to the
+            # caller instead of making it look like an empty corpus.
+            hits = []
+
     if len(hits) < 3:  # topic-name fallback
         first = (re.findall(r"[A-Za-z]{4,}", question) or [""])[0]
-        params = [f"%{first}%"] + kind_params + [k]
-        extra = [dict(r) for r in con.execute(
-            f"""SELECT c.text, c.topic, c.subject, c.file, c.page,
-                       {TOPIC_GUESS_SCORE} AS score,
-                       '{TOPIC_GUESS_RETRIEVAL_SOURCE}' AS retrieval_source
-               FROM chunks c JOIN files f ON c.file = f.file
-               WHERE f.topic LIKE ?{kind_clause} LIMIT ?""",
-            tuple(params))]
-        seen = {(h["file"], h["page"]) for h in hits}
-        hits += [e for e in extra if (e["file"], e["page"]) not in seen]
+        if first:
+            params = [f"%{first}%"] + kind_params + [k]
+            extra = [dict(row) for row in con.execute(
+                f"""SELECT c.text, c.topic, c.subject, c.file, c.page,
+                           {TOPIC_GUESS_SCORE} AS score,
+                           '{TOPIC_GUESS_RETRIEVAL_SOURCE}' AS retrieval_source,
+                           'topic_like' AS retrieval_strategy
+                   FROM chunks c JOIN files f ON c.file = f.file
+                   WHERE f.topic LIKE ?{kind_clause} LIMIT ?""",
+                tuple(params),
+            )]
+            seen = {(hit["file"], hit["page"]) for hit in hits}
+            hits += [
+                row for row in extra
+                if (row["file"], row["page"]) not in seen
+            ]
+
     con.close()
     return hits
+
+
+def evidence_hits(hits):
+    """Return only rows that may ground an answer or citation.
+
+    Topic-name fallback rows are navigation guesses. They can help a student
+    discover a chapter in search UI, but they are not textual evidence and
+    must never enter an LLM context, evidence strip, or citation list.
+
+    Older callers or cached rows may not carry provenance. Those rows are
+    retained for backward compatibility unless they use the historical
+    topic-guess sentinel score.
+    """
+    return [
+        hit for hit in hits
+        if hit.get("retrieval_source") != TOPIC_GUESS_RETRIEVAL_SOURCE
+        and hit.get("score") != TOPIC_GUESS_SCORE
+    ]
 
 
 def related_pyq(question: str, k: int = 4, limit: int = 3):
@@ -164,9 +222,10 @@ def related_pyq(question: str, k: int = 4, limit: int = 3):
 
 
 def build_context(hits, max_chars=9000):
+    """Build LLM context from genuine retrieval evidence only."""
     parts = []
     used = 0
-    for h in hits:
+    for h in evidence_hits(hits):
         block = f"[{h['file']} | {h['topic']} | p.{h['page']}]\n{h['text'][:1200]}"
         if used + len(block) > max_chars:
             break
@@ -176,9 +235,10 @@ def build_context(hits, max_chars=9000):
 
 
 def diagrams_for(hits, limit=6):
+    """Find diagrams only for pages supported by genuine retrieval evidence."""
     con = connect()
     out = []
-    for h in hits:
+    for h in evidence_hits(hits):
         rows = con.execute(
             "SELECT path, page FROM diagrams WHERE file=? AND page=? LIMIT 3",
             (h["file"], h["page"] - 1)).fetchall()
