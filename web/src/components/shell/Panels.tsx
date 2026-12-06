@@ -5,9 +5,9 @@ import {
   Plus,
   Search,
   Settings,
+  BookOpenCheck,
 } from 'lucide-react'
 import { toast } from 'sonner'
-import { VoiceBeam } from 'voice-glow'
 
 import {
   Command,
@@ -28,7 +28,9 @@ import {
 import { Label } from '@/components/ui/label'
 import { Switch } from '@/components/ui/switch'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { searchNotes, type Passage } from '@/lib/api'
+import { searchNotes, searchPyqPractice, type Passage } from '@/lib/api'
+import { readableSource } from '@/lib/sourceText'
+import { setVoiceEnabled, voiceEnabled } from '@/lib/tts'
 
 interface NoteHit {
   key: string
@@ -111,7 +113,7 @@ export function CommandPalette({
         .catch(() => {
           if (!ctrl.signal.aborted) {
             setHits([])
-            setSearchError('Search could not reach your notes right now.')
+            setSearchError('Source search is unavailable right now.')
             setSearching(false)
           }
         })
@@ -138,15 +140,15 @@ export function CommandPalette({
     }
 
     void navigator.clipboard?.writeText(prompt)
-    toast('Prompt copied from your notes', {
+    toast('Source text copied', {
       description: `${hit.file} · p.${hit.page}`,
     })
   }
 
   const noteGroupLabel = useMemo(() => {
-    if (trimmed.length < 2) return 'Your notes'
-    if (searching) return 'Searching your notes'
-    return `Your notes for “${trimmed}”`
+    if (trimmed.length < 2) return 'Sources'
+    if (searching) return 'Searching sources'
+    return `Sources for “${trimmed}”`
   }, [searching, trimmed])
 
   return (
@@ -166,7 +168,7 @@ export function CommandPalette({
           <CommandEmpty>
             {trimmed.length < 2
               ? 'Type two characters to search your indexed notes.'
-              : searchError ?? 'No matching passages found in your notes.'}
+              : searchError ?? 'No matching source passages found.'}
           </CommandEmpty>
 
           <CommandGroup heading="Actions">
@@ -210,7 +212,7 @@ export function CommandPalette({
                       {hit.file} · p.{hit.page}
                     </span>
                     <span className="block truncate text-meta text-ink-3">
-                      {hit.text}
+                      {readableSource(hit.text).text}
                     </span>
                   </span>
                 </CommandItem>
@@ -219,6 +221,140 @@ export function CommandPalette({
         </CommandList>
       </Command>
     </CommandDialog>
+  )
+}
+
+
+export function PyqPracticeDialog({
+  open,
+  onOpenChange,
+  onAsk,
+}: {
+  open: boolean
+  onOpenChange: (open: boolean) => void
+  onAsk: (question: string, walkAfterAnswer: boolean) => void
+}) {
+  const [query, setQuery] = useState('')
+  const [results, setResults] = useState<Passage[]>([])
+  const [searching, setSearching] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+
+  useEffect(() => {
+    if (!open || query.trim().length < 2) {
+      setResults([])
+      setError(null)
+      return
+    }
+    const ctrl = new AbortController()
+    const timer = window.setTimeout(async () => {
+      setSearching(true)
+      setError(null)
+      try {
+        const result = await searchPyqPractice(query, ctrl.signal)
+        setResults(toHits(result.passages).map((h) => ({
+          file: h.file,
+          page: h.page,
+          text: h.text,
+          score: h.score ?? 0,
+        })))
+      } catch (err) {
+        if (!ctrl.signal.aborted) setError('PYQ search is unavailable right now.')
+      } finally {
+        if (!ctrl.signal.aborted) setSearching(false)
+      }
+    }, 220)
+    return () => {
+      window.clearTimeout(timer)
+      ctrl.abort()
+    }
+  }, [open, query])
+
+  const start = (text: string, walkAfterAnswer: boolean) => {
+    onOpenChange(false)
+    onAsk(text, walkAfterAnswer)
+  }
+
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent className="max-h-[88dvh] overflow-y-auto sm:max-w-2xl">
+        <DialogHeader>
+          <DialogTitle className="flex items-center gap-2">
+            <BookOpenCheck className="size-4 text-highlight" /> PYQ Practice
+          </DialogTitle>
+          <DialogDescription>
+            Find a past-paper question, then solve it or open a guided walk.
+          </DialogDescription>
+        </DialogHeader>
+
+        <label className="block">
+          <span className="sr-only">Search past-paper questions</span>
+          <input
+            autoFocus
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Search a topic, for example rotational mechanics"
+            className="h-10 w-full rounded-lg border border-input bg-raised px-3 text-ui text-foreground outline-none transition-colors duration-state placeholder:text-ink-3 focus:border-highlight focus:ring-2 focus:ring-highlight/20"
+          />
+        </label>
+
+        {query.trim().length < 2 && (
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+            {['Rotational mechanics', 'Electrostatics', 'Thermodynamics', 'Calculus'].map((topic) => (
+              <button
+                key={topic}
+                type="button"
+                onClick={() => setQuery(topic)}
+                className="rounded-lg border border-border bg-panel p-3 text-left text-ui text-ink-2 transition-colors duration-state hover:border-border-strong hover:text-foreground"
+              >
+                {topic}
+              </button>
+            ))}
+          </div>
+        )}
+
+        <div aria-live="polite" className="space-y-3">
+          {searching && <p className="text-ui text-ink-3">Searching past papers…</p>}
+          {error && <p className="text-ui text-error">{error}</p>}
+          {!searching && !error && query.trim().length >= 2 && results.length === 0 && (
+            <p className="text-ui text-ink-3">No readable PYQs matched this search.</p>
+          )}
+          {results.map((passage, index) => {
+            const { text, unclear } = readableSource(passage.text)
+            const readable = !unclear
+            const question = text.length > 560 ? `${text.slice(0, 560).trim()}…` : text
+            return (
+              <div key={`${passage.file}|${passage.page}|${index}`} className="rounded-xl border border-border bg-panel p-4">
+                <p className="text-meta font-medium tracking-[0.08em] text-ink-3 uppercase">
+                  {passage.file} · p.{passage.page}
+                </p>
+                <p className="mt-2 text-ui text-ink-2">
+                  {readable ? question : 'Could not be read cleanly from the source page.'}
+                </p>
+                {!readable && <p className="mt-2 text-meta text-ink-3">Open the source page from an answer before attempting this question.</p>}
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    disabled={!readable}
+                    onClick={() => start(question, true)}
+                    className="h-8 rounded-lg bg-highlight px-3 text-ui font-medium text-on-highlight transition-colors duration-state hover:bg-highlight-hover disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    Walk me through it
+                  </button>
+                  <button
+                    type="button"
+                    disabled={!readable}
+                    onClick={() => start(question, false)}
+                    className="h-8 rounded-lg border border-border-interactive px-3 text-ui text-foreground transition-colors duration-state hover:bg-raised disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    Ask for a solution
+                  </button>
+                </div>
+              </div>
+            )
+          })}
+        </div>
+      </DialogContent>
+    </Dialog>
   )
 }
 
@@ -265,7 +401,7 @@ export function SettingsDialog({
   open: boolean
   onOpenChange: (open: boolean) => void
 }) {
-  const [voiceOn, setVoiceOn] = useState(true)
+  const [voiceOn, setVoiceOn] = useState(voiceEnabled)
   const [reduceMotion, setReduceMotion] = useState(false)
 
   useEffect(() => {
@@ -325,8 +461,7 @@ export function SettingsDialog({
               <div>
                 <Label htmlFor="set-voice">Voice controls</Label>
                 <p className="text-meta text-ink-3">
-                  When voice playback is wired, this preference will hide or
-                  show Listen actions.
+                  Show or hide Listen actions for generated answers.
                 </p>
               </div>
               <Switch
@@ -334,16 +469,12 @@ export function SettingsDialog({
                 checked={voiceOn}
                 onCheckedChange={(checked) => {
                   setVoiceOn(checked)
-                  toast(checked ? 'Voice controls on' : 'Voice controls off')
+                  setVoiceEnabled(checked)
+                  toast(checked ? 'Listen shown on answers' : 'Listen hidden on answers')
                 }}
               />
             </div>
 
-            <VoiceBeam active={false}>
-              <div className="flex h-12 items-center rounded-lg border border-border-interactive bg-raised px-3 text-ui text-ink-3">
-                Listen surface preview
-              </div>
-            </VoiceBeam>
           </TabsContent>
         </Tabs>
       </DialogContent>

@@ -1,5 +1,6 @@
 import {
   CommandPalette,
+  PyqPracticeDialog,
   SettingsDialog,
   StatsDialog,
 } from '@/components/shell/Panels'
@@ -13,6 +14,9 @@ export interface PanelsMountProps {
   paletteOpen: boolean
   onPaletteChange: (open: boolean) => void
   pastChatsOpen: boolean
+  pyqPracticeOpen: boolean
+  onPyqPracticeChange: (open: boolean) => void
+  onAskPyq: (question: string, walkAfterAnswer: boolean) => void
   onPastChatsChange: (open: boolean) => void
   statsOpen: boolean
   onStatsChange: (open: boolean) => void
@@ -51,6 +55,12 @@ export default function PanelsMount(props: PanelsMountProps) {
         onOpenStats={() => props.onStatsChange(true)}
         onOpenSettings={() => props.onSettingsChange(true)}
         onAskFromPalette={props.onAskFromPalette}
+      />
+
+      <PyqPracticeDialog
+        open={props.pyqPracticeOpen}
+        onOpenChange={props.onPyqPracticeChange}
+        onAsk={props.onAskPyq}
       />
 
       <PastChatsSheet

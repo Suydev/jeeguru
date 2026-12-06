@@ -78,8 +78,8 @@ export function StuckBranchView({
       ) : (
         <p className="mt-3 text-body text-ink-2">
           No simpler explanation has been generated for this question yet.
-          Nothing is invented here — go back to the step and ask it in the
-          composer to get one grounded in your notes.
+          Go back to the step, or ask a focused follow-up from the
+          composer.
         </p>
       )}
     </section>

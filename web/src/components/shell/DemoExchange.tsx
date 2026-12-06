@@ -3,8 +3,8 @@ import { ThinkingOrb, type OrbState } from 'thinking-orbs'
 import { QuestionHeader } from '@/components/shell/QuestionHeader'
 
 const STAGE_TEXT: Record<Exclude<DemoStage, 'done'>, string> = {
-  searching: 'Searching your notes…',
-  solving: 'Reading passages from your notes…',
+  searching: 'Searching sources…',
+  solving: 'Reading source passages…',
   composing: 'Composing the answer…',
 }
 
@@ -39,14 +39,12 @@ export function DemoExchange({
       ) : (
         <>
           <p className="mt-3 text-meta text-ink-2">
-            Phase 1 shell — no retrieval ran for this question.
+            Demo state — no retrieval ran for this question.
           </p>
           <div className="md mt-4 font-serif text-body">
             <p>
-              This is the rebuilt app shell: the question header, the
-              evidence line and the pipeline states above are real, working
-              components. The teacher — retrieval, generation and citations
-              from your notes — is wired into this exact frame in Phase 2.
+              This preview only demonstrates the answer layout. Ask from the
+              main screen to retrieve passages and generate a cited answer.
             </p>
           </div>
         </>

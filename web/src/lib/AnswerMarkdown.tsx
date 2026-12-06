@@ -113,6 +113,21 @@ function buildComponents(ctx: RenderCtx): Components {
       if (href?.startsWith('https://jeemath.invalid/')) {
         const span = ctx.prepared.maths[parseInt(href.split('/').pop()!, 10)]
         if (!span) return <>{children}</>
+        if (span.unreadable) {
+          return (
+            <span
+              role="note"
+              data-math="unreadable"
+              title="The source scan lost this symbol; open the cited page."
+              className={cn(
+                'rounded-sm border border-border-strong bg-raised px-1.5 py-0.5 font-sans text-meta text-ink-2',
+                span.display && 'my-3 block w-fit',
+              )}
+            >
+              maths unreadable in source
+            </span>
+          )
+        }
         return <Tex tex={span.tex} display={span.display} />
       }
       if (href?.startsWith('https://cite.invalid/')) {
@@ -141,7 +156,7 @@ function buildComponents(ctx: RenderCtx): Components {
     img: ({ src, alt }) =>
       typeof src === 'string' && src ? (
         <DiagramFigure
-          slide={{ src, alt: alt || 'Diagram from your notes', description: 'Scanned from your notes. Zoom and pan only.' }}
+          slide={{ src, alt: alt || 'Source diagram', description: 'Source scan. Zoom and pan only.' }}
           className="my-4"
           plateClassName="bg-white p-1.5"
         />

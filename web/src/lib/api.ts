@@ -166,3 +166,21 @@ export async function fetchHealth(signal?: AbortSignal): Promise<{
   if (!res.ok) throw new Error(`health failed (${res.status})`)
   return res.json()
 }
+
+export interface PyqPracticeResult {
+  passages: Passage[]
+  diagrams: DiagramRef[]
+  method?: string
+  reranked?: boolean
+}
+
+export async function searchPyqPractice(query: string, signal?: AbortSignal): Promise<PyqPracticeResult> {
+  const q = query.trim()
+  if (!q) return { passages: [], diagrams: [] }
+  const res = await fetch(`/api/search?q=${encodeURIComponent(q)}&kind=pyq&k=10`, {
+    signal,
+    headers: { accept: 'application/json' },
+  })
+  if (!res.ok) throw new Error('PYQ search failed')
+  return (await res.json()) as PyqPracticeResult
+}

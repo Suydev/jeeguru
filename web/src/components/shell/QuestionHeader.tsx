@@ -20,21 +20,17 @@ export function QuestionHeader({
       <div className="mt-2 flex items-start justify-between gap-3">
         <h2 className="text-question font-semibold">{question}</h2>
         <div className="flex flex-none gap-1 pt-1">
-          <Button
-            variant="ghost"
-            size="icon-sm"
-            aria-label="Edit question"
-            className="text-ink-3"
-            onClick={() =>
-              onEdit
-                ? onEdit()
-                : toast('Edit arrives in Phase 2', {
-                    description: 'Re-running from an edited question forks the chat.',
-                  })
-            }
-          >
-            <Pencil />
-          </Button>
+          {onEdit && (
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              aria-label="Edit question"
+              className="text-ink-3"
+              onClick={onEdit}
+            >
+              <Pencil />
+            </Button>
+          )}
           <Button
             variant="ghost"
             size="icon-sm"

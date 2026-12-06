@@ -60,7 +60,7 @@ export function Composer({
             if (canSend) onSend()
           }
         }}
-        placeholder="Ask anything from your notes…"
+        placeholder="Ask a Physics or Maths question…"
         rows={2}
         aria-label="Ask a question"
         className="max-h-40 min-h-[52px] resize-none border-0 bg-transparent text-ui shadow-none focus-visible:ring-0"
@@ -145,11 +145,11 @@ export function Composer({
         </VoiceBeam>
         <p className="mt-2 hidden text-center text-meta text-ink-3 sm:block">
           Enter to send · Shift+Enter for a new line · Ctrl+K for commands —
-          grounded in your sources, not infallible. Always check the cited
+          grounded in the available sources. Always check the cited
           scan.
         </p>
         <p className="mt-2 text-center text-meta text-ink-3 sm:hidden">
-          Grounded in your sources. Always check the cited scan.
+          Grounded in the available sources. Always check the cited scan.
         </p>
       </div>
     </div>

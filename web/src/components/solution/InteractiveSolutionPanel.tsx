@@ -70,7 +70,7 @@ export function InteractiveSolutionPanel({
         <div className="flex items-center gap-2.5" role="status">
           <ThinkingOrb state="working" size={32} color="var(--highlight)" />
           <p className="text-ui text-ink-2">
-            Building the walk from the pages this answer cited…
+            Building a step-by-step walk from this answer’s sources…
           </p>
         </div>
       </Shell>
@@ -82,8 +82,8 @@ export function InteractiveSolutionPanel({
       <Shell onBackToAnswer={onBackToAnswer}>
         <p className="font-serif text-body">{error}</p>
         <p className="mt-1 text-ui text-ink-2">
-          The written answer above is unaffected. Step-by-step walks need the
-          server to generate them.
+          The written answer is still available. This server cannot generate
+          a step-by-step walk.
         </p>
       </Shell>
     )

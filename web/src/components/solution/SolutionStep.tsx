@@ -90,7 +90,7 @@ export function SolutionStep({
       src: step.diagram.src,
       title: `Step ${index + 1}`,
       description:
-        step.diagram.caption ?? 'Scanned from your notes. Zoom and pan only.',
+        step.diagram.caption ?? 'Source scan. Zoom and pan only.',
       alt: step.diagram.caption ?? `Diagram for step ${index + 1}`,
     }
   }, [step.diagram, index])

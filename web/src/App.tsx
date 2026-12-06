@@ -78,7 +78,7 @@ function orbForStage(stage: string): OrbState {
 }
 
 const UNREACHABLE =
-  "The teacher can't be reached right now — please try again in a moment."
+  "I couldn't write the answer this time. Please try again."
 
 export default function App() {
   // Golden-fixture harness (#/fixture/<id>) — the Phase 2 gate renders
@@ -97,6 +97,7 @@ function Shell() {
   const [panelsMounted, setPanelsMounted] = useState(false)
   const [paletteOpen, setPaletteOpen] = useState(false)
   const [pastChatsOpen, setPastChatsOpen] = useState(false)
+  const [pyqPracticeOpen, setPyqPracticeOpen] = useState(false)
   const [statsOpen, setStatsOpen] = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [sourcesOpen, setSourcesOpen] = useState(false)
@@ -113,6 +114,7 @@ function Shell() {
     }
   const openPalette = opener(setPaletteOpen)
   const openPastChats = opener(setPastChatsOpen)
+  const openPyqPractice = opener(setPyqPracticeOpen)
   const openStats = opener(setStatsOpen)
   const openSettings = opener(setSettingsOpen)
 
@@ -121,6 +123,7 @@ function Shell() {
   const [scope, setScope] = useState<Scope>('notes-pyq')
   const [exchanges, setExchanges] = useState<ExchangeData[]>([])
   const [walkExchangeId, setWalkExchangeId] = useState<number | null>(null)
+  const autoWalkIds = useRef(new Set<number>())
   const store = useChatStore()
   const controllers = useRef(new Map<number, AbortController>())
   const nextId = useRef(1)
@@ -151,10 +154,11 @@ function Shell() {
     [],
   )
 
-  const send = (prompt?: string) => {
+  const send = (prompt?: string, options: { autoWalk?: boolean } = {}) => {
     const question = (prompt ?? draft).trim()
     if (!question) return
     const id = nextId.current++
+    if (options.autoWalk) autoWalkIds.current.add(id)
     const ex: ExchangeData = {
       id,
       question,
@@ -262,6 +266,7 @@ function Shell() {
               variantIdx: e.variants.length,
               pyqChoice: ev.pyqChoice,
             }))
+            if (finalText.trim() && autoWalkIds.current.delete(id)) setWalkExchangeId(id)
             break
           }
           case 'error':
@@ -350,6 +355,8 @@ function Shell() {
   const newChat = () => {
     stopRunning()
     store.startNewChat(exchanges)
+    setWalkExchangeId(null)
+    autoWalkIds.current.clear()
     setExchanges([])
     setDraft('')
     toast('Started a new chat')
@@ -359,6 +366,8 @@ function Shell() {
     const chat = store.openChat(id)
     if (chat) {
       stopRunning()
+      setWalkExchangeId(null)
+      autoWalkIds.current.clear()
       setExchanges(chat.exchanges)
       nextId.current = Math.max(0, ...chat.exchanges.map((e) => e.id)) + 1
     }
@@ -408,11 +417,7 @@ function Shell() {
         onNewChat={newChat}
         onOpenPalette={openPalette}
         onOpenPastChats={openPastChats}
-        onOpenDeck={() =>
-          toast('Doubt Deck arrives in Phase 3', {
-            description: '3 cards due today in the full build.',
-          })
-        }
+        onOpenPyqPractice={openPyqPractice}
         onOpenStats={openStats}
         onOpenSettings={openSettings}
       />
@@ -422,17 +427,17 @@ function Shell() {
           {exchanges.length === 0 && (
             <>
               <p className="text-meta font-medium tracking-[0.08em] text-ink-2 uppercase">
-                Your notes · Your teacher
+                Study from your sources
               </p>
               <h1 className="mt-2 font-serif text-display font-semibold tracking-[-0.02em]">
-                Ask your notes anything.
+                Ask a question. Work from the evidence.
               </h1>
               <p className="mt-2 max-w-[62ch] text-ui text-ink-2">
-                Every answer is taught from your own scanned notes and JEE
-                papers — and shows you the exact page it came from.
+                Get an answer grounded in your notes and JEE papers, with the
+                source page beside every claim.
               </p>
               <p className="mt-4 text-meta text-ink-3">
-                Search your notes → Connect the concept → Verify on the page
+                Search → Understand → Check the source
               </p>
               <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {STARTERS.map((s) => (
@@ -465,9 +470,16 @@ function Shell() {
                 onOpenWalk={
                   ex.phase === 'done' &&
                   (ex.variants[ex.variantIdx] ?? '').trim().length > 0
-                    ? setWalkExchangeId
+                    ? (id) => {
+                        autoWalkIds.current.clear()
+                        setWalkExchangeId(id)
+                      }
                     : undefined
                 }
+                onAskPyq={(question, walkAfterAnswer) => {
+                  setWalkExchangeId(null)
+                  send(question, { autoWalk: walkAfterAnswer })
+                }}
                 onRegenerate={regenerate}
                 onRetry={retry}
                 onEdit={editQuestion}
@@ -503,6 +515,8 @@ function Shell() {
         )
       })()}
 
+
+
       <Composer
         value={draft}
         onValueChange={setDraft}
@@ -522,6 +536,9 @@ function Shell() {
             paletteOpen={paletteOpen}
             onPaletteChange={setPaletteOpen}
             pastChatsOpen={pastChatsOpen}
+            pyqPracticeOpen={pyqPracticeOpen}
+            onPyqPracticeChange={setPyqPracticeOpen}
+            onAskPyq={(question, walkAfterAnswer) => send(question, { autoWalk: walkAfterAnswer })}
             onPastChatsChange={setPastChatsOpen}
             statsOpen={statsOpen}
             onStatsChange={setStatsOpen}

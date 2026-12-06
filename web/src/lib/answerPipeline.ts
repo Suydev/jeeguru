@@ -28,6 +28,17 @@
 export interface MathSpan {
   tex: string
   display: boolean
+  /** OCR placeholder tokens (n0, n2, n9) instead of real TeX: shown as
+      an honest "unreadable" mark, never typeset. */
+  unreadable?: boolean
+}
+
+/** A bare `n` + digit run, not part of a command, identifier or subscript,
+    is the indexer's lost-symbol placeholder, not maths. */
+const OCR_TOKEN = /(?<![A-Za-z\\_^{])n\d{1,2}(?![A-Za-z\d_^}])/
+
+export function texHasOcrTokens(tex: string): boolean {
+  return OCR_TOKEN.test(tex)
 }
 
 export interface Citation {
@@ -116,7 +127,7 @@ export function extractMath(text: string): {
       i = end
       return
     }
-    maths.push({ tex: inner, display })
+    maths.push({ tex: inner, display, unreadable: texHasOcrTokens(inner) })
     out += `[JEEMATH${maths.length - 1}](https://jeemath.invalid/${maths.length - 1})`
     i = end
   }

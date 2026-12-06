@@ -89,7 +89,7 @@ function PanelBody({
       diagrams.map((d) => ({
         src: d.url,
         title: `${d.file} · p.${d.page}`,
-        description: 'Scanned from your notes. Zoom and pan only.',
+        description: 'Source scan. Zoom and pan only.',
         alt: `Diagram from ${d.file}, page ${d.page}`,
       })),
     [diagrams],
@@ -98,7 +98,7 @@ function PanelBody({
   if (!ctx) {
     return (
       <p className="px-4 pb-6 text-ui text-ink-2">
-        Ask a question first — its sources will live here.
+        Ask a question to see its sources here.
       </p>
     )
   }
@@ -172,7 +172,7 @@ function PanelBody({
         <TabsContent value="cited" className="space-y-3 pt-4">
           {citations.length === 0 && (
             <p className="text-ui text-ink-2">
-              This answer cited no pages from your notes.
+              This answer did not cite a source page.
             </p>
           )}
           {citations.map(citedRow)}
@@ -221,8 +221,8 @@ function PanelBody({
               </div>
               <p className="pt-3 text-meta text-ink-3">
                 Tap a figure to open it full screen — pinch or scroll to
-                zoom, drag to move around. It is your scan at full size,
-                not a redrawn or sharpened copy.
+                zoom and drag to move around. The source image is shown without
+                redrawing or sharpening.
               </p>
             </>
           )}
@@ -274,7 +274,7 @@ export function SourcesPanel(props: SourcesPanelProps) {
           <SheetHeader>
             <SheetTitle>Sources</SheetTitle>
             <SheetDescription>
-              Everything this answer used, from your own notes.
+              Passages and figures used for this answer.
             </SheetDescription>
           </SheetHeader>
           <PanelBody {...props} />
@@ -288,7 +288,7 @@ export function SourcesPanel(props: SourcesPanelProps) {
         <DrawerHeader className="text-left">
           <DrawerTitle>Sources</DrawerTitle>
           <DrawerDescription>
-            Everything this answer used, from your own notes.
+            Passages and figures used for this answer.
           </DrawerDescription>
         </DrawerHeader>
         <PanelBody {...props} />

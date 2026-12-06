@@ -1,4 +1,4 @@
-import { BarChart3, Layers, Plus, Search, Settings } from 'lucide-react'
+import { BarChart3, BookOpenCheck, Plus, Search, Settings } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
 import { useCorpusStats } from '@/lib/useCorpusStats'
@@ -7,14 +7,9 @@ export interface TopBarProps {
   onNewChat: () => void
   onOpenPalette: () => void
   onOpenPastChats: () => void
-  onOpenDeck: () => void
+  onOpenPyqPractice: () => void
   onOpenStats: () => void
   onOpenSettings: () => void
-  /**
-   * Cards actually due in the deck. Undefined means the deck has not
-   * reported yet — the badge stays off rather than guessing a number.
-   */
-  deckDue?: number
 }
 
 const nf = new Intl.NumberFormat('en-IN')
@@ -46,13 +41,10 @@ export function TopBar({
   onNewChat,
   onOpenPalette,
   onOpenPastChats,
-  onOpenDeck,
+  onOpenPyqPractice,
   onOpenStats,
   onOpenSettings,
-  deckDue,
 }: TopBarProps) {
-  const showDeckBadge = typeof deckDue === 'number' && deckDue > 0
-
   return (
     <header className="flex h-[52px] flex-none items-center gap-2 border-b border-border bg-panel px-3 sm:gap-3 sm:px-4">
       <div className="flex items-center gap-2.5">
@@ -96,29 +88,31 @@ export function TopBar({
 
       <Button
         variant="ghost"
+        size="sm"
+        onClick={onOpenPyqPractice}
+        className="hidden text-highlight md:inline-flex"
+      >
+        <BookOpenCheck data-icon="inline-start" />
+        PYQ Practice
+      </Button>
+      <Button
+        variant="ghost"
+        size="icon-sm"
+        onClick={onOpenPyqPractice}
+        aria-label="PYQ Practice"
+        className="text-highlight md:hidden"
+      >
+        <BookOpenCheck />
+      </Button>
+
+      <Button
+        variant="ghost"
         size="icon-sm"
         onClick={onOpenPalette}
         aria-label="Search and commands (Ctrl+K)"
         className="text-ink-2"
       >
         <Search />
-      </Button>
-
-      <Button
-        variant="ghost"
-        size="icon-sm"
-        onClick={onOpenDeck}
-        aria-label={
-          showDeckBadge ? `Doubt Deck, ${deckDue} due` : 'Doubt Deck'
-        }
-        className="relative text-ink-2"
-      >
-        <Layers />
-        {showDeckBadge && (
-          <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-highlight px-1 text-meta font-semibold text-on-highlight tabular-nums">
-            {deckDue}
-          </span>
-        )}
       </Button>
 
       <Button

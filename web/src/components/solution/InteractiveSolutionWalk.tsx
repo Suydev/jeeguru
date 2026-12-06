@@ -116,7 +116,7 @@ function EvidenceStrip({ evidence }: { evidence: SolutionEvidenceChip[] }) {
     <div className="mt-5 border-t border-border pt-3">
       <p className="mb-2 flex items-center gap-1.5 text-meta text-[color:var(--success-text)]">
         <CheckCircle2 aria-hidden="true" className="size-3.5" />
-        Evidence linked — every step traced to your pages
+        Evidence linked to the source pages
       </p>
       <ul className="flex flex-wrap gap-1.5">
         {evidence.map((chip) => (
@@ -189,7 +189,7 @@ export function InteractiveSolutionWalk({
               src: s.diagram.src,
               title: `Step ${i + 1}`,
               description:
-                s.diagram.caption ?? 'Scanned from your notes. Zoom and pan only.',
+                s.diagram.caption ?? 'Source scan. Zoom and pan only.',
               alt: s.diagram.caption ?? `Diagram for step ${i + 1}`,
             }]
           : [],
@@ -254,7 +254,7 @@ export function InteractiveSolutionWalk({
 
       <section className="rounded-xl border border-border bg-card p-4">
         <p className="text-meta font-medium tracking-[0.08em] text-ink-3 uppercase">
-          Your notes from this lesson
+          Sources for this solution
         </p>
         {pageCount > 0 ? (
           <div className="mt-3 flex items-center gap-3">
@@ -299,7 +299,7 @@ export function InteractiveSolutionWalk({
               </button>
             ))}
           </div>
-          <p className="mt-2.5 text-meta text-ink-3">Suggested from your notes</p>
+          <p className="mt-2.5 text-meta text-ink-3">Related questions to try</p>
         </section>
       )}
     </aside>

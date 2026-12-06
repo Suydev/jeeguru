@@ -58,7 +58,7 @@ export function FixturePage() {
       regenerating: false,
       pyqChoice: fixture.pyqChoice,
       errorMessage: failed
-        ? "The teacher can't be reached right now — please try again in a moment."
+        ? "I couldn't write the answer this time. Please try again."
         : null,
       openedKeys,
     }

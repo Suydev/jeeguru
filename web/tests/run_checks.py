@@ -52,7 +52,7 @@ def article_text(page) -> str:
     return page.locator("article").first.inner_text()
 
 
-PLACEHOLDER = re.compile(r"(?<![\w.])[PC]\d{1,2}\b|ρ\d")
+PLACEHOLDER = re.compile(r"(?<![\w.])[PC]\d{1,2}\b|ρ\d|(?<![\w.\\])n\d{1,2}\b")  # D2: raw OCR n-tokens
 
 
 def fixture_checks(page, slug: str, min_katex: int, min_display: int):
@@ -157,8 +157,12 @@ def main():
             fixture_checks(page, "ac-resonance", min_katex=15, min_display=4)
             body = article_text(page)
             check("ac: PYQ chosen line", "1 PYQ chosen" in page.locator("article").inner_text())
-            check("ac: practice section", "practice from your papers" in body.lower())
-            check("ac: chosen paper listed", "JEE Advanced Question Paper 2023" in body)
+            check("ac: practice section", "related pyqs" in body.lower())
+            check("ac: walk entry on PYQ card",
+                  page.locator("article button", has_text="Walk me through it").count() >= 1)
+            check("ac: no extraction debris on cards",
+                  "youtube.com" not in body.lower() and "ambarish sir" not in body.lower())
+            check("ac: chosen paper listed", "jee advanced question paper 2023" in body.lower())
             page.screenshot(path=SHOTS / "p2-fixture-ac.png", full_page=True)
             page.close()
 
@@ -168,7 +172,7 @@ def main():
             page.goto(f"{BASE}/#/fixture/bernoulli-fail", wait_until="networkidle")
             page.wait_for_timeout(500)
             text = article_text(page)
-            check("fail-fixture: plain-words failure", "can't be reached" in text)
+            check("fail-fixture: plain-words failure", "couldn't write the answer" in text)
             check("fail-fixture: passages labelled",
                   "retrieved passages, not a generated answer" in text.lower())
             check("fail-fixture: retry offered",
