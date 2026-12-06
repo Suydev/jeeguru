@@ -4,6 +4,7 @@ import { ThemeProvider } from 'next-themes'
 
 import './index.css'
 import App from './App.tsx'
+import { DiagramViewerProvider } from '@/lib/diagramViewer'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -13,7 +14,10 @@ createRoot(document.getElementById('root')!).render(
       forcedTheme="dark"
       enableSystem={false}
     >
-      <App />
+      {/* Above App so the fixture routes get the viewer too. */}
+      <DiagramViewerProvider>
+        <App />
+      </DiagramViewerProvider>
     </ThemeProvider>
   </StrictMode>,
 )

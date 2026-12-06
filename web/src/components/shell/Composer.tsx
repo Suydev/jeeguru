@@ -118,7 +118,7 @@ export function Composer({
           </Button>
         ) : (
           <Button
-            onClick={onSend}
+            onClick={() => onSend()}
             disabled={!canSend}
             size="sm"
             aria-label="Send question"

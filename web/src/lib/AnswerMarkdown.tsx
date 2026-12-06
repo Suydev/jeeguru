@@ -3,6 +3,7 @@ import ReactMarkdown, { type Components } from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { Popover } from '@base-ui/react/popover'
 
+import { DiagramFigure } from '@/components/shell/DiagramFigure'
 import { Tex } from '@/lib/math'
 import {
   splitSections,
@@ -137,6 +138,14 @@ function buildComponents(ctx: RenderCtx): Components {
         </a>
       )
     },
+    img: ({ src, alt }) =>
+      typeof src === 'string' && src ? (
+        <DiagramFigure
+          slide={{ src, alt: alt || 'Diagram from your notes', description: 'Scanned from your notes. Zoom and pan only.' }}
+          className="my-4"
+          plateClassName="bg-white p-1.5"
+        />
+      ) : null,
     p({ node, children }) {
       // a paragraph holding only a display-maths link unwraps, so the
       // display block owns its margins (§7 display spacing)

@@ -1,7 +1,9 @@
 import { useMemo, type ReactNode } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 
+import { DiagramFigure } from '@/components/shell/DiagramFigure'
 import { texLooksValid } from '@/lib/answerPipeline'
+import type { DiagramSlide } from '@/lib/diagramViewer'
 import { cn } from '@/lib/utils'
 import { SolutionRichText } from './SolutionRichText'
 import type { SolutionLanguage, SolutionStep as SolutionStepData } from './types'
@@ -41,11 +43,17 @@ export function SolutionStep({
   index,
   language,
   isActive,
+  gallery,
 }: {
   step: SolutionStepData
   index: number
   language: SolutionLanguage
   isActive: boolean
+  /**
+   * Every figure in this walk, in step order, so the viewer can swipe
+   * between them. Omitted, the step's own figure opens alone.
+   */
+  gallery?: DiagramSlide[]
 }) {
   const reduce = useReducedMotion() === true
 
@@ -75,6 +83,17 @@ export function SolutionStep({
       raw: rawTex,
     }
   }, [step.equations])
+
+  const slide = useMemo<DiagramSlide | null>(() => {
+    if (!step.diagram) return null
+    return {
+      src: step.diagram.src,
+      title: `Step ${index + 1}`,
+      description:
+        step.diagram.caption ?? 'Scanned from your notes. Zoom and pan only.',
+      alt: step.diagram.caption ?? `Diagram for step ${index + 1}`,
+    }
+  }, [step.diagram, index])
 
   return (
     <article
@@ -148,22 +167,15 @@ export function SolutionStep({
           )}
 
           {/* No diagram means no diagram. Never a placeholder frame. */}
-          {step.diagram && (
+          {slide && (
             <Reveal delay={REVEAL.diagram} reduce={reduce}>
-              <figure className="overflow-hidden rounded-lg border border-border bg-background">
-                <img
-                  src={step.diagram.src}
-                  alt={step.diagram.caption ?? `Diagram for step ${index + 1}`}
-                  loading="lazy"
-                  decoding="async"
-                  className="max-h-72 w-full object-contain"
-                />
-                {step.diagram.caption && (
-                  <figcaption className="border-t border-border px-3 py-2 text-meta text-ink-2">
-                    {step.diagram.caption}
-                  </figcaption>
-                )}
-              </figure>
+              <DiagramFigure
+                slide={slide}
+                gallery={gallery}
+                caption={step.diagram?.caption}
+                plateClassName="bg-background"
+                imgClassName="max-h-72 object-contain"
+              />
             </Reveal>
           )}
         </div>

@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Check } from 'lucide-react'
-import { ImageGeneration } from 'img-fx'
 
 import { Button } from '@/components/ui/button'
+import { DiagramFigure } from '@/components/shell/DiagramFigure'
 import {
   Drawer,
   DrawerContent,
@@ -20,6 +20,7 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import type { ChatContext, Passage } from '@/lib/api'
 import type { Citation } from '@/lib/answerPipeline'
+import type { DiagramSlide } from '@/lib/diagramViewer'
 import { cn } from '@/lib/utils'
 
 export interface SourcesPanelProps {
@@ -70,6 +71,30 @@ function PanelBody({
     }
   }, [focusKey])
 
+  // diagrams deduped by source page (QA D2) — one card per file+page
+  const diagrams = useMemo(() => {
+    if (!ctx) return []
+    const seen = new Set<string>()
+    return ctx.diagrams.filter((d) => {
+      const k = `${d.file}|${d.page}|${d.url}`
+      if (seen.has(k)) return false
+      seen.add(k)
+      return true
+    })
+  }, [ctx])
+
+  /** Every figure of this answer, so the viewer can page through them. */
+  const gallery = useMemo<DiagramSlide[]>(
+    () =>
+      diagrams.map((d) => ({
+        src: d.url,
+        title: `${d.file} · p.${d.page}`,
+        description: 'Scanned from your notes. Zoom and pan only.',
+        alt: `Diagram from ${d.file}, page ${d.page}`,
+      })),
+    [diagrams],
+  )
+
   if (!ctx) {
     return (
       <p className="px-4 pb-6 text-ui text-ink-2">
@@ -85,14 +110,6 @@ function PanelBody({
   const alsoRetrieved = ctx.passages.filter(
     (p) => !citedKeys.has(`${p.file}|${p.page}`),
   )
-  // diagrams deduped by source page (QA D2) — one card per file+page
-  const seen = new Set<string>()
-  const diagrams = ctx.diagrams.filter((d) => {
-    const k = `${d.file}|${d.page}|${d.url}`
-    if (seen.has(k)) return false
-    seen.add(k)
-    return true
-  })
 
   const citedRow = (c: Citation) => {
     const p: Passage | undefined = passageByKey.get(c.key)
@@ -185,30 +202,30 @@ function PanelBody({
         </TabsContent>
 
         <TabsContent value="diagrams" className="pt-4">
-          {diagrams.length === 0 && (
+          {diagrams.length === 0 ? (
             <p className="text-ui text-ink-2">
               No diagrams on the cited pages.
             </p>
+          ) : (
+            <>
+              <div className="grid grid-cols-2 gap-3">
+                {gallery.map((slide, i) => (
+                  <DiagramFigure
+                    key={slide.src}
+                    slide={slide}
+                    gallery={gallery}
+                    caption={`${diagrams[i].file} · p.${diagrams[i].page}`}
+                    plateClassName="bg-white p-1.5"
+                  />
+                ))}
+              </div>
+              <p className="pt-3 text-meta text-ink-3">
+                Tap a figure to open it full screen — pinch or scroll to
+                zoom, drag to move around. It is your scan at full size,
+                not a redrawn or sharpened copy.
+              </p>
+            </>
           )}
-          <div className="grid grid-cols-2 gap-3">
-            {diagrams.map((d) => (
-              <figure key={`${d.file}|${d.page}|${d.url}`}>
-                <div className="overflow-hidden rounded-lg border border-border bg-white p-1.5">
-                  <ImageGeneration preset="pixels-organic">
-                    <img
-                      src={d.url}
-                      alt={`Diagram from ${d.file}, page ${d.page}`}
-                      className="w-full"
-                      loading="lazy"
-                    />
-                  </ImageGeneration>
-                </div>
-                <figcaption className="mt-1.5 text-meta text-ink-2">
-                  {d.file} · p.{d.page}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
         </TabsContent>
 
         <TabsContent value="details" className="pt-4">
@@ -216,7 +233,10 @@ function PanelBody({
             <p>method · {ctx.method}</p>
             <p>mode · {ctx.mode}</p>
             <p>scope · {ctx.kind ?? 'notes + pyq'}</p>
-            <p>retrieval · {(ctx.elapsed_ms / 1000).toFixed(1)}s · {ctx.loops} round{ctx.loops === 1 ? '' : 's'}</p>
+            <p>
+              retrieval · {(ctx.elapsed_ms / 1000).toFixed(1)}s · {ctx.loops}{' '}
+              round{ctx.loops === 1 ? '' : 's'}
+            </p>
             <p>evidence · {ctx.evidence?.label ?? 'UNASSESSED'}</p>
             {ctx.query_variants?.length > 0 && (
               <>
@@ -247,7 +267,10 @@ export function SourcesPanel(props: SourcesPanelProps) {
   if (desktop) {
     return (
       <Sheet open={open} onOpenChange={onOpenChange}>
-        <SheetContent side="right" className="w-[430px] max-w-[92vw] sm:max-w-[430px]">
+        <SheetContent
+          side="right"
+          className="w-[430px] max-w-[92vw] sm:max-w-[430px]"
+        >
           <SheetHeader>
             <SheetTitle>Sources</SheetTitle>
             <SheetDescription>

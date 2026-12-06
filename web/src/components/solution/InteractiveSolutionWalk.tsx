@@ -13,6 +13,7 @@ import {
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
+import type { DiagramSlide } from '@/lib/diagramViewer'
 import { SolutionMcqStep } from './SolutionMcqStep'
 import { SolutionRichText } from './SolutionRichText'
 import { SolutionStep } from './SolutionStep'
@@ -179,6 +180,22 @@ export function InteractiveSolutionWalk({
       return true
     })
   }, [walk.evidence])
+
+  const diagramGallery = useMemo<DiagramSlide[]>(
+    () =>
+      walk.steps.flatMap((s, i) =>
+        s.diagram
+          ? [{
+              src: s.diagram.src,
+              title: `Step ${i + 1}`,
+              description:
+                s.diagram.caption ?? 'Scanned from your notes. Zoom and pan only.',
+              alt: s.diagram.caption ?? `Diagram for step ${i + 1}`,
+            }]
+          : [],
+      ),
+    [walk.steps],
+  )
 
   const pageCount = evidence.length
   const insight = language === 'hi' && walk.insightHi ? walk.insightHi : walk.insight
@@ -375,6 +392,7 @@ export function InteractiveSolutionWalk({
                     index={idx}
                     language={language}
                     isActive={idx === activeIndex}
+                    gallery={diagramGallery}
                   />
                 ))}
               </div>
