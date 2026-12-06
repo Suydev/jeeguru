@@ -157,7 +157,18 @@ def main():
             fixture_checks(page, "ac-resonance", min_katex=15, min_display=4)
             body = article_text(page)
             check("ac: PYQ chosen line", "1 PYQ chosen" in page.locator("article").inner_text())
-            check("ac: practice section", "practice from your papers" in body.lower())
+            check("ac: practice section", "related pyqs" in body.lower())
+            # M4: Related PYQs is a disclosure, collapsed by default; one tap expands it
+            toggle = page.locator("article button[aria-expanded]", has_text="Related PYQs")
+            check("ac: related PYQs collapsed by default",
+                  toggle.count() == 1 and toggle.get_attribute("aria-expanded") == "false"
+                  and page.locator("article", has_text="Practice from your papers").count() == 0)
+            toggle.click()
+            page.wait_for_timeout(200)
+            check("ac: related PYQs expands in place",
+                  toggle.get_attribute("aria-expanded") == "true")
+            body = article_text(page)
+            check("ac: practice section visible after expand", "practice from your papers" in body.lower())
             check("ac: walk entry on PYQ card",
                   page.locator("article button", has_text="Walk me through it").count() >= 1)
             check("ac: no extraction debris on cards",
@@ -177,9 +188,103 @@ def main():
                   "retrieved passages, not a generated answer" in text.lower())
             check("fail-fixture: retry offered",
                   page.locator("button", has_text="Retry").count() == 1)
+            # #12: fallback passage cards are real buttons that open Sources
+            cards = page.locator('article button[aria-label$="in sources"]')
+            check("fail-fixture: fallback cards are buttons", cards.count() == 5, f"got {cards.count()}")
+            cards.first.click()
+            page.wait_for_selector("text=Also retrieved (", timeout=10000)
+            check("fail-fixture: card opens sources",
+                  page.locator("text=Also retrieved (").count() >= 1)
+            page.keyboard.press("Escape")
+            page.wait_for_timeout(300)
             check("fail-fixture: no dressed-up answer (no katex)",
                   page.locator("article .katex").count() == 0)
             page.screenshot(path=SHOTS / "p2-fixture-fail.png", full_page=True)
+            page.close()
+
+
+            # ——— B + C: terminal Retry and visible composer selection ———
+            # Forced via route interception so the check is deterministic:
+            # the backend's exact unreachable SSE error, no real LLM needed.
+            page = browser.new_page(viewport={"width": 390, "height": 844})
+            watch(page)
+            requests = []
+
+            def unreachable(route, request):
+                requests.append(request.post_data_json)
+                route.fulfill(
+                    status=200,
+                    headers={"content-type": "text/event-stream"},
+                    body=(
+                        'event: context\ndata: {"passages":[],"diagrams":[],"pyq":[],'
+                        '"evidence":{"label":"EMPTY"},"method":"hybrid",'
+                        '"query_variants":[],"elapsed_ms":1,"loops":1,'
+                        '"mode":"auto","kind":null}\n\n'
+                        'event: error\ndata: {"message":"The teacher can\'t be reached right '
+                        'now — please try again in a moment."}\n\n'
+                    ),
+                )
+
+            page.route("**/api/chat", unreachable)
+            page.goto(BASE + "/", wait_until="networkidle")
+
+            depth = page.locator('[aria-label="Retrieval depth"] button')
+            source_scope = page.locator('[aria-label="Source scope"] button')
+            check("composer: one depth choice selected",
+                  depth.locator('[aria-pressed="true"]').count() == 1
+                  or depth.filter(has=page.locator('[aria-pressed="true"]')).count() == 1
+                  or page.locator('[aria-label="Retrieval depth"] button[aria-pressed="true"]').count() == 1)
+            check("composer: one scope choice selected",
+                  page.locator('[aria-label="Source scope"] button[aria-pressed="true"]').count() == 1)
+
+            # C on master: the selected toggle is filled with the highlight
+            # colour (bg-highlight + on-highlight text); assert the computed
+            # background of the selected button differs from an unselected one.
+            style_js = "e=>{const s=getComputedStyle(e);return [s.color,s.backgroundColor,s.borderColor]}"
+            adaptive = depth.filter(has_text="Adaptive").first
+            quick = depth.filter(has_text="Quick").first
+            adaptive_style = adaptive.evaluate(style_js)
+            quick_style = quick.evaluate(style_js)
+            check("composer: selected depth is visibly distinct",
+                  adaptive_style != quick_style and adaptive_style[1] != quick_style[1],
+                  f"selected={adaptive_style}; other={quick_style}")
+
+            quick.click()
+            page.wait_for_timeout(200)
+            check("composer: depth selection moves on click",
+                  quick.get_attribute("aria-pressed") == "true"
+                  and adaptive.get_attribute("aria-pressed") == "false"
+                  and quick.evaluate(style_js)[1] != adaptive.evaluate(style_js)[1])
+
+            notes = source_scope.filter(has_text="Notes").first
+            notes_pyq = source_scope.filter(has_text="Notes + PYQ").first
+            notes.click()
+            page.wait_for_timeout(200)
+            check("composer: scope selection moves on click",
+                  notes.get_attribute("aria-pressed") == "true"
+                  and notes.evaluate(style_js)[1] != notes_pyq.evaluate(style_js)[1])
+
+            page.fill('textarea[aria-label="Ask a question"]',
+                      "Find the time period of this PYQ")
+            page.click('button[aria-label="Send question"]')
+            page.wait_for_selector('article [role="alert"]', timeout=10000)
+            check("unreachable: plain-words state shown",
+                  "can't be reached" in article_text(page))
+            retry = page.locator('article [role="alert"] button', has_text="Retry")
+            check("unreachable: Retry control exists", retry.count() == 1, f"got {retry.count()}")
+            check("composer: choices reach request payload",
+                  len(requests) == 1 and requests[0].get("mode") == "quick"
+                  and requests[0].get("kind") == "notes", str(requests[:1]))
+            if retry.count() == 1:
+                retry.focus()
+                page.keyboard.press("Enter")
+                deadline = time.time() + 10
+                while len(requests) < 2 and time.time() < deadline:
+                    page.wait_for_timeout(100)
+            check("unreachable: Retry re-issues the same ask",
+                  len(requests) == 2 and requests[0] == requests[1],
+                  f"request count {len(requests)}")
+            page.screenshot(path=SHOTS / "p2-unreachable-retry-mobile.png", full_page=True)
             page.close()
 
             # ——— Bernoulli at phone width ———
@@ -255,6 +360,8 @@ def main():
                       "retrieved passages, not a generated answer" in text.lower())
                 check("real-failure: no internal error names",
                       "LLMManagerError" not in text and "Error:" not in text.split("passages")[0])
+                check("real-failure: Retry offered",
+                      page.locator('article [role="alert"] button', has_text="Retry").count() == 1)
             page.screenshot(path=SHOTS / "p2-live-failure.png", full_page=True)
             page.close()
 

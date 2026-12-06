@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   BookOpenCheck,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   Copy,
@@ -82,7 +83,8 @@ function PassagesOnly({
   onOpenSources,
 }: {
   passages: Passage[]
-  onOpenSources: () => void
+  /** No key opens the sources panel; a `file|page` key focuses that passage. */
+  onOpenSources: (focusKey?: string) => void
 }) {
   if (!passages.length) return null
 
@@ -93,22 +95,25 @@ function PassagesOnly({
       </p>
       <div className="mt-2 space-y-2">
         {passages.slice(0, 5).map((p) => (
-          <div
+          <button
             key={`${p.file}|${p.page}|${p.text.slice(0, 32)}`}
-            className="rounded-lg border border-border bg-panel p-3"
+            type="button"
+            onClick={() => onOpenSources(`${p.file}|${p.page}`)}
+            aria-label={`Open ${p.file} page ${p.page} in sources`}
+            className="block w-full rounded-lg border border-border bg-panel p-3 text-left transition-colors duration-state outline-none hover:border-border-strong hover:bg-raised focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
           >
             <p className="text-ui font-medium">
               {p.file} · p.{p.page}
             </p>
             <p className="mt-1 line-clamp-3 text-ui text-ink-2">{p.text}</p>
-          </div>
+          </button>
         ))}
       </div>
       <Button
         variant="ghost"
         size="sm"
         className="mt-2 -ml-2 text-citation"
-        onClick={onOpenSources}
+        onClick={() => onOpenSources()}
       >
         See all passages in sources →
       </Button>
@@ -250,6 +255,7 @@ export function ExchangeView({
   onAskPyq,
 }: ExchangeViewProps) {
   const headerRef = useRef<HTMLDivElement>(null)
+  const [relatedOpen, setRelatedOpen] = useState(false)
   const [listening, setListening] = useState(false)
   const listenCtrl = useRef<AbortController | null>(null)
   const [voiceOn, setVoiceOn] = useState(voiceEnabled)
@@ -444,21 +450,45 @@ export function ExchangeView({
           </Button>
           <PassagesOnly
             passages={passages}
-            onOpenSources={() => onOpenSources(data.id)}
+            onOpenSources={(key) => onOpenSources(data.id, key)}
           />
         </div>
       )}
 
       {data.phase === 'no-llm' && (
-        <div className="mt-4">
+        <div className="mt-4" role="alert">
           <p className="font-serif text-body">
             {data.errorMessage ??
               'Answer generation is not configured. Here are the relevant source passages.'}
           </p>
+          <Button
+            variant="outline"
+            size="sm"
+            className="mt-3"
+            onClick={() => onRetry(data.id)}
+          >
+            <RotateCcw data-icon="inline-start" /> Retry
+          </Button>
           <PassagesOnly
             passages={passages}
-            onOpenSources={() => onOpenSources(data.id)}
+            onOpenSources={(key) => onOpenSources(data.id, key)}
           />
+        </div>
+      )}
+
+      {data.phase === 'stopped' && !hasAnswer && (
+        <div className="mt-4" role="alert">
+          <p className="font-serif text-body">
+            The answer stopped before any text arrived. Try once more.
+          </p>
+          <Button
+            variant="outline"
+            size="sm"
+            className="mt-3"
+            onClick={() => onRetry(data.id)}
+          >
+            <RotateCcw data-icon="inline-start" /> Retry
+          </Button>
         </div>
       )}
 
@@ -485,15 +515,38 @@ export function ExchangeView({
       )}
 
       {data.phase === 'done' && data.pyqChoice.length > 0 && (
-        <div className="mt-6">
-          <p className="text-meta font-medium tracking-[0.08em] text-ink-2 uppercase">
-            Practice from your papers
-          </p>
-          <div className="mt-2 space-y-2">
-            {data.pyqChoice.map((p) => (
-              <PyqPracticeCard key={p.qid} q={p} onAskPyq={onAskPyq} />
-            ))}
-          </div>
+        <div className="mt-6 rounded-xl border border-border bg-panel">
+          <button
+            type="button"
+            aria-expanded={relatedOpen}
+            aria-controls={`related-pyqs-${data.id}`}
+            onClick={() => setRelatedOpen((o) => !o)}
+            className="flex min-h-11 w-full items-center gap-3 rounded-xl px-4 py-2 text-left outline-none transition-colors duration-state hover:bg-raised focus-visible:ring-3 focus-visible:ring-ring/50"
+          >
+            <span className="flex-1 text-meta font-medium tracking-[0.08em] text-highlight uppercase">
+              Related PYQs · {data.pyqChoice.length}
+            </span>
+            <ChevronDown
+              aria-hidden
+              className={cn(
+                'size-4 flex-none text-ink-3 transition-transform duration-state ease-out motion-reduce:transition-none',
+                relatedOpen && 'rotate-180',
+              )}
+            />
+          </button>
+
+          {relatedOpen && (
+            <div id={`related-pyqs-${data.id}`} className="px-4 pb-4">
+              <p className="text-meta font-medium tracking-[0.08em] text-ink-2 uppercase">
+                Practice from your papers
+              </p>
+              <div className="mt-2 space-y-2">
+                {data.pyqChoice.map((p) => (
+                  <PyqPracticeCard key={p.qid} q={p} onAskPyq={onAskPyq} />
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       )}
 
