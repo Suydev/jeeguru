@@ -14,6 +14,8 @@ import { Toaster } from '@/components/ui/sonner'
 import { Composer, type Mode, type Scope } from '@/components/shell/Composer'
 import { TopBar } from '@/components/shell/TopBar'
 import { streamChat } from '@/lib/api'
+import { authClient, useAuthSnapshot } from '@/lib/auth'
+import { pushLocalChats, syncOnSignIn } from '@/lib/cloudBridge'
 import { prepareAnswer } from '@/lib/answerPipeline'
 import type { ExchangeData } from '@/lib/exchange'
 import { useDeckDue } from '@/lib/deckStore'
@@ -43,6 +45,23 @@ const WalkFixturePage = lazy(async () => {
 const InteractiveSolutionPanel = lazy(async () => {
   const m = await import('@/components/solution')
   return { default: m.InteractiveSolutionPanel }
+})
+
+// TRACK-8 pages are route-level: lazy so the shell chunk does not carry
+// the landing/auth UI for signed-in app use.
+const LandingPage = lazy(async () => {
+  const m = await import('@/pages/landing')
+  return { default: m.LandingPage }
+})
+
+const LoginPage = lazy(async () => {
+  const m = await import('@/pages/auth')
+  return { default: m.LoginPage }
+})
+
+const SignupPage = lazy(async () => {
+  const m = await import('@/pages/auth')
+  return { default: m.SignupPage }
 })
 
 const STARTERS = [
@@ -105,6 +124,79 @@ export default function App() {
       </Suspense>
     )
   }
+  // TRACK-8 auth routes: plain full-page routes (the landing and auth
+  // pages link with real hrefs, so the app boots fresh on each).
+  if (typeof window !== 'undefined' && window.location.pathname === '/login') {
+    return (
+      <Suspense fallback={null}>
+        <LoginPage onSignedIn={() => window.location.assign('/')} />
+      </Suspense>
+    )
+  }
+  if (typeof window !== 'undefined' && window.location.pathname === '/signup') {
+    return (
+      <Suspense fallback={null}>
+        <SignupPage onSignedUp={() => window.location.assign('/')} />
+      </Suspense>
+    )
+  }
+  return <AuthGate />
+}
+
+/**
+ * TRACK-8 session gate for `/`. The gate is real only when the cloud is
+ * configured: a 200 session answer of "signed out" shows the public
+ * landing page, a signed-in session merges the cloud chats into the
+ * local store before the shell mounts, and a 503 (cloud unconfigured
+ * or down) renders the shell ungated — local mode, exactly the
+ * pre-accounts behaviour.
+ */
+function AuthGate() {
+  const snapshot = useAuthSnapshot()
+  const [synced, setSynced] = useState(false)
+
+  useEffect(() => {
+    void authClient.refresh()
+  }, [])
+
+  useEffect(() => {
+    if (snapshot.status !== 'signed-in') return
+    let live = true
+    // Bounded: the shell renders when the merge finishes or after 4 s,
+    // whichever comes first — a slow cloud never holds the app hostage.
+    const timer = setTimeout(() => {
+      if (live) setSynced(true)
+    }, 4000)
+    void syncOnSignIn().finally(() => {
+      if (live) {
+        clearTimeout(timer)
+        setSynced(true)
+      }
+    })
+    return () => {
+      live = false
+      clearTimeout(timer)
+    }
+  }, [snapshot.status])
+
+  if (snapshot.status === 'signed-out') {
+    return (
+      <Suspense fallback={null}>
+        <LandingPage />
+      </Suspense>
+    )
+  }
+  if (snapshot.status === 'signed-in' && !synced) {
+    return (
+      <div className="flex h-dvh items-center justify-center bg-background">
+        <img
+          src="/icons/icon.svg"
+          alt=""
+          className="size-10 animate-pulse rounded-lg"
+        />
+      </div>
+    )
+  }
   return <Shell />
 }
 
@@ -143,6 +235,18 @@ function Shell() {
   const [walkExchangeId, setWalkExchangeId] = useState<number | null>(null)
   const autoWalkIds = useRef(new Set<number>())
   const store = useChatStore()
+  // TRACK-8: while signed in, local chat changes push to the cloud
+  // (debounced; the bridge watermarks what already went up).
+  const authSnapshot = useAuthSnapshot()
+  const signedIn = authSnapshot.status === 'signed-in'
+  const chatSummaries = store.chats
+  useEffect(() => {
+    if (!signedIn) return
+    const t = setTimeout(() => {
+      void pushLocalChats()
+    }, 1500)
+    return () => clearTimeout(t)
+  }, [signedIn, chatSummaries])
   const controllers = useRef(new Map<number, AbortController>())
   const nextId = useRef(1)
   const composerRef = useRef<HTMLTextAreaElement>(null)

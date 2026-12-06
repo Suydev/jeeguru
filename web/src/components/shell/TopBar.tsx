@@ -1,6 +1,7 @@
 import { BarChart3, BookOpenCheck, Layers, Plus, Search, Settings } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
+import { AccountSlot } from '@/components/account/AccountSlot'
 import { useCorpusStats } from '@/lib/useCorpusStats'
 
 export interface TopBarProps {
@@ -153,6 +154,9 @@ export function TopBar({
       >
         <Settings />
       </Button>
+
+      {/* TRACK-8 account slot: session state / login entry / menu */}
+      <AccountSlot />
     </header>
   )
 }

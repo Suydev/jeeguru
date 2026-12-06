@@ -1,0 +1,197 @@
+export type CloudCollection =
+  | 'chats'
+  | 'exchanges'
+  | 'generated_items'
+  | 'deck_entries'
+  | 'settings'
+
+export interface CloudRecord<TPayload = unknown> {
+  id: string
+  payload: TPayload
+  updatedAt: string
+  deletedAt?: string | null
+}
+
+export interface ChatCloudRecord<TPayload = unknown> extends CloudRecord<TPayload> {
+  title?: string | null
+  createdAt?: string
+}
+
+export interface ExchangeCloudRecord<TPayload = unknown> extends CloudRecord<TPayload> {
+  chatId: string
+  seq: number
+}
+
+export interface GeneratedItemCloudRecord<TPayload = unknown>
+  extends CloudRecord<TPayload> {
+  exchangeId: string
+  kind: string
+}
+
+export interface DeckEntryCloudRecord<TPayload = unknown> extends CloudRecord<TPayload> {
+  status: string
+}
+
+export interface SettingsCloudRecord<TPayload = unknown> {
+  id: 'settings'
+  payload: TPayload
+  updatedAt: string
+}
+
+export type SyncRecord<TPayload = unknown> =
+  | ChatCloudRecord<TPayload>
+  | ExchangeCloudRecord<TPayload>
+  | GeneratedItemCloudRecord<TPayload>
+  | DeckEntryCloudRecord<TPayload>
+  | SettingsCloudRecord<TPayload>
+
+export interface PullOptions {
+  since?: string
+  signal?: AbortSignal
+}
+
+export interface PullResult<TRecord extends SyncRecord = SyncRecord> {
+  collection: CloudCollection
+  serverNow: string
+  records: TRecord[]
+}
+
+export interface PushResult<TRecord extends SyncRecord = SyncRecord> {
+  collection: CloudCollection
+  serverNow: string
+  accepted: TRecord[]
+}
+
+export interface LocalImportPayload {
+  chats?: ChatCloudRecord[]
+  exchanges?: ExchangeCloudRecord[]
+  generatedItems?: GeneratedItemCloudRecord[]
+  deckEntries?: DeckEntryCloudRecord[]
+  settings?: SettingsCloudRecord
+}
+
+export interface ImportResult {
+  ok: boolean
+  importedAt?: string
+  counts?: Partial<Record<CloudCollection, number>>
+  message?: string
+}
+
+export type RunStatus = 'running' | 'done' | 'failed'
+
+export interface CloudRun<TRequest = unknown, TProgress = unknown, TResult = unknown> {
+  id: string
+  chatId?: string | null
+  kind: string
+  status: RunStatus
+  request?: TRequest
+  progress?: TProgress
+  result?: TResult
+  error?: string | null
+  heartbeatAt: string
+  createdAt: string
+  finishedAt?: string | null
+}
+
+export interface RunReattachResult<TResult = unknown> {
+  run: CloudRun<unknown, unknown, TResult>
+  shouldReconnect: boolean
+}
+
+interface JsonError {
+  message?: string
+}
+
+async function readJson<T>(res: Response): Promise<T | null> {
+  try {
+    return (await res.json()) as T
+  } catch {
+    return null
+  }
+}
+
+async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
+  const res = await fetch(path, { credentials: 'include', ...init })
+  const body = await readJson<T & JsonError>(res)
+  if (!res.ok) {
+    throw new Error(body?.message ?? 'Cloud sync request failed.')
+  }
+  if (!body) throw new Error('Cloud sync returned an empty response.')
+  return body
+}
+
+function collectionPath(collection: CloudCollection, since?: string) {
+  const params = new URLSearchParams()
+  if (since) params.set('since', since)
+  const qs = params.toString()
+  return `/api/sync/${collection}${qs ? `?${qs}` : ''}`
+}
+
+export async function pullCollection<TRecord extends SyncRecord>(
+  collection: CloudCollection,
+  options: PullOptions = {},
+): Promise<PullResult<TRecord>> {
+  return requestJson<PullResult<TRecord>>(collectionPath(collection, options.since), {
+    signal: options.signal,
+  })
+}
+
+export async function pushCollection<TRecord extends SyncRecord>(
+  collection: CloudCollection,
+  records: TRecord[],
+): Promise<PushResult<TRecord>> {
+  return requestJson<PushResult<TRecord>>(`/api/sync/${collection}`, {
+    method: 'PUT',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ records }),
+  })
+}
+
+export async function importLocalStores(
+  payload: LocalImportPayload,
+): Promise<ImportResult> {
+  return requestJson<ImportResult>('/api/sync/import', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(payload),
+  })
+}
+
+export async function readRun<TResult = unknown>(
+  runId: string,
+): Promise<CloudRun<unknown, unknown, TResult>> {
+  return requestJson<CloudRun<unknown, unknown, TResult>>(
+    `/api/runs/${encodeURIComponent(runId)}`,
+  )
+}
+
+export async function reattachRun<TResult = unknown>(
+  runId: string,
+): Promise<RunReattachResult<TResult>> {
+  const run = await readRun<TResult>(runId)
+  return { run, shouldReconnect: run.status === 'running' }
+}
+
+export function rememberActiveRun(runId: string) {
+  try {
+    localStorage.setItem('jeerag:active-run:v1', runId)
+  } catch {
+    return
+  }
+}
+
+export function forgetActiveRun() {
+  try {
+    localStorage.removeItem('jeerag:active-run:v1')
+  } catch {
+    return
+  }
+}
+
+export function readRememberedRunId(): string | null {
+  try {
+    return localStorage.getItem('jeerag:active-run:v1')
+  } catch {
+    return null
+  }
+}

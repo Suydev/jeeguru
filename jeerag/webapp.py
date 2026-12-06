@@ -737,6 +737,99 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
 
+    # --- TRACK-8 cloud accounts (auth / sync / runs) --------------------
+    # The modules live at the repo root (auth.py, sync.py, runs.py,
+    # cloud_store.py) and are imported lazily inside these helpers: a
+    # missing dependency or an unset JEERAG_CLOUD_DATABASE_URL degrades
+    # to an honest 503, never a boot failure. Contract:
+    # tracks/results/TRACK-8-WIRING-REQUEST.md.
+    def _cloud(self):
+        import auth as cloud_auth
+        import cloud_store
+        import runs as cloud_runs
+        import sync as cloud_sync
+        return cloud_auth, cloud_store, cloud_runs, cloud_sync
+
+    def _cloud_request(self, body=None):
+        import auth as cloud_auth
+        cookies = {}
+        for part in (self.headers.get("Cookie") or "").split(";"):
+            if "=" in part:
+                k, v = part.split("=", 1)
+                cookies[k.strip()] = v.strip()
+        fwd = (self.headers.get("X-Forwarded-For") or "").split(",")[0].strip()
+        ip = fwd or (self.client_address[0] if self.client_address else "0.0.0.0")
+        return cloud_auth.Request(body or {}, cookies, ip)
+
+    def _cloud_unavailable(self):
+        self._json({"message":
+                    "Cloud accounts are not configured on this server."}, 503)
+
+    def _cloud_guard(self):
+        """The cloud modules, or None after writing a 503."""
+        try:
+            mods = self._cloud()
+        except Exception:
+            self._cloud_unavailable()
+            return None
+        if not mods[1].configured():
+            self._cloud_unavailable()
+            return None
+        return mods
+
+    def _cloud_send(self, result):
+        status, headers, body = result
+        self._json(body, status, headers=headers)
+
+    def _cloud_account_id(self, mods):
+        """Session cookie -> account id, writing 401/503 and returning
+        None when there is no live session."""
+        try:
+            with mods[1].connect() as con:
+                account = mods[0].current_account(
+                    con, self._cloud_request().cookies)
+        except Exception:
+            self._cloud_unavailable()
+            return None
+        if not account:
+            self._json({"message": "Sign in first."}, 401)
+            return None
+        return account["id"]
+
+    def _cloud_sync_get(self, u):
+        mods = self._cloud_guard()
+        if not mods:
+            return
+        account_id = self._cloud_account_id(mods)
+        if not account_id:
+            return
+        collection = u.path[len("/api/sync/"):]
+        since = parse_qs(u.query).get("since", [None])[0]
+        try:
+            self._json(mods[3].pull(account_id, collection, since))
+        except KeyError:
+            self.send_error(404)
+        except Exception:
+            self._cloud_unavailable()
+
+    def _cloud_run_get(self, u):
+        mods = self._cloud_guard()
+        if not mods:
+            return
+        account_id = self._cloud_account_id(mods)
+        if not account_id:
+            return
+        run_id = u.path[len("/api/runs/"):]
+        try:
+            row = mods[2].get(account_id, run_id)
+        except Exception:
+            self._cloud_unavailable()
+            return
+        if row is None:
+            self.send_error(404)
+        else:
+            self._json(row)
+
     def tts_route(self, body):
         """POST /api/tts {text, mode} — mode 'text' returns the linearised
         speech text (for the browser speechSynthesis fallback); default
@@ -772,6 +865,17 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_error(404)
                 return
             self._file(p, "image/png")
+        elif u.path == "/api/auth/session":
+            mods = self._cloud_guard()
+            if mods:
+                try:
+                    self._cloud_send(mods[0].session(self._cloud_request()))
+                except Exception:
+                    self._cloud_unavailable()
+        elif u.path.startswith("/api/sync/"):
+            self._cloud_sync_get(u)
+        elif u.path.startswith("/api/runs/"):
+            self._cloud_run_get(u)
         elif u.path == "/api/stats":
             self._json(retrieve.stats())
         elif u.path == "/api/topics":
@@ -1107,6 +1211,28 @@ class Handler(BaseHTTPRequestHandler):
             self.chat_stream(body)
         elif u.path == "/api/answer":
             self.answer_json(body)
+        elif u.path in ("/api/auth/signup", "/api/auth/login",
+                        "/api/auth/logout"):
+            mods = self._cloud_guard()
+            if mods:
+                handler = {"/api/auth/signup": mods[0].signup,
+                           "/api/auth/login": mods[0].login,
+                           "/api/auth/logout": mods[0].logout}[u.path]
+                try:
+                    self._cloud_send(handler(self._cloud_request(body)))
+                except Exception:
+                    self._cloud_unavailable()
+        elif u.path == "/api/sync/import":
+            mods = self._cloud_guard()
+            if mods:
+                account_id = self._cloud_account_id(mods)
+                if account_id:
+                    try:
+                        self._json(mods[3].import_local(account_id, body))
+                    except KeyError:
+                        self.send_error(404)
+                    except Exception:
+                        self._cloud_unavailable()
         elif u.path == "/api/tts":
             self.tts_route(body)
         elif u.path == "/api/solution-walk":
@@ -1122,6 +1248,35 @@ class Handler(BaseHTTPRequestHandler):
                 self._json({"error": f"{type(e).__name__}: {e}"}, 400)
         else:
             self.send_error(404)
+
+    def do_PUT(self):
+        """PUT /api/sync/{collection} — TRACK-8 cloud push (the only PUT
+        route; everything else is a plain 404)."""
+        u = urlparse(self.path)
+        if not u.path.startswith("/api/sync/"):
+            self.send_error(404)
+            return
+        n = int(self.headers.get("Content-Length", 0))
+        try:
+            body = json.loads(self.rfile.read(n) or b"{}")
+        except Exception:
+            body = {}
+        if not isinstance(body, dict):
+            self._json({"error": "JSON object required"}, 400)
+            return
+        mods = self._cloud_guard()
+        if not mods:
+            return
+        account_id = self._cloud_account_id(mods)
+        if not account_id:
+            return
+        collection = u.path[len("/api/sync/"):]
+        try:
+            self._json(mods[3].push(account_id, collection, body))
+        except KeyError:
+            self.send_error(404)
+        except Exception:
+            self._cloud_unavailable()
 
     def do_DELETE(self):
         """DELETE /api/cards?id=N (id also accepted as a JSON body field)."""
