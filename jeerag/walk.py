@@ -82,14 +82,24 @@ def cache_put(key,value):
         _cache[key]=(time.time(),value)
         while len(_cache)>WALK_CACHE_MAX: _cache.popitem(last=False)
 
-def build_walk_messages(question,answer,passages,diagrams,cfg,attempt=None,student_context=None):
-    notes='\n\n---\n\n'.join('['+str(p['file'])+' | p.'+str(p['page'])+']\n'+str(p.get('text',''))[:1200] for p in passages)
+def _page_pair(item):
+    try: return (str(item['file']),int(item['page']))
+    except (KeyError,TypeError,ValueError): return None
+
+def build_walk_messages(question,answer,passages,diagrams,cfg,attempt=None,student_context=None,
+                        passage_limit=8,passage_chars=800,answer_chars=4500):
+    """Prompt diet (D): top passage_limit passages, passage_chars each, answer_chars of the answer.
+    DIAGRAMS AVAILABLE lists only pages that are actually in the sent passages."""
+    passages=[p for p in list(passages or [])[:passage_limit] if _page_pair(p)]
+    notes='\n\n---\n\n'.join('['+str(p['file'])+' | p.'+str(p['page'])+']\n'+str(p.get('text',''))[:passage_chars] for p in passages)
+    allowed={_page_pair(p) for p in passages}
+    diagrams=[d for d in (diagrams or []) if _page_pair(d) in allowed]
     figs='\n'.join(str(d['file'])+' p.'+str(d['page']) for d in diagrams) or '(none)'
     a=_attempt(attempt)
     context=student_context if isinstance(student_context,dict) else {}
     nextq=_s(context.get('nextQuestion'))
     safe={'nextQuestion':nextq[:500]} if nextq else {}
-    user=('QUESTION: '+question+'\n\nANSWER TO TEACH (do not contradict it):\n'+answer[:6000]+
+    user=('QUESTION: '+question+'\n\nANSWER TO TEACH (do not contradict it):\n'+answer[:answer_chars]+
           '\n\nSTUDENT ATTEMPT: '+(json.dumps(a) if a else '(none)')+
           '\nSTUDENT CONTEXT: '+(json.dumps(safe) if safe else '(none)')+
           '\n\nNOTES EXCERPTS:\n'+notes+'\n\nDIAGRAMS AVAILABLE:\n'+figs+'\n\nProduce the walk JSON now.')
@@ -241,6 +251,56 @@ def _walk_tokens(cfg):
     try: return int(cfg.get('llm_walk_max_tokens') or cfg.get('llm_max_tokens') or 6144)
     except (TypeError,ValueError): return 6144
 
+def _retry_walk_tokens(cfg):
+    try: return int(cfg.get('llm_walk_retry_max_tokens') or min(_walk_tokens(cfg),4096))
+    except (TypeError,ValueError): return 4096
+
+def _walk_llm_cfg(cfg):
+    """Bounded provider budget for the walk path only (B); the answer path never sees these keys.
+    One streaming attempt per call, no non-streaming fallback, ~10 s connect + 85 s read."""
+    out=dict(cfg or {})
+    def _n(key,default):
+        try: return int(out.get(key) or default)
+        except (TypeError,ValueError): return default
+    out['llm_retries']=_n('llm_walk_retries',0)
+    out['llm_no_complete_fallback']=True
+    out['llm_read_timeout']=_n('llm_walk_read_timeout',85)
+    out['llm_first_event_timeout']=_n('llm_walk_first_event_timeout',20)
+    return out
+
+# (passage_limit, passage_chars, answer_chars): the full attempt, then the reduced retry (A).
+WALK_PLANS=((8,800,4500),(4,500,3000))
+MIN_SALVAGE_STEPS=2
+
+class _Unreadable(ValueError): pass
+class _TooFewSteps(ValueError): pass
+
+def _finish_walk(parsed,question,passages,diagrams,walk_id,attempt):
+    """Salvage (C): MIN_SALVAGE_STEPS usable steps is a walk, flagged truncated when fewer than promised."""
+    try: walk=normalise_walk(parsed,question,passages,diagrams,walk_id,attempt)
+    except ValueError: raise _TooFewSteps('no usable steps')
+    if len(walk['steps'])<MIN_SALVAGE_STEPS: raise _TooFewSteps('fewer than 2 usable steps')
+    try: promised=int(parsed.get('totalSteps'))
+    except (AttributeError,TypeError,ValueError): promised=None
+    if promised and promised>len(walk['steps']):
+        walk['truncated']=True; walk['expectedSteps']=promised
+        walk['truncatedMessage']='The walk stopped before the last step was written.'
+    return walk
+
+def _walk_attempt(llm,question,answer,passages,diagrams,cfg,walk_id,attempt,student_context,plan,max_tokens):
+    passage_limit,passage_chars,answer_chars=plan
+    messages=build_walk_messages(question,answer,passages,diagrams,cfg,attempt,student_context,
+                                 passage_limit=passage_limit,passage_chars=passage_chars,answer_chars=answer_chars)
+    try: raw=llm.complete(messages,cfg=_walk_llm_cfg(cfg),max_tokens=max_tokens)
+    finally:
+        # llm_manager(cfg) caches the walk-bounded manager as the singleton; drop it so
+        # cfg-less callers rebuild from config instead of inheriting the walk budget.
+        reset=getattr(llm,'reset_manager',None)
+        if reset: reset()
+    parsed=_loads(raw)
+    if parsed is None: raise _Unreadable('unreadable walk output')
+    return _finish_walk(parsed,question,passages,diagrams,walk_id,attempt)
+
 def generate_walk(question,answer,passages,diagrams,kind=None,cfg=None,attempt=None,student_context=None):
     cfg=cfg or config.load()
     key=_key(question,answer,kind,attempt)
@@ -248,20 +308,18 @@ def generate_walk(question,answer,passages,diagrams,kind=None,cfg=None,attempt=N
     if hit: return hit
     from . import llm
     if not llm.configured(cfg): raise RuntimeError('no_llm')
-    messages=build_walk_messages(question,answer,passages,diagrams,cfg,attempt,student_context)
-    try: raw=llm.complete(messages,cfg=cfg,max_tokens=_walk_tokens(cfg))
-    except Exception: raise RuntimeError('The walk could not be generated this time.')
-    parsed=_loads(raw)
-    if parsed is None: raise RuntimeError('The walk came back in a form jeerag could not read.')
-    try: walk=normalise_walk(parsed,question,passages,diagrams,key[:16],attempt)
-    except ValueError: raise RuntimeError('No usable steps were generated for this question.')
-    try: promised=int(parsed.get('totalSteps'))
-    except (AttributeError,TypeError,ValueError): promised=None
-    if promised and promised>len(walk['steps']):
-        walk['truncated']=True; walk['expectedSteps']=promised
-        walk['truncatedMessage']='The walk stopped before the last step was written.'
-    cache_put(key,walk)
-    return walk
+    errors=[]
+    for plan,max_tokens in zip(WALK_PLANS,(_walk_tokens(cfg),_retry_walk_tokens(cfg))):
+        try:
+            walk=_walk_attempt(llm,question,answer,passages,diagrams,cfg,key[:16],attempt,student_context,plan,max_tokens)
+            cache_put(key,walk)
+            return walk
+        except Exception as e:
+            errors.append(e)
+    last=errors[-1]
+    if isinstance(last,_Unreadable): raise RuntimeError('The walk came back in a form jeerag could not read.')
+    if isinstance(last,_TooFewSteps): raise RuntimeError('No usable steps were generated for this question.')
+    raise RuntimeError('The walk could not be generated this time.')
 
 def walk_for_request(body,cfg=None):
     """Entry point for the HTTP route. Retrieves only if no passages given."""

@@ -78,6 +78,23 @@ def _open_connection(url: str, timeout: int):
     return conn, url, _proxy_auth(p)
 
 
+def _set_read_timeout(resp, conn, read_timeout) -> None:
+    """Apply read_timeout to the socket the response actually reads from.
+
+    Keep-alive responses read through conn.sock; when the response will close,
+    http.client detaches the socket (conn.sock is None) and it lives only at
+    resp.fp.raw._sock. Until this helper, neither was set and every read ran on
+    connect_timeout.
+    """
+    for sock in (getattr(conn, "sock", None),
+                 getattr(getattr(resp.fp, "raw", None), "_sock", None)):
+        if sock is not None:
+            try:
+                sock.settimeout(read_timeout)
+            except Exception:  # noqa: BLE001
+                pass
+
+
 def _post_streaming(url: str, headers: dict, payload: dict,
                     connect_timeout: int, read_timeout: int,
                     first_event_timeout: int):
@@ -91,10 +108,9 @@ def _post_streaming(url: str, headers: dict, payload: dict,
     try:
         conn.request("POST", path, body=body, headers=headers)
         resp = conn.getresponse()
-        try:
-            resp.fp.sock.settimeout(read_timeout)
-        except Exception:
-            pass
+        # Before the first SSE data event, use the shorter first-event budget.
+        # After that, stream_chat switches the socket to read_timeout.
+        _set_read_timeout(resp, conn, min(read_timeout, first_event_timeout))
         return resp, conn
     except Exception:
         try:
@@ -115,10 +131,7 @@ def _post_complete(url: str, headers: dict, payload: dict,
     try:
         conn.request("POST", path, body=body, headers=headers)
         resp = conn.getresponse()
-        try:
-            resp.fp.sock.settimeout(read_timeout)
-        except Exception:
-            pass
+        _set_read_timeout(resp, conn, read_timeout)
         data = resp.read().decode("utf-8", "replace")
         return resp.status, data
     finally:
@@ -174,6 +187,10 @@ class OpenAICompatibleProvider(LLMProvider):
                 "first_event_timeout",
                 self.cfg.get("llm_first_event_timeout", FIRST_EVENT_TIMEOUT),
             )
+        )
+
+        self.no_complete_fallback = bool(
+            self.cfg.get('no_complete_fallback', self.cfg.get('llm_no_complete_fallback', False))
         )
 
     def _num_cfg(self, key: str, alt_key: str, cast=float):
@@ -269,6 +286,7 @@ class OpenAICompatibleProvider(LLMProvider):
 
             first_event_time = None
             yielded_any = False
+            clean_done = False
             try:
                 with resp:
                     for raw in resp:
@@ -280,8 +298,10 @@ class OpenAICompatibleProvider(LLMProvider):
                         data = line[5:].strip()
                         if first_event_time is None:
                             first_event_time = time.time()
+                            _set_read_timeout(resp, conn, self.read_timeout)
                         if data == "[DONE]":
-                            return
+                            clean_done = True
+                            break
                         if data.startswith("{") and data.endswith("}"):
                             try:
                                 obj = json.loads(data)
@@ -299,13 +319,9 @@ class OpenAICompatibleProvider(LLMProvider):
                         elif data:
                             yielded_any = True
                             yield data
-                        if first_event_time is not None:
-                            if time.time() - first_event_time > self.first_event_timeout:
-                                raise LLMProviderError(
-                                    f"no SSE data event within {self.first_event_timeout}s "
-                                    f"(upstream accepted but streamed nothing)"
-                                )
-                    return
+                    if clean_done:
+                        return
+                    last_err = last_err or LLMProviderError('stream ended without content')
             except LLMProviderError:
                 raise
             except Exception as e:  # noqa: BLE001
@@ -316,10 +332,22 @@ class OpenAICompatibleProvider(LLMProvider):
             if yielded_any:
                 return
 
+            if self.no_complete_fallback:
+                # One bounded streaming attempt per try (walk path): never
+                # double the budget with a non-streaming re-POST.
+                last_err = last_err or LLMProviderError('stream ended without content')
+                if attempt < max_retries:
+                    time.sleep(_retry_delay(attempt))
+                    continue
+                raise last_err
+
             # Non-streaming fallback with the same key.
+            complete_payload = dict(payload)
+            complete_payload["stream"] = False
             try:
                 status, data = _post_complete(
-                    url, headers, payload, self.connect_timeout, self.read_timeout
+                    url, headers, complete_payload,
+                    self.connect_timeout, self.read_timeout
                 )
             except Exception as e:
                 last_err = LLMProviderError(f"{type(e).__name__}: {e}")
