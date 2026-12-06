@@ -55,6 +55,9 @@ def make_index(data_dir: Path):
         ("JEE Advanced 2024 Final Answer Key Paper 1.pdf", "2024",
          "JEE Advanced Answer Key",
          "papers/jee-adv/keys/JEE Advanced 2024 Final Answer Key Paper 1.pdf"),
+        ("JEE Main 2023 Optics Question.pdf", "2023",
+         "Rotational optics question",
+         "papers/jee-main/2023/JEE Main 2023 Optics Question.pdf"),
     ):
         con.execute("INSERT INTO files(file,path,chapter,topic,subject,kind,pages,"
                     "ocr_pages,text_pages) VALUES(?,?,?,?,?,?,?,?,?)",
@@ -67,6 +70,10 @@ def make_index(data_dir: Path):
                 ("Answer Q8: ABC Answer Q9: 6.25 official final answer key "
                  "JEE Advanced 2024", "JEE Advanced Answer Key", "mixed",
                  "JEE Advanced 2024 Final Answer Key Paper 1.pdf", 2))
+    con.execute("INSERT INTO chunks(text,topic,subject,file,page) VALUES(?,?,?,?,?)",
+                ("An inclined mirror forms an image in a geometrical optics "
+                 "question", "Rotational optics question", "physics",
+                 "JEE Main 2023 Optics Question.pdf", 1))
     con.commit()
     con.close()
 
@@ -123,6 +130,28 @@ def main():
         pyq = retrieve.related_pyq("rolling cylinder on an inclined plane")
         assert pyq and pyq[0]["file"] == "JEE Advanced 2024 Paper 1.pdf", pyq
         assert pyq[0]["score"] < 0, pyq
+
+        # A genuine, high-overlap PYQ match survives even when its bm25 score
+        # is weaker than the old corpus-dependent -2.5 absolute floor.
+        assert {"rolling", "cylinder", "inclined", "plane"}.issubset(
+            set(retrieve._query_terms("rolling cylinder on an inclined plane"))
+        )
+
+        # One shared word is not enough for a three-term query, even when FTS
+        # returns a negative-score row.
+        assert retrieve.related_pyq("inclined wavelength acceleration") == [], (
+            "one-token PYQ noise"
+        )
+
+        # Topic-name fallback rows have their own explicit provenance and are
+        # never promoted as genuine PYQ candidates.
+        guesses = retrieve.search("rotat", kind="pyq")
+        assert guesses and all(
+            h["retrieval_source"] == retrieve.TOPIC_GUESS_RETRIEVAL_SOURCE
+            for h in guesses
+        ), guesses
+        assert retrieve.related_pyq("rotat") == [], "topic guesses are not PYQs"
+
         assert retrieve.related_pyq("moment of inertia") == [], "pyq noise"
         print("synthetic retrieval: PASS")
 

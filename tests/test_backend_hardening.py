@@ -23,9 +23,16 @@ CANDS = [{"file": "paper-a.pdf", "page": 4, "topic": "Friction",
           "score": -9.5, "text": "A ladder against a wall…"}]
 
 
-def hit(score, file="p.pdf", page=1):
-    return {"file": file, "page": page, "topic": "T", "score": score,
-            "text": "chunk"}
+def hit(score, file="p.pdf", page=1, source=retrieve.FTS_RETRIEVAL_SOURCE,
+        text="limiting friction equal to mu times the normal reaction",
+        topic="Limiting friction"):
+    # Stub rows speak the post-Round-1 spec: an explicit retrieval_source
+    # tag, and text/topic that lexically overlaps the shared test query
+    # ("why does limiting friction equal mu N" → terms limiting, friction,
+    # equal, mu; >= 2 shared terms required) so rows are genuine FTS
+    # candidates unless a test overrides source/text/topic on purpose.
+    return {"file": file, "page": page, "topic": topic, "score": score,
+            "text": text, "retrieval_source": source}
 
 
 class RelatedPyqFloorTests(unittest.TestCase):
@@ -34,11 +41,20 @@ class RelatedPyqFloorTests(unittest.TestCase):
             return retrieve.related_pyq("why does limiting friction equal mu N")
 
     def test_topic_guess_sentinel_rows_are_dropped(self):
-        # -9.0 is search()'s topic-name guess, not a match
-        self.assertEqual(self.run_floor([hit(-9.0)]), [])
+        # search()'s topic-name guesses now carry an explicit source tag
+        # (and the sentinel score -9.0); even with full lexical overlap,
+        # the source tag alone disqualifies the row.
+        self.assertEqual(self.run_floor(
+            [hit(-9.0, source=retrieve.TOPIC_GUESS_RETRIEVAL_SOURCE)]), [])
 
     def test_weak_best_match_returns_nothing(self):
-        self.assertEqual(self.run_floor([hit(-1.5), hit(-1.0, "q.pdf")]), [])
+        # "Weak" is now lexical, not a bm25 magnitude: each row shares only
+        # one meaningful term ("friction") with the query, below the
+        # required overlap of two, so nothing is a genuine candidate.
+        weak = "friction in a fluid flow problem about drag and lift"
+        self.assertEqual(self.run_floor(
+            [hit(-1.5, text=weak, topic="Fluid mechanics"),
+             hit(-1.0, "q.pdf", text=weak, topic="Fluid mechanics")]), [])
 
     def test_weak_tail_is_cut_relative_to_best(self):
         out = self.run_floor([hit(-3.0, "c.pdf"), hit(-12.0), hit(-8.0, "b.pdf")])

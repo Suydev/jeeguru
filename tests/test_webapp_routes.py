@@ -69,16 +69,16 @@ def main():
             # --- health ---
             code, h = req("GET", "/api/health")
             assert code == 200 and h["ok"] and h["service"] == "jeerag-web", h
-            assert h["index"]["files"] == 3 and h["index_ok"], h
+            assert h["index"]["files"] == 4 and h["index_ok"], h
             assert h["llm"]["configured"] is False, h
             assert "uptime_s" in h, h
             print("health: PASS")
 
             # --- stats / topics still fine ---
             code, s = req("GET", "/api/stats")
-            assert code == 200 and s["files"] == 3, s
+            assert code == 200 and s["files"] == 4, s
             kinds = {k["kind"]: k["c"] for k in s["by_kind"]}
-            assert kinds.get("pyq") == 2, s
+            assert kinds.get("pyq") == 3, s
             print("stats: PASS")
 
             # --- page text (pages table stores 0-based; API is 1-based) ---

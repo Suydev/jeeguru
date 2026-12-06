@@ -6,9 +6,48 @@ from pathlib import Path
 
 from . import config
 
+_TOKEN_RE = re.compile(
+    r"[A-Za-z0-9_\-\u0080-\u024F]+(?:\.\d+)?"
+)
+_STOP_TERMS = frozenset({
+    "what", "is", "the", "a", "an", "of", "in", "on", "how",
+    "does", "do", "explain", "tell", "me", "and", "to", "for",
+    "with", "why", "when", "find", "derive", "prove", "can", "you",
+})
+
+# Topic-name fallback rows are retrieval guesses, not FTS matches. Keep their
+# score for backward compatibility with existing consumers, but identify them
+# by source rather than relying on a magic score comparison.
+TOPIC_GUESS_SCORE = -9.0
+FTS_RETRIEVAL_SOURCE = "fts"
+TOPIC_GUESS_RETRIEVAL_SOURCE = "topic_guess"
+
 
 def db_path():
     return Path(config.load()["data_dir"]) / "index.db"
+
+
+def _query_terms(q: str) -> list[str]:
+    """Return the unique terms sent to FTS, in query order.
+
+    ``related_pyq`` reuses these exact terms for its lexical relevance gate,
+    so the candidate gate and the FTS query cannot silently disagree about
+    stop words or token boundaries.
+    """
+    raw = _TOKEN_RE.findall(q)
+    terms = [
+        term.casefold()
+        for term in raw
+        if term.casefold() not in _STOP_TERMS and len(term) > 1
+    ]
+    if not terms:
+        terms = [term.casefold() for term in raw]
+    return list(dict.fromkeys(terms))
+
+
+def _lexical_terms(text: str) -> set[str]:
+    """Token set for checking whether a retrieved row matches the query."""
+    return {term.casefold() for term in _TOKEN_RE.findall(text or "")}
 
 
 def connect():
@@ -23,14 +62,7 @@ def connect():
 
 
 def sanitize_query(q: str) -> str:
-    terms = re.findall(r"[A-Za-z0-9_\-\u0080-\u024F]+(?:\.\d+)?", q)
-    stop = {"what", "is", "the", "a", "an", "of", "in", "on", "how", "does", "do",
-            "explain", "tell", "me", "and", "to", "for", "with", "why", "when",
-            "find", "derive", "prove", "can", "you"}
-    terms = [t for t in terms if t.lower() not in stop and len(t) > 1]
-    if not terms:
-        terms = re.findall(r"[A-Za-z0-9_\-\u0080-\u024F]+", q)
-    return " OR ".join(f'"{t}"' for t in dict.fromkeys(terms))
+    return " OR ".join(f'"{term}"' for term in _query_terms(q))
 
 
 def search(question: str, k: int | None = None, kind: str | None = None):
@@ -43,7 +75,8 @@ def search(question: str, k: int | None = None, kind: str | None = None):
     kind_params = ([kind] if kind else [])
     try:
         hits = [dict(r) for r in con.execute(
-            f"""SELECT c.text, c.topic, c.subject, c.file, c.page, bm25(chunks) AS score
+            f"""SELECT c.text, c.topic, c.subject, c.file, c.page,
+                       bm25(chunks) AS score, '{FTS_RETRIEVAL_SOURCE}' AS retrieval_source
                FROM chunks c JOIN files f ON c.file = f.file
                WHERE chunks MATCH ?{kind_clause} ORDER BY score LIMIT ?""",
             (q, *kind_params, k))]
@@ -53,7 +86,9 @@ def search(question: str, k: int | None = None, kind: str | None = None):
         first = (re.findall(r"[A-Za-z]{4,}", question) or [""])[0]
         params = [f"%{first}%"] + kind_params + [k]
         extra = [dict(r) for r in con.execute(
-            f"""SELECT c.text, c.topic, c.subject, c.file, c.page, -9.0 AS score
+            f"""SELECT c.text, c.topic, c.subject, c.file, c.page,
+                       {TOPIC_GUESS_SCORE} AS score,
+                       '{TOPIC_GUESS_RETRIEVAL_SOURCE}' AS retrieval_source
                FROM chunks c JOIN files f ON c.file = f.file
                WHERE f.topic LIKE ?{kind_clause} LIMIT ?""",
             tuple(params))]
@@ -67,29 +102,62 @@ def related_pyq(question: str, k: int = 4, limit: int = 3):
     """Past-year-question / official-key chunks that plausibly match.
 
     Searches ``kind='pyq'`` only — official JEE papers and answer keys fetched
-    via ``python -m jeerag.pyq_sources`` and indexed with ``--kind pyq``.  fts5
-    bm25 scores are lower-is-better (negative).  These hits are CANDIDATES
-    only — the relevance floor below drops the junk, and the generating LLM
-    makes the final call on which (if any) appear with its answer (see
-    ``webapp.parse_pyq_choice``):
+    via ``python -m jeerag.pyq_sources`` and indexed with ``--kind pyq``.
+    FTS5 bm25 scores are lower-is-better and usually negative.
 
-    * rows at the constant fallback score -9.0 are topic-name GUESSES from
-      :func:`search`, not matches — always dropped;
-    * if the best genuine match is very weak (score above -2.5), nothing
-      plausibly matches — return ``[]``;
+    These hits remain CANDIDATES only. The generating LLM makes the final
+    choice about which, if any, appear with its answer (see
+    ``webapp.parse_pyq_choice``).
+
+    Candidate filtering has three separate jobs:
+
+    * topic-name guesses from :func:`search` are never eligible, regardless
+      of their numeric score;
+    * a genuine FTS row must overlap the meaningful query terms. For queries
+      with three or more terms, at least two terms must overlap; this blocks
+      one-common-word matches without imposing a corpus-size-dependent bm25
+      floor;
     * hits far weaker than the best (score above 35% of the best score's
-      magnitude) are cut — lexical overlap tails are how unrelated papers
-      (an AC-resonance question under a Bernoulli answer) got stapled on.
+      magnitude) are cut.
+
+    The old absolute ``-2.5`` floor mixed the second and third jobs. Its
+    magnitude depended on corpus size, so it rejected genuine matches in a
+    small index even when their lexical overlap was strong.
     """
-    hits = [h for h in search(question, k=k, kind="pyq")
-            if h["score"] < 0 and h["score"] != -9.0]
-    if not hits:
+    query_terms = set(_query_terms(question))
+    if not query_terms:
         return []
-    hits.sort(key=lambda h: h["score"])
-    best = hits[0]["score"]
-    if best > -2.5:
+
+    required_overlap = 2 if len(query_terms) >= 3 else 1
+    genuine = []
+
+    for hit in search(question, k=k, kind="pyq"):
+        # Topic fallback is explicitly labelled. Its constant score is no
+        # longer overloaded as both a source marker and a relevance signal.
+        if hit.get("retrieval_source") != FTS_RETRIEVAL_SOURCE:
+            continue
+
+        score = hit.get("score")
+        if not isinstance(score, (int, float)) or score >= 0:
+            continue
+
+        searchable = f"{hit.get('text', '')} {hit.get('topic', '')}"
+        overlap = query_terms & _lexical_terms(searchable)
+        if len(overlap) < required_overlap:
+            continue
+
+        genuine.append(hit)
+
+    if not genuine:
         return []
-    keep = [h for h in hits if h["score"] <= best * 0.35]
+
+    genuine.sort(key=lambda hit: hit["score"])
+    best = genuine[0]["score"]
+
+    # Relative quality controls the tail length; it no longer decides whether
+    # the best candidate is a genuine match.
+    keep = [hit for hit in genuine if hit["score"] <= best * 0.35]
+
     return [{"file": h["file"], "page": h["page"], "topic": h["topic"],
              "score": h["score"], "text": h["text"][:280]}
             for h in keep[:limit]]
