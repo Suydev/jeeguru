@@ -35,6 +35,16 @@ DEFAULTS = {
     "hybrid_vector_vocab": 4096,
     "hybrid_semantic_pool": 32,
     "hybrid_semantic_threshold_pyq": 0.55,
+    # R9 relevance floors calibrated on data/index.db with hybrid enabled.
+    # Covered probes keep at least one AND/fused strong match: wave optics
+    # best bm25≈-12.8/sem≈0.68, friction cone≈-14.5/0.67, SHM≈-17.2/0.79.
+    # Uncovered probes such as photosynthesis/French revolution/cricket had
+    # empty strict-AND and only weak OR/fused bm25≈-3.5..-8.8 despite
+    # overlapping cosine scores. Treat final evidence with no AND/fused strong
+    # lexical support below these floors as not covered.
+    "retrieval_min_bm25_strong": -9.0,
+    "retrieval_min_bm25_pyq": -6.5,
+    "retrieval_min_overlap_terms": 2,
 }
 
 

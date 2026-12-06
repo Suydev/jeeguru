@@ -60,6 +60,55 @@ RRF_K = 60  # RRF constant; higher = less influence from top rank
 MAX_LOOPS = 3  # agentic follow-loop budget
 CONVEX_ALPHA = 0.5  # convex combination: equal weight to BM25 + dense
 MAX_FUSION_VARIANTS = 5  # searched sub-queries per fusion round (was up to 9)
+ORIGINAL_QUERY_RESERVED_SLOTS = 2  # final slots kept for ungraded original-query hits
+
+# Query-rewrite output is untrusted retrieval input.  These grammatical and
+# request-framing words do not establish that a rewrite is still about the
+# user's topic.  At least one remaining term must survive in every LLM-written
+# search query before it is allowed to compete with the original query.
+_TOPIC_STOP_WORDS = {
+    "a", "an", "and", "are", "as", "at", "be", "by", "can", "could",
+    "define", "derive", "did", "do", "does", "explain", "find", "for",
+    "from", "give", "how", "i", "if", "in", "is", "it", "me", "of",
+    "on", "or", "please", "show", "solve", "tell", "that", "the", "their",
+    "this", "to", "using", "was", "what", "when", "where", "which", "why",
+    "will", "with", "would", "you", "your", "question", "answer",
+}
+
+
+def _topic_terms(text: str) -> frozenset[str]:
+    """Return the retrieval core's normalized content terms."""
+    return frozenset(retrieve._query_terms(text))
+
+
+def _original_topic_terms(original: str) -> frozenset[str]:
+    """Original terms plus terms from its curated domain expansions."""
+    terms = set(_topic_terms(original))
+    for variant in expand_query_domain(original)[1:]:
+        terms.update(_topic_terms(variant))
+    return frozenset(terms)
+
+
+def _topic_admissible(original: str, candidate: str) -> bool:
+    """Whether an LLM-written query retains an original/expansion topic term.
+
+    The unchanged original is always admissible. Deterministic domain variants
+    bypass this check at their call site; their terms are included here so an
+    abbreviation such as SHM can admit "simple harmonic motion period".
+    """
+    if candidate.strip().casefold() == original.strip().casefold():
+        return True
+    original_terms = _original_topic_terms(original)
+    return bool(original_terms and original_terms & _topic_terms(candidate))
+
+
+def _passages_match_original(original: str, passages: list[dict]) -> bool:
+    """Whether a top candidate passage still shares the original topic."""
+    topic_terms = _original_topic_terms(original)
+    return any(
+        topic_terms & _topic_terms(f"{hit.get('text', '')} {hit.get('topic', '')}")
+        for hit in passages[:3]
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -220,7 +269,8 @@ def generate_query_variants(query: str, cfg: dict, n: int = 3) -> list[str]:
         line = line.strip()
         line = re.sub(r"^\d+[\.\)]\s*", "", line)
         line = line.strip("-• ").strip()
-        if 3 <= len(line) <= 80 and line.lower() != query.lower():
+        if (3 <= len(line) <= 80 and line.lower() != query.lower()
+                and _topic_admissible(query, line)):
             variants.append(line)
     seen = {query.lower()}
     uniq = []
@@ -263,8 +313,12 @@ def step_back_query(query: str, cfg: dict) -> str:
         [{"role": "user", "content": prompt}], cfg, temperature=0.2
     )
     text = text.strip()
-    text = re.sub(r"^(step-back query|query):\s*", "", text, flags=re.I)
-    return text or query
+    text = re.sub(r"^(step-back query|query):\s*", "", text, flags=re.I).strip()
+    # A step-back that shares no topic term with the question is a topic
+    # change, not an abstraction: fall back to the original query.
+    if not text or not _topic_admissible(query, text):
+        return query
+    return text
 
 
 # ---------------------------------------------------------------------------
@@ -302,7 +356,7 @@ def decompose_query(query: str, cfg: dict, n: int = 3) -> list[str]:
         line = line.strip()
         line = re.sub(r"^\d+[\.\)]\s*", "", line)
         line = line.strip("-• ").strip()
-        if 3 <= len(line) <= 80:
+        if 3 <= len(line) <= 80 and _topic_admissible(query, line):
             subs.append(line)
     return subs[:n]
 
@@ -485,7 +539,12 @@ def crag_rewrite_query(question: str, cfg: dict) -> str:
         cfg, temperature=0.5)
     text = text.strip()
     text = re.sub(r"^(rewritten question|question):\s*", "", text, flags=re.I).strip()
-    return text or question
+    # An off-topic rewrite would steer the next corrective round to unrelated
+    # notes; keep the original question instead (AgentLoop then switches
+    # strategy rather than query).
+    if not text or not _topic_admissible(question, text):
+        return question
+    return text
 
 
 # ---------------------------------------------------------------------------
@@ -602,10 +661,17 @@ class AgentLoop:
                 "elapsed": round(time.monotonic() - loop_start, 2),
                 "n_passages": len(result["passages"]),
             })
-            # Never discard useful evidence in favour of an empty retry.
-            if best is None or (result["passages"] and
-                                (grade > best_grade or not best["passages"])):
+            # Never discard useful original-query evidence for a speculative
+            # rewrite. Empty best can still be rescued; otherwise a later round
+            # needs a two-step grade jump and lexical contact with the original.
+            if best is None:
                 best_grade, best = grade, result
+            elif result["passages"]:
+                if not best["passages"]:
+                    best_grade, best = grade, result
+                elif (grade >= best_grade + 2 and
+                      _passages_match_original(original_query, result["passages"])):
+                    best_grade, best = grade, result
             if grade >= 4 or crag_info["label"] == "UNASSESSED" or not self.crag_enabled:
                 break
             if self.loop_count >= self.max_loops:
@@ -805,16 +871,19 @@ def _search_variant(q: str, k: int, kind: str | None, cfg: dict) -> list[dict]:
 
 def _direct_search(query: str, k: int, kind: str | None, cfg: dict) -> dict:
     variants = expand_query_domain(query)
+    anchors = _phrase_anchor_hits(query, k, kind, cfg)
     all_hits: list[dict] = []
-    seen = set()
+    seen = {_hit_key(h) for h in anchors}
     for v in variants:
         for h in _search_variant(v, k, kind, cfg):
             key = (h["file"], h["page"])
             if key not in seen:
                 seen.add(key)
                 all_hits.append(h)
-    all_hits.sort(key=lambda h: h.get("score", 0))
-    hits = all_hits[:k]
+    # Semantic-only rows carry score=None; sort them after bm25-scored rows
+    # (lower bm25 first), deterministically by file/page within each group.
+    all_hits.sort(key=_score_sort_key)
+    hits = (anchors + all_hits)[:k]
     diags = retrieve.diagrams_for(hits, limit=k)
     return {
         "passages": hits,
@@ -856,6 +925,49 @@ def _hyde_search(query: str, k: int, kind: str | None, cfg: dict) -> dict:
 
 def _variant_tokens(text: str) -> frozenset:
     return frozenset(re.sub(r"[^\w\s]", " ", text.lower()).split())
+
+
+def _hit_key(hit: dict) -> tuple:
+    return (hit["file"], hit["page"])
+
+
+def _score_sort_key(hit: dict) -> tuple:
+    """Deterministic, None-safe ascending sort key for BM25 scores."""
+    score = hit.get("score")
+    missing = score is None
+    return (missing, score if not missing else 0.0,
+            str(hit.get("file", "")), hit.get("page", 0))
+
+
+def _phrase_anchor_hits(query: str, k: int, kind: str | None, cfg: dict) -> list[dict]:
+    """Find compact adjacent-term topic phrases for long asks.
+
+    A long student ask often contains generic words (time, period, derivation)
+    that force an OR fallback and bury the actual section. Adjacent content
+    phrases such as "conical pendulum" are searched separately and admitted
+    only when the phrase terms occur close together or in the metadata, so a
+    short ask (< 4 content terms, already strict-AND covered) is never touched.
+    """
+    terms = retrieve._query_terms(query)
+    if len(terms) < 4:
+        return []
+    anchors: list[dict] = []
+    seen: set[tuple] = set()
+    for a, b in zip(terms, terms[1:]):
+        phrase = f"{a} {b}"
+        for h in _search_variant(phrase, max(k, 8), kind, cfg):
+            key = _hit_key(h)
+            if key in seen:
+                continue
+            meta_terms = retrieve._lexical_terms(
+                f"{h.get('file', '')} {h.get('topic', '')}")
+            span = retrieve._min_term_span(h.get("text", ""), {a, b})
+            if ({a, b} <= meta_terms) or (span is not None and span <= 4):
+                seen.add(key)
+                anchors.append(dict(h))
+            if len(anchors) >= min(4, k):
+                return anchors
+    return anchors
 
 
 def dedupe_variants(variants: list[str], cap: int = MAX_FUSION_VARIANTS) -> list[str]:
@@ -922,6 +1034,26 @@ def _rag_fusion_search(query: str, k: int, kind: str | None, cfg: dict,
     for v in variants:
         per_query.append(_search_variant(v, max(k * 2, 12), kind, cfg))
 
+    # The original query is variants[0]; its own top hits keep guaranteed
+    # slots (at least half of k, minimum ORIGINAL_QUERY_RESERVED_SLOTS) in
+    # its own ranked order, so LLM variants can only fill the remainder.
+    reserve_n = max(ORIGINAL_QUERY_RESERVED_SLOTS, (k + 1) // 2)
+    original_hits = per_query[0] if per_query else []
+    reserved: list[dict] = []
+    reserved_keys: set = set()
+    for h in _phrase_anchor_hits(query, reserve_n, kind, cfg):
+        key = _hit_key(h)
+        if key not in reserved_keys:
+            reserved_keys.add(key)
+            reserved.append(dict(h))
+    for h in original_hits:
+        if len(reserved) >= reserve_n:
+            break
+        key = _hit_key(h)
+        if key not in reserved_keys:
+            reserved_keys.add(key)
+            reserved.append(dict(h))
+
     if fusion == "convex_combination":
         # Convex Combination: need BM25 + dense, but we only have BM25.
         # Use domain-expanded variants as the "dense" proxy (different phrasings).
@@ -932,20 +1064,21 @@ def _rag_fusion_search(query: str, k: int, kind: str | None, cfg: dict,
     else:
         fused = reciprocal_rank_fusion(per_query, k=RRF_K, top_n=k * 2)
 
+    # Reserved original-query rows are placed first and never offered to the
+    # optional LLM grader. Grade only the variant-fusion candidates that may
+    # fill the remaining slots, excluding duplicates of reserved pages.
+    fillers = [h for h in fused if _hit_key(h) not in reserved_keys]
+    remaining = max(0, k - len(reserved))
     if grade and llm.configured(cfg):
         kept = []
-        for h in fused:
+        for h in fillers:
             relevance = grade_relevance(query, h.get("text", ""), cfg)
-            if relevance >= 3 or len(kept) < 3:
+            if relevance >= 3 or len(kept) < min(3, remaining):
                 kept.append(h)
-            if len(kept) >= k:
+            if len(kept) >= remaining:
                 break
-        if kept:
-            fused = kept
-        else:
-            fused = fused[:k]
-    else:
-        fused = fused[:k]
+        fillers = kept
+    fused = (reserved + fillers[:remaining])[:k]
 
     # Keep original OCR for source inspection; distill only when building context.
     diags = retrieve.diagrams_for(fused, limit=k)

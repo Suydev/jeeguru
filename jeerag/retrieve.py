@@ -105,7 +105,8 @@ def search(question: str, k: int | None = None, kind: str | None = None):
                            c.file, c.page,
                            bm25(chunks) AS score,
                            '{FTS_RETRIEVAL_SOURCE}' AS retrieval_source,
-                           '{operator.lower()}' AS retrieval_strategy
+                           '{operator.lower()}' AS retrieval_strategy,
+                           '{operator.lower()}' AS lexical_strategy
                    FROM chunks c JOIN files f ON c.file = f.file
                    WHERE chunks MATCH ?{kind_clause}
                    ORDER BY score LIMIT ?""",
@@ -243,6 +244,145 @@ def _blend_semantic(con, question, fts_hits, k, kind, kind_clause,
     return fused[:k]
 
 
+
+def _bm25_value(hit):
+    score = hit.get("bm25_score", hit.get("score"))
+    return score if isinstance(score, (int, float)) else None
+
+
+def _topic_terms_for_verdict(question: str) -> set[str]:
+    return set(_query_terms(question))
+
+
+def _hit_terms(hit) -> set[str]:
+    return _lexical_terms(f"{hit.get('text', '')} {hit.get('topic', '')}")
+
+
+def _metadata_terms(hit) -> set[str]:
+    return _lexical_terms(f"{hit.get('file', '')} {hit.get('topic', '')}")
+
+
+def _min_term_span(text: str, terms: set[str]) -> int | None:
+    """Smallest token window containing the query terms, or None."""
+    if not terms:
+        return None
+    positions = {term: [] for term in terms}
+    tokens = [term.casefold() for term in _TOKEN_RE.findall(text or "")]
+    for i, token in enumerate(tokens):
+        if token in positions:
+            positions[token].append(i)
+    if any(not found for found in positions.values()):
+        return None
+    first_term = next(iter(terms))
+    best = None
+    for pos in positions[first_term]:
+        lo = hi = pos
+        for term_positions in positions.values():
+            nearest = min(term_positions, key=lambda p: abs(p - pos))
+            lo, hi = min(lo, nearest), max(hi, nearest)
+        span = hi - lo + 1
+        best = span if best is None else min(best, span)
+    return best
+
+
+def _has_topical_contact(hit, query_terms: set[str], overlap_terms: set[str]) -> bool:
+    """Reject passing mentions in unrelated chapters.
+
+    Metadata contact covers chapter-level matches (wave optics notes). If the
+    chapter does not name a multi-term topic, the overlapping query terms must
+    appear as a compact phrase in the body (carbon dating, conical pendulum),
+    not as isolated passing words in an unrelated section. For a single-term
+    query, span is vacuous, so require the body to mention that term at least
+    twice before calling it topical evidence.
+    """
+    required = min(2, len(query_terms))
+    if len(query_terms & _metadata_terms(hit)) >= required:
+        return True
+    if len(overlap_terms) == 1:
+        term = next(iter(overlap_terms))
+        body_terms = _lexical_terms(hit.get("text", ""))
+        if term not in body_terms:
+            return False
+        return sum(
+            1 for token in _TOKEN_RE.findall(hit.get("text", ""))
+            if token.casefold() == term
+        ) >= 2
+    span = _min_term_span(hit.get("text", ""), set(overlap_terms))
+    return span is not None and span <= 6
+
+
+def _ungradable_hit(hit) -> bool:
+    """True when a row carries none of the signals the verdict reads."""
+    return (hit.get("retrieval_source") is None
+            and hit.get("lexical_strategy") is None
+            and _bm25_value(hit) is None
+            and not isinstance(hit.get("semantic_score"), (int, float)))
+
+
+def _strong_hit(hit, query_terms: set[str], min_bm25: float) -> bool:
+    src = hit.get("retrieval_source")
+    if src == TOPIC_GUESS_RETRIEVAL_SOURCE or hit.get("score") == TOPIC_GUESS_SCORE:
+        return False
+    bm25 = _bm25_value(hit)
+    overlap_terms = query_terms & _hit_terms(hit)
+    overlap = len(overlap_terms)
+    topical = _has_topical_contact(hit, query_terms, overlap_terms)
+    # ``lexical_strategy`` is stamped by the FTS pass and survives hybrid
+    # fusion (which rewrites retrieval_strategy to "fused") and the advanced
+    # layer's RRF (which copies the row). A strict-AND row contains every
+    # meaningful query term in one chunk, but it still must be the row's topic:
+    # compact phrase/body contact or chapter metadata contact distinguishes
+    # real coverage from isolated passing mentions in unrelated notes.
+    if (hit.get("lexical_strategy") == "and" and bm25 is not None
+            and overlap >= min(2, len(query_terms)) and topical):
+        return True
+    # OR-fallback / legacy rows need a strong absolute bm25, two terms and the
+    # same topical-contact guard.
+    if (bm25 is not None and bm25 <= min_bm25
+            and overlap >= min(2, len(query_terms)) and topical):
+        return True
+    # Semantic-only evidence is allowed only when it still shares enough topic
+    # language with the original query. Cosine alone overlaps between covered
+    # and uncovered probes on the real index, so it is never sufficient.
+    if src == SEMANTIC_RETRIEVAL_SOURCE and overlap >= max(2, min(len(query_terms), 2)):
+        sem = hit.get("semantic_score")
+        return isinstance(sem, (int, float)) and sem >= 0.62
+    return False
+
+
+def no_coverage_verdict(question: str, hits, cfg: dict | None = None) -> dict:
+    """Explicit coverage verdict for final retrieval evidence.
+
+    Calibrated on the shipped 5,727-chunk index: real covered JEE probes had
+    strict AND/fused hits with best bm25 roughly <= -9.0, while uncovered probes
+    had empty strict-AND and weak OR/fused lexical support around -3.5..-8.8;
+    their cosine scores overlapped real hits, so cosine alone is not evidence.
+    """
+    cfg = cfg or config.load()
+    terms = _topic_terms_for_verdict(question)
+    evidence = evidence_hits(list(hits or []))
+    if not terms or not evidence:
+        return {"not_covered": True, "reason": "empty", "strong_hits": 0}
+    # Rows with no provenance at all (no source tag, no lexical strategy, no
+    # bm25, no cosine) cannot be graded. search() stamps every row it returns,
+    # so these only come from older callers, cached payloads or test stubs.
+    # Same backward-compatibility rule as evidence_hits(): keep them rather
+    # than declare the notes silent on evidence we cannot measure.
+    if any(_ungradable_hit(h) for h in evidence):
+        return {"not_covered": False, "reason": "ungradable_legacy_rows",
+                "strong_hits": 0}
+    try:
+        floor = float(cfg.get("retrieval_min_bm25_strong", -9.0))
+    except (TypeError, ValueError):
+        floor = -9.0
+    strong = [h for h in evidence if _strong_hit(h, terms, floor)]
+    return {
+        "not_covered": not bool(strong),
+        "reason": "strong_evidence" if strong else "below_relevance_floor",
+        "strong_hits": len(strong),
+        "min_bm25": floor,
+    }
+
 def evidence_hits(hits):
     """Return only rows that may ground an answer or citation.
 
@@ -295,7 +435,6 @@ def related_pyq(question: str, k: int = 12, limit: int = 3):
                    if isinstance(row.get("score"), (int, float))
                    and row["score"] <= best * 0.35]
     return lexical[:max(1, limit)]
-
 
 def build_context(hits, max_chars=9000):
     """Build LLM context from genuine retrieval evidence only."""

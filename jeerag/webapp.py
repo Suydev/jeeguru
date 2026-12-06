@@ -579,7 +579,32 @@ def answer_retrieval(question: str, cfg: dict, body: dict, on_progress=None) -> 
                   "warning": "Advanced retrieval was unavailable; showing keyword matches."}
     result["mode"] = mode
     result["kind"] = kind
-    result["pyq"] = _related_pyq(question) if kind is None else []
+    coverage = retrieve.no_coverage_verdict(question, result.get("passages", []), cfg)
+    crag_label = (result.get("evidence") or {}).get("label")
+    not_covered = crag_label == "IRRELEVANT" or coverage["not_covered"]
+    result["coverage"] = coverage
+    result["not_covered"] = not_covered
+    if not_covered:
+        # Junk search matches are diagnostics, not evidence. Do not expose them
+        # to the student or any answer-generation prompt.
+        suppressed = len(result.get("passages") or [])
+        result["passages"] = []
+        result["diagrams"] = []
+        result["pyq"] = []
+        evidence = dict(result.get("evidence") or {})
+        # A search that found nothing stays EMPTY. Only a result whose rows
+        # were suppressed as junk is relabelled, and the grader's own label
+        # is kept alongside so the two signals are never conflated.
+        if suppressed and evidence.get("label") != "IRRELEVANT":
+            evidence["crag_label"] = evidence.get("label")
+            evidence["label"] = "IRRELEVANT"
+        elif not evidence.get("label"):
+            evidence["label"] = "EMPTY"
+        result["evidence"] = evidence
+        result["suppressed_passages"] = suppressed
+        result["not_covered_message"] = "These notes do not cover this question."
+    else:
+        result["pyq"] = _related_pyq(question) if kind is None else []
     result["elapsed_ms"] = round((time.monotonic() - started) * 1000)
     _metrics_inc("retrieval_latency_ms", result["elapsed_ms"])
     return result
@@ -1172,6 +1197,10 @@ class Handler(BaseHTTPRequestHandler):
         from .tracker import log_query
         log_query(question, hits, "answer")
         out = {**res, "question": question, "answer": None}
+        if res.get("not_covered"):
+            out["answer"] = res["not_covered_message"]
+            self._json(out)
+            return
         if not (cfg.get("llm_base_url") or "").strip():
             out["note"] = ("no LLM endpoint configured — passages only; set "
                            "llm_base_url via POST /api/config or config.json")
@@ -1254,6 +1283,10 @@ class Handler(BaseHTTPRequestHandler):
         send("context", res)
         from .tracker import log_query
         log_query(question, hits, "chat")
+        if res.get("not_covered"):
+            send("delta", {"t": res["not_covered_message"]})
+            send("done", {"not_covered": True, "pyq_choice": []})
+            return
         if not (cfg.get("llm_base_url") or "").strip():
             send("no_llm", {"message": "No LLM endpoint configured — showing "
                           "retrieved passages only. Set it in ⚙ Settings."})
