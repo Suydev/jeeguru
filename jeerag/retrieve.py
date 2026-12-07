@@ -463,6 +463,34 @@ def evidence_hits(hits):
     ]
 
 
+def relevance_floor_hits(question: str, hits, cfg: dict | None = None):
+    """Keep only passages strong enough to expose as answer evidence.
+
+    ``no_coverage_verdict`` answers a set-level question: whether at least one
+    retrieved row proves that the corpus covers the question. That is not
+    enough for the Sources panel, because weak tail rows can sit beside one
+    strong row and appear under "Also retrieved". Apply the same calibrated
+    per-row floor here before passages reach the prompt or student UI.
+
+    Rows from older callers that carry no score/provenance are retained: there
+    is no honest signal with which to grade them. Topic guesses are always
+    removed by ``evidence_hits`` first.
+    """
+    cfg = cfg or config.load()
+    rows = evidence_hits(list(hits or []))
+    terms = _topic_terms_for_verdict(question)
+    if not terms:
+        return rows
+    try:
+        floor = float(cfg.get("retrieval_min_bm25_strong", -9.0))
+    except (TypeError, ValueError):
+        floor = -9.0
+    return [
+        hit for hit in rows
+        if _ungradable_hit(hit) or _strong_hit(hit, terms, floor)
+    ]
+
+
 def related_pyq(question: str, k: int = 12, limit: int = 3):
     """Return structured question-bank records related to ``question``.
 

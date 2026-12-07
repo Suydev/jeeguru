@@ -575,6 +575,25 @@ def answer_retrieval(question: str, cfg: dict, body: dict, on_progress=None,
         if agent_res:
             agent_res["mode"] = mode
             agent_res["kind"] = kind
+            before = list(agent_res.get("passages") or [])
+            agent_res["passages"] = retrieve.relevance_floor_hits(
+                question, before, cfg)
+            allowed = {(p.get("file"), p.get("page"))
+                       for p in agent_res["passages"]}
+            agent_res["diagrams"] = [
+                d for d in (agent_res.get("diagrams") or [])
+                if (d.get("file"), d.get("page")) in allowed
+            ]
+            agent_res["suppressed_below_relevance_floor"] = (
+                len(before) - len(agent_res["passages"]))
+            coverage = retrieve.no_coverage_verdict(
+                question, agent_res["passages"], cfg)
+            agent_res["coverage"] = coverage
+            agent_res["not_covered"] = coverage["not_covered"]
+            if coverage["not_covered"]:
+                agent_res["pyq"] = []
+                agent_res["not_covered_message"] = (
+                    "These notes do not cover this question.")
             agent_res["elapsed_ms"] = round((time.monotonic() - started) * 1000)
             _metrics_inc("retrieval_latency_ms", agent_res["elapsed_ms"])
             return agent_res
@@ -596,6 +615,17 @@ def answer_retrieval(question: str, cfg: dict, body: dict, on_progress=None,
                   "warning": "Advanced retrieval was unavailable; showing keyword matches."}
     result["mode"] = mode
     result["kind"] = kind
+    before_floor = list(result.get("passages") or [])
+    result["passages"] = retrieve.relevance_floor_hits(
+        question, before_floor, cfg)
+    allowed_pages = {(p.get("file"), p.get("page"))
+                     for p in result["passages"]}
+    result["diagrams"] = [
+        d for d in (result.get("diagrams") or [])
+        if (d.get("file"), d.get("page")) in allowed_pages
+    ]
+    result["suppressed_below_relevance_floor"] = (
+        len(before_floor) - len(result["passages"]))
     coverage = retrieve.no_coverage_verdict(question, result.get("passages", []), cfg)
     crag_label = (result.get("evidence") or {}).get("label")
     not_covered = crag_label == "IRRELEVANT" or coverage["not_covered"]
