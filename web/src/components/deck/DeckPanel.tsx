@@ -38,6 +38,12 @@ import {
   type DeckCardId,
   type DeckSnapshot,
 } from '@/lib/deckTypes'
+import {
+  buildDeckView,
+  type DeckGroup,
+  type DeckSortMode,
+  type DeckViewMode,
+} from '@/lib/deckViews'
 
 export interface DeckPanelProps {
   open: boolean
@@ -161,20 +167,85 @@ function StatHeader({ snapshot, remaining }: { snapshot: DeckSnapshot; remaining
   )
 }
 
+const VIEW_TABS: [DeckViewMode, string][] = [
+  ['list', 'Due queue'],
+  ['chapter', 'Chapter'],
+  ['test', 'Test'],
+]
+const SORTS: [DeckSortMode, string][] = [
+  ['newest', 'Newest'],
+  ['chapter', 'Chapter A–Z'],
+  ['revised', 'Most revised'],
+]
+
+function ViewControls(p: {
+  mode: DeckViewMode
+  sort: DeckSortMode
+  query: string
+  onMode: (m: DeckViewMode) => void
+  onSort: (s: DeckSortMode) => void
+  onQuery: (q: string) => void
+}) {
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      <div className="flex gap-1 rounded-lg border border-border bg-panel p-1" role="tablist" data-testid="deck-view-tabs">
+        {VIEW_TABS.map(([key, label]) => (
+          <button
+            key={key}
+            type="button"
+            role="tab"
+            aria-selected={p.mode === key}
+            onClick={() => p.onMode(key)}
+            data-view={key}
+            className={cn(
+              'min-h-9 whitespace-nowrap rounded-md px-2.5 text-meta font-medium transition-colors duration-state',
+              p.mode === key ? 'bg-raised text-foreground' : 'text-ink-2 hover:bg-raised/70',
+            )}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      <select
+        value={p.sort}
+        onChange={(e) => p.onSort(e.target.value as DeckSortMode)}
+        aria-label="Sort cards"
+        data-testid="deck-sort"
+        className="min-h-9 rounded-lg border border-border bg-panel px-2 text-meta text-foreground"
+      >
+        {SORTS.map(([key, label]) => (
+          <option key={key} value={key}>{label}</option>
+        ))}
+      </select>
+      <input
+        type="search"
+        value={p.query}
+        onChange={(e) => p.onQuery(e.target.value)}
+        placeholder="Search questions or chapters"
+        aria-label="Search the deck"
+        data-testid="deck-search"
+        className="min-h-11 w-full basis-full rounded-lg border border-border bg-panel px-2.5 text-meta text-foreground placeholder:text-ink-3"
+      />
+    </div>
+  )
+}
+
 function DueList({
   cards,
   activeId,
   onPick,
+  title = 'Due queue',
 }: {
   cards: DeckCard[]
   activeId?: DeckCardId
   onPick: (id: DeckCardId) => void
+  title?: string
 }) {
   if (cards.length === 0) return null
   return (
     <div className="rounded-lg border border-border bg-panel" data-testid="deck-list">
       <div className="border-b border-border px-3 py-2 text-meta font-medium text-ink-2">
-        Due queue
+        {title}
       </div>
       <ul className="max-h-44 overflow-y-auto p-1">
         {cards.map((card) => {
@@ -205,6 +276,40 @@ function DueList({
           )
         })}
       </ul>
+    </div>
+  )
+}
+
+function GroupedDueList({
+  groups,
+  activeId,
+  onPick,
+}: {
+  groups: DeckGroup[]
+  activeId?: DeckCardId
+  onPick: (id: DeckCardId) => void
+}) {
+  return (
+    <div className="space-y-2" aria-label="Grouped deck cards">
+      {groups.map((group) => (
+        <section key={group.key} data-testid="deck-group" data-group={group.key}>
+          <DueList
+            cards={group.cards}
+            activeId={activeId}
+            onPick={onPick}
+            title={`${group.key} · ${plural(group.cards.length, 'card')}`}
+          />
+        </section>
+      ))}
+    </div>
+  )
+}
+
+function NoSearchResults({ query }: { query: string }) {
+  return (
+    <div className="rounded-lg border border-border bg-panel px-4 py-5 text-center" data-testid="deck-search-empty">
+      <p className="text-ui font-medium text-foreground">No matching cards</p>
+      <p className="mt-1 text-meta text-ink-2">Nothing matched “{query.trim()}”.</p>
     </div>
   )
 }
@@ -433,6 +538,17 @@ function DeckPanelInner({ open, onOpenChange }: DeckPanelProps) {
   const [reviewed, setReviewed] = useState(0)
   const [toast, setToast] = useState<ToastState>(null)
   const [cleared, setCleared] = useState(false)
+  const [mode, setMode] = useState<DeckViewMode>('list')
+  const [sort, setSort] = useState<DeckSortMode>('newest')
+  const [query, setQuery] = useState('')
+  const view = useMemo(
+    () => (
+      mode === 'list' && sort === 'newest' && !query.trim()
+        ? null
+        : buildDeckView(queue, mode, sort, query)
+    ),
+    [queue, mode, sort, query],
+  )
 
   const load = useCallback(async () => {
     setState({ tag: 'loading' })
@@ -564,7 +680,31 @@ function DeckPanelInner({ open, onOpenChange }: DeckPanelProps) {
     return (
       <>
         <StatHeader snapshot={state.snapshot} remaining={queue} />
-        <DueList cards={queue} activeId={active?.id} onPick={pick} />
+        {queue.length > 0 && (
+          <ViewControls
+            mode={mode}
+            sort={sort}
+            query={query}
+            onMode={setMode}
+            onSort={setSort}
+            onQuery={setQuery}
+          />
+        )}
+        {view?.groups ? (
+          view.groups.length > 0 ? (
+            <GroupedDueList groups={view.groups} activeId={active?.id} onPick={pick} />
+          ) : (
+            <NoSearchResults query={query} />
+          )
+        ) : view ? (
+          view.cards.length > 0 ? (
+            <DueList cards={view.cards} activeId={active?.id} onPick={pick} />
+          ) : (
+            <NoSearchResults query={query} />
+          )
+        ) : (
+          <DueList cards={queue} activeId={active?.id} onPick={pick} />
+        )}
         {active ? (
           <FlashCard
             card={active}
