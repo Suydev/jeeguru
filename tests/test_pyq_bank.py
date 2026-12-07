@@ -72,6 +72,40 @@ class TinyBankTests(unittest.TestCase):
         self.assertEqual([r["qid"] for r in fts], ["match"])
         con.close()
 
+    def test_image_refs_survive_display_html_but_not_search_text(self):
+        image = "img/abcdef1234567890.webp"
+        bad = "https://example.invalid/not-local.webp"
+        record = {
+            "id": "imagey", "exam": "jee-main", "sourceExam": "jee-main",
+            "paperKey": "jee-main-2020-image-test", "paperTitle": "Image Test",
+            "year": 2020, "date": "2020-01-01T00:00:00.000Z", "shift": 1,
+            "session": 1, "paper": None, "number": 1, "subject": "physics",
+            "chapter": "Optics", "chapterId": "optics", "topic": "Ray optics",
+            "topicId": "ray-optics", "unit": "Optics", "type": "mcq",
+            "difficulty": "easy", "marks": 4, "negMarks": 1,
+            "content": f"<p>See</p><img src=\"{image}\" srcset=\"{image} 2x\" data-orsrc=\"{image}\" style=\"width:1px\"><img src=\"{bad}\">",
+            "options": [{"id": "A", "text": f"<img src=\"{image}\" alt=\"ignored\">"},
+                         {"id": "B", "text": "B text"}],
+            "correct": ["B"], "answer": None, "answerSpec": None,
+            "solution": f"<p>Solution</p><img src=\"{image}\" loading=\"lazy\">",
+            "sourceUrl": "", "images": [], "source": "tiny", "tags": [],
+        }
+        (self.root / "papers" / "tiny.json").write_text(json.dumps({"imagey": record}))
+        stats = pyq_bank.ingest(self.root, self.db)
+        self.assertEqual(stats["rows_total"], 1)
+        self.assertEqual(stats["images_stripped"], 1)
+        q = pyq_bank.get_question("imagey", self.db)
+        self.assertIn(f'<img src="{image}">', q["stem_html"])
+        self.assertIn(f'<img src="{image}">', q["solution_html"])
+        self.assertEqual(q["options"][0]["html"], f'<img src="{image}">')
+        self.assertNotIn("srcset", q["stem_html"])
+        self.assertNotIn("data-orsrc", q["stem_html"])
+        self.assertNotIn("https://", q["stem_html"])
+        self.assertNotIn("<img", q["stem_text"])
+        self.assertNotIn("<img", q["solution_text"])
+        self.assertEqual(q["imageRefs"], [image])
+        self.assertTrue(q["has_image"])
+
 
 class RealBankTests(unittest.TestCase):
     def test_q46_anchor_is_complete_bonus_and_flagged(self):
@@ -83,6 +117,46 @@ class RealBankTests(unittest.TestCase):
             self.assertIn(value, compact)
         self.assertEqual(q["answer_text"], "BONUS")
         self.assertTrue(q["lint_flags"])
+
+    def test_real_bank_image_refs_cover_stem_solution_and_options(self):
+        anchors = {
+            "Rzw8UTlKrlh1v0gh": "stem_html",
+            "PlmdyG2bKwMy7oRx": "solution_html",
+            "0Suq8v7ysInTEviK": "options",
+        }
+        for qid, field in anchors.items():
+            with self.subTest(qid=qid):
+                q = pyq_bank.get_question(qid, Path("data/index.db"))
+                self.assertIsNotNone(q)
+                self.assertTrue(q["imageRefs"])
+                self.assertTrue(all(ref.startswith("img/") and ref.endswith(".webp") for ref in q["imageRefs"]))
+                if field == "options":
+                    self.assertTrue(any("<img src=\"img/" in (opt.get("html") or "") for opt in q["options"]))
+                else:
+                    self.assertIn("<img src=\"img/", q[field])
+                self.assertNotIn("<img", q["stem_text"])
+
+    def test_full_bank_image_ref_coverage_and_gap_anchor(self):
+        con = sqlite3.connect("data/index.db")
+        total = con.execute("SELECT COUNT(*) FROM questions").fetchone()[0]
+        with_refs = con.execute("SELECT COUNT(*) FROM questions WHERE image_refs NOT IN ('[]','')").fetchone()[0]
+        self.assertEqual(total, 19100)
+        self.assertGreaterEqual(with_refs, 5000)
+        q = pyq_bank.get_question("PVj9lnQsnNNTeGT1", Path("data/index.db"))
+        self.assertIn("no_correct_option", q["gapFlags"])
+        self.assertIn("no_correct_option", q["gap_flags"])
+        con.close()
+
+    def test_q46_anchor_values_and_crossfill_count(self):
+        con = sqlite3.connect("data/index.db")
+        self.assertEqual(con.execute("SELECT value FROM questions_build WHERE key='answers_crossfilled'").fetchone()[0], "5")
+        q = pyq_bank.get_question("m6srn3o2", Path("data/index.db"))
+        self.assertEqual(q["answer_text"], "BONUS")
+        self.assertEqual(q["answerSpec"], {"kind": "text", "text": "BONUS"})
+        compact = q["stem_text"].replace(" ", "")
+        for value in ("6.67\\times10^{-19}", "9.6\\times10^{-10}", "19.2\\times10^{-27}"):
+            self.assertIn(value, compact)
+        con.close()
 
     def test_related_pyq_returns_bank_records_not_ocr_chunks(self):
         hits = retrieve.related_pyq("positive negative ions charges electrostatic gravitational force", limit=10)

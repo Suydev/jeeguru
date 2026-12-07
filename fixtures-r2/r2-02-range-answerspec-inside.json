@@ -1,0 +1,118 @@
+{
+  "fixture": "r2-02-range-answerspec-inside",
+  "covers": "Real full-bank range answerSpec (Round 0 §8 deferred): range [5.0,5.01] inclusive, picked 5.005 falls inside; record marks wins; partial/mode from marking.json 2018 year rule if present else default.",
+  "qid": "M1C4nUK0ArFZSrnN",
+  "source": {
+    "paperKey": "jee-advanced-2018-paper-1-offline",
+    "number": 42
+  },
+  "record": {
+    "qid": "M1C4nUK0ArFZSrnN",
+    "exam": "jee-advanced",
+    "sourceExam": "jee-advanced",
+    "paperKey": "jee-advanced-2018-paper-1-offline",
+    "paperTitle": "JEE Advanced 2018 Paper 1 Offline",
+    "year": 2018,
+    "date": "2018-05-19T21:00:00.000Z",
+    "shift": null,
+    "session": 1,
+    "paper": 1,
+    "number": 42,
+    "subject": "physics",
+    "chapter": "Waves",
+    "chapterId": "waves",
+    "topic": "Doppler Effect",
+    "topicId": "doppler-effect",
+    "type": "integer",
+    "difficulty": "medium",
+    "marks": 3.0,
+    "negMarks": 0.0,
+    "stemHtml": "Two men are walking along a horizontal straight line in the same direction. The man in front walks at a speed $1.0\\mathit{m}\\mathit{s}^{- 1}$ and the man behind walks at a speed $2.0\\mathit{m}\\mathit{s}^{- 1}.$ A third man is standing at a height $12$ $\\mathit{m}$ above the same horizontal line such that all three men are in a vertical  plane. The two walking men are blowing identical whistles which emit a sound of frequency $1430$ $\\mathit{H}\\mathit{z}$.  The speed of sound in air is $330\\mathit{m}\\mathit{s}^{- 1}.$ At the instant, when the moving men are $10$ $\\mathit{m}$ apart, the stationary man is equidistant from them. The frequency of beats in $\\mathit{H}\\mathit{z},$ heard by the stationary man at this instant, is _____________. ",
+    "stemText": "Two men are walking along a horizontal straight line in the same direction. The man in front walks at a speed $1.0\\mathit{m}\\mathit{s}^{- 1}$ and the man behind walks at a speed $2.0\\mathit{m}\\mathit{s}^{- 1}.$ A third man is standing at a height $12$ $\\mathit{m}$ above the same horizontal line such that all three men are in a vertical plane. The two walking men are blowing identical whistles which emit a sound of frequency $1430$ $\\mathit{H}\\mathit{z}$. The speed of sound in air is $330\\mathit{m}\\mathit{s}^{- 1}.$ At the instant, when the moving men are $10$ $\\mathit{m}$ apart, the stationary man is equidistant from them. The frequency of beats in $\\mathit{H}\\mathit{z},$ heard by the stationary man at this instant, is _____________.",
+    "options": [],
+    "correct": [],
+    "answer": "5.00TO5.01",
+    "answerSpec": {
+      "kind": "range",
+      "min": 5.0,
+      "max": 5.01
+    },
+    "solutionHtml": "<p>At the instant considered, the stationary man is 12 m above the midpoint of the 10 m gap, so each walking man is $\\sqrt{1}2^{2}+\\frac{{}\\,^{2}}{5}=13\\text{m}$ from him, and the line to him makes angle $\\mathit{t}$ with the road, $\\cos \\mathit{t}=5\\frac{1}{3}$.</p>\n<img src=\"img/536dd768eb6d7576.webp\">\n<p>The man behind (A, $2.0\\text{m s}^{- 1}$) approaches the listener with velocity component $2\\cos \\mathit{t}=10\\frac{1}{3}\\text{m s}^{- 1}$; the man in front (B, $1.0\\text{m s}^{- 1}$) recedes with component $5\\frac{1}{3}\\text{m s}^{- 1}$. The listener is at rest, so</p>\n<p>$\\mathit{f}_{\\mathit{A}}=1430\\times 330330\\frac{-}{\\frac{{}^{10}}{{}_{13}}}=1430\\times 429042\\frac{8}{0},\\mathit{f}\\,_{\\mathit{B}}=1430\\times 330330\\frac{+}{\\frac{{}^{5}}{{}_{13}}}=1430\\times 429042\\frac{9}{5}$</p>\n<p>$\\mathit{f}_{\\mathit{A}}- \\mathit{f}\\,_{\\mathit{B}}=1430\\times 4290142\\frac{8}{0}- 142\\frac{9}{5}=1430\\times 4290\\times 154280\\times 42\\frac{9}{5}\\approx 5.006\\text{Hz}$</p>\n<p>To two decimal places this is 5.00 (truncated) or 5.01 (rounded).</p>\n<p>Hence, the answer is 5.01.</p>",
+    "imageRefs": [
+      "img/536dd768eb6d7576.webp"
+    ],
+    "gapFlags": []
+  },
+  "bankRecord": {
+    "id": "M1C4nUK0ArFZSrnN",
+    "exam": "jee-advanced",
+    "sourceExam": "jee-advanced",
+    "paperKey": "jee-advanced-2018-paper-1-offline",
+    "paperTitle": "JEE Advanced 2018 Paper 1 Offline",
+    "year": 2018,
+    "date": "2018-05-19T21:00:00.000Z",
+    "shift": null,
+    "session": 1,
+    "paper": 1,
+    "subject": "physics",
+    "chapter": "Waves",
+    "chapterId": "waves",
+    "chapterGroup": "mechanics",
+    "unit": "Wave Optics",
+    "topic": "Doppler Effect",
+    "topicId": "doppler-effect",
+    "type": "integer",
+    "marks": 3,
+    "negMarks": 0,
+    "difficulty": "medium",
+    "content": "Two men are walking along a horizontal straight line in the same direction. The man in front walks at a speed $1.0\\mathit{m}\\mathit{s}^{- 1}$ and the man behind walks at a speed $2.0\\mathit{m}\\mathit{s}^{- 1}.$ A third man is standing at a height $12$ $\\mathit{m}$ above the same horizontal line such that all three men are in a vertical  plane. The two walking men are blowing identical whistles which emit a sound of frequency $1430$ $\\mathit{H}\\mathit{z}$.  The speed of sound in air is $330\\mathit{m}\\mathit{s}^{- 1}.$ At the instant, when the moving men are $10$ $\\mathit{m}$ apart, the stationary man is equidistant from them. The frequency of beats in $\\mathit{H}\\mathit{z},$ heard by the stationary man at this instant, is _____________. ",
+    "options": [],
+    "correct": [],
+    "answer": "5.00TO5.01",
+    "answerSpec": {
+      "kind": "range",
+      "min": 5.0,
+      "max": 5.01
+    },
+    "solution": "<p>At the instant considered, the stationary man is 12 m above the midpoint of the 10 m gap, so each walking man is $\\sqrt{1}2^{2}+\\frac{{}\\,^{2}}{5}=13\\text{m}$ from him, and the line to him makes angle $\\mathit{t}$ with the road, $\\cos \\mathit{t}=5\\frac{1}{3}$.</p>\n<img src=\"img/536dd768eb6d7576.webp\" data-orsrc=\"img/536dd768eb6d7576.webp\" loading=\"lazy\" style=\"max-width: 100%;height: auto;display: block;margin: 0 auto;max-height: 60vh\" alt=\"JEE Advanced 2018 Paper 1 Offline Physics - Waves Question 41 English Explanation\" srcset=\"img/536dd768eb6d7576.webp\" sizes=\"(max-width: 767px) 100vw, 720px\" decoding=\"async\">\n<p>The man behind (A, $2.0\\text{m s}^{- 1}$) approaches the listener with velocity component $2\\cos \\mathit{t}=10\\frac{1}{3}\\text{m s}^{- 1}$; the man in front (B, $1.0\\text{m s}^{- 1}$) recedes with component $5\\frac{1}{3}\\text{m s}^{- 1}$. The listener is at rest, so</p>\n<p>$\\mathit{f}_{\\mathit{A}}=1430\\times 330330\\frac{-}{\\frac{{}^{10}}{{}_{13}}}=1430\\times 429042\\frac{8}{0},\\mathit{f}\\,_{\\mathit{B}}=1430\\times 330330\\frac{+}{\\frac{{}^{5}}{{}_{13}}}=1430\\times 429042\\frac{9}{5}$</p>\n<p>$\\mathit{f}_{\\mathit{A}}- \\mathit{f}\\,_{\\mathit{B}}=1430\\times 4290142\\frac{8}{0}- 142\\frac{9}{5}=1430\\times 4290\\times 154280\\times 42\\frac{9}{5}\\approx 5.006\\text{Hz}$</p>\n<p>To two decimal places this is 5.00 (truncated) or 5.01 (rounded).</p>\n<p>Hence, the answer is 5.01.</p>",
+    "solutionType": "source",
+    "source": "examside",
+    "sourceUrl": "https://questions.examside.com/past-years/year-wise/jee/jee-advanced/jee-advanced-2018-paper-1-offline/M1C4nUK0ArFZSrnN",
+    "tags": [],
+    "number": 42
+  },
+  "picked": {
+    "kind": "numeric",
+    "value": "5.005"
+  },
+  "expected": {
+    "status": "correct",
+    "isCorrect": true,
+    "isPartial": false,
+    "score": 3,
+    "maxScore": 3,
+    "correct": {
+      "kind": "range",
+      "min": 5.0,
+      "max": 5.01
+    },
+    "marking": {
+      "full": {
+        "value": 3,
+        "source": "record.marks"
+      },
+      "negative": {
+        "value": 0,
+        "source": "record.negMarks"
+      },
+      "partial": {
+        "value": [],
+        "source": "marking.json:jee-advanced.default.integer.partial"
+      },
+      "mode": {
+        "value": "tiered",
+        "source": "marking.json:jee-advanced.default.integer.mode"
+      }
+    }
+  }
+}

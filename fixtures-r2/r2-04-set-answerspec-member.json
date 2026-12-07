@@ -1,0 +1,123 @@
+{
+  "fixture": "r2-04-set-answerspec-member",
+  "covers": "Real full-bank set answerSpec: values [6.0,7.0], picked 7 is a member so correct.",
+  "qid": "1ky7cx8p2",
+  "source": {
+    "paperKey": "jee-advanced-2014-paper-1-offline",
+    "number": 19
+  },
+  "record": {
+    "qid": "1ky7cx8p2",
+    "exam": "jee-advanced",
+    "sourceExam": "jee-advanced",
+    "paperKey": "jee-advanced-2014-paper-1-offline",
+    "paperTitle": "JEE Advanced 2014 Paper 1 Offline",
+    "year": 2014,
+    "date": "2014-05-24T21:00:00.000Z",
+    "shift": null,
+    "session": 1,
+    "paper": 1,
+    "number": 19,
+    "subject": "chemistry",
+    "chapter": "Salt Analysis",
+    "chapterId": "salt-analysis",
+    "topic": "Systematic Analysis of Cations",
+    "topicId": "systematic-analysis-of-cations",
+    "type": "integer",
+    "difficulty": "easy",
+    "marks": 3.0,
+    "negMarks": 0.0,
+    "stemHtml": "Among PbS, CuS, HgS, MnS, Ag<sub>2</sub>S, NiS, CoS, Bi<sub>2</sub>S<sub>3</sub> and SnS<sub>2</sub> the total number of black coloured sulphides is ",
+    "stemText": "Among PbS, CuS, HgS, MnS, Ag2S, NiS, CoS, Bi2S3 and SnS2 the total number of black coloured sulphides is",
+    "options": [],
+    "correct": [],
+    "answer": "6OR7",
+    "answerSpec": {
+      "kind": "set",
+      "values": [
+        6.0,
+        7.0
+      ]
+    },
+    "solutionHtml": "<p>Colours of the sulphides as precipitated:</p>\n<p>$\\mathrm{PbS}$, $\\mathrm{CuS}$, $\\mathrm{HgS}$, $\\mathrm{Ag}_{2}S$, $\\mathrm{NiS}$ and $\\mathrm{CoS}$ are black, which makes 6.</p>\n<p>$\\mathrm{Bi}_{2}S\\,_{3}$ is dark brown to brownish-black; counting it as black raises the total to 7.</p>\n<p>$\\mathrm{MnS}$ is buff (flesh-pink) and $\\mathrm{SnS}_{2}$ is yellow, so neither is black.</p>\n<p>The number of black sulphides is therefore 6, or 7 if $\\mathrm{Bi}_{2}S\\,_{3}$ is taken as black.</p>\n<p>Hence, the answer is 6.</p>",
+    "imageRefs": [],
+    "gapFlags": []
+  },
+  "bankRecord": {
+    "id": "1ky7cx8p2",
+    "exam": "jee-advanced",
+    "sourceExam": "jee-advanced",
+    "paperKey": "jee-advanced-2014-paper-1-offline",
+    "paperTitle": "JEE Advanced 2014 Paper 1 Offline",
+    "year": 2014,
+    "date": "2014-05-24T21:00:00.000Z",
+    "shift": null,
+    "session": 1,
+    "paper": 1,
+    "subject": "chemistry",
+    "chapter": "Salt Analysis",
+    "chapterId": "salt-analysis",
+    "chapterGroup": "inorganic-chemistry",
+    "unit": "Qualitative Analysis",
+    "topic": "Systematic Analysis of Cations",
+    "topicId": "systematic-analysis-of-cations",
+    "type": "integer",
+    "marks": 3,
+    "negMarks": 0,
+    "difficulty": "easy",
+    "content": "Among PbS, CuS, HgS, MnS, Ag<sub>2</sub>S, NiS, CoS, Bi<sub>2</sub>S<sub>3</sub> and SnS<sub>2</sub> the total number of black coloured sulphides is ",
+    "options": [],
+    "correct": [],
+    "answer": "6OR7",
+    "answerSpec": {
+      "kind": "set",
+      "values": [
+        6.0,
+        7.0
+      ]
+    },
+    "solution": "<p>Colours of the sulphides as precipitated:</p>\n<p>$\\mathrm{PbS}$, $\\mathrm{CuS}$, $\\mathrm{HgS}$, $\\mathrm{Ag}_{2}S$, $\\mathrm{NiS}$ and $\\mathrm{CoS}$ are black, which makes 6.</p>\n<p>$\\mathrm{Bi}_{2}S\\,_{3}$ is dark brown to brownish-black; counting it as black raises the total to 7.</p>\n<p>$\\mathrm{MnS}$ is buff (flesh-pink) and $\\mathrm{SnS}_{2}$ is yellow, so neither is black.</p>\n<p>The number of black sulphides is therefore 6, or 7 if $\\mathrm{Bi}_{2}S\\,_{3}$ is taken as black.</p>\n<p>Hence, the answer is 6.</p>",
+    "solutionType": "source",
+    "images": [],
+    "source": "examside",
+    "sourceUrl": "https://questions.examside.com/past-years/year-wise/jee/jee-advanced/jee-advanced-2014-paper-1-offline/1ky7cx8p2",
+    "tags": [],
+    "number": 19
+  },
+  "picked": {
+    "kind": "numeric",
+    "value": "7"
+  },
+  "expected": {
+    "status": "correct",
+    "isCorrect": true,
+    "isPartial": false,
+    "score": 3,
+    "maxScore": 3,
+    "correct": {
+      "kind": "set",
+      "values": [
+        6.0,
+        7.0
+      ]
+    },
+    "marking": {
+      "full": {
+        "value": 3,
+        "source": "record.marks"
+      },
+      "negative": {
+        "value": 0,
+        "source": "record.negMarks"
+      },
+      "partial": {
+        "value": [],
+        "source": "marking.json:jee-advanced.years.2014.integer.partial"
+      },
+      "mode": {
+        "value": "tiered",
+        "source": "marking.json:jee-advanced.years.2014.integer.mode"
+      }
+    }
+  }
+}

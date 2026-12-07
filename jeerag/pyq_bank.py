@@ -8,6 +8,7 @@ questions.  Run it with ``python -m jeerag.pyq_bank``.
 from __future__ import annotations
 
 import argparse
+from html.parser import HTMLParser
 import html
 import json
 import re
@@ -27,6 +28,32 @@ _BREAK_RE = re.compile(r"<(?:br\s*/?|/p|/div|/li)>\s*", re.I)
 _TAG_RE = re.compile(r"<[^>]+>", re.S)
 _SPACE_RE = re.compile(r"[ \t\f\v]+")
 _TOKEN_RE = re.compile(r"[a-z0-9]+", re.I)
+# Canonical bank diagram ref is img/<id>.webp (Round 0 contract §5). ~150 source
+# records still carry an img/<id>.svg src; we rewrite those to img/<id>.webp rather
+# than drop them (asset existence is for Round 1 to confirm; see ROUND-2-RESULTS.md)
+# (SVG wrapping is rejected in PYQ-DRILL-PLAN.md §B). Any other source is non-canonical
+# and dropped+counted.
+_IMAGE_SRC_RE = re.compile(r"^img/([A-Za-z0-9_-]+)\.(?:webp|svg)$")
+_ALLOWED_TAGS = {
+    "a", "b", "blockquote", "br", "code", "col", "colgroup", "div", "em", "h2", "h3",
+    "h4", "h5", "hr", "i", "li", "ol", "p", "picture", "span", "strong", "sub",
+    "sup", "table", "tbody", "td", "tfoot", "th", "thead", "tr", "u", "ul", "img",
+}
+_VOID_TAGS = {"br", "col", "hr", "img"}
+_STRAY_LT_RE = re.compile(
+    r"<(?!!--|/?(?:" + "|".join(sorted(_ALLOWED_TAGS, key=len, reverse=True)) + r")(?=[\s/>]))", re.I)
+_ALLOWED_ATTRS = {
+    "a": {"href"},
+    "col": {"style"},
+    "div": {"style"},
+    "h2": {"style"},
+    "ol": {"start", "type"},
+    "span": {"class", "style"},
+    "table": {"border", "cellpadding", "cellspacing", "class", "style"},
+    "td": {"class", "colspan", "rowspan", "style"},
+    "th": {"class", "colspan", "rowspan", "style"},
+    "tr": {"style"},
+}
 
 # Named lint signals, seeded from pyq-bank/AUDIT.py's ARTIFACT expression and
 # extended with the specific reconstruction failures found during acquisition.
@@ -46,10 +73,175 @@ def _database_path() -> Path:
     return Path(config.load()["data_dir"]) / "index.db"
 
 
+class _DisplaySanitizer(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=False)
+        self.parts: list[str] = []
+        self.refs: list[dict[str, str]] = []
+        self.dropped_images = 0
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        tag = tag.lower()
+        if tag not in _ALLOWED_TAGS:
+            # Bank maths occasionally contains angle-bracket fragments that
+            # HTMLParser interprets as tags. Preserve them as inert text.
+            self.parts.append(html.escape(self.get_starttag_text() or f"<{tag}>", quote=False))
+            return
+        if tag == "img":
+            src = ""
+            for name, value in attrs:
+                if name and name.lower() == "src" and value:
+                    src = html.unescape(value).strip()
+                    break
+            match = _IMAGE_SRC_RE.fullmatch(src)
+            if not match:
+                self.dropped_images += 1
+                return
+            src = f"img/{match.group(1)}.webp"
+            self.refs.append({"ref": src})
+            self.parts.append(f'<img src="{html.escape(src, quote=True)}">')
+            return
+        out_attrs: list[str] = []
+        allowed = _ALLOWED_ATTRS.get(tag, set())
+        for name, value in attrs:
+            name = (name or "").lower()
+            if name not in allowed or name.startswith("data-") or value is None:
+                continue
+            value = html.unescape(value).strip()
+            if name == "href" and not (value.startswith("#") or value.startswith("/") or value.startswith("http://") or value.startswith("https://")):
+                continue
+            out_attrs.append(f'{name}="{html.escape(value, quote=True)}"')
+        suffix = (" " + " ".join(out_attrs)) if out_attrs else ""
+        self.parts.append(f"<{tag}{suffix}>")
+
+    def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        self.handle_starttag(tag, attrs)
+
+    def handle_endtag(self, tag: str) -> None:
+        tag = tag.lower()
+        if tag in _ALLOWED_TAGS and tag not in _VOID_TAGS:
+            self.parts.append(f"</{tag}>")
+        elif tag not in _ALLOWED_TAGS:
+            self.parts.append(html.escape(f"</{tag}>", quote=False))
+
+    def handle_data(self, data: str) -> None:
+        self.parts.append(html.escape(data, quote=False))
+
+    def handle_entityref(self, name: str) -> None:
+        self.parts.append(f"&{name};")
+
+    def handle_charref(self, name: str) -> None:
+        self.parts.append(f"&#{name};")
+
+
+def sanitize_display_html(value: str | None, location: str = "") -> tuple[str, list[dict[str, str]], int]:
+    """Keep the bank's display HTML subset and canonical image refs only."""
+    parser = _DisplaySanitizer()
+    try:
+        # Escape every "<" that does not open/close an allowed tag. Bank maths such as
+        # "0<A,B,C<\\frac" otherwise reads as an unterminated tag and HTMLParser drops it.
+        parser.feed(_STRAY_LT_RE.sub("&lt;", value or ""))
+        parser.close()
+    except Exception:
+        # HTMLParser is forgiving, but in the worst case preserve text only.
+        return html.escape(html_to_text(value), quote=False), [], len(_IMG_RE.findall(value or ""))
+    refs = []
+    for item in parser.refs:
+        item = dict(item)
+        if location:
+            item["location"] = location
+        refs.append(item)
+    return "".join(parser.parts), refs, parser.dropped_images
+
+
 def strip_images(value: str | None) -> tuple[str, int]:
-    """Remove unverifiable bank image tags and return (HTML, tag count)."""
+    """Remove image tags for search text generation and legacy callers."""
     value = value or ""
     return _IMG_RE.subn("", value)
+
+
+def _blank_answer(value: Any) -> bool:
+    if value in (None, [], {}):
+        return True
+    return not str(value).strip()
+
+
+def gap_flags_for_record(q: dict[str, Any], correct: Any | None = None, answer: Any | None = None,
+                         spec: Any | None = None) -> list[str]:
+    qtype = str(q.get("type") or "").lower()
+    flags: list[str] = []
+    if qtype in {"mcq", "mcqm"}:
+        options = q.get("options") or []
+        def _empty(opt: Any) -> bool:
+            raw = str((opt or {}).get("text") or "")
+            if html_to_text(raw).strip():
+                return False
+            # A diagram-only option is blank for drilling unless its image survives
+            # sanitisation as a canonical img/<id>.webp ref.
+            _, refs, _ = sanitize_display_html(raw)
+            return not refs
+        if not options or any(_empty(opt) for opt in options):
+            flags.append("no_option_text")
+        c = q.get("correct") if correct is None else correct
+        if not c:
+            flags.append("no_correct_option")
+    if qtype in {"integer", "numerical"}:
+        a = q.get("answer") if answer is None else answer
+        sp = q.get("answerSpec") if spec is None else spec
+        sp_missing = not sp or (isinstance(sp, dict) and sp.get("kind") in (None, "none"))
+        answer_missing = _blank_answer(a) or str(a).strip().lower() in {"solve it.", "solve it", "not available", "na", "n/a"}
+        if answer_missing and sp_missing:
+            flags.append("no_published_answer")
+    return flags
+
+
+def _merge_image_refs(*groups: list[dict[str, str]]) -> list[dict[str, str]]:
+    seen: set[tuple[str, str]] = set()
+    out: list[dict[str, str]] = []
+    for group in groups:
+        for item in group:
+            ref = item.get("ref") or ""
+            location = item.get("location") or ""
+            key = (ref, location)
+            if ref and key not in seen:
+                seen.add(key)
+                out.append(dict(item))
+    return out
+
+
+def image_refs_flat(value: Any) -> list[str]:
+    if isinstance(value, str):
+        try:
+            value = json.loads(value or "[]")
+        except json.JSONDecodeError:
+            return []
+    refs: list[str] = []
+    seen: set[str] = set()
+    for item in value or []:
+        ref = item.get("ref") if isinstance(item, dict) else str(item)
+        if ref and ref not in seen:
+            seen.add(ref)
+            refs.append(ref)
+    return refs
+
+
+def drill_payload(row: sqlite3.Row | dict[str, Any]) -> dict[str, Any]:
+    q = row_to_question(row)
+    return {
+        "qid": q["qid"], "exam": q.get("exam"), "sourceExam": q.get("source_exam"),
+        "paperKey": q.get("paper_key"), "paperTitle": q.get("paper_title"),
+        "year": q.get("year"), "date": q.get("date"), "shift": q.get("shift"),
+        "session": q.get("session"), "paper": q.get("paper"), "number": q.get("number"),
+        "subject": q.get("subject"), "chapter": q.get("chapter"), "chapterId": q.get("chapter_id"),
+        "topic": q.get("topic"), "topicId": q.get("topic_id"), "type": q.get("type"),
+        "difficulty": q.get("difficulty"), "marks": q.get("marks"), "negMarks": q.get("neg_marks"),
+        "stemHtml": q.get("stem_html"), "stemText": q.get("stem_text"),
+        "options": [{"id": o.get("id"), "text": o.get("html") or o.get("text") or "",
+                     "textPlain": o.get("text") or ""} for o in (q.get("options") or [])],
+        "correct": q.get("correct"), "answer": q.get("answer_text") or None,
+        "answerSpec": q.get("answer_spec") or None, "solutionHtml": q.get("solution_html"),
+        "imageRefs": q.get("imageRefs", []), "gapFlags": q.get("gapFlags", []),
+    }
 
 
 def html_to_text(value: str | None) -> str:
@@ -230,7 +422,16 @@ def _schema(con: sqlite3.Connection) -> None:
         source_url TEXT,
         has_image INTEGER NOT NULL DEFAULT 0,
         lint_flags TEXT NOT NULL DEFAULT '[]',
-        answer_source TEXT NOT NULL DEFAULT 'studio'
+        answer_source TEXT NOT NULL DEFAULT 'studio',
+        source_exam TEXT,
+        date TEXT,
+        session INTEGER,
+        paper INTEGER,
+        number INTEGER,
+        chapter_id TEXT,
+        topic_id TEXT,
+        image_refs TEXT NOT NULL DEFAULT '[]',
+        gap_flags TEXT NOT NULL DEFAULT '[]'
     );
     CREATE INDEX questions_filters ON questions(year, exam, subject, chapter, type);
     CREATE VIRTUAL TABLE questions_fts USING fts5(
@@ -267,7 +468,7 @@ def ingest(
     db_path.parent.mkdir(parents=True, exist_ok=True)
     con = sqlite3.connect(db_path)
     exams: Counter[str] = Counter()
-    flagged = images_stripped = crossfilled = 0
+    flagged = images_stripped = crossfilled = questions_with_image_refs = 0
     try:
         con.execute("BEGIN IMMEDIATE")
         _schema(con)
@@ -276,22 +477,25 @@ def ingest(
             if not qid:
                 raise ValueError("bank record has no id")
 
-            stem_html, n = strip_images(q.get("content"))
+            stem_html, stem_refs, n = sanitize_display_html(q.get("content"), "stem")
             images_stripped += n
-            solution_html, n = strip_images(q.get("solution"))
+            solution_html, solution_refs, n = sanitize_display_html(q.get("solution"), "solution")
             images_stripped += n
             clean_options = []
             option_lint_values = []
-            option_had_image = False
+            option_refs: list[dict[str, str]] = []
             for option in q.get("options") or []:
                 option = dict(option)
                 original = str(option.get("text") or "")
-                clean, n = strip_images(original)
+                location = f"option:{option.get('id') or ''}".rstrip(":")
+                clean, refs, n = sanitize_display_html(original, location)
                 images_stripped += n
-                option_had_image = option_had_image or bool(n)
-                option["text"] = html_to_text(clean)
+                stripped, _ = strip_images(original)
+                option["text"] = html_to_text(stripped)
+                option["html"] = clean
                 option_lint_values.append(original)
                 clean_options.append(option)
+                option_refs.extend(refs)
 
             flags = lint_flags(str(q.get("content") or ""),
                                *option_lint_values,
@@ -321,11 +525,12 @@ def ingest(
                 else:
                     answer = ""
 
-            stem_text = html_to_text(stem_html)
-            solution_text = html_to_text(solution_html)
-            has_image = bool(q.get("has_image") or q.get("images") or
-                             option_had_image or _IMG_RE.search(str(q.get("content") or "")) or
-                             _IMG_RE.search(str(q.get("solution") or "")))
+            stem_text = html_to_text(strip_images(stem_html)[0])
+            solution_text = html_to_text(strip_images(solution_html)[0])
+            image_refs = _merge_image_refs(stem_refs, option_refs, solution_refs)
+            questions_with_image_refs += bool(image_refs)
+            gap_flags = gap_flags_for_record(q, correct, answer, spec)
+            has_image = bool(image_refs)
             exam = str(q.get("exam") or q.get("sourceExam") or "")
             exams[exam] += 1
             row = (
@@ -340,8 +545,12 @@ def ingest(
                 str(answer), json.dumps(spec, ensure_ascii=False, separators=(",", ":")),
                 _pack_text(solution_html), _pack_text(solution_text), q.get("sourceUrl") or q.get("source_url") or "",
                 int(has_image), json.dumps(flags, separators=(",", ":")), source,
+                q.get("sourceExam") or exam, q.get("date"), q.get("session"),
+                q.get("paper"), q.get("number"), q.get("chapterId") or "", q.get("topicId") or "",
+                json.dumps(image_refs, ensure_ascii=False, separators=(",", ":")),
+                json.dumps(gap_flags, ensure_ascii=False, separators=(",", ":")),
             )
-            cur = con.execute("INSERT INTO questions VALUES (" + ",".join("?" * 26) + ")", row)
+            cur = con.execute("INSERT INTO questions VALUES (" + ",".join("?" * 35) + ")", row)
             con.execute("INSERT INTO questions_fts(rowid,stem_text,solution_text,subject,chapter,topic) "
                         "VALUES (?,?,?,?,?,?)",
                         (cur.lastrowid, stem_text, solution_text, q.get("subject") or "",
@@ -354,6 +563,7 @@ def ingest(
             "crossfill_skipped_unverified": skipped,
             "lint_flagged": flagged,
             "images_stripped": images_stripped,
+            "questions_with_image_refs": questions_with_image_refs,
             "paper_files": len(paper_files),
             "similarity_threshold": similarity_threshold,
             "storage": "zlib-compressed-display-fields",
@@ -392,28 +602,46 @@ def _fts_query(value: str, operator: str = "OR") -> str:
 
 def row_to_question(row: sqlite3.Row | dict[str, Any]) -> dict[str, Any]:
     data = dict(row)
-    return {
+    stem_html = _unpack_text(data.get("stem_html"))
+    stem_text = _unpack_text(data.get("stem_text"))
+    solution_html = _unpack_text(data.get("solution_html"))
+    solution_text = _unpack_text(data.get("solution_text"))
+    options = json.loads(data.get("options_json") or "[]")
+    correct = json.loads(data.get("correct_json") or "[]")
+    answer_spec = json.loads(data.get("answer_spec_json") or "{}")
+    image_refs = json.loads(data.get("image_refs") or "[]")
+    gap_flags = json.loads(data.get("gap_flags") or "[]")
+    source_exam = data.get("source_exam") or data.get("exam")
+    out = {
         "qid": data["qid"], "exam": data.get("exam"), "year": data.get("year"),
         "paper_key": data.get("paper_key"), "paper_title": data.get("paper_title"),
-        "shift": data.get("shift"), "subject": data.get("subject"),
-        "chapter": data.get("chapter"), "topic": data.get("topic"),
+        "source_exam": source_exam, "date": data.get("date"),
+        "shift": data.get("shift"), "session": data.get("session"), "paper": data.get("paper"),
+        "number": data.get("number"), "subject": data.get("subject"),
+        "chapter": data.get("chapter"), "chapter_id": data.get("chapter_id"),
+        "topic": data.get("topic"), "topic_id": data.get("topic_id"),
         "unit": data.get("unit"), "type": data.get("type"),
         "difficulty": data.get("difficulty"), "marks": data.get("marks"),
-        "neg_marks": data.get("neg_marks"), "stem_html": _unpack_text(data.get("stem_html")),
-        "stem_text": _unpack_text(data.get("stem_text")),
-        "options": json.loads(data.get("options_json") or "[]"),
-        "correct": json.loads(data.get("correct_json") or "[]"),
-        "answer_text": data.get("answer_text") or "",
-        "answer_spec": json.loads(data.get("answer_spec_json") or "{}"),
-        "solution_html": _unpack_text(data.get("solution_html")),
-        "solution_text": _unpack_text(data.get("solution_text")),
-        "solution_available": bool(_unpack_text(data.get("solution_text")).strip()),
+        "neg_marks": data.get("neg_marks"), "stem_html": stem_html, "stem_text": stem_text,
+        "options": options, "correct": correct,
+        "answer_text": data.get("answer_text") or "", "answer_spec": answer_spec,
+        "solution_html": solution_html, "solution_text": solution_text,
+        "solution_available": bool(solution_text.strip()),
         "source_url": data.get("source_url") or "",
         "has_image": bool(data.get("has_image")),
+        "image_refs": image_refs, "imageRefs": image_refs_flat(image_refs),
+        "gap_flags": gap_flags, "gapFlags": gap_flags,
         "lint_flags": json.loads(data.get("lint_flags") or "[]"),
         "answer_source": data.get("answer_source") or "studio",
         "score": data.get("score"),
     }
+    out.update({
+        "sourceExam": source_exam, "paperKey": out["paper_key"], "paperTitle": out["paper_title"],
+        "chapterId": out["chapter_id"], "topicId": out["topic_id"], "negMarks": out["neg_marks"],
+        "stemHtml": stem_html, "stemText": stem_text, "answerSpec": answer_spec,
+        "solutionHtml": solution_html, "solutionText": solution_text,
+    })
+    return out
 
 
 def search_questions(
@@ -472,6 +700,38 @@ def get_question(qid: str, db_path: Path | str | None = None) -> dict[str, Any] 
     try:
         row = con.execute("SELECT *, NULL score FROM questions WHERE qid=?", (qid,)).fetchone()
         return row_to_question(row) if row else None
+    finally:
+        con.close()
+
+
+def get_drill_question(qid: str, db_path: Path | str | None = None) -> dict[str, Any] | None:
+    """Round 0 contract question payload (contracts §1) for one qid, or None."""
+    path = Path(db_path) if db_path else _database_path()
+    con = sqlite3.connect(path)
+    con.row_factory = sqlite3.Row
+    try:
+        row = con.execute("SELECT *, NULL score FROM questions WHERE qid=?", (qid,)).fetchone()
+        return drill_payload(row) if row else None
+    finally:
+        con.close()
+
+
+def get_drill_questions(qids: Iterable[str], db_path: Path | str | None = None) -> list[dict[str, Any]]:
+    """Contract payloads for several qids, in the order given (missing qids skipped)."""
+    wanted = [str(q) for q in qids]
+    if not wanted:
+        return []
+    path = Path(db_path) if db_path else _database_path()
+    con = sqlite3.connect(path)
+    con.row_factory = sqlite3.Row
+    try:
+        found: dict[str, dict[str, Any]] = {}
+        for i in range(0, len(wanted), 500):
+            chunk = wanted[i:i + 500]
+            marks = ",".join("?" * len(chunk))
+            for row in con.execute(f"SELECT *, NULL score FROM questions WHERE qid IN ({marks})", chunk):
+                found[row["qid"]] = drill_payload(row)
+        return [found[q] for q in wanted if q in found]
     finally:
         con.close()
 
