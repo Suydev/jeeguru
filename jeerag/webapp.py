@@ -13,7 +13,7 @@ import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import parse_qs, quote, urlparse
+from urllib.parse import parse_qs, quote, unquote, urlparse
 
 from . import __version__
 from . import config, retrieve, advanced_retrieve, speech
@@ -743,6 +743,16 @@ def _max_tokens(cfg: dict):
         return None
 
 
+# Round 3: pasted multi-question input must survive end-to-end. The old
+# silent [:2000] slice is replaced by one generous, visible limit.
+QUESTION_MAX_CHARS = 20000
+
+
+def _too_long_message(question: str) -> str:
+    return (f"question too long ({len(question)} characters; limit "
+            f"{QUESTION_MAX_CHARS}). Split it into fewer questions per message.")
+
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *a):
         pass
@@ -954,6 +964,32 @@ class Handler(BaseHTTPRequestHandler):
             self._json({"passages": hits, "diagrams": diags,
                         "method": method, "reranked": reranked},
                        cache_control="public, max-age=300, s-maxage=300")
+        elif u.path == "/api/pyq/meta":
+            # --- TRACK PYQ-DRILL R3: thin delegation to jeerag.pyq_drill ---
+            from . import pyq_drill
+            self._json(pyq_drill.get_meta(retrieve.db_path()),
+                       cache_control="public, max-age=300, s-maxage=300")
+        elif u.path == "/api/pyq/drill":
+            from . import pyq_drill
+            try:
+                self._json(pyq_drill.get_drill(
+                    pyq_drill.request_from_query(parse_qs(u.query)),
+                    retrieve.db_path()))
+            except ValueError as e:
+                self._json({"error": str(e)}, 400)
+        elif u.path.startswith("/api/pyq/question/"):
+            from . import pyq_drill
+            qid = unquote(u.path[len("/api/pyq/question/"):]).strip()
+            if not qid:
+                self._json({"error": "qid required"}, 400)
+                return
+            payload = pyq_drill.get_question(qid, retrieve.db_path())
+            if payload is None:
+                self._json({"error": f"unknown qid: {qid}"}, 404)
+            else:
+                self._json(payload,
+                           cache_control="public, max-age=300, s-maxage=300")
+        # --- end TRACK PYQ-DRILL R3 delegation ---
         elif u.path == "/api/pyq":
             # Structured question-bank search. Notes/PDF chunks are never
             # returned as question cards from this route.
@@ -1095,7 +1131,6 @@ class Handler(BaseHTTPRequestHandler):
         elif u.path.startswith("/pdfpage/"):
             # /pdfpage/<url-encoded file>/<1-based page>.png
             rest = u.path[len("/pdfpage/"):]
-            from urllib.parse import unquote
             fname, _, tail = rest.rpartition("/")
             fname = unquote(fname)
             m = re.match(r"^(\d+)\.png$", tail)
@@ -1192,6 +1227,15 @@ class Handler(BaseHTTPRequestHandler):
             if body.get("kind") not in (None, "", "notes", "pyq"):
                 self._json({"error": "kind must be notes, pyq or null"}, 400)
                 return
+        if u.path == "/api/pyq/drill":
+            # --- TRACK PYQ-DRILL R3: JSON twin of GET /api/pyq/drill ---
+            from . import pyq_drill
+            try:
+                self._json(pyq_drill.get_drill(body, retrieve.db_path()))
+            except ValueError as e:
+                self._json({"error": str(e)}, 400)
+            return
+        # --- end TRACK PYQ-DRILL R3 ---
         if u.path == "/api/config":
             allowed = ("llm_base_url", "llm_model", "llm_api_key", "llm_keys",
                        "llm_vision_model", "tts_voice", "top_k", "port", "spaced_repeat",
@@ -1357,9 +1401,12 @@ class Handler(BaseHTTPRequestHandler):
 
         Same retrieval + LLM path as /api/chat, without the SSE stream.
         """
-        question = str(body.get("question", ""))[:2000]
+        question = str(body.get("question", ""))
         if not question.strip():
             self._json({"error": "question required"}, 400)
+            return
+        if len(question) > QUESTION_MAX_CHARS:
+            self._json({"error": _too_long_message(question)}, 413)
             return
         cfg = config.load()
         # Answer cache: first-turn questions only (history-shaped answers
@@ -1417,7 +1464,12 @@ class Handler(BaseHTTPRequestHandler):
         self._json(out)
 
     def chat_stream(self, body):
-        question = str(body.get("question", ""))[:2000]
+        question = str(body.get("question", ""))
+        if len(question) > QUESTION_MAX_CHARS:
+            # Visible limit at input time — never silently drop pasted text
+            # (Round 3 defect: a two-question paste lost Q.8 to a [:2000] cut).
+            self._json({"error": _too_long_message(question)}, 413)
+            return
         history = body.get("history") or []
         cfg = config.load()
         _metrics_inc("requests_total")
