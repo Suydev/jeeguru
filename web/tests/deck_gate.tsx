@@ -14,6 +14,7 @@ import { DiagramViewerProvider } from '@/lib/diagramViewer'
 import type { DiagramRef } from '@/lib/api'
 import {
   answerPayload,
+  configureAccountDeck,
   getDueCount,
   isSaved,
   loadDeck,
@@ -62,10 +63,16 @@ function resultText(result: SaveResult | null): string {
 
 declare global {
   interface Window {
-    __deckGate?: { getDueCount: typeof getDueCount; loadDeck: typeof loadDeck }
+    __deckGate?: {
+      getDueCount: typeof getDueCount
+      loadDeck: typeof loadDeck
+      configureAccountDeck: typeof configureAccountDeck
+      saveFromAnswer: typeof saveFromAnswer
+      saveFromPyq: typeof saveFromPyq
+    }
   }
 }
-window.__deckGate = { getDueCount, loadDeck }
+window.__deckGate = { getDueCount, loadDeck, configureAccountDeck, saveFromAnswer, saveFromPyq }
 
 function GateApp() {
   const [open, setOpen] = useState(false)

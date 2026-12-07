@@ -1,5 +1,7 @@
+export type DeckCardId = number | string
+
 export interface DeckCard {
-  id: number
+  id: DeckCardId
   question: string
   answer: string
   file: string | null
@@ -36,8 +38,8 @@ export interface SaveCardInput {
 }
 
 export type SaveResult =
-  | { status: 'saved'; id: number }
-  | { status: 'already-saved'; id: number }
+  | { status: 'saved'; id: DeckCardId }
+  | { status: 'already-saved'; id: DeckCardId }
   | { status: 'error'; message: string }
 
 export const DECK_GRADES = [

@@ -32,7 +32,12 @@ import {
   previewInterval,
   removeCard,
 } from '@/lib/deckStore'
-import { DECK_GRADES, type DeckCard, type DeckSnapshot } from '@/lib/deckTypes'
+import {
+  DECK_GRADES,
+  type DeckCard,
+  type DeckCardId,
+  type DeckSnapshot,
+} from '@/lib/deckTypes'
 
 export interface DeckPanelProps {
   open: boolean
@@ -162,8 +167,8 @@ function DueList({
   onPick,
 }: {
   cards: DeckCard[]
-  activeId?: number
-  onPick: (id: number) => void
+  activeId?: DeckCardId
+  onPick: (id: DeckCardId) => void
 }) {
   if (cards.length === 0) return null
   return (
@@ -507,7 +512,7 @@ function DeckPanelInner({ open, onOpenChange }: DeckPanelProps) {
     return () => window.removeEventListener('keydown', onKey)
   }, [active, doGrade, open, revealed])
 
-  const pick = (id: number) => {
+  const pick = (id: DeckCardId) => {
     const next = queue.findIndex((c) => c.id === id)
     if (next >= 0) {
       setIdx(next)

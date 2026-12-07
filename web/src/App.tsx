@@ -3,6 +3,7 @@ import {
   lazy,
   useCallback,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -24,7 +25,11 @@ import {
 } from '@/lib/routeGuard'
 import { prepareAnswer } from '@/lib/answerPipeline'
 import type { ExchangeData } from '@/lib/exchange'
-import { useDeckDue } from '@/lib/deckStore'
+import {
+  configureAccountDeck,
+  syncAccountDeck,
+  useDeckDue,
+} from '@/lib/deckStore'
 import { useChatStore } from '@/lib/useChatStore'
 import type { OrbState } from 'thinking-orbs'
 
@@ -110,6 +115,15 @@ export default function App() {
     ? decision.redirect
     : null
 
+  const accountId =
+    snapshot.status === 'signed-in' && snapshot.session
+      ? snapshot.session.account.id
+      : null
+
+  useLayoutEffect(() => {
+    configureAccountDeck(accountId)
+  }, [accountId])
+
   useEffect(() => {
     void authClient.refresh()
   }, [])
@@ -153,12 +167,12 @@ export default function App() {
         </Suspense>
       )
     case 'app':
-      return <AuthenticatedApp />
+      return <AuthenticatedApp accountId={accountId} />
   }
 }
 
 /** Merge cloud chats before mounting the signed-in shell, bounded at 4 s. */
-function AuthenticatedApp() {
+function AuthenticatedApp({ accountId }: { accountId: string | null }) {
   const [synced, setSynced] = useState(false)
 
   useEffect(() => {
@@ -166,7 +180,12 @@ function AuthenticatedApp() {
     const timer = setTimeout(() => {
       if (live) setSynced(true)
     }, 4000)
-    void syncOnSignIn().finally(() => {
+    void Promise.all([
+      syncOnSignIn(),
+      // A deck that cannot be pulled must never block the shell: the panel
+      // retries on open and shows its own error state.
+      syncAccountDeck().catch(() => undefined),
+    ]).finally(() => {
       if (live) {
         clearTimeout(timer)
         setSynced(true)
@@ -176,7 +195,7 @@ function AuthenticatedApp() {
       live = false
       clearTimeout(timer)
     }
-  }, [])
+  }, [accountId])
 
   if (!synced) {
     return (

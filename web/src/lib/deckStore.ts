@@ -4,10 +4,16 @@ import type { DiagramRef } from '@/lib/api'
 import type { ExchangeData } from '@/lib/exchange'
 import type {
   DeckCard,
+  DeckCardId,
   DeckSnapshot,
   SaveCardInput,
   SaveResult,
 } from '@/lib/deckTypes'
+import {
+  pullCollection,
+  pushCollection,
+  type DeckEntryCloudRecord,
+} from '@/lib/cloudSync'
 
 /**
  * Doubt Deck store — the one save/review contract every surface calls.
@@ -26,11 +32,79 @@ export const PYQ_NO_SOLUTION =
   'Work this from your notes — see the solution sidebar.'
 
 const REGISTRY_KEY = 'jeerag.deck.saved.v1'
-const memoryRegistry = new Map<string, number>()
+const LOCAL_IMPORT_KEY = 'jeerag.deck.local-imported.v1'
+const memoryRegistry = new Map<string, DeckCardId>()
 
 let cachedSnapshot: DeckSnapshot | undefined
 let dueCount: number | undefined
 const listeners = new Set<() => void>()
+
+/**
+ * Signed-in shells select cloud mode before any deck surface mounts. In that
+ * mode every read and mutation goes through the account-scoped deck_entries
+ * collection. Public fixture pages and installations without cloud accounts
+ * retain the legacy /api/cards transport.
+ */
+let cloudAccountId: string | null = null
+
+type CloudDeckPayload = DeckCard & { sourceKey: string }
+type CloudDeckRecord = DeckEntryCloudRecord<CloudDeckPayload>
+
+function snapshotFromCloud(records: CloudDeckRecord[]): DeckSnapshot {
+  const cards = records
+    .filter((record) => !record.deletedAt && record.status !== 'deleted')
+    .map((record) => ({ ...record.payload, id: record.id }))
+    .filter((card) => card.question && card.answer)
+  const today = new Date().toISOString().slice(0, 10)
+  return {
+    due: cards
+      .filter((card) => card.due <= today)
+      .sort((a, b) => a.due.localeCompare(b.due) || String(a.id).localeCompare(String(b.id)))
+      .slice(0, 20),
+    stats: {
+      total: cards.length,
+      due_today: cards.filter((card) => card.due <= today).length,
+      mature: cards.filter((card) => card.interval >= 21).length,
+      lapses: cards.reduce((sum, card) => sum + card.lapses, 0),
+    },
+  }
+}
+
+function cloudRecord(card: DeckCard, key: string, updatedAt = new Date().toISOString()): CloudDeckRecord {
+  return {
+    id: String(card.id),
+    payload: { ...card, sourceKey: key },
+    status: 'active',
+    updatedAt,
+    deletedAt: null,
+  }
+}
+
+/** Select the account-backed deck and discard another account's cache. */
+export function configureAccountDeck(accountId: string | null): void {
+  if (cloudAccountId === accountId) return
+  cloudAccountId = accountId
+  memoryRegistry.clear()
+  cachedSnapshot = undefined
+  dueCount = undefined
+  emit()
+}
+
+/** Pull the complete deck belonging to the current authenticated account. */
+export async function syncAccountDeck(): Promise<DeckSnapshot> {
+  if (!cloudAccountId) return loadDeck()
+  await importSignedOutDueCardsToAccount()
+  const pulled = await pullCollection<CloudDeckRecord>('deck_entries')
+  const active = pulled.records.filter(
+    (record) => !record.deletedAt && record.status !== 'deleted',
+  )
+  const registry: Record<string, DeckCardId> = {}
+  for (const record of active) {
+    if (record.payload.sourceKey) registry[record.payload.sourceKey] = record.id
+  }
+  writeRegistry(registry)
+  return setSnapshot(snapshotFromCloud(active))
+}
 
 function emit() {
   for (const l of listeners) l()
@@ -59,12 +133,18 @@ function storage(): Storage | null {
   }
 }
 
-function readRegistry(): Record<string, number> {
-  const out: Record<string, number> = Object.fromEntries(memoryRegistry)
+/** The dedupe registry is per account: a second account signing in on the
+ *  same browser profile must never inherit the first account's saved set. */
+function registryKey(): string {
+  return cloudAccountId ? `${REGISTRY_KEY}.${cloudAccountId}` : REGISTRY_KEY
+}
+
+function readRegistry(): Record<string, DeckCardId> {
+  const out: Record<string, DeckCardId> = Object.fromEntries(memoryRegistry)
   const s = storage()
   if (!s) return out
   try {
-    const raw = s.getItem(REGISTRY_KEY)
+    const raw = s.getItem(registryKey())
     if (!raw) return out
     const parsed = JSON.parse(raw) as unknown
     if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
@@ -72,6 +152,7 @@ function readRegistry(): Record<string, number> {
     }
     for (const [k, v] of Object.entries(parsed as Record<string, unknown>)) {
       if (typeof v === 'number' && Number.isFinite(v)) out[k] = v
+      else if (typeof v === 'string' && v) out[k] = v
     }
   } catch {
     /* corrupt registry: treat as empty, never crash */
@@ -79,23 +160,110 @@ function readRegistry(): Record<string, number> {
   return out
 }
 
-function writeRegistry(next: Record<string, number>) {
+function writeRegistry(next: Record<string, DeckCardId>) {
   memoryRegistry.clear()
   for (const [k, v] of Object.entries(next)) memoryRegistry.set(k, v)
   const s = storage()
   if (!s) return
   try {
-    s.setItem(REGISTRY_KEY, JSON.stringify(next))
+    s.setItem(registryKey(), JSON.stringify(next))
   } catch {
     /* quota: memory registry still holds it */
   }
 }
 
-function recordSaved(key: string, id: number) {
+
+function readStoredRegistry(key: string): Record<string, DeckCardId> {
+  const s = storage()
+  if (!s) return {}
+  try {
+    const raw = s.getItem(key)
+    if (!raw) return {}
+    const parsed = JSON.parse(raw) as unknown
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return {}
+    const out: Record<string, DeckCardId> = {}
+    for (const [k, v] of Object.entries(parsed as Record<string, unknown>)) {
+      if (typeof v === 'number' && Number.isFinite(v)) out[k] = v
+      else if (typeof v === 'string' && v) out[k] = v
+    }
+    return out
+  } catch {
+    return {}
+  }
+}
+
+function localImportKey(accountId: string): string {
+  return `${LOCAL_IMPORT_KEY}.${accountId}`
+}
+
+function hasImportedLocalDeck(accountId: string): boolean {
+  const s = storage()
+  if (!s) return true
+  try {
+    return s.getItem(localImportKey(accountId)) === '1'
+  } catch {
+    return true
+  }
+}
+
+function markLocalDeckImported(accountId: string) {
+  const s = storage()
+  if (!s) return
+  try {
+    s.setItem(localImportKey(accountId), '1')
+  } catch {
+    /* best effort */
+  }
+}
+
+async function importSignedOutDueCardsToAccount(): Promise<void> {
+  const accountId = cloudAccountId
+  if (!accountId || hasImportedLocalDeck(accountId)) return
+
+  // Only import cards this browser profile itself saved while signed out.
+  // The legacy /api/cards store is process-local and can contain other
+  // users' cards, so never bulk-import it just because it is visible here.
+  const signedOutRegistry = readStoredRegistry(REGISTRY_KEY)
+  const savedIds = new Set(Object.values(signedOutRegistry).map(String))
+  if (savedIds.size === 0) {
+    markLocalDeckImported(accountId)
+    return
+  }
+
+  try {
+    const [legacy, cloud] = await Promise.all([
+      fetch('/api/cards').then((res) => json<DeckSnapshot>(res, 'Loading local deck')),
+      pullCollection<CloudDeckRecord>('deck_entries'),
+    ])
+    const existing = new Set(
+      cloud.records
+        .filter((record) => !record.deletedAt && record.status !== 'deleted')
+        .map((record) => record.payload.sourceKey),
+    )
+    const keyById = new Map(Object.entries(signedOutRegistry).map(([key, id]) => [String(id), key]))
+    const records: CloudDeckRecord[] = []
+    for (const card of legacy.due ?? []) {
+      const key = keyById.get(String(card.id))
+      if (!key || existing.has(key)) continue
+      const copy: DeckCard = { ...card, id: newCloudId(key) }
+      records.push(cloudRecord(copy, key, nowIso()))
+      existing.add(key)
+    }
+    if (records.length > 0) {
+      await pushCollection<CloudDeckRecord>('deck_entries', records)
+    }
+    markLocalDeckImported(accountId)
+  } catch {
+    // Offline or legacy API unavailable: keep the marker unset so sign-in
+    // sync retries later. Account reads still use cloud, not the local deck.
+  }
+}
+
+function recordSaved(key: string, id: DeckCardId) {
   writeRegistry({ ...readRegistry(), [key]: id })
 }
 
-function forgetId(id: number) {
+function forgetId(id: DeckCardId) {
   const reg = readRegistry()
   let changed = false
   for (const [k, v] of Object.entries(reg)) {
@@ -166,6 +334,7 @@ function errorMessage(e: unknown): string {
 /* ————— public API ————— */
 
 export async function loadDeck(): Promise<DeckSnapshot> {
+  if (cloudAccountId) return syncAccountDeck()
   const res = await fetch('/api/cards')
   const snap = await json<DeckSnapshot>(res, 'Loading the deck')
   if (!snap || !Array.isArray(snap.due) || !snap.stats) {
@@ -186,6 +355,35 @@ async function refreshQuietly() {
   }
 }
 
+function today(): string {
+  return new Date().toISOString().slice(0, 10)
+}
+
+function nowIso(): string {
+  return new Date().toISOString()
+}
+
+function isoDateAfter(days: number): string {
+  const d = new Date()
+  d.setDate(d.getDate() + days)
+  return d.toISOString().slice(0, 10)
+}
+
+function newCloudId(key: string): string {
+  const suffix =
+    typeof crypto !== 'undefined' && 'randomUUID' in crypto
+      ? crypto.randomUUID()
+      : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`
+  return `deck-${fnv1a(`${cloudAccountId ?? 'local'}\u001f${key}`)}-${suffix}`
+}
+
+async function loadCloudRecords(): Promise<CloudDeckRecord[]> {
+  const pulled = await pullCollection<CloudDeckRecord>('deck_entries')
+  return pulled.records.filter(
+    (record) => !record.deletedAt && record.status !== 'deleted',
+  )
+}
+
 export async function saveCard(input: SaveCardInput): Promise<SaveResult> {
   const payload = {
     question: input.question.trim().slice(0, QUESTION_CAP),
@@ -201,6 +399,7 @@ export async function saveCard(input: SaveCardInput): Promise<SaveResult> {
   const key = sourceKey(payload)
   const existing = readRegistry()[key]
   if (existing !== undefined) return { status: 'already-saved', id: existing }
+  if (cloudAccountId) return saveCardToAccount(payload, key)
   try {
     const res = await postCards<{ ok?: boolean; id?: number }>(
       { action: 'add', ...payload },
@@ -212,6 +411,49 @@ export async function saveCard(input: SaveCardInput): Promise<SaveResult> {
     recordSaved(key, res.id)
     await refreshQuietly()
     return { status: 'saved', id: res.id }
+  } catch (e) {
+    return { status: 'error', message: errorMessage(e) }
+  }
+}
+
+/** Account path: the deck row IS the card, scoped to the signed-in account
+ *  by the sync layer, so a second browser profile sees the same deck and a
+ *  second account on this profile sees none of it. */
+async function saveCardToAccount(
+  payload: Required<SaveCardInput>,
+  key: string,
+): Promise<SaveResult> {
+  try {
+    const records = await loadCloudRecords()
+    const duplicate = records.find((record) => record.payload.sourceKey === key)
+    if (duplicate) {
+      recordSaved(key, duplicate.id)
+      setSnapshot(snapshotFromCloud(records))
+      return { status: 'already-saved', id: duplicate.id }
+    }
+    const card: DeckCard = {
+      id: newCloudId(key),
+      question: payload.question,
+      answer: payload.answer,
+      file: payload.file,
+      page: payload.page,
+      diagram: payload.diagram,
+      topic: payload.topic,
+      due: today(),
+      interval: 0,
+      ease: 2.5,
+      reps: 0,
+      lapses: 0,
+      created: nowIso(),
+    }
+    const record = cloudRecord(card, key)
+    const pushed = await pushCollection<CloudDeckRecord>('deck_entries', [record])
+    if (!pushed.accepted.some((r) => r.id === record.id)) {
+      throw new Error('The server did not confirm the save')
+    }
+    recordSaved(key, card.id)
+    setSnapshot(snapshotFromCloud([...records, record]))
+    return { status: 'saved', id: card.id }
   } catch (e) {
     return { status: 'error', message: errorMessage(e) }
   }
@@ -279,8 +521,9 @@ export interface GradeResult {
   card: Pick<DeckCard, 'id' | 'due' | 'interval' | 'ease'>
 }
 
-export async function gradeCard(id: number, score: number): Promise<GradeResult> {
+export async function gradeCard(id: DeckCardId, score: number): Promise<GradeResult> {
   const s = Math.max(0, Math.min(5, Math.round(score)))
+  if (cloudAccountId) return gradeAccountCard(id, s)
   const res = await postCards<{
     ok?: boolean
     interval?: number
@@ -291,7 +534,42 @@ export async function gradeCard(id: number, score: number): Promise<GradeResult>
   return { interval: Number(res.interval ?? res.card.interval), card: res.card }
 }
 
-export async function removeCard(id: number): Promise<void> {
+async function gradeAccountCard(
+  id: DeckCardId,
+  score: number,
+): Promise<GradeResult> {
+  const records = await loadCloudRecords()
+  const record = records.find((r) => r.id === String(id))
+  if (!record) throw new Error('That card no longer exists')
+  const card = { ...record.payload, id: record.id }
+  const interval = previewInterval(card, score)
+  const nextEase =
+    score < 3
+      ? Math.max(1.3, card.ease - 0.2)
+      : Math.min(3.0, card.ease + (score === 5 ? 0.1 : 0) - (score === 3 ? 0.15 : 0))
+  const next: DeckCard = {
+    ...card,
+    due: isoDateAfter(interval),
+    interval,
+    ease: Number(nextEase.toFixed(2)),
+    reps: card.reps + 1,
+    lapses: score < 3 ? card.lapses + 1 : card.lapses,
+  }
+  const updated = cloudRecord(next, record.payload.sourceKey)
+  const pushed = await pushCollection<CloudDeckRecord>('deck_entries', [updated])
+  if (!pushed.accepted.some((r) => r.id === updated.id)) {
+    throw new Error('That card could not be graded')
+  }
+  const nextRecords = records.map((r) => (r.id === updated.id ? updated : r))
+  setSnapshot(snapshotFromCloud(nextRecords))
+  return {
+    interval,
+    card: { id: next.id, due: next.due, interval: next.interval, ease: next.ease },
+  }
+}
+
+export async function removeCard(id: DeckCardId): Promise<void> {
+  if (cloudAccountId) return removeAccountCard(id)
   const res = await postCards<{ ok?: boolean; deleted?: boolean }>(
     { action: 'delete', id },
     'Removing the card',
@@ -299,6 +577,24 @@ export async function removeCard(id: number): Promise<void> {
   if (!res.deleted) throw new Error('That card was already gone')
   forgetId(id)
   await refreshQuietly()
+}
+
+async function removeAccountCard(id: DeckCardId): Promise<void> {
+  const records = await loadCloudRecords()
+  const record = records.find((r) => r.id === String(id))
+  if (!record) throw new Error('That card was already gone')
+  const deleted: CloudDeckRecord = {
+    ...record,
+    status: 'deleted',
+    updatedAt: nowIso(),
+    deletedAt: nowIso(),
+  }
+  const pushed = await pushCollection<CloudDeckRecord>('deck_entries', [deleted])
+  if (!pushed.accepted.some((r) => r.id === deleted.id)) {
+    throw new Error('That card could not be removed')
+  }
+  forgetId(id)
+  setSnapshot(snapshotFromCloud(records.filter((r) => r.id !== deleted.id)))
 }
 
 /** Mirror of review.py grade(): the interval this score would schedule. */
