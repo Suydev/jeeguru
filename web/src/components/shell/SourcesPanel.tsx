@@ -21,6 +21,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import type { ChatContext, Passage } from '@/lib/api'
 import type { Citation } from '@/lib/answerPipeline'
 import type { DiagramSlide } from '@/lib/diagramViewer'
+import { stripExtractionDebris } from '@/lib/sourceText'
 import { cn } from '@/lib/utils'
 
 export interface SourcesPanelProps {
@@ -130,7 +131,9 @@ function PanelBody({
           {c.file} · p.{c.page}
         </p>
         {p ? (
-          <p className="mt-1 text-ui text-ink-2">{excerpt(p.text, 600)}</p>
+          <p className="mt-1 text-ui text-ink-2">
+            {excerpt(stripExtractionDebris(p.text), 600)}
+          </p>
         ) : (
           <p className="mt-1 text-ui text-ink-2">
             Cited in the answer; this page wasn't in the retrieved set.
@@ -192,7 +195,9 @@ function PanelBody({
               <p className="text-ui font-medium">
                 {p.file} · p.{p.page}
               </p>
-              <p className="mt-1 line-clamp-2 text-ui text-ink-2">{p.text}</p>
+              <p className="mt-1 line-clamp-2 text-ui text-ink-2">
+                {stripExtractionDebris(p.text)}
+              </p>
             </div>
           ))}
           <p className="pt-1 text-meta text-ink-3">

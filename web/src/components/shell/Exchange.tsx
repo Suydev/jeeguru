@@ -20,6 +20,7 @@ import { AnswerBody } from '@/lib/AnswerMarkdown'
 import { prepareAnswer, type Citation } from '@/lib/answerPipeline'
 import type { ExchangeData } from '@/lib/exchange'
 import type { Passage, PyqPick } from '@/lib/api'
+import { stripExtractionDebris } from '@/lib/sourceText'
 import { cn } from '@/lib/utils'
 import { speakText, voiceEnabled, VOICE_EVENT } from '@/lib/tts'
 import {
@@ -106,7 +107,9 @@ function PassagesOnly({
             <p className="text-ui font-medium">
               {p.file} · p.{p.page}
             </p>
-            <p className="mt-1 line-clamp-3 text-ui text-ink-2">{p.text}</p>
+            <p className="mt-1 line-clamp-3 text-ui text-ink-2">
+              {stripExtractionDebris(p.text)}
+            </p>
           </button>
         ))}
       </div>
