@@ -3,6 +3,7 @@ import { AnimatePresence } from 'motion/react'
 import { BookOpen, Check, RotateCcw, X } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
+import { QuestionText } from '@/components/question/QuestionText'
 import { cn } from '@/lib/utils'
 import { SolutionCheckIn, SolutionMcqStep } from './SolutionMcqStep'
 import { SolutionRichText } from './SolutionRichText'
@@ -180,7 +181,7 @@ export function InteractiveSolutionWalk({
         </main>
 
         <aside className="grid min-h-0 gap-3 overflow-auto lg:block lg:space-y-3">
-          <section className="rounded-xl border border-border bg-panel p-4"><p className="text-meta uppercase tracking-[0.12em] text-ink-3">Question</p><p className="mt-2 text-ui text-ink-2">{walk.question}</p></section>
+          <section className="rounded-xl border border-border bg-panel p-4"><p className="text-meta uppercase tracking-[0.12em] text-ink-3">Question</p><div data-question-stem className="mt-2 max-h-[40dvh] overflow-y-auto text-ui text-ink-2"><QuestionText text={walk.question} /></div></section>
           <section className="rounded-xl border border-border bg-panel p-4"><p className="text-meta uppercase tracking-[0.12em] text-ink-3">Progress</p>
             <p className="mt-2 text-ui">Step {Math.min(stepIndex + 1, walk.steps.length)} of {walk.steps.length}</p>
             <div className="mt-3 flex gap-1" aria-label="Lesson steps">{walk.steps.map((step, i) =>

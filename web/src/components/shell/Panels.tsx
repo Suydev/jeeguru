@@ -29,6 +29,7 @@ import {
 import { Label } from '@/components/ui/label'
 import { Switch } from '@/components/ui/switch'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { QuestionText } from '@/components/question/QuestionText'
 import { searchNotes, searchPyqBank, type Passage, type PyqBankQuestion } from '@/lib/api'
 import { readableSource } from '@/lib/sourceText'
 import { setVoiceEnabled, voiceEnabled } from '@/lib/tts'
@@ -321,7 +322,6 @@ export function PyqPracticeDialog({
           )}
           {results.map((q) => {
             const stem = (q.stem_text ?? '').trim()
-            const question = stem.length > 560 ? `${stem.slice(0, 560).trim()}…` : stem
             const options = Array.isArray(q.options) ? q.options : []
             const askText = options.length
               ? `${stem}\nOptions: ${options.map((o) => `(${o.id}) ${o.text}`).join('  ')}`
@@ -334,13 +334,23 @@ export function PyqPracticeDialog({
                 <p className="text-meta font-medium tracking-[0.08em] text-ink-3 uppercase">
                   {meta}
                 </p>
-                <p className="mt-2 text-ui text-ink-2">
-                  {question}
-                </p>
+                <div
+                  data-question-stem
+                  className="mt-2 max-h-[40dvh] overflow-y-auto rounded-lg border border-border bg-raised p-3 text-ui text-ink-2"
+                >
+                  <QuestionText text={q.stem_html || stem} />
+                </div>
                 {options.length > 0 && (
-                  <ul className="mt-2 space-y-1 text-ui text-ink-2">
+                  <ul className="mt-2 space-y-1.5 text-ui text-ink-2">
                     {options.map((o) => (
-                      <li key={o.id}>({o.id}) {o.text}</li>
+                      <li
+                        key={o.id}
+                        data-question-option
+                        className="flex gap-2 rounded-lg border border-border bg-raised px-3 py-2"
+                      >
+                        <span className="font-medium text-ink-3">({o.id})</span>
+                        <QuestionText text={o.html || o.text} className="flex-1" />
+                      </li>
                     ))}
                   </ul>
                 )}

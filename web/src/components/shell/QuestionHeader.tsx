@@ -2,6 +2,7 @@ import { Copy, Pencil } from 'lucide-react'
 import { toast } from 'sonner'
 
 import { Button } from '@/components/ui/button'
+import { QuestionText } from '@/components/question/QuestionText'
 
 export function QuestionHeader({
   eyebrow,
@@ -18,7 +19,10 @@ export function QuestionHeader({
         {eyebrow}
       </p>
       <div className="mt-2 flex items-start justify-between gap-3">
-        <h2 className="text-question font-semibold">{question}</h2>
+        <QuestionText
+          text={question}
+          className="text-question font-semibold [&_p]:text-question [&_p]:font-semibold"
+        />
         <div className="flex flex-none gap-1 pt-1">
           {onEdit && (
             <Button

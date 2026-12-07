@@ -15,6 +15,7 @@ import { ThinkingOrb } from 'thinking-orbs'
 
 import { Button } from '@/components/ui/button'
 import { QuestionHeader } from '@/components/shell/QuestionHeader'
+import { QuestionText } from '@/components/question/QuestionText'
 import { AnswerBody } from '@/lib/AnswerMarkdown'
 import { prepareAnswer, type Citation } from '@/lib/answerPipeline'
 import type { ExchangeData } from '@/lib/exchange'
@@ -128,7 +129,6 @@ function PyqPracticeCard({
   q: PyqPick
   onAskPyq?: (question: string, walkAfterAnswer: boolean) => void
 }) {
-  const stem = prepareAnswer(q.stem_text || q.stem_html || '', [])
   const solution = q.solution_text
     ? prepareAnswer(q.solution_text, [])
     : null
@@ -146,27 +146,15 @@ function PyqPracticeCard({
           Formula lint flagged: {(q.lint_flags || []).join(', ')}. Displayed as bank text, not verified-clean.
         </p>
       )}
-      <div className="mt-2 font-serif text-body">
-        <AnswerBody
-          prepared={stem}
-          passages={[]}
-          openedKeys={new Set()}
-          onOpenCitation={() => undefined}
-        />
+      <div data-question-stem className="mt-2 max-h-[40dvh] overflow-y-auto rounded-lg border border-border bg-raised p-3 font-serif text-body">
+        <QuestionText text={q.stem_html || q.stem_text || ''} />
       </div>
       {(q.options || []).length > 0 && (
         <div className="mt-3 space-y-1.5">
           {(q.options || []).map((o) => (
-            <div key={o.id} className="flex gap-2 text-ui">
+            <div key={o.id} data-question-option className="flex gap-2 rounded-lg border border-border bg-raised px-3 py-2 text-ui">
               <span className="font-medium text-ink-2">{o.id}.</span>
-              <div className="min-w-0 flex-1">
-                <AnswerBody
-                  prepared={prepareAnswer(o.text || '', [])}
-                  passages={[]}
-                  openedKeys={new Set()}
-                  onOpenCitation={() => undefined}
-                />
-              </div>
+              <QuestionText text={o.html || o.text || ''} className="min-w-0 flex-1" />
             </div>
           ))}
         </div>

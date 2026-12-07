@@ -46,6 +46,7 @@ export interface ChatContext {
 export interface PyqOption {
   id: string
   text: string
+  html?: string
 }
 
 export interface PyqPick {
@@ -204,6 +205,7 @@ export async function fetchHealth(signal?: AbortSignal): Promise<{
 export interface PyqBankOption {
   id: string
   text: string
+  html?: string
 }
 
 export interface PyqBankQuestion {
@@ -216,6 +218,7 @@ export interface PyqBankQuestion {
   topic?: string
   type?: string
   stem_text?: string
+  stem_html?: string
   options?: PyqBankOption[]
   answer_text?: string
   solution_available?: boolean

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Check, Volume2, X } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
+import { QuestionText } from '@/components/question/QuestionText'
 import { cn } from '@/lib/utils'
 import type { CheckInGate, SolutionLanguage, YourTurnGate } from './types'
 
@@ -55,14 +56,14 @@ export function SolutionMcqStep({ gate, language, onResolved }: {
   return (
     <div className="walk-overlay" role="dialog" aria-modal="true" data-gate="your-turn">
       <p className="text-meta font-semibold uppercase tracking-[0.12em] text-[color:var(--highlight)]">Your turn</p>
-      <p className="mt-2 font-serif text-body">{prompt}</p>
+      <QuestionText text={prompt} className="mt-2 font-serif text-body" />
       <div className="mt-3 grid gap-2" role="radiogroup" aria-label={prompt}>
         {options.map((option, index) => (
           <button key={option} type="button" disabled={disabled.includes(index) || wrong !== null}
             onClick={() => choose(index)}
             className={cn('rounded-lg border border-border-interactive px-3 py-2 text-left text-ui',
               disabled.includes(index) && 'opacity-45 line-through')}
-          >{option}</button>
+          ><QuestionText text={option} /></button>
         ))}
       </div>
       {wrong !== null && (
@@ -71,7 +72,7 @@ export function SolutionMcqStep({ gate, language, onResolved }: {
           : 'bg-[color:var(--error-solid)]/15 text-[color:var(--error-text)]')}
           data-wrong-held={!correcting || undefined} data-wrong-corrected={correcting || undefined}>
           {correcting ? <Check className="mr-2 inline size-4" /> : <X className="mr-2 inline size-4" />}
-          {correcting ? options[gate.correctIndex] : options[wrong]}
+          <QuestionText className="inline-block align-middle" text={correcting ? options[gate.correctIndex] : options[wrong]} />
         </div>
       )}
       {hint && <Button variant="ghost" size="sm" className="mt-3" onClick={() => void speak(hint)}>
@@ -90,7 +91,7 @@ export function SolutionCheckIn({ gate, language, onResolved }: {
   const prompt = language === 'hi' ? gate.promptHi ?? gate.prompt : gate.prompt
   const chips = ['Confusing', 'Too fast', 'Too slow', 'Maths looks wrong', 'Voice sounds off', 'Hard to read the board', 'Loved this part']
   return <div className="walk-overlay" role="dialog" aria-modal="true" data-gate="check-in">
-    <p className="font-serif text-body">{prompt}</p>
+    <QuestionText text={prompt} className="font-serif text-body" />
     {!details ? <div className="mt-3 flex flex-wrap gap-2">
       <Button size="sm" onClick={() => onResolved('clear')}>Yes, go on</Button>
       <Button size="sm" variant="outline" onClick={() => setDetails(true)}>Something isn't clear</Button>
