@@ -518,9 +518,12 @@ def retrieve_for_question(question: str, cfg: dict | None = None):
 
 def _agent_chat(cfg: dict):
     """Blocking chat callable for the agent loop (plan / re-plan turns)."""
-    from jeerag.llm.manager import llm_manager
-
-    mgr = llm_manager(cfg)
+    if cfg.get("_byo"):
+        from jeerag.llm import byo
+        mgr = byo.manager(cfg["_byo"], cfg)
+    else:
+        from jeerag.llm.manager import llm_manager
+        mgr = llm_manager(cfg)
 
     def chat(messages, temperature=0.0, max_tokens=400):
         return "".join(mgr.chat(messages, temperature, max_tokens)).strip()
@@ -565,8 +568,8 @@ def answer_retrieval(question: str, cfg: dict, body: dict, on_progress=None,
     started = time.monotonic()
     from jeerag.llm.config import _keys
     if (mode != "quick" and cfg.get("agent_teacher", True)
-            and (cfg.get("llm_base_url") or "").strip()
-            and _keys(cfg)):
+            and (((cfg.get("llm_base_url") or "").strip() and _keys(cfg))
+                 or cfg.get("_byo"))):
         agent_res = _agent_retrieval(question, cfg, kind,
                                      on_event or (lambda event, data: None))
         if agent_res:
@@ -1236,7 +1239,13 @@ class Handler(BaseHTTPRequestHandler):
                 self._json({"error": str(e)}, 400)
             return
         # --- end TRACK PYQ-DRILL R3 ---
-        if u.path == "/api/config":
+        if u.path == "/api/models":
+            try:
+                from jeerag.llm import byo
+                self._json({"models": byo.fetch_models(body)})
+            except Exception as e:
+                self._json({"error": f"Provider models error: {e}"}, 400)
+        elif u.path == "/api/config":
             allowed = ("llm_base_url", "llm_model", "llm_api_key", "llm_keys",
                        "llm_vision_model", "tts_voice", "top_k", "port", "spaced_repeat",
                        "llm_temperature", "llm_top_p", "llm_max_tokens",
@@ -1409,10 +1418,20 @@ class Handler(BaseHTTPRequestHandler):
             self._json({"error": _too_long_message(question)}, 413)
             return
         cfg = config.load()
+        byo_cfg = None
+        try:
+            from jeerag.llm import byo
+            byo_cfg = byo.parse(body.get("provider") or body.get("providerConfig"))
+        except Exception as e:
+            self._json({"error": f"Provider config error: {e}"}, 400)
+            return
+        if byo_cfg:
+            cfg = {**cfg, "_byo": byo_cfg, "llm_base_url": byo_cfg["base_url"],
+                   "llm_model": byo_cfg["model"], "llm_api_key": "<browser-only>"}
         # Answer cache: first-turn questions only (history-shaped answers
         # depend on the thread). A hit skips retrieval AND generation.
         cache_key = None
-        if not (body.get("history") or []):
+        if not byo_cfg and not (body.get("history") or []):
             cache_key = answer_cache_key(
                 question, body.get("mode") or "auto", body.get("kind") or None)
             hit = _answer_cache_get(cache_key)
@@ -1443,13 +1462,19 @@ class Handler(BaseHTTPRequestHandler):
             messages = build_messages(question, body.get("history") or [],
                                       cfg, ctx, diags, pyq=pyq, evidence=res.get("evidence"))
             temp = float(cfg.get("llm_temperature", 0.2))
+            mgr = byo.manager(byo_cfg, cfg) if byo_cfg else llm_manager(cfg)
             raw = "".join(
-                llm_manager(cfg).chat(messages, temp, _max_tokens(cfg))).strip()
+                mgr.chat(messages, temp, _max_tokens(cfg))).strip()
             clean, chosen = parse_pyq_choice(raw, pyq)
             out["answer"] = clean
             out["pyq_candidates"] = pyq
             out["pyq"] = chosen
-        except Exception:
+        except Exception as e:
+            if byo_cfg:
+                out["generation_failed"] = True
+                out["error"] = byo.provider_error(e, byo_cfg)
+                self._json(out, 502)
+                return
             # Retrieval succeeded — degrade to passages-only (like the
             # no-LLM case above) instead of surfacing a raw provider error.
             # The note stays student-facing: no internal error class names.
@@ -1472,12 +1497,27 @@ class Handler(BaseHTTPRequestHandler):
             return
         history = body.get("history") or []
         cfg = config.load()
+        byo_cfg = None
+        try:
+            from jeerag.llm import byo
+            byo_cfg = byo.parse(body.get("provider") or body.get("providerConfig"))
+        except Exception as e:
+            self.send_response(400)
+            self.send_header("Content-Type", "text/event-stream")
+            self.send_header("Cache-Control", "no-cache")
+            self.end_headers()
+            self.wfile.write(sse("error", {"message": f"Provider config error: {e}"}))
+            self.wfile.write(sse("done", {}))
+            return
+        if byo_cfg:
+            cfg = {**cfg, "_byo": byo_cfg, "llm_base_url": byo_cfg["base_url"],
+                   "llm_model": byo_cfg["model"], "llm_api_key": "<browser-only>"}
         _metrics_inc("requests_total")
         # Answer cache: first-turn, tool-free questions only. A hit replays
         # the stored context + answer, skipping retrieval and generation.
         cache_key = None
         cache_hit = None
-        if not history and not body.get("tools"):
+        if not byo_cfg and not history and not body.get("tools"):
             cache_key = answer_cache_key(
                 question, body.get("mode") or "auto", body.get("kind") or None)
             cache_hit = _answer_cache_get(cache_key)
@@ -1539,7 +1579,7 @@ class Handler(BaseHTTPRequestHandler):
 
             # Stream answer via LLM provider (openai, anthropic, opencode2api, ...)
             temp = float(cfg.get("llm_temperature", 0.2))
-            mgr = llm_manager(cfg)
+            mgr = byo.manager(byo_cfg, cfg) if byo_cfg else llm_manager(cfg)
             _metrics_inc("llm_requests_total")
             llm_t0 = time.time()
 
@@ -1674,13 +1714,16 @@ class Handler(BaseHTTPRequestHandler):
             send("done", {"pyq_choice": chosen})
         except SystemExit:
             raise
-        except Exception:
+        except Exception as e:
             _metrics_inc("requests_errors")
             _metrics_inc("llm_requests_errors")
-            # Student-facing only — internal error class names never
-            # reach the answer area (the client renders its outage state).
-            send("error", {"message": "The teacher can't be reached right "
-                                      "now — please try again in a moment."})
+            if byo_cfg:
+                send("error", {"message": byo.provider_error(e, byo_cfg)})
+            else:
+                # Student-facing only — internal error class names never
+                # reach the answer area (the client renders its outage state).
+                send("error", {"message": "The teacher can't be reached right "
+                                          "now — please try again in a moment."})
 
 
 def serve(port=None):

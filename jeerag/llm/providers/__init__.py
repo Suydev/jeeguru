@@ -34,6 +34,8 @@ def list_providers() -> list[str]:
 # ---- Built-in providers (auto-registered on import) ----------------------
 from .anthropic import AnthropicProvider  # noqa: F401
 from .openai_compat import OpenAICompatibleProvider  # noqa: F401
+from .openai_responses import OpenAIResponsesProvider  # noqa: F401
 
 register(OpenAICompatibleProvider)   # "openai" — OpenAI, opencode2api, Groq, Together, llama.cpp
+register(OpenAIResponsesProvider)    # "openai-responses" — OpenAI Responses API
 register(AnthropicProvider)          # "anthropic" — Claude models

@@ -26,11 +26,24 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Switch } from '@/components/ui/switch'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { QuestionText } from '@/components/question/QuestionText'
-import { searchNotes, searchPyqBank, type Passage, type PyqBankQuestion } from '@/lib/api'
+import {
+  clearProviderConfig,
+  fetchProviderModels,
+  loadProviderConfig,
+  saveProviderConfig,
+  searchNotes,
+  searchPyqBank,
+  type Passage,
+  type ProviderFormat,
+  type PyqBankQuestion,
+} from '@/lib/api'
 import { readableSource } from '@/lib/sourceText'
 import { setVoiceEnabled, voiceEnabled } from '@/lib/tts'
 
@@ -415,6 +428,126 @@ export function StatsDialog({
   )
 }
 
+const BYO_FORMATS: { value: ProviderFormat; label: string }[] = [
+  { value: 'openai-chat', label: 'Chat' },
+  { value: 'openai-responses', label: 'Responses' },
+  { value: 'anthropic', label: 'Anthropic' },
+]
+
+function ByoModelSection() {
+  const initial = loadProviderConfig()
+  const [baseUrl, setBaseUrl] = useState(initial?.baseUrl ?? '')
+  const [apiKey, setApiKey] = useState(initial?.apiKey ?? '')
+  const [format, setFormat] = useState<ProviderFormat>(initial?.format ?? 'openai-chat')
+  const [model, setModel] = useState(initial?.model ?? '')
+  const [models, setModels] = useState<string[]>([])
+  const [active, setActive] = useState(initial)
+  const [fetching, setFetching] = useState(false)
+  const [fetchError, setFetchError] = useState<string | null>(null)
+
+  const fetchModels = async () => {
+    if (!baseUrl.trim() || !apiKey.trim()) {
+      setFetchError('Enter a base URL and API key first.')
+      return
+    }
+    setFetching(true)
+    setFetchError(null)
+    try {
+      const list = await fetchProviderModels({ baseUrl: baseUrl.trim(), apiKey, format })
+      setModels(list)
+      if (list.length && !model) setModel(list[0])
+      if (!list.length) setFetchError('No models returned. Enter a model ID manually.')
+    } catch (error) {
+      setModels([])
+      setFetchError(`${error instanceof Error ? error.message : 'Could not fetch models'}. Enter a model ID manually.`)
+    } finally {
+      setFetching(false)
+    }
+  }
+
+  const save = () => {
+    if (!baseUrl.trim() || !apiKey.trim() || !model.trim()) {
+      toast.error('Base URL, API key and model are required')
+      return
+    }
+    const next = { baseUrl: baseUrl.trim().replace(/\/$/, ''), apiKey, format, model: model.trim() }
+    saveProviderConfig(next)
+    setActive(next)
+    toast.success(`Using ${next.model}`)
+  }
+
+  const clear = () => {
+    clearProviderConfig()
+    setApiKey('')
+    setModel('')
+    setModels([])
+    setFetchError(null)
+    setActive(null)
+    toast('Using jeerag free model')
+  }
+
+  return (
+    <section className="space-y-4" aria-labelledby="byo-heading">
+      <div>
+        <h3 id="byo-heading" className="text-sm font-medium text-ink-1">Bring your own model</h3>
+        <p className="mt-1 text-meta text-ink-3">
+          Your API key stays in this browser. It is sent only with asks to your provider and is never saved to your account.
+        </p>
+      </div>
+
+      <div className="space-y-1.5">
+        <Label htmlFor="byo-base-url">Base URL</Label>
+        <Input id="byo-base-url" value={baseUrl} onChange={(e) => setBaseUrl(e.target.value)} placeholder="https://api.example.com/v1" autoComplete="url" />
+      </div>
+
+      <div className="space-y-1.5">
+        <Label htmlFor="byo-api-key">API key</Label>
+        <Input id="byo-api-key" type="password" value={apiKey} onChange={(e) => setApiKey(e.target.value)} placeholder="Provider API key" autoComplete="off" />
+      </div>
+
+      <div className="space-y-1.5">
+        <Label>API format</Label>
+        <ToggleGroup value={[format]} onValueChange={(value) => {
+          const next = value[0] as ProviderFormat | undefined
+          if (next) {
+            setFormat(next)
+            setModels([])
+            setFetchError(null)
+          }
+        }} variant="outline" size="sm" spacing={0} aria-label="Provider API format">
+          {BYO_FORMATS.map((item) => (
+            <ToggleGroupItem key={item.value} value={item.value} aria-label={item.label}>{item.label}</ToggleGroupItem>
+          ))}
+        </ToggleGroup>
+      </div>
+
+      <div className="space-y-1.5">
+        <div className="flex items-center justify-between gap-3">
+          <Label htmlFor="byo-model">Model</Label>
+          <Button type="button" variant="outline" size="sm" onClick={() => void fetchModels()} disabled={fetching}>
+            {fetching ? 'Fetching…' : 'Fetch models'}
+          </Button>
+        </div>
+        <Input id="byo-model" list="byo-model-list" value={model} onChange={(e) => setModel(e.target.value)} placeholder="Choose or enter a model ID" />
+        <datalist id="byo-model-list">
+          {models.map((item) => <option key={item} value={item} />)}
+        </datalist>
+        {models.length > 0 && <p className="text-meta text-ink-3">{models.length} models found. Choose one above.</p>}
+        {fetchError && <p role="alert" className="text-meta text-destructive">{fetchError}</p>}
+      </div>
+
+      <div className="flex items-center gap-2">
+        <Button type="button" size="sm" onClick={save}>Save</Button>
+        <Button type="button" variant="ghost" size="sm" onClick={clear}>Clear</Button>
+      </div>
+
+      <p className="rounded-lg border border-border bg-surface-2 px-3 py-2 text-meta text-ink-2" role="status">
+        {active ? <>Active model: <span className="font-medium text-ink-1">{active.model}</span> · {BYO_FORMATS.find((item) => item.value === active.format)?.label}</> : 'Active model: jeerag free model'}
+      </p>
+    </section>
+  )
+}
+
 export function SettingsDialog({
   open,
   onOpenChange,
@@ -443,6 +576,7 @@ export function SettingsDialog({
           <TabsList>
             <TabsTrigger value="general">General</TabsTrigger>
             <TabsTrigger value="voice">Voice</TabsTrigger>
+            <TabsTrigger value="model">Model</TabsTrigger>
           </TabsList>
 
           <TabsContent value="general" className="space-y-5 pt-4">
@@ -496,6 +630,10 @@ export function SettingsDialog({
               />
             </div>
 
+          </TabsContent>
+
+          <TabsContent value="model" className="pt-4">
+            <ByoModelSection />
           </TabsContent>
         </Tabs>
       </DialogContent>

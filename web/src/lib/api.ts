@@ -79,6 +79,54 @@ export type ChatEvent =
   | { type: 'error'; message: string }
   | { type: 'no_llm'; message: string }
 
+/** BYO model: config lives in this browser only (localStorage). */
+export type ProviderFormat = 'openai-chat' | 'openai-responses' | 'anthropic'
+
+export interface ProviderConfig {
+  baseUrl: string
+  apiKey: string
+  format: ProviderFormat
+  model: string
+}
+
+const PROVIDER_STORAGE_KEY = 'jeerag.provider'
+const FORMATS: ProviderFormat[] = ['openai-chat', 'openai-responses', 'anthropic']
+
+export function loadProviderConfig(): ProviderConfig | null {
+  try {
+    const raw = localStorage.getItem(PROVIDER_STORAGE_KEY)
+    if (!raw) return null
+    const v = JSON.parse(raw) as Partial<ProviderConfig>
+    if (!v.baseUrl || !v.apiKey || !v.model || !FORMATS.includes(v.format as ProviderFormat)) return null
+    return v as ProviderConfig
+  } catch {
+    return null
+  }
+}
+
+export function saveProviderConfig(v: ProviderConfig): void {
+  localStorage.setItem(PROVIDER_STORAGE_KEY, JSON.stringify(v))
+}
+
+export function clearProviderConfig(): void {
+  localStorage.removeItem(PROVIDER_STORAGE_KEY)
+}
+
+/** /models via the jeerag proxy (providers block browser CORS). */
+export async function fetchProviderModels(
+  v: Pick<ProviderConfig, 'baseUrl' | 'apiKey' | 'format'>,
+): Promise<string[]> {
+  const res = await fetch('/api/models', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(v),
+    cache: 'no-store',
+  })
+  const body = (await res.json().catch(() => ({}))) as { models?: string[]; error?: string }
+  if (!res.ok) throw new Error(body.error || `model fetch failed (${res.status})`)
+  return body.models ?? []
+}
+
 export interface ChatRequest {
   question: string
   mode: 'quick' | 'auto' | 'deep'
@@ -98,7 +146,7 @@ export async function* streamChat(
   const res = await fetch('/api/chat', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(req),
+    body: JSON.stringify({ ...req, provider: loadProviderConfig() ?? undefined }),
     signal,
   })
   if (!res.ok || !res.body) {

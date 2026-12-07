@@ -16,6 +16,20 @@ from urllib.parse import urlparse
 from ..base import LLMProvider, LLMProviderError
 
 
+def _split_system(messages: list[dict]) -> tuple[str, list[dict]]:
+    system: list[str] = []
+    out: list[dict] = []
+    for m in messages or []:
+        role = m.get("role") or "user"
+        text = m.get("content", "")
+        if role == "system":
+            if text:
+                system.append(str(text))
+        else:
+            out.append({"role": role, "content": text})
+    return "\n\n".join(system).strip(), out
+
+
 class AnthropicProvider(LLMProvider):
     name = "anthropic"
 
@@ -50,6 +64,10 @@ class AnthropicProvider(LLMProvider):
                 self.cfg.get("llm_first_event_timeout", 15),
             )
         )
+        # Default configured Anthropic uses the public API root and /v1/messages.
+        # BYO settings pass a provider base URL whose API style is already the
+        # selected one, so they use {base}/messages instead.
+        self.byo_paths = bool(self.cfg.get("byo_paths", False))
 
     def _num_cfg(self, key: str, alt_key: str, cast=float):
         """Read a numeric config value (float/int or None) from either key."""
@@ -122,9 +140,15 @@ class AnthropicProvider(LLMProvider):
         return HTTPSConnection(
             parsed.hostname, parsed.port or 443, timeout=timeout)
 
+    def _messages_path(self) -> str:
+        if self.byo_paths:
+            parsed_path = urlparse(self.base_url).path.rstrip("/")
+            return (parsed_path or "") + "/messages"
+        return "/v1/messages"
+
     def _post(self, payload: dict, timeout: int | None = None) -> tuple[int, str]:
         parsed = urlparse(self.base_url)
-        path = "/v1/messages"
+        path = self._messages_path()
         body = json.dumps(payload).encode()
         headers = self._headers()
         headers["Content-Length"] = str(len(body))
@@ -150,13 +174,16 @@ class AnthropicProvider(LLMProvider):
         temperature: float = 0.2,
         max_tokens: int | None = None,
     ) -> Iterator[str]:
+        system, anthropic_messages = _split_system(messages)
         payload = {
             "model": self.model,
-            "messages": messages,
+            "messages": anthropic_messages,
             "max_tokens": int(max_tokens or self.default_max_tokens or 1024),
             "temperature": temperature,
             "stream": True,
         }
+        if system:
+            payload["system"] = system
         if self.top_p is not None:
             payload["top_p"] = self.top_p
         headers = self._headers()
@@ -164,7 +191,7 @@ class AnthropicProvider(LLMProvider):
         headers["Accept"] = "text/event-stream"
 
         parsed = urlparse(self.base_url)
-        path = "/v1/messages"
+        path = self._messages_path()
         body = json.dumps(payload).encode()
         headers["Content-Length"] = str(len(body))
 
