@@ -1,0 +1,28 @@
+name: publish-data
+
+on:
+  push:
+    branches: [data-site]
+    paths:
+      - "data/**"
+      - "bank/**"
+      - "semantic/**"
+      - "img/**"
+      - "manifest.json"
+  workflow_dispatch:
+
+jobs:
+  verify-payload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify data payload
+        run: |
+          set -euo pipefail
+          test -f manifest.json
+          test -f bank/meta.json
+          test -f semantic/semantic.json
+          ls -l bank/*.json.gz
+          echo "chapter shards: $(find bank/chapters -name '*.json' | wc -l)"
+          echo "images: $(find img -type f | wc -l)"
+          python3 -c "import json; m=json.load(open('manifest.json')); print('manifest totals:', m['totals'])"
