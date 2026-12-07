@@ -19,10 +19,16 @@ async function speak(text: string) {
   } catch { /* Audio is an enhancement; the gate remains usable. */ }
 }
 
-export function SolutionMcqStep({ gate, language, onResolved }: {
+export interface BoardGateWrite {
+  value: string
+  tone: 'bad' | 'good'
+}
+
+export function SolutionMcqStep({ gate, language, onResolved, onBoardWrite }: {
   gate: YourTurnGate
   language: SolutionLanguage
   onResolved: () => void
+  onBoardWrite?: (write: BoardGateWrite | null) => void
 }) {
   const [disabled, setDisabled] = useState<number[]>([])
   const [wrong, setWrong] = useState<number | null>(null)
@@ -35,18 +41,25 @@ export function SolutionMcqStep({ gate, language, onResolved }: {
 
   const choose = (index: number) => {
     if (disabled.includes(index) || wrong !== null) return
-    if (index === gate.correctIndex) { onResolved(); return }
+    if (index === gate.correctIndex) {
+      onBoardWrite?.({ value: options[index], tone: 'good' })
+      onResolved()
+      return
+    }
     setDisabled((old) => [...old, index])
     setWrong(index)
     setCorrecting(false)
+    onBoardWrite?.({ value: options[index], tone: 'bad' })
     timer.current = window.setTimeout(() => {
       setCorrecting(true)
+      onBoardWrite?.({ value: options[gate.correctIndex], tone: 'good' })
       if (gate.options.length === 2) {
         timer.current = window.setTimeout(onResolved, 900)
       } else {
         timer.current = window.setTimeout(() => {
           setWrong(null)
           setCorrecting(false)
+          onBoardWrite?.(null) // re-ask: the blank returns to the board
         }, 900)
       }
     }, 5000)
@@ -55,7 +68,7 @@ export function SolutionMcqStep({ gate, language, onResolved }: {
   const hint = language === 'hi' ? gate.hintHi ?? gate.hint : gate.hint
   return (
     <div className="walk-overlay" role="dialog" aria-modal="true" data-gate="your-turn">
-      <p className="text-meta font-semibold uppercase tracking-[0.12em] text-[color:var(--highlight)]">Your turn</p>
+      <p className="text-meta font-semibold uppercase tracking-[0.12em] text-[color:var(--wb-accent)]">Your turn</p>
       <QuestionText text={prompt} className="mt-2 font-serif text-body" />
       <div className="mt-3 grid gap-2" role="radiogroup" aria-label={prompt}>
         {options.map((option, index) => (

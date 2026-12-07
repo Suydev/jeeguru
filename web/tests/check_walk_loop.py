@@ -207,6 +207,10 @@ def main():
             )
             run(phone, '390x844')
             phone.close()
+            # Same assertions at desktop width: the loop gate must be green at both.
+            desktop = browser.new_page(viewport={'width': 1280, 'height': 800})
+            run(desktop, '1280x800')
+            desktop.close()
             browser.close()
     finally:
         os.killpg(proc.pid, signal.SIGTERM)

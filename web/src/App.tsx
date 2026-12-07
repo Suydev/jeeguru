@@ -242,6 +242,19 @@ function Shell() {
   const controllers = useRef(new Map<number, AbortController>())
   const nextId = useRef(1)
   const composerRef = useRef<HTMLTextAreaElement>(null)
+  const composerBoxRef = useRef<HTMLDivElement>(null)
+  // The walk panel is fixed-position; it must stop exactly where the composer
+  // starts, so the mode/scope chips stay tappable while a walk is open.
+  const [composerH, setComposerH] = useState(150)
+  useEffect(() => {
+    const node = composerBoxRef.current
+    if (!node) return
+    const measure = () => setComposerH(node.offsetHeight)
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [])
   const scrollRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -554,7 +567,10 @@ function Shell() {
   }
 
   return (
-    <div className="flex h-dvh flex-col bg-background text-foreground">
+    <div
+      className="flex h-dvh flex-col bg-background text-foreground"
+      style={{ '--composer-h': `${composerH}px` } as CSSProperties}
+    >
       <TopBar
         onNewChat={newChat}
         onOpenPalette={openPalette}
@@ -640,6 +656,7 @@ function Shell() {
         <Suspense fallback={null}>
           <InteractiveSolutionPanel
             request={walkRequest}
+            className="walk-with-composer"
             seed={walkExchange.interactiveWalk}
             onBackToAnswer={() => setWalkExchangeId(null)}
             onOpenNotes={(evidence) => {
@@ -655,19 +672,21 @@ function Shell() {
 
 
 
-      <Composer
-        value={draft}
-        onValueChange={setDraft}
-        mode={mode}
-        onModeChange={setMode}
-        scope={scope}
-        onScopeChange={setScope}
-        busy={anyRunning}
-        onSend={send}
-        onGuidedSend={() => send(undefined, { autoWalk: true })}
-        onStop={stopRunning}
-        inputRef={composerRef}
-      />
+      <div ref={composerBoxRef} className="flex-none">
+        <Composer
+          value={draft}
+          onValueChange={setDraft}
+          mode={mode}
+          onModeChange={setMode}
+          scope={scope}
+          onScopeChange={setScope}
+          busy={anyRunning}
+          onSend={send}
+          onGuidedSend={() => send(undefined, { autoWalk: true })}
+          onStop={stopRunning}
+          inputRef={composerRef}
+        />
+      </div>
 
       {panelsMounted && (
         <Suspense fallback={null}>

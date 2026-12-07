@@ -5,6 +5,22 @@
 @import "@fontsource/stix-two-text/400.css";
 @import "@fontsource/stix-two-text/600.css";
 
+@font-face {
+  font-family: "Caveat Jeerag";
+  src: url("/fonts/caveat-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Caveat Jeerag";
+  src: url("/fonts/caveat-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 /*
@@ -104,6 +120,7 @@
   --font-sans: "Inter Variable", ui-sans-system, system-ui, sans-serif;
   --font-heading: var(--font-sans);
   --font-serif: "STIX Two Text", Georgia, serif;
+  --font-hand: "Caveat Jeerag", "Comic Sans MS", cursive;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -218,6 +235,36 @@
   padding-left: 1em;
 }
 
+/* Phone board: a narrower 760px world so the camera scale stays near 0.5
+   and 30px handwriting lands at >=13px effective on a 390px screen. */
+.walk-world[data-board-phone] .walk-board-row {
+  left: 54px;
+  width: 660px;
+  font-size: 30px;
+}
+
+.walk-world[data-board-phone] .walk-gate-mark {
+  left: 54px;
+  width: 660px;
+  font-size: 32px;
+}
+
+.walk-world[data-board-phone] .walk-spotlight {
+  left: 26px !important;
+  width: 700px;
+}
+
+.walk-world[data-board-phone] .walk-diagram {
+  left: 54px;
+  width: 660px;
+}
+
+/* While the walk is open from the composer, leave the docked composer
+   uncovered so its mode/scope chips stay live. */
+.walk-with-composer[data-walk-player] {
+  bottom: var(--composer-h, 150px);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -225,5 +272,184 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+.walk-overlay {
+  position: absolute;
+  left: 50%;
+  bottom: 1rem;
+  z-index: 35;
+  width: min(92%, 34rem);
+  transform: translateX(-50%);
+  border: 1px solid var(--border-interactive);
+  border-radius: 1rem;
+  background: color-mix(in oklab, var(--bg-2) 94%, transparent);
+  box-shadow: 0 20px 70px rgb(0 0 0 / 0.38);
+  padding: 1rem;
+  backdrop-filter: blur(12px);
+  animation: walkOverlayIn 160ms ease-out both;
+}
+
+.walk-board-copy .md,
+.walk-board-equation .md {
+  color: inherit;
+}
+
+.walk-board-equation .katex-display {
+  margin: 0.25rem 0 0;
+  overflow-x: auto;
+  text-align: left;
+}
+
+.walk-pen-spark {
+  position: absolute;
+  right: 0.4rem;
+  bottom: 0.55rem;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: var(--highlight);
+  box-shadow: 0 0 0 0.35rem color-mix(in oklab, var(--highlight) 18%, transparent), 0 0 1.2rem var(--highlight);
+}
+
+@keyframes walkOverlayIn {
+  from { opacity: 0; filter: blur(7px); }
+  to { opacity: 1; filter: blur(0); }
+}
+
+/*
+ * QIS board — one fixed world, a camera, role tones (qis-spec/QIS-CODE.md §d/§e).
+ * Colour enters only through a role; nothing in content names a hex.
+ */
+[data-walk-player] {
+  --wb-board: #15181f;
+  --wb-ink: #eef0f6;
+  --wb-given: #6aa3ff;
+  --wb-find: #4fdcf0;
+  --wb-good: #6fdc9c;
+  --wb-bad: #ff8a92;
+  --wb-muted: #a4abbd;
+  --wb-accent: #ffc24d;
+  --wb-laser: #ff3048;
+  --wb-laser-core: #ffdcdf;
+  --wb-hl: rgba(255, 194, 77, 0.26);
+  --wb-spot-glow: rgba(238, 240, 246, 0.07);
+}
+
+.walk-stage,
+.walk-viewport {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.035), transparent 60%),
+    var(--wb-board);
+  touch-action: none;
+  user-select: none;
+}
+
+.walk-world {
+  transform-origin: 0 0;
+  transition-property: transform;
+  transition-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: transform;
+  color: var(--wb-ink);
+}
+
+.walk-spotlight {
+  left: 45px;
+  width: 990px;
+  height: 190px;
+  border-radius: 999px;
+  background: radial-gradient(ellipse at center, var(--wb-spot-glow), transparent 70%);
+  transition: top 700ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  pointer-events: none;
+}
+
+.walk-board-row {
+  font-family: var(--font-hand);
+  font-size: 28px;
+  line-height: 1.25;
+  mix-blend-mode: screen;
+}
+
+.walk-board-row[data-active-line] .walk-board-copy,
+.walk-board-row[data-active-line] .walk-board-equation {
+  text-shadow: 0 0 18px color-mix(in oklab, currentColor 35%, transparent);
+}
+
+.walk-board-label {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.walk-board-copy .md,
+.walk-board-copy .md p {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+}
+
+.walk-board-equation .katex-display {
+  font-size: 1.45em;
+}
+
+.walk-board-equation .katex-display > .katex {
+  color: inherit;
+}
+
+.walk-laser {
+  position: absolute;
+  left: 0;
+  top: -14px;
+  width: 220px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--wb-laser);
+  box-shadow: 0 0 10px var(--wb-laser), 0 0 2px var(--wb-laser-core);
+  pointer-events: none;
+}
+
+.walk-gate-mark {
+  font-family: var(--font-hand);
+  font-size: 30px;
+  line-height: 1.2;
+  color: var(--wb-ink);
+}
+
+.walk-gate-blank {
+  display: inline-grid;
+  place-items: center;
+  min-width: 120px;
+  height: 60px;
+  margin-top: 8px;
+  border: 2px dashed var(--wb-accent);
+  border-radius: 10px;
+  color: var(--wb-accent);
+}
+
+.walk-diagram img {
+  display: block;
+  width: 100%;
+  max-height: 250px;
+  object-fit: contain;
+  object-position: left top;
+  filter: invert(0.93) hue-rotate(180deg) contrast(1.05);
+  mix-blend-mode: screen;
+}
+
+.walk-diagram figcaption {
+  margin-top: 6px;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  color: var(--wb-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .walk-world,
+  .walk-spotlight {
+    transition: none;
   }
 }

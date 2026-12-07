@@ -154,6 +154,135 @@ def resolve_first_gate(page) -> None:
     page.wait_for_function("document.body.innerText.includes('Resume')", timeout=5000)
 
 
+# --- Board round additions (coordinator-authorised: new named checks only) ---
+
+WIPE_PROBE = """
+window.__wipe = [];
+(function sample() {
+  const active = document.querySelector('[data-walk-line][data-active-line]');
+  if (active) {
+    const v = parseFloat(active.getAttribute('data-reveal'));
+    if (!isNaN(v)) window.__wipe.push(v);
+    const spot = document.querySelector('[data-walk-spotlight]');
+    if (spot && !window.__spot) {
+      const s = spot.getBoundingClientRect();
+      const l = active.getBoundingClientRect();
+      const mid = l.top + l.height / 2;
+      const style = getComputedStyle(spot);
+      window.__spot = {spot: true, line: true, overlaps: s.top <= mid && s.bottom >= mid,
+        glow: style.backgroundImage.includes('gradient'),
+        boxed: style.borderStyle !== 'none' && parseFloat(style.borderWidth || '0') > 0};
+    }
+  }
+  requestAnimationFrame(sample);
+})();
+"""
+
+SPOT_GEOMETRY = """() => {
+  const spot = document.querySelector('[data-walk-spotlight]');
+  const line = document.querySelector('[data-walk-line][data-active-line]');
+  if (!spot || !line) return {spot: !!spot, line: !!line};
+  const s = spot.getBoundingClientRect();
+  const l = line.getBoundingClientRect();
+  const style = getComputedStyle(spot);
+  return {
+    spot: true, line: true,
+    overlaps: s.top <= l.top + l.height / 2 && s.bottom >= l.top + l.height / 2,
+    glow: style.backgroundImage.includes('gradient'),
+    boxed: style.borderStyle !== 'none' && parseFloat(style.borderWidth || '0') > 0,
+  };
+}"""
+
+CHIP_HITTEST = """() => {
+  const chips = [...document.querySelectorAll(
+    '[aria-label="Retrieval depth"] button, [aria-label="Source scope"] button')];
+  return chips.map((el) => {
+    const r = el.getBoundingClientRect();
+    const top = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+    return {label: el.innerText.trim(), reachable: el === top || el.contains(top)};
+  });
+}"""
+
+CHIP_STATE = """() => {
+  const mode = document.querySelector('[aria-label="Retrieval depth"] button');
+  const scope = document.querySelector('[aria-label="Source scope"] button');
+  return {quick: mode.getAttribute('aria-pressed'), notes: scope.getAttribute('aria-pressed')};
+}"""
+
+
+def board_checks(browser) -> None:
+    """BOARD-SPOTLIGHT / BOARD-WIPE / BOARD-GATE-WRITE / BOARD-NEVER-CLEARS."""
+    context = browser.new_context(viewport={"width": 390, "height": 844}, reduced_motion="no-preference")
+    context.add_init_script(WIPE_PROBE)
+    page = context.new_page()
+    # Fresh context = empty storage; the sampler records from the first frame,
+    # because the fixture's first line finishes writing in ~300 ms.
+    page.goto(f"{BASE}/#/fixture/walk")
+    page.wait_for_function("window.__spot !== undefined", timeout=10000)
+    geometry = page.evaluate("window.__spot")
+    check("BOARD-SPOTLIGHT",
+          bool(geometry.get("spot")) and bool(geometry.get("line"))
+          and bool(geometry.get("overlaps")) and bool(geometry.get("glow"))
+          and not geometry.get("boxed"),
+          f"geometry={geometry}")
+
+    page.wait_for_function("window.__wipe.some((v) => v > 0 && v < 1)", timeout=10000)
+    page.wait_for_function(
+        "parseFloat(document.querySelector('[data-walk-line=\"weight-line\"]').dataset.reveal) >= 1",
+        timeout=10000)
+    wipe = page.evaluate("window.__wipe")
+    partial = [v for v in wipe if 0 < v < 1]
+    complete = float(page.locator('[data-walk-line="weight-line"]').get_attribute("data-reveal")) >= 1
+    check("BOARD-WIPE", bool(partial) and complete,
+          f"samples={len(wipe)}, partial={partial[:4]}, completed={complete}")
+
+    page.wait_for_selector('[data-gate="your-turn"]', timeout=10000)
+    page.get_by_role("button", name="Friction", exact=True).click()
+    page.wait_for_selector('[data-board-gate][data-board-gate-tone="bad"]', timeout=5000)
+    bad_text = page.locator("[data-board-gate]").first.inner_text()
+    page.wait_for_function(
+        "() => {const g = document.querySelector('[data-board-gate]');"
+        "return g && g.getAttribute('data-board-gate-tone') === 'good';}", timeout=15000)
+    good_text = page.locator("[data-board-gate]").first.inner_text()
+    check("BOARD-GATE-WRITE",
+          "friction" in bad_text.lower() and ANSWER.lower() in good_text.lower(),
+          f"bad={bad_text.splitlines()[-1]!r}, good={good_text.splitlines()[-1]!r}")
+
+    page.get_by_role("button", name="Step 3", exact=True).click()
+    page.get_by_role("button", name="Yes, go on", exact=True).click()
+    page.wait_for_selector("[data-confidence-ending]", timeout=15000)
+    first_line = page.locator('[data-walk-line="weight-line"]').count()
+    last_line = page.locator('[data-walk-line="key-line"]').count()
+    check("BOARD-NEVER-CLEARS", first_line == 1 and last_line == 1,
+          f"step1 line present={first_line == 1}, final line present={last_line == 1}")
+    context.close()
+
+
+def chips_live(browser, width: int, height: int) -> None:
+    """CHIPS-LIVE-WITH-WALK: composer chips stay reachable while the walk is open."""
+    context = browser.new_context(viewport={"width": width, "height": height})
+    page = context.new_page()
+    fresh_app(page, {"walk": 0})
+    enter_guided_walk(page)
+    page.wait_for_timeout(1200)
+
+    hits = page.evaluate(CHIP_HITTEST)
+    reachable = all(h["reachable"] for h in hits) and len(hits) == 5
+    page.locator('[aria-label="Retrieval depth"] button').first.click(timeout=5000)
+    page.locator('[aria-label="Source scope"] button').first.click(timeout=5000)
+    state = page.evaluate(CHIP_STATE)
+    changed = state["quick"] == "true" and state["notes"] == "true"
+
+    page.get_by_role("button", name="Pause", exact=True).click(timeout=5000)
+    transport = page.get_by_role("button", name="Resume", exact=True).is_visible()
+    still_open = page.locator("[data-walk-player]").count() == 1
+    check(f"CHIPS-LIVE-WITH-WALK [{width}x{height}]",
+          reachable and changed and transport and still_open,
+          f"reachable={[h['label'] for h in hits if not h['reachable']] or 'all'}, "
+          f"state={state}, transport_ok={transport}, walk_open={still_open}")
+    context.close()
+
+
 def main() -> int:
     global PORT, BASE
     if not port_free(PORT):
@@ -234,6 +363,10 @@ def main() -> int:
                     if name == "T1-ANSWER-WITHHELD":
                         RESULTS[i] = (name, ok and revealed, detail + f"; present after completion={revealed}")
                         break
+            # Board-round named checks (additions only; the six checks above are untouched).
+            board_checks(browser)
+            chips_live(browser, 390, 844)
+            chips_live(browser, 1280, 800)
             browser.close()
     finally:
         preview.terminate()
