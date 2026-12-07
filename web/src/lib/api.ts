@@ -71,6 +71,7 @@ export interface PyqPick {
 
 export type ChatEvent =
   | { type: 'status'; stage: string; message: string }
+  | { type: 'agent'; event: string; stage: string; tool?: string }
   | { type: 'context'; ctx: ChatContext }
   | { type: 'delta'; t: string }
   | { type: 'done'; pyqChoice: PyqPick[] }
@@ -143,6 +144,17 @@ function parseFrame(frame: string): ChatEvent | null {
         type: 'status',
         stage: String(payload.stage ?? ''),
         message: String(payload.message ?? ''),
+      }
+    case 'agent_plan':
+    case 'agent_replan':
+    case 'agent_satisfaction':
+    case 'tool':
+    case 'tool_result':
+      return {
+        type: 'agent',
+        event,
+        stage: String(payload.stage ?? ''),
+        tool: payload.name === undefined ? undefined : String(payload.name),
       }
     case 'context':
       return { type: 'context', ctx: payload as unknown as ChatContext }

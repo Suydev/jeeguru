@@ -75,7 +75,13 @@ def _passage(h: dict) -> dict:
 
 def _t_search_notes(query: str, k: int = 5) -> dict:
     k = max(1, min(int(k), 6))
-    hits = retrieve.search(str(query), k=k)
+    try:
+        from . import advanced_retrieve
+        hits = advanced_retrieve.advanced_search(
+            str(query), k=k, kind="notes", mode="direct", use_loop=False,
+            rerank=False, contextual=False)["passages"]
+    except Exception:
+        hits = retrieve.search(str(query), k=k)
     return {"ok": True, "passages": [_passage(h) for h in hits]}
 
 
@@ -95,6 +101,37 @@ def _t_search_pyqs(query: str, k: int = 8) -> dict:
     return {"ok": True, "passages": [_passage(h) for h in hits],
             "diagrams": retrieve.diagrams_for(hits, limit=4),
             "years": years}
+
+
+def _bank_question(q: dict) -> dict:
+    return {k: q.get(k) for k in (
+        "qid", "exam", "year", "subject", "chapter", "topic", "type",
+        "stem_text", "options", "correct", "answer_text", "solution_text",
+        "has_image",
+    )}
+
+
+def _t_search_pyq_bank(query: str = "", k: int = 5, qid: str = "") -> dict:
+    from . import pyq_bank
+
+    if qid:
+        question = pyq_bank.get_question(str(qid), db_path=retrieve.db_path())
+        return {"ok": True, "questions": [_bank_question(question)] if question else []}
+    k = max(1, min(int(k), 8))
+    questions = pyq_bank.search_questions(
+        str(query), limit=k, db_path=retrieve.db_path(), operator="OR",
+    )
+    return {"ok": True, "questions": [_bank_question(q) for q in questions]}
+
+
+def _t_web_search(query: str = "", k: int = 5) -> dict:
+    from . import websearch
+    return websearch.web_search(str(query), k=k)
+
+
+def _t_web_fetch(url: str = "", max_chars: int = 4000) -> dict:
+    from . import websearch
+    return websearch.web_fetch(str(url), max_chars=max_chars)
 
 
 def _t_pyq_solution(qno, key_pdf: str = "", page: int = 0) -> dict:
@@ -185,6 +222,11 @@ def _t_open_page(file: str, page: int) -> dict:
             "diagrams": pt["diagrams"]}
 
 
+def _t_open_page_image(file: str, page: int) -> dict:
+    from . import config, vision
+    return vision.read_page(str(file), int(page), config.load())
+
+
 def _t_solve(question: str) -> dict:
     """Context grounding for the main LLM loop — solving stays with the model."""
     hits = retrieve.search(str(question), k=3)
@@ -228,6 +270,21 @@ SPEC = {
         "args_schema": {"query": "str (required)", "k": "int <=12 (default 8)"},
         "run": _t_search_pyqs,
     },
+    "search_pyq_bank": {
+        "desc": "Search the structured PYQ bank, or fetch one question by qid. Returns qid, stem, options, answer and solution.",
+        "args_schema": {"query": "str (default empty)", "k": "int <=8 (default 5)", "qid": "str (optional exact fetch)"},
+        "run": _t_search_pyq_bank,
+    },
+    "web_search": {
+        "desc": "Search the public web (provider from SEARCH_PROVIDER env: searxng|brave|ddg). Honest not-configured/unavailable no-op otherwise.",
+        "args_schema": {"query": "str (required)", "k": "int <=10 (default 5)"},
+        "run": _t_web_search,
+    },
+    "web_fetch": {
+        "desc": "Fetch one public http/https page and return its extracted plain text (no key needed).",
+        "args_schema": {"url": "str (required)", "max_chars": "int <=20000 (default 4000)"},
+        "run": _t_web_fetch,
+    },
     "pyq_solution": {
         "desc": "Official answer for one question number from the answer-key PDFs.",
         "args_schema": {"qno": "str|int (required)", "key_pdf": "str filter (optional)",
@@ -249,6 +306,11 @@ SPEC = {
         "desc": "Open one scanned page: OCR text + viewer URL + its diagrams.",
         "args_schema": {"file": "str (required)", "page": "int 1-based (required)"},
         "run": _t_open_page,
+    },
+    "open_page_image": {
+        "desc": "Read a rendered page image with the configured vision model; honest OCR/diagram fallback if vision is unavailable.",
+        "args_schema": {"file": "str (required)", "page": "int 1-based (required)"},
+        "run": _t_open_page_image,
     },
     "solve": {
         "desc": "Ground a question with 3 passages for the main answer loop.",

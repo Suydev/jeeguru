@@ -13,6 +13,7 @@ import { toast } from 'sonner'
 import { Toaster } from '@/components/ui/sonner'
 import { Composer, type Mode, type Scope } from '@/components/shell/Composer'
 import { TopBar } from '@/components/shell/TopBar'
+import { stageDisplay, stageToOrb } from '@/lib/agentStages'
 import { streamChat } from '@/lib/api'
 import { authClient, useAuthSnapshot } from '@/lib/auth'
 import { pushLocalChats, syncOnSignIn } from '@/lib/cloudBridge'
@@ -84,22 +85,6 @@ const MODE_API: Record<Mode, 'quick' | 'auto' | 'deep'> = {
 const SCOPE_LABEL: Record<Scope, string> = {
   notes: 'Notes',
   'notes-pyq': 'Notes + PYQ',
-}
-
-/** backend stage → orb state: the orb only ever shows what the
-    pipeline is actually doing (§8, no fake progress) */
-function orbForStage(stage: string): OrbState {
-  switch (stage) {
-    case 'planning':
-    case 'searching':
-      return 'searching'
-    case 'checking':
-    case 'reranking':
-    case 'retrying':
-      return 'solving'
-    default:
-      return 'working'
-  }
 }
 
 const UNREACHABLE =
@@ -358,9 +343,15 @@ function Shell() {
             patch(id, (e) => ({
               ...e,
               statusText: ev.message,
-              orbState: orbForStage(ev.stage),
+              orbState: stageToOrb(ev.stage),
             }))
             break
+          case 'agent': {
+            // shown only when a real agent event reports a stage (no timers)
+            const shown = stageDisplay(ev)
+            if (ev.stage && shown.statusText) patch(id, (e) => ({ ...e, ...shown }))
+            break
+          }
           case 'context':
             patch(id, (e) => ({
               ...e,

@@ -39,6 +39,7 @@ jeerag = "jeerag.cli:main"
 packages = ["jeerag", "jeerag.llm", "jeerag.llm.providers"]
 
 [tool.setuptools.package-data]
-jeerag = ["static/*.html", "static/*.webmanifest", "static/css/*.css",
+jeerag = ["agent_prompt.md",
+          "static/*.html", "static/*.webmanifest", "static/css/*.css",
           "static/js/*.js", "static/icons/*.png", "static/vendor/*.js",
           "static/vendor/*.css", "static/vendor/fonts/*"]
