@@ -17,6 +17,11 @@ import { stageDisplay, stageToOrb } from '@/lib/agentStages'
 import { streamChat } from '@/lib/api'
 import { authClient, useAuthSnapshot } from '@/lib/auth'
 import { pushLocalChats, syncOnSignIn } from '@/lib/cloudBridge'
+import {
+  classifyRoute,
+  guardDecision,
+  resolveRoute,
+} from '@/lib/routeGuard'
 import { prepareAnswer } from '@/lib/answerPipeline'
 import type { ExchangeData } from '@/lib/exchange'
 import { useDeckDue } from '@/lib/deckStore'
@@ -90,65 +95,74 @@ const SCOPE_LABEL: Record<Scope, string> = {
 const UNREACHABLE =
   "I couldn't write the answer this time. Please try again."
 
-export default function App() {
-  // Walk-fixture harness (#/fixture/walk) — the QIS gate drives the
-  // deterministic walk player through this route.
-  if (typeof window !== 'undefined' && window.location.hash === '#/fixture/walk') {
-    return (
-      <Suspense fallback={null}>
-        <WalkFixturePage />
-      </Suspense>
-    )
-  }
-  // Golden-fixture harness (#/fixture/<id>) — the Phase 2 gate renders
-  // the two QA answers through this exact pipeline.
-  if (typeof window !== 'undefined' && window.location.hash.startsWith('#/fixture/')) {
-    return (
-      <Suspense fallback={null}>
-        <FixturePage />
-      </Suspense>
-    )
-  }
-  // TRACK-8 auth routes: plain full-page routes (the landing and auth
-  // pages link with real hrefs, so the app boots fresh on each).
-  if (typeof window !== 'undefined' && window.location.pathname === '/login') {
-    return (
-      <Suspense fallback={null}>
-        <LoginPage onSignedIn={() => window.location.assign('/')} />
-      </Suspense>
-    )
-  }
-  if (typeof window !== 'undefined' && window.location.pathname === '/signup') {
-    return (
-      <Suspense fallback={null}>
-        <SignupPage onSignedUp={() => window.location.assign('/')} />
-      </Suspense>
-    )
-  }
-  return <AuthGate />
+function NeutralHold() {
+  return <div className="h-dvh bg-background" aria-hidden="true" />
 }
 
-/**
- * TRACK-8 session gate for `/`. The gate is real only when the cloud is
- * configured: a 200 session answer of "signed out" shows the public
- * landing page, a signed-in session merges the cloud chats into the
- * local store before the shell mounts, and a 503 (cloud unconfigured
- * or down) renders the shell ungated — local mode, exactly the
- * pre-accounts behaviour.
- */
-function AuthGate() {
+export default function App() {
   const snapshot = useAuthSnapshot()
-  const [synced, setSynced] = useState(false)
+  const pathname = typeof window === 'undefined' ? '/' : window.location.pathname
+  const hash = typeof window === 'undefined' ? '' : window.location.hash
+  const route = resolveRoute(pathname, hash)
+  const routeClass = classifyRoute(pathname, hash)
+  const decision = guardDecision(snapshot.status, routeClass)
+  const redirectTo = typeof decision === 'object' && 'redirect' in decision
+    ? decision.redirect
+    : null
 
   useEffect(() => {
     void authClient.refresh()
   }, [])
 
   useEffect(() => {
-    if (snapshot.status !== 'signed-in') return
+    if (redirectTo) window.location.assign(redirectTo)
+  }, [redirectTo])
+
+  if (decision === 'hold' || redirectTo) return <NeutralHold />
+  if (typeof decision === 'object' && 'render' in decision) {
+    return (
+      <Suspense fallback={null}>
+        <LandingPage />
+      </Suspense>
+    )
+  }
+
+  switch (route.id) {
+    case 'walk-fixture':
+      return (
+        <Suspense fallback={null}>
+          <WalkFixturePage />
+        </Suspense>
+      )
+    case 'fixture':
+      return (
+        <Suspense fallback={null}>
+          <FixturePage />
+        </Suspense>
+      )
+    case 'login':
+      return (
+        <Suspense fallback={null}>
+          <LoginPage onSignedIn={() => window.location.assign('/')} />
+        </Suspense>
+      )
+    case 'signup':
+      return (
+        <Suspense fallback={null}>
+          <SignupPage onSignedUp={() => window.location.assign('/')} />
+        </Suspense>
+      )
+    case 'app':
+      return <AuthenticatedApp />
+  }
+}
+
+/** Merge cloud chats before mounting the signed-in shell, bounded at 4 s. */
+function AuthenticatedApp() {
+  const [synced, setSynced] = useState(false)
+
+  useEffect(() => {
     let live = true
-    // Bounded: the shell renders when the merge finishes or after 4 s,
-    // whichever comes first — a slow cloud never holds the app hostage.
     const timer = setTimeout(() => {
       if (live) setSynced(true)
     }, 4000)
@@ -162,16 +176,9 @@ function AuthGate() {
       live = false
       clearTimeout(timer)
     }
-  }, [snapshot.status])
+  }, [])
 
-  if (snapshot.status === 'signed-out') {
-    return (
-      <Suspense fallback={null}>
-        <LandingPage />
-      </Suspense>
-    )
-  }
-  if (snapshot.status === 'signed-in' && !synced) {
+  if (!synced) {
     return (
       <div className="flex h-dvh items-center justify-center bg-background">
         <img

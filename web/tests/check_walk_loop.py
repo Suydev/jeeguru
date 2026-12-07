@@ -120,7 +120,22 @@ def run(page, label):
 
     def route(r):
         url = r.request.url
-        if url.endswith('/api/chat'):
+        # The route guard gates 'app' routes on auth state and shows the
+        # landing when the session lookup fails, so this gate presents a
+        # signed-in session and an empty cloud to reach the shell.
+        if '/api/auth/session' in url:
+            r.fulfill(status=200, content_type='application/json',
+                      body=json.dumps({
+                          'authenticated': True,
+                          'account': {'id': 'acc_loop', 'name': 'LoopUser'},
+                          'expiresAt': '2099-01-01T00:00:00+00:00',
+                      }))
+        elif '/api/sync/' in url:
+            r.fulfill(status=200, content_type='application/json',
+                      body=json.dumps({'collection': 'chats',
+                                       'serverNow': '2026-12-07T00:00:00+00:00',
+                                       'records': [], 'accepted': []}))
+        elif url.endswith('/api/chat'):
             r.fulfill(status=200, headers={'content-type': 'text/event-stream'}, body=SSE)
         elif url.endswith('/api/solution-walk'):
             posts.append(round(time.time() * 1000))

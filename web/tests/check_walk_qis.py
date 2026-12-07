@@ -83,6 +83,35 @@ def sse_chat(route) -> None:
 
 
 def install_api(page, counters: dict[str, int]) -> None:
+    # The route guard (lib/routeGuard.ts) gates every 'app' route on auth
+    # state, and treats a failed session lookup as signed-out -> landing.
+    # This gate drives the shell, so it must present a signed-in session
+    # and an empty cloud, exactly as a signed-in browser would see.
+    page.route(
+        "**/api/auth/session*",
+        lambda route: route.fulfill(
+            status=200,
+            content_type="application/json",
+            body=json.dumps({
+                "authenticated": True,
+                "account": {"id": "acc_qis", "name": "QisUser"},
+                "expiresAt": "2099-01-01T00:00:00+00:00",
+            }),
+        ),
+    )
+    page.route(
+        "**/api/sync/**",
+        lambda route: route.fulfill(
+            status=200,
+            content_type="application/json",
+            body=json.dumps({
+                "collection": "chats",
+                "serverNow": "2026-12-07T00:00:00+00:00",
+                "records": [],
+                "accepted": [],
+            }),
+        ),
+    )
     page.route("**/api/chat", sse_chat)
 
     def walk(route) -> None:

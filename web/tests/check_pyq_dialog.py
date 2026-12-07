@@ -13,6 +13,7 @@ env-overridable (PYQDLG_API_PORT, PYQDLG_PORT).
 """
 from __future__ import annotations
 
+import json
 import os
 import subprocess
 import sys
@@ -71,6 +72,31 @@ def main() -> int:
         with sync_playwright() as pw:
             browser = pw.chromium.launch()
             page = browser.new_page(viewport={"width": 1280, "height": 900})
+            # The route guard (lib/routeGuard.ts) gates 'app' routes on auth
+            # state and shows the landing when the session lookup fails (this
+            # backend answers 503: cloud accounts unconfigured). This gate
+            # drives the shell, so present a signed-in session and an empty
+            # cloud; every other /api call still reaches the real backend.
+            page.route(
+                "**/api/auth/session*",
+                lambda route: route.fulfill(
+                    status=200, content_type="application/json",
+                    body=json.dumps({
+                        "authenticated": True,
+                        "account": {"id": "acc_pyqdlg", "name": "PyqUser"},
+                        "expiresAt": "2099-01-01T00:00:00+00:00",
+                    })),
+            )
+            page.route(
+                "**/api/sync/**",
+                lambda route: route.fulfill(
+                    status=200, content_type="application/json",
+                    body=json.dumps({
+                        "collection": "chats",
+                        "serverNow": "2026-12-07T00:00:00+00:00",
+                        "records": [], "accepted": [],
+                    })),
+            )
             page.goto(BASE + "/", wait_until="networkidle", timeout=60000)
             page.get_by_role("button", name="PYQ Practice").click()
             page.get_by_placeholder("Search a topic, for example rotational mechanics").wait_for(timeout=15000)
