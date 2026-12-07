@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils'
 const POINTS = [
   {
     title: 'Answers from the notes',
-    body: "Every answer is written from Ambarish Sir's notes, and says so when the notes do not cover the question.",
+    body: "Every answer is written from the notes, and says so when the notes do not cover the question.",
   },
   {
     title: 'Evidence you can check',
@@ -44,7 +44,7 @@ export function LandingPage() {
             JEE study workspace
           </p>
           <h1 className="font-serif text-display font-semibold tracking-[-0.02em]">
-            Study from Ambarish Sir&apos;s notes, with the evidence on every answer.
+            Study from the notes, with the evidence on every answer.
           </h1>
           <p className="max-w-xl text-body text-ink-2">
             Ask a physics, chemistry or maths question. jeerag searches the notes,
@@ -88,7 +88,7 @@ export function LandingPage() {
       </main>
 
       <footer className="border-t border-border px-4 py-4 text-center text-meta text-ink-3">
-        jeerag is built on Ambarish Sir&apos;s notes. Answers point to their sources so you can check them.
+        jeerag is built on the notes. Answers point to their sources so you can check them.
       </footer>
     </div>
   )
