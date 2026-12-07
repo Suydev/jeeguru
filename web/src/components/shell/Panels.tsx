@@ -34,6 +34,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { QuestionText } from '@/components/question/QuestionText'
 import { AttemptTimeline } from '@/components/drill/AttemptTimeline'
+import PyqDrillStatsSection from '@/components/drill/PyqDrillStatsSection'
 import {
   clearProviderConfig,
   fetchProviderModels,
@@ -406,10 +407,12 @@ export function StatsDialog({
         <DialogHeader>
           <DialogTitle>Study stats</DialogTitle>
           <DialogDescription>
-            Every number below is computed from recorded PYQ drill attempts on
-            this device.
+            Accuracy, marks, timing and sittings from checked PYQ drill
+            answers on this device.
           </DialogDescription>
         </DialogHeader>
+
+        <PyqDrillStatsSection active={open} />
 
         <AttemptTimeline />
 
