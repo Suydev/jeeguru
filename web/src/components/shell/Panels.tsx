@@ -33,6 +33,7 @@ import { Switch } from '@/components/ui/switch'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { QuestionText } from '@/components/question/QuestionText'
+import { AttemptTimeline } from '@/components/drill/AttemptTimeline'
 import {
   clearProviderConfig,
   fetchProviderModels,
@@ -401,27 +402,23 @@ export function StatsDialog({
 }) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-lg">
+      <DialogContent className="max-h-[88dvh] overflow-y-auto sm:max-w-2xl">
         <DialogHeader>
           <DialogTitle>Study stats</DialogTitle>
           <DialogDescription>
-            Honest study numbers will appear after real attempts are recorded.
+            Every number below is computed from recorded PYQ drill attempts on
+            this device.
           </DialogDescription>
         </DialogHeader>
 
-        <div className="rounded-lg border border-border bg-panel p-4">
-          <p className="text-ui text-ink-2">
-            No attempt history has been recorded in the React app yet. jeerag
-            will only show PYQ accuracy, marks lost, topic mastery, deck due and
-            median time once those events exist.
-          </p>
-        </div>
+        <AttemptTimeline />
 
         <div className="grid gap-2 text-meta text-ink-3">
-          <p>What will count later:</p>
-          <p>• Accuracy: attempted questions with a checked answer.</p>
-          <p>• Mastery: a topic repeated correctly after a delay.</p>
-          <p>• Deck due: real saved doubt cards only.</p>
+          <p>How these are computed:</p>
+          <p>• Latest: marks of the most recent sitting.</p>
+          <p>• Last-5 average: question accuracy across the last 5 sittings.</p>
+          <p>• Best: the sitting with the highest marks.</p>
+          <p>• Score / minute: total marks ÷ total minutes spent.</p>
         </div>
       </DialogContent>
     </Dialog>
