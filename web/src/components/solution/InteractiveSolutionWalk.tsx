@@ -5,7 +5,7 @@ import { Check, RotateCcw, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { SolutionCheckIn, SolutionMcqStep, type BoardGateWrite } from './SolutionMcqStep'
-import { SolutionStep, WritingPen } from './SolutionStep'
+import { SolutionStep } from './SolutionStep'
 import { StuckBranchView } from './StuckBranchView'
 import { useSolutionProgress } from './useSolutionProgress'
 import type { BoardLine, InteractiveSolutionWalkProps, SolutionStep as StepData } from './types'
@@ -78,8 +78,7 @@ function GateMark({ y, write, blank }: { y: number; write?: BoardGateWrite; blan
     data-board-gate-tone={write?.tone}>
     <p className="walk-board-label text-[color:var(--wb-accent)]">Your turn</p>
     {write ? <div className={write.tone === 'bad' ? 'text-[color:var(--wb-bad)]' : 'text-[color:var(--wb-good)]'}>
-      <span key={`${write.tone}:${write.value}`} className="walk-gate-write">
-        <span className="walk-gate-ink"><span aria-hidden="true">{write.tone === 'bad' ? '×' : '✓'}</span> {write.value}</span><WritingPen /></span>
+      <span aria-hidden="true">{write.tone === 'bad' ? '×' : '✓'}</span> {write.value}
     </div> : blank ? <div className="walk-gate-blank"><span>?</span></div> : null}
   </div>
 }
