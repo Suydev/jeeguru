@@ -1,0 +1,37 @@
+{
+  "status": "partial",
+  "isCorrect": false,
+  "isPartial": true,
+  "score": 2,
+  "maxScore": 4,
+  "correct": {
+    "kind": "options",
+    "value": [
+      "B",
+      "C",
+      "D"
+    ]
+  },
+  "marking": {
+    "full": {
+      "value": 4,
+      "source": "record.marks"
+    },
+    "negative": {
+      "value": -1,
+      "source": "record.negMarks"
+    },
+    "partial": {
+      "value": [
+        3,
+        2,
+        1
+      ],
+      "source": "marking.json:jee-advanced.years.2013.mcqm.partial"
+    },
+    "mode": {
+      "value": "tiered",
+      "source": "marking.json:jee-advanced.years.2013.mcqm.mode"
+    }
+  }
+}

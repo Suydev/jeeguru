@@ -1,0 +1,80 @@
+{
+  "fixture": "08-no-numerical-range-or-set-closest-real-typed",
+  "covers": "SUBSTITUTE: no numerical record and no range/set answerSpec exists in the 3 sample papers. This is the closest real typed record: integer exact answer 6.0, picked 6, record marks 4 gives +4.",
+  "qid": "NsCYJitWTAAPyjgQ",
+  "source": {
+    "paperKey": "jee-advanced-2013-paper-1-offline",
+    "number": 2
+  },
+  "record": {
+    "qid": "NsCYJitWTAAPyjgQ",
+    "exam": "jee-advanced",
+    "sourceExam": "jee-advanced",
+    "paperKey": "jee-advanced-2013-paper-1-offline",
+    "paperTitle": "JEE Advanced 2013 Paper 1 Offline",
+    "year": 2013,
+    "date": "2013-06-01T21:00:00.000Z",
+    "shift": null,
+    "session": 1,
+    "paper": 1,
+    "number": 2,
+    "subject": "chemistry",
+    "chapter": "Polymers",
+    "chapterId": "polymers",
+    "topic": "Classification Preparations and Properties of Polymers",
+    "topicId": "classification-preparations-and-properties-of-polymers",
+    "type": "integer",
+    "difficulty": "easy",
+    "marks": 4,
+    "negMarks": 1,
+    "stemHtml": "The total number of lone-pairs of electrons in melamine is",
+    "stemText": "The total number of lone-pairs of electrons in melamine is",
+    "options": [],
+    "correct": [],
+    "answer": "6",
+    "answerSpec": {
+      "kind": "exact",
+      "value": 6.0,
+      "unit": ""
+    },
+    "solutionHtml": "<p>The structure of melamine is :</p>\n\n<img src=\"img/0d817e05ad626e4a.webp\" data-orsrc=\"img/0d817e05ad626e4a.webp\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0 auto;max-height:40vh;vertical-align:baseline\" alt=\"JEE Advanced 2013 Paper 1 Offline Chemistry - Polymers Question 11 English Explanation\" srcset=\"img/0d817e05ad626e4a.webp\" sizes=\"(max-width: 767px) 100vw, 720px\" decoding=\"async\">\n\n<p>Each nitrogen has one lone pair of electrons. Number (no.) of nitrogen in a molecule $=6$</p>\n\n<p>Total no. of lone pairs in melamine</p>\n\n<p>$=\\text{No. of nitrogen}\\times \\text{lone pair}=6\\times 1=6$</p>\n\n<p>Hence, total number of lone pair on nitrogen is 6.</p>",
+    "imageRefs": [
+      "img/0d817e05ad626e4a.webp"
+    ],
+    "gapFlags": []
+  },
+  "picked": {
+    "kind": "numeric",
+    "value": "6"
+  },
+  "expected": {
+    "status": "correct",
+    "isCorrect": true,
+    "isPartial": false,
+    "score": 4,
+    "maxScore": 4,
+    "correct": {
+      "kind": "exact",
+      "value": 6.0,
+      "unit": ""
+    },
+    "marking": {
+      "full": {
+        "value": 4,
+        "source": "record.marks"
+      },
+      "negative": {
+        "value": -1,
+        "source": "record.negMarks"
+      },
+      "partial": {
+        "value": [],
+        "source": "marking.json:jee-advanced.default.integer.partial"
+      },
+      "mode": {
+        "value": "tiered",
+        "source": "marking.json:jee-advanced.default.integer.mode"
+      }
+    }
+  }
+}

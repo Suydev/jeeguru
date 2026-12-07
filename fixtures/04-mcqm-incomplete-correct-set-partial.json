@@ -1,0 +1,105 @@
+{
+  "fixture": "04-mcqm-incomplete-correct-set-partial",
+  "covers": "Partial arithmetic: correct set has 3 options [B,C,D]; picked [B,C] selects 2 correct and 0 wrong. marking.json jee-advanced.years.2013.mcqm has partial [3,2,1] and tiered mode; the partial score matching 2 selected correct options is +2.",
+  "qid": "A6CuLjAWRZry3KTH",
+  "source": {
+    "paperKey": "jee-advanced-2013-paper-1-offline",
+    "number": 7
+  },
+  "record": {
+    "qid": "A6CuLjAWRZry3KTH",
+    "exam": "jee-advanced",
+    "sourceExam": "jee-advanced",
+    "paperKey": "jee-advanced-2013-paper-1-offline",
+    "paperTitle": "JEE Advanced 2013 Paper 1 Offline",
+    "year": 2013,
+    "date": "2013-06-01T21:00:00.000Z",
+    "shift": null,
+    "session": 1,
+    "paper": 1,
+    "number": 7,
+    "subject": "chemistry",
+    "chapter": "Thermodynamics",
+    "chapterId": "thermodynamics",
+    "topic": "Entropy Free Energy Change and Spontaneity",
+    "topicId": "entropy-free-energy-change-and-spontaneity",
+    "type": "mcqm",
+    "difficulty": "easy",
+    "marks": 4,
+    "negMarks": 1,
+    "stemHtml": "Benzene and naphthalene form an ideal solution at room temperature. For this process, the true statement(s)\nis(are)",
+    "stemText": "Benzene and naphthalene form an ideal solution at room temperature. For this process, the true statement(s) is(are)",
+    "options": [
+      {
+        "id": "A",
+        "text": "$\\Delta \\mathit{G}$ is positive"
+      },
+      {
+        "id": "B",
+        "text": "$\\Delta \\mathit{S}_{\\mathit{s}\\mathit{y}\\mathit{s}\\mathit{t}\\mathit{e}\\mathit{m}}$ is positive"
+      },
+      {
+        "id": "C",
+        "text": "$\\Delta \\mathit{S}_{\\mathit{s}\\mathit{u}\\mathit{r}\\mathit{r}\\mathit{o}\\mathit{u}\\mathit{n}\\mathit{d}\\mathit{i}\\mathit{n}\\mathit{g}\\mathit{s}}$ = 0"
+      },
+      {
+        "id": "D",
+        "text": "$\\Delta \\mathit{H}$ = 0"
+      }
+    ],
+    "correct": [
+      "B",
+      "C",
+      "D"
+    ],
+    "answer": null,
+    "answerSpec": null,
+    "solutionHtml": "<p>When dealing with solutions and thermodynamics, particularly with ideal solutions, several key aspects must be considered to understand the behavior of the system and its interactions with the surroundings. Let's analyze each option in the context of forming an ideal solution from benzene and naphthalene at room temperature:</p>\n\n<p><strong>Option A: $\\Delta \\mathit{G}$ is positive</strong></p>\n\n<p>For an ideal solution, the Gibbs free energy change ($\\Delta \\mathit{G}$) upon mixing can be described as follows:</p>\n\n<p>$\\Delta \\mathit{G}=\\Delta \\mathit{H}- \\mathit{T}\\Delta \\mathit{S}$ </p>\n\n<p>An ideal solution has the characteristic that there is no enthalpy change upon mixing ($\\Delta \\mathit{H}=0$) because the intermolecular forces between unlike molecules are assumed to be equal to those between like molecules. Additionally, when two or more components form an ideal solution, the entropy of the system ($\\Delta \\mathit{S}$) increases due to the mixing of different molecules, which is a manifestation of increased randomness or disorder.</p>\n\n<p>Since $\\Delta \\mathit{H}=0$ and $\\Delta \\mathit{S}>0$ for an ideal solution, applying these to the Gibbs free energy equation yields:</p>\n\n<p>$\\Delta \\mathit{G}=0- \\mathit{T}\\Delta \\mathit{S}=- \\mathit{T}\\Delta \\mathit{S}$</p>\n\n<p>Given that $\\mathit{T}>0$ and $\\Delta \\mathit{S}>0$, $\\Delta \\mathit{G}$ will ultimately be negative, indicating a spontaneous process. Therefore, <strong>Option A is false.</strong></p>\n\n<p><strong>Option B: $\\Delta \\mathit{S}_{\\mathit{s}\\mathit{y}\\mathit{s}\\mathit{t}\\mathit{e}\\mathit{m}}$ is positive</strong></p>\n\n<p>As mentioned earlier, the entropy of the system increases in the formation of an ideal solution. This is because the different molecules of benzene and naphthalene mix, increasing the randomness or disorder of the system. Therefore, <strong>Option B is true.</strong></p>\n\n<p><strong>Option C: $\\Delta \\mathit{S}_{\\mathit{s}\\mathit{u}\\mathit{r}\\mathit{r}\\mathit{o}\\mathit{u}\\mathit{n}\\mathit{d}\\mathit{i}\\mathit{n}\\mathit{g}\\mathit{s}}$ = 0</strong></p>\n\n<p>In the formation of an ideal solution, there is no heat exchange with the surroundings since $\\Delta \\mathit{H}=0$. Without a heat exchange, there is no change in the entropy of the surroundings, as entropy change in the surroundings is generally associated with heat exchange according to the relation $\\Delta \\mathit{S}=\\frac{{}^{\\mathit{q}}}{{}_{\\mathit{T}}}$ for reversible processes. Therefore, <strong>Option C is true.</strong></p>\n\n<p><strong>Option D: $\\Delta \\mathit{H}$ = 0</strong></p>\n\n<p>In the context of an ideal solution, it is assumed that the enthalpy change ($\\Delta \\mathit{H}$) is zero because the energy required to break interactions among similar molecules is exactly balanced by the energy released from the formation of new interactions between different types of molecules. This implies no net heat effect. Therefore, <strong>Option D is true.</strong></p>\n\n<p>In summary, Options B, C, and D are true, while Option A is false for the ideal solution of benzene and naphthalene at room temperature.</p>",
+    "imageRefs": [],
+    "gapFlags": []
+  },
+  "picked": {
+    "kind": "options",
+    "value": [
+      "B",
+      "C"
+    ]
+  },
+  "expected": {
+    "status": "partial",
+    "isCorrect": false,
+    "isPartial": true,
+    "score": 2,
+    "maxScore": 4,
+    "correct": {
+      "kind": "options",
+      "value": [
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "marking": {
+      "full": {
+        "value": 4,
+        "source": "record.marks"
+      },
+      "negative": {
+        "value": -1,
+        "source": "record.negMarks"
+      },
+      "partial": {
+        "value": [
+          3,
+          2,
+          1
+        ],
+        "source": "marking.json:jee-advanced.years.2013.mcqm.partial"
+      },
+      "mode": {
+        "value": "tiered",
+        "source": "marking.json:jee-advanced.years.2013.mcqm.mode"
+      }
+    }
+  }
+}

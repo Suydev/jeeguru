@@ -1,0 +1,94 @@
+{
+  "fixture": "02-mcq-wrong-negative-marks",
+  "covers": "MCQ wrong: correct is [D], picked A. Record negMarks 1 resolves to -1.",
+  "qid": "98FjQESVhnjwpe5h",
+  "source": {
+    "paperKey": "aieee-2002",
+    "number": 2
+  },
+  "record": {
+    "qid": "98FjQESVhnjwpe5h",
+    "exam": "jee-main",
+    "sourceExam": "aieee",
+    "paperKey": "aieee-2002",
+    "paperTitle": "AIEEE 2002",
+    "year": 2002,
+    "date": "2002-04-27T09:30:00.000Z",
+    "shift": null,
+    "session": 2,
+    "paper": null,
+    "number": 2,
+    "subject": "chemistry",
+    "chapter": "Thermodynamics",
+    "chapterId": "thermodynamics",
+    "topic": "First Law of Thermodynamics",
+    "topicId": "first-law-of-thermodynamics",
+    "type": "mcq",
+    "difficulty": "medium",
+    "marks": 4,
+    "negMarks": 1,
+    "stemHtml": "A heat engine absorbs heat Q<sub>1</sub> at temperature T<sub>1</sub> and heat Q<sub>2</sub> at temperature T<sub>2</sub>. Work done by the engine is J (Q<sub>1</sub> + Q<sub>2</sub>). This data :",
+    "stemText": "A heat engine absorbs heat Q 1 at temperature T 1 and heat Q 2 at temperature T 2 . Work done by the engine is J (Q 1 + Q 2 ). This data :",
+    "options": [
+      {
+        "id": "A",
+        "text": "violates 1<sup>st</sup> law of thermodynamics"
+      },
+      {
+        "id": "B",
+        "text": "violates 1<sup>st</sup> law of thermodynamics if Q<sub>1</sub> is +ve"
+      },
+      {
+        "id": "C",
+        "text": "violates 1<sup>st</sup> law of thermodynamics if Q<sub>1</sub> is -ve"
+      },
+      {
+        "id": "D",
+        "text": "does not violate 1<sup>st</sup> law of thermodynamics"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "answer": null,
+    "answerSpec": null,
+    "solutionHtml": "<p>For a complete cycle of the engine the change in internal energy is zero, so by the first law of thermodynamics the work done equals the net heat absorbed.</p>\n<p>With $\\mathit{Q}_{1}$ and $\\mathit{Q}_{2}$ in heat units and $\\mathit{J}$ the mechanical equivalent of heat, $\\mathit{W}=\\mathit{J}(\\mathit{Q}_{1}+\\mathit{Q}\\,_{2})$ is exactly this energy balance, whatever the signs of $\\mathit{Q}_{1}$ and $\\mathit{Q}_{2}$.</p>\n<p>Converting all the absorbed heat into work without rejecting any would conflict with the second law, not the first.</p>\n<p>Hence, the correct option is (D).</p>",
+    "imageRefs": [],
+    "gapFlags": []
+  },
+  "picked": {
+    "kind": "option",
+    "value": "A"
+  },
+  "expected": {
+    "status": "wrong",
+    "isCorrect": false,
+    "isPartial": false,
+    "score": -1,
+    "maxScore": 4,
+    "correct": {
+      "kind": "options",
+      "value": [
+        "D"
+      ]
+    },
+    "marking": {
+      "full": {
+        "value": 4,
+        "source": "record.marks"
+      },
+      "negative": {
+        "value": -1,
+        "source": "record.negMarks"
+      },
+      "partial": {
+        "value": [],
+        "source": "marking.json:jee-main.default.mcq.partial"
+      },
+      "mode": {
+        "value": "tiered",
+        "source": "marking.json:jee-main.default.mcq.mode"
+      }
+    }
+  }
+}

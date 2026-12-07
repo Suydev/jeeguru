@@ -1,0 +1,94 @@
+{
+  "fixture": "01-mcq-correct-full-marks",
+  "covers": "MCQ correct: correct is [B], picked B. Record marks 4, so score is +4.",
+  "qid": "phalQRQ972Brggx5",
+  "source": {
+    "paperKey": "aieee-2002",
+    "number": 1
+  },
+  "record": {
+    "qid": "phalQRQ972Brggx5",
+    "exam": "jee-main",
+    "sourceExam": "aieee",
+    "paperKey": "aieee-2002",
+    "paperTitle": "AIEEE 2002",
+    "year": 2002,
+    "date": "2002-04-27T09:30:00.000Z",
+    "shift": null,
+    "session": 2,
+    "paper": null,
+    "number": 1,
+    "subject": "chemistry",
+    "chapter": "Thermodynamics",
+    "chapterId": "thermodynamics",
+    "topic": "Entropy Free Energy Change and Spontaneity",
+    "topicId": "entropy-free-energy-change-and-spontaneity",
+    "type": "mcq",
+    "difficulty": "easy",
+    "marks": 4,
+    "negMarks": 1,
+    "stemHtml": "If an endothermic reaction is non-spontaneous at freezing point of water and becomes feasible at its boiling point, then :",
+    "stemText": "If an endothermic reaction is non-spontaneous at freezing point of water and becomes feasible at its boiling point, then :",
+    "options": [
+      {
+        "id": "A",
+        "text": "$\\Delta \\mathit{H}$ is -ve, $\\Delta \\mathit{S}$ is +ve"
+      },
+      {
+        "id": "B",
+        "text": "$\\Delta \\mathit{H}$ and $\\Delta \\mathit{S}$ are both +ve"
+      },
+      {
+        "id": "C",
+        "text": "$\\Delta \\mathit{H}$ and $\\Delta \\mathit{S}$ are both -ve"
+      },
+      {
+        "id": "D",
+        "text": "$\\Delta \\mathit{H}$ is +ve, $\\Delta \\mathit{S}$ is -ve"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "answer": null,
+    "answerSpec": null,
+    "solutionHtml": "<p>The reaction is endothermic, so $\\Delta \\mathit{H}$ is positive.</p>\n<p>Spontaneity is decided by $\\Delta \\mathit{G}=\\Delta \\mathit{H}- \\mathit{T}\\Delta \\mathit{S}$: the reaction is feasible only when $\\Delta \\mathit{G}<0$.</p>\n<p>With $\\Delta \\mathit{H}>0$, the term $- \\mathit{T}\\Delta \\mathit{S}$ must be negative for $\\Delta \\mathit{G}$ to become negative at any temperature, so $\\Delta \\mathit{S}$ must be positive. If $\\Delta \\mathit{S}$ were negative, $\\Delta \\mathit{G}$ would be positive at every temperature.</p>\n<p>With both positive, $\\Delta \\mathit{G}<0$ requires $\\mathit{T}\\Delta \\mathit{S}>\\Delta \\mathit{H}$, that is $\\mathit{T}>\\Delta \\mathit{H}\\frac{\\mathit{S}}{\\Delta}$.</p>\n<p>At $273\\text{K}$, $\\mathit{T}\\Delta \\mathit{S}<\\Delta \\mathit{H}$ and $\\Delta \\mathit{G}>0$ (non-spontaneous); at $373\\text{K}$, $\\mathit{T}\\Delta \\mathit{S}>\\Delta \\mathit{H}$ and $\\Delta \\mathit{G}<0$ (feasible), exactly as described.</p>\n<p>Hence, the correct option is (B).</p>",
+    "imageRefs": [],
+    "gapFlags": []
+  },
+  "picked": {
+    "kind": "option",
+    "value": "B"
+  },
+  "expected": {
+    "status": "correct",
+    "isCorrect": true,
+    "isPartial": false,
+    "score": 4,
+    "maxScore": 4,
+    "correct": {
+      "kind": "options",
+      "value": [
+        "B"
+      ]
+    },
+    "marking": {
+      "full": {
+        "value": 4,
+        "source": "record.marks"
+      },
+      "negative": {
+        "value": -1,
+        "source": "record.negMarks"
+      },
+      "partial": {
+        "value": [],
+        "source": "marking.json:jee-main.default.mcq.partial"
+      },
+      "mode": {
+        "value": "tiered",
+        "source": "marking.json:jee-main.default.mcq.mode"
+      }
+    }
+  }
+}
