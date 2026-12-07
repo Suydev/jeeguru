@@ -163,6 +163,14 @@ window.__wipe = [];
   if (active) {
     const v = parseFloat(active.getAttribute('data-reveal'));
     if (!isNaN(v)) window.__wipe.push(v);
+    const pen = active.querySelector('[data-writing-pen]');
+    const surface = active.querySelector('.walk-ink-surface');
+    if (pen && surface && v > 0.2 && v < 0.9 && !window.__pen) {
+      const lr = surface.getBoundingClientRect();
+      const pr = pen.getBoundingClientRect();
+      window.__pen = {present: true, reveal: v, visible: getComputedStyle(pen).display !== 'none'
+        && pr.width > 0, edgeDelta: Math.abs(pr.left - (lr.left + v * lr.width))};
+    }
     const spot = document.querySelector('[data-walk-spotlight]');
     if (spot && !window.__spot) {
       const s = spot.getBoundingClientRect();
@@ -227,6 +235,8 @@ def board_checks(browser) -> None:
           f"geometry={geometry}")
 
     page.wait_for_function("window.__wipe.some((v) => v > 0 && v < 1)", timeout=10000)
+    page.wait_for_function("window.__pen !== undefined", timeout=10000)
+    pen_during_write = page.evaluate("window.__pen")
     page.wait_for_function(
         "parseFloat(document.querySelector('[data-walk-line=\"weight-line\"]').dataset.reveal) >= 1",
         timeout=10000)
@@ -239,6 +249,14 @@ def board_checks(browser) -> None:
     page.wait_for_selector('[data-gate="your-turn"]', timeout=10000)
     page.get_by_role("button", name="Friction", exact=True).click()
     page.wait_for_selector('[data-board-gate][data-board-gate-tone="bad"]', timeout=5000)
+    gate_pen = page.evaluate("""() => {
+      const pen = document.querySelector('[data-board-gate] [data-writing-pen]');
+      return {present: !!pen, visible: !!pen && getComputedStyle(pen).display !== 'none'};
+    }""")
+    check("BOARD-PEN", pen_during_write.get("present") and pen_during_write.get("visible")
+          and pen_during_write.get("edgeDelta", 999) < 12
+          and gate_pen.get("present") and gate_pen.get("visible"),
+          f"line={pen_during_write}, gate={gate_pen}")
     bad_text = page.locator("[data-board-gate]").first.inner_text()
     page.wait_for_function(
         "() => {const g = document.querySelector('[data-board-gate]');"
@@ -256,6 +274,20 @@ def board_checks(browser) -> None:
     check("BOARD-NEVER-CLEARS", first_line == 1 and last_line == 1,
           f"step1 line present={first_line == 1}, final line present={last_line == 1}")
     context.close()
+
+    # Reduced motion: lines appear whole with no pen, and the gate-write pen is display:none.
+    rm = browser.new_context(viewport={"width": 390, "height": 844}, reduced_motion="reduce")
+    page = rm.new_page()
+    page.goto(f"{BASE}/#/fixture/walk")
+    page.wait_for_selector('[data-gate="your-turn"]', timeout=10000)
+    line_pens = page.locator("[data-walk-line] [data-writing-pen]").count()
+    page.get_by_role("button", name="Friction", exact=True).click()
+    page.wait_for_selector('[data-board-gate][data-board-gate-tone="bad"]', timeout=5000)
+    gate_pens = page.evaluate("""() => [...document.querySelectorAll('[data-board-gate] [data-writing-pen]')]
+      .map((p) => getComputedStyle(p).display)""")
+    check("BOARD-PEN-REDUCED-MOTION", line_pens == 0 and all(d == "none" for d in gate_pens),
+          f"line pens={line_pens}, gate pen display={gate_pens}")
+    rm.close()
 
 
 def chips_live(browser, width: int, height: int) -> None:
