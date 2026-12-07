@@ -250,6 +250,46 @@ export async function fetchHealth(signal?: AbortSignal): Promise<{
   return res.json()
 }
 
+export interface PyqChapterMeta {
+  id: string
+  name: string
+  subject: string
+  count: number
+}
+
+export interface PyqMeta {
+  total: number
+  scoredTotal: number
+  chapterDetails: PyqChapterMeta[]
+}
+
+export async function fetchPyqMeta(signal?: AbortSignal): Promise<PyqMeta> {
+  const res = await fetch('/api/pyq/meta', {
+    signal,
+    headers: { accept: 'application/json' },
+  })
+  if (!res.ok) throw new Error(`PYQ meta failed (${res.status})`)
+  const body = (await res.json()) as {
+    total?: number
+    scoredTotal?: number
+    chapterDetails?: PyqChapterMeta[]
+    chapters?: Record<string, number>
+  }
+  const chapterDetails = Array.isArray(body.chapterDetails)
+    ? body.chapterDetails
+    : Object.entries(body.chapters ?? {}).map(([name, count]) => ({
+        id: name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''),
+        name,
+        subject: 'unknown',
+        count: Number(count) || 0,
+      }))
+  return {
+    total: Number(body.total) || 0,
+    scoredTotal: Number(body.scoredTotal) || 0,
+    chapterDetails,
+  }
+}
+
 export interface PyqBankOption {
   id: string
   text: string

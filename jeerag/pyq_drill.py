@@ -107,7 +107,7 @@ def get_meta(db_path: Path | str | None = None) -> dict[str, Any]:
     con.row_factory = sqlite3.Row
     try:
         rows = [dict(row) for row in con.execute(
-            "SELECT exam,subject,chapter,topic,year,type,difficulty,"
+            "SELECT exam,subject,chapter,chapter_id,topic,year,type,difficulty,"
             "gap_flags,answer_text,answer_spec_json FROM questions")]
     finally:
         con.close()
@@ -130,6 +130,28 @@ def get_meta(db_path: Path | str | None = None) -> dict[str, Any]:
         "type": _count(scored, "type"),
         "difficulty": _count(scored, "difficulty"),
     }
+    # A display-ready chapter catalogue keeps the UI on real bank tags.  The
+    # legacy `chapters` mapping remains unchanged for existing clients.
+    chapter_details: list[dict[str, Any]] = []
+    chapter_counts: Counter[tuple[str, str, str]] = Counter()
+    for row in scored:
+        chapter = str(row.get("chapter") or "").strip()
+        if not chapter:
+            continue
+        chapter_counts[(
+            str(row.get("subject") or "").strip(),
+            chapter,
+            str(row.get("chapter_id") or "").strip(),
+        )] += 1
+    for (subject, chapter, chapter_id), count in sorted(
+        chapter_counts.items(), key=lambda item: (item[0][0].casefold(), item[0][1].casefold())
+    ):
+        chapter_details.append({
+            "id": chapter_id or chapter.casefold().replace(" ", "-"),
+            "name": chapter,
+            "subject": subject,
+            "count": count,
+        })
     return {
         "total": len(rows),
         "scoredTotal": len(scored),
@@ -139,6 +161,7 @@ def get_meta(db_path: Path | str | None = None) -> dict[str, Any]:
         "exams": breakdowns["exam"],
         "subjects": breakdowns["subject"],
         "chapters": breakdowns["chapter"],
+        "chapterDetails": chapter_details,
         "topics": breakdowns["topic"],
         "years": breakdowns["year"],
         "types": breakdowns["type"],

@@ -35,6 +35,7 @@ import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { QuestionText } from '@/components/question/QuestionText'
 import { AttemptTimeline } from '@/components/drill/AttemptTimeline'
 import PyqDrillStatsSection from '@/components/drill/PyqDrillStatsSection'
+import MasteryMap from '@/components/drill/MasteryMap'
 import {
   clearProviderConfig,
   fetchProviderModels,
@@ -260,6 +261,15 @@ export function PyqPracticeDialog({
   const [results, setResults] = useState<PyqBankQuestion[]>([])
   const [searching, setSearching] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [mapOpen, setMapOpen] = useState(false)
+  const [drillChapter, setDrillChapter] = useState<string | null>(null)
+
+  useEffect(() => {
+    if (!open) {
+      setMapOpen(false)
+      setDrillChapter(null)
+    }
+  }, [open ])
 
   useEffect(() => {
     if (!open || query.trim().length < 2) {
@@ -301,14 +311,39 @@ export function PyqPracticeDialog({
           <DialogDescription>
             Find a past-paper question, then solve it or open a guided walk.
           </DialogDescription>
+          {!mapOpen && (
+            <button
+              type="button"
+              onClick={() => setMapOpen(true)}
+              className="mt-2 inline-flex h-8 w-fit items-center gap-1.5 rounded-lg border border-border-interactive px-3 text-ui text-foreground transition-colors duration-state hover:bg-raised"
+            >
+              <BarChart3 className="size-4 text-highlight" /> Chapter mastery
+            </button>
+          )}
         </DialogHeader>
+
+        {mapOpen ? (
+          <MasteryMap
+            onBack={() => setMapOpen(false)}
+            onPickChapter={(chapter) => {
+              setDrillChapter(chapter.name)
+              setQuery(chapter.name)
+              setMapOpen(false)
+            }}
+          />
+        ) : (<>
+        {drillChapter && (
+          <p className="rounded-lg border border-highlight/30 bg-highlight/8 px-3 py-2 text-meta text-highlight" data-drill-chapter={drillChapter}>
+            Drilling {drillChapter}: showing this chapter's past-paper questions.
+          </p>
+        )}
 
         <label className="block">
           <span className="sr-only">Search past-paper questions</span>
           <input
             autoFocus
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={(event) => { setQuery(event.target.value); setDrillChapter(null) }}
             placeholder="Search a topic, for example rotational mechanics"
             className="h-10 w-full rounded-lg border border-input bg-raised px-3 text-ui text-foreground outline-none transition-colors duration-state placeholder:text-ink-3 focus:border-highlight focus:ring-2 focus:ring-highlight/20"
           />
@@ -335,7 +370,7 @@ export function PyqPracticeDialog({
           {!searching && !error && query.trim().length >= 2 && results.length === 0 && (
             <p className="text-ui text-ink-3">No PYQs matched this search.</p>
           )}
-          {results.map((q) => {
+          {(drillChapter ? results.filter((r) => !r.chapter || r.chapter === drillChapter) : results).map((q) => {
             const stem = (q.stem_text ?? '').trim()
             const options = Array.isArray(q.options) ? q.options : []
             const askText = options.length
@@ -389,6 +424,8 @@ export function PyqPracticeDialog({
             )
           })}
         </div>
+        </>
+        )}
       </DialogContent>
     </Dialog>
   )
