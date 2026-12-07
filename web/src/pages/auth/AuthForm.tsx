@@ -76,7 +76,7 @@ export function AuthForm({
           maxLength={40}
           required
           disabled={pending}
-          className="h-9"
+          className="h-11"
         />
       </div>
       <div className="flex flex-col gap-1.5">
@@ -90,7 +90,7 @@ export function AuthForm({
           autoComplete={autoCompletePassword}
           required
           disabled={pending}
-          className="h-9"
+          className="h-11"
         />
         {notice ? (
           <p className="mt-1 text-meta text-ink-3">{notice}</p>
@@ -101,7 +101,7 @@ export function AuthForm({
           {error}
         </p>
       ) : null}
-      <Button type="submit" size="lg" disabled={pending} className="mt-1 w-full">
+      <Button type="submit" size="lg" disabled={pending} className="mt-1 h-11 w-full">
         {pending ? pendingLabel : submitLabel}
       </Button>
     </form>

@@ -1,5 +1,4 @@
 import { buttonVariants } from '@/components/ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { cn } from '@/lib/utils'
 
 const POINTS = [
@@ -17,6 +16,10 @@ const POINTS = [
   },
 ]
 
+/** Highlighter stroke: the product's one accent, used as a pen mark, not a fill. */
+const MARK =
+  'box-decoration-clone bg-[linear-gradient(transparent_60%,color-mix(in_oklab,var(--highlight)_38%,transparent)_60%,color-mix(in_oklab,var(--highlight)_38%,transparent)_92%,transparent_92%)] px-0.5'
+
 /**
  * Public landing route (`/`). Static: no session read, no API call, so it
  * renders the same for a visitor with or without an account.
@@ -24,43 +27,50 @@ const POINTS = [
 export function LandingPage() {
   return (
     <div className="flex min-h-dvh flex-col bg-background text-foreground">
-      <header className="flex h-[52px] flex-none items-center justify-between border-b border-border bg-panel px-4">
-        <span className="flex items-center gap-2.5 text-ui font-semibold tracking-tight">
-          <img src="/icons/icon.svg" alt="" className="size-7 rounded-md" />
-          jeerag
-        </span>
-        <a
-          href="/login"
-          data-testid="landing-login"
-          className={cn(buttonVariants({ variant: 'ghost', size: 'lg' }))}
-        >
-          Log in
-        </a>
+      <header className="flex h-[52px] flex-none items-center border-b border-border bg-panel">
+        <div className="mx-auto flex w-full max-w-[800px] items-center justify-between px-4 sm:px-6">
+          <a
+            href="/"
+            aria-label="jeerag home"
+            className="flex min-h-11 items-center gap-2 rounded-sm text-ui font-semibold tracking-tight outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <img src="/icons/icon.svg" alt="" className="size-7 rounded-md" />
+            jeerag
+          </a>
+          <a
+            href="/login"
+            data-testid="landing-login"
+            className={cn(buttonVariants({ variant: 'ghost', size: 'lg' }), 'h-11')}
+          >
+            Log in
+          </a>
+        </div>
       </header>
 
-      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center gap-8 px-4 py-12">
-        <section className="flex flex-col gap-4">
-          <p className="text-meta font-medium uppercase tracking-wide text-ink-3">
+      <main className="mx-auto flex w-full max-w-[800px] flex-1 flex-col justify-center gap-12 px-4 py-16 sm:px-6 sm:py-20">
+        <section className="flex flex-col gap-5">
+          <p className="text-meta font-medium uppercase tracking-[0.08em] text-ink-2">
             JEE study workspace
           </p>
-          <h1 className="font-serif text-display font-semibold tracking-[-0.02em]">
-            Study from the notes, with the evidence on every answer.
+          <h1 className="max-w-[22ch] text-balance font-serif text-display font-semibold tracking-[-0.02em] sm:text-[2.25rem] sm:leading-[1.12]">
+            Study from the notes, with{' '}
+            <span className={MARK}>the evidence on every answer</span>.
           </h1>
-          <p className="max-w-xl text-body text-ink-2">
+          <p className="max-w-[60ch] text-pretty text-body text-ink-2">
             Ask a physics, chemistry or maths question. jeerag searches the notes,
             answers from what they say, and shows you the page it came from.
           </p>
-          <div className="flex flex-wrap items-center gap-3 pt-2">
+          <div className="flex flex-wrap items-center gap-3 pt-1">
             <a
               href="/signup"
               data-testid="landing-signup"
-              className={cn(buttonVariants({ size: 'lg' }), 'px-4')}
+              className={cn(buttonVariants({ size: 'lg' }), 'h-11 px-4')}
             >
               Create an account
             </a>
             <a
               href="/login"
-              className={cn(buttonVariants({ variant: 'outline', size: 'lg' }), 'px-4')}
+              className={cn(buttonVariants({ variant: 'outline', size: 'lg' }), 'h-11 px-4')}
             >
               I already have one
             </a>
@@ -71,24 +81,28 @@ export function LandingPage() {
           </p>
         </section>
 
-        <section className="grid gap-3 sm:grid-cols-3" aria-label="What jeerag does">
-          {POINTS.map((point) => (
-            <Card
-              key={point.title}
-              size="sm"
-              className="rounded-lg border border-border bg-panel shadow-none ring-0"
-            >
-              <CardHeader>
-                <CardTitle className="text-ui font-semibold">{point.title}</CardTitle>
-              </CardHeader>
-              <CardContent className="text-ui text-ink-2">{point.body}</CardContent>
-            </Card>
-          ))}
+        <section aria-label="What jeerag does">
+          <ol className="grid gap-x-8 gap-y-6 border-t border-border pt-6 sm:grid-cols-3">
+            {POINTS.map((point, index) => (
+              <li key={point.title} className="flex flex-col gap-2">
+                <span
+                  aria-hidden="true"
+                  className="font-mono text-meta tabular-nums text-highlight"
+                >
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <h2 className="text-ui font-semibold text-foreground">{point.title}</h2>
+                <p className="text-ui text-ink-2">{point.body}</p>
+              </li>
+            ))}
+          </ol>
         </section>
       </main>
 
-      <footer className="border-t border-border px-4 py-4 text-center text-meta text-ink-3">
-        jeerag is built on the notes. Answers point to their sources so you can check them.
+      <footer className="border-t border-border">
+        <p className="mx-auto max-w-[800px] px-4 py-4 text-center text-meta text-ink-3 sm:px-6">
+          jeerag is built on the notes. Answers point to their sources so you can check them.
+        </p>
       </footer>
     </div>
   )
