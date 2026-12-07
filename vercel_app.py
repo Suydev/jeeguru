@@ -33,8 +33,10 @@ gracefully (diagram chips open a page viewer with an error toast).
 import io
 import json
 import os
+import queue
 import shutil
 import sys
+import threading
 import urllib.request
 from pathlib import Path
 
@@ -118,6 +120,29 @@ _bootstrap()
 from jeerag.webapp import Handler as _JeeragHandler  # noqa: E402
 
 
+def _warm_up() -> None:
+    """Move one-time search setup off the first real request.
+
+    First /api/search lazily pays for domain-expansion regex compilation plus
+    opening and querying the SQLite FTS index.  Do a tiny no-LLM search during
+    bootstrap instead; failures must never take the instance down.
+    """
+    try:
+        from jeerag import advanced_retrieve, config  # noqa: E402
+        # Local work only: with no LLM configured the HyDE/expansion steps
+        # short-circuit, so this never spends a model call at cold start.
+        cfg = dict(config.load())
+        cfg["llm_base_url"] = ""
+        advanced_retrieve.advanced_search(
+            "wave optics interference", k=1, mode="auto", cfg=cfg,
+            use_loop=False)
+    except Exception as e:  # noqa: BLE001
+        print(f"jeerag warm-up skipped: {type(e).__name__}: {e}", file=sys.stderr)
+
+
+_warm_up()
+
+
 class _Handler(_JeeragHandler):
     """jeerag's request handler with a deployment marker header."""
 
@@ -194,19 +219,44 @@ def _serve_dist(environ, start_response):
 # WSGI bridge: environ -> raw HTTP -> _Handler -> raw HTTP -> WSGI response
 # ---------------------------------------------------------------------------
 
+class _QueueWriter(io.RawIOBase):
+    """Write side of the bridge: every write lands on a queue at once."""
+
+    def __init__(self, conn):
+        self._conn = conn
+
+    def writable(self):
+        return True
+
+    def write(self, data):
+        self._conn.sendall(data)
+        return len(data)
+
+
 class _MemConn:
-    """In-memory stand-in for a socket connection (makefile only)."""
+    """Stand-in socket: request bytes in, response bytes out via a queue.
+
+    The handler runs in a worker thread; whatever it writes (and flushes)
+    is put on ``self.q`` immediately so ``app`` can yield it to the client
+    while the handler is still working. Once the client goes away
+    (``closed``), writes raise BrokenPipeError, which jeerag's SSE writer
+    already turns into SystemExit, ending the worker cleanly.
+    """
 
     def __init__(self, raw_request: bytes):
         self._in = io.BytesIO(raw_request)
-        self.out = io.BytesIO()
+        self.q = queue.Queue()
+        self.closed = False
 
     def makefile(self, mode, *args, **kwargs):
-        return self._in if "r" in mode else self.out
+        return self._in if "r" in mode else _QueueWriter(self)
 
     # socket-ish surface http.server touches beyond makefile
     def sendall(self, data, flags=0):
-        self.out.write(data)
+        if self.closed:
+            raise BrokenPipeError("client disconnected")
+        if data:
+            self.q.put(bytes(data))
 
     def recv(self, n, flags=0):
         return self._in.read(n)
@@ -265,6 +315,35 @@ def _parse_response(raw: bytes):
     return status, headers, body
 
 
+_DONE = object()
+
+
+def _run_handler(conn, failure):
+    """Worker thread: run the unmodified handler, then mark end of stream."""
+    try:
+        _Handler(conn, ("127.0.0.1", 0), _FakeServer())
+    except SystemExit:
+        pass  # handler's own signal for a broken pipe (client gone)
+    except BaseException as e:  # reported by app() if no headers went out
+        failure.append(e)
+    finally:
+        conn.q.put(_DONE)
+
+
+def _stream(conn, rest):
+    """Yield body bytes as the handler writes them; stop when it finishes."""
+    try:
+        if rest:
+            yield rest
+        while True:
+            item = conn.q.get()
+            if item is _DONE:
+                return
+            yield item
+    finally:
+        conn.closed = True  # client disconnect / normal end: unblock writer
+
+
 def app(environ, start_response):
     """WSGI entrypoint Vercel loads from app.py."""
     if environ.get("REQUEST_METHOD", "GET") in ("GET", "HEAD"):
@@ -273,11 +352,24 @@ def app(environ, start_response):
             return served
     try:
         conn = _MemConn(_raw_request(environ))
-        _Handler(conn, ("127.0.0.1", 0), _FakeServer())
-        status, headers, body = _parse_response(conn.out.getvalue())
+        failure = []
+        threading.Thread(target=_run_handler, args=(conn, failure),
+                         daemon=True).start()
+        # Status line + headers are flushed by the handler before any body
+        # byte, so read until the blank line, then hand the rest over.
+        head = b""
+        while b"\r\n\r\n" not in head:
+            item = conn.q.get()
+            if item is _DONE:
+                if failure:
+                    raise failure[0]
+                raise RuntimeError("handler wrote no complete response head")
+            head += item
+        status, headers, rest = _parse_response(head)
     except Exception as e:  # never leak a bare bridge crash to the client
         status = "500 Internal Server Error"
         headers = [("Content-Type", "text/plain")]
-        body = f"adapter error: {type(e).__name__}: {e}".encode()
+        start_response(status, headers)
+        return [f"adapter error: {type(e).__name__}: {e}".encode()]
     start_response(status, headers)
-    return [body]
+    return _stream(conn, rest)
