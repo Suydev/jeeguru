@@ -298,12 +298,40 @@ def chips_live(browser, width: int, height: int) -> None:
     enter_guided_walk(page)
     page.wait_for_timeout(1200)
 
-    hits = page.evaluate(CHIP_HITTEST)
-    reachable = all(h["reachable"] for h in hits) and len(hits) == 5
-    page.locator('[aria-label="Retrieval depth"] button').first.click(timeout=5000)
-    page.locator('[aria-label="Source scope"] button').first.click(timeout=5000)
-    state = page.evaluate(CHIP_STATE)
-    changed = state["quick"] == "true" and state["notes"] == "true"
+    if width < 640:
+        # Mode-menu (2026-12-08): below sm the toggle chips live in the
+        # composer's three-dot ask menu. The invariant is unchanged — the
+        # mode/scope controls stay reachable and live while the walk is
+        # open — so hit-test the menu trigger, then pick Quick + Notes
+        # through the panel and read the persisted state back.
+        trig = page.get_by_test_id("composer-ask-menu")
+        reachable = trig.evaluate(
+            """el => { const r = el.getBoundingClientRect();
+              const top = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+              return !!top && (el === top || el.contains(top)); }""")
+
+        def pick(name: str) -> None:
+            page.get_by_test_id("composer-ask-menu").click(timeout=5000)
+            page.wait_for_selector('[data-slot="dropdown-menu-content"]')
+            page.locator('[data-slot="dropdown-menu-item"]',
+                         has=page.get_by_text(name, exact=True)).first.click(timeout=5000)
+
+        pick("Quick")
+        pick("Notes")
+        state = page.evaluate(
+            """() => ({quick: localStorage.getItem('jeerag:composer:mode:v1'),
+                       notes: localStorage.getItem('jeerag:composer:scope:v1'),
+                       trigger: document.querySelector('[data-testid="composer-ask-menu"]')?.textContent?.trim()})""")
+        changed = (state["quick"] == "quick" and state["notes"] == "notes"
+                   and state["trigger"] == "Quick")
+        hits = [{"label": "ask-menu", "reachable": reachable}]
+    else:
+        hits = page.evaluate(CHIP_HITTEST)
+        reachable = all(h["reachable"] for h in hits) and len(hits) == 5
+        page.locator('[aria-label="Retrieval depth"] button').first.click(timeout=5000)
+        page.locator('[aria-label="Source scope"] button').first.click(timeout=5000)
+        state = page.evaluate(CHIP_STATE)
+        changed = state["quick"] == "true" and state["notes"] == "true"
 
     page.get_by_role("button", name="Pause", exact=True).click(timeout=5000)
     transport = page.get_by_role("button", name="Resume", exact=True).is_visible()

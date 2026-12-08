@@ -4,7 +4,7 @@
 Asserts parity-docs/TRACK-1-UI-FINISH.md Gate step 3:
   - no answer action clipped beneath the sticky header;
   - exactly one `Save to Doubt Deck` per answer, at most one per PYQ card;
-  - `Deep research` (phone: `Deep`) stays one line;
+  - `Deep research` stays one line (phone: the mode menu trigger label);
   - composer reachable without crossing mandatory Related rows;
   - every visible top-bar control: 44px touch target + accessible name;
   - Hint is live or absent (never a dead press);
@@ -58,11 +58,49 @@ def check_topbar(page: Page, vp: str) -> None:
     check(f"[{vp}] top bar stays 52px", abs(h - 52) < 1, f"h={h}")
 
 
+def menu_row(page: Page, name: str):
+    """One row of the phone composer's three-dot ask menu, by exact name."""
+    return page.locator(
+        '[data-slot="dropdown-menu-item"]',
+        has=page.get_by_text(name, exact=True)).first
+
+
 def check_composer(page: Page, vp: str) -> None:
-    span = mode_item(page, "deep").locator("span:visible").first
-    lines = span.evaluate(
-        "el => { const s = getComputedStyle(el); const lh = parseFloat(s.lineHeight) || parseFloat(s.fontSize) * 1.4; return el.getBoundingClientRect().height / lh; }")
-    check(f"[{vp}] '{span.inner_text()}' stays one line", lines < 1.6, f"lines={lines:.2f}")
+    if vp == "phone":
+        # 2026-12-08 mode-menu: below sm the mode/scope toggle groups move
+        # into the three-dot ask menu; the trigger names the current mode
+        # and must stay one line, and the panel lists all three modes and
+        # all three scopes with the current ones checked.
+        # The real trigger carries aria-haspopup; the Suspense fallback with
+        # the same testid does not, so wait for the loaded menu first.
+        page.wait_for_selector('[data-testid="composer-ask-menu"][aria-haspopup]')
+        trigger = page.get_by_test_id("composer-ask-menu")
+        check(f"[{vp}] ask-menu trigger visible", trigger.is_visible())
+        # The trigger is a fixed-height button, so count the text node's
+        # own line boxes instead of dividing the button height.
+        lines = trigger.evaluate(
+            """el => { const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+              const t = w.nextNode(); if (!t) return 99;
+              const r = document.createRange(); r.selectNodeContents(t);
+              return r.getClientRects().length; }""")
+        check(f"[{vp}] '{trigger.inner_text()}' stays one line", lines == 1, f"lines={lines}")
+        trigger.click()
+        page.wait_for_selector('[data-slot="dropdown-menu-content"]')
+        rows = page.locator('[data-slot="dropdown-menu-item"]').count()
+        check(f"[{vp}] ask menu lists 3 modes + 3 scopes", rows == 6, f"rows={rows}")
+        cur = page.locator(
+            '[data-slot="dropdown-menu-item"][aria-current="true"]').all_inner_texts()
+        check(f"[{vp}] ask menu checks current mode + scope",
+              any(t.startswith("Adaptive") for t in cur)
+              and any(t.startswith("Notes + PYQ") for t in cur),
+              f"checked={[t[:24] for t in cur]}")
+        page.keyboard.press("Escape")
+        page.wait_for_selector('[data-slot="dropdown-menu-content"]', state="hidden")
+    else:
+        span = mode_item(page, "deep").locator("span:visible").first
+        lines = span.evaluate(
+            "el => { const s = getComputedStyle(el); const lh = parseFloat(s.lineHeight) || parseFloat(s.fontSize) * 1.4; return el.getBoundingClientRect().height / lh; }")
+        check(f"[{vp}] '{span.inner_text()}' stays one line", lines < 1.6, f"lines={lines:.2f}")
     tb = page.get_by_label("Ask a question").bounding_box()
     vh = page.viewport_size["height"]
     check(f"[{vp}] composer inside the viewport",
@@ -82,15 +120,37 @@ def check_shell(page: Page, vp: str) -> None:
 
     # #31 / #32 - draft, mode and scope survive reload.
     page.get_by_label("Ask a question").fill("half typed question about friction")
-    mode_item(page, "quick").click()
-    scope_item(page, "pyq").click()
+    if vp == "phone":
+        # Mode-menu: on phone the picks happen inside the three-dot panel.
+        page.wait_for_selector('[data-testid="composer-ask-menu"][aria-haspopup]')
+        page.get_by_test_id("composer-ask-menu").click()
+        page.wait_for_selector('[data-slot="dropdown-menu-content"]')
+        menu_row(page, "Quick").click()
+        page.get_by_test_id("composer-ask-menu").click()
+        page.wait_for_selector('[data-slot="dropdown-menu-content"]')
+        menu_row(page, "PYQ only").click()
+    else:
+        mode_item(page, "quick").click()
+        scope_item(page, "pyq").click()
     page.wait_for_timeout(500)
     page.reload(wait_until="networkidle")
     val = page.get_by_label("Ask a question").input_value()
     check(f"[{vp}] #31 draft survives reload", val == "half typed question about friction", repr(val))
-    q = mode_item(page, "quick").get_attribute("aria-pressed")
-    p = scope_item(page, "pyq").get_attribute("aria-pressed")
-    check(f"[{vp}] #32 mode + scope survive reload", q == "true" and p == "true", f"quick={q} pyq={p}")
+    if vp == "phone":
+        page.wait_for_selector('[data-testid="composer-ask-menu"][aria-haspopup]')
+        trig = page.get_by_test_id("composer-ask-menu").inner_text()
+        page.get_by_test_id("composer-ask-menu").click()
+        page.wait_for_selector('[data-slot="dropdown-menu-content"]')
+        q = menu_row(page, "Quick").get_attribute("aria-current")
+        p = menu_row(page, "PYQ only").get_attribute("aria-current")
+        check(f"[{vp}] #32 mode + scope survive reload",
+              trig.strip() == "Quick" and q == "true" and p == "true",
+              f"trigger={trig!r} quick={q} pyq={p}")
+        page.keyboard.press("Escape")
+    else:
+        q = mode_item(page, "quick").get_attribute("aria-pressed")
+        p = scope_item(page, "pyq").get_attribute("aria-pressed")
+        check(f"[{vp}] #32 mode + scope survive reload", q == "true" and p == "true", f"quick={q} pyq={p}")
     page.evaluate("() => localStorage.clear()")
     page.reload(wait_until="networkidle")
 

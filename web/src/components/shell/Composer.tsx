@@ -1,4 +1,4 @@
-import { ArrowUp, Image as ImageIcon, Square } from 'lucide-react'
+import { ArrowUp, Image as ImageIcon, MoreVertical, Square } from 'lucide-react'
 import { lazy, Suspense, type ReactNode, type RefObject } from 'react'
 
 import { Button } from '@/components/ui/button'
@@ -20,6 +20,25 @@ const BorderBeam = lazy(async () => ({
 const VoiceBeam = lazy(async () => ({
   default: (await import('voice-glow')).VoiceBeam,
 }))
+/*
+ * Phone-only overflow for the mode/scope groups (see ComposerAskMenu):
+ * lazy so the menu primitive stays out of the entry chunk, the same
+ * treatment PhoneMore gets in the top bar.
+ */
+const ComposerAskMenu = lazy(() => import('./ComposerAskMenu'))
+
+const MODE_SHORT: Record<Mode, string> = {
+  quick: 'Quick',
+  adaptive: 'Adaptive',
+  deep: 'Deep',
+}
+
+const MODE_TITLE: Record<Mode, string> = {
+  quick: 'Fast keyword search of your notes — no AI planning.',
+  adaptive:
+    'The AI plans the search and checks what it finds. Best for most questions.',
+  deep: 'The widest search — many angles, re-ranked and re-checked. Slowest, most thorough.',
+}
 
 /** Renders the composer unchanged until the effect chunk has loaded. */
 function Effects({
@@ -41,6 +60,22 @@ function Effects({
         )}
       </VoiceBeam>
     </Suspense>
+  )
+}
+
+/** Same look as the real phone trigger while its chunk loads. */
+function AskMenuFallback({ mode }: { mode: Mode }) {
+  return (
+    <Button
+      variant="outline"
+      size="sm"
+      aria-label={`Answer mode: ${MODE_SHORT[mode]}. Change mode and sources`}
+      className="h-9 gap-1.5 sm:hidden"
+      data-testid="composer-ask-menu"
+    >
+      <MoreVertical />
+      {MODE_SHORT[mode]}
+    </Button>
   )
 }
 
@@ -69,10 +104,11 @@ export interface ComposerProps {
  * While the pipeline runs, a gold border-beam frames it; voice-glow wraps
  * it as the future Listen surface, inactive in the shell.
  *
- * Both controls stay reachable on a phone: the mode group keeps its full
- * labels on wide screens and short ones below `sm`, and the scope group is
- * never hidden — losing Notes vs Notes + PYQ silently changes what the
- * answer is grounded in.
+ * Both controls stay reachable on a phone: below `sm` the mode and scope
+ * groups move into the three-dot ComposerAskMenu (the trigger names the
+ * current mode, the panel checks the current mode and scope, and every
+ * answer still shows its sources) — together the two groups were wider
+ * than a phone screen. From `sm` up both groups stay visible as before.
  */
 export function Composer({
   value,
@@ -109,6 +145,18 @@ export function Composer({
       />
 
       <div className="flex flex-wrap items-center gap-1.5 px-2 pb-2 sm:gap-2">
+        {/* Below sm the two toggle groups move into the three-dot menu —
+            together they were wider than a phone screen and wrapped the
+            composer to two rows. From sm up they stay visible as before. */}
+        <Suspense fallback={<AskMenuFallback mode={mode} />}>
+          <ComposerAskMenu
+            mode={mode}
+            onModeChange={onModeChange}
+            scope={scope}
+            onScopeChange={onScopeChange}
+          />
+        </Suspense>
+
         <ToggleGroup
           variant="outline"
           size="sm"
@@ -119,10 +167,11 @@ export function Composer({
             if (next) onModeChange(next as Mode)
           }}
           aria-label="Retrieval depth"
+          className="max-sm:hidden"
         >
-          <ToggleGroupItem value="quick" className="aria-pressed:bg-highlight aria-pressed:text-on-highlight aria-pressed:font-semibold data-[state=on]:bg-highlight data-[state=on]:text-on-highlight data-[state=on]:font-semibold data-pressed:bg-highlight data-pressed:text-on-highlight max-sm:h-9">Quick</ToggleGroupItem>
-          <ToggleGroupItem value="adaptive" className="aria-pressed:bg-highlight aria-pressed:text-on-highlight aria-pressed:font-semibold data-[state=on]:bg-highlight data-[state=on]:text-on-highlight data-[state=on]:font-semibold data-pressed:bg-highlight data-pressed:text-on-highlight max-sm:h-9">Adaptive</ToggleGroupItem>
-          <ToggleGroupItem value="deep" className="aria-pressed:bg-highlight aria-pressed:text-on-highlight aria-pressed:font-semibold data-[state=on]:bg-highlight data-[state=on]:text-on-highlight data-[state=on]:font-semibold data-pressed:bg-highlight data-pressed:text-on-highlight max-sm:h-9">
+          <ToggleGroupItem value="quick" title={MODE_TITLE.quick} className="aria-pressed:bg-highlight aria-pressed:text-on-highlight aria-pressed:font-semibold data-[state=on]:bg-highlight data-[state=on]:text-on-highlight data-[state=on]:font-semibold data-pressed:bg-highlight data-pressed:text-on-highlight max-sm:h-9">Quick</ToggleGroupItem>
+          <ToggleGroupItem value="adaptive" title={MODE_TITLE.adaptive} className="aria-pressed:bg-highlight aria-pressed:text-on-highlight aria-pressed:font-semibold data-[state=on]:bg-highlight data-[state=on]:text-on-highlight data-[state=on]:font-semibold data-pressed:bg-highlight data-pressed:text-on-highlight max-sm:h-9">Adaptive</ToggleGroupItem>
+          <ToggleGroupItem value="deep" title={MODE_TITLE.deep} className="aria-pressed:bg-highlight aria-pressed:text-on-highlight aria-pressed:font-semibold data-[state=on]:bg-highlight data-[state=on]:text-on-highlight data-[state=on]:font-semibold data-pressed:bg-highlight data-pressed:text-on-highlight max-sm:h-9">
             <span className="hidden sm:inline">Deep research</span>
             <span className="sm:hidden">Deep</span>
           </ToggleGroupItem>
@@ -138,6 +187,7 @@ export function Composer({
             if (next) onScopeChange(next as Scope)
           }}
           aria-label="Source scope"
+          className="max-sm:hidden"
         >
           <ToggleGroupItem value="notes" className="aria-pressed:bg-highlight aria-pressed:text-on-highlight aria-pressed:font-semibold data-[state=on]:bg-highlight data-[state=on]:text-on-highlight data-[state=on]:font-semibold data-pressed:bg-highlight data-pressed:text-on-highlight max-sm:h-9">Notes</ToggleGroupItem>
           <ToggleGroupItem value="notes-pyq" className="aria-pressed:bg-highlight aria-pressed:text-on-highlight aria-pressed:font-semibold data-[state=on]:bg-highlight data-[state=on]:text-on-highlight data-[state=on]:font-semibold data-pressed:bg-highlight data-pressed:text-on-highlight max-sm:h-9">
