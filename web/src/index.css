@@ -277,6 +277,44 @@
   padding: 0 0.28em;
 }
 
+/* Concept-note card (the Revise-Concept-style sheet): dotted backdrop,
+   highlighter marks and the olive pattern column, sampled from Quizrr's
+   real cards. Dark values are the app defaults; .light restates them for
+   the paper theme. */
+:root {
+  --cs-dot: rgba(255, 255, 255, 0.07);
+  --cs-olive: #393417;
+  --cs-olive-alt: #2b2711;
+  --cs-olive-text: #eae3b0;
+  --cs-mark: rgba(196, 181, 84, 0.32);
+}
+.light {
+  --cs-dot: rgba(34, 29, 20, 0.1);
+  --cs-olive: #eae3b4;
+  --cs-olive-alt: #ddd198;
+  --cs-olive-text: #45400f;
+  --cs-mark: rgba(176, 148, 32, 0.3);
+}
+.cs-dots {
+  background-image: radial-gradient(var(--cs-dot) 1px, transparent 1.15px);
+  background-size: 14px 14px;
+}
+.cs-mark {
+  background: var(--cs-mark);
+  border-radius: 3px;
+  padding: 0 2px;
+  color: inherit;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.cs-pat {
+  background: var(--cs-olive);
+  color: var(--cs-olive-text);
+}
+.cs-table tbody tr:nth-child(even) .cs-pat {
+  background: var(--cs-olive-alt);
+}
+
 /* derivations read as one flush-left aligned block (§7), not centred */
 .md section[data-block='derivation'] .katex-display {
   text-align: left;

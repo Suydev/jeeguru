@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Acceptance check for one-tap concept sheets.
 
-Runs lane-free: it validates chapter grounding against the real SQLite index and
-hits the HTTP route through the local webapp. LLM quota can block live prose
-polish, but this grounded assembly path must always work.
+Runs lane-free: it validates the pre-built concept notes against the real
+SQLite index and hits the HTTP route through the local webapp. Sheets are
+authored offline from the notes pages and shipped as data; the route only
+looks them up, so no LLM lane is involved at all.
 """
 from __future__ import annotations
 
@@ -61,6 +62,19 @@ def assert_sheet(sheet: dict) -> None:
         fail(f"covered chapter returned gap-only: {sheet.get('gap')}")
     if len(sheet.get("formulas") or []) < 1:
         fail("covered chapter has no boxed formula")
+    # The redo: a covered sheet is a pre-built concept note in the
+    # Revise Concept structure, not a scraped summary.
+    if not sheet.get("title"):
+        fail("covered sheet has no concept-note title")
+    if len(sheet.get("core") or []) < 3:
+        fail("covered sheet has no deep-core concept entries")
+    if len(sheet.get("patterns") or []) < 3:
+        fail("covered sheet has no How-JEE-Asks-It pattern rows")
+    if len(sheet.get("remember") or []) < 2:
+        fail("covered sheet has no Remember! traps")
+    for entry in sheet.get("core") or []:
+        if not entry.get("text"):
+            fail("core entry without text")
     if len(sheet.get("sources") or []) < 1:
         fail("covered chapter has no source links")
     first = sheet["sources"][0]

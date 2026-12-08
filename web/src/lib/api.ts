@@ -285,6 +285,15 @@ export interface ConceptSheet {
   concepts: { text: string; source: number }[]
   gap: string
   cached: boolean
+  /** Pre-built concept note fields (absent on sheets saved before the redo). */
+  subject?: string
+  topic?: string
+  title?: string
+  core?: { text: string; marks: string[]; page: number | null }[]
+  callout?: { title: string; lines: string[] } | null
+  patterns?: { pattern: string; move: string; page: number | null }[]
+  remember?: string[]
+  thin?: boolean
 }
 export async function fetchTopics(signal?: AbortSignal): Promise<TopicRow[]> {
   const res = await fetch('/api/topics?kind=notes', { signal })
