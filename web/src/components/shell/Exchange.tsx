@@ -437,9 +437,11 @@ export function ExchangeView({
             {data.errorMessage ??
               "I couldn't write the answer this time. Please try again."}
           </p>
-          <p className="mt-1 text-ui text-ink-2">
-            The source passages are still available below.
-          </p>
+          {passages.length > 0 && (
+            <p className="mt-1 text-ui text-ink-2">
+              The source passages are still available below.
+            </p>
+          )}
           <Button
             variant="outline"
             size="sm"

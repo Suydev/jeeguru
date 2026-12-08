@@ -120,9 +120,9 @@ export function Composer({
           }}
           aria-label="Retrieval depth"
         >
-          <ToggleGroupItem value="quick" className="aria-pressed:bg-highlight aria-pressed:text-on-highlight aria-pressed:font-semibold data-[state=on]:bg-highlight data-[state=on]:text-on-highlight data-[state=on]:font-semibold data-pressed:bg-highlight data-pressed:text-on-highlight">Quick</ToggleGroupItem>
-          <ToggleGroupItem value="adaptive" className="aria-pressed:bg-highlight aria-pressed:text-on-highlight aria-pressed:font-semibold data-[state=on]:bg-highlight data-[state=on]:text-on-highlight data-[state=on]:font-semibold data-pressed:bg-highlight data-pressed:text-on-highlight">Adaptive</ToggleGroupItem>
-          <ToggleGroupItem value="deep" className="aria-pressed:bg-highlight aria-pressed:text-on-highlight aria-pressed:font-semibold data-[state=on]:bg-highlight data-[state=on]:text-on-highlight data-[state=on]:font-semibold data-pressed:bg-highlight data-pressed:text-on-highlight">
+          <ToggleGroupItem value="quick" className="aria-pressed:bg-highlight aria-pressed:text-on-highlight aria-pressed:font-semibold data-[state=on]:bg-highlight data-[state=on]:text-on-highlight data-[state=on]:font-semibold data-pressed:bg-highlight data-pressed:text-on-highlight max-sm:h-9">Quick</ToggleGroupItem>
+          <ToggleGroupItem value="adaptive" className="aria-pressed:bg-highlight aria-pressed:text-on-highlight aria-pressed:font-semibold data-[state=on]:bg-highlight data-[state=on]:text-on-highlight data-[state=on]:font-semibold data-pressed:bg-highlight data-pressed:text-on-highlight max-sm:h-9">Adaptive</ToggleGroupItem>
+          <ToggleGroupItem value="deep" className="aria-pressed:bg-highlight aria-pressed:text-on-highlight aria-pressed:font-semibold data-[state=on]:bg-highlight data-[state=on]:text-on-highlight data-[state=on]:font-semibold data-pressed:bg-highlight data-pressed:text-on-highlight max-sm:h-9">
             <span className="hidden sm:inline">Deep research</span>
             <span className="sm:hidden">Deep</span>
           </ToggleGroupItem>
@@ -139,14 +139,14 @@ export function Composer({
           }}
           aria-label="Source scope"
         >
-          <ToggleGroupItem value="notes" className="aria-pressed:bg-highlight aria-pressed:text-on-highlight aria-pressed:font-semibold data-[state=on]:bg-highlight data-[state=on]:text-on-highlight data-[state=on]:font-semibold data-pressed:bg-highlight data-pressed:text-on-highlight">Notes</ToggleGroupItem>
-          <ToggleGroupItem value="notes-pyq" className="aria-pressed:bg-highlight aria-pressed:text-on-highlight aria-pressed:font-semibold data-[state=on]:bg-highlight data-[state=on]:text-on-highlight data-[state=on]:font-semibold data-pressed:bg-highlight data-pressed:text-on-highlight">
+          <ToggleGroupItem value="notes" className="aria-pressed:bg-highlight aria-pressed:text-on-highlight aria-pressed:font-semibold data-[state=on]:bg-highlight data-[state=on]:text-on-highlight data-[state=on]:font-semibold data-pressed:bg-highlight data-pressed:text-on-highlight max-sm:h-9">Notes</ToggleGroupItem>
+          <ToggleGroupItem value="notes-pyq" className="aria-pressed:bg-highlight aria-pressed:text-on-highlight aria-pressed:font-semibold data-[state=on]:bg-highlight data-[state=on]:text-on-highlight data-[state=on]:font-semibold data-pressed:bg-highlight data-pressed:text-on-highlight max-sm:h-9">
             <span className="hidden sm:inline">Notes + PYQ</span>
             <span className="sm:hidden">+ PYQ</span>
           </ToggleGroupItem>
           {/* #23 — PYQ-only was a real legacy scope, not a variant of
               Notes + PYQ: it asks the bank alone. */}
-          <ToggleGroupItem value="pyq" className="aria-pressed:bg-highlight aria-pressed:text-on-highlight aria-pressed:font-semibold data-[state=on]:bg-highlight data-[state=on]:text-on-highlight data-[state=on]:font-semibold data-pressed:bg-highlight data-pressed:text-on-highlight">
+          <ToggleGroupItem value="pyq" className="aria-pressed:bg-highlight aria-pressed:text-on-highlight aria-pressed:font-semibold data-[state=on]:bg-highlight data-[state=on]:text-on-highlight data-[state=on]:font-semibold data-pressed:bg-highlight data-pressed:text-on-highlight max-sm:h-9">
             <span className="hidden sm:inline">PYQ only</span>
             <span className="sm:hidden">PYQ</span>
           </ToggleGroupItem>
@@ -162,7 +162,7 @@ export function Composer({
             variant="ghost"
             aria-label="Find figures for this question"
             title="Find figures for this question"
-            className="text-ink-2"
+            className="text-ink-2 max-sm:size-8"
             data-testid="composer-figures"
           >
             <ImageIcon />
@@ -174,6 +174,7 @@ export function Composer({
             onClick={onStop}
             size="sm"
             variant="outline"
+            className="max-sm:h-9"
             aria-label="Stop generating"
           >
             <Square data-icon="inline-start" />
@@ -186,6 +187,7 @@ export function Composer({
               disabled={!canSend}
               size="sm"
               variant="outline"
+              className="max-sm:h-9"
               aria-label="Teach me step by step"
             >
               Teach me step by step
@@ -194,6 +196,7 @@ export function Composer({
               onClick={() => onSend()}
               disabled={!canSend}
               size="sm"
+              className="max-sm:h-9"
               aria-label="Send question"
             >
               <ArrowUp data-icon="inline-start" />
