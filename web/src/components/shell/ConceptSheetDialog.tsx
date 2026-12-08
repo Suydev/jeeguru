@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { ArrowLeft, ArrowRight, BookMarked, Bookmark, BookmarkCheck, Check, ExternalLink, Search, X } from 'lucide-react'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Tex } from '@/lib/math'
+import { ListenButton } from '@/components/voice/ListenButton'
 import {
   fetchConceptSheet,
   fetchConceptSheetIndex,
@@ -173,6 +174,34 @@ interface NoteLinks {
   topIdeas: ConceptSheetIndexRow['topIdeas']
 }
 
+/** Speakable rendering of a sheet for the Listen button — the same fields
+ * the card shows, formulas as $tex$ so the server speaks them as words. */
+function conceptSheetPlainText(sheet: ConceptSheet): string {
+  const lines: string[] = [sheet.title || sheet.chapter]
+  if (sheet.callout) lines.push('', `${sheet.callout.title}:`, ...sheet.callout.lines)
+  for (const c of sheet.core ?? []) lines.push('', c.text)
+  if (!sheet.core?.length) for (const c of sheet.concepts ?? []) lines.push('', c.text)
+  if (sheet.given) lines.push('', `Given: ${sheet.given}`)
+  if (sheet.find) lines.push(`Find: ${sheet.find}`)
+  if (sheet.formulas.length) {
+    lines.push('', 'Formulas:')
+    for (const f of sheet.formulas) lines.push(`- ${f.label}: $${f.tex}$`)
+  }
+  if (sheet.symbols?.length) {
+    lines.push('', 'Symbols:')
+    for (const s of sheet.symbols) lines.push(`- ${s.symbol} means ${s.meaning}`)
+  }
+  if (sheet.patterns?.length) {
+    lines.push('', 'How JEE asks it:')
+    for (const p of sheet.patterns) lines.push(`- ${p.pattern} -> ${p.move}`)
+  }
+  if (sheet.remember?.length) {
+    lines.push('', 'Remember:')
+    for (const r of sheet.remember) lines.push(`- ${r}`)
+  }
+  return lines.join('\n')
+}
+
 function NoteCard({
   sheet,
   onOpenPage,
@@ -207,6 +236,9 @@ function NoteCard({
         {sheet.thin && (
           <span className="text-[11px] font-sans text-ink-2 italic">mostly worked examples</span>
         )}
+        <span className="ml-auto">
+          <ListenButton text={() => conceptSheetPlainText(sheet)} />
+        </span>
       </div>
       {crumb && <p className="mt-3 text-meta font-sans text-ink-2">{crumb}</p>}
       <h2 className="mt-1 text-2xl font-bold text-foreground">{sheet.title || sheet.chapter}</h2>
@@ -393,7 +425,10 @@ function LegacySheet({ sheet }: { sheet: ConceptSheet }) {
   return (
     <article className="space-y-5" data-testid="concept-sheet">
       <div className="rounded-xl border border-border bg-panel p-4">
-        <p className="text-meta font-semibold uppercase tracking-wider text-highlight">Given / Find</p>
+        <div className="flex items-center justify-between gap-2">
+          <p className="text-meta font-semibold uppercase tracking-wider text-highlight">Given / Find</p>
+          <ListenButton text={() => conceptSheetPlainText(sheet)} />
+        </div>
         <p className="mt-2 text-ui">
           <strong>Given:</strong> {sheet.given}
         </p>

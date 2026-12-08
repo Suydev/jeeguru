@@ -3,6 +3,7 @@ import { BookmarkPlus, Check, ChevronDown, ChevronLeft, ChevronRight, Clock3, Ey
 import { toast } from 'sonner'
 
 import { MissedConceptBlock } from '@/components/drill/ReviseConcept'
+import { ListenButton } from '@/components/voice/ListenButton'
 import { NotebookBookmarkButton } from '@/components/notebook/NotebookBookmarkButton'
 import { QuestionText } from '@/components/question/QuestionText'
 import { MoreLikeThisButton } from '@/components/shell/MoreLikeThisButton'
@@ -48,6 +49,24 @@ function correctText(result: ScorerResult): string {
   const shown = value ?? values ?? ('text' in correct ? (correct as { text?: unknown }).text : undefined)
   if (Array.isArray(shown)) return shown.join(', ')
   return shown == null ? 'See worked solution' : String(shown)
+}
+
+/** Speakable form of the worked solution for the Listen button: the plain
+ * text when the record has it, else the HTML with tags stripped and the
+ * common entities decoded (the server lineariser does the rest). */
+function solutionSpeechText(question: PyqDrillQuestion): string {
+  if (question.solutionText?.trim()) return question.solutionText
+  if (!question.solutionHtml) return ''
+  return question.solutionHtml
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&#39;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/\s+/g, ' ')
+    .trim()
 }
 
 /** The scorer needs the bank record's required fields; the API may omit them. */
@@ -331,7 +350,7 @@ export default function PyqDrillScreen({ chapter, session, onExit, onWalk, onOpe
               <div className="grid grid-cols-2 gap-px bg-border sm:grid-cols-4">
                 {[['Your answer', answerText(currentChecked.picked)], ['Correct answer', correctText(currentChecked.result)], ['Marks', `${currentChecked.result.score ?? '—'} / ${currentChecked.result.maxScore ?? '—'}`], ['Time taken', clock(currentChecked.timeSpentMs)]].map(([label, value]) => <div key={label} className="bg-panel p-3"><p className="text-meta text-ink-3">{label}</p><p className="mt-1 text-ui font-semibold">{value}</p></div>)}
               </div>
-              {showSolution && <div className="p-4 sm:p-6"><p className={cn('mb-4 inline-flex items-center gap-2 rounded-full px-3 py-1 text-meta font-semibold', currentChecked.result.status === 'unscored' ? 'bg-raised text-ink-2' : currentChecked.result.isCorrect ? 'bg-success/10 text-success' : 'bg-error/10 text-error')}>{currentChecked.result.status !== 'unscored' && <Check className="size-4" />}{currentChecked.result.status === 'unscored' ? 'Self-check' : currentChecked.result.status === 'partial' ? 'Partially correct' : currentChecked.result.isCorrect ? 'Correct' : 'Incorrect'}</p><h2 className="mb-3 text-ui font-semibold">Worked solution</h2><QuestionText text={question.solutionHtml || question.solutionText || 'A worked solution is not available for this record.'} /></div>}
+              {showSolution && <div className="p-4 sm:p-6"><p className={cn('mb-4 inline-flex items-center gap-2 rounded-full px-3 py-1 text-meta font-semibold', currentChecked.result.status === 'unscored' ? 'bg-raised text-ink-2' : currentChecked.result.isCorrect ? 'bg-success/10 text-success' : 'bg-error/10 text-error')}>{currentChecked.result.status !== 'unscored' && <Check className="size-4" />}{currentChecked.result.status === 'unscored' ? 'Self-check' : currentChecked.result.status === 'partial' ? 'Partially correct' : currentChecked.result.isCorrect ? 'Correct' : 'Incorrect'}</p><h2 className="mb-3 text-ui font-semibold">Worked solution</h2>{solutionSpeechText(question) && <div className="mb-3 -mt-1"><ListenButton text={() => solutionSpeechText(question)} /></div>}<QuestionText text={question.solutionHtml || question.solutionText || 'A worked solution is not available for this record.'} /></div>}
             </section>}
             {currentChecked && !currentChecked.result.isCorrect && <MissedConceptBlock qid={question.qid} stem={question.stemText} topic={question.topic} chapter={question.chapter} subject={question.subject} outcome="wrong" onOpenChapterNote={onOpenChapterNote} />}
           </>}

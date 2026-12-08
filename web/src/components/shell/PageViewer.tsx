@@ -20,6 +20,7 @@ import {
 
 import { PageBookmarkButton } from '@/components/notebook/PageBookmarkButton'
 import { Button } from '@/components/ui/button'
+import { ListenButton } from '@/components/voice/ListenButton'
 import { SolutionRichText } from '@/components/solution/SolutionRichText'
 import { streamExplainPage } from '@/lib/api'
 import {
@@ -591,6 +592,11 @@ function ViewerBody({
             )}
             {explain.text && (
               <SolutionRichText text={explain.text} className="text-body" />
+            )}
+            {explain.state === 'done' && explain.text && (
+              <div className="mt-1">
+                <ListenButton text={explain.text} />
+              </div>
             )}
             {explain.state === 'error' && (
               <div className="flex flex-wrap items-center gap-2">

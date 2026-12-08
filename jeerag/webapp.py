@@ -1193,8 +1193,10 @@ class Handler(BaseHTTPRequestHandler):
 
     def tts_route(self, body):
         """POST /api/tts {text, mode} — mode 'text' returns the linearised
-        speech text (for the browser speechSynthesis fallback); default
-        mode returns MP3 audio of the same words."""
+        speech text (for the browser speechSynthesis fallback); mode
+        'units' returns the linearised sentence units (the QIS voice
+        standard: one unit played at a time); default mode returns MP3
+        audio of the same words."""
         raw = str(body.get("text", ""))
         if not raw.strip():
             self._json({"error": "text required"}, 400)
@@ -1207,6 +1209,15 @@ class Handler(BaseHTTPRequestHandler):
             return
         if str(body.get("mode", "")).lower() == "text":
             self._json({"ok": True, "text": spoken, "voice": voice})
+            return
+        if str(body.get("mode", "")).lower() == "units":
+            # The QIS voice standard: one sentence per spoken unit, so a
+            # Listen surface plays (and follows along) unit by unit instead
+            # of one whole-answer blob. Audio for a unit is the default
+            # mode with the unit as text — linearise is idempotent on its
+            # own output, so the words are identical either way.
+            self._json({"ok": True, "voice": voice,
+                        "units": speech.speech_units(raw)})
             return
         try:
             self._audio(tts_audio(spoken, voice))

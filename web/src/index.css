@@ -311,6 +311,14 @@
   background: var(--cs-olive);
   color: var(--cs-olive-text);
 }
+
+/* Follow-along: the answer block the voice is currently speaking
+   (lib/tts startFollowAlong toggles this class as units play). */
+.voice-current {
+  background-color: color-mix(in srgb, var(--highlight) 13%, transparent);
+  border-radius: 6px;
+  transition: background-color 150ms ease;
+}
 .cs-table tbody tr:nth-child(even) .cs-pat {
   background: var(--cs-olive-alt);
 }

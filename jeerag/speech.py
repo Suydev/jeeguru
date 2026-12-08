@@ -17,9 +17,18 @@ from __future__ import annotations
 
 import re
 
-__all__ = ["linearise", "tex_to_speech", "MAX_SPEECH_CHARS"]
+__all__ = ["linearise", "tex_to_speech", "speech_units", "MAX_SPEECH_CHARS"]
 
 MAX_SPEECH_CHARS = 4000
+
+# One spoken unit = one sentence, the way the QIS walk speaks one line at a
+# time (web/src/components/qis/lessonAdapter.ts caps a `say` line at 360
+# chars; its fixture clips keep even a 28-char line as its own unit).
+# Longer sentences split at clause boundaries. Only a true scrap (a stray
+# "Yes." or a heading linearise turned into "Result.") merges into the
+# next unit — a real short sentence stays its own unit, like a walk line.
+MAX_UNIT_CHARS = 360
+MIN_UNIT_CHARS = 12
 
 # ---------------------------------------------------------------------------
 # TeX → speech
@@ -449,3 +458,55 @@ def linearise(md: str, max_chars: int = MAX_SPEECH_CHARS) -> str:
         end = max(cut.rfind(". "), cut.rfind("! "), cut.rfind("? "))
         text = cut[:end + 1] if end > max_chars // 2 else cut.rstrip() + "."
     return text.strip()
+
+
+def _split_long(unit: str) -> list[str]:
+    """Split an over-long sentence at clause boundaries (the questionClauses
+    discipline from the walk's lesson adapter, at the say-line cap)."""
+    if len(unit) <= MAX_UNIT_CHARS:
+        return [unit]
+    parts = re.split(r"(?<=[,;:])\s+", unit)
+    out, buf = [], ""
+    for part in parts:
+        if buf and len(buf) + 2 + len(part) > MAX_UNIT_CHARS:
+            out.append(buf)
+            buf = part
+        else:
+            buf = f"{buf} {part}" if buf else part
+    if buf:
+        out.append(buf)
+    # a single clause can still exceed the cap (no punctuation at all):
+    # hard-split on word boundaries as a last resort.
+    final: list[str] = []
+    for piece in out:
+        while len(piece) > MAX_UNIT_CHARS:
+            cut = piece.rfind(" ", 0, MAX_UNIT_CHARS)
+            if cut < MAX_UNIT_CHARS // 2:
+                cut = MAX_UNIT_CHARS
+            final.append(piece[:cut].strip())
+            piece = piece[cut:].strip()
+        if piece:
+            final.append(piece)
+    return final
+
+
+def speech_units(text: str, max_chars: int = MAX_SPEECH_CHARS) -> list[str]:
+    """Linearise, then split into the spoken units every Listen surface
+    plays one at a time: one sentence per unit (see MAX_UNIT_CHARS)."""
+    spoken = linearise(text, max_chars=max_chars)
+    if not spoken:
+        return []
+    sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", spoken) if s.strip()]
+    merged: list[str] = []
+    for s in sentences:
+        if merged and len(merged[-1]) < MIN_UNIT_CHARS:
+            merged[-1] = f"{merged[-1]} {s}"
+        else:
+            merged.append(s)
+    if len(merged) > 1 and len(merged[-1]) < MIN_UNIT_CHARS:
+        merged[-2] = f"{merged[-2]} {merged[-1]}"
+        merged.pop()
+    units: list[str] = []
+    for s in merged:
+        units.extend(_split_long(s))
+    return units

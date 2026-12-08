@@ -3,20 +3,14 @@ import { Check, Volume2, X } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
 import { QuestionText } from '@/components/question/QuestionText'
+import { speakText } from '@/lib/tts'
 import { cn } from '@/lib/utils'
 import type { CheckInGate, SolutionLanguage, YourTurnGate } from './types'
 
-async function speak(text: string) {
-  try {
-    const response = await fetch('/api/tts', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ text }),
-    })
-    if (!response.ok) return
-    const audio = new Audio(URL.createObjectURL(await response.blob()))
-    await audio.play()
-  } catch { /* Audio is an enhancement; the gate remains usable. */ }
+function speak(text: string) {
+  // Through the one voice module (lib/tts), like every speaking surface:
+  // same voice, same unit pacing, browser-voice fallback included.
+  void speakText(text).catch(() => { /* Audio is an enhancement; the gate remains usable. */ })
 }
 
 export interface BoardGateWrite {

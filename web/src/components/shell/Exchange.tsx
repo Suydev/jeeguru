@@ -273,6 +273,7 @@ export function ExchangeView({
   const [relatedOpen, setRelatedOpen] = useState(false)
   const [listening, setListening] = useState(false)
   const listenCtrl = useRef<AbortController | null>(null)
+  const answerRef = useRef<HTMLDivElement>(null)
   const [voiceOn, setVoiceOn] = useState(voiceEnabled)
 
   useEffect(() => {
@@ -299,7 +300,9 @@ export function ExchangeView({
     listenCtrl.current = ctrl
     setListening(true)
     try {
-      await speakText(data.variants[data.variantIdx] ?? '', ctrl.signal)
+      await speakText(data.variants[data.variantIdx] ?? '', ctrl.signal, {
+        followAlong: answerRef.current,
+      })
     } catch (err) {
       if (!ctrl.signal.aborted) {
         toast("Couldn't read this answer aloud", {
@@ -521,7 +524,7 @@ export function ExchangeView({
       )}
 
       {hasAnswer && data.phase !== 'failed' && data.phase !== 'no-llm' && (
-        <div className="mt-4">
+        <div className="mt-4" ref={answerRef}>
           <AnswerBody
             prepared={prepared}
             passages={passages}

@@ -10,7 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from jeerag.speech import linearise, tex_to_speech
+from jeerag.speech import linearise, speech_units, tex_to_speech
 
 
 class TexToSpeechTests(unittest.TestCase):
@@ -136,6 +136,64 @@ class LineariseTests(unittest.TestCase):
     def test_empty_and_plain(self):
         self.assertEqual(linearise(""), "")
         self.assertEqual(linearise("Just words."), "Just words.")
+
+
+class SpeechUnitsTests(unittest.TestCase):
+    """speech_units: the QIS voice standard — one sentence per spoken unit,
+    say-line cap 360 chars, tiny fragments merged, maths spoken as words."""
+
+    def test_one_sentence_per_unit(self):
+        units = speech_units("The block rests on the table. Friction acts "
+                             "along the surface. It never acts vertically.")
+        self.assertEqual(units, ["The block rests on the table.",
+                                 "Friction acts along the surface.",
+                                 "It never acts vertically."])
+
+    def test_maths_inside_units_is_spoken(self):
+        units = speech_units(r"Kinetic energy is $\frac{1}{2}mv^2$ here.")
+        self.assertEqual(len(units), 1)
+        self.assertIn("1 over 2 m v squared", units[0])
+
+    def test_tiny_fragment_merges_forward(self):
+        units = speech_units("Yes. The normal reaction balances the weight "
+                             "of the block on the table.")
+        self.assertEqual(len(units), 1)
+        self.assertTrue(units[0].startswith("Yes. The normal reaction"))
+
+    def test_long_sentence_splits_at_clauses_under_cap(self):
+        s = ("The work done by friction depends on the frame of reference, "
+             "and it changes when the observer changes, even though the "
+             "underlying physics stays exactly the same, which is the whole "
+             "point of this example, so watch the signs carefully, because "
+             "the relative displacement is what matters, not the absolute "
+             "displacement of either surface taken on its own, and this is "
+             "where most students lose the mark in the examination, since "
+             "they use the displacement of the block alone, which is only "
+             "correct in the ground frame, and not in any other frame, ever.")
+        units = speech_units(s)
+        self.assertGreater(len(units), 1)
+        for u in units:
+            self.assertLessEqual(len(u), 360)
+        self.assertEqual(" ".join(units), s)
+
+    def test_unpunctuated_run_hard_splits_under_cap(self):
+        units = speech_units(" ".join(["word"] * 200))
+        self.assertGreater(len(units), 1)
+        for u in units:
+            self.assertLessEqual(len(u), 360)
+
+    def test_units_are_idempotent_under_linearise(self):
+        # /api/tts linearises whatever text it is given; a unit fetched via
+        # mode:'units' is later posted back for its audio, so linearising a
+        # unit must return the unit unchanged (same words both ways).
+        md = (r"The energy is $\frac{1}{2}mv^2$, and $\sqrt{2}$ appears. "
+              r"Also $\int_0^1 x^2 \, dx$ equals a third.")
+        for u in speech_units(md):
+            self.assertEqual(linearise(u), u)
+
+    def test_empty(self):
+        self.assertEqual(speech_units(""), [])
+        self.assertEqual(speech_units("   "), [])
 
 
 if __name__ == "__main__":

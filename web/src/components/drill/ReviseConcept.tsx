@@ -4,6 +4,7 @@ import { toast } from 'sonner'
 
 import { NotebookBookmarkButton } from '@/components/notebook/NotebookBookmarkButton'
 import { QuestionText } from '@/components/question/QuestionText'
+import { ListenButton } from '@/components/voice/ListenButton'
 import { Button } from '@/components/ui/button'
 import {
   ConceptCardFailedError,
@@ -228,6 +229,7 @@ function ConceptCardModal({
             ◎ Question
           </span>
           {breadcrumb && <span className="min-w-0 flex-1 truncate text-meta text-ink-3">{breadcrumb}</span>}
+          <ListenButton text={() => conceptCardPlainText(card)} />
           <Button variant="ghost" size="icon-lg" className="min-h-11 min-w-11" onClick={onClose} aria-label="Close concept card">
             <X />
           </Button>
