@@ -123,6 +123,7 @@ def _bootstrap() -> None:
 _bootstrap()
 
 from jeerag.webapp import Handler as _JeeragHandler  # noqa: E402
+from jeerag.webapp import SECURITY_HEADERS as _SECURITY_HEADERS  # noqa: E402
 
 
 def _warm_up() -> None:
@@ -216,6 +217,9 @@ def _serve_dist(environ, start_response):
                ("Content-Length", str(len(data))),
                ("Cache-Control", cache),
                ("X-Jeerag-Adapter", "wsgi1-react")]
+    # Same browser security headers the API handler sends (webapp.py);
+    # the app shell is the response clickjacking would target.
+    headers.extend(_SECURITY_HEADERS)
     start_response("200 OK", headers)
     return [b"" if environ.get("REQUEST_METHOD") == "HEAD" else data]
 

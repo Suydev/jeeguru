@@ -834,9 +834,60 @@ def _too_long_message(question: str) -> str:
             f"{QUESTION_MAX_CHARS}). Split it into fewer questions per message.")
 
 
+# Browser security headers for every response this handler sends (the
+# hosted adapter subclasses Handler, so it inherits them; the React build
+# served by the adapter gets the same set from vercel_app.py). The CSP is
+# written against what the app actually loads: same-origin scripts plus
+# the inline MathJax config in index.html ('unsafe-inline' for scripts
+# and styles — KaTeX/MathJax also inject style elements), question
+# figures from the public data site, and blob: audio for TTS playback.
+SECURITY_HEADERS = (
+    ("X-Content-Type-Options", "nosniff"),
+    ("X-Frame-Options", "DENY"),
+    ("Referrer-Policy", "strict-origin-when-cross-origin"),
+    ("Content-Security-Policy",
+     "default-src 'self'; "
+     "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net "
+     "https://cdnjs.cloudflare.com https://ajax.googleapis.com; "
+     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com "
+     "https://cdn.jsdelivr.net; "
+     "img-src 'self' data: blob: https://suydev.github.io; "
+     "font-src 'self' data: https://fonts.gstatic.com "
+     "https://cdn.jsdelivr.net; "
+     "media-src 'self' blob: data:; "
+     "connect-src 'self' https://suydev.github.io; "
+     "worker-src 'self' blob:; "
+     "manifest-src 'self'; "
+     "frame-ancestors 'none'; "
+     "base-uri 'self'; "
+     "form-action 'self'"),
+)
+
+# POST routes that spend the teacher lane or mutate server state. On a
+# cloud-configured (hosted) server every one requires a live session;
+# see Handler._session_gate.
+_SESSION_POST_ROUTES = frozenset({
+    "/api/chat", "/api/answer", "/api/tts", "/api/solution-walk",
+    "/api/pyq/concept-card", "/api/models", "/api/contextualize_index",
+    "/api/explain-page", "/api/pyq/concept-card/promote",
+})
+
+# Keys a client may never write to the server config on a hosted build:
+# they steer where the teacher lane points and what it says, and the one
+# caller that legitimately sets them is the local settings panel on a
+# local install (where no cloud accounts exist).
+_HOSTED_CONFIG_FORBIDDEN = ("llm_api_key", "llm_keys", "llm_base_url",
+                            "llm_system_prompt")
+
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *a):
         pass
+
+    def end_headers(self):
+        for k, v in SECURITY_HEADERS:
+            self.send_header(k, v)
+        super().end_headers()
 
     def _json(self, obj, code=200, headers=None, cache_control=None):
         body = json.dumps(obj, default=str).encode()
@@ -915,6 +966,41 @@ class Handler(BaseHTTPRequestHandler):
             self._json({"message": "Sign in first."}, 401)
             return None
         return account["id"]
+
+    def _cloud_configured(self):
+        """True when cloud accounts are switched on for this server (the
+        hosted build). A purely local install has no account system at
+        all, so session gates stand down there — there is nobody to sign
+        in as and the only user is the machine's owner."""
+        try:
+            return bool(self._cloud()[1].configured())
+        except Exception:
+            return False
+
+    def _session_gate(self):
+        """True when this request may proceed. On a cloud-configured
+        server the caller must hold a live session (401/503 is written
+        otherwise); on a local install there is nothing to check."""
+        if not self._cloud_configured():
+            return True
+        mods = self._cloud_guard()
+        if not mods:
+            return False
+        return self._cloud_account_id(mods) is not None
+
+    def _has_session(self):
+        """Session probe that never writes a response — used to shape
+        what a public endpoint may reveal. Local installs count as
+        signed in (single owner, no accounts)."""
+        if not self._cloud_configured():
+            return True
+        try:
+            mods = self._cloud()
+            with mods[1].connect() as con:
+                return bool(mods[0].current_account(
+                    con, self._cloud_request().cookies))
+        except Exception:
+            return False
 
     def _cloud_sync_get(self, u):
         mods = self._cloud_guard()
@@ -1011,6 +1097,11 @@ class Handler(BaseHTTPRequestHandler):
             # secrets never leave the server — only their presence
             cfg["llm_api_key_set"] = bool(had_key or n_keys)
             cfg["llm_keys_set"] = n_keys
+            if not self._has_session():
+                # Strangers learn only that a key exists — not the
+                # provider, model, paths or tuning the full shape carries.
+                cfg = {"llm_api_key_set": cfg["llm_api_key_set"],
+                       "llm_keys_set": cfg["llm_keys_set"]}
             self._json(cfg)
         elif u.path == "/api/search":
             qs = parse_qs(u.query)
@@ -1139,11 +1230,22 @@ class Handler(BaseHTTPRequestHandler):
             except Exception as e:
                 self._json({"diagrams": [], "error": f"{type(e).__name__}: {e}"})
         elif u.path == "/api/cards":
+            # The legacy deck is personal study data; on a hosted build
+            # it sits behind the same session as everything else. (The
+            # React app's one read of it — importing cards this browser
+            # saved while signed out — runs after sign-in, so it keeps
+            # working.)
+            if not self._session_gate():
+                return
             from . import review
             self._json({"due": review.due(), "stats": review.stats()})
         elif u.path == "/api/metrics":
             self._json(metrics_snapshot())
         elif u.path == "/api/tracker":
+            # Topic counts come from the server query log — students'
+            # questions, so hosted callers must be signed in.
+            if not self._session_gate():
+                return
             from .tracker import summary
             self._json(summary(int(parse_qs(u.query).get("days", ["7"])[0])))
         elif u.path == "/api/health":
@@ -1152,6 +1254,12 @@ class Handler(BaseHTTPRequestHandler):
                 idx, idx_ok = retrieve.stats(), True
             except Exception as e:
                 idx, idx_ok = {"error": f"{type(e).__name__}: {e}"}, False
+            if not self._has_session():
+                # Public shape: enough for an up/down check, nothing
+                # about the index, provider or model.
+                self._json({"ok": True, "service": "jeerag-web",
+                            "index_ok": idx_ok})
+                return
             self._json({
                 "ok": True,
                 "service": "jeerag-web",
@@ -1200,6 +1308,10 @@ class Handler(BaseHTTPRequestHandler):
                             "concepts": [],
                             "gap": f"Concept sheet unavailable: {type(e).__name__}: {e}"}, 500)
         elif u.path == "/api/recent":
+            # The recent-question log is students' own words — hosted
+            # callers must be signed in.
+            if not self._session_gate():
+                return
             from .tracker import recent
             try:
                 lim = int(parse_qs(u.query).get("limit", ["10"])[0])
@@ -1224,6 +1336,8 @@ class Handler(BaseHTTPRequestHandler):
             self._json(out)
         elif u.path == "/api/providers":
             # live health of every configured LLM endpoint (ensemble-aware)
+            if not self._session_gate():
+                return
             try:
                 from jeerag.llm.manager import llm_manager
                 self._json(llm_manager(config.load()).health())
@@ -1319,6 +1433,10 @@ class Handler(BaseHTTPRequestHandler):
         if not isinstance(body, dict):
             self._json({"error": "JSON object required"}, 400)
             return
+        if u.path in _SESSION_POST_ROUTES and not self._session_gate():
+            # Teacher-lane and server-state routes: on the hosted build
+            # the login wall is on the API too, not just the screens.
+            return
         if u.path in ("/api/chat", "/api/answer"):
             if not str(body.get("question", "")).strip():
                 self._json({"error": "question required"}, 400)
@@ -1345,12 +1463,20 @@ class Handler(BaseHTTPRequestHandler):
             except Exception as e:
                 self._json({"error": f"Provider models error: {e}"}, 400)
         elif u.path == "/api/config":
+            if not self._session_gate():
+                return
             allowed = ("llm_base_url", "llm_model", "llm_api_key", "llm_keys",
                        "llm_vision_model", "tts_voice", "top_k", "port", "spaced_repeat",
                        "llm_temperature", "llm_top_p", "llm_max_tokens",
                        "llm_system_prompt", "llm_provider", "llm_providers",
                        "rerank_enabled", "rerank_recall_pool", "rerank_top_n",
                        "contextual_retrieval", "fusion_method", "crag_enabled")
+            if self._cloud_configured():
+                # Hosted build: even a signed-in client cannot steer the
+                # teacher lane or rewrite its instructions — those come
+                # from the deployment's environment only.
+                allowed = tuple(k for k in allowed
+                                if k not in _HOSTED_CONFIG_FORBIDDEN)
             updates = {k: v for k, v in body.items()
                        if k in allowed
                        and not (k in ("llm_api_key", "llm_keys") and "…" in str(v))}
@@ -1369,6 +1495,8 @@ class Handler(BaseHTTPRequestHandler):
                     pass
             self._json({"ok": True, **config.save(updates)})
         elif u.path == "/api/cards":
+            if not self._session_gate():
+                return
             from . import review
             try:
                 if str(body.get("action", "add")) == "grade":
@@ -1469,6 +1597,8 @@ class Handler(BaseHTTPRequestHandler):
         """DELETE /api/cards?id=N (id also accepted as a JSON body field)."""
         u = urlparse(self.path)
         if u.path == "/api/cards":
+            if not self._session_gate():
+                return
             from . import review
             n = int(self.headers.get("Content-Length", 0))
             try:

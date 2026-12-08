@@ -15,7 +15,10 @@ an honest provider error instead of quietly answering from the default lane.
 """
 from __future__ import annotations
 
+import ipaddress
 import json
+import os
+import socket
 from urllib.parse import urlparse
 
 from .base import LLMProviderError
@@ -46,6 +49,63 @@ def parse(raw) -> dict | None:
     return _checked(base_url, api_key, fmt, model)
 
 
+def _allow_private_providers() -> bool:
+    """Opt-in for installs that are only reachable by their owner: a
+    local model server (Ollama & friends) lives on a private address by
+    design. Never set on the hosted build — there, a private address in
+    a client-supplied URL can only mean the server itself or its
+    network, which is exactly the SSRF this check exists to stop."""
+    return os.environ.get("JEERAG_BYO_ALLOW_PRIVATE", "").strip() in (
+        "1", "true", "yes")
+
+
+def _host_ips(host: str) -> list:
+    """Every address a hostname can mean right now (literal or DNS)."""
+    try:
+        return [ipaddress.ip_address(host)]
+    except ValueError:
+        pass
+    try:
+        infos = socket.getaddrinfo(host, None, proto=socket.IPPROTO_TCP)
+    except (socket.gaierror, UnicodeError):
+        raise BYOConfigError(
+            f"provider host {host!r} could not be resolved") from None
+    ips = []
+    for info in infos:
+        try:
+            ip = ipaddress.ip_address(info[4][0])
+        except ValueError:
+            continue
+        if ip not in ips:
+            ips.append(ip)
+    if not ips:
+        raise BYOConfigError(f"provider host {host!r} could not be resolved")
+    return ips
+
+
+def _check_url_safety(parsed) -> None:
+    """Refuse base URLs whose fetch would land somewhere a server-side
+    request must never go. Shared by the ask path (parse) and the
+    /models listing (fetch_models) so the two cannot drift apart."""
+    ips = _host_ips(parsed.hostname)
+    for ip in ips:
+        if (ip.is_link_local or ip.is_multicast or ip.is_reserved
+                or ip.is_unspecified):
+            raise BYOConfigError(
+                "provider base URL points at a blocked address "
+                "(link-local, multicast or reserved range)")
+    local = all(ip.is_loopback or ip.is_private for ip in ips)
+    if not local and parsed.scheme != "https":
+        raise BYOConfigError(
+            "provider base URL must use https:// — plain http is only "
+            "accepted for a provider on your own network")
+    if not _allow_private_providers() and any(
+            ip.is_loopback or ip.is_private for ip in ips):
+        raise BYOConfigError(
+            "provider base URL points at a private or loopback address, "
+            "which the server will not fetch")
+
+
 def _checked(base_url: str, api_key: str, fmt: str, model: str = "") -> dict:
     if fmt not in FORMATS:
         raise BYOConfigError(
@@ -56,6 +116,7 @@ def _checked(base_url: str, api_key: str, fmt: str, model: str = "") -> dict:
         raise BYOConfigError(
             "provider base URL must be an http(s) URL, "
             "e.g. https://api.example.com/v1")
+    _check_url_safety(parsed)
     return {"base_url": base_url.rstrip("/"), "api_key": api_key,
             "format": fmt, "model": model}
 
@@ -167,7 +228,9 @@ def fetch_models(raw: dict, opener=None) -> list[str]:
         except Exception:  # noqa: BLE001
             pass
     if status != 200:
+        # No response-body snippet: the body is attacker-controlled text
+        # from an arbitrary URL, and quoting it back turns this endpoint
+        # into a read-back oracle for whatever the server fetched.
         raise LLMProviderError(
-            f"provider returned HTTP {status} for {url}: "
-            + data[:160].replace(api_key, "***"), status)
+            f"provider returned HTTP {status} for {url}", status)
     return parse_models(data)

@@ -23,6 +23,14 @@ SESSION_DAYS = 30
 MAX_FAILURES = 5
 LOCKOUT_SECONDS = 15 * 60
 MIN_PASSWORD_LEN = 8
+# One address spraying many different names is a different signal from
+# one name being guessed: it gets a much higher ceiling before the
+# address itself is throttled.
+IP_MAX_FAILURES = 50
+# Account creation from one address: generous for a household or a
+# classroom signing up together, far below mass-creation rates.
+SIGNUP_MAX_PER_WINDOW = 20
+SIGNUP_WINDOW_SECONDS = 60 * 60
 
 _ph = PasswordHasher(time_cost=2, memory_cost=65536, parallelism=1)
 # Constant-time dummy used when the account does not exist (avoids user enumeration).
@@ -75,14 +83,23 @@ def _clear_cookie() -> str:
 
 
 def _attempt_keys(name_key: str, ip: str) -> list[str]:
-    return [f"name:{name_key}", f"ip:{ip or '0.0.0.0'}"]
+    # The lockout key is the (name, address) PAIR, never the name alone:
+    # keying by name let anyone who knew a student's name keep that
+    # student locked out forever by re-tripping the lock from their own
+    # address. A pair lock stops guessing from one address exactly as
+    # hard as before, while the owner's own address is unaffected by a
+    # stranger's failures. The bare-address key remains as a spray
+    # brake with a much higher ceiling (see IP_MAX_FAILURES).
+    ip = ip or "0.0.0.0"
+    return [f"pair:{name_key}|{ip}", f"ip:{ip}"]
 
 
-def _retry_after(row: Optional[dict[str, Any]]) -> int:
-    if not row or row["failures"] < MAX_FAILURES:
+def _retry_after(row: Optional[dict[str, Any]], limit: int = MAX_FAILURES,
+                 window: int = LOCKOUT_SECONDS) -> int:
+    if not row or row["failures"] < limit:
         return 0
     elapsed = (now_utc() - row["window_start"]).total_seconds()
-    return max(0, int(LOCKOUT_SECONDS - elapsed))
+    return max(0, int(window - elapsed))
 
 
 def _locked(con, keys: list[str]) -> Optional[tuple[int, int]]:
@@ -90,27 +107,44 @@ def _locked(con, keys: list[str]) -> Optional[tuple[int, int]]:
     rows = {r["key"]: r for r in con.execute(
         "SELECT key, failures, window_start FROM login_attempts WHERE key = ANY(%s)",
         (keys,)).fetchall()}
-    name_wait = _retry_after(rows.get(keys[0]))
-    if name_wait:
-        return 423, name_wait
-    ip_wait = _retry_after(rows.get(keys[1]))
+    pair_wait = _retry_after(rows.get(keys[0]))
+    if pair_wait:
+        return 423, pair_wait
+    ip_wait = _retry_after(rows.get(keys[1]), limit=IP_MAX_FAILURES)
     if ip_wait:
         return 429, ip_wait
     return None
 
 
+def _bump_attempt(con, key: str, window: int) -> None:
+    con.execute(
+        "INSERT INTO login_attempts (key, failures, window_start) "
+        "VALUES (%s, 1, now()) ON CONFLICT (key) DO UPDATE SET "
+        "failures = CASE "
+        "  WHEN login_attempts.window_start < now() - make_interval(secs => %s) "
+        "  THEN 1 ELSE login_attempts.failures + 1 END, "
+        "window_start = CASE "
+        "  WHEN login_attempts.window_start < now() - make_interval(secs => %s) "
+        "  THEN now() ELSE login_attempts.window_start END",
+        (key, window, window))
+
+
 def _record_failure(con, keys: list[str]) -> None:
     for key in keys:
-        con.execute(
-            "INSERT INTO login_attempts (key, failures, window_start) "
-            "VALUES (%s, 1, now()) ON CONFLICT (key) DO UPDATE SET "
-            "failures = CASE "
-            "  WHEN login_attempts.window_start < now() - make_interval(secs => %s) "
-            "  THEN 1 ELSE login_attempts.failures + 1 END, "
-            "window_start = CASE "
-            "  WHEN login_attempts.window_start < now() - make_interval(secs => %s) "
-            "  THEN now() ELSE login_attempts.window_start END",
-            (key, LOCKOUT_SECONDS, LOCKOUT_SECONDS))
+        _bump_attempt(con, key, LOCKOUT_SECONDS)
+
+
+def _signup_key(ip: str) -> str:
+    return f"signup:{ip or '0.0.0.0'}"
+
+
+def _signup_wait(con, ip: str) -> int:
+    """Seconds until this address may create another account (0 = may)."""
+    row = con.execute(
+        "SELECT key, failures, window_start FROM login_attempts WHERE key = %s",
+        (_signup_key(ip),)).fetchone()
+    return _retry_after(row, limit=SIGNUP_MAX_PER_WINDOW,
+                         window=SIGNUP_WINDOW_SECONDS)
 
 
 def _new_session(con, account: dict[str, Any]):
@@ -133,12 +167,23 @@ def _credentials(req: Request) -> tuple[str, str]:
 def signup(req: Request):
     """POST /api/auth/signup — returns (status, headers, body)."""
     name, password = _credentials(req)
-    if not 2 <= len(name) <= 40:
-        return _response(400, {"message": "Name must be 2 to 40 characters."})
-    if len(password) < MIN_PASSWORD_LEN:
-        return _response(400, {
-            "message": f"Password must be at least {MIN_PASSWORD_LEN} characters."})
     with cloud_store.connect() as con:
+        # Per-address creation throttle (counts every attempt, valid or
+        # not): name-squatting and mass creation need volume; a real
+        # student needs one account.
+        wait = _signup_wait(con, req.ip)
+        if wait:
+            return _response(429, {
+                "message": "Too many accounts created from this network. "
+                           "Try again later.",
+                "retryAfterSeconds": wait},
+                {"Retry-After": str(wait)})
+        _bump_attempt(con, _signup_key(req.ip), SIGNUP_WINDOW_SECONDS)
+        if not 2 <= len(name) <= 40:
+            return _response(400, {"message": "Name must be 2 to 40 characters."})
+        if len(password) < MIN_PASSWORD_LEN:
+            return _response(400, {
+                "message": f"Password must be at least {MIN_PASSWORD_LEN} characters."})
         row = con.execute(
             "INSERT INTO accounts (id, name, name_key, password_hash) "
             "VALUES (%s, %s, %s, %s) ON CONFLICT (name_key) DO NOTHING "
