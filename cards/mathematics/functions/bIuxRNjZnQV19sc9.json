@@ -1,0 +1,49 @@
+{
+ "generationVersion": "concept-card-v1",
+ "qid": "bIuxRNjZnQV19sc9",
+ "subject": "mathematics",
+ "chapter": "Functions",
+ "topic": "Periodic Functions",
+ "model": "deepseek-v4.1-flash-free",
+ "generatedAt": "2026-12-08T20:15:19.133072+00:00",
+ "card": {
+  "qid": "bIuxRNjZnQV19sc9",
+  "title": "Periods of Powers of Trigonometric Functions",
+  "subject": "mathematics",
+  "chapter": "Functions",
+  "topic": "Periodic Functions",
+  "concept": "A function $f$ is periodic with period $T$ if $f(\\theta+T)=f(\\theta)$ for all $\\theta$, and $T$ is the smallest such positive value. Since $\\sin\\theta$ and $\\cos\\theta$ repeat every $2\\pi$, an even power like $\\sin^2\\theta$ loses the sign distinction and repeats every $\\pi$, while an odd power keeps the full $2\\pi$. Read the question by first identifying the base function and whether the power (or absolute value) makes it repeat in half the interval.",
+  "callout": {
+   "title": "Power Rules",
+   "lines": [
+    "$\\sin^n\\theta,\\cos^n\\theta$: $n$ odd $\\Rightarrow 2\\pi$, $n$ even $\\Rightarrow \\pi$",
+    "$\\tan^n\\theta,\\cot^n\\theta$: period $\\pi$ for any $n$",
+    "Any $|\\sin^n\\theta|,|\\cos^n\\theta|,|\\tan^n\\theta|$: period $\\pi$"
+   ]
+  },
+  "asks": [
+   {
+    "pattern": "Direct: \"The period of $\\sin^2\\theta$ is\"",
+    "move": "Check the parity of the power on a $\\sin/\\cos$ base; even power gives $\\pi$."
+   },
+   {
+    "pattern": "Power of $\\tan$ or $\\cot$, e.g. $\\tan^3\\theta$",
+    "move": "Recall base period of $\\tan$ is already $\\pi$, so any power keeps period $\\pi$."
+   },
+   {
+    "pattern": "Absolute value form, e.g. $|\\sin\\theta|$ or $|\\cos^2\\theta|$",
+    "move": "Folding the negative half up halves the interval, giving period $\\pi$."
+   },
+   {
+    "pattern": "Sum or product of two periodic functions",
+    "move": "Find each period separately, then take their LCM to get the combined period."
+   }
+  ],
+  "remember": [
+   "Don't apply the $\\pi$ rule to odd powers of $\\sin/\\cos$ — odd powers keep period $2\\pi$.",
+   "$\\tan$ and $\\cot$ already have period $\\pi$, so even/odd power makes no difference there.",
+   "Period must be the smallest positive value, not just any $T$ satisfying $f(\\theta+T)=f(\\theta)$.",
+   "Absolute value on a trig function forces the period down to $\\pi$ — check the modulus before deciding."
+  ]
+ }
+}
