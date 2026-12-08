@@ -777,15 +777,10 @@ function Shell() {
         onOpenSettings={openSettings}
       />
 
-      {/* Layering contract: the app-shell regions (page scroller here, the
-          composer box below) keep their own composited layer (no-op
-          translateZ) so portaled dialogs always paint above page content.
-          Without it, some compositors promote those regions and page
-          content shows through modal backgrounds (Study stats defect). */}
       <main
         ref={scrollRef}
         onScroll={onThreadScroll}
-        className="flex-1 overflow-y-auto [transform:translateZ(0)]"
+        className="flex-1 overflow-y-auto"
       >
         <div className="mx-auto w-full max-w-[860px] px-4 pt-10 pb-12 sm:px-6">
           {exchanges.length === 0 && (
@@ -911,7 +906,7 @@ function Shell() {
         </div>
       )}
 
-      <div ref={composerBoxRef} className="flex-none [transform:translateZ(0)]">
+      <div ref={composerBoxRef} className="flex-none">
         <Composer
           value={draft}
           onValueChange={setDraft}
