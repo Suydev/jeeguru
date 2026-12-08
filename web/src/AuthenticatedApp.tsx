@@ -963,6 +963,9 @@ function Shell() {
             }}
             onNewChat={newChat}
             onAskFromPalette={(prompt) => send(prompt)}
+            onOpenPageFromPalette={(file, page, excerpt) =>
+              openPageFor(-1, file, page, excerpt)
+            }
             paletteQuery={paletteQuery}
             starters={STARTERS}
             chats={store.chats}

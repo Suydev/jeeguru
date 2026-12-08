@@ -23,9 +23,15 @@ export interface DiagramRef {
   path?: string
 }
 
+export interface EvidenceGrade {
+  file?: string
+  page?: number
+  label: string
+}
+
 export interface Evidence {
   label: string
-  grades?: unknown[]
+  grades?: EvidenceGrade[]
 }
 
 export interface ChatContext {

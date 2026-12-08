@@ -69,6 +69,26 @@ function excerpt(text: string, chars: number): string {
   return cut.slice(0, boundary > chars * 0.6 ? boundary + 1 : chars) + '…'
 }
 
+/** Per-source match grade dot, keyed by the grader's label for that page. */
+const GRADE_DOT: Record<string, { className: string; label: string }> = {
+  RELEVANT: { className: 'bg-[color:var(--success-solid)]', label: 'Graded a strong match' },
+  AMBIGUOUS: { className: 'bg-highlight', label: 'Graded a partial match' },
+  IRRELEVANT: { className: 'bg-[color:var(--error-solid)]', label: 'Graded a weak match' },
+  UNASSESSED: { className: 'bg-ink-3', label: 'Not graded' },
+}
+
+function GradeDot({ label }: { label: string }) {
+  const grade = GRADE_DOT[label] ?? GRADE_DOT.UNASSESSED
+  return (
+    <span
+      role="img"
+      aria-label={grade.label}
+      title={grade.label}
+      className={cn('inline-block size-2 flex-none rounded-full', grade.className)}
+    />
+  )
+}
+
 function PanelBody({
   ctx,
   citations,
@@ -136,6 +156,11 @@ function PanelBody({
   }
 
   const citedKeys = new Set(citations.map((c) => c.key))
+  const gradeByKey = new Map<string, string>(
+    (ctx.evidence?.grades ?? [])
+      .filter((g) => g.file && typeof g.page === 'number')
+      .map((g) => [`${g.file}|${g.page}`, g.label] as [string, string]),
+  )
   const passageByKey = new Map<string, Passage>(
     ctx.passages.map((p) => [`${p.file}|${p.page}`, p]),
   )
@@ -165,11 +190,14 @@ function PanelBody({
             onOpenPage(c.file, c.page, p ? stripExtractionDebris(p.text) : undefined)
           }}
         >
-          <p className="text-ui font-medium">
-            <span className="mr-2 font-mono text-meta text-citation">
+          <p className="flex items-center gap-2 text-ui font-medium">
+            <span className="font-mono text-meta text-citation">
               [{c.n}]
             </span>
-            {c.file} · p.{c.page}
+            <span className="min-w-0 flex-1">
+              {c.file} · p.{c.page}
+            </span>
+            {gradeByKey.has(c.key) && <GradeDot label={gradeByKey.get(c.key)!} />}
           </p>
           {p ? (
             <p className="mt-1 text-ui text-ink-2">
@@ -250,8 +278,13 @@ function PanelBody({
               }}
               className="block w-full rounded-lg border border-border bg-panel p-3 text-left outline-none transition-colors duration-state hover:border-border-strong hover:bg-raised focus-visible:ring-3 focus-visible:ring-ring/50"
             >
-              <p className="text-ui font-medium">
-                {p.file} · p.{p.page}
+              <p className="flex items-center gap-2 text-ui font-medium">
+                <span className="min-w-0 flex-1">
+                  {p.file} · p.{p.page}
+                </span>
+                {gradeByKey.has(`${p.file}|${p.page}`) && (
+                  <GradeDot label={gradeByKey.get(`${p.file}|${p.page}`)!} />
+                )}
               </p>
               <p className="mt-1 line-clamp-2 text-ui text-ink-2">
                 {stripExtractionDebris(p.text)}

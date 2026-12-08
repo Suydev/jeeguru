@@ -129,7 +129,9 @@ def text(path: str) -> str:
 
 def check_frontend_sources() -> None:
     more = text("web/src/lib/moreLikeThis.ts")
-    app = text("web/src/App.tsx")
+    # The signed-in shell moved from App.tsx to AuthenticatedApp.tsx in the
+    # landing-speed split; the listener and queue state live there now.
+    app = text("web/src/AuthenticatedApp.tsx")
     panels_mount = text("web/src/components/shell/PanelsMount.tsx")
     panels = text("web/src/components/shell/Panels.tsx")
     exchange = text("web/src/components/shell/Exchange.tsx")

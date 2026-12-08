@@ -41,6 +41,8 @@ export interface PanelsMountProps {
   onOpenPage: (file: string, page: number, excerpt?: string) => void
   onNewChat: () => void
   onAskFromPalette?: (prompt: string) => void
+  /** #15 — a palette note hit opens its cited page in the page viewer. */
+  onOpenPageFromPalette?: (file: string, page: number, excerpt: string) => void
   /** #40 — prefill the palette (figures button sends the draft). */
   paletteQuery?: string
   /** #14 — welcome starters offered in the palette. */
@@ -75,6 +77,7 @@ export default function PanelsMount(props: PanelsMountProps) {
         starters={props.starters}
         onAskFromPalette={props.onAskFromPalette}
         initialQuery={props.paletteQuery}
+        onOpenPage={props.onOpenPageFromPalette}
       />
 
       <PyqPracticeDialog

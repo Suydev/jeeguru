@@ -74,7 +74,7 @@ def run() -> None:
 
             page.route("**/api/**", api)
             page.goto(BASE, wait_until="domcontentloaded", timeout=30000)
-            composer = page.get_by_placeholder("Ask a Physics or Maths question…")
+            composer = page.get_by_placeholder("Ask a Physics, Chemistry or Maths question…")
             composer.wait_for(timeout=12000)
             composer.fill("Force the distinctive failure")
             page.get_by_role("button", name="Send question").click()

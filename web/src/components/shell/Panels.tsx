@@ -111,6 +111,7 @@ export function CommandPalette({
   starters = [],
   onAskFromPalette,
   initialQuery,
+  onOpenPage,
 }: {
   open: boolean
   onOpenChange: (open: boolean) => void
@@ -127,6 +128,8 @@ export function CommandPalette({
   onAskFromPalette?: (prompt: string) => void
   /** #40 — the composer's figures button opens the palette on the draft. */
   initialQuery?: string
+  /** #15 — a note hit opens its cited page in the page viewer. */
+  onOpenPage?: (file: string, page: number, excerpt: string) => void
 }) {
   const [query, setQuery] = useState('')
   const [hits, setHits] = useState<NoteHit[]>([])
@@ -207,9 +210,16 @@ export function CommandPalette({
   }
 
   const askFromHit = (hit: NoteHit) => {
-    const prompt = `Explain this note from ${hit.file}, page ${hit.page}: ${hit.text.slice(0, 420)}`
     onOpenChange(false)
 
+    // #15 — selecting a hit opens the cited page (the legacy Search
+    // drawer behaviour); asking about it stays one step away in the chat.
+    if (onOpenPage) {
+      onOpenPage(hit.file, hit.page, hit.text)
+      return
+    }
+
+    const prompt = `Explain this note from ${hit.file}, page ${hit.page}: ${hit.text.slice(0, 420)}`
     if (onAskFromPalette) {
       onAskFromPalette(prompt)
       return
