@@ -97,6 +97,11 @@ def _bootstrap() -> None:
         "llm_model": os.environ.get(
             "JEERAG_LLM_MODEL", "deepseek-v4.1-flash-free"),
         "llm_api_key": os.environ.get("JEERAG_LLM_API_KEY", ""),
+        # Shared Revise Concept cards (concept-cards branch). The token is
+        # read only here, into the server-side /tmp config — it never
+        # reaches the client bundle. Without it, cards still generate and
+        # serve from memory/spool; branch pushes queue until it is set.
+        "concept_cards_github_token": os.environ.get("JEERAG_GITHUB_TOKEN", ""),
         "llm_max_tokens": 16384,
         "llm_temperature": 0.7,
         "llm_first_event_timeout": 120,

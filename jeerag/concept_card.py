@@ -18,7 +18,7 @@ import re
 import threading
 import time
 
-from . import config, retrieve
+from . import concept_card_store, config, retrieve
 
 CARD_CACHE_TTL = 86400
 CARD_CACHE_MAX = 60
@@ -28,6 +28,14 @@ MAX_CALLOUT_LINES = 4
 _FENCE = "`" * 3
 _cache = collections.OrderedDict()
 _lock = threading.Lock()
+_gen_locks: dict[str, threading.Lock] = {}
+
+
+def _gen_lock(key):
+    """One in-flight generation per question, server-wide: two students
+    missing the same question at the same time share one AI call."""
+    with _lock:
+        return _gen_locks.setdefault(key, threading.Lock())
 
 CARD_SYSTEM_PROMPT = """You are jeerag's teacher. A student just got a JEE previous-year question wrong or skipped it. Write the Revise Concept card that fixes the underlying concept, in the exact structure below. Return one JSON object, no prose, no markdown fences.
 
@@ -234,30 +242,91 @@ def _card_attempt(llm, record, passages, cfg, plan):
         raise _Unreadable(str(e)) from e
 
 
+def shared_card(record, cfg=None):
+    """The shared-store copy of this question's card, or None.
+
+    The store (concept-cards branch) is checked before any generation:
+    a card generated once — by anyone — is served to everyone. Store
+    errors never break a request; they degrade to a plain miss.
+    """
+    try:
+        raw = concept_card_store.get_card(record, cfg)
+    except Exception:
+        return None
+    if raw is None:
+        return None
+    try:
+        return normalise_card(raw, record)
+    except ValueError:
+        # A stored card that no longer validates is evicted, not served.
+        concept_card_store.invalidate(str(record.get("qid") or ""), cfg)
+        return None
+
+
 def generate_card(record, passages, cfg=None):
     cfg = cfg or config.load()
     key = _key(record.get("qid"))
     hit = cache_get(key)
     if hit:
         return hit
-    from . import llm
-    if not llm.configured(cfg):
-        raise RuntimeError("no_llm")
-    errors = []
-    deadline = _clock() + _card_total_budget(cfg)
-    for i, plan in enumerate(CARD_PLANS):
-        if i and _clock() >= deadline:
-            break
-        try:
-            card = _card_attempt(llm, record, passages, cfg, plan)
-            cache_put(key, card)
-            return card
-        except Exception as e:  # provider failure or unreadable output: one reduced retry
-            errors.append(e)
-    last = errors[-1]
-    if isinstance(last, _Unreadable):
-        raise RuntimeError("The card came back in a form jeerag could not read.")
-    raise RuntimeError("The card could not be generated this time.")
+    hit = shared_card(record, cfg)
+    if hit:
+        cache_put(key, hit)
+        return hit
+    with _gen_lock(key):
+        # Re-check inside the per-question lock: a concurrent request may
+        # have generated (or a shared card may have landed) while we waited.
+        hit = cache_get(key) or shared_card(record, cfg)
+        if hit:
+            cache_put(key, hit)
+            return hit
+        from . import llm
+        if not llm.configured(cfg):
+            raise RuntimeError("no_llm")
+        errors = []
+        deadline = _clock() + _card_total_budget(cfg)
+        for i, plan in enumerate(CARD_PLANS):
+            if i and _clock() >= deadline:
+                break
+            try:
+                card = _card_attempt(llm, record, passages, cfg, plan)
+                cache_put(key, card)
+                # Share it: validated cards only — store_card re-validates
+                # and a malformed card is never cached. The branch push is
+                # backgrounded inside the store, so this adds no wait.
+                concept_card_store.store_card(
+                    record, card, cfg, model=str(cfg.get("llm_model") or ""))
+                return card
+            except Exception as e:  # provider failure or unreadable output: one reduced retry
+                errors.append(e)
+        last = errors[-1]
+        if isinstance(last, _Unreadable):
+            raise RuntimeError("The card came back in a form jeerag could not read.")
+        raise RuntimeError("The card could not be generated this time.")
+
+
+def promote_for_request(body, cfg=None):
+    """Entry point for POST /api/pyq/concept-card/promote. Body: {qid, card}.
+
+    Promotes a card a student already holds per-account into the shared
+    store. The card is re-validated against the real question record
+    (identity fields come from the record, never the client) and the
+    first good card for a question wins — later promotions are no-ops.
+    """
+    cfg = cfg or config.load()
+    qid = str((body or {}).get("qid") or "").strip()
+    if not qid:
+        raise ValueError("qid is required")
+    from . import pyq_drill
+    record = pyq_drill.get_question(qid, retrieve.db_path())
+    if record is None:
+        raise LookupError(f"unknown qid: {qid}")
+    if record.get("unscored"):
+        raise ValueError(
+            "This question's record is incomplete (no trustworthy answer), "
+            "so a concept card cannot be built from it.")
+    card = normalise_card((body or {}).get("card"), record)
+    return concept_card_store.promote_card(record, card, cfg)
 
 
 def card_for_request(body, cfg=None):
@@ -280,6 +349,9 @@ def card_for_request(body, cfg=None):
         raise ValueError(
             "This question's record is incomplete (no trustworthy answer), "
             "so a concept card cannot be built from it.")
+    hit = cache_get(_key(qid)) or shared_card(record, cfg)
+    if hit:
+        return hit          # shared card: no retrieval, no AI call
     query = " ".join(x for x in [
         _s(record.get("chapter")), _s(record.get("topic")),
         re.sub(r"\s+", " ", str(record.get("stemText") or ""))[:160]] if x)

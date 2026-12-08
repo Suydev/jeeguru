@@ -5,15 +5,20 @@ LLM (no_llm sentinel, unreadable output, cache), and card_for_request's
 request/record rules (qid required, unknown qid, unscored exclusion).
 No network and no real LLM are touched.
 """
+import base64
 import json
+import os
 import sys
+import tempfile
+import threading
+import time
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from jeerag import concept_card, llm, pyq_drill, retrieve  # noqa: E402
+from jeerag import concept_card, concept_card_store, llm, pyq_drill, retrieve  # noqa: E402
 
 RECORD = {
     "qid": "q-test-1",
@@ -47,6 +52,90 @@ PAYLOAD = {
 
 def _copy():
     return json.loads(json.dumps(PAYLOAD))
+
+
+class FakeGitHub:
+    """In-memory stand-in for the GitHub Git Data API surface the shared
+    card store uses (refs, commits, trees, blobs, contents)."""
+
+    def __init__(self):
+        self.snapshots = {"c0": {}}            # commit sha -> {path: bytes}
+        self.commit_tree = {"c0": "t0-root"}   # commit sha -> root tree sha
+        self.trees = {}                        # tree sha -> {path: bytes}
+        self.blobs = {}                        # blob sha -> bytes
+        self.head = "c0"
+        self.n = 0
+
+    def _next(self, prefix):
+        self.n += 1
+        return f"{prefix}{self.n}"
+
+    def __call__(self, settings, method, path, payload=None, timeout=20.0):
+        if method == "GET" and path.endswith("/git/ref/heads/concept-cards"):
+            return 200, {"object": {"sha": self.head}}
+        if method == "GET" and "/git/commits/" in path:
+            sha = path.rsplit("/", 1)[-1]
+            return 200, {"tree": {"sha": self.commit_tree[sha]}}
+        if method == "GET" and "/git/trees/" in path:
+            tsha = path.rsplit("/", 1)[-1].split("?")[0]
+            root = tsha[:-len("-cards")] if tsha.endswith("-cards") else tsha
+            commit = next(c for c, t in self.commit_tree.items() if t == root)
+            files = self.snapshots[commit]
+            if tsha.endswith("-root"):
+                entries = ([{"path": "cards", "type": "tree",
+                             "sha": tsha + "-cards"}] if files else [])
+                return 200, {"tree": entries}
+            entries = [{"path": p[len("cards/"):], "type": "blob"}
+                       for p in files if p.startswith("cards/")]
+            return 200, {"tree": entries}
+        if method == "GET" and "/contents/" in path:
+            rel = path.split("/contents/", 1)[-1].split("?")[0]
+            data = self.snapshots[self.head].get(rel)
+            if data is None:
+                return 404, {}
+            return 200, {"content": base64.b64encode(data).decode()}
+        if method == "POST" and path.endswith("/git/blobs"):
+            sha = self._next("b")
+            self.blobs[sha] = base64.b64decode(payload["content"])
+            return 201, {"sha": sha}
+        if method == "POST" and path.endswith("/git/trees"):
+            base_commit = next(
+                c for c, t in self.commit_tree.items() if t == payload["base_tree"])
+            files = dict(self.snapshots[base_commit])
+            for entry in payload["tree"]:
+                files[entry["path"]] = self.blobs[entry["sha"]]
+            sha = self._next("t") + "-root"
+            self.trees[sha] = files
+            return 201, {"sha": sha}
+        if method == "POST" and path.endswith("/git/commits"):
+            sha = self._next("c")
+            self.commit_tree[sha] = payload["tree"]
+            self.snapshots[sha] = self.trees[payload["tree"]]
+            return 201, {"sha": sha}
+        if method == "PATCH" and "/git/refs/" in path:
+            self.head = payload["sha"]
+            return 200, {"object": {"sha": self.head}}
+        return 404, {}
+
+
+def isolate_store(testcase):
+    """Point the shared store at a fresh FakeGitHub + temp spool dir."""
+    fake = FakeGitHub()
+    original_request = concept_card_store._request
+    original_dir = os.environ.get("JEERAG_CONCEPT_CARDS_DIR")
+    concept_card_store._request = fake
+    os.environ["JEERAG_CONCEPT_CARDS_DIR"] = tempfile.mkdtemp()
+    concept_card_store._reset_for_tests()
+
+    def cleanup():
+        concept_card_store._request = original_request
+        concept_card_store._reset_for_tests()
+        if original_dir is None:
+            os.environ.pop("JEERAG_CONCEPT_CARDS_DIR", None)
+        else:
+            os.environ["JEERAG_CONCEPT_CARDS_DIR"] = original_dir
+    testcase.addCleanup(cleanup)
+    return fake
 
 
 class NormaliseCardTests(unittest.TestCase):
@@ -92,6 +181,7 @@ class NormaliseCardTests(unittest.TestCase):
 
 class GenerateCardStubbedTests(unittest.TestCase):
     def setUp(self):
+        isolate_store(self)
         self._configured = llm.configured
         self._complete = llm.complete
         self.addCleanup(self._restore)
@@ -156,6 +246,7 @@ class GenerateCardStubbedTests(unittest.TestCase):
 
 class CardForRequestTests(unittest.TestCase):
     def setUp(self):
+        isolate_store(self)
         self._get_question = pyq_drill.get_question
         self._search = retrieve.search
         self._configured = llm.configured
@@ -191,6 +282,124 @@ class CardForRequestTests(unittest.TestCase):
         card = concept_card.card_for_request({"qid": "q-test-happy"}, cfg={})
         self.assertEqual(card["qid"], "q-test-happy")
         self.assertEqual(card["title"], PAYLOAD["title"])
+
+
+class SharedStoreTests(unittest.TestCase):
+    """The shared concept-cards store: hit/miss, dedupe, promotion,
+    malformed-card refusal, version eviction, branch push + reload."""
+
+    CFG = {"concept_cards_github_token": "test-token"}
+
+    def setUp(self):
+        self.fake = isolate_store(self)
+        self._configured = llm.configured
+        self._complete = llm.complete
+        self.addCleanup(self._restore)
+
+    def _restore(self):
+        llm.configured = self._configured
+        llm.complete = self._complete
+
+    def _stub_llm(self, payload=None, delay=0.0):
+        calls = []
+        llm.configured = lambda cfg=None: True
+
+        def fake_complete(messages, cfg=None, max_tokens=None):
+            calls.append(1)
+            if delay:
+                time.sleep(delay)
+            return json.dumps(payload if payload is not None else PAYLOAD)
+        llm.complete = fake_complete
+        return calls
+
+    def test_miss_generates_then_hit_serves_without_llm(self):
+        calls = self._stub_llm()
+        rec = dict(RECORD, qid="q-shared-1")
+        card = concept_card.generate_card(rec, PASSAGES, cfg=dict(self.CFG))
+        self.assertEqual(len(calls), 1)
+        self.assertTrue(concept_card_store.flush_pushes(timeout=10))
+        # A fresh process view: clear the in-process cache and the store's
+        # memory AND point the spool at an empty dir; the card must now
+        # come from the branch alone.
+        concept_card._cache.clear()
+        concept_card_store._reset_for_tests()
+        os.environ["JEERAG_CONCEPT_CARDS_DIR"] = tempfile.mkdtemp()
+        again = concept_card.generate_card(rec, PASSAGES, cfg=dict(self.CFG))
+        self.assertEqual(again["title"], card["title"])
+        self.assertEqual(len(calls), 1)          # no second generation
+        self.assertGreaterEqual(concept_card_store.stats()["hits"], 1)
+
+    def test_concurrent_misses_generate_once(self):
+        calls = self._stub_llm(delay=0.3)
+        rec = dict(RECORD, qid="q-shared-race")
+        results = []
+        threads = [threading.Thread(
+            target=lambda: results.append(
+                concept_card.generate_card(rec, PASSAGES, cfg=dict(self.CFG))))
+            for _ in range(2)]
+        for t in threads:
+            t.start()
+        for t in threads:
+            t.join(timeout=30)
+        self.assertEqual(len(results), 2)
+        self.assertEqual(results[0], results[1])
+        self.assertEqual(len(calls), 1)
+
+    def test_malformed_generation_is_never_stored(self):
+        bad = _copy()
+        bad["asks"] = [{"pattern": "a", "move": "b"}]
+        self._stub_llm(payload=bad)
+        rec = dict(RECORD, qid="q-shared-bad")
+        with self.assertRaises(RuntimeError):
+            concept_card.generate_card(rec, PASSAGES, cfg=dict(self.CFG))
+        self.assertIsNone(concept_card_store.get_card(rec, dict(self.CFG)))
+        self.assertEqual(self.fake.snapshots[self.fake.head], {})
+
+    def test_store_card_refuses_malformed_card(self):
+        bad = _copy()
+        bad["remember"] = ["only one"]
+        rec = dict(RECORD, qid="q-shared-bad2")
+        card = concept_card.normalise_card(_copy(), rec)
+        card["remember"] = ["only one"]
+        self.assertIsNone(
+            concept_card_store.store_card(rec, card, dict(self.CFG)))
+        self.assertIsNone(concept_card_store.get_card(rec, dict(self.CFG)))
+
+    def test_promotion_first_good_card_wins(self):
+        rec = dict(RECORD, qid="q-shared-promo")
+        card = concept_card.normalise_card(_copy(), rec)
+        self.assertTrue(
+            concept_card_store.promote_card(rec, card, dict(self.CFG)))
+        other = dict(card, title="A Different Title")
+        self.assertFalse(
+            concept_card_store.promote_card(rec, other, dict(self.CFG)))
+        served = concept_card_store.get_card(rec, dict(self.CFG))
+        self.assertEqual(served["title"], card["title"])
+
+    def test_old_generation_version_is_evicted(self):
+        envelope = {"generationVersion": "concept-card-v0", "qid": "q-old",
+                    "card": concept_card.normalise_card(
+                        _copy(), dict(RECORD, qid="q-old"))}
+        self.assertIsNone(concept_card_store._valid_envelope(envelope))
+        envelope["generationVersion"] = concept_card_store.GENERATION_VERSION
+        self.assertIsNotNone(concept_card_store._valid_envelope(envelope))
+
+    def test_push_writes_card_file_to_branch(self):
+        rec = dict(RECORD, qid="q-shared-push")
+        card = concept_card.normalise_card(_copy(), rec)
+        envelope = concept_card_store.store_card(
+            rec, card, dict(self.CFG), model="stub-model")
+        self.assertIsNotNone(envelope)
+        self.assertTrue(concept_card_store.flush_pushes(timeout=10))
+        path = concept_card_store.card_path(rec)
+        self.assertEqual(
+            path, "cards/mathematics/complex-numbers/q-shared-push.json")
+        files = self.fake.snapshots[self.fake.head]
+        self.assertIn(path, files)
+        stored = json.loads(files[path])
+        self.assertEqual(stored["qid"], "q-shared-push")
+        self.assertEqual(stored["card"]["title"], PAYLOAD["title"])
+        self.assertEqual(stored["model"], "stub-model")
 
 
 if __name__ == "__main__":

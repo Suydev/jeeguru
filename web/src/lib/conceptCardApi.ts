@@ -123,6 +123,28 @@ export async function fetchConceptCard(
   }
 }
 
+/**
+ * Offer a locally held card to the shared store (promotion). Cards a
+ * student generated before the shared store existed live only in their
+ * browser; the server re-validates the card against the real question
+ * record and keeps the first good one per question. Fire-and-forget:
+ * any failure simply leaves the local card as it was.
+ */
+export async function promoteConceptCard(card: ConceptCard): Promise<boolean> {
+  try {
+    const response = await fetch('/api/pyq/concept-card/promote', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', accept: 'application/json' },
+      body: JSON.stringify({ qid: card.qid, card }),
+    })
+    if (!response.ok) return false
+    const body = (await response.json()) as { stored?: unknown }
+    return body.stored === true
+  } catch {
+    return false
+  }
+}
+
 /** Plain-text rendering of a card — the Doubt Deck answer body when a card
  *  is filed for revision. Kept inside the deck's answer cap by construction
  *  (the card fields are already capped server-side). */

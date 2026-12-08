@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { BookOpenCheck, Check, Loader2, Sparkles, X } from 'lucide-react'
 import { toast } from 'sonner'
 
@@ -9,6 +9,7 @@ import {
   ConceptCardUnsupportedError,
   conceptCardPlainText,
   fetchConceptCard,
+  promoteConceptCard,
   type ConceptCard,
 } from '@/lib/conceptCardApi'
 import {
@@ -33,8 +34,20 @@ interface BlockProps {
  * this question. A stored card opens instantly; otherwise the first tap
  * generates it — and a failed generation says so, never fakes a card.
  */
+// Cards generated before the shared store existed live only in this
+// browser; offer each one to the shared store once per page session so
+// other students get it instantly too (the server keeps the first good
+// card per question and re-validates it against the question record).
+const promotedThisSession = new Set<string>()
+
 export function MissedConceptBlock({ qid, stem, topic, outcome }: BlockProps) {
   const stored = useStoredCard(qid)
+  useEffect(() => {
+    if (stored && !promotedThisSession.has(stored.card.qid)) {
+      promotedThisSession.add(stored.card.qid)
+      void promoteConceptCard(stored.card)
+    }
+  }, [stored])
   const [generating, setGenerating] = useState(false)
   const [error, setError] = useState<{ message: string; unsupported: boolean } | null>(null)
   const [open, setOpen] = useState(false)

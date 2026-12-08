@@ -18,6 +18,12 @@ DEFAULTS = {
     # a small cap (the old 512) can be exhausted with zero answer text.
     "llm_max_tokens": 8192,
     "llm_vision_model": "",
+    # Shared Revise Concept cards live on the concept-cards branch of the
+    # repo (concept_card_store.py). The GitHub token is server-side only,
+    # set via the JEERAG_GITHUB_TOKEN env var; never a client value.
+    "concept_cards_repo": "Suydev/jeerag",
+    "concept_cards_branch": "concept-cards",
+    "concept_cards_github_token": "",
     "tts_voice": "en-IN-NeerjaNeural",  # Edge neural voice for Listen buttons
     "spaced_repeat": True,
     # Retrieval improvements (research-backed, arxiv:2604.01733)

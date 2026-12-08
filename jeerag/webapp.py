@@ -1404,6 +1404,8 @@ class Handler(BaseHTTPRequestHandler):
             self.solution_walk_route(body)
         elif u.path == "/api/pyq/concept-card":
             self.concept_card_route(body)
+        elif u.path == "/api/pyq/concept-card/promote":
+            self.concept_card_promote_route(body)
         elif u.path == "/api/contextualize_index":
             lim = body.get("limit")
             try:
@@ -1518,6 +1520,23 @@ class Handler(BaseHTTPRequestHandler):
                               "cannot be generated."}, 501)
             else:
                 self._json({"error": msg}, 502)
+
+    def concept_card_promote_route(self, body):
+        """POST /api/pyq/concept-card/promote — promote a per-account card
+        into the shared concept-cards store. Body: {qid, card}. The card is
+        re-validated against the real question record server-side; the
+        first good card for a question wins. Answers {ok, stored}."""
+        from . import concept_card
+        cfg = config.load()
+        try:
+            stored = concept_card.promote_for_request(body, cfg)
+            self._json({"ok": True, "stored": bool(stored)})
+        except LookupError as e:
+            self._json({"error": str(e)}, 404)
+        except ValueError as e:
+            self._json({"error": str(e)}, 400)
+        except Exception as e:
+            self._json({"error": f"{type(e).__name__}: {e}"}, 502)
 
     def answer_json(self, body):
         """POST /api/answer — one-shot JSON RAG answer (curl / scripting / agents).
