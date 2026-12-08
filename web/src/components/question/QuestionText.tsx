@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 
 import { AnswerBody } from '@/lib/AnswerMarkdown'
 import { prepareAnswer, type Citation } from '@/lib/answerPipeline'
+import { normaliseBankText } from '@/lib/bankTextNormalise'
 import type { Passage } from '@/lib/api'
 import { cn } from '@/lib/utils'
 
@@ -9,8 +10,14 @@ const NO_PASSAGES: Passage[] = []
 const NO_OPENED_KEYS = new Set<string>()
 const ignoreCitation = (_: Citation): void => {}
 
+/** Bank figures are published on the jeerag data site as img/<id>.webp. */
+const BANK_FIGURE_BASE = 'https://suydev.github.io/jeerag/'
+
 /** Keep bank wording intact while converting its small safe HTML vocabulary. */
-function questionMarkdown(text: string): string {
+function questionMarkdown(rawText: string): string {
+  // Repair stored maths first (garbled fractions, escaped entities, split
+  // square roots) while the $…$ spans are still intact.
+  const text = normaliseBankText(rawText)
   return text
     .replace(/<br\s*\/?\s*>/gi, '\n')
     .replace(/<\/?(?:p|div)>/gi, '\n')
@@ -20,8 +27,13 @@ function questionMarkdown(text: string): string {
     .replace(/<sup>([^<$]*)<\/sup>/gi, (_match, value: string) =>
       '$' + '^{\\text{' + value + '}}' + '$',
     )
-    // Bank figures (img/<id>.webp) have no serving route yet; never emit a
-    // broken <img>. Stem text keeps its wording either way.
+    // Canonical bank figures become Markdown images on the data site (the
+    // answer renderer draws them on a white plate, readable on dark theme).
+    // Any other <img> has no serving route; never emit a broken image.
+    .replace(
+      /<img\b[^>]*?src="(img\/[A-Za-z0-9_-]+\.webp)"[^>]*>/gi,
+      '\n\n![Question figure](' + BANK_FIGURE_BASE + '$1)\n\n',
+    )
     .replace(/<img\b[^>]*>/gi, '')
     .replace(/<[^>]+>/g, '')
     // Numeric negative options are values, not Markdown list items.

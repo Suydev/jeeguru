@@ -251,6 +251,13 @@
   white-space: nowrap;
 }
 
+/* Question maths (drill, PYQ cards) reads at the same full size as
+   display maths, so inline fractions in stems and options match the
+   question text instead of shrinking to script size. */
+[data-question-text] .katex {
+  font-size: 1.21em;
+}
+
 /* Concept-sheet fractions (rebuilt by ConceptSheetDialog as stacked
    rows with a rule, because KaTeX's vlist layout misplaces fraction
    glyphs in some engines). */
