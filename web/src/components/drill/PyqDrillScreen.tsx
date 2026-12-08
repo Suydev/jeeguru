@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { BookmarkPlus, Check, ChevronLeft, ChevronRight, Clock3, Eye, EyeOff, Grid3X3, Route, X } from 'lucide-react'
+import { BookmarkPlus, Check, ChevronDown, ChevronLeft, ChevronRight, Clock3, Eye, EyeOff, Grid3X3, Route, X } from 'lucide-react'
 import { toast } from 'sonner'
 
 import { MissedConceptBlock } from '@/components/drill/ReviseConcept'
 import { QuestionText } from '@/components/question/QuestionText'
 import { MoreLikeThisButton } from '@/components/shell/MoreLikeThisButton'
+import { examLabel } from '@/components/shell/PyqBrowse'
 import { Button } from '@/components/ui/button'
-import { fetchChapterDrill, fetchDrillQuestion, type PyqChapterMeta, type PyqDrillQuestion, type PyqDrillQueue } from '@/lib/api'
+import { fetchChapterDrill, fetchDrillQuestion, type PyqChapterMeta, type PyqDrillQuestion, type PyqDrillQueue, type PyqDrillRow } from '@/lib/api'
 import { saveFromPyq } from '@/lib/deckStore'
 import { recordAttempt, type AttemptRecord } from '@/lib/pyqAttemptStore'
 import { scoreAttempt, type MarkingTable, type PickedAnswer, type QuestionPayload, type ScorerResult } from '@/lib/pyqScorer'
@@ -71,6 +72,22 @@ function fmtDate(iso?: string | null): string {
   if (Number.isNaN(d.getTime())) return ''
   return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
 }
+function paletteGroupLabel(row?: PyqDrillRow): string {
+  if (!row) return ''
+  const base = row.paperTitle || [examLabel(row.exam), row.year || ''].filter(Boolean).join(' ')
+  if (!base) return ''
+  const details: string[] = []
+  if (row.date) {
+    const parsed = new Date(row.date)
+    if (!Number.isNaN(parsed.getTime())) {
+      const month = parsed.toLocaleDateString('en-GB', { month: 'long', timeZone: 'UTC' })
+      if (month && !base.toLowerCase().includes(month.toLowerCase())) details.push(month)
+    }
+  }
+  const shift = row.shift ? String(row.shift).trim() : ''
+  if (shift && !base.toLowerCase().includes(shift.toLowerCase()) && !/(shift|slot)/i.test(base)) details.push(`Shift ${shift}`)
+  return details.length ? `${base} · ${details.join(' · ')}` : base
+}
 function clock(ms: number): string {
   const s = Math.max(0, Math.floor(ms / 1000))
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
@@ -92,10 +109,12 @@ export default function PyqDrillScreen({ chapter, session, onExit, onWalk }: Pro
   const prevQid = useRef<string | undefined>(undefined)
   const [showSolution, setShowSolution] = useState(true)
   const [paletteOpen, setPaletteOpen] = useState(false)
+  const [openGroups, setOpenGroups] = useState<ReadonlySet<string>>(new Set())
   const [error, setError] = useState<string | null>(null)
   const [elapsed, setElapsed] = useState(0)
   const enteredAt = useRef(performance.now())
   const reviewRef = useRef<HTMLElement>(null)
+  const paletteRef = useRef<HTMLElement>(null)
   const sessionId = useRef(chapter ? `chapter-${chapter.id}-${Date.now()}` : `attempt-${Date.now()}`)
 
   useEffect(() => {
@@ -194,6 +213,58 @@ export default function PyqDrillScreen({ chapter, session, onExit, onWalk }: Pro
     catch { toast.error('Could not save to Doubt Deck') }
   }
   const palette = useMemo(() => queue?.qids.map((id, position) => ({ id, position, state: position === index ? 'current' : checked[id]?.result.status === 'unscored' ? 'unscored' : checked[id]?.result.isCorrect ? 'correct' : checked[id] ? 'wrong' : 'unanswered' })) ?? [], [queue, index, checked])
+  const rowByQid = useMemo(() => {
+    const map = new Map<string, PyqDrillRow>()
+    for (const row of queue?.questions ?? []) map.set(row.qid, row)
+    return map
+  }, [queue])
+  // The queue is served paper by paper in its existing order, so consecutive
+  // questions from the same paper form one palette section. This only adds
+  // headings; global positions and all palette states stay exactly as before.
+  const paletteGroups = useMemo(() => {
+    type PaletteItem = (typeof palette)[number]
+    const groups: { key: string; label: string; items: PaletteItem[] }[] = []
+    for (const item of palette) {
+      const row = rowByQid.get(item.id)
+      const key = row?.paperKey || row?.paperTitle || 'question-set'
+      const last = groups[groups.length - 1]
+      if (last && last.key === key) last.items.push(item)
+      else groups.push({ key, label: paletteGroupLabel(row), items: [item] })
+    }
+    return groups
+  }, [palette, rowByQid])
+  const composition = useMemo(() => {
+    const rows = queue?.questions ?? []
+    const years = rows.map((row) => row.year).filter((year): year is number => typeof year === 'number' && Number.isFinite(year) && year > 0)
+    const examSet = new Set(rows.map((row) => row.exam).filter((exam): exam is string => Boolean(exam)))
+    const orderedExams = ['jee-main', 'jee-advanced'].filter((exam) => examSet.has(exam)).concat([...examSet].filter((exam) => exam !== 'jee-main' && exam !== 'jee-advanced'))
+    const parts = [`${nf.format(total)} questions`]
+    if (years.length) {
+      const earliest = Math.min(...years)
+      const latest = Math.max(...years)
+      parts.push(earliest === latest ? String(earliest) : `${earliest}–${latest}`)
+    }
+    if (orderedExams.length) parts.push(orderedExams.map((exam) => exam === 'jee-main' ? 'Main' : exam === 'jee-advanced' ? 'Advanced' : examLabel(exam)).join(' + '))
+    return parts.join(' · ')
+  }, [queue, total])
+  const currentPaletteGroupKey = paletteGroups.find((group) => group.items.some((item) => item.position === index))?.key
+  useEffect(() => {
+    if (!currentPaletteGroupKey) return
+    setOpenGroups((old) => old.has(currentPaletteGroupKey) ? old : new Set(old).add(currentPaletteGroupKey))
+  }, [currentPaletteGroupKey])
+  useEffect(() => {
+    if (!paletteOpen) return
+    const frame = window.requestAnimationFrame(() => {
+      paletteRef.current?.querySelector<HTMLElement>('[data-palette-current]')?.scrollIntoView({ block: 'nearest' })
+    })
+    return () => window.cancelAnimationFrame(frame)
+  }, [paletteOpen, currentPaletteGroupKey])
+  const togglePaletteGroup = (key: string) => setOpenGroups((old) => {
+    const next = new Set(old)
+    if (next.has(key)) next.delete(key)
+    else next.add(key)
+    return next
+  })
 
   return <section className="fixed inset-0 z-50 flex min-h-dvh flex-col overflow-hidden bg-background text-foreground" data-pyq-drill-screen data-chapter-id={chapter?.id}>
     <header className="flex min-h-14 flex-none items-center gap-2 border-b border-border bg-panel px-2 sm:px-4">
@@ -205,9 +276,21 @@ export default function PyqDrillScreen({ chapter, session, onExit, onWalk }: Pro
     </header>
 
     <div className="relative flex min-h-0 flex-1">
-      {paletteOpen && <aside className="absolute inset-x-0 top-0 z-20 max-h-[55dvh] overflow-y-auto border-b border-border bg-panel p-3 shadow-lg sm:inset-y-0 sm:right-0 sm:left-auto sm:w-80 sm:max-h-none sm:border-b-0 sm:border-l" aria-label="Question palette">
-        <div className="mb-3 flex items-center justify-between"><h2 className="text-ui font-semibold">All {nf.format(total)} questions</h2><Button variant="ghost" size="icon-lg" onClick={() => setPaletteOpen(false)}><X /></Button></div>
-        <div className="grid grid-cols-6 gap-2">{palette.map((item) => <button key={item.id} type="button" onClick={() => go(item.position)} aria-label={`Question ${item.position + 1}, ${item.state}`} className={cn('min-h-11 rounded-lg border text-meta font-semibold tabular-nums', item.state === 'current' && 'border-highlight bg-highlight text-on-highlight', item.state === 'correct' && 'border-success/40 bg-success/10 text-success', item.state === 'wrong' && 'border-error/40 bg-error/10 text-error', (item.state === 'unanswered' || item.state === 'unscored') && 'border-border bg-raised text-ink-2')}>{item.position + 1}</button>)}</div>
+      {paletteOpen && <aside ref={paletteRef} className="absolute inset-x-0 top-0 z-20 max-h-[55dvh] overflow-y-auto border-b border-border bg-panel p-3 shadow-lg sm:inset-y-0 sm:right-0 sm:left-auto sm:w-80 sm:max-h-none sm:border-b-0 sm:border-l" aria-label="Question palette">
+        <div className="mb-1 flex items-center justify-between"><h2 className="text-ui font-semibold">All {nf.format(total)} questions</h2><Button variant="ghost" size="icon-lg" onClick={() => setPaletteOpen(false)}><X /></Button></div>
+        <p className="mb-3 text-meta text-ink-3" data-palette-composition>{composition}</p>
+        <div className="flex flex-col gap-1">{paletteGroups.map((group) => {
+          const open = openGroups.has(group.key)
+          const containsCurrent = group.items.some((item) => item.position === index)
+          return <section key={`${group.key}-${group.items[0]?.position ?? 0}`} aria-label={group.label || undefined}>
+            {group.label && <button type="button" onClick={() => togglePaletteGroup(group.key)} aria-expanded={open} className={cn('flex min-h-11 w-full items-center gap-1.5 rounded-lg px-1.5 text-left', containsCurrent ? 'text-foreground' : 'text-ink-2 hover:text-foreground')}>
+              {open ? <ChevronDown className="size-4 shrink-0" aria-hidden /> : <ChevronRight className="size-4 shrink-0" aria-hidden />}
+              <span className="min-w-0 flex-1 truncate text-meta font-semibold">{group.label}</span>
+              <span className="shrink-0 text-meta tabular-nums text-ink-3">· {nf.format(group.items.length)}</span>
+            </button>}
+            {(!group.label || open) && <div className="grid grid-cols-6 gap-2 py-1.5">{group.items.map((item) => <button key={item.id} type="button" onClick={() => go(item.position)} aria-label={`Question ${item.position + 1}, ${item.state}`} data-palette-current={item.state === 'current' ? true : undefined} className={cn('min-h-11 rounded-lg border text-meta font-semibold tabular-nums', item.state === 'current' && 'border-highlight bg-highlight text-on-highlight', item.state === 'correct' && 'border-success/40 bg-success/10 text-success', item.state === 'wrong' && 'border-error/40 bg-error/10 text-error', (item.state === 'unanswered' || item.state === 'unscored') && 'border-border bg-raised text-ink-2')}>{item.position + 1}</button>)}</div>}
+          </section>
+        })}</div>
       </aside>}
 
       <main className="min-h-0 flex-1 overflow-y-auto">

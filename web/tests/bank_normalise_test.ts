@@ -69,3 +69,24 @@ assert.equal(normaliseBankText(disp), '$$\\frac{x}{y}$$')
 assert.equal(normaliseBankText(normaliseBankText(disp)), '$$\\frac{x}{y}$$')
 
 console.log('bank_normalise_test: named-question assertions passed')
+
+// Scripts the converter left outside their span ($\omega$_{1}) are absorbed
+// back in — the JEE Advanced 2015 Paper 1 SHM question Suyash screenshotted
+// on 2026-12-08, in its stored shapes (stem clause and option A verbatim).
+assert.equal(
+  normaliseBankText('angular frequencies $\\\\omega$_{1} and $\\\\omega$_{2} and have total energies $E_{1}$ and $E_{2}$, respectively.'),
+  'angular frequencies $\\omega_{1}$ and $\\omega_{2}$ and have total energies $E_{1}$ and $E_{2}$, respectively.',
+)
+assert.equal(
+  normaliseBankText('$E_{1}$$\\\\omega$_{1} = $E_{2}$$\\\\omega$_{2}'),
+  '$E_{1} \\omega_{1}$ = $E_{2} \\omega_{2}$',
+)
+// Superscripts absorb the same way, and absorption is idempotent.
+assert.equal(normaliseBankText('either $\\\\omega$ or $\\\\omega$^{2}.'), 'either $\\omega$ or $\\omega^{2}$.')
+assert.equal(normaliseBankText('$\\omega_{1}$ and $\\omega^{2}$'), '$\\omega_{1}$ and $\\omega^{2}$')
+// A span already ending in a script of the same kind is left alone (absorbing
+// would double-script it), and prose braces are never touched.
+assert.equal(normaliseBankText('$x_{1}$_{2} and $x^{2}$^{3}'), '$x_{1}$_{2} and $x^{2}$^{3}')
+assert.equal(normaliseBankText('the set {1, 2} and $x$ done'), 'the set {1, 2} and $x$ done')
+
+console.log('bank_normalise_test: trailing-script assertions passed')

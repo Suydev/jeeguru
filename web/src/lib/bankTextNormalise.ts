@@ -464,6 +464,95 @@ function mergeAdjacentInlineSpans(text: string): string {
 }
 
 /**
+ * A script the source converter left OUTSIDE the span it belongs to:
+ * `$\omega$_{1}` closes the maths before the subscript, so the script
+ * reaches the renderer as prose, where Markdown eats the underscore and
+ * prints `{1}` literally (the SHM drill screenshot, 2026-12-08). Absorb a
+ * braced script that directly follows an inline span into that span
+ * (`$\omega_{1}$`). The shape is never correct TeX as stored; absorption
+ * is refused when the span is empty or already ends in a script of the
+ * same kind, which would double-script and fail the whole span.
+ */
+function absorbTrailingScripts(text: string): string {
+  const inlineClose = (from: number): number => {
+    for (let i = from; i < text.length; i++) {
+      if (text[i] === '\\') {
+        i++
+        continue
+      }
+      if (text[i] === '$') return i
+    }
+    return -1
+  }
+  const endsWithScript = (content: string, marker: string): boolean => {
+    const tail = content.replace(/\s+$/, '')
+    if (!tail) return false
+    if (tail.endsWith('}')) {
+      let depth = 0
+      for (let i = tail.length - 1; i >= 0; i--) {
+        if (tail[i] === '}') depth++
+        else if (tail[i] === '{') {
+          depth--
+          if (depth === 0) return tail[i - 1] === marker
+        }
+      }
+      return false
+    }
+    return (
+      tail.length >= 2 &&
+      tail[tail.length - 2] === marker &&
+      /[A-Za-z0-9]/.test(tail[tail.length - 1])
+    )
+  }
+  let out = ''
+  let i = 0
+  while (i < text.length) {
+    if (text[i] !== '$') {
+      out += text[i]
+      i++
+      continue
+    }
+    if (text[i + 1] === '$') {
+      const close = text.indexOf('$$', i + 2)
+      if (close < 0) {
+        out += '$$'
+        i += 2
+        continue
+      }
+      out += text.slice(i, close + 2)
+      i = close + 2
+      continue
+    }
+    const close = inlineClose(i + 1)
+    if (close < 0) {
+      out += '$'
+      i++
+      continue
+    }
+    let content = text.slice(i + 1, close)
+    let end = close
+    while (
+      content.trim() !== '' &&
+      (text[end + 1] === '_' || text[end + 1] === '^') &&
+      text[end + 2] === '{'
+    ) {
+      const grp = readGroup(text, end + 2)
+      if (!grp) break
+      // A script group holding a nested span is a different, pathological
+      // shape; absorbing it would put $ signs inside the span and break
+      // every later pairing, so it stays as stored.
+      if (grp.inner.includes('$')) break
+      if (endsWithScript(content, text[end + 1])) break
+      content += text[end + 1] + '{' + grp.inner + '}'
+      end = grp.end - 1
+    }
+    out += '$' + content + '$'
+    i = end + 1
+  }
+  return out
+}
+
+/**
  * A lone $\over$ span inside a prose script group (e^{-{1 $\over$ 2}}) belongs
  * to an expression the source converter never delimited. Unbracing the \over
  * (the rule in normaliseBankText) leaves the whole expression as raw prose,
@@ -568,7 +657,7 @@ export function normaliseBankText(text: string): string {
   // Adjacent-span seams must be merged before the shredded-delimiter rules
   // below run: they read a seam `$$` as a shredded opener and break the
   // complete span on its left.
-  base = wrapScriptGroupOver(mergeAdjacentInlineSpans(base))
+  base = wrapScriptGroupOver(mergeAdjacentInlineSpans(absorbTrailingScripts(base)))
     // Shredded delimiters around \over and single commands: the $...$ pairs
     // were split by the source converter; rejoin the one always-broken shapes.
     .replace(/\$\$(\\[A-Za-z]+)\$(?!\$)/g, '$$$1')
