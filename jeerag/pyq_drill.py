@@ -214,6 +214,21 @@ def _normalise_request(request: Mapping[str, Any], con: sqlite3.Connection) -> d
             }
         except (TypeError, ValueError):
             raise ValueError("year range bounds must be integers") from None
+    # --- MORE-LIKE-THIS: exclude source qid(s), cap the queue, newest-first ---
+    excluded = _json_list(_first(merged, "excludeQid", "excludeQids", "exclude_qid"))
+    if excluded:
+        out["excludeQid"] = [str(value) for value in excluded]
+    limit = _first(merged, "limit")
+    if limit is not None:
+        try:
+            out["limit"] = max(1, min(int(limit), 200))
+        except (TypeError, ValueError):
+            raise ValueError("limit must be an integer") from None
+    order = str(_first(merged, "order") or "").strip().casefold()
+    if order:
+        if order != "recent":
+            raise ValueError("order must be recent")
+        out["order"] = order
     include = _first(merged, "includeGapRecords", "includeUnscored", "include_gaps")
     exclude = _first(merged, "excludeGapRecords", "excludeUnscored")
     out["includeGapRecords"] = _bool(include, False) if include is not None else not _bool(exclude, True)
@@ -309,11 +324,20 @@ def get_drill(request: Mapping[str, Any] | None = None, db_path: Path | str | No
             rank.get(str(pair[0].get("difficulty") or "").casefold(), 3),
             pair[0]["year"], pair[0].get("paper") or 0,
             pair[0].get("paper_key") or "", pair[0]["number"], pair[0]["qid"]))
+    excluded = {q.casefold() for q in filters.get("excludeQid") or []}
+    if excluded:
+        tagged = [pair for pair in tagged if str(pair[0]["qid"]).casefold() not in excluded]
+    if filters.get("order") == "recent":
+        tagged.sort(key=lambda pair: (-int(pair[0]["year"] or 0), pair[0]["qid"]))
+    available = len(tagged)
+    if filters.get("limit"):
+        tagged = tagged[:filters["limit"]]
     questions = [_light(row, unscored) for row, unscored in tagged]
     return {
         "mode": filters["mode"],
         "filters": {key: value for key, value in filters.items() if key != "mode"},
         "total": len(questions),
+        "available": available,
         "qids": [q["qid"] for q in questions],
         "questions": questions,
     }

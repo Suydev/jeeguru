@@ -36,6 +36,7 @@ import { QuestionText } from '@/components/question/QuestionText'
 import { AttemptTimeline } from '@/components/drill/AttemptTimeline'
 import PyqDrillStatsSection from '@/components/drill/PyqDrillStatsSection'
 import MasteryMap from '@/components/drill/MasteryMap'
+import { MoreLikeThisButton } from '@/components/shell/MoreLikeThisButton'
 import {
   clearProviderConfig,
   fetchProviderModels,
@@ -47,6 +48,7 @@ import {
   type ProviderFormat,
   type PyqBankQuestion,
 } from '@/lib/api'
+import type { MoreLikeThisQueue, QueuedQuestion } from '@/lib/moreLikeThis'
 import { readableSource } from '@/lib/sourceText'
 import { setVoiceEnabled, voiceEnabled } from '@/lib/tts'
 
@@ -250,10 +252,12 @@ export function CommandPalette({
 
 export function PyqPracticeDialog({
   open,
+  queue,
   onOpenChange,
   onAsk,
 }: {
   open: boolean
+  queue?: MoreLikeThisQueue | null
   onOpenChange: (open: boolean) => void
   onAsk: (question: string, walkAfterAnswer: boolean) => void
 }) {
@@ -301,6 +305,15 @@ export function PyqPracticeDialog({
     onAsk(text, walkAfterAnswer)
   }
 
+  const startQueued = (q: QueuedQuestion, walkAfterAnswer: boolean) => {
+    const stem = (q.stemText ?? '').trim()
+    const options = Array.isArray(q.options) ? q.options : []
+    const askText = options.length
+      ? `${stem}\nOptions: ${options.map((o) => `(${o.id}) ${o.textPlain || o.text}`).join('  ')}`
+      : stem
+    start(askText, walkAfterAnswer)
+  }
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-h-[88dvh] overflow-y-auto sm:max-w-2xl">
@@ -309,9 +322,11 @@ export function PyqPracticeDialog({
             <BookOpenCheck className="size-4 text-highlight" /> PYQ Practice
           </DialogTitle>
           <DialogDescription>
-            Find a past-paper question, then solve it or open a guided walk.
+            {queue
+              ? `Queued ${queue.questions.length} sibling questions: ${queue.basis}.`
+              : 'Find a past-paper question, then solve it or open a guided walk.'}
           </DialogDescription>
-          {!mapOpen && (
+          {!queue && !mapOpen && (
             <button
               type="button"
               onClick={() => setMapOpen(true)}
@@ -322,7 +337,53 @@ export function PyqPracticeDialog({
           )}
         </DialogHeader>
 
-        {mapOpen ? (
+        {queue ? (
+          <div aria-live="polite" className="space-y-3">
+            <div className="rounded-xl border border-highlight/35 bg-highlight/10 p-3">
+              <p className="text-meta font-medium tracking-[0.08em] text-highlight uppercase">
+                5 more like this
+              </p>
+              <p className="mt-1 text-ui text-ink-2">
+                Same bank tags as the source question. {queue.available} matching sibling{queue.available === 1 ? '' : 's'} found before the five-question cap.
+              </p>
+            </div>
+            {queue.questions.map((q, index) => {
+              const stem = (q.stemText ?? '').trim()
+              const options = Array.isArray(q.options) ? q.options : []
+              const meta = [q.paperTitle, q.chapter, q.topic, q.difficulty]
+                .filter((x): x is string => Boolean(x && String(x).trim()))
+                .join(' · ')
+              return (
+                <div key={q.qid} data-more-like-this-qid={q.qid} className="rounded-xl border border-border bg-panel p-4">
+                  <p className="text-meta font-medium tracking-[0.08em] text-ink-3 uppercase">
+                    Question {index + 1}{meta ? ` · ${meta}` : ''}
+                  </p>
+                  <div data-question-stem className="mt-2 max-h-[40dvh] overflow-y-auto rounded-lg border border-border bg-raised p-3 text-ui text-ink-2">
+                    <QuestionText text={stem} />
+                  </div>
+                  {options.length > 0 && (
+                    <ul className="mt-2 space-y-1.5 text-ui text-ink-2">
+                      {options.map((o) => (
+                        <li key={o.id} data-question-option className="flex gap-2 rounded-lg border border-border bg-raised px-3 py-2">
+                          <span className="font-medium text-ink-3">({o.id})</span>
+                          <QuestionText text={o.textPlain || o.text} className="flex-1" />
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    <button type="button" onClick={() => startQueued(q, true)} className="h-8 rounded-lg bg-highlight px-3 text-ui font-medium text-on-highlight transition-colors duration-state hover:bg-highlight-hover">
+                      Walk me through it
+                    </button>
+                    <button type="button" onClick={() => startQueued(q, false)} className="h-8 rounded-lg border border-border-interactive px-3 text-ui text-foreground transition-colors duration-state hover:bg-raised">
+                      Ask for a solution
+                    </button>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        ) : mapOpen ? (
           <MasteryMap
             onBack={() => setMapOpen(false)}
             onPickChapter={(chapter) => {
@@ -419,6 +480,13 @@ export function PyqPracticeDialog({
                   >
                     Ask for a solution
                   </button>
+                  <MoreLikeThisButton source={{
+                    qid: q.qid,
+                    chapter: q.chapter,
+                    topic: q.topic,
+                    difficulty: q.difficulty,
+                    subject: q.subject,
+                  }} />
                 </div>
               </div>
             )

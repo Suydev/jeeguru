@@ -30,6 +30,10 @@ import {
   syncAccountDeck,
   useDeckDue,
 } from '@/lib/deckStore'
+import {
+  MORE_LIKE_THIS_EVENT,
+  type MoreLikeThisQueue,
+} from '@/lib/moreLikeThis'
 import { useChatStore } from '@/lib/useChatStore'
 import type { OrbState } from 'thinking-orbs'
 
@@ -216,6 +220,8 @@ function Shell() {
   const [paletteOpen, setPaletteOpen] = useState(false)
   const [pastChatsOpen, setPastChatsOpen] = useState(false)
   const [pyqPracticeOpen, setPyqPracticeOpen] = useState(false)
+  const [moreLikeThisQueue, setMoreLikeThisQueue] =
+    useState<MoreLikeThisQueue | null>(null)
   const [statsOpen, setStatsOpen] = useState(false)
   const [deckOpen, setDeckOpen] = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
@@ -284,8 +290,19 @@ function Shell() {
         setPaletteOpen((v) => !v)
       }
     }
+    const onMoreLikeThis = (event: Event) => {
+      const queue = (event as CustomEvent<MoreLikeThisQueue>).detail
+      if (!queue?.questions?.length) return
+      setMoreLikeThisQueue(queue)
+      setPanelsMounted(true)
+      setPyqPracticeOpen(true)
+    }
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    window.addEventListener(MORE_LIKE_THIS_EVENT, onMoreLikeThis)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      window.removeEventListener(MORE_LIKE_THIS_EVENT, onMoreLikeThis)
+    }
   }, [])
 
   const rememberChat = store.remember
@@ -714,7 +731,11 @@ function Shell() {
             onPaletteChange={setPaletteOpen}
             pastChatsOpen={pastChatsOpen}
             pyqPracticeOpen={pyqPracticeOpen}
-            onPyqPracticeChange={setPyqPracticeOpen}
+            moreLikeThisQueue={moreLikeThisQueue}
+            onPyqPracticeChange={(open) => {
+              setPyqPracticeOpen(open)
+              if (!open) setMoreLikeThisQueue(null)
+            }}
             onAskPyq={(question, walkAfterAnswer) => send(question, { autoWalk: walkAfterAnswer })}
             onPastChatsChange={setPastChatsOpen}
             statsOpen={statsOpen}

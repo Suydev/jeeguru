@@ -57,6 +57,7 @@ export interface PyqPick {
   subject?: string
   chapter?: string
   topic?: string
+  difficulty?: string
   type?: string
   stem_text?: string
   stem_html?: string
@@ -304,6 +305,7 @@ export interface PyqBankQuestion {
   subject?: string
   chapter?: string
   topic?: string
+  difficulty?: string
   type?: string
   stem_text?: string
   stem_html?: string

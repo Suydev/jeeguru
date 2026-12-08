@@ -10,12 +10,14 @@ import { SourcesPanel } from '@/components/shell/SourcesPanel'
 import type { ChatContext } from '@/lib/api'
 import type { Citation } from '@/lib/answerPipeline'
 import type { ChatSummary } from '@/lib/chatStore'
+import type { MoreLikeThisQueue } from '@/lib/moreLikeThis'
 
 export interface PanelsMountProps {
   paletteOpen: boolean
   onPaletteChange: (open: boolean) => void
   pastChatsOpen: boolean
   pyqPracticeOpen: boolean
+  moreLikeThisQueue: MoreLikeThisQueue | null
   onPyqPracticeChange: (open: boolean) => void
   onAskPyq: (question: string, walkAfterAnswer: boolean) => void
   onPastChatsChange: (open: boolean) => void
@@ -63,6 +65,7 @@ export default function PanelsMount(props: PanelsMountProps) {
 
       <PyqPracticeDialog
         open={props.pyqPracticeOpen}
+        queue={props.moreLikeThisQueue}
         onOpenChange={props.onPyqPracticeChange}
         onAsk={props.onAskPyq}
       />
