@@ -456,6 +456,56 @@ def grade_relevance(question: str, passage: str, cfg: dict) -> int:
     return int(m.group(1)) if m else 3
 
 
+BATCH_GRADER_PROMPT = """You are a relevance grader for a JEE notes search system.
+
+Question: {question}
+
+Retrieved passages (from the student's scanned notes):
+{documents}
+
+Rate EACH passage's relevance on a scale of 0-5:
+- 5: The passage directly answers or strongly supports the question.
+- 3: The passage is on the same topic and partially useful.
+- 0: The passage is irrelevant, garbled beyond use, or off-topic.
+
+Respond with exactly one line per passage, in order, like:
+1: 5
+2: 0
+
+Ratings:"""
+
+
+def grade_relevance_batch(question: str, passages: list[str],
+                            cfg: dict) -> list[int]:
+    """Grade many passages in ONE LLM call (same 0-5 scale as grade_relevance).
+
+    The per-passage loops this replaces cost one lane call per passage,
+    sequentially — up to 8 calls in HyDE and 2k in fusion fill, which is
+    what made /api/search take ~20 s in production. A passage whose line
+    is missing or unparseable gets 3, the same default grade_relevance
+    returns for a malformed reply, so keep/drop decisions are unchanged
+    in kind, only made in a single round trip.
+    """
+    if not passages:
+        return []
+    if not llm.configured(cfg):
+        return [3] * len(passages)
+    documents = "\n\n".join(
+        f"[{i + 1}] {p[:1200]}" for i, p in enumerate(passages))
+    text = _llm_chat(
+        [{"role": "user", "content": BATCH_GRADER_PROMPT.format(
+            question=question, documents=documents)}],
+        cfg,
+        temperature=0,
+    )
+    grades = [3] * len(passages)
+    for line in (text or "").splitlines():
+        m = re.match(r"\s*(\d+)\s*[:.)-]\s*([0-5])\b", line)
+        if m and 1 <= int(m.group(1)) <= len(passages):
+            grades[int(m.group(1)) - 1] = int(m.group(2))
+    return grades
+
+
 # ---------------------------------------------------------------------------
 # 5b. Enhanced CRAG: 3-class relevance grading (RELEVANT / AMBIGUOUS / IRRELEVANT)
 # ---------------------------------------------------------------------------
@@ -974,9 +1024,10 @@ def _hyde_search(query: str, k: int, kind: str | None, cfg: dict) -> dict:
                 hits.append(h)
     hits = hits[:k]
     if llm.configured(cfg) and len(hits) > 2:
+        grades = grade_relevance_batch(
+            query, [h.get("text", "") for h in hits], cfg)
         graded = []
-        for h in hits:
-            grade = grade_relevance(query, h.get("text", ""), cfg)
+        for h, grade in zip(hits, grades):
             if grade >= 2 or len(graded) < 2:
                 graded.append(h)
         hits = graded[:k]
@@ -1156,9 +1207,10 @@ def _rag_fusion_search(query: str, k: int, kind: str | None, cfg: dict,
     fillers = [h for h in fused if _hit_key(h) not in reserved_keys]
     remaining = max(0, k - len(reserved))
     if grade and llm.configured(cfg):
+        grades = grade_relevance_batch(
+            query, [h.get("text", "") for h in fillers], cfg)
         kept = []
-        for h in fillers:
-            relevance = grade_relevance(query, h.get("text", ""), cfg)
+        for h, relevance in zip(fillers, grades):
             if relevance >= 3 or len(kept) < min(3, remaining):
                 kept.append(h)
             if len(kept) >= remaining:

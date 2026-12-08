@@ -93,21 +93,26 @@ class ReservedOriginalSlotsTests(unittest.TestCase):
     def test_reserved_rows_are_never_offered_to_the_grader(self):
         graded = []
 
-        def grade(query, text, cfg):
-            graded.append(text)
-            return 5
+        def grade_batch(query, texts, cfg):
+            graded.extend(texts)
+            return [5] * len(texts)
 
         with patch.object(rag, "_search_variant", side_effect=self._search), \
              patch.object(rag.retrieve, "diagrams_for", return_value=[]), \
              patch.object(rag.llm, "configured", return_value=True), \
              patch.object(rag, "generate_query_variants", return_value=[]), \
-             patch.object(rag, "grade_relevance", side_effect=grade):
+             patch.object(rag, "grade_relevance_batch", side_effect=grade_batch) as batch:
             out = rag._rag_fusion_search(self.ORIGINAL, 4, None, CFG,
                                          list(self.VARIANTS), grade=True)
         files = [h["file"] for h in out["passages"]]
-        self.assertEqual(files[:2], ["A", "B"])
-        # Only filler candidates (X, Y, ...) were graded; A and B were not.
-        self.assertEqual(len(graded), 2)
+        self.assertEqual(files, ["A", "B", "X", "Y"])
+        # Grading happens in ONE batch call offering exactly the
+        # non-reserved candidates (X, Y, Z, C, D = the fused pool minus the
+        # reserved A and B); the reserved rows are never offered. The old
+        # per-passage grader stopped after 2 calls thanks to its early
+        # break — the batch call replaces that whole loop.
+        batch.assert_called_once()
+        self.assertEqual(len(graded), 5)
 
 
 class DirectModeNoneScoreTests(unittest.TestCase):

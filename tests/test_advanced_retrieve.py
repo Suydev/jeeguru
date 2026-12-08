@@ -122,7 +122,7 @@ class AdvancedRetrievalTests(unittest.TestCase):
         self.assertEqual(out["method"], "test")
 
     def test_offline_rerank_never_calls_provider(self):
-        with patch.object(rerank, "_llm_rerank_score") as score:
+        with patch.object(rerank, "_llm_rerank_scores") as score:
             out = rerank.rerank_passages("friction", [hit(text="unrelated"), hit(2)], CFG)
         score.assert_not_called()
         self.assertEqual(out[0]["page"], 2)
@@ -130,8 +130,12 @@ class AdvancedRetrievalTests(unittest.TestCase):
         self.assertEqual(out[0]["rerank_source"], "fallback")
 
     def test_reranker_failure_does_not_repeat_timeout(self):
+        # Batched scoring: a failing provider costs one call per chunk of
+        # passages (12 here = exactly one call), never one timeout per
+        # candidate, and every passage falls back to the keyword score.
         with patch.object(rerank.llm, "configured", return_value=True), \
-             patch.object(rerank, "_llm_rerank_score", return_value=None) as score:
+             patch.object(rerank, "_llm_rerank_scores",
+                          side_effect=lambda q, ps, cfg: [None] * len(ps)) as score:
             out = rerank.rerank_passages("friction", [hit(i) for i in range(12)], CFG)
         score.assert_called_once()
         self.assertTrue(all(h["rerank_source"] == "fallback" for h in out))

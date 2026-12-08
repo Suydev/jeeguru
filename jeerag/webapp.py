@@ -450,15 +450,24 @@ async def _tts_synth(spoken: str, voice: str) -> bytes:
                 kwargs["proxy"] = proxy
         except Exception:
             pass
-    out = bytearray()
-    for chunk in _tts_chunks(spoken):
+    async def _one(chunk: str) -> bytes:
         comm = edge_tts.Communicate(chunk, voice, **kwargs)
+        buf = bytearray()
         async for piece in comm.stream():
             if piece.get("type") == "audio":
-                out += piece["data"]
+                buf += piece["data"]
+        return bytes(buf)
+
+    # Chunks are independent requests; synthesising them one after another
+    # made time-to-first-sound grow with answer length (measured ~7 s for a
+    # single 880-char chunk on the production route). Run them together —
+    # gather preserves chunk order, so the joined audio is unchanged.
+    parts = await asyncio.gather(
+        *(_one(chunk) for chunk in _tts_chunks(spoken)))
+    out = b"".join(parts)
     if not out:
         raise RuntimeError("TTS produced no audio")
-    return bytes(out)
+    return out
 
 
 def tts_audio(spoken: str, voice: str) -> bytes:
@@ -705,6 +714,15 @@ def build_messages(question: str, history, cfg: dict, ctx_text: str, diags,
     messages = [{"role": "system",
                  "content": (str(cfg.get("llm_system_prompt") or "").strip()
                              or SYSTEM_PROMPT)}]
+    # This step offers the model no tools, but the system prompt's
+    # tool-choosing language makes some models answer with a native tool
+    # call instead of text (finish_reason=tool_calls, empty content) —
+    # measured 5/5 teach failures on the production prompt, 3/3 successes
+    # with this line appended. Say plainly that this step is text-only.
+    messages[0]["content"] += (
+        "\n\nIMPORTANT: In this step you have NO tools available. Do not "
+        "call any tool. Write the complete answer directly as your reply "
+        "text.")
     if (evidence or {}).get("label") in ("AMBIGUOUS", "IRRELEVANT", "EMPTY"):
         messages[0]["content"] += (
             "\nThe retrieval check found limited supporting evidence. Explicitly "

@@ -57,6 +57,63 @@ def _llm_rerank_score(question: str, passage: str, cfg: dict,
         return None
 
 
+# Batched variant: the per-pair loop above cost one lane call per passage
+# (up to 24 in the deep path, 50 in two-stage) — the dominant slice of the
+# deep fallback's wait. One call scores a chunk of passages on the same
+# 0-5 scale with the same rubric; a passage whose line is missing keeps
+# the None → keyword-fallback handling the single-call path already had.
+BATCH_RERANK_PROMPT = """You are a relevance reranker for a JEE (IIT-JEE) notes search system.
+
+Question: {question}
+
+Retrieved passages (from scanned notes, may be OCR-garbled):
+{documents}
+
+Rate EACH passage's relevance on a scale of 0-5:
+- 5: The passage directly answers or strongly supports the question.
+- 3: The passage is on the same topic and partially useful.
+- 0: The passage is irrelevant, garbled beyond use, or off-topic.
+
+Respond with exactly one line per passage, in order, like:
+1: 5
+2: 0
+
+Ratings:"""
+
+_BATCH_CHUNK = 12
+
+
+def _llm_rerank_scores(question: str, passages: list[str], cfg: dict,
+                       temperature: float = 0.0) -> list[Optional[int]]:
+    """Score many passages with one LLM call per chunk of _BATCH_CHUNK.
+
+    Returns one entry per passage: an int 0-5, or None where the reply
+    carried no parseable line for that passage (or the call failed)."""
+    scores: list[Optional[int]] = [None] * len(passages)
+    try:
+        from .llm.manager import llm_manager
+        mgr = llm_manager(cfg)
+    except Exception:
+        return scores
+    for start in range(0, len(passages), _BATCH_CHUNK):
+        chunk = passages[start:start + _BATCH_CHUNK]
+        documents = "\n\n".join(
+            f"[{i + 1}] {p[:1500]}" for i, p in enumerate(chunk))
+        try:
+            text = "".join(mgr.chat(
+                [{"role": "user", "content":
+                  BATCH_RERANK_PROMPT.format(question=question,
+                                             documents=documents)}],
+                temperature, None)).strip()
+        except Exception:
+            continue
+        for line in text.splitlines():
+            m = re.match(r"\s*(\d+)\s*[:.)-]\s*([0-5])\b", line)
+            if m and 1 <= int(m.group(1)) <= len(chunk):
+                scores[start + int(m.group(1)) - 1] = int(m.group(2))
+    return scores
+
+
 def _fallback_rerank_score(question: str, passage: str) -> float:
     """Cheap keyword-overlap score when no LLM is available (0.0 to 1.0)."""
     q_terms = {t.lower() for t in __import__("re").findall(r"[A-Za-z]{3,}", question)
@@ -82,16 +139,13 @@ def rerank_passages(question: str, hits: list[dict], cfg: dict,
     if not hits:
         return hits
 
+    if on_progress:
+        on_progress("reranking", f"Ranking {len(hits)} candidate passages")
+    texts = [h.get("text", "") for h in hits]
+    llm_scores = (_llm_rerank_scores(question, texts, cfg)
+                  if llm.configured(cfg) else [None] * len(hits))
     scored = []
-    use_llm = llm.configured(cfg)
-    for i, h in enumerate(hits):
-        if on_progress:
-            on_progress("reranking", f"Ranking passage {i + 1} of {len(hits)}")
-        text = h.get("text", "")
-        score = _llm_rerank_score(question, text, cfg) if use_llm else None
-        # An unavailable endpoint should not cost one timeout per candidate.
-        if score is None:
-            use_llm = False
+    for h, text, score in zip(hits, texts, llm_scores):
         source = "llm"
         if score is None:
             score = 5 * _fallback_rerank_score(question, text)

@@ -446,6 +446,17 @@ export function ExchangeView({
         </button>
       ) : null}
 
+      {/* While the answer is still being written, the passages retrieval
+          already found are real reading material, delivered by the real
+          `context` event — show them so the wait is spent reading the
+          actual source, not watching the orb. Gone once text streams. */}
+      {running && data.ctx && !hasAnswer && passages.length > 0 && (
+        <PassagesOnly
+          passages={passages}
+          onOpenSources={(key) => onOpenSources(data.id, key)}
+        />
+      )}
+
       {data.phase === 'failed' && (
         <div className="mt-4" role="alert">
           <p className="font-serif text-body">
