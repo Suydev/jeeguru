@@ -372,6 +372,44 @@ export async function searchPyqBank(query: string, signal?: AbortSignal): Promis
   return Array.isArray(body.questions) ? body.questions : []
 }
 
+export interface DailyChallengeQuestion {
+  qid: string
+  exam: string
+  year: number
+  subject: string
+  chapter: string
+  topic: string
+  type: string
+  marks: number | null
+  negMarks: number | null
+  gapFlags: string[]
+}
+
+export interface DailyChallengePayload {
+  date: string
+  seed: number
+  durationMs: number
+  count: number
+  target: number
+  yearFrom: number
+  yearTo: number
+  topicsUsed?: string[]
+  qids: string[]
+  questions: DailyChallengeQuestion[]
+}
+
+export async function fetchDailyChallenge(
+  date: string,
+  signal?: AbortSignal,
+): Promise<DailyChallengePayload> {
+  const res = await fetch(`/api/pyq/daily-challenge?date=${encodeURIComponent(date)}`, {
+    signal,
+    headers: { accept: 'application/json' },
+  })
+  if (!res.ok) throw new Error(`Daily Challenge failed (${res.status})`)
+  return (await res.json()) as DailyChallengePayload
+}
+
 export interface PyqDrillRow {
   qid: string
   subject?: string

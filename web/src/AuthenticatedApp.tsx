@@ -183,6 +183,7 @@ function Shell() {
   const [paletteQuery, setPaletteQuery] = useState('')
   const [pastChatsOpen, setPastChatsOpen] = useState(false)
   const [pyqPracticeOpen, setPyqPracticeOpen] = useState(false)
+  const [dailyChallengeOpen, setDailyChallengeOpen] = useState(false)
   const [conceptSheetOpen, setConceptSheetOpen] = useState(false)
   const [activeDrillChapter, setActiveDrillChapter] = useState<PyqChapterMeta | null>(null)
   const [moreLikeThisQueue, setMoreLikeThisQueue] =
@@ -209,6 +210,7 @@ function Shell() {
   const openPalette = opener(setPaletteOpen)
   const openPastChats = opener(setPastChatsOpen)
   const openPyqPractice = opener(setPyqPracticeOpen)
+  const openDailyChallenge = opener(setDailyChallengeOpen)
   const openConceptSheet = opener(setConceptSheetOpen)
   const openStats = opener(setStatsOpen)
   const openDeck = opener(setDeckOpen)
@@ -770,6 +772,7 @@ function Shell() {
         onOpenPalette={openPalette}
         onOpenPastChats={openPastChats}
         onOpenPyqPractice={openPyqPractice}
+        onOpenDailyChallenge={openDailyChallenge}
         onOpenConceptSheet={openConceptSheet}
         onOpenDeck={openDeck}
         deckDue={deckDue}
@@ -933,6 +936,8 @@ function Shell() {
             onPaletteChange={setPaletteOpen}
             pastChatsOpen={pastChatsOpen}
             pyqPracticeOpen={pyqPracticeOpen}
+            dailyChallengeOpen={dailyChallengeOpen}
+            onDailyChallengeChange={setDailyChallengeOpen}
             moreLikeThisQueue={moreLikeThisQueue}
             onPyqPracticeChange={(open) => {
               setPyqPracticeOpen(open)

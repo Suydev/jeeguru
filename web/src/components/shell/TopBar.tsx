@@ -2,6 +2,7 @@ import {
   BarChart3,
   BookMarked,
   BookOpenCheck,
+  CalendarDays,
   Layers,
   Moon,
   MoreHorizontal,
@@ -39,6 +40,7 @@ export interface TopBarProps {
   onOpenPalette: () => void
   onOpenPastChats: () => void
   onOpenPyqPractice: () => void
+  onOpenDailyChallenge: () => void
   onOpenConceptSheet: () => void
   onOpenDeck: () => void
   deckDue?: number
@@ -99,6 +101,7 @@ export function TopBar({
   onOpenPalette,
   onOpenPastChats,
   onOpenPyqPractice,
+  onOpenDailyChallenge,
   onOpenConceptSheet,
   onOpenDeck,
   deckDue,
@@ -163,6 +166,25 @@ export function TopBar({
         className="text-highlight md:hidden"
       >
         <BookOpenCheck />
+      </Button>
+
+      <Button
+        variant="ghost"
+        size="sm"
+        onClick={onOpenDailyChallenge}
+        className="hidden text-highlight md:inline-flex"
+      >
+        <CalendarDays data-icon="inline-start" />
+        Daily Challenge
+      </Button>
+      <Button
+        variant="ghost"
+        size="icon-sm"
+        onClick={onOpenDailyChallenge}
+        aria-label="Daily Challenge"
+        className="text-highlight md:hidden"
+      >
+        <CalendarDays />
       </Button>
 
       <Button

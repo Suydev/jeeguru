@@ -12,6 +12,7 @@ import {
   resolveRoute,
 } from '@/lib/routeGuard'
 import { configureAccountDeck } from '@/lib/deckStore'
+import { configureDailyChallengeAccount } from '@/lib/dailyChallenge'
 import { configureConceptCards } from '@/lib/conceptCardStore'
 
 const FixturePage = lazy(async () => {
@@ -97,6 +98,7 @@ export default function App() {
 
   useLayoutEffect(() => {
     configureAccountDeck(accountId)
+    configureDailyChallengeAccount(accountId)
     configureConceptCards(accountId)
   }, [accountId])
 

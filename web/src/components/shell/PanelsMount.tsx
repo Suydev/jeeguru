@@ -1,4 +1,5 @@
 import DeckPanel from '@/components/deck/DeckPanel'
+import { DailyChallengeDialog } from '@/components/daily/DailyChallengeDialog'
 import { ConceptSheetDialog } from '@/components/shell/ConceptSheetDialog'
 import {
   CommandPalette,
@@ -18,8 +19,10 @@ export interface PanelsMountProps {
   onPaletteChange: (open: boolean) => void
   pastChatsOpen: boolean
   pyqPracticeOpen: boolean
+  dailyChallengeOpen: boolean
   moreLikeThisQueue: MoreLikeThisQueue | null
   onPyqPracticeChange: (open: boolean) => void
+  onDailyChallengeChange: (open: boolean) => void
   conceptSheetOpen: boolean
   onConceptSheetChange: (open: boolean) => void
   onAskPyq: (question: string, walkAfterAnswer: boolean) => void
@@ -86,6 +89,11 @@ export default function PanelsMount(props: PanelsMountProps) {
         onOpenChange={props.onPyqPracticeChange}
         onAsk={props.onAskPyq}
         onStartDrill={props.onStartDrill}
+      />
+
+      <DailyChallengeDialog
+        open={props.dailyChallengeOpen}
+        onOpenChange={props.onDailyChallengeChange}
       />
 
       <ConceptSheetDialog
