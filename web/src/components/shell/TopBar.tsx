@@ -16,7 +16,6 @@ import { Suspense, lazy } from 'react'
 
 import { Button } from '@/components/ui/button'
 import { AccountSlot } from '@/components/account/AccountSlot'
-import { useCorpusStats } from '@/lib/useCorpusStats'
 
 const PhoneMoreMenu = lazy(() => import('./PhoneMore'))
 
@@ -48,26 +47,6 @@ export interface TopBarProps {
   onOpenSettings: () => void
 }
 
-const nf = new Intl.NumberFormat('en-IN')
-
-function CorpusPill() {
-  const { status, stats } = useCorpusStats()
-
-  // Loading and unavailable both render nothing: an empty slot is honest,
-  // a skeleton or a remembered number is not.
-  if (status !== 'ready' || !stats) return null
-
-  return (
-    <span
-      className="ml-1 hidden items-center rounded-full border border-border bg-raised px-2.5 py-1 font-mono text-meta text-ink-2 tabular-nums lg:inline-flex"
-      title="Indexed on this device"
-    >
-      {nf.format(stats.files)} PDFs · {nf.format(stats.pages)} pages ·{' '}
-      {nf.format(stats.diagrams)} diagrams
-    </span>
-  )
-}
-
 /**
  * #38 — top-bar theme toggle. Desktop only (M5 keeps the phone bar lean);
  * on phones the Settings segment is the path. Label names the action, not
@@ -93,7 +72,7 @@ function ThemeToggle() {
 
 /**
  * 52px opaque top bar (DESIGN-DIRECTION §2): flat accent-square mark,
- * counts-only index pill, New chat as the one accent-adjacent action.
+ * New chat as the one accent-adjacent action.
  * No blur, no glass.
  */
 export function TopBar({
@@ -116,8 +95,6 @@ export function TopBar({
           jeerag
         </span>
       </div>
-
-      <CorpusPill />
 
       <div className="flex-1" />
 
