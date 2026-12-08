@@ -349,9 +349,14 @@ def card_for_request(body, cfg=None):
         raise ValueError(
             "This question's record is incomplete (no trustworthy answer), "
             "so a concept card cannot be built from it.")
+    # The response carries an explicit "source" so the client can keep the
+    # states apart: "shared" = a stored card was served (no AI call),
+    # "generated" = this request generated it. A generation FAILURE is
+    # never disguised as either — it raises (the route answers 502), and
+    # nothing is cached, so a retry starts clean.
     hit = cache_get(_key(qid)) or shared_card(record, cfg)
     if hit:
-        return hit          # shared card: no retrieval, no AI call
+        return {**hit, "source": "shared"}   # stored card: no retrieval, no AI call
     query = " ".join(x for x in [
         _s(record.get("chapter")), _s(record.get("topic")),
         re.sub(r"\s+", " ", str(record.get("stemText") or ""))[:160]] if x)
@@ -359,4 +364,4 @@ def card_for_request(body, cfg=None):
         passages = retrieve.search(query, k=int(cfg.get("top_k", 6)), kind="notes")
     except Exception:
         passages = []  # the question + its worked solution still ground the card
-    return generate_card(record, passages, cfg=cfg)
+    return {**generate_card(record, passages, cfg=cfg), "source": "generated"}

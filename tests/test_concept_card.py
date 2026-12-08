@@ -282,6 +282,34 @@ class CardForRequestTests(unittest.TestCase):
         card = concept_card.card_for_request({"qid": "q-test-happy"}, cfg={})
         self.assertEqual(card["qid"], "q-test-happy")
         self.assertEqual(card["title"], PAYLOAD["title"])
+        self.assertEqual(card["source"], "generated")
+
+    def test_second_request_is_shared_and_failure_stays_an_error(self):
+        # "No card stored yet" (this request generates, source=generated),
+        # "card stored" (served, source=shared, no AI call) and "generation
+        # failed" (raises; nothing cached) are three separate states.
+        pyq_drill.get_question = lambda qid, db: dict(RECORD, qid="q-req-states")
+        retrieve.search = lambda q, k=None, kind=None: PASSAGES
+        llm.configured = lambda cfg=None: True
+        calls = []
+        llm.complete = lambda messages, cfg=None, max_tokens=None: (
+            calls.append(1) or json.dumps(PAYLOAD))
+        cfg = {"concept_cards_github_token": "test-token"}
+        first = concept_card.card_for_request({"qid": "q-req-states"}, cfg=cfg)
+        self.assertEqual(first["source"], "generated")
+        second = concept_card.card_for_request({"qid": "q-req-states"}, cfg=cfg)
+        self.assertEqual(second["source"], "shared")
+        self.assertEqual(len(calls), 1)
+
+        pyq_drill.get_question = lambda qid, db: dict(RECORD, qid="q-req-fail")
+
+        def boom(messages, cfg=None, max_tokens=None):
+            raise RuntimeError("provider exploded")
+        llm.complete = boom
+        with self.assertRaises(RuntimeError):
+            concept_card.card_for_request({"qid": "q-req-fail"}, cfg=cfg)
+        rec = dict(RECORD, qid="q-req-fail")
+        self.assertIsNone(concept_card_store.get_card(rec, cfg))
 
 
 class SharedStoreTests(unittest.TestCase):
