@@ -151,7 +151,7 @@ def fetch_models(raw: dict, opener=None) -> list[str]:
         raise BYOConfigError("base URL and API key are required")
     cfg = _checked(base_url, api_key, str(raw.get("format") or "openai-chat"))
     url = models_url(cfg["base_url"])
-    conn, path, extra = (opener or _open_connection)(url, 10)
+    conn, path, extra = (opener or _open_connection)(url, 30)
     try:
         conn.request("GET", path,
                      headers={**models_headers(cfg["format"], api_key), **extra})

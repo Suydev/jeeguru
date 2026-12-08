@@ -58,6 +58,25 @@ class BYOModelsProxyTests(unittest.TestCase):
         self.assertEqual(conn.requests[0][2]["Authorization"], f"Bearer {KEYVAL}")
         self.assertNotIn(KEYVAL, stream.getvalue())
 
+    def test_models_fetch_uses_a_patient_timeout(self):
+        # A cold or slow provider must not fail Fetch models: the opener
+        # must be given at least 30s (a 10s budget timed out against a
+        # real cold-starting gateway).
+        seen = {}
+        conn = FakeConn({"data": [{"id": "gpt-a"}]})
+
+        def opener(url, timeout):
+            seen["timeout"] = timeout
+            return conn, "/v1/models", {}
+
+        models = byo.fetch_models({
+            "baseUrl": "https://gateway.test/v1",
+            "apiKey": KEYVAL,
+            "format": "openai-chat",
+        }, opener=opener)
+        self.assertEqual(models, ["gpt-a"])
+        self.assertGreaterEqual(seen["timeout"], 30)
+
     def test_anthropic_style_models_and_key_absent_from_logs(self):
         conn = FakeConn({
             "data": [
