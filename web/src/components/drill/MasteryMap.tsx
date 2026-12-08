@@ -88,7 +88,14 @@ export default function MasteryMap({ onPickChapter, onBack, className }: Mastery
       </div>
 
       {loading && <p className="py-8 text-center text-ui text-ink-3">Loading true chapter counts…</p>}
-      {error && <p className="rounded-lg border border-error/30 bg-error/8 p-3 text-ui text-error">{error}</p>}
+      {error && (
+        <div className="rounded-lg border border-error/30 bg-error/8 p-3 text-ui text-error">
+          <p>{error}</p>
+          <Button type="button" variant="secondary" size="sm" className="mt-2" onClick={() => load()}>
+            <RefreshCw /> Retry
+          </Button>
+        </div>
+      )}
       {!loading && !error && (
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3" aria-live="polite">
           {tiles.map((tile) => (

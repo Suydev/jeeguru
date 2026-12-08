@@ -51,7 +51,7 @@ export function Composer({
   const canSend = !busy && value.trim().length > 0
 
   const box = (
-    <div className="rounded-lg border border-input bg-raised">
+    <div className="rounded-lg border border-input bg-raised transition-colors duration-state focus-within:border-highlight focus-within:ring-2 focus-within:ring-highlight/20">
       <Textarea
         ref={inputRef}
         value={value}
@@ -62,10 +62,10 @@ export function Composer({
             if (canSend) onSend()
           }
         }}
-        placeholder="Ask a Physics or Maths question…"
+        placeholder="Ask a Physics, Chemistry or Maths question…"
         rows={2}
         aria-label="Ask a question"
-        className="max-h-40 min-h-[52px] resize-none border-0 bg-transparent text-ui shadow-none focus-visible:ring-0"
+        className="max-h-40 min-h-[52px] resize-none border-0 bg-transparent text-body shadow-none focus-visible:ring-0 md:text-ui"
       />
 
       <div className="flex flex-wrap items-center gap-1.5 px-2 pb-2 sm:gap-2">

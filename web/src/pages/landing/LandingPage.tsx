@@ -3,11 +3,11 @@ import { cn } from '@/lib/utils'
 
 const POINTS = [
   {
-    title: 'Answers from the notes',
+    title: 'Honest about gaps',
     body: "Every answer is written from the notes, and says so when the notes do not cover the question.",
   },
   {
-    title: 'Evidence you can check',
+    title: 'Cites the page it came from',
     body: 'Each claim cites its page. Open the page and the diagram beside the answer and verify it yourself.',
   },
   {
@@ -57,8 +57,8 @@ export function LandingPage() {
             <span className={MARK}>the evidence on every answer</span>.
           </h1>
           <p className="max-w-[60ch] text-pretty text-body text-ink-2">
-            Ask a physics, chemistry or maths question. jeerag searches the notes,
-            answers from what they say, and shows you the page it came from.
+            Ask a physics, chemistry or maths question. jeerag searches the notes
+            and answers from what they say.
           </p>
           <div className="flex flex-wrap items-center gap-3 pt-1">
             <a
@@ -101,7 +101,7 @@ export function LandingPage() {
 
       <footer className="border-t border-border">
         <p className="mx-auto max-w-[800px] px-4 py-4 text-center text-meta text-ink-3 sm:px-6">
-          jeerag is built on the notes. Answers point to their sources so you can check them.
+          jeerag — a study workspace for JEE Main and Advanced.
         </p>
       </footer>
     </div>

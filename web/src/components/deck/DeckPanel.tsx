@@ -211,7 +211,7 @@ function ViewControls(p: {
         onChange={(e) => p.onSort(e.target.value as DeckSortMode)}
         aria-label="Sort cards"
         data-testid="deck-sort"
-        className="min-h-9 rounded-lg border border-border bg-panel px-2 text-meta text-foreground"
+        className="min-h-9 rounded-lg border border-border bg-panel px-2 text-body text-foreground md:text-meta"
       >
         {SORTS.map(([key, label]) => (
           <option key={key} value={key}>{label}</option>
@@ -224,7 +224,7 @@ function ViewControls(p: {
         placeholder="Search questions or chapters"
         aria-label="Search the deck"
         data-testid="deck-search"
-        className="min-h-11 w-full basis-full rounded-lg border border-border bg-panel px-2.5 text-meta text-foreground placeholder:text-ink-3"
+        className="min-h-11 w-full basis-full rounded-lg border border-border bg-panel px-2.5 text-body text-foreground placeholder:text-ink-3 md:text-meta"
       />
     </div>
   )

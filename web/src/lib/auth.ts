@@ -105,8 +105,16 @@ class BrowserAuthStore {
 
   async refresh(): Promise<AuthSnapshot> {
     this.set({ ...this.snapshot, status: 'loading', error: null })
+    // A stalled session request must not hold the app on the blank loading
+    // screen forever: bound it, and let the catch below land on the same
+    // 'error' state as any other failed check.
+    const ctrl = new AbortController()
+    const timer = setTimeout(() => ctrl.abort(), 8000)
     try {
-      const res = await fetch('/api/auth/session', { credentials: 'include' })
+      const res = await fetch('/api/auth/session', {
+        credentials: 'include',
+        signal: ctrl.signal,
+      })
       if (!res.ok) {
         // Any non-200 (503 unconfigured, 404 on a mixed-version server,
         // a proxy error) means the accounts system did not answer: the
@@ -135,6 +143,8 @@ class BrowserAuthStore {
       }
       this.set(next)
       return next
+    } finally {
+      clearTimeout(timer)
     }
   }
 

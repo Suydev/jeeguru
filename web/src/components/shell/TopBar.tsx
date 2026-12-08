@@ -55,7 +55,7 @@ export function TopBar({
       <div className="flex items-center gap-2.5">
         <img src="/icons/icon.svg" alt="" className="size-7 rounded-md" />
         <span className="text-ui font-semibold tracking-tight">
-          JEE Notes RAG
+          jeerag
         </span>
       </div>
 

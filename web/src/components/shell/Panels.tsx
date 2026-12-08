@@ -424,7 +424,7 @@ export function PyqPracticeDialog({
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search a topic, for example rotational mechanics"
-            className="h-10 w-full rounded-lg border border-input bg-raised px-3 text-ui text-foreground outline-none transition-colors duration-state placeholder:text-ink-3 focus:border-highlight focus:ring-2 focus:ring-highlight/20"
+            className="h-10 w-full rounded-lg border border-input bg-raised px-3 text-body text-foreground outline-none transition-colors duration-state placeholder:text-ink-3 focus:border-highlight focus:ring-2 focus:ring-highlight/20 md:text-ui"
           />
         </label>
 
