@@ -597,6 +597,24 @@ function DeckPanelInner({ open, onOpenChange }: DeckPanelProps) {
           setIdx((old) => Math.min(old, Math.max(0, next.length - 1)))
           return next
         })
+        // Keep the header stats in step with the queue: the graded card is
+        // rescheduled at least a day out, so it leaves today's due count
+        // (total is unchanged — the card still exists). Mirrors doRemove.
+        setState((prev) =>
+          prev.tag === 'ready'
+            ? {
+                tag: 'ready',
+                snapshot: {
+                  ...prev.snapshot,
+                  due: prev.snapshot.due.filter((c) => c.id !== active.id),
+                  stats: {
+                    ...prev.snapshot.stats,
+                    due_today: Math.max(0, prev.snapshot.stats.due_today - 1),
+                  },
+                },
+              }
+            : prev,
+        )
         setRevealed(false)
         setConfirmRemove(false)
       } catch (e) {
