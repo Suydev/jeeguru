@@ -77,7 +77,7 @@ def _rows(db_path: Path | str | None) -> list[dict[str, Any]]:
     con.row_factory = sqlite3.Row
     try:
         return [dict(row) for row in con.execute(
-            "SELECT qid,exam,source_exam,year,paper_key,paper_title,shift,session,"
+            "SELECT qid,exam,source_exam,year,date,paper_key,paper_title,shift,session,"
             "paper,number,subject,chapter,chapter_id,topic,topic_id,type,difficulty,"
             "marks,neg_marks,gap_flags,answer_text,answer_spec_json FROM questions "
             "WHERE year >= ? AND year <= ?", (FREQ_YEAR_FROM, FREQ_YEAR_TO))]

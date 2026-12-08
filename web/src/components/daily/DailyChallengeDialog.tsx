@@ -5,10 +5,23 @@ import { QuestionText } from '@/components/question/QuestionText'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
-import { fetchDailyChallenge, fetchDrillQuestion, type DailyChallengePayload, type PyqDrillQuestion } from '@/lib/api'
+import { fetchChapterDrill, fetchDailyChallenge, fetchDrillQuestion, fetchPyqMeta, type DailyChallengePayload, type PyqChapterMeta, type PyqDrillQuestion } from '@/lib/api'
+import {
+  PER_QUESTION_MS,
+  activeChapterSitting,
+  formatClock,
+  formatDuration,
+  listChapterSittings,
+  removeChapterSitting,
+  startChapterSitting,
+  stateCounts,
+  type ChapterSitting,
+} from '@/lib/chapterChallenge'
 import { DAILY_QUESTION_COUNT, EXAM_DATE, listDailyRecords, saveDailyRecord, type DailyChallengeRecord } from '@/lib/dailyChallenge'
 import { CATCH_UP_RULE, GENERATION_RULE, badgeLedger, dailySummary, isoDay, sittingClock, xpAward } from '@/lib/dailyChallengeEngine'
 import { scoreAttempt, type MarkingTable, type PickedAnswer, type QuestionPayload } from '@/lib/pyqScorer'
+
+import { ChapterChallengeScreen } from './ChapterChallengeScreen'
 
 const MARKING: MarkingTable = {
   'jee-main': { default: {
@@ -77,8 +90,22 @@ export function DailyChallengeDialog({ open, onOpenChange }: { open: boolean; on
   const [now, setNow] = useState(0)
   const [error, setError] = useState<string | null>(null)
   const submitting = useRef(false)
+  const [chapterMeta, setChapterMeta] = useState<PyqChapterMeta[]>([])
+  const [chapterSittings, setChapterSittings] = useState<ChapterSitting[]>([])
+  const [chapterScreenId, setChapterScreenId] = useState<string | null>(null)
+  const [chapterBusy, setChapterBusy] = useState<string | null>(null)
+  const [chapterError, setChapterError] = useState<string | null>(null)
 
   useEffect(() => { if (open) { setRecords(listDailyRecords()); if (phase !== 'sitting') setPhase('home') } }, [open])
+  useEffect(() => {
+    if (!open) return
+    setChapterSittings(listChapterSittings())
+    let cancelled = false
+    void fetchPyqMeta()
+      .then((meta) => { if (!cancelled) setChapterMeta(meta.chapterDetails) })
+      .catch(() => undefined)
+    return () => { cancelled = true }
+  }, [open ])
   const summary = useMemo(() => dailySummary(records, today), [records, today])
   const clock = sittingClock(startedAt, now)
   const q = questions[index]
@@ -121,19 +148,133 @@ export function DailyChallengeDialog({ open, onOpenChange }: { open: boolean; on
     } catch (err) { setError(err instanceof Error ? err.message : 'Challenge unavailable.'); setPhase('home') }
   }
 
+  const activeSitting = chapterSittings.find((s) => s.status === 'active') ?? null
+  const chaptersBySubject = useMemo(() => {
+    const groups = new Map<string, PyqChapterMeta[]>()
+    for (const chapter of chapterMeta) {
+      const list = groups.get(chapter.subject) ?? []
+      list.push(chapter)
+      groups.set(chapter.subject, list)
+    }
+    return [...groups.entries()]
+  }, [chapterMeta])
+  const lastResultFor = (chapterId: string) => chapterSittings
+    .filter((s) => s.status === 'submitted' && s.chapterId === chapterId)
+    .sort((a, b) => (b.submittedAt ?? 0) - (a.submittedAt ?? 0))[0] ?? null
+
+  const openChapterScreen = (sittingId: string) => {
+    setChapterScreenId(sittingId)
+    onOpenChange(false)
+  }
+
+  const beginChapter = async (chapter: PyqChapterMeta, abandonActive: boolean) => {
+    setChapterBusy(chapter.id); setChapterError(null)
+    try {
+      const queue = await fetchChapterDrill(chapter)
+      if (!queue.qids?.length) throw new Error('This chapter has no scored questions in the bank yet.')
+      if (queue.qids.length !== chapter.count) {
+        throw new Error(`The bank served ${queue.qids.length} of ${chapter.count} questions for this chapter — refusing a partial sitting.`)
+      }
+      if (abandonActive) {
+        const active = activeChapterSitting()
+        if (active) removeChapterSitting(active.id)
+      }
+      const sitting = startChapterSitting({
+        chapterId: chapter.id,
+        chapterName: chapter.name,
+        subject: chapter.subject,
+        qids: queue.qids,
+        nowMs: Date.now(),
+      })
+      setChapterSittings(listChapterSittings())
+      openChapterScreen(sitting.id)
+    } catch (err) {
+      setChapterError(err instanceof Error ? err.message : 'Could not start this chapter challenge.')
+    } finally {
+      setChapterBusy(null)
+    }
+  }
+
+  const startChapter = (chapter: PyqChapterMeta) => {
+    const active = activeChapterSitting()
+    if (active && active.chapterId === chapter.id) { openChapterScreen(active.id); return }
+    if (active) {
+      if (!window.confirm(`You have an unfinished ${active.chapterName} sitting. Starting ${chapter.name} discards it. Continue?`)) return
+      void beginChapter(chapter, true)
+      return
+    }
+    void beginChapter(chapter, false)
+  }
+
+  const discardActive = () => {
+    const active = activeChapterSitting()
+    if (!active) return
+    if (!window.confirm(`Discard the unfinished ${active.chapterName} sitting? Its answers will be lost.`)) return
+    removeChapterSitting(active.id)
+    setChapterSittings(listChapterSittings())
+  }
+
+  const retakeChapter = (sitting: ChapterSitting) => {
+    const chapter = chapterMeta.find((c) => c.id === sitting.chapterId)
+      ?? { id: sitting.chapterId, name: sitting.chapterName, subject: sitting.subject, count: sitting.qids.length }
+    setChapterScreenId(null)
+    void beginChapter(chapter, false)
+  }
+
   const latest = records.find((r) => r.date === today)
   const earned = badgeLedger(records).filter((b) => b.earned)
   const answer = q ? answers[q.qid] ?? '' : ''
 
-  return <Dialog open={open} onOpenChange={(next) => { if (!next && phase === 'sitting' && !window.confirm('Leave this sitting? The 30-minute timer will not be saved.')) return; onOpenChange(next) }}>
+  return <><Dialog open={open} onOpenChange={(next) => { if (!next && phase === 'sitting' && !window.confirm('Leave this sitting? The 30-minute timer will not be saved.')) return; onOpenChange(next) }}>
     <DialogContent className="max-h-[92dvh] overflow-y-auto sm:max-w-3xl">
       <DialogHeader><DialogTitle className="flex items-center gap-2"><CalendarDays className="size-4 text-highlight" />99 Percentile Challenge</DialogTitle><DialogDescription>One honest sitting. 20 bank questions. 30 minutes.</DialogDescription></DialogHeader>
 
       {(phase === 'home' || phase === 'loading') && <div className="space-y-5">
         <div className="grid grid-cols-3 gap-2"><Stat icon={<Award className="size-4" />} value={`${summary.xp}`} label="real XP" /><Stat icon={<Flame className="size-4" />} value={`${summary.streak.current}`} label="day streak" /><Stat icon={<Timer className="size-4" />} value="30:00" label="hard limit" /></div>
+        {activeSitting && (() => {
+          const counts = stateCounts(activeSitting)
+          const leftMs = activeSitting.startedAt + activeSitting.durationMs - Date.now()
+          return <div className="flex flex-wrap items-center gap-3 rounded-xl border border-highlight/40 bg-highlight/10 p-4" data-testid="chapter-resume-banner">
+            <div className="min-w-0 flex-1">
+              <strong className="text-ui">Unfinished sitting — {activeSitting.chapterName}</strong>
+              <p className="text-meta text-ink-3">
+                {counts.answered + counts.answeredMarked} of {activeSitting.qids.length} answered ·{' '}
+                {leftMs > 0
+                  ? <>{formatClock(leftMs)} left of {formatDuration(activeSitting.durationMs)}</>
+                  : <>time has run out — resume to see your result</>}
+              </p>
+            </div>
+            <Button onClick={() => openChapterScreen(activeSitting.id)}>Resume sitting</Button>
+            <Button variant="outline" onClick={discardActive}>Discard</Button>
+          </div>
+        })()}
         <div className="rounded-xl border border-border bg-panel p-4"><p className="text-ui text-ink-2">{GENERATION_RULE}</p><p className="mt-2 text-meta text-ink-3">{CATCH_UP_RULE}</p><p data-testid="streak-rule" className="mt-2 text-meta text-ink-3">{summary.streak.rule}</p></div>
         <Grid records={records} today={today} />
         <section><h3 className="mb-2 text-ui font-semibold">Badges · {earned.length}/10 earned from your record</h3><div className="grid grid-cols-2 gap-2 sm:grid-cols-5">{summary.badges.map((badge) => <div key={badge.id} title={badge.requirement} className={`rounded-lg border p-2 text-center ${badge.earned ? 'border-highlight/40 bg-highlight/10 text-foreground' : 'border-border bg-panel text-ink-3'}`}>{badge.earned ? <Award className="mx-auto size-4 text-highlight" /> : <LockKeyhole className="mx-auto size-4" />}<span className="mt-1 block text-meta">{badge.name}</span></div>)}</div></section>
+        <section aria-label="Chapter challenge">
+          <h3 className="text-ui font-semibold">Chapter challenge — the whole chapter, exam-hall style</h3>
+          <p className="mt-1 text-meta text-ink-3">Pick one chapter and sit every one of its PYQs — JEE Main and Advanced together — at 3 minutes per question, with the NTA question palette. Progress saves as you answer; close the tab and resume the same sitting.</p>
+          {chapterError && <p role="alert" className="mt-2 text-ui text-error">{chapterError}</p>}
+          {chaptersBySubject.map(([subject, chapters]) => <div key={subject} className="mt-3">
+            <h4 className="text-meta font-semibold uppercase tracking-wide text-ink-3">{subject === 'physics' ? 'Physics' : subject === 'chemistry' ? 'Chemistry' : subject === 'mathematics' ? 'Mathematics' : subject}</h4>
+            <div className="mt-2 grid gap-2">
+              {chapters.map((chapter) => {
+                const last = lastResultFor(chapter.id)
+                const isActiveHere = activeSitting?.chapterId === chapter.id
+                return <div key={chapter.id} className="flex flex-wrap items-center gap-3 rounded-lg border border-border bg-panel p-3" data-chapter-row={chapter.id}>
+                  <div className="min-w-0 flex-1">
+                    <strong className="text-ui">{chapter.name}</strong>
+                    <p className="text-meta text-ink-3">{chapter.count} questions · {formatDuration(chapter.count * PER_QUESTION_MS)} at 3 min per question{last?.result ? ` · last sitting ${last.result.score}/${last.result.maxScore} marks` : ''}</p>
+                  </div>
+                  <Button variant={isActiveHere ? 'default' : 'outline'} disabled={chapterBusy !== null} onClick={() => startChapter(chapter)}>
+                    {chapterBusy === chapter.id ? 'Building sitting…' : isActiveHere ? 'Resume' : last ? 'Retake chapter' : 'Start chapter test'}
+                  </Button>
+                </div>
+              })}
+            </div>
+          </div>)}
+          {!chapterMeta.length && <p className="mt-2 text-meta text-ink-3">Loading the chapter list…</p>}
+        </section>
         {error && <p role="alert" className="text-ui text-error">{error}</p>}
         {latest ? <div className="flex items-center gap-3 rounded-lg border border-success-solid/40 bg-success-solid/10 p-3"><Check className="size-5 text-success" /><div><strong className="text-ui">Today complete · +{latest.xp} XP</strong><p className="text-meta text-ink-3">{latest.correct}/20 correct · {latest.score}/{latest.maxScore} marks</p></div></div> : <Button disabled={phase === 'loading'} onClick={() => void start()} className="w-full">{phase === 'loading' ? 'Building today’s sitting…' : 'Start today’s challenge'}</Button>}
       </div>}
@@ -148,4 +289,6 @@ export function DailyChallengeDialog({ open, onOpenChange }: { open: boolean; on
       {phase === 'result' && latest && <div className="space-y-5 text-center"><Award className="mx-auto size-10 text-highlight" /><div><h2 className="font-serif text-2xl font-semibold">Sitting complete</h2><p className="mt-1 text-ui text-ink-2">{latest.correct}/20 correct · {latest.score}/{latest.maxScore} marks</p><strong data-testid="xp-earned" className="mt-3 block font-mono text-3xl text-highlight">+{latest.xp} XP</strong><p className="text-meta text-ink-3">{xpAward(today, isoDay(latest.completedAt), latest.correct).note}</p></div><div className="grid grid-cols-2 gap-2"><Stat icon={<Award className="size-4" />} value={`${summary.xp}`} label="total XP" /><Stat icon={<Flame className="size-4" />} value={`${summary.streak.current}`} label="day streak" /></div><Grid records={records} today={today} /><Button onClick={() => setPhase('home')}>View record and badges</Button></div>}
     </DialogContent>
   </Dialog>
+  {chapterScreenId && <ChapterChallengeScreen sittingId={chapterScreenId} onExit={() => { setChapterScreenId(null); setChapterSittings(listChapterSittings()) }} onRetake={retakeChapter} />}
+  </>
 }

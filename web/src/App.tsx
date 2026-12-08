@@ -12,6 +12,7 @@ import {
   resolveRoute,
 } from '@/lib/routeGuard'
 import { configureAccountDeck } from '@/lib/deckStore'
+import { configureChapterChallengeAccount } from '@/lib/chapterChallenge'
 import { configureDailyChallengeAccount } from '@/lib/dailyChallenge'
 import { configureConceptCards } from '@/lib/conceptCardStore'
 
@@ -104,6 +105,7 @@ export default function App() {
   useLayoutEffect(() => {
     configureAccountDeck(accountId)
     configureDailyChallengeAccount(accountId)
+    configureChapterChallengeAccount(accountId)
     configureConceptCards(accountId)
   }, [accountId])
 
