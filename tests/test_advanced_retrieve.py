@@ -50,6 +50,26 @@ class AdvancedRetrievalTests(unittest.TestCase):
                     self.assertEqual(graded["label"], expected)
                     self.assertEqual(graded["should_rewrite"], expected in ("IRRELEVANT", "AMBIGUOUS"))
 
+    def test_crag_grades_all_passages_in_one_call(self):
+        # The batched grader spends exactly one LLM call however many
+        # passages it grades, and keeps the old verdict aggregation.
+        hits = [hit(page=p) for p in (1, 2, 3)]
+        reply = "1: IRRELEVANT\n2: RELEVANT\n3: AMBIGUOUS"
+        with patch.object(rag.llm, "configured", return_value=True), \
+                patch.object(rag, "_llm_chat", return_value=reply) as chat:
+            graded = rag.crag_grade_passages("question", hits, CFG)
+        self.assertEqual(chat.call_count, 1)
+        self.assertEqual([g["label"] for g in graded["grades"]],
+                         ["IRRELEVANT", "RELEVANT", "AMBIGUOUS"])
+        self.assertEqual(graded["label"], "RELEVANT")
+        self.assertFalse(graded["should_rewrite"])
+        # A dead grader (empty reply) still degrades to UNASSESSED.
+        with patch.object(rag.llm, "configured", return_value=True), \
+                patch.object(rag, "_llm_chat", return_value=""):
+            graded = rag.crag_grade_passages("question", hits, CFG)
+        self.assertEqual(graded["label"], "UNASSESSED")
+        self.assertFalse(graded["should_rewrite"])
+
     def test_empty_and_offline_are_not_relevant(self):
         self.assertEqual(rag.crag_grade_passages("q", [], CFG)["label"], "EMPTY")
         self.assertEqual(rag.crag_grade_passages("q", [hit()], CFG)["label"], "UNASSESSED")

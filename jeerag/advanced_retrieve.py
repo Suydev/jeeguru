@@ -460,21 +460,23 @@ def grade_relevance(question: str, passage: str, cfg: dict) -> int:
 # 5b. Enhanced CRAG: 3-class relevance grading (RELEVANT / AMBIGUOUS / IRRELEVANT)
 # ---------------------------------------------------------------------------
 
-CRAG_EVAL_PROMPT = """You are a relevance evaluator for a JEE notes search system.
+CRAG_BATCH_PROMPT = """You are a relevance evaluator for a JEE notes search system.
 
 Question: {question}
 
-Retrieved document:
-{document}
+Retrieved documents:
+{documents}
 
-Classify the document's relevance to answering the question.
-
-Respond with exactly one of:
+Classify EACH document's relevance to answering the question, using exactly one of:
 - RELEVANT: The document contains information that directly helps answer the question.
 - AMBIGUOUS: The document is partially relevant or tangentially related but may not fully answer.
 - IRRELEVANT: The document does not contain useful information for answering the question.
 
-Classification:"""
+Respond with exactly one line per document, in order, like:
+1: RELEVANT
+2: IRRELEVANT
+
+Classifications:"""
 
 
 CRAG_REWRITE_PROMPT = """The following question was used to search a notes corpus, but the retrieved results were not sufficiently relevant.
@@ -486,8 +488,45 @@ Rewrite this question to be more specific and likely to retrieve the correct not
 Rewritten question:"""
 
 
+_LABEL_RE = re.compile(r"\b(RELEVANT|AMBIGUOUS|IRRELEVANT)\b")
+
+
+def _parse_batch_labels(text: str, n: int) -> list[str]:
+    """Per-passage labels from one batched grader reply.
+
+    Accepts numbered lines ("1: RELEVANT") or bare label lines in passage
+    order; anything unparseable stays UNASSESSED, matching the old
+    per-call grader's treatment of a malformed reply.
+    """
+    by_index: dict[int, str] = {}
+    bare: list[str] = []
+    for line in (text or "").splitlines():
+        m = _LABEL_RE.search(line.upper())
+        if not m:
+            continue
+        idx = re.match(r"\s*(\d+)\s*[:.)-]", line)
+        if idx and 1 <= int(idx.group(1)) <= n:
+            by_index.setdefault(int(idx.group(1)), m.group(1))
+        else:
+            bare.append(m.group(1))
+    if len(by_index) == n:
+        return [by_index[i] for i in range(1, n + 1)]
+    if len(bare) == n:
+        return bare
+    if n == 1:
+        found = _LABEL_RE.findall((text or "").upper())
+        return [found[0]] if found else ["UNASSESSED"]
+    return [by_index.get(i, "UNASSESSED") for i in range(1, n + 1)]
+
+
 def crag_grade_passages(question: str, passages: list[dict], cfg: dict) -> dict:
     """CRAG-style 3-class grading of retrieved passages.
+
+    All passages are graded in ONE evaluator call (numbered documents,
+    one label line each). Grading used to spend one sequential LLM call
+    per passage, which made it the slowest in-code stage of the ask path
+    (measured 15-26 s of a 41-64 s time-to-first-token on 2026-12-08);
+    the verdict aggregation below is unchanged.
 
     Returns {"label": "RELEVANT"/"AMBIGUOUS"/"IRRELEVANT",
              "grades": [...], "should_rewrite": bool}
@@ -497,17 +536,17 @@ def crag_grade_passages(question: str, passages: list[dict], cfg: dict) -> dict:
     if not llm.configured(cfg):
         return {"label": "UNASSESSED", "grades": [], "should_rewrite": False}
 
-    grades = []
-    for h in passages[:5]:
-        text = _llm_chat(
-            [{"role": "user", "content": CRAG_EVAL_PROMPT.format(
-                question=question, document=h.get("text", "")[:1200])}],
-            cfg, temperature=0)
-        match = re.match(r"^\s*(RELEVANT|AMBIGUOUS|IRRELEVANT)\b", text.upper())
-        label = match.group(1) if match else "UNASSESSED"
-        grades.append({"file": h.get("file"), "page": h.get("page"), "label": label})
-        if label == "UNASSESSED":
-            break  # unavailable/malformed grader: do not repeat a failing call
+    graded = passages[:5]
+    documents = "\n\n".join(
+        f"Document {i}:\n{h.get('text', '')[:1200]}"
+        for i, h in enumerate(graded, 1))
+    text = _llm_chat(
+        [{"role": "user", "content": CRAG_BATCH_PROMPT.format(
+            question=question, documents=documents)}],
+        cfg, temperature=0)
+    labels = _parse_batch_labels(text, len(graded))
+    grades = [{"file": h.get("file"), "page": h.get("page"), "label": label}
+              for h, label in zip(graded, labels)]
 
     relevant = sum(1 for g in grades if g["label"] == "RELEVANT")
     ambiguous = sum(1 for g in grades if g["label"] == "AMBIGUOUS")
