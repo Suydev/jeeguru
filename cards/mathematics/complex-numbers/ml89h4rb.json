@@ -1,0 +1,50 @@
+{
+ "generationVersion": "concept-card-v1",
+ "qid": "ml89h4rb",
+ "subject": "mathematics",
+ "chapter": "Complex Numbers",
+ "topic": "Cube Roots of Unity",
+ "model": "deepseek-v4.1-flash-free",
+ "generatedAt": "2026-12-08T20:22:03.391698+00:00",
+ "card": {
+  "qid": "ml89h4rb",
+  "title": "Powers of Cube Roots of Unity",
+  "subject": "mathematics",
+  "chapter": "Complex Numbers",
+  "topic": "Cube Roots of Unity",
+  "concept": "If $x^2+x+1=0$, then $x$ is a non-real cube root of unity, so $x^3=1$ and $1+x+x^2=0$, giving $1/x=x^2$. Hence $x^k+x^{-k}=2$ when $3\\mid k$, and $x^k+x^{-k}=-1$ when $3\\nmid k$. Raising to the fourth power makes each multiple-of-3 term $16$ and every other term $1$, so count each type before summing.",
+  "callout": {
+   "title": "Key Tests",
+   "lines": [
+    "$x^2+x+1=0\\Rightarrow x=\\omega,\\ \\omega^3=1$",
+    "$1+\\omega+\\omega^2=0$",
+    "$3\\mid k:\\ x^k+x^{-k}=2$",
+    "$3\\nmid k:\\ x^k+x^{-k}=-1$"
+   ]
+  },
+  "asks": [
+   {
+    "pattern": "A long sum $\\sum_{k=1}^{n}(x^k+x^{-k})^4$",
+    "move": "Split $k$ into multiples of $3$ and non-multiples; multiples contribute $2^4=16$, the rest contribute $(-1)^4=1$."
+   },
+   {
+    "pattern": "A high power such as $x^{25}$ or $x^{50}$",
+    "move": "Reduce the exponent modulo $3$ using $x^3=1$ before combining with its reciprocal."
+   },
+   {
+    "pattern": "An expression containing $1/x$",
+    "move": "Replace $1/x$ by $x^2$ since $x^3=1$."
+   },
+   {
+    "pattern": "Counting terms from $1$ to $25$",
+    "move": "Count $\\lfloor 25/3\\rfloor=8$ multiples of $3$, leaving $25-8=17$ non-multiples."
+   }
+  ],
+  "remember": [
+   "Do not assume $x^k+x^{-k}=2$ for every $k$; it holds only when $3\\mid k$.",
+   "For $3\\nmid k$, the value is $-1$, whose fourth power is $1$, not $2^4$.",
+   "Count exactly $8$ multiples of $3$ up to $25$, not $9$ or a rounded value.",
+   "Do not substitute $x=1$; $x=1$ does not satisfy $x^2+x+1=0$."
+  ]
+ }
+}
