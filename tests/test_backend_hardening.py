@@ -83,6 +83,37 @@ class PyqChoiceParseTests(unittest.TestCase):
         self.assertNotIn("PYQ-CHOICE", clean)
 
 
+class PyqDisplayRecordTests(unittest.TestCase):
+    """The practice card must show the bank's full worked solution.
+
+    Candidates gathered through the agent teacher's tools pass through
+    tools.execute's payload cap, which trims every string to 300 chars
+    for the model's context (a 1,352-char solution arrived at the card
+    cut mid-word). webapp._full_pyq_records re-reads the chosen picks
+    from the bank so the card never renders the capped copy."""
+
+    FULL = {"qid": "bank-a", "solution_text": "s" * 900, "stem_text": "stem"}
+    CAPPED = {"qid": "bank-a", "solution_text": "s" * 300 + "…"}
+
+    def swap(self, chosen, full):
+        with patch("jeerag.pyq_bank.get_question", return_value=full) as get, \
+             patch("jeerag.retrieve.db_path", return_value=Path("unused.db")):
+            out = webapp._full_pyq_records(chosen)
+        return out, get
+
+    def test_capped_candidate_is_replaced_by_full_bank_record(self):
+        out, get = self.swap([dict(self.CAPPED)], dict(self.FULL))
+        self.assertEqual(out[0]["solution_text"], "s" * 900)
+        get.assert_called_once_with("bank-a", db_path=Path("unused.db"))
+
+    def test_failed_lookup_keeps_the_candidate(self):
+        out, _ = self.swap([dict(self.CAPPED)], None)
+        self.assertEqual(out, [self.CAPPED])
+
+    def test_empty_choice_stays_empty(self):
+        self.assertEqual(webapp._full_pyq_records([]), [])
+
+
 class AnswerRouteChoiceTests(unittest.TestCase):
     def handler(self):
         webapp._answer_cache_clear()

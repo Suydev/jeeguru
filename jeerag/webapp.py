@@ -767,6 +767,30 @@ def parse_pyq_choice(answer: str, candidates: list):
     chosen = [c for c in candidates if c.get("qid") in named]
     return clean, chosen
 
+
+def _full_pyq_records(chosen: list) -> list:
+    """Swap chosen candidates for their full bank records before display.
+
+    Candidates gathered through the agent teacher's tools passed through
+    tools.execute's payload cap, which trims every string to 300 chars
+    for the model's context — the card then rendered a worked solution
+    cut mid-word. The cap is right for the prompt and wrong for display,
+    so each pick is re-read from the bank by qid; a failed lookup keeps
+    the candidate rather than dropping the card."""
+    if not chosen:
+        return chosen
+    from . import pyq_bank
+    out = []
+    for c in chosen:
+        full = None
+        try:
+            full = pyq_bank.get_question(str(c.get("qid")),
+                                         db_path=retrieve.db_path())
+        except Exception:
+            full = None
+        out.append(full or c)
+    return out
+
 def _max_tokens(cfg: dict):
     """``llm_max_tokens`` from config as int | None."""
     mt = cfg.get("llm_max_tokens")
@@ -1002,6 +1026,15 @@ class Handler(BaseHTTPRequestHandler):
             from . import pyq_drill
             self._json(pyq_drill.get_meta(retrieve.db_path()),
                        cache_control="public, max-age=300, s-maxage=300")
+        elif u.path == "/api/pyq/daily-challenge":
+            # Deterministic bank-derived sitting. There is no backend record:
+            # the date is the complete, account-independent generation seed.
+            from datetime import date
+            from . import daily_challenge
+            challenge_date = daily_challenge.request_date(
+                parse_qs(u.query), date.today().isoformat())
+            self._json(daily_challenge.generate(challenge_date, retrieve.db_path()),
+                       cache_control="private, max-age=60")
         elif u.path == "/api/pyq/drill":
             from . import pyq_drill
             try:
@@ -1496,6 +1529,7 @@ class Handler(BaseHTTPRequestHandler):
             raw = "".join(
                 mgr.chat(messages, temp, _max_tokens(cfg))).strip()
             clean, chosen = parse_pyq_choice(raw, pyq)
+            chosen = _full_pyq_records(chosen)
             out["answer"] = clean
             out["pyq_candidates"] = pyq
             out["pyq"] = chosen
@@ -1736,6 +1770,7 @@ class Handler(BaseHTTPRequestHandler):
 
             full = "".join(answer_parts)
             clean, chosen = parse_pyq_choice(full, pyq)
+            chosen = _full_pyq_records(chosen)
             if cache_key and stream_ok and clean.strip():
                 cache_ctx = {**res, "pyq": chosen,
                              "pyq_candidates": pyq}
