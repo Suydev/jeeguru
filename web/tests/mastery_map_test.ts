@@ -27,7 +27,7 @@ const attempts: DrillAttemptRecord[] = Array.from({ length: 10 }, (_, i) => ({
 const tiles = buildMasteryTiles(chapters, aggregateDrillStats(attempts).chapters)
 const e = tiles.find((tile) => tile.id === electro.id)!
 const t = tiles.find((tile) => tile.id === thermo.id)!
-test('meta total is true 19,100', () => assert.equal(meta.total, 19100))
+test('meta total is true 19,216', () => assert.equal(meta.total, 19216))
 test('one tile per meta chapter', () => assert.equal(tiles.length, chapters.length))
 test('Electrostatics 7/10 is 70%', () => { assert.equal(e.label, '70%'); assert.equal(e.attempted, 10) })
 test('Electrostatics uses true meta bank count', () => assert.equal(e.bankCount, electro.count))

@@ -27,7 +27,7 @@ export interface PanelsMountProps {
   onConceptSheetChange: (open: boolean) => void
   onAskPyq: (question: string, walkAfterAnswer: boolean) => void
   onStartDrill: (chapter: import('@/lib/api').PyqChapterMeta) => void
-  onAttemptPyq?: (qids: string[], startIndex: number) => void
+  onAttemptPyq?: (qids: string[], startIndex: number, title?: string) => void
   onPastChatsChange: (open: boolean) => void
   statsOpen: boolean
   onStatsChange: (open: boolean) => void

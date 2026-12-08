@@ -120,6 +120,7 @@ def get_meta(db_path: Path | str | None = None) -> dict[str, Any]:
     try:
         rows = [dict(row) for row in con.execute(
             "SELECT exam,subject,chapter,chapter_id,topic,year,type,difficulty,"
+            "paper_key,paper_title,date,"
             "gap_flags,answer_text,answer_spec_json FROM questions")]
     finally:
         con.close()
@@ -164,11 +165,39 @@ def get_meta(db_path: Path | str | None = None) -> dict[str, Any]:
             "subject": subject,
             "count": count,
         })
+    # Paper catalogue: one entry per distinct paper_key, scored counts only,
+    # so a year -> papers browse serves exactly what a paper drill serves.
+    paper_groups: dict[str, dict[str, Any]] = {}
+    for row in scored:
+        key = str(row.get("paper_key") or "").strip()
+        if not key:
+            continue
+        entry = paper_groups.get(key)
+        if entry is None:
+            entry = paper_groups[key] = {
+                "paperKey": key,
+                "paperTitle": str(row.get("paper_title") or "").strip(),
+                "exam": str(row.get("exam") or "").strip(),
+                "year": row.get("year"),
+                "date": row.get("date"),
+                "count": 0,
+            }
+        entry["count"] += 1
+        if not entry["date"] and row.get("date"):
+            entry["date"] = row["date"]
+        if not entry["paperTitle"] and row.get("paper_title"):
+            entry["paperTitle"] = str(row["paper_title"]).strip()
+    papers = sorted(
+        paper_groups.values(),
+        key=lambda p: (-(p["year"] or 0), str(p["date"] or "9999"),
+                       str(p["paperTitle"]).casefold()),
+    )
     return {
         "total": len(rows),
         "scoredTotal": len(scored),
         "unscoredTotal": len(rows) - len(scored),
         "breakdowns": breakdowns,
+        "papers": papers,
         "rawBreakdowns": raw,
         "exams": breakdowns["exam"],
         "subjects": breakdowns["subject"],
@@ -244,6 +273,9 @@ def _normalise_request(request: Mapping[str, Any], con: sqlite3.Connection) -> d
     include = _first(merged, "includeGapRecords", "includeUnscored", "include_gaps")
     exclude = _first(merged, "excludeGapRecords", "excludeUnscored")
     out["includeGapRecords"] = _bool(include, False) if include is not None else not _bool(exclude, True)
+    facets = _first(merged, "facets")
+    if facets is not None:
+        out["facets"] = _bool(facets, False)
     if mode == "mixed":
         out.setdefault("exam", ["jee-main", "jee-advanced"])
         if "years" not in out and "yearRange" not in out:
@@ -303,7 +335,7 @@ def _marking_from_payload(payload: Mapping[str, Any]) -> dict[str, Any]:
 def _light(row: Mapping[str, Any], unscored: bool) -> dict[str, Any]:
     return {
         "qid": row["qid"], "exam": row["exam"], "sourceExam": row["source_exam"] or row["exam"],
-        "year": row["year"], "paperKey": row["paper_key"], "paperTitle": row["paper_title"],
+        "year": row["year"], "date": row["date"], "paperKey": row["paper_key"], "paperTitle": row["paper_title"],
         "shift": row["shift"], "session": row["session"], "paper": row["paper"],
         "number": row["number"], "subject": row["subject"], "chapter": row["chapter"],
         "chapterId": row["chapter_id"], "topic": row["topic"], "topicId": row["topic_id"],
@@ -321,7 +353,7 @@ def get_drill(request: Mapping[str, Any] | None = None, db_path: Path | str | No
         filters = _normalise_request(request or {}, con)
         where, params = _where(filters)
         rows = [dict(row) for row in con.execute(
-            "SELECT qid,exam,source_exam,year,paper_key,paper_title,shift,session,"
+            "SELECT qid,exam,source_exam,year,date,paper_key,paper_title,shift,session,"
             "paper,number,subject,chapter,chapter_id,topic,topic_id,type,difficulty,"
             "marks,neg_marks,gap_flags,answer_text,answer_spec_json FROM questions" + where +
             " ORDER BY year ASC, COALESCE(paper,0) ASC, paper_key ASC, number ASC, qid ASC", params)]
@@ -342,10 +374,18 @@ def get_drill(request: Mapping[str, Any] | None = None, db_path: Path | str | No
     if filters.get("order") == "recent":
         tagged.sort(key=lambda pair: (-int(pair[0]["year"] or 0), pair[0]["qid"]))
     available = len(tagged)
+    facets = None
+    if filters.get("facets"):
+        # Exact per-dimension counts over the very set this response serves
+        # (after scored filtering, before limit), so filter UIs never drift
+        # from the drill itself.
+        facet_rows = [row for row, _unscored in tagged]
+        facets = {field: _count(facet_rows, field) for field in
+                  ("exam", "subject", "chapter", "topic", "year", "type", "difficulty")}
     if filters.get("limit"):
         tagged = tagged[:filters["limit"]]
     questions = [_light(row, unscored) for row, unscored in tagged]
-    return {
+    payload = {
         "mode": filters["mode"],
         "filters": {key: value for key, value in filters.items() if key != "mode"},
         "total": len(questions),
@@ -353,6 +393,9 @@ def get_drill(request: Mapping[str, Any] | None = None, db_path: Path | str | No
         "qids": [q["qid"] for q in questions],
         "questions": questions,
     }
+    if facets is not None:
+        payload["facets"] = facets
+    return payload
 
 
 def _image_base() -> str:

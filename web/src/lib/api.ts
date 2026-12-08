@@ -304,10 +304,23 @@ export interface PyqChapterMeta {
   count: number
 }
 
+export interface PyqPaperMeta {
+  paperKey: string
+  paperTitle: string
+  exam: string
+  year: number
+  date: string | null
+  count: number
+}
+
 export interface PyqMeta {
   total: number
   scoredTotal: number
   chapterDetails: PyqChapterMeta[]
+  /** Scored bank counts by dimension (exam/subject/chapter/topic/year/type/difficulty). */
+  breakdowns: Record<string, Record<string, number>>
+  /** One entry per real exam paper in the bank, newest year first. */
+  papers: PyqPaperMeta[]
 }
 
 export async function fetchPyqMeta(signal?: AbortSignal): Promise<PyqMeta> {
@@ -321,6 +334,8 @@ export async function fetchPyqMeta(signal?: AbortSignal): Promise<PyqMeta> {
     scoredTotal?: number
     chapterDetails?: PyqChapterMeta[]
     chapters?: Record<string, number>
+    breakdowns?: Record<string, Record<string, number>>
+    papers?: PyqPaperMeta[]
   }
   const chapterDetails = Array.isArray(body.chapterDetails)
     ? body.chapterDetails
@@ -334,6 +349,8 @@ export async function fetchPyqMeta(signal?: AbortSignal): Promise<PyqMeta> {
     total: Number(body.total) || 0,
     scoredTotal: Number(body.scoredTotal) || 0,
     chapterDetails,
+    breakdowns: body.breakdowns ?? {},
+    papers: Array.isArray(body.papers) ? body.papers : [],
   }
 }
 
@@ -419,8 +436,17 @@ export interface PyqDrillRow {
   topicId?: string
   exam?: string
   year?: number
+  date?: string | null
   paperKey?: string
+  paperTitle?: string
+  shift?: string | null
+  session?: number | null
+  number?: number | null
   type?: string
+  difficulty?: string | null
+  marks?: number | null
+  negMarks?: number | null
+  unscored?: boolean
 }
 
 export interface PyqDrillQueue {
@@ -429,6 +455,8 @@ export interface PyqDrillQueue {
   available: number
   qids: string[]
   questions: PyqDrillRow[]
+  /** Exact per-dimension counts over the served set (only when requested). */
+  facets?: Record<string, Record<string, number>>
 }
 
 export interface PyqDrillQuestion extends PyqDrillRow {
@@ -462,6 +490,58 @@ export async function fetchChapterDrill(chapter: PyqChapterMeta, signal?: AbortS
   })
   if (!res.ok) throw new Error(`PYQ drill failed (${res.status})`)
   return (await res.json()) as PyqDrillQueue
+}
+
+/** Tag filters the drill API can combine freely (browse / paper / set views). */
+export interface PyqFilterSet {
+  exam?: string[]
+  subject?: string[]
+  years?: number[]
+  chapterId?: string
+  topicId?: string
+  /** Topic by bank name (topic ids are not a slug of the name for every row). */
+  topic?: string
+  paperKey?: string
+  type?: string[]
+  difficulty?: string[]
+}
+
+/**
+ * One drill-API call for any filter combination. With `facets`, the
+ * response also carries exact per-dimension counts over the served set;
+ * with `limit: 1` that makes a cheap, always-exact match counter.
+ */
+export async function fetchDrillQueue(
+  filters: PyqFilterSet,
+  opts?: { facets?: boolean; limit?: number },
+  signal?: AbortSignal,
+): Promise<PyqDrillQueue> {
+  const params = new URLSearchParams({ mode: filters.paperKey ? 'paper' : 'exam' })
+  for (const value of filters.exam ?? []) params.append('exam', value)
+  for (const value of filters.subject ?? []) params.append('subject', value)
+  for (const value of filters.years ?? []) params.append('years', String(value))
+  if (filters.chapterId) params.set('chapterId', filters.chapterId)
+  if (filters.topicId) params.set('topicId', filters.topicId)
+  if (filters.topic) params.set('topic', filters.topic)
+  if (filters.paperKey) params.set('paperKey', filters.paperKey)
+  for (const value of filters.type ?? []) params.append('type', value)
+  for (const value of filters.difficulty ?? []) params.append('difficulty', value)
+  if (opts?.facets) params.set('facets', '1')
+  if (opts?.limit) params.set('limit', String(opts.limit))
+  const res = await fetch(`/api/pyq/drill?${params.toString()}`, {
+    signal,
+    headers: { accept: 'application/json' },
+  })
+  if (!res.ok) throw new Error(`PYQ drill failed (${res.status})`)
+  const body = (await res.json()) as Partial<PyqDrillQueue>
+  return {
+    mode: body.mode ?? 'exam',
+    total: Number(body.total) || 0,
+    available: Number(body.available) || 0,
+    qids: Array.isArray(body.qids) ? body.qids : [],
+    questions: Array.isArray(body.questions) ? body.questions : [],
+    facets: body.facets,
+  }
 }
 
 export async function fetchDrillQuestion(qid: string, signal?: AbortSignal): Promise<PyqDrillQuestion> {

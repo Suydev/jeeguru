@@ -1,0 +1,606 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { ChevronLeft, ChevronRight, X } from 'lucide-react'
+
+import { QuestionText } from '@/components/question/QuestionText'
+import {
+  fetchDrillQuestion,
+  fetchDrillQueue,
+  type PyqChapterMeta,
+  type PyqDrillQuestion,
+  type PyqDrillRow,
+  type PyqFilterSet,
+  type PyqMeta,
+  type PyqPaperMeta,
+} from '@/lib/api'
+import { cn } from '@/lib/utils'
+
+/**
+ * Deep browse for PYQ Practice: organise the bank by year, paper, chapter
+ * and topic, and slice it with combined tag filters. Every count shown is
+ * served by the drill API itself (meta catalogues for papers/chapters,
+ * facets for the live filtered set), and "Practice" opens the shared
+ * solver with exactly the qids the API returned for the current filters.
+ */
+
+const nf = new Intl.NumberFormat('en-IN')
+const EXAMS = [
+  { id: 'all', label: 'All exams' },
+  { id: 'jee-main', label: 'JEE Main' },
+  { id: 'jee-advanced', label: 'JEE Advanced' },
+] as const
+const SUBJECTS = [
+  { id: 'all', label: 'All subjects' },
+  { id: 'physics', label: 'Physics' },
+  { id: 'chemistry', label: 'Chemistry' },
+  { id: 'mathematics', label: 'Maths' },
+] as const
+const DIFFICULTIES = ['easy', 'medium', 'hard'] as const
+const TYPES = [
+  { id: 'mcq', label: 'MCQ' },
+  { id: 'integer', label: 'Integer' },
+  { id: 'numerical', label: 'Numerical' },
+] as const
+const PAGE_SIZE = 50
+
+export function examLabel(exam?: string | null): string {
+  if (exam === 'jee-main') return 'JEE Main'
+  if (exam === 'jee-advanced') return 'JEE Advanced'
+  return exam ?? ''
+}
+
+export function fmtDate(iso?: string | null): string {
+  if (!iso) return ''
+  const d = new Date(iso)
+  if (Number.isNaN(d.getTime())) return ''
+  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
+}
+
+function cap(s?: string | null): string {
+  return s ? s.charAt(0).toUpperCase() + s.slice(1) : ''
+}
+
+/** The identity line every question carries: where it is from, what it is. */
+export function identityParts(q: {
+  chapter?: string | null
+  topic?: string | null
+  difficulty?: string | null
+  type?: string | null
+  marks?: number | null
+  negMarks?: number | null
+}): string[] {
+  const parts: string[] = []
+  if (q.chapter) parts.push(q.chapter)
+  if (q.topic && q.topic !== q.chapter) parts.push(q.topic)
+  if (q.difficulty) parts.push(cap(q.difficulty))
+  if (q.type) parts.push(q.type.toUpperCase())
+  if (q.marks != null) parts.push(q.negMarks ? `+${q.marks}/−${Math.abs(q.negMarks)}` : `${q.marks} marks`)
+  return parts
+}
+
+function Chip({
+  active,
+  onClick,
+  children,
+  label,
+}: {
+  active?: boolean
+  onClick: () => void
+  children: React.ReactNode
+  label?: string
+}) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      aria-pressed={active}
+      onClick={onClick}
+      className={cn(
+        'h-8 flex-none rounded-full border px-3 text-ui transition-colors duration-state',
+        active
+          ? 'border-highlight bg-highlight font-medium text-on-highlight'
+          : 'border-border bg-panel text-ink-2 hover:border-border-strong hover:text-foreground',
+      )}
+    >
+      {children}
+    </button>
+  )
+}
+
+function QuestionRow({
+  row,
+  position,
+  showPaper,
+  onAttemptHere,
+}: {
+  row: PyqDrillRow
+  position: number
+  showPaper: boolean
+  onAttemptHere: () => void
+}) {
+  const [open, setOpen] = useState(false)
+  const [full, setFull] = useState<PyqDrillQuestion | null>(null)
+  const [loadError, setLoadError] = useState(false)
+  useEffect(() => {
+    if (!open || full) return
+    const ctrl = new AbortController()
+    setLoadError(false)
+    fetchDrillQuestion(row.qid, ctrl.signal)
+      .then(setFull)
+      .catch(() => {
+        if (!ctrl.signal.aborted) setLoadError(true)
+      })
+    return () => ctrl.abort()
+  }, [open, full, row.qid])
+
+  const head = showPaper ? row.paperTitle || row.chapter || '' : row.chapter || ''
+  const sub = identityParts(row).join(' · ')
+  return (
+    <div className="rounded-xl border border-border bg-panel" data-pyq-row={row.qid}>
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
+        className="flex w-full items-center gap-3 p-3 text-left"
+      >
+        <span className="flex size-8 flex-none items-center justify-center rounded-lg border border-border bg-raised text-meta font-semibold text-ink-2 tabular-nums">
+          {position}
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block truncate text-ui font-medium text-foreground">{head}</span>
+          {sub && <span className="block truncate text-meta text-ink-3">{sub}</span>}
+        </span>
+        <ChevronRight className={cn('size-4 flex-none text-ink-3 transition-transform duration-state', open && 'rotate-90')} />
+      </button>
+      {open && (
+        <div className="border-t border-border p-3">
+          {!full && !loadError && <p className="text-ui text-ink-3">Loading the full question…</p>}
+          {loadError && <p className="text-ui text-error">Could not load this question.</p>}
+          {full && (
+            <>
+              <p className="text-meta font-medium tracking-[0.08em] text-ink-3 uppercase">
+                {[examLabel(full.exam), full.year, fmtDate(full.date), full.paperTitle]
+                  .filter(Boolean)
+                  .join(' · ')}
+              </p>
+              <p className="mt-1 text-meta text-ink-3">{identityParts(full).join(' · ')}</p>
+              <div className="mt-3 rounded-lg border border-border bg-raised p-3 text-ui text-ink-2">
+                <QuestionText text={full.stemHtml || full.stemText} />
+              </div>
+              {full.options.length > 0 && (
+                <ul className="mt-2 space-y-1.5 text-ui text-ink-2">
+                  {full.options.map((o) => (
+                    <li key={o.id} className="flex gap-2 rounded-lg border border-border bg-raised px-3 py-2">
+                      <span className="font-medium text-ink-3">({o.id})</span>
+                      <QuestionText text={o.textPlain || o.text} className="flex-1" />
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <div className="mt-3">
+                <button
+                  type="button"
+                  onClick={onAttemptHere}
+                  className="h-9 rounded-lg bg-highlight px-4 text-ui font-medium text-on-highlight transition-colors duration-state hover:bg-highlight-hover"
+                >
+                  Attempt question
+                </button>
+              </div>
+            </>
+          )}
+        </div>
+      )}
+    </div>
+  )
+}
+
+type View =
+  | { kind: 'home' }
+  | { kind: 'year'; year: number }
+  | { kind: 'paper'; paper: PyqPaperMeta }
+  | { kind: 'set'; title: string; filters: PyqFilterSet; chapter?: PyqChapterMeta }
+
+export default function PyqBrowse({
+  meta,
+  yearsFallback,
+  onStartDrill,
+  onAttempt,
+}: {
+  meta: PyqMeta | null
+  yearsFallback: { year: number; count: number }[]
+  onStartDrill: (chapter: PyqChapterMeta) => void
+  onAttempt: (qids: string[], startIndex: number, title?: string) => void
+}) {
+  const [exam, setExam] = useState<string>('all')
+  const [subject, setSubject] = useState<string>('all')
+  const [difficulties, setDifficulties] = useState<string[]>([])
+  const [types, setTypes] = useState<string[]>([])
+  const [view, setView] = useState<View>({ kind: 'home' })
+  const [facets, setFacets] = useState<{ available: number; facets?: Record<string, Record<string, number>> } | null>(null)
+  const [queue, setQueue] = useState<{ qids: string[]; questions: PyqDrillRow[]; available: number } | null>(null)
+  const [queueLoading, setQueueLoading] = useState(false)
+  const [shown, setShown] = useState(PAGE_SIZE)
+  const [practising, setPractising] = useState(false)
+  const practiceSeq = useRef(0)
+
+  const baseFilters = useMemo<PyqFilterSet>(() => {
+    const f: PyqFilterSet = {}
+    if (exam !== 'all') f.exam = [exam]
+    if (subject !== 'all') f.subject = [subject]
+    if (difficulties.length) f.difficulty = difficulties
+    if (types.length) f.type = types
+    return f
+  }, [exam, subject, difficulties, types])
+
+  const effectiveFilters = useMemo<PyqFilterSet>(() => {
+    if (view.kind === 'year') return { ...baseFilters, years: [view.year] }
+    if (view.kind === 'paper') return { ...baseFilters, paperKey: view.paper.paperKey }
+    if (view.kind === 'set') return { ...baseFilters, ...view.filters }
+    return baseFilters
+  }, [view, baseFilters])
+
+  const filtersKey = JSON.stringify(effectiveFilters)
+
+  // Live exact counts for the current filter combination.
+  useEffect(() => {
+    const ctrl = new AbortController()
+    const timer = window.setTimeout(() => {
+      fetchDrillQueue(effectiveFilters, { facets: true, limit: 1 }, ctrl.signal)
+        .then((q) => setFacets({ available: q.available, facets: q.facets }))
+        .catch(() => {
+          if (!ctrl.signal.aborted) setFacets(null)
+        })
+    }, 150)
+    return () => {
+      window.clearTimeout(timer)
+      ctrl.abort()
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [filtersKey])
+
+  // Full queue for the list views (paper / set).
+  useEffect(() => {
+    if (view.kind !== 'paper' && view.kind !== 'set') {
+      setQueue(null)
+      return
+    }
+    const ctrl = new AbortController()
+    setQueueLoading(true)
+    setShown(PAGE_SIZE)
+    fetchDrillQueue(effectiveFilters, undefined, ctrl.signal)
+      .then((q) => setQueue({ qids: q.qids, questions: q.questions, available: q.available }))
+      .catch(() => {
+        if (!ctrl.signal.aborted) setQueue({ qids: [], questions: [], available: 0 })
+      })
+      .finally(() => {
+        if (!ctrl.signal.aborted) setQueueLoading(false)
+      })
+    return () => ctrl.abort()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [filtersKey, view.kind])
+
+  const matchCount = facets?.available ?? null
+
+  const summaryTitle = (extra?: string) => {
+    const parts: string[] = []
+    if (subject !== 'all') parts.push(cap(subject))
+    if (exam !== 'all') parts.push(examLabel(exam))
+    if (view.kind === 'year') parts.push(String(view.year))
+    if (difficulties.length) parts.push(difficulties.map(cap).join('/'))
+    if (types.length) parts.push(types.map((t) => t.toUpperCase()).join('/'))
+    if (extra) parts.push(extra)
+    return parts.length ? parts.join(' · ') : 'PYQ practice'
+  }
+
+  const practice = async (filters: PyqFilterSet, title: string) => {
+    const seq = ++practiceSeq.current
+    setPractising(true)
+    try {
+      const q = await fetchDrillQueue(filters)
+      if (seq !== practiceSeq.current) return
+      if (q.qids.length) onAttempt(q.qids, 0, title)
+    } catch {
+      // The button simply re-enables; the match count above stays as-is.
+    } finally {
+      if (seq === practiceSeq.current) setPractising(false)
+    }
+  }
+
+  const toggle = (list: string[], value: string, set: (v: string[]) => void) =>
+    set(list.includes(value) ? list.filter((x) => x !== value) : [...list, value])
+
+  const yearRows = useMemo(() => {
+    const fromFacets = facets?.facets?.year
+    if (fromFacets && Object.keys(fromFacets).length) {
+      return Object.entries(fromFacets)
+        .map(([y, n]) => ({ year: Number(y), count: n }))
+        .filter((r) => r.year > 0 && r.count > 0)
+        .sort((a, b) => b.year - a.year)
+    }
+    const fromMeta = meta?.breakdowns?.year
+    if (fromMeta && Object.keys(fromMeta).length) {
+      return Object.entries(fromMeta)
+        .map(([y, n]) => ({ year: Number(y), count: n }))
+        .filter((r) => r.year > 0 && r.count > 0)
+        .sort((a, b) => b.year - a.year)
+    }
+    return yearsFallback
+  }, [facets, meta, yearsFallback])
+
+  const papersOfYear = (year: number) =>
+    (meta?.papers ?? []).filter(
+      (p) => p.year === year && (exam === 'all' || p.exam === exam),
+    )
+
+  const chapterGroups = useMemo(() => {
+    const groups = new Map<string, PyqChapterMeta[]>()
+    for (const c of meta?.chapterDetails ?? []) {
+      if (subject !== 'all' && c.subject !== subject) continue
+      const list = groups.get(c.subject) ?? []
+      list.push(c)
+      groups.set(c.subject, list)
+    }
+    return [...groups.entries()].sort((a, b) => a[0].localeCompare(b[0]))
+  }, [meta, subject])
+
+  const back = () =>
+    setView(view.kind === 'paper' ? { kind: 'year', year: view.paper.year } : { kind: 'home' })
+
+  const matchLine = (label?: string) => (
+    <div className="flex flex-wrap items-center gap-2">
+      <p className="flex-1 text-ui text-ink-2" aria-live="polite">
+        {matchCount === null
+          ? 'Counting questions…'
+          : `${nf.format(matchCount)} question${matchCount === 1 ? '' : 's'} match${label ? ` · ${label}` : ''}`}
+      </p>
+      <button
+        type="button"
+        disabled={!matchCount || practising}
+        onClick={() => void practice(effectiveFilters, view.kind === 'paper' ? view.paper.paperTitle : view.kind === 'set' ? view.title : summaryTitle())}
+        className="h-9 rounded-lg bg-highlight px-4 text-ui font-medium text-on-highlight transition-colors duration-state hover:bg-highlight-hover disabled:opacity-50"
+      >
+        {practising ? 'Preparing…' : 'Practice these'}
+      </button>
+      {view.kind === 'home' && matchCount !== null && matchCount > 0 && (
+        <button
+          type="button"
+          onClick={() => setView({ kind: 'set', title: summaryTitle(), filters: {} })}
+          className="h-9 rounded-lg border border-border-interactive px-4 text-ui text-foreground transition-colors duration-state hover:bg-raised"
+        >
+          View questions
+        </button>
+      )}
+    </div>
+  )
+
+  const topicChips = view.kind === 'set' && !view.filters.topic && facets?.facets?.topic
+    ? Object.entries(facets.facets.topic).sort((a, b) => b[1] - a[1]).slice(0, 12)
+    : []
+
+  return (
+    <div className="space-y-4" data-testid="pyq-browse">
+      {/* Filter bar: exam / subject / difficulty / type, freely combined. */}
+      <div className="space-y-2">
+        <div className="flex gap-1 rounded-lg border border-border bg-panel p-1" role="group" aria-label="Exam">
+          {EXAMS.map((e) => (
+            <button
+              key={e.id}
+              type="button"
+              aria-pressed={exam === e.id}
+              onClick={() => setExam(e.id)}
+              className={cn(
+                'h-8 flex-1 rounded-md px-2 text-ui transition-colors duration-state',
+                exam === e.id ? 'bg-highlight font-medium text-on-highlight' : 'text-ink-2 hover:text-foreground',
+              )}
+            >
+              {e.label}
+            </button>
+          ))}
+        </div>
+        <div className="flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Subject">
+          {SUBJECTS.map((s) => (
+            <Chip key={s.id} active={subject === s.id} onClick={() => setSubject(s.id)} label={s.label}>
+              {s.label}
+            </Chip>
+          ))}
+        </div>
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Difficulty and type">
+          {DIFFICULTIES.map((d) => (
+            <Chip key={d} active={difficulties.includes(d)} onClick={() => toggle(difficulties, d, setDifficulties)} label={`${cap(d)} difficulty`}>
+              {cap(d)}
+            </Chip>
+          ))}
+          <span className="mx-1 hidden border-l border-border sm:block" aria-hidden />
+          {TYPES.map((t) => (
+            <Chip key={t.id} active={types.includes(t.id)} onClick={() => toggle(types, t.id, setTypes)} label={t.label}>
+              {t.label}
+            </Chip>
+          ))}
+          {(difficulties.length > 0 || types.length > 0 || exam !== 'all' || subject !== 'all') && (
+            <button
+              type="button"
+              onClick={() => {
+                setDifficulties([])
+                setTypes([])
+                setExam('all')
+                setSubject('all')
+              }}
+              className="inline-flex h-8 items-center gap-1 rounded-full px-2 text-ui text-ink-3 transition-colors duration-state hover:text-foreground"
+            >
+              <X className="size-3.5" /> Clear filters
+            </button>
+          )}
+        </div>
+      </div>
+
+      {view.kind !== 'home' && (
+        <button
+          type="button"
+          onClick={back}
+          className="inline-flex h-8 items-center gap-1 rounded-lg border border-border-interactive px-3 text-ui text-foreground transition-colors duration-state hover:bg-raised"
+        >
+          <ChevronLeft className="size-4" /> Back
+        </button>
+      )}
+
+      {view.kind === 'home' && (
+        <>
+          {matchLine()}
+          <section aria-label="Browse by year" className="space-y-2">
+            <h3 className="text-ui font-semibold">By year</h3>
+            <ul className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-panel">
+              {yearRows.map((y) => (
+                <li key={y.year}>
+                  <button
+                    type="button"
+                    onClick={() => setView({ kind: 'year', year: y.year })}
+                    className="flex w-full items-center gap-3 p-3 text-left transition-colors duration-state hover:bg-raised"
+                  >
+                    <span className="flex-1 text-body font-semibold">{y.year}</span>
+                    <span className="text-meta text-ink-3">
+                      {papersOfYear(y.year).length > 0 && `${papersOfYear(y.year).length} papers · `}
+                      {nf.format(y.count)} questions
+                    </span>
+                    <ChevronRight className="size-4 text-ink-3" />
+                  </button>
+                </li>
+              ))}
+              {yearRows.length === 0 && <li className="p-3 text-ui text-ink-3">Loading years…</li>}
+            </ul>
+          </section>
+
+          <section aria-label="Browse by chapter" className="space-y-3">
+            <h3 className="text-ui font-semibold">By chapter</h3>
+            {chapterGroups.map(([subj, chapters]) => (
+              <div key={subj} className="space-y-1.5">
+                <p className="text-meta font-medium tracking-[0.08em] text-ink-3 uppercase">{cap(subj)}</p>
+                <ul className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-panel">
+                  {chapters.map((c) => (
+                    <li key={`${c.subject}-${c.id}`}>
+                      <button
+                        type="button"
+                        onClick={() => setView({ kind: 'set', title: c.name, filters: { chapterId: c.id, subject: [c.subject] }, chapter: c })}
+                        className="flex w-full items-center gap-3 p-3 text-left transition-colors duration-state hover:bg-raised"
+                      >
+                        <span className="flex-1 text-ui">{c.name}</span>
+                        <span className="text-meta text-ink-3">{nf.format(c.count)} questions</span>
+                        <ChevronRight className="size-4 text-ink-3" />
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+            {chapterGroups.length === 0 && <p className="text-ui text-ink-3">Loading chapters…</p>}
+          </section>
+        </>
+      )}
+
+      {view.kind === 'year' && (
+        <>
+          <h3 className="text-body font-semibold">{view.year} papers</h3>
+          {matchLine(String(view.year))}
+          <ul className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-panel">
+            {papersOfYear(view.year).map((p) => (
+              <li key={p.paperKey}>
+                <button
+                  type="button"
+                  onClick={() => setView({ kind: 'paper', paper: p })}
+                  className="flex w-full items-center gap-3 p-3 text-left transition-colors duration-state hover:bg-raised"
+                >
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-ui font-medium">{p.paperTitle}</span>
+                    <span className="block text-meta text-ink-3">
+                      {[examLabel(p.exam), fmtDate(p.date), `${nf.format(p.count)} questions`].filter(Boolean).join(' · ')}
+                    </span>
+                  </span>
+                  <ChevronRight className="size-4 flex-none text-ink-3" />
+                </button>
+              </li>
+            ))}
+            {papersOfYear(view.year).length === 0 && (
+              <li className="p-3 text-ui text-ink-3">No papers for this year in the bank yet.</li>
+            )}
+          </ul>
+        </>
+      )}
+
+      {(view.kind === 'paper' || view.kind === 'set') && (
+        <>
+          {view.kind === 'paper' ? (
+            <>
+              <h3 className="text-body font-semibold">{view.paper.paperTitle}</h3>
+              <p className="text-meta text-ink-3">
+                {[examLabel(view.paper.exam), fmtDate(view.paper.date), 'Full paper, in order'].filter(Boolean).join(' · ')}
+              </p>
+            </>
+          ) : (
+            <h3 className="text-body font-semibold">{view.title}</h3>
+          )}
+          {matchLine(
+            view.kind === 'paper' && queue && queue.available !== view.paper.count
+              ? `of ${nf.format(view.paper.count)} in this paper`
+              : undefined,
+          )}
+          {view.kind === 'set' && view.chapter && (
+            <button
+              type="button"
+              onClick={() => onStartDrill(view.chapter!)}
+              className="h-9 rounded-lg border border-border-interactive px-4 text-ui text-foreground transition-colors duration-state hover:bg-raised"
+            >
+              Open the classic chapter drill
+            </button>
+          )}
+          {view.kind === 'set' && view.filters.topic && (
+            <button
+              type="button"
+              onClick={() => setView((v) => (v.kind === 'set' ? { ...v, filters: { ...v.filters, topic: undefined } } : v))}
+              className="inline-flex h-8 items-center gap-1 rounded-full border border-highlight bg-highlight/10 px-3 text-ui text-highlight"
+            >
+              Topic: {view.filters.topic} <X className="size-3.5" /> clear
+            </button>
+          )}
+          {topicChips.length > 0 && (
+            <div className="space-y-1.5">
+              <p className="text-meta font-medium tracking-[0.08em] text-ink-3 uppercase">Narrow by topic</p>
+              <div className="flex flex-wrap gap-2">
+                {topicChips.map(([topic, count]) => (
+                  <Chip
+                    key={topic}
+                    label={topic}
+                    onClick={() => setView((v) => (v.kind === 'set' ? { ...v, filters: { ...v.filters, topic } } : v))}
+                  >
+                    {topic} · {nf.format(count)}
+                  </Chip>
+                ))}
+              </div>
+            </div>
+          )}
+          <div className="space-y-2">
+            {queueLoading && <p className="text-ui text-ink-3">Loading questions…</p>}
+            {!queueLoading && queue && queue.questions.length === 0 && (
+              <p className="text-ui text-ink-3">No questions match these filters.</p>
+            )}
+            {(queue?.questions ?? []).slice(0, shown).map((row, i) => (
+              <QuestionRow
+                key={row.qid}
+                row={row}
+                position={i + 1}
+                showPaper={view.kind === 'set'}
+                onAttemptHere={() => queue && onAttempt(queue.qids, i, view.kind === 'paper' ? view.paper.paperTitle : view.title)}
+              />
+            ))}
+            {queue && queue.questions.length > shown && (
+              <button
+                type="button"
+                onClick={() => setShown((s) => s + PAGE_SIZE)}
+                className="h-10 w-full rounded-lg border border-border-interactive text-ui text-foreground transition-colors duration-state hover:bg-raised"
+              >
+                Show more ({nf.format(queue.questions.length - shown)} remaining)
+              </button>
+            )}
+          </div>
+        </>
+      )}
+    </div>
+  )
+}

@@ -65,6 +65,12 @@ function correctOptionIds(result: ScorerResult | undefined): string[] {
   return correct?.kind === 'options' && Array.isArray(correct.value) ? correct.value.map(String) : []
 }
 
+function fmtDate(iso?: string | null): string {
+  if (!iso) return ''
+  const d = new Date(iso)
+  if (Number.isNaN(d.getTime())) return ''
+  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
+}
 function clock(ms: number): string {
   const s = Math.max(0, Math.floor(ms / 1000))
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
@@ -210,7 +216,16 @@ export default function PyqDrillScreen({ chapter, session, onExit, onWalk }: Pro
           {!queue && !error && <p className="py-20 text-center text-ui text-ink-3">Building the complete scored queue…</p>}
           {queue && !question && !error && <p className="py-20 text-center text-ui text-ink-3">Loading question {index + 1}…</p>}
           {question && <>
-            <div className="mb-4 flex flex-wrap gap-2 text-meta text-ink-3"><span>{question.paperTitle}</span><span>·</span><span>{question.topic}</span><span>·</span><span>{question.type?.toUpperCase()}</span></div>
+            <div className="mb-4" data-question-identity>
+              <p className="text-ui font-medium text-foreground">{question.paperTitle}</p>
+              <p className="mt-0.5 flex flex-wrap gap-x-2 text-meta text-ink-3">
+                {[fmtDate(question.date), question.chapter, question.topic,
+                  question.difficulty ? question.difficulty.charAt(0).toUpperCase() + question.difficulty.slice(1) : null,
+                  question.type?.toUpperCase(),
+                  question.marks != null ? (question.negMarks ? `+${question.marks}/−${Math.abs(question.negMarks)}` : `${question.marks} marks`) : null,
+                ].filter(Boolean).map((part, i) => <span key={i}>{i > 0 ? '· ' : ''}{part}</span>)}
+              </p>
+            </div>
             <article className="rounded-xl border border-border bg-panel p-4 sm:p-6"><QuestionText text={question.stemHtml || question.stemText} className="text-ui" /></article>
             {!currentChecked && skipped.has(question.qid) && <MissedConceptBlock qid={question.qid} stem={question.stemText} topic={question.topic} outcome="skipped" />}
             {question.options.length ? <div className="mt-4 grid gap-3">{question.options.map((option) => {

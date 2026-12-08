@@ -42,6 +42,7 @@ import { AttemptTimeline } from '@/components/drill/AttemptTimeline'
 import PyqDrillStatsSection from '@/components/drill/PyqDrillStatsSection'
 import MasteryMap from '@/components/drill/MasteryMap'
 import { MoreLikeThisButton } from '@/components/shell/MoreLikeThisButton'
+import PyqBrowse from '@/components/shell/PyqBrowse'
 import {
   clearProviderConfig,
   fetchProviderModels,
@@ -54,6 +55,7 @@ import {
   type ProviderFormat,
   type PyqChapterMeta,
   type PyqBankQuestion,
+  type PyqMeta,
 } from '@/lib/api'
 import type { MoreLikeThisQueue, QueuedQuestion } from '@/lib/moreLikeThis'
 import {
@@ -415,7 +417,7 @@ export function PyqPracticeDialog({
   onOpenChange: (open: boolean) => void
   onAsk: (question: string, walkAfterAnswer: boolean) => void
   onStartDrill: (chapter: PyqChapterMeta) => void
-  onAttempt?: (qids: string[], startIndex: number) => void
+  onAttempt?: (qids: string[], startIndex: number, title?: string) => void
 }) {
   const [query, setQuery] = useState('')
   const [results, setResults] = useState<PyqBankQuestion[]>([])
@@ -423,6 +425,7 @@ export function PyqPracticeDialog({
   const [error, setError] = useState<string | null>(null)
   const [mapOpen, setMapOpen] = useState(false)
   const [chapters, setChapters] = useState<PyqChapterMeta[]>([])
+  const [meta, setMeta] = useState<PyqMeta | null>(null)
 
   useEffect(() => {
     if (!open) setMapOpen(false)
@@ -432,7 +435,10 @@ export function PyqPracticeDialog({
     if (!open) return
     const ctrl = new AbortController()
     void fetchPyqMeta(ctrl.signal)
-      .then((meta) => setChapters(meta.chapterDetails))
+      .then((m) => {
+        setMeta(m)
+        setChapters(m.chapterDetails)
+      })
       .catch(() => undefined)
     return () => ctrl.abort()
   }, [open])
@@ -462,8 +468,8 @@ export function PyqPracticeDialog({
     }
   }, [open, query])
 
-  // #37 — year overview from the bank's own counts. It is an overview,
-  // not a gate: if the route fails the strip is absent and search still works.
+  // #37 — year counts from the bank's own years map. PyqBrowse prefers the
+  // meta breakdowns; this stays as its fallback when meta lacks them.
   const [years, setYears] = useState<{ year: number; count: number }[]>([])
   useEffect(() => {
     if (!open) return
@@ -600,35 +606,18 @@ export function PyqPracticeDialog({
         </label>
 
         {query.trim().length < 2 && (
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-            {['Rotational mechanics', 'Electrostatics', 'Thermodynamics', 'Calculus'].map((topic) => (
-              <button
-                key={topic}
-                type="button"
-                onClick={() => setQuery(topic)}
-                className="rounded-lg border border-border bg-panel p-3 text-left text-ui text-ink-2 transition-colors duration-state hover:border-border-strong hover:text-foreground"
-              >
-                {topic}
-              </button>
-            ))}
-          </div>
-        )}
-
-        {years.length > 0 && (
-          <ul
-            aria-label="Questions in the bank by year"
-            data-testid="pyq-year-strip"
-            className="flex gap-2 overflow-x-auto pb-1 text-meta text-ink-2"
-          >
-            {years.map((y) => (
-              <li
-                key={y.year}
-                className="flex-none rounded-full border border-border bg-panel px-3 py-1"
-              >
-                <span className="font-medium text-foreground">{y.year}</span> · {y.count}
-              </li>
-            ))}
-          </ul>
+          <PyqBrowse
+            meta={meta}
+            yearsFallback={years}
+            onStartDrill={(chapter) => {
+              onOpenChange(false)
+              onStartDrill(chapter)
+            }}
+            onAttempt={(qids, startIndex, title) => {
+              onOpenChange(false)
+              onAttempt?.(qids, startIndex, title)
+            }}
+          />
         )}
 
         <div aria-live="polite" className="space-y-3">
@@ -643,7 +632,7 @@ export function PyqPracticeDialog({
             const askText = options.length
               ? `${stem}\nOptions: ${options.map((o) => `(${o.id}) ${o.text}`).join('  ')}`
               : stem
-            const meta = [q.paper_title, q.chapter, q.topic]
+            const meta = [q.paper_title, q.year ? String(q.year) : null, q.chapter, q.topic, q.difficulty]
               .filter((x): x is string => Boolean(x && x.trim()))
               .join(' · ')
             return (

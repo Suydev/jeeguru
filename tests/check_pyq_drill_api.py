@@ -183,6 +183,42 @@ def main():
             assert code == 404, code
             ok.append("marking: m6w9o8s1 +4/-1 from record; mcq/integer/numerical payloads resolve; unknown qid 404")
 
+            # --- papers catalogue + facets + light-row dates (browse rebuild) ---
+            papers = m["papers"]
+            assert len(papers) >= 250, len(papers)
+            assert sum(p["count"] for p in papers) == m["scoredTotal"], \
+                "paper counts must sum to the scored total"
+            assert [p["year"] for p in papers] == sorted(
+                (p["year"] for p in papers), reverse=True), "papers not year-desc"
+            jan28 = next(p for p in papers if p["paperKey"] ==
+                         "jee-main-2025-online-28th-january-morning-shift")
+            assert jan28["paperTitle"] == \
+                "JEE Main 2025 (Online) 28th January Morning Shift", jan28
+            assert jan28["exam"] == "jee-main" and jan28["year"] == 2025
+            assert jan28["date"].startswith("2025-01-28"), jan28
+            code, pd = req("GET", "/api/pyq/drill?mode=paper&paperKey="
+                           "jee-main-2025-online-28th-january-morning-shift")
+            assert code == 200 and pd["total"] == jan28["count"], (code, pd.get("total"))
+            assert all(q["date"] and q["date"].startswith("2025-01-28")
+                       for q in pd["questions"]), "paper rows must carry the exam date"
+            assert all(q["paperTitle"] == jan28["paperTitle"] for q in pd["questions"])
+            code, fd = req("GET", "/api/pyq/drill?mode=exam&exam=jee-main&years=2025"
+                           "&facets=1&limit=1")
+            assert code == 200 and fd["total"] == 1, (code, fd.get("total"))
+            facets = fd["facets"]
+            assert facets["exam"] == {"jee-main": fd["available"]}, facets["exam"]
+            for field in ("subject", "chapter", "topic", "year", "type", "difficulty"):
+                assert sum(facets[field].values()) == fd["available"], field
+            code, cd = req("GET", "/api/pyq/drill?mode=exam&subject=physics&years=2023"
+                           "&exam=jee-advanced&difficulty=hard&facets=1&limit=1")
+            assert code == 200 and cd["available"] > 0, (code, cd)
+            assert sum(cd["facets"]["difficulty"].values()) == cd["available"]
+            assert set(cd["facets"]["difficulty"]) == {"hard"}, cd["facets"]["difficulty"]
+            ok.append(f"papers/facets: {len(papers)} papers sum to scoredTotal; "
+                      f"Jan-28 paper serves {pd['total']} dated rows; "
+                      f"Main-2025 facets reconcile at {fd['available']}; "
+                      f"Physics+2023+Adv+hard = {cd['available']}")
+
             # --- two-question paste regression (Q.8 must not be cut) ---
             assert len(PASTE) > 2000 and PASTE.index("Q.8") > 2000
             code, a = req("POST", "/api/answer", {"question": PASTE, "mode": "quick"}, timeout=300)

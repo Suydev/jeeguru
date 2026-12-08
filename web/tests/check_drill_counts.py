@@ -17,7 +17,8 @@ BASE = f"http://127.0.0.1:{PORT}"
 TARGETS = [
     ("Functions", "mathematics"),
     ("Electrostatics", "physics"),
-    ("Thermodynamics", "physics"),
+    # SpidR bank chapter names (the swap renamed the physics chapter).
+    ("Heat and Thermodynamics", "physics"),
     ("Thermodynamics", "chemistry"),
 ]
 
@@ -44,7 +45,7 @@ def main():
     check("mastery tile starts real drill", "onStartDrill(chapter)" in panels and "setQuery(chapter.name)" not in panels)
     check("fake drill-over-search path removed", "drillChapter" not in panels)
     check("tile renders meta count", "tile.bankCount.toLocaleString" in tile)
-    check("header and palette use served queue length", "queue?.qids.length ?? chapter.count" in screen and "All {nf.format(total)} questions" in screen)
+    check("header and palette use served queue length", "queue?.qids.length ?? chapter?.count" in screen and "All {nf.format(total)} questions" in screen)
 
     if not (ROOT / "data/index.db").exists():
         print("FAIL  data/index.db missing; run python -m jeerag.pyq_bank --db data/index.db")
