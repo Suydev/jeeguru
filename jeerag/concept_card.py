@@ -174,6 +174,15 @@ def build_card_messages(record, passages, plan):
         + "Produce the concept card JSON now."
     )
     system = str((config.load()).get("llm_card_prompt") or "").strip() or CARD_SYSTEM_PROMPT
+    # This step offers the model no tools. An agent-tuned model can still
+    # answer a no-tools step with a native tool call (finish_reason=
+    # tool_calls, empty content) — the teach step failed exactly that way
+    # until build_messages in webapp.py said so plainly (measured there:
+    # 5/5 failures without the line). llm.complete() would return '' and
+    # both card attempts would burn on unreadable output. Same line here.
+    system += ("\n\nIMPORTANT: In this step you have NO tools available. Do not "
+               "call any tool. Write the complete card directly as your reply "
+               "text.")
     return [{"role": "system", "content": system}, {"role": "user", "content": user}]
 
 

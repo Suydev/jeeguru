@@ -104,6 +104,15 @@ def build_walk_messages(question,answer,passages,diagrams,cfg,attempt=None,stude
           '\nSTUDENT CONTEXT: '+(json.dumps(safe) if safe else '(none)')+
           '\n\nNOTES EXCERPTS:\n'+notes+'\n\nDIAGRAMS AVAILABLE:\n'+figs+'\n\nProduce the walk JSON now.')
     system=str(cfg.get('llm_walk_prompt') or '').strip() or WALK_SYSTEM_PROMPT
+    # This step offers the model no tools. An agent-tuned model can still
+    # answer a no-tools step with a native tool call (finish_reason=
+    # tool_calls, empty content) — the teach step failed exactly that way
+    # until build_messages in webapp.py said so plainly (measured there:
+    # 5/5 failures without the line). llm.complete() would return '' and
+    # both walk attempts would burn on unreadable output. Same line here.
+    system+=("\n\nIMPORTANT: In this step you have NO tools available. Do not "
+             "call any tool. Write the complete walk directly as your reply "
+             "text.")
     return [{'role':'system','content':system},{'role':'user','content':user}]
 
 def _diagram_index(items):

@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react'
-import { BookMarked, BookOpenCheck, Check, Loader2, Sparkles, X } from 'lucide-react'
+import { BookOpenCheck, Check, Loader2, Sparkles, X } from 'lucide-react'
 import { toast } from 'sonner'
 
 import { NotebookBookmarkButton } from '@/components/notebook/NotebookBookmarkButton'
 import { QuestionText } from '@/components/question/QuestionText'
-import { ListenButton } from '@/components/voice/ListenButton'
 import { Button } from '@/components/ui/button'
 import {
   ConceptCardFailedError,
@@ -14,7 +13,11 @@ import {
   promoteConceptCard,
   type ConceptCard,
 } from '@/lib/conceptCardApi'
+import { TEACHER_UNAVAILABLE } from '@/lib/api'
 import {
+  cardGenerationInterrupted,
+  clearCardGenerationPending,
+  markCardGenerationPending,
   saveGeneratedCard,
   setConceptCardState,
   useStoredCard,
@@ -30,8 +33,6 @@ interface BlockProps {
   chapter?: string | null
   subject?: string | null
   outcome: 'wrong' | 'skipped'
-  /** Open the concept-sheet library at this question's bank chapter. */
-  onOpenChapterNote?: (bankChapter: string, bankSubject: string, topicHint?: string | null) => void
 }
 
 /**
@@ -46,7 +47,7 @@ interface BlockProps {
 // card per question and re-validates it against the question record).
 const promotedThisSession = new Set<string>()
 
-export function MissedConceptBlock({ qid, stem, topic, chapter, subject, outcome, onOpenChapterNote }: BlockProps) {
+export function MissedConceptBlock({ qid, stem, topic, chapter, subject, outcome }: BlockProps) {
   const stored = useStoredCard(qid)
   useEffect(() => {
     if (stored && !promotedThisSession.has(stored.card.qid)) {
@@ -55,12 +56,26 @@ export function MissedConceptBlock({ qid, stem, topic, chapter, subject, outcome
     }
   }, [stored])
   const [generating, setGenerating] = useState(false)
-  const [error, setError] = useState<{ message: string; unsupported: boolean } | null>(null)
+  // A generation that never settled (the page reloaded mid-build — the
+  // PWA auto-updates into new deployments — or the tab died) leaves a
+  // pending marker behind; finding one on mount means the last attempt
+  // vanished, so say so instead of showing the pristine button again.
+  const [error, setError] = useState<{ message: string; unsupported: boolean } | null>(() =>
+    !stored && cardGenerationInterrupted(qid)
+      ? { message: `The card didn't finish building. ${TEACHER_UNAVAILABLE}`, unsupported: false }
+      : null,
+  )
   const [open, setOpen] = useState(false)
+  // A card arriving (the interrupted generation actually completed, or
+  // the shared store delivered one) supersedes the interruption notice.
+  useEffect(() => {
+    if (stored) setError(null)
+  }, [stored])
 
   const generate = async () => {
     setGenerating(true)
     setError(null)
+    markCardGenerationPending(qid)
     try {
       const card = await fetchConceptCard(qid)
       saveGeneratedCard(card)
@@ -77,6 +92,9 @@ export function MissedConceptBlock({ qid, stem, topic, chapter, subject, outcome
         })
       }
     } finally {
+      // Settled either way: the in-page result (card or error) is the
+      // state now, so the interruption marker must not fire later.
+      clearCardGenerationPending(qid)
       setGenerating(false)
     }
   }
@@ -151,7 +169,6 @@ export function MissedConceptBlock({ qid, stem, topic, chapter, subject, outcome
           stem={stem}
           topic={topic}
           onClose={() => setOpen(false)}
-          onOpenChapterNote={onOpenChapterNote}
         />
       )}
     </section>
@@ -163,13 +180,11 @@ function ConceptCardModal({
   stem,
   topic,
   onClose,
-  onOpenChapterNote,
 }: {
   stored: StoredConceptCard
   stem: string
   topic?: string | null
   onClose: () => void
-  onOpenChapterNote?: (bankChapter: string, bankSubject: string, topicHint?: string | null) => void
 }) {
   const card: ConceptCard = stored.card
   const [busy, setBusy] = useState<'revision' | 'memorize' | null>(null)
@@ -229,7 +244,6 @@ function ConceptCardModal({
             ◎ Question
           </span>
           {breadcrumb && <span className="min-w-0 flex-1 truncate text-meta text-ink-3">{breadcrumb}</span>}
-          <ListenButton text={() => conceptCardPlainText(card)} />
           <Button variant="ghost" size="icon-lg" className="min-h-11 min-w-11" onClick={onClose} aria-label="Close concept card">
             <X />
           </Button>
@@ -308,21 +322,6 @@ function ConceptCardModal({
             <Check />
             {stored.state === 'memorized' ? 'Memorised' : 'Memorize'}
           </Button>
-          {onOpenChapterNote && card.chapter && (
-            <Button
-              size="lg"
-              variant="ghost"
-              className="min-h-11 flex-1"
-              onClick={() => {
-                onClose()
-                onOpenChapterNote(card.chapter!, card.subject ?? '', card.topic ?? topic ?? null)
-              }}
-              data-chapter-note
-            >
-              <BookMarked />
-              Chapter note
-            </Button>
-          )}
         </div>
       </div>
     </div>

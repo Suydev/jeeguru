@@ -8,6 +8,8 @@
  * generation failed this time — never a fake or empty card.
  */
 
+import { TEACHER_UNAVAILABLE, timeoutSignal } from './api.ts'
+
 export interface ConceptCard {
   qid: string
   title: string
@@ -32,6 +34,21 @@ export class ConceptCardFailedError extends Error {
     super(message)
     this.name = 'ConceptCardFailedError'
   }
+}
+
+/** The server's generic generation-failure wordings (jeerag/concept_card.py
+ *  via the route's 502) plus this module's own parse failure. From the
+ *  student's seat all of them mean the same thing — the teacher could
+ *  not produce the card this time — so they surface as the one polite
+ *  line. Specific errors (unknown question, a record too damaged to
+ *  teach from) are NOT in this set and keep their own wording. */
+const GENERIC_CARD_FAILURES = new Set([
+  'The card could not be generated this time.',
+  'The card came back in a form jeerag could not read.',
+])
+
+function politeCardFailure(message: string): string {
+  return GENERIC_CARD_FAILURES.has(message) ? TEACHER_UNAVAILABLE : message
 }
 
 function str(v: unknown): string | undefined {
@@ -93,33 +110,43 @@ export async function fetchConceptCard(
   qid: string,
   signal?: AbortSignal,
 ): Promise<ConceptCard> {
+  // The server budgets a card generation at ~150 s; cap the wait at
+  // 180 s so a stalled lane becomes this error state, not an endless
+  // "Building your card…" that a phone tab eventually throws away.
+  const timeout = timeoutSignal(180_000, signal)
   let response: Response
   try {
     response = await fetch('/api/pyq/concept-card', {
       method: 'POST',
-      signal,
+      signal: timeout.signal,
       headers: { 'content-type': 'application/json', accept: 'application/json' },
       body: JSON.stringify({ qid }),
     })
   } catch {
-    throw new ConceptCardFailedError('Could not reach the server to build the card.')
+    // A timeout and a dropped connection are the same event for the
+    // student: the teacher did not answer.
+    throw new ConceptCardFailedError(TEACHER_UNAVAILABLE)
+  } finally {
+    timeout.done()
   }
   if (response.status === 404 || response.status === 501) {
     throw new ConceptCardUnsupportedError()
   }
   if (!response.ok) {
-    let message = 'The card could not be generated right now. Please try again in a moment.'
+    let message = TEACHER_UNAVAILABLE
     try {
       const body = (await response.json()) as { error?: unknown }
-      if (str(body.error)) message = str(body.error) as string
+      if (str(body.error)) message = politeCardFailure(str(body.error) as string)
     } catch { /* keep the honest default message */ }
     throw new ConceptCardFailedError(message)
   }
   try {
     return parseConceptCard(await response.json(), qid)
   } catch (error) {
-    if (error instanceof ConceptCardFailedError) throw error
-    throw new ConceptCardFailedError('The card came back in a form jeerag could not read.')
+    if (error instanceof ConceptCardFailedError) {
+      throw new ConceptCardFailedError(politeCardFailure(error.message))
+    }
+    throw new ConceptCardFailedError(TEACHER_UNAVAILABLE)
   }
 }
 

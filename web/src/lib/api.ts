@@ -16,6 +16,50 @@ export interface Passage {
   score?: number
 }
 
+/**
+ * The one polite failure line for teacher generation (walk + concept
+ * card): the lane errored, timed out or never answered. Specific server
+ * errors (unsupported, no matching notes pages, bad request) keep their
+ * own wording — this replaces only the generic generation failures.
+ */
+export const TEACHER_UNAVAILABLE =
+  'Teacher unavailable right now — give it a moment and try again.'
+
+/**
+ * A fetch signal with a hard timeout, chained with the caller's signal.
+ * Generation calls (walk, concept card) pass no signal of their own and
+ * the server budgets a generation at ~150 s, so without this a stalled
+ * lane left the student on a "Building…" spinner until the platform's
+ * 300 s cap — and on a phone the wait usually ended in a reloaded tab
+ * and no error at all. 180 s: above the server budget, below the cap.
+ * `timedOut()` tells a timeout apart from a caller abort.
+ */
+export function timeoutSignal(timeoutMs: number, caller?: AbortSignal): {
+  signal: AbortSignal
+  timedOut: () => boolean
+  done: () => void
+} {
+  const ctrl = new AbortController()
+  let timedOut = false
+  const timer = setTimeout(() => {
+    timedOut = true
+    ctrl.abort()
+  }, timeoutMs)
+  const onCallerAbort = () => ctrl.abort()
+  if (caller) {
+    if (caller.aborted) ctrl.abort()
+    else caller.addEventListener('abort', onCallerAbort, { once: true })
+  }
+  return {
+    signal: ctrl.signal,
+    timedOut: () => timedOut,
+    done: () => {
+      clearTimeout(timer)
+      caller?.removeEventListener('abort', onCallerAbort)
+    },
+  }
+}
+
 export interface DiagramRef {
   file: string
   page: number
@@ -413,28 +457,6 @@ export async function fetchConceptSheet(chapter: string, signal?: AbortSignal): 
   const res = await fetch(`/api/concept-sheet?chapter=${encodeURIComponent(chapter)}`, { signal })
   if (!res.ok) throw new Error('concept sheet unavailable')
   return (await res.json()) as ConceptSheet
-}
-
-export interface ConceptSheetIndexRow {
-  file: string
-  chapterNo: number
-  chapter: string
-  topic: string
-  title: string
-  subject: string
-  thin: boolean
-  covered: boolean
-  counts: { core: number; formulas: number; patterns: number; remember: number }
-  syllabus: { name: string; priorityRank: number | null; priorityTier: string | null; weightageMarks: number | null }[]
-  topIdeas: { idea: string; times: number; years: string }[]
-  bankChapter: string | null
-  bankSubject: string | null
-  searchText: string
-}
-export async function fetchConceptSheetIndex(signal?: AbortSignal): Promise<ConceptSheetIndexRow[]> {
-  const res = await fetch('/api/concept-sheets', { signal })
-  if (!res.ok) throw new Error('concept sheet index unavailable')
-  return (await res.json()) as ConceptSheetIndexRow[]
 }
 
 export interface PyqChapterMeta {

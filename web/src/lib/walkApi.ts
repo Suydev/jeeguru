@@ -11,7 +11,7 @@ import type {
   WalkNotes,
   YourTurnGate,
 } from '@/components/solution/types'
-import type { Passage } from '@/lib/api'
+import { TEACHER_UNAVAILABLE, timeoutSignal, type Passage } from '@/lib/api'
 
 export class WalkUnsupportedError extends Error {
   constructor() {
@@ -248,30 +248,56 @@ export function parseWalk(payload: unknown, fallbackQuestion: string): Interacti
   return walk
 }
 
+/** The server's generic generation-failure wordings (jeerag/walk.py via
+ *  the route's 502) plus this module's own parse failures. From the
+ *  student's seat all of them mean the same thing — the teacher could
+ *  not produce the walk this time — so they surface as the one polite
+ *  line. Specific errors (no notes pages for the question, a rejected
+ *  request) are NOT in this set and keep their own wording. */
+const GENERIC_WALK_FAILURES = new Set([
+  'The walk could not be generated this time.',
+  'The walk came back in a form jeerag could not read.',
+  'No usable steps were generated for this question.',
+])
+
+function politeWalkFailure(message: string): string {
+  return GENERIC_WALK_FAILURES.has(message) ? TEACHER_UNAVAILABLE : message
+}
+
 export async function fetchWalk(req: WalkRequest, signal?: AbortSignal): Promise<InteractiveSolutionWalkData> {
+  // The server budgets a walk generation at ~150 s; cap the wait at
+  // 180 s so a stalled lane becomes this error state, not an endless
+  // "Building…" that a phone tab eventually throws away silently.
+  const timeout = timeoutSignal(180_000, signal)
   let response: Response
   try {
     response = await fetch('/api/solution-walk', {
-      method: 'POST', signal,
+      method: 'POST', signal: timeout.signal,
       headers: { 'content-type': 'application/json', accept: 'application/json' },
       body: JSON.stringify(req),
     })
   } catch {
-    throw new WalkFailedError('Could not reach the server to build the walk.')
+    // A timeout and a dropped connection are the same event for the
+    // student: the teacher did not answer. (A caller abort lands here
+    // too; the hook ignores results after unmount either way.)
+    throw new WalkFailedError(TEACHER_UNAVAILABLE)
+  } finally {
+    timeout.done()
   }
   if (response.status === 404 || response.status === 501) throw new WalkUnsupportedError()
   if (!response.ok) {
-    let message = response.status >= 500
-      ? 'The server could not build the walk this time.' : 'The walk request was rejected.'
+    let message = response.status >= 500 ? TEACHER_UNAVAILABLE : 'The walk request was rejected.'
     try {
       const body = await response.json() as { error?: unknown }
-      if (str(body.error)) message = str(body.error) as string
+      if (str(body.error)) message = politeWalkFailure(str(body.error) as string)
     } catch { /* keep the honest status-based message */ }
     throw new WalkFailedError(message)
   }
   try { return parseWalk(await response.json(), req.question) }
   catch (error) {
-    if (error instanceof WalkFailedError) throw error
-    throw new WalkFailedError('The walk came back in a form jeerag could not read.')
+    if (error instanceof WalkFailedError) {
+      throw new WalkFailedError(politeWalkFailure(error.message))
+    }
+    throw new WalkFailedError(TEACHER_UNAVAILABLE)
   }
 }

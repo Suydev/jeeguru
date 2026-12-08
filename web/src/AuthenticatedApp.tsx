@@ -14,8 +14,7 @@ import { Toaster } from '@/components/ui/sonner'
 import { Composer, type Mode, type Scope } from '@/components/shell/Composer'
 import { TopBar } from '@/components/shell/TopBar'
 import { stageDisplay, stageToOrb } from '@/lib/agentStages'
-import { fetchPyqMeta, streamChat, type PyqChapterMeta } from '@/lib/api'
-import type { ConceptSheetTarget } from '@/components/shell/ConceptSheetDialog'
+import { streamChat, type PyqChapterMeta } from '@/lib/api'
 import { lazyWithReload } from '@/lib/lazyWithReload'
 import { useAuthSnapshot } from '@/lib/auth'
 import { pushLocalChats, syncOnSignIn } from '@/lib/cloudBridge'
@@ -88,6 +87,10 @@ const MODE_API: Record<Mode, 'quick' | 'auto' | 'deep'> = {
 }
 /** #30 — which chat to reopen after a reload, per device. */
 const LAST_CHAT_KEY = 'jeerag:chats:last-active:v1'
+/** Which exchange's walk was open, per device — a reload mid-generation
+ *  (the PWA auto-updates into new deployments) must reopen the walk
+ *  instead of silently dropping the request the student was waiting on. */
+const WALK_OPEN_KEY = 'jeerag:walk:open:v1'
 /** #31 — the half-typed question, per device. */
 const DRAFT_KEY = 'jeerag:composer:draft:v1'
 /** #32 — retrieval mode and source scope, per device. */
@@ -188,7 +191,6 @@ function Shell() {
   const [pyqPracticeOpen, setPyqPracticeOpen] = useState(false)
   const [dailyChallengeOpen, setDailyChallengeOpen] = useState(false)
   const [conceptSheetOpen, setConceptSheetOpen] = useState(false)
-  const [conceptSheetTarget, setConceptSheetTarget] = useState<ConceptSheetTarget | null>(null)
   const [activeDrillChapter, setActiveDrillChapter] = useState<PyqChapterMeta | null>(null)
   const [attemptSession, setAttemptSession] = useState<import('@/components/drill/PyqDrillScreen').AttemptSession | null>(null)
   const openAttempt = (qids: string[], startIndex: number, title?: string) =>
@@ -222,41 +224,7 @@ function Shell() {
   const openPastChats = opener(setPastChatsOpen)
   const openPyqPractice = opener(setPyqPracticeOpen)
   const openDailyChallenge = opener(setDailyChallengeOpen)
-  const openConceptSheet = () => {
-    setConceptSheetTarget(null)
-    opener(setConceptSheetOpen)()
-  }
-  /** Another surface (a missed-concept card, PYQ browse, the palette)
-   *  asks the concept sheets to open at one chapter's notes. */
-  const openConceptSheetFor = (target: ConceptSheetTarget) => {
-    setPanelsMounted(true)
-    setConceptSheetTarget(target)
-    setConceptSheetOpen(true)
-  }
-  /** From a concept note's Practice button: resolve its bank chapter
-   *  against the bank metadata and start that chapter's drill. */
-  const practiceChapter = async (bankChapter: string, bankSubject: string) => {
-    setConceptSheetOpen(false)
-    try {
-      const meta = await fetchPyqMeta()
-      const chapter = meta.chapterDetails.find(
-        (c) =>
-          c.name.toLowerCase() === bankChapter.toLowerCase() &&
-          (!bankSubject || c.subject.toLowerCase() === bankSubject.toLowerCase()),
-      )
-      if (chapter) setActiveDrillChapter(chapter)
-      else toast('Chapter drill is unavailable for this note.')
-    } catch {
-      toast('Chapter drill is unavailable right now.')
-    }
-  }
-  /** From a drill's missed-concept card: leave the drill (the onWalk
-   *  precedent) and open the question's chapter notes. */
-  const openChapterNoteFromDrill = (bankChapter: string, bankSubject: string, topicHint?: string | null) => {
-    setActiveDrillChapter(null)
-    setAttemptSession(null)
-    openConceptSheetFor({ bankChapter, bankSubject, topicHint })
-  }
+  const openConceptSheet = opener(setConceptSheetOpen)
   const openStats = opener(setStatsOpen)
   const openDeck = opener(setDeckOpen)
   const openNotebook = opener(setNotebookOpen)
@@ -292,6 +260,24 @@ function Shell() {
   useEffect(() => writeStored(SCOPE_KEY, scope), [scope])
   const [exchanges, setExchanges] = useState<ExchangeData[]>([])
   const [walkExchangeId, setWalkExchangeId] = useState<number | null>(null)
+  // Mirror the open walk so the boot restore below can reopen it after
+  // a reload; closing the walk (or leaving the chat) clears the mirror.
+  // The first run is skipped: on the restoring mount this effect would
+  // fire with the initial null state and delete the mirror before the
+  // boot restore (declared later) has read it.
+  const walkMirrorArmed = useRef(false)
+  useEffect(() => {
+    if (!walkMirrorArmed.current) {
+      walkMirrorArmed.current = true
+      return
+    }
+    try {
+      if (walkExchangeId === null) localStorage.removeItem(WALK_OPEN_KEY)
+      else localStorage.setItem(WALK_OPEN_KEY, String(walkExchangeId))
+    } catch {
+      // Storage unavailable: the walk still works this session.
+    }
+  }, [walkExchangeId])
   const autoWalkIds = useRef(new Set<number>())
   const store = useChatStore()
   // TRACK-8: while signed in, local chat changes push to the cloud
@@ -405,6 +391,24 @@ function Shell() {
     if (chat && chat.exchanges.length > 0) {
       setExchanges(chat.exchanges)
       nextId.current = Math.max(0, ...chat.exchanges.map((e) => e.id)) + 1
+      // A walk was open when the page went away (a redeploy reload, a
+      // discarded tab): reopen it for the same exchange. The panel
+      // re-runs its request — a generation that completed server-side
+      // answers from the walk cache, and one that did not now reaches
+      // its error state instead of having silently vanished.
+      try {
+        const rawWalkId = localStorage.getItem(WALK_OPEN_KEY)
+        const walkId = rawWalkId === null ? NaN : Number(rawWalkId)
+        if (Number.isInteger(walkId) && chat.exchanges.some((e) => e.id === walkId)) {
+          setWalkExchangeId(walkId)
+        } else if (rawWalkId !== null) {
+          // Stale mirror (its exchange is gone): drop it so a later
+          // chat reusing the id does not reopen a walk unasked.
+          localStorage.removeItem(WALK_OPEN_KEY)
+        }
+      } catch {
+        // No mirror readable: nothing to reopen.
+      }
     }
   }, [openChatFromStore])
 
@@ -927,7 +931,6 @@ function Shell() {
               setActiveDrillChapter(null)
               send(question, { autoWalk: true })
             }}
-            onOpenChapterNote={openChapterNoteFromDrill}
           />
         </Suspense>
       )}
@@ -941,7 +944,6 @@ function Shell() {
               setAttemptSession(null)
               send(question, { autoWalk: true })
             }}
-            onOpenChapterNote={openChapterNoteFromDrill}
           />
         </Suspense>
       )}
@@ -1013,16 +1015,7 @@ function Shell() {
               if (!open) setMoreLikeThisQueue(null)
             }}
             conceptSheetOpen={conceptSheetOpen}
-            onConceptSheetChange={(open) => {
-              setConceptSheetOpen(open)
-              if (!open) setConceptSheetTarget(null)
-            }}
-            conceptSheetTarget={conceptSheetTarget}
-            onOpenSheetPage={(file, page) => openPageFor(-1, file, page)}
-            onPracticeChapter={(bankChapter, bankSubject) =>
-              void practiceChapter(bankChapter, bankSubject)
-            }
-            onOpenConceptSheetFor={openConceptSheetFor}
+            onConceptSheetChange={setConceptSheetOpen}
             onAskPyq={(question, walkAfterAnswer) => send(question, { autoWalk: walkAfterAnswer })}
             onStartDrill={(chapter) => setActiveDrillChapter(chapter)}
             onAttemptPyq={openAttempt}

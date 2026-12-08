@@ -37,6 +37,11 @@ export function QisPlayerMount({
   const backRef = useRef(onBackToAnswer)
   backRef.current = onBackToAnswer
   const [error, setError] = useState<string | null>(null)
+  // The player signals 'ready'/'size' once it is actually alive. Until
+  // then the mount used to be a silent blank box — the building state
+  // "went away" and nothing replaced it. Show an opening line, and if
+  // no signal arrives in 20 s, land on the error state below instead.
+  const [started, setStarted] = useState(false)
   const bundle = useMemo(() => toQisBundle(walk, clips), [walk, clips])
   const question = useMemo(() => toQisQuestion(walk), [walk])
 
@@ -73,9 +78,19 @@ export function QisPlayerMount({
       entry: 'walk',
     })
 
+    let signalled = false
+    const watchdog = window.setTimeout(() => {
+      if (!signalled) setError('The guided player did not start. The written answer is unaffected.')
+    }, 20_000)
+
     channel.port1.onmessage = (event: MessageEvent<QisMessage>) => {
       const message = event.data
       if (!message || message.qis !== 1) return
+      if (message.type === 'ready' || message.type === 'size') {
+        signalled = true
+        window.clearTimeout(watchdog)
+        setStarted(true)
+      }
       if (message.type === 'ready') channel.port1.postMessage(init())
       if (message.type === 'size' && Number.isFinite(message.height)) {
         setHeight(Math.max(180, Math.min(Number(message.height), window.innerHeight - 24)))
@@ -109,6 +124,7 @@ export function QisPlayerMount({
 
     return () => {
       dead = true
+      window.clearTimeout(watchdog)
       window.removeEventListener('resize', resize)
       document.removeEventListener('visibilitychange', visibility)
       channel.port1.onmessage = null
@@ -120,6 +136,12 @@ export function QisPlayerMount({
   if (error) return <section className="rounded-xl border border-border bg-panel p-4" role="alert" data-qis-error>
     <p className="font-serif text-body">The guided walk could not open.</p>
     <p className="mt-1 text-ui text-ink-2">{error}</p>
+    {onBackToAnswer && (
+      <button type="button" className="mt-3 text-ui font-medium text-highlight underline underline-offset-4"
+        onClick={onBackToAnswer}>
+        Back to the answer
+      </button>
+    )}
   </section>
 
   return <section
@@ -133,6 +155,11 @@ export function QisPlayerMount({
       style={{ minHeight: fullscreen ? '100dvh' : height, height: fullscreen ? '100dvh' : height }}
     >
       <div id="guided-root" ref={rootRef} />
+      {!started && (
+        <p className="absolute inset-x-0 top-6 text-center text-ui text-ink-2" role="status" data-qis-opening>
+          Opening the walk…
+        </p>
+      )}
     </div>
   </section>
 }
