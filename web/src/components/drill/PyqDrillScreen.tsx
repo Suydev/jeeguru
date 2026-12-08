@@ -3,12 +3,14 @@ import { BookmarkPlus, Check, ChevronDown, ChevronLeft, ChevronRight, Clock3, Ey
 import { toast } from 'sonner'
 
 import { MissedConceptBlock } from '@/components/drill/ReviseConcept'
+import { NotebookBookmarkButton } from '@/components/notebook/NotebookBookmarkButton'
 import { QuestionText } from '@/components/question/QuestionText'
 import { MoreLikeThisButton } from '@/components/shell/MoreLikeThisButton'
 import { examLabel } from '@/components/shell/PyqBrowse'
 import { Button } from '@/components/ui/button'
 import { fetchChapterDrill, fetchDrillQuestion, type PyqChapterMeta, type PyqDrillQuestion, type PyqDrillQueue, type PyqDrillRow } from '@/lib/api'
 import { saveFromPyq } from '@/lib/deckStore'
+import { questionNotebookItem } from '@/lib/notebookMeta'
 import { recordAttempt, type AttemptRecord } from '@/lib/pyqAttemptStore'
 import { scoreAttempt, type MarkingTable, type PickedAnswer, type QuestionPayload, type ScorerResult } from '@/lib/pyqScorer'
 import { cn } from '@/lib/utils'
@@ -271,6 +273,7 @@ export default function PyqDrillScreen({ chapter, session, onExit, onWalk }: Pro
       <Button variant="ghost" size="icon-lg" className="min-h-11 min-w-11" onClick={onExit} aria-label="Exit drill"><X /></Button>
       <div className="min-w-0 flex-1"><p className="truncate text-ui font-semibold">{chapter?.name ?? session?.title ?? 'PYQ attempt'}</p><p className="text-meta text-ink-3" data-drill-count>Question {Math.min(index + 1, total)} of {nf.format(total)}</p></div>
       <span className="inline-flex min-h-11 items-center gap-1.5 px-2 font-mono text-meta text-ink-2 tabular-nums"><Clock3 className="size-4" />{clock(currentChecked?.timeSpentMs ?? elapsed)}{currentChecked && <span className="font-sans text-ink-3" data-timer-paused>Paused</span>}</span>
+      {question && <NotebookBookmarkButton item={questionNotebookItem(question)} className="size-11" />}
       <Button variant="ghost" size="icon-lg" className="min-h-11 min-w-11" onClick={() => void save()} disabled={!question} aria-label="Save question to Doubt Deck"><BookmarkPlus /></Button>
       <Button variant="outline" size="lg" className="min-h-11" onClick={() => setPaletteOpen((v) => !v)} aria-expanded={paletteOpen}><Grid3X3 />{Object.keys(checked).length}/{total}</Button>
     </header>
@@ -310,7 +313,7 @@ export default function PyqDrillScreen({ chapter, session, onExit, onWalk }: Pro
               </p>
             </div>
             <article className="rounded-xl border border-border bg-panel p-4 sm:p-6"><QuestionText text={question.stemHtml || question.stemText} className="text-ui" /></article>
-            {!currentChecked && skipped.has(question.qid) && <MissedConceptBlock qid={question.qid} stem={question.stemText} topic={question.topic} outcome="skipped" />}
+            {!currentChecked && skipped.has(question.qid) && <MissedConceptBlock qid={question.qid} stem={question.stemText} topic={question.topic} chapter={question.chapter} subject={question.subject} outcome="skipped" />}
             {question.options.length ? <div className="mt-4 grid gap-3">{question.options.map((option) => {
               const active = picked && (Array.isArray(picked.value) ? picked.value.includes(option.id) : picked.value === option.id)
               const isKey = Boolean(currentChecked) && correctOptionIds(currentChecked?.result).includes(option.id)
@@ -330,7 +333,7 @@ export default function PyqDrillScreen({ chapter, session, onExit, onWalk }: Pro
               </div>
               {showSolution && <div className="p-4 sm:p-6"><p className={cn('mb-4 inline-flex items-center gap-2 rounded-full px-3 py-1 text-meta font-semibold', currentChecked.result.status === 'unscored' ? 'bg-raised text-ink-2' : currentChecked.result.isCorrect ? 'bg-success/10 text-success' : 'bg-error/10 text-error')}>{currentChecked.result.status !== 'unscored' && <Check className="size-4" />}{currentChecked.result.status === 'unscored' ? 'Self-check' : currentChecked.result.status === 'partial' ? 'Partially correct' : currentChecked.result.isCorrect ? 'Correct' : 'Incorrect'}</p><h2 className="mb-3 text-ui font-semibold">Worked solution</h2><QuestionText text={question.solutionHtml || question.solutionText || 'A worked solution is not available for this record.'} /></div>}
             </section>}
-            {currentChecked && !currentChecked.result.isCorrect && <MissedConceptBlock qid={question.qid} stem={question.stemText} topic={question.topic} outcome="wrong" />}
+            {currentChecked && !currentChecked.result.isCorrect && <MissedConceptBlock qid={question.qid} stem={question.stemText} topic={question.topic} chapter={question.chapter} subject={question.subject} outcome="wrong" />}
           </>}
         </div>
       </main>

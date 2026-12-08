@@ -15,6 +15,7 @@ import { configureAccountDeck } from '@/lib/deckStore'
 import { lazyWithReload } from '@/lib/lazyWithReload'
 import { configureChapterChallengeAccount } from '@/lib/chapterChallenge'
 import { configureDailyChallengeAccount } from '@/lib/dailyChallenge'
+import { configureAccountNotebook } from '@/lib/notebookStore'
 import { configureConceptCards } from '@/lib/conceptCardStore'
 
 const FixturePage = lazy(async () => {
@@ -106,6 +107,7 @@ export default function App() {
   useLayoutEffect(() => {
     configureAccountDeck(accountId)
     configureDailyChallengeAccount(accountId)
+    configureAccountNotebook(accountId)
     configureChapterChallengeAccount(accountId)
     configureConceptCards(accountId)
   }, [accountId])

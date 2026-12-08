@@ -6,6 +6,7 @@ import {
   Layers,
   Moon,
   MoreHorizontal,
+  NotebookText,
   Plus,
   Search,
   Settings,
@@ -43,6 +44,8 @@ export interface TopBarProps {
   onOpenConceptSheet: () => void
   onOpenDeck: () => void
   deckDue?: number
+  onOpenNotebook: () => void
+  notebookCount?: number
   onOpenStats: () => void
   onOpenSettings: () => void
 }
@@ -84,6 +87,8 @@ export function TopBar({
   onOpenConceptSheet,
   onOpenDeck,
   deckDue,
+  onOpenNotebook,
+  notebookCount,
   onOpenStats,
   onOpenSettings,
 }: TopBarProps) {
@@ -191,6 +196,8 @@ export function TopBar({
           onOpenPastChats={onOpenPastChats}
           onOpenDeck={onOpenDeck}
           deckDue={deckDue}
+          onOpenNotebook={onOpenNotebook}
+          notebookCount={notebookCount}
           onOpenStats={onOpenStats}
           onOpenConceptSheet={onOpenConceptSheet}
         />
@@ -207,6 +214,21 @@ export function TopBar({
         {deckDue ? (
           <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-highlight px-1 font-mono text-[10px] font-semibold text-on-highlight tabular-nums">
             {deckDue}
+          </span>
+        ) : null}
+      </Button>
+
+      <Button
+        variant="ghost"
+        size="icon-sm"
+        onClick={onOpenNotebook}
+        aria-label={notebookCount ? `Notebook, ${notebookCount} saved` : 'Notebook'}
+        className="relative hidden text-ink-2 sm:inline-flex"
+      >
+        <NotebookText />
+        {notebookCount ? (
+          <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-highlight px-1 font-mono text-[10px] font-semibold text-on-highlight tabular-nums">
+            {notebookCount}
           </span>
         ) : null}
       </Button>

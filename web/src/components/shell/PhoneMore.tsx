@@ -1,4 +1,4 @@
-import { BarChart3, BookMarked, History, Layers, Moon, MoreHorizontal, Sun } from 'lucide-react'
+import { BarChart3, BookMarked, History, Layers, Moon, MoreHorizontal, NotebookText, Sun } from 'lucide-react'
 import { useTheme } from 'next-themes'
 
 import { Button } from '@/components/ui/button'
@@ -13,6 +13,8 @@ export interface PhoneMoreProps {
   onOpenPastChats: () => void
   onOpenDeck: () => void
   deckDue?: number
+  onOpenNotebook: () => void
+  notebookCount?: number
   onOpenStats: () => void
   onOpenConceptSheet: () => void
 }
@@ -27,6 +29,8 @@ export default function PhoneMore({
   onOpenPastChats,
   onOpenDeck,
   deckDue,
+  onOpenNotebook,
+  notebookCount,
   onOpenStats,
   onOpenConceptSheet,
 }: PhoneMoreProps) {
@@ -61,6 +65,10 @@ export default function PhoneMore({
         <DropdownMenuItem onClick={onOpenDeck}>
           <Layers />
           {deckDue ? `Doubt Deck · ${deckDue} due` : 'Doubt Deck'}
+        </DropdownMenuItem>
+        <DropdownMenuItem onClick={onOpenNotebook}>
+          <NotebookText />
+          {notebookCount ? `Notebook · ${notebookCount} saved` : 'Notebook'}
         </DropdownMenuItem>
         <DropdownMenuItem onClick={onOpenStats}>
           <BarChart3 />

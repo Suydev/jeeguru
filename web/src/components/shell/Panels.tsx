@@ -6,6 +6,7 @@ import {
   FileText,
   Image as ImageIcon,
   Layers,
+  NotebookText,
   Plus,
   Search,
   Settings,
@@ -106,6 +107,7 @@ export function CommandPalette({
   onNewChat,
   onOpenPastChats,
   onOpenDeck,
+  onOpenNotebook,
   onOpenStats,
   onOpenSettings,
   onOpenConceptSheet,
@@ -120,6 +122,7 @@ export function CommandPalette({
   onNewChat: () => void
   onOpenPastChats: () => void
   onOpenDeck: () => void
+  onOpenNotebook?: () => void
   onOpenStats: () => void
   onOpenSettings: () => void
   onOpenConceptSheet: () => void
@@ -283,6 +286,11 @@ export function CommandPalette({
             <CommandItem onSelect={run(onOpenDeck)}>
               <Layers /> Doubt Deck
             </CommandItem>
+            {onOpenNotebook && (
+              <CommandItem onSelect={run(onOpenNotebook)}>
+                <NotebookText /> Notebook
+              </CommandItem>
+            )}
             <CommandItem onSelect={run(onOpenStats)}>
               <BarChart3 /> Study stats
             </CommandItem>

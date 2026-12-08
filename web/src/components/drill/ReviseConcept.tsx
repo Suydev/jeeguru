@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { BookOpenCheck, Check, Loader2, Sparkles, X } from 'lucide-react'
 import { toast } from 'sonner'
 
+import { NotebookBookmarkButton } from '@/components/notebook/NotebookBookmarkButton'
 import { QuestionText } from '@/components/question/QuestionText'
 import { Button } from '@/components/ui/button'
 import {
@@ -25,6 +26,8 @@ interface BlockProps {
   qid: string
   stem: string
   topic?: string | null
+  chapter?: string | null
+  subject?: string | null
   outcome: 'wrong' | 'skipped'
 }
 
@@ -40,7 +43,7 @@ interface BlockProps {
 // card per question and re-validates it against the question record).
 const promotedThisSession = new Set<string>()
 
-export function MissedConceptBlock({ qid, stem, topic, outcome }: BlockProps) {
+export function MissedConceptBlock({ qid, stem, topic, chapter, subject, outcome }: BlockProps) {
   const stored = useStoredCard(qid)
   useEffect(() => {
     if (stored && !promotedThisSession.has(stored.card.qid)) {
@@ -123,6 +126,21 @@ export function MissedConceptBlock({ qid, stem, topic, outcome }: BlockProps) {
             <Check className="size-4" />Filed as memorised
           </span>
         )}
+        <NotebookBookmarkButton
+          label="Notebook"
+          className="min-h-11 border border-border px-3"
+          item={{
+            kind: 'concept',
+            sourceKey: `concept:${qid}`,
+            subject: stored?.card.subject || subject || 'PYQ',
+            chapter: stored?.card.chapter || chapter || topic || 'Missed concepts',
+            title: stored
+              ? `Missed concept: ${stored.card.title}`
+              : `Missed concept · ${topic || chapter || 'this question'}`,
+            preview: stem.slice(0, 280),
+            qid,
+          }}
+        />
       </div>
       {open && stored && (
         <ConceptCardModal

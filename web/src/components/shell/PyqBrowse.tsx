@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 
+import { NotebookBookmarkButton } from '@/components/notebook/NotebookBookmarkButton'
 import { QuestionText } from '@/components/question/QuestionText'
 import {
   fetchDrillQuestion,
@@ -12,6 +13,7 @@ import {
   type PyqMeta,
   type PyqPaperMeta,
 } from '@/lib/api'
+import { questionNotebookItem } from '@/lib/notebookMeta'
 import { cn } from '@/lib/utils'
 
 /**
@@ -176,7 +178,7 @@ function QuestionRow({
                   ))}
                 </ul>
               )}
-              <div className="mt-3">
+              <div className="mt-3 flex items-center gap-2">
                 <button
                   type="button"
                   onClick={onAttemptHere}
@@ -184,6 +186,11 @@ function QuestionRow({
                 >
                   Attempt question
                 </button>
+                <NotebookBookmarkButton
+                  label="Bookmark"
+                  className="h-9 border border-border px-3"
+                  item={questionNotebookItem(full)}
+                />
               </div>
             </>
           )}

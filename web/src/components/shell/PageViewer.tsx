@@ -18,6 +18,7 @@ import {
   ZoomOut,
 } from 'lucide-react'
 
+import { PageBookmarkButton } from '@/components/notebook/PageBookmarkButton'
 import { Button } from '@/components/ui/button'
 import { SolutionRichText } from '@/components/solution/SolutionRichText'
 import { streamExplainPage } from '@/lib/api'
@@ -474,6 +475,12 @@ function ViewerBody({
               to move around.
             </DialogDescription>
           </div>
+          <PageBookmarkButton
+            file={target.file}
+            page={page}
+            excerpt={excerpt}
+            className="size-11 flex-none border border-input"
+          />
           <Button
             type="button"
             variant="outline"

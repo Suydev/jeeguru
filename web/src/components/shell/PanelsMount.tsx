@@ -1,5 +1,6 @@
 import DeckPanel from '@/components/deck/DeckPanel'
 import { DailyChallengeDialog } from '@/components/daily/DailyChallengeDialog'
+import { NotebookPanel } from '@/components/notebook/NotebookPanel'
 import { ConceptSheetDialog } from '@/components/shell/ConceptSheetDialog'
 import {
   CommandPalette,
@@ -33,6 +34,15 @@ export interface PanelsMountProps {
   onStatsChange: (open: boolean) => void
   deckOpen: boolean
   onDeckChange: (open: boolean) => void
+  notebookOpen: boolean
+  onNotebookChange: (open: boolean) => void
+  /** Notebook reopen: open the concept-sheet dialog at this chapter. */
+  onOpenConceptSheetAt?: (chapter: string) => void
+  /** Notebook reopen: open a saved page/passage without a sources context. */
+  onOpenNotebookPage?: (file: string, page: number, excerpt?: string) => void
+  /** Notebook reopen passes through here to the dialog as a chapter request. */
+  conceptSheetChapter?: string | null
+  onConceptSheetChapterConsumed?: () => void
   settingsOpen: boolean
   onSettingsChange: (open: boolean) => void
   sourcesOpen: boolean
@@ -74,6 +84,7 @@ export default function PanelsMount(props: PanelsMountProps) {
         onNewChat={props.onNewChat}
         onOpenPastChats={() => props.onPastChatsChange(true)}
         onOpenDeck={() => props.onDeckChange(true)}
+        onOpenNotebook={() => props.onNotebookChange(true)}
         onOpenStats={() => props.onStatsChange(true)}
         onOpenSettings={() => props.onSettingsChange(true)}
         onOpenConceptSheet={() => props.onConceptSheetChange(true)}
@@ -101,6 +112,8 @@ export default function PanelsMount(props: PanelsMountProps) {
       <ConceptSheetDialog
         open={props.conceptSheetOpen}
         onOpenChange={props.onConceptSheetChange}
+        chapterRequest={props.conceptSheetChapter ?? null}
+        onChapterRequestConsumed={props.onConceptSheetChapterConsumed}
       />
 
       <PastChatsSheet
@@ -119,6 +132,14 @@ export default function PanelsMount(props: PanelsMountProps) {
       <StatsDialog open={props.statsOpen} onOpenChange={props.onStatsChange} />
 
       <DeckPanel open={props.deckOpen} onOpenChange={props.onDeckChange} />
+
+      <NotebookPanel
+        open={props.notebookOpen}
+        onOpenChange={props.onNotebookChange}
+        onOpenQuestion={(qid) => props.onAttemptPyq?.([qid], 0, 'From your Notebook')}
+        onOpenPage={props.onOpenNotebookPage ?? props.onOpenPage}
+        onOpenConceptSheet={(chapter) => props.onOpenConceptSheetAt?.(chapter)}
+      />
 
       <SettingsDialog
         open={props.settingsOpen}

@@ -3,6 +3,7 @@ import { Check, ExternalLink, Flag } from 'lucide-react'
 import { toast } from 'sonner'
 
 import { Button } from '@/components/ui/button'
+import { PassageBookmarkButton } from '@/components/notebook/PassageBookmarkButton'
 import { DiagramFigure } from '@/components/shell/DiagramFigure'
 import {
   Drawer,
@@ -232,6 +233,7 @@ function PanelBody({
             <Flag data-icon="inline-start" />
             {wrongPages.includes(c.key) ? 'Marked wrong' : 'Wrong page'}
           </Button>
+          {p ? <PassageBookmarkButton passage={p} className="size-8" /> : null}
         </div>
       </div>
     )
@@ -267,29 +269,36 @@ function PanelBody({
             </p>
           )}
           {alsoRetrieved.map((p) => (
-            <button
-              type="button"
-              data-source-row=""
+            <div
               key={`${p.file}|${p.page}`}
-              aria-label={`Open ${p.file} page ${p.page}`}
-              onClick={() => {
-                onMarkChecked(`${p.file}|${p.page}`)
-                onOpenPage(p.file, p.page, stripExtractionDebris(p.text))
-              }}
-              className="block w-full rounded-lg border border-border bg-panel p-3 text-left outline-none transition-colors duration-state hover:border-border-strong hover:bg-raised focus-visible:ring-3 focus-visible:ring-ring/50"
+              className="rounded-lg border border-border bg-panel p-3 transition-colors duration-state hover:border-border-strong hover:bg-raised"
             >
-              <p className="flex items-center gap-2 text-ui font-medium">
-                <span className="min-w-0 flex-1">
-                  {p.file} · p.{p.page}
-                </span>
-                {gradeByKey.has(`${p.file}|${p.page}`) && (
-                  <GradeDot label={gradeByKey.get(`${p.file}|${p.page}`)!} />
-                )}
-              </p>
-              <p className="mt-1 line-clamp-2 text-ui text-ink-2">
-                {stripExtractionDebris(p.text)}
-              </p>
-            </button>
+              <button
+                type="button"
+                data-source-row=""
+                aria-label={`Open ${p.file} page ${p.page}`}
+                onClick={() => {
+                  onMarkChecked(`${p.file}|${p.page}`)
+                  onOpenPage(p.file, p.page, stripExtractionDebris(p.text))
+                }}
+                className="block w-full rounded-md text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+              >
+                <p className="flex items-center gap-2 text-ui font-medium">
+                  <span className="min-w-0 flex-1">
+                    {p.file} · p.{p.page}
+                  </span>
+                  {gradeByKey.has(`${p.file}|${p.page}`) && (
+                    <GradeDot label={gradeByKey.get(`${p.file}|${p.page}`)!} />
+                  )}
+                </p>
+                <p className="mt-1 line-clamp-2 text-ui text-ink-2">
+                  {stripExtractionDebris(p.text)}
+                </p>
+              </button>
+              <div className="mt-1 flex justify-end">
+                <PassageBookmarkButton passage={p} className="size-8" />
+              </div>
+            </div>
           ))}
           <p className="pt-1 text-meta text-ink-3">
             Retrieved but not cited — these never inflate the counts on the

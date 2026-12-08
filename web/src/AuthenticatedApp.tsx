@@ -24,6 +24,7 @@ import type { ChatPrintJob } from '@/components/shell/ChatPrintView'
 import type { ExchangeData } from '@/lib/exchange'
 import type { PageViewerTarget } from '@/components/shell/PageViewer'
 import { syncAccountDeck, useDeckDue } from '@/lib/deckStore'
+import { useNotebookCount } from '@/lib/notebookStore'
 import {
   MORE_LIKE_THIS_EVENT,
   type MoreLikeThisQueue,
@@ -194,6 +195,9 @@ function Shell() {
     useState<MoreLikeThisQueue | null>(null)
   const [statsOpen, setStatsOpen] = useState(false)
   const [deckOpen, setDeckOpen] = useState(false)
+  const [notebookOpen, setNotebookOpen] = useState(false)
+  /** Notebook reopen: the concept-sheet chapter to land on, if any. */
+  const [conceptSheetChapter, setConceptSheetChapter] = useState<string | null>(null)
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [sourcesOpen, setSourcesOpen] = useState(false)
   const [printJob, setPrintJob] = useState<ChatPrintJob | null>(null)
@@ -219,8 +223,15 @@ function Shell() {
   const openConceptSheet = opener(setConceptSheetOpen)
   const openStats = opener(setStatsOpen)
   const openDeck = opener(setDeckOpen)
+  const openNotebook = opener(setNotebookOpen)
+  const openConceptSheetAt = (chapter: string) => {
+    setConceptSheetChapter(chapter)
+    setPanelsMounted(true)
+    setConceptSheetOpen(true)
+  }
   const openSettings = opener(setSettingsOpen)
   const deckDue = useDeckDue()
+  const notebookCount = useNotebookCount()
 
   const [draft, setDraft] = useState(() => {
     try {
@@ -780,6 +791,8 @@ function Shell() {
         onOpenConceptSheet={openConceptSheet}
         onOpenDeck={openDeck}
         deckDue={deckDue}
+        onOpenNotebook={openNotebook}
+        notebookCount={notebookCount || undefined}
         onOpenStats={openStats}
         onOpenSettings={openSettings}
       />
@@ -971,6 +984,14 @@ function Shell() {
             onStatsChange={setStatsOpen}
             deckOpen={deckOpen}
             onDeckChange={setDeckOpen}
+            notebookOpen={notebookOpen}
+            onNotebookChange={setNotebookOpen}
+            onOpenConceptSheetAt={openConceptSheetAt}
+            conceptSheetChapter={conceptSheetChapter}
+            onConceptSheetChapterConsumed={() => setConceptSheetChapter(null)}
+            onOpenNotebookPage={(file, page, excerpt) =>
+              openPageFor(-1, file, page, excerpt)
+            }
             settingsOpen={settingsOpen}
             onSettingsChange={setSettingsOpen}
             sourcesOpen={sourcesOpen}

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { BookMarked, Check, ExternalLink, X } from 'lucide-react'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Tex } from '@/lib/math'
+import { NotebookBookmarkButton } from '@/components/notebook/NotebookBookmarkButton'
 import { fetchConceptSheet, fetchTopics, type ConceptSheet, type TopicRow } from '@/lib/api'
 import {
   deleteConceptSheet,
@@ -357,7 +358,7 @@ function LegacySheet({ sheet }: { sheet: ConceptSheet }) {
   )
 }
 
-export function ConceptSheetDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
+export function ConceptSheetDialog({ open, onOpenChange, chapterRequest, onChapterRequestConsumed }: { open: boolean; onOpenChange: (open: boolean) => void; chapterRequest?: string | null; onChapterRequestConsumed?: () => void }) {
   const [topics, setTopics] = useState<TopicRow[]>([])
   const [chapter, setChapter] = useState('')
   const [sheet, setSheet] = useState<ConceptSheet | null>(null)
@@ -396,6 +397,14 @@ export function ConceptSheetDialog({ open, onOpenChange }: { open: boolean; onOp
     setSheet(saved?.sheet ?? null)
     setSavedAt(saved?.savedAt ?? null)
   }
+  // Notebook reopen: land on the bookmarked sheet's chapter.
+  useEffect(() => {
+    if (!open || !chapterRequest) return
+    pickChapter(chapterRequest)
+    onChapterRequestConsumed?.()
+    // pickChapter is stable enough for this one-shot consume.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, chapterRequest])
   const generate = async () => {
     if (!chapter) return
     setBusy(true); setError(''); setSheet(null); setSavedAt(null)
@@ -445,7 +454,21 @@ export function ConceptSheetDialog({ open, onOpenChange }: { open: boolean; onOp
       )}
       {sheet && sheet.covered && (
         <>
-          {savedAt && <p className="text-meta text-ink-2">Saved · {new Date(savedAt).toLocaleString()} · Open the sheet again to refresh it.</p>}
+          <div className="flex items-center gap-2">
+            {savedAt && <p className="min-w-0 flex-1 text-meta text-ink-2">Saved · {new Date(savedAt).toLocaleString()} · Open the sheet again to refresh it.</p>}
+            <NotebookBookmarkButton
+              label="Bookmark"
+              item={{
+                kind: 'concept',
+                sourceKey: `concept-sheet:${chapter}`,
+                subject: sheet.subject ?? topics.find(t => t.topic === chapter)?.subject ?? 'Notes',
+                chapter: sheet.chapter,
+                title: `${sheet.title || sheet.chapter} — concept sheet`,
+                preview: `${sheet.given} ${sheet.find}`.slice(0, 280),
+                conceptChapter: chapter,
+              }}
+            />
+          </div>
           {(sheet.core ?? []).length > 0 ? <NoteCard sheet={sheet} /> : <LegacySheet sheet={sheet} />}
         </>
       )}
