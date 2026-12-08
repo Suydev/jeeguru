@@ -362,7 +362,7 @@ export function ExchangeView({
               : 'pointer-events-none border-transparent opacity-0',
           )}
         >
-          <div className="mx-auto flex h-10 w-full max-w-[800px] items-center gap-3 px-4 sm:px-6">
+          <div className="mx-auto flex h-10 w-full max-w-[860px] items-center gap-3 px-4 sm:px-6">
             <p className="min-w-0 flex-1 truncate text-ui font-medium text-ink-2">
               {data.question}
             </p>

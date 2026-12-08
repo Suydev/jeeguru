@@ -73,7 +73,7 @@ export function FixturePage() {
 
   if (!fixture || !data) {
     return (
-      <div className="mx-auto w-full max-w-[800px] px-4 pt-10 text-ui text-ink-2">
+      <div className="mx-auto w-full max-w-[860px] px-4 pt-10 text-ui text-ink-2">
         Unknown fixture: {slug}
       </div>
     )
@@ -91,7 +91,7 @@ export function FixturePage() {
 
   return (
     <div className="min-h-dvh bg-background text-foreground">
-      <div className="mx-auto w-full max-w-[800px] px-4 pt-10 pb-12 sm:px-6">
+      <div className="mx-auto w-full max-w-[860px] px-4 pt-10 pb-12 sm:px-6">
         <p className="text-meta font-medium tracking-[0.08em] text-ink-2 uppercase">
           Golden fixture · {fixture.id}
           {failed ? ' · generation-failure state' : ''}

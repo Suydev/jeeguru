@@ -688,7 +688,7 @@ function Shell() {
       />
 
       <main ref={scrollRef} className="flex-1 overflow-y-auto">
-        <div className="mx-auto w-full max-w-[800px] px-4 pt-10 pb-12 sm:px-6">
+        <div className="mx-auto w-full max-w-[860px] px-4 pt-10 pb-12 sm:px-6">
           {exchanges.length === 0 && (
             <>
               <p className="text-meta font-medium tracking-[0.08em] text-ink-2 uppercase">

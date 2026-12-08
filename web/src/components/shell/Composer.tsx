@@ -146,7 +146,7 @@ export function Composer({
 
   return (
     <div className="flex-none border-t border-border bg-background">
-      <div className="mx-auto w-full max-w-[800px] px-3 pt-3 pb-2 sm:px-6">
+      <div className="mx-auto w-full max-w-[860px] px-3 pt-3 pb-2 sm:px-6">
         <VoiceBeam active={false}>
           {busy ? (
             <BorderBeam colorVariant="gold" active={busy}>
