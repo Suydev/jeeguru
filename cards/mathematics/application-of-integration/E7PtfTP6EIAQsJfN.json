@@ -1,0 +1,50 @@
+{
+ "generationVersion": "concept-card-v1",
+ "qid": "E7PtfTP6EIAQsJfN",
+ "subject": "mathematics",
+ "chapter": "Application of Integration",
+ "topic": "Area Bounded Between The Curves",
+ "model": "deepseek-v4.1-flash-free",
+ "generatedAt": "2026-12-08T19:56:50.329491+00:00",
+ "card": {
+  "qid": "E7PtfTP6EIAQsJfN",
+  "title": "Area Function and Its Derivative",
+  "subject": "mathematics",
+  "chapter": "Application of Integration",
+  "topic": "Area Bounded Between The Curves",
+  "concept": "If $A(t)=\\int_a^t f(x)\\,dx$ is the area between $y=f(x)$, the $x$-axis, and the ordinates $x=a$ and $x=t$, then differentiating with respect to the upper limit gives $A'(t)=f(t)$. Thus, when a question supplies a closed-form area in terms of the upper limit, differentiate it to recover the curve. Read the given expression as $A(b)$ and not as something still to be integrated.",
+  "callout": {
+   "title": "Fast Checks",
+   "lines": [
+    "$A(t)=\\int_a^t f(x)\\,dx \\Rightarrow A'(t)=f(t)$",
+    "Check $A(a)=0$ at the fixed lower limit",
+    "For a product, use $A'=u'v+uv'$",
+    "Replace $b$ by $x$ only after differentiating"
+   ]
+  },
+  "asks": [
+   {
+    "pattern": "The area from $x=1$ to a variable upper limit $x=b$ is given as a formula in $b$.",
+    "move": "Treat the formula as $A(b)$ and differentiate it with respect to $b$."
+   },
+   {
+    "pattern": "The question asks to identify $y=f(x)$ from an area expression.",
+    "move": "Compute $\\frac{d}{db}$ of the area, then rename the upper limit $b$ as $x$."
+   },
+   {
+    "pattern": "The area formula is a product such as $(b-1)\\sin(3b+4)$.",
+    "move": "Apply the product rule and chain rule, keeping both resulting terms."
+   },
+   {
+    "pattern": "Options look like differentiated or integrated versions of the given area formula.",
+    "move": "Differentiate the given area expression and compare directly with the options."
+   }
+  ],
+  "remember": [
+   "Do not integrate the given area formula; the area is already the integral.",
+   "Do not drop the second product-rule term $3(b-1)\\cos(3b+4)$.",
+   "Do not differentiate $\\sin(3b+4)$ as $\\cos(3b+4)$; the chain factor is $3$.",
+   "Do not leave the answer in $b$; replace the upper limit by $x$."
+  ]
+ }
+}
