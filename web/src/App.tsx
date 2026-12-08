@@ -497,8 +497,9 @@ function Shell() {
         if (regenerate) return { ...e, regenerating: false, liveText: '' }
         return { ...e, phase: 'failed', errorMessage: UNREACHABLE, liveText: '' }
       })
-    } catch {
+    } catch (error) {
       if (flushTimer) clearTimeout(flushTimer)
+      const message = error instanceof Error && error.message ? error.message : UNREACHABLE
       if (ctrl.signal.aborted) {
         patch(id, (e) => {
           if (regenerate) return { ...e, regenerating: false, liveText: '' }
@@ -513,12 +514,12 @@ function Shell() {
         })
       } else if (regenerate) {
         patch(id, (e) => ({ ...e, regenerating: false, liveText: '' }))
-        toast("Couldn't write another version", { description: UNREACHABLE })
+        toast("Couldn't write another version", { description: message })
       } else {
         patch(id, (e) => ({
           ...e,
           phase: 'failed',
-          errorMessage: UNREACHABLE,
+          errorMessage: message,
           liveText: '',
         }))
       }

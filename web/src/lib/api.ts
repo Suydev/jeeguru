@@ -150,7 +150,18 @@ export async function* streamChat(
     body: JSON.stringify({ ...req, provider: loadProviderConfig() ?? undefined }),
     signal,
   })
-  if (!res.ok || !res.body) {
+  if (!res.ok) {
+    const text = await res.text()
+    let message = ''
+    try {
+      const body = JSON.parse(text) as { error?: unknown }
+      if (typeof body.error === 'string') message = body.error.trim()
+    } catch {
+      message = text.trim()
+    }
+    throw new Error(message ? `${message} (${res.status})` : `chat request failed (${res.status})`)
+  }
+  if (!res.body) {
     throw new Error(`chat request failed (${res.status})`)
   }
   const reader = res.body.getReader()
