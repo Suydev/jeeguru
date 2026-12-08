@@ -31,7 +31,7 @@ export function DemoExchange({
           <ThinkingOrb
             state={stage as OrbState}
             size={32}
-            color="#F5C84B"
+            color="#a5b4fc"
             aria-label={STAGE_TEXT[stage]}
           />
           <span>{STAGE_TEXT[stage]}</span>

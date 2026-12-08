@@ -29,8 +29,8 @@ export default defineConfig({
         short_name: 'jeerag',
         description:
           'Your evidence-first study workspace — answers grounded in your own notes.',
-        theme_color: '#131110',
-        background_color: '#131110',
+        theme_color: '#1b2126',
+        background_color: '#1b2126',
         display: 'standalone',
         start_url: '/',
         scope: '/',

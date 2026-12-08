@@ -25,7 +25,7 @@ export function Tex({
         displayMode: display,
         throwOnError: false,
         minRuleThickness: 0.06,
-        errorColor: '#a9a49b',
+        errorColor: 'var(--text-2)',
       }),
     [tex, display],
   )

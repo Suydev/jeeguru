@@ -1,60 +1,48 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/inter";
-@import "@fontsource/stix-two-text/400.css";
-@import "@fontsource/stix-two-text/600.css";
-
-@font-face {
-  font-family: "Caveat Jeerag";
-  src: url("/fonts/caveat-400.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Caveat Jeerag";
-  src: url("/fonts/caveat-600.woff2") format("woff2");
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
+@import "@fontsource-variable/inter/wght.css";
+@import "@fontsource/source-serif-4/400.css";
+@import "@fontsource/source-serif-4/600.css";
+@import "@fontsource/caveat/400.css";
+@import "@fontsource/caveat/500.css";
+@import "@fontsource/caveat/600.css";
+@import "@fontsource/caveat/700.css";
 
 @custom-variant dark (&:is(.dark *));
 
 /*
  * jeerag design tokens — DESIGN-DIRECTION.md §6/§7.
- * Warm paper-tinted dark ladder, one accent (highlighter #F5C84B), one
- * semantic colour (citation blue). The shadcn variables below are mapped
- * onto these tokens; no stock shadcn colours survive anywhere.
+ * Quizrr dark surface ladder, one periwinkle accent, and mapped semantic
+ * colours. The shadcn variables below are mapped onto these tokens; no stock
+ * shadcn colours survive anywhere.
  */
 :root {
   /* — the ladder — */
-  --bg-0: #131110; /* canvas */
-  --bg-1: #1a1815; /* panel: top bar, drawer, cards */
-  --bg-2: #211e1a; /* raised: composer, inputs, hover on bg-1 */
-  --bg-3: #2a2621; /* overlay: dialogs, menus */
+  --bg-0: #1b2126; /* canvas */
+  --bg-1: #202a32; /* panel: top bar, drawer, cards */
+  --bg-2: #27333d; /* raised: composer, inputs, hover on bg-1 */
+  --bg-3: #3b4751; /* overlay: dialogs, menus */
   /* — text roles — */
-  --text-1: #ece9e2;
-  --text-2: #a9a49b;
-  --text-3: #8b867e;
-  --text-disabled: #6e6a63;
+  --text-1: #ffffff;
+  --text-2: #bcc6d3;
+  --text-3: #c8cbd5;
+  --text-disabled: rgba(188, 198, 211, 0.55);
   /* — borders — */
-  --border: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.14);
-  --border-interactive: #6b665e;
+  --border: #29343d;
+  --border-strong: #303d47;
+  --border-interactive: #374552;
   /* — the one accent — */
-  --highlight: #f5c84b;
-  --highlight-hover: #ffd66b;
-  --on-highlight: #201a05;
+  --highlight: #a5b4fc;
+  --highlight-hover: #e0e7ff;
+  --on-highlight: #1b2126;
   /* — the one semantic colour — */
-  --citation: #93b4e8;
+  --citation: #a5b4fc;
   /* — states — */
-  --success-text: #7ac99a;
-  --success-solid: #277145;
-  --error-text: #ff9d97;
-  --error-solid: #b33838;
+  --success-text: #6ee7b7;
+  --success-solid: #064e3b;
+  --error-text: #fda4af;
+  --error-solid: #881337;
   /* — the single permitted shadow (overlays only) — */
   --overlay-shadow: 0 8px 28px rgba(0, 0, 0, 0.28), 0 1px 2px rgba(0, 0, 0, 0.2);
 
@@ -77,19 +65,19 @@
   --input: var(--border-interactive);
   --ring: var(--highlight);
   --chart-1: var(--highlight);
-  --chart-2: var(--citation);
+  --chart-2: var(--success-text);
   --chart-3: var(--text-2);
-  --chart-4: var(--success-text);
-  --chart-5: var(--text-3);
+  --chart-4: #eab308;
+  --chart-5: var(--error-text);
   --radius: 0.625rem; /* 10px → sm 6px, lg 10px, xl 14px (closed set) */
-  --sidebar: var(--bg-1);
-  --sidebar-foreground: var(--text-1);
-  --sidebar-primary: var(--highlight);
-  --sidebar-primary-foreground: var(--on-highlight);
-  --sidebar-accent: var(--bg-2);
-  --sidebar-accent-foreground: var(--text-1);
-  --sidebar-border: var(--border);
-  --sidebar-ring: var(--highlight);
+  --sidebar: #121212;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #a5b4fc;
+  --sidebar-primary-foreground: #1b2126;
+  --sidebar-accent: #1e2939;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #29343d;
+  --sidebar-ring: #a5b4fc;
 
   color-scheme: dark;
 }
@@ -111,16 +99,16 @@
   --accent: var(--bg-2);
   --accent-foreground: var(--text-1);
   --destructive: var(--error-solid);
-  --border: rgba(255, 255, 255, 0.08);
+  --border: #29343d;
   --input: var(--border-interactive);
   --ring: var(--highlight);
 }
 
 @theme inline {
-  --font-sans: "Inter Variable", ui-sans-system, system-ui, sans-serif;
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-sans);
-  --font-serif: "STIX Two Text", Georgia, serif;
-  --font-hand: "Caveat Jeerag", "Comic Sans MS", cursive;
+  --font-serif: "Source Serif 4", "Times New Roman", Georgia, serif;
+  --font-hand: "Caveat", cursive;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -183,13 +171,13 @@
   /* closed type scale — DESIGN-DIRECTION §7 */
   --text-meta: 0.75rem; /* 12px */
   --text-meta--line-height: 1.4;
-  --text-ui: 0.8125rem; /* 13px */
+  --text-ui: 0.875rem; /* 14px */
   --text-ui--line-height: 1.5;
   --text-body: 1rem; /* 16px */
   --text-body--line-height: 1.66;
-  --text-question: 1.25rem; /* 20px */
+  --text-question: 1.5rem; /* 24px */
   --text-question--line-height: 1.35;
-  --text-display: 1.75rem; /* 28px */
+  --text-display: 1.875rem; /* 30px */
   --text-display--line-height: 1.15;
 
   /* motion tokens — state feedback only, never entrances */
