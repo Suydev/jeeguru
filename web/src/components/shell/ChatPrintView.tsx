@@ -163,7 +163,7 @@ function PrintSources({
                   </span>
                 ) : null}
               </p>
-              <p className="mt-1 font-serif text-ui whitespace-pre-line text-ink-2">
+              <p className="mt-1 text-ui text-ink-2">
                 {stripExtractionDebris(p.text)}
               </p>
             </div>
