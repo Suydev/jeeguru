@@ -1,0 +1,133 @@
+#!/usr/bin/env python3
+"""Acceptance check for the concept-sheet library index.
+
+Runs lane-free: boots the local webapp and validates GET /api/concept-sheets
+against the shipped data — every notes file present in notes order, counts
+equal to concept_notes.json, subjects taken from the authored notes (the
+topics feed mislabels some), and every bank-chapter link naming a chapter
+that really exists in the PYQ bank for that subject.
+"""
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+import time
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+
+def _free_port() -> int:
+    import socket
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.bind(("127.0.0.1", 0))
+        return s.getsockname()[1]
+
+
+PORT = int(os.environ.get("JEERAG_TEST_PORT") or _free_port())
+BASE = f"http://127.0.0.1:{PORT}"
+
+
+def fail(msg: str) -> None:
+    print(f"FAIL: {msg}")
+    raise SystemExit(1)
+
+
+def get_json(path: str):
+    with urllib.request.urlopen(BASE + path, timeout=30) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def wait(proc: subprocess.Popen[str]) -> None:
+    for _ in range(80):
+        if proc.poll() is not None:
+            out = proc.stdout.read() if proc.stdout else ""
+            fail(f"server exited early: {out[-800:]}")
+        try:
+            get_json("/api/health")
+            return
+        except Exception:
+            time.sleep(0.25)
+    fail("server did not become ready")
+
+
+def main() -> int:
+    env = dict(os.environ, PYTHONPATH=str(ROOT), JEERAG_CONFIG=str(ROOT / ".x-nollm.json"))
+    code = "from http.server import ThreadingHTTPServer; from jeerag.webapp import Handler; ThreadingHTTPServer(('127.0.0.1', int(__import__('os').environ['JEERAG_TEST_PORT'])), Handler).serve_forever()"
+    env["JEERAG_TEST_PORT"] = str(PORT)
+    proc = subprocess.Popen([sys.executable, "-c", code], cwd=ROOT, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    try:
+        wait(proc)
+        rows = get_json("/api/concept-sheets")
+        if not isinstance(rows, list):
+            fail("index is not a list")
+        notes = json.loads((ROOT / "jeerag" / "concept_notes.json").read_text(encoding="utf-8"))
+        if len(rows) != len(notes):
+            fail(f"index has {len(rows)} rows, concept_notes.json has {len(notes)}")
+        numbers = [r["chapterNo"] for r in rows]
+        if numbers != sorted(numbers) or len(set(numbers)) != len(numbers):
+            fail("rows are not in unique chapter-number order")
+
+        from jeerag import retrieve
+        con = retrieve.connect()
+        try:
+            bank = {(r["chapter"].lower(), r["subject"].lower())
+                    for r in con.execute("SELECT DISTINCT chapter, subject FROM questions WHERE chapter IS NOT NULL")}
+        finally:
+            con.close()
+
+        bank_linked = 0
+        syllabus_linked = 0
+        for row in rows:
+            note = notes.get(row["file"])
+            if note is None:
+                fail(f"index row for unknown notes file: {row['file']}")
+            if not row["covered"]:
+                fail(f"authored note not covered in index: {row['file']}")
+            if row["subject"] != note.get("subject"):
+                fail(f"subject for {row['file']} is {row['subject']}, note says {note.get('subject')}")
+            if row["title"] != note.get("title"):
+                fail(f"title mismatch for {row['file']}")
+            for key, field in (("core", "core"), ("formulas", "formulas"),
+                               ("patterns", "patterns"), ("remember", "remember")):
+                if row["counts"][key] != len(note.get(field, [])):
+                    fail(f"count {key} mismatch for {row['file']}")
+            if row["chapter"].lower() not in row["searchText"]:
+                fail(f"searchText does not carry the chapter name for {row['file']}")
+            if row.get("bankChapter"):
+                bank_linked += 1
+                if (row["bankChapter"].lower(), (row.get("bankSubject") or "").lower()) not in bank:
+                    fail(f"bank link names a chapter the bank does not have: {row['bankChapter']} / {row.get('bankSubject')}")
+            if row.get("syllabus"):
+                syllabus_linked += 1
+                for entry in row["syllabus"]:
+                    if not entry.get("name"):
+                        fail(f"syllabus entry without a name for {row['file']}")
+                    if entry.get("priorityRank") is None and entry.get("weightageMarks") is None:
+                        fail(f"syllabus entry without rank or weightage for {row['file']}")
+            for idea in row.get("topIdeas", []):
+                if not idea.get("idea") or not isinstance(idea.get("times"), int):
+                    fail(f"top idea malformed for {row['file']}")
+        if bank_linked < 70:
+            fail(f"only {bank_linked} notes carry a bank-chapter link")
+        if syllabus_linked < 70:
+            fail(f"only {syllabus_linked} notes carry a syllabus link")
+        integration = next((r for r in rows if r["chapter"] == "Integration"), None)
+        if not integration or integration["subject"] != "Mathematics":
+            fail("Integration is not filed under Mathematics (topics-feed subject leak)")
+        print(f"PASS: concept sheet index — {len(rows)} rows, {bank_linked} bank-linked, {syllabus_linked} syllabus-linked")
+        return 0
+    finally:
+        proc.terminate()
+        try:
+            proc.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            proc.kill()
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

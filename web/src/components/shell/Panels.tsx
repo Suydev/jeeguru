@@ -46,18 +46,21 @@ import { MoreLikeThisButton } from '@/components/shell/MoreLikeThisButton'
 import PyqBrowse from '@/components/shell/PyqBrowse'
 import {
   clearProviderConfig,
+  fetchConceptSheetIndex,
   fetchProviderModels,
   fetchPyqMeta,
   loadProviderConfig,
   saveProviderConfig,
   searchNotes,
   searchPyqBank,
+  type ConceptSheetIndexRow,
   type Passage,
   type ProviderFormat,
   type PyqChapterMeta,
   type PyqBankQuestion,
   type PyqMeta,
 } from '@/lib/api'
+import type { ConceptSheetTarget } from '@/components/shell/ConceptSheetDialog'
 import type { MoreLikeThisQueue, QueuedQuestion } from '@/lib/moreLikeThis'
 import {
   fetchPyqYears,
@@ -116,6 +119,7 @@ export function CommandPalette({
   onAskFromPalette,
   initialQuery,
   onOpenPage,
+  onOpenConceptSheetFor,
 }: {
   open: boolean
   onOpenChange: (open: boolean) => void
@@ -135,6 +139,8 @@ export function CommandPalette({
   initialQuery?: string
   /** #15 — a note hit opens its cited page in the page viewer. */
   onOpenPage?: (file: string, page: number, excerpt: string) => void
+  /** Open the concept sheets at one chapter (palette concept results). */
+  onOpenConceptSheetFor?: (target: ConceptSheetTarget) => void
 }) {
   const [query, setQuery] = useState('')
   const [hits, setHits] = useState<NoteHit[]>([])
@@ -208,6 +214,29 @@ export function CommandPalette({
       window.clearTimeout(timer)
     }
   }, [open, trimmed])
+
+  // Concept-note chapters matching the query (the sheet library index,
+  // fetched once when the palette first opens).
+  const [sheetIndex, setSheetIndex] = useState<ConceptSheetIndexRow[] | null>(null)
+  useEffect(() => {
+    if (!open || sheetIndex || !onOpenConceptSheetFor) return
+    const ctrl = new AbortController()
+    void fetchConceptSheetIndex(ctrl.signal)
+      .then(setSheetIndex)
+      .catch(() => undefined)
+    return () => ctrl.abort()
+  }, [open, sheetIndex, onOpenConceptSheetFor])
+  const sheetMatches = useMemo(() => {
+    if (!sheetIndex || trimmed.length < 2) return []
+    const q = trimmed.toLowerCase()
+    const parts = q.split(/\s+/)
+    const named = (r: ConceptSheetIndexRow) =>
+      `${r.chapter} ${r.title} ${r.topic}`.toLowerCase().includes(q) ? 0 : 1
+    return sheetIndex
+      .filter((r) => r.covered && parts.every((p) => r.searchText.includes(p)))
+      .sort((a, b) => named(a) - named(b) || a.chapterNo - b.chapterNo)
+      .slice(0, 4)
+  }, [sheetIndex, trimmed])
 
   const run = (fn: () => void) => () => {
     onOpenChange(false)
@@ -315,6 +344,26 @@ export function CommandPalette({
             </CommandItem>
           </CommandGroup>
 
+          {sheetMatches.length > 0 && (
+            <CommandGroup heading="Concept notes">
+              {sheetMatches.map((row) => (
+                <CommandItem
+                  key={row.file}
+                  value={`concept note ${row.chapter} ${row.title}`}
+                  onSelect={run(() => onOpenConceptSheetFor?.({ file: row.file }))}
+                >
+                  <BookMarked />
+                  <span className="min-w-0">
+                    <span className="block truncate">{row.title || row.chapter}</span>
+                    <span className="block truncate text-meta text-ink-3">
+                      {row.subject} · {row.chapter} · {row.counts.formulas} formulas
+                    </span>
+                  </span>
+                </CommandItem>
+              ))}
+            </CommandGroup>
+          )}
+
           {trimmed.length < 2 && onAskFromPalette && starters.length > 0 && (
             <CommandGroup heading="Start with a question">
               {starters.map((s) => (
@@ -419,6 +468,7 @@ export function PyqPracticeDialog({
   onAsk,
   onStartDrill,
   onAttempt,
+  onOpenChapterNote,
 }: {
   open: boolean
   queue?: MoreLikeThisQueue | null
@@ -426,6 +476,7 @@ export function PyqPracticeDialog({
   onAsk: (question: string, walkAfterAnswer: boolean) => void
   onStartDrill: (chapter: PyqChapterMeta) => void
   onAttempt?: (qids: string[], startIndex: number, title?: string) => void
+  onOpenChapterNote?: (chapter: PyqChapterMeta) => void
 }) {
   const [query, setQuery] = useState('')
   const [results, setResults] = useState<PyqBankQuestion[]>([])
@@ -625,6 +676,14 @@ export function PyqPracticeDialog({
               onOpenChange(false)
               onAttempt?.(qids, startIndex, title)
             }}
+            onOpenChapterNote={
+              onOpenChapterNote
+                ? (chapter) => {
+                    onOpenChange(false)
+                    onOpenChapterNote(chapter)
+                  }
+                : undefined
+            }
           />
         )}
 

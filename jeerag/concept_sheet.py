@@ -17,6 +17,8 @@ from urllib.parse import quote
 from . import retrieve
 
 _DATA: dict[str, dict[str, Any]] | None = None
+_LINKS: dict[str, dict[str, Any]] | None = None
+_INDEX: list[dict[str, Any]] | None = None
 
 
 def _load() -> dict[str, dict[str, Any]]:
@@ -29,6 +31,81 @@ def _load() -> dict[str, dict[str, Any]]:
             raw = {}
         _DATA = {str(k): v for k, v in raw.items() if isinstance(v, dict)}
     return _DATA
+
+
+def _load_links() -> dict[str, dict[str, Any]]:
+    """The verified note -> syllabus/bank join (``concept_links.json``).
+
+    Hand-built data, never a runtime fuzzy match: a note with no entry
+    simply has no syllabus chips and no drill target.
+    """
+    global _LINKS
+    if _LINKS is None:
+        path = Path(__file__).with_name("concept_links.json")
+        try:
+            raw = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            raw = {}
+        _LINKS = {str(k): v for k, v in raw.items()
+                  if isinstance(v, dict) and not k.startswith("_")}
+    return _LINKS
+
+
+def index() -> list[dict[str, Any]]:
+    """The concept-sheet library: one row per notes file, in notes order.
+
+    Subjects and titles come from the authored notes (the topics feed's
+    subject column mislabels some chapters). A notes file whose note has
+    not been authored appears with ``covered`` False and no counts, so
+    the library can show the gap instead of hiding the chapter.
+    """
+    global _INDEX
+    if _INDEX is not None:
+        return _INDEX
+    notes = _load()
+    links = _load_links()
+    rows: list[dict[str, Any]] = []
+    for row in retrieve.topics(kind="notes"):
+        file = str(row.get("file", ""))
+        note = notes.get(file)
+        link = links.get(file, {})
+        label = str(row.get("topic") or "").replace(" NOTES", "").strip().title()
+        hay = [label, str(row.get("topic", ""))]
+        counts = {"core": 0, "formulas": 0, "patterns": 0, "remember": 0}
+        if note:
+            counts = {"core": len(note.get("core", [])),
+                      "formulas": len(note.get("formulas", [])),
+                      "patterns": len(note.get("patterns", [])),
+                      "remember": len(note.get("remember", []))}
+            hay += [str(note.get("chapter", "")), str(note.get("title", "")),
+                    str(note.get("topic", ""))]
+            hay += [str(f.get("label", "")) for f in note.get("formulas", [])]
+            hay += [str(p.get("pattern", "")) for p in note.get("patterns", [])]
+        hay += [str(link.get("bankChapter", ""))]
+        hay += [str(s.get("name", "")) for s in link.get("syllabus", [])]
+        try:
+            chapter_no = int(str(row.get("chapter", "0")).strip())
+        except ValueError:
+            chapter_no = 0
+        rows.append({
+            "file": file,
+            "chapterNo": chapter_no,
+            "chapter": (note or {}).get("chapter", label),
+            "topic": (note or {}).get("topic", ""),
+            "title": (note or {}).get("title", ""),
+            "subject": (note or {}).get("subject", "") or str(row.get("subject", "")),
+            "thin": bool((note or {}).get("thin")),
+            "covered": note is not None,
+            "counts": counts,
+            "syllabus": link.get("syllabus", []),
+            "topIdeas": link.get("topIdeas", []),
+            "bankChapter": link.get("bankChapter"),
+            "bankSubject": link.get("bankSubject"),
+            "searchText": " ".join(hay).lower(),
+        })
+    rows.sort(key=lambda r: r["chapterNo"])
+    _INDEX = rows
+    return rows
 
 
 def _norm(value: Any) -> str:

@@ -1,11 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ChevronLeft, ChevronRight, X } from 'lucide-react'
+import { BookMarked, ChevronLeft, ChevronRight, X } from 'lucide-react'
 
 import { NotebookBookmarkButton } from '@/components/notebook/NotebookBookmarkButton'
 import { QuestionText } from '@/components/question/QuestionText'
 import {
+  fetchConceptSheetIndex,
   fetchDrillQuestion,
   fetchDrillQueue,
+  type ConceptSheetIndexRow,
   type PyqChapterMeta,
   type PyqDrillQuestion,
   type PyqDrillRow,
@@ -211,12 +213,32 @@ export default function PyqBrowse({
   yearsFallback,
   onStartDrill,
   onAttempt,
+  onOpenChapterNote,
 }: {
   meta: PyqMeta | null
   yearsFallback: { year: number; count: number }[]
   onStartDrill: (chapter: PyqChapterMeta) => void
   onAttempt: (qids: string[], startIndex: number, title?: string) => void
+  /** Open the concept notes mapped to a bank chapter, when any exist. */
+  onOpenChapterNote?: (chapter: PyqChapterMeta) => void
 }) {
+  // Which bank chapters have concept notes: the sheet library index,
+  // fetched lazily and only when the affordance is wired.
+  const [sheetIndex, setSheetIndex] = useState<ConceptSheetIndexRow[] | null>(null)
+  useEffect(() => {
+    if (!onOpenChapterNote || sheetIndex) return
+    const ctrl = new AbortController()
+    void fetchConceptSheetIndex(ctrl.signal)
+      .then(setSheetIndex)
+      .catch(() => undefined)
+    return () => ctrl.abort()
+  }, [onOpenChapterNote, sheetIndex])
+  const chapterHasNote = (chapter: PyqChapterMeta) =>
+    (sheetIndex ?? []).some(
+      (r) =>
+        r.bankChapter?.toLowerCase() === chapter.name.toLowerCase() &&
+        r.bankSubject?.toLowerCase() === chapter.subject.toLowerCase(),
+    )
   const [exam, setExam] = useState<string>('all')
   const [subject, setSubject] = useState<string>('all')
   const [difficulties, setDifficulties] = useState<string[]>([])
@@ -549,13 +571,25 @@ export default function PyqBrowse({
               : undefined,
           )}
           {view.kind === 'set' && view.chapter && (
-            <button
-              type="button"
-              onClick={() => onStartDrill(view.chapter!)}
-              className="h-9 rounded-lg border border-border-interactive px-4 text-ui text-foreground transition-colors duration-state hover:bg-raised"
-            >
-              Open the classic chapter drill
-            </button>
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => onStartDrill(view.chapter!)}
+                className="h-9 rounded-lg border border-border-interactive px-4 text-ui text-foreground transition-colors duration-state hover:bg-raised"
+              >
+                Open the classic chapter drill
+              </button>
+              {onOpenChapterNote && chapterHasNote(view.chapter) && (
+                <button
+                  type="button"
+                  onClick={() => onOpenChapterNote(view.chapter!)}
+                  className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border-interactive px-4 text-ui text-foreground transition-colors duration-state hover:bg-raised"
+                >
+                  <BookMarked className="size-4 text-highlight" />
+                  Read the concept note
+                </button>
+              )}
+            </div>
           )}
           {view.kind === 'set' && view.filters.topic && (
             <button

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { BookOpenCheck, Check, Loader2, Sparkles, X } from 'lucide-react'
+import { BookMarked, BookOpenCheck, Check, Loader2, Sparkles, X } from 'lucide-react'
 import { toast } from 'sonner'
 
 import { NotebookBookmarkButton } from '@/components/notebook/NotebookBookmarkButton'
@@ -29,6 +29,8 @@ interface BlockProps {
   chapter?: string | null
   subject?: string | null
   outcome: 'wrong' | 'skipped'
+  /** Open the concept-sheet library at this question's bank chapter. */
+  onOpenChapterNote?: (bankChapter: string, bankSubject: string, topicHint?: string | null) => void
 }
 
 /**
@@ -43,7 +45,7 @@ interface BlockProps {
 // card per question and re-validates it against the question record).
 const promotedThisSession = new Set<string>()
 
-export function MissedConceptBlock({ qid, stem, topic, chapter, subject, outcome }: BlockProps) {
+export function MissedConceptBlock({ qid, stem, topic, chapter, subject, outcome, onOpenChapterNote }: BlockProps) {
   const stored = useStoredCard(qid)
   useEffect(() => {
     if (stored && !promotedThisSession.has(stored.card.qid)) {
@@ -148,6 +150,7 @@ export function MissedConceptBlock({ qid, stem, topic, chapter, subject, outcome
           stem={stem}
           topic={topic}
           onClose={() => setOpen(false)}
+          onOpenChapterNote={onOpenChapterNote}
         />
       )}
     </section>
@@ -159,11 +162,13 @@ function ConceptCardModal({
   stem,
   topic,
   onClose,
+  onOpenChapterNote,
 }: {
   stored: StoredConceptCard
   stem: string
   topic?: string | null
   onClose: () => void
+  onOpenChapterNote?: (bankChapter: string, bankSubject: string, topicHint?: string | null) => void
 }) {
   const card: ConceptCard = stored.card
   const [busy, setBusy] = useState<'revision' | 'memorize' | null>(null)
@@ -301,6 +306,21 @@ function ConceptCardModal({
             <Check />
             {stored.state === 'memorized' ? 'Memorised' : 'Memorize'}
           </Button>
+          {onOpenChapterNote && card.chapter && (
+            <Button
+              size="lg"
+              variant="ghost"
+              className="min-h-11 flex-1"
+              onClick={() => {
+                onClose()
+                onOpenChapterNote(card.chapter!, card.subject ?? '', card.topic ?? topic ?? null)
+              }}
+              data-chapter-note
+            >
+              <BookMarked />
+              Chapter note
+            </Button>
+          )}
         </div>
       </div>
     </div>

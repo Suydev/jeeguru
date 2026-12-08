@@ -1,9 +1,13 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { BookMarked, Check, ExternalLink, X } from 'lucide-react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { ArrowLeft, ArrowRight, BookMarked, Bookmark, BookmarkCheck, Check, ExternalLink, Search, X } from 'lucide-react'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Tex } from '@/lib/math'
-import { NotebookBookmarkButton } from '@/components/notebook/NotebookBookmarkButton'
-import { fetchConceptSheet, fetchTopics, type ConceptSheet, type TopicRow } from '@/lib/api'
+import {
+  fetchConceptSheet,
+  fetchConceptSheetIndex,
+  type ConceptSheet,
+  type ConceptSheetIndexRow,
+} from '@/lib/api'
 import {
   deleteConceptSheet,
   listSavedConceptSheets,
@@ -13,6 +17,7 @@ import {
   saveConceptSheet,
   type SavedConceptSheet,
 } from '@/lib/conceptSheetStore'
+import { NotebookBookmarkButton } from '@/components/notebook/NotebookBookmarkButton'
 
 /**
  * KaTeX lays a fraction out as a table of zero-height rows whose glyphs
@@ -135,32 +140,70 @@ function HandHeading({ n, children }: { n: number; children: ReactNode }) {
   )
 }
 
-function PageChip({ url, page }: { url: string; page: number }) {
+function PageChip({
+  file,
+  page,
+  url,
+  onOpenPage,
+}: {
+  file: string
+  page: number
+  url: string
+  onOpenPage?: (file: string, page: number) => void
+}) {
+  const cls =
+    'ml-1.5 inline-flex translate-y-[-1px] items-center gap-0.5 rounded-full border border-citation/40 px-1.5 py-px align-middle text-[11px] font-sans text-citation'
+  if (onOpenPage) {
+    return (
+      <button type="button" className={cls} onClick={() => onOpenPage(file, page)}>
+        p.{page}
+      </button>
+    )
+  }
   return (
-    <a
-      href={url}
-      target="_blank"
-      rel="noreferrer"
-      className="ml-1.5 inline-flex translate-y-[-1px] items-center gap-0.5 rounded-full border border-citation/40 px-1.5 py-px align-middle text-[11px] font-sans text-citation"
-    >
+    <a href={url} target="_blank" rel="noreferrer" className={cls}>
       p.{page}
       <ExternalLink className="size-2.5" />
     </a>
   )
 }
 
-function NoteCard({ sheet }: { sheet: ConceptSheet }) {
-  const pageUrl = new Map(sheet.sources.map((s) => [s.page, s.url]))
+interface NoteLinks {
+  syllabus: ConceptSheetIndexRow['syllabus']
+  topIdeas: ConceptSheetIndexRow['topIdeas']
+}
+
+function NoteCard({
+  sheet,
+  onOpenPage,
+  links,
+}: {
+  sheet: ConceptSheet
+  onOpenPage?: (file: string, page: number) => void
+  links?: NoteLinks | null
+}) {
+  const pageSource = new Map(sheet.sources.map((s) => [s.page, s]))
   const crumb = [sheet.subject, sheet.chapter, sheet.topic].filter(Boolean).join(' · ')
+  const primary = links?.syllabus?.[0]
   return (
     <article
       className="min-w-0 rounded-2xl border border-border-strong bg-panel p-5 shadow-overlay sm:p-6"
       data-testid="concept-sheet"
     >
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         <span className="rounded-full border border-border-strong px-2.5 py-1 text-[11px] font-semibold tracking-wide text-ink-2 uppercase">
           ◎ Concept note
         </span>
+        {primary?.weightageMarks != null && (
+          <span className="rounded-full border border-border-strong px-2.5 py-1 text-[11px] font-semibold tracking-wide text-ink-2">
+            ≈{primary.weightageMarks} marks in Main
+          </span>
+        )}
+        {primary?.priorityTier === 'High' && (
+          <span className="rounded-full border border-highlight/50 px-2.5 py-1 text-[11px] font-semibold tracking-wide text-highlight uppercase">
+            High yield
+          </span>
+        )}
         {sheet.thin && (
           <span className="text-[11px] font-sans text-ink-2 italic">mostly worked examples</span>
         )}
@@ -193,8 +236,13 @@ function NoteCard({ sheet }: { sheet: ConceptSheet }) {
               <div key={i}>
                 <p>
                   <RichText text={c.text} marks={c.marks} />
-                  {c.page != null && pageUrl.get(c.page) && (
-                    <PageChip url={pageUrl.get(c.page)!} page={c.page} />
+                  {c.page != null && pageSource.get(c.page) && (
+                    <PageChip
+                      file={pageSource.get(c.page)!.file}
+                      page={c.page}
+                      url={pageSource.get(c.page)!.url}
+                      onOpenPage={onOpenPage}
+                    />
                   )}
                 </p>
                 {i === 0 && sheet.callout && (
@@ -239,7 +287,9 @@ function NoteCard({ sheet }: { sheet: ConceptSheet }) {
                   <SheetTex tex={f.tex} display />
                   <p className="mt-1.5 text-meta font-sans text-ink-2">
                     {f.label}
-                    {src && <PageChip url={src.url} page={src.page} />}
+                    {src && (
+                      <PageChip file={src.file} page={src.page} url={src.url} onOpenPage={onOpenPage} />
+                    )}
                   </p>
                 </div>
               )
@@ -273,8 +323,13 @@ function NoteCard({ sheet }: { sheet: ConceptSheet }) {
                     </td>
                     <td className="px-3.5 py-2.5 align-top text-foreground/95 [overflow-wrap:anywhere]">
                       <RichText text={p.move} />
-                      {p.page != null && pageUrl.get(p.page) && (
-                        <PageChip url={pageUrl.get(p.page)!} page={p.page} />
+                      {p.page != null && pageSource.get(p.page) && (
+                        <PageChip
+                          file={pageSource.get(p.page)!.file}
+                          page={p.page}
+                          url={pageSource.get(p.page)!.url}
+                          onOpenPage={onOpenPage}
+                        />
                       )}
                     </td>
                   </tr>
@@ -282,6 +337,25 @@ function NoteCard({ sheet }: { sheet: ConceptSheet }) {
               </tbody>
             </table>
           </div>
+        </section>
+      )}
+
+      {(links?.topIdeas ?? []).length > 0 && (
+        <section className="mt-5">
+          <p className="text-meta font-sans font-semibold tracking-wider text-ink-2 uppercase">
+            Most repeated in JEE Main
+          </p>
+          <ul className="mt-2 space-y-1.5 font-serif text-[15.5px] leading-snug text-foreground/95">
+            {(links?.topIdeas ?? []).map((idea, i) => (
+              <li key={i}>
+                <RichText text={idea.idea} />
+                <span className="text-ink-2">
+                  {' '}
+                  — asked {idea.times}× · {idea.years}
+                </span>
+              </li>
+            ))}
+          </ul>
         </section>
       )}
 
@@ -358,25 +432,74 @@ function LegacySheet({ sheet }: { sheet: ConceptSheet }) {
   )
 }
 
-export function ConceptSheetDialog({ open, onOpenChange, chapterRequest, onChapterRequestConsumed }: { open: boolean; onOpenChange: (open: boolean) => void; chapterRequest?: string | null; onChapterRequestConsumed?: () => void }) {
-  const [topics, setTopics] = useState<TopicRow[]>([])
-  const [chapter, setChapter] = useState('')
+/** Where the dialog should land when opened from another surface. */
+export interface ConceptSheetTarget {
+  /** Open this notes file's sheet directly (command palette). */
+  file?: string
+  /** Show the notes mapped to this PYQ bank chapter (drill card, PYQ browse). */
+  bankChapter?: string
+  bankSubject?: string
+  /** A missed question's topic: ranks the bank chapter's notes. */
+  topicHint?: string | null
+}
+
+export interface ConceptSheetDialogProps {
+  open: boolean
+  onOpenChange: (open: boolean) => void
+  target?: ConceptSheetTarget | null
+  /** Notebook reopen: land on this chapter's sheet (the notes topic key). */
+  chapterRequest?: string | null
+  onChapterRequestConsumed?: () => void
+  /** Open a cited page in the app's page viewer instead of a new tab. */
+  onOpenPage?: (file: string, page: number) => void
+  /** Start the chapter drill for a note's bank chapter. */
+  onPracticeChapter?: (bankChapter: string, bankSubject: string) => void
+}
+
+function tokens(text: string): string[] {
+  return text.toLowerCase().split(/[^a-z0-9]+/).filter((t) => t.length > 2)
+}
+
+/** The notes file a saved entry belongs to, whichever key shape it was saved under. */
+function entryFile(entry: SavedConceptSheet): string | null {
+  if (entry.chapter.endsWith('.pdf')) return entry.chapter
+  return entry.sheet?.sources?.[0]?.file ?? null
+}
+
+export function ConceptSheetDialog({
+  open,
+  onOpenChange,
+  target,
+  chapterRequest,
+  onChapterRequestConsumed,
+  onOpenPage,
+  onPracticeChapter,
+}: ConceptSheetDialogProps) {
+  const [index, setIndex] = useState<ConceptSheetIndexRow[] | null>(null)
+  const [indexError, setIndexError] = useState('')
+  const [query, setQuery] = useState('')
+  const [highYieldFirst, setHighYieldFirst] = useState(false)
+  const [bankFilter, setBankFilter] = useState<string | null>(null)
   const [sheet, setSheet] = useState<ConceptSheet | null>(null)
-  const [savedAt, setSavedAt] = useState<number | null>(null)
+  const [sheetFile, setSheetFile] = useState<string | null>(null)
   const [savedList, setSavedList] = useState<SavedConceptSheet[]>([])
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  const consumedTarget = useRef<ConceptSheetTarget | null>(null)
+
+  // The library index: fetched once per session (the payload is static
+  // data; the server also sends a 5-minute cache header).
   useEffect(() => {
-    if (!open || topics.length) return
+    if (!open || index) return
     const ctrl = new AbortController()
-    setError('')
-    void fetchTopics(ctrl.signal)
-      .then(setTopics)
+    void fetchConceptSheetIndex(ctrl.signal)
+      .then(setIndex)
       .catch(() => {
-        if (!ctrl.signal.aborted) setError('Chapter list is unavailable.')
+        if (!ctrl.signal.aborted) setIndexError('Chapter list is unavailable.')
       })
     return () => ctrl.abort()
-  }, [open, topics.length])
+  }, [open, index])
+
   // Saved sheets: show the local list at once, then merge the account's
   // cloud copy (a sheet saved on another device appears here too).
   useEffect(() => {
@@ -390,88 +513,471 @@ export function ConceptSheetDialog({ open, onOpenChange, chapterRequest, onChapt
       live = false
     }
   }, [open ])
-  const pickChapter = (value: string) => {
-    setChapter(value)
+
+  const savedByFile = useMemo(() => {
+    const map = new Map<string, SavedConceptSheet>()
+    for (const entry of savedList) {
+      const file = entryFile(entry)
+      if (file && !map.has(file)) map.set(file, entry)
+    }
+    return map
+  }, [savedList])
+
+  const currentRow = useMemo(
+    () => (sheetFile ? (index ?? []).find((r) => r.file === sheetFile) ?? null : null),
+    [index, sheetFile],
+  )
+
+  const openRow = async (row: ConceptSheetIndexRow) => {
     setError('')
-    const saved = value ? readSavedConceptSheet(value) : null
-    setSheet(saved?.sheet ?? null)
-    setSavedAt(saved?.savedAt ?? null)
-  }
-  // Notebook reopen: land on the bookmarked sheet's chapter.
-  useEffect(() => {
-    if (!open || !chapterRequest) return
-    pickChapter(chapterRequest)
-    onChapterRequestConsumed?.()
-    // pickChapter is stable enough for this one-shot consume.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, chapterRequest])
-  const generate = async () => {
-    if (!chapter) return
-    setBusy(true); setError(''); setSheet(null); setSavedAt(null)
+    const saved = savedByFile.get(row.file) ?? readSavedConceptSheet(row.file)
+    if (saved?.sheet) {
+      setSheet(saved.sheet)
+      setSheetFile(row.file)
+      return
+    }
+    setBusy(true)
+    setSheet(null)
+    setSheetFile(row.file)
     try {
-      const fresh = await fetchConceptSheet(chapter)
-      const entry = saveConceptSheet(chapter, fresh)
-      setSheet(fresh)
-      setSavedAt(entry.savedAt)
-      setSavedList(listSavedConceptSheets())
-      void pushConceptSheets()
+      setSheet(await fetchConceptSheet(row.file))
+    } catch {
+      setError('The concept sheet could not be opened.')
+      setSheetFile(null)
+    } finally {
+      setBusy(false)
     }
-    catch { setError('The concept sheet could not be opened.') }
-    finally { setBusy(false) }
   }
-  const removeSaved = (target: string) => {
-    deleteConceptSheet(target)
-    setSavedList(listSavedConceptSheets())
-    if (target === chapter) {
-      setSheet(null)
-      setSavedAt(null)
+
+  const openEntry = (entry: SavedConceptSheet) => {
+    if (!entry.sheet) return
+    setError('')
+    setSheet(entry.sheet)
+    setSheetFile(entryFile(entry))
+  }
+
+  // Consume an open-target once per distinct object: another surface
+  // (a missed-concept card, PYQ browse, the palette) asked for a
+  // specific chapter's notes.
+  useEffect(() => {
+    if (!open || !target || consumedTarget.current === target || !index) return
+    consumedTarget.current = target
+    if (target.file) {
+      const row = index.find((r) => r.file === target.file)
+      if (row) void openRow(row)
+      return
     }
+    if (target.bankChapter) {
+      const wanted = target.bankChapter.toLowerCase()
+      const candidates = index.filter(
+        (r) =>
+          r.bankChapter?.toLowerCase() === wanted &&
+          (!target.bankSubject ||
+            r.bankSubject?.toLowerCase() === target.bankSubject.toLowerCase()),
+      )
+      if (candidates.length === 1) {
+        void openRow(candidates[0])
+        return
+      }
+      if (candidates.length > 1 && target.topicHint) {
+        const hint = new Set(tokens(target.topicHint))
+        const scored = candidates
+          .map((row) => ({
+            row,
+            score: tokens(`${row.topic} ${row.title} ${row.chapter}`).filter((t) => hint.has(t)).length,
+          }))
+          .sort((a, b) => b.score - a.score)
+        if (scored[0].score > 0 && scored[0].score > (scored[1]?.score ?? 0)) {
+          void openRow(scored[0].row)
+          return
+        }
+      }
+      if (candidates.length > 0) setBankFilter(target.bankChapter)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, target, index])
+
+  // Notebook reopen: land on the bookmarked sheet's chapter. The request
+  // names the notes topic key (the value the old chapter picker used);
+  // match it against the index and open that row, then consume.
+  useEffect(() => {
+    if (!open || !chapterRequest || !index) return
+    const row =
+      index.find((r) => r.topic === chapterRequest) ??
+      index.find((r) => r.chapter === chapterRequest) ??
+      index.find((r) => r.file === chapterRequest)
+    if (row) void openRow(row)
+    onChapterRequestConsumed?.()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, chapterRequest, index])
+
+  const backToLibrary = () => {
+    setSheet(null)
+    setSheetFile(null)
+    setError('')
+  }
+
+  // A plain reopen lands on the library; a targeted open (another
+  // surface asked for a chapter) is consumed by the effect below.
+  const wasOpen = useRef(false)
+  useEffect(() => {
+    if (open && !wasOpen.current && !target) {
+      backToLibrary()
+      setBankFilter(null)
+      setQuery('')
+    }
+    wasOpen.current = open
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, target])
+
+  const toggleSave = () => {
+    if (!sheet || !sheetFile) return
+    if (savedByFile.has(sheetFile)) {
+      // Remove every entry that resolves to this file (older saves may
+      // sit under a pre-redo key).
+      for (const entry of savedList) {
+        if (entryFile(entry) === sheetFile) deleteConceptSheet(entry.chapter)
+      }
+      if (readSavedConceptSheet(sheetFile)) deleteConceptSheet(sheetFile)
+    } else {
+      saveConceptSheet(sheetFile, sheet)
+    }
+    setSavedList(listSavedConceptSheets())
     void pushConceptSheets()
   }
-  return <Dialog open={open} onOpenChange={onOpenChange}>
-    <DialogContent className="cs-dots max-h-[92dvh] overflow-y-auto border-border-strong bg-overlay shadow-overlay sm:max-w-3xl">
-      <DialogHeader>
-        <DialogTitle className="flex items-center gap-2"><BookMarked className="size-4 text-highlight" />Concept sheet</DialogTitle>
-        <DialogDescription>The chapter's deep core, read from your own notes.</DialogDescription>
-      </DialogHeader>
-      <div className="flex gap-2">
-        <select aria-label="Chapter" value={chapter} onChange={e => pickChapter(e.target.value)} className="h-10 min-w-0 flex-1 rounded-lg border border-input bg-raised px-3 text-ui">
-          <option value="">Choose a chapter…</option>
-          {topics.map(t => <option key={t.file} value={t.topic}>{t.chapter}. {t.topic}</option>)}
-        </select>
-        <button type="button" disabled={!chapter || busy} onClick={() => void generate()} className="rounded-lg bg-highlight px-4 text-ui font-medium text-on-highlight disabled:opacity-50">{busy ? 'Opening…' : 'Open sheet'}</button>
-      </div>
-      {savedList.length > 0 && <div className="flex flex-wrap items-center gap-2">
-        <span className="text-meta font-semibold uppercase tracking-wider text-ink-2">Saved sheets</span>
-        {savedList.map(entry => <span key={entry.chapter} className="inline-flex items-center gap-1 rounded-full border border-border bg-raised py-1 pl-3 pr-1 text-meta">
-          <button type="button" onClick={() => pickChapter(entry.chapter)} className="max-w-56 truncate">{entry.sheet?.chapter ?? entry.chapter}</button>
-          <button type="button" aria-label={`Delete saved sheet for ${entry.sheet?.chapter ?? entry.chapter}`} onClick={() => removeSaved(entry.chapter)} className="rounded-full p-1 text-ink-2 hover:text-foreground"><X className="size-3" /></button>
-        </span>)}
-      </div>}
-      {error && <p className="text-ui text-error">{error}</p>}
-      {sheet && !sheet.covered && (
-        <p className="rounded-xl border border-border bg-panel p-4 text-ui text-ink-2">{sheet.gap}</p>
-      )}
-      {sheet && sheet.covered && (
-        <>
-          <div className="flex items-center gap-2">
-            {savedAt && <p className="min-w-0 flex-1 text-meta text-ink-2">Saved · {new Date(savedAt).toLocaleString()} · Open the sheet again to refresh it.</p>}
-            <NotebookBookmarkButton
-              label="Bookmark"
-              item={{
-                kind: 'concept',
-                sourceKey: `concept-sheet:${chapter}`,
-                subject: sheet.subject ?? topics.find(t => t.topic === chapter)?.subject ?? 'Notes',
-                chapter: sheet.chapter,
-                title: `${sheet.title || sheet.chapter} — concept sheet`,
-                preview: `${sheet.given} ${sheet.find}`.slice(0, 280),
-                conceptChapter: chapter,
-              }}
-            />
+
+  const removeSaved = (entry: SavedConceptSheet) => {
+    deleteConceptSheet(entry.chapter)
+    setSavedList(listSavedConceptSheets())
+    void pushConceptSheets()
+  }
+
+  const visibleRows = useMemo(() => {
+    let rows = index ?? []
+    if (bankFilter) {
+      const wanted = bankFilter.toLowerCase()
+      rows = rows.filter((r) => r.bankChapter?.toLowerCase() === wanted)
+    }
+    const q = query.trim().toLowerCase()
+    if (q) {
+      const parts = q.split(/\s+/)
+      rows = rows.filter((r) => parts.every((p) => r.searchText.includes(p)))
+      const named = (r: ConceptSheetIndexRow) =>
+        `${r.chapter} ${r.title} ${r.topic}`.toLowerCase().includes(q) ? 0 : 1
+      rows = [...rows].sort((a, b) => named(a) - named(b) || a.chapterNo - b.chapterNo)
+    }
+    return rows
+  }, [index, bankFilter, query])
+
+  const subjectGroups = useMemo(() => {
+    const groups = new Map<string, ConceptSheetIndexRow[]>()
+    for (const row of visibleRows) {
+      const list = groups.get(row.subject) ?? []
+      list.push(row)
+      groups.set(row.subject, list)
+    }
+    return [...groups.entries()].map(([subject, rows]) => ({
+      subject,
+      rows: highYieldFirst
+        ? [...rows].sort(
+            (a, b) =>
+              (a.syllabus[0]?.priorityRank ?? 999) - (b.syllabus[0]?.priorityRank ?? 999),
+          )
+        : rows,
+    }))
+  }, [visibleRows, highYieldFirst])
+
+  const inReader = sheet !== null || busy
+  const rowIndex = currentRow ? (index ?? []).findIndex((r) => r.file === currentRow.file) : -1
+  const prevRow = rowIndex > 0 ? (index ?? [])[rowIndex - 1] : null
+  const nextRow =
+    rowIndex >= 0 && index && rowIndex < index.length - 1 ? index[rowIndex + 1] : null
+  const isSaved = sheetFile ? savedByFile.has(sheetFile) : false
+
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent className="cs-dots max-h-[92dvh] overflow-y-auto border-border-strong bg-overlay shadow-overlay sm:max-w-3xl">
+        <DialogHeader>
+          <DialogTitle className="flex items-center gap-2">
+            <BookMarked className="size-4 text-highlight" />
+            Concept sheets
+          </DialogTitle>
+          <DialogDescription>
+            Every chapter's deep core, read from your own notes.
+          </DialogDescription>
+        </DialogHeader>
+
+        {inReader ? (
+          <div className="space-y-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={backToLibrary}
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-border-interactive px-3 text-ui text-foreground transition-colors duration-state hover:bg-raised"
+              >
+                <ArrowLeft className="size-4" /> All chapters
+              </button>
+              <span className="flex-1" />
+              {sheet && sheetFile && (
+                <button
+                  type="button"
+                  onClick={toggleSave}
+                  aria-pressed={isSaved}
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-border-interactive px-3 text-ui text-foreground transition-colors duration-state hover:bg-raised"
+                >
+                  {isSaved ? (
+                    <>
+                      <BookmarkCheck className="size-4 text-highlight" /> Saved
+                    </>
+                  ) : (
+                    <>
+                      <Bookmark className="size-4" /> Save sheet
+                    </>
+                  )}
+                </button>
+              )}
+              {sheet && currentRow && (
+                <NotebookBookmarkButton
+                  label="Bookmark"
+                  item={{
+                    kind: 'concept',
+                    sourceKey: `concept-sheet:${currentRow.topic}`,
+                    subject: sheet.subject ?? currentRow.subject ?? 'Notes',
+                    chapter: sheet.chapter,
+                    title: `${sheet.title || sheet.chapter} — concept sheet`,
+                    preview: `${sheet.given} ${sheet.find}`.slice(0, 280),
+                    conceptChapter: currentRow.topic,
+                  }}
+                />
+              )}
+              {currentRow?.bankChapter && onPracticeChapter && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    onPracticeChapter(currentRow.bankChapter!, currentRow.bankSubject ?? '')
+                  }
+                  className="min-h-11 w-full rounded-lg bg-highlight px-4 text-ui font-medium text-on-highlight transition-colors duration-state hover:bg-highlight-hover sm:w-auto"
+                >
+                  Practice {currentRow.bankChapter}
+                </button>
+              )}
+            </div>
+
+            {error && <p className="text-ui text-error">{error}</p>}
+            {busy && <p className="text-ui text-ink-2">Opening…</p>}
+            {sheet && !sheet.covered && (
+              <p className="rounded-xl border border-border bg-panel p-4 text-ui text-ink-2">
+                {sheet.gap}
+              </p>
+            )}
+            {sheet && sheet.covered && (
+              <>
+                {(sheet.core ?? []).length > 0 ? (
+                  <NoteCard
+                    sheet={sheet}
+                    onOpenPage={onOpenPage}
+                    links={
+                      currentRow
+                        ? { syllabus: currentRow.syllabus, topIdeas: currentRow.topIdeas }
+                        : null
+                    }
+                  />
+                ) : (
+                  <LegacySheet sheet={sheet} />
+                )}
+                {(prevRow || nextRow) && (
+                  <div className="flex items-center gap-2 pt-1">
+                    {prevRow ? (
+                      <button
+                        type="button"
+                        onClick={() => void openRow(prevRow)}
+                        className="inline-flex min-h-11 flex-1 items-center gap-1.5 rounded-lg border border-border-interactive px-3 text-ui text-foreground transition-colors duration-state hover:bg-raised"
+                      >
+                        <ArrowLeft className="size-4 shrink-0" />
+                        <span className="truncate">{prevRow.chapter}</span>
+                      </button>
+                    ) : (
+                      <span className="flex-1" />
+                    )}
+                    {nextRow ? (
+                      <button
+                        type="button"
+                        onClick={() => void openRow(nextRow)}
+                        className="inline-flex min-h-11 flex-1 items-center justify-end gap-1.5 rounded-lg border border-border-interactive px-3 text-ui text-foreground transition-colors duration-state hover:bg-raised"
+                      >
+                        <span className="truncate">{nextRow.chapter}</span>
+                        <ArrowRight className="size-4 shrink-0" />
+                      </button>
+                    ) : (
+                      <span className="flex-1" />
+                    )}
+                  </div>
+                )}
+              </>
+            )}
           </div>
-          {(sheet.core ?? []).length > 0 ? <NoteCard sheet={sheet} /> : <LegacySheet sheet={sheet} />}
-        </>
-      )}
-    </DialogContent>
-  </Dialog>
+        ) : (
+          <div className="space-y-4" data-testid="concept-library">
+            <div className="flex flex-wrap items-center gap-2">
+              <label className="relative min-w-0 flex-1 basis-56">
+                <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-3" />
+                <input
+                  type="search"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="Search chapters, formulas, patterns…"
+                  aria-label="Search concept sheets"
+                  className="h-11 w-full rounded-lg border border-input bg-raised pr-3 pl-9 text-ui text-foreground outline-none transition-colors duration-state placeholder:text-ink-3 focus:border-highlight focus:ring-2 focus:ring-highlight/20"
+                />
+              </label>
+              <button
+                type="button"
+                aria-pressed={highYieldFirst}
+                onClick={() => setHighYieldFirst((v) => !v)}
+                className={
+                  highYieldFirst
+                    ? 'inline-flex min-h-11 items-center rounded-full border border-highlight bg-highlight/10 px-3 text-ui text-highlight'
+                    : 'inline-flex min-h-11 items-center rounded-full border border-border-interactive px-3 text-ui text-ink-2 transition-colors duration-state hover:text-foreground'
+                }
+              >
+                High yield first
+              </button>
+            </div>
+
+            {bankFilter && (
+              <div className="flex items-center gap-2">
+                <span className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-highlight bg-highlight/10 px-3 text-ui text-highlight">
+                  Notes for {bankFilter}
+                  <button
+                    type="button"
+                    aria-label="Show all chapters"
+                    onClick={() => setBankFilter(null)}
+                    className="rounded-full p-0.5 hover:text-foreground"
+                  >
+                    <X className="size-3.5" />
+                  </button>
+                </span>
+              </div>
+            )}
+
+            {savedList.length > 0 && !bankFilter && !query.trim() && (
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-meta font-semibold tracking-wider text-ink-2 uppercase">
+                  Saved sheets
+                </span>
+                {savedList.map((entry) => (
+                  <span
+                    key={entry.chapter}
+                    className="inline-flex items-center gap-1 rounded-full border border-border bg-raised py-1 pr-1 pl-3 text-meta"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => openEntry(entry)}
+                      className="max-w-56 truncate"
+                    >
+                      {entry.sheet?.chapter ?? entry.chapter}
+                    </button>
+                    <button
+                      type="button"
+                      aria-label={`Delete saved sheet for ${entry.sheet?.chapter ?? entry.chapter}`}
+                      onClick={() => removeSaved(entry)}
+                      className="rounded-full p-1 text-ink-2 hover:text-foreground"
+                    >
+                      <X className="size-3" />
+                    </button>
+                  </span>
+                ))}
+              </div>
+            )}
+
+            {indexError && <p className="text-ui text-error">{indexError}</p>}
+            {!index && !indexError && <p className="text-ui text-ink-2">Loading chapters…</p>}
+
+            {index && visibleRows.length === 0 && (
+              <div className="rounded-xl border border-border bg-panel p-4">
+                <p className="text-ui text-ink-2">
+                  {query.trim()
+                    ? `No concept note matches “${query.trim()}”. The library covers the Physics and Mathematics chapters in your notes.`
+                    : 'No chapters to show.'}
+                </p>
+                {(query.trim() || bankFilter) && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setQuery('')
+                      setBankFilter(null)
+                    }}
+                    className="mt-2 inline-flex min-h-11 items-center rounded-lg border border-border-interactive px-3 text-ui text-foreground transition-colors duration-state hover:bg-raised"
+                  >
+                    Show all chapters
+                  </button>
+                )}
+              </div>
+            )}
+
+            {subjectGroups.map(({ subject, rows }) => (
+              <section key={subject} aria-label={subject} className="space-y-1.5">
+                <p className="text-meta font-medium tracking-[0.08em] text-ink-3 uppercase">
+                  {subject} · {rows.length}
+                </p>
+                <ul className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-panel">
+                  {rows.map((row) => {
+                    const primary = row.syllabus[0]
+                    return (
+                      <li key={row.file}>
+                        <button
+                          type="button"
+                          disabled={!row.covered}
+                          onClick={() => void openRow(row)}
+                          className="flex w-full items-start gap-3 p-3 text-left transition-colors duration-state hover:bg-raised disabled:opacity-60"
+                        >
+                          <span className="min-w-0 flex-1">
+                            <span className="block truncate text-ui font-medium text-foreground">
+                              {row.title || row.chapter}
+                            </span>
+                            <span className="mt-0.5 block truncate text-meta text-ink-2">
+                              {row.chapter}
+                              {row.topic ? ` · ${row.topic}` : ''}
+                            </span>
+                            <span className="mt-1 block text-meta text-ink-3">
+                              {row.covered
+                                ? `${row.counts.formulas} formulas · ${row.counts.patterns} patterns · ${row.counts.remember} traps`
+                                : 'Concept note not authored yet'}
+                              {row.thin ? ' · mostly worked examples' : ''}
+                            </span>
+                          </span>
+                          <span className="flex shrink-0 flex-col items-end gap-1">
+                            {primary?.priorityTier === 'High' && (
+                              <span className="rounded-full border border-highlight/50 px-2 py-0.5 text-[11px] font-semibold text-highlight">
+                                High yield
+                              </span>
+                            )}
+                            {primary?.weightageMarks != null && (
+                              <span className="text-meta text-ink-3">
+                                ≈{primary.weightageMarks} marks
+                              </span>
+                            )}
+                            {savedByFile.has(row.file) && (
+                              <BookmarkCheck className="size-4 text-highlight" aria-label="Saved" />
+                            )}
+                          </span>
+                        </button>
+                      </li>
+                    )
+                  })}
+                </ul>
+              </section>
+            ))}
+
+            {index && (
+              <p className="text-meta text-ink-3">
+                Concept notes are read from your own notes library — currently Physics and
+                Mathematics.
+              </p>
+            )}
+          </div>
+        )}
+      </DialogContent>
+    </Dialog>
+  )
 }

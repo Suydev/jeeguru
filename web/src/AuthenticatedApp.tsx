@@ -14,7 +14,8 @@ import { Toaster } from '@/components/ui/sonner'
 import { Composer, type Mode, type Scope } from '@/components/shell/Composer'
 import { TopBar } from '@/components/shell/TopBar'
 import { stageDisplay, stageToOrb } from '@/lib/agentStages'
-import { streamChat, type PyqChapterMeta } from '@/lib/api'
+import { fetchPyqMeta, streamChat, type PyqChapterMeta } from '@/lib/api'
+import type { ConceptSheetTarget } from '@/components/shell/ConceptSheetDialog'
 import { lazyWithReload } from '@/lib/lazyWithReload'
 import { useAuthSnapshot } from '@/lib/auth'
 import { pushLocalChats, syncOnSignIn } from '@/lib/cloudBridge'
@@ -187,6 +188,7 @@ function Shell() {
   const [pyqPracticeOpen, setPyqPracticeOpen] = useState(false)
   const [dailyChallengeOpen, setDailyChallengeOpen] = useState(false)
   const [conceptSheetOpen, setConceptSheetOpen] = useState(false)
+  const [conceptSheetTarget, setConceptSheetTarget] = useState<ConceptSheetTarget | null>(null)
   const [activeDrillChapter, setActiveDrillChapter] = useState<PyqChapterMeta | null>(null)
   const [attemptSession, setAttemptSession] = useState<import('@/components/drill/PyqDrillScreen').AttemptSession | null>(null)
   const openAttempt = (qids: string[], startIndex: number, title?: string) =>
@@ -220,7 +222,41 @@ function Shell() {
   const openPastChats = opener(setPastChatsOpen)
   const openPyqPractice = opener(setPyqPracticeOpen)
   const openDailyChallenge = opener(setDailyChallengeOpen)
-  const openConceptSheet = opener(setConceptSheetOpen)
+  const openConceptSheet = () => {
+    setConceptSheetTarget(null)
+    opener(setConceptSheetOpen)()
+  }
+  /** Another surface (a missed-concept card, PYQ browse, the palette)
+   *  asks the concept sheets to open at one chapter's notes. */
+  const openConceptSheetFor = (target: ConceptSheetTarget) => {
+    setPanelsMounted(true)
+    setConceptSheetTarget(target)
+    setConceptSheetOpen(true)
+  }
+  /** From a concept note's Practice button: resolve its bank chapter
+   *  against the bank metadata and start that chapter's drill. */
+  const practiceChapter = async (bankChapter: string, bankSubject: string) => {
+    setConceptSheetOpen(false)
+    try {
+      const meta = await fetchPyqMeta()
+      const chapter = meta.chapterDetails.find(
+        (c) =>
+          c.name.toLowerCase() === bankChapter.toLowerCase() &&
+          (!bankSubject || c.subject.toLowerCase() === bankSubject.toLowerCase()),
+      )
+      if (chapter) setActiveDrillChapter(chapter)
+      else toast('Chapter drill is unavailable for this note.')
+    } catch {
+      toast('Chapter drill is unavailable right now.')
+    }
+  }
+  /** From a drill's missed-concept card: leave the drill (the onWalk
+   *  precedent) and open the question's chapter notes. */
+  const openChapterNoteFromDrill = (bankChapter: string, bankSubject: string, topicHint?: string | null) => {
+    setActiveDrillChapter(null)
+    setAttemptSession(null)
+    openConceptSheetFor({ bankChapter, bankSubject, topicHint })
+  }
   const openStats = opener(setStatsOpen)
   const openDeck = opener(setDeckOpen)
   const openNotebook = opener(setNotebookOpen)
@@ -891,6 +927,7 @@ function Shell() {
               setActiveDrillChapter(null)
               send(question, { autoWalk: true })
             }}
+            onOpenChapterNote={openChapterNoteFromDrill}
           />
         </Suspense>
       )}
@@ -904,6 +941,7 @@ function Shell() {
               setAttemptSession(null)
               send(question, { autoWalk: true })
             }}
+            onOpenChapterNote={openChapterNoteFromDrill}
           />
         </Suspense>
       )}
@@ -975,7 +1013,16 @@ function Shell() {
               if (!open) setMoreLikeThisQueue(null)
             }}
             conceptSheetOpen={conceptSheetOpen}
-            onConceptSheetChange={setConceptSheetOpen}
+            onConceptSheetChange={(open) => {
+              setConceptSheetOpen(open)
+              if (!open) setConceptSheetTarget(null)
+            }}
+            conceptSheetTarget={conceptSheetTarget}
+            onOpenSheetPage={(file, page) => openPageFor(-1, file, page)}
+            onPracticeChapter={(bankChapter, bankSubject) =>
+              void practiceChapter(bankChapter, bankSubject)
+            }
+            onOpenConceptSheetFor={openConceptSheetFor}
             onAskPyq={(question, walkAfterAnswer) => send(question, { autoWalk: walkAfterAnswer })}
             onStartDrill={(chapter) => setActiveDrillChapter(chapter)}
             onAttemptPyq={openAttempt}

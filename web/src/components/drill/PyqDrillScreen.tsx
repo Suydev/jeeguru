@@ -32,7 +32,7 @@ const MARKING: MarkingTable = {
 /** A standalone attempt session: an explicit set of questions (e.g. the
  * PYQ cards attached to one answer) opened in this same solver window. */
 export interface AttemptSession { qids: string[]; startIndex?: number; title: string }
-interface Props { chapter?: PyqChapterMeta; session?: AttemptSession; onExit: () => void; onWalk: (question: string) => void }
+interface Props { chapter?: PyqChapterMeta; session?: AttemptSession; onExit: () => void; onWalk: (question: string) => void; onOpenChapterNote?: (bankChapter: string, bankSubject: string, topicHint?: string | null) => void }
 interface Checked { picked: PickedAnswer; result: ScorerResult; timeSpentMs: number }
 const nf = new Intl.NumberFormat('en-IN')
 
@@ -99,7 +99,7 @@ function prompt(question: PyqDrillQuestion): string {
   return options ? `${question.stemText}\nOptions: ${options}` : question.stemText
 }
 
-export default function PyqDrillScreen({ chapter, session, onExit, onWalk }: Props) {
+export default function PyqDrillScreen({ chapter, session, onExit, onWalk, onOpenChapterNote }: Props) {
   const [queue, setQueue] = useState<PyqDrillQueue | null>(null)
   const [question, setQuestion] = useState<PyqDrillQuestion | null>(null)
   const [index, setIndex] = useState(0)
@@ -313,7 +313,7 @@ export default function PyqDrillScreen({ chapter, session, onExit, onWalk }: Pro
               </p>
             </div>
             <article className="rounded-xl border border-border bg-panel p-4 sm:p-6"><QuestionText text={question.stemHtml || question.stemText} className="text-ui" /></article>
-            {!currentChecked && skipped.has(question.qid) && <MissedConceptBlock qid={question.qid} stem={question.stemText} topic={question.topic} chapter={question.chapter} subject={question.subject} outcome="skipped" />}
+            {!currentChecked && skipped.has(question.qid) && <MissedConceptBlock qid={question.qid} stem={question.stemText} topic={question.topic} chapter={question.chapter} subject={question.subject} outcome="skipped" onOpenChapterNote={onOpenChapterNote} />}
             {question.options.length ? <div className="mt-4 grid gap-3">{question.options.map((option) => {
               const active = picked && (Array.isArray(picked.value) ? picked.value.includes(option.id) : picked.value === option.id)
               const isKey = Boolean(currentChecked) && correctOptionIds(currentChecked?.result).includes(option.id)
@@ -333,7 +333,7 @@ export default function PyqDrillScreen({ chapter, session, onExit, onWalk }: Pro
               </div>
               {showSolution && <div className="p-4 sm:p-6"><p className={cn('mb-4 inline-flex items-center gap-2 rounded-full px-3 py-1 text-meta font-semibold', currentChecked.result.status === 'unscored' ? 'bg-raised text-ink-2' : currentChecked.result.isCorrect ? 'bg-success/10 text-success' : 'bg-error/10 text-error')}>{currentChecked.result.status !== 'unscored' && <Check className="size-4" />}{currentChecked.result.status === 'unscored' ? 'Self-check' : currentChecked.result.status === 'partial' ? 'Partially correct' : currentChecked.result.isCorrect ? 'Correct' : 'Incorrect'}</p><h2 className="mb-3 text-ui font-semibold">Worked solution</h2><QuestionText text={question.solutionHtml || question.solutionText || 'A worked solution is not available for this record.'} /></div>}
             </section>}
-            {currentChecked && !currentChecked.result.isCorrect && <MissedConceptBlock qid={question.qid} stem={question.stemText} topic={question.topic} chapter={question.chapter} subject={question.subject} outcome="wrong" />}
+            {currentChecked && !currentChecked.result.isCorrect && <MissedConceptBlock qid={question.qid} stem={question.stemText} topic={question.topic} chapter={question.chapter} subject={question.subject} outcome="wrong" onOpenChapterNote={onOpenChapterNote} />}
           </>}
         </div>
       </main>

@@ -1,7 +1,7 @@
 import DeckPanel from '@/components/deck/DeckPanel'
 import { DailyChallengeDialog } from '@/components/daily/DailyChallengeDialog'
 import { NotebookPanel } from '@/components/notebook/NotebookPanel'
-import { ConceptSheetDialog } from '@/components/shell/ConceptSheetDialog'
+import { ConceptSheetDialog, type ConceptSheetTarget } from '@/components/shell/ConceptSheetDialog'
 import {
   CommandPalette,
   PyqPracticeDialog,
@@ -43,6 +43,14 @@ export interface PanelsMountProps {
   /** Notebook reopen passes through here to the dialog as a chapter request. */
   conceptSheetChapter?: string | null
   onConceptSheetChapterConsumed?: () => void
+  /** A chapter another surface asked the concept sheets to open at. */
+  conceptSheetTarget?: ConceptSheetTarget | null
+  /** Open a concept sheet's cited page in the page viewer. */
+  onOpenSheetPage?: (file: string, page: number) => void
+  /** Start the chapter drill for a concept note's bank chapter. */
+  onPracticeChapter?: (bankChapter: string, bankSubject: string) => void
+  /** Palette / PYQ browse asked for a chapter's concept notes. */
+  onOpenConceptSheetFor?: (target: ConceptSheetTarget) => void
   settingsOpen: boolean
   onSettingsChange: (open: boolean) => void
   sourcesOpen: boolean
@@ -93,6 +101,7 @@ export default function PanelsMount(props: PanelsMountProps) {
         onAskFromPalette={props.onAskFromPalette}
         initialQuery={props.paletteQuery}
         onOpenPage={props.onOpenPageFromPalette}
+        onOpenConceptSheetFor={props.onOpenConceptSheetFor}
       />
 
       <PyqPracticeDialog
@@ -102,6 +111,15 @@ export default function PanelsMount(props: PanelsMountProps) {
         onAsk={props.onAskPyq}
         onStartDrill={props.onStartDrill}
         onAttempt={props.onAttemptPyq}
+        onOpenChapterNote={
+          props.onOpenConceptSheetFor
+            ? (chapter) =>
+                props.onOpenConceptSheetFor!({
+                  bankChapter: chapter.name,
+                  bankSubject: chapter.subject,
+                })
+            : undefined
+        }
       />
 
       <DailyChallengeDialog
@@ -114,6 +132,9 @@ export default function PanelsMount(props: PanelsMountProps) {
         onOpenChange={props.onConceptSheetChange}
         chapterRequest={props.conceptSheetChapter ?? null}
         onChapterRequestConsumed={props.onConceptSheetChapterConsumed}
+        target={props.conceptSheetTarget}
+        onOpenPage={props.onOpenSheetPage}
+        onPracticeChapter={props.onPracticeChapter}
       />
 
       <PastChatsSheet
