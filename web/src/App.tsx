@@ -12,6 +12,7 @@ import {
   resolveRoute,
 } from '@/lib/routeGuard'
 import { configureAccountDeck } from '@/lib/deckStore'
+import { configureConceptCards } from '@/lib/conceptCardStore'
 
 const FixturePage = lazy(async () => {
   const m = await import('@/components/shell/FixturePage')
@@ -96,6 +97,7 @@ export default function App() {
 
   useLayoutEffect(() => {
     configureAccountDeck(accountId)
+    configureConceptCards(accountId)
   }, [accountId])
 
   useEffect(() => {

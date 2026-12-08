@@ -1,0 +1,139 @@
+/**
+ * Revise Concept cards — the client half of POST /api/pyq/concept-card.
+ * The server generates the card from the question, its worked solution and
+ * notes excerpts, and validates it before sending; this parser re-checks
+ * the shape defensively (the parseWalk pattern) so a malformed payload can
+ * never reach the render layer. Status codes carry the honest states:
+ * 501 = this server does not generate cards, anything else non-OK = the
+ * generation failed this time — never a fake or empty card.
+ */
+
+export interface ConceptCard {
+  qid: string
+  title: string
+  subject?: string
+  chapter?: string
+  topic?: string
+  concept: string
+  callout: { title: string; lines: string[] } | null
+  asks: { pattern: string; move: string }[]
+  remember: string[]
+}
+
+export class ConceptCardUnsupportedError extends Error {
+  constructor() {
+    super('This server does not generate concept cards yet.')
+    this.name = 'ConceptCardUnsupportedError'
+  }
+}
+
+export class ConceptCardFailedError extends Error {
+  constructor(message: string) {
+    super(message)
+    this.name = 'ConceptCardFailedError'
+  }
+}
+
+function str(v: unknown): string | undefined {
+  return typeof v === 'string' && v.trim() ? v.trim() : undefined
+}
+
+function strings(v: unknown, limit: number): string[] {
+  return Array.isArray(v)
+    ? v.filter((x): x is string => typeof x === 'string' && Boolean(x.trim()))
+        .map((x) => x.trim()).slice(0, limit)
+    : []
+}
+
+function record(v: unknown): Record<string, unknown> | undefined {
+  return v && typeof v === 'object' && !Array.isArray(v)
+    ? (v as Record<string, unknown>)
+    : undefined
+}
+
+export function parseConceptCard(payload: unknown, fallbackQid: string): ConceptCard {
+  const r = record(payload)
+  if (!r) throw new ConceptCardFailedError('The card came back in a form jeerag could not read.')
+  const title = str(r.title)
+  const concept = str(r.concept)
+  if (!title || !concept) {
+    throw new ConceptCardFailedError('The card came back in a form jeerag could not read.')
+  }
+  const asks = (Array.isArray(r.asks) ? r.asks : [])
+    .map((row) => {
+      const rowRecord = record(row)
+      const pattern = rowRecord && str(rowRecord.pattern)
+      const move = rowRecord && str(rowRecord.move)
+      return pattern && move ? { pattern, move } : null
+    })
+    .filter((row): row is { pattern: string; move: string } => row !== null)
+    .slice(0, 5)
+  const remember = strings(r.remember, 5)
+  if (asks.length < 2 || remember.length < 2) {
+    throw new ConceptCardFailedError('The card came back in a form jeerag could not read.')
+  }
+  const calloutRecord = record(r.callout)
+  const calloutLines = calloutRecord ? strings(calloutRecord.lines, 4) : []
+  return {
+    qid: str(r.qid) ?? fallbackQid,
+    title,
+    subject: str(r.subject),
+    chapter: str(r.chapter),
+    topic: str(r.topic),
+    concept,
+    callout: calloutLines.length
+      ? { title: (calloutRecord && str(calloutRecord.title)) || 'Key facts', lines: calloutLines }
+      : null,
+    asks,
+    remember,
+  }
+}
+
+export async function fetchConceptCard(
+  qid: string,
+  signal?: AbortSignal,
+): Promise<ConceptCard> {
+  let response: Response
+  try {
+    response = await fetch('/api/pyq/concept-card', {
+      method: 'POST',
+      signal,
+      headers: { 'content-type': 'application/json', accept: 'application/json' },
+      body: JSON.stringify({ qid }),
+    })
+  } catch {
+    throw new ConceptCardFailedError('Could not reach the server to build the card.')
+  }
+  if (response.status === 404 || response.status === 501) {
+    throw new ConceptCardUnsupportedError()
+  }
+  if (!response.ok) {
+    let message = 'The card could not be generated right now. Please try again in a moment.'
+    try {
+      const body = (await response.json()) as { error?: unknown }
+      if (str(body.error)) message = str(body.error) as string
+    } catch { /* keep the honest default message */ }
+    throw new ConceptCardFailedError(message)
+  }
+  try {
+    return parseConceptCard(await response.json(), qid)
+  } catch (error) {
+    if (error instanceof ConceptCardFailedError) throw error
+    throw new ConceptCardFailedError('The card came back in a form jeerag could not read.')
+  }
+}
+
+/** Plain-text rendering of a card — the Doubt Deck answer body when a card
+ *  is filed for revision. Kept inside the deck's answer cap by construction
+ *  (the card fields are already capped server-side). */
+export function conceptCardPlainText(card: ConceptCard): string {
+  const lines: string[] = [card.concept]
+  if (card.callout) {
+    lines.push('', `${card.callout.title}:`, ...card.callout.lines)
+  }
+  lines.push('', 'How JEE asks it:')
+  for (const row of card.asks) lines.push(`- ${row.pattern} -> ${row.move}`)
+  lines.push('', 'Remember:')
+  for (const item of card.remember) lines.push(`- ${item}`)
+  return lines.join('\n')
+}

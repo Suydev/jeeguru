@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { BookmarkPlus, Check, ChevronLeft, ChevronRight, Clock3, Eye, EyeOff, Grid3X3, Route, X } from 'lucide-react'
 import { toast } from 'sonner'
 
+import { MissedConceptBlock } from '@/components/drill/ReviseConcept'
 import { QuestionText } from '@/components/question/QuestionText'
 import { MoreLikeThisButton } from '@/components/shell/MoreLikeThisButton'
 import { Button } from '@/components/ui/button'
@@ -76,6 +77,10 @@ export default function PyqDrillScreen({ chapter, onExit, onWalk }: Props) {
   const [index, setIndex] = useState(0)
   const [picked, setPicked] = useState<PickedAnswer | null>(null)
   const [checked, setChecked] = useState<Record<string, Checked>>({})
+  const [skipped, setSkipped] = useState<ReadonlySet<string>>(new Set())
+  const loadedIds = useRef<Set<string>>(new Set())
+  const checkedIds = useRef<Set<string>>(new Set())
+  const prevQid = useRef<string | undefined>(undefined)
   const [showSolution, setShowSolution] = useState(true)
   const [paletteOpen, setPaletteOpen] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -96,11 +101,18 @@ export default function PyqDrillScreen({ chapter, onExit, onWalk }: Props) {
   const qid = queue?.qids[index]
   useEffect(() => {
     if (!qid) return
+    // Leaving a loaded question unchecked marks it skipped for this session —
+    // the Missed Concept offer waits on it when the student comes back.
+    const prev = prevQid.current
+    if (prev && prev !== qid && loadedIds.current.has(prev) && !checkedIds.current.has(prev)) {
+      setSkipped((old) => (old.has(prev) ? old : new Set(old).add(prev)))
+    }
+    prevQid.current = qid
     const ctrl = new AbortController()
     const prior = checked[qid]
     setQuestion(null); setPicked(prior?.picked ?? null); setShowSolution(Boolean(prior)); setError(null)
     enteredAt.current = performance.now(); setElapsed(0)
-    void fetchDrillQuestion(qid, ctrl.signal).then(setQuestion).catch((reason: unknown) => { if (!ctrl.signal.aborted) setError(reason instanceof Error ? reason.message : 'Could not load this question') })
+    void fetchDrillQuestion(qid, ctrl.signal).then((next) => { loadedIds.current.add(next.qid); setQuestion(next) }).catch((reason: unknown) => { if (!ctrl.signal.aborted) setError(reason instanceof Error ? reason.message : 'Could not load this question') })
     return () => ctrl.abort()
   }, [qid])
 
@@ -122,6 +134,7 @@ export default function PyqDrillScreen({ chapter, onExit, onWalk }: Props) {
   const check = () => {
     if (!question || !picked || currentChecked) return
     const result = scoreAttempt(scorable(question), picked, MARKING)
+    checkedIds.current.add(question.qid)
     const timeSpentMs = Math.round(performance.now() - enteredAt.current)
     setChecked((old) => ({ ...old, [question.qid]: { picked, result, timeSpentMs } })); setShowSolution(true)
     window.setTimeout(() => reviewRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' }), 60)
@@ -165,6 +178,7 @@ export default function PyqDrillScreen({ chapter, onExit, onWalk }: Props) {
           {question && <>
             <div className="mb-4 flex flex-wrap gap-2 text-meta text-ink-3"><span>{question.paperTitle}</span><span>·</span><span>{question.topic}</span><span>·</span><span>{question.type?.toUpperCase()}</span></div>
             <article className="rounded-xl border border-border bg-panel p-4 sm:p-6"><QuestionText text={question.stemHtml || question.stemText} className="text-ui" /></article>
+            {!currentChecked && skipped.has(question.qid) && <MissedConceptBlock qid={question.qid} stem={question.stemText} topic={question.topic} outcome="skipped" />}
             {question.options.length ? <div className="mt-4 grid gap-3">{question.options.map((option) => {
               const active = picked && (Array.isArray(picked.value) ? picked.value.includes(option.id) : picked.value === option.id)
               const isKey = Boolean(currentChecked) && correctOptionIds(currentChecked?.result).includes(option.id)
@@ -184,6 +198,7 @@ export default function PyqDrillScreen({ chapter, onExit, onWalk }: Props) {
               </div>
               {showSolution && <div className="p-4 sm:p-6"><p className={cn('mb-4 inline-flex items-center gap-2 rounded-full px-3 py-1 text-meta font-semibold', currentChecked.result.isCorrect ? 'bg-success/10 text-success' : 'bg-error/10 text-error')}><Check className="size-4" />{currentChecked.result.status === 'partial' ? 'Partially correct' : currentChecked.result.isCorrect ? 'Correct' : 'Incorrect'}</p><h2 className="mb-3 text-ui font-semibold">Worked solution</h2><QuestionText text={question.solutionHtml || question.solutionText || 'A worked solution is not available for this record.'} /></div>}
             </section>}
+            {currentChecked && !currentChecked.result.isCorrect && <MissedConceptBlock qid={question.qid} stem={question.stemText} topic={question.topic} outcome="wrong" />}
           </>}
         </div>
       </main>

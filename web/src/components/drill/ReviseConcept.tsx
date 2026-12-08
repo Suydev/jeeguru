@@ -1,0 +1,277 @@
+import { useState } from 'react'
+import { BookOpenCheck, Check, Loader2, Sparkles, X } from 'lucide-react'
+import { toast } from 'sonner'
+
+import { QuestionText } from '@/components/question/QuestionText'
+import { Button } from '@/components/ui/button'
+import {
+  ConceptCardFailedError,
+  ConceptCardUnsupportedError,
+  conceptCardPlainText,
+  fetchConceptCard,
+  type ConceptCard,
+} from '@/lib/conceptCardApi'
+import {
+  saveGeneratedCard,
+  setConceptCardState,
+  useStoredCard,
+  type StoredConceptCard,
+} from '@/lib/conceptCardStore'
+import { gradeCard, saveCard } from '@/lib/deckStore'
+import { cn } from '@/lib/utils'
+
+interface BlockProps {
+  qid: string
+  stem: string
+  topic?: string | null
+  outcome: 'wrong' | 'skipped'
+}
+
+/**
+ * The Missed Concept block (Quizrr's solutions-page block, jeerag's build):
+ * after a wrong or skipped attempt, offer the AI Revise Concept card for
+ * this question. A stored card opens instantly; otherwise the first tap
+ * generates it — and a failed generation says so, never fakes a card.
+ */
+export function MissedConceptBlock({ qid, stem, topic, outcome }: BlockProps) {
+  const stored = useStoredCard(qid)
+  const [generating, setGenerating] = useState(false)
+  const [error, setError] = useState<{ message: string; unsupported: boolean } | null>(null)
+  const [open, setOpen] = useState(false)
+
+  const generate = async () => {
+    setGenerating(true)
+    setError(null)
+    try {
+      const card = await fetchConceptCard(qid)
+      saveGeneratedCard(card)
+      setOpen(true)
+    } catch (e) {
+      if (e instanceof ConceptCardUnsupportedError) {
+        setError({ message: 'Concept cards are not available on this server yet.', unsupported: true })
+      } else {
+        setError({
+          message: e instanceof ConceptCardFailedError
+            ? e.message
+            : 'The card could not be generated right now. Please try again in a moment.',
+          unsupported: false,
+        })
+      }
+    } finally {
+      setGenerating(false)
+    }
+  }
+
+  return (
+    <section
+      className="mt-6 rounded-xl border border-border bg-panel p-4 sm:p-6"
+      aria-label="Missed concept"
+      data-missed-concept-block
+      data-outcome={outcome}
+    >
+      <p className="text-meta font-semibold tracking-wide text-ink-3 uppercase">Missed concept card</p>
+      <p className="mt-1 text-ui font-semibold">
+        {stored ? stored.card.title : outcome === 'skipped'
+          ? 'You skipped this one'
+          : 'This one slipped on a concept'}
+      </p>
+      <p className="mt-1 text-ui text-ink-2">
+        Revise the concept so you don&apos;t miss such questions.
+      </p>
+      {error && (
+        <p role="alert" className="mt-3 rounded-lg border border-error/30 bg-error/8 p-3 text-ui text-error">
+          {error.message}
+        </p>
+      )}
+      <div className="mt-4 flex flex-wrap gap-2">
+        {stored ? (
+          <Button size="lg" className="min-h-11" onClick={() => setOpen(true)} data-open-concept-card>
+            <Sparkles />Revise missed concept
+          </Button>
+        ) : (
+          <Button
+            size="lg"
+            className="min-h-11"
+            disabled={generating}
+            onClick={() => void generate()}
+            data-generate-concept-card
+          >
+            {generating ? <Loader2 className="animate-spin" /> : <Sparkles />}
+            {generating ? 'Building your card…' : error && !error.unsupported ? 'Try again' : 'Revise missed concept'}
+          </Button>
+        )}
+        {stored?.state === 'need-revision' && (
+          <span className="inline-flex min-h-11 items-center gap-1.5 text-ui text-ink-2">
+            <BookOpenCheck className="size-4" />In your Doubt Deck for revision
+          </span>
+        )}
+        {stored?.state === 'memorized' && (
+          <span className="inline-flex min-h-11 items-center gap-1.5 text-ui text-success">
+            <Check className="size-4" />Filed as memorised
+          </span>
+        )}
+      </div>
+      {open && stored && (
+        <ConceptCardModal
+          stored={stored}
+          stem={stem}
+          topic={topic}
+          onClose={() => setOpen(false)}
+        />
+      )}
+    </section>
+  )
+}
+
+function ConceptCardModal({
+  stored,
+  stem,
+  topic,
+  onClose,
+}: {
+  stored: StoredConceptCard
+  stem: string
+  topic?: string | null
+  onClose: () => void
+}) {
+  const card: ConceptCard = stored.card
+  const [busy, setBusy] = useState<'revision' | 'memorize' | null>(null)
+  const breadcrumb = [card.subject, card.chapter, card.topic].filter(Boolean).join(' · ')
+
+  // "Need revision" files the card into the Doubt Deck (due today, so it
+  // resurfaces in revision); the deck id is kept on the stored card.
+  const needRevision = async () => {
+    setBusy('revision')
+    try {
+      setConceptCardState(card.qid, 'need-revision')
+      const result = await saveCard({
+        question: `Revise concept: ${card.title} — ${stem}`,
+        answer: conceptCardPlainText(card),
+        topic: topic ?? card.topic ?? card.chapter ?? null,
+      })
+      if (result.status === 'error') {
+        toast.error('Could not add this card to your Doubt Deck')
+      } else {
+        setConceptCardState(card.qid, 'need-revision', result.id)
+        toast.success('Added to your Doubt Deck — it will resurface for revision')
+      }
+    } finally {
+      setBusy(null)
+    }
+  }
+  // "Memorize" files the concept as known; a deck card filed earlier is
+  // graded Easy so the revision flow stops resurfacing it soon.
+  const memorize = async () => {
+    setBusy('memorize')
+    try {
+      setConceptCardState(card.qid, 'memorized')
+      if (stored.deckCardId !== null) {
+        try {
+          await gradeCard(stored.deckCardId, 5)
+        } catch {
+          // The concept state is saved; the deck grade is best-effort.
+        }
+      }
+      toast.success('Filed as memorised')
+    } finally {
+      setBusy(null)
+    }
+  }
+
+  return (
+    <div
+      className="fixed inset-0 z-[60] flex items-end justify-center bg-black/60 p-0 sm:items-center sm:p-6"
+      role="dialog"
+      aria-modal="true"
+      aria-label={`Revise concept: ${card.title}`}
+      data-concept-card-modal
+    >
+      <div className="flex max-h-[92dvh] w-full max-w-xl flex-col overflow-hidden rounded-t-2xl border border-border bg-panel sm:rounded-2xl">
+        <div className="flex items-center gap-2 border-b border-border bg-raised px-4 py-3">
+          <span className="rounded-full border border-border bg-panel px-2.5 py-1 text-meta font-semibold text-ink-2">
+            ◎ Question
+          </span>
+          {breadcrumb && <span className="min-w-0 flex-1 truncate text-meta text-ink-3">{breadcrumb}</span>}
+          <Button variant="ghost" size="icon-lg" className="min-h-11 min-w-11" onClick={onClose} aria-label="Close concept card">
+            <X />
+          </Button>
+        </div>
+
+        <div className="min-h-0 flex-1 overflow-y-auto p-4 sm:p-6">
+          <h2 className="text-title font-bold">{card.title}</h2>
+
+          <h3 className="mt-6 text-ui font-semibold">
+            <span className="text-highlight">1.</span> The Concept
+          </h3>
+          <div className="mt-2 grid gap-3 sm:grid-cols-[1fr_220px]">
+            <QuestionText text={card.concept} className="text-ui" />
+            {card.callout && (
+              <aside className="h-fit rounded-xl border border-border bg-raised p-3" data-card-callout>
+                <p className="text-ui font-semibold">{card.callout.title}</p>
+                <div className="mt-2 grid gap-1.5">
+                  {card.callout.lines.map((line, i) => (
+                    <QuestionText key={i} text={line} className="text-ui" />
+                  ))}
+                </div>
+              </aside>
+            )}
+          </div>
+
+          <h3 className="mt-6 text-ui font-semibold">
+            <span className="text-highlight">2.</span> How JEE Asks It
+          </h3>
+          <div className="mt-2 overflow-hidden rounded-xl border border-border" data-card-asks>
+            <div className="text-ui">
+              {card.asks.map((row, i) => (
+                <div key={i} className={cn('grid p-3', i % 2 === 0 ? 'bg-raised' : 'bg-panel')} style={{ gridTemplateColumns: '2fr 3fr' }}>
+                  <div className="min-w-0 pr-3 font-medium">
+                    <QuestionText text={row.pattern} className="text-ui" />
+                  </div>
+                  <div className="min-w-0 text-ink-2">
+                    <QuestionText text={row.move} className="text-ui" />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <h3 className="mt-6 text-ui font-semibold">
+            <span className="text-highlight">3.</span> Remember!
+          </h3>
+          <ul className="mt-2 grid gap-2 rounded-xl border border-border bg-raised p-3" data-card-remember>
+            {card.remember.map((item, i) => (
+              <li key={i} className="flex gap-2 text-ui">
+                <Check className="mt-0.5 size-4 shrink-0 text-success" />
+                <QuestionText text={item} className="min-w-0 flex-1 text-ui" />
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="flex flex-none gap-2 border-t border-border bg-raised p-3">
+          <Button
+            size="lg"
+            className="min-h-11 flex-1"
+            disabled={busy !== null || stored.state === 'need-revision'}
+            onClick={() => void needRevision()}
+            data-need-revision
+          >
+            <BookOpenCheck />
+            {stored.state === 'need-revision' ? 'In revision' : 'Need revision'}
+          </Button>
+          <Button
+            size="lg"
+            variant="outline"
+            className="min-h-11 flex-1"
+            disabled={busy !== null || stored.state === 'memorized'}
+            onClick={() => void memorize()}
+            data-memorize
+          >
+            <Check />
+            {stored.state === 'memorized' ? 'Memorised' : 'Memorize'}
+          </Button>
+        </div>
+      </div>
+    </div>
+  )
+}

@@ -1382,6 +1382,8 @@ class Handler(BaseHTTPRequestHandler):
             self.tts_route(body)
         elif u.path == "/api/solution-walk":
             self.solution_walk_route(body)
+        elif u.path == "/api/pyq/concept-card":
+            self.concept_card_route(body)
         elif u.path == "/api/contextualize_index":
             lim = body.get("limit")
             try:
@@ -1465,6 +1467,35 @@ class Handler(BaseHTTPRequestHandler):
                 self._json(
                     {"error": "No teacher is configured, so step-by-step "
                               "walks cannot be generated."}, 501)
+            else:
+                self._json({"error": msg}, 502)
+
+    def concept_card_route(self, body):
+        """POST /api/pyq/concept-card — AI Revise Concept card for one PYQ.
+
+        Body: {qid}. Status codes carry the honest states the frontend
+        parses, mirroring solution_walk_route: 400 for a malformed request
+        or a record too damaged to teach from, 404 for an unknown qid,
+        501 when no teacher is configured, 502 when generation failed.
+        """
+        _metrics_inc("requests_total")
+        from . import concept_card
+        cfg = config.load()
+        try:
+            self._json(concept_card.card_for_request(body, cfg))
+        except LookupError as e:
+            _metrics_inc("requests_errors")
+            self._json({"error": str(e)}, 404)
+        except ValueError as e:
+            _metrics_inc("requests_errors")
+            self._json({"error": str(e)}, 400)
+        except RuntimeError as e:
+            _metrics_inc("requests_errors")
+            msg = str(e)
+            if msg == "no_llm":
+                self._json(
+                    {"error": "No teacher is configured, so concept cards "
+                              "cannot be generated."}, 501)
             else:
                 self._json({"error": msg}, 502)
 
