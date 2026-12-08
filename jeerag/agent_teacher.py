@@ -195,9 +195,20 @@ def _harvest(name: str, payload: dict, gathered: dict) -> None:
             continue
         gathered["seen"].add(key)
         full = _page_passage(key[0], int(key[1]))
-        gathered["passages"].append(full or {
+        row = full or {
             "file": key[0], "page": key[1], "topic": hit.get("topic", ""),
-            "text": hit.get("text", ""), "source": "agent"})
+            "text": hit.get("text", ""), "source": "agent"}
+        # The hit that found this page carries the search scores; keep them
+        # (and the hit's topic) on the gathered row so the relevance floor
+        # in webapp.answer_retrieval grades agent-gathered pages exactly
+        # like direct search rows. Dropping them made every agent row
+        # ungradable, which silently disabled the floor on this path.
+        for field in retrieve.PROVENANCE_FIELDS:
+            if row.get(field) is None and hit.get(field) is not None:
+                row[field] = hit[field]
+        if not row.get("topic"):
+            row["topic"] = hit.get("topic", "")
+        gathered["passages"].append(row)
     if name == "open_page" and payload.get("file"):
         key = (payload["file"], payload.get("page"))
         if key not in gathered["seen"]:

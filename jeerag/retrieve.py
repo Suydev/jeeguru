@@ -35,6 +35,13 @@ TOPIC_GUESS_SCORE = -9.0
 FTS_RETRIEVAL_SOURCE = "fts"
 TOPIC_GUESS_RETRIEVAL_SOURCE = "topic_guess"
 
+# The grading signals _strong_hit() reads. Search rows carry them; any
+# intermediary that reshapes a hit (tool payloads, the agent's harvest)
+# must carry them over or the relevance floor cannot grade the row.
+PROVENANCE_FIELDS = ("score", "bm25_score", "semantic_score",
+                     "retrieval_source", "retrieval_strategy",
+                     "lexical_strategy")
+
 
 def db_path():
     return Path(config.load()["data_dir"]) / "index.db"

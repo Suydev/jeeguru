@@ -66,9 +66,16 @@ def _cap(obj, limit=MAX_PAYLOAD):
 
 
 def _passage(h: dict) -> dict:
-    return {"file": h["file"], "page": h["page"],
-            "topic": h.get("topic") or "", "text": _cap_str(h.get("text", ""), 280),
-            "url": page_url(h["file"], h["page"])}
+    out = {"file": h["file"], "page": h["page"],
+           "topic": h.get("topic") or "", "text": _cap_str(h.get("text", ""), 280),
+           "url": page_url(h["file"], h["page"])}
+    # Provenance rides along: the agent harvests these payloads into the
+    # answer's passage set, and the relevance floor can only grade rows
+    # that still carry their search scores (see retrieve.PROVENANCE_FIELDS).
+    for key in retrieve.PROVENANCE_FIELDS:
+        if h.get(key) is not None:
+            out[key] = h[key]
+    return out
 
 
 # --- tools ------------------------------------------------------------------
