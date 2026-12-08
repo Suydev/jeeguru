@@ -1,0 +1,198 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { BookmarkPlus, Check, ChevronLeft, ChevronRight, Clock3, Eye, EyeOff, Grid3X3, Route, X } from 'lucide-react'
+import { toast } from 'sonner'
+
+import { QuestionText } from '@/components/question/QuestionText'
+import { MoreLikeThisButton } from '@/components/shell/MoreLikeThisButton'
+import { Button } from '@/components/ui/button'
+import { fetchChapterDrill, fetchDrillQuestion, type PyqChapterMeta, type PyqDrillQuestion, type PyqDrillQueue } from '@/lib/api'
+import { saveFromPyq } from '@/lib/deckStore'
+import { recordAttempt, type AttemptRecord } from '@/lib/pyqAttemptStore'
+import { scoreAttempt, type MarkingTable, type PickedAnswer, type QuestionPayload, type ScorerResult } from '@/lib/pyqScorer'
+import { cn } from '@/lib/utils'
+
+const MARKING: MarkingTable = {
+  'jee-main': { default: {
+    mcq: { full: 4, neg: -1, partial: [], mode: 'tiered' },
+    numerical: { full: 4, neg: 0, partial: [], mode: 'tiered' },
+    integer: { full: 4, neg: 0, partial: [], mode: 'tiered' },
+  } },
+  'jee-advanced': { default: {
+    mcq: { full: 3, neg: -1, partial: [], mode: 'tiered' },
+    mcqm: { full: 4, neg: -2, partial: [3, 2, 1], mode: 'tiered' },
+    numerical: { full: 4, neg: 0, partial: [], mode: 'tiered' },
+    integer: { full: 4, neg: 0, partial: [], mode: 'tiered' },
+  } },
+}
+
+interface Props { chapter: PyqChapterMeta; onExit: () => void; onWalk: (question: string) => void }
+interface Checked { picked: PickedAnswer; result: ScorerResult; timeSpentMs: number }
+const nf = new Intl.NumberFormat('en-IN')
+
+function answerText(picked: PickedAnswer | null): string {
+  if (!picked) return 'Not answered'
+  return Array.isArray(picked.value) ? picked.value.join(', ') : picked.value || 'Not answered'
+}
+function correctText(result: ScorerResult): string {
+  const correct = result.correct
+  if (!correct) return 'Not available'
+  const value = 'value' in correct ? correct.value : undefined
+  const values = 'values' in correct ? correct.values : undefined
+  const shown = value ?? values
+  if (Array.isArray(shown)) return shown.join(', ')
+  return shown == null ? 'See worked solution' : String(shown)
+}
+
+/** The scorer needs the bank record's required fields; the API may omit them. */
+function scorable(question: PyqDrillQuestion): QuestionPayload {
+  return {
+    ...question,
+    exam: question.exam ?? '',
+    year: question.year ?? 0,
+    type: question.type ?? '',
+    correct: question.correct ?? [],
+    answer: question.answer ?? null,
+    answerSpec: question.answerSpec ?? null,
+    gapFlags: question.gapFlags ?? [],
+  }
+}
+function correctOptionIds(result: ScorerResult | undefined): string[] {
+  const correct = result?.correct as { kind?: string; value?: unknown } | null | undefined
+  return correct?.kind === 'options' && Array.isArray(correct.value) ? correct.value.map(String) : []
+}
+
+function clock(ms: number): string {
+  const s = Math.max(0, Math.floor(ms / 1000))
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
+}
+function prompt(question: PyqDrillQuestion): string {
+  const options = question.options.map((o) => `(${o.id}) ${o.textPlain || o.text}`).join('  ')
+  return options ? `${question.stemText}\nOptions: ${options}` : question.stemText
+}
+
+export default function PyqDrillScreen({ chapter, onExit, onWalk }: Props) {
+  const [queue, setQueue] = useState<PyqDrillQueue | null>(null)
+  const [question, setQuestion] = useState<PyqDrillQuestion | null>(null)
+  const [index, setIndex] = useState(0)
+  const [picked, setPicked] = useState<PickedAnswer | null>(null)
+  const [checked, setChecked] = useState<Record<string, Checked>>({})
+  const [showSolution, setShowSolution] = useState(true)
+  const [paletteOpen, setPaletteOpen] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const [elapsed, setElapsed] = useState(0)
+  const enteredAt = useRef(performance.now())
+  const reviewRef = useRef<HTMLElement>(null)
+  const sessionId = useRef(`chapter-${chapter.id}-${Date.now()}`)
+
+  useEffect(() => {
+    const ctrl = new AbortController()
+    void fetchChapterDrill(chapter, ctrl.signal).then((next) => {
+      if (next.total !== chapter.count || next.qids.length !== chapter.count) throw new Error(`Count mismatch: mastery says ${chapter.count}, drill serves ${next.qids.length}`)
+      setQueue(next)
+    }).catch((reason: unknown) => { if (!ctrl.signal.aborted) setError(reason instanceof Error ? reason.message : 'Could not start this drill') })
+    return () => ctrl.abort()
+  }, [chapter])
+
+  const qid = queue?.qids[index]
+  useEffect(() => {
+    if (!qid) return
+    const ctrl = new AbortController()
+    const prior = checked[qid]
+    setQuestion(null); setPicked(prior?.picked ?? null); setShowSolution(Boolean(prior)); setError(null)
+    enteredAt.current = performance.now(); setElapsed(0)
+    void fetchDrillQuestion(qid, ctrl.signal).then(setQuestion).catch((reason: unknown) => { if (!ctrl.signal.aborted) setError(reason instanceof Error ? reason.message : 'Could not load this question') })
+    return () => ctrl.abort()
+  }, [qid])
+
+  const currentChecked = qid ? checked[qid] : undefined
+  useEffect(() => {
+    if (!qid || currentChecked) return
+    const timer = window.setInterval(() => setElapsed(performance.now() - enteredAt.current), 1000)
+    return () => window.clearInterval(timer)
+  }, [qid, currentChecked])
+
+  const total = queue?.qids.length ?? chapter.count
+  const select = (option: string) => {
+    if (!question || currentChecked) return
+    if (question.type === 'mcqm') {
+      const before = picked?.kind === 'options' ? picked.value : []
+      setPicked({ kind: 'options', value: before.includes(option) ? before.filter((x) => x !== option) : [...before, option] })
+    } else setPicked({ kind: 'option', value: option })
+  }
+  const check = () => {
+    if (!question || !picked || currentChecked) return
+    const result = scoreAttempt(scorable(question), picked, MARKING)
+    const timeSpentMs = Math.round(performance.now() - enteredAt.current)
+    setChecked((old) => ({ ...old, [question.qid]: { picked, result, timeSpentMs } })); setShowSolution(true)
+    window.setTimeout(() => reviewRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' }), 60)
+    const record: AttemptRecord = {
+      attemptId: `${sessionId.current}-${question.qid}-${Date.now()}`, sessionId: sessionId.current,
+      qid: question.qid, mode: 'chapter', filtersSnapshot: { chapterId: chapter.id, subject: chapter.subject }, picked,
+      correctAnswer: result.correct, isCorrect: result.isCorrect, isPartial: result.isPartial, score: result.score, maxScore: result.maxScore,
+      timeSpentMs, checkedAt: new Date().toISOString(), questionType: question.type ?? '', exam: question.exam ?? '', year: question.year ?? 0,
+      paperKey: question.paperKey ?? '', subject: question.subject ?? chapter.subject, chapterId: question.chapterId ?? chapter.id,
+      topicId: question.topicId ?? '', gapFlags: question.gapFlags ?? [], image_missing: false,
+    }
+    recordAttempt(record)
+  }
+  const go = (next: number) => { setIndex(Math.max(0, Math.min(total - 1, next))); setPaletteOpen(false) }
+  const save = async () => {
+    if (!question) return
+    try { await saveFromPyq({ stem: question.stemText, solution: question.solutionText, topic: question.topic }); toast.success('Saved to Doubt Deck') }
+    catch { toast.error('Could not save to Doubt Deck') }
+  }
+  const palette = useMemo(() => queue?.qids.map((id, position) => ({ id, position, state: position === index ? 'current' : checked[id]?.result.isCorrect ? 'correct' : checked[id] ? 'wrong' : 'unanswered' })) ?? [], [queue, index, checked])
+
+  return <section className="fixed inset-0 z-50 flex min-h-dvh flex-col overflow-hidden bg-background text-foreground" data-pyq-drill-screen data-chapter-id={chapter.id}>
+    <header className="flex min-h-14 flex-none items-center gap-2 border-b border-border bg-panel px-2 sm:px-4">
+      <Button variant="ghost" size="icon-lg" className="min-h-11 min-w-11" onClick={onExit} aria-label="Exit drill"><X /></Button>
+      <div className="min-w-0 flex-1"><p className="truncate text-ui font-semibold">{chapter.name}</p><p className="text-meta text-ink-3" data-drill-count>Question {Math.min(index + 1, total)} of {nf.format(total)}</p></div>
+      <span className="inline-flex min-h-11 items-center gap-1.5 px-2 font-mono text-meta text-ink-2 tabular-nums"><Clock3 className="size-4" />{clock(currentChecked?.timeSpentMs ?? elapsed)}</span>
+      <Button variant="outline" size="lg" className="min-h-11" onClick={() => setPaletteOpen((v) => !v)} aria-expanded={paletteOpen}><Grid3X3 />{Object.keys(checked).length}/{total}</Button>
+    </header>
+
+    <div className="relative flex min-h-0 flex-1">
+      {paletteOpen && <aside className="absolute inset-x-0 top-0 z-20 max-h-[55dvh] overflow-y-auto border-b border-border bg-panel p-3 shadow-lg sm:inset-y-0 sm:right-0 sm:left-auto sm:w-80 sm:max-h-none sm:border-b-0 sm:border-l" aria-label="Question palette">
+        <div className="mb-3 flex items-center justify-between"><h2 className="text-ui font-semibold">All {nf.format(total)} questions</h2><Button variant="ghost" size="icon-lg" onClick={() => setPaletteOpen(false)}><X /></Button></div>
+        <div className="grid grid-cols-6 gap-2">{palette.map((item) => <button key={item.id} type="button" onClick={() => go(item.position)} aria-label={`Question ${item.position + 1}, ${item.state}`} className={cn('min-h-11 rounded-lg border text-meta font-semibold tabular-nums', item.state === 'current' && 'border-highlight bg-highlight text-on-highlight', item.state === 'correct' && 'border-success/40 bg-success/10 text-success', item.state === 'wrong' && 'border-error/40 bg-error/10 text-error', item.state === 'unanswered' && 'border-border bg-raised text-ink-2')}>{item.position + 1}</button>)}</div>
+      </aside>}
+
+      <main className="min-h-0 flex-1 overflow-y-auto">
+        <div className="mx-auto w-full max-w-4xl p-4 pb-28 sm:p-6 sm:pb-28">
+          {error && <p role="alert" className="rounded-xl border border-error/30 bg-error/8 p-4 text-ui text-error">{error}</p>}
+          {!queue && !error && <p className="py-20 text-center text-ui text-ink-3">Building the complete scored queue…</p>}
+          {queue && !question && !error && <p className="py-20 text-center text-ui text-ink-3">Loading question {index + 1}…</p>}
+          {question && <>
+            <div className="mb-4 flex flex-wrap gap-2 text-meta text-ink-3"><span>{question.paperTitle}</span><span>·</span><span>{question.topic}</span><span>·</span><span>{question.type?.toUpperCase()}</span></div>
+            <article className="rounded-xl border border-border bg-panel p-4 sm:p-6"><QuestionText text={question.stemHtml || question.stemText} className="text-ui" /></article>
+            {question.options.length ? <div className="mt-4 grid gap-3">{question.options.map((option) => {
+              const active = picked && (Array.isArray(picked.value) ? picked.value.includes(option.id) : picked.value === option.id)
+              const isKey = Boolean(currentChecked) && correctOptionIds(currentChecked?.result).includes(option.id)
+              const isWrongPick = Boolean(currentChecked) && active && !isKey
+              return <button key={option.id} type="button" disabled={Boolean(currentChecked)} onClick={() => select(option.id)} data-option-verdict={isKey ? 'correct' : isWrongPick ? 'wrong' : undefined} className={cn('flex min-h-14 items-start gap-3 rounded-xl border bg-panel p-3 text-left transition-colors disabled:opacity-100', isKey ? 'border-success bg-success/10' : isWrongPick ? 'border-error bg-error/10' : active ? 'border-highlight bg-highlight/8' : 'border-border hover:border-border-interactive')}><span className={cn('flex size-8 shrink-0 items-center justify-center rounded-lg border text-ui font-semibold', active ? 'border-highlight bg-highlight text-on-highlight' : 'border-border bg-raised')}>{option.id}</span><QuestionText text={option.text} className="min-w-0 flex-1 pt-1 text-ui" /></button>})}</div> : <input aria-label="Numeric answer" disabled={Boolean(currentChecked)} value={picked?.kind === 'numeric' ? picked.value : ''} onChange={(event) => setPicked({ kind: 'numeric', value: event.target.value })} inputMode="decimal" placeholder="Enter your answer" className="mt-4 min-h-12 w-full rounded-xl border border-input bg-raised px-4 text-ui outline-none focus:border-highlight" />}
+
+            {currentChecked && <section ref={reviewRef} className="mt-6 scroll-mt-4 overflow-hidden rounded-xl border border-border bg-panel" aria-label="Solution review">
+              <div className="flex flex-wrap gap-2 border-b border-border bg-raised p-3" data-solution-settings>
+                <Button variant="outline" size="lg" className="min-h-11" onClick={() => setPaletteOpen(true)}><Grid3X3 />Jump</Button>
+                <Button variant="outline" size="lg" className="min-h-11" onClick={() => setShowSolution((v) => !v)}>{showSolution ? <EyeOff /> : <Eye />}{showSolution ? 'Hide solution' : 'Show solution'}</Button>
+                <MoreLikeThisButton source={{ qid: question.qid, chapter: question.chapter, topic: question.topic, difficulty: question.difficulty, subject: question.subject }} className="inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-lg border border-border-interactive px-3 text-ui" />
+                <Button variant="outline" size="lg" className="min-h-11" onClick={() => onWalk(prompt(question))}><Route />Walk me through it</Button>
+                <Button variant="outline" size="lg" className="min-h-11" onClick={() => void save()}><BookmarkPlus />Doubt Deck</Button>
+              </div>
+              <div className="grid grid-cols-2 gap-px bg-border sm:grid-cols-4">
+                {[['Your answer', answerText(currentChecked.picked)], ['Correct answer', correctText(currentChecked.result)], ['Marks', `${currentChecked.result.score ?? '—'} / ${currentChecked.result.maxScore ?? '—'}`], ['Time taken', clock(currentChecked.timeSpentMs)]].map(([label, value]) => <div key={label} className="bg-panel p-3"><p className="text-meta text-ink-3">{label}</p><p className="mt-1 text-ui font-semibold">{value}</p></div>)}
+              </div>
+              {showSolution && <div className="p-4 sm:p-6"><p className={cn('mb-4 inline-flex items-center gap-2 rounded-full px-3 py-1 text-meta font-semibold', currentChecked.result.isCorrect ? 'bg-success/10 text-success' : 'bg-error/10 text-error')}><Check className="size-4" />{currentChecked.result.status === 'partial' ? 'Partially correct' : currentChecked.result.isCorrect ? 'Correct' : 'Incorrect'}</p><h2 className="mb-3 text-ui font-semibold">Worked solution</h2><QuestionText text={question.solutionHtml || question.solutionText || 'A worked solution is not available for this record.'} /></div>}
+            </section>}
+          </>}
+        </div>
+      </main>
+    </div>
+
+    <footer className="absolute inset-x-0 bottom-0 z-10 flex min-h-16 items-center gap-2 border-t border-border bg-panel px-3 pb-[env(safe-area-inset-bottom)] sm:px-6">
+      <Button variant="outline" size="lg" className="min-h-11 min-w-11" disabled={index === 0} onClick={() => go(index - 1)}><ChevronLeft />Previous</Button>
+      <div className="flex-1" />
+      {!currentChecked ? <Button size="lg" className="min-h-11 px-6" disabled={!picked} onClick={check}>Check answer</Button> : <Button size="lg" className="min-h-11 px-6" disabled={index >= total - 1} onClick={() => go(index + 1)}>Next question<ChevronRight /></Button>}
+    </footer>
+  </section>
+}

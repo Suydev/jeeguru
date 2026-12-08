@@ -325,3 +325,66 @@ export async function searchPyqBank(query: string, signal?: AbortSignal): Promis
   const body = (await res.json()) as { questions?: PyqBankQuestion[] }
   return Array.isArray(body.questions) ? body.questions : []
 }
+
+export interface PyqDrillRow {
+  qid: string
+  subject?: string
+  chapter?: string
+  chapterId?: string
+  topic?: string
+  topicId?: string
+  exam?: string
+  year?: number
+  paperKey?: string
+  type?: string
+}
+
+export interface PyqDrillQueue {
+  mode: string
+  total: number
+  available: number
+  qids: string[]
+  questions: PyqDrillRow[]
+}
+
+export interface PyqDrillQuestion extends PyqDrillRow {
+  paperTitle?: string
+  difficulty?: string | null
+  marks: number | null
+  negMarks: number | null
+  stemHtml?: string
+  stemText: string
+  options: { id: string; text: string; textPlain?: string }[]
+  correct: string[]
+  answer: string | null
+  answerSpec: import('./pyqScorer').AnswerSpec | null
+  solutionHtml?: string
+  solutionText?: string
+  gapFlags: string[]
+  imageUrls?: string[]
+  unscored?: boolean
+}
+
+/** Complete scored queue for the chapter, scoped by subject for duplicate names. */
+export async function fetchChapterDrill(chapter: PyqChapterMeta, signal?: AbortSignal): Promise<PyqDrillQueue> {
+  const params = new URLSearchParams({
+    mode: 'chapter',
+    chapterId: chapter.id,
+    subject: chapter.subject,
+  })
+  const res = await fetch(`/api/pyq/drill?${params.toString()}`, {
+    signal,
+    headers: { accept: 'application/json' },
+  })
+  if (!res.ok) throw new Error(`PYQ drill failed (${res.status})`)
+  return (await res.json()) as PyqDrillQueue
+}
+
+export async function fetchDrillQuestion(qid: string, signal?: AbortSignal): Promise<PyqDrillQuestion> {
+  const res = await fetch(`/api/pyq/question/${encodeURIComponent(qid)}`, {
+    signal,
+    headers: { accept: 'application/json' },
+  })
+  if (!res.ok) throw new Error(`PYQ question failed (${res.status})`)
+  return (await res.json()) as PyqDrillQuestion
+}

@@ -20,6 +20,7 @@ export interface PanelsMountProps {
   moreLikeThisQueue: MoreLikeThisQueue | null
   onPyqPracticeChange: (open: boolean) => void
   onAskPyq: (question: string, walkAfterAnswer: boolean) => void
+  onStartDrill: (chapter: import('@/lib/api').PyqChapterMeta) => void
   onPastChatsChange: (open: boolean) => void
   statsOpen: boolean
   onStatsChange: (open: boolean) => void
@@ -68,6 +69,7 @@ export default function PanelsMount(props: PanelsMountProps) {
         queue={props.moreLikeThisQueue}
         onOpenChange={props.onPyqPracticeChange}
         onAsk={props.onAskPyq}
+        onStartDrill={props.onStartDrill}
       />
 
       <PastChatsSheet

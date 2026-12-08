@@ -15,7 +15,7 @@ import { Toaster } from '@/components/ui/sonner'
 import { Composer, type Mode, type Scope } from '@/components/shell/Composer'
 import { TopBar } from '@/components/shell/TopBar'
 import { stageDisplay, stageToOrb } from '@/lib/agentStages'
-import { streamChat } from '@/lib/api'
+import { streamChat, type PyqChapterMeta } from '@/lib/api'
 import { authClient, useAuthSnapshot } from '@/lib/auth'
 import { pushLocalChats, syncOnSignIn } from '@/lib/cloudBridge'
 import {
@@ -57,9 +57,19 @@ const WalkFixturePage = lazy(async () => {
   return { default: m.WalkFixturePage }
 })
 
+const DrillFixturePage = lazy(async () => {
+  const m = await import('@/components/drill/DrillFixturePage')
+  return { default: m.default }
+})
+
 const InteractiveSolutionPanel = lazy(async () => {
   const m = await import('@/components/solution')
   return { default: m.InteractiveSolutionPanel }
+})
+
+const PyqDrillScreen = lazy(async () => {
+  const m = await import('@/components/drill/PyqDrillScreen')
+  return { default: m.default }
 })
 
 // TRACK-8 pages are route-level: lazy so the shell chunk does not carry
@@ -152,6 +162,12 @@ export default function App() {
           <WalkFixturePage />
         </Suspense>
       )
+    case 'drill-fixture':
+      return (
+        <Suspense fallback={null}>
+          <DrillFixturePage />
+        </Suspense>
+      )
     case 'fixture':
       return (
         <Suspense fallback={null}>
@@ -220,6 +236,7 @@ function Shell() {
   const [paletteOpen, setPaletteOpen] = useState(false)
   const [pastChatsOpen, setPastChatsOpen] = useState(false)
   const [pyqPracticeOpen, setPyqPracticeOpen] = useState(false)
+  const [activeDrillChapter, setActiveDrillChapter] = useState<PyqChapterMeta | null>(null)
   const [moreLikeThisQueue, setMoreLikeThisQueue] =
     useState<MoreLikeThisQueue | null>(null)
   const [statsOpen, setStatsOpen] = useState(false)
@@ -688,6 +705,19 @@ function Shell() {
         </div>
       </main>
 
+      {activeDrillChapter && (
+        <Suspense fallback={null}>
+          <PyqDrillScreen
+            chapter={activeDrillChapter}
+            onExit={() => setActiveDrillChapter(null)}
+            onWalk={(question) => {
+              setActiveDrillChapter(null)
+              send(question, { autoWalk: true })
+            }}
+          />
+        </Suspense>
+      )}
+
       {walkExchange && (
         <Suspense fallback={null}>
           <InteractiveSolutionPanel
@@ -737,6 +767,7 @@ function Shell() {
               if (!open) setMoreLikeThisQueue(null)
             }}
             onAskPyq={(question, walkAfterAnswer) => send(question, { autoWalk: walkAfterAnswer })}
+            onStartDrill={(chapter) => setActiveDrillChapter(chapter)}
             onPastChatsChange={setPastChatsOpen}
             statsOpen={statsOpen}
             onStatsChange={setStatsOpen}

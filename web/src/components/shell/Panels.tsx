@@ -40,12 +40,14 @@ import { MoreLikeThisButton } from '@/components/shell/MoreLikeThisButton'
 import {
   clearProviderConfig,
   fetchProviderModels,
+  fetchPyqMeta,
   loadProviderConfig,
   saveProviderConfig,
   searchNotes,
   searchPyqBank,
   type Passage,
   type ProviderFormat,
+  type PyqChapterMeta,
   type PyqBankQuestion,
 } from '@/lib/api'
 import type { MoreLikeThisQueue, QueuedQuestion } from '@/lib/moreLikeThis'
@@ -255,25 +257,33 @@ export function PyqPracticeDialog({
   queue,
   onOpenChange,
   onAsk,
+  onStartDrill,
 }: {
   open: boolean
   queue?: MoreLikeThisQueue | null
   onOpenChange: (open: boolean) => void
   onAsk: (question: string, walkAfterAnswer: boolean) => void
+  onStartDrill: (chapter: PyqChapterMeta) => void
 }) {
   const [query, setQuery] = useState('')
   const [results, setResults] = useState<PyqBankQuestion[]>([])
   const [searching, setSearching] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [mapOpen, setMapOpen] = useState(false)
-  const [drillChapter, setDrillChapter] = useState<string | null>(null)
+  const [chapters, setChapters] = useState<PyqChapterMeta[]>([])
 
   useEffect(() => {
-    if (!open) {
-      setMapOpen(false)
-      setDrillChapter(null)
-    }
-  }, [open ])
+    if (!open) setMapOpen(false)
+  }, [open])
+
+  useEffect(() => {
+    if (!open) return
+    const ctrl = new AbortController()
+    void fetchPyqMeta(ctrl.signal)
+      .then((meta) => setChapters(meta.chapterDetails))
+      .catch(() => undefined)
+    return () => ctrl.abort()
+  }, [open])
 
   useEffect(() => {
     if (!open || query.trim().length < 2) {
@@ -312,6 +322,18 @@ export function PyqPracticeDialog({
       ? `${stem}\nOptions: ${options.map((o) => `(${o.id}) ${o.textPlain || o.text}`).join('  ')}`
       : stem
     start(askText, walkAfterAnswer)
+  }
+
+  const startResultDrill = (q: PyqBankQuestion) => {
+    const chapter = chapters.find((item) =>
+      item.name === q.chapter && (!q.subject || item.subject === q.subject),
+    )
+    if (!chapter) {
+      toast('Chapter drill is unavailable for this result.')
+      return
+    }
+    onOpenChange(false)
+    onStartDrill(chapter)
   }
 
   return (
@@ -387,24 +409,20 @@ export function PyqPracticeDialog({
           <MasteryMap
             onBack={() => setMapOpen(false)}
             onPickChapter={(chapter) => {
-              setDrillChapter(chapter.name)
-              setQuery(chapter.name)
+              // A tile is a real chapter drill (/api/pyq/drill), never a text search.
               setMapOpen(false)
+              onOpenChange(false)
+              onStartDrill(chapter)
             }}
           />
         ) : (<>
-        {drillChapter && (
-          <p className="rounded-lg border border-highlight/30 bg-highlight/8 px-3 py-2 text-meta text-highlight" data-drill-chapter={drillChapter}>
-            Drilling {drillChapter}: showing this chapter's past-paper questions.
-          </p>
-        )}
 
         <label className="block">
           <span className="sr-only">Search past-paper questions</span>
           <input
             autoFocus
             value={query}
-            onChange={(event) => { setQuery(event.target.value); setDrillChapter(null) }}
+            onChange={(event) => setQuery(event.target.value)}
             placeholder="Search a topic, for example rotational mechanics"
             className="h-10 w-full rounded-lg border border-input bg-raised px-3 text-ui text-foreground outline-none transition-colors duration-state placeholder:text-ink-3 focus:border-highlight focus:ring-2 focus:ring-highlight/20"
           />
@@ -431,7 +449,7 @@ export function PyqPracticeDialog({
           {!searching && !error && query.trim().length >= 2 && results.length === 0 && (
             <p className="text-ui text-ink-3">No PYQs matched this search.</p>
           )}
-          {(drillChapter ? results.filter((r) => !r.chapter || r.chapter === drillChapter) : results).map((q) => {
+          {results.map((q) => {
             const stem = (q.stem_text ?? '').trim()
             const options = Array.isArray(q.options) ? q.options : []
             const askText = options.length
@@ -480,6 +498,15 @@ export function PyqPracticeDialog({
                   >
                     Ask for a solution
                   </button>
+                  {q.chapter && (
+                    <button
+                      type="button"
+                      onClick={() => startResultDrill(q)}
+                      className="h-8 rounded-lg border border-border-interactive px-3 text-ui text-foreground transition-colors duration-state hover:bg-raised"
+                    >
+                      Start chapter drill
+                    </button>
+                  )}
                   <MoreLikeThisButton source={{
                     qid: q.qid,
                     chapter: q.chapter,
