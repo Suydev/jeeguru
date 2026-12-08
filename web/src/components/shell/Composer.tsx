@@ -1,14 +1,51 @@
-import { ArrowUp, Square } from 'lucide-react'
-import type { RefObject } from 'react'
-import { BorderBeam } from 'border-beam'
-import { VoiceBeam } from 'voice-glow'
+import { ArrowUp, Image as ImageIcon, Square } from 'lucide-react'
+import { lazy, Suspense, type ReactNode, type RefObject } from 'react'
 
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 
+/*
+ * The two composer effects are decorative and never needed for the first
+ * paint: the gold beam only runs while the pipeline is generating, and the
+ * voice glow is inactive until Listen exists. Statically imported they put
+ * border-beam (62 KB raw) + voice-glow (54 KB raw) into the entry chunk,
+ * which is the bulk of its excess over the Round 3 budget. Loading them
+ * lazily keeps both effects exactly where REACT-PWA-PLAN puts them while
+ * the student's first view pays nothing for them.
+ */
+const BorderBeam = lazy(async () => ({
+  default: (await import('border-beam')).BorderBeam,
+}))
+const VoiceBeam = lazy(async () => ({
+  default: (await import('voice-glow')).VoiceBeam,
+}))
+
+/** Renders the composer unchanged until the effect chunk has loaded. */
+function Effects({
+  busy,
+  children,
+}: {
+  busy: boolean
+  children: ReactNode
+}) {
+  return (
+    <Suspense fallback={children}>
+      <VoiceBeam active={false}>
+        {busy ? (
+          <BorderBeam colorVariant="gold" active={busy}>
+            {children}
+          </BorderBeam>
+        ) : (
+          children
+        )}
+      </VoiceBeam>
+    </Suspense>
+  )
+}
+
 export type Mode = 'quick' | 'adaptive' | 'deep'
-export type Scope = 'notes' | 'notes-pyq'
+export type Scope = 'notes' | 'notes-pyq' | 'pyq'
 
 export interface ComposerProps {
   value: string
@@ -21,6 +58,8 @@ export interface ComposerProps {
   onSend: () => void
   onGuidedSend: () => void
   onStop?: () => void
+  /** #40 — search corpus figures for the drafted question. */
+  onFindFigures?: () => void
   inputRef?: RefObject<HTMLTextAreaElement | null>
 }
 
@@ -46,6 +85,7 @@ export function Composer({
   onSend,
   onGuidedSend,
   onStop,
+  onFindFigures,
   inputRef,
 }: ComposerProps) {
   const canSend = !busy && value.trim().length > 0
@@ -104,9 +144,30 @@ export function Composer({
             <span className="hidden sm:inline">Notes + PYQ</span>
             <span className="sm:hidden">+ PYQ</span>
           </ToggleGroupItem>
+          {/* #23 — PYQ-only was a real legacy scope, not a variant of
+              Notes + PYQ: it asks the bank alone. */}
+          <ToggleGroupItem value="pyq" className="aria-pressed:bg-highlight aria-pressed:text-on-highlight aria-pressed:font-semibold data-[state=on]:bg-highlight data-[state=on]:text-on-highlight data-[state=on]:font-semibold data-pressed:bg-highlight data-pressed:text-on-highlight">
+            <span className="hidden sm:inline">PYQ only</span>
+            <span className="sm:hidden">PYQ</span>
+          </ToggleGroupItem>
         </ToggleGroup>
 
         <div className="flex-1" />
+
+        {onFindFigures ? (
+          <Button
+            onClick={onFindFigures}
+            disabled={value.trim().length < 2}
+            size="icon-sm"
+            variant="ghost"
+            aria-label="Find figures for this question"
+            title="Find figures for this question"
+            className="text-ink-2"
+            data-testid="composer-figures"
+          >
+            <ImageIcon />
+          </Button>
+        ) : null}
 
         {busy && onStop ? (
           <Button
@@ -147,15 +208,7 @@ export function Composer({
   return (
     <div className="flex-none border-t border-border bg-background">
       <div className="mx-auto w-full max-w-[860px] px-3 pt-3 pb-2 sm:px-6">
-        <VoiceBeam active={false}>
-          {busy ? (
-            <BorderBeam colorVariant="gold" active={busy}>
-              {box}
-            </BorderBeam>
-          ) : (
-            box
-          )}
-        </VoiceBeam>
+        <Effects busy={busy}>{box}</Effects>
         <p className="mt-2 hidden text-center text-meta text-ink-3 sm:block">
           Enter to send · Shift+Enter for a new line · Ctrl+K for commands —
           grounded in the available sources. Always check the cited

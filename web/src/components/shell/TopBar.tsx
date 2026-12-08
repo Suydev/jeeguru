@@ -1,8 +1,37 @@
-import { BarChart3, BookOpenCheck, Layers, Plus, Search, Settings } from 'lucide-react'
+import {
+  BarChart3,
+  BookOpenCheck,
+  Layers,
+  Moon,
+  MoreHorizontal,
+  Plus,
+  Search,
+  Settings,
+  Sun,
+} from 'lucide-react'
+import { useTheme } from 'next-themes'
+import { Suspense, lazy } from 'react'
 
 import { Button } from '@/components/ui/button'
 import { AccountSlot } from '@/components/account/AccountSlot'
 import { useCorpusStats } from '@/lib/useCorpusStats'
+
+const PhoneMoreMenu = lazy(() => import('./PhoneMore'))
+
+/** Same look as the real trigger while its chunk loads (no layout shift). */
+function PhoneMoreFallback() {
+  return (
+    <Button
+      variant="ghost"
+      size="icon-sm"
+      aria-label="More"
+      className="text-ink-2 md:hidden"
+      data-testid="topbar-more"
+    >
+      <MoreHorizontal />
+    </Button>
+  )
+}
 
 export interface TopBarProps {
   onNewChat: () => void
@@ -36,6 +65,29 @@ function CorpusPill() {
 }
 
 /**
+ * #38 — top-bar theme toggle. Desktop only (M5 keeps the phone bar lean);
+ * on phones the Settings segment is the path. Label names the action, not
+ * the current state, so screen readers hear what pressing will do.
+ */
+function ThemeToggle() {
+  const { theme, setTheme } = useTheme()
+  const light = theme === 'light'
+  return (
+    <Button
+      variant="ghost"
+      size="icon-sm"
+      onClick={() => setTheme(light ? 'dark' : 'light')}
+      aria-label={light ? 'Switch to dark theme' : 'Switch to light theme'}
+      aria-pressed={light}
+      className="hidden text-ink-2 md:inline-flex"
+      data-testid="theme-toggle"
+    >
+      {light ? <Moon /> : <Sun />}
+    </Button>
+  )
+}
+
+/**
  * 52px opaque top bar (DESIGN-DIRECTION §2): flat accent-square mark,
  * counts-only index pill, New chat as the one accent-adjacent action.
  * No blur, no glass.
@@ -51,7 +103,7 @@ export function TopBar({
   onOpenSettings,
 }: TopBarProps) {
   return (
-    <header className="flex h-[52px] flex-none items-center gap-2 border-b border-border bg-panel px-3 sm:gap-3 sm:px-4">
+    <header className="flex h-[52px] flex-none items-center gap-1 border-b border-border bg-panel px-2 sm:gap-1.5 sm:px-4 [&_button]:min-h-11 [&_button]:min-w-11">
       <div className="flex items-center gap-2.5">
         <img src="/icons/icon.svg" alt="" className="size-7 rounded-md" />
         <span className="text-ui font-semibold tracking-tight">
@@ -120,6 +172,17 @@ export function TopBar({
         <Search />
       </Button>
 
+      {/* M5 — below md the bar keeps four controls; the study actions that
+          do not fit live here instead of disappearing (one 44px trigger). */}
+      <Suspense fallback={<PhoneMoreFallback />}>
+        <PhoneMoreMenu
+          onOpenPastChats={onOpenPastChats}
+          onOpenDeck={onOpenDeck}
+          deckDue={deckDue}
+          onOpenStats={onOpenStats}
+        />
+      </Suspense>
+
       <Button
         variant="ghost"
         size="icon-sm"
@@ -144,6 +207,8 @@ export function TopBar({
       >
         <BarChart3 />
       </Button>
+
+      <ThemeToggle />
 
       <Button
         variant="ghost"

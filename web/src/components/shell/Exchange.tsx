@@ -232,10 +232,13 @@ export interface ExchangeViewProps {
   onOpenCitation: (exchangeId: number, c: Citation) => void
   onRegenerate: (exchangeId: number) => void
   onRetry: (exchangeId: number) => void
-  onEdit: (question: string) => void
+  /** #6 — the id lets the shell fork the thread at this exchange. */
+  onEdit: (question: string, exchangeId: number) => void
   onVariantChange: (exchangeId: number, idx: number) => void
   onOpenWalk?: (exchangeId: number) => void
   onAskPyq?: (question: string, walkAfterAnswer: boolean) => void
+  /** #33 — resume a stopped answer; absent when it cannot apply. */
+  onContinue?: (exchangeId: number) => void
 }
 
 export function ExchangeView({
@@ -249,6 +252,7 @@ export function ExchangeView({
   onVariantChange,
   onOpenWalk,
   onAskPyq,
+  onContinue,
 }: ExchangeViewProps) {
   const headerRef = useRef<HTMLDivElement>(null)
   const [relatedOpen, setRelatedOpen] = useState(false)
@@ -343,7 +347,7 @@ export function ExchangeView({
         <QuestionHeader
           eyebrow={`You asked · ${data.modeLabel} · ${data.scopeLabel}`}
           question={data.question}
-          onEdit={() => onEdit(data.question)}
+          onEdit={() => onEdit(data.question, data.id)}
         />
       </div>
 
@@ -503,9 +507,21 @@ export function ExchangeView({
             />
           )}
           {data.phase === 'stopped' && (
-            <p className="mt-3 text-meta text-ink-2">
-              Stopped — partial answer kept.
-            </p>
+            <div className="mt-3 flex flex-wrap items-center gap-3">
+              <p className="text-meta text-ink-2">
+                Stopped — partial answer kept.
+              </p>
+              {onContinue && (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  data-testid="continue-answer"
+                  onClick={() => onContinue(data.id)}
+                >
+                  <ChevronRight data-icon="inline-start" /> Continue
+                </Button>
+              )}
+            </div>
           )}
         </div>
       )}

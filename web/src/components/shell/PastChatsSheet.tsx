@@ -1,8 +1,21 @@
 import { useState } from 'react'
-import { MessageSquareText, Trash2 } from 'lucide-react'
+import {
+  FileDown,
+  FolderOpen,
+  MessageSquareText,
+  MoreHorizontal,
+  Trash2,
+} from 'lucide-react'
 import { cn } from 'cn'
 
 import { Button } from '@/components/ui/button'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
 import {
   Sheet,
   SheetContent,
@@ -38,6 +51,8 @@ export interface PastChatsSheetProps {
   storageAvailable: boolean
   onOpenChat: (id: string) => void
   onDeleteChat: (id: string) => void
+  /** Addendum 3 — writes the chat as a PDF file to the device. */
+  onDownloadChat: (id: string) => void
   onClearAll: () => void
 }
 
@@ -54,15 +69,20 @@ export function PastChatsSheet({
   storageAvailable,
   onOpenChat,
   onDeleteChat,
+  onDownloadChat,
   onClearAll,
 }: PastChatsSheetProps) {
   const [confirmClear, setConfirmClear] = useState(false)
+  const [confirmDelete, setConfirmDelete] = useState<string | null>(null)
 
   return (
     <Sheet
       open={open}
       onOpenChange={(next) => {
-        if (!next) setConfirmClear(false)
+        if (!next) {
+          setConfirmClear(false)
+          setConfirmDelete(null)
+        }
         onOpenChange(next)
       }}
     >
@@ -131,16 +151,76 @@ export function PastChatsSheet({
                         </span>
                       </button>
 
-                      <Button
-                        variant="ghost"
-                        size="icon-xs"
-                        aria-label={`Delete chat: ${chat.title}`}
-                        onClick={() => onDeleteChat(chat.id)}
-                        className="mt-0.5 text-ink-3 opacity-0 transition-opacity duration-state group-hover:opacity-100 focus-visible:opacity-100"
-                      >
-                        <Trash2 />
-                      </Button>
+                      <DropdownMenu>
+                        <DropdownMenuTrigger
+                          render={
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              className="-my-1.5 -mr-1.5 size-11 shrink-0 text-ink-3"
+                              aria-label={`Options for chat: ${chat.title}`}
+                              data-testid="chat-options"
+                            />
+                          }
+                        >
+                          <MoreHorizontal />
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent>
+                          <DropdownMenuItem
+                            disabled={isActive}
+                            onClick={() => {
+                              onOpenChat(chat.id)
+                              onOpenChange(false)
+                            }}
+                          >
+                            <FolderOpen />
+                            {isActive ? 'Already open' : 'Open'}
+                          </DropdownMenuItem>
+                          <DropdownMenuItem onClick={() => onDownloadChat(chat.id)}>
+                            <FileDown />
+                            Download as PDF
+                          </DropdownMenuItem>
+                          <DropdownMenuSeparator />
+                          <DropdownMenuItem
+                            variant="destructive"
+                            onClick={() => setConfirmDelete(chat.id)}
+                          >
+                            <Trash2 />
+                            Delete this chat
+                          </DropdownMenuItem>
+                        </DropdownMenuContent>
+                      </DropdownMenu>
                     </div>
+                    {confirmDelete === chat.id && (
+                      <div
+                        role="group"
+                        aria-label={`Confirm delete chat: ${chat.title}`}
+                        className="mt-1 rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2"
+                      >
+                        <p className="text-meta text-ink-2">
+                          Delete this chat from this device?
+                        </p>
+                        <div className="mt-2 flex justify-end gap-1.5">
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => setConfirmDelete(null)}
+                          >
+                            Cancel
+                          </Button>
+                          <Button
+                            variant="destructive"
+                            size="sm"
+                            onClick={() => {
+                              setConfirmDelete(null)
+                              onDeleteChat(chat.id)
+                            }}
+                          >
+                            Delete this chat
+                          </Button>
+                        </div>
+                      </div>
+                    )}
                   </li>
                 )
               })}

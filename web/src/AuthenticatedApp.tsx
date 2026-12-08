@@ -8,6 +8,7 @@ import {
   useState,
   type CSSProperties,
 } from 'react'
+import { ArrowDown } from 'lucide-react'
 import { toast } from 'sonner'
 
 import { Toaster } from '@/components/ui/sonner'
@@ -17,7 +18,13 @@ import { stageDisplay, stageToOrb } from '@/lib/agentStages'
 import { streamChat, type PyqChapterMeta } from '@/lib/api'
 import { useAuthSnapshot } from '@/lib/auth'
 import { pushLocalChats, syncOnSignIn } from '@/lib/cloudBridge'
+import { ThemeMeta } from '@/components/shell/ThemeMeta'
 import { prepareAnswer } from '@/lib/answerPipeline'
+import {
+  chatToPdf,
+  downloadPdf,
+  pdfFileName,
+} from '@/components/shell/chatPdf'
 import type { ExchangeData } from '@/lib/exchange'
 import type { PageViewerTarget } from '@/components/shell/PageViewer'
 import { syncAccountDeck, useDeckDue } from '@/lib/deckStore'
@@ -25,6 +32,11 @@ import {
   MORE_LIKE_THIS_EVENT,
   type MoreLikeThisQueue,
 } from '@/lib/moreLikeThis'
+import {
+  persistableExchanges,
+  readChat,
+  titleFor,
+} from '@/lib/chatStore'
 import { useChatStore } from '@/lib/useChatStore'
 import type { OrbState } from 'thinking-orbs'
 
@@ -71,9 +83,55 @@ const MODE_API: Record<Mode, 'quick' | 'auto' | 'deep'> = {
   adaptive: 'auto',
   deep: 'deep',
 }
+/** #30 — which chat to reopen after a reload, per device. */
+const LAST_CHAT_KEY = 'jeerag:chats:last-active:v1'
+/** #31 — the half-typed question, per device. */
+const DRAFT_KEY = 'jeerag:composer:draft:v1'
+/** #32 — retrieval mode and source scope, per device. */
+const MODE_KEY = 'jeerag:composer:mode:v1'
+const SCOPE_KEY = 'jeerag:composer:scope:v1'
+
+function readStored<T extends string>(key: string, allowed: readonly T[], fallback: T): T {
+  try {
+    const v = localStorage.getItem(key)
+    return v !== null && (allowed as readonly string[]).includes(v) ? (v as T) : fallback
+  } catch {
+    return fallback
+  }
+}
+
+function writeStored(key: string, value: string) {
+  try {
+    if (value) localStorage.setItem(key, value)
+    else localStorage.removeItem(key)
+  } catch {
+    // Storage pressure or private mode: the composer still works.
+  }
+}
+
 const SCOPE_LABEL: Record<Scope, string> = {
   notes: 'Notes',
   'notes-pyq': 'Notes + PYQ',
+  pyq: 'PYQ only',
+}
+/** #23 — the backend's `kind` filter: null means the whole corpus. */
+const SCOPE_KIND: Record<Scope, 'notes' | 'pyq' | null> = {
+  notes: 'notes',
+  'notes-pyq': null,
+  pyq: 'pyq',
+}
+
+/**
+ * #23 — PYQ-only is a third scope, but `ExchangeData.scopeKey` is typed
+ * `'notes' | 'notes-pyq'` in `lib/exchange.ts`, which TRACK-3 owns. Until
+ * that union is widened (asked of TRACK-3 by board note) the real
+ * choice rides alongside as `scopeChoice`: chatStore persists exchanges by
+ * spread, so it survives reload, and the eyebrow label is already free text.
+ */
+type ScopedExchange = ExchangeData & { scopeChoice?: Scope }
+
+function scopeOf(e: ExchangeData): Scope {
+  return (e as ScopedExchange).scopeChoice ?? e.scopeKey
 }
 
 const UNREACHABLE =
@@ -121,6 +179,8 @@ export function AuthenticatedApp({ accountId }: { accountId: string | null }) {
 function Shell() {
   const [panelsMounted, setPanelsMounted] = useState(false)
   const [paletteOpen, setPaletteOpen] = useState(false)
+  /** #40 — seed for the palette when opened from the figures button. */
+  const [paletteQuery, setPaletteQuery] = useState('')
   const [pastChatsOpen, setPastChatsOpen] = useState(false)
   const [pyqPracticeOpen, setPyqPracticeOpen] = useState(false)
   const [activeDrillChapter, setActiveDrillChapter] = useState<PyqChapterMeta | null>(null)
@@ -153,9 +213,27 @@ function Shell() {
   const openSettings = opener(setSettingsOpen)
   const deckDue = useDeckDue()
 
-  const [draft, setDraft] = useState('')
-  const [mode, setMode] = useState<Mode>('adaptive')
-  const [scope, setScope] = useState<Scope>('notes-pyq')
+  const [draft, setDraft] = useState(() => {
+    try {
+      return localStorage.getItem(DRAFT_KEY) ?? ''
+    } catch {
+      return ''
+    }
+  })
+  const [mode, setMode] = useState<Mode>(() =>
+    readStored<Mode>(MODE_KEY, ['quick', 'adaptive', 'deep'], 'adaptive'),
+  )
+  const [scope, setScope] = useState<Scope>(() =>
+    readStored<Scope>(SCOPE_KEY, ['notes', 'notes-pyq', 'pyq'], 'notes-pyq'),
+  )
+  // #31 / #32 — persist as the student types or toggles. Draft writes are
+  // debounced so a fast typist does not hit storage on every keystroke.
+  useEffect(() => {
+    const t = window.setTimeout(() => writeStored(DRAFT_KEY, draft), 250)
+    return () => window.clearTimeout(t)
+  }, [draft])
+  useEffect(() => writeStored(MODE_KEY, mode), [mode])
+  useEffect(() => writeStored(SCOPE_KEY, scope), [scope])
   const [exchanges, setExchanges] = useState<ExchangeData[]>([])
   const [walkExchangeId, setWalkExchangeId] = useState<number | null>(null)
   const autoWalkIds = useRef(new Set<number>())
@@ -189,6 +267,33 @@ function Shell() {
     return () => observer.disconnect()
   }, [])
   const scrollRef = useRef<HTMLDivElement>(null)
+  // #36 — the thread follows the stream while the student is at the
+  // bottom; scrolling up releases it and shows a jump-to-latest pill.
+  const stuckRef = useRef(true)
+  const [showLatestPill, setShowLatestPill] = useState(false)
+  const onThreadScroll = useCallback(() => {
+    const el = scrollRef.current
+    if (!el) return
+    const dist = el.scrollHeight - el.scrollTop - el.clientHeight
+    stuckRef.current = dist < 48
+    setShowLatestPill(!stuckRef.current)
+  }, [])
+  const scrollToLatest = useCallback(() => {
+    const el = scrollRef.current
+    if (!el) return
+    stuckRef.current = true
+    setShowLatestPill(false)
+    el.scrollTo({ top: el.scrollHeight })
+  }, [])
+  useEffect(() => {
+    if (!stuckRef.current) return
+    const el = scrollRef.current
+    if (!el) return
+    const raf = requestAnimationFrame(() => {
+      el.scrollTop = el.scrollHeight
+    })
+    return () => cancelAnimationFrame(raf)
+  }, [exchanges])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -196,6 +301,10 @@ function Shell() {
         e.preventDefault()
         setPanelsMounted(true)
         setPaletteOpen((v) => !v)
+      } else if ((e.metaKey || e.ctrlKey) && e.key === '/') {
+        // #34 — Ctrl+/ jumps to the composer from anywhere.
+        e.preventDefault()
+        composerRef.current?.focus()
       }
     }
     const onMoreLikeThis = (event: Event) => {
@@ -220,6 +329,39 @@ function Shell() {
     rememberChat(exchanges)
   }, [exchanges, rememberChat])
 
+  // #30 — a reload restores the chat that was open. The active id is
+  // remembered per device; on first mount it is reopened if it was ever
+  // saved. An unsaved new chat (or one evicted since) honestly stays empty
+  // rather than reopening an older chat the student had left.
+  const restored = useRef(false)
+  const openChatFromStore = store.openChat
+  useEffect(() => {
+    if (restored.current) return
+    restored.current = true
+    let lastId: string | null = null
+    try {
+      lastId = localStorage.getItem(LAST_CHAT_KEY)
+    } catch {
+      return
+    }
+    if (!lastId) return
+    const chat = openChatFromStore(lastId)
+    if (chat && chat.exchanges.length > 0) {
+      setExchanges(chat.exchanges)
+      nextId.current = Math.max(0, ...chat.exchanges.map((e) => e.id)) + 1
+    }
+  }, [openChatFromStore])
+
+  const activeChatId = store.activeId
+  useEffect(() => {
+    if (!restored.current) return
+    try {
+      localStorage.setItem(LAST_CHAT_KEY, activeChatId)
+    } catch {
+      // Storage pressure or private mode: the live chat still works.
+    }
+  }, [activeChatId])
+
   const patch = useCallback(
     (id: number, fn: (e: ExchangeData) => ExchangeData) => {
       setExchanges((xs) => xs.map((x) => (x.id === id ? fn(x) : x)))
@@ -232,13 +374,15 @@ function Shell() {
     if (!question) return
     const id = nextId.current++
     if (options.autoWalk) autoWalkIds.current.add(id)
-    const ex: ExchangeData = {
+    const ex: ScopedExchange = {
       id,
       question,
       modeLabel: MODE_LABEL[mode],
       scopeLabel: SCOPE_LABEL[scope],
       modeKey: mode,
-      scopeKey: scope,
+      // Narrow field keeps TRACK-3's type honest; scopeChoice carries PYQ-only.
+      scopeKey: scope === 'pyq' ? 'notes-pyq' : scope,
+      scopeChoice: scope,
       phase: 'running',
       statusText: 'Preparing your evidence search',
       orbState: 'searching',
@@ -253,6 +397,9 @@ function Shell() {
     }
     setExchanges((xs) => [...xs, ex])
     setDraft('')
+    // A new question always returns the thread to the latest exchange.
+    stuckRef.current = true
+    setShowLatestPill(false)
     requestAnimationFrame(() => {
       scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight })
     })
@@ -297,7 +444,7 @@ function Shell() {
         {
           question: ex.question,
           mode: MODE_API[ex.modeKey],
-          kind: ex.scopeKey === 'notes' ? 'notes' : null,
+          kind: SCOPE_KIND[scopeOf(ex)],
           history,
         },
         ctrl.signal,
@@ -473,6 +620,43 @@ function Shell() {
     }
   }
 
+  // Addendum 3 — deleting the chat that is on screen must clear the thread
+  // too. Otherwise the next autosave writes it straight back under a live
+  // id and the row returns, which is what "deleted" must never mean.
+  const deleteChat = (id: string) => {
+    const wasOpen = id === store.activeId
+    if (wasOpen) {
+      stopRunning()
+      setWalkExchangeId(null)
+      autoWalkIds.current.clear()
+      setExchanges([])
+      store.startNewChat([])
+    }
+    store.deleteChat(id)
+    toast(wasOpen ? 'Chat deleted. Started a new one.' : 'Chat deleted')
+  }
+
+  // Addendum 3 — the chat as a PDF file on the device, read from the store
+  // so a chat that is not open downloads without being opened first.
+  const downloadChat = (id: string) => {
+    const chat = id === store.activeId ? null : readChat(id)
+    const list = chat?.exchanges ?? persistableExchanges(exchanges)
+    const title = chat?.title ?? titleFor(list)
+    if (list.length === 0) {
+      toast('Nothing to download in this chat yet')
+      return
+    }
+    try {
+      downloadPdf(
+        chatToPdf(title, list, chat?.updatedAt ?? Date.now()),
+        pdfFileName(title),
+      )
+      toast('Chat saved as PDF')
+    } catch {
+      toast('Could not build the PDF on this device')
+    }
+  }
+
   const openSourcesFor = useCallback(
     (exchangeId: number, focusKey: string | null = null) => {
       setPanelsMounted(true)
@@ -493,16 +677,22 @@ function Shell() {
     return prepareAnswer(text, sourcesExchange.ctx.passages).citations
   }, [sourcesExchange])
 
-  const markChecked = useCallback(
-    (key: string) => {
-      if (!sourcesTarget) return
-      patch(sourcesTarget.exchangeId, (e) =>
+  const markCheckedFor = useCallback(
+    (exchangeId: number, key: string) => {
+      patch(exchangeId, (e) =>
         e.openedKeys.includes(key)
           ? e
           : { ...e, openedKeys: [...e.openedKeys, key] },
       )
     },
-    [sourcesTarget, patch],
+    [patch],
+  )
+
+  const markChecked = useCallback(
+    (key: string) => {
+      if (sourcesTarget) markCheckedFor(sourcesTarget.exchangeId, key)
+    },
+    [sourcesTarget, markCheckedFor],
   )
 
   const openPageFor = useCallback(
@@ -533,21 +723,35 @@ function Shell() {
     [exchanges],
   )
 
+  // Stable while one viewer is open: the viewer's "page shown" effect must
+  // fire once per page, not once per shell render.
   const viewerExchangeId = pageViewer?.exchangeId ?? null
   const onViewerPageOpened = useCallback(
     (file: string, page: number) => {
-      if (viewerExchangeId === null) return
-      const pageKey = `${file}|${page}`
-      patch(viewerExchangeId, (exchange) =>
-        exchange.openedKeys.includes(pageKey)
-          ? exchange
-          : { ...exchange, openedKeys: [...exchange.openedKeys, pageKey] },
-      )
+      if (viewerExchangeId !== null) {
+        markCheckedFor(viewerExchangeId, `${file}|${page}`)
+      }
     },
-    [viewerExchangeId, patch],
+    [viewerExchangeId, markCheckedFor],
   )
 
-  const editQuestion = (q: string) => {
+  // #6 — Edit forks the thread at that question: it and everything below
+  // it are discarded, and the question returns to the composer to re-ask.
+  const editQuestion = (q: string, exchangeId?: number) => {
+    if (exchangeId !== undefined) {
+      const idx = exchanges.findIndex((x) => x.id === exchangeId)
+      if (idx >= 0) {
+        const dropped = exchanges.slice(idx)
+        for (const x of dropped) {
+          controllers.current.get(x.id)?.abort()
+          autoWalkIds.current.delete(x.id)
+        }
+        if (walkExchangeId !== null && dropped.some((x) => x.id === walkExchangeId)) {
+          setWalkExchangeId(null)
+        }
+        setExchanges(exchanges.slice(0, idx))
+      }
+    }
     setDraft(q)
     composerRef.current?.focus()
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight })
@@ -558,6 +762,7 @@ function Shell() {
       className="flex h-dvh flex-col bg-background text-foreground"
       style={{ '--composer-h': `${composerH}px` } as CSSProperties}
     >
+      <ThemeMeta />
       <TopBar
         onNewChat={newChat}
         onOpenPalette={openPalette}
@@ -569,7 +774,11 @@ function Shell() {
         onOpenSettings={openSettings}
       />
 
-      <main ref={scrollRef} className="flex-1 overflow-y-auto">
+      <main
+        ref={scrollRef}
+        onScroll={onThreadScroll}
+        className="flex-1 overflow-y-auto"
+      >
         <div className="mx-auto w-full max-w-[860px] px-4 pt-10 pb-12 sm:px-6">
           {exchanges.length === 0 && (
             <>
@@ -591,7 +800,7 @@ function Shell() {
                   <button
                     key={s.kind}
                     type="button"
-                    onClick={() => setDraft(s.prompt)}
+                    onClick={() => send(s.prompt)}
                     className="rounded-lg border border-border bg-panel p-3 text-left transition-colors duration-state hover:border-border-strong hover:bg-raised"
                   >
                     <span className="text-meta font-medium tracking-[0.08em] text-highlight uppercase">
@@ -613,7 +822,9 @@ function Shell() {
                 onOpenSources={(id, focusKey) =>
                   openSourcesFor(id, focusKey ?? null)
                 }
-                onOpenCitation={(id, c) => openSourcesFor(id, c.key)}
+                onOpenCitation={(id, c) =>
+                  openPageFor(id, c.file, c.page)
+                }
                 onOpenWalk={
                   ex.phase === 'done' &&
                   (ex.variants[ex.variantIdx] ?? '').trim().length > 0
@@ -627,6 +838,14 @@ function Shell() {
                   setWalkExchangeId(null)
                   send(question, { autoWalk: walkAfterAnswer })
                 }}
+                onContinue={
+                  // #33 — same follow-up the legacy app sent; the partial
+                  // answer travels in history. Latest exchange only, so
+                  // "the previous answer" is never ambiguous.
+                  i === exchanges.length - 1 && !anyRunning
+                    ? () => send('Continue the previous answer from where it stopped.')
+                    : undefined
+                }
                 onRegenerate={regenerate}
                 onRetry={retry}
                 onEdit={editQuestion}
@@ -670,7 +889,19 @@ function Shell() {
         </Suspense>
       )}
 
-
+      {showLatestPill && exchanges.length > 0 && (
+        <div className="relative h-0 flex-none">
+          <button
+            type="button"
+            onClick={scrollToLatest}
+            data-testid="scroll-to-latest"
+            className="absolute bottom-3 left-1/2 inline-flex min-h-11 -translate-x-1/2 items-center gap-2 rounded-full border border-border-strong bg-raised px-4 text-ui font-medium text-foreground transition-colors duration-state hover:bg-panel"
+          >
+            <ArrowDown aria-hidden className="size-4" />
+            Jump to latest
+          </button>
+        </div>
+      )}
 
       <div ref={composerBoxRef} className="flex-none">
         <Composer
@@ -684,6 +915,10 @@ function Shell() {
           onSend={send}
           onGuidedSend={() => send(undefined, { autoWalk: true })}
           onStop={stopRunning}
+          onFindFigures={() => {
+            setPaletteQuery(draft.trim())
+            openPalette()
+          }}
           inputRef={composerRef}
         />
       </div>
@@ -723,12 +958,15 @@ function Shell() {
             }}
             onNewChat={newChat}
             onAskFromPalette={(prompt) => send(prompt)}
+            paletteQuery={paletteQuery}
+            starters={STARTERS}
             chats={store.chats}
             activeChatId={store.activeId}
             chatsEvicted={store.evictedCount}
             chatStorageAvailable={store.storageAvailable}
             onOpenChat={restoreChat}
-            onDeleteChat={store.deleteChat}
+            onDeleteChat={deleteChat}
+            onDownloadChat={downloadChat}
             onClearChats={store.clearAll}
           />
         </Suspense>

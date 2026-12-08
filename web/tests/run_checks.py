@@ -372,6 +372,17 @@ def main():
     finally:
         for p in procs:
             p.terminate()
+        for p in procs:
+            try:
+                p.wait(timeout=10)
+            except subprocess.TimeoutExpired:
+                p.kill()
+
+    # Track-1 gates (UI finish + parity addenda) start their own backend and
+    # preview on 8619/4179, so they run only after the servers above are down.
+    for gate in ("check_ui_finish.py", "check_ui_addenda.py"):
+        rc = subprocess.run([sys.executable, str(WEB / "tests" / gate)], cwd=WEB).returncode
+        check(f"track-1 gate {gate}", rc == 0, f"exit={rc}")
 
     failed = [r for r in RESULTS if not r[1]]
     print(f"\n{len(RESULTS) - len(failed)}/{len(RESULTS)} checks passed")

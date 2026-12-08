@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Check, ExternalLink } from 'lucide-react'
+import { Check, ExternalLink, Flag } from 'lucide-react'
+import { toast } from 'sonner'
 
 import { Button } from '@/components/ui/button'
 import { DiagramFigure } from '@/components/shell/DiagramFigure'
@@ -21,8 +22,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import type { ChatContext, Passage } from '@/lib/api'
 import type { Citation } from '@/lib/answerPipeline'
 import type { DiagramSlide } from '@/lib/diagramViewer'
-import { stripExtractionDebris } from '@/lib/sourceText'
 import { cn } from '@/lib/utils'
+import { stripExtractionDebris } from '@/lib/sourceText'
 
 export interface SourcesPanelProps {
   open: boolean
@@ -48,6 +49,19 @@ function useDesktop(): boolean {
   return desktop
 }
 
+const WRONG_PAGES_KEY = 'jeerag:sources:wrong-pages:v1'
+
+function readWrongPages(): string[] {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(WRONG_PAGES_KEY) ?? '[]')
+    return Array.isArray(parsed)
+      ? parsed.filter((key): key is string => typeof key === 'string')
+      : []
+  } catch {
+    return []
+  }
+}
+
 function excerpt(text: string, chars: number): string {
   if (text.length <= chars) return text
   const cut = text.slice(0, chars)
@@ -64,6 +78,21 @@ function PanelBody({
   onOpenPage,
 }: Omit<SourcesPanelProps, 'open' | 'onOpenChange'>) {
   const focusRef = useRef<HTMLDivElement>(null)
+  const [wrongPages, setWrongPages] = useState<string[]>(readWrongPages)
+
+  const markWrong = (key: string) => {
+    if (wrongPages.includes(key)) return
+    const next = [...wrongPages, key].slice(-200)
+    setWrongPages(next)
+    try {
+      localStorage.setItem(WRONG_PAGES_KEY, JSON.stringify(next))
+    } catch {
+      // The visible state still remains truthful for this session.
+    }
+    toast('Marked as a wrong page', {
+      description: 'Saved on this device. The page stays available for checking.',
+    })
+  }
   useEffect(() => {
     if (focusKey) {
       const t = setTimeout(
@@ -152,18 +181,30 @@ function PanelBody({
             </p>
           )}
         </button>
-        <Button
-          variant="ghost"
-          size="sm"
-          className="mt-1 -ml-2 text-citation"
-          onClick={() => {
-            onMarkChecked(c.key)
-            onOpenPage(c.file, c.page, p ? stripExtractionDebris(p.text) : undefined)
-          }}
-        >
-          {opened ? <Check data-icon="inline-start" /> : <ExternalLink data-icon="inline-start" />}
-          {opened ? 'Checked · open page' : 'Open scanned page'}
-        </Button>
+        <div className="mt-1 flex flex-wrap gap-1">
+          <Button
+            variant="ghost"
+            size="sm"
+            className="-ml-2 text-citation"
+            onClick={() => {
+              onMarkChecked(c.key)
+              onOpenPage(c.file, c.page, p ? stripExtractionDebris(p.text) : undefined)
+            }}
+          >
+            {opened ? <Check data-icon="inline-start" /> : <ExternalLink data-icon="inline-start" />}
+            {opened ? 'Checked · open page' : 'Open scanned page'}
+          </Button>
+          <Button
+            variant="ghost"
+            size="sm"
+            className="text-ink-2"
+            disabled={wrongPages.includes(c.key)}
+            onClick={() => markWrong(c.key)}
+          >
+            <Flag data-icon="inline-start" />
+            {wrongPages.includes(c.key) ? 'Marked wrong' : 'Wrong page'}
+          </Button>
+        </div>
       </div>
     )
   }

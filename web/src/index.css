@@ -82,7 +82,9 @@
   color-scheme: dark;
 }
 
-/* jeerag ships one theme; .dark carries the same tokens. */
+/* Dark is the default ladder; .dark re-states it so next-themes' class
+   hook has an explicit target. Every shadcn + @theme variable dereferences
+   the raw ladder tokens above, so a theme only re-declares those tokens. */
 .dark {
   --background: var(--bg-0);
   --foreground: var(--text-1);
@@ -102,6 +104,38 @@
   --border: #29343d;
   --input: var(--border-interactive);
   --ring: var(--highlight);
+}
+
+/*
+ * #38 — Light theme. Values are the shipped legacy `[data-theme="light"]`
+ * paper ladder from jeerag/static/css/tokens.css, not new colours: the same
+ * warm paper surfaces, a darkened accent (#9A7B1E) so accent text/fills hold
+ * ≥4.5:1 on paper, and citation blue restated for the light surface. Only
+ * the raw ladder tokens are re-declared; shadcn + @theme vars follow.
+ */
+.light {
+  --bg-0: #f6f1e8;
+  --bg-1: #fdfbf6;
+  --bg-2: #efe8da;
+  --bg-3: #e7ddcb;
+  --text-1: #221d14;
+  --text-2: #57503f;
+  --text-3: #6e675a;
+  --text-disabled: #a39a86;
+  --border: rgba(34, 29, 20, 0.1);
+  --border-strong: rgba(34, 29, 20, 0.2);
+  --border-interactive: #8a8172;
+  --highlight: #9a7b1e;
+  --highlight-hover: #86691a;
+  --on-highlight: #ffffff;
+  --citation: #1d6fd6;
+  --success-text: #1e7a46;
+  --success-solid: #277145;
+  --error-text: #b33838;
+  --error-solid: #b33838;
+  --overlay-shadow: 0 8px 28px rgba(34, 29, 20, 0.14),
+    0 1px 2px rgba(34, 29, 20, 0.12);
+  color-scheme: light;
 }
 
 @theme inline {

@@ -1,12 +1,16 @@
 import { useEffect, useMemo, useState } from 'react'
+import { useTheme } from 'next-themes'
 import {
   BarChart3,
   FileText,
+  Image as ImageIcon,
   Layers,
   Plus,
   Search,
   Settings,
   BookOpenCheck,
+  Moon,
+  Sun,
 } from 'lucide-react'
 import { toast } from 'sonner'
 
@@ -51,6 +55,17 @@ import {
   type PyqBankQuestion,
 } from '@/lib/api'
 import type { MoreLikeThisQueue, QueuedQuestion } from '@/lib/moreLikeThis'
+import {
+  fetchPyqYears,
+  fetchTracker,
+  searchFigures,
+  type FigureHit,
+  type TrackerSummary,
+} from '@/components/shell/corpusApi'
+import { getCachedDeck, loadDeck } from '@/lib/deckStore'
+import type { DeckSnapshot } from '@/lib/deckTypes'
+import { useDiagramViewer } from '@/lib/diagramViewer'
+
 import { readableSource } from '@/lib/sourceText'
 import { setVoiceEnabled, voiceEnabled } from '@/lib/tts'
 
@@ -90,7 +105,10 @@ export function CommandPalette({
   onOpenDeck,
   onOpenStats,
   onOpenSettings,
+  onOpenPyqPractice,
+  starters = [],
   onAskFromPalette,
+  initialQuery,
 }: {
   open: boolean
   onOpenChange: (open: boolean) => void
@@ -99,25 +117,44 @@ export function CommandPalette({
   onOpenDeck: () => void
   onOpenStats: () => void
   onOpenSettings: () => void
+  /** #14 — Past-year questions entry. */
+  onOpenPyqPractice?: () => void
+  /** #14 — the welcome starters, asked immediately on select (#19). */
+  starters?: { kind: string; prompt: string }[]
   onAskFromPalette?: (prompt: string) => void
+  /** #40 — the composer's figures button opens the palette on the draft. */
+  initialQuery?: string
 }) {
   const [query, setQuery] = useState('')
   const [hits, setHits] = useState<NoteHit[]>([])
   const [searching, setSearching] = useState(false)
   const [searchError, setSearchError] = useState<string | null>(null)
+  // #40 — corpus-wide figures from /api/diagrams, beside the passages.
+  const [figures, setFigures] = useState<FigureHit[]>([])
+  const [figuresFailed, setFiguresFailed] = useState(false)
+  const { openDiagrams } = useDiagramViewer()
+  const { resolvedTheme, setTheme } = useTheme()
 
   const trimmed = query.trim()
+
+  useEffect(() => {
+    if (open && initialQuery) setQuery(initialQuery)
+  }, [open, initialQuery])
 
   useEffect(() => {
     if (!open) {
       setQuery('')
       setHits([])
+      setFigures([])
+      setFiguresFailed(false)
       setSearching(false)
       setSearchError(null)
       return
     }
 
     if (trimmed.length < 2) {
+      setFigures([])
+      setFiguresFailed(false)
       setHits([])
       setSearching(false)
       setSearchError(null)
@@ -139,6 +176,18 @@ export function CommandPalette({
             setHits([])
             setSearchError('Source search is unavailable right now.')
             setSearching(false)
+          }
+        })
+
+      void searchFigures(trimmed, ctrl.signal)
+        .then((res) => {
+          setFigures(res)
+          setFiguresFailed(false)
+        })
+        .catch(() => {
+          if (!ctrl.signal.aborted) {
+            setFigures([])
+            setFiguresFailed(true)
           }
         })
     }, 220)
@@ -167,6 +216,20 @@ export function CommandPalette({
     toast('Source text copied', {
       description: `${hit.file} · p.${hit.page}`,
     })
+  }
+
+  const openFigure = (index: number) => {
+    const slides = figures.map((f) => {
+      const caption = f.caption ? readableSource(f.caption).text : ''
+      return {
+        src: f.url,
+        title: `${f.file} · p.${f.page}`,
+        description: caption || undefined,
+        alt: caption || `Figure from ${f.file}, page ${f.page}`,
+      }
+    })
+    onOpenChange(false)
+    openDiagrams(slides, index)
   }
 
   const noteGroupLabel = useMemo(() => {
@@ -211,7 +274,38 @@ export function CommandPalette({
             <CommandItem onSelect={run(onOpenSettings)}>
               <Settings /> Settings
             </CommandItem>
+            {onOpenPyqPractice && (
+              <CommandItem onSelect={run(onOpenPyqPractice)}>
+                <BookOpenCheck /> Past-year questions
+              </CommandItem>
+            )}
+            <CommandItem
+              onSelect={run(() =>
+                setTheme(resolvedTheme === 'light' ? 'dark' : 'light'),
+              )}
+            >
+              {resolvedTheme === 'light' ? <Moon /> : <Sun />}
+              {resolvedTheme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
+            </CommandItem>
           </CommandGroup>
+
+          {trimmed.length < 2 && onAskFromPalette && starters.length > 0 && (
+            <CommandGroup heading="Start with a question">
+              {starters.map((s) => (
+                <CommandItem
+                  key={s.kind}
+                  value={`starter ${s.prompt}`}
+                  onSelect={run(() => onAskFromPalette(s.prompt))}
+                >
+                  <Search />
+                  <span className="min-w-0 truncate">
+                    <span className="text-ink-3">{s.kind} · </span>
+                    {s.prompt}
+                  </span>
+                </CommandItem>
+              ))}
+            </CommandGroup>
+          )}
 
           <CommandGroup heading={noteGroupLabel}>
             {trimmed.length < 2 && (
@@ -245,6 +339,46 @@ export function CommandPalette({
                 </CommandItem>
               ))}
           </CommandGroup>
+
+          {trimmed.length >= 2 && (figures.length > 0 || figuresFailed) ? (
+            <CommandGroup
+              heading={`Figures for “${trimmed}”`}
+              data-testid="palette-figures"
+            >
+              {figuresFailed ? (
+                <CommandItem disabled>
+                  <ImageIcon /> Figure search is unavailable right now.
+                </CommandItem>
+              ) : null}
+              {figures.map((f, i) => {
+                const caption = f.caption ? readableSource(f.caption).text : ''
+                return (
+                  <CommandItem
+                    key={f.path}
+                    value={`figure ${f.path}`}
+                    onSelect={() => openFigure(i)}
+                  >
+                    <img
+                      src={f.url}
+                      alt=""
+                      loading="lazy"
+                      className="size-10 flex-none rounded-md border border-border bg-white object-contain"
+                    />
+                    <span className="min-w-0">
+                      <span className="block truncate">
+                        {f.file} · p.{f.page}
+                      </span>
+                      {caption ? (
+                        <span className="block truncate text-meta text-ink-3">
+                          {caption}
+                        </span>
+                      ) : null}
+                    </span>
+                  </CommandItem>
+                )
+              })}
+            </CommandGroup>
+          ) : null}
         </CommandList>
       </Command>
     </CommandDialog>
@@ -309,6 +443,20 @@ export function PyqPracticeDialog({
       ctrl.abort()
     }
   }, [open, query])
+
+  // #37 — year overview from the bank's own counts. It is an overview,
+  // not a gate: if the route fails the strip is absent and search still works.
+  const [years, setYears] = useState<{ year: number; count: number }[]>([])
+  useEffect(() => {
+    if (!open) return
+    const ctrl = new AbortController()
+    fetchPyqYears(ctrl.signal)
+      .then(setYears)
+      .catch(() => {
+        // No strip rather than an invented one.
+      })
+    return () => ctrl.abort()
+  }, [open])
 
   const start = (text: string, walkAfterAnswer: boolean) => {
     onOpenChange(false)
@@ -443,6 +591,23 @@ export function PyqPracticeDialog({
           </div>
         )}
 
+        {years.length > 0 && (
+          <ul
+            aria-label="Questions in the bank by year"
+            data-testid="pyq-year-strip"
+            className="flex gap-2 overflow-x-auto pb-1 text-meta text-ink-2"
+          >
+            {years.map((y) => (
+              <li
+                key={y.year}
+                className="flex-none rounded-full border border-border bg-panel px-3 py-1"
+              >
+                <span className="font-medium text-foreground">{y.year}</span> · {y.count}
+              </li>
+            ))}
+          </ul>
+        )}
+
         <div aria-live="polite" className="space-y-3">
           {searching && <p className="text-ui text-ink-3">Searching past papers…</p>}
           {error && <p className="text-ui text-error">{error}</p>}
@@ -526,6 +691,13 @@ export function PyqPracticeDialog({
   )
 }
 
+/**
+ * #20 — Study stats. Every number below is read from a real source:
+ * `/api/tracker` for questions asked and topic usage, the Doubt Deck
+ * snapshot for cards. Numbers jeerag does not yet record (PYQ accuracy,
+ * marks lost, median time per PYQ) are named as not-yet-recorded rather
+ * than shown as a zero, which would read as "you got nothing right".
+ */
 export function StatsDialog({
   open,
   onOpenChange,
@@ -533,6 +705,44 @@ export function StatsDialog({
   open: boolean
   onOpenChange: (open: boolean) => void
 }) {
+  const [days, setDays] = useState<7 | 30>(7)
+  const [tracker, setTracker] = useState<TrackerSummary | null>(null)
+  const [deck, setDeck] = useState<DeckSnapshot | null>(
+    () => getCachedDeck() ?? null,
+  )
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+
+  useEffect(() => {
+    if (!open) return
+    const ctrl = new AbortController()
+    setLoading(true)
+    setError(null)
+
+    void fetchTracker(days, ctrl.signal)
+      .then((res) => {
+        setTracker(res)
+        setLoading(false)
+      })
+      .catch(() => {
+        if (ctrl.signal.aborted) return
+        setTracker(null)
+        setError('Study history is unavailable right now.')
+        setLoading(false)
+      })
+
+    // The deck has its own contract and may legitimately be empty.
+    void loadDeck()
+      .then((snap) => setDeck(snap))
+      .catch(() => setDeck((prev) => prev ?? null))
+
+    return () => ctrl.abort()
+  }, [open, days])
+
+  const topics = tracker?.topics ?? []
+  const asked = tracker?.queries ?? 0
+  const nothingRecorded = !loading && !error && asked === 0 && !deck?.stats.total
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-h-[88dvh] overflow-y-auto sm:max-w-2xl">
@@ -555,6 +765,90 @@ export function StatsDialog({
           <p>• Best: the sitting with the highest marks.</p>
           <p>• Score / minute: total marks ÷ total minutes spent.</p>
         </div>
+
+        <div className="my-2 border-t border-border" />
+
+        <ToggleGroup
+          variant="outline"
+          size="sm"
+          spacing={0}
+          value={[String(days)]}
+          onValueChange={(v) => {
+            const next = (v as string[])[0]
+            if (next === '7' || next === '30') setDays(Number(next) as 7 | 30)
+          }}
+          aria-label="Stats period"
+          data-testid="stats-period"
+        >
+          <ToggleGroupItem
+            value="7"
+            className="aria-pressed:bg-highlight aria-pressed:text-on-highlight aria-pressed:font-semibold data-[state=on]:bg-highlight data-[state=on]:text-on-highlight data-[state=on]:font-semibold data-pressed:bg-highlight data-pressed:text-on-highlight"
+          >
+            7 days
+          </ToggleGroupItem>
+          <ToggleGroupItem
+            value="30"
+            className="aria-pressed:bg-highlight aria-pressed:text-on-highlight aria-pressed:font-semibold data-[state=on]:bg-highlight data-[state=on]:text-on-highlight data-[state=on]:font-semibold data-pressed:bg-highlight data-pressed:text-on-highlight"
+          >
+            30 days
+          </ToggleGroupItem>
+        </ToggleGroup>
+
+        {loading && !tracker ? (
+          <p className="text-ui text-ink-3">Reading your study history…</p>
+        ) : null}
+
+        {error ? (
+          <div className="rounded-lg border border-border bg-panel p-4">
+            <p className="text-ui text-ink-2">{error}</p>
+          </div>
+        ) : null}
+
+        {nothingRecorded ? (
+          <div className="rounded-lg border border-border bg-panel p-4">
+            <p className="text-ui text-ink-2">
+              Nothing recorded in the last {days} days. Ask a question or save a
+              doubt card and these numbers start counting.
+            </p>
+          </div>
+        ) : null}
+
+        {!error && !nothingRecorded ? (
+          <>
+            <div className="grid grid-cols-2 gap-2" data-testid="stats-numbers">
+              <StatCell label={`Questions asked · ${days}d`} value={asked} />
+              <StatCell
+                label="Topics touched"
+                value={topics.length}
+              />
+              <StatCell
+                label="Doubt cards saved"
+                value={deck?.stats.total ?? 0}
+              />
+              <StatCell label="Due today" value={deck?.stats.due_today ?? 0} />
+            </div>
+
+            {topics.length > 0 ? (
+              <div className="grid gap-1.5">
+                <p className="text-meta text-ink-3">
+                  Most-asked topics, {days}-day window
+                </p>
+                {topics.slice(0, 6).map((t) => (
+                  <div
+                    key={t.topic}
+                    className="flex items-center justify-between gap-3 rounded-lg border border-border bg-panel px-3 py-2"
+                  >
+                    <span className="min-w-0 truncate text-ui">{t.topic}</span>
+                    <span className="font-mono text-meta text-ink-2 tabular-nums">
+                      {t.count}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            ) : null}
+          </>
+        ) : null}
+
       </DialogContent>
     </Dialog>
   )
@@ -680,6 +974,15 @@ function ByoModelSection() {
   )
 }
 
+function StatCell({ label, value }: { label: string; value: number }) {
+  return (
+    <div className="rounded-lg border border-border bg-panel px-3 py-2">
+      <p className="font-mono text-question tabular-nums">{value}</p>
+      <p className="text-meta text-ink-3">{label}</p>
+    </div>
+  )
+}
+
 export function SettingsDialog({
   open,
   onOpenChange,
@@ -689,6 +992,9 @@ export function SettingsDialog({
 }) {
   const [voiceOn, setVoiceOn] = useState(voiceEnabled)
   const [reduceMotion, setReduceMotion] = useState(false)
+  // #38 — persisted by next-themes; `theme` is undefined until hydrated.
+  const { theme, setTheme } = useTheme()
+  const themeValue = theme === 'light' ? 'light' : 'dark'
 
   useEffect(() => {
     document.documentElement.toggleAttribute('data-reduce-motion', reduceMotion)
@@ -714,17 +1020,36 @@ export function SettingsDialog({
           <TabsContent value="general" className="space-y-5 pt-4">
             <div className="flex items-center justify-between gap-4">
               <div>
-                <Label htmlFor="set-theme">Theme</Label>
+                <Label id="set-theme-label">Theme</Label>
                 <p className="text-meta text-ink-3">
-                  Warm dark is the only jeerag theme.
+                  Warm dark or paper light; remembered on this device.
                 </p>
               </div>
-              <Switch
-                id="set-theme"
-                checked
-                disabled
-                aria-label="Dark theme, only theme"
-              />
+              <ToggleGroup
+                variant="outline"
+                size="sm"
+                spacing={0}
+                value={[themeValue]}
+                onValueChange={(v) => {
+                  const next = (v as string[])[0]
+                  if (next === 'dark' || next === 'light') setTheme(next)
+                }}
+                aria-labelledby="set-theme-label"
+                data-testid="theme-segment"
+              >
+                <ToggleGroupItem
+                  value="dark"
+                  className="aria-pressed:bg-highlight aria-pressed:text-on-highlight aria-pressed:font-semibold data-[state=on]:bg-highlight data-[state=on]:text-on-highlight data-[state=on]:font-semibold data-pressed:bg-highlight data-pressed:text-on-highlight"
+                >
+                  Dark
+                </ToggleGroupItem>
+                <ToggleGroupItem
+                  value="light"
+                  className="aria-pressed:bg-highlight aria-pressed:text-on-highlight aria-pressed:font-semibold data-[state=on]:bg-highlight data-[state=on]:text-on-highlight data-[state=on]:font-semibold data-pressed:bg-highlight data-pressed:text-on-highlight"
+                >
+                  Light
+                </ToggleGroupItem>
+              </ToggleGroup>
             </div>
 
             <div className="flex items-center justify-between gap-4">

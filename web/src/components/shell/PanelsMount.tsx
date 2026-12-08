@@ -38,12 +38,17 @@ export interface PanelsMountProps {
   onOpenPage: (file: string, page: number, excerpt?: string) => void
   onNewChat: () => void
   onAskFromPalette?: (prompt: string) => void
+  /** #40 — prefill the palette (figures button sends the draft). */
+  paletteQuery?: string
+  /** #14 — welcome starters offered in the palette. */
+  starters?: { kind: string; prompt: string }[]
   chats: ChatSummary[]
   activeChatId: string
   chatsEvicted: number
   chatStorageAvailable: boolean
   onOpenChat: (id: string) => void
   onDeleteChat: (id: string) => void
+  onDownloadChat: (id: string) => void
   onClearChats: () => void
 }
 
@@ -62,7 +67,10 @@ export default function PanelsMount(props: PanelsMountProps) {
         onOpenDeck={() => props.onDeckChange(true)}
         onOpenStats={() => props.onStatsChange(true)}
         onOpenSettings={() => props.onSettingsChange(true)}
+        onOpenPyqPractice={() => props.onPyqPracticeChange(true)}
+        starters={props.starters}
         onAskFromPalette={props.onAskFromPalette}
+        initialQuery={props.paletteQuery}
       />
 
       <PyqPracticeDialog
@@ -82,6 +90,7 @@ export default function PanelsMount(props: PanelsMountProps) {
         storageAvailable={props.chatStorageAvailable}
         onOpenChat={props.onOpenChat}
         onDeleteChat={props.onDeleteChat}
+        onDownloadChat={props.onDownloadChat}
         onClearAll={props.onClearChats}
       />
 

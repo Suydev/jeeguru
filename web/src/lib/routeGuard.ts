@@ -65,7 +65,11 @@ export function guardDecision(
   if (status === 'signed-in' && routeClass === 'auth-only') {
     return { redirect: '/' }
   }
-  if ((status === 'signed-out' || status === 'error') && routeClass === 'app') {
+  // A definitive 200 {authenticated:false} gates the app. An error means
+  // the cloud account service is unavailable (including the supported 503
+  // local-only mode), so keep the local shell usable instead of presenting
+  // an account wall that cannot work.
+  if (status === 'signed-out' && routeClass === 'app') {
     return { render: 'landing' }
   }
   return 'render'

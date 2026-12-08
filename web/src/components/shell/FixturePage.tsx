@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 
 import { ExchangeView } from '@/components/shell/Exchange'
 import { PageViewer, type PageViewerTarget } from '@/components/shell/PageViewer'
@@ -40,6 +40,14 @@ export function FixturePage() {
   const [focusKey, setFocusKey] = useState<string | null>(null)
   const [openedKeys, setOpenedKeys] = useState<string[]>([])
   const [pageTarget, setPageTarget] = useState<PageViewerTarget | null>(null)
+
+  // Stable identity: the viewer's "page shown" effect depends on this
+  // callback, and a new function per render would reset a loaded scan to
+  // its loading state.
+  const markPageChecked = useCallback((file: string, page: number) => {
+    const key = `${file}|${page}`
+    setOpenedKeys((ks) => (ks.includes(key) ? ks : [...ks, key]))
+  }, [])
 
   const data: ExchangeData | null = useMemo(() => {
     if (!fixture) return null
@@ -84,11 +92,6 @@ export function FixturePage() {
     setSourcesOpen(true)
   }
 
-  const markPageChecked = (file: string, page: number) => {
-    const key = `${file}|${page}`
-    setOpenedKeys((ks) => (ks.includes(key) ? ks : [...ks, key]))
-  }
-
   return (
     <div className="min-h-dvh bg-background text-foreground">
       <div className="mx-auto w-full max-w-[860px] px-4 pt-10 pb-12 sm:px-6">
@@ -118,9 +121,12 @@ export function FixturePage() {
           setOpenedKeys((ks) => (ks.includes(key) ? ks : [...ks, key]))
         }
         onOpenPage={(file, page, excerpt) => {
-          setPageTarget({ file, page, excerpt, nonce: Date.now() })
+          const citedPages = citations.filter((c) => c.file === file).map((c) => c.page)
+          setPageTarget({ file, page, excerpt, citedPages, nonce: Date.now() })
+          markPageChecked(file, page)
         }}
       />
+
       <PageViewer
         open={pageTarget !== null}
         onOpenChange={(open) => {

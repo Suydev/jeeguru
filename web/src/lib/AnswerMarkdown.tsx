@@ -11,7 +11,6 @@ import {
   type PreparedAnswer,
 } from '@/lib/answerPipeline'
 import type { Passage } from '@/lib/api'
-import { stripExtractionDebris } from '@/lib/sourceText'
 import { cn } from '@/lib/utils'
 
 /* ————— citation pill (§5.1: 18px, numbered, OMR ring, preview rung) ————— */
@@ -107,12 +106,8 @@ interface RenderCtx {
 }
 
 function buildComponents(ctx: RenderCtx): Components {
-  const excerptFor = (c: Citation) => {
-    const text = ctx.passages.find(
-      (p) => p.file === c.file && p.page === c.page,
-    )?.text
-    return text === undefined ? undefined : stripExtractionDebris(text)
-  }
+  const excerptFor = (c: Citation) =>
+    ctx.passages.find((p) => p.file === c.file && p.page === c.page)?.text
   return {
     a({ href, children }) {
       if (href?.startsWith('https://jeemath.invalid/')) {

@@ -6,13 +6,32 @@ import './index.css'
 import App from './App.tsx'
 import { DiagramViewerProvider } from '@/lib/diagramViewer'
 
+/** #38 — the persisted theme key; the same name the shell's toggle reads. */
+export const THEME_STORAGE_KEY = 'jeerag:theme:v1'
+
+// CLS: the serif face is first used by the answer body, which lives in a
+// lazy chunk, so the swap landed ~1s in and re-flowed the question heading
+// (measured 0.24 at 1280px). Warming both weights at boot makes them
+// arrive before the first answer paints. Fire-and-forget: a failure just
+// restores the old swap behaviour.
+if (typeof document !== 'undefined' && document.fonts) {
+  void Promise.all([
+    document.fonts.load('400 1rem "STIX Two Text"'),
+    document.fonts.load('600 1rem "STIX Two Text"'),
+  ]).catch(() => {})
+}
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
+    {/* #38 — Dark by default, Light opt-in; persisted per device. System
+        preference is not followed on purpose: the student chose. */}
     <ThemeProvider
       attribute="class"
       defaultTheme="dark"
-      forcedTheme="dark"
       enableSystem={false}
+      storageKey={THEME_STORAGE_KEY}
+      themes={['dark', 'light']}
+      disableTransitionOnChange
     >
       {/* Above App so the fixture routes get the viewer too. */}
       <DiagramViewerProvider>
