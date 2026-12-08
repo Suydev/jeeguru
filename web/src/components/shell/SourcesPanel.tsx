@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Check } from 'lucide-react'
+import { Check, ExternalLink } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
 import { DiagramFigure } from '@/components/shell/DiagramFigure'
@@ -32,6 +32,7 @@ export interface SourcesPanelProps {
   openedKeys: string[]
   focusKey: string | null
   onMarkChecked: (key: string) => void
+  onOpenPage: (file: string, page: number, excerpt?: string) => void
 }
 
 function useDesktop(): boolean {
@@ -60,6 +61,7 @@ function PanelBody({
   openedKeys,
   focusKey,
   onMarkChecked,
+  onOpenPage,
 }: Omit<SourcesPanelProps, 'open' | 'onOpenChange'>) {
   const focusRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -124,35 +126,43 @@ function PanelBody({
           focusKey === c.key ? 'border-citation/60' : 'border-border',
         )}
       >
-        <p className="text-ui font-medium">
-          <span className="mr-2 font-mono text-meta text-citation">
-            [{c.n}]
-          </span>
-          {c.file} · p.{c.page}
-        </p>
-        {p ? (
-          <p className="mt-1 text-ui text-ink-2">
-            {excerpt(stripExtractionDebris(p.text), 600)}
+        <button
+          type="button"
+          data-source-row=""
+          className="block w-full rounded-md text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+          aria-label={`Open ${c.file} page ${c.page}`}
+          onClick={() => {
+            onMarkChecked(c.key)
+            onOpenPage(c.file, c.page, p ? stripExtractionDebris(p.text) : undefined)
+          }}
+        >
+          <p className="text-ui font-medium">
+            <span className="mr-2 font-mono text-meta text-citation">
+              [{c.n}]
+            </span>
+            {c.file} · p.{c.page}
           </p>
-        ) : (
-          <p className="mt-1 text-ui text-ink-2">
-            Cited in the answer; this page wasn't in the retrieved set.
-          </p>
-        )}
+          {p ? (
+            <p className="mt-1 text-ui text-ink-2">
+              {excerpt(stripExtractionDebris(p.text), 600)}
+            </p>
+          ) : (
+            <p className="mt-1 text-ui text-ink-2">
+              Cited in the answer; this page wasn't in the retrieved set.
+            </p>
+          )}
+        </button>
         <Button
           variant="ghost"
           size="sm"
           className="mt-1 -ml-2 text-citation"
-          disabled={opened}
-          onClick={() => onMarkChecked(c.key)}
+          onClick={() => {
+            onMarkChecked(c.key)
+            onOpenPage(c.file, c.page, p ? stripExtractionDebris(p.text) : undefined)
+          }}
         >
-          {opened ? (
-            <>
-              <Check data-icon="inline-start" /> Checked
-            </>
-          ) : (
-            'Mark checked'
-          )}
+          {opened ? <Check data-icon="inline-start" /> : <ExternalLink data-icon="inline-start" />}
+          {opened ? 'Checked · open page' : 'Open scanned page'}
         </Button>
       </div>
     )
@@ -188,9 +198,16 @@ function PanelBody({
             </p>
           )}
           {alsoRetrieved.map((p) => (
-            <div
+            <button
+              type="button"
+              data-source-row=""
               key={`${p.file}|${p.page}`}
-              className="rounded-lg border border-border bg-panel p-3"
+              aria-label={`Open ${p.file} page ${p.page}`}
+              onClick={() => {
+                onMarkChecked(`${p.file}|${p.page}`)
+                onOpenPage(p.file, p.page, stripExtractionDebris(p.text))
+              }}
+              className="block w-full rounded-lg border border-border bg-panel p-3 text-left outline-none transition-colors duration-state hover:border-border-strong hover:bg-raised focus-visible:ring-3 focus-visible:ring-ring/50"
             >
               <p className="text-ui font-medium">
                 {p.file} · p.{p.page}
@@ -198,7 +215,7 @@ function PanelBody({
               <p className="mt-1 line-clamp-2 text-ui text-ink-2">
                 {stripExtractionDebris(p.text)}
               </p>
-            </div>
+            </button>
           ))}
           <p className="pt-1 text-meta text-ink-3">
             Retrieved but not cited — these never inflate the counts on the

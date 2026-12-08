@@ -1,0 +1,582 @@
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type PointerEvent as ReactPointerEvent,
+} from 'react'
+import {
+  ChevronLeft,
+  ChevronRight,
+  Expand,
+  FileWarning,
+  Maximize2,
+  Minimize2,
+  ZoomIn,
+  ZoomOut,
+} from 'lucide-react'
+
+import { Button } from '@/components/ui/button'
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog'
+import { cn } from '@/lib/utils'
+
+/**
+ * #27 — the full scanned-page viewer. One dialog for the whole shell:
+ * citation pills, Sources rows, palette note hits and figures all land
+ * here with a file + page. The scan is served by /pdfpage/<file>/<n>.png
+ * and shown exactly as rendered; a 404 is an honest "unavailable" state,
+ * never a blank plate.
+ *
+ * Like the pre-redesign viewer it zooms: pinch on touch, wheel or the
+ * zoom buttons on desktop, double-tap / double-click to toggle, and drag
+ * to pan while zoomed. Nothing is upscaled or sharpened — the same
+ * pixels, larger.
+ *
+ * Opening a page is the act of checking it: every page shown here is
+ * reported through `onPageOpened`, which the shell turns into the OMR
+ * "checked" mark on that exchange.
+ */
+
+export interface PageViewerTarget {
+  file: string
+  page: number
+  /** The cited passage text — pinned above the scan as the thing to find. */
+  excerpt?: string
+  /** Pages of this file cited by the answer, for the strip. */
+  citedPages?: number[]
+  /** Stable token so re-opening the same page resets the viewer. */
+  nonce?: number
+}
+
+export interface PageViewerProps {
+  open: boolean
+  onOpenChange: (open: boolean) => void
+  target: PageViewerTarget | null
+  onPageOpened?: (file: string, page: number) => void
+}
+
+export function scanUrl(file: string, page: number): string {
+  return `/pdfpage/${encodeURIComponent(file)}/${page}.png`
+}
+
+const MIN_ZOOM = 1
+const MAX_ZOOM = 6
+const TAP_ZOOM = 2.5
+
+interface View {
+  s: number
+  x: number
+  y: number
+}
+
+const FIT: View = { s: 1, x: 0, y: 0 }
+
+function clamp(n: number, lo: number, hi: number) {
+  return Math.min(hi, Math.max(lo, n))
+}
+
+/**
+ * Pan/zoom surface. Coordinates are relative to the stage centre, which is
+ * also the transform origin, so a screen point p shows content point
+ * c = (p - t) / s. Zooming about p keeps c under the finger or cursor.
+ */
+function ZoomStage({
+  src,
+  alt,
+  loading,
+  onLoad,
+  onError,
+}: {
+  src: string
+  alt: string
+  loading: boolean
+  onLoad: () => void
+  onError: () => void
+}) {
+  const stageRef = useRef<HTMLDivElement>(null)
+  const [view, setView] = useState<View>(FIT)
+  const viewRef = useRef(view)
+  viewRef.current = view
+
+  const pointers = useRef(new Map<number, { x: number; y: number }>())
+  const pinch = useRef<{ dist: number; mx: number; my: number; v: View } | null>(null)
+  const pan = useRef<{ px: number; py: number; v: View } | null>(null)
+  const tap = useRef<{ t: number; x: number; y: number; moved: boolean }>({
+    t: 0,
+    x: 0,
+    y: 0,
+    moved: false,
+  })
+
+  /** Keep the page from being dragged off the stage. */
+  const bounded = useCallback((v: View): View => {
+    if (v.s <= MIN_ZOOM + 0.001) return FIT
+    const el = stageRef.current
+    if (!el) return v
+    const mx = (el.clientWidth * (v.s - 1)) / 2
+    const my = (el.clientHeight * (v.s - 1)) / 2
+    return { s: v.s, x: clamp(v.x, -mx, mx), y: clamp(v.y, -my, my) }
+  }, [])
+
+  const local = (clientX: number, clientY: number) => {
+    const r = stageRef.current?.getBoundingClientRect()
+    if (!r) return { x: 0, y: 0 }
+    return { x: clientX - r.left - r.width / 2, y: clientY - r.top - r.height / 2 }
+  }
+
+  const zoomAbout = useCallback(
+    (next: number, px: number, py: number) => {
+      setView((v) => {
+        const s = clamp(next, MIN_ZOOM, MAX_ZOOM)
+        const k = s / v.s
+        return bounded({ s, x: px - (px - v.x) * k, y: py - (py - v.y) * k })
+      })
+    },
+    [bounded],
+  )
+
+  const toggleAt = (px: number, py: number) => {
+    if (viewRef.current.s > MIN_ZOOM) setView(FIT)
+    else zoomAbout(TAP_ZOOM, px, py)
+  }
+
+  // Wheel zoom needs a non-passive listener to stop the page scrolling.
+  useEffect(() => {
+    const el = stageRef.current
+    if (!el) return
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault()
+      const r = el.getBoundingClientRect()
+      const factor = Math.exp(-e.deltaY / 300)
+      zoomAbout(
+        viewRef.current.s * factor,
+        e.clientX - r.left - r.width / 2,
+        e.clientY - r.top - r.height / 2,
+      )
+    }
+    el.addEventListener('wheel', onWheel, { passive: false })
+    return () => el.removeEventListener('wheel', onWheel)
+  }, [zoomAbout])
+
+  const startPinch = () => {
+    const [a, b] = [...pointers.current.values()]
+    const m = local((a.x + b.x) / 2, (a.y + b.y) / 2)
+    pinch.current = {
+      dist: Math.hypot(a.x - b.x, a.y - b.y) || 1,
+      mx: m.x,
+      my: m.y,
+      v: viewRef.current,
+    }
+    pan.current = null
+  }
+
+  const startPan = () => {
+    const [a] = [...pointers.current.values()]
+    pan.current = a ? { px: a.x, py: a.y, v: viewRef.current } : null
+  }
+
+  const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if ((e.target as HTMLElement).closest('button')) return
+    e.currentTarget.setPointerCapture?.(e.pointerId)
+    pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
+    if (pointers.current.size === 2) startPinch()
+    else if (pointers.current.size === 1) {
+      startPan()
+      tap.current.moved = false
+    }
+  }
+
+  const onPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (!pointers.current.has(e.pointerId)) return
+    pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
+    if (pointers.current.size >= 2 && pinch.current) {
+      const [a, b] = [...pointers.current.values()]
+      const p = pinch.current
+      const s = clamp(
+        (p.v.s * Math.hypot(a.x - b.x, a.y - b.y)) / p.dist,
+        MIN_ZOOM,
+        MAX_ZOOM,
+      )
+      const m = local((a.x + b.x) / 2, (a.y + b.y) / 2)
+      // Content point under the starting midpoint follows the fingers.
+      const cx = (p.mx - p.v.x) / p.v.s
+      const cy = (p.my - p.v.y) / p.v.s
+      setView(bounded({ s, x: m.x - cx * s, y: m.y - cy * s }))
+      tap.current.moved = true
+      return
+    }
+    if (pan.current) {
+      const dx = e.clientX - pan.current.px
+      const dy = e.clientY - pan.current.py
+      if (Math.abs(dx) + Math.abs(dy) > 6) tap.current.moved = true
+      if (pan.current.v.s > MIN_ZOOM) {
+        setView(
+          bounded({ s: pan.current.v.s, x: pan.current.v.x + dx, y: pan.current.v.y + dy }),
+        )
+      }
+    }
+  }
+
+  const onPointerUp = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (!pointers.current.has(e.pointerId)) return
+    pointers.current.delete(e.pointerId)
+    if (pointers.current.size < 2) pinch.current = null
+    if (pointers.current.size === 1) startPan()
+    if (pointers.current.size === 0) {
+      pan.current = null
+      // Double-tap on touch (dblclick is unreliable with touch-action: none).
+      if (e.pointerType !== 'mouse' && !tap.current.moved) {
+        const now = Date.now()
+        const near =
+          Math.abs(e.clientX - tap.current.x) < 30 &&
+          Math.abs(e.clientY - tap.current.y) < 30
+        if (now - tap.current.t < 300 && near) {
+          const p = local(e.clientX, e.clientY)
+          toggleAt(p.x, p.y)
+          tap.current.t = 0
+        } else {
+          tap.current = { t: now, x: e.clientX, y: e.clientY, moved: false }
+        }
+      }
+    }
+  }
+
+  const zoomed = view.s > MIN_ZOOM
+
+  return (
+    <div
+      ref={stageRef}
+      data-page-stage=""
+      data-zoom-scale={view.s.toFixed(2)}
+      data-zoom-x={view.x.toFixed(0)}
+      data-zoom-y={view.y.toFixed(0)}
+      className={cn(
+        'relative h-full w-full touch-none overflow-hidden select-none bg-white dark:bg-neutral-900',
+        zoomed ? 'cursor-grab active:cursor-grabbing' : 'cursor-zoom-in',
+      )}
+      onPointerDown={onPointerDown}
+      onPointerMove={onPointerMove}
+      onPointerUp={onPointerUp}
+      onPointerCancel={onPointerUp}
+      onDoubleClick={(e) => {
+        const p = local(e.clientX, e.clientY)
+        toggleAt(p.x, p.y)
+      }}
+    >
+      {loading && (
+        <p
+          role="status"
+          className="absolute inset-0 flex items-center justify-center text-ui text-ink-3"
+        >
+          Loading scanned page…
+        </p>
+      )}
+      <div
+        className="h-full w-full origin-center will-change-transform"
+        style={{ transform: `translate(${view.x}px, ${view.y}px) scale(${view.s})` }}
+      >
+        <img
+          src={src}
+          alt={alt}
+          draggable={false}
+          decoding="async"
+          className={cn(
+            'pointer-events-none h-full w-full object-contain',
+            loading && 'invisible',
+          )}
+          onLoad={onLoad}
+          onError={onError}
+        />
+      </div>
+
+      <div className="absolute right-2 bottom-2 flex gap-1 rounded-lg border border-border bg-panel/90 p-1 shadow-sm">
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon"
+          className="size-11"
+          aria-label="Zoom out"
+          disabled={!zoomed}
+          onClick={() => zoomAbout(viewRef.current.s / 1.6, 0, 0)}
+        >
+          <ZoomOut />
+        </Button>
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon"
+          className="size-11"
+          aria-label="Zoom in"
+          disabled={view.s >= MAX_ZOOM}
+          onClick={() => zoomAbout(viewRef.current.s * 1.6, 0, 0)}
+        >
+          <ZoomIn />
+        </Button>
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon"
+          className="size-11"
+          aria-label="Fit page"
+          disabled={!zoomed}
+          onClick={() => setView(FIT)}
+        >
+          <Maximize2 />
+        </Button>
+      </div>
+    </div>
+  )
+}
+
+function ViewerBody({
+  target,
+  onPageOpened,
+  fullscreen,
+  onToggleFullscreen,
+}: {
+  target: PageViewerTarget
+  onPageOpened?: (file: string, page: number) => void
+  fullscreen: boolean
+  onToggleFullscreen: () => void
+}) {
+  const [page, setPage] = useState(Math.max(1, target.page))
+  const [status, setStatus] = useState<'loading' | 'ready' | 'unavailable'>(
+    'loading',
+  )
+
+  // Showing a page is checking it — fires for the target page on mount and
+  // for every page reached with Previous/Next or the strip.
+  useEffect(() => {
+    setStatus('loading')
+    onPageOpened?.(target.file, page)
+  }, [target.file, page, onPageOpened])
+
+  const citedPages = useMemo(() => {
+    const set = new Set<number>(target.citedPages ?? [])
+    set.add(target.page)
+    return [...set].filter((n) => n > 0).sort((a, b) => a - b)
+  }, [target])
+
+  const excerpt = target.excerpt?.trim() ?? ''
+
+  return (
+    <>
+      <DialogHeader className="pr-10">
+        <div className="flex min-w-0 items-start gap-2 pr-10">
+          <div className="min-w-0 flex-1">
+            <DialogTitle className="truncate">
+              {target.file} · p.{page}
+            </DialogTitle>
+            <DialogDescription>
+              Original scanned page. Pinch, scroll or double-tap to zoom; drag
+              to move around.
+            </DialogDescription>
+          </div>
+          <Button
+            type="button"
+            variant="outline"
+            size="icon"
+            className="size-11 flex-none"
+            aria-label={fullscreen ? 'Exit fullscreen' : 'Open fullscreen'}
+            onClick={onToggleFullscreen}
+          >
+            {fullscreen ? <Minimize2 /> : <Expand />}
+          </Button>
+        </div>
+      </DialogHeader>
+
+      <div className="flex-none space-y-2">
+        {excerpt && (
+          <div
+            data-page-excerpt=""
+            className="rounded-lg border border-citation/40 bg-raised px-3 py-2"
+          >
+            <p className="text-meta font-medium tracking-[0.08em] text-citation uppercase">
+              Look for this on the page:
+            </p>
+            <p className="mt-1 line-clamp-2 text-ui text-ink-2 sm:line-clamp-3">
+              {excerpt}
+            </p>
+          </div>
+        )}
+
+        <div className="flex flex-wrap items-center gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            className="min-h-11"
+            aria-label="Previous page"
+            disabled={page <= 1}
+            onClick={() => setPage((n) => Math.max(1, n - 1))}
+          >
+            <ChevronLeft data-icon="inline-start" /> Previous
+          </Button>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            className="min-h-11"
+            aria-label="Next page"
+            onClick={() => setPage((n) => n + 1)}
+          >
+            Next <ChevronRight data-icon="inline-end" />
+          </Button>
+          <span className="font-mono text-meta text-ink-3 tabular-nums">
+            Page {page}
+          </span>
+        </div>
+
+        {citedPages.length > 1 && (
+          <div
+            role="group"
+            aria-label="Cited pages"
+            data-cited-strip=""
+            className="flex items-center gap-2 overflow-x-auto pb-1"
+          >
+            <span className="flex-none text-meta text-ink-3">Cited pages</span>
+            {citedPages.map((n) => (
+              <Button
+                key={n}
+                type="button"
+                variant={n === page ? 'default' : 'outline'}
+                size="sm"
+                className="min-h-11 min-w-11 flex-none tabular-nums"
+                aria-label={`Open cited page ${n}`}
+                aria-current={n === page ? 'page' : undefined}
+                onClick={() => setPage(n)}
+              >
+                {n}
+              </Button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div className="min-h-[38dvh] flex-1 overflow-hidden rounded-lg border border-border bg-white">
+        {status === 'unavailable' ? (
+          <div
+            role="status"
+            data-page-unavailable=""
+            className="flex h-full flex-col items-center justify-center bg-panel p-6 text-center"
+          >
+            <FileWarning className="size-8 text-ink-3" aria-hidden />
+            <p className="mt-3 text-body font-semibold">
+              This scanned page is unavailable.
+            </p>
+            <p className="mt-1 max-w-md text-ui text-ink-2">
+              jeerag could not render {target.file}, page {page}. The cited
+              excerpt is still in Sources.
+            </p>
+          </div>
+        ) : (
+          <ZoomStage
+            key={`${target.file}|${page}`}
+            src={scanUrl(target.file, page)}
+            alt={`Scanned page ${page} of ${target.file}`}
+            loading={status === 'loading'}
+            onLoad={() => setStatus('ready')}
+            onError={() => setStatus('unavailable')}
+          />
+        )}
+      </div>
+    </>
+  )
+}
+
+export function PageViewer({
+  open,
+  onOpenChange,
+  target,
+  onPageOpened,
+}: PageViewerProps) {
+  const containerRef = useRef<HTMLDivElement>(null)
+  const [fullscreen, setFullscreen] = useState(false)
+  const [fallbackFullscreen, setFallbackFullscreen] = useState(false)
+
+  useEffect(() => {
+    const onFullscreenChange = () => {
+      const active = document.fullscreenElement === containerRef.current
+      setFullscreen(active || fallbackFullscreen)
+    }
+    document.addEventListener('fullscreenchange', onFullscreenChange)
+    return () => document.removeEventListener('fullscreenchange', onFullscreenChange)
+  }, [fallbackFullscreen])
+
+  useEffect(() => {
+    if (!open) {
+      setFallbackFullscreen(false)
+      setFullscreen(false)
+    }
+  }, [open])
+
+  const toggleFullscreen = useCallback(async () => {
+    const el = containerRef.current
+    if (!el) return
+    if (document.fullscreenElement === el) {
+      await document.exitFullscreen?.()
+      setFullscreen(false)
+      return
+    }
+    if (fallbackFullscreen) {
+      setFallbackFullscreen(false)
+      setFullscreen(false)
+      return
+    }
+    try {
+      if (!el.requestFullscreen) throw new Error('Fullscreen API unavailable')
+      await el.requestFullscreen()
+      setFullscreen(true)
+    } catch {
+      // iOS and embedded browsers may deny the API. Keep the same explicit
+      // control and expand the dialog to the viewport instead.
+      setFallbackFullscreen(true)
+      setFullscreen(true)
+    }
+  }, [fallbackFullscreen])
+
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent
+        ref={containerRef}
+        data-page-viewer=""
+        data-page-fullscreen={fullscreen ? 'true' : 'false'}
+        className={cn(
+          'flex h-[96dvh] max-h-[96dvh] w-[min(96vw,1100px)] max-w-none flex-col gap-3 overflow-hidden p-3 sm:max-w-none sm:p-4',
+          fullscreen &&
+            '!top-0 !left-0 !h-dvh !max-h-dvh !w-screen !max-w-none !translate-x-0 !translate-y-0 !rounded-none',
+        )}
+        style={
+          fullscreen
+            ? {
+                top: 0,
+                left: 0,
+                width: '100vw',
+                height: '100dvh',
+                maxWidth: 'none',
+                maxHeight: '100dvh',
+                transform: 'none',
+              }
+            : undefined
+        }
+      >
+        {target && (
+          <ViewerBody
+            key={`${target.file}|${target.page}|${target.nonce ?? 0}`}
+            target={target}
+            onPageOpened={onPageOpened}
+            fullscreen={fullscreen}
+            onToggleFullscreen={toggleFullscreen}
+          />
+        )}
+      </DialogContent>
+    </Dialog>
+  )
+}

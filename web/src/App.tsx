@@ -25,6 +25,7 @@ import {
 } from '@/lib/routeGuard'
 import { prepareAnswer } from '@/lib/answerPipeline'
 import type { ExchangeData } from '@/lib/exchange'
+import type { PageViewerTarget } from '@/components/shell/PageViewer'
 import {
   configureAccountDeck,
   syncAccountDeck,
@@ -36,6 +37,11 @@ import {
 } from '@/lib/moreLikeThis'
 import { useChatStore } from '@/lib/useChatStore'
 import type { OrbState } from 'thinking-orbs'
+
+const PageViewer = lazy(async () => {
+  const m = await import('@/components/shell/PageViewer')
+  return { default: m.PageViewer }
+})
 
 const PanelsMount = lazy(async () => {
   const m = await import('@/components/shell/PanelsMount')
@@ -243,6 +249,10 @@ function Shell() {
   const [deckOpen, setDeckOpen] = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [sourcesOpen, setSourcesOpen] = useState(false)
+  const [pageViewer, setPageViewer] = useState<{
+    exchangeId: number
+    target: PageViewerTarget
+  } | null>(null)
   const [sourcesTarget, setSourcesTarget] = useState<{
     exchangeId: number
     focusKey: string | null
@@ -613,6 +623,48 @@ function Shell() {
     [sourcesTarget, patch],
   )
 
+  const openPageFor = useCallback(
+    (exchangeId: number, file: string, page: number, excerpt?: string) => {
+      const exchange = exchanges.find((e) => e.id === exchangeId)
+      const citedPages = exchange?.ctx
+        ? prepareAnswer(
+            exchange.variants[exchange.variantIdx] ?? exchange.liveText,
+            exchange.ctx.passages,
+          ).citations
+            .filter((citation) => citation.file === file)
+            .map((citation) => citation.page)
+        : [page]
+      const passage = exchange?.ctx?.passages.find(
+        (item) => item.file === file && item.page === page,
+      )
+      setPageViewer({
+        exchangeId,
+        target: {
+          file,
+          page,
+          excerpt: excerpt ?? passage?.text,
+          citedPages,
+          nonce: Date.now(),
+        },
+      })
+    },
+    [exchanges],
+  )
+
+  const viewerExchangeId = pageViewer?.exchangeId ?? null
+  const onViewerPageOpened = useCallback(
+    (file: string, page: number) => {
+      if (viewerExchangeId === null) return
+      const pageKey = `${file}|${page}`
+      patch(viewerExchangeId, (exchange) =>
+        exchange.openedKeys.includes(pageKey)
+          ? exchange
+          : { ...exchange, openedKeys: [...exchange.openedKeys, pageKey] },
+      )
+    },
+    [viewerExchangeId, patch],
+  )
+
   const editQuestion = (q: string) => {
     setDraft(q)
     composerRef.current?.focus()
@@ -782,6 +834,11 @@ function Shell() {
             sourcesOpenedKeys={sourcesExchange?.openedKeys ?? []}
             sourcesFocusKey={sourcesTarget?.focusKey ?? null}
             onMarkChecked={markChecked}
+            onOpenPage={(file, page, excerpt) => {
+              if (sourcesTarget) {
+                openPageFor(sourcesTarget.exchangeId, file, page, excerpt)
+              }
+            }}
             onNewChat={newChat}
             onAskFromPalette={(prompt) => send(prompt)}
             chats={store.chats}
@@ -794,6 +851,17 @@ function Shell() {
           />
         </Suspense>
       )}
+
+      <Suspense fallback={null}>
+        <PageViewer
+          open={pageViewer !== null}
+          onOpenChange={(open) => {
+            if (!open) setPageViewer(null)
+          }}
+          target={pageViewer?.target ?? null}
+          onPageOpened={onViewerPageOpened}
+        />
+      </Suspense>
 
       <Toaster
         position="bottom-center"

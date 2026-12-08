@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 
 import { ExchangeView } from '@/components/shell/Exchange'
+import { PageViewer, type PageViewerTarget } from '@/components/shell/PageViewer'
 import { SourcesPanel } from '@/components/shell/SourcesPanel'
 import type { ChatContext, PyqPick } from '@/lib/api'
 import { prepareAnswer, type Citation } from '@/lib/answerPipeline'
@@ -38,6 +39,7 @@ export function FixturePage() {
   const [sourcesOpen, setSourcesOpen] = useState(false)
   const [focusKey, setFocusKey] = useState<string | null>(null)
   const [openedKeys, setOpenedKeys] = useState<string[]>([])
+  const [pageTarget, setPageTarget] = useState<PageViewerTarget | null>(null)
 
   const data: ExchangeData | null = useMemo(() => {
     if (!fixture) return null
@@ -82,6 +84,11 @@ export function FixturePage() {
     setSourcesOpen(true)
   }
 
+  const markPageChecked = (file: string, page: number) => {
+    const key = `${file}|${page}`
+    setOpenedKeys((ks) => (ks.includes(key) ? ks : [...ks, key]))
+  }
+
   return (
     <div className="min-h-dvh bg-background text-foreground">
       <div className="mx-auto w-full max-w-[800px] px-4 pt-10 pb-12 sm:px-6">
@@ -110,6 +117,17 @@ export function FixturePage() {
         onMarkChecked={(key) =>
           setOpenedKeys((ks) => (ks.includes(key) ? ks : [...ks, key]))
         }
+        onOpenPage={(file, page, excerpt) => {
+          setPageTarget({ file, page, excerpt, nonce: Date.now() })
+        }}
+      />
+      <PageViewer
+        open={pageTarget !== null}
+        onOpenChange={(open) => {
+          if (!open) setPageTarget(null)
+        }}
+        target={pageTarget}
+        onPageOpened={markPageChecked}
       />
     </div>
   )

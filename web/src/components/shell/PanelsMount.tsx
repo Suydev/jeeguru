@@ -35,6 +35,7 @@ export interface PanelsMountProps {
   sourcesOpenedKeys: string[]
   sourcesFocusKey: string | null
   onMarkChecked: (key: string) => void
+  onOpenPage: (file: string, page: number, excerpt?: string) => void
   onNewChat: () => void
   onAskFromPalette?: (prompt: string) => void
   chats: ChatSummary[]
@@ -101,6 +102,7 @@ export default function PanelsMount(props: PanelsMountProps) {
         openedKeys={props.sourcesOpenedKeys}
         focusKey={props.sourcesFocusKey}
         onMarkChecked={props.onMarkChecked}
+        onOpenPage={props.onOpenPage}
       />
     </>
   )
