@@ -556,6 +556,7 @@ def diagrams_for(hits, limit=6):
             (h["file"], h["page"] - 1)).fetchall()
         for r in rows:
             out.append({"file": h["file"], "page": r["page"] + 1,
+                        "topic": h.get("topic") or "",
                         "path": r["path"],
                         "url": "/" + _rel(r["path"])})
         if len(out) >= limit:
