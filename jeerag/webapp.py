@@ -546,6 +546,152 @@ def _agent_chat(cfg: dict):
     return chat
 
 
+# --- follow-up contextualisation -------------------------------------------
+# Retrieval used to run on the raw message alone, so a follow-up like
+# "go more deep" searched the notes for "deep", found nothing, and the
+# coverage verdict dead-ended the turn ("These notes do not cover this
+# question.") before the teacher — the only stage that saw the history —
+# ever ran. The fix resolves the follow-up against the conversation ONCE,
+# here, and every retrieval consumer (agent planner, advanced search,
+# relevance floor, coverage verdict, related PYQs) grades against the
+# resolved standalone question. The student's own words still reach the
+# teaching prompt unchanged, alongside the history.
+
+_FOLLOWUP_REWRITE_PROMPT = (
+    "A student is chatting with a JEE tutor. The last exchange was:\n"
+    "STUDENT: {prev_q}\n"
+    "TUTOR: {prev_a}\n\n"
+    "The student now says: {question}\n\n"
+    "Rewrite the student's new message as ONE standalone question that "
+    "keeps its full meaning without the conversation. If it continues the "
+    "topic above — asks to go deeper, asks why, asks for an example, "
+    "refers to 'it' or 'that' — name the topic and concepts from the "
+    "conversation explicitly. If it starts a NEW unrelated topic, repeat "
+    "the student's message unchanged. Reply with ONLY the standalone "
+    "question, no prose, no quotes."
+)
+
+# Instruction/function words a follow-up can consist of without bringing a
+# topic of its own. Domain words are deliberately absent: a follow-up that
+# names a concept the conversation never mentioned is treated as a new
+# topic and searched on its own words.
+_FOLLOWUP_NON_TOPIC = {
+    "explain", "derive", "give", "show", "tell", "find", "solve", "more",
+    "deep", "deeper", "deeply", "detail", "details", "detailed", "again",
+    "example", "examples", "continue", "elaborate", "expand", "simpler",
+    "please", "mean", "means", "meaning", "another", "understand",
+    "clear", "does", "about", "with", "from", "that", "this", "what",
+    "when", "where", "which", "will", "would", "should", "there", "their",
+    "them", "then", "than", "into", "your", "yours", "just", "like",
+    "want", "need", "know", "help", "step", "steps", "part", "whole",
+}
+
+
+def _content_terms(text: str) -> set:
+    return {t for t in re.findall(r"[a-z]{4,}", (text or "").lower())
+            if t not in _FOLLOWUP_NON_TOPIC}
+
+
+def _last_exchange(history) -> tuple[str, str]:
+    """(previous student question, previous tutor answer) from history."""
+    prev_q = prev_a = ""
+    for h in history or []:
+        if not isinstance(h, dict):
+            continue
+        content = str(h.get("content", "")).strip()
+        if h.get("role") == "user" and content:
+            prev_q, prev_a = content, ""
+        elif h.get("role") == "assistant" and content:
+            prev_a = content
+    return prev_q, prev_a
+
+
+def _followup_dependent(question: str, prev_q: str, prev_a: str) -> bool:
+    """True when the message carries no topic vocabulary of its own.
+
+    A follow-up whose content words all already appear in the previous
+    exchange leans on the conversation ("go more deep", "why?", "and for
+    adiabatic?" after an answer that discussed adiabatic processes). A
+    message naming a concept the conversation never mentioned brings its
+    own topic and must be searched standalone — no topic bleed.
+    """
+    if not prev_q:
+        return False
+    novel = _content_terms(question) - _content_terms(prev_q + " " + prev_a)
+    return not novel
+
+
+def _effective_question(question: str, history, cfg: dict,
+                        mode: str) -> tuple[str, bool]:
+    """Resolve a follow-up into the standalone question retrieval must use.
+
+    Returns ``(effective, contextualized)``. No history -> the question
+    itself, so first turns are byte-identical to before. Auto/deep with a
+    reachable lane get ONE small rewrite call (the planner's own chat
+    callable); quick mode and any lane failure fall back to the
+    deterministic dependence check, which prefixes the previous question
+    so the previous turn's pages are re-found.
+    """
+    prev_q, prev_a = _last_exchange(history)
+    if not prev_q:
+        return question, False
+    dependent = _followup_dependent(question, prev_q, prev_a)
+    lane_ok = bool(cfg.get("_byo"))
+    if not lane_ok:
+        try:
+            from jeerag.llm.config import _keys
+            lane_ok = bool((cfg.get("llm_base_url") or "").strip()
+                           and _keys(cfg))
+        except Exception:
+            lane_ok = False
+    if mode != "quick" and lane_ok:
+        try:
+            raw = _agent_chat(cfg)([{
+                "role": "user",
+                "content": _FOLLOWUP_REWRITE_PROMPT.format(
+                    prev_q=prev_q[:500], prev_a=prev_a[:1200],
+                    question=question[:500]),
+            }], 0.0, 220)
+            rewritten = (raw or "").strip().strip('"').split("\n")[0].strip()
+            if rewritten and len(rewritten) <= 700:
+                if rewritten.lower() == question.strip().lower():
+                    return question, False  # model: new topic, verbatim
+                return rewritten, True
+        except Exception:
+            pass  # lane hiccup: fall through to the deterministic path
+    if dependent:
+        return f"{prev_q} (follow-up: {question})", True
+    return question, False
+
+
+def _teach_question(question: str, res: dict) -> str:
+    """What the teaching prompt names as this turn's question.
+
+    For a contextualised follow-up the student's own words stay first,
+    with the resolved standalone form attached, so the teacher continues
+    the conversation (deepens, answers in context) instead of restarting
+    from zero or reading the bare follow-up literally.
+    """
+    if res.get("contextualized") and res.get("effective_question"):
+        return (f"{question}\n(Standalone form, resolved against our "
+                f"conversation: {res['effective_question']})")
+    return question
+
+
+def _teach_question(question: str, res: dict) -> str:
+    """What the teaching prompt names as this turn's question.
+
+    For a contextualised follow-up the student's own words stay first,
+    with the resolved standalone form attached, so the teacher continues
+    the conversation (deepens, answers in context) instead of restarting
+    from zero or reading the bare follow-up literally.
+    """
+    if res.get("contextualized") and res.get("effective_question"):
+        return (f"{question}\n(Standalone form, resolved against our "
+                f"conversation: {res['effective_question']})")
+    return question
+
+
 def _agent_retrieval(question: str, cfg: dict, kind, on_event) -> dict | None:
     """Agent path: the model plans and fetches its own evidence (TRACK 9).
 
@@ -579,20 +725,27 @@ def answer_retrieval(question: str, cfg: dict, body: dict, on_progress=None,
         raise ValueError("mode must be quick, auto or deep")
     if kind not in (None, "notes", "pyq"):
         raise ValueError("kind must be notes, pyq or null")
+    # Follow-ups are resolved against the conversation before any
+    # retrieval consumer sees them (see _effective_question). The raw
+    # question still drives the teaching prompt via the handlers.
+    effective, contextualized = _effective_question(
+        question, body.get("history") or [], cfg, mode)
     top_k = max(1, min(int(cfg.get("top_k", 8)), 12))
     started = time.monotonic()
     from jeerag.llm.config import _keys
     if (mode != "quick" and cfg.get("agent_teacher", True)
             and (((cfg.get("llm_base_url") or "").strip() and _keys(cfg))
                  or cfg.get("_byo"))):
-        agent_res = _agent_retrieval(question, cfg, kind,
+        agent_res = _agent_retrieval(effective, cfg, kind,
                                      on_event or (lambda event, data: None))
         if agent_res:
             agent_res["mode"] = mode
             agent_res["kind"] = kind
+            agent_res["effective_question"] = effective
+            agent_res["contextualized"] = contextualized
             before = list(agent_res.get("passages") or [])
             agent_res["passages"] = retrieve.relevance_floor_hits(
-                question, before, cfg)
+                effective, before, cfg)
             allowed = {(p.get("file"), p.get("page"))
                        for p in agent_res["passages"]}
             agent_res["diagrams"] = [
@@ -602,7 +755,7 @@ def answer_retrieval(question: str, cfg: dict, body: dict, on_progress=None,
             agent_res["suppressed_below_relevance_floor"] = (
                 len(before) - len(agent_res["passages"]))
             coverage = retrieve.no_coverage_verdict(
-                question, agent_res["passages"], cfg)
+                effective, agent_res["passages"], cfg)
             agent_res["coverage"] = coverage
             agent_res["not_covered"] = coverage["not_covered"]
             if coverage["not_covered"]:
@@ -614,7 +767,7 @@ def answer_retrieval(question: str, cfg: dict, body: dict, on_progress=None,
             return agent_res
     try:
         result = advanced_retrieve.advanced_search(
-            question, k=top_k, kind=kind, cfg=cfg,
+            effective, k=top_k, kind=kind, cfg=cfg,
             mode="direct" if mode == "quick" else mode,
             use_loop=mode != "quick",
             rerank=False if mode == "quick" else body.get("rerank"),
@@ -622,17 +775,19 @@ def answer_retrieval(question: str, cfg: dict, body: dict, on_progress=None,
             contextual=False if mode == "quick" else body.get("contextual"),
             on_progress=on_progress)
     except Exception:
-        hits = retrieve.search(question, k=top_k, kind=kind)
+        hits = retrieve.search(effective, k=top_k, kind=kind)
         result = {"passages": hits, "diagrams": retrieve.diagrams_for(hits),
                   "method": "basic_bm25", "loops": 1, "reranked": False,
-                  "query_variants": [question], "trace": [],
+                  "query_variants": [effective], "trace": [],
                   "evidence": {"label": "UNASSESSED" if hits else "EMPTY", "grades": []},
                   "warning": "Advanced retrieval was unavailable; showing keyword matches."}
     result["mode"] = mode
     result["kind"] = kind
+    result["effective_question"] = effective
+    result["contextualized"] = contextualized
     before_floor = list(result.get("passages") or [])
     result["passages"] = retrieve.relevance_floor_hits(
-        question, before_floor, cfg)
+        effective, before_floor, cfg)
     allowed_pages = {(p.get("file"), p.get("page"))
                      for p in result["passages"]}
     result["diagrams"] = [
@@ -641,7 +796,7 @@ def answer_retrieval(question: str, cfg: dict, body: dict, on_progress=None,
     ]
     result["suppressed_below_relevance_floor"] = (
         len(before_floor) - len(result["passages"]))
-    coverage = retrieve.no_coverage_verdict(question, result.get("passages", []), cfg)
+    coverage = retrieve.no_coverage_verdict(effective, result.get("passages", []), cfg)
     crag_label = (result.get("evidence") or {}).get("label")
     not_covered = crag_label == "IRRELEVANT" or coverage["not_covered"]
     result["coverage"] = coverage
@@ -666,7 +821,7 @@ def answer_retrieval(question: str, cfg: dict, body: dict, on_progress=None,
         result["suppressed_passages"] = suppressed
         result["not_covered_message"] = "These notes do not cover this question."
     else:
-        result["pyq"] = _related_pyq(question) if kind is None else []
+        result["pyq"] = _related_pyq(effective) if kind is None else []
     result["elapsed_ms"] = round((time.monotonic() - started) * 1000)
     _metrics_inc("retrieval_latency_ms", result["elapsed_ms"])
     return result
@@ -1753,7 +1908,8 @@ class Handler(BaseHTTPRequestHandler):
         try:
             from jeerag.llm.manager import llm_manager
             ctx = context_from_passages(question, hits, res.get("vision"), res.get("web"))
-            messages = build_messages(question, body.get("history") or [],
+            messages = build_messages(_teach_question(question, res),
+                                      body.get("history") or [],
                                       cfg, ctx, diags, pyq=pyq, evidence=res.get("evidence"))
             temp = float(cfg.get("llm_temperature", 0.2))
             mgr = byo.manager(byo_cfg, cfg) if byo_cfg else llm_manager(cfg)
@@ -1869,7 +2025,8 @@ class Handler(BaseHTTPRequestHandler):
             ctx = context_from_passages(question, hits, res.get("vision"), res.get("web"))
             if res.get("method") == "agent_teacher":
                 progress("writing", "Writing the answer")
-            messages = build_messages(question, history, cfg, ctx, diags,
+            messages = build_messages(_teach_question(question, res),
+                                      history, cfg, ctx, diags,
                                       pyq=pyq, evidence=res.get("evidence"))
 
             # Stream answer via LLM provider (openai, anthropic, opencode2api, ...)
