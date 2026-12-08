@@ -1,0 +1,1952 @@
+{
+ "1lgcgthqw": {
+  "id": "1lgcgthqw",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2006",
+  "paperTitle": "IIT-JEE 2006",
+  "year": 2006,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Probability",
+  "chapterId": "probability",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Conditional Probability and Multiplication Theorem",
+  "topicId": "conditional-probability-and-multiplication-theorem",
+  "concept": "Conditional Probability and Multiplication Theorem",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>If $\\mathrm{P}\\left(u_{i}\\right) \\propto i$, where $i=1,2,3, \\ldots n$, then $\\lim_\\limits{n \\rightarrow \\infty} \\mathrm{P}(w)$ is equal to:</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "1"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{2}{3}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{3}{4}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{1}{4}$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$\\because \\mathrm{P}\\left(u_{i}\\right) \\propto i$</p>\n<p>$\\mathrm{P}\\left(u_{i}\\right)=\\mathrm{K} i$</p>\n<p>We know that $\\sum \\mathrm{P}\\left(\\mathrm{u}_{i}\\right)=1$</p>\n<p>$\\begin{aligned} \\mathrm{K} \\frac{n(n+1)}{2} & =1 \\\\ \\mathrm{~K} & =\\frac{2}{n(n+1)} \\\\ \\mathrm{P}\\left(u_{i}\\right) & =\\frac{2 i}{n(n+1)} \\\\ \\mathrm{P}\\left(\\frac{w}{u_{2 i}}\\right) & =\\frac{2 i}{n+1} \\end{aligned}$</p>\n<p>Now, $\\quad \\mathrm{P}(w)=\\sum_\\limits{1^{i}=1}^{n} \\mathrm{P}\\left(u_{i}\\right) \\cdot \\mathrm{P}\\left(\\frac{w}{u_{i}}\\right)$</p>\n<p>$= \\sum\\limits_{{1^i} = 1}^n {{{2i} \\over {n(n + 1)}}{i \\over {(n + 1)}}}$</p>\n<p>$= \\sum\\limits_{{1^i} = 1}^n {{{2{i^2}} \\over {n{{(n + 1)}^2}}}}$</p>\n<p>$= {2 \\over {n{{(n + 1)}^2}}}\\sum\\limits_{{1^i} = 1}^n {{i^2}}$</p>\n<p>$= {2 \\over {n{{(n + 1)}^2}}}{{n(n + 1)(2n + 1)} \\over 6}$</p>\n<p>$= {{2n + 1} \\over {3(n + 1)}}$</p>\n<p>Now, $\\mathop {\\lim }\\limits_{n \\to \\infty } {{2n + 1} \\over {3(n + 1)}} = \\mathop {\\lim }\\limits_{n \\to \\infty } {{\\left( {2 + {1 \\over n}} \\right)} \\over {3\\left( {{1 \\over n} + 1} \\right)}} = {2 \\over 3}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lgcgzy73": {
+  "id": "1lgcgzy73",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2006",
+  "paperTitle": "IIT-JEE 2006",
+  "year": 2006,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Probability",
+  "chapterId": "probability",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Conditional Probability and Multiplication Theorem",
+  "topicId": "conditional-probability-and-multiplication-theorem",
+  "concept": "Conditional Probability and Multiplication Theorem",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>If $\\mathrm{P}\\left(u_{i}\\right)=c$, where $c$ is a constant then $\\mathrm{P}\\left(u_{n} / w\\right)$ is equal to:</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{2}{n+1}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{1}{n+1}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{n}{n+1}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{1}{2}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Since, $\\mathrm{P}\\left(u_{i}\\right)=\\mathrm{C}$ means</p>\n<p>All events are equally likely</p>\n<p>$\\mathrm{P}\\left(u_{i}\\right)=\\mathrm{C}=\\frac{1}{n} \\quad$ for $i=1,2,3, \\ldots . n$</p>\n<p>$\\mathrm{P}(u_n)=\\frac{1}{n}$</p>\n<p>$\\mathrm{P}\\left(\\frac{w}{u_{n}}\\right)=\\frac{n}{n+1}$</p>\n<p>$\\begin{aligned} \\mathrm{P}(w) & =\\sum \\mathrm{P}\\left(u_{i}\\right) \\cdot \\mathrm{P}\\left(\\frac{w}{u_{n}}\\right) \\\\ & =\\sum\\left(\\frac{1}{n} \\frac{2^{i}}{(n+1)}\\right)=\\frac{1}{n(n+1)} \\cdot \\frac{n(n+1)}{2}=\\frac{1}{2} \\\\ \\mathrm{P}\\left(\\frac{u_{\\mathrm{n}}}{w}\\right) & =\\frac{\\mathrm{P}\\left(u_{\\mathrm{n}}\\right) \\times \\mathrm{P}\\left(\\frac{w}{u_{\\mathrm{n}}}\\right)}{\\mathrm{P}(w)} \\\\ & =\\frac{\\frac{1}{n} \\times \\frac{n}{(n+1)}}{\\frac{1}{2}}=\\frac{2}{n+1} \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lgch4z78": {
+  "id": "1lgch4z78",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2006",
+  "paperTitle": "IIT-JEE 2006",
+  "year": 2006,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Probability",
+  "chapterId": "probability",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Conditional Probability and Multiplication Theorem",
+  "topicId": "conditional-probability-and-multiplication-theorem",
+  "concept": "Conditional Probability and Multiplication Theorem",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>If $n$ is even and E denotes the event of choosing even numbered urn $\\left(\\mathrm{P}\\left(u_{i}\\right)=\\frac{1}{n}\\right)$, then the value of $\\mathrm{P}(w / \\mathrm{E})$ is :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{n+2}{2 n+1}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{n+2}{2(n+1)}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{n}{n+1}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{1}{n+1}$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Total number of ball</p>\n<p>Even numbered urns $=\\frac{n}{2}(n+1)$</p>\n<p>Total no. of white balls = $2+4+6+....+n$.</p>\n<p>$=2(1+2+3+...+m)$</p>\n<p>where $m=\\frac{n}{2}$</p>\n<p>$=2 \\times \\frac{m(m+1)}{2}$</p>\n<p>$=\\frac{n}{2} \\cdot\\left(\\frac{n}{2}+1\\right)=\\frac{n(n+2)}{4}$</p>\n<p>$\\therefore \\quad \\mathrm{P}\\left(\\frac{w}{\\mathrm{E}}\\right)=\\frac{\\frac{n}{4}(n+2)}{\\frac{n}{2}(n+1)}$</p>\n<p>$=\\frac{(n+2)}{2(n+1)}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mguopx39": {
+  "id": "mguopx39",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2006",
+  "paperTitle": "IIT-JEE 2006",
+  "year": 2006,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Quadratic Equation and Inequalities",
+  "chapterId": "quadratic-equation-and-inequalities",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Relation Between Roots and Coefficients",
+  "topicId": "relation-between-roots-and-coefficients",
+  "concept": "Relation Between Roots and Coefficients",
+  "type": "numerical",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 0.0,
+  "content": "<p>If roots of the equation $x^2-10 c x-11 d=0$ are $a, b$ and those of $x^2-10 a x-11 b=0$ are $c, d$, then the value of $a+b+c+d$ is $(a, b, c$ and $d$ are distinct numbers)</p>",
+  "options": [],
+  "correct": [],
+  "answer": "1210",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 1210
+  },
+  "solution": "<p>( $a, b$ ) roots of $x^2-10 c x-11 d=0$</p>\n<p>( $c, \\mathrm{~d}$ ) roots of $x^2-10 a x-11 b=0$</p>\n<p>We know sum of roots</p>\n<p>$\\quad \\begin{aligned} a+b=10 c \\text { and } c+d & =10 a \\\\ \\Rightarrow \\quad a+b+c+d & =10(c+a) \\end{aligned}$</p>\n<p>$\\Rightarrow \\quad(b+d)=9(a+c)$</p>\n<p>Now, we calculate $(c+a)$</p>\n<p>Here product of root</p>\n<p>$\\begin{aligned} & & a b=-11 d \\text { and } c d & =-11 b \\\\ \\Rightarrow & & a b c d & =121 b d \\\\ \\Rightarrow & & a c & =121 \\end{aligned}$</p>\n<p>$\\begin{aligned} & \\text { Also } \\,\\,\\,\\,\\,\\,\\,\\,\\, \\,\\,\\,\\,\\,\\,\\,\\,\\, \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\quad a^2-10 c a-11 d=0 \\\\ &\\,\\,\\,\\,\\,\\,\\,\\,\\, \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\, c^2-10 a c-11 b=0 \\\\ & \\Rightarrow \\quad \\,\\,\\,\\,\\,\\,\\,\\,\\, \\,\\,\\,\\,\\,\\,\\,\\,\\, c^2+a^2-20 a c-11(b+\\mathrm{d})=0 \\\\ & \\Rightarrow\\,\\,\\, c^2+a^2+2 a c-22 a c-11 \\times 9(a+c)=0 \\\\ & \\Rightarrow \\quad(a+c)^2-22 \\times 121-11 \\times 9(a+c)=0 \\\\ & \\Rightarrow\\,\\,\\,\\,\\,\\,\\,\\,\\, \\quad(a+c)^2-99(a+c)-22 \\times 121=0 \\end{aligned}$</p>\n<p>$\\begin{aligned} a+c & =\\frac{99 \\pm \\sqrt{9801+88 \\times 121}}{2} \\\\ & =\\frac{99 \\pm \\sqrt{9801+10648}}{2} \\\\ & =\\frac{99 \\pm \\sqrt{20449}}{2}=\\frac{99 \\pm 143}{2} \\\\ & =\\frac{242}{2}, \\frac{-44}{2}=121,-22 \\end{aligned}$</p>\n<p>Discard the value of $a+c=-22$</p>\n<p></p>\n<p>$\\begin{aligned}Hence,\\,\\, a+b+c+d & =121 \\times 10 \\\\ & =1210 \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lgcbnino": {
+  "id": "1lgcbnino",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2006",
+  "paperTitle": "IIT-JEE 2006",
+  "year": 2006,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Quadratic Equation and Inequalities",
+  "chapterId": "quadratic-equation-and-inequalities",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Nature of Roots",
+  "topicId": "nature-of-roots",
+  "concept": "Nature of Roots",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $a, b, c$ be the sides of a triangle. No two of them are equal and $\\lambda \\in R$. If the roots of the equation $x^{2}+2(a+b+c) x+3 \\lambda(a b+b c+c a)=0$ are real, then,</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\lambda<\\frac{4}{3}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\lambda>\\frac{5}{3}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\lambda \\in\\left(\\frac{1}{3}, \\frac{5}{3}\\right)$"
+   },
+   {
+    "id": "D",
+    "text": "$\\lambda \\in\\left(\\frac{4}{3}, \\frac{5}{3}\\right)$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$x^{2}+2(a+b+c) x+3 \\lambda(a b+b c+c a)=0$</p>\n<p>For the given quadratic equation has real roots, we must have</p>\n<p>$\\{2(a+b+c)\\}^{2}-4 \\times 3 \\lambda(a b+b c+c a) \\geq 0$</p>\n<p>i.e, Discriminant $\\geq 0$</p>\n<p>$\\Rightarrow 4(a+b+c)^{2} \\geq 12 \\lambda(a b+b c+a c)$</p>\n<p>$\\Rightarrow \\lambda \\leq \\frac{4}{12} \\frac{(a+b+c)^{2}}{(a b+b c+a c)}$</p>\n<p>$\\Rightarrow \\lambda \\leq \\frac{(a+b+c)^{2}}{3(a b+b c+a c)}=\\frac{\\left(a^{2}+b^{2}+c^{2}\\right)}{3(a b+b c+a c)}+\\frac{2}{3}$ ...... (i)</p>\n<p>$\\left(\\because(a+b+c)^{2}=a^{2}+b^{2}+c^{2}+2 a b+2 b c+2 a c\\right)$</p>\n<p>In $\\triangle \\mathrm{ABC}$</p>\n<p>$|a-b| < c$</p>\n<p>$\\Rightarrow \\quad(a-b)^{2} < c^{2}$</p>\n<p>$\\Rightarrow \\quad a^{2}+b^{2}-2 a b < c^{2}$ .... (ii)</p>\n<p>Similarly $b^{2}+c^{2}-2 b c < a^{2}$ ..... (iii)</p>\n<p>$a^{2}+c^{2}-2 a c < b^{2}$ ..... (iv)</p>\n<p>Adding (ii), (iii) and (iv)</p>\n<p>$2\\left(a^{2}+b^{2}+c^{2}\\right)-2(a b+b c+a c) <$</p>\n<p>$\\left(a^{2}+b^{2}+c^{2}\\right)$</p>\n<p>$\\Rightarrow a^{2}+b^{2}+c^{2} < 2(a b+b c+a c)$</p>\n<p>$\\Rightarrow \\frac{a^{2}+b^{2}+c^{2}}{a b+b c+a c} < 2$</p>\n<p>From (i), we have</p>\n<p>$\\lambda \\leq \\frac{a^{2}+b^{2}+c^{2}}{3(a b+b c+a c)}+\\frac{2}{3}$</p>\n<p>$\\begin{array}{ll} \\Rightarrow  \\lambda < \\frac{2}{3}+\\frac{2}{3} \\quad \\because \\frac{a^{2}+b^{2}+c^{2}}{a b+b c+c a} < 2 \\\\ \\Rightarrow \\lambda < \\frac{4}{3} \\end{array}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lgcbcby7": {
+  "id": "1lgcbcby7",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2006",
+  "paperTitle": "IIT-JEE 2006",
+  "year": 2006,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Complex Numbers",
+  "chapterId": "complex-numbers",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Modulus of Complex Numbers",
+  "topicId": "modulus-of-complex-numbers",
+  "concept": "Modulus of Complex Numbers",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>If $w=\\alpha+\\mathrm{i} \\beta$, where $\\beta \\neq 0$ and $z \\neq 1$, satisfies the condition that $\\left(\\frac{w-\\bar{w} z}{1-z}\\right)$ is purely real, then the set of values of $z$ is:</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\{z:|z|=1\\}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\{z: z=\\vec{z}\\}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\{z: z \\neq z\\}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\{z:|z|=1, z \\neq 1 \\mid\\}$"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$w=\\alpha+i \\beta$</p>\n<p>since, $\\left(\\frac{w-\\bar{w} z}{1-z}\\right)$ is purely real</p>\n<p>then, $\\quad \\frac{w-\\bar{w} z}{1-z}=\\frac{\\overline{w-\\bar{w} z}}{\\overline{1-z}}=\\frac{\\bar{w}-w \\bar{z}}{1-\\bar{z}}$</p>\n<p>$\\Rightarrow(w-\\bar{w} z)(1-\\bar{z})=(\\bar{w}-w \\bar{z})(1-z)$</p>\n<p>$\\Rightarrow(w-\\bar{w} z)-w \\bar{z}+\\bar{w}|z|^{2}$</p>\n<p>$=\\bar{w}-w \\bar{z}-\\bar{w} z+w|z|^{2}$</p>\n<p>$\\Rightarrow \\quad w+\\bar{w}|z|^{2}=\\bar{w}+w|z|^{2}$</p>\n<p>$\\Rightarrow \\quad|z|^{2}(w-\\bar{w})=w-\\bar{w}$</p>\n<p>$\\Rightarrow \\quad|z|^{2}=\\frac{w-\\bar{w}}{w-\\bar{w}}$</p>\n<p>$\\Rightarrow \\quad|z|^{2}=1$</p>\n<p>Since, $\\quad w-\\bar{w}=\\alpha+i \\beta-\\alpha+i \\beta$</p>\n<p>$=2 i \\beta$ and $\\beta \\neq 1$</p>\n<p>$\\therefore \\quad|z|=1$ but $|z| \\neq 1$</p>\n<p>Shortcut Method:</p>\n<p>Since $z=\\bar{z}$ then</p>\n<p>$\\begin{aligned} x+i y & =x-i y \\\\ \\Rightarrow \\quad x+i y-x+i y & =0 \\\\ \\Rightarrow \\quad 2 i y & =0 \\\\ \\Rightarrow \\text { Imaginary part } & =0 \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mguoq6mv": {
+  "id": "mguoq6mv",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2006",
+  "paperTitle": "IIT-JEE 2006",
+  "year": 2006,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Complex Numbers",
+  "chapterId": "complex-numbers",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Applications of Complex Numbers in Coordinate Geometry",
+  "topicId": "applications-of-complex-numbers-in-coordinate-geometry",
+  "concept": "Applications of Complex Numbers in Coordinate Geometry",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>If $P$ is a point on $C_1$ and $Q$ in another point on $\\mathrm{C}_2$, then $\\frac{\\mathrm{PA}^2+\\mathrm{PB}^2+\\mathrm{PC}^2+\\mathrm{PD}^2}{\\mathrm{QA}^2+\\mathrm{QB}^2+\\mathrm{QC}^2+\\mathrm{QD}^2}$ is equal to :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>0.75</p> "
+   },
+   {
+    "id": "B",
+    "text": "<p>1.25</p> "
+   },
+   {
+    "id": "C",
+    "text": "<p>1</p> "
+   },
+   {
+    "id": "D",
+    "text": "<p>0.5</p>"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p><img src=\"img/29ce1611237bae8d27c4.webp\"></p>\n<p>Here, equation of $C_2:(x-1)^2+(y-1)^2=(\\sqrt{2})^2$ and $C_1:(x-1)^2+(y-1)^2=(1)^2$</p>\n<p>$\\begin{aligned} & \\therefore P(1+\\cos \\theta, 1+\\sin \\theta) \\text { and } Q(1+\\sqrt{2} \\sin \\theta, 1+\\sqrt{2} \\sin \\theta) \\\\\\\\ & \\therefore P A^2+P B^2+P C^2+P D^2\\end{aligned}$</p>\n<p>$\\begin{aligned}=\\{(1 & \\left.+\\cos \\theta)^2+(1+\\sin \\theta)^2\\right\\} +\\left\\{(\\cos \\theta-1)^2+(1+\\sin \\theta)^2\\right\\}  +\\left\\{(1+\\cos \\theta)^2+(1-\\sin \\theta)^2\\right\\} +\\left\\{(1-\\cos \\theta)^2+(1-\\sin \\theta)^2\\right\\} \\\\\\\\ =16 & \\end{aligned}$</p>\n<p>Similarly,</p>\n<p>$\\begin{array}{ll} Q A^2+Q B^2+Q C^2+Q D^2 & =12 \\\\ \\therefore \\frac{\\Sigma Q A^2}{\\Sigma P A^2}=\\frac{12}{16}=0.75 \\end{array}$</p>\n<p>Hence (a) is the correct answer.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mguopht9": {
+  "id": "mguopht9",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2006",
+  "paperTitle": "IIT-JEE 2006",
+  "year": 2006,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Indefinite Integrals",
+  "chapterId": "indefinite-integrals",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Integration by Substitution",
+  "topicId": "integration-by-substitution",
+  "concept": "Integration by Substitution",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>$\\int \\frac{x^2-1}{x^3 \\sqrt{2 x^4-2 x^2+1}} d x$ is equal to</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>$\\frac{\\sqrt{2 x^4-2 x^2+1}}{x^2}+\\mathrm{C}$</p> "
+   },
+   {
+    "id": "B",
+    "text": "<p>$\\frac{\\sqrt{2 x^4-2 x^2+1}}{x^3}+\\mathrm{C}$</p> "
+   },
+   {
+    "id": "C",
+    "text": "<p>$\\frac{\\sqrt{2 x^4-2 x^2+1}}{x}+\\mathrm{C}$</p> "
+   },
+   {
+    "id": "D",
+    "text": "<p>$\\frac{\\sqrt{2 x^4-2 x^2+1}}{2 x^2}+C$</p>"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$\\int \\frac{x^2-1}{x^3 \\sqrt{2 x^4-2 x^2+1}}$</p>\n<p>Taking $x^2$ from the expression under root</p>\n<p>$\\begin{aligned} & =\\int \\frac{x^2-1}{x^5 \\sqrt{2-\\frac{2}{x^2}+\\frac{1}{x^4}}} d x \\\\ & =\\int \\frac{\\frac{\\left(x^2-1\\right)}{x^5}}{\\sqrt{2-\\frac{2}{x^2}+\\frac{1}{x^4}}} d x \\\\ & =\\int \\frac{\\left(\\frac{1}{x^3}-\\frac{1}{x^5}\\right)}{\\sqrt{2-\\frac{2}{x^2}+\\frac{1}{x^4}}} d x \\end{aligned}$</p>\n<p>Substitute $2-\\frac{2}{x^2}+\\frac{1}{x^4}=u$</p>\n<p>$\\begin{aligned} &\\text { Differentiating both sides, we have }\\\\ &\\begin{array}{r} \\left(0+2 \\cdot \\frac{2}{x^3}-\\frac{4}{x^5}\\right) d x=d u \\\\ \\Rightarrow \\quad 4\\left(\\frac{1}{x^2}-\\frac{1}{x^5}\\right) d x=d u \\end{array} \\end{aligned}$</p>\n<p>$\\begin{aligned} &\\text { Now, above integral becomes after substitution. }\\\\ &\\begin{aligned} \\int \\frac{d u}{4 \\sqrt{u}} & =\\frac{1}{4}\\left(\\frac{u^{\\frac{-1}{2}+1}}{\\frac{-1}{2}+1}\\right)+\\mathrm{C} \\\\ & =\\frac{1}{2} \\sqrt{u}+\\mathrm{C} \\\\ & =\\frac{1}{2} \\sqrt{2-\\frac{2}{x^2}+\\frac{1}{x^4}}+\\mathrm{C} \\\\ & =\\frac{1}{2} \\frac{\\sqrt{2 x^4-2 x^2+1}}{x^2}+\\mathrm{C} \\\\ & =\\frac{\\sqrt{2 x^4-2 x^2+1}}{2 x^2}+\\mathrm{C} \\end{aligned} \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mguoq2bi": {
+  "id": "mguoq2bi",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2006",
+  "paperTitle": "IIT-JEE 2006",
+  "year": 2006,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Circle",
+  "chapterId": "circle",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Basic Theorems of a Circle",
+  "topicId": "basic-theorems-of-a-circle",
+  "concept": "Basic Theorems of a Circle",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>A line $M$ through $A$ is drawn parallel to $B D$. Point $S$ moves such that its distances from</p>\n<p>the line BD and the vertex A are equal. If locus of S cuts M at $\\mathrm{T}_2$ and $\\mathrm{T}_3$ and AC at $\\mathrm{T}_1$, then area of $\\Delta T_1 T_2 T_3$ is :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>$\\frac{1}{2}$ sq. units</p> "
+   },
+   {
+    "id": "B",
+    "text": "<p>$\\frac{2}{3}$ sq. units</p> "
+   },
+   {
+    "id": "C",
+    "text": "<p>1 sq. unit</p> "
+   },
+   {
+    "id": "D",
+    "text": "<p>2 sq. units</p>"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$\\text { Diagonal of square with side length } 2 \\text { is } 2 \\sqrt{2}$</p>\n<p><img src=\"img/062ea86b3f399863d4d2.webp\"></p>\n<p>$\\begin{aligned} &\\begin{aligned} \\therefore & & \\mathrm{OA} & =\\sqrt{2} \\\\ & & \\mathrm{AT}_1 & =\\frac{\\mathrm{OA}}{2}=\\frac{\\sqrt{2}}{2}=\\frac{1}{\\sqrt{2}} \\end{aligned}\\\\ &\\text { Area of } \\Delta T_1 T_2 T_3 \\end{aligned}$</p>\n<p>                     $\\begin{aligned} & =\\frac{1}{2}\\left(\\mathrm{AT}_1\\right) \\times\\left(\\mathrm{T}_2 \\mathrm{~T}_3\\right) \\\\ & =\\frac{1}{2}\\left(\\mathrm{AT}_1\\right) \\times 2 \\sqrt{2} \\\\ & =\\frac{2 \\sqrt{2}}{2 \\sqrt{2}}=1 \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mguoq3dc": {
+  "id": "mguoq3dc",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2006",
+  "paperTitle": "IIT-JEE 2006",
+  "year": 2006,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Circle",
+  "chapterId": "circle",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Tangent and Normal",
+  "topicId": "tangent-and-normal",
+  "concept": "Tangent and Normal",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>A circle touches the line $L$ and the circle $C_1$ externally such that both the circles are on the same side of the line, then the locus of center of the circle is:</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>ellipse</p> "
+   },
+   {
+    "id": "B",
+    "text": "<p>hyperbola</p> "
+   },
+   {
+    "id": "C",
+    "text": "<p>parabola</p> "
+   },
+   {
+    "id": "D",
+    "text": "<p>parts of straight line</p>"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$\\text { Here, } \\mathrm{MP}=r_1+k$</p>\n<p><img src=\"img/b12d25afebc5d88bdbca.webp\">$\\begin{aligned} & \\Rightarrow \\quad(h-0)^2+(k-b)^2=\\left(r_1+k\\right)^2 \\\\ & \\Rightarrow \\quad h^2+(k-b)^2=\\left(r_1+k\\right)^2 \\end{aligned}$</p>\n<p>$\\begin{array}{lrl} \\Rightarrow & h^2+k^2+b^2-2 b k & =r_1+k^2+2 r_1 k \\\\ \\Rightarrow & h^2 & =-b^2+2 k\\left(r_1+b\\right) \\end{array}$</p>\n<p>Replace $h$ by $x$ and $k$ by $y$</p>\n<p>$x^2=-b^2+2 y\\left(r_1+b\\right)$</p>\n<p>$\\Rightarrow \\quad$ Parabola.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mguopken": {
+  "id": "mguopken",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2006",
+  "paperTitle": "IIT-JEE 2006",
+  "year": 2006,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "3D Geometry",
+  "chapterId": "3d-geometry",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Plane in Space",
+  "topicId": "plane-in-space",
+  "concept": "Plane in Space",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>A plane passes through $(1,-2,1)$ and is perpendicular to two planes $2 x-2 y+z=0$ and $x-y+2 z=4$. The distance of the plane from the point $(1,2,2)$ is:</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>0</p> "
+   },
+   {
+    "id": "B",
+    "text": "<p>1</p> "
+   },
+   {
+    "id": "C",
+    "text": "<p>$\\sqrt{2}$</p> "
+   },
+   {
+    "id": "D",
+    "text": "<p>$2 \\sqrt{2}$</p>"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>We know that equation of plane passes through ( $1,-2,1$ )</p>\n<p>$a(x-1)+b(y+2)+c(z+1)=0$</p>\n<p>above plane is $\\perp^r$ on $2 x-2 y+z=0$</p>\n<p>$\\therefore \\quad 2 a-2 b+c=0$</p>\n<p></p>\n<p>Similarly      $a-b+2 c=0$</p>\n<p>(as it is $\\perp^r$ on $x-y+2 z=0$ )</p>\n<p>$\\frac{a}{1}=\\frac{b}{1}=\\frac{c}{0}$</p>\n<p>$\\therefore \\quad$ equation of plane is $x+y+1=0$</p>\n<p>Distance of the plane from the point ( $1,2,2$ )</p>\n<p>$\\begin{aligned} & =\\frac{1+2+1}{\\sqrt{1^2+1^2}} \\\\ & =2 \\sqrt{2} \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lgclf6lr": {
+  "id": "1lgclf6lr",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2006",
+  "paperTitle": "IIT-JEE 2006",
+  "year": 2006,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "3D Geometry",
+  "chapterId": "3d-geometry",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Lines and Plane",
+  "topicId": "lines-and-plane",
+  "concept": "Lines and Plane",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>Match the following:</p>\n<p><style type=\"text/css\"> .tg  {border-collapse:collapse;border-spacing:0;} .tg td{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;   overflow:hidden;padding:10px 5px;word-break:normal;} .tg th{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;   font-weight:normal;overflow:hidden;padding:10px 5px;word-break:normal;} .tg .tg-c3ow{border-color:inherit;text-align:center;vertical-align:top} .tg .tg-0pky{border-color:inherit;text-align:left;vertical-align:top}\n</style>\n<table class=\"tg\" style=\"undefined;table-layout: fixed; width: 725px\">\n<colgroup>\n<col style=\"width: 48px\">\n<col style=\"width: 385px\">\n<col style=\"width: 53px\">\n<col style=\"width: 239px\">\n</colgroup>\n<thead>   <tr>     <th class=\"tg-c3ow\">(i)</th>     <th class=\"tg-0pky\">$\\sum\\limits_{i = 1}^\\infty  {{{\\tan }^{ - 1}}\\left( {{1 \\over {2{i^2}}}} \\right) = t}$ then $\\tan t=$</th>     <th class=\"tg-c3ow\">(A)</th>     <th class=\"tg-0pky\">0</th>   </tr>\n</thead>\n<tbody>   <tr>     <td class=\"tg-c3ow\">(ii)</td>     <td class=\"tg-0pky\">Sides $a,b,c$ of a triangle ABC are in AP and $\\cos {\\theta _1} = {a \\over {b + c}},\\cos {\\theta _2} = {b \\over {a + c}},\\cos {\\theta _3} = {c \\over {a + b}}$, then ${\\tan ^2}\\left( {{{{\\theta _1}} \\over 2}} \\right) + {\\tan ^2}\\left( {{{{\\theta _3}} \\over 2}} \\right) =$</td>     <td class=\"tg-c3ow\">(B)</td>     <td class=\"tg-0pky\">1</td>   </tr>   <tr>     <td class=\"tg-c3ow\">(iii)</td>     <td class=\"tg-0pky\">A line is perpendicular to $x + 2y + 2z = 0$ and passes through (0, 1, 0). The perpendicular distance of this line from the origin is</td>     <td class=\"tg-c3ow\">(C)</td>     <td class=\"tg-0pky\">${{\\sqrt 5 } \\over 3}$</td>   </tr>   <tr>     <td class=\"tg-c3ow\"></td>     <td class=\"tg-0pky\"></td>     <td class=\"tg-c3ow\">(D)</td>     <td class=\"tg-0pky\">2/3</td>   </tr>\n</tbody>\n</table></p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "(i)-(A); (ii)-(D); (iii)-(C)"
+   },
+   {
+    "id": "B",
+    "text": "(i)-(B); (ii)-(D); (iii)-(C)"
+   },
+   {
+    "id": "C",
+    "text": "(i)-(B); (ii)-(A); (iii)-(C)"
+   },
+   {
+    "id": "D",
+    "text": "(i)-(A); (ii)-(D); (iii)-(B)"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>(i) We need to find the value of $\\tan t$ where $t = \\sum\\limits_{i=1}^\\infty \\tan^{-1}\\left(\\frac{1}{2i^2}\\right)$.</p>\n<p>We rewrite the sum:  $\\tan^{-1}\\left(\\frac{1}{2i^2}\\right)$ can be written as $\\tan^{-1}\\left(\\frac{2}{(2i+1)-(2i-1)}\\right)$.</p>\n<p>Using the formula:  $\\tan^{-1} A - \\tan^{-1} B = \\tan^{-1}\\left(\\frac{A-B}{1+AB}\\right)$, we turn the sum into a telescoping series: $\\sum\\limits_{i=1}^\\infty [\\tan^{-1}(2i+1) - \\tan^{-1}(2i-1)]$.</p>\n<p>When you write out the terms, most of them cancel out. What is left is: $t = \\lim_{n \\to \\infty} [\\tan^{-1}(2n+1) - \\tan^{-1}(1)]$.</p>\n<p>As $n$ becomes very large, $\\tan^{-1}(2n+1)$ approaches $\\frac{\\pi}{2}$, so: $t = \\frac{\\pi}{2} - \\tan^{-1}(1)$.</p>\n<p>We know that $\\tan^{-1}(1) = \\frac{\\pi}{4}$, so: $t = \\frac{\\pi}{2} - \\frac{\\pi}{4} = \\frac{\\pi}{4}$.</p>\n<p>So, $\\tan t = \\tan \\left(\\frac{\\pi}{4}\\right) = 1$.</p>\n<p>(ii) The sides $a, b, c$ of a triangle are in arithmetic progression (AP). \n\nWe have: $\\cos \\theta_1 = \\frac{a}{b+c}, \\cos \\theta_2 = \\frac{b}{a+c}, \\cos \\theta_3 = \\frac{c}{a+b}$.</p>\n<p>We know: $\\cos 2\\theta = \\frac{1-\\tan^2\\theta}{1+\\tan^2\\theta}$.</p>\n<p>So, $\\cos \\theta_1 = \\frac{1-\\tan^2\\left(\\frac{\\theta_1}{2}\\right)}{1+\\tan^2\\left(\\frac{\\theta_1}{2}\\right)} = \\frac{a}{b+c}$.</p>\n<p>Using componendo and dividendo, we get: $\\tan^2\\left(\\frac{\\theta_1}{2}\\right) = \\frac{b+c-a}{a+b+c}$.</p>\n<p>Similarly, $\\tan^2\\left(\\frac{\\theta_3}{2}\\right) = \\frac{a+b-c}{a+b+c}$.</p>\n<p>So if we add them: $\\tan^2\\left(\\frac{\\theta_1}{2}\\right) + \\tan^2\\left(\\frac{\\theta_3}{2}\\right) = \\frac{b+c-a + a+b-c}{a+b+c} = \\frac{2b}{a+b+c}$.</p>\n<p>If $a,b,c$ are in AP, then $a + c = 2b$, so $a + b + c = 3b$.</p>\n<p>Therefore, $\\tan^2\\left(\\frac{\\theta_1}{2}\\right) + \\tan^2\\left(\\frac{\\theta_3}{2}\\right) = \\frac{2b}{3b} = \\frac{2}{3}$.</p>\n<p>(iii) The line passes through (0, 1, 0) and is perpendicular to the plane $x + 2y + 2z = 0$.</p>\n<p>The normal vector to the plane is (1, 2, 2). So, the direction vector for the line is (1, 2, 2).</p>\n<p>The equation of the line is:  $\\frac{x-0}{1} = \\frac{y-1}{2} = \\frac{z-0}{2} = r$.</p>\n<p>Let $P(r, 2r+1, 2r)$ be a point on the line. To find the value of $r$ where the vector from the origin (0, 0, 0) to the point on the line is perpendicular to the direction vector (1, 2, 2), set up:</p>\n<p> $(r, 2r+1, 2r) \\cdot (1, 2, 2) = 0$\n\n</p>\n<p> That is: $r \\times 1 + (2r+1)\\times 2 + 2r \\times 2 = 0$\n\n</p>\n<p> So: $r + 4r + 2 + 4r = 0$ $9r + 2 = 0$ $r = -\\frac{2}{9}$\n\n</p>\n<p> So the point is: $\\left(-\\frac{2}{9}, \\frac{5}{9}, -\\frac{4}{9}\\right)$\n\n</p>\n<p> The distance from the origin to this point is: $\\sqrt{\\left(-\\frac{2}{9}\\right)^2 + \\left(\\frac{5}{9}\\right)^2 + \\left(-\\frac{4}{9}\\right)^2} = \\sqrt{\\frac{4+25+16}{81}} = \\sqrt{\\frac{45}{81}} = \\frac{\\sqrt{5}}{3}$\n\n</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "OpZ7eZHitthpsUW0": {
+  "id": "OpZ7eZHitthpsUW0",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2006",
+  "paperTitle": "IIT-JEE 2006",
+  "year": 2006,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "3D Geometry",
+  "chapterId": "3d-geometry",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Lines and Plane",
+  "topicId": "lines-and-plane",
+  "concept": "Lines and Plane",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let ${\\overrightarrow A }$  be vector parallel to line of intersection of planes ${P_1}$ and ${P_2}.$ Planes ${P_1}$ is parallel to the vectors $2\\widehat j + 3\\widehat k$ and $4\\widehat j - 3\\widehat k$ and that ${P_2}$ is parallel to $\\widehat j - \\widehat k$ and $3\\widehat i + 3\\widehat j,$ then the angle between vector ${\\overrightarrow A }$ and a given vector $2\\widehat i + \\widehat j - 2\\widehat k$ is ",
+  "options": [
+   {
+    "id": "A",
+    "text": "${\\pi  \\over 2}$ "
+   },
+   {
+    "id": "B",
+    "text": "${\\pi  \\over 4}$"
+   },
+   {
+    "id": "C",
+    "text": "${\\pi  \\over 6}$"
+   },
+   {
+    "id": "D",
+    "text": "${3\\pi  \\over 4}$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Let vector AO be parallel to line of intersection of planes $P_1$ and $P_2$ through origin.</p>\n<p>$\\therefore$ Normal to plane $\\mathrm{P}_1$ is</p>\n<p>$\\vec{a}_1=(2 \\hat{j}+3 \\hat{k}) \\times(4 \\hat{j}-3 \\hat{k})=-18 \\hat{i}$</p>\n<p>Normal to plane $P_2$ is</p>\n<p>$\\begin{aligned} \\vec{a}_2 & =(\\hat{j}-\\hat{k}) \\times(3 \\hat{i}+3 \\hat{j}) \\\\ & =3 \\hat{i}-3 \\hat{j}-3 \\hat{k} \\end{aligned}$</p>\n<p>$\\therefore \\quad \\overrightarrow{\\mathrm{OA}}$ is parallel to $\\pm\\left(\\overrightarrow{n_1} \\times \\overrightarrow{n_2}\\right)$</p>\n<p>$=54 \\hat{j}-54 \\hat{k}$</p>\n<p>Angle between $54(\\hat{j}-\\hat{k})$ and $(2 \\hat{i}+\\hat{j}-2 \\hat{k})$</p>\n<p>is $\\cos \\theta= \\pm\\left(\\frac{54+108}{3 \\times 54-\\sqrt{2}}\\right)= \\pm \\frac{1}{\\sqrt{2}}$</p>\n<p>$\\theta=\\frac{\\pi}{4}, \\frac{3 \\pi}{4}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mguoq3k3": {
+  "id": "mguoq3k3",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2006",
+  "paperTitle": "IIT-JEE 2006",
+  "year": 2006,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Limits, Continuity and Differentiability",
+  "chapterId": "limits-continuity-and-differentiability",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Differentiability",
+  "topicId": "differentiability",
+  "concept": "Differentiability",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>If $f(x)=\\min \\left\\{1, x^2, x^3\\right\\}$, then</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>$f(x)$ is continuous $\\forall \\mathrm{x} \\in \\mathrm{R}$</p> "
+   },
+   {
+    "id": "B",
+    "text": "<p>$f(x)>0, \\forall x>1$</p> "
+   },
+   {
+    "id": "C",
+    "text": "<p>$f(x)$ is not differentiable but continuous $\\forall x \\in \\mathrm{R}$</p> "
+   },
+   {
+    "id": "D",
+    "text": "<p>$f(x)$ is not differentiable for two values of $x$</p>"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>In this graph we can observe</p>\n<p></p>\n<p>$f(x)=1$(minimum of the given curve as $x>1$ )</p><div></div> $f(x)=x^3$ (minimum of the curve as $x<1$ )<p></p>\n<p>i.e, $f(x)=\\left\\{\\begin{array}{rr}x^3 & x \\leq 1 \\\\ 1 & x>1\\end{array}\\right.$</p>\n<p><img src=\"img/700532699faa7793c348.webp\">From graph it is clear that</p>\n<p>$\\Rightarrow f(x)$ is continuous $\\forall x \\in \\mathbf{R}$</p>\n<p>$\\Rightarrow$ Since, the obtained $f(x)$ has sharp corner in graph at $x=1$ like $f(x)=|x|$ at $x=0$</p>\n<p>$\\therefore f(x)$ is non - differentiable at $x=1$</p>\n<p><img src=\"img/8f5b4a74d712498376bb.webp\">Concept: Function is non differentiable if it has sharp corner because it indicates that function change its definition abruptly results multiple tangent at that pointed part of curve.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mguoq4ud": {
+  "id": "mguoq4ud",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2006",
+  "paperTitle": "IIT-JEE 2006",
+  "year": 2006,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Limits, Continuity and Differentiability",
+  "chapterId": "limits-continuity-and-differentiability",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Limits of Exponential Functions",
+  "topicId": "limits-of-exponential-functions",
+  "concept": "Limits of Exponential Functions",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>For $x>0, \\mathop {\\lim }\\limits_{x \\to 0}\\left((\\sin x)^{1 / x}+(1 / x)^{\\sin x}\\right)$ is :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>0</p> "
+   },
+   {
+    "id": "B",
+    "text": "<p>-1</p> "
+   },
+   {
+    "id": "C",
+    "text": "<p>1</p> "
+   },
+   {
+    "id": "D",
+    "text": "<p>2</p>"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$\\begin{aligned} & \\lim _{x \\rightarrow 0}\\left[(\\sin x)^{\\frac{1}{x}}+\\left(\\frac{1}{x}\\right)^{\\sin x}\\right] \\\\ = & \\lim _{x \\rightarrow 0}(\\sin x)^{\\frac{1}{x}}+\\lim _{x \\rightarrow 0}\\left(\\frac{1}{x}\\right)^{\\sin x} \\end{aligned}$</p>\n<p><img src=\"img/06d65cbf62da3023e69e.webp\"></p>\n<p>Evaluate the given indeterminate form i.e, </p><div></div>$\\quad$ let $y=\\lim\\limits_{x \\rightarrow 0}\\left(\\frac{1}{x}\\right) \\sin x$<p></p>\n<p>Taking $\\ln$ on both sides</p>\n<p>$\\begin{aligned} \\ln y & =\\lim _{x \\rightarrow 0} \\sin x \\log \\left(\\frac{1}{x}\\right) \\\\ & =\\lim _{x \\rightarrow 0} \\sin x(-\\log x) \\\\ & =\\lim _{x \\rightarrow 0}\\left(\\frac{-\\log x}{\\operatorname{cosec} x}\\right) \\end{aligned}$</p>\n<p>Applying L-Hopital's rule.</p>\n<p>$\\begin{aligned} \\ln y & =\\lim _{x \\rightarrow 0} \\frac{\\frac{-1}{x}}{-\\operatorname{cosec} x \\cot x} \\\\ \\Rightarrow \\quad \\ln y & =\\lim _{x \\rightarrow 0} \\frac{\\sin x}{x} \\cdot \\tan x \\end{aligned}$</p>\n<p>$\\begin{aligned} & =1 \\times 0 & \\therefore & \\lim _{x \\rightarrow 0} \\frac{\\sin x}{x}=1 \\\\ & =0 . & & \\lim _{x \\rightarrow 0} \\tan x=0 \\\\ \\Rightarrow \\quad y & =e^0=1 & & \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lgcbvqju": {
+  "id": "1lgcbvqju",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2006",
+  "paperTitle": "IIT-JEE 2006",
+  "year": 2006,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Functions",
+  "chapterId": "functions",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Functional Equations",
+  "topicId": "functional-equations",
+  "concept": "Functional Equations",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>If $f''(x)=-f(x)$ and $g(x)=f'(x)$ and $\\mathrm{F}(x)=\\left(f\\left(\\frac{x}{2}\\right)\\right)^{2}+\\left(g\\left(\\frac{x}{2}\\right)\\right)^{2}$ and given that $\\mathrm{F}(5)=5$, then $\\mathrm{F}(10)$ is equal to :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "5"
+   },
+   {
+    "id": "B",
+    "text": "10"
+   },
+   {
+    "id": "C",
+    "text": "0"
+   },
+   {
+    "id": "D",
+    "text": "15"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>If $f''(x)=-f(x)$</p>\n<p>$f'(x)=g(x)$</p>\n<p>$f''(x) f'(x)=-f(x) \\cdot g(x)$</p>\n<p>$f''(x) f'(x)+f(x) \\cdot g(x)=0$</p>\n<p>$f''(x) f'(x)+f(x) \\cdot f'(x)=0 \\quad \\because f'(x)=g(x)$</p>\n<p>$\\frac{d}{d x}\\left[\\left(f^{\\prime}(x)\\right)^{2}+(f(x))^{2}\\right]=c$</p>\n<p>$\\Rightarrow \\quad\\left[f^{\\prime}(x)\\right]^{2}+[f(x)]^{2}=c$</p>\n<p>$\\Rightarrow \\quad[f(x)]^{2}+[g(x)]^{2}=$ Constant</p>\n<p>$\\Rightarrow \\quad f(x)=$ Constant</p>\n<p>$\\because \\quad f(5)=5$</p>\n<p>Therefore $f(10)=5$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "uvIs5Nc7pu9DOczy": {
+  "id": "uvIs5Nc7pu9DOczy",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2006",
+  "paperTitle": "IIT-JEE 2006",
+  "year": 2006,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Parabola",
+  "chapterId": "parabola",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Common Tangent",
+  "topicId": "common-tangent",
+  "concept": "Common Tangent",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "The equations of the common tangents to the parabola $y = {x^2}$ and $y =  - {\\left( {x - 2} \\right)^2}$ is/are ",
+  "options": [
+   {
+    "id": "A",
+    "text": "$y = 4\\left( {x - 1} \\right)$ "
+   },
+   {
+    "id": "B",
+    "text": "$y=0$ "
+   },
+   {
+    "id": "C",
+    "text": "$y =  - 4\\left( {x - 1} \\right)$ "
+   },
+   {
+    "id": "D",
+    "text": "$y =  - 30x - 50$ "
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Let’s say the common tangent line has the equation $y = m x + c$.</p>\n<p>We want this line to touch both parabolas: $y = x^2$ and $y = -(x-2)^2$.</p>\n<p><b>1. Tangent to $y = x^2$:</b></p>\n<p>For the line to be a tangent, it must touch the curve at just one point. Set $y = x^2$ and $y = m x + c$ equal:</p>\n<p>$x^2 = m x + c$</p>\n<p>Bring all terms to one side:</p>\n<p>$x^2 - m x - c = 0$</p>\n<p>This quadratic has one solution (double root) if its discriminant is zero. The discriminant is $b^2 - 4ac$ in $ax^2 + bx + c = 0$.</p>\n<p>Here, $a = 1$, $b = -m$, $c = -c$.</p>\n<p>Set discriminant to zero:</p>\n<p>$(-m)^2 - 4 \\times 1 \\times (-c) = 0$</p>\n<p>$m^2 + 4c = 0$</p>\n<p>So, $c = -\\frac{m^2}{4}$</p>\n<p>That means the tangent equation is:</p>\n<p>$y = m x - \\frac{m^2}{4}$</p>\n<p><b>2. Same line tangent to $y = -(x-2)^2$:</b></p>\n<p>The line must also touch the second parabola at one point. Set their equations equal:</p>\n<p>$-(x-2)^2 = m x - \\frac{m^2}{4}$</p>\n<p>Expand $-(x-2)^2$:</p>\n<p>$-(x^2 - 4x + 4) = -x^2 + 4x - 4$</p>\n<p>So:</p>\n<p>$-x^2 + 4x - 4 = m x - \\frac{m^2}{4}$</p>\n<p>Bring all terms to one side:</p>\n<p>$x^2 + (m - 4)x + \\left(4 - \\frac{m^2}{4}\\right) = 0$</p>\n<p>Again, for a tangent, discriminant is zero:</p>\n<p>$(m - 4)^2 - 4 \\left(4 - \\frac{m^2}{4}\\right) = 0$</p>\n<p>Calculate this step-by-step:</p>\n<p>$(m - 4)^2 = m^2 - 8m + 16$</p>\n<p>$4 \\times 4 = 16$</p>\n<p>$4 \\times \\left(-\\frac{m^2}{4}\\right) = -m^2$</p>\n<p>So:</p>\n<p>$(m - 4)^2 - 16 + m^2 = 0$</p>\n<p>Substituting $(m - 4)^2$:</p>\n<p>$m^2 - 8m + 16 - 16 + m^2 = 0$</p>\n<p>$2m^2 - 8m = 0$</p>\n<p>$m(m - 4) = 0$</p>\n<p>This gives two possible values: $m = 0$ and $m = 4$.</p>\n<p><b>3. Find the equations of the tangents:</b></p>\n<p>If $m = 0$:</p>\n<p>$y = 0$</p>\n<p>If $m = 4$:</p>\n<p>$y = 4x - \\frac{(4)^2}{4} = 4x - 4$</p>\n<p>So the common tangents are $y = 0$ and $y = 4x - 4$. $y = 4x - 4$ can also be written as $y = 4(x - 1)$.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mguoq2or": {
+  "id": "mguoq2or",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2006",
+  "paperTitle": "IIT-JEE 2006",
+  "year": 2006,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Parabola",
+  "chapterId": "parabola",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Normal to Parabola",
+  "topicId": "normal-to-parabola",
+  "concept": "Normal to Parabola",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>$\\text { Normals are drawn at points } \\mathrm{P}, \\mathrm{Q} \\text { and } \\mathrm{R} \\text { lying on the parabola } y^2=4 x \\text { which intersect at }(3,0) \\text {. Then }$</p><style type=\"text/css\"> .tg  {border-collapse:collapse;border-spacing:0;} .tg td{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;   overflow:hidden;padding:10px 5px;word-break:normal;} .tg th{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;   font-weight:normal;overflow:hidden;padding:10px 5px;word-break:normal;} .tg .tg-c3ow{border-color:inherit;text-align:center;vertical-align:top}\n</style>\n<table class=\"tg\"><thead>   <tr>     <th class=\"tg-c3ow\">(i)</th>     <th class=\"tg-c3ow\">Area of $\\triangle \\mathrm{PQR}$</th>     <th class=\"tg-c3ow\">(A)</th>     <th class=\"tg-c3ow\">2</th>   </tr></thead>\n<tbody>   <tr>     <td class=\"tg-c3ow\">(ii)</td>     <td class=\"tg-c3ow\">Radius of circumcircle of $\\triangle \\mathrm{PQR}$</td>     <td class=\"tg-c3ow\">(B)</td>     <td class=\"tg-c3ow\">5/2</td>   </tr>   <tr>     <td class=\"tg-c3ow\">(iii)</td>     <td class=\"tg-c3ow\">Centroid of $\\triangle \\mathrm{PQR}$</td>     <td class=\"tg-c3ow\">(C)</td>     <td class=\"tg-c3ow\">(5/2,0)</td>   </tr>   <tr>     <td class=\"tg-c3ow\">(iv)</td>     <td class=\"tg-c3ow\">Circumcentre of $\\triangle \\mathrm{PQR}$</td>     <td class=\"tg-c3ow\">(D)</td>     <td class=\"tg-c3ow\">(2/3,0)</td>   </tr>\n</tbody>\n</table>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>$\\begin{aligned} & \\text { (i)-(A); (ii)-(B); (iii)-(D); } \\text { (iv)-(C) } \\end{aligned}$</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>$\\begin{aligned} & \\text { (i)-(B); (ii)-(A); (iii)-(D); } \\text { (iv)-(C) } \\end{aligned}$</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>$\\begin{aligned} & \\text { (i)-(A); (ii)-(B); (iii)-(C); } \\text { (iv)-(D) } \\end{aligned}$</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>$\\begin{aligned} & \\text { (i)-(A); (ii)-(D); (iii)-(B); } \\text { (iv)-(C) } \\end{aligned}$</p>"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$y^2=4 x$</p>\n<p>normal on parabola</p>\n<p>$\\begin{aligned} 2 y \\frac{d y}{d x} & =4 \\\\ \\frac{d y}{d x} & =\\frac{2}{y} \\\\ \\frac{-d x}{d y} & =\\frac{-y}{2} \\end{aligned}$</p>\n<p>Equation of normal</p>\n<p>$\\begin{aligned} y & =\\left(\\frac{-y}{2}\\right)(x-3) \\\\ \\Rightarrow 2 & =3-x \\\\ \\Rightarrow x & =1 \\text { or } y=0 \\end{aligned}$</p>\n<p>Points $(\\mathrm{P}, \\mathrm{Q}, \\mathrm{R})$ are $(0,0)(1,2)$ and $(1,-2)$</p>\n<p>Base $\\mathrm{QR}=4$ and Height $=1$</p>\n<p><img src=\"img/7e220bba1777a78b13dc.webp\"></p>\n<p>(i) area of $\\triangle \\mathrm{PQR}=0.5 \\times 4 \\times 1$</p>\n<p>(ii) circum radius $=\\frac{a b c}{4 a}=\\frac{20}{4 \\times 2}=\\frac{5}{2}$</p>\n<p>(iii) centroid of $\\triangle \\mathrm{PQR}$</p>\n<p>$=\\left(\\frac{x_1+x_2+x_3}{3}, \\frac{y_1+y_2+y_3}{3}\\right)\\left(\\frac{2}{3}, 0\\right)$</p>\n<p>(iv) circum centre: since, the triangle is an isosceles triangle and circum centre lies $\\frac{5}{2}$ distance apart (radius)</p>\n<p>From origin.</p>\n<p>Therefore, circumcentre $\\left(\\frac{5}{2}, 0\\right)$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "sYPcXJn5D28WOemp": {
+  "id": "sYPcXJn5D28WOemp",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2006",
+  "paperTitle": "IIT-JEE 2006",
+  "year": 2006,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Parabola",
+  "chapterId": "parabola",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Question Based on Basic Definition and Parametric Representation",
+  "topicId": "question-based-on-basic-definition-and-parametric-representation",
+  "concept": "Question Based on Basic Definition and Parametric Representation",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "The axis of a parabola is along the line $y = x$ and the distances of its vertex and focus from origin are $\\sqrt 2$ and $2\\sqrt 2$ respectively. If vertex and focus both lie in the first quadrant, then the equation of the parabola is ",
+  "options": [
+   {
+    "id": "A",
+    "text": "${\\left( {x + y} \\right)^2} = \\left( {x - y - 2} \\right)$ "
+   },
+   {
+    "id": "B",
+    "text": "${\\left( {x - y} \\right)^2} = \\left( {x + y - 2} \\right)$"
+   },
+   {
+    "id": "C",
+    "text": "${\\left( {x - y} \\right)^2} = 4\\left( {x + y - 2} \\right)$"
+   },
+   {
+    "id": "D",
+    "text": "${\\left( {x - y} \\right)^2} = 8\\left( {x + y - 2} \\right)$"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Axis of parabola along line $y=x$ distance of vertex from origin is $\\sqrt{2}$. It implies parabola lies in first Quadrant.</p>\n<p>Equation of directrix is line passing through the origin and perpendicular on $y=x$ i.e, $y=-x \\Rightarrow x+y=0$</p>\n<p><img src=\"img/0e8631786c558c786267.webp\">Now by definition of parabola. Parabola is a locus of a point which moves in such a way its distance from fixed point and from fixed line are equal where fixed point is called focus and fixed line is called directrix.</p>\n<p>i.e, if $\\mathrm{P}(x, y)$ be any point on parabola then Distance of P from directrix $=$ Distance of P from focus</p>\n<p>$\\begin{aligned} & \\Rightarrow & \\left(\\frac{x+y}{\\sqrt{1^2+1^2}}\\right)^2 & =(x-2)^2+(y-2)^2 \\\\ & \\Rightarrow & (x+y)^2 & =2\\left[x^2+y^2-4 x-4 y+8\\right] \\\\ & \\Rightarrow & x^2+y^2+2 x y & =2 x^2+2 y^2-8 x-8 y+16 \\\\ & \\Rightarrow & x^2+y^2-2 x y & =8(x+y-2) \\\\ & \\Rightarrow & (x-y)^2 & =8(x+y-2) \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mguoq78w": {
+  "id": "mguoq78w",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2006",
+  "paperTitle": "IIT-JEE 2006",
+  "year": 2006,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Properties of Triangle",
+  "chapterId": "properties-of-triangle",
+  "chapterGroup": "trigonometry",
+  "unit": "Trigonometry",
+  "topic": "Mediun and Angle Bisector",
+  "topicId": "mediun-and-angle-bisector",
+  "concept": "Mediun and Angle Bisector",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>Internal bisector of $\\angle A$ of triangle $A B C$ meets side BC at D . A line drawn through D perpendicular to AD intersects the side AC at E and the side AB at F . If $a, b, c$ represent sides of $\\triangle \\mathrm{ABC}$ then</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>AE is HM of $b$ and $c$</p> "
+   },
+   {
+    "id": "B",
+    "text": "<p>$\\mathrm{AD}=\\frac{2 b c}{b+c} \\cos \\frac{\\mathrm{~A}}{2}$</p> "
+   },
+   {
+    "id": "C",
+    "text": "<p>$\\mathrm{EF}=\\frac{4 b c}{b+c} \\sin \\frac{\\mathrm{~A}}{2}$</p> "
+   },
+   {
+    "id": "D",
+    "text": "<p>the triangle AEF is isosceles</p>"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$\\text { Area of } \\triangle \\mathrm{ABC}$</p>\n<p><img src=\"img/2a1901f3da8e1a3be21f.webp\">$\\begin{aligned} & \\text { = area }(\\Delta \\mathrm{ABD})+\\text { area }(\\Delta \\mathrm{ACD}) \\\\ & \\text { Let } \\mathrm{AB}=c, \\mathrm{BC}=a \\text { and } \\mathrm{AC}=b \\\\ & \\frac{1}{2} b c \\sin \\mathrm{~A}=\\frac{1}{2} c \\times \\mathrm{AD} \\sin \\frac{\\mathrm{~A}}{2} \\\\ & +\\frac{1}{2} \\times b \\times \\mathrm{AD} \\sin \\frac{\\mathrm{~A}}{2} \\\\ & \\Rightarrow b c \\sin \\mathrm{~A}=c \\times \\mathrm{AD} \\sin \\frac{\\mathrm{~A}}{2}+b \\mathrm{AD} \\sin \\frac{\\mathrm{~A}}{2} \\\\ & \\Rightarrow b c 2 \\sin \\frac{\\mathrm{~A}}{2} \\cdot \\cos \\frac{\\mathrm{~A}}{2}=c \\times \\mathrm{AD} \\\\ & \\sin \\frac{\\mathrm{~A}}{2}+b \\mathrm{AD} \\sin \\frac{\\mathrm{~A}}{2} \\\\ & \\because \\quad \\left(\\sin \\mathrm{~A}=2 \\sin \\frac{\\mathrm{~A}}{2} \\cos \\frac{\\mathrm{~A}}{2}\\right) \\\\ & \\Rightarrow \\quad 2 b c \\cos \\frac{\\mathrm{~A}}{2}=c \\times \\mathrm{AD}+b \\times \\mathrm{AD} \\end{aligned}$</p>\n<p>$\\Rightarrow \\quad \\mathrm{AD}=\\frac{2 b c \\cos \\frac{\\mathrm{~A}}{2}}{b+c}$</p>\n<p>Option (B) is correct.</p>\n<p>In $\\triangle \\mathrm{ADE}$,</p>\n<p>$\\begin{aligned} \\cos \\left(\\frac{\\mathrm{A}}{2}\\right)= & \\frac{\\mathrm{AD}}{\\mathrm{AE}} \\\\ \\mathrm{AE}= & \\frac{\\mathrm{AD}}{\\cos \\left(\\frac{\\mathrm{~A}}{2}\\right)}=\\frac{2 b c \\cos \\left(\\frac{\\mathrm{~A}}{2}\\right)}{(b+c)\\left(\\cos \\frac{\\mathrm{A}}{2}\\right)} \\\\ & \\text { (using above calculated value of } \\mathrm{AD} \\text { ) } \\\\ = & \\frac{2 b c}{b+c} \\\\ \\mathrm{AE}= & \\frac{2}{\\frac{1}{b}+\\frac{1}{c}} \\text { Harmonic mean of } b \\text { and } c \\end{aligned}$</p>\n<p>Option (A) is correct.</p>\n<p>$\\begin{aligned} &\\begin{aligned} \\mathrm{EF} & =\\mathrm{ED}+\\mathrm{DF} \\\\ & =2 \\mathrm{DE} \\end{aligned}\\\\ &\\text { Since, } \\Delta \\mathrm{ADE} \\text { and } \\Delta \\mathrm{ADF} \\text { is congruent by ASA }\\\\ &\\begin{aligned} & =2 \\times \\mathrm{AD} \\tan \\left(\\frac{\\mathrm{~A}}{2}\\right) \\\\ & =2 \\times \\frac{2 b c}{b+c} \\cos \\left(\\frac{\\mathrm{~A}}{2}\\right) \\frac{\\sin \\left(\\frac{\\mathrm{A}}{2}\\right)}{\\cos \\left(\\frac{\\mathrm{A}}{2}\\right)} \\end{aligned} \\end{aligned}$</p>\n<p>$\\begin{aligned} \\angle \\mathrm{DAE} & =\\angle \\mathrm{DAF}=\\angle \\frac{\\mathrm{A}}{2} \\\\ \\angle \\mathrm{ADE} & =\\angle \\mathrm{ADF}=90^{\\circ} \\\\ \\text { and } \\mathrm{AD} & =\\mathrm{AD}(\\text { common side }) \\\\ \\Rightarrow \\mathrm{DE} & =\\mathrm{DF} \\text { by } \\mathrm{CPCT} \\\\ \\mathrm{EF} & =\\frac{4 b c}{b+c} \\sin \\left(\\frac{\\mathrm{~A}}{2}\\right) \\end{aligned}$</p>\n<p>Option (C) is correct.</p>\n<p>Since, AD is bisector and perpendicular on side EF</p>\n<p>Therefore, $\\triangle \\mathrm{AEF}$ is an isosceles.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mguoq23w": {
+  "id": "mguoq23w",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2006",
+  "paperTitle": "IIT-JEE 2006",
+  "year": 2006,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Properties of Triangle",
+  "chapterId": "properties-of-triangle",
+  "chapterGroup": "trigonometry",
+  "unit": "Trigonometry",
+  "topic": "Circumcenter, Incenter and Orthocenter",
+  "topicId": "circumcenter-incenter-and-orthocenter",
+  "concept": "Circumcenter, Incenter and Orthocenter",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>Given an isosceles triangle, whose one angle is $120^{\\circ}$ and radius of its incircle $=\\sqrt{3}$. Then the area of the triangle in sq. units is</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>$7+12 \\sqrt{3}$</p> "
+   },
+   {
+    "id": "B",
+    "text": "<p>$12-7 \\sqrt{3}$</p> "
+   },
+   {
+    "id": "C",
+    "text": "<p>$12+7 \\sqrt{3}$</p> "
+   },
+   {
+    "id": "D",
+    "text": "<p>$4 \\pi$</p>"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$\\begin{aligned} \\text { Given, } & \\mathrm{AB} & =\\mathrm{AC} \\\\ \\text { and } & \\angle \\mathrm{A} & =120^{\\circ} \\end{aligned}$</p>\n<p><img src=\"img/69be38d67f432c82e3c5.webp\">Let, $\\quad \\mathrm{AB}=\\mathrm{AC}=b$</p>\n<p>and $\\quad \\mathrm{BC}=a$</p>\n<p>Const: Draw $\\mathrm{AD} \\perp \\mathrm{BC}$</p>\n<p>Since, AD is also bisector of unequal side BC .</p>\n<p>Therefore, area of $\\triangle \\mathrm{ABC}$</p>\n<p>$\\begin{aligned} & =\\frac{1}{2} \\times \\mathrm{BC} \\times \\mathrm{AD} \\\\ & =\\frac{a}{2}(\\mathrm{AD}) \\end{aligned}$</p>\n<p>To calculate AD, we use trigonometry In $\\Delta \\mathrm{ADB}$</p>\n<p>$\\begin{aligned} \\tan 30^{\\circ} & =\\frac{\\mathrm{AD}}{\\mathrm{BD}} \\\\ \\Rightarrow \\quad \\frac{1}{\\sqrt{3}} & =\\frac{\\mathrm{AD}}{\\frac{a}{2}} \\\\ \\Rightarrow \\quad \\mathrm{AD} & =\\frac{a}{2 \\sqrt{3}} \\\\ \\text { Area of } \\triangle \\mathrm{ABC} & =\\frac{a^2}{4 \\sqrt{3}}\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i) \\end{aligned}$</p>\n<p>We know that the relation.</p>\n<p>Area of triangle $=$ semi-perimeter $\\times$ in radius</p>\n<p>Now, area of $\\Delta \\mathrm{ABC}=\\left(\\frac{a+2 b}{2}\\right) \\times \\sqrt{3}\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(ii)$</p>\n<p>$\\begin{aligned} &\\text { From (i) and (ii) we have. }\\\\ &\\left(\\frac{a+2 b}{2}\\right) \\sqrt{3}=\\frac{a^2}{4 \\sqrt{3}}\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(iii) \\end{aligned}$</p>\n<p>Also in right $\\triangle \\mathrm{ABD}$</p>\n<p>$\\begin{aligned} & & \\cos 30^{\\circ} & =\\frac{\\mathrm{BD}}{\\mathrm{AB}} \\\\ & & \\frac{\\sqrt{3}}{2} & =\\frac{a}{2} \\\\ \\Rightarrow & & a & =\\sqrt{3} b \\end{aligned}$</p>\n<p>Substitute $a=\\sqrt{3} b$ in (iii), we have</p>\n<p>$\\begin{aligned} & \\left(\\frac{\\sqrt{3} b+2 b}{2}\\right) \\sqrt{3}=\\frac{(\\sqrt{3} b)^2}{4 \\sqrt{3}} \\\\ & \\Rightarrow \\quad 3 b+2 \\sqrt{3} b=\\frac{3 b^2}{2 \\sqrt{3}} \\\\ & \\Rightarrow \\quad b=\\frac{6 \\sqrt{3}+12}{3} \\\\ & \\Rightarrow \\quad b=(2 \\sqrt{3}+4) \\\\ &\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\, a=\\sqrt{3}(2 \\sqrt{3}+4)=6+4 \\sqrt{3} \\\\ & \\text { Area, }=\\frac{1}{2}\\left(\\frac{6+4 \\sqrt{3}}{2}\\right)(2 \\sqrt{3}+4) \\\\ & =(3+2 \\sqrt{3})(\\sqrt{3}+2) \\\\ & =3 \\sqrt{3}+6+6+4 \\sqrt{3}=12+7 \\sqrt{3} \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mguoq2zm": {
+  "id": "mguoq2zm",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2006",
+  "paperTitle": "IIT-JEE 2006",
+  "year": 2006,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Matrices and Determinants",
+  "chapterId": "matrices-and-determinants",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Inverse of a Matrix",
+  "topicId": "inverse-of-a-matrix",
+  "concept": "Inverse of a Matrix",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>The sum of the elements of $\\mathrm{U}^{-1}$ is:</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>-1</p> "
+   },
+   {
+    "id": "B",
+    "text": "<p>0</p> "
+   },
+   {
+    "id": "C",
+    "text": "<p>1</p> "
+   },
+   {
+    "id": "D",
+    "text": "<p>3</p>"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$\\mathrm{U}^{-1} \\text { can be calculated by following shortcut }$</p>\n<p><img src=\"img/584a4925118216572c1d.webp\">$\\begin{aligned} &\\mathrm{U}^{-1}=\\frac{1}{3}\\left[\\begin{array}{ccc} -1 & -2 & 0 \\\\ -7 & -5 & -3 \\\\ 9 & 6 & 3 \\end{array}\\right]\\\\ &\\text { Sum of elements of } \\mathrm{U}^{-1}=0 \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lgciphoc": {
+  "id": "1lgciphoc",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2006",
+  "paperTitle": "IIT-JEE 2006",
+  "year": 2006,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Matrices and Determinants",
+  "chapterId": "matrices-and-determinants",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Solutions of System of Linear Equations in Two or Three Variables using Determinants and Matrices",
+  "topicId": "solutions-of-system-of-linear-equations-in-two-or-three-variables-using-determinants-and-matrices",
+  "concept": "Solutions of System of Linear Equations in Two or Three Variables using Determinants and Matrices",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "The value of $|U|$ is :",
+  "options": [
+   {
+    "id": "A",
+    "text": "3"
+   },
+   {
+    "id": "B",
+    "text": "$-3$"
+   },
+   {
+    "id": "C",
+    "text": "$3 / 2$"
+   },
+   {
+    "id": "D",
+    "text": "2"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$\\begin{aligned} & A=\\left[\\begin{array}{lll} 1 & 0 & 0 \\\\ 2 & 1 & 0 \\\\ 3 & 2 & 1 \\end{array}\\right] \\\\ & \\text { Let, } \\quad \\mathrm{U}_{1}=\\left[\\begin{array}{l} x \\\\ y \\\\ z \\end{array}\\right] \\\\ & \\mathrm{AU}_{1}=\\left[\\begin{array}{l} 1 \\\\ 0 \\\\ 0\n\\end{array}\\right] \\\\ & \\Rightarrow\\left[\\begin{array}{lll} 1 & 0 & 0 \\\\ 2 & 1 & 0 \\\\ 3 & 2 & 1 \\end{array}\\right]\\left[\\begin{array}{l} x \\\\ y \\\\ z \\end{array}\\right]=\\left[\\begin{array}{l} 1 \\\\ 0 \\\\ 0\n\\end{array}\\right] \\\\ & \\Rightarrow \\quad\\left[\\begin{array}{c} x \\\\ 2 x+y \\\\ 3 x+2 y+z \\end{array}\\right]=\\left[\\begin{array}{l} 1 \\\\ 0 \\\\ 0\n\\end{array}\\right] \\\\ & \\Rightarrow \\quad x=1,2 x+y=0,3 x+2 y+z=0 \\\\ & y=-2,3-4+z=0 \\\\ & z=1 \\text {. } \\\\ & \\mathrm{U}_{1}=\\left[\\begin{array}{c} 1 \\\\\n-2 \\\\ 1\n\\end{array}\\right] \\end{aligned}$</p>\n<p>$\\begin{aligned} \\text { Similarly } U_{2} & =\\left[\\begin{array}{c} 2 \\\\\n-1 \\\\\n-4 \\end{array}\\right] U_{3}=\\left[\\begin{array}{c} 2 \\\\\n-1 \\\\\n-3 \\end{array}\\right] \\\\ \\therefore \\quad U & =\\left[\\begin{array}{ccc} 1 & 2 & 2 \\\\\n-2 & -1 & -1 \\\\ 1 & -4 & -3 \\end{array}\\right] \\\\ |U| & =1(3-4)-2 \\times 7+2 \\times 5 \\\\ & =-15+18=3 \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mguopx5x": {
+  "id": "mguopx5x",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2006",
+  "paperTitle": "IIT-JEE 2006",
+  "year": 2006,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Definite Integration",
+  "chapterId": "definite-integration",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Properties of Definite Integration",
+  "topicId": "properties-of-definite-integration",
+  "concept": "Properties of Definite Integration",
+  "type": "numerical",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 0.0,
+  "content": "<p>$\\text { The value of } 5050 \\frac{\\int_0^1\\left(1-x^{50}\\right)^{100} d x}{\\int_0^{\\frac{1}{1}}\\left(1-x^{50}\\right)^{101} d x} \\text { is : }$</p>",
+  "options": [],
+  "correct": [],
+  "answer": "5051",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 5051
+  },
+  "solution": "<p>$\\begin{aligned} \\mathrm{I} & =\\frac{5050 \\int_0^1\\left(1-x^{50}\\right)^{100} d x}{\\int_0^1\\left(1-x^{50}\\right)^{100} d x} \\\\ & =5050 \\frac{\\mathrm{I}_{100}}{\\mathrm{I}_{101}}\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i) \\end{aligned}$</p>\n<p>Now, $\\mathrm{I}_{101}=\\int_0^1\\left(1-x^{50}\\right)^{101} d x$</p>\n<p>Using integration by part</p>\n<p>$\\begin{aligned} & \\begin{aligned} = & {\\left[\\left(1-x^{50}\\right)^{101} x\\right]_0^1 } \\end{aligned}+\\int_0^1 101 \\times 50\\left(1-x^{50)^{100}} x^{49} x d x\\right. \\\\ & =0+5050 \\int_0^1 x^{50}\\left(1-x^{50)^{100}} d x\\right. \\\\ & =-5050 \\int_0^1\\left[\\left(1-x^{50}\\right)-1\\right]\\left(1-x^{50}\\right)^{100} d x \\\\ & =-5050\\left[\\int_0^1\\left(1-x^{50}\\right)^{101} d x-\\int_0^1\\left(1-x^{50}\\right)^{100} d x\\right] \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(ii)\\end{aligned}$</p>\n<p>Using (ii) in (i), we have</p>\n<p>$\\begin{aligned} \\mathrm{I} & =\\frac{5050 \\mathrm{I}_{100}}{5050 \\mathrm{I}_{100}} \\times 5051 \\\\ & =5051 \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lgchek9w": {
+  "id": "1lgchek9w",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2006",
+  "paperTitle": "IIT-JEE 2006",
+  "year": 2006,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Application of Integration",
+  "chapterId": "application-of-integration",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Area Under Simple Curves in Standard Forms",
+  "topicId": "area-under-simple-curves-in-standard-forms",
+  "concept": "Area Under Simple Curves in Standard Forms",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>$\\int_\\limits{0}^{\\pi / 2} \\sin x d x$ is equal to:</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{\\pi}{8}(1+\\sqrt{2})$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{\\pi}{4}(1+\\sqrt{2})$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{\\pi}{8 \\sqrt{2}}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{\\pi}{4 \\sqrt{2}}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Apply given formula.</p>\n<p>$\\begin{aligned} & a=0, b=\\frac{\\pi}{2} \\text { and } c=\\frac{0+\\frac{\\pi}{2}}{2}  =\\frac{\\pi}{4} \\\\ & \\int_{0}^{\\frac{\\pi}{2}} \\sin d x=\\left(\\frac{\\frac{\\pi}{2}-0}{4}\\right) \\\\ &\\left[\\sin (0)+\\sin \\left(\\frac{\\pi}{2}\\right)+2 \\sin \\left(\\frac{0+\\frac{\\pi}{2}}{2}\\right)\\right] \\end{aligned}$</p>\n<p>$=\\frac{\\pi}{8}\\left(1+\\frac{2 \\times 1}{\\sqrt{2}}\\right)=\\frac{\\pi}{8}(1+\\sqrt{2})$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lgchp49z": {
+  "id": "1lgchp49z",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2006",
+  "paperTitle": "IIT-JEE 2006",
+  "year": 2006,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Application of Integration",
+  "chapterId": "application-of-integration",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Area Under Simple Curves in Standard Forms",
+  "topicId": "area-under-simple-curves-in-standard-forms",
+  "concept": "Area Under Simple Curves in Standard Forms",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>If $\\lim_\\limits{t \\rightarrow a} \\frac{\\int_{a}^{t} f(x) d x-\\frac{(t-a)}{2}\\{f(t)+f(a)\\}}{(t-a)^{3}}=0$ then the degree of polynomial function $f(x)$ almost is:</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "0"
+   },
+   {
+    "id": "B",
+    "text": "1"
+   },
+   {
+    "id": "C",
+    "text": "3"
+   },
+   {
+    "id": "D",
+    "text": "2"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$\\lim_\\limits{t \\rightarrow a} \\frac{\\int_\\limits{a}^{t} f(x) d x-\\left(\\frac{t-a}{2}\\right)\\{f(t)+f(a)\\}}{(t-a)^{3}}=0$</p>\n<p>Let us assume $t=a+h$</p>\n<p>Using L'Hospital's rule</p>\n<p>$\\lim_\\limits{h \\rightarrow 0} \\frac{\\int_\\limits{a}^{a+h} f(x) d x-\\frac{h}{2}\\{f(a+h)+f(a)\\}}{h^{3}}=0$</p>\n<p>$\\lim_\\limits{h \\rightarrow 0} \\frac{f(a+h)-\\frac{1}{2}\\{f(a+h)+f(a)\\}-\\frac{h}{2}\\left\\{f^{\\prime}(A+h)\\right\\}}{3 h^{3}}=0$</p>\n<p>Again using L’Hospital’s rule</p>\n<p>$\\lim_\\limits{h \\rightarrow 0} \\frac{f^{\\prime}(a+h)-\\frac{1}{2} f^{\\prime}(a+h)-\\frac{1}{2} f^{\\prime}(a+h)-\\frac{h}{2} f^{\\prime \\prime}(a+h)}{6 h}=0$</p>\n<p>$\\Rightarrow \\lim_\\limits{h \\rightarrow 0} \\frac{-\\frac{h}{2} f^{\\prime \\prime}(a+h)}{6 h}=0$</p>\n<p>$\\Rightarrow f^{\\prime \\prime}(a)=0 \\quad \\forall a \\in R$</p>\n<p>$\\Rightarrow f(x)$ must have degree 1</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lgci2iot": {
+  "id": "1lgci2iot",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2006",
+  "paperTitle": "IIT-JEE 2006",
+  "year": 2006,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Application of Integration",
+  "chapterId": "application-of-integration",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Area Under Simple Curves in Standard Forms",
+  "topicId": "area-under-simple-curves-in-standard-forms",
+  "concept": "Area Under Simple Curves in Standard Forms",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>$f''(x) < 0 \\forall x \\in(a, b)$ and $c$ is a point such that $a < c < b$, and $(c, f(C))$ is the point lying on the curve for which $\\mathrm{F}(C)$ is maximum, then $f'(C)$ is equal to:</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{f(b)-f(a)}{b-a}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{2(f(b)-f(a))}{b-a}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{2 f(b)-f(a)}{2 b-a}$"
+   },
+   {
+    "id": "D",
+    "text": "0"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$\\begin{aligned} & f(c)=\\frac{c-a}{2}(f(a)+f(c))+\\left(\\frac{b-c}{2}\\right)(f(b)+f(c)) \\\\ & f^{\\prime}(c)=\\left(\\frac{f(a)+f(c)}{2}\\right)+\\left(\\frac{c-a}{2}\\right) \\\\ & f^{\\prime}(c)-\\left(\\frac{f(b)+f(c)}{2}\\right)+\\frac{(b-c)}{2} f^{\\prime}(c) \\\\ & =\\frac{f(a)-f(b)}{2}+f^{\\prime}(c)\\left(\\frac{b-a}{2}\\right) \\\\ & \\Rightarrow f^{\\prime}(c)=0 \\\\ & \\Rightarrow \\frac{f(a)-f(b)}{2}+f^{\\prime}(c)\\left(\\frac{b-a}{2}\\right)=0 \\\\ & \\Rightarrow f^{\\prime}(c)=\\frac{f(b)-f(a)}{(b-a)} \\end{aligned}$</p>\n<p>$\\Rightarrow f''(c) = f''(c)\\left( {{{b - a} \\over 2}} \\right) < 0$</p>\n<p>$\\because$ $f''(x) < 0$</p>\n<p>$\\forall x \\in (a,b)$</p>\n<p>$\\Rightarrow$ c is point of maximum.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mguoq27y": {
+  "id": "mguoq27y",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2006",
+  "paperTitle": "IIT-JEE 2006",
+  "year": 2006,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Application of Derivatives",
+  "chapterId": "application-of-derivatives",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Tangent and Normal",
+  "topicId": "tangent-and-normal",
+  "concept": "Tangent and Normal",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>A tangent drawn to the curve $y=f(x)$ at $\\mathrm{P}(x, y)$ cuts the X -axis and Y -axis at A and B respectively such that $\\mathrm{BP}: \\mathrm{AP}=3: 1$, given that $f(1)=1$, then</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>equation of curve is $x \\frac{d y}{d x}-3 y=0$</p> "
+   },
+   {
+    "id": "B",
+    "text": "<p>normal at $(1,1)$ is $x+3 y=4$</p> "
+   },
+   {
+    "id": "C",
+    "text": "<p>curve passes through $(2,1 / 8)$</p> "
+   },
+   {
+    "id": "D",
+    "text": "<p>equation of curve is $x \\frac{d y}{d x}+3 y=0$</p>"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>We know that equation of tangent</p>\n<p>$(\\mathrm{Y}-y)=\\frac{d y}{d x}(\\mathrm{X}-x)$</p>\n<p>Intersection of above line with $x$-axis</p>\n<p>i.e, $\\quad \\mathrm{Y}=0$</p>\n<p>$\\begin{aligned} \\Rightarrow & & (0-y) & =\\frac{d y}{d x}(\\mathrm{X}-x) \\\\ \\Rightarrow & & \\mathrm{X} \\frac{d y}{d x} & =x \\frac{d y}{d x}-y \\\\ \\Rightarrow & & \\mathrm{X} & =x-\\frac{y}{\\frac{d y}{d x}} \\end{aligned}$</p>\n<p><img src=\"img/3169d23a507a80170bc7.webp\">Similarly for intersection with $Y-$ axis $X=0$</p>\n<p>$\\begin{array}{ll} \\Rightarrow & \\mathrm{Y}=y+\\frac{d y}{d x}(0-x) \\\\ \\Rightarrow & \\mathrm{Y}=y-x \\frac{d y}{d x} \\\\ \\text { Here, } & \\frac{\\mathrm{BP}}{\\mathrm{AP}}=\\frac{3}{1} \\\\ \\Rightarrow & \\frac{-d y}{3 y}=\\frac{d x}{x} \\end{array}$</p>\n<p>Integrating on both sides</p>\n<p>$\\begin{aligned} \\Rightarrow & & -\\int \\frac{d y}{3 y} & =\\int \\frac{d x}{x} \\\\ \\Rightarrow & & \\frac{-1}{3} \\ln y & =\\ln x+\\ln c \\\\ \\Rightarrow & & \\ln y & =-3 \\ln x-3 \\ln c \\\\ \\Rightarrow & & \\ln y & =\\ln \\left(x^{-3}\\right)+\\ln c \\\\ \\Rightarrow & & \\ln y & =\\ln \\left(x^{-3} \\cdot c\\right) \\end{aligned}$</p>\n<p>(using properties of logarithm)</p>\n<p>$\\Rightarrow \\quad y=\\frac{c}{x^3}$</p>\n<p>$\\begin{aligned} &\\begin{array}{lrl} \\text { Since, } & f(1) & =1 \\\\ \\Rightarrow & c & =1 \\end{array}\\\\ &\\text { Therefore, } y=\\frac{1}{x^3} \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mguoq660": {
+  "id": "mguoq660",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2006",
+  "paperTitle": "IIT-JEE 2006",
+  "year": 2006,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Application of Derivatives",
+  "chapterId": "application-of-derivatives",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Maxima and Minima",
+  "topicId": "maxima-and-minima",
+  "concept": "Maxima and Minima",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>$f(x)$ is cubic polynomial which has local maximum at $x=-1$. If $f(2)=18, f(1)=-1$ and $f(x)$ has local minima at $x=0$, then</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>the distance between $(-1,2)$ and $(a, f(A)$, where $x=a$ is the point of local minima is $2 \\sqrt{5}$</p> "
+   },
+   {
+    "id": "B",
+    "text": "<p>$f(x)$ is increasing for $x \\in[1,2 \\sqrt{5}]$</p> "
+   },
+   {
+    "id": "C",
+    "text": "<p>$f(x)$ has local minima at $x=1$</p> "
+   },
+   {
+    "id": "D",
+    "text": "<p>the value of $f(0)=5$</p>"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Since, $f(x)$ has local maxima at $x=-1$</p>\n<p>and $f^{\\prime}(x)$ has local maxima at $x=0$</p>\n<p>and we know if $f(x)$ has local maxima then $f^{\\prime \\prime}(x)<0$</p>\n<p>also $f^{\\prime}(x)$ has local maxima then $f^{\\prime \\prime}(x)=0$</p>\n<p>So, Let us assume $f^{\\prime \\prime}(x)=\\lambda x$</p>\n<p>$\\begin{array}{r} (\\because \\lambda x=0 \\text { at } x=0 \\text { and } \\\\ \\lambda x<0 \\text { at } x=-1) \\end{array}$</p>\n<p>$\\begin{aligned} & \\Rightarrow \\quad f^{\\prime}(x)=\\lambda \\frac{x^2}{2}+c \\\\ & \\text { As } \\quad f^{\\prime}(-1)=0 \\\\ & \\Rightarrow \\quad \\frac{\\lambda}{2}=-c \\Rightarrow \\quad \\lambda=-2 c \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)\\end{aligned}$</p>\n<p>Again integrating $f^{\\prime}(x)$, we have</p>\n<p>$f(x)=\\frac{\\lambda x^3}{6}+c x+d$</p>\n<p>Since $\\quad f(2)=18$ and $f(1)=-1$</p>\n<p>$\\lambda\\left(\\frac{8}{6}\\right)+2 c+d=18 \\text { and } \\frac{\\lambda}{6}+c+d=-1$</p>\n<p>Use $\\quad \\lambda=-2 c$ in above equations.</p>\n<p>$\\Rightarrow-2 c \\times \\frac{4}{3}+2 c+d=18 \\text { and } \\frac{-2 c}{6}+c+d=-1$</p>\n<p><img src=\"img/62dce06be2d6ad112fb9.webp\"></p>\n<p>$\\begin{aligned} &\\begin{aligned} \\Rightarrow & -2 c+3 d=54 \\text { and } 4 c+6 d=-6 \\text { or } \\\\ & 2 c+3 d=-3 \\end{aligned}\\\\ &\\text { Adding above equation. }\\\\ &\\begin{aligned} 6 d & =51 \\Rightarrow d=\\frac{17}{2} \\\\ \\text { and } c & =\\frac{54-3 d}{-2}=\\frac{-57}{4} \\\\ \\lambda & =-2 c \\\\ & =\\frac{57}{2} \\\\ \\therefore \\quad f(x) & =\\frac{57}{2} \\times \\frac{x^3}{6}-\\frac{57}{4} x+\\frac{17}{2} \\\\ f(x) & =\\frac{1}{4}\\left(19 x^3-57 x+34\\right) \\\\ f^{\\prime}(x) & =\\frac{1}{4}\\left(57 x^2-57\\right) \\end{aligned} \\end{aligned}$</p>\n<p>for $\\max$ or $\\min \\frac{57 x^2-57}{4}=0$</p>\n<p>$x^2-1=0 \\quad \\Rightarrow \\quad x= \\pm 1$</p>\n<p>$\\therefore \\quad$ Critical points are $x=-1$ and $x=1$</p>\n<p>Now, $f^{\\prime \\prime}(x)=\\frac{114 x}{4}$</p>\n<p>$f^{\\prime \\prime}(-1)<0 \\Rightarrow$ At $x=-1 f(x)$ is maximum</p>\n<p>$f^{\\prime \\prime}(1)>0 \\Rightarrow$ At $x=1 \\quad f(x)$ is minimum</p>\n<p>And $f(x)$ is increasing for $x>1$</p>\n<p>Therefore $f(x)$ is increasing for $x \\in[1,2 \\sqrt{5}]$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mguoq69j": {
+  "id": "mguoq69j",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2006",
+  "paperTitle": "IIT-JEE 2006",
+  "year": 2006,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Application of Derivatives",
+  "chapterId": "application-of-derivatives",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Maxima and Minima",
+  "topicId": "maxima-and-minima",
+  "concept": "Maxima and Minima",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>$\\begin{aligned} & f(x)=\\left\\{\\begin{array}{cc} e^x, & 0 \\leq x \\leq 1 \\\\ 2-e^{x-1}, & 1 < x \\leq 2 \\\\ x-e, & 2 < x \\leq 3 \\end{array} \\quad\\right. \\text { and } \\\\ & g(x)=\\int_0^x f(t) d t, x \\in[1,3] \\text { then } g(x) \\text { has } \\end{aligned}$</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>local maxima at $x=1+\\ln 2$ and local $\\operatorname{minima}$ at $x=e$</p> "
+   },
+   {
+    "id": "B",
+    "text": "<p>local maxima at $x=1$ and local minima at $x=2$</p> "
+   },
+   {
+    "id": "C",
+    "text": "<p>no local maxima</p> "
+   },
+   {
+    "id": "D",
+    "text": "<p>no local minima</p>"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$\\begin{aligned} g(x) & =\\int_0^x f(t) d t \\quad x \\in[1,3] \\\\ \\therefore & g^{\\prime}(x)=f(x)=\\left\\{\\begin{array}{cc} e^x & 0 \\leq x \\leq 1 \\\\ 2-e^{x-1} & 1 < x \\leq 2 \\\\ x-e & 2 < x \\leq 3 \\end{array}\\right. \\end{aligned}$</p>\n<p>$\\begin{aligned} &\\text { Now, calculating critical points }\\\\ &\\begin{aligned} g^{\\prime}(x) & =0 \\\\ \\text { i.e, } \\quad e^x & =0,2-e^{x-1}=0, \\text { and } x-e=0 \\end{aligned} \\end{aligned}$</p>\n<p>$\\Rightarrow \\quad x=-\\infty, 2=e^{x-1} \\text { and } x=e$</p>\n<p>$\\begin{aligned} \\ln 2 & =(x-1) \\ln e \\\\ x-1 & =\\ln 2 \\\\ x & =1+\\ln 2 \\end{aligned}$</p>\n<p><img src=\"img/9d23d07b2061260db795.webp\">Therefore, critical points</p>\n<p>$\\begin{aligned} x & =1+\\ln 2 \\text { and } x=e \\\\ g^{\\prime \\prime}(1+\\ln 2) & =-e^{\\ln 2}<0 \\\\ \\Rightarrow \\quad g(x) \\text { is maximum at } x & =1+\\ln 2 \\\\ g^{\\prime \\prime}(e) & =1>0 \\\\ \\Rightarrow \\quad g(x) \\text { is minimum at } x & =e \\end{aligned}$</p>\n<p>Since, from graph $f(x)$ is discontinuous at $x=1$</p>\n<p>Then we get local max at $x=1$ and</p>\n<p>Local minima at $x=2$.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mguopzzs": {
+  "id": "mguopzzs",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2006",
+  "paperTitle": "IIT-JEE 2006",
+  "year": 2006,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Application of Integration",
+  "chapterId": "application-of-integration",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Area Bounded Between The Curves",
+  "topicId": "area-bounded-between-the-curves",
+  "concept": "Area Bounded Between The Curves",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>$\\text { Match the following : }$</p>\n<style type=\"text/css\"> .tg  {border-collapse:collapse;border-spacing:0;} .tg td{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;   overflow:hidden;padding:10px 5px;word-break:normal;} .tg th{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;   font-weight:normal;overflow:hidden;padding:10px 5px;word-break:normal;} .tg .tg-c3ow{border-color:inherit;text-align:center;vertical-align:top}\n\n</style>\n<table class=\"tg\"><thead>   <tr>     <th class=\"tg-c3ow\">(i)</th>     <th class=\"tg-c3ow\">$<br>\\int_0^{\\pi / 2}(\\sin x)^{\\cos x}\\left(\\cos x \\cot x-\\log \\left(\\sin ^x\\right)^{\\sin } x\\right) \\mathrm{d} x<br>$</th>     <th class=\"tg-c3ow\">(A)</th>     <th class=\"tg-c3ow\">1</th>   </tr></thead>\n\n<tbody>   <tr>     <td class=\"tg-c3ow\">(ii)</td>     <td class=\"tg-c3ow\">$<br>\\text { Area bounded by }-4 y^2=x \\text { and } x-1=-5 y^2<br>$</td>     <td class=\"tg-c3ow\">(B)</td>     <td class=\"tg-c3ow\">0</td>   </tr>   <tr>     <td class=\"tg-c3ow\">(iii)</td>     <td class=\"tg-c3ow\">Cosine of the angle of intersection of $y=3^{x-1} \\log x$ and $y=x^{x-1}$ is</td>     <td class=\"tg-c3ow\">(C)</td>     <td class=\"tg-c3ow\">6 In 2</td>   </tr>   <tr>     <td class=\"tg-c3ow\">(iv)</td>     <td class=\"tg-c3ow\">$<br>\\frac{d y}{d x}=\\frac{2}{(x+y)} ; y\\left(-\\frac{2}{3}\\right)=0 \\text {, then value of constant }(\\mathrm{k})=<br>$</td>     <td class=\"tg-c3ow\">(D)</td>     <td class=\"tg-c3ow\">4/3</td>   </tr>\n\n</tbody>\n\n</table>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>$\\begin{aligned} & \\text { (i)-(A); (ii)-(D); (iii)-(B); }\\text { (iv)-(D) } \\end{aligned}$</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>$\\begin{aligned} & \\text { (i)-(A); (ii)-(C); (iii)-(B); }\\text { (iv)-(D) } \\end{aligned}$</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>$\\begin{aligned} & \\text { (i)-(A); (ii)-(D); (iii)-(A); }\\text { (iv)-(D) } \\end{aligned}$</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>$\\begin{aligned} & \\text { (i)-(A); (ii)-(B); (iii)-(C); }\\text { (iv)-(D) } \\end{aligned}$</p>"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$\\text { } \\begin{aligned} &(i)  \\int_0^{\\frac{\\pi}{2}}(\\sin x)^{\\cos x}\\left(\\cos x \\cot x-\\log (\\sin x)^{\\sin x}\\right) d x \\\\ & \\text { Put } \\sin x^{\\cos x}=t \\\\ \\Rightarrow & \\cos x \\cdot \\log \\sin x=\\log t \\\\ \\Rightarrow & {\\left[\\cos x \\frac{1}{\\sin x} \\cdot \\cos x+\\log (\\sin x)(-\\sin x)\\right] } \\\\ & d x=\\frac{d x}{t} \\\\ \\Rightarrow & {\\left[\\cos x \\cdot \\cot x-\\log (\\sin x)^{\\sin x}\\right] d x=\\frac{d t}{t} } \\\\ & \\int_0^1 t \\frac{d t}{t}=\\int_0^1 d t=1 \\end{aligned}$</p>\n<p>(ii) Area bounded by $-4 y^2=x$ and $x-1=-5 y^2$ Solving two to obtain the point of intersection of curve.</p>\n<p>$\\begin{aligned} -4 y^2-1 & =-5 y^2 \\\\ -y^2 & =-1 \\\\ \\Rightarrow \\quad y^2 & =1 \\quad \\Rightarrow y= \\pm 1 \\end{aligned}$</p>\n<p>$\\therefore \\,\\,\\,\\,\\,\\,\\,\\,\\,\\quad x=-4$</p>\n<p>i.e, $(-4,1)$ and $(-4,-1)$</p>\n<p>Required area</p>\n<p>$\\begin{aligned} & =2\\left|\\left[\\int_0^1\\left(1-5 y^2\\right) d y-\\int_0^1\\left(-4 y^2\\right) d y\\right]\\right| \\\\ & \\left.=2\\left[\\left\\lvert\\, y-\\frac{5 y^3}{3}\\right.\\right]_0^1+4\\left[\\frac{y^3}{3}\\right]_0^1 \\right\\rvert\\, \\\\ & =2\\left[\\left(1-\\frac{5}{3}\\right)+\\frac{4}{3}\\right] \\\\ & =2 \\times \\frac{2}{3}=\\frac{4}{3} \\end{aligned}$</p>\n<p>(iii) $\\quad y=3^{x-1} \\log x$ and $y=x^x-1$</p>\n<p>$\\begin{aligned} \\frac{d y}{d x} & =\\frac{3^{x-1}}{x}+3^{x-1} \\log 3 \\log x \\\\ y & =x^x-1 \\\\ \\left.\\frac{d y}{d x}\\right|_{1,0} & =1 \\end{aligned}$</p>\n<p>$\\begin{aligned} \\log y & =x \\log x \\\\ \\frac{1}{y} \\frac{d y}{d x} & =(\\log x+1) \\\\ \\frac{d y}{d x} & =x^x(1+\\log x) \\end{aligned}$</p>\n<p>If $\\theta$ is the angle between the curve then</p>\n<p>$\\begin{array}{r} \\tan \\theta=\\frac{1-1}{1+1}=0 \\\\ \\theta=0 \\end{array}$</p>\n<p>Hence, $\\quad \\cos 0=1$</p>\n<p>$\\begin{aligned} & \\text { (iv) } \\frac{d y}{d x}=\\frac{2}{x+y} \\\\ & \\Rightarrow \\quad \\frac{d y}{d x}=\\frac{x}{2}=\\frac{y}{2} \\\\ & \\Rightarrow \\quad x e^{-y / 2}=\\frac{1}{2} / y e^{-y / 2} d y \\\\ & \\Rightarrow \\quad x+y+2=k e^{y / 2} \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mguoq70a": {
+  "id": "mguoq70a",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2006",
+  "paperTitle": "IIT-JEE 2006",
+  "year": 2006,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Application of Derivatives",
+  "chapterId": "application-of-derivatives",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Maxima and Minima",
+  "topicId": "maxima-and-minima",
+  "concept": "Maxima and Minima",
+  "type": "numerical",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 0.0,
+  "content": "<p>If $f(x)$ is a twice differentiable function such that $f(A)=0, f(B)=2, f(C)=-1, f(D)=2$, $f(e)=0$, where $a < b < c < d < e$, then the minimum number of zeroes of $g(x)=\\left(f^{\\prime}(x)\\right)^2 +f^{\\prime \\prime}(x) f(x)$ in the interval $[a, e]$ is :</p>",
+  "options": [],
+  "correct": [],
+  "answer": "6",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 6
+  },
+  "solution": "<p>$\\begin{aligned} & \\quad g(x)=\\left(f^{\\prime}(x)\\right)^2+f^{\\prime \\prime}(x) f(x) \\\\ & \\Rightarrow \\quad \\frac{d}{d x}\\left[f^{\\prime}(x) \\cdot f(x)\\right]=\\left[f^{\\prime}(x)\\right]^2+f^{\\prime \\prime}(x) f(x) \\\\ & \\Rightarrow \\quad g(x)=\\frac{d}{d x}\\left[f^{\\prime}(x) \\cdot f(x)\\right] \\\\ & \\text { Let, } \\quad h(x)=f^{\\prime}(x) f(x) \\end{aligned}$</p>\n<p>Now, estimate graph of $f(x)$</p>\n<p>From given data.</p>\n<p>$\\begin{aligned} & f(a)=0 \\\\ & f(b)=2 \\\\ & f(c)=-1 \\\\ & f(d)=2 \\\\ & f(e)=0 \\end{aligned}$</p>\n<p></p><p><img src=\"img/62c6c6b20982405d185c.webp\">Also  a < b < c < d < e </p>\n<p>$\\Rightarrow f(x)$ has minimum four zeros (as the graph intersecting $x$-axis 4 times) \n\n<br><br>There must be there critical points \n\n<br><br>Where $f^{\\prime}(x)=0$ (from graph) \n\n<br><br>Therefore, $h(x)$ must have 7 minimum solutions.</p>\n<p>Now, $g(x)=h^{\\prime}(x)$ must have 6 minimum zeroes.</p>\n<p><img src=\"img/a31ee48a0c4abe34edfe.webp\"></p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lgccdcx4": {
+  "id": "1lgccdcx4",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2006",
+  "paperTitle": "IIT-JEE 2006",
+  "year": 2006,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Trigonometric Functions & Equations",
+  "chapterId": "trigonometric-functions-and-equations",
+  "chapterGroup": "trigonometry",
+  "unit": "Trigonometry",
+  "topic": "Range of Trigonometric Functions",
+  "topicId": "range-of-trigonometric-functions",
+  "concept": "Range of Trigonometric Functions",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $\\theta \\in\\left(0, \\frac{\\pi}{4}\\right)$ and $t_{1}=(\\tan \\theta)^{\\tan \\theta}, t_{2}=(\\tan \\theta)^{\\cot \\theta}, t_{3}=(\\cot \\theta)^{\\tan \\theta}$ and $t_{4}=(\\cot \\theta)^{\\cot \\theta}$, then</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$t_{1}>t_{2}>t_{3}>t_{4}$"
+   },
+   {
+    "id": "B",
+    "text": "$t_{4}>t_{3}>t_{1}>t_{2}$"
+   },
+   {
+    "id": "C",
+    "text": "$t_{3}>t_{1}>t_{2}>t_{4}$"
+   },
+   {
+    "id": "D",
+    "text": "$t_{2}>t_{3}>t_{1}>t_{4}$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$\\begin{aligned} & 0 < \\theta < \\frac{\\pi}{4} \\\\ & \\therefore \\quad 0 < \\tan \\theta < 1 \\\\ & \\text { Whereas } 1 < \\cot \\theta < \\infty \\\\ & t_{1}=(\\tan \\theta)^{\\tan \\theta} \\\\ & \\log t_{1}=\\tan \\theta \\log (\\tan \\theta) \\\\ & =\\tan \\theta \\log \\left(\\frac{1}{\\cot \\theta}\\right) \\\\ & =-\\tan \\theta \\log (\\cot \\theta) \\\\ & \\Rightarrow \\quad t_{1}=-\\cot \\theta^{\\tan \\theta} \\\\ & =-t_{3} \\\\ & \\Rightarrow \\quad t_{1} < t_{3} \\\\ & t_{2}=(\\tan \\theta)^{\\cot \\theta} \\\\ & \\log t_{2}=\\cot \\theta \\log (\\tan \\theta) \\\\ & =-\\cot \\theta \\log (\\cot \\theta) \\\\ & =-\\log (\\cot \\theta)^{\\cot \\theta} \\\\ & \\therefore \\quad t_{2}=-t_{4} \\\\ & \\Rightarrow \\quad t_{2} < t_{4} \\end{aligned}$</p>\n<p>$\\text { And also }(\\tan \\theta)^{\\tan \\theta} < 1 \\text { and }(\\cot \\theta)^{\\cot \\theta} > 1$</p>\n<p>$t_{1} < t_{4}$</p>\n<p>$\\text { hence, } \\quad t_{4} > t_{3}> t_{1} > t_{2}$</p>\n<p>Shortcut Method:</p>\n<p>$\\begin{aligned} & \\tan \\theta < 1 \\text { and } \\cot \\theta > 1 \\\\ & \\Rightarrow \\quad(\\tan \\theta)^{\\tan \\theta}<1 \\text { and }(\\cot \\theta)^{\\cot \\theta} > 1 \\\\ & t_{4} > t_{1} \\\\ & \\text { Only (B) have option containing } t_{4} > t_{1} \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mguopiw3": {
+  "id": "mguopiw3",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2006",
+  "paperTitle": "IIT-JEE 2006",
+  "year": 2006,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Trigonometric Functions & Equations",
+  "chapterId": "trigonometric-functions-and-equations",
+  "chapterGroup": "trigonometry",
+  "unit": "Trigonometry",
+  "topic": "Solving Trigonometric Equations",
+  "topicId": "solving-trigonometric-equations",
+  "concept": "Solving Trigonometric Equations",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>If $0<\\theta<2 \\pi$, then the intervals of values of $\\theta$ for which $2 \\sin ^2 \\theta-5 \\sin \\theta+2>0$, is</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>$\\left(0, \\frac{\\pi}{6}\\right) \\cup\\left(\\frac{5 \\pi}{6}, 2 \\pi\\right)$</p> "
+   },
+   {
+    "id": "B",
+    "text": "<p>$\\left(\\frac{\\pi}{8}, \\frac{5 \\pi}{6}\\right)$</p> "
+   },
+   {
+    "id": "C",
+    "text": "<p>$\\left(0, \\frac{\\pi}{8}\\right) \\cup\\left(\\frac{\\pi}{6}, \\frac{5 \\pi}{6}\\right)$</p> "
+   },
+   {
+    "id": "D",
+    "text": "<p>$\\left(\\frac{41 \\pi}{48}, \\pi\\right)$</p>"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>We have the inequality:  $2 \\sin^2 \\theta - 5 \\sin \\theta + 2 > 0$</p>\n<p><b>Step 1: Let $\\sin \\theta = t$</b></p>\n<p>The inequality becomes:  $2t^2 - 5t + 2 > 0$</p>\n<p><b>Step 2: Factor the Quadratic</b></p>\n<p>We can write: $2t^2 - 5t + 2 = (t-2)(2t-1)$</p>\n<p>So,  $(t-2)(2t-1) > 0$</p>\n<p><b>Step 3: Find When the Product is Positive</b></p>\n<p>A product $(t-a)(t-b) > 0$ when $t < \\min(a,b)$ or $t > \\max(a,b)$.</p>\n<p>Here, the roots are $t=2$ and $t=\\frac{1}{2}$, so: $t < \\frac{1}{2} \\quad \\text{or} \\quad t > 2$</p>\n<p><b>Step 4: Relate Back to $\\sin \\theta$</b></p>\n<p>So, $\\sin \\theta < \\frac{1}{2} \\quad \\text{or} \\quad \\sin \\theta > 2$</p>\n<p>But $\\sin \\theta$ cannot be bigger than $1$ for any real $\\theta$, so $\\sin \\theta > 2$ is not possible.</p>\n<p>So the only valid option is: $\\sin \\theta < \\frac{1}{2}$</p>\n<p><b>Step 5: Find the Values of $\\theta$</b></p>\n<p>For $0 < \\theta < 2\\pi$, $\\sin \\theta = \\frac{1}{2}$ at $\\theta = \\frac{\\pi}{6}$ and $\\theta = \\frac{5\\pi}{6}$.</p>\n<p>So, $\\sin \\theta < \\frac{1}{2}$ when $\\theta$ is between $0$ and $\\frac{\\pi}{6}$, or between $\\frac{5\\pi}{6}$ and $2\\pi$.</p>\n<p>So the solution is: $\\theta \\in \\left(0, \\frac{\\pi}{6}\\right) \\cup \\left(\\frac{5\\pi}{6}, 2\\pi\\right)$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mguoq03q": {
+  "id": "mguoq03q",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2006",
+  "paperTitle": "IIT-JEE 2006",
+  "year": 2006,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Vector Algebra",
+  "chapterId": "vector-algebra",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Vector or Cross Product of Two Vectors and Its Applications",
+  "topicId": "vector-or-cross-product-of-two-vectors-and-its-applications",
+  "concept": "Vector or Cross Product of Two Vectors and Its Applications",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<style type=\"text/css\"> .tg  {border-collapse:collapse;border-spacing:0;} .tg td{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;   overflow:hidden;padding:10px 5px;word-break:normal;} .tg th{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;   font-weight:normal;overflow:hidden;padding:10px 5px;word-break:normal;} .tg .tg-c3ow{border-color:inherit;text-align:center;vertical-align:top}\n\n</style>\n<table class=\"tg\"><thead>   <tr>     <th class=\"tg-c3ow\">(i)</th>     <th class=\"tg-c3ow\">Two rays in the first quadrant $x+y=|a|$ and $a x-y=1$ Intersects each other in the interval $a \\in\\left(a_0, \\infty\\right)$, the value of $a_0$ is</th>     <th class=\"tg-c3ow\">(A)</th>     <th class=\"tg-c3ow\">2</th>   </tr></thead>\n\n<tbody>   <tr>     <td class=\"tg-c3ow\">(ii)</td>     <td class=\"tg-c3ow\">Point $(\\alpha, \\beta, \\gamma)$ lies on the plane $x+y+z=2$.<br>Let $\\vec{a}=\\alpha \\hat{i}+\\beta \\hat{j}+\\gamma \\hat{k}, \\hat{k} \\times(\\hat{k} \\times \\vec{a})=0$, then $\\gamma=$</td>     <td class=\"tg-c3ow\">(B)</td>     <td class=\"tg-c3ow\">4/3</td>   </tr>   <tr>     <td class=\"tg-c3ow\">(iii)</td>     <td class=\"tg-c3ow\">$<br>\\left|\\int_0^1\\left(1-y^2\\right) d y\\right|+\\left|\\int_1^0\\left(y^2-1\\right) d y\\right|<br>$</td>     <td class=\"tg-c3ow\">(C)</td>     <td class=\"tg-c3ow\">$<br>\\left|\\int_0^1 \\sqrt{1-x} d x\\right|+\\left|\\int_1^0 \\sqrt{1+x} d x\\right|<br>$</td>   </tr>   <tr>     <td class=\"tg-c3ow\">(iv)</td>     <td class=\"tg-c3ow\">If $\\sin A \\sin B \\sin C+\\cos A \\cos B=1$, then the value of $\\sin C=$</td>     <td class=\"tg-c3ow\">(D)</td>     <td class=\"tg-c3ow\">1</td>   </tr>\n\n</tbody></table>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>$\\begin{aligned} & \\text { (i)-(D); (ii)-(B); (iii)-(B),(C); } \\text { (iv)-(A) } \\end{aligned}$</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>$\\begin{aligned} & \\text { (i)-(D); (ii)-(A); (iii)-(B); } \\text { (iv)-(D) } \\end{aligned}$</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>$\\begin{aligned} & \\text { (i)-(A); (ii)-(D); (iii)-(B),(C); } \\text { (iv)-(D) } \\end{aligned}$</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>$\\begin{aligned} & \\text { (i)-(D); (ii)-(A); (iii)-(B),(C); } \\text { (iv)-(D) } \\end{aligned}$</p>"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$\\begin{aligned} &\\begin{array}{ll}  (i)& \\quad x+y=(a) \\text { and } a x-y=1 \\\\ & \\quad x+a x-1=|a| \\\\ \\Rightarrow & \\quad x=\\frac{|a|+1}{a+1}>0 \\quad y=\\frac{|a|-1}{a+1}>0 \\\\ & \\quad a+1>0 \\text { also }|a|-1>0 \\quad|a|>1 \\\\ \\therefore & \\quad a_0=1 \\end{array}\\\\ &\\text { (ii) since, } \\vec{a} \\cdot \\hat{k}=\\gamma \\end{aligned}$</p>\n<p>$\\begin{aligned} & \\text { Now, } \\quad \\hat{k} \\times(\\hat{k} \\times \\vec{a})=(\\hat{k} \\cdot \\vec{a}) \\hat{k}-(\\hat{k} \\cdot \\hat{k}) \\cdot \\vec{a}=0 \\\\ & \\Rightarrow \\quad y \\hat{k}-(\\alpha \\hat{i}+\\beta \\hat{j}+y \\hat{k})=0 \\end{aligned}$</p>\n<p>$\\begin{array}{lrl} \\Rightarrow & -(\\alpha \\hat{i}+\\beta \\hat{j}) & =0 \\\\ \\Rightarrow & \\alpha=\\beta & =0 \\\\ \\text { Also } & \\alpha+\\beta+\\gamma & =2 \\\\ \\Rightarrow & \\gamma & =2 \\end{array}$</p>\n<p>$\\begin{aligned} &\\text { }\\\\ &\\begin{aligned} (iii) & \\left|\\int_0^1\\left(1-y^2\\right) d y\\right|+\\left|\\int_0^1\\left(y^2-1\\right) d y\\right| \\\\ & =2\\left|\\int_0^1\\left(1-y^2\\right) d y\\right|=\\frac{4}{3} \\\\ & \\left|\\int_0^1 \\sqrt{1-x} d x\\right|+\\left|\\int_{-1}^0 \\sqrt{1+x} d x\\right| \\\\ & =2 \\int_0^1 \\sqrt{1-x} d x \\\\ & =2 \\int_0^1 \\sqrt{x} d x \\end{aligned} \\end{aligned}$</p>\n<p>$=2 \\cdot \\frac{2}{3}\\left[x^{3 / 2}\\right]_0^1=\\frac{4}{3}$</p>\n<p>(concept)</p>\n<p>$\\because \\int_{-1}^0 \\sqrt{1+x}$</p>\n<p>Put $x=-t$</p>\n<p>$\\begin{aligned} \\Rightarrow \\quad d x= & -d t \\\\ & \\int_1^0 \\sqrt{1-t}(-d t) \\\\ = & \\int_0^1 \\sqrt{1-t} d t \\\\ = & \\int_1^1 \\sqrt{1-t} d x \\end{aligned}$</p>\n<p>(iv) $\\sin A \\sin B \\sin C+\\cos A \\cos B$</p>\n<p>$\\begin{aligned} & \\leq \\sin \\mathrm{A} \\sin \\mathrm{~B}+\\cos \\mathrm{A} \\cos \\mathrm{~B} \\\\ & \\leq \\cos (\\mathrm{A}-\\mathrm{B}) \\\\ & \\cos (\\mathrm{A}-\\mathrm{B}) \\geq 1 \\quad \\Rightarrow \\quad \\cos (\\mathrm{~A}-\\mathrm{B})=1 \\\\ & \\sin \\mathrm{C}=1 \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "gnbqFn9g7VauRiZx": {
+  "id": "gnbqFn9g7VauRiZx",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2006",
+  "paperTitle": "IIT-JEE 2006",
+  "year": 2006,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Vector Algebra",
+  "chapterId": "vector-algebra",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Scalar or Dot Product of Two Vectors and Its Applications",
+  "topicId": "scalar-or-dot-product-of-two-vectors-and-its-applications",
+  "concept": "Scalar or Dot Product of Two Vectors and Its Applications",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let $\\overrightarrow a  = \\widehat i + 2\\widehat j + \\widehat k,\\,\\overrightarrow b  = \\widehat i - \\widehat j + \\widehat k$  and $\\overrightarrow c  = \\widehat i + \\widehat j - \\widehat k.$ A vector in the plane of $\\overrightarrow a$ and $\\overrightarrow b$ whose projection on $\\overrightarrow c$  is ${1 \\over {\\sqrt 3 }},$  is ",
+  "options": [
+   {
+    "id": "A",
+    "text": "$4\\widehat i - \\widehat j + 4\\widehat k$ "
+   },
+   {
+    "id": "B",
+    "text": "$3\\widehat i + \\widehat j - 3\\widehat k$"
+   },
+   {
+    "id": "C",
+    "text": "$2\\widehat i + \\widehat j - 2\\widehat k$"
+   },
+   {
+    "id": "D",
+    "text": "$4\\widehat i + \\widehat j - 4\\widehat k$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$\\begin{aligned} \\vec{a} & =\\hat{i}+2 \\hat{j}+\\hat{k} \\\\ \\vec{b} & =\\hat{i}-\\hat{j}+\\hat{k} \\\\ \\vec{c} & =\\hat{i}-\\hat{j}-\\hat{k} \\end{aligned}$</p>\n<p><b>Step 1: Write the vector in the plane of $\\vec{a}$ and $\\vec{b}$</b></p>\n<p>Any vector in the plane made by $\\vec{a}$ and $\\vec{b}$ can be written as:</p>\n<p>$\\vec{r} = \\vec{a} + \\lambda \\vec{b}$</p>\n<p>Substituting the values:</p>\n<p>$\\vec{r} = (\\hat{i} + 2\\hat{j} + \\hat{k}) + \\lambda (\\hat{i} - \\hat{j} + \\hat{k})$</p>\n<p>$\\vec{r} = (1+\\lambda)\\hat{i} + (2-\\lambda)\\hat{j} + (1+\\lambda)\\hat{k}$</p>\n<p><b>Step 2: Use the projection condition</b></p>\n<p>The question asks for a vector whose projection onto $\\vec{c}$ is $\\frac{1}{\\sqrt{3}}$. The formula for the projection of $\\vec{r}$ on $\\vec{c}$ is:</p>\n<p>$\\frac{\\vec{r} \\cdot \\vec{c}}{|\\vec{c}|} = \\frac{1}{\\sqrt{3}}$</p>\n<p>First, find $|\\vec{c}|$:</p>\n<p>$\\vec{c} = \\hat{i} - \\hat{j} - \\hat{k}$ So, $|\\vec{c}| = \\sqrt{1^2 + (-1)^2 + (-1)^2} = \\sqrt{3}$</p>\n<p><b>Step 3: Calculate the dot product</b></p>\n<p>Find $\\vec{r} \\cdot \\vec{c}$:</p>\n<p>$\\left[ (1+\\lambda)\\hat{i} + (2-\\lambda)\\hat{j} + (1+\\lambda)\\hat{k} \\right] \\cdot (\\hat{i} - \\hat{j} - \\hat{k})$</p>\n<p>Multiply out each part:\n\n<br> $\\hat{i}$ part: $1+\\lambda$ <br> $-\\hat{j}$ part: $- (2-\\lambda)$ <br> $-\\hat{k}$ part: $- (1+\\lambda)$\n\n</p>\n<p>So, $(1+\\lambda) - (2-\\lambda) - (1+\\lambda)$\n\n</p>\n<p>Simplify:</p>\n<p>$(1+\\lambda) - 2 + \\lambda - 1 - \\lambda = 1+\\lambda - 2 + \\lambda - 1 - \\lambda$ </p>\n<p>Combine like terms:\n\n<br> $1 - 2 - 1 + \\lambda + \\lambda - \\lambda = -2 + \\lambda$\n\n</p>\n<p><b>Step 4: Set the projection equal to the given value and solve for $\\lambda$</b></p>\n<p> $\\frac{-2 + \\lambda}{\\sqrt{3}} = \\frac{1}{\\sqrt{3}}$\n\n</p>\n<p>Multiply both sides by $\\sqrt{3}$: $-2 + \\lambda = 1$\n\n</p>\n<p>So, $\\lambda = 3$\n\n</p>\n<p><b>Step 5: Find the required vector</b></p>\n<p>Plug $\\lambda = 3$ back into the vector expression:</p>\n<p> $\\vec{r} = (1+3)\\hat{i} + (2-3)\\hat{j} + (1+3)\\hat{k} = 4\\hat{i} - \\hat{j} + 4\\hat{k}$\n\n</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mguopnwd": {
+  "id": "mguopnwd",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2006",
+  "paperTitle": "IIT-JEE 2006",
+  "year": 2006,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Hyperbola",
+  "chapterId": "hyperbola",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Question Based on Basic Definition and Parametric Representation",
+  "topicId": "question-based-on-basic-definition-and-parametric-representation",
+  "concept": "Question Based on Basic Definition and Parametric Representation",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>If a hyperbola passes through the focus of the ellipse $\\frac{x^2}{25}+\\frac{y^2}{16}=1$ and its transverse and conjugate axes coincide with the major and minor axes of the ellipse, and the product of eccentricities is 1 , then</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>the equation of hyperbola is $\\frac{x^2}{9}-\\frac{y^2}{16}=1$</p> "
+   },
+   {
+    "id": "B",
+    "text": "<p>the equation of hyperbola is $\\frac{x^2}{9}-\\frac{y^2}{25}=1$</p> "
+   },
+   {
+    "id": "C",
+    "text": "<p>focus of hyperbola is $(5,0)$</p> "
+   },
+   {
+    "id": "D",
+    "text": "<p>focus of hyperbola is $(5 \\sqrt{3}, 0)$</p>"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>The equation of the ellipse is $\\frac{x^2}{25}+\\frac{y^2}{16}=1$. </p>\n<p>Here, the numbers 25 and 16 are the squares of the lengths of the axes. This means the semi-major axis $ a = 5 $ and the semi-minor axis $ b = 4 $.</p>\n<p><b>Step 1: Find the eccentricity of the ellipse.</b></p>\n<p>The eccentricity of an ellipse is given by the formula: $e = \\sqrt{1 - \\frac{b^2}{a^2}}$</p>\n<p>Let’s plug in the values: $ b^2 = 16 $, $ a^2 = 25 $</p>\n<p>So, $ e = \\sqrt{1 - \\frac{16}{25}} = \\sqrt{\\frac{9}{25}} = \\frac{3}{5} $</p>\n<p><b>Step 2: Find the focus of the ellipse.</b></p>\n<p>The foci are at $ (\\pm \\sqrt{a^2 - b^2}, 0) $.</p>\n<p>So, $ a^2 - b^2 = 25 - 16 = 9 $. Take square root: $ \\sqrt{9} = 3 $.</p>\n<p>This means the foci are at $ (\\pm 3, 0) $.</p>\n<p><b>Step 3: Eccentricity of the hyperbola.</b></p>\n<p>The problem tells us: Product of eccentricities is 1.</p>\n<p>The ellipse's eccentricity $ e_{ellipse} = \\frac{3}{5} $. Let $ e_{hyperbola} $ be the hyperbola's eccentricity.</p>\n<p>So, $ e_{hyperbola} \\times \\frac{3}{5} = 1 $.  $ e_{hyperbola} = \\frac{1}{\\frac{3}{5}} = \\frac{5}{3} $</p>\n<p><b>Step 4: Hyperbola passes through the focus (3, 0).</b></p>\n<p>Since the axes of the hyperbola match the ellipse, and it passes through (3, 0), write: $\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1$</p>\n<p>Plug in $ x = 3 $, $ y = 0 $:</p>\n<p>$\\frac{3^2}{a^2} - 0 = 1 \\implies \\frac{9}{a^2} = 1 \\implies a^2 = 9$</p>\n<p>So the hyperbola equation is: $\\frac{x^2}{9} - \\frac{y^2}{b^2} = 1$</p>\n<p><b>Step 5: Use the eccentricity formula for the hyperbola.</b></p>\n<p>For a hyperbola, eccentricity $ e_{hyperbola} = \\sqrt{1 + \\frac{b^2}{a^2}} $</p>\n<p>We know $ e_{hyperbola} = \\frac{5}{3} $, $ a^2 = 9 $. Set up the equation: </p>\n<p>$\\sqrt{1 + \\frac{b^2}{9}} = \\frac{5}{3}$</p>\n<p>Square both sides: $1 + \\frac{b^2}{9} = \\frac{25}{9}$</p>\n<p>So, $ b^2 = 16 $.</p>\n<p><b>Step 6: Final equation of the hyperbola.</b></p>\n<p>So, the hyperbola is $\\frac{x^2}{9} - \\frac{y^2}{16} = 1$ with $ a^2 = 9, b^2 = 16 $.</p>\n<p><b>Step 7: Find the foci of the hyperbola.</b></p>\n<p>The foci are at $ (\\pm \\sqrt{a^2 + b^2}, 0) $.</p>\n<p>Plug in $ a^2 = 9, b^2 = 16 $: $ \\sqrt{9 + 16} = \\sqrt{25} = 5 $.</p>\n<p>So, the foci are at $ (\\pm 5, 0) $.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ }
+}

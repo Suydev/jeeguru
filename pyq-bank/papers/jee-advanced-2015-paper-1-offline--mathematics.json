@@ -1,0 +1,900 @@
+{
+ "c4O5zBdos6LlUTh8": {
+  "id": "c4O5zBdos6LlUTh8",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2015-paper-1-offline",
+  "paperTitle": "JEE Advanced 2015 Paper 1 Offline",
+  "year": 2015,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Probability",
+  "chapterId": "probability",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Binomial Distribution",
+  "topicId": "binomial-distribution",
+  "concept": "Binomial Distribution",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "The minimum number of times a fair coin needs to be tossed, so that the probability of getting at least two heads is at least $0.96,$ is",
+  "options": [],
+  "correct": [],
+  "answer": "8",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 8
+  },
+  "solution": "<p>Let the coin is tossed $n$ times.</p>\n<p>$\\because p$ (at least 2 heads) $=1-[p$ (one heads) $+p$ (No heads)$\\}$</p>\n<p>As we know, by binominal probability theorem the probability of getting $r$ success in $n$ trials with $p$ being the probability of success and $q$ be the probability of failure, is given by ${ }^n \\mathrm{C}_r(p)^r(q)^{n-r}$.</p>\n<p>Let head be considered as the success and tail be the failure probability of getting head in a toss $=p=\\frac{1}{2}$ and probability of getting tail in a toss $=q=\\frac{1}{2}$</p>\n<p>$\\begin{aligned} & \\therefore \\mathrm{P}(\\text { one head })={ }^n \\mathrm{C}_1\\left(\\frac{1}{2}\\right)^1\\left(\\frac{1}{2}\\right)^{n-1} \\\\ & ={ }^n \\mathrm{C}_1\\left(\\frac{1}{2}\\right)^n \\\\ & \\Rightarrow \\mathrm{P} \\text { (one head) }=n\\left(\\frac{1}{2}\\right)^n \\\\ & \\text { Similarly, } \\mathrm{P}(\\text {No heads})={ }^n \\mathrm{C}_0\\left(\\frac{1}{2}\\right)^0\\left(\\frac{1}{2}\\right)^n \\\\ & \\Rightarrow \\mathrm{P}(\\text { No heads })=\\left(\\frac{1}{2}\\right)^n \\quad\\left\\{\\because n_{c_o}=1\\right\\} \\\\ & \\therefore \\mathrm{P} \\text { (at least } 2 \\text { heads) }=1-\\left\\{n\\left(\\frac{1}{2}\\right)^n+\\left(\\frac{1}{2}\\right)^n\\right\\} \\end{aligned}$</p>\n<p>$\\begin{aligned} & \\qquad=1-\\frac{(n+1)}{2^n} \\\\ & \\because P(\\text { at least } 2 \\text { heads }) \\geq 0.96 \\\\ & \\Rightarrow 1-\\frac{(n+1)}{2^n} \\geq 0.96 \\\\ & \\Rightarrow 0.04 \\geq \\frac{n+1}{2^n} \\\\ & \\Rightarrow \\frac{1}{25} \\geq \\frac{n+1}{2^n} \\\\ & \\Rightarrow \\frac{2^n}{n+1} \\geq 25 \\\\ & \\Rightarrow n \\geq 8 \\end{aligned}$</p>\n<p>So, the minimum number of times a fair coin to be tossed is 8.</p>\n<p>Hint:</p>\n<p>(i) P (at least 2 heads) $=1-\\{\\mathrm{P}$ (one head} + $\\mathrm{P}$(No heads)}</p>\n<p>(ii) Use binomial probability theorem and simplify it.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "O5LQAah1HJQl0wZ8": {
+  "id": "O5LQAah1HJQl0wZ8",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2015-paper-1-offline",
+  "paperTitle": "JEE Advanced 2015 Paper 1 Offline",
+  "year": 2015,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "3D Geometry",
+  "chapterId": "3d-geometry",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Plane in Space",
+  "topicId": "plane-in-space",
+  "concept": "Plane in Space",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 8.0,
+  "negMarks": 4.0,
+  "content": "In ${R^3},$ consider the planes $\\,{P_1}:y = 0$ and ${P_2}:x + z = 1.$ Let ${P_3}$ be the plane, different from ${P_1}$ and ${P_2}$, which passes through the intersection of ${P_1}$ and ${P_2}.$ If the distance of the point $(0,1, 0)$ from ${P_3}$ is $1$ and the distance of a point $\\left( {\\alpha ,\\beta ,\\gamma } \\right)$ from ${P_3}$ is $2,$ then which of the following relations is (are) true? ",
+  "options": [
+   {
+    "id": "A",
+    "text": "$2\\alpha  + \\beta  + 2\\gamma  + 2 = 0$ "
+   },
+   {
+    "id": "B",
+    "text": "$2\\alpha  - \\beta  + 2\\gamma  + 4 = 0$ "
+   },
+   {
+    "id": "C",
+    "text": "$2\\alpha  + \\beta  - 2\\gamma  - 10 = 0$ "
+   },
+   {
+    "id": "D",
+    "text": "$2\\alpha  - \\beta  + 2\\gamma  - 8 = 0$ "
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$\\begin{aligned} & \\text { Given, } \\mathrm{P}_1: y=0 \\quad \\text{... (i)}\\\\ & \\mathrm{P}_2: x+z-1=0 \\quad \\text{... (ii)} \\end{aligned}$</p>\n<p>Equation of plane $P_3$ passing through the intersection of plane $P_1$ and $P_2$ is given by</p>\n<p>$\\mathrm{P}_3: x+z-1+\\lambda y=0 \\quad \\text{... (iii)}$</p>\n<p>$\\because$ Distance of the point $(0,1,0)$ from $P_3$ is 1.</p>\n<p>$\\begin{aligned} & \\therefore \\quad\\left|\\frac{0+\\lambda+0-1}{\\sqrt{1^2+\\lambda^2+1^2}}\\right|=1 \\\\ & \\Rightarrow \\quad\\left|\\frac{\\lambda-1}{\\sqrt{2+\\lambda^2}}\\right|=1 \\\\ & \\Rightarrow \\quad(\\lambda-1)^2=1\\left(\\sqrt{2+\\lambda^2}\\right)^2 \\\\ & \\Rightarrow \\quad \\lambda^2+1-2 \\lambda=\\lambda^2+2 \\\\ & \\Rightarrow \\quad \\lambda=-\\frac{1}{2} \\\\ \\end{aligned}$</p>\n<p>Put the value of $\\lambda$ in equation (iii), we get</p>\n<p>$\\begin{aligned} & \\mathrm{P}_3: \\quad x+z-1-\\frac{1}{2} y=0 \\\\ & \\Rightarrow \\quad 2 x-y+2 z-2=0 \\end{aligned}$</p>\n<p>$\\because$ Distance of a point $(\\alpha, \\beta, \\gamma)$ from $\\mathrm{P}_3$ is 2</p>\n<p>$\\begin{array}{ll} \\therefore & \\left|\\frac{2 \\alpha-\\beta+2 \\gamma-2}{\\sqrt{2^2+1^2+2^2}}\\right|=2 \\\\ \\Rightarrow & \\left|\\frac{2 \\alpha-\\beta+2 \\gamma-2}{3}\\right|=2 \\\\ \\Rightarrow & 2 \\alpha-\\beta+2 \\gamma-2= \\pm 6 \\\\ \\Rightarrow & 2 \\alpha-\\beta+2 \\gamma=8 \\text { or }-4 \\\\ \\Rightarrow & 2 \\alpha-\\beta+2 \\gamma-8=0 \\text { or } 2 \\alpha-\\beta+2 \\gamma+4=0 \\end{array}$</p>\n<p>Hint :</p>\n<p>(i) Equation of plane passing through the intersection of two plane $P_1$ and $P_2$ is given by $\\mathrm{P}_1+\\lambda \\mathrm{P}_2=0$; where $\\lambda$ is a constant.</p>\n<p>(ii) Distance of a point $\\left(x_1 y_1 z_1\\right)$ from plane $a x +b y+c z+d=0$ is $\\left|\\frac{a x_1+b y_1+c z_1+d}{\\sqrt{a^2+b^2+c^2}}\\right|$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "g52duQ6hZWJpTXsm": {
+  "id": "g52duQ6hZWJpTXsm",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2015-paper-1-offline",
+  "paperTitle": "JEE Advanced 2015 Paper 1 Offline",
+  "year": 2015,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "3D Geometry",
+  "chapterId": "3d-geometry",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Lines and Plane",
+  "topicId": "lines-and-plane",
+  "concept": "Lines and Plane",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 8.0,
+  "negMarks": 4.0,
+  "content": "In ${R^3},$  let $L$ be a straight lines passing through the origin. Suppose that all the points on $L$ are at a constant distance from the two planes ${P_1}:x + 2y - z + 1 = 0$ and ${P_2}:2x - y + z - 1 = 0.$ Let $M$ be the locus of the feet of the perpendiculars drawn from the points on $L$ to the plane ${P_1}.$  Which of the following points lie (s) on $M$?",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\left( {0, - {5 \\over 6}, - {2 \\over 3}} \\right)$ "
+   },
+   {
+    "id": "B",
+    "text": "$\\left( { - {1 \\over 6}, - {1 \\over 3},{1 \\over 6}} \\right)$ "
+   },
+   {
+    "id": "C",
+    "text": "$\\left( { - {5 \\over 6},0,{1 \\over 6}} \\right)$ "
+   },
+   {
+    "id": "D",
+    "text": "$\\left( { - {1 \\over 3},0,{2 \\over 3}} \\right)$ "
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Let the equation of the line passing through the origin be $\\mathrm{L}: \\frac{x}{l}=\\frac{y}{m}=\\frac{z}{n}\\quad \\text{... (i)}$</p>\n<p>Given, planes</p>\n<p>$\\begin{aligned} & \\mathrm{P}_1: x+2 y-z+1=0 \\quad \\text{... (ii)}\\\\ & \\mathrm{P}_2: 2 x-y+z-1=0 \\quad \\text{... (iii)} \\end{aligned}$</p>\n<p>since, all the points on $\\mathrm{L}$ are at a constant distance from the planes $\\mathrm{P}_1$ and $\\mathrm{P}_2$</p>\n<p>$\\therefore$ Line $\\mathrm{L}$ is perpendicular to normal of plane $\\mathrm{P}_1$ and $\\mathrm{P}_2$</p>\n<p>As we know if two lines are perpendicular then the sum of products of their respective direction ratios is zero.</p>\n<p>$\\begin{aligned} & \\Rightarrow l+2 m-n=0 \\ldots \\ldots . \\text { (iv) } \\quad \\left\\{\\because L \\perp P_1\\right\\}\\\\ & \\Rightarrow 2 l-m+n=0 \\ldots \\ldots . \\text { (v) } \\quad \\left\\{\\because L \\perp P_2\\right\\} \\end{aligned}$</p>\n<p>On solving equation (iv) and equation (v), we get</p>\n<p>$\\frac{l}{1}=\\frac{m}{-3}=\\frac{n}{-5}$</p>\n<p>$\\therefore \\quad$ Equation of line L is $\\frac{x}{1}=\\frac{y}{-3}=\\frac{z}{-5}$</p>\n<p>Let any point on L is $\\mathrm{A}(k,-3 k,-5 k)$</p>\n<p>Now foot of perpendicular from $A$ to plane $P_1$ is given by</p>\n<p>$\\begin{aligned} & \\frac{x-k}{1}=\\frac{y+3 k}{2}=\\frac{z+5 k}{-1}=-\\frac{(k-6 k+5 k+1)}{1^2+2^2+1^2} \\\\ \\Rightarrow \\quad & \\frac{x-k}{1}=\\frac{y+3 k}{2}=\\frac{z+5 k}{-1}=-\\frac{1}{6} \\\\ \\Rightarrow \\quad & x=k-\\frac{1}{6}, y=-3 k-\\frac{1}{3}, z=-5 k+\\frac{1}{6} \\end{aligned}$</p>\n<p>So, coordinates of foot of perpendicular is $\\left(k-\\frac{1}{6},-3 k-\\frac{1}{3},-5 k+\\frac{1}{6}\\right)$</p>\n<p>For $k=0$, foot of perpendicular $\\left(-\\frac{1}{6},-\\frac{1}{3}, \\frac{1}{6}\\right)$</p>\n<p>For $k=\\frac{1}{6}$, foot of perpendicular $\\left(0,-\\frac{5}{6},-\\frac{2}{3}\\right)$</p>\n<p>Hint :</p>\n<p>(i) since all points on L are at constant distance from the planes $\\mathrm{P}_1$ and $\\mathrm{P}_2$. So line $L$ is perpendicular to normal of $P_1$ and $P_2$.</p>\n<p>(ii) Find equation of line L using above condition and assume any point on L .</p>\n<p>(iii) Use coordinates of foot of perpendicular drawn from a point $\\left(x_1 y_1 z_1\\right)$ to the plane $a x+b y+c z+d=0$ is given by</p>\n<p>$\\frac{x-x_1}{a}=\\frac{y-y_1}{b}=\\frac{z-z_1}{c}=-\\frac{a x_1+b y_1+c z_1+d}{a^2+b^2+c^2}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l1392lfz": {
+  "id": "1l1392lfz",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2015-paper-1-offline",
+  "paperTitle": "JEE Advanced 2015 Paper 1 Offline",
+  "year": 2015,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Limits, Continuity and Differentiability",
+  "chapterId": "limits-continuity-and-differentiability",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Differentiability",
+  "topicId": "differentiability",
+  "concept": "Differentiability",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 8.0,
+  "negMarks": 4.0,
+  "content": "<p>Let $g:R \\to R$ be a differentiable function with $g(0) = 0$, $g'(0) = 0$ and $g'(1) \\ne 0$. Let</p>\n<p>$f(x) = \\left\\{ {\\matrix{    {{x \\over {|x|}}g(x),} & {x \\ne 0}  \\cr     {0,} & {x = 0}  \\cr   } } \\right.$</p>\n<p>and $h(x) = {e^{|x|}}$ for all $x \\in R$. Let $(f\\, \\circ \\,h)(x)$ denote $f(h(x))$ and $(h\\, \\circ \\,f)(x)$ denote $f(f(x))$. Then which of the following is (are) true?</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "f is differentiable at x = 0."
+   },
+   {
+    "id": "B",
+    "text": "h is differentiable at x = 0."
+   },
+   {
+    "id": "C",
+    "text": "$f\\, \\circ \\,h$ is differentiable at x = 0."
+   },
+   {
+    "id": "D",
+    "text": "$h\\, \\circ \\,f$ is differentiable at x = 0."
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Rewrite f as</p>\n<p>$f(x) = \\left\\{ {\\matrix{    {g(x),} & {x > 0}  \\cr     0 & {x = 0}  \\cr     { - g(x),} & {x < 0}  \\cr   } } \\right.$</p>\n<p>We have, $f'(x) = \\left\\{ {\\matrix{    {g'(x),} & {x > 0}  \\cr     { - g'(x),} & {x < 0}  \\cr   } } \\right.$</p>\n<p>At x = 0</p>\n<p>$f'(0) = \\mathop {\\lim }\\limits_{h \\to 0} {{f(0 + h) - f(0)} \\over h}$</p>\n<p>$= \\mathop {\\lim }\\limits_{h \\to 0} {{g(h) - 0} \\over h}$</p>\n<p>$= \\mathop {\\lim }\\limits_{h \\to 0} {{g(h) - g(0)} \\over h} = g'(0)$</p>\n<p>$f'(x) = \\left\\{ {\\matrix{    {g'(x),} & {x \\ge 0}  \\cr     { - g'(x),} & {x < 0}  \\cr   } } \\right.$</p>\n<p>f is differentiable at x = 0.</p>\n<p>$\\therefore$ Option (a) is correct.</p>\n<p>(b) $h(x) = {e^{|x|}} = \\left\\{ {\\matrix{    {{e^x},} & {x \\ge 0}  \\cr     {{e^{ - x}},} & {x < 0}  \\cr   } } \\right.$</p>\n<p>$\\Rightarrow h'(x) = \\left\\{ {\\matrix{    {{e^x},} & {x \\ge 0}  \\cr     { - {e^{ - x}},} & {x < 0}  \\cr   } } \\right.$</p>\n<p>$\\Rightarrow h'({0^ + }) = 1$</p>\n<p>and $h'({0^ - }) =  - 1$</p>\n<p>So, h(x) is not differentiable at x = 0.</p>\n<p>$\\therefore$ Option (b) is not correct.</p>\n<p>(c) $(foh)(x) = f\\{ h(x)\\}$, as $h(x) > 0$</p>\n<p>$= \\left\\{ {\\matrix{    {g({e^x}),} & {x \\ge 0}  \\cr     {g({e^{ - x}}),} & {x < 0}  \\cr   } } \\right.$</p>\n<p>$\\Rightarrow (foh)'(x) = \\left\\{ {\\matrix{    {{e^x}g'({e^x}),} & {x \\ge 0}  \\cr     { - {e^x}g'({e^{ - x}}),} & {x < 0}  \\cr   } } \\right.$</p>\n<p>$\\Rightarrow (foh)'({0^ + }) = g'(1),(foh)'({0^ - })$</p>\n<p>$=  - g'(1)$</p>\n<p>So, $(hof)(x)$ is not differentiable at</p>\n<p>$x = 0$.</p>\n<p>$\\therefore$ Option (c) is not correct.</p>\n<p>(d) $(hof)(x) = {e^{\\left| {f(x)} \\right|}} = \\left\\{ {\\matrix{    {{e^{\\left| {g(x)} \\right|}},} & {x \\ne 0}  \\cr     {{e^0} = 1,} & {x = 0}  \\cr   } } \\right.$</p>\n<p>Now, $(hof)'(0) = \\mathop {\\lim }\\limits_{h \\to 0} {{{e^{\\left| {g(x)} \\right|}} - 1} \\over x}$</p>\n<p>$= \\mathop {\\lim }\\limits_{h \\to 0} {{{e^{\\left| {g(x)} \\right|}} - 1} \\over {|g(x)|}}\\,.\\,{{|g(x)|} \\over x}$</p>\n<p>$= \\mathop {\\lim }\\limits_{h \\to 0} {{{e^{\\left| {g(x)} \\right|}} - 1} \\over {|g(x)|}}\\,.\\,\\mathop {\\lim }\\limits_{h \\to 0} {{\\left| {g(x)| - 0} \\right|} \\over {|x|}}\\,.\\mathop {\\lim }\\limits_{h \\to 0} {{|x|} \\over x}$</p>\n<p>$= 1\\,.\\,g'(0)\\,.\\,\\mathop {\\lim }\\limits_{h \\to 0} {{|x|} \\over x}$</p>\n<p>= 0, as g'(0) = 0</p>\n<p>$\\therefore$ Option (d) is correct.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l139pcbu": {
+  "id": "1l139pcbu",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2015-paper-1-offline",
+  "paperTitle": "JEE Advanced 2015 Paper 1 Offline",
+  "year": 2015,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Functions",
+  "chapterId": "functions",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Range",
+  "topicId": "range",
+  "concept": "Range",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 8.0,
+  "negMarks": 4.0,
+  "content": "<p>Let $f(x) = \\sin \\left( {{\\pi  \\over 6}\\sin \\left( {{\\pi  \\over 2}\\sin x} \\right)} \\right)$ for all $x \\in R$ and g(x) = ${{\\pi  \\over 2}\\sin x}$ for all x$\\in $R. Let $(f \\circ g)(x)$ denote f(g(x)) and $(g \\circ f)(x)$ denote g(f(x)). Then which of the following is/are true?</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "Range of f is $\\left[ { - {1 \\over 2},{1 \\over 2}} \\right]$."
+   },
+   {
+    "id": "B",
+    "text": "Range of f $\\circ$ g is $\\left[ { - {1 \\over 2},{1 \\over 2}} \\right]$."
+   },
+   {
+    "id": "C",
+    "text": "$\\mathop {\\lim }\\limits_{x \\to 0} {{f(x)} \\over {g(x)}} = {\\pi  \\over 6}$."
+   },
+   {
+    "id": "D",
+    "text": "There is an x$\\in $R such that (g $\\circ$ f)(x) = 1."
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>(a) $f(x) = \\sin \\left[ {{\\pi  \\over 6}\\sin \\left( {{\\pi  \\over 2}\\sin x} \\right)} \\right],\\,x \\in R$</p>\n<p>$= \\sin \\left( {{\\pi  \\over 6}\\sin \\theta } \\right),\\,\\theta  \\in \\left[ { - {\\pi  \\over 2},{\\pi  \\over 2}} \\right]$,</p>\n<p>where, $\\theta  = {\\pi  \\over 2}\\sin x$</p>\n<p>$= \\sin \\alpha ,\\alpha  \\in \\left[ { - {\\pi  \\over 6},{\\pi  \\over 6}} \\right]$,</p>\n<p>where, $\\alpha  = {\\pi  \\over 6}\\sin \\theta$</p>\n<p>$\\therefore$ $f(x) \\in \\left[ { - {1 \\over 2},{1 \\over 2}} \\right]$</p>\n<p>Hence, range of $f(x) \\in \\left[ { - {1 \\over 2},{1 \\over 2}} \\right]$</p>\n<p>So, option (a) is correct.</p>\n<p>(b) $f\\{ g(x)\\}  = f(t),t \\in \\left[ { - {\\pi  \\over 2},{\\pi  \\over 2}} \\right]$</p>\n<p>$\\Rightarrow f(t) \\in \\left[ { - {1 \\over 2},{1 \\over 2}} \\right]$</p>\n<p>$\\therefore$ Option (b) is correct.</p>\n<p>(c) $\\mathop {\\lim }\\limits_{x \\to 0} {{f(x)} \\over {g(x)}}$</p>\n<p>$= \\mathop {\\lim }\\limits_{x \\to 0} {{\\sin \\left[ {{\\pi  \\over 6}\\sin \\left( {{\\pi  \\over 2}\\sin x} \\right)} \\right]} \\over {{\\pi  \\over 2}(\\sin x)}}$</p>\n<p>$= \\mathop {\\lim }\\limits_{x \\to 0} {{\\sin \\left[ {{\\pi  \\over 6}\\sin \\left( {{\\pi  \\over 2}\\sin x} \\right)} \\right]} \\over {{\\pi  \\over 6}\\sin \\left( {{\\pi  \\over 2}\\sin x} \\right)}}\\,.\\,{{{\\pi  \\over 6}\\sin \\left( {{\\pi  \\over 2}\\sin x} \\right)} \\over {\\left( {{\\pi  \\over 2}\\sin x} \\right)}}$</p>\n<p>$= 1 \\times {\\pi  \\over 6} \\times 1 = {\\pi  \\over 6}$</p>\n<p>$\\therefore$ Option (c) is correct.</p>\n<p>(d) $g\\{ f(x)\\}  = 1$</p>\n<p>$\\Rightarrow {\\pi  \\over 2}\\sin \\{ f(x)\\}  = 1$</p>\n<p>$\\Rightarrow \\sin \\{ f(x)\\}  = {2 \\over \\pi }$ ..... (i)</p>\n<p>But, $f(x) \\in \\left[ { - {1 \\over 2},{1 \\over 2}} \\right] \\subset \\left[ { - {\\pi  \\over 6},{\\pi  \\over 6}} \\right]$</p>\n<p>$\\therefore$ $\\sin \\{ f(x)\\}  \\in \\left[ { - {1 \\over 2},{1 \\over 2}} \\right]$ ..... (ii)</p>\n<p>$\\Rightarrow \\sin \\{ f(x)\\}  \\ne {2 \\over \\pi }$, [from Eqs. (i) and (ii)]</p>\n<p>i.e. No solution.</p>\n<p>$\\therefore$ Option (d) is not correct.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "btiQQt4Qmc90K1X0": {
+  "id": "btiQQt4Qmc90K1X0",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2015-paper-1-offline",
+  "paperTitle": "JEE Advanced 2015 Paper 1 Offline",
+  "year": 2015,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Differential Equations",
+  "chapterId": "differential-equations",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Formation of Differential Equations",
+  "topicId": "formation-of-differential-equations",
+  "concept": "Formation of Differential Equations",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 8.0,
+  "negMarks": 4.0,
+  "content": "Consider the family of all circles whose centres lie on the straight line $y=x,$ If this family of circle is represented by the differential equation $Py'' + Qy' + 1 = 0,$ where $P, Q$ are functions of $x,y$ and $y'$ $\\left( {here\\,\\,\\,y' = {{dy} \\over {dx}},y'' = {{{d^2}y} \\over {d{x^2}}}} \\right)$ then which of the following statements is (are) true?",
+  "options": [
+   {
+    "id": "A",
+    "text": "$P = y + x$ "
+   },
+   {
+    "id": "B",
+    "text": "$\\,P = y - x$ "
+   },
+   {
+    "id": "C",
+    "text": "$\\,P + Q = 1 - x + y + y' + {\\left( {y'} \\right)^2}$ "
+   },
+   {
+    "id": "D",
+    "text": "$\\,P - Q = 1 - x + y - y' - {\\left( {y'} \\right)^2}$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Let equation of circle whose centre lie on straight line $y=x$ be <br/><br/>$(x-k)^2+(y-k)^2=r^2~~~~...(i)$<br/><br/> Differentiating the above equation w.r.t. $x$, we get<br/><br/> $\\begin{aligned} & 2(x-k)+2(y-k) y^{\\prime}=0 \\\\\\\\ \\Rightarrow & x+y y^{\\prime}=k\\left(1+y^{\\prime}\\right)~~~~~...(ii) \\\\\\\\ \\Rightarrow & k=\\frac{x+y y^{\\prime}}{1+y^{\\prime}} \\end{aligned}$<br/><br/> Differentiating the eq. (ii) w.r.t. $x$, we get<br/><br/> $\\begin{aligned} & \\Rightarrow 1+y y^{\\prime \\prime}+\\left(y^{\\prime}\\right)^2=k y^{\\prime \\prime} \\quad\\left\\{\\because(u v)^{\\prime}=u v^{\\prime}+v u^{\\prime}\\right\\} \\\\\\\\ & \\Rightarrow 1+y y^{\\prime \\prime}+\\left(y^{\\prime}\\right)^2=\\left(\\frac{x+y y^{\\prime}}{1+y^{\\prime}}\\right) y^{\\prime \\prime} \\\\\\\\ & \\Rightarrow 1+y y^{\\prime \\prime}+\\left(y^{\\prime}\\right)^2+y^{\\prime}+y y^{\\prime} y^{\\prime \\prime}+\\left(y^{\\prime}\\right)^3 \\\\\\\\ & =x y^{\\prime \\prime}+y y^{\\prime} y^{\\prime \\prime} \\\\\\\\ & \\Rightarrow y^{\\prime \\prime}(y-x)+\\left(y^{\\prime}\\right)^2\\left(1+y^{\\prime}\\right)+1+y^{\\prime}=0 \\\\\\\\ & \\Rightarrow y^{\\prime \\prime}(y-x)+y^{\\prime}\\left(y^{\\prime}+\\left(y^{\\prime}\\right)^2+1\\right)+1=0 \\end{aligned}$<br/><br/> Comparing the above equation with $p y^{\\prime \\prime}+\\mathrm{Q} y^{\\prime}$ $+1=0$, we get<br/><br/> $\\begin{aligned} & P=y-x \\text { and } \\mathrm{Q}=y^{\\prime}+\\left(y^{\\prime}\\right)^2+1 \\\\\\\\ \\therefore & P+Q=1-x+y+y^{\\prime}+\\left(y^{\\prime}\\right)^2 \\end{aligned}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "7cqpk4GW4l4W5g3Q": {
+  "id": "7cqpk4GW4l4W5g3Q",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2015-paper-1-offline",
+  "paperTitle": "JEE Advanced 2015 Paper 1 Offline",
+  "year": 2015,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Differential Equations",
+  "chapterId": "differential-equations",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Linear Differential Equations",
+  "topicId": "linear-differential-equations",
+  "concept": "Linear Differential Equations",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 8.0,
+  "negMarks": 4.0,
+  "content": "Let $y(x)$ be a solution of the differential equation <br>$\\left( {1 + {e^x}} \\right)y' + y{e^x} = 1.$ \n<br>If $y(0)=2$, then which of the following statement is (are) true?",
+  "options": [
+   {
+    "id": "A",
+    "text": "$y(-4)=0$"
+   },
+   {
+    "id": "B",
+    "text": "$y(-2)=0$"
+   },
+   {
+    "id": "C",
+    "text": "$y(x)$ has a critical point in the interval $(-1, 0)$"
+   },
+   {
+    "id": "D",
+    "text": "$y(x)$ has no critical point in the interval $(-1,0)$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Given: $\\left(1+e^x\\right) y^{\\prime}+y e^x=1$</p>\n<p>$\\left(1+e^x\\right) \\frac{d y}{d x}+y e^x=1$</p>\n<p>$\\frac{d y}{d x}+\\frac{e^x}{1+e^x} y=\\frac{1}{1+e^x}$, which is liner differential equation in $y$.</p>\n<p>Comparing above equation with $\\frac{d y}{d x}+\\mathrm{P} y=Q$, we get $Q$, we get</p>\n<p>$\\begin{aligned} \\quad \\mathrm{P} & =\\frac{e^x}{1+e^x} \\text { and } \\mathrm{Q}=\\frac{1}{1+e^x} \\\\ \\text { So, I.F. } & =e^{\\int \\mathrm{P} \\cdot d x} \\\\ \\text { I.F. } & =e^{\\int \\frac{e^x}{1+e^x} d x} \\\\ \\text { I.F. } & =e^{\\ln \\left(1+e^x\\right)} \\end{aligned}$</p>\n<p>$\\left\\{\\because \\int \\frac{f^{\\prime}(x)}{f(x)} d x=\\ln f(x)\\right\\}$</p>\n<p>$\\text { I.F }=1+e^x$</p>\n<p>So, solution of given differential equation is given by</p>\n<p>$y \\text { (I.F.) }=\\int \\text { Q.(I.F.) } d x$</p>\n<p>$\\begin{aligned} y \\cdot\\left(1+e^x\\right) & =\\int \\frac{1}{1+e^x} \\cdot\\left(1+e^x\\right) d x \\\\ y\\left(1+e^x\\right) & =\\int 1 d x \\\\ y\\left(1+e^x\\right) & =x+\\mathrm{C} \\\\ \\because \\quad y(0) & =2 \\\\ \\Rightarrow \\quad 2\\left(1+e^0\\right) & =0+\\mathrm{C} \\\\ c & =4 \\end{aligned}$</p>\n<p>So, $y(x)=\\frac{x+4}{1+e^x}\\quad \\text{... (i)}$</p>\n<p>Put $x=-4$ in the equation, we get</p>\n<p>$y(-4)=0$</p>\n<p>Put $x=-2$ in the above equation (i), we get</p>\n<p>$y(-2)=\\frac{2}{1+e^{-2}} \\neq 0$</p>\n<p>For critical points, $y^{\\prime}=0$</p>\n<p>From e.q, (i), $y\\left(1+e^x\\right)=x+4$</p>\n<p>Differentiating the above equation w.r.t. $x$, we get</p>\n<p>$\\begin{aligned} y^{\\prime}\\left(1+e^x\\right)+y\\left(e^x\\right) & =1 \\\\ 0\\left(1+e^x\\right)+y e^x & =1 \\quad \\left\\{\\because y^{\\prime}=0\\right\\} \\\\ y e^x-1 & =0 \\end{aligned}$</p>\n<p>$\\quad \\begin{aligned} \\text { Now, } \\text { let } g(x) & =y e^x-1 \\\\ g(x) & =\\frac{(x+4) e^x}{1+e^x}-1 \\\\ g(x) & =\\frac{(x+3) e^x-1}{1+e^x} \\end{aligned}$</p>\n<p>$\\text { Now, } \\quad g(-1)=\\frac{2 e^{-1}-1}{1+e^{-1}}=\\frac{2-e}{1+e}<0 \\quad \\{\\because e=2 \\cdot 7 \\cdot 8\\}$</p>\n<p>$\\text { And, } \\quad g(0)=\\frac{3 e^0-1}{1+e^0}=1>0$</p>\n<p>So, there exists one value of $x$ in $(-1,0)$ for which</p>\n<p>$\\begin{aligned} g(x) & =0 \\\\ \\Rightarrow \\quad y^{\\prime} & =0 \\end{aligned}$</p>\n<p>There exist a critical point of $y(x)$ in $(-1,0)$</p>\n<p>Hint :</p>\n<p>(i) Use solution of liner differential equation</p>\n<p>$\\begin{aligned} \\frac{d y}{d x}+\\mathrm{P} y & =\\mathrm{Q} \\text { is given by } \\\\ y \\text { (I.F.) } & =\\int \\mathrm{Q} \\cdot \\text { (I.F) } d x, \\text { where I.F }=e^{\\int p \\cdot d x} \\end{aligned}$</p>\n<p>(ii) For critical points, $y^{\\prime}=0$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "wN9PfwCXNUoVEEJW": {
+  "id": "wN9PfwCXNUoVEEJW",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2015-paper-1-offline",
+  "paperTitle": "JEE Advanced 2015 Paper 1 Offline",
+  "year": 2015,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Parabola",
+  "chapterId": "parabola",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Locus",
+  "topicId": "locus",
+  "concept": "Locus",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "Let the curve $C$ be the mirror image of the parabola ${y^2} = 4x$ with respect to the line $x+y+4=0$. If $A$ and $B$ are the points of intersection of $C$ with the line $y=-5$, then the distance between $A$ and $B$ is ",
+  "options": [],
+  "correct": [],
+  "answer": "4",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 4
+  },
+  "solution": "<p>Let, P($t^{2}$, 2t) be any point on the parabola $y^{2}$ = 4x. C be the mirror image of the parabola $y^{2}$ = 4x with respect to the line UV : x + y + 4 = 0.</p>\n<p><img src=\"img/e73cd1cc5f3810bba8d0.webp\"></p>\n<p>The curve C cuts the line KL : y = $-$5 at A and B.</p>\n<p>Let, B($\\alpha$, $\\beta$) be the image of the point P($t^{2}$, 2t).</p>\n<p>Clearly, PB $\\bot$ UV and PQ = QB.</p>\n<p>$\\therefore$ ${{\\alpha  - {t^2}} \\over {\\beta  - 2t}} \\times ( - 1) =  - 1$</p>\n<p>or, $\\alpha  - {t^2} = \\beta  - 2t$ ...... (1)</p>\n<p>The point of intersection of the lines UV and KL is R.</p>\n<p>Let us join P and R.</p>\n<p>From $\\Delta $PQR and $\\Delta $BQR,</p>\n<p>(i) BQ = PQ [$\\because$ B is the image of P]</p>\n<p>(ii) $\\angle $PQR = $\\angle $RQB = 90$^\\circ$ [$\\because$ PB $\\bot$ UV]</p>\n<p>(iii) QR common</p>\n<p>$\\therefore$ $\\Delta $PQR $\\cong$ $\\Delta $BQR [by SAS congruence criterion]</p>\n<p>$\\therefore$ $\\angle $QRP = $\\angle $BRQ [CPCT]</p>\n<p>$\\because$ slope of x + y + 4 = 0 is $-$1,</p>\n<p>$\\therefore$ $\\angle $UTO = 135$^\\circ$</p>\n<p>$\\therefore$ $\\angle $OTR = 45$^\\circ$</p>\n<p>Again, X'X || KL and UV transversal.</p>\n<p>$\\therefore$ $\\angle $OTR = $\\angle $TRB = 45$^\\circ$ $\\therefore$ $\\angle $BRQ = $\\angle $QRP = 45$^\\circ$</p>\n<p>$\\therefore$ $\\angle $PRB = 90$^\\circ$ $\\therefore$ PR $\\bot$ KL</p>\n<p>$\\therefore$ coordinates of R are ($t^{2}$, $\\beta$).</p>\n<p>$\\because$ the point R lies on KL,</p>\n<p>$\\therefore$ $\\beta$ = $-$5</p>\n<p>Again, the point R lies on the straight line x  + y + 4 = 0.</p>\n<p>$\\therefore$ $t^{2}$ + $\\beta$ + 4 = 0</p>\n<p>or, $t^{2}$ $-$ 5 + 4 = 0 [$\\because$ $\\beta$ = $-$5]</p>\n<p>or, $t^{2}$ = 1 or, t = $\\pm$ 1</p>\n<p>when t = 1, $\\beta$ = $-$5, then (1) $\\Rightarrow$ $\\alpha$ $-$ 1 = $-$ 5 $-$ 2 or $\\alpha$ = $-$6</p>\n<p>when, t = $-$1, $\\beta$ = $-$5, then (1) $\\Rightarrow$ $\\alpha$ $-$ 1 = $-$ 5 + 2 or, $\\alpha$ = $-$2</p>\n<p>So, the coordinates of A and B are ($-$6, $-$5) and ($-$2, $-$5) respectively.</p>\n<p>$\\therefore$ AB = 4 units</p>\n<p>So, the distance between A and B is 4 units.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "EslVT9KMSkQHOpCb": {
+  "id": "EslVT9KMSkQHOpCb",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2015-paper-1-offline",
+  "paperTitle": "JEE Advanced 2015 Paper 1 Offline",
+  "year": 2015,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Parabola",
+  "chapterId": "parabola",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Normal to Parabola",
+  "topicId": "normal-to-parabola",
+  "concept": "Normal to Parabola",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "If the normals of the parabola ${y^2} = 4x$ drawn at the end points of its latus rectum are tangents to the circle ${\\left( {x - 3} \\right)^2} + {\\left( {y + 2} \\right)^2} = {r^2}$, then the value of ${r^2}$ is ",
+  "options": [],
+  "correct": [],
+  "answer": "2",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 2
+  },
+  "solution": "<p>Given: A parabola $y^2=4 x$</p>\n<p>Comparing the given equation of parabola with the standard equation of parabola $y^2=4 a x$, we get $a=1$</p>\n<p>Also, the end points of latus Rectum are $(a, \\pm 2 a)$</p>\n<p>$\\Rightarrow$ The end points of latus rectum are $(1,2)$ and $(1,-2)$</p>\n<p>Also we know that the equation of normal to the parabola at point</p>\n<p>$\\begin{aligned} & & \\left(a m^2,-2 a m\\right) \\text { is } y & =m x-2 a m-a m^3 \\\\ \\Rightarrow & & \\left(a m^2,-2 a m\\right) & =(1,2) \\\\ \\Rightarrow & & \\left(m^2,-2 m\\right) & =(1,2) \\\\ \\Rightarrow & & m^2 & =1 \\text { and } m=-1 \\\\ \\Rightarrow & & m & =-1 \\end{aligned}$</p>\n<p>So, the equation of the normal at $(1,2)$ is,</p>\n<p>$\\begin{aligned} & & y & =(-1) x-2(1)(-1)-(1)(-1)^3 \\\\ \\Rightarrow & & y & =-x+3 \\\\ \\Rightarrow & & x+y-3 & =0 \\end{aligned}$</p>\n<p>As the normal is tangent to the circle $(x-3)^2+ (y+2)^2=r^2$</p>\n<p>$\\Rightarrow$ The perpendicular distance of the tangent from the centre of the circle is equal to the radius of the circle.</p>\n<p>Now, comparing the equation of the circle with the general form of the circle we get Coordinates of centre $\\equiv(3,-2)$</p>\n<p>$\\Rightarrow$ Perpendicular distance from $(3,-2)$ to $x+y-3=r$</p>\n<p>$\\begin{array}{rrr} \\Rightarrow & \\left|\\frac{3+(-2)-3}{\\sqrt{1^2+1^2}}\\right| & =r \\\\ \\Rightarrow & \\frac{2}{\\sqrt{2}}=r \\\\ \\Rightarrow & r^2=2 \\end{array}$</p>\n<p>Hint :</p>\n<p>(i) The equation of the normal to the parabola at point $\\left(a m^2,-2 a m\\right)$ is $y=m x-2 a m-a m^3$.</p>\n<p>(ii) The perpendicular distance of a point $(h, k)$ from the line $a x+b y+c=o$ is $\\left|\\frac{a h+b k+c}{\\sqrt{a^2+b^2}}\\right|$ units.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "jLEMan7vk1oZijTY": {
+  "id": "jLEMan7vk1oZijTY",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2015-paper-1-offline",
+  "paperTitle": "JEE Advanced 2015 Paper 1 Offline",
+  "year": 2015,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Parabola",
+  "chapterId": "parabola",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Position of Point and Chord Joining of Two Points",
+  "topicId": "position-of-point-and-chord-joining-of-two-points",
+  "concept": "Position of Point and Chord Joining of Two Points",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 8.0,
+  "negMarks": 4.0,
+  "content": "Let $P$ and $Q$ be distinct points on the parabola ${y^2} = 2x$ such that a circle with $PQ$ as diameter passes through the vertex $O$ of the parabola. If $P$ lies in the first quadrant and the area of the triangle $\\Delta OPQ$  is ${3\\sqrt 2 ,}$ then which of the following is (are) the coordinates of $P$?",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\left( {4,2\\sqrt 2 } \\right)$ "
+   },
+   {
+    "id": "B",
+    "text": "$\\left( {9,3\\sqrt 2 } \\right)$"
+   },
+   {
+    "id": "C",
+    "text": "$\\left( {{1 \\over 4},{1 \\over {\\sqrt 2 }}} \\right)$ "
+   },
+   {
+    "id": "D",
+    "text": "$\\left( {1,\\sqrt 2 } \\right)$ "
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Let $P\\left( {{{t_1^2} \\over 2},{t_1}} \\right)$ and $Q\\left( {{{t_2^2} \\over 2},{t_2}} \\right)$ be two distinct points on the parabola ${y^2} = 2x$.</p>\n<p>The circle with PQ as diameter passes through the vertex O(0, 0) of the parabola.</p>\n<p><img src=\"img/b28844e677ea7071fb34.webp\"></p>\n<p>Clearly, PO $\\bot$ OQ</p>\n<p>So, slope of PO $\\times$ slope of OQ = $-$1</p>\n<p>or, ${{{t_1} - 0} \\over {{{t_1^2} \\over 2} - 0}} \\times {{{t_2} - 0} \\over {{{t_2^2} \\over 2} - 0}} =  - 1$ <br><br>or, ${2 \\over {{t_1}}} \\times {2 \\over {{t_2}}} =  - 1$</p>\n<p>or, ${t_1}{t_2} =  - 4$</p>\n<p>By question, area of $\\Delta OPQ = 3\\sqrt 2$</p>\n<p>or, ${1 \\over 2}\\left| {\\matrix{    0 & 0 & 1  \\cr     {{{t_1^2} \\over 2}} & {{t_1}} & 1  \\cr     {{{t_2^2} \\over 2}} & {{t_2}} & 1  \\cr   } } \\right| = 3\\sqrt 2$ <br><br>or, ${1 \\over 2}\\left| {{{t_1^2{t_2}} \\over 2} - {{{t_1}t_2^2} \\over 2}} \\right| = 3\\sqrt 2$</p>\n<p>or, $\\left| {{t_1}{t_2}} \\right|\\left| {{t_1} - {t_2}} \\right| = 12\\sqrt 2$</p>\n<p>or, $\\left| {{t_1} + {4 \\over {{t_1}}}} \\right| = 3\\sqrt 2$ [$\\because$ ${t_1}{t_2} =  - 4$]</p>\n<p>or, ${t_1} + {4 \\over {{t_1}}} = 3\\sqrt 2$ [$\\because$ P lies in first quadrant]</p>\n<p>or, $t_1^2 - 3\\sqrt 2 {t_1} + 4 = 0$</p>\n<p>or, ${t_1} = {{3\\sqrt 2  \\pm \\sqrt {18 - 4 \\times 1 \\times 4} } \\over 2}$</p>\n<p>$= {{3\\sqrt 2  \\pm \\sqrt 2 } \\over 2}$</p>\n<p>$= 2\\sqrt 2 ,\\sqrt 2$</p>\n<p>$\\therefore$ coordinates of $P = (4,2\\sqrt 2 )$ or $(1,\\sqrt 2 )$.</p>\n<p>Therefore, (A) and (D) are correct options.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l137w1wv": {
+  "id": "1l137w1wv",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2015-paper-1-offline",
+  "paperTitle": "JEE Advanced 2015 Paper 1 Offline",
+  "year": 2015,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Matrices and Determinants",
+  "chapterId": "matrices-and-determinants",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Symmetric and Skew Symmetric Matrices",
+  "topicId": "symmetric-and-skew-symmetric-matrices",
+  "concept": "Symmetric and Skew Symmetric Matrices",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 8.0,
+  "negMarks": 4.0,
+  "content": "<p>Let X and Y be two arbitrary, 3 $\\times$ 3, non-zero, skew-symmetric matrices and Z be an arbitrary 3 $\\times$ 3, non-zero, symmetric matrix. Then which of the following matrices is(are) skew symmetric?</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$Y^{3}Z^{4}$ $-$ $Z^{4}Y^{3}$"
+   },
+   {
+    "id": "B",
+    "text": "$X^{44}$ + $Y^{44}$"
+   },
+   {
+    "id": "C",
+    "text": "$X^{4}Z^{3}$ $-$ $Z^{3}X^{4}$"
+   },
+   {
+    "id": "D",
+    "text": "$X^{23}$ + $Y^{23}$"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Given,</p>\n<p>${X^T} =  - X,{Y^T} =  - Y,{Z^T} = Z$</p>\n<p>(a) Let $P = {Y^3}{Z^4} - {Z^4}{Y^3}$</p>\n<p>Then, ${P^T} = {({Y^3}{Z^4})^T} - {({Z^4}{Y^3})^T}$</p>\n<p>$= {({Z^T})^4}{({Y^T})^3} - {({Y^T})^3}{({Z^T})^4}$</p>\n<p>$=  - {Z^4}{Y^3} + {Y^3}{Z^4} = P$</p>\n<p>$\\therefore$ P is symmetric matrix.</p>\n<p>(b) Let $P = {X^{44}} + {Y^{44}}$</p>\n<p>Then, ${P^T} = {({X^T})^{44}} + {({Y^T})^{44}}$</p>\n<p>$= {X^{44}} + {Y^{44}} = P$</p>\n<p>$\\therefore$ P is symmetric matrix.</p>\n<p>(c) Let $P = {X^4}{Z^3} - {Z^3}{X^4}$</p>\n<p>Then, ${P^T} = {({X^4}{Z^3})^T} - {({Z^3}{X^4})^T}$</p>\n<p>$= {({Z^T})^3}{({X^T})^4} - {({X^T})^4}{({Z^T})^3}$</p>\n<p>$= {Z^3}{X^4} - {X^4}{Z^3}$</p>\n<p>$=  - P$</p>\n<p>$\\therefore$ P is skew-symmetric matrix.</p>\n<p>(d) Let $P = {X^{23}} + {Y^{23}}$</p>\n<p>Then, ${P^T} = {({X^T})^{23}} + {({Y^T})^{23}}$</p>\n<p>$=  - {X^{23}} - {Y^{23}}$</p>\n<p>$=  - P$</p>\n<p>$\\therefore$ P is skew-symmetric matrix.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l138cbrb": {
+  "id": "1l138cbrb",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2015-paper-1-offline",
+  "paperTitle": "JEE Advanced 2015 Paper 1 Offline",
+  "year": 2015,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Matrices and Determinants",
+  "chapterId": "matrices-and-determinants",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Expansion of Determinant",
+  "topicId": "expansion-of-determinant",
+  "concept": "Expansion of Determinant",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 8.0,
+  "negMarks": 4.0,
+  "content": "<p>Which of the following values of $\\alpha$ satisfy the equation</p>\n<p>$\\left| {\\matrix{    {{{(1 - \\alpha )}^2}} & {{{(1 + 2\\alpha )}^2}} & {{{(1 + 3\\alpha )}^2}}  \\cr     {{{(2 + \\alpha )}^2}} & {{{(2 + 2\\alpha )}^2}} & {{{(2 + 3\\alpha )}^2}}  \\cr     {{{(3 + \\alpha )}^2}} & {{{(3 + 2\\alpha )}^2}} & {{{(3 + 3\\alpha )}^2}}  \\cr   } } \\right| =  - 648\\alpha$ ?</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$-$4"
+   },
+   {
+    "id": "B",
+    "text": "9"
+   },
+   {
+    "id": "C",
+    "text": "$-$9"
+   },
+   {
+    "id": "D",
+    "text": "4"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$\\left| {\\matrix{    {{{(1 - \\alpha )}^2}} & {{{(1 + 2\\alpha )}^2}} & {{{(1 + 3\\alpha )}^2}}  \\cr     {{{(2 + \\alpha )}^2}} & {{{(2 + 2\\alpha )}^2}} & {{{(2 + 3\\alpha )}^2}}  \\cr     {{{(3 + \\alpha )}^2}} & {{{(3 + 2\\alpha )}^2}} & {{{(3 + 3\\alpha )}^2}}  \\cr   } } \\right| =  - 648\\alpha$</p>\n<p>Applying ${R_3} \\to {R_3} - {R_2},{R_2} \\to {R_2},{R_1}$, we get</p>\n<p>$\\left| {\\matrix{    {{{(1 - \\alpha )}^2}} & {{{(1 + 2\\alpha )}^2}} & {{{(1 + 3\\alpha )}^2}}  \\cr     {3 + 2\\alpha } & {3 + 4\\alpha } & {3 + 6\\alpha }  \\cr     {5 + 2\\alpha } & {5 + 4\\alpha } & {5 + 6\\alpha }  \\cr   } } \\right| =  - 648\\alpha$</p>\n<p>Applying ${R_3} \\to {R_3} - {R_2}$, we get</p>\n<p>$\\left| {\\matrix{    {{{(1 - \\alpha )}^2}} & {{{(1 + 2\\alpha )}^2}} & {{{(1 + 3\\alpha )}^2}}  \\cr     {3 + 2\\alpha } & {3 + 4\\alpha } & {3 + 6\\alpha }  \\cr     2 & 2 & 2  \\cr   } } \\right| =  - 648\\alpha$</p>\n<p>Applying ${C_3} \\to {C_3} - {C_2},{C_2} \\to {C_2} - {C_1}$, we get</p>\n<p>$\\left| {\\matrix{    {{{(1 - \\alpha )}^2}} & {{{(1 + 2\\alpha )}^2}} & {{{(1 + 3\\alpha )}^2}}  \\cr     {3 + 2\\alpha } & {2\\alpha } & {2\\alpha }  \\cr     2 & 0 & 0  \\cr   } } \\right| =  - 648\\alpha$</p>\n<p>Expanding, $2{\\alpha ^2}(3\\alpha  + 2) - 2{\\alpha ^2}(5\\alpha  + 2) =  - 324\\alpha$</p>\n<p>$\\Rightarrow  - 4{\\alpha ^3} =  - 324\\alpha  \\Rightarrow \\alpha ({\\alpha ^2} - 81) = 0$</p>\n<p>$\\therefore$ $\\alpha  = 0, - 9,9$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "XYz8GbNjz90xIw8C": {
+  "id": "XYz8GbNjz90xIw8C",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2015-paper-1-offline",
+  "paperTitle": "JEE Advanced 2015 Paper 1 Offline",
+  "year": 2015,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Definite Integration",
+  "chapterId": "definite-integration",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Properties of Definite Integration",
+  "topicId": "properties-of-definite-integration",
+  "concept": "Properties of Definite Integration",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "Let $f:R \\to R$ be a function defined by <br>$f\\left( x \\right) = \\left\\{ {\\matrix{    {\\left[ x \\right],} & {x \\le 2}  \\cr     {0,} & {x > 2}  \\cr   } } \\right.$  where $\\left[ x \\right]$ is the greatest integer less than or equal to $x$, if $I = \\int\\limits_{ - 1}^2 {{{xf\\left( {{x^2}} \\right)} \\over {2 + f\\left( {x + 1} \\right)}}dx,}$ then the value of $(4I-1)$ is ",
+  "options": [],
+  "correct": [],
+  "answer": "0",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 0
+  },
+  "solution": "<p>Given: $f: \\mathrm{R} \\rightarrow \\mathrm{R} f(x)=\\left\\{\\begin{aligned} {[x], } & x \\leq 2 \\\\ o, & x>2\\end{aligned}\\right.$</p>\n<p>$\\text { And } \\quad I=\\int_\\limits{-1}^2 \\frac{x f\\left(x^2\\right)}{2+f(x+1)} d x$</p>\n<p>So, $f\\left(x^2\\right)=\\left\\{\\begin{array}{cl} {\\left[x^2\\right],} & x^2 \\leq 2, \\quad x \\in[-\\sqrt{2}, \\sqrt{2} \\\\ 0, & x^2>2, \\quad x \\in(-\\infty,-\\sqrt{2}) \\cup(\\sqrt{2}, \\infty) \\end{array}\\right.$</p>\n<p>$\\text { And } f(x+1)=\\left\\{\\begin{array}{cll} {[x+1],} & x+1 \\leq 2, & x \\leq 1 \\\\ 0, & x+1>2, & x>1 \\end{array}\\right.$</p>\n<p>$\\text { So, } \\mathrm{I}=\\int_\\limits{-1}^0 \\frac{x f\\left[x^2\\right]}{2+f(x+1)} d x+\\int_\\limits0^1 \\frac{x f\\left(x^2\\right)}{2+f(x+1)} d x +\\int_\\limits1^{\\sqrt{2}} \\frac{x f\\left(x^2\\right)}{2+f(x+1)} d x+\\int_\\limits2^2 \\frac{x f\\left(x^2\\right)}{2+f(x+1)} d x$</p>\n<p>$\\Rightarrow \\mathrm{I}=\\int_\\limits{-1}^0 \\frac{x\\left[x^2\\right]}{2+[x+1]} d x+\\int_\\limits0^1 \\frac{x\\left[x^2\\right]}{2+[x+1]} d x+\\int_\\limits1^{\\sqrt{2}} \\frac{x\\left[x^2\\right]}{2+0} d x +\\int_\\limits{\\sqrt{2}}^2 \\frac{x \\cdot 0}{2+0} d x$</p>\n<p>$\\Rightarrow \\mathrm{I}=\\int_\\limits{-1}^0 \\frac{x\\left[x^2\\right]}{2+[x+1]} d x+\\int_\\limits0^1 \\frac{x\\left[x^2\\right]}{2+[x+1]} d x+\\int_\\limits1^{\\sqrt{2}} \\frac{x\\left[x^2\\right]}{2} d x$</p>\n<p>Using the property of greatest integer function, For $x \\in(-1,0),[x+1]=0$ and $\\left[x^2\\right]=0$ and, For $x \\in(0,1),[x+1]=1$ and $\\left[x^2\\right]=0$ and, For $x \\in(1, \\sqrt{2}),\\left[x^2\\right]=1$</p>\n<p>$\\begin{aligned} & \\Rightarrow \\quad \\mathrm{I}=\\int_{-1}^0 \\frac{x .0}{2+0} d x+\\int_0^1 \\frac{x .0}{2+1} d x+\\int_\\limits1^{\\sqrt{2}} \\frac{x .1}{2} d x \\\\ & \\Rightarrow \\quad \\mathrm{I}=\\int_1^{\\sqrt{2}} \\frac{x}{2} d x \\\\ & \\Rightarrow \\quad \\mathrm{I}=\\frac{1}{2}\\left[\\frac{x^2}{2}\\right]_1^{\\sqrt{2}} \\\\ & \\Rightarrow \\quad \\mathrm{I}=\\frac{1}{2}\\left[\\frac{2}{2}-\\frac{1}{2}\\right] \\\\ & \\Rightarrow \\quad \\mathrm{I}=\\frac{1}{4} \\\\ & \\Rightarrow \\quad 4 \\mathrm{I}=1 \\\\ & \\Rightarrow 4 \\mathrm{I}-1=0 \\\\ \\end{aligned}$</p>\n<p>Hint:</p>\n<p>(i) Find $f\\left(x^2\\right)$ and $f(x+1)$ using composite function.</p>\n<p>(ii) Split the given integral using the property of the greatest integer function.</p>\n<p>(iii) Find the value of the definite integral using, if $\\int g(x) d x=\\mathrm{G}(x) \\Rightarrow \\int_a^b g(x) d x=[\\mathrm{G}(b)-\\mathrm{G}(a)]$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "O6cXuO73vhQNousq": {
+  "id": "O6cXuO73vhQNousq",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2015-paper-1-offline",
+  "paperTitle": "JEE Advanced 2015 Paper 1 Offline",
+  "year": 2015,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Vector Algebra",
+  "chapterId": "vector-algebra",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Scalar or Dot Product of Two Vectors and Its Applications",
+  "topicId": "scalar-or-dot-product-of-two-vectors-and-its-applications",
+  "concept": "Scalar or Dot Product of Two Vectors and Its Applications",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 8.0,
+  "negMarks": 4.0,
+  "content": "<p>Match the following : </p>\n<table>   <tr>     <th>Column I</th>     <th>Column II</th>   </tr>   <tr>     <td>       <b>(A)</b>       In $ \\mathbb{R}^2 $, if the magnitude of the projection vector of the vector       $ \\alpha \\hat{i} + \\beta \\hat{j} $ on       $ \\sqrt{3}\\hat{i} + \\hat{j} $       is $ \\sqrt{3} $ and if       $ \\alpha = 2 + \\sqrt{3}\\beta $,       then possible value(s) of       $ |\\alpha| $       is (are)     </td>     <td>$(P)\\ 1$</td>   </tr>   <tr>     <td>       <b>(B)</b>       Let $ \\alpha $ and $ b $ be real numbers such that the function       <br><br>       $       f(x)=       \\begin{cases}       -3\\alpha x^2-2, & x<1 \\\\[4pt]       bx+\\alpha^2, & x\\ge 1       \\end{cases}       $       is differentiable for all       $ x \\in \\mathbb{R} $.       Then possible value(s) of       $ \\alpha $       is (are)     </td>     <td>$(Q)\\ 2$</td>   </tr>   <tr>     <td>       <b>(C)</b>       Let $ \\omega \\ne 1 $ be a complex cube root of unity. If       $       (3-3\\omega+2\\omega^2)^{4n+3}       +(2+3\\omega-3\\omega^2)^{4n+3}       +(-3+2\\omega+3\\omega^2)^{4n+3}=0,       $       then possible value(s) of $ n $ is (are)     </td>     <td>$(R)\\ 3$</td>   </tr>   <tr>     <td>       <b>(D)</b>       Let the harmonic mean of two positive real numbers       $ a $ and $ b $       be $ 4 $. If $ q $ is a positive real number such that       $       a,\\ 5,\\ q,\\ b       $       is an arithmetic progression, then the value(s) of       $       |q-a|       $       is (are)     </td>     <td>$(S)\\ 4$</td>   </tr>   <tr>     <td></td>     <td>$(T)\\ 5$</td>   </tr>\n\n</table> ",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\left( A \\right) \\to p, q;\\,\\,\\left( B \\right) \\to p,q;\\,\\,\\left( C \\right) \\to p,q,s,t;\\,\\,\\left( D \\right) \\to q,t$ "
+   },
+   {
+    "id": "B",
+    "text": "$\\left( A \\right) \\to q;\\,\\,\\left( B \\right) \\to q;\\,\\,\\left( C \\right) \\to p,q,s,t;\\,\\,\\left( D \\right) \\to q,t$ "
+   },
+   {
+    "id": "C",
+    "text": "$\\left( A \\right) \\to q;\\,\\,\\left( B \\right) \\to p,q;\\,\\,\\left( C \\right) \\to p,t;\\,\\,\\left( D \\right) \\to q,t$ "
+   },
+   {
+    "id": "D",
+    "text": "$\\left( A \\right) \\to q;\\,\\,\\left( B \\right) \\to p,q;\\,\\,\\left( C \\right) \\to p,q,s,t;\\,\\,\\left( D \\right) \\to q$ "
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<b>Option (A)</b>: Let $\\vec{a}=\\alpha \\hat{i}+\\beta \\hat{j}$ and $\\vec{b}=\\sqrt{3} \\hat{i}+\\hat{j}$. <br/><br/>Therefore, the magnitude of projection of $\\vec{a}$ on $\\vec{b}$ is<br/><br/> $\\begin{aligned} &\\vec{b}=\\frac{|\\vec{a} \\cdot \\vec{b}|}{|\\vec{b}|} \\\\\\\\ &=\\frac{|\\sqrt{3} \\alpha+\\beta|}{\\sqrt{3+1}}=\\sqrt{3} \\\\\\\\ &\\Rightarrow \\sqrt{3} \\alpha+\\beta= \\pm 2 \\sqrt{3} \\\\\\\\ &\\Rightarrow \\sqrt{3}(2+\\sqrt{3} \\beta)+\\beta= \\pm 2 \\sqrt{2} \\\\\\\\ &\\Rightarrow \\beta=0 \\text { or } \\beta=-\\sqrt{3} \\Rightarrow \\alpha=2 \\text { or } \\alpha=-1 \\\\\\\\ &\\Rightarrow|\\alpha|=2 \\text { or } 1 \\end{aligned}$<br/><br/> Hence, $(\\mathrm{A}) \\rightarrow(\\mathrm{P}),(\\mathrm{Q})$.<br/><br/>\n<b>Option (B)</b>: $f(x)=\\left\\{\\begin{array}{r}-3 a x^2-2, x<1 \\\\ b x+a^2, x>1\\end{array}\\right.$<br/><br/> Since $f(x)$ is differentiable $\\forall x \\in \\mathbb{R}$, we have $f\\left(1^{-}\\right)=f\\left(1^{+}\\right)$<br/><br/> $\\begin{aligned} &\\Rightarrow-3 a-2  =b+a^2 \\\\\\\\ &\\Rightarrow a^2+3 a+2 =-b \\\\\\\\ &\\Rightarrow(a+2)(a+1)  =-b  \\quad\\quad...(1) \\end{aligned}$<br/><br/> Also, $f^{\\prime}(x)=\\left\\{\\begin{array}{cc}-6 a x ; & x<1 \\\\ b ; & x>1\\end{array}\\right.$<br/><br/> $=f^{\\prime}\\left(1^{-}\\right)=f^{\\prime}\\left(1^{+}\\right)$<br/><br/> $\\Rightarrow \\quad-6 a=b \\quad\\quad...(2)$<br/><br/> Therefore, from Eqs. (1) and (2), we get (2) $a^2+3 a+2$ $=6 a$<br/><br/> $\\Rightarrow a=1 \\text { or } a=2$<br/><br/> Hence, (B) $\\rightarrow(\\mathrm{P})$, (Q).<br/><br/> Also,<br/><br/> $\\begin{aligned} &f^{\\prime}(x)  =\\left\\{\\begin{array}{cc}\n-6 a x, & x<1 \\\\ b, & x \\geq 1 \\end{array}\\right. \\\\\\\\ &\\Rightarrow f^{\\prime}\\left(1^{-}\\right) =f^{\\prime}\\left(1^{+}\\right) \\\\\\\\ &\\Rightarrow-6 a =b \\\\\\\\ &f^{\\prime}\\left(1^{-}\\right) =f^{\\prime}\\left(1^{+}\\right), a^2+3 a+2=6 a \\\\\\\\ &\\Rightarrow a =1 \\text { or } a=2 \\end{aligned}$<br/><br/> Hence, $(\\mathrm{B}) \\rightarrow(\\mathrm{P}),(\\mathrm{Q})$<br/><br/> $\\begin{aligned} & \\mathbb{\\text {Option (C): }}\\left(3-3 \\omega+2 \\omega^2\\right)^{4 x+3}+\\left(2+3 \\omega-3 \\omega^2\\right)^{4 x+3}+ \\\\\\\\ & \\left(-3+2 \\omega+3 \\omega^2\\right)^{4 x+3}=0 \\\\\\\\ & \\Rightarrow\\left[1-3 \\omega+2\\left(1+\\omega^2\\right)\\right]^{4 x+3}+\\left[2(1+\\omega)+\\omega-3 \\omega^2\\right]+ \\\\\\\\ & {\\left[-3+\\omega^2+2\\left(\\omega+\\omega^2\\right)\\right]^{4 x+3}=0} \\end{aligned}$<br/><br/> $\\begin{aligned} & \\Rightarrow {[1-3 \\omega-2 \\omega]^{4 x+3}+\\left[-5 \\omega^2+\\omega\\right]^{4 x+3} } \\\\\\\\ & \\quad \\quad\\left(\\omega^2\\right)^{4 x+3}(1-5 \\omega)^{4 x+3}=0 \\\\\\\\ & \\Rightarrow(1-5 \\omega)^{4 x+3}\\left(1+\\omega^n+\\omega^{2 x}\\right)=0 \\\\\\\\ & \\Rightarrow \\omega(1-5 \\omega)^{4 x+3} \\neq 0 \\\\\\\\ & \\Rightarrow 1+\\omega^x+\\omega^{2 x}=0 \\\\\\\\ & \\Rightarrow x=3 k+1 \\text { or } x=3 k+2 ; k \\in \\mathbb{Z} \\\\\\\\ & \\Rightarrow x \\in\\{1,2,4,5\\} \\end{aligned}$<br/><br/> Hence, $(\\mathrm{C}) \\rightarrow(\\mathrm{P}),(\\mathrm{Q}),(\\mathrm{S}),(\\mathrm{T})$.<br/><br/>\n<b>Option (D)</b>: HM of $a$ and $b=\\frac{2 a b}{a+b}=4$, where $a, b>0$. Now, $a, 5, q, b$ are in AP, where $q>0$.<br/><br/> $\\begin{gathered} \\Rightarrow a+b=5+q \\\\\\\\ \\Rightarrow \\frac{a b}{2}=5+q ~~~~~~~~(1) \\end{gathered}$<br/><br/> Also<br/><br/> $\\begin{aligned} &a+q= 10 \\text { and } q=\\frac{5+b}{2} ~~~~~~~~(2)\\\\\\\\ & \\Rightarrow b=2 q-5(3) \\end{aligned}$<br/><br/> Therefore, from Eqs. (1), (2) and (3), $a=\\frac{5}{2}$ or $a=6$.<br/><br/> $\\Rightarrow q=\\frac{15}{2} \\text { or } 4 \\Rightarrow|q-a|=5 \\text { or } 2$<br/><br/> Hence, (D) $\\rightarrow$ (Q), (T).",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "kHzNXsnWeduwrvnI": {
+  "id": "kHzNXsnWeduwrvnI",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2015-paper-1-offline",
+  "paperTitle": "JEE Advanced 2015 Paper 1 Offline",
+  "year": 2015,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Application of Integration",
+  "chapterId": "application-of-integration",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Area Under Simple Curves in Standard Forms",
+  "topicId": "area-under-simple-curves-in-standard-forms",
+  "concept": "Area Under Simple Curves in Standard Forms",
+  "type": "integer",
+  "difficulty": "hard",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "Let $F\\left( x \\right) = \\int\\limits_x^{{x^2} + {\\pi  \\over 6}} {2{{\\cos }^2}t\\left( {dt} \\right)}$ for all $x \\in R$ and $f:\\left[ {0,{1 \\over 2}} \\right] \\to \\left[ {0,\\infty } \\right]$ be a continuous function. For $a \\in \\left[ {0,{1 \\over 2}} \\right],\\,$ $F'(a)+2$ is the area of the region bounded by $x=0, y=0, y=f(x)$ and $x=a,$ then $f(0)$ is",
+  "options": [],
+  "correct": [],
+  "answer": "3",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 3
+  },
+  "solution": "<p>$\\text { Given, } f(x)=\\int_\\limits x^{x^2+\\frac{\\pi}{6}} 2 \\cos ^2 t d t \\forall x \\in \\mathrm{R}$</p>\n<p>$\\text { As we know, if } \\mathrm{I}(x)=\\int_\\limits{g(x)}^{h(x)} \\phi(t) d t \\text {, then }$</p>\n<p>$\\mathrm{I}^{\\prime}(x)=\\phi\\{h(x)\\} h^{\\prime}(x)-\\phi\\{g(x)\\} g^{\\prime}(x)$</p>\n<p>$\\Rightarrow f(x)=2\\left\\{\\cos \\left(x^2+\\frac{\\pi}{6}\\right)\\right\\}^2 \\cdot \\frac{d}{d x}\\left(x^2+\\frac{\\pi}{6}\\right) -2 \\cos ^2 x \\cdot \\frac{d x}{d x}$</p>\n<p>$\\Rightarrow f(x)=4 x\\left\\{\\cos \\left(x^2+\\frac{\\pi}{6}\\right)\\right\\}^2-2 \\cos ^2 x$</p>\n<p>Putting $x=a$ in the above equation, we get</p>\n<p>$f(a)=4 a\\left\\{\\cos \\left(a^2+\\frac{\\pi}{6}\\right)\\right\\}^2-2 \\cos ^2 a$</p>\n<p>Also, the area of the region bounded by $x=0$,</p>\n<p>$\\begin{aligned} & y=0, y=f(x) \\text { and } x=a \\text { is } \\int_0^a f(x) d x \\\\ & \\Rightarrow f(a)+2=\\int_\\limits0^a f(x) d x \\\\ & \\Rightarrow 4 a\\left\\{\\cos \\left(a^2+\\frac{\\pi}{6}\\right)\\right\\}^2-2 \\cos ^2 a+2=\\int_\\limits0^a f(x) d x \\end{aligned}$</p>\n<p>Differentiating above equation w.r.t. a, we get</p>\n<p>$\\begin{aligned} \\Rightarrow & -4 a \\cdot 2 \\cos \\left(a^2+\\frac{\\pi}{6}\\right) \\cdot \\sin \\left(a^2+\\frac{\\pi}{6}\\right) \\\\ & 2 a+4\\left\\{\\cos \\left(a^2+\\frac{\\pi}{6}\\right)\\right\\}^2 \\\\ & -4 \\cos a(-\\sin a)=f(a) \\\\ \\Rightarrow & -8 a^2 \\sin \\left(2 a^2+\\frac{\\pi}{3}\\right)+4\\left\\{\\cos \\left(a^2+\\frac{\\pi}{6}\\right)\\right\\}^2 \\\\ & +2 \\sin 2 a=f(a)\\{\\because 2 \\sin x \\cos x=\\sin 2 x\\} \\end{aligned}$</p>\n<p>Putting $a=0$ in the above equation, we get.</p>\n<p>$\\begin{aligned} & 0+4 \\cos ^2\\left(\\frac{\\pi}{6}\\right)+2 \\sin (0)=f(0) \\\\ \\Rightarrow & f(0)=4\\left(\\frac{\\sqrt{3}}{2}\\right)^2 \\quad\\left\\{\\because \\cos \\frac{\\pi}{6}=\\frac{\\sqrt{3}}{2}\\right\\} . \\\\ \\Rightarrow & f(0)=3 \\end{aligned}$</p>\n<p>(i) Use if $I(x)=\\int_\\limits{g(x)}^{h(x)} \\phi(t) d t$, then $\\mathrm{I}^{\\prime}(x)=\\phi\\{h(x)\\} h^{\\prime}(x)-\\phi\\left\\{g(x) g^{\\prime}(x)\\right.$</p>\n<p>(ii) Use the area of the region bounded by $x=0, y=0, y=g(x)$ and $x=k$ is $\\int_\\limits0^k g(x) d x$</p>\n<p>(iii) Use the product rule of differentiation for further simplification.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "8z9UkvSItvYKB22d": {
+  "id": "8z9UkvSItvYKB22d",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2015-paper-1-offline",
+  "paperTitle": "JEE Advanced 2015 Paper 1 Offline",
+  "year": 2015,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Vector Algebra",
+  "chapterId": "vector-algebra",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Scalar or Dot Product of Two Vectors and Its Applications",
+  "topicId": "scalar-or-dot-product-of-two-vectors-and-its-applications",
+  "concept": "Scalar or Dot Product of Two Vectors and Its Applications",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 8.0,
+  "negMarks": 4.0,
+  "content": "Let $\\Delta PQR$ be a triangle. Let $\\vec a = \\overrightarrow {QR} ,\\vec b = \\overrightarrow {RP}$ and $\\overrightarrow c  = \\overrightarrow {PQ} .$ If $\\left| {\\overrightarrow a } \\right| = 12,\\,\\,\\left| {\\overrightarrow b } \\right| = 4\\sqrt 3 ,\\,\\,\\,\\overrightarrow b .\\overrightarrow c  = 24,$ then which of the following is (are) true? ",
+  "options": [
+   {
+    "id": "A",
+    "text": "${{{{\\left| {\\overrightarrow c } \\right|}^2}} \\over 2} - \\left| {\\overrightarrow a } \\right| = 12$ "
+   },
+   {
+    "id": "B",
+    "text": "${{{{\\left| {\\overrightarrow c } \\right|}^2}} \\over 2} + \\left| {\\overrightarrow a } \\right| = 30$"
+   },
+   {
+    "id": "C",
+    "text": "$\\left| {\\overrightarrow a  \\times \\overrightarrow b  + \\overrightarrow c  \\times \\overrightarrow a } \\right| = 48\\sqrt 3$ "
+   },
+   {
+    "id": "D",
+    "text": "$\\overrightarrow a .\\overrightarrow b  =  - 72$ "
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "For a triangle, we have $\\vec{a}+\\vec{b}+\\vec{c}=\\overrightarrow{0}$<br><br><img src=\"img/b227f8ba3deedbda36f8.webp\"><br> $\\begin{aligned} & \\Rightarrow \\vec{a}=-(\\vec{b}+\\vec{c}) \\\\\\\\ & \\Rightarrow|\\vec{a}|^2=|\\vec{b}|^2+|\\vec{c}|^2+2 \\vec{b} \\cdot \\vec{c} \\\\\\\\ & \\Rightarrow|\\vec{a}|^2=48+|\\vec{c}|^2+48 \\\\\\\\ & \\Rightarrow|\\vec{c}|^2=|\\vec{a}|^2-96=144-96 \\\\\\\\ & \\Rightarrow|\\vec{c}|^2=48 \\\\\\\\ & \\Rightarrow|\\vec{c}|=\\sqrt{48}=4 \\sqrt{3} \\end{aligned}$<br><br> Therefore, $\\frac{|\\vec{c}|^2}{2}-|\\vec{a}|=24-12=12$<br><br> Option (A) is correct.<br><br> $\\frac{|\\vec{c}|^2}{2}+|\\vec{a}|=24+12=36$<br><br> Also, $\\quad \\vec{a}+\\vec{b}=-\\vec{c} \\Rightarrow \\vec{a} \\cdot \\vec{b}=-72$<br><br> From Eq. (1), we get<br><br> $\\begin{aligned} & \\vec{a} \\times \\vec{a}=-(\\vec{a} \\times \\vec{b}+\\vec{a} \\times \\vec{c}) \\Rightarrow \\vec{a} \\times \\vec{b}=\\vec{c} \\times \\vec{a} \\\\\\\\ & |\\vec{a} \\times \\vec{b}+\\vec{a} \\times \\vec{c}|=|2(\\vec{a} \\times \\vec{b})|=2|\\vec{a}||\\vec{b}| \\sin \\theta \\\\\\\\ & =96 \\sqrt{3} \\sqrt{1-\\left(\\frac{-72}{48 \\sqrt{3}}\\right)^2} \\\\\\\\ & =96 \\sqrt{3} \\sqrt{1-\\left(\\frac{\\sqrt{3}}{12}\\right)^2}=48 \\sqrt{3} \\end{aligned}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "tkyxA1IeabBIeQmY": {
+  "id": "tkyxA1IeabBIeQmY",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2015-paper-1-offline",
+  "paperTitle": "JEE Advanced 2015 Paper 1 Offline",
+  "year": 2015,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Trigonometric Functions & Equations",
+  "chapterId": "trigonometric-functions-and-equations",
+  "chapterGroup": "trigonometry",
+  "unit": "Trigonometry",
+  "topic": "Solving Trigonometric Equations",
+  "topicId": "solving-trigonometric-equations",
+  "concept": "Solving Trigonometric Equations",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "The number of distinct solutions of the equation <br/><br/> ${5 \\over 4}{\\cos ^2}\\,2x + {\\cos ^4}\\,x + {\\sin ^4}\\,x + {\\cos ^6}\\,x + {\\sin ^6}\\,x\\, = \\,2$<br/><br/> in the interval $\\left[ {0,\\,2\\pi } \\right]$ is",
+  "options": [],
+  "correct": [],
+  "answer": "8",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 8
+  },
+  "solution": "Given: $\\frac{5}{4} \\cos ^2 2 x+\\cos ^4 x+\\sin ^4 x+\\cos ^6 x+$ $\\sin ^6 x=2$<br/><br/> $\\begin{aligned} \\Rightarrow & \\frac{5}{4} \\cos ^2 2 x+\\left(\\cos ^2 x\\right)^2+\\left(\\sin ^2 x\\right)^2+\\left(\\cos ^2 x\\right)^3 \\\\\\\\ & +\\left(\\sin ^2 x\\right)^3=2\\quad\\quad...(i) \\end{aligned}$<br/><br/> As we know, $a^2+b^2+2 a b=(a+b)^2$<br/><br/> $\\Rightarrow a^2+b^2=(a+b)^2-2 a b$<br/><br/> And $a^3+b^3+3 a b(a+b)=(a+b)^3$<br/><br/> $\\Rightarrow a^3+b^3=(a+b)^3-3 a b(a+b)$<br/><br/> So, equation (i) can be written as<br/><br/> $\\begin{aligned} & \\frac{5}{4} \\cos ^2 2 x+\\left(\\cos ^2 x+\\sin ^2 x\\right)^2-2\\left(\\cos ^2 x\\right) \\\\\\\\ &\\left(\\sin ^2 x\\right)+\\left(\\cos ^2 x+\\sin ^2 x\\right)^3-3 \\cos ^2 x \\sin ^2 x \\\\\\\\ &\\left(\\cos ^2 x+\\sin ^2 x\\right)=2 \\\\\\\\ & \\Rightarrow \\frac{5}{4} \\cos ^2 2 x+(1)^2-2 \\cos ^2 x \\sin ^2 x+(1)^3 \\\\\\\\ &-3 \\cos ^2 x \\sin ^2 x(1)=2~~~~\\left\\{\\because \\cos ^2 x+\\sin ^2 x=1\\right\\} \\end{aligned}$<br/><br/> $\\begin{aligned} & \\Rightarrow \\frac{5}{4} \\cos ^2 2 x+2-5 \\cos ^2 x \\sin ^2 x=2 \\\\\\\\ & \\Rightarrow \\frac{5}{4} \\cos ^2 2 x-5 \\cos ^2 x \\sin ^2 x=0 \\end{aligned}$<br/><br/> As we know, $\\sin 2 \\theta=2 \\sin \\theta \\cos \\theta$<br/><br/> $\\begin{aligned} & \\Rightarrow \\frac{5}{4} \\cos ^2 2 x-\\frac{5}{4} \\sin ^2 2 x=0 \\\\\\\\ & \\because \\cos 2 \\theta=\\cos ^2 \\theta-\\sin ^2 \\theta \\\\\\\\ & \\Rightarrow \\frac{5}{4} \\cos 4 x=0 \\\\\\\\ & \\Rightarrow \\cos 4 x=0 \\\\\\\\ & \\Rightarrow 4 x=2(n+1) \\frac{\\pi}{2}, n \\in \\mathrm{I} \\\\\\\\ & \\because x \\in[0,2 \\pi] \\end{aligned}$<br/><br/> So, possible distinct values of $x$ are $\\frac{\\pi}{8}, \\frac{3 \\pi}{8}, \\frac{5 \\pi}{8}, \\frac{7 \\pi}{8}, \\frac{9 \\pi}{8}, \\frac{11 \\pi}{8}, \\frac{13 \\pi}{8}$ and $\\frac{15 \\pi}{8}$.\n<br/><br/> So, the number of distinct solutions of the given equation are 8 .",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "uL7pv7JnnXVELZy3": {
+  "id": "uL7pv7JnnXVELZy3",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2015-paper-1-offline",
+  "paperTitle": "JEE Advanced 2015 Paper 1 Offline",
+  "year": 2015,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Permutations and Combinations",
+  "chapterId": "permutations-and-combinations",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Conditional Permutations",
+  "topicId": "conditional-permutations",
+  "concept": "Conditional Permutations",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "Let n be the number of ways in which 5 boys and 5 girls can stand in a queue in such a way that all the girls stand consecutively in the queue. Let m be the number of ways in which 5 boys and 5 girls can stand in a queue in such a way that exactly four girls stand consecutively in the queue. Then the value of ${m \\over n}$ is",
+  "options": [],
+  "correct": [],
+  "answer": "5",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 5
+  },
+  "solution": "Given: 5 boys and 5 girls<br/><br/> $n=$ number of ways of arranging them in a queue such that all the girls stand consecutively.<br/><br/> Let us consider 5 girls as one set<br/><br/> So, we have to arrange 5 boys and one set of girls. They can be arranged in 6 ! ways.<br/><br/> Also, the girls in the set can be arranged in 5 ! ways<br/><br/> So, total number of ways $=6 ! \\times 5!$<br/><br/> $\\Rightarrow n=6 ! \\times 5 !$<br/><br/> Now, $m=$ number of ways of arranging them in a queue, such that exactly four girls stand consecutively.<br/><br/> $\\because$ Exactly four girls can stand together so the remaining one girl must not stand consecutively with four girls.<br/><br/> Let us consider 2 cases:<br/><br/>\n<b>Case I</b> : The set of four girls is at the corner. Firstly, four girls are selected out of five girls in ${ }^5 \\mathrm{C}_4$ ways. These girls are arranged in 4 ! ways.<br/><br/> Also, these girls can be placed in any of the two corners and the remaining one girl cannot stand next to the set of girls placed at the corner. So, the $5^{\\text {th }}$ girl can stand at (7-1-1 = 5 ways) And the boys can be arranged in 5 ! ways.<br/><br/> $\\begin{aligned} \\text {So, number of ways } & =4 ! \\times 2 \\times{ }^5 \\mathrm{C}_4 \\times 5 ! \\times 5 \\\\\\\\ & =2 \\times 5 \\times 5 ! \\times 5 ! \\end{aligned}$<br/><br/>\n<b>Case II</b>: The set of four girls are not placed at the corner.\n<br/><br/> So, four girls can be selected and arranged among themselves in ${ }^5 C_4 \\times 4 !=5$ ! ways These girls are not at the corner so they can be arranged at 5 places.<br/><br/> The $5^{\\text {th }}$ girl can stand at $7-2-1=4$ ways. $\\{$ As she cannot stand at places near the set of four girls $\\}$ and the boys can be arranged in 5 ! ways.<br/><br/> So, number of ways $=5 ! \\times 5 \\times 5 \\times 4 \\times 5!$<br/><br/> $\\begin{aligned} \\Rightarrow m & =(2 \\times 5 \\times 5 ! \\times 5 !)+(5 \\times 4 \\times 5 ! \\times 5 !) \\\\\\\\ & =5 ! \\times 5 !(10+20) \\\\\\\\ & =30 \\times 5 ! \\times 5 ! \\\\\\\\ \\therefore \\frac{m}{n} & =\\frac{30 \\times 5 ! \\times 5 !}{6 ! \\times 5 !} \\\\\\\\ \\Rightarrow \\frac{m}{n} & \\left.=\\frac{30 \\times 5 !}{6 \\times 5 !} \\quad \\quad \\because n !=n(n-1) !\\right. \\\\\\\\ \\Rightarrow \\frac{m}{n} & =5 \\end{aligned}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "H1NHGrFD4UI9gG55": {
+  "id": "H1NHGrFD4UI9gG55",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2015-paper-1-offline",
+  "paperTitle": "JEE Advanced 2015 Paper 1 Offline",
+  "year": 2015,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Application of Derivatives",
+  "chapterId": "application-of-derivatives",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Maxima and Minima",
+  "topicId": "maxima-and-minima",
+  "concept": "Maxima and Minima",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "A cylindrical container is to be made from certain solid material with the following constraints: It has a fixed inner volume of $V$ $m{m^3}$, has a $2$ mm thick solid wall and is open at the top. The bottom of the container is a solid circular disc of thickness $2$ mm and is of radius equal to the outer radius of the container. \n<p> If the volume of the material used to make the container is minimum when the inner radius of the container is $10$ mm, \n<br>then the value of ${V \\over {250\\pi }}$ is </p>",
+  "options": [],
+  "correct": [],
+  "answer": "4",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 4
+  },
+  "solution": "Given: The inner volume of cylinder $=\\mathrm{Vmm}^3$<br><br><img src=\"img/9d09d18a7fd042169f6b.webp\"><br> Thickness of wall $=2 \\mathrm{~mm}$<br><br> Thickness of bottom circular disc $=2 \\mathrm{~mm}$<br><br> Let the inner radius of cylinder $=r \\mathrm{~mm}$ and height of the inner cylinder $=h \\mathrm{~mm}$.<br><br> $\\Rightarrow \\mathrm{V}=\\pi r^2 h$<br><br> Now, volume of the material used $=$ volume of outer cylinder - volume of the inner cylinder + Volume of the circular disc<br><br> $\\begin{gathered} \\Rightarrow \\mathrm{V}_{\\mathrm{m}}=\\pi(r+2)^2 h-\\pi r^2 h+\\pi(r+2)^2 2 \\\\\\\\ \\Rightarrow \\mathrm{V}_{\\mathrm{m}}=\\pi h\\left\\{(r+2)^2-r^2\\right\\}+2 \\pi(r+2)^2 \\\\\\\\ \\Rightarrow \\mathrm{V}_{\\mathrm{m}}=\\pi h(4 r+4)+2 \\pi(r+2)^2 \\\\\\\\ \\left\\{\\because(a+b)^2=a^2+b^2+2 a b\\right\\} \\\\\\\\ \\Rightarrow \\mathrm{V}_{\\mathrm{m}}=2 \\pi\\left\\{2 h(r+1)+(r+2)^2\\right\\} \\\\\\\\ \\Rightarrow \\mathrm{V}_{\\mathrm{m}}=2 \\pi\\left\\{\\frac{2 \\mathrm{~V}}{\\pi r^2}(r+1)+(r+2)^2\\right\\} \\\\\\\\ \\left\\{\\because \\mathrm{V}=\\pi r^2 h\\right\\} \\end{gathered}$<br><br> For $\\mathrm{V}_{\\mathrm{m}}$ to be minimum, $\\frac{d v_m}{d r}=0$<br><br> Differentiating the above equation w.r.t.r,<br><br> $\\begin{aligned} \\quad & \\frac{d \\mathrm{~V}_m}{d r}=2 \\pi\\left\\{\\frac{2 \\mathrm{~V}}{\\pi} \\frac{d}{d r}\\left\\{\\frac{r+1}{r^2}\\right\\}+\\frac{d}{d r}(r+2)^2\\right\\} \\\\\\\\ \\Rightarrow & \\frac{d \\mathrm{~V}_m}{d r}=2 \\pi\\left\\{\\frac{2 \\mathrm{~V}}{\\pi} \\cdot \\frac{r^2(1)-(r+1)(2 r)}{r^4}+2(r+2)\\right\\} \\\\\\\\ \\Rightarrow & \\frac{d \\mathrm{~V}_m}{d r}=2 \\pi\\left\\{\\frac{2 \\mathrm{~V}}{\\pi} \\cdot \\frac{r^2-2 r^2-2 r}{r^4}+2(r+2)\\right\\} \\\\\\\\ \\Rightarrow & \\frac{d \\mathrm{~V}_m}{d r}=4 \\pi\\left\\{\\frac{\\mathrm{V}}{\\pi r^3}(-r-2)+(r+2)\\right\\} \\\\\\\\ \\Rightarrow & \\frac{d \\mathrm{~V}_m}{d r}=4 \\pi(r+2)\\left(-\\frac{\\mathrm{V}}{\\pi r^3}+1\\right) \\\\\\\\ \\because & \\frac{d \\mathrm{~V}_m}{d r}=0 \\\\\\\\ \\Rightarrow & 4 \\pi(r+2)\\left(\\frac{-\\mathrm{V}}{\\pi r^3}+1\\right)=0 \\end{aligned}$<br><br> Also, given that $\\mathrm{V}_{\\mathrm{m}}$ is minimum at $r=10 \\mathrm{~mm}$<br><br> $\\begin{array}{ll} \\Rightarrow & 4 \\pi(10+2)\\left(\\frac{-\\mathrm{V}}{10^3 \\pi}+1\\right)=0 \\\\\\\\ \\Rightarrow & 48 \\pi\\left(\\frac{-\\mathrm{V}}{10^3 \\pi}+1\\right)=0 \\\\\\\\ \\Rightarrow & \\frac{\\mathrm{V}}{10^3 \\pi}=1 \\\\\\\\ \\Rightarrow & \\frac{\\mathrm{V}}{250 \\pi}=4 \\end{array}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ }
+}

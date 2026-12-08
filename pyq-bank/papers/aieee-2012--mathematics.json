@@ -1,0 +1,1578 @@
+{
+ "zrx1He6H0PulM6MQ": {
+  "id": "zrx1He6H0PulM6MQ",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "aieee-2012",
+  "paperTitle": "AIEEE 2012",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Complex Numbers",
+  "chapterId": "complex-numbers",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Applications of Complex Numbers in Coordinate Geometry",
+  "topicId": "applications-of-complex-numbers-in-coordinate-geometry",
+  "concept": "Applications of Complex Numbers in Coordinate Geometry",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "If $z \\ne 1$ and $\\,{{{z^2}} \\over {z - 1}}\\,$ is real, then the point represented by the complex number z lies :",
+  "options": [
+   {
+    "id": "A",
+    "text": "either on the real axis or a circle passing through the origin."
+   },
+   {
+    "id": "B",
+    "text": "on a circle with centre at the origin"
+   },
+   {
+    "id": "C",
+    "text": "either on real axis or on a circle not passing through the origin."
+   },
+   {
+    "id": "D",
+    "text": "on the imaginary axis."
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Let $z = x + iy$ \n<br><br>$\\therefore$ $\\,\\,\\,\\,{z^2} = {x^2} - {y^2} + 2ixy$\n<br><br>Now ${{{z^2}} \\over {z - 1}}$ is real \n<br><br>$\\Rightarrow {\\mathop{\\rm Im}\\nolimits} \\left( {{{{z^2}} \\over {z - 1}}} \\right) = 0$\n<br><br>$\\Rightarrow {\\mathop{\\rm Im}\\nolimits} \\left( {{{{x^2} - {y^2} + 2ixy} \\over {\\left( {x - 1} \\right) + iy}}} \\right) = 0$\n<br><br>$\\Rightarrow {\\mathop{\\rm Im}\\nolimits} \\left[ {\\left( {{x^2} - {y^2} + 2ixy} \\right)\\left. {\\left( {x - 1} \\right) - iy} \\right)} \\right] = 0$\n<br><br>$\\Rightarrow 2xy\\left( {x - 1} \\right) - y\\left( {{x^2} - {y^2}} \\right) = 0$\n<br><br>$\\Rightarrow y\\left( {{x^2} + {y^2} - 2x} \\right) = 0$\n<br><br>$\\Rightarrow y = 0;\\,{x^2} + {y^2} - 2x = 0$\n<br><br>$\\therefore$ $\\,\\,\\,\\,$ $z$ lies either on real axis or on a circle through origin.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "HGW0sDmHzjbMJRmV": {
+  "id": "HGW0sDmHzjbMJRmV",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "aieee-2012",
+  "paperTitle": "AIEEE 2012",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Sequences and Series",
+  "chapterId": "sequences-and-series",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Summation of Series",
+  "topicId": "summation-of-series",
+  "concept": "Summation of Series",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p> <b> Statement-1: </b> The sum of the series 1 + (1 + 2 + 4) + (4 + 6 + 9) + (9 + 12 + 16) +.....+ (361 + 380 + 400) is 8000. \n</p><p> <b> Statement-2: </b> $\\sum\\limits_{k = 1}^n {\\left( {{k^3} - {{(k - 1)}^3}} \\right)}  = {n^3}$, for any natural number n.</p> ",
+  "options": [
+   {
+    "id": "A",
+    "text": "Statement-1 is false, Statement-2 is true."
+   },
+   {
+    "id": "B",
+    "text": "Statement-1 is true, Statement-2 is true; Statement-2 is a correct explanation for Statement-1."
+   },
+   {
+    "id": "C",
+    "text": "Statement-1 is true, Statement-2 is true; Statement-2 is not a correct explanation for Statement-1."
+   },
+   {
+    "id": "D",
+    "text": "Statement-1 is true, Statement-2 is false."
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "$n$^{th}  term of the given series\n<br><br>$= {T_n} = {\\left( {n - 1} \\right)^2} + \\left( {n - 1} \\right)n + {n^2}$\n<br><br>$= {{\\left( {{{\\left( {n - 1} \\right)}^3} - {n^3}} \\right)} \\over {\\left( {n - 1} \\right) - n}}$\n<br><br>$= {n^3} - {\\left( {n - 1} \\right)^3}$\n<br><br>$\\Rightarrow {S_n} = \\sum\\limits_{k = 1}^n {\\left[ {{k^3} - {{\\left( {k - 1} \\right)}^3}} \\right]}$\n<br><br>$\\Rightarrow 8000 = {n^3}$\n<br><br>$\\Rightarrow n = 20\\,\\,$  which is a natural number. \n<br><br>Now, put $n = 1,2,3,.....20$\n<br><br>${T_1} = {1^3} - {0^3}$\n<br><br>${T_2} = {2^3} - {1^3}$\n<br><br>.\n<br><br>.\n<br><br>.\n<br><br>${T_{20}} = {20^3} - {19^3}$\n<br><br>Now, ${T_1} + {T_2} + ..... + {T_{20}} = {S_{20}}$\n<br><br>$\\Rightarrow {S_{20}} = {20^3} - {0^3} = 8000$\n<br><br>Hence, both the given statements are true and statement $2$ supports statement $1.$ ",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": [
+   "assertion_reason"
+  ]
+ },
+ "MdI6myzXplT0kKOP": {
+  "id": "MdI6myzXplT0kKOP",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "aieee-2012",
+  "paperTitle": "AIEEE 2012",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Binomial Theorem",
+  "chapterId": "binomial-theorem",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Integral and Fractional Part of a Number",
+  "topicId": "integral-and-fractional-part-of-a-number",
+  "concept": "Integral and Fractional Part of a Number",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "If $n$ is a positive integer, then ${\\left( {\\sqrt 3  + 1} \\right)^{2n}} - {\\left( {\\sqrt 3  - 1} \\right)^{2n}}$ is :",
+  "options": [
+   {
+    "id": "A",
+    "text": "an irrational number "
+   },
+   {
+    "id": "B",
+    "text": "an odd positive integer "
+   },
+   {
+    "id": "C",
+    "text": "an even positive integer "
+   },
+   {
+    "id": "D",
+    "text": "a rational number other than positive integers "
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Let ${\\left( {a + x} \\right)^n}$ = Odd trems(A) + Even terms(B)\n<br><br>So ${\\left( {a - x} \\right)^n}$ = Odd terms(A) - Even terms(B)\n<br><br>$\\therefore$ ${\\left( {a + x} \\right)^n} - {\\left( {a - x} \\right)^n}$\n<br><br>= (A + B) - (A - B)\n<br><br>= 2B \n<br><br>= 2[even terms]\n<br><br>= 2[ $T_{2}$ + $T_{4}$ + $T_{6}$ + ....... ]\n<br><br>So in case of ${\\left( {\\sqrt 3  + 1} \\right)^{2n}} - {\\left( {\\sqrt 3  - 1} \\right)^{2n}}$\n<br><br>= 2[ $T_{2}$ + $T_{4}$ + $T_{6}$ + ....... ]\n<br><br>= 2[ ${}^{2n}{C_1}.{\\left( {\\sqrt 3 } \\right)^{2n - 1}} + {}^{2n}{C_3}.{\\left( {\\sqrt 3 } \\right)^{2n - 3}} + ...$\n<br><br>Here in ${\\left( {\\sqrt 3 } \\right)^{2n - 1}}$, 2n - 1 is odd number. So there will be always ${\\sqrt 3 }$ in ${\\left( {\\sqrt 3 } \\right)^{2n - 1}}$.\n<br><br>So ${\\left( {\\sqrt 3  + 1} \\right)^{2n}} - {\\left( {\\sqrt 3  - 1} \\right)^{2n}}$ will be always irrational number.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "seFgM9t0D88KoRqm": {
+  "id": "seFgM9t0D88KoRqm",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "aieee-2012",
+  "paperTitle": "AIEEE 2012",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Matrices and Determinants",
+  "chapterId": "matrices-and-determinants",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Properties of Determinants",
+  "topicId": "properties-of-determinants",
+  "concept": "Properties of Determinants",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "Let $A = \\left( {\\matrix{    1 & 0 & 0  \\cr     2 & 1 & 0  \\cr     3 & 2 & 1  \\cr   } } \\right)$. If ${u_1}$ and ${u_2}$ are column matrices such \n<br> that $A{u_1} = \\left( {\\matrix{    1  \\cr     0  \\cr     0  \\cr   } } \\right)$ and $A{u_2} = \\left( {\\matrix{    0  \\cr     1  \\cr     0  \\cr   } } \\right),$ then ${u_1} + {u_2}$ is equal to :",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\left( {\\matrix{    -1  \\cr     1  \\cr     0  \\cr   } } \\right)$"
+   },
+   {
+    "id": "B",
+    "text": "$\\left( {\\matrix{    -1  \\cr     1  \\cr     -1  \\cr   } } \\right)$"
+   },
+   {
+    "id": "C",
+    "text": "$\\left( {\\matrix{    -1  \\cr     -1  \\cr     0  \\cr   } } \\right)$"
+   },
+   {
+    "id": "D",
+    "text": "$\\left( {\\matrix{    1  \\cr     -1  \\cr     -1  \\cr   } } \\right)$"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Let $A{u_1} = \\left( {\\matrix{    1  \\cr     0  \\cr     0  \\cr   } } \\right)\\,\\,\\,\\,\\,\\,A{u_2} = \\left( {\\matrix{    0  \\cr     1  \\cr     0  \\cr   } } \\right)$ \n<br><br>Then, $A{u_1} + A{u_2} = \\left( {\\matrix{    1  \\cr     0  \\cr     0  \\cr   } } \\right) + \\left( {\\matrix{    0  \\cr     1  \\cr     0  \\cr   } } \\right)$ \n<br><br>$\\Rightarrow A\\left( {{u_1} + {u_2}} \\right) = \\left( {\\matrix{    1  \\cr     1  \\cr     0  \\cr   } } \\right)\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...\\left( 1 \\right)$\n<br><br>Also, $A = \\left( {\\matrix{    1 & 0 & 0  \\cr     2 & 1 & 0  \\cr     3 & 2 & 1  \\cr   } } \\right)$\n<br><br>$\\Rightarrow \\left| A \\right| = 1\\left( 1 \\right) - 0\\left( 2 \\right) + 0\\left( {4 - 3} \\right) = 1$\n<br><br>We know,\n<br><br>${A^{ - 1}} = {1 \\over {\\left| A \\right|}}\\,adjA \\Rightarrow {A^{ - 1}} = adj\\left( A \\right)$\n<br><br>( as $\\left| A \\right| = 1$ )\n<br><br>Now, from equation $(1)$, we have\n<br><br>${u_1} + {u_2} = {A^{ - 1}}\\left( {\\matrix{    1  \\cr     1  \\cr     0  \\cr   } } \\right)$ \n<br><br>$= \\left[ {\\matrix{    1 & 0 & 0  \\cr     { - 2} & 1 & 0  \\cr     1 & { - 2} & 1  \\cr   } } \\right]\\left( {\\matrix{    1  \\cr     1  \\cr     0  \\cr   } } \\right)$\n<br><br>$= \\left[ {\\matrix{    1  \\cr     { - 1}  \\cr     { - 1}  \\cr   } } \\right]$ ",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "5Mqcuw2868tUWChI": {
+  "id": "5Mqcuw2868tUWChI",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "aieee-2012",
+  "paperTitle": "AIEEE 2012",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Matrices and Determinants",
+  "chapterId": "matrices-and-determinants",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Properties of Determinants",
+  "topicId": "properties-of-determinants",
+  "concept": "Properties of Determinants",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "Let $P$ and $Q$ be $3 \\times 3$ matrices $P \\ne Q.$ If ${P^3} = {Q^3}$ and\n<br> ${P^2}Q = {Q^2}P$ then determinant of $\\left( {{P^2} + {Q^2}} \\right)$ is equal to :",
+  "options": [
+   {
+    "id": "A",
+    "text": "$-2$ "
+   },
+   {
+    "id": "B",
+    "text": "$1$ "
+   },
+   {
+    "id": "C",
+    "text": "$0$ "
+   },
+   {
+    "id": "D",
+    "text": "$-1$"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Given \n<br><br>${P^3} = {q^3}\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...\\left( 1 \\right)$\n<br><br>${P^2}Q = {Q^2}p\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...\\left( 2 \\right)$\n<br><br>Subtracting $(1)$ and $(2)$, we get\n<br><br>${P^3} - {P^2}Q = {Q^3} - {Q^2}P$\n<br><br>$\\Rightarrow {P^2}\\left( {P - Q} \\right) + {Q^2}\\left( {P - Q} \\right) = 0$\n<br><br>$\\Rightarrow \\left( {{P^2} + {Q^2}} \\right)\\left( {P - Q} \\right) = 0$\n<br><br>$\\Rightarrow \\left| {{p^2} + {Q^2}} \\right| = 0$\n<br><br>as $P \\ne Q$ ",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "7cGbYtvbBGU0bEmH": {
+  "id": "7cGbYtvbBGU0bEmH",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "aieee-2012",
+  "paperTitle": "AIEEE 2012",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "3D Geometry",
+  "chapterId": "3d-geometry",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Lines in Space",
+  "topicId": "lines-in-space",
+  "concept": "Lines in Space",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "If the line ${{x - 1} \\over 2} = {{y + 1} \\over 3} = {{z - 1} \\over 4}$ and ${{x - 3} \\over 1} = {{y - k} \\over 2} = {z \\over 1}$ intersect, then $k$ is equal to :",
+  "options": [
+   {
+    "id": "A",
+    "text": "$-1$ "
+   },
+   {
+    "id": "B",
+    "text": "${2 \\over 9}$"
+   },
+   {
+    "id": "C",
+    "text": "${9 \\over 2}$"
+   },
+   {
+    "id": "D",
+    "text": "$0$ "
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Given lines in vector form are \n<br><br>$\\overrightarrow r  = \\left( {\\widehat i - \\overrightarrow j  + \\overrightarrow k } \\right) + \\lambda \\left( {2\\overrightarrow i  + 3\\overrightarrow j  + 4\\overrightarrow j } \\right)$ \n<br><br>and $\\overrightarrow r  = \\left( {3\\widehat i + k\\widehat j} \\right) + \\mu \\left( {\\widehat i + 2\\widehat j + \\widehat k} \\right)$\n<br><br>These will intersect if shortest distance between them $=0$ \n<br><br>i.e.$\\left( {{{\\overrightarrow a }_2} - {{\\overrightarrow a }_1}} \\right).\\overrightarrow {{b_1}}  \\times {\\overrightarrow b _2} = 0$ \n<br><br>$\\Rightarrow \\left| {\\matrix{    {3 - 1} & {k + 1} & { - 1}  \\cr     2 & 3 & 4  \\cr     1 & 2 & 1  \\cr   } } \\right| = 0$\n<br><br>$\\Rightarrow 2\\left( { - 5} \\right) - \\left( {k + 1} \\right)\\left( { - 2} \\right) - 1\\left( 1 \\right) = 0$\n<br><br>$\\Rightarrow k = 9/2$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "DuqJJduwK99t03Hr": {
+  "id": "DuqJJduwK99t03Hr",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "aieee-2012",
+  "paperTitle": "AIEEE 2012",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "3D Geometry",
+  "chapterId": "3d-geometry",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Plane in Space",
+  "topicId": "plane-in-space",
+  "concept": "Plane in Space",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "A equation of a plane parallel to the plane $x-2y+2z-5=0$ and at a unit distance from the origin is :",
+  "options": [
+   {
+    "id": "A",
+    "text": "$x-2y+2z-3=0$"
+   },
+   {
+    "id": "B",
+    "text": "$x-2y+2z+1=0$"
+   },
+   {
+    "id": "C",
+    "text": "$x-2y+2z-1=0$ "
+   },
+   {
+    "id": "D",
+    "text": "$x-2y+2z+5=0$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Given equation of a plane is \n<br><br>$x - 2y + 2z - 5 = 0$\n<br><br>So, Equation of parallel plane is given by \n<br><br>$x - 2y + 2z + d = 0$\n<br><br>Now, it is given that distance from origin to the parallel planes is $1.$ \n<br><br>$\\therefore$ $\\left| {{d \\over {\\sqrt {{1^2} + {2^2} + {2^3}} }}} \\right| = 1 \\Rightarrow d =  \\pm 3$\n<br><br>So equation of required plane \n<br><br>$x - 2y + 2z \\pm 3 = 0$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "LQt8RJq61sF54YAA": {
+  "id": "LQt8RJq61sF54YAA",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "aieee-2012",
+  "paperTitle": "AIEEE 2012",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Mathematical Reasoning",
+  "chapterId": "mathematical-reasoning",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Logical Statement",
+  "topicId": "logical-statement",
+  "concept": "Logical Statement",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "The negation of the statement “If I become a teacher, then I will open a school” is :",
+  "options": [
+   {
+    "id": "A",
+    "text": "I will become a teacher and I will not open a school"
+   },
+   {
+    "id": "B",
+    "text": "Either I will not become a teacher or I will not open a school"
+   },
+   {
+    "id": "C",
+    "text": "Neither I will become a teacher nor I will open a school"
+   },
+   {
+    "id": "D",
+    "text": "I will not become a teacher or I will open a school"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Let, p : I become a teacher</p>\n<p>q : I will open a school</p>\n<p>$\\therefore$ \"If I become a teacher, then I will open a school\", is p $\\to$ q</p>\n<p>So, negation of $(p \\to q) =  \\sim (p \\to q) = p \\wedge  \\sim q$ = I will become a teacher and I will not open a school</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "FrmiixXJ0JcQkToz": {
+  "id": "FrmiixXJ0JcQkToz",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "aieee-2012",
+  "paperTitle": "AIEEE 2012",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Permutations and Combinations",
+  "chapterId": "permutations-and-combinations",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Number of Combinations",
+  "topicId": "number-of-combinations",
+  "concept": "Number of Combinations",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "Assuming the balls to be identical except for difference in colours, the number of ways in which one or more balls can be selected from 10 white, 9 green and 7 black balls is:",
+  "options": [
+   {
+    "id": "A",
+    "text": "880"
+   },
+   {
+    "id": "B",
+    "text": "629"
+   },
+   {
+    "id": "C",
+    "text": "630"
+   },
+   {
+    "id": "D",
+    "text": "879"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>For alike n objects, number of ways we can select zero or more objects  = n + 1 and number of ways we can select at least one object = n</p>\n<p>Given 10 identical white balls, 9 identical green balls and 7 identical black balls.</p>\n<p>To find number of ways for selecting atleast one ball.</p>\n<p>Number of ways to choose zero or more white balls = (10 + 1) [since, all white balls are mutually identical]</p>\n<p>Number of ways to choose zero or more green balls = (9 + 1) [since, all green balls are mutually identical]</p>\n<p>Number of ways to choose zero or more black balls = (7 + 1) [since, all black balls are mutually identical]</p>\n<p>Hence, number of ways to choose zero or more balls of any colour = (10 + 1) (9 + 1) (7 + 1)</p>\n<p>Also, number of ways to choose a total of zero balls = 1</p>\n<p>Hence, the number, if ways to choose at least one ball (irrespective of any colour) = (10 + 1) (9 + 1) (7 + 1) $-$ 1 = 879</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "GqfASFWCWxm72l58": {
+  "id": "GqfASFWCWxm72l58",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "aieee-2012",
+  "paperTitle": "AIEEE 2012",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Straight Lines and Pair of Straight Lines",
+  "chapterId": "straight-lines-and-pair-of-straight-lines",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Section Formula",
+  "topicId": "section-formula",
+  "concept": "Section Formula",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "If the line $2x + y = k$ passes through the point which divides the line segment joining the points $(1, 1)$ and $(2, 4)$ in the ratio $3 : 2$, then $k$ equals :",
+  "options": [
+   {
+    "id": "A",
+    "text": "${{29 \\over 5}}$"
+   },
+   {
+    "id": "B",
+    "text": "$5$"
+   },
+   {
+    "id": "C",
+    "text": "$6$ "
+   },
+   {
+    "id": "D",
+    "text": "${{11 \\over 5}}$"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>The point which divides the line segment joining the points (1, 1) and (2, 4) in the ratio 3 : 2 is</p>\n<p>$= \\left( {{{3 \\times 2 + 2 \\times 1} \\over {3 + 2}},{{3 \\times 4 + 2 \\times 1} \\over {3 + 2}}} \\right)$</p>\n<p>$= \\left( {{{6 + 2} \\over 5},{{12 + 2} \\over 5}} \\right) = \\left( {{8 \\over 5},{{14} \\over 5}} \\right)$</p>\n<p>Since the line 2x + y = k passes through this point,</p>\n<p>$\\therefore$ $2 \\times {8 \\over 5} + {{14} \\over 5} = k$ or ${{30} \\over 5} = k$ or, k = 6</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "8gKnz0SCzC0mtk67": {
+  "id": "8gKnz0SCzC0mtk67",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "aieee-2012",
+  "paperTitle": "AIEEE 2012",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Differential Equations",
+  "chapterId": "differential-equations",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Solution of Differential Equations by Method of Separation Variables and Homogeneous",
+  "topicId": "solution-of-differential-equations-by-method-of-separation-variables-and-homogeneous",
+  "concept": "Solution of Differential Equations by Method of Separation Variables and Homogeneous",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "The population $p$ $(t)$ at time $t$ of a certain mouse species satisfies the differential equation ${{dp\\left( t \\right)} \\over {dt}} = 0.5\\,p\\left( t \\right) - 450.\\,\\,$ If $p(0)=850,$ then the time at which the population becomes zero is :",
+  "options": [
+   {
+    "id": "A",
+    "text": "$2ln$ $18$"
+   },
+   {
+    "id": "B",
+    "text": "$ln$ $9$"
+   },
+   {
+    "id": "C",
+    "text": "${1 \\over 2}$$ln$ $18$"
+   },
+   {
+    "id": "D",
+    "text": "$ln$ $18$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Given differential equation is \n<br><br>${{dp\\left( t \\right)} \\over {dt}} = 0.5p\\left( t \\right) - 450$\n<br><br>$\\Rightarrow {{dp\\left( t \\right)} \\over {dt}} = {1 \\over 2}p\\left( t \\right) - 450$\n<br><br>$\\Rightarrow {{dp\\left( t \\right)} \\over {dt}} = {{p\\left( t \\right) - 900} \\over 2}$\n<br><br>$\\Rightarrow 2{{dp\\left( t \\right)} \\over {dt}} = \\left[ {900 - p\\left( t \\right)} \\right]$\n<br><br>$\\Rightarrow 2{{dp\\left( t \\right)} \\over {900 - p\\left( t \\right)}} =  - dt$\n<br><br>Integrate both sides, we get \n<br><br>$\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\, - 2\\int {{{dp\\left( t \\right)} \\over {900 - p\\left( t \\right)}}}  = \\int {dt}$\n<br><br>$\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,Let\\,\\,900 - p\\left( t \\right) = u$\n<br><br>$\\Rightarrow  - dp\\left( t \\right) = du$\n<br><br>$\\therefore$ $\\,\\,\\,\\,\\,\\,$ We have, \n<br><br>$2\\int {{{du} \\over u}}  = \\int {dt \\Rightarrow 2\\,\\ln \\,u = t + c}$\n<br><br>$\\Rightarrow 2\\ln \\left[ {900 - p\\left( t \\right)} \\right] = t + c$\n<br><br>$\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,$ when $t = 0,p\\left( 0 \\right) = 850$\n<br><br>$\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,$ $2\\ln \\left( {50} \\right) = c$\n<br><br>$\\Rightarrow 2\\left[ {\\ln \\left( {{{900 - p\\left( t \\right)} \\over {50}}} \\right)} \\right] = t$\n<br><br>$\\Rightarrow 900 - p\\left( t \\right) = 50{e^{{t \\over 2}}}$\n<br><br>$\\Rightarrow p\\left( t \\right) = 900 - 50{e^{{t \\over 2}}}$\n<br><br>Let $p\\left( {{t_1}} \\right) = 0$\n<br><br>$0 = 900 - 50{e^{{{{t_1}} \\over 2}}}$\n<br><br>$\\therefore$ $\\,\\,\\,\\,\\,\\,{t_1} = 2\\ln 18$ ",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "J6fh5bJMpbtUOm1J": {
+  "id": "J6fh5bJMpbtUOm1J",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "aieee-2012",
+  "paperTitle": "AIEEE 2012",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Vector Algebra",
+  "chapterId": "vector-algebra",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Scalar or Dot Product of Two Vectors and Its Applications",
+  "topicId": "scalar-or-dot-product-of-two-vectors-and-its-applications",
+  "concept": "Scalar or Dot Product of Two Vectors and Its Applications",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "Let $ABCD$ be a parallelogram such that $\\overrightarrow {AB}  = \\overrightarrow q ,\\overrightarrow {AD}  = \\overrightarrow p$ and $\\angle BAD$ be an acute angle. If $\\overrightarrow r$ is the vector that coincide with the altitude directed from the vertex $B$ to the side $AD,$ then  $\\overrightarrow r$ is given by :",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\overrightarrow r  = 3\\overrightarrow q  - {{3\\left( {\\overrightarrow p .\\overrightarrow q } \\right)} \\over {\\left( {\\overrightarrow p .\\overrightarrow p } \\right)}}\\overrightarrow p$ "
+   },
+   {
+    "id": "B",
+    "text": "$\\overrightarrow r  =  - \\overrightarrow q  + {{\\left( {\\overrightarrow p .\\overrightarrow q } \\right)} \\over {\\left( {\\overrightarrow p .\\overrightarrow p } \\right)}}\\overrightarrow p$ "
+   },
+   {
+    "id": "C",
+    "text": "$\\vec r = \\vec q - {{\\left( {\\vec p.\\vec q} \\right)} \\over {\\left( {\\vec p.\\vec p} \\right)}}\\vec p$ "
+   },
+   {
+    "id": "D",
+    "text": "$\\overrightarrow r  =  - 3\\overrightarrow q  - {{3\\left( {\\overrightarrow p .\\overrightarrow q } \\right)} \\over {\\left( {\\overrightarrow p .\\overrightarrow p } \\right)}}$ "
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Let $ABCD$ be a parallelogram such that\n<br><br>$\\overrightarrow {AB}  = \\overrightarrow q ,\\overrightarrow {AD}  = \\overrightarrow p$ and $\\angle BAD$ be an acute angle.\n<br><br>We have\n<br><br><img src=\"img/b03251256112e469d857.webp\">\n<br><br>$\\overrightarrow {AX}  = \\left( {{{\\overrightarrow p .\\overrightarrow q } \\over {\\left| {\\overrightarrow p } \\right|}}} \\right)\\left( {{{\\overrightarrow p } \\over {\\left| {\\overrightarrow p } \\right|}}} \\right) = {{\\overrightarrow p .\\overrightarrow q } \\over {{{\\left| {\\overrightarrow p } \\right|}^2}}}\\overrightarrow p$\n<br><br>Let $\\overrightarrow r  = \\overrightarrow {BX}  = \\overrightarrow {BA}  + \\overrightarrow {AX}$ \n<br><br>$\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\, =  - \\overrightarrow q  + {{\\overrightarrow p .\\overrightarrow q } \\over {{{\\left| {\\overrightarrow p } \\right|}^2}}}\\overrightarrow p$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "LYE5VbPrgMavFhGX": {
+  "id": "LYE5VbPrgMavFhGX",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "aieee-2012",
+  "paperTitle": "AIEEE 2012",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Vector Algebra",
+  "chapterId": "vector-algebra",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Scalar or Dot Product of Two Vectors and Its Applications",
+  "topicId": "scalar-or-dot-product-of-two-vectors-and-its-applications",
+  "concept": "Scalar or Dot Product of Two Vectors and Its Applications",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "Let $\\overrightarrow a$ and $\\overrightarrow b$ be two unit vectors. If the vectors $\\,\\overrightarrow c  = \\widehat a + 2\\widehat b$ and $\\overrightarrow d  = 5\\widehat a - 4\\widehat b$ are perpendicular to each other, then the angle between $\\overrightarrow a$ and $\\overrightarrow b$ is :",
+  "options": [
+   {
+    "id": "A",
+    "text": "${\\pi  \\over 6}$ "
+   },
+   {
+    "id": "B",
+    "text": "${\\pi  \\over 2}$"
+   },
+   {
+    "id": "C",
+    "text": "${\\pi  \\over 3}$"
+   },
+   {
+    "id": "D",
+    "text": "${\\pi  \\over 4}$"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Let $\\overrightarrow c  = \\widehat a + 2\\widehat b$ and $\\overrightarrow d  = 5\\widehat a - 4\\widehat b$\n<br><br>Since $\\overrightarrow c$ and $\\overrightarrow d$ are perpendicular to each other \n<br><br>$\\therefore$ $\\overrightarrow c .\\overrightarrow d  = 0 \\Rightarrow \\left( {\\widehat a + 2\\widehat b} \\right).\\left( {5\\widehat a - 4\\widehat b} \\right) = 0$\n<br><br>$\\Rightarrow 5 + 6\\widehat a.\\widehat b - 8 = 0$ $\\,\\,\\,\\,\\,\\,$  (as $\\widehat a.\\widehat a = 1$)\n<br><br>$\\Rightarrow \\widehat a.\\widehat b = {1 \\over 2} \\Rightarrow \\theta  = {\\pi  \\over 3}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "EvZIdx6Rf9PPNIN0": {
+  "id": "EvZIdx6Rf9PPNIN0",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "aieee-2012",
+  "paperTitle": "AIEEE 2012",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Ellipse",
+  "chapterId": "ellipse",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Common Tangent",
+  "topicId": "common-tangent",
+  "concept": "Common Tangent",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<b>STATEMENT-1 :</b> An equation of a common tangent to the parabola ${y^2} = 16\\sqrt 3 x$ and the ellipse $2{x^2} + {y^2} = 4$ is $y = 2x + 2\\sqrt 3$\n<p><b>STATEMENT-2 :</b>If line $y = mx + {{4\\sqrt 3 } \\over m},\\left( {m \\ne 0} \\right)$ is a common tangent to the parabola ${y^2} = 16\\sqrt {3x}$ and the ellipse $2{x^2} + {y^2} = 4$, then $m$ satisfies ${m^4} + 2{m^2} = 24$</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "Statement-1 is false, Statement-2 is true."
+   },
+   {
+    "id": "B",
+    "text": "Statement-1 is true, Statement-2 is true; Statement-2 is a correct explanation for Statement-1."
+   },
+   {
+    "id": "C",
+    "text": "Statement-1 is true, Statement-2 is true; Statement-2 is not a correct explanation for Statement-1."
+   },
+   {
+    "id": "D",
+    "text": "Statement-1 is true, Statement-2 is false."
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Given equation of ellipse is $2{x^2} + {y^2} = 4$\n<br><br>$\\Rightarrow {{2{x^2}} \\over 4} + {{{y^2}} \\over 4} = 1 \\Rightarrow {{{x_2}} \\over 2} + {{{y^2}} \\over 4} = 1$\n<br><br>Equation of tangent to the ellipse ${{{x^2}} \\over 2} + {{{y^2}} \\over 4} = 1$ is \n<br><br>$y = mx \\pm \\sqrt {2{m^2} + 4} \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...\\left( 1 \\right)$\n<br><br>(  as equation of tangent to the ellipse ${{{x^2}} \\over {{a^2}}} + {{{y^2}} \\over {{b^2}}} = 1$ \n<br><br>is $y=mx+c$ where $c =  \\pm \\sqrt {{a^2}{m^2} + {b^2}}$  )\n<br><br>Now, Equation of tangent to the parabola\n<br><br>${y^2} = 16\\sqrt 3 x$ is $y = mx + {{4\\sqrt 3 } \\over m}\\,\\,\\,\\,\\,\\,\\,\\,...\\left( 2 \\right)$\n<br><br> (  as equation of tangent to the parabola  \n<br><br>${y^2} = 4ax$ is $y = mx + {a \\over m}$  )\n<br><br>On comparing $(1)$ and $(2),$ we get\n<br><br>${{4\\sqrt 3 } \\over m} =  \\pm \\sqrt {2{m^2} + 4}$ \n<br><br>Squaring on both the sides, we get\n<br><br>$16\\left( 3 \\right) = \\left( {2{m^2} + 4} \\right){m^2}$\n<br><br>$\\Rightarrow 48 = {m^2}\\left( {2{m^2} + 4} \\right) \\Rightarrow 2{m^4} + 4{m^2} - 48 = 0$\n<br><br>$\\Rightarrow {m^4} + 2{m^2} - 24 = 0 \\Rightarrow \\left( {{m^2} + 6} \\right)\\left( {{m^2} - 4} \\right) = 0$\n<br><br>$\\Rightarrow {m^2} = 4$ ( as ${m^2} \\ne  - 6$  ) $\\Rightarrow m =  \\pm 2$\n<br><br>$\\Rightarrow$ Equation of common tangents are $y =  \\pm 2x \\pm 2\\sqrt 3$\n<br><br>Thus, statement - $1$ is true.\n<br><br>Statement - $2$ is obviously true. ",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": [
+   "assertion_reason"
+  ]
+ },
+ "nDHwUJAI71QHUK6u": {
+  "id": "nDHwUJAI71QHUK6u",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "aieee-2012",
+  "paperTitle": "AIEEE 2012",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Ellipse",
+  "chapterId": "ellipse",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Question Based on Basic Definition and Parametric Representation",
+  "topicId": "question-based-on-basic-definition-and-parametric-representation",
+  "concept": "Question Based on Basic Definition and Parametric Representation",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "An ellipse is drawn by taking a diameter of thec circle ${\\left( {x - 1} \\right)^2} + {y^2} = 1$ as its semi-minor axis and a diameter of the circle ${x^2} + {\\left( {y - 2} \\right)^2} = 4$ is semi-major axis. If the centre of the ellipse is at the origin and its axes are the coordinate axes, then the equation of the ellipse is :",
+  "options": [
+   {
+    "id": "A",
+    "text": "$4{x^2} + {y^2} = 4$ "
+   },
+   {
+    "id": "B",
+    "text": "${x^2} + 4{y^2} = 8$"
+   },
+   {
+    "id": "C",
+    "text": "$4{x^2} + {y^2} = 8$"
+   },
+   {
+    "id": "D",
+    "text": "${x^2} + 4{y^2} = 16$"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Equation of circle is ${\\left( {x - 1} \\right)^2} + {y^2} = 1$\n<br><br>$\\Rightarrow$ radius $=1$ and diameter $=2$ \n<br><br>$\\therefore$ Length of semi-minor axis is $2.$\n<br><br>Equation of circle is ${x^2} + {\\left( {y - 2} \\right)^2} = 4 = {\\left( 2 \\right)^2}$\n<br><br>$\\Rightarrow$ radius $=2$ and diameter $=4$ \n<br><br>$\\therefore$ Length of semi major axis is $4$ \n<br><br>We know, equation of ellipse is given by \n<br><br>${{{x^2}} \\over {\\left( {Major\\,\\,\\,axi{s^{\\,\\,2}}} \\right)}} + {{{y^2}} \\over {\\left( {Minor\\,\\,\\,axi{s^{\\,\\,2}}} \\right)}} = 1$\n<br><br>$\\Rightarrow {{{x^2}} \\over {{{\\left( 4 \\right)}^2}}} + {{{y^2}} \\over {{{\\left( 2 \\right)}^2}}} = 1$\n<br><br>$\\Rightarrow {{{x^2}} \\over {16}} + {{{y^2}} \\over 4} = 1$\n<br><br>$\\Rightarrow {x^2} + 4{y^2} = 16$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "JQOYhImF3TPwcQ2r": {
+  "id": "JQOYhImF3TPwcQ2r",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "aieee-2012",
+  "paperTitle": "AIEEE 2012",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Circle",
+  "chapterId": "circle",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Position of a Point with respect to Circle",
+  "topicId": "position-of-a-point-with-respect-to-circle",
+  "concept": "Position of a Point with respect to Circle",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "The length of the diameter of the circle which touches the $x$-axis at the point $(1, 0)$ and passes through the point $(2, 3)$ is :",
+  "options": [
+   {
+    "id": "A",
+    "text": "${{10} \\over 3}$ "
+   },
+   {
+    "id": "B",
+    "text": "${{3} \\over 5}$"
+   },
+   {
+    "id": "C",
+    "text": "${{6} \\over 5}$"
+   },
+   {
+    "id": "D",
+    "text": "${{5} \\over 3}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Let center of the circle be $\\left( {1,h} \\right)$\n<br><br>$\\left[ {\\,\\,} \\right.$ as circle touches $x$-axis at $\\left. {\\left( {1,0} \\right)\\,\\,} \\right]$\n<br><br><img src=\"img/3667b5b31fd23ebf16b8.webp\">\n<br><br>Let the circle passes through the point $B(2,3)$\n<br><br>$\\therefore$ $CA=CB$ (radius)\n<br><br>$\\Rightarrow C{A^2} = C{B^2}$\n<br><br>$\\Rightarrow {\\left( {1 - 1} \\right)^2} + \\left( {h - 0} \\right){}^2 = {\\left( {1 - 2} \\right)^2} + {\\left( {h - 3} \\right)^2}$ \n<br><br>$\\Rightarrow {h^2} = 1 + {h^2} + 9 - 6h$\n<br><br>$\\Rightarrow h = {{10} \\over 6} = {5 \\over 3}$ \n<br><br>Thus, diameter is $2h = {{10} \\over 3}.$ ",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "zUWPh9e7UZjwhvpd": {
+  "id": "zUWPh9e7UZjwhvpd",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "aieee-2012",
+  "paperTitle": "AIEEE 2012",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Definite Integration",
+  "chapterId": "definite-integration",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Properties of Definite Integration",
+  "topicId": "properties-of-definite-integration",
+  "concept": "Properties of Definite Integration",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "If $g\\left( x \\right) = \\int\\limits_0^x {\\cos 4t\\,dt,}$ then $g\\left( {x + \\pi } \\right)$ equals",
+  "options": [
+   {
+    "id": "A",
+    "text": "${{g\\left( x \\right)} \\over {8\\left( \\pi  \\right)}}$ "
+   },
+   {
+    "id": "B",
+    "text": "$g\\left( x \\right) + g\\left( \\pi  \\right)$ "
+   },
+   {
+    "id": "C",
+    "text": "$g\\left( x \\right) - g\\left( \\pi  \\right)$"
+   },
+   {
+    "id": "D",
+    "text": "$g\\left( x \\right) . g\\left( \\pi  \\right)$"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "$\\left( {b,c} \\right)g\\left( {x + \\pi } \\right) = \\int\\limits_0^{x + \\pi } {\\cos \\,4t\\,dt}$\n<br><br>$= \\int\\limits_0^\\pi  {\\cos 4tdt + \\int\\limits_\\pi ^{\\pi  + x} {\\cos 4t\\,dt} }$ \n<br><br>$= g\\left( \\pi  \\right) + \\int\\limits_0^x {\\cos \\,4t\\,dt}$ \n<br><br>Putting $t = \\pi  + y$ in second integral, we get \n<br><br>$\\int\\limits_x^{\\pi  + x} {\\cos \\,4t\\,dt = \\int\\limits_0^\\pi  {\\cos \\,4t\\,dt} }$\n<br><br>$= g\\left( \\pi  \\right) + g\\left( x \\right) = g\\left( x \\right) - g\\left( \\pi  \\right)$\n<br><br>$\\therefore$ $\\left. {g\\left( \\pi  \\right) = 0} \\right)$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "3ow2JWohjhrBtHTY": {
+  "id": "3ow2JWohjhrBtHTY",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "aieee-2012",
+  "paperTitle": "AIEEE 2012",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Quadratic Equation and Inequalities",
+  "chapterId": "quadratic-equation-and-inequalities",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Nature of Roots",
+  "topicId": "nature-of-roots",
+  "concept": "Nature of Roots",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "The equation ${e^{\\sin x}} - {e^{ - \\sin x}} - 4 = 0$  has: ",
+  "options": [
+   {
+    "id": "A",
+    "text": "infinite number of real roots "
+   },
+   {
+    "id": "B",
+    "text": "no real roots "
+   },
+   {
+    "id": "C",
+    "text": "exactly one real root "
+   },
+   {
+    "id": "D",
+    "text": "exactly four real roots "
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Given equation is ${e^{\\sin x}} - {e^{ - \\sin x}} - 4 = 0$\n<br><br>Put ${e^{{\\mathop{\\rm sinx}\\nolimits} \\,}} = t$ in the given equation, \n<br><br>we get ${t^2} - 4t - 1 = 0$\n<br><br>$\\Rightarrow t = {{4 \\pm \\sqrt {16 + 4} } \\over 2}$\n<br><br>$\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\, = {{4 \\pm \\sqrt {20} } \\over 2}$\n<br><br>$\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\, = {{4 \\pm 2\\sqrt 5 } \\over 2}$\n<br><br>$\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\, = 2 \\pm \\sqrt 5$\n<br><br>$\\Rightarrow {e^{\\sin x}} = 2 \\pm \\sqrt 5$ $\\,\\,\\,\\,\\,$ (as $t = {e^{\\sin x}}$)\n<br><br>$\\Rightarrow {e^{\\sin x}} = 2 - \\sqrt 5$ and \n<br><br>$\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,$ ${e^{\\sin x}} = 2 + \\sqrt 5$\n<br><br>$\\Rightarrow {e^{\\sin x}} = 2 - \\sqrt 5  < 0$  \n<br><br>and $\\,\\,\\,\\,\\,\\,\\sin x = \\ln \\left( {2 + \\sqrt 5 } \\right) > 1$ So, rejected\n<br><br>Hence given equation has no solution.\n<br><br>$\\therefore$ The equation has no real roots.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "SVlnixqVTARTxEc5": {
+  "id": "SVlnixqVTARTxEc5",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "aieee-2012",
+  "paperTitle": "AIEEE 2012",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Area Under The Curves",
+  "chapterId": "area-under-the-curves",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Area Bounded Between The Curves",
+  "topicId": "area-bounded-between-the-curves",
+  "concept": "Area Bounded Between The Curves",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "The area between the parabolas ${x^2} = {y \\over 4}$ and ${x^2} = 9y$  and the straight line $y=2$ is :",
+  "options": [
+   {
+    "id": "A",
+    "text": "$20\\sqrt 2$ "
+   },
+   {
+    "id": "B",
+    "text": "${{10\\sqrt 2 } \\over 3}$ "
+   },
+   {
+    "id": "C",
+    "text": "${{20\\sqrt 2 } \\over 3}$"
+   },
+   {
+    "id": "D",
+    "text": "$10\\sqrt 2$"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Given curves ${x^2} = {y \\over 4}$ and ${x^2} = 9y$ are the parabolas  whose equations can be written as $y = 4{x^2}$ and $y = {1 \\over 9}{x^2}.$\n<br><br>Also, given $y=2.$ \n<br><br>Now, shaded portion shows the required area which is symmetric.\n<br><br><img src=\"img/3ee9f10653e289f326e1.webp\"> \n<br><br>$\\therefore$ Area $= 2\\int\\limits_0^2 {\\left( {\\sqrt {9y}  - \\sqrt {{y \\over 4}} } \\right)} dy$\n<br><br>Area $= 2\\int\\limits_0^2 {\\left( {3\\sqrt y  - {{\\sqrt y } \\over 2}} \\right)} dy$\n<br><br>$= 2\\left[ {{2 \\over 3} \\times 3.{y^{{3 \\over 2}}} - {1 \\over 2} \\times {2 \\over 3}.{y^{{3 \\over 2}}}} \\right]_0^2$\n<br><br>$= 2\\left[ {2{y^{{3 \\over 2}}} - {1 \\over 3}{y^{{3 \\over 2}}}} \\right] = \\left. {2 \\times {5 \\over 3}{y^{{3 \\over 2}}}} \\right|_0^2$ \n<br><br>$= 2.{5 \\over 3}2\\sqrt 2  = {{20\\sqrt 2 } \\over 3}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "xBO8kMOnfG3Qz0d1": {
+  "id": "xBO8kMOnfG3Qz0d1",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "aieee-2012",
+  "paperTitle": "AIEEE 2012",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Statistics",
+  "chapterId": "statistics",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Calculation of Standard Deviation, Variance and Mean Deviation of Grouped and Ungrouped Data",
+  "topicId": "calculation-of-standard-deviation-variance-and-mean-deviation-of-grouped-and-ungrouped-data",
+  "concept": "Calculation of Standard Deviation, Variance and Mean Deviation of Grouped and Ungrouped Data",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "Let $x_{1}$, $x_{2}$,........., $x_{n}$ be n observations, and let $\\overline x$ be their arithematic mean and ${\\sigma ^2}$ be their variance.\n<br><br><b>Statement 1 :</b> Variance of $2x_{1}$, $2x_{2}$,......., $2x_{n}$ is 4${\\sigma ^2}$.\n<br><b>Statement 2 :</b> : Arithmetic mean of $2x_{1}$, $2x_{2}$,......, $2x_{n}$ is 4$\\overline x$.",
+  "options": [
+   {
+    "id": "A",
+    "text": "Statement 1 is false, statement 2 is true"
+   },
+   {
+    "id": "B",
+    "text": "Statement 1 is true, statement 2 is true; statement 2 is a correct explanation for statement 1"
+   },
+   {
+    "id": "C",
+    "text": "Statement 1 is true, statement 2 is true; statement 2 is not a correct explanation for statement 1"
+   },
+   {
+    "id": "D",
+    "text": "Statement 1 is true, statement 2 is false"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Given that, \n<br><br>for ${x_1},{x_2},....{x_n},$ $A.M = \\overline x$  \n<br><br>and variance $= {\\sigma ^2}$ \n<br><br>Now A.M of \n<br><br>$2{x_1},2x{}_2.....2{x_n} = {{2\\left( {{x_1} + {x_2} + ....{x_n}} \\right)} \\over n} = 2\\overline x$ \n<br><br>But given $A.M = 4\\overline x$\n<br><br>$\\therefore\\,\\,\\,$ Statement ${\\rm I}{\\rm I}$ is false.\n<br><br>Variance of $2{x_1},2{x_2}......2{x_n}$ \n<br><br>$=$ Variance of $\\left\\{ {2{x_i}} \\right\\}$ \n<br><br>$= {2^2}$ Variance of $\\left\\{ {{x_i}} \\right\\} = 4{\\sigma ^2}$ \n<br><br>So, statement ${\\rm I}$ is correct. ",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": [
+   "assertion_reason"
+  ]
+ },
+ "WSabZw5gL3VAFWgcOz1qpqahkk8e9ppyl": {
+  "id": "WSabZw5gL3VAFWgcOz1qpqahkk8e9ppyl",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "aieee-2012",
+  "paperTitle": "AIEEE 2012",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Sets and Relations",
+  "chapterId": "sets-and-relations",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Number of Sets and Relations",
+  "topicId": "number-of-sets-and-relations",
+  "concept": "Number of Sets and Relations",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "Let X = {1, 2, 3, 4, 5}. The number of different ordered pairs (Y, Z) that can be formed such that Y $\\subseteq$ X, Z $\\subseteq$ X and Y $\\cap$ Z is empty, is :",
+  "options": [
+   {
+    "id": "A",
+    "text": "$3^{5}$"
+   },
+   {
+    "id": "B",
+    "text": "$2^{5}$"
+   },
+   {
+    "id": "C",
+    "text": "$5^{3}$"
+   },
+   {
+    "id": "D",
+    "text": "$5^{2}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "For any element $x_{i}$ present in X, 4 cases arises while making subsets Y and Z.\n<br><br><b>Case- 1 :</b> $x_{i}$ $\\in$ Y, $x_{i}$ $\\in$ Z $\\Rightarrow$ Y $\\cap$ Z $\\ne$ $\\phi$\n<br><br><b>Case- 2 :</b> $x_{i}$ $\\in$ Y, $x_{i}$ $\\notin$ Z $\\Rightarrow$ Y $\\cap$ Z = $\\phi$\n<br><br><b>Case- 3 :</b> $x_{i}$ $\\notin$ Y, $x_{i}$ $\\in$ Z $\\Rightarrow$ Y $\\cap$ Z = $\\phi$\n<br><br><b>Case- 4 :</b> $x_{i}$ $\\notin$ Y, $x_{i}$ $\\notin$ Z $\\Rightarrow$ Y $\\cap$ Z = $\\phi$\n<br><br>$\\therefore$ For every element, number of ways = 3 for which Y $\\cap$ Z = $\\phi$\n<br><br>$\\Rightarrow$ Total ways = 3 × 3 × 3 × 3 × 3 [$\\because$ no. of elements in set X = 5]\n<br><br>= $3^{5}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "kuyx43Dm2TedQW6y": {
+  "id": "kuyx43Dm2TedQW6y",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "aieee-2012",
+  "paperTitle": "AIEEE 2012",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Limits, Continuity and Differentiability",
+  "chapterId": "limits-continuity-and-differentiability",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Continuity",
+  "topicId": "continuity",
+  "concept": "Continuity",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "If $f:R \\to R$ is a function defined by\n<br><br>$f\\left( x \\right) = \\left[ x \\right]\\cos \\left( {{{2x - 1} \\over 2}} \\right)\\pi$,\n<br><br>where [x] denotes the greatest integer function, then $f$ is",
+  "options": [
+   {
+    "id": "A",
+    "text": "continuous for every real $x$"
+   },
+   {
+    "id": "B",
+    "text": "discontinuous only at $x=0$"
+   },
+   {
+    "id": "C",
+    "text": "discontinuous only at non-zero integral values of $x$"
+   },
+   {
+    "id": "D",
+    "text": "continuous only at $x=0$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Let $f\\left( x \\right) = \\left[ x \\right]\\cos \\left( {{{2x - 1} \\over 2}} \\right)$\n<br><br>Doubtful points are $x = n,n \\in I$\n<br><br>$L.H.L$ $= \\mathop {\\lim }\\limits_{x \\to {n^ - }} \\left[ x \\right]\\cos \\left( {{{2x - 1} \\over 2}} \\right)\\pi$\n<br><br>$= \\left( {n - 1} \\right)\\cos \\left( {{{2n - 1} \\over 2}} \\right)\\pi  = 0$\n<br><br>( As $\\left[ x \\right]$ is the greatest integer function )\n<br><br>$R.H.L. = \\mathop {\\lim }\\limits_{x \\to {n^ + }} \\,\\left[ x \\right]\\cos \\left( {{{2x - 1} \\over 2}} \\right)\\pi  = n\\cos \\left( {{{2n - 1} \\over 2}} \\right)\\pi  = 0$\n<br><br>Now, value of the function at $x = n$ is $f(n)=0$\n<br><br>Since, $L.H.L.$ $= R.H.L. = f\\left( n \\right)$\n<br><br>$\\therefore$ $f\\left( x \\right) = \\left[ x \\right]\\cos \\left( {{{2x - 1} \\over 2}} \\right)$ is continuous for every real $x.$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "vgUhS2v8cEKHz8Ex": {
+  "id": "vgUhS2v8cEKHz8Ex",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "aieee-2012",
+  "paperTitle": "AIEEE 2012",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Limits, Continuity and Differentiability",
+  "chapterId": "limits-continuity-and-differentiability",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Differentiability",
+  "topicId": "differentiability",
+  "concept": "Differentiability",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "Consider the function, $f\\left( x \\right) = \\left| {x - 2} \\right| + \\left| {x - 5} \\right|,x \\in R$\n<br><br><b>Statement - 1 :</b> $f'\\left( 4 \\right) = 0$\n<br><br><b>Statement - 2 :</b> $f$ is continuous in [2, 5], differentiable in (2, 5) and $f$(2) = $f$(5)",
+  "options": [
+   {
+    "id": "A",
+    "text": "Statement - 1 is false, statement - 2 is true "
+   },
+   {
+    "id": "B",
+    "text": "Statement - 1 is true, statement - 2 is true; statement - 2 is a correct explanation for statement - 1"
+   },
+   {
+    "id": "C",
+    "text": "Statement - 1 is true, statement - 2 is true; statement - 2 is not a correct explanation for statement - 1"
+   },
+   {
+    "id": "D",
+    "text": "Statement - 1 is true, statement - 2 is false"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "$f\\left( x \\right) = \\left| {x - 2} \\right| = \\left\\{ {\\matrix{    {x - 2\\,\\,\\,,} & {x - 2 \\ge 0}  \\cr     {2 - x\\,\\,\\,,} & {x - 2 \\le 0}  \\cr   } } \\right.$\n<br><br>$\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\, = \\left\\{ {\\matrix{    {x - 2\\,\\,\\,,} & {x \\ge 2}  \\cr     {2 - x\\,\\,\\,,} & {x \\le 2}  \\cr   } } \\right.$\n<br><br>Similarly, $f\\left( x \\right) = \\left| {x - 5} \\right| = \\left\\{ {\\matrix{    {x - 5\\,\\,\\,,} & {x \\ge 5}  \\cr     {5 - x\\,\\,\\,,} & {x \\le 5}  \\cr   } } \\right.$\n<br><br>$\\therefore$ $f\\left( x \\right) = \\left| {x - 2} \\right| + \\left| {x - 5} \\right|$\n<br><br>$= \\left\\{ {x - 2 + 5 - x = 3,2 \\le x \\le 5} \\right\\}$\n<br><br>Thus $\\,\\,\\,\\,\\,\\,\\,\\,\\,f\\left( x \\right) = 3,2 \\le x \\le 5$\n<br><br>$\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,f'\\left( x \\right) = 0,2 < x < 5$\n<br><br>$\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,f'\\left( 4 \\right) = 0$\n<br><br>$\\therefore$ Statement $1$ is true.\n<br><br><img src=\"img/2657e7a20f99ecdf2ff7.webp\">\n<br><br>As $f\\left( 2 \\right) = 0 + \\left| {2 - 5} \\right| = 3$ \n<br><br>and $f\\left( 5 \\right) = \\left| {5 - 2} \\right| + 0 = 3$\n<br><br>$\\therefore$ Statement - $2$ is also true but not a correct explanation for statement $1.$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": [
+   "assertion_reason"
+  ]
+ },
+ "ZlHAOfk1vBZtgBRm": {
+  "id": "ZlHAOfk1vBZtgBRm",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "aieee-2012",
+  "paperTitle": "AIEEE 2012",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Application of Derivatives",
+  "chapterId": "application-of-derivatives",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Rate of Change of Quantity",
+  "topicId": "rate-of-change-of-quantity",
+  "concept": "Rate of Change of Quantity",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "A spherical balloon is filled with $4500\\pi$ cubic meters of helium gas. If a leak in the balloon causes the gas to escape at the rate of $72\\pi$ cubic meters per minute, then the rate (in meters per minute) at which the radius of the balloon decreases $49$ minutes after the leakage began is :",
+  "options": [
+   {
+    "id": "A",
+    "text": "${{9 \\over 7}}$"
+   },
+   {
+    "id": "B",
+    "text": "${{7 \\over 9}}$"
+   },
+   {
+    "id": "C",
+    "text": "${{2 \\over 9}}$"
+   },
+   {
+    "id": "D",
+    "text": "${{9 \\over 2}}$"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Volume of spherical balloon $= V = {4 \\over 3}\\pi {r^3}$\n<br><br>$\\Rightarrow 4500\\pi  = {{4\\pi {r^3}} \\over 3}$ \n<br><br>( as Given, volume $= 4500\\pi {m^3}$ )\n<br><br>Differentiating both the sides, $w.r.t't'$ we get, \n<br><br>${{dV} \\over {dt}} = 4\\pi {r^2}\\left( {{{dr} \\over {dt}}} \\right)$\n<br><br>Now, it is given that ${{dV} \\over {dt}} = 72\\pi$\n<br><br>$\\therefore$ After $49$ min, Volume - \n<br><br>$\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\, = \\left( {4500 - 49 \\times 72} \\right)\\pi$\n<br><br>$\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\, = \\left( {4500 - 3528} \\right)\\pi$\n<br><br>$\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\, = 972\\pi {m^3}$\n<br><br>$\\Rightarrow V = 972\\,\\,\\pi {m^3}$\n<br><br>$\\therefore$ $972\\pi  = {4 \\over 3}\\pi r{}^3$\n<br><br>$\\Rightarrow {r^3} = 3 \\times 243 = 3 \\times {3^5} = {3^6} = {\\left( {{3^2}} \\right)^3} \\Rightarrow r = 9$\n<br><br>Also, we have ${{dV} \\over {dt}} = 72\\pi$\n<br><br>$\\therefore$ $72\\pi  = 4\\pi  \\times 9 \\times 9\\left( {{{dr} \\over {dt}}} \\right) \\Rightarrow {{dr} \\over {dt}} = \\left( {{2 \\over 9}} \\right)$ ",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "iXvsDjZDvJ3Y3hNO": {
+  "id": "iXvsDjZDvJ3Y3hNO",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "aieee-2012",
+  "paperTitle": "AIEEE 2012",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Application of Derivatives",
+  "chapterId": "application-of-derivatives",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Maxima and Minima",
+  "topicId": "maxima-and-minima",
+  "concept": "Maxima and Minima",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "Let $a,b \\in R$ be such that the function $f$ given by $f\\left( x \\right) = In\\left| x \\right| + b{x^2} + ax,\\,x \\ne 0$ has extreme values at $x=-1$ and $x=2$ \n<p><b>Statement-1 :</b> $f$ has local maximum at $x=-1$ and at $x=2$.</p>\n<p><b>Statement-2 :</b> $a = {1 \\over 2}$ and $b = {-1 \\over 4}$</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "Statement - 1 is false, Statement - 2 is true."
+   },
+   {
+    "id": "B",
+    "text": "Statement - 1 is true , Statement - 2 is true; Statement - 2 is a correct explanation for Statement - 1."
+   },
+   {
+    "id": "C",
+    "text": "Statement - 1 is true, Statement - 2 is true; Statement - 2 is <b>not</b> a correct explanation for Statement - 1. "
+   },
+   {
+    "id": "D",
+    "text": "Statement - 1 is true, Statement - 2 is false."
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Given, $f\\left( x \\right) = \\ln \\left| x \\right| + b{x^2} + ax$\n<br><br>$\\therefore$ $f'\\left( x \\right) = {1 \\over x} + 2bx + a$\n<br><br>At $x=-1,$  $f'\\left( x \\right) =  - 1 - 2b + a = 0$\n<br><br>$\\Rightarrow a - 2b = 1\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...\\left( i \\right)$\n<br><br>At $x=2,$ $\\,\\,f'\\left( x \\right) = {1 \\over 2} + 4b + a = 0$\n<br><br>$\\Rightarrow a + 4b =  - {1 \\over 2}\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...\\left( {ii} \\right)$\n<br><br>On solving $(i)$ and $(ii)$ we get $a = {1 \\over 2},b =  - {1 \\over 4}$\n<br><br>Thus, $f'\\left( x \\right) = {1 \\over x} - {x \\over 2} + {1 \\over 2} = {{2 - {x^2} + x} \\over {2x}}$\n<br><br>$= {{ - {x^2} + x + 2} \\over {2x}} = {{ - \\left( {{x^2} - x - 2} \\right)} \\over {2x}} = {{ - \\left( {x + 1} \\right)\\left( {x - 2} \\right)} \\over {2x}}$ \n<br><br><img src=\"img/2a807db5f271c88b5425.webp\">\n<br><br>So maximum at $x=-1,2$\n<br><br>Hence both the statements are true and statement $2$ is a correct explanation for $1.$ ",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": [
+   "assertion_reason"
+  ]
+ },
+ "wyiDjCvI5NPRr2DZ": {
+  "id": "wyiDjCvI5NPRr2DZ",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "aieee-2012",
+  "paperTitle": "AIEEE 2012",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Application of Derivatives",
+  "chapterId": "application-of-derivatives",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Maxima and Minima",
+  "topicId": "maxima-and-minima",
+  "concept": "Maxima and Minima",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "A line is drawn through the point $(1, 2)$ to meet the coordinate  axes at $P$ and $Q$ such that it forms a triangle $OPQ,$ where $O$ is the origin. If the area of the triangle $OPQ$ is least, then the slope of the line $PQ$ is :",
+  "options": [
+   {
+    "id": "A",
+    "text": "$-{1 \\over 4}$"
+   },
+   {
+    "id": "B",
+    "text": "$-4$ "
+   },
+   {
+    "id": "C",
+    "text": "$-2$ "
+   },
+   {
+    "id": "D",
+    "text": "$-{1 \\over 2}$"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Equation of a line passing through $\\left( {{x_1},{y_1}} \\right)$ having \n<br><br>slope $m$ is given by $y - {y_1} = m\\left( {x - {x_1}} \\right)$\n<br><br>Since the line $PQ$ is passing through $(1,2)$ therefore its\n<br><br>equation is \n<br><br>$\\left( {y - 2} \\right) = m\\left( {x - 1} \\right)$\n<br><br>where $m$ is the slope of the line $PQ$. \n<br><br>Now, point $P\\left( {x,0} \\right)$ will also satisfy the equation of  $PQ$ \n<br><br>$\\therefore$ $y - 2 = m\\left( {x - 1} \\right)$\n<br><br>$\\Rightarrow 0 - 2 = m\\left( {x - 1} \\right)$\n<br><br>$\\Rightarrow  - 2 = m\\left( {x - 1} \\right)$ \n<br><br>$\\Rightarrow x - 1 = {{ - 2} \\over m}$\n<br><br>$\\Rightarrow x = {{ - 2} \\over m} + 1$\n<br><br>Also, $OP = \\sqrt {\\left( {x - 0} \\right){}^2 + {{\\left( {0 - 0} \\right)}^2}}  = x = {{ - 2} \\over m} + 1$\n<br><br>Similarly, point $Q\\left( {0,y} \\right)$ will satisfy equation of $PQ$ \n<br><br>$\\therefore$ $y - 2 = m\\left( {x - 1} \\right)$\n<br><br>$\\Rightarrow y - 2 = m\\left( { - 1} \\right) \\Rightarrow y = 2 - m$b \n<br><br>and $OQ = y = 2 - m$\n<br><br>Area of $\\Delta POQ = {1 \\over 2}\\left( {OP} \\right)\\left( {OQ} \\right) = {1 \\over 2}\\left( {1 - {2 \\over m}} \\right)\\left( {2 - m} \\right)$\n<br><br>( As Area of $\\Delta  = {1 \\over 2} \\times$ base $\\,\\, \\times \\,\\,$ height )\n<br><br>$= {1 \\over 2}\\left[ {2 - m - {4 \\over m} + 2} \\right] = {1 \\over 2}\\left[ {4 - \\left( {m + {4 \\over m}} \\right)} \\right]$\n<br><br>$= 2 - {m \\over 2} - {2 \\over m}$ \n<br><br><img src=\"img/e4d8fb9962c92167fa7f.webp\">\n<br><br>Let Area $= f\\left( m \\right) = 2 - {m \\over 2} - {2 \\over m}$\n<br><br>Now, $f'\\left( m \\right) = {{ - 1} \\over 2} + {2 \\over {{m^2}}}$\n<br><br>Put $f'\\left( m \\right) = 0$\n<br><br>$\\Rightarrow {m^2} = 4 \\Rightarrow m =  \\pm 2$\n<br><br>Now, $f''\\left( m \\right) = {{ - 4} \\over {{m^3}}}$\n<br><br>${\\left. {f''\\left( m \\right)} \\right|_{m = 2}} =  - {1 \\over 2} < 0$\n<br><br>${\\left. {f''\\left( m \\right)} \\right|_{m =  - 2}} = {1 \\over 2} > 0$ \n<br><br>Area will be least at  $m=-2$\n<br><br>Hence, slope of $PQ$ is $-2.$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "DAR08l7NWYHC4QVf": {
+  "id": "DAR08l7NWYHC4QVf",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "aieee-2012",
+  "paperTitle": "AIEEE 2012",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Probability",
+  "chapterId": "probability",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Conditional Probability and Multiplication Theorem",
+  "topicId": "conditional-probability-and-multiplication-theorem",
+  "concept": "Conditional Probability and Multiplication Theorem",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "Three numbers are chosen at random without replacement from $\\left\\{ {1,2,3,..8} \\right\\}.$ The probability that their minimum is $3,$ given that their maximum is $6,$ is :",
+  "options": [
+   {
+    "id": "A",
+    "text": "${3 \\over 8}$ "
+   },
+   {
+    "id": "B",
+    "text": "${1 \\over 5}$"
+   },
+   {
+    "id": "C",
+    "text": "${1 \\over 4}$"
+   },
+   {
+    "id": "D",
+    "text": "${2 \\over 5}$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Given set S = $\\left\\{ {1,2,3,..8} \\right\\}$\n<br><br>Choosing 3 numbers from 8 numbers can be done ${{}^8{C_3}}$ ways.\n<br><br>Choosing 3 numbers from 8 numbers while minimum no is 3 can be done $1 \\times {}^5{C_2}$ ways.\n<br><br>$\\therefore$ Probablity P(min = 3) = ${{1 \\times {}^5{C_2}} \\over {{}^8{C_3}}}\\,$\n<br><br>Choosing 3 numbers from 8 numbers while maximum no is 6 can be done $1 \\times {}^5{C_2}$ ways.\n<br><br>$\\therefore$ Probablity P(max = 6) = ${{1 \\times {}^5{C_2}} \\over {{}^8{C_3}}}\\,$\n<br><br>Choosing 3 numbers from 8 numbers while minimum number 3 and maximum no is 6 can be done $1 \\times {}^2{C_1} \\times 1$ ways.\n<br><br>$\\therefore$ $P\\left( {\\min  = 3 \\cap \\max  = 6} \\right)$ = ${{1 \\times {}^2{C_1} \\times 1} \\over {{}^8{C_3}}}$\n<br><br>The probability that their minimum is $3,$ given that their maximum is $6,$ is :\n<br>$P\\left( {{{\\min  = 3} \\over {\\max  = 6}}} \\right)$ \n<br> <br>= ${{P\\left( {\\min  = 3 \\cap \\max  = 6} \\right)} \\over {P\\left( {\\max  = 6} \\right)}}$\n<br><br>= ${{{{{}^2{C_1}} \\over {{}^8{C_3}}}} \\over {{{{}^5{C_2}} \\over {{}^8{C_3}}}}}$\n<br><br> = ${{{}^2{C_1}} \\over {{}^5{C_2}}}$\n<br><br>= ${{1 \\over 5}}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "uF5vBTaoRp0w8iRS": {
+  "id": "uF5vBTaoRp0w8iRS",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "aieee-2012",
+  "paperTitle": "AIEEE 2012",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Properties of Triangle",
+  "chapterId": "properties-of-triangle",
+  "chapterGroup": "trigonometry",
+  "unit": "Trigonometry",
+  "topic": "Area of Triangle",
+  "topicId": "area-of-triangle",
+  "concept": "Area of Triangle",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "In a $\\Delta PQR,{\\mkern 1mu} {\\mkern 1mu} {\\mkern 1mu}$  If $3{\\mkern 1mu} \\sin {\\mkern 1mu} P + 4{\\mkern 1mu} \\cos {\\mkern 1mu} Q = 6$  and $4\\sin Q + 3\\cos P = 1,$ then the angle R is equal to :",
+  "options": [
+   {
+    "id": "A",
+    "text": "${{5\\pi } \\over 6}$ "
+   },
+   {
+    "id": "B",
+    "text": "${{\\pi } \\over 6}$"
+   },
+   {
+    "id": "C",
+    "text": "${{\\pi } \\over 4}$"
+   },
+   {
+    "id": "D",
+    "text": "${{3\\pi } \\over 4}$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Given $3$ $\\sin \\,P + 4\\cos Q = 6$ $\\,\\,\\,\\,\\,\\,\\,\\,...\\left( i \\right)$\n<br><br>$4\\sin Q + 3\\cos P = 1\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...\\left( {ii} \\right)$\n<br><br>Squaring and adding $(i)$ & $(ii)$  we get\n<br><br>$9\\,{\\sin ^2}P + 16{\\cos ^2}Q + 24\\sin P\\cos Q$\n<br><br>$\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\, + 16\\,{\\sin ^2}Q + 9{\\cos ^2}P + 24\\sin Q\\cos P$\n<br><br>$\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,$ $= 36 + 1 = 37$\n<br><br>$\\Rightarrow 9\\left( {{{\\sin }^2}p + {{\\cos }^2}P} \\right) + 16\\left( {{{\\sin }^2}Q + {{\\cos }^2}q} \\right)$\n<br><br>$\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\, + 24\\left( {\\sin P\\cos Q + \\cos P\\sin Q} \\right) = 37$\n<br><br>$\\Rightarrow 9 + 16 + 24\\sin \\left( {P + Q} \\right) = 37$\n<br><br>[ As ${\\sin ^2}\\theta  + {\\cos ^2}\\theta  = 1$ and \n<br><br>$\\sin A\\cos B + \\cos A\\sin B$ $= \\sin \\left( {A + B} \\right)$ ]\n<br><br>$\\Rightarrow \\sin \\left( {P + Q} \\right) = {1 \\over 2}$\n<br><br>$\\Rightarrow P + Q = {\\pi  \\over 6}$ or ${{5\\pi } \\over 6}$\n<br><br>$\\Rightarrow R = {{5\\pi } \\over 6}$ or ${\\pi  \\over 6}$\n<br><br>(as $P + Q + R = \\pi$ )\n<br><br>If $R = {{5\\pi } \\over 6}$ then $0 < P,Q < {\\pi  \\over 6}$\n<br><br>$\\Rightarrow \\cos Q < 1$ and $\\sin P < {1 \\over 2}$\n<br><br>$\\Rightarrow 3\\sin P + 4\\cos Q < {{11} \\over 2}$ which is not true.\n<br><br>So $R = {\\pi  \\over 6}$ ",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "2ACvJSdqk8b5slgg": {
+  "id": "2ACvJSdqk8b5slgg",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "aieee-2012",
+  "paperTitle": "AIEEE 2012",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Indefinite Integrals",
+  "chapterId": "indefinite-integrals",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Integration by Substitution",
+  "topicId": "integration-by-substitution",
+  "concept": "Integration by Substitution",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "If the $\\int {{{5\\tan x} \\over {\\tan x - 2}}dx = x + a\\,\\ln \\,\\left| {\\sin x - 2\\cos x} \\right| + k,}$ then $a$ is \n<br>equal to :",
+  "options": [
+   {
+    "id": "A",
+    "text": "$-1$ "
+   },
+   {
+    "id": "B",
+    "text": "$-2$ "
+   },
+   {
+    "id": "C",
+    "text": "$1$ "
+   },
+   {
+    "id": "D",
+    "text": "$2$ "
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "$\\int {{{5\\tan x} \\over {\\tan x - 2}}} dx$\n<br><br>$= \\int {{{5{{\\sin x} \\over {\\cos x}}} \\over {{{\\sin x} \\over {\\cos x}} - 2}}} \\,dx$\n<br><br>$= \\int {\\left( {{{5\\sin x} \\over {\\cos x}} \\times {{\\cos x} \\over {\\sin x - 2\\cos x}}} \\right)} \\,dx$\n<br><br>$= \\int {{{5\\,\\sin \\,x\\,dx} \\over {\\sin x - 2\\,\\cos x}}}$\n<br><br>$= \\int {\\left( {{{4\\sin x + \\sin x + 2\\cos x - 2\\cos x} \\over {\\sin x - 2\\cos x}}} \\right)} \\,dx$\n<br><br>$= \\int {{{\\left( {\\sin x - 2\\cos x} \\right) + \\left( {4\\sin x + 2\\cos x} \\right)} \\over {\\sin x - 2\\cos x}}} \\,dx$\n<br><br>$= \\int {{{\\left( {\\sin x - 2\\cos x} \\right) + 2\\left( {\\cos x + 2\\sin x} \\right)} \\over {\\left( {\\sin x - 2\\cos x} \\right)}}} \\,dx$\n<br><br>$= \\int {{{\\sin x - 2\\cos x} \\over {\\sin x - 2\\cos x}}dx + 2\\int {\\left( {{{\\cos x + 2\\sin x} \\over {\\sin x - 2\\cos x}}} \\right)} } \\,dx$\n<br><br>$= \\int {dx + 2\\int {{{\\cos x + 2\\sin x} \\over {\\sin x - 2\\cos \\,x}}} } \\,dx$\n<br><br>$= {I_1} + {I_2}$ where ${I_1} = \\int {dx}$ and \n<br><br>${I_2} = 2\\int {{{\\cos x + 2\\sin x} \\over {\\sin x - 2\\cos x}}\\,dx}$\n<br><br>Put $\\sin x - 2\\cos x = t$\n<br><br>$\\Rightarrow \\left( {\\cos x + 2\\sin x} \\right)dx = dt$\n<br><br>$\\therefore$ ${I_2} = 2\\int {{{dt} \\over t}}  = 2\\ln \\,t + C$\n<br><br>$= 2\\,\\ln \\left( {\\sin \\,x - 2\\cos \\,x} \\right) + C$\n<br><br>Hence, ${I_1} + {I_2}$\n<br><br>$= \\int {dx + 2\\ln \\left( {\\sin x - 2\\cos x} \\right) + c}$\n<br><br>$= x + 2\\ln \\left| {\\left( {\\sin x - 2\\cos x} \\right)} \\right| + k$\n<br><br>$\\Rightarrow a = 2$ ",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ }
+}

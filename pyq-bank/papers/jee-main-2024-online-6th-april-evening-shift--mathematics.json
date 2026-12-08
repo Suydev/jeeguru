@@ -1,0 +1,1462 @@
+{
+ "lvb2948r": {
+  "id": "lvb2948r",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-6th-april-evening-shift",
+  "paperTitle": "JEE Main 2024 (Online) 6th April Evening Shift",
+  "year": 2024,
+  "date": "2024-04-06T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Complex Numbers",
+  "chapterId": "complex-numbers",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Modulus of Complex Numbers",
+  "topicId": "modulus-of-complex-numbers",
+  "concept": "Modulus of Complex Numbers",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>If $z_1, z_2$ are two distinct complex number such that $\\left|\\frac{z_1-2 z_2}{\\frac{1}{2}-z_1 \\bar{z}_2}\\right|=2$, then</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "either $z_1$ lies on a circle of radius $\\frac{1}{2}$ or $z_2$ lies on a circle of radius 1. "
+   },
+   {
+    "id": "B",
+    "text": "$z_1$ lies on a circle of radius $\\frac{1}{2}$ and $z_2$ lies on a circle of radius 1. "
+   },
+   {
+    "id": "C",
+    "text": "either $z_1$ lies on a circle of radius 1 or $z_2$ lies on a circle of radius $\\frac{1}{2}$. "
+   },
+   {
+    "id": "D",
+    "text": "both $z_1$ and $z_2$ lie on the same circle."
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$\\begin{aligned} & \\left|\\frac{z_1-2 z_2}{\\frac{1}{2}-z_1 \\bar{z}_2}\\right|=2 \\\\ & \\left|z_1-2 z_2\\right|=\\left|1-2 z_1 \\bar{z}_2\\right| \\\\ & \\Rightarrow\\left(z_1-2 z_2\\right)\\left(\\bar{z}_1-2 \\bar{z}_2\\right)=\\left(1-2 z_1 \\bar{z}_2\\right)\\left(1-2 \\bar{z}_1 z_2\\right) \\\\ & \\Rightarrow\\left|z_1\\right|^2+4\\left|z_2\\right|^2-2 \\bar{z}_1 z_2-2 \\bar{z}_2 z_1 \\\\ & \\quad=1+4\\left|z_1\\right|^2\\left|z_2\\right|^2-2 z_1 \\bar{z}_2-2 \\bar{z}_1 z_2 \\\\ & \\Rightarrow\\left|z_1\\right|^2+4\\left|z_2\\right|^2-4\\left|z_1\\right|^2\\left|z_2\\right|^2-1=0 \\\\ & \\Rightarrow\\left(\\left|z_1\\right|^2-1\\right)\\left(1-4\\left|z_2\\right|^2\\right)=0 \\\\ & \\Rightarrow\\left|z_1\\right|=1 \\text { and }\\left|z_2\\right|=\\frac{1}{2} \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "lvb294px": {
+  "id": "lvb294px",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-6th-april-evening-shift",
+  "paperTitle": "JEE Main 2024 (Online) 6th April Evening Shift",
+  "year": 2024,
+  "date": "2024-04-06T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Sequences and Series",
+  "chapterId": "sequences-and-series",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Arithmetic Progression (A.P)",
+  "topicId": "arithmetic-progression-a-p",
+  "concept": "Arithmetic Progression (A.P)",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>A software company sets up m number of computer systems to finish an assignment in 17 days. If 4 computer systems crashed on the start of the second day, 4 more computer systems crashed on the start of the third day and so on, then it took 8 more days to finish the assignment. The value of $\\mathrm{m}$ is equal to:</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "125"
+   },
+   {
+    "id": "B",
+    "text": "160"
+   },
+   {
+    "id": "C",
+    "text": "150"
+   },
+   {
+    "id": "D",
+    "text": "180"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>To determine the value of $\\mathrm{m}$, we need to formulate the problem using some basic concepts of arithmetic progression and work. Let's first understand the nature of the problem:</p>\n\n<p>Initially, there are $\\mathrm{m}$ computers, and it is estimated that with these $\\mathrm{m}$ computers, the assignment can be completed in 17 days.</p>\n\n<p>However, due to the crash of 4 computers every day starting from the second day onward, the total time taken extends by 8 days, making it 25 days in total.</p>\n\n<p>To begin with, let's define the total work (W) in terms of the number of computers and days:</p>\n\n<p>The total work (W) is given by:</p>\n\n<p>The amount of work completed each day with $\\mathrm{m}$ computers for 17 days:</p>\n\n<p>$W = 17m$</p>\n\n<p>When computers crash, the number of working computers each day forms an arithmetic sequence. On the first day, there are $\\mathrm{m}$ computers. On the second day, there are $\\mathrm{m} - 4$ computers, on the third day, there are $\\mathrm{m} - 8$ computers, and so on. We need to sum this series until 25 days are completed.</p>\n\n<p>This can be formulated as:</p>\n\n<p>Total work done over 25 days with decrement in the number of computers:</p>\n\n<p>$W = m + (m - 4) + (m - 8) + \\ldots + \\left[m - 4 \\times (n - 1)\\right]$</p>\n\n<p>where $n$ is the number of days. Here, $n = 25$.</p>\n\n<p>Notice that we form an arithmetic series where the first term (a) is $\\mathrm{m}$ and the common difference (d) is -4. The sum of the first n terms of an arithmetic series is:</p>\n\n<p>$S_n = \\frac{n}{2} \\left[ 2a + (n - 1)d \\right]$</p>\n\n<p>Plugging in the values:</p>\n\n<p>$S_{25} = \\frac{25}{2} \\left[ 2m + (25 - 1)(-4) \\right]$</p>\n\n<p>$S_{25} = \\frac{25}{2} \\left[ 2m - 96 \\right]$</p>\n\n<p>$S_{25} = \\frac{25}{2} \\left[ 2m - 96 \\right] = 25(m - 48)$</p>\n\n<p>This work should be equivalent to the work calculated earlier, so:</p>\n\n<p>$17m = 25(m - 48)$</p>\n\n<p>Solving for $\\mathrm{m}$:</p>\n\n<p>$17m = 25m - 1200$</p>\n\n<p>$8m = 1200$</p>\n\n<p>$m = 150$</p>\n\n<p>Thus, the value of $\\mathrm{m}$ is equal to:</p>\n\n<p>Option C: 150</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "lvb294nj": {
+  "id": "lvb294nj",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-6th-april-evening-shift",
+  "paperTitle": "JEE Main 2024 (Online) 6th April Evening Shift",
+  "year": 2024,
+  "date": "2024-04-06T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Sequences and Series",
+  "chapterId": "sequences-and-series",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Geometric Progression (G.P)",
+  "topicId": "geometric-progression-g-p",
+  "concept": "Geometric Progression (G.P)",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $A B C$ be an equilateral triangle. A new triangle is formed by joining the middle points of all sides of the triangle $A B C$ and the same process is repeated infinitely many times. If $\\mathrm{P}$ is the sum of perimeters and $Q$ is be the sum of areas of all the triangles formed in this process, then :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\mathrm{P}^2=72 \\sqrt{3} \\mathrm{Q}$ "
+   },
+   {
+    "id": "B",
+    "text": "$\\mathrm{P}^2=36 \\sqrt{3} \\mathrm{Q}$ "
+   },
+   {
+    "id": "C",
+    "text": "$\\mathrm{P}=36 \\sqrt{3} \\mathrm{Q}^2$ "
+   },
+   {
+    "id": "D",
+    "text": "$\\mathrm{P}^2=6 \\sqrt{3} \\mathrm{Q}$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p><img src=\"img/68a40ca33e60c9a215bf.webp\"></p>\n<p>$\\triangle A B C$ is an equilateral triangle having side $=a$ unit</p>\n<p>Now, perimeter $=$ sum of all sides $=3 a$</p>\n<p>Area $=\\frac{\\sqrt{3}}{4} a^2$</p>\n<p>Now, $\\ln \\triangle D E F, D E=\\frac{a}{2}=E F=D F$</p>\n<p>$\\begin{aligned} & \\text { Perimeter }=3 \\times \\frac{a}{2}=\\frac{3 a}{2} \\\\ & \\text { Area }=\\frac{\\sqrt{3}}{4} \\times\\left(\\frac{a}{2}\\right)^2=\\frac{\\sqrt{3} a^2}{16} \\end{aligned}$</p>\n<p>Now, $P=3 a+\\frac{3 a}{2}+\\frac{3 a}{4}+\\cdots$</p>\n<p>$Q=\\frac{\\sqrt{3}}{4} a^2+\\frac{\\sqrt{3}}{16} a^2+\\frac{\\sqrt{3}}{64} a^2+\\cdots$</p>\n<p>$P=\\frac{3 a}{1-\\frac{1}{2}}=3 a \\times 2 \\Rightarrow P=6 a \\quad \\text{.... (i)}$</p>\n<p>$Q=\\frac{\\frac{\\sqrt{3}}{4} a^2}{1-\\frac{1}{4}}=\\frac{4}{3} \\times \\frac{\\sqrt{3}}{4} a^2 \\quad Q=\\frac{\\sqrt{3}}{3} a^2 \\quad \\text{.... (ii)}$</p>\n<p>From equation (i) & (ii)</p>\n<p>$\\begin{aligned} & P=6 a \\\\ & Q=\\frac{\\sqrt{3}}{3} a^2 \\\\ & Q=\\frac{\\sqrt{3}}{3} \\times \\frac{P^2}{36} \\\\ & P^2=36 \\sqrt{3} Q \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "lvb2953r": {
+  "id": "lvb2953r",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-6th-april-evening-shift",
+  "paperTitle": "JEE Main 2024 (Online) 6th April Evening Shift",
+  "year": 2024,
+  "date": "2024-04-06T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Sequences and Series",
+  "chapterId": "sequences-and-series",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Summation of Series",
+  "topicId": "summation-of-series",
+  "concept": "Summation of Series",
+  "type": "integer",
+  "difficulty": "hard",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>If $\\mathrm{S}(x)=(1+x)+2(1+x)^2+3(1+x)^3+\\cdots+60(1+x)^{60}, x \\neq 0$, and $(60)^2 \\mathrm{~S}(60)=\\mathrm{a}(\\mathrm{b})^{\\mathrm{b}}+\\mathrm{b}$, where $a, b \\in N$, then $(a+b)$ equal to _________.</p>",
+  "options": [],
+  "correct": [],
+  "answer": "3660",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 3660
+  },
+  "solution": "<p><img src=\"img/1b18d200921f4b777052.webp\"></p>\n<p>$\\begin{aligned} & (-x)(S(x))=\\frac{(1+x)\\left[(1+x)^{60}-1\\right]}{(1+x-1)}-60(1+x)^{61} \\\\ & (-x) S(x)=\\frac{(1+x)\\left[(1+x)^{60}-1\\right]}{x}-60(1+x)^{61} \\\\ & x S(x)=60(1+x)^{61}-\\frac{(1+x)\\left[(1+x)^{60}-1\\right]}{x} \\end{aligned}$</p>\n<p>Multiplying $x$ on both side,</p>\n<p>$x^2 S(x)=60 x(1+x)^{61}-(1+x)\\left[(1+x)^{60}-1\\right]$</p>\n<p>Putting $x=60$</p>\n<p>$\\begin{aligned} & (60)^2 S(60)=60 \\times 60(61)^{61}-(61)\\left[61^{60}-1\\right] \\\\ & =60 \\times 60(61)^{61}-(61) \\cdot 61^{60}+61 \\\\ & =(61)^{61}[60 \\times 60-1]+61 \\\\ & =(3600-1) \\cdot 61^{61}+61 \\\\ & a=3600-1, \\quad b=61 \\Rightarrow a+b=3660 \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "lvb294f8": {
+  "id": "lvb294f8",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-6th-april-evening-shift",
+  "paperTitle": "JEE Main 2024 (Online) 6th April Evening Shift",
+  "year": 2024,
+  "date": "2024-04-06T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Matrices and Determinants",
+  "chapterId": "matrices-and-determinants",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Adjoint of a Matrix",
+  "topicId": "adjoint-of-a-matrix",
+  "concept": "Adjoint of a Matrix",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>If $A$ is a square matrix of order 3 such that $\\operatorname{det}(A)=3$ and $\\operatorname{det}\\left(\\operatorname{adj}\\left(-4 \\operatorname{adj}\\left(-3 \\operatorname{adj}\\left(3 \\operatorname{adj}\\left((2 \\mathrm{~A})^{-1}\\right)\\right)\\right)\\right)\\right)=2^{\\mathrm{m}} 3^{\\mathrm{n}}$, then $\\mathrm{m}+2 \\mathrm{n}$ is equal to :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "2"
+   },
+   {
+    "id": "B",
+    "text": "4"
+   },
+   {
+    "id": "C",
+    "text": "3"
+   },
+   {
+    "id": "D",
+    "text": "6"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$\\begin{aligned} & |A|=3 \\\\ & \\left|\\operatorname{adj}\\left(-4 \\operatorname{adj}\\left(-3 \\operatorname{adj}\\left(3 \\operatorname{adj}(2 A)^{-1}\\right)\\right)\\right)\\right| \\\\ & =\\left|-4 \\operatorname{adj}\\left(-3 \\operatorname{adj}\\left(3 \\operatorname{adj}\\left((2 A)^{-1}\\right)\\right)\\right)\\right|^2 \\end{aligned}$</p>\n<p>$\\begin{aligned} & =4^6\\left|-3 \\operatorname{adj}\\left(\\operatorname{aadj}\\left((2 A)^{-1}\\right)\\right)\\right|^4 \\\\ & =4^6 \\cdot 3^{12}\\left|\\operatorname{aadj}\\left((2 A)^{-1}\\right)\\right|^8 \\\\ & =4^6 \\cdot 3^{12} \\cdot 3^{24}\\left|(2 A)^{-1}\\right|^{16} \\\\ & =4^6 \\cdot 3^{36} 2^{-48}\\left|A^{-1}\\right|^{16} \\\\ & =\\frac{2^{-36} 3^{36}}{3^{16}}=2^{-36} 3^{20} \\\\ & m=-36 \\\\ & n=20 \\\\ & m+2 n=4 \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "lvb29535": {
+  "id": "lvb29535",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-6th-april-evening-shift",
+  "paperTitle": "JEE Main 2024 (Online) 6th April Evening Shift",
+  "year": 2024,
+  "date": "2024-04-06T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Matrices and Determinants",
+  "chapterId": "matrices-and-determinants",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Solutions of System of Linear Equations in Two or Three Variables using Determinants and Matrices",
+  "topicId": "solutions-of-system-of-linear-equations-in-two-or-three-variables-using-determinants-and-matrices",
+  "concept": "Solutions of System of Linear Equations in Two or Three Variables using Determinants and Matrices",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>If the system of equations</p>\n<p>$\\begin{aligned} & 2 x+7 y+\\lambda z=3 \\\\ & 3 x+2 y+5 z=4 \\\\ & x+\\mu y+32 z=-1 \\end{aligned}$</p>\n<p>has infinitely many solutions, then $(\\lambda-\\mu)$ is equal to ______ :</p>",
+  "options": [],
+  "correct": [],
+  "answer": "38",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 38
+  },
+  "solution": "<p>To determine if the system of equations:</p>\n\n<p>$\\begin{aligned} 2x + 7y + \\lambda z = 3 \\\\ 3x + 2y + 5z = 4 \\\\ x + \\mu y + 32z = -1 \\end{aligned}$</p>\n\n<p>has infinitely many solutions, we must use Cramer's rule.</p>\n\n<p>The determinants are calculated as follows:</p>\n\n<p>$\\begin{aligned} \\Delta &= -2\\lambda + 3\\lambda\\mu - 10\\mu - 509 \\\\ \\Delta_1 &= 2\\lambda + 3\\lambda\\mu - 15\\mu - 739 \\\\ \\Delta_2 &= -7\\lambda - 7 \\\\ \\Delta_3 &= \\mu + 39  \\end{aligned}$</p>\n\n<p>To have infinitely many solutions, the determinants must satisfy:</p>\n\n<p>$\\begin{aligned} \\Delta = \\Delta_1 = \\Delta_2 = \\Delta_3 = 0  \\end{aligned}$</p>\n\n<p>Solving these equations, we find:</p>\n\n<p>$\\lambda = -1, \\mu = -39$</p>\n\n<p>Thus, the value of $ \\lambda - \\mu $ is:</p>\n\n<p>$\\lambda - \\mu = 38$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "lvb2951p": {
+  "id": "lvb2951p",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-6th-april-evening-shift",
+  "paperTitle": "JEE Main 2024 (Online) 6th April Evening Shift",
+  "year": 2024,
+  "date": "2024-04-06T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Hyperbola",
+  "chapterId": "hyperbola",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Tangent to Hyperbola",
+  "topicId": "tangent-to-hyperbola",
+  "concept": "Tangent to Hyperbola",
+  "type": "integer",
+  "difficulty": "hard",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>The length of the latus rectum and directrices of hyperbola with eccentricity e are 9 and $x= \\pm \\frac{4}{\\sqrt{3}}$, respectively. Let the line $y-\\sqrt{3} x+\\sqrt{3}=0$ touch this hyperbola at $\\left(x_0, y_0\\right)$. If $\\mathrm{m}$ is the product of the focal distances of the point $\\left(x_0, y_0\\right)$, then $4 \\mathrm{e}^2+\\mathrm{m}$ is equal to _________.</p>",
+  "options": [],
+  "correct": [],
+  "answer": "61",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 61
+  },
+  "solution": "<p><img src=\"img/a55730cec0025e5069b8.webp\"></p>\n<p>$y=m x \\pm \\sqrt{a^2 m^2-b^2}$ is the tangent</p>\n<p>$\\begin{aligned} & \\Rightarrow m=\\sqrt{3} \\Rightarrow a^2 m^2-b^2=3 \\\\ & \\Rightarrow 3 a^2-b^2=3 \\end{aligned}$</p>\n<p>$\\begin{aligned} & \\frac{2 b^2}{a}=9 \\Rightarrow b^2=\\frac{9 a}{2} \\Rightarrow 3 a^2-\\frac{9 a}{2}=3 \\\\ & \\Rightarrow a^2-\\frac{3}{2} a-1=0 \\\\ & \\Rightarrow a=2 \\text { or }-0.5 \\text { (ignore) } \\\\ & \\Rightarrow b=3 \\\\ & \\Rightarrow \\frac{x^2}{4}-\\frac{y^2}{9}=1 \\\\ & \\Rightarrow \\text { Solving hyperbola and tangent } y=\\sqrt{3 x}-\\sqrt{3} \\\\ & x_0=4, y_0=3 \\sqrt{3}, e=\\sqrt{1+\\frac{9}{4}}=\\frac{\\sqrt{13}}{2} \\\\ & P F_1 \\cdot P F_2= \\\\ & \\sqrt{(4-\\sqrt{13})^2+(3 \\sqrt{3})^2} \\sqrt{(4+\\sqrt{13})^2+(3 \\sqrt{3})^2} \\\\ & =\\sqrt{(56-8 \\sqrt{13})(56+8 \\sqrt{13})} \\\\ & =\\sqrt{2304}=48=m \\\\ & \\Rightarrow 4 e^2+m=13+48=61 \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "lvb294m1": {
+  "id": "lvb294m1",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-6th-april-evening-shift",
+  "paperTitle": "JEE Main 2024 (Online) 6th April Evening Shift",
+  "year": 2024,
+  "date": "2024-04-06T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "3D Geometry",
+  "chapterId": "3d-geometry",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Lines in Space",
+  "topicId": "lines-in-space",
+  "concept": "Lines in Space",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $\\mathrm{P}(\\alpha, \\beta, \\gamma)$ be the image of the point $\\mathrm{Q}(3,-3,1)$ in the line $\\frac{x-0}{1}=\\frac{y-3}{1}=\\frac{z-1}{-1}$ and $\\mathrm{R}$ be the point $(2,5,-1)$. If the area of the triangle $\\mathrm{PQR}$ is $\\lambda$ and $\\lambda^2=14 \\mathrm{~K}$, then $\\mathrm{K}$ is equal to :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "18"
+   },
+   {
+    "id": "B",
+    "text": "81"
+   },
+   {
+    "id": "C",
+    "text": "72"
+   },
+   {
+    "id": "D",
+    "text": "36"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p><img src=\"img/f861c3751bc8a8e36e05.webp\"></p>\n<p>$\\text { Line } L \\Rightarrow \\frac{x-0}{1}=\\frac{y-3}{1}=\\frac{z-1}{-1}=\\mu$</p>\n<p>Point $M(\\mu, \\mu+3,-\\mu+1)$</p>\n<p>Direction vector of $Q M=(\\mu-3, \\mu+6,-\\mu)$</p>\n<p>Direction vector of line $L=(1,1,-1)$</p>\n<p>Both direction vector are perpendicular so</p>\n<p>$\\begin{aligned} & 1 \\times(\\mu-3)+1 \\times(\\mu+6)-1 \\times(-\\mu)=0 \\\\ & \\mu=-1 \\end{aligned}$</p>\n<p>Point $M(-1,2,2)$ midpoint of $P Q$</p>\n<p>So point $P(\\alpha, \\beta, \\gamma)=(-5,7,3)$</p>\n<p>Area of $\\triangle P Q R=\\frac{1}{2}|\\overrightarrow{P Q} \\times \\overrightarrow{Q R}|$</p>\n<p>$\\begin{aligned} & \\overrightarrow{P Q}=(8,-10,-2) \\\\ & \\overrightarrow{Q R}=(-1,8,-2) \\\\ & \\overrightarrow{P Q} \\times \\overrightarrow{Q R}=\\left|\\begin{array}{ccc} \\hat{i} & \\hat{j} & \\hat{k} \\\\ 8 & -10 & -2 \\\\\n-1 & 8 & -2 \\end{array}\\right|=36 \\hat{i}+18 \\hat{j}+54 \\hat{k} \\end{aligned}$</p>\n<p>Area of $\\triangle P Q R=\\lambda$</p>\n<p>$\\lambda=\\frac{1}{2} \\sqrt{(36)^2+(18)^2+(54)^2}$</p>\n<p>$\\begin{aligned} & \\lambda^2=\\frac{1}{4}(4536) \\\\ & \\lambda^2=1134 \\\\ & \\lambda^2=14 K \\text { (given) } \\\\ & 14 K=1134 \\\\ & K=\\frac{1134}{14}=81 \\\\ & K=81 \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "lvb29516": {
+  "id": "lvb29516",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-6th-april-evening-shift",
+  "paperTitle": "JEE Main 2024 (Online) 6th April Evening Shift",
+  "year": 2024,
+  "date": "2024-04-06T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "3D Geometry",
+  "chapterId": "3d-geometry",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Lines in Space",
+  "topicId": "lines-in-space",
+  "concept": "Lines in Space",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>If the shortest distance between the lines $\\frac{x-\\lambda}{3}=\\frac{y-2}{-1}=\\frac{z-1}{1}$ and $\\frac{x+2}{-3}=\\frac{y+5}{2}=\\frac{z-4}{4}$ is $\\frac{44}{\\sqrt{30}}$, then the largest possible value of $|\\lambda|$ is equal to _________.</p>",
+  "options": [],
+  "correct": [],
+  "answer": "43",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 43
+  },
+  "solution": "<p>$\\begin{aligned} & L_1: \\frac{x-\\lambda}{3}=\\frac{y-2}{-1}=\\frac{z-1}{1} \\\\ & L_2: \\frac{x+2}{-3}=\\frac{y+5}{2}=\\frac{z-4}{4} \\end{aligned}$</p>\n<p>$\\begin{aligned} & n_1 \\times n_2=\\left|\\begin{array}{ccc} \\hat{i} & \\hat{j} & \\hat{k} \\\\ 3 & -1 & 1 \\\\\n-3 & 2 & 4 \\end{array}\\right| \\\\ & =-6 \\hat{i}-15 \\hat{j}+3 \\hat{k} \\\\ & d=\\left|\\frac{[(\\lambda+2) \\hat{i}+7 \\hat{j}-3 \\hat{k}][-6 \\hat{i}-15 \\hat{j}+3 \\hat{k}]}{|-6 \\hat{i}-15 \\hat{j}+3 \\hat{k}|}\\right|=\\frac{44}{\\sqrt{30}} \\\\ & \\left|\\frac{-6 \\lambda-12-105-9}{\\sqrt{270}}\\right|=\\frac{44}{\\sqrt{30}} \\\\ & |6 \\lambda+126|=132 \\\\ & |\\lambda+21|=22 \\\\ & \\lambda+21= \\pm 22 \\\\ & |\\lambda|_{\\max }=43 \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "lvb294sf": {
+  "id": "lvb294sf",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-6th-april-evening-shift",
+  "paperTitle": "JEE Main 2024 (Online) 6th April Evening Shift",
+  "year": 2024,
+  "date": "2024-04-06T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Permutations and Combinations",
+  "chapterId": "permutations-and-combinations",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Number of Permutations",
+  "topicId": "number-of-permutations",
+  "concept": "Number of Permutations",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>If all the words with or without meaning made using all the letters of the word \"NAGPUR\" are arranged as in a dictionary, then the word at $315^{\\text {th }}$ position in this arrangement is :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "NRAPUG "
+   },
+   {
+    "id": "B",
+    "text": "NRAGUP "
+   },
+   {
+    "id": "C",
+    "text": "NRAPGU "
+   },
+   {
+    "id": "D",
+    "text": "NRAGPU"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>NAGPUR</p>\n<p>Word at $315^{\\text {th }}$ position</p>\n<p>$\\begin{aligned} & \\text { A...... }=5!=120 \\\\ & \\text { G....... }=5!=120 \\\\ & \\text { NA..... }=4!=24 \\\\ & \\text { NG..... }=4!=24 \\\\ & \\text { NP..... }=4!=24 \\end{aligned}$</p>\n<p>..... Till 312 words</p>\n<p>$313^{\\text {th }} \\text { word }=\\text { NRAGPU }$</p>\n<p>$314^{\\text {th }}$ word $=$ $\\mathrm{NRAGUP}$</p>\n<p>$315^{\\text {th }} \\text { word }=\\text { NRAPGU }$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "lvb294ut": {
+  "id": "lvb294ut",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-6th-april-evening-shift",
+  "paperTitle": "JEE Main 2024 (Online) 6th April Evening Shift",
+  "year": 2024,
+  "date": "2024-04-06T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Permutations and Combinations",
+  "chapterId": "permutations-and-combinations",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Number of Combinations",
+  "topicId": "number-of-combinations",
+  "concept": "Number of Combinations",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $0 \\leq r \\leq n$. If ${ }^{n+1} C_{r+1}:{ }^n C_r:{ }^{n-1} C_{r-1}=55: 35: 21$, then $2 n+5 r$ is equal to :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "62"
+   },
+   {
+    "id": "B",
+    "text": "60"
+   },
+   {
+    "id": "C",
+    "text": "55"
+   },
+   {
+    "id": "D",
+    "text": "50"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Given $0 \\leq r \\leq n$. If $\\binom{n+1}{r+1} : \\binom{n}{r} : \\binom{n-1}{r-1} = 55 : 35 : 21$, then we are to determine the value of $2n + 5r$.</p>\n\n<h3>Step-by-Step Solution:</h3>\n\n<ol>\n<li>Write the given proportions involving binomial coefficients:</li>\n</ol>\n<p>$    \\frac{n+1}{r+1} \\times \\binom{n}{r} : \\binom{n}{r} : \\frac{r}{n} \\times \\binom{n}{r} = 55 : 35 : 21    $</p>\n\n<ol>\n<li>Simplify the proportions:</li>\n</ol>\n<p>$    \\frac{n+1}{r+1} = \\frac{55}{35} \\quad \\text{and} \\quad \\frac{n}{r} = \\frac{35}{21}    $</p>\n\n<ol>\n<li>From the simplified ratios, we establish the following two equations:</li>\n</ol>\n<p>$    \\frac{n+1}{r+1} = \\frac{11}{7} \\quad \\Rightarrow \\quad 7(n+1) = 11(r+1) \\quad \\Rightarrow \\quad 7n - 11r = 4 \\quad \\text{.... (1)}    $</p>\n\n<p>$    \\frac{n}{r} = \\frac{5}{3} \\quad \\Rightarrow \\quad 3n = 5r \\quad \\Rightarrow \\quad 3n - 5r = 0 \\quad \\text{.... (2)}    $</p>\n\n<ol>\n<li>Solve equations (1) and (2) simultaneously:</li>\n</ol>\n<ul>\n<li>From equation (2), solve for $n$:</li>\n</ul>\n<p>$      3n = 5r \\quad \\Rightarrow \\quad n = \\frac{5r}{3}      $</p>\n\n<ul>\n<li>Substitute $n$ into equation (1):</li>\n</ul>\n<p>$      7 \\left(\\frac{5r}{3}\\right) - 11r = 4 \\quad \\Rightarrow \\quad \\frac{35r}{3} - 11r = 4      $</p>\n\n<p>$      \\frac{35r - 33r}{3} = 4 \\quad \\Rightarrow \\quad \\frac{2r}{3} = 4 \\quad \\Rightarrow \\quad 2r = 12 \\quad \\Rightarrow \\quad r = 6      $</p>\n\n<ul>\n<li>Substituting $r$ back to find $n$:</li>\n</ul>\n<p>$      n = \\frac{5 \\times 6}{3} = 10      $</p>\n\n<ol>\n<li>Compute $2n + 5r$:</li>\n</ol>\n<p>$    2n + 5r = 2 \\times 10 + 5 \\times 6 = 20 + 30 = 50    $</p>\n\n<p>Thus, the value of $2n + 5r$ is 50.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "lvb294xq": {
+  "id": "lvb294xq",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-6th-april-evening-shift",
+  "paperTitle": "JEE Main 2024 (Online) 6th April Evening Shift",
+  "year": 2024,
+  "date": "2024-04-06T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Straight Lines and Pair of Straight Lines",
+  "chapterId": "straight-lines-and-pair-of-straight-lines",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Locus",
+  "topicId": "locus",
+  "concept": "Locus",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>If the locus of the point, whose distances from the point $(2,1)$ and $(1,3)$ are in the ratio $5: 4$, is $a x^2+b y^2+c x y+d x+e y+170=0$, then the value of $a^2+2 b+3 c+4 d+e$ is equal to :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "37"
+   },
+   {
+    "id": "B",
+    "text": "$-27$"
+   },
+   {
+    "id": "C",
+    "text": "437"
+   },
+   {
+    "id": "D",
+    "text": "5"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p><img src=\"img/3eac76528383c88d7825.webp\"></p>\n<p>$\\begin{aligned} & \\therefore \\frac{(h-2)^2+(k-1)^2}{(h-1)^2+(k-3)^2}=\\frac{25}{16} \\\\ & \\frac{h^2+k^2-4 h-2 k+5}{h^2+k^2-2 h-6 k+10}=\\frac{25}{16} \\\\ \\end{aligned}$</p>\n<p>Replacing $h \\rightarrow x$ and $k \\rightarrow y$.</p>\n<p>$\\begin{aligned} & 16 x^2+16 y^2-64 x-32 y+80 \\\\ & =25 x^2+25 y^2-50 x-150 y+250 \\\\ & 9 x^2+9 y^2+14 x-118 y+170=0 \\\\ & \\Rightarrow a=9, b=9, c=0, d=14, e=-118 \\\\ & a^2+2 b+3 c+4 d+e \\\\ & 81+18+56-118 \\\\ & \\Rightarrow 37 \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "lvb294oh": {
+  "id": "lvb294oh",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-6th-april-evening-shift",
+  "paperTitle": "JEE Main 2024 (Online) 6th April Evening Shift",
+  "year": 2024,
+  "date": "2024-04-06T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Differential Equations",
+  "chapterId": "differential-equations",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Solution of Differential Equations by Method of Separation Variables and Homogeneous",
+  "topicId": "solution-of-differential-equations-by-method-of-separation-variables-and-homogeneous",
+  "concept": "Solution of Differential Equations by Method of Separation Variables and Homogeneous",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Suppose the solution of the differential equation $\\frac{d y}{d x}=\\frac{(2+\\alpha) x-\\beta y+2}{\\beta x-2 \\alpha y-(\\beta \\gamma-4 \\alpha)}$ represents a circle passing through origin. Then the radius of this circle is :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\sqrt{17}$ "
+   },
+   {
+    "id": "B",
+    "text": "2"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{\\sqrt{17}}{2}$ "
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{1}{2}$"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$\\begin{aligned} & \\frac{d y}{d x}=\\frac{(2+\\alpha) x-\\beta y+2}{\\beta x-2 \\alpha y-(\\beta \\gamma-4 \\alpha)} \\\\ & \\beta x d y-2 \\alpha y d y-(\\beta \\gamma-4 \\alpha) d y \\\\ & =2 x d x+\\alpha x d x-\\beta y d x+2 d x \\\\ & \\beta \\int(x d y+y d y)-\\alpha y^2-(\\beta \\gamma-4 x) y=x^2+\\frac{\\alpha x^2}{2}+2 x \\\\ & \\beta x y-\\alpha y^2-(\\beta \\gamma-4 \\alpha) y=x^2+\\frac{\\alpha x^2}{2}+2 x \\\\ & \\left(1+\\frac{\\alpha}{2}\\right) x^2+\\alpha y^2-\\beta x y+2 x+(\\beta \\gamma-4 \\alpha) y=0 \\\\ & \\because \\text { this represents circle passing through origin } \\\\ & \\Rightarrow \\beta=0 \\text { and } 1+\\frac{\\alpha}{2}=\\alpha \\\\ & \\Rightarrow \\alpha=2 \\end{aligned}$</p>\n<p>$\\begin{aligned} & \\therefore C: 2 x^2+2 y^2+2 x-8 y=0 \\\\ & x^2+y^2+x-4 y=0 \\\\ & \\text { Radius }=\\sqrt{\\frac{1}{4}+4-0} \\\\ & \\quad=\\frac{\\sqrt{17}}{2} \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "lvb29503": {
+  "id": "lvb29503",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-6th-april-evening-shift",
+  "paperTitle": "JEE Main 2024 (Online) 6th April Evening Shift",
+  "year": 2024,
+  "date": "2024-04-06T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Differential Equations",
+  "chapterId": "differential-equations",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Solution of Differential Equations by Method of Separation Variables and Homogeneous",
+  "topicId": "solution-of-differential-equations-by-method-of-separation-variables-and-homogeneous",
+  "concept": "Solution of Differential Equations by Method of Separation Variables and Homogeneous",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>If the solution $y(x)$ of the given differential equation $\\left(e^y+1\\right) \\cos x \\mathrm{~d} x+\\mathrm{e}^y \\sin x \\mathrm{~d} y=0$ passes through the point $\\left(\\frac{\\pi}{2}, 0\\right)$, then the value of $e^{y\\left(\\frac{\\pi}{6}\\right)}$ is equal to _________.</p>",
+  "options": [],
+  "correct": [],
+  "answer": "3",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 3
+  },
+  "solution": "<p>Given the differential equation</p>\n\n<p>$\\left(e^y + 1\\right) \\cos x \\, dx + e^y \\sin x \\, dy = 0,$</p>\n\n<p>we aim to find the value of $ e^{y\\left(\\frac{\\pi}{6}\\right)} $ given that the solution $ y(x) $ passes through the point $\\left(\\frac{\\pi}{2}, 0\\right)$.</p>\n\n<p>First, we recognize that the differential equation can be rearranged as:</p>\n\n<p>$d\\left(e^y \\sin x\\right) + \\cos x \\, dx = 0.$</p>\n\n<p>Integrating this expression, we obtain:</p>\n\n<p>$e^y \\sin x + \\sin x = C,$</p>\n\n<p>where $ C $ is a constant. Given that the solution passes through the point $\\left(\\frac{\\pi}{2}, 0\\right)$, we substitute these values into the equation to find $ C $:</p>\n\n<p>$e^0 \\sin\\left(\\frac{\\pi}{2}\\right) + \\sin\\left(\\frac{\\pi}{2}\\right) = C \\Rightarrow 1 + 1 = C \\Rightarrow C = 2.$</p>\n\n<p>Thus, the equation simplifies to:</p>\n\n<p>$e^y \\sin x + \\sin x = 2.$</p>\n\n<p>We now need to determine the value of $ e^{y\\left(\\frac{\\pi}{6}\\right)} $. Substituting $ x = \\frac{\\pi}{6} $ into the equation, we get:</p>\n\n<p>$\\left(e^{y\\left(\\frac{\\pi}{6}\\right)} + 1\\right) \\cdot \\sin\\left(\\frac{\\pi}{6}\\right) = 2.$</p>\n\n<p>Since $\\sin\\left(\\frac{\\pi}{6}\\right) = \\frac{1}{2}$, the equation becomes:</p>\n\n<p>$\\left(e^{y\\left(\\frac{\\pi}{6}\\right)} + 1\\right) \\cdot \\frac{1}{2} = 2 \\Rightarrow e^{y\\left(\\frac{\\pi}{6}\\right)} + 1 = 4 \\Rightarrow e^{y\\left(\\frac{\\pi}{6}\\right)} = 3.$</p>\n\n<p>Therefore, the value of $ e^{y\\left(\\frac{\\pi}{6}\\right)} $ is $ 3 $.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "lvb294j7": {
+  "id": "lvb294j7",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-6th-april-evening-shift",
+  "paperTitle": "JEE Main 2024 (Online) 6th April Evening Shift",
+  "year": 2024,
+  "date": "2024-04-06T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Vector Algebra",
+  "chapterId": "vector-algebra",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Vector or Cross Product of Two Vectors and Its Applications",
+  "topicId": "vector-or-cross-product-of-two-vectors-and-its-applications",
+  "concept": "Vector or Cross Product of Two Vectors and Its Applications",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $\\overrightarrow{\\mathrm{a}}=6 \\hat{i}+\\hat{j}-\\hat{k}$ and $\\overrightarrow{\\mathrm{b}}=\\hat{i}+\\hat{j}$. If $\\overrightarrow{\\mathrm{c}}$ is a is vector such that $|\\overrightarrow{\\mathrm{c}}| \\geq 6, \\overrightarrow{\\mathrm{a}} \\cdot \\overrightarrow{\\mathrm{c}}=6|\\overrightarrow{\\mathrm{c}}|,|\\overrightarrow{\\mathrm{c}}-\\overrightarrow{\\mathrm{a}}|=2 \\sqrt{2}$ and the angle between $\\vec{a} \\times \\vec{b}$ and $\\vec{c}$ is $60^{\\circ}$, then $|(\\vec{a} \\times \\vec{b}) \\times \\vec{c}|$ is equal to:</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{3}{2} \\sqrt{6}$ "
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{9}{2}(6-\\sqrt{6})$ "
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{9}{2}(6+\\sqrt{6})$ "
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{3}{2} \\sqrt{3}$"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$\\begin{aligned} & |(\\vec{a} \\times \\vec{b}) \\times \\vec{c}|=|\\vec{a} \\times \\vec{b}||\\vec{c}| \\sin 60^{\\circ} \\\\ & \\left|\\begin{array}{ccc} i & j & k \\\\ 6 & 1 & -1 \\\\ 1 & 1 & 0 \\end{array}\\right|=i(1)-j(1)+k(5) \\\\ & =i-j+5 k \\\\ & |\\vec{a} \\times \\vec{b}|=\\sqrt{1+1+25}=\\sqrt{27} \\\\ & |\\vec{c}-\\vec{a}|=2 \\sqrt{2} \\\\ & c^2+a^2-2 a c=8 \\\\ & c^2-12 c+30=0 \\\\ & c=\\frac{12+\\sqrt{24}}{2}=6+\\sqrt{6} \\\\ & \\Rightarrow|(\\vec{a} \\times \\vec{b}) \\times \\vec{c}|=\\sqrt{27} \\times(6+\\sqrt{6}) \\times \\frac{\\sqrt{3}}{2} \\\\ & =\\frac{a}{2}(6+\\sqrt{6}) \\\\ \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "lvb294hw": {
+  "id": "lvb294hw",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-6th-april-evening-shift",
+  "paperTitle": "JEE Main 2024 (Online) 6th April Evening Shift",
+  "year": 2024,
+  "date": "2024-04-06T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Vector Algebra",
+  "chapterId": "vector-algebra",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Vector or Cross Product of Two Vectors and Its Applications",
+  "topicId": "vector-or-cross-product-of-two-vectors-and-its-applications",
+  "concept": "Vector or Cross Product of Two Vectors and Its Applications",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $\\vec{a}=2 \\hat{i}+\\hat{j}-\\hat{k}, \\vec{b}=((\\vec{a} \\times(\\hat{i}+\\hat{j})) \\times \\hat{i}) \\times \\hat{i}$. Then the square of the projection of $\\vec{a}$ on $\\vec{b}$ is:</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{1}{3}$ "
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{1}{5}$ "
+   },
+   {
+    "id": "C",
+    "text": "2"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{2}{3}$"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$\\begin{aligned} & \\vec{a}=2 \\hat{i}+\\hat{j}-\\hat{k} \\\\ & \\vec{b}=((\\vec{a} \\times(\\hat{i}+\\hat{j})) \\times \\hat{i}) \\times \\hat{i} \\\\ & \\vec{a} \\times(\\hat{i}+\\hat{j})=\\left|\\begin{array}{ccc} \\hat{i} & \\hat{j} & \\hat{k} \\\\ 2 & 1 & -1 \\\\ 1 & 1 & 0 \\end{array}\\right| \\\\ &=\\hat{i}(1)-\\hat{j}(1)+\\hat{k}(2-1) \\\\ &=\\hat{i}-\\hat{j}+\\hat{k} \\end{aligned}$</p>\n<p>$\\begin{aligned} & (\\vec{a} \\times(\\hat{i}+\\hat{j})) \\times \\hat{i}=\\left|\\begin{array}{ccc} \\hat{i} & \\hat{j} & \\hat{k} \\\\ 1 & -1 & 1 \\\\ 1 & 0 & 0 \\end{array}\\right| \\\\ & \\quad=\\hat{i}(0)-\\hat{j}(-1)+\\hat{k}(1) \\\\ & \\quad=\\hat{j}+\\hat{k} \\end{aligned}$</p>\n<p>$\\left( {(\\overrightarrow a  \\times (\\widehat i + \\widehat j) \\times \\widehat i} \\right) \\times \\widehat i = \\left| {\\matrix{    {\\widehat i} & {\\widehat j} & {\\widehat k}  \\cr     0 & 1 & 1  \\cr     1 & 0 & 0  \\cr   } } \\right|$</p>\n<p>$\\begin{aligned} & =\\hat{i}(0)-\\hat{j}(-1)+\\hat{k}(-1) \\\\ \\vec{b}= & \\hat{j}-\\hat{k} \\end{aligned}$</p>\n<p>Projection of $\\vec{a}$ on $\\vec{b}=\\frac{\\vec{a} \\cdot \\vec{b}}{|\\vec{b}|}$</p>\n<p>$=\\frac{2}{\\sqrt{2}}=\\sqrt{2}$</p>\n<p>Square of projection $=2$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "lvb294qv": {
+  "id": "lvb294qv",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-6th-april-evening-shift",
+  "paperTitle": "JEE Main 2024 (Online) 6th April Evening Shift",
+  "year": 2024,
+  "date": "2024-04-06T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Circle",
+  "chapterId": "circle",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Position of a Point with respect to Circle",
+  "topicId": "position-of-a-point-with-respect-to-circle",
+  "concept": "Position of a Point with respect to Circle",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>If $\\mathrm{P}(6,1)$ be the orthocentre of the triangle whose vertices are $\\mathrm{A}(5,-2), \\mathrm{B}(8,3)$ and $\\mathrm{C}(\\mathrm{h}, \\mathrm{k})$, then the point $\\mathrm{C}$ lies on the circle :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$x^2+y^2-74=0$ "
+   },
+   {
+    "id": "B",
+    "text": "$x^2+y^2-65=0$ "
+   },
+   {
+    "id": "C",
+    "text": "$x^2+y^2-61=0$ "
+   },
+   {
+    "id": "D",
+    "text": "$x^2+y^2-52=0$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p><img src=\"img/0dee932a95f516b7f08e.webp\"></p>\n<p>Slope of $B F=\\left(m_{B F}\\right)=\\frac{3-1}{8-6}=1$</p>\n<p>$\\begin{aligned} & m_{A C}=\\frac{k+2}{h-5}=-1(A C \\perp B F) \\\\ & \\Rightarrow k+2=5-h \\\\ & \\Rightarrow k=3-h \\quad \\ldots \\text { (i) } \\\\ & m_{A D}=\\frac{1+2}{6-5}=3 \\\\ & m_{B C}=\\frac{k-3}{h-8}=-\\frac{1}{3}(A D \\perp B C) \\\\ & \\Rightarrow 3 k-9=8-h \\quad \\ldots \\text { (ii) } \\end{aligned}$</p>\n<p>From (i) & (ii)</p>\n<p>$h=-4, k=7$</p>\n<p>Now, $h^2+k^2=16+49=65$</p>\n<p>$h^2+k^2-65=0$</p>\n<p>Locus is $x^2+y^2-65=0$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "lvb294zl": {
+  "id": "lvb294zl",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-6th-april-evening-shift",
+  "paperTitle": "JEE Main 2024 (Online) 6th April Evening Shift",
+  "year": 2024,
+  "date": "2024-04-06T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Definite Integration",
+  "chapterId": "definite-integration",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Properties of Definite Integration",
+  "topicId": "properties-of-definite-integration",
+  "concept": "Properties of Definite Integration",
+  "type": "integer",
+  "difficulty": "hard",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $[t]$ denote the largest integer less than or equal to $t$. If $\\int_\\limits0^3\\left(\\left[x^2\\right]+\\left[\\frac{x^2}{2}\\right]\\right) \\mathrm{d} x=\\mathrm{a}+\\mathrm{b} \\sqrt{2}-\\sqrt{3}-\\sqrt{5}+\\mathrm{c} \\sqrt{6}-\\sqrt{7}$, where $\\mathrm{a}, \\mathrm{b}, \\mathrm{c} \\in \\mathbf{Z}$, then $\\mathrm{a}+\\mathrm{b}+\\mathrm{c}$ is equal to __________.</p>",
+  "options": [],
+  "correct": [],
+  "answer": "23",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 23
+  },
+  "solution": "<p>$\\int_\\limits0^3\\left(\\left[x^2\\right]+\\left[\\frac{x^2}{2}\\right]\\right) d x \\quad=\\int_\\limits0^1 0 d x+\\int_1^{\\sqrt{2}} 1 d x+\\int_\\limits{\\sqrt{2}}^{\\sqrt{3}} 3 d x+$</p>\n<p>$\\begin{aligned} & \\int_\\limits{\\sqrt{3}}^2 4 d x+\\int_\\limits2^{\\sqrt{5}} 6 d x+\\int_\\limits{\\sqrt{5}}^{\\sqrt{6}} 7 d x+\\int_\\limits{\\sqrt{6}}^{\\sqrt{7}} 9 d x+\\int_\\limits{\\sqrt{7}}^{\\sqrt{8}} 10 d x+\\int_\\limits{\\sqrt{8}}^3 12 d x \\\\ & =31-6 \\sqrt{2}-\\sqrt{3}-\\sqrt{5}-\\sqrt{7}-2 \\sqrt{6} \\\\ & \\Rightarrow a=31, b=-6, c=-2 \\\\ & \\Rightarrow a+b+c=23 \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "lvb2952b": {
+  "id": "lvb2952b",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-6th-april-evening-shift",
+  "paperTitle": "JEE Main 2024 (Online) 6th April Evening Shift",
+  "year": 2024,
+  "date": "2024-04-06T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Quadratic Equation and Inequalities",
+  "chapterId": "quadratic-equation-and-inequalities",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Relation Between Roots and Coefficients",
+  "topicId": "relation-between-roots-and-coefficients",
+  "concept": "Relation Between Roots and Coefficients",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $\\alpha, \\beta$ be roots of $x^2+\\sqrt{2} x-8=0$. If $\\mathrm{U}_{\\mathrm{n}}=\\alpha^{\\mathrm{n}}+\\beta^{\\mathrm{n}}$, then $\\frac{\\mathrm{U}_{10}+\\sqrt{2} \\mathrm{U}_9}{2 \\mathrm{U}_8}$ is equal to ________.</p>",
+  "options": [],
+  "correct": [],
+  "answer": "4",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 4
+  },
+  "solution": "<p><img src=\"img/f260d5999ba3723455fa.webp\"></p>\n<p>$\\Rightarrow \\alpha^2+\\sqrt{2} \\alpha=8$</p>\n<p>$\\begin{aligned} \\alpha+\\beta=\\sqrt{2}, \\quad \\alpha \\beta=-8, & \\Rightarrow \\alpha+\\sqrt{2}=\\frac{8}{\\alpha} \\\\ & \\Rightarrow \\beta+\\sqrt{2}=\\frac{8}{\\beta} \\end{aligned}$</p>\n<p>$\\begin{aligned} & \\frac{U_{10}+\\sqrt{2} U_9}{2 U_8}=\\frac{\\alpha^{10}+\\beta^{10}+\\sqrt{2} \\alpha^9+\\sqrt{2} \\beta^9}{2 \\alpha^8+2 \\beta^8} \\\\ & =\\frac{\\alpha^9(\\alpha+\\sqrt{2})+\\beta^9(\\beta+\\sqrt{2})}{2\\left(\\alpha^8+\\beta^8\\right)} \\\\ & =\\frac{\\alpha^9 \\cdot\\left(\\frac{8}{\\alpha}\\right)+\\beta^9\\left(\\frac{8}{\\beta}\\right)}{2\\left(\\alpha^8+\\beta^8\\right)}=\\frac{8}{2}=4 \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "lvb294kx": {
+  "id": "lvb294kx",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-6th-april-evening-shift",
+  "paperTitle": "JEE Main 2024 (Online) 6th April Evening Shift",
+  "year": 2024,
+  "date": "2024-04-06T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Area Under The Curves",
+  "chapterId": "area-under-the-curves",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Area Bounded Between The Curves",
+  "topicId": "area-bounded-between-the-curves",
+  "concept": "Area Bounded Between The Curves",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>If the area of the region $\\left\\{(x, y): \\frac{\\mathrm{a}}{x^2} \\leq y \\leq \\frac{1}{x}, 1 \\leq x \\leq 2,0<\\mathrm{a}<1\\right\\}$ is $\\left(\\log _{\\mathrm{e}} 2\\right)-\\frac{1}{7}$ then the value of $7 \\mathrm{a}-3$ is equal to :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "1"
+   },
+   {
+    "id": "B",
+    "text": "0"
+   },
+   {
+    "id": "C",
+    "text": "2"
+   },
+   {
+    "id": "D",
+    "text": "$-$1"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$\\left\\{(x, y): \\frac{a}{x^2} \\leq y \\leq \\frac{1}{x}, 1 \\leq x \\leq 2,0< a<1\\right\\}$</p>\n<p>$\\Rightarrow \\int\\limits_1^2 {\\left( {{1 \\over x} - {a \\over {{x^2}}}} \\right)dx = \\left| {\\ln |x| + {a \\over x}} \\right|_1^2}$</p>\n<p>$\\begin{aligned} & \\left(\\ln 2+\\frac{a}{2}\\right)-(\\ln 1+a)=\\ln 2-\\frac{a}{2} \\\\ & \\Rightarrow \\quad \\frac{a}{2}=\\frac{1}{7} \\\\ & \\Rightarrow \\quad a=\\frac{2}{7} \\\\ & \\quad 7 a-3=\\frac{2}{7} \\times 7-3=-1 \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "lvb294aa": {
+  "id": "lvb294aa",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-6th-april-evening-shift",
+  "paperTitle": "JEE Main 2024 (Online) 6th April Evening Shift",
+  "year": 2024,
+  "date": "2024-04-06T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Sets and Relations",
+  "chapterId": "sets-and-relations",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Symmetric, Transitive and Reflexive Properties",
+  "topicId": "symmetric-transitive-and-reflexive-properties",
+  "concept": "Symmetric, Transitive and Reflexive Properties",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $\\mathrm{A}=\\{1,2,3,4,5\\}$. Let $\\mathrm{R}$ be a relation on $\\mathrm{A}$ defined by $x \\mathrm{R} y$ if and only if $4 x \\leq 5 \\mathrm{y}$. Let $\\mathrm{m}$ be the number of elements in $\\mathrm{R}$ and $\\mathrm{n}$ be the minimum number of elements from $\\mathrm{A} \\times \\mathrm{A}$ that are required to be added to R to make it a symmetric relation. Then m + n is equal to :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "23"
+   },
+   {
+    "id": "B",
+    "text": "26"
+   },
+   {
+    "id": "C",
+    "text": "25"
+   },
+   {
+    "id": "D",
+    "text": "24"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$\\begin{aligned} & A=\\{1,2,3,4,5\\} \\\\ & x R y \\Leftrightarrow 4 x \\leq 5 y \\\\ & 4 x \\leq 5 y \\quad \\Rightarrow \\quad \\frac{x}{y} \\leq \\frac{5}{4} \\quad \\Rightarrow \\frac{x}{y} \\leq 1.25 \\end{aligned}$</p>\n<p>$\\begin{aligned} & R=\\{(1,2),(1,3),(1,4),(1,5),(1,1),(2,2),(2,3),(2,4), \\\\ & (2,5),(3,3),(3,4),(3,5),(4,4),(4,5),(5,4),(5,5)\\} \\\\ & \\therefore \\quad n(R)=m=16 \\end{aligned}$</p>\n<p>Elements to be added to $R$ to make it symmetric</p>\n<p>$(1,2) \\in R \\quad \\Rightarrow \\quad(2,1)$ should be added</p>\n<p>Similarly, $(3,1),(4,1),(5,1),(3,2),(4,2),(5,2),(4,3), (5,3)$</p>\n<p>$\\therefore 9$ elements should be added</p>\n<p>$\\begin{array}{ll} \\therefore & n=9 \\\\ \\therefore & m+n=25 \\end{array}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "lvb294dv": {
+  "id": "lvb294dv",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-6th-april-evening-shift",
+  "paperTitle": "JEE Main 2024 (Online) 6th April Evening Shift",
+  "year": 2024,
+  "date": "2024-04-06T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Limits, Continuity and Differentiability",
+  "chapterId": "limits-continuity-and-differentiability",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Limits of Algebric Function",
+  "topicId": "limits-of-algebric-function",
+  "concept": "Limits of Algebric Function",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>$\\lim _\\limits{n \\rightarrow \\infty} \\frac{\\left(1^2-1\\right)(n-1)+\\left(2^2-2\\right)(n-2)+\\cdots+\\left((n-1)^2-(n-1)\\right) \\cdot 1}{\\left(1^3+2^3+\\cdots \\cdots+n^3\\right)-\\left(1^2+2^2+\\cdots \\cdots+n^2\\right)}$ is equal to :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{2}{3}$ "
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{1}{2}$ "
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{3}{4}$ "
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{1}{3}$"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$\\mathop {\\lim }\\limits_{n \\to \\infty } {{({1^2} - 1)(n - 1) + ({2^2} - 2)(n - 2) + ... + \\left( {{{(n - 1)}^2} - (n - 1)} \\right) \\times 1} \\over {({1^3} + {2^3} + ... + {n^3}) - ({1^2} + {2^2} + ... + {n^2})}}$</p>\n<p>$\\begin{aligned} & \\text { Numerator }=\\sum_{r=1}^{n-1}\\left((r-1)^2-(r-1)\\right)(n-r) \\\\ & =\\sum_{r=1}^{n-1}(r-1)-(r-2)(n-r) \\\\ & =\\sum_{r=1}^{n-1}-r^3+(n+3) r^2-(2+3 n) r+2 n \\end{aligned}$</p>\n<p>We will take term with the greatest power of $n$</p>\n<p>$=\\frac{-1}{4} n^4+\\frac{1}{3} n^4=\\frac{1}{12} n^4$</p>\n<p>$\\begin{aligned} & \\text { Denominator }=\\sum_{r=1}^n r^3-\\sum_{r=1}^n r^2 \\\\ & =\\left(\\frac{n(n+1)}{2}\\right)^2-\\left(\\frac{n(n+1)(2 n+1)}{6}\\right) \\end{aligned}$</p>\n<p>Greatest power of $n$ is $\\frac{n^4}{4}$</p>\n<p>$\\lim _\\limits{n \\rightarrow \\infty} \\frac{\\frac{1}{12} n^4}{\\frac{n^4}{4}}=\\frac{1}{3}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "lvb294ya": {
+  "id": "lvb294ya",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-6th-april-evening-shift",
+  "paperTitle": "JEE Main 2024 (Online) 6th April Evening Shift",
+  "year": 2024,
+  "date": "2024-04-06T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Limits, Continuity and Differentiability",
+  "chapterId": "limits-continuity-and-differentiability",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Continuity",
+  "topicId": "continuity",
+  "concept": "Continuity",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $[t]$ denote the greatest integer less than or equal to $t$. Let $f:[0, \\infty) \\rightarrow \\mathbf{R}$ be a function defined by $f(x)=\\left[\\frac{x}{2}+3\\right]-[\\sqrt{x}]$. Let $\\mathrm{S}$ be the set of all points in the interval $[0,8]$ at which $f$ is not continuous. Then $\\sum_\\limits{\\text {aes }} a$ is equal to __________.</p>",
+  "options": [],
+  "correct": [],
+  "answer": "17",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 17
+  },
+  "solution": "<p>$\\begin{aligned} f(x) & =\\left[\\frac{x}{3}+3\\right]-[\\sqrt{x}] \\\\ & =\\left[\\frac{x}{2}\\right]-[\\sqrt{x}]+3 \\end{aligned}$</p>\n<p>Critical points where $f(x)$ might change behaviours when $\\frac{x}{2} \\in$ integer and $\\sqrt{x} \\in$ integer</p>\n<p>$\\Rightarrow$ Critical points,</p>\n<p>$\\begin{aligned} & f(0)=3 \\\\ & f\\left(0^{+}\\right)=3 \\\\ & f\\left(1^{-}\\right)=3 \\\\ & f\\left(1^{+}\\right)=2 \\\\ & f\\left(2^{-}\\right)=2 \\\\ & f\\left(2^{+}\\right)=3 \\\\ & f\\left(3^{+}\\right)=f\\left(3^{-}\\right)=3=f\\left(4^{+}\\right)=f\\left(4^{-}\\right)=f\\left(5^{+}\\right)=f\\left(5^{-}\\right) \\\\ & f\\left(6^{-}\\right)=3 \\\\ & f\\left(6^{+}\\right)=4 \\\\ & f\\left(7^{-}\\right)=f\\left(7^{+}\\right)=4 \\\\ & f\\left(8^{-}\\right)=4 \\\\ & f(8)=5 \\end{aligned}$</p>\n<p>$\\begin{aligned} & \\Rightarrow f(x) \\text { is not continuous at } \\\\ & x=1,2,6,8 \\\\ & \\Rightarrow \\sum_{a \\in s} a=1+2+6+8 \\\\ & \\quad=17 \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "lvb294g8": {
+  "id": "lvb294g8",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-6th-april-evening-shift",
+  "paperTitle": "JEE Main 2024 (Online) 6th April Evening Shift",
+  "year": 2024,
+  "date": "2024-04-06T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Probability",
+  "chapterId": "probability",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Classical Defininition of Probability",
+  "topicId": "classical-defininition-of-probability",
+  "concept": "Classical Defininition of Probability",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>If three letters can be posted to any one of the 5 different addresses, then the probability that the three letters are posted to exactly two addresses is :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{18}{25}$ "
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{12}{25}$ "
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{6}{25}$ "
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{4}{25}$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>We have 3 letters and 5 addresses, where 3 letters are posted to exactly 2 addresses. First, we will select 2 addresses in ${ }^5 C_2$ ways.</p>\n<p>Now, 3 letters can be posted to exactly 2 addresses in 6 ways.</p>\n<p>$\\begin{aligned} \\therefore \\text { Probability }=\\frac{{ }^5 C_2 \\times 6}{5^3} & \\\\ & =\\frac{60}{125}=\\frac{12}{25} \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "lvb2954k": {
+  "id": "lvb2954k",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-6th-april-evening-shift",
+  "paperTitle": "JEE Main 2024 (Online) 6th April Evening Shift",
+  "year": 2024,
+  "date": "2024-04-06T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Probability",
+  "chapterId": "probability",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Probability Distribution of a Random Variable",
+  "topicId": "probability-distribution-of-a-random-variable",
+  "concept": "Probability Distribution of a Random Variable",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>From a lot of 12 items containing 3 defectives, a sample of 5 items is drawn at random. Let the random variable $X$ denote the number of defective items in the sample. Let items in the sample be drawn one by one without replacement. If variance of $X$ is $\\frac{m}{n}$, where $\\operatorname{gcd}(m, n)=1$, then $n-m$ is equal to _________.</p>",
+  "options": [],
+  "correct": [],
+  "answer": "71",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 71
+  },
+  "solution": "<p>Given a lot of 12 items, 3 are defective.</p>\n<p>Good items, $12-3=9$</p>\n<p>Let $X$ denote the number of defective items.</p>\n<p>So, value of $X=0,1,2,3$</p>\n<p>A sample of $S$ items is drawn.</p>\n<p>$P(X=0)=G G G G G$</p>\n<p>(here $G$ is good item and $d$ is defective)</p>\n<p>$\\begin{aligned} & \\frac{9}{12} \\cdot \\frac{8}{11} \\cdot \\frac{7}{10} \\cdot \\frac{6}{9} \\cdot \\frac{5}{8}=\\frac{21}{132}=\\frac{7}{44} \\\\ & P(X=1)=5\\left[\\frac{9 \\cdot 8 \\cdot 7 \\cdot 6 \\cdot 3}{12 \\cdot 11 \\cdot 10 \\cdot 9 \\cdot 8}\\right]=\\frac{21}{44} \\\\ & P(X=2)=5\\left[\\frac{9 \\cdot 8 \\cdot 7 \\cdot 3 \\cdot 2}{12 \\cdot 11 \\cdot 10 \\cdot 9 \\cdot 8}\\right]=\\frac{14}{44} \\\\ & P(X=3)=5\\left[\\frac{3 \\cdot 2 \\cdot 1 \\cdot 9 \\cdot 8}{12 \\cdot 11 \\cdot 10 \\cdot 9 \\cdot 8}\\right]=\\frac{2}{44} \\\\ & P(X=4)=0 \\\\ & P(X=5)=0 \\end{aligned}$</p>\n<p><style type=\"text/css\"> .tg  {border-collapse:collapse;border-spacing:0;} .tg td{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;   overflow:hidden;padding:10px 5px;word-break:normal;} .tg th{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;   font-weight:normal;overflow:hidden;padding:10px 5px;word-break:normal;} .tg .tg-baqh{text-align:center;vertical-align:top}\n</style>\n<table class=\"tg\" style=\"undefined;table-layout: fixed; width: 588px\">\n<colgroup>\n<col style=\"width: 85px\">\n<col style=\"width: 90px\">\n<col style=\"width: 86px\">\n<col style=\"width: 77px\">\n<col style=\"width: 81px\">\n<col style=\"width: 85px\">\n<col style=\"width: 84px\">\n</colgroup>\n<thead>   <tr>     <th class=\"tg-baqh\">$X$</th>     <th class=\"tg-baqh\">0</th>     <th class=\"tg-baqh\">1</th>     <th class=\"tg-baqh\">2</th>     <th class=\"tg-baqh\">3</th>     <th class=\"tg-baqh\">4</th>     <th class=\"tg-baqh\">5</th>   </tr>\n</thead>\n<tbody>   <tr>     <td class=\"tg-baqh\">$P(X)$</td>     <td class=\"tg-baqh\">$<br>\\frac{7}{44}<br>$</td>     <td class=\"tg-baqh\">$<br>\\frac{21}{44}<br>$</td>     <td class=\"tg-baqh\">$<br>\\frac{14}{44}<br>$</td>     <td class=\"tg-baqh\">$<br>\\frac{2}{44}<br>$</td>     <td class=\"tg-baqh\">0</td>     <td class=\"tg-baqh\">0</td>   </tr>   <tr>     <td class=\"tg-baqh\">$ XP(X)$</td>     <td class=\"tg-baqh\">0</td>     <td class=\"tg-baqh\">$<br>\\frac{21}{44}<br>$</td>     <td class=\"tg-baqh\">$<br>\\frac{28}{44}<br>$</td>     <td class=\"tg-baqh\">$<br>\\frac{6}{44}<br>$</td>     <td class=\"tg-baqh\">0</td>     <td class=\"tg-baqh\">0</td>   </tr>   <tr>     <td class=\"tg-baqh\">$X^2P(X)$</td>     <td class=\"tg-baqh\">0</td>     <td class=\"tg-baqh\">$<br>\\frac{21}{44}<br>$</td>     <td class=\"tg-baqh\">$<br>\\frac{56}{44}<br>$</td>     <td class=\"tg-baqh\">$<br>\\frac{18}{44}<br>$</td>     <td class=\"tg-baqh\">0</td>     <td class=\"tg-baqh\">0</td>   </tr>\n</tbody>\n</table></p>\n<p>$\\begin{aligned} & \\sigma_x^2=\\sum X^2 P(x)-\\left(\\sum x P(x)\\right)^2 \\\\ & =\\frac{95}{44}-\\left(\\frac{55}{44}\\right)^2 \\\\ & =\\frac{4180-3025}{1936}=\\frac{1155}{1936}=\\frac{105}{176}=\\frac{m}{n} \\\\ & =n-m=71 \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "lvb29471": {
+  "id": "lvb29471",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-6th-april-evening-shift",
+  "paperTitle": "JEE Main 2024 (Online) 6th April Evening Shift",
+  "year": 2024,
+  "date": "2024-04-06T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Functions",
+  "chapterId": "functions",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Range",
+  "topicId": "range",
+  "concept": "Range",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>If the function $f(x)=\\left(\\frac{1}{x}\\right)^{2 x} ; x>0$ attains the maximum value at $x=\\frac{1}{\\mathrm{e}}$ then :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\mathrm{e}^\\pi<\\pi^{\\mathrm{e}}$ "
+   },
+   {
+    "id": "B",
+    "text": "$\\mathrm{e}^{2 \\pi}<(2 \\pi)^{\\mathrm{e}}$ "
+   },
+   {
+    "id": "C",
+    "text": "$(2 e)^\\pi>\\pi^{(2 e)}$ "
+   },
+   {
+    "id": "D",
+    "text": "$\\mathrm{e}^\\pi>\\pi^{\\mathrm{e}}$"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$f\\left(\\frac{1}{\\pi}\\right)< f\\left(\\frac{1}{e}\\right) \\quad \\text { as } \\frac{1}{\\pi}<\\frac{1}{e}$</p>\n<p>$\\begin{aligned} & \\Rightarrow\\left(\\frac{1}{1}\\right)^{\\frac{2}{\\pi}}<\\left(\\frac{1}{\\frac{1}{e}}\\right)^{\\frac{2}{e}} \\\\ & \\Rightarrow(\\pi)^{\\frac{2}{\\pi}}<(e)^{\\frac{2}{e}} \\\\ & \\Rightarrow \\pi^e < e^\\pi \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "lvb294cr": {
+  "id": "lvb294cr",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-6th-april-evening-shift",
+  "paperTitle": "JEE Main 2024 (Online) 6th April Evening Shift",
+  "year": 2024,
+  "date": "2024-04-06T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Functions",
+  "chapterId": "functions",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Range",
+  "topicId": "range",
+  "concept": "Range",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $f(x)=\\frac{1}{7-\\sin 5 x}$ be a function defined on $\\mathbf{R}$. Then the range of the function $f(x)$ is equal to :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\left[\\frac{1}{8}, \\frac{1}{5}\\right]$ "
+   },
+   {
+    "id": "B",
+    "text": "$\\left[\\frac{1}{7}, \\frac{1}{6}\\right]$ "
+   },
+   {
+    "id": "C",
+    "text": "$\\left[\\frac{1}{7}, \\frac{1}{5}\\right]$ "
+   },
+   {
+    "id": "D",
+    "text": "$\\left[\\frac{1}{8}, \\frac{1}{6}\\right]$"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$\\begin{aligned} & f(x)=\\frac{1}{7-\\sin 5 x} \\\\\\\\ & -1 \\leq \\sin 5 x \\leq 1 \\\\\\\\ & -1 \\leq-\\sin 5 x \\leq 1 \\\\\\\\ & -1+7 \\leq 7-\\sin 5 x \\leq 1+7 \\\\\\\\ & 6 \\leq 7-\\sin 5 x \\leq 8 \\\\\\\\ & \\frac{1}{8} \\leq \\frac{1}{7-\\sin 5 x} \\leq \\frac{1}{6} \\\\\\\\ & \\frac{1}{8} \\leq f(x) \\leq \\frac{1}{6} \\\\\\\\ & \\text { Range }=\\left[\\frac{1}{8}, \\frac{1}{6}\\right] \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "lvb294yu": {
+  "id": "lvb294yu",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-6th-april-evening-shift",
+  "paperTitle": "JEE Main 2024 (Online) 6th April Evening Shift",
+  "year": 2024,
+  "date": "2024-04-06T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Properties of Triangle",
+  "chapterId": "properties-of-triangle",
+  "chapterGroup": "trigonometry",
+  "unit": "Trigonometry",
+  "topic": "Cosine Rule",
+  "topicId": "cosine-rule",
+  "concept": "Cosine Rule",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>In a triangle $\\mathrm{ABC}, \\mathrm{BC}=7, \\mathrm{AC}=8, \\mathrm{AB}=\\alpha \\in \\mathrm{N}$ and $\\cos \\mathrm{A}=\\frac{2}{3}$. If $49 \\cos (3 \\mathrm{C})+42=\\frac{\\mathrm{m}}{\\mathrm{n}}$, where $\\operatorname{gcd}(m, n)=1$, then $m+n$ is equal to _________.</p>",
+  "options": [],
+  "correct": [],
+  "answer": "39",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 39
+  },
+  "solution": "<p><img src=\"img/6f9d130d1d34e1497a2f.webp\"></p>\n<p>$\\begin{aligned} & \\cos A=\\frac{2}{3}=\\frac{\\alpha^2+8^2-7^2}{2 \\cdot \\alpha \\cdot 8} \\\\ & \\Rightarrow\\left(\\alpha^2+15\\right) 3=32 \\alpha \\\\ & 3 \\alpha^2-32 \\alpha+45=0 \\\\ & \\Rightarrow \\alpha=\\frac{5}{3}, 9 \\\\ & \\because \\alpha \\in N \\Rightarrow \\alpha=9 \\\\ & \\cos C=\\frac{7^2+8^2-9^2}{2 \\cdot 7 \\cdot 8}=\\frac{2}{7} \\end{aligned}$</p>\n<p>$\\begin{aligned} \\cos 3 C & =4 \\cos ^3 C-3 \\cos C \\\\ = & \\frac{4 \\times 8}{7^3}-\\frac{6}{7} \\\\ 49 \\cos 3 C & =\\frac{32}{7}-42 \\\\ \\Rightarrow \\quad & 49 \\cos 3 C+42=\\frac{32}{7} \\\\ \\Rightarrow \\quad & m+n =39 \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "lvb294vs": {
+  "id": "lvb294vs",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-6th-april-evening-shift",
+  "paperTitle": "JEE Main 2024 (Online) 6th April Evening Shift",
+  "year": 2024,
+  "date": "2024-04-06T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Indefinite Integrals",
+  "chapterId": "indefinite-integrals",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Standard Integral",
+  "topicId": "standard-integral",
+  "concept": "Standard Integral",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>If $\\int \\frac{1}{\\mathrm{a}^2 \\sin ^2 x+\\mathrm{b}^2 \\cos ^2 x} \\mathrm{~d} x=\\frac{1}{12} \\tan ^{-1}(3 \\tan x)+$ constant, then the maximum value of $\\mathrm{a} \\sin x+\\mathrm{b} \\cos x$, is :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\sqrt{41}$ "
+   },
+   {
+    "id": "B",
+    "text": "$\\sqrt{39}$ "
+   },
+   {
+    "id": "C",
+    "text": "$\\sqrt{40}$ "
+   },
+   {
+    "id": "D",
+    "text": "$\\sqrt{42}$"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$\\begin{aligned} & \\int \\frac{1}{a^2 \\sin ^2 x+b^2 \\cos ^2 x} d x=\\frac{1}{12} \\tan ^{-1}(3 \\tan x)+c \\\\ & I=\\int \\frac{\\sec ^2 x}{b^2+a^2 \\tan ^2 x} d x \\\\ & \\tan x=t \\\\ & \\Rightarrow \\sec ^2 x d x=d t \\\\ & I=\\int \\frac{d t}{b^2+a^2 t^2} \\\\ & =\\frac{1}{b a} \\tan ^{-1}\\left(\\frac{a t}{b}\\right)+c \\\\ & I=\\frac{1}{a b} \\tan ^{-1}\\left(\\frac{a}{b} \\tan x\\right)+c \\\\ & \\Rightarrow a b=12 \\text { and } \\frac{a}{b}=3\\\\ & \\Rightarrow a^2=36 \\text { and } b^2=4\\\\ & \\Rightarrow \\text { Maximum value of } a \\sin x+b \\cos x \\text { is } \\sqrt{a^2+b^2} \\end{aligned}$</p>\n<p>$\\quad=\\sqrt{36+4}$</p>\n<p>$\\quad=\\sqrt{40}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "lvb294td": {
+  "id": "lvb294td",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-6th-april-evening-shift",
+  "paperTitle": "JEE Main 2024 (Online) 6th April Evening Shift",
+  "year": 2024,
+  "date": "2024-04-06T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Differentiation",
+  "chapterId": "differentiation",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Differentiation of Composite Function",
+  "topicId": "differentiation-of-composite-function",
+  "concept": "Differentiation of Composite Function",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Suppose for a differentiable function $h, h(0)=0, h(1)=1$ and $h^{\\prime}(0)=h^{\\prime}(1)=2$. If $g(x)=h\\left(\\mathrm{e}^x\\right) \\mathrm{e}^{h(x)}$, then $g^{\\prime}(0)$ is equal to:</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "4"
+   },
+   {
+    "id": "B",
+    "text": "5"
+   },
+   {
+    "id": "C",
+    "text": "3"
+   },
+   {
+    "id": "D",
+    "text": "8"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>To determine $g^{\\prime}(0)$, we start by applying the chain rule and product rule to find the derivative of the given function $g(x) = h\\left(\\mathrm{e}^x\\right) \\mathrm{e}^{h(x)}$.</p>\n\n<p>The product rule states that if we have two functions $u(x)$ and $v(x)$, then the derivative of their product is given by:</p>\n\n<p>$(u(x)v(x))' = u'(x)v(x) + u(x)v'(x)$</p>\n\n<p>Let's denote $u(x) = h(\\mathrm{e}^x)$ and $v(x) = \\mathrm{e}^{h(x)}$.</p>\n\n<p>First, we need to find $u'(x)$ and $v'(x)$. Using the chain rule, we find:</p>\n\n<p>$u'(x) = \\frac{d}{dx}h(\\mathrm{e}^x) = h'(\\mathrm{e}^x) \\cdot \\frac{d}{dx}(\\mathrm{e}^x) = h'(\\mathrm{e}^x) \\cdot \\mathrm{e}^x$</p>\n\n<p>Now, the derivative of $v(x)$ is:</p>\n\n<p>$v'(x) = \\frac{d}{dx}(\\mathrm{e}^{h(x)}) = \\mathrm{e}^{h(x)} \\cdot h'(x)$</p>\n\n<p>Using the product rule, we get the derivative of $g(x)$:</p>\n\n<p>$g'(x) = u'(x) v(x) + u(x) v'(x)$</p>\n\n<p>Substituting $u(x)$, $v(x)$, $u'(x)$, and $v'(x)$ into the above expression, we get:</p>\n\n<p>$g'(x) = \\left( h'(\\mathrm{e}^x) \\mathrm{e}^x \\right) \\mathrm{e}^{h(x)} + \\left( h(\\mathrm{e}^x) \\right) \\left( \\mathrm{e}^{h(x)} h'(x) \\right)$</p>\n\n<p>Next, we need to evaluate this at $x = 0$:</p>\n\n<p>First, we know that:</p>\n\n<p>$h(0) = 0$</p>\n\n<p>$h(1) = 1$</p>\n\n<p>$h'(0) = 2$</p>\n\n<p>$h'(1) = 2$</p>\n\n<p>Substituting $x = 0$ into the expressions, we get:</p>\n\n<p>$u(0) = h(\\mathrm{e}^0) = h(1) = 1$</p>\n\n<p>$v(0) = \\mathrm{e}^{h(0)} = \\mathrm{e}^0 = 1$</p>\n\n<p>$u'(0) = h'(\\mathrm{e}^0) \\mathrm{e}^0 = h'(1) \\cdot 1 = 2$</p>\n\n<p>$v'(0) = \\mathrm{e}^{h(0)} h'(0) = \\mathrm{e}^0 \\cdot 2 = 2$</p>\n\n<p>Therefore, evaluating $g'(0)$:</p>\n\n<p>$g'(0) = \\left( u'(0) v(0) \\right) + \\left( u(0) v'(0) \\right)$</p>\n\n<p>$g'(0) = \\left( 2 \\cdot 1 \\right) + \\left( 1 \\cdot 2 \\right)$</p>\n\n<p>$g'(0) = 2 + 2 = 4$</p>\n\n<p>Thus, the value of $g^{\\prime}(0)$ is 4, which corresponds to Option A.</p>\n\n<p>The correct answer is <strong>Option A: 4</strong>.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ }
+}

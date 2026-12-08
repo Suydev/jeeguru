@@ -1,0 +1,716 @@
+{
+ "1kufgnsuh": {
+  "id": "1kufgnsuh",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2021-paper-2-online",
+  "paperTitle": "JEE Advanced 2021 Paper 2 Online",
+  "year": 2021,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Probability",
+  "chapterId": "probability",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Classical Defininition of Probability",
+  "topicId": "classical-defininition-of-probability",
+  "concept": "Classical Defininition of Probability",
+  "type": "integer",
+  "difficulty": "easy",
+  "marks": 2.0,
+  "negMarks": 0.0,
+  "content": "A number of chosen at random from the set {1, 2, 3, ....., 2000}. Let p be the probability that the chosen number is a multiple of 3 or a multiple of 7. Then the value of 500p is __________.",
+  "options": [],
+  "correct": [],
+  "answer": "214",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 214
+  },
+  "solution": "Given, set = {1, 2, 3, ...., 2000}<br/><br/>Let $E_{1}$ = Event that it is a multiple of 3 = {3, 6, 9, ...., 1998}<br/><br/>$\\therefore$ n($E_{1}$) = 666<br/><br/>and $E_{2}$ = Event that it is a multiple of 7 = {7, 14, ..., 1995}<br/><br/>$\\therefore$ n($E_{2}$) = 285<br/><br/>${E_1} \\cap {E_2}$ = multiple of 21 = {21, 42, ....., 1995}<br/><br/>$n({E_1} \\cap {E_2}) = 95$<br/><br/>$\\therefore$ $P({E_1} \\cup {E_2}) = P({E_1}) + P({E_2}) - P({E_1} \\cap {E_2})$<br/><br/>$P({E_1} \\cup {E_2}) = {{666 + 285 - 95} \\over {2000}} = {{856} \\over {2000}} = p$ (given)<br/><br/>Hence, $500p = 500 \\times {{856} \\over {2000}} = {{856} \\over 4} = 214$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1kufgeso2": {
+  "id": "1kufgeso2",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2021-paper-2-online",
+  "paperTitle": "JEE Advanced 2021 Paper 2 Online",
+  "year": 2021,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Circle",
+  "chapterId": "circle",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Position of a Point with respect to Circle",
+  "topicId": "position-of-a-point-with-respect-to-circle",
+  "concept": "Position of a Point with respect to Circle",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Consider M with $r = {{1025} \\over {513}}$. Let k be the number of all those circles $C_{n}$ that are inside M. Let l be the maximum possible number of circles among these k circles such that no two circles intersect. Then",
+  "options": [
+   {
+    "id": "A",
+    "text": "k + 2l = 22"
+   },
+   {
+    "id": "B",
+    "text": "2k + l = 26"
+   },
+   {
+    "id": "C",
+    "text": "2k + 3l = 34"
+   },
+   {
+    "id": "D",
+    "text": "3k + 2l = 40"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "$\\because$ ${a_n} = {1 \\over {{2^{n - 1}}}}$ and ${S_n} = 2\\left( {1 - {1 \\over {{2^n}}}} \\right)$<br/><br/>For circle $C_{n}$ to be inside M.<br/><br/>${S_{n - 1}} + {a_n} < {{1025} \\over {513}} \\Rightarrow {S_n} < {{1025} \\over {513}}$<br/><br/>$\\Rightarrow 2\\left( {1 - {1 \\over {{2^n}}}} \\right) < {{1025} \\over {513}} \\Rightarrow 1 - {1 \\over {{2^n}}} < {{1025} \\over {1026}}$<br/><br/>$\\Rightarrow 1 - {1 \\over {{2^n}}} < 1 - {1 \\over {1026}} \\Rightarrow {{ - 1} \\over {{2^n}}} < {{ - 1} \\over {1026}}$<br/><br/>$\\Rightarrow {1 \\over {{2^n}}} > {1 \\over {1026}} \\Rightarrow {2^n} < 1026 \\Rightarrow n \\le 10$<br/><br/>$\\therefore$ Number of circles inside be 10 = k. Clearly, alternate circle do not intersect each other i.e. $C_{1}$, $C_{3}$, $C_{5}$, $C_{7}$, $C_{9}$ do not intersect each other as well as $C_{2}$, $C_{4}$, $C_{6}$, $C_{8}$ and $C_{10}$ do not intersect each other.<br/><br/>Hence, maximum 5 set of circles do not intersect each other.<br/><br/>$\\therefore$ l = 5<br/><br/>So, 3k + 2l = 40",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1kufgfl0m": {
+  "id": "1kufgfl0m",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2021-paper-2-online",
+  "paperTitle": "JEE Advanced 2021 Paper 2 Online",
+  "year": 2021,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Circle",
+  "chapterId": "circle",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Position of a Point with respect to Circle",
+  "topicId": "position-of-a-point-with-respect-to-circle",
+  "concept": "Position of a Point with respect to Circle",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Consider M with $r = {{({2^{199}} - 1)\\sqrt 2 } \\over {{2^{198}}}}$. The number of all those circles $D_{n}$ that are inside M is ",
+  "options": [
+   {
+    "id": "A",
+    "text": "198"
+   },
+   {
+    "id": "B",
+    "text": "199"
+   },
+   {
+    "id": "C",
+    "text": "200"
+   },
+   {
+    "id": "D",
+    "text": "201"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "$\\because$ $r = {{({2^{199}} - 1)\\sqrt 2 } \\over {{2^{198}}}}$<br/><br/>Now, $\\sqrt 2 {s_{n - 1}} + {a_n} < \\left( {{{{2^{199}} - 1} \\over {{2^{198}}}}} \\right)\\sqrt 2$<br/><br/>$2\\sqrt 2 \\left( {1 - {1 \\over {{2^{n - 1}}}}} \\right) + {1 \\over {{2^{n - 1}}}} < \\left( {{{{2^{199}} - 1} \\over {{2^{198}}}}} \\right)\\sqrt 2$<br/><br/>$\\therefore$ $2\\sqrt 2  - {{\\sqrt 2 } \\over {{2^{n - 2}}}} + {1 \\over {{2^{n - 1}}}} < 2\\sqrt 2  - {{\\sqrt 2 } \\over {{2^{198}}}}$<br/><br/>${1 \\over {{2^{n - 2}}}}\\left( {{1 \\over 2} - \\sqrt 2 } \\right) <  - {{\\sqrt 2 } \\over {{2^{198}}}} \\Rightarrow {{2\\sqrt 2  - 1} \\over {2\\,.\\,{2^{n - 2}}}} > {{\\sqrt 2 } \\over {{2^{198}}}}$<br/><br/>$\\Rightarrow {2^{n - 2}} < \\left( {2 - {1 \\over {\\sqrt 2 }}} \\right)\\,.\\,{2^{197}}$<br/><br/>$\\therefore$ n $\\le$ 199<br/><br/>So, number of circles = 199",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1kufffly9": {
+  "id": "1kufffly9",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2021-paper-2-online",
+  "paperTitle": "JEE Advanced 2021 Paper 2 Online",
+  "year": 2021,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Circle",
+  "chapterId": "circle",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Family of Circle",
+  "topicId": "family-of-circle",
+  "concept": "Family of Circle",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 2.0,
+  "negMarks": 0.0,
+  "content": "Consider the region R = {(x, y) $\\in$ R $\\times$ R : x $\\ge$ 0 and $y^{2}$ $\\le$ 4 $-$ x}. Let F be the family of all circles that are contained in R and have centers on the x-axis. Let C be the circle that has largest radius among the circles in F. Let ($\\alpha$, $\\beta$) be a point where the circle C meets the curve $y^{2}$ = 4 $-$ x.<br><br>The radius of the circle C is ___________.",
+  "options": [],
+  "correct": [],
+  "answer": "1.50",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 1.5
+  },
+  "solution": "Given, x $\\ge$ 0, $y^{2}$ $\\le$ 4 $-$ x<br><br>Let equation of circle be<br><br>(x $-$ h)^{2} + $y^{2}$ = $h^{2}$ .... (i)<br><br> <img src=\"img/00fc08576ccb15de5cd4.webp\"> <br>Solving Eq. (i) with $y^{2}$ = 4 $-$ x, we get<br><br>$x^{2}$ $-$ 2hx + 4 $-$ x = 0<br><br>$\\Rightarrow$ $x^{2}$ $-$ x(2h + 1) + 4 = 0 .... (ii)<br><br>For touching/tangency, Discriminant (D) = 0<br><br>i.e. (2h + 1)^{2} = 16 $\\Rightarrow$ 2h + 1 = $\\pm$ 4<br><br>$\\Rightarrow$ 2h = $\\pm$ 4 $-$ 1<br><br>$\\Rightarrow$ $h = {3 \\over 2},h = {{ - 5} \\over 2}$ (Rejected) because part of circle lies outside R. So, $h = {3 \\over 2}$ = radius of circle (C).",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1kuffccxd": {
+  "id": "1kuffccxd",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2021-paper-2-online",
+  "paperTitle": "JEE Advanced 2021 Paper 2 Online",
+  "year": 2021,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Parabola",
+  "chapterId": "parabola",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Tangent to Parabola",
+  "topicId": "tangent-to-parabola",
+  "concept": "Tangent to Parabola",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let E denote the parabola $y^{2}$ = 8x. Let P = ($-$2, 4), and let Q and Q' be two distinct points on E such that the lines PQ and PQ' are tangents to E. Let F be the focus of E. Then which of the following statements is(are) TRUE?",
+  "options": [
+   {
+    "id": "A",
+    "text": "The triangle PFQ is a right-angled triangle"
+   },
+   {
+    "id": "B",
+    "text": "The triangle QPQ' is a right-angled triangle"
+   },
+   {
+    "id": "C",
+    "text": "The distance between P and F is 5$\\sqrt 2$"
+   },
+   {
+    "id": "D",
+    "text": "F lies on the line joining Q and Q'"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Given, E : $y^{2}$ = 8x .... (i)<br><br>and P $\\equiv$ ($-$2, 4)<br><br>Now, directrix of Eq. (i) is x = $-$2<br><br> <img src=\"img/30b2b7edb6f784dc3402.webp\"> <br>So, point P($-$2, 4) lies on the directrix of parabola $y^{2}$ = 8x. Hence, $\\angle QPQ' = {\\pi  \\over 2}$ (by the definition of director circle) and chord QQ' is a focal chord and segment PQ subtends a right angle at the focus.<br><br>Slope of PF = $-$1 ($\\because$ PF $\\bot$ QQ')<br><br>Now, slope of $QQ' = {2 \\over {{t_1} + {t_2}}} = 1$<br><br>$\\therefore$ $PF = \\sqrt {{{(2 + 2)}^2} + {{(0 + 4)}^2}}  = \\sqrt {32}  = 4\\sqrt 2$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1kufevaj1": {
+  "id": "1kufevaj1",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2021-paper-2-online",
+  "paperTitle": "JEE Advanced 2021 Paper 2 Online",
+  "year": 2021,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Properties of Triangle",
+  "chapterId": "properties-of-triangle",
+  "chapterGroup": "trigonometry",
+  "unit": "Trigonometry",
+  "topic": "Cosine Rule",
+  "topicId": "cosine-rule",
+  "concept": "Cosine Rule",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Consider a triangle PQR having sides of lengths p, q and r opposite to the angles P, Q and R, respectively. Then which of the following statements is (are) TRUE?",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\cos P \\ge 1 - {{{p^2}} \\over {2qr}}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\cos R \\ge \\left( {{{q - r} \\over {p + q}}} \\right)\\cos P + \\left( {{{p - r} \\over {p + q}}} \\right)\\cos Q$"
+   },
+   {
+    "id": "C",
+    "text": "${{q + r} \\over p} < 2{{\\sqrt {\\sin q\\sin R} } \\over {\\sin P}}$"
+   },
+   {
+    "id": "D",
+    "text": "If p < q and p < r, then $\\cos Q > {p $\\over$ r}$ and $$\\cos$ R > {p $\\over$ q}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "For option (a) $\\cos P = {{{q^2} + {r^2} - {p^2}} \\over {2qr}}$ ..... (i)<br><br> <img src=\"img/139559a119fa474eae51.webp\"> <br>$\\because$ ${{{q^2} + {r^2}} \\over 2} \\ge \\sqrt {{q^2}{r^2}} (AM \\ge GM)$<br><br>$\\Rightarrow {q^2} + {r^2} \\ge 2qr$<br><br>From Eq. (i), we get<br><br>$\\cos P \\ge {{2qr - {p^2}} \\over {2qr}}$<br><br>$\\Rightarrow \\cos P \\ge 1 - {{{p^2}} \\over {2qr}}$ $\\to$ option (a) is correct.<br><br>For option (b)<br><br>${{(q - r)\\cos P + (p - r)\\cos Q} \\over {p + q}}$$= {{(q\\cos P + p\\cos Q) - r(\\cos P + \\cos Q)} \\over {p + q}}$<br><br>$\\Rightarrow 4{\\lambda ^2} - 2\\lambda  = 0$<br><br>$\\Rightarrow u\\,.\\,v\\, = 0$ (Rejected)<br><br>or $u\\,.\\,v = {1 \\over 2}$<br><br>$\\therefore$ $u\\,.\\,v = {1 \\over 2}$<br><br>$\\therefore$ ${\\left| {3u + 5v} \\right|^2} = 9{\\left| u \\right|^2} + 25{\\left| v \\right|^2} + 3 \\times 5 \\times 2 \\times u\\,.\\,v$<br><br>$= 9 + 25 + 30 \\times {1 \\over 2}$<br><br>$= 49$ ($\\because$ $\\left| u \\right| = \\left| v \\right| = 1$, given)<br><br>$\\therefore$ $\\left| {3u + 5v} \\right| = 7$<br><br>$= {{r - r(\\cos P + \\cos Q)} \\over {p + q}} = {{r - r\\cos P - r\\cos Q} \\over {p + q}}$<br><br>$= {{r - (q - \\cos R) - (p - q\\cos R)} \\over {p + q}}$<br><br>$= {{(r - p - q) + (p + q)\\cos R} \\over {p + q}}$<br><br>$= \\cos R + {{r - (p + q)} \\over {p + q}} \\le \\cos R$ ($\\because$ $r < p + q$)<br><br>Hence, option (b) is correct.<br><br>For option (c)<br><br>${{q + r} \\over p} = {{\\sin Q + \\sin R} \\over {\\sin P}} \\ge {{2\\sqrt {\\sin Q.\\sin R} } \\over {\\sin P}}$<br><br>$\\to$ option (c) is incorrect.<br><br>For option (d)<br><br>If p < q and p < r, then p is the smallest side and hence one of Q or R can be obtuse.<br><br>So, one of cos Q and cos R can be negative.<br><br>Therefore, $\\cos Q > {p \\over r}$ and $\\cos R > {p \\over q}$ cannot hold always.<br><br>Option (d) is incorrect.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1kuffry9g": {
+  "id": "1kuffry9g",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2021-paper-2-online",
+  "paperTitle": "JEE Advanced 2021 Paper 2 Online",
+  "year": 2021,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Definite Integration",
+  "chapterId": "definite-integration",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Properties of Definite Integration",
+  "topicId": "properties-of-definite-integration",
+  "concept": "Properties of Definite Integration",
+  "type": "integer",
+  "difficulty": "easy",
+  "marks": 2.0,
+  "negMarks": 0.0,
+  "content": "Let ${g_i}:\\left[ {{\\pi  \\over 8},{{3\\pi } \\over 8}} \\right] \\to R,i = 1,2$, and $f:\\left[ {{\\pi  \\over 8},{{3\\pi } \\over 8}} \\right] \\to R$ be functions such that ${g_1}(x) = 1,{g_2}(x) = |4x - \\pi |$ and $f(x) = {\\sin ^2}x$, for all $x \\in \\left[ {{\\pi  \\over 8},{{3\\pi } \\over 8}} \\right]$. Define ${S_i} = \\int\\limits_{{\\pi  \\over 8}}^{{{3\\pi } \\over 8}} {f(x).{g_i}(x)dx}$, i = 1, 2<br><br>The value of ${{16{S_1}} \\over \\pi }$ is _____________.",
+  "options": [],
+  "correct": [],
+  "answer": "2.00",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 2
+  },
+  "solution": "${S_1} = \\int_{\\pi /8}^{3\\pi /8} {{{\\sin }^2}x.1\\,dx = \\int_{\\pi /8}^{3\\pi /8} {\\left( {{{1 - \\cos 2x} \\over 2}} \\right)dx} }$<br/><br/>$= \\left( {{x \\over 2} - {{\\sin 2x} \\over 4}} \\right)_{\\pi /8}^{3\\pi /8} = {\\pi  \\over 8}$<br/><br/>$\\therefore$ ${{16{S_1}} \\over \\pi } = {{16} \\over \\pi } \\times {\\pi  \\over 8} = 2$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1kufglvzf": {
+  "id": "1kufglvzf",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2021-paper-2-online",
+  "paperTitle": "JEE Advanced 2021 Paper 2 Online",
+  "year": 2021,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Definite Integration",
+  "chapterId": "definite-integration",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Properties of Definite Integration",
+  "topicId": "properties-of-definite-integration",
+  "concept": "Properties of Definite Integration",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Which of the following statements is TRUE?",
+  "options": [
+   {
+    "id": "A",
+    "text": "${\\psi _1}(x) \\le 1$, for all x > 0"
+   },
+   {
+    "id": "B",
+    "text": "${\\psi _2}(x) \\le 0$, for all x > 0"
+   },
+   {
+    "id": "C",
+    "text": "$f(x) \\ge 1 - {e^{ - {x^2}}} - {2 \\over 3}{x^3} + {2 \\over 5}{x^5}$, for all $x \\in \\left( {0,{1 \\over 2}} \\right)$"
+   },
+   {
+    "id": "D",
+    "text": "$g(x) \\le {2 \\over 3}{x^3} - {2 \\over 5}{x^5} + {1 \\over 7}{x^7}$, for all $x \\in \\left( {0,{1 \\over 2}} \\right)$"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "For option (a)<br/><br/>${\\psi _1}(x) = {e^{ - x}} + x$<br/><br/>$\\therefore$ $\\psi {'_1}(x) = 1 - {e^{ - x}} \\Rightarrow \\psi {'_1}(x) = 0$<br/><br/>Here, ${\\psi _1}(x)$ is always increasing.<br/><br/>Now, ${\\psi _1}(x) > 1$<br/><br/>($\\because$ ${\\psi _1}(0) = 1$)<br/><br/>Thus, option (a) is incorrect.<br/><br/>For option (b)<br/><br/>${\\psi _2}(x) = {x^2} - 2x - 2{e^{ - x}} + 2$<br/><br/>$\\Rightarrow \\psi {'_2}(x) = 2x - 2 + 2{e^{ - x}}$<br/><br/>$\\Rightarrow \\psi '{'_2}(x) = 2 - 2{e^{ - x}} \\ge 0,\\forall x > 0$<br/><br/>$\\Rightarrow \\psi {'_2}(x)$ is increasing $\\Rightarrow \\psi {'_2}(x) > \\psi {'_2}(0)$<br/><br/>$\\Rightarrow \\psi {'_2}(x) > 0,\\forall x > 0$<br/><br/>Thus, option (b) is incorrect.<br/><br/>For option (c)<br/><br/>$f(x) = 2\\int_0^x {(t - {t^2}){e^{ - {t^2}}}dt = ( - {e^{ - {t^2}}})_0^x - 2\\int_0^x {{t^2}.{e^{ - {t^2}}}} dt}$<br/><br/>$= 1 - {e^{ - {x^2}}} - 2\\int_0^x {{t^2}\\left( {1 - {t^2} + {{{t^4}} \\over {2!}} + ...} \\right)dt}$<br/><br/>$= 1 - {e^{ - {x^2}}} - {{2{x^3}} \\over 3} + {{2{x^5}} \\over 5} - {{2{x^7}} \\over {2.7}} + {{2{x^9}} \\over {6.9}}...$<br/><br/>$\\Rightarrow f(x) - 1 + {e^{ - {x^2}}} + {{2{x^3}} \\over 3} - {{2{x^5}} \\over 5} < 0$ in $\\left( {0,{1 \\over 2}} \\right)$<br/><br/>Hence, option (c) is also incorrect.<br/><br/>For option (d)<br/><br/>$g(x) = \\int_0^{{x^2}} {\\sqrt t .{e^{ - t}}dt}$<br/><br/>Put $t = {u^2} \\Rightarrow dt = 2u\\,du$<br/><br/>$\\therefore$ $g(x) = \\int_x^x {2.{u^2}{e^{ - {u^2}}}du = \\int_0^x {2{u^2}\\left( {1 - {u^2} + {{{u^4}} \\over {2!}}....} \\right)du} }$<br/><br/>$g(x) = {{2{x^3}} \\over 3} - {{2{x^5}} \\over 5} + {{2{x^7}} \\over {2.7}} - {{2{x^9}} \\over {9.6}}...$<br/><br/>$\\Rightarrow g(x) - {{2{x^3}} \\over 3} + {{2{x^5}} \\over 5} - {{2{x^7}} \\over {2.7}} \\le 0,\\forall x \\in \\left( {0,{1 \\over 2}} \\right)$<br/><br/>$\\Rightarrow g(x) \\le {{2{x^3}} \\over 3} - {{2{x^5}} \\over 5} + {1 \\over 7}{x^7},\\forall x \\in \\left( {0,{1 \\over 2}} \\right)$<br/><br/>Hence, option (d) is correct.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1kufexaxr": {
+  "id": "1kufexaxr",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2021-paper-2-online",
+  "paperTitle": "JEE Advanced 2021 Paper 2 Online",
+  "year": 2021,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Definite Integration",
+  "chapterId": "definite-integration",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Newton-Lebnitz Rule of Differentiation",
+  "topicId": "newton-lebnitz-rule-of-differentiation",
+  "concept": "Newton-Lebnitz Rule of Differentiation",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let $f:\\left[ { - {\\pi  \\over 2},{\\pi  \\over 2}} \\right] \\to R$ be a continuous function such that $f(0) = 1$ and $\\int_0^{{\\pi  \\over 3}} {f(t)dt = 0}$. Then which of the following statements is(are) TRUE?",
+  "options": [
+   {
+    "id": "A",
+    "text": "The equation $f(x) - 3\\cos 3x = 0$ has at least one solution in $\\left( {0,{\\pi  \\over 3}} \\right)$"
+   },
+   {
+    "id": "B",
+    "text": "The equation $f(x) - 3\\sin 3x =  - {6 \\over \\pi }$ has at least one solution in $\\left( {0,{\\pi  \\over 3}} \\right)$"
+   },
+   {
+    "id": "C",
+    "text": "$\\mathop {\\lim }\\limits_{x \\to 0} {{x\\int_0^x {f(t)dt} } \\over {1 - {e^{{x^2}}}}} =  - 1$"
+   },
+   {
+    "id": "D",
+    "text": "$\\mathop {\\lim }\\limits_{x \\to 0} {{\\sin x\\int_0^x {f(t)dt} } \\over {{x^2}}} =  - 1$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Given, f(0) = 1 and $\\int_0^{\\pi /3} {f(t)\\,dt = 0}$<br/><br/>For option (a)<br/><br/>Consider a function<br/><br/>$g(x) = \\int_0^\\pi  {f(t)\\,dt - \\sin 3x}$<br/><br/>g(x) is continuous and differentiable function and g(0) = g($\\pi$/3) = 0<br/><br/>$\\therefore$ By Rolle's theorem, g'(x) = 0 has at least one solution in (0, $\\pi$/3).<br/><br/>i.e. g'(x) = f(x) $\\times$ 1 $-$ 3cos 3x = 0 for some $x \\in \\left( {0,{\\pi  \\over 3}} \\right)$<br/><br/>For option (b)<br/><br/>Consider the function<br/><br/>$\\phi (x) = \\int_0^x {f(t)dt + \\cos 3x + {6 \\over \\pi }x}$<br/><br/>$\\phi$(x) is continuous and differentiable function as well as $\\phi$(0) = $\\phi$($\\pi$/3) = 1<br/><br/>Hence, by Rolle's theorem, $\\phi$'(x) = 0 has at least one solution in (0, $\\pi$ / 3). <br/><br/>i.e. $\\phi$'(x) = f(x) $\\times$ 1 $-$ 3sin 3x + ${6 \\over \\pi } = 0$ for some $x \\in \\left( {0,{\\pi  \\over 3}} \\right)$.<br/><br/>For option (c)<br/><br/>Let $L = \\mathop {\\lim }\\limits_{x \\to 0} {{x\\int_0^x {f(t)dt} } \\over {1 - {e^{{x^2}}}}}$ (form ${0 \\over 0}$)<br/><br/>$\\Rightarrow L = \\mathop {\\lim }\\limits_{x \\to 0} {{xf(x) + \\int_0^x {f(t)dt} } \\over { - 2x{e^{{x^2}}}}}$ (Using L-Hospital Rule)<br/><br/>Again, using L'-Hospital Rule ($\\therefore$ form ${0 \\over 0}$)<br/><br/>$L = \\mathop {\\lim }\\limits_{x \\to 0} {{xf'(x) + f(x) + f(x)} \\over { - 4{x^2}{e^{{x^2}}} - 2{e^{{x^2}}}}} = {{0 + 2f(0)} \\over { - 0 - 2}} =  - 1$ ($\\because$ f(0) = 1)<br/><br/>For option (d)<br/><br/>Let $P = \\mathop {\\lim }\\limits_{x \\to 0} {{\\sin x.\\int_0^x {f(t)dt} } \\over {{x^2}}}$ (form ${0 \\over 0}$)<br/><br/>Applying L-Hospital Rule,<br/><br/>$P = \\mathop {\\lim }\\limits_{x \\to 0} {{\\sin x.f(x) + \\cos x.\\int_0^x {f(t)dt} } \\over {2x}}$ (form ${0 \\over 0}$)<br/><br/>Again using L-Hospital Rule,<br/><br/>$P = \\mathop {\\lim }\\limits_{x \\to 0} {{[\\cos x.f(x) + \\sin x.f'(x) + \\cos x.f(x) - \\sin x\\int_0^x {f(t)dt]} } \\over 2}$<br/><br/>$\\Rightarrow P = {{1 \\times f(0) + 0 \\times f'(0) + 1 \\times f(0) - 0 \\times 0} \\over 2}$<br/><br/>$\\Rightarrow P = {{1 + 0 + 1 - 0} \\over 2} = 1$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1kufeolbl": {
+  "id": "1kufeolbl",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2021-paper-2-online",
+  "paperTitle": "JEE Advanced 2021 Paper 2 Online",
+  "year": 2021,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Permutations and Combinations",
+  "chapterId": "permutations-and-combinations",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Number of Combinations",
+  "topicId": "number-of-combinations",
+  "concept": "Number of Combinations",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let <br><br>${S_1} = \\left\\{ {(i,j,k):i,j,k \\in \\{ 1,2,....,10\\} } \\right\\}$,<br><br>${S_2} = \\left\\{ {(i,j):1 \\le i < j + 2 \\le 10,i,j \\in \\{ 1,2,...,10\\} } \\right\\}$,<br><br>${S_3} = \\left\\{ {(i,j,k,l):1 \\le i < j < k < l,i,j,k,l \\in \\{ 1,2,...,10\\} } \\right\\}$ and <br><br>${S_4} = \\{ (i,j,k,l):i,j,k$ and $l$ are distinct elements in {1, 2, ...., 10}.<br><br>If the total number of elements in the set $S_{r}$ is $n_{r}$, r = 1, 2, 3, 4, then which of the following statements is(are) TRUE?",
+  "options": [
+   {
+    "id": "A",
+    "text": "$n_{1}$ = 1000"
+   },
+   {
+    "id": "B",
+    "text": "$n_{2}$ = 44"
+   },
+   {
+    "id": "C",
+    "text": "$n_{3}$ = 220"
+   },
+   {
+    "id": "D",
+    "text": "${{{n_4}} \\over {12}} = 420$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "$n_{1}$ = number of elements in $S_{1}$ = 10 $\\times$ 10 $\\times$ 10 = 1000<br/><br/>$n_{2}$ = number of elements in $S_{2}$ = 8 + 8 + 7 + 6 + 5 + 4 + 3 + 2 + 1<br/><br/>= 8 + ${{8 \\times 9} \\over 2} = 44$ ($\\because$ 1 $\\le$ i < j + 2 $\\le$ 10 $\\Rightarrow$ j $\\le$ 8 and i $\\ge$ 1<br/><br/>$\\therefore$ (i = 1, j = 1, 2, 3, .... 8), (i = 2, j = 1, 2, 3, ..... 8), (i = 3, j = 2, 3, 4, .... 8) and so on)<br/><br/>$n_{3}$ = number of elements in $S_{3}$ = ${}^{10}{C_4}$<br/><br/>(selecting 4 numbers and arranging in increasing order)<br/><br/>$= {{10 \\times 9 \\times 8 \\times 7} \\over {24}} = 210$<br/><br/>$n_{4}$ = number of elements in $S_{4}$ = ${}^{10}{C_4}$ = 10 $\\times$ 9 $\\times$ 8 $\\times$ 7<br/><br/>$\\Rightarrow {{{n_4}} \\over {12}} = 420$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1kufgpolf": {
+  "id": "1kufgpolf",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2021-paper-2-online",
+  "paperTitle": "JEE Advanced 2021 Paper 2 Online",
+  "year": 2021,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Ellipse",
+  "chapterId": "ellipse",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Position of Point and Chord Joining of Two Points",
+  "topicId": "position-of-point-and-chord-joining-of-two-points",
+  "concept": "Position of Point and Chord Joining of Two Points",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 2.0,
+  "negMarks": 0.0,
+  "content": "Let E be the ellipse ${{{x^2}} \\over {16}} + {{{y^2}} \\over 9} = 1$. For any three distinct points P, Q and Q' on E, let M(P, Q) be the mid-point of the line segment joining P and Q, and M(P, Q') be the mid-point of the line segment joining P and Q'. Then the maximum possible value of the distance between M(P, Q) and M(P, Q'), as P, Q and Q' vary on E, is _______.",
+  "options": [],
+  "correct": [],
+  "answer": "4",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 4
+  },
+  "solution": "As we know that, in a triangle, sides joining the mid-points of two sides is half and parallel to the third side.<br><br>$\\therefore$ ${M_1}{M_2} = {1 \\over 2}QQ'$<br><br> <img src=\"img/9238da9ee1c52c7de030.webp\"><br>Maximum value of QQ' is AA'<br><br>Hence, maximum value of ${M_1}{M_2} = {1 \\over 2}AA' = 4$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1kufgr3lf": {
+  "id": "1kufgr3lf",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2021-paper-2-online",
+  "paperTitle": "JEE Advanced 2021 Paper 2 Online",
+  "year": 2021,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Definite Integration",
+  "chapterId": "definite-integration",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Properties of Definite Integration",
+  "topicId": "properties-of-definite-integration",
+  "concept": "Properties of Definite Integration",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 2.0,
+  "negMarks": 0.0,
+  "content": "For any real number x, let [ x ] denote the largest integer less than or equal to x. If $I = \\int\\limits_0^{10} {\\left[ {\\sqrt {{{10x} \\over {x + 1}}} } \\right]dx}$, then the value of 9I is __________.",
+  "options": [],
+  "correct": [],
+  "answer": "182",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 182
+  },
+  "solution": "Given, $I = \\int_0^{10} {\\left[ {\\sqrt {{{10x} \\over {x + 1}}} } \\right]d} x$ .... (i)<br/><br/>${{10x} \\over {x + 1}} = 1 \\Rightarrow 10x = x + 1 \\Rightarrow x = {1 \\over 9}$<br/><br/>${{10x} \\over {x + 1}} = 4 \\Rightarrow 10x = 4x + 4 \\Rightarrow x = {2 \\over 3}$<br/><br/>${{10x} \\over {x + 1}} = 9 \\Rightarrow 10x = 9x + 9 \\Rightarrow x = 9$<br/><br/>From Eq. (i), we get<br/><br/>$I = \\int_0^{1/9} {\\left[ {\\sqrt {{{10x} \\over {x + 1}}} } \\right]dx + \\int_{1/9}^{2/3} {\\left[ {\\sqrt {{{10x} \\over {x + 1}}} } \\right]dx + \\int_{2/3}^9 {\\left[ {\\sqrt {{{10x} \\over {x + 1}}} } \\right]dx + \\int_9^{10} {\\left[ {\\sqrt {{{10x} \\over {x + 1}}} } \\right]dx} } } }$<br/><br/>$= \\int_0^{1/9} {0.dx + \\int_{1/9}^{2/3} {1.dx + \\int_{2/3}^9 {2.dx + \\int_9^{10} {3.dx} } } }$<br/><br/>$= 0 + [x]_{1/9}^{2/3} + [2x]_{2/3}^9 + [3x]_9^{10}$<br/><br/>$= {2 \\over 3} - {1 \\over 9} + 18 - {4 \\over 3} + 30 - 27 = 21 - {2 \\over 3} - {1 \\over 9} = {{182} \\over 9}$<br/><br/>Hence, 9I = 182",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1kuffpl07": {
+  "id": "1kuffpl07",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2021-paper-2-online",
+  "paperTitle": "JEE Advanced 2021 Paper 2 Online",
+  "year": 2021,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Application of Integration",
+  "chapterId": "application-of-integration",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Area Bounded Between The Curves",
+  "topicId": "area-bounded-between-the-curves",
+  "concept": "Area Bounded Between The Curves",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 2.0,
+  "negMarks": 0.0,
+  "content": "Let $f_{1}$ : (0, $\\infty$) $\\to$ R and $f_{2}$ : (0, $\\infty$) $\\to$ R be defined by ${f_1}(x) = \\int\\limits_0^x {\\prod\\limits_{j = 1}^{21} {{{(t - j)}^j}dt} }$, x > 0 and ${f_2}(x) = 98{(x - 1)^{50}} - 600{(x - 1)^{49}} + 2450,x > 0$, where, for any positive integer n and real numbers $a_{1}$, $a_{2}$, ....., $a_{n}$, $\\prod\\nolimits_{i = 1}^n {{a_i}}$ denotes the product of $a_{1}$, $a_{2}$, ....., $a_{n}$. Let $m_{i}$ and $n_{i}$, respectively, denote the number of points of local minima and the number of points of local maxima of function $f_{i}$, i = 1, 2 in the interval (0, $\\infty$).<br><br>The value of $2{m_1} + 3{n_1} + {m_1}{n_1}$ is ___________.",
+  "options": [],
+  "correct": [],
+  "answer": "57.00",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 57
+  },
+  "solution": "${f_1}(x) = \\int_0^x {{{(t - 1)}^1}{{(t - 2)}^2}{{(t - 3)}^3}{{(t - 4)}^4}....{{(t - 21)}^{21}}dt}$<br/><br/>$\\Rightarrow {f_1}'(x) = (x - 1){(x - 2)^2}{(x - 3)^3}{(x - 4)^4}....{(x - 21)^{21}}$<br/><br/>Sign Scheme for $f_{1}$'(x)<br/><br/>From sign scheme of $f_{1}$'(x), we observe that f(x) has local minima at x = 4k + 1, k$\\in $W i.e. $f_{1}$'(x) changes sign from $-$ve to + ve which are x = 1, 5, 9, 13, 17, 21 and f(x) has local maxima at x = 4k + 3, k$\\in $W i.e. $f_{1}$'(x) changes sign from + ve to $-$ ve, which are x = 3, 7, 11, 15, 19.<br/><br/>So, $m_{1}$ = number of local minima points = 6 <br/><br/>and $n_{1}$ = number of local maxima points = 5<br/><br/>Hence, $2{m_1} + 3{n_1} + {m_1}{n_1} = 2 \\times 6 + 3 \\times 5 + 6 \\times 5 = 57$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1kuff9cvn": {
+  "id": "1kuff9cvn",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2021-paper-2-online",
+  "paperTitle": "JEE Advanced 2021 Paper 2 Online",
+  "year": 2021,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Vector Algebra",
+  "chapterId": "vector-algebra",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Vector or Cross Product of Two Vectors and Its Applications",
+  "topicId": "vector-or-cross-product-of-two-vectors-and-its-applications",
+  "concept": "Vector or Cross Product of Two Vectors and Its Applications",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let O be the origin and $\\overrightarrow {OA}  = 2\\widehat i + 2\\widehat j + \\widehat k$ and $\\overrightarrow {OB}  = \\widehat i - 2\\widehat j + 2\\widehat k$ and $\\overrightarrow {OC}  = {1 \\over 2}\\left( {\\overrightarrow {OB}  - \\lambda \\overrightarrow {OA} } \\right)$ for some $\\lambda$ > 0. If $\\left| {\\overrightarrow {OB}  \\times \\overrightarrow {OC} } \\right| = {9 \\over 2}$, then which of the following statements is (are) TRUE?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Projection of $\\overrightarrow {OC}$ on $\\overrightarrow {OA}$ is $- {3 \\over 2}$"
+   },
+   {
+    "id": "B",
+    "text": "Area of the triangle OAB is ${9 \\over 2}$"
+   },
+   {
+    "id": "C",
+    "text": "Area of the triangle ABC is ${9 \\over 2}$"
+   },
+   {
+    "id": "D",
+    "text": "The acute angle between the diagonals of the parallelogram with adjacent sides ${\\overrightarrow {OA} }$ and ${\\overrightarrow {OC} }$ is ${\\pi  \\over 3}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Given,</p>\n<p>$\\overrightarrow {OA}  = 2\\widehat i + 2\\widehat j + 2\\widehat k$</p>\n<p>$\\overrightarrow {OB}  = \\widehat i - \\widehat j + 2\\widehat k$</p>\n<p>and $\\overrightarrow {OC}  = {1 \\over 2}(\\overrightarrow {OB}  - \\lambda \\overrightarrow {OA} )$</p>\n<p>Also, $\\left| {OB \\times OC} \\right| = 9/2$ ..... (i)</p>\n<p>Now, $\\overrightarrow {OB}  \\times \\overrightarrow {OC}  = \\overrightarrow {OB}  \\times {1 \\over 2}(\\overrightarrow {OB}  - \\lambda \\overrightarrow {OA} )$</p>\n<p>$= {{ - \\lambda } \\over 2}\\overrightarrow {OB}  \\times \\overrightarrow {OA}  = {\\lambda  \\over 2}(\\overrightarrow {OA}  \\times \\overrightarrow {OB} )$</p>\n<p>We need to find $\\overrightarrow {OA}  \\times \\overrightarrow {OB}$ for this,</p>\n<p>($\\because$ $\\overrightarrow a  \\times \\overrightarrow b  =  - \\overrightarrow b  \\times \\overrightarrow a$ and $\\overrightarrow a  \\times \\overrightarrow a$ = 0)</p>\n<p>$\\overrightarrow {OA}  \\times \\overrightarrow {OB}  = \\left| {\\matrix{    {\\widehat i} & {\\widehat j} & {\\widehat k}  \\cr     2 & 2 & 1  \\cr     1 & { - 2} & 2  \\cr   } } \\right|$</p>\n<p>$= 6\\widehat i - 3\\widehat j - 6\\widehat k = 3(2\\widehat i - \\widehat j - 2\\widehat k)$</p>\n<p>So, $\\overrightarrow {OB}  \\times \\overrightarrow {OC}  = {{3\\lambda } \\over 2}(2\\widehat i - \\widehat j - 2\\widehat k)$</p>\n<p>From Eq. (i), $\\left| {{{3\\lambda } \\over 2}\\sqrt {4 + 1 + 4} } \\right| = 9/2$</p>\n<p>$\\Rightarrow \\left| {{{9\\lambda } \\over 2}} \\right| = 9/2 \\Rightarrow {9 \\over 2}\\left| \\lambda  \\right| = {9 \\over 2}$</p>\n<p>$\\Rightarrow \\left| \\lambda  \\right| = 1 \\Rightarrow \\lambda  =  \\pm 1$</p>\n<p>But $\\lambda$ > 0</p>\n<p>$\\therefore$ $\\lambda$ = 1</p>\n<p>So, $\\overrightarrow {OC}  = {1 \\over 2}(\\overrightarrow {OB}  - \\overrightarrow {OA} )$ (By putting $\\lambda$ = 1)</p>\n<p>$\\Rightarrow \\overrightarrow {OC}  = {1 \\over 2}( - \\widehat i - 4\\widehat j + \\widehat k) =  - {1 \\over 2}\\widehat i - 2\\widehat j + {1 \\over 2}\\widehat k$</p>\n<p>Option (a)</p>\n<p>Projection of ${\\overrightarrow {OC} }$ and ${\\overrightarrow {OA} }$ $= {{\\overrightarrow {OC} \\,.\\,\\overrightarrow {OA} } \\over {\\left| {\\overrightarrow {OA} } \\right|}}$</p>\n<p>$= {{{1 \\over 2}( - 2 - 8 + 1)} \\over 3} = {{ - 3} \\over 2}$</p>\n<p>Option (b)</p>\n<p>Area of $\\Delta OAB = {1 \\over 2}\\left| {\\overrightarrow {OA}  \\times \\overrightarrow {OB} } \\right| = {1 \\over 2}\\left| {\\overrightarrow {OA} } \\right|\\left. {\\overrightarrow {OB} } \\right|\\sin 90^\\circ$</p>\n<p>$= {1 \\over 2}\\left| {3 \\times 3} \\right| = {9 \\over 2}$</p>\n<p>Option (c)</p>\n<p>Area of the $\\Delta ABC = {1 \\over 2}\\left| {\\overrightarrow {AB}  \\times \\overrightarrow {AC} } \\right|$</p>\n<p>$= {1 \\over 2}\\left\\| {\\matrix{    {\\widehat i} & {\\widehat j} & {\\widehat k}  \\cr     { - 1} & { - 4} & 1  \\cr     { - 5/2} & { - 4} & {{{ - 1} \\over 2}}  \\cr   } } \\right\\|$</p>\n<p>$= {1 \\over 2}\\left| {6\\widehat i - 3\\widehat j - 6\\widehat k} \\right| = {1 \\over 2} \\times 3 \\times 3 = {9 \\over 2}$</p>\n<p>Option (d)</p>\n<p>The acute angle between the diagonals of the parallelogram with adjacent sides ${\\overrightarrow {OA} }$ and ${\\overrightarrow {OC} }$ = $\\theta$</p>\n<p>$\\Rightarrow {{(\\overrightarrow {OA}  + \\overrightarrow {OC} )\\,.\\,(\\overrightarrow {OA}  - \\overrightarrow {OC} )} \\over {\\left| {\\overrightarrow {OA}  + \\overrightarrow {OC} } \\right|\\left| {\\overrightarrow {OA}  - \\overrightarrow {OC} } \\right|}} = \\cos \\theta$</p>\n<p>$\\Rightarrow \\cos \\theta  = {{\\left( {{3 \\over 2}\\widehat i + {3 \\over 2}\\widehat k} \\right)\\,.\\,\\left( {{5 \\over 2}\\widehat i + 4\\widehat j + {1 \\over 2}\\widehat k} \\right)} \\over {{3 \\over 2}\\sqrt 2  \\times \\sqrt {{{90} \\over 4}} }}$</p>\n<p>$= {{18} \\over {3\\sqrt 2  \\times \\sqrt {90} }} = {1 \\over {\\sqrt 5 }} \\ne {1 \\over 2}$ [$\\therefore$ $\\theta$ $\\ne$ $\\pi$/3]</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1kuff5vql": {
+  "id": "1kuff5vql",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2021-paper-2-online",
+  "paperTitle": "JEE Advanced 2021 Paper 2 Online",
+  "year": 2021,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Application of Integration",
+  "chapterId": "application-of-integration",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Area Under Simple Curves in Standard Forms",
+  "topicId": "area-under-simple-curves-in-standard-forms",
+  "concept": "Area Under Simple Curves in Standard Forms",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "For any real numbers $\\alpha$ and $\\beta$, let ${y_{\\alpha ,\\beta }}(x)$, x$\\in $R, be the solution of the differential equation ${{dy} \\over {dx}} + \\alpha y = x{e^{\\beta x}},y(1) = 1$. Let $S = \\{ {y_{\\alpha ,\\beta }}(x):\\alpha ,\\beta  \\in R\\}$. Then which of the following functions belong(s) to the set S?",
+  "options": [
+   {
+    "id": "A",
+    "text": "$f(x) = {{{x^2}} \\over 2}{e^{ - x}} + \\left( {e - {1 \\over 2}} \\right){e^{ - x}}$"
+   },
+   {
+    "id": "B",
+    "text": "$f(x) =  - {{{x^2}} \\over 2}{e^{ - x}} + \\left( {e + {1 \\over 2}} \\right){e^{ - x}}$"
+   },
+   {
+    "id": "C",
+    "text": "$f(x) = {{{e^x}} \\over 2}\\left( {x - {1 \\over 2}} \\right) + \\left( {e - {{{e^2}} \\over 4}} \\right){e^{ - x}}$"
+   },
+   {
+    "id": "D",
+    "text": "$f(x) = {{{e^x}} \\over 2}\\left( {{1 \\over 2} - x} \\right) + \\left( {e + {{{e^2}} \\over 4}} \\right){e^{ - x}}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Given, ${{dy} \\over {dx}} + \\alpha y = x\\,.\\,{e^{\\beta x}}$ which is a linear differential equation.<br/><br/>Integrating factor $(IF) = {e^{\\int {\\alpha dx} }} = {e^{\\alpha x}}$<br/><br/>So, the solution is $y \\times {e^{\\alpha x}} = \\int {x{e^{\\beta x}}\\,.\\,{e^{\\alpha x}}dx}$<br/><br/>$\\Rightarrow y \\times {e^{\\alpha x}} = \\int {x{e^{(\\alpha  + \\beta )x}}dx}$ .... (i)<br/><br/>Case (I) If $\\alpha$ + $\\beta$ = 0<br/><br/>From Eq. (i), we get<br/><br/>$\\Rightarrow y{e^{\\alpha x}} = \\int {x{e^{0.x}}dx = \\int {xdx = {{{x^2}} \\over 2} + C} }$ .... (ii)<br/><br/>Given, y(1) = 1 i.e. when x = 1, then y = 1<br/><br/>From Eq. (ii), we get<br/><br/>$1.{e^\\alpha } = {1 \\over 2} + C \\Rightarrow C = {e^\\alpha } - {1 \\over 2}$<br/><br/>From Eq. (ii), we get<br/><br/>$y{e^{\\alpha x}} = {{{x^2} - 1} \\over 2} + {e^\\alpha }$<br/><br/>For $\\alpha$ = 1<br/><br/>$y{e^x} = {{{x^2} - 1} \\over 2} + e \\Rightarrow y = {{{x^2}} \\over 2}{e^{ - x}} + \\left( {e - {1 \\over 2}} \\right){e^{ - x}}$<br/><br/>Option (a) is correct.<br/><br/>Case (II) If $\\alpha$ + $\\beta$ $\\ne$ 0<br/><br/>$\\Rightarrow y{e^{\\alpha x}} = x.{{{e^{(\\alpha  + \\beta )x}}} \\over {(\\alpha  + \\beta )}} - \\int {1 \\times {{{e^{(\\alpha  + \\beta )x}}} \\over {(\\alpha  + \\beta )}}dx}$<br/><br/>$\\Rightarrow y{e^{\\alpha x}} = x.{{{e^{(\\alpha  + \\beta )x}}} \\over {(\\alpha  + \\beta )}} - {{{e^{(\\alpha  + \\beta )x}}} \\over {{{(\\alpha  + \\beta )}^2}}} + {c_1}$<br/><br/>$\\Rightarrow y = {{x\\,.\\,{e^{\\beta x}}} \\over {(\\alpha  + \\beta )}} - {{{e^{\\beta x}}} \\over {{{(\\alpha  + \\beta )}^2}}} + {c_1}{e^{ - \\alpha x}}$ (Cancelling $e^{\\alphax}$ from both sides)<br/><br/>$\\Rightarrow y = {{{e^{\\beta x}}} \\over {\\alpha  + \\beta }}\\left( {x - {1 \\over {\\alpha  + \\beta }}} \\right) + {c_1}{e^{ - \\alpha x}}$ .... (iii)<br/><br/>Putting $\\alpha$ = $\\beta$ = 1 in Eq. (iii), we get<br/><br/>$y = {{{e^x}} \\over 2}\\left( {x - {1 \\over 2}} \\right) + {c_1}{e^{ - x}}$<br/><br/>Given, y(1) = 1<br/><br/>$\\therefore$ $1 = {e \\over 2} \\times {1 \\over 2} + {{{c_1}} \\over e} \\Rightarrow {c_1} = e - {{{e^2}} \\over 4}$<br/><br/>So, $y = {{{e^x}} \\over 2}\\left( {x - {1 \\over 2}} \\right) + \\left( {e - {{{e^2}} \\over 4}} \\right){e^{ - x}}$ $\\to$ option (c) is correct.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ }
+}

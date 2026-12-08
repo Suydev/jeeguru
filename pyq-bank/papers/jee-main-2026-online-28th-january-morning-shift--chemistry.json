@@ -1,0 +1,1048 @@
+{
+ "ml81k5fb": {
+  "id": "ml81k5fb",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-28th-january-morning-shift",
+  "paperTitle": "JEE Main 2026 (Online) 28th January Morning Shift",
+  "year": 2026,
+  "date": "2026-01-28T03:30:00.000Z",
+  "shift": "1",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "chemistry",
+  "chapter": "Thermodynamics",
+  "chapterId": "thermodynamics",
+  "chapterGroup": "physical-chemistry",
+  "unit": "Physical Chemistry",
+  "topic": "First Law of Thermodynamics",
+  "topicId": "first-law-of-thermodynamics",
+  "concept": "First Law of Thermodynamics",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>$20.0 \\mathrm{dm}^3$ of an ideal gas ' X ' at 600 K and 0.5 MPa undergoes isothermal reversible expansion until pressure of the gas is 0.2 MPa . Which of the following option is correct?</p>\n<p>(Given: $\\log 2=0.3010$ and $\\log 5=0.6989$ )</p> ",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>$\\mathrm{w}=-9.1 \\mathrm{~kJ}, \\Delta \\mathrm{U}=0, \\Delta \\mathrm{H}=0, \\mathrm{q}=9.1 \\mathrm{~kJ}$</p> "
+   },
+   {
+    "id": "B",
+    "text": "<p>$\\mathrm{w}=9.1 \\mathrm{~J}, \\Delta \\mathrm{U}=9.1 \\mathrm{~J}, \\Delta \\mathrm{H}=0 ; \\mathrm{q}=0$</p> "
+   },
+   {
+    "id": "C",
+    "text": "<p>$\\mathrm{w}=-3.9 \\mathrm{~kJ}, \\Delta \\mathrm{U}=0, \\Delta \\mathrm{H}=0 ; \\mathrm{q}=3.9 \\mathrm{~kJ}$</p> "
+   },
+   {
+    "id": "D",
+    "text": "<p>$\\mathrm{w}=+4.1 \\mathrm{~kJ}, \\Delta \\mathrm{U}=0, \\Delta \\mathrm{H}=0 ; \\mathrm{q}=-4.1 \\mathrm{~kJ}$</p>"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>For an <strong>ideal gas</strong> undergoing <strong>isothermal reversible expansion</strong>:</p>\n<ul>\n<li><p>Temperature is constant $\\Rightarrow \\Delta U = 0$ (for ideal gas, $U$ depends only on $T$)</p></li>\n<li><p>Hence $\\Delta H = 0$ (since $H$ also depends only on $T$ for ideal gas)</p></li>\n</ul>\n<h3>Step 1: Given data (convert units)</h3>\n<ul>\n<li><p>$V_1 = 20.0\\,\\text{dm}^3 = 20.0 \\times 10^{-3}\\,\\text{m}^3 = 0.020\\,\\text{m}^3$</p></li>\n<li><p>$P_1 = 0.5\\,\\text{MPa} = 0.5 \\times 10^6\\,\\text{Pa} = 5.0\\times 10^5\\,\\text{Pa}$</p></li>\n<li><p>$P_2 = 0.2\\,\\text{MPa}$</p></li>\n<li><p>$T = 600\\,\\text{K}$</p></li>\n</ul>\n<h3>Step 2: Find number of moles using $PV = nRT$</h3>\n<p>$n=\\frac{P_1V_1}{RT} =\\frac{(5.0\\times 10^5)(0.020)}{(8.314)(600)} =\\frac{10000}{4988.4} \\approx 2.0\\ \\text{mol}$</p>\n<h3>Step 3: Work done in reversible isothermal expansion</h3>\n<p>For reversible isothermal process:</p>\n<p>$w = -nRT\\ln\\left(\\frac{V_2}{V_1}\\right) = -nRT\\ln\\left(\\frac{P_1}{P_2}\\right)$</p>\n<p>Convert to base-10 log form (NCERT style):</p>\n<p>$w = -2.303\\,nRT\\,\\log\\left(\\frac{P_1}{P_2}\\right)$</p>\n<p>Now,</p>\n<p>$\\frac{P_1}{P_2}=\\frac{0.5}{0.2}=2.5$</p>\n<p>Given:</p>\n<p>$\\log(2.5)=\\log\\left(\\frac{5}{2}\\right)=\\log 5-\\log 2=0.6989-0.3010=0.3979$</p>\n<p>So,</p>\n<p>$w=-2.303(2.0)(8.314)(600)(0.3979)$</p>\n<p>First calculate $nRT$:</p>\n<p>$ nRT = 2.0\\times 8.314\\times 600 \\approx 9976.8\\ \\text{J}$</p>\n<p>Then,</p>\n<p>$w \\approx -2.303 \\times 9976.8 \\times 0.3979 \\approx -9130\\ \\text{J} \\approx -9.1\\ \\text{kJ}$</p>\n<h3>Step 4: Heat and energy changes</h3>\n<p>For isothermal ideal gas:</p>\n<p>$\\Delta U = 0$</p>\n<p>First law (NCERT sign convention):  </p>\n<p>$\\Delta U = q + w$</p>\n<p>So,</p>\n<p>$0 = q + (-9.1) \\Rightarrow q = +9.1\\ \\text{kJ}$</p>\n<p>Also,</p>\n<p>$\\Delta H = 0$</p>\n<h3>Correct option</h3>\n<p><strong>Option A</strong>:  </p>\n<p>$w=-9.1\\,\\text{kJ},\\quad \\Delta U=0,\\quad \\Delta H=0,\\quad q=+9.1\\,\\text{kJ}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "ml81k5ow": {
+  "id": "ml81k5ow",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-28th-january-morning-shift",
+  "paperTitle": "JEE Main 2026 (Online) 28th January Morning Shift",
+  "year": 2026,
+  "date": "2026-01-28T03:30:00.000Z",
+  "shift": "1",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "chemistry",
+  "chapter": "Periodic Table & Periodicity",
+  "chapterId": "periodic-table-and-periodicity",
+  "chapterGroup": "inorganic-chemistry",
+  "unit": "Inorganic Chemistry",
+  "topic": "Atomic and Ionic Radius",
+  "topicId": "atomic-and-ionic-radius",
+  "concept": "Atomic and Ionic Radius",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>In period 4 of the periodic table, the elements with highest and lowest atomic radii are respectively.</p> ",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>Rb & Br</p> "
+   },
+   {
+    "id": "B",
+    "text": "<p>Na & Cl</p> "
+   },
+   {
+    "id": "C",
+    "text": "<p>$\\mathrm{K} \\& \\mathrm{Br}$</p> "
+   },
+   {
+    "id": "D",
+    "text": "<p>$\\mathrm{K} \\& \\mathrm{Se}$</p>"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>In <strong>period 4</strong> (from $\\mathrm{K}$ to $\\mathrm{Kr}$), the <strong>atomic radius decreases</strong> as we move from left to right because:</p>\n<ul>\n<li><p><strong>Nuclear charge increases</strong> ($Z$ increases),</p></li>\n<li><p>Electrons are added in the <strong>same principal shell</strong> ($n = 4$),</p></li>\n<li><p>So the <strong>effective nuclear charge</strong> on valence electrons increases and pulls them closer.</p></li>\n</ul>\n<p>Hence:</p>\n<ul>\n<li><p>The <strong>largest atomic radius</strong> is for the <strong>first element</strong> of the period: $\\boxed{\\mathrm{K}}$.</p></li>\n<li><p>The <strong>smallest atomic radius</strong> (as per NCERT trend, minimum at halogen) is for the <strong>halogen</strong> in that period: $\\boxed{\\mathrm{Br}}$.</p></li>\n</ul>\n<p>So, the elements with <strong>highest and lowest atomic radii</strong> respectively are:</p>\n<p>$\\boxed{\\mathrm{K} \\ \\& \\ \\mathrm{Br}}$</p>\n<p><strong>Correct option: C</strong></p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "ml81k5h6": {
+  "id": "ml81k5h6",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-28th-january-morning-shift",
+  "paperTitle": "JEE Main 2026 (Online) 28th January Morning Shift",
+  "year": 2026,
+  "date": "2026-01-28T03:30:00.000Z",
+  "shift": "1",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "chemistry",
+  "chapter": "Chemical Bonding & Molecular Structure",
+  "chapterId": "chemical-bonding-and-molecular-structure",
+  "chapterGroup": "inorganic-chemistry",
+  "unit": "Inorganic Chemistry",
+  "topic": "Bond Parameters",
+  "topicId": "bond-parameters",
+  "concept": "Bond Parameters",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Given below are two statements :</p>\n<p><b>Statement I :</b> The number of species among $\\mathrm{BF}_4^{-}, \\mathrm{SiF}_4, \\mathrm{XeF}_4$ and $\\mathrm{SF}_4$, that have unequal $\\mathrm{E}-\\mathrm{F}$ bond lengths is two. Here, E is the central atom.</p>\n<p><b>Statement II </b>: Among $\\mathrm{O}_2^{-}, \\mathrm{O}_2^{2-}, \\mathrm{F}_2$ and $\\mathrm{O}_2^{+}, \\mathrm{O}_2^{-}$ has the highest bond order.</p>\n<p>In the light of the above statements, choose the correct answer from the options given below</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>Both Statement I and Statement II are false</p> "
+   },
+   {
+    "id": "B",
+    "text": "<p>Statement I is true but Statement II is false</p> "
+   },
+   {
+    "id": "C",
+    "text": "<p>Statement I is false but Statement II is true</p> "
+   },
+   {
+    "id": "D",
+    "text": "<p>Both Statement I and Statement II are true</p>"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<h3>Statement I</h3>\n<ol>\n<li><p><strong>$\\mathrm{BF_4^-}$</strong>  </p>\n<p>Central atom B has 4 bond pairs and 0 lone pairs $\\Rightarrow$ tetrahedral.  </p>\n<p>All four $\\mathrm{B-F}$ bonds are equivalent $\\Rightarrow$ <strong>equal bond lengths</strong>.</p></li>\n<li><p><strong>$\\mathrm{SiF_4}$</strong>  </p>\n<p>Central atom Si has 4 bond pairs and 0 lone pairs $\\Rightarrow$ tetrahedral.  </p>\n<p>All four $\\mathrm{Si-F}$ bonds equivalent $\\Rightarrow$ <strong>equal bond lengths</strong>.</p></li>\n<li><p><strong>$\\mathrm{XeF_4}$</strong>  </p>\n<p>Xe has 4 bond pairs and 2 lone pairs ($\\mathrm{AX_4E_2}$) $\\Rightarrow$ square planar.  </p>\n<p>All four $\\mathrm{Xe-F}$ bonds equivalent by symmetry $\\Rightarrow$ <strong>equal bond lengths</strong>.</p></li>\n<li><p><strong>$\\mathrm{SF_4}$</strong>  </p>\n<p>S has 4 bond pairs and 1 lone pair ($\\mathrm{AX_4E}$) $\\Rightarrow$ see-saw shape.  </p>\n<p>There are <strong>two axial</strong> and <strong>two equatorial</strong> $\\mathrm{S-F}$ bonds, and they are not equivalent (axial bonds are longer).  </p>\n<p>$\\Rightarrow$ <strong>unequal bond lengths</strong>.</p></li>\n</ol>\n<p>So, number of species with unequal $\\mathrm{E-F}$ bond lengths $= 1$ (only $\\mathrm{SF_4}$), <strong>not 2</strong>.  </p>\n<p>$\\Rightarrow$ <strong>Statement I is false</strong>.</p>\n\n<h3>Statement II</h3>\n<p>Bond order (NCERT MO theory):</p>\n<p>$\\text{Bond order}=\\frac{N_b-N_a}{2}$</p>\n<p>Using known MO results for these diatomic species:</p>\n<ul>\n<li><p>$\\mathrm{O_2^+}$ has bond order $2.5$</p></li>\n<li><p>$\\mathrm{O_2}$ has bond order $2$</p></li>\n<li><p>$\\mathrm{O_2^-}$ has bond order $1.5$</p></li>\n<li><p>$\\mathrm{O_2^{2-}}$ has bond order $1$</p></li>\n<li><p>$\\mathrm{F_2}$ has bond order $1$</p></li>\n</ul>\n<p>Highest bond order among $\\mathrm{O_2^-}, \\mathrm{O_2^{2-}}, \\mathrm{F_2}, \\mathrm{O_2^+}$ is <strong>$\\mathrm{O_2^+}$</strong>, not $\\mathrm{O_2^-}$.  </p>\n<p>$\\Rightarrow$ <strong>Statement II is false</strong>.</p>\n\n<h3>Correct Option</h3>\n<p>Both Statement I and Statement II are false.  </p>\n<p><strong>Option A</strong></p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": [
+   "assertion_reason"
+  ]
+ },
+ "ml81k5xn": {
+  "id": "ml81k5xn",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-28th-january-morning-shift",
+  "paperTitle": "JEE Main 2026 (Online) 28th January Morning Shift",
+  "year": 2026,
+  "date": "2026-01-28T03:30:00.000Z",
+  "shift": "1",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "chemistry",
+  "chapter": "Aldehydes, Ketones and Carboxylic Acids",
+  "chapterId": "aldehydes-ketones-and-carboxylic-acids",
+  "chapterGroup": "organic-chemistry",
+  "unit": "Organic Chemistry",
+  "topic": "Chemical reactions for aldehydes and ketones",
+  "topicId": "chemical-reactions-for-aldehydes-and-ketones",
+  "concept": "Chemical reactions for aldehydes and ketones",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>$\\text { Given below are two statements for the following reaction sequence. }$</p>\n<p><img src=\"img/ee7e17ce825080f28a98.webp\">\n<b>Statement I :</b> Compound ' $Z$ ' will give yellow precipitate with NaOI .</p>\n<p><b>Statement II :</b> Compound ' Q ' has two different types of ' H ' atoms (aromatic : aliphatic) in the ratio $1: 3$.</p>\n<p>In the light of the above statements, choose the <b><i>correct</i></b> answer from the options given below :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>Statement I is true but Statement II is false</p> "
+   },
+   {
+    "id": "B",
+    "text": "<p>Both Statement I and Statement II are true</p> "
+   },
+   {
+    "id": "C",
+    "text": "<p>Statement I is false but Statement II is true</p> "
+   },
+   {
+    "id": "D",
+    "text": "<p>Both Statement I and Statement II are false</p>"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<img src=\"img/643a626fe09617bc91cd.webp\">",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": [
+   "assertion_reason"
+  ]
+ },
+ "ml81k5ao": {
+  "id": "ml81k5ao",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-28th-january-morning-shift",
+  "paperTitle": "JEE Main 2026 (Online) 28th January Morning Shift",
+  "year": 2026,
+  "date": "2026-01-28T03:30:00.000Z",
+  "shift": "1",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "chemistry",
+  "chapter": "Aldehydes, Ketones and Carboxylic Acids",
+  "chapterId": "aldehydes-ketones-and-carboxylic-acids",
+  "chapterGroup": "organic-chemistry",
+  "unit": "Organic Chemistry",
+  "topic": "Tests for Aldehyde and Ketones",
+  "topicId": "tests-for-aldehyde-and-ketones",
+  "concept": "Tests for Aldehyde and Ketones",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>$\\text { Given below are the four isomeric compounds }(\\mathrm{P}, \\mathrm{Q}, \\mathrm{R}, \\mathrm{~S})$</p>\n<img src=\"img/e5ca256e06992657e77b.webp\">\n<p>Identify correct statements from below.</p>\n<p>A. $\\mathrm{Q}, \\mathrm{R}$ and S will give precipitate with 2, 4-DNP.</p>\n<p>B. $P$ and $Q$ will give positive Bayer's test.</p>\n<p>C. Q and R will give sooty flame.</p>\n<p>D. R and S will give yellow precipitate with $\\mathrm{I}_2 / \\mathrm{NaOH}$.</p>\n<p>E. Q alone will deposit silver with Tollen's reagent</p>\n<p>Choose the correct option.</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>C and E only</p> "
+   },
+   {
+    "id": "B",
+    "text": "<p>A and E only</p> "
+   },
+   {
+    "id": "C",
+    "text": "<p>A, B, D and E only</p> "
+   },
+   {
+    "id": "D",
+    "text": "<p>A, C and E only</p>"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p><b>(A)</b> $Q$, $R$ and $S$ give the $2,4$-DNP test because each of them contains a carbonyl group $(>\\!C=O)$ of aldehyde/ketone. In this test, aldehydes and ketones form an orange/yellow precipitate of the $2,4$-dinitrophenylhydrazone.</p>\n<p><b>(C)</b> $Q$ and $R$ give a sooty flame because they contain an aromatic ring. Aromatic compounds have a higher carbon content, so they burn with incomplete combustion and produce a smoky (sooty) flame.</p>\n<p><b>(E)</b> Only $Q$ gives Tollens’ test because $Q$ is an aldehyde. Aldehydes reduce Tollens’ reagent (ammoniacal silver nitrate) to metallic silver, so a silver deposit/mirror is obtained. Ketones ($R$ and $S$) do not give this test.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": [
+   "multi_statements"
+  ]
+ },
+ "ml81k4rg": {
+  "id": "ml81k4rg",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-28th-january-morning-shift",
+  "paperTitle": "JEE Main 2026 (Online) 28th January Morning Shift",
+  "year": 2026,
+  "date": "2026-01-28T03:30:00.000Z",
+  "shift": "1",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "chemistry",
+  "chapter": "Practical Organic Chemistry",
+  "chapterId": "practical-organic-chemistry",
+  "chapterGroup": "organic-chemistry",
+  "unit": "Organic Chemistry",
+  "topic": "Chemistry Involved in the Preparation of Organic and Inorganic Compounds",
+  "topicId": "chemistry-involved-in-the-preparation-of-organic-and-inorganic-compounds",
+  "concept": "Chemistry Involved in the Preparation of Organic and Inorganic Compounds",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Method used for separation of mixture of products ( B and C ) obtained in the following reaction is</p>\n<img src=\"img/56e4539935458d7bd9f2.webp\">",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>simple distillation</p> "
+   },
+   {
+    "id": "B",
+    "text": "<p>sublimation</p> "
+   },
+   {
+    "id": "C",
+    "text": "<p>fractional distillation</p> "
+   },
+   {
+    "id": "D",
+    "text": "<p>steam distillation</p>"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<img src=\"img/cc981bdaa30d8959d862.webp\"> B & C separate by Fractional Distillation method Due to their different boiling point.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "ml81k558": {
+  "id": "ml81k558",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-28th-january-morning-shift",
+  "paperTitle": "JEE Main 2026 (Online) 28th January Morning Shift",
+  "year": 2026,
+  "date": "2026-01-28T03:30:00.000Z",
+  "shift": "1",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "chemistry",
+  "chapter": "p-Block Elements",
+  "chapterId": "p-block-elements",
+  "chapterGroup": "inorganic-chemistry",
+  "unit": "Inorganic Chemistry",
+  "topic": "Group 15 Elements (Nitrogen Family)",
+  "topicId": "group-15-elements-nitrogen-family",
+  "concept": "Group 15 Elements (Nitrogen Family)",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Regarding the hydrides of group 15 elements $\\mathrm{EH}_3(\\mathrm{E}=\\mathrm{N}, \\mathrm{P}, \\mathrm{As}, \\mathrm{Sb})$, select the correct statement from the following :</p>\n<p>A. The stability of hydrides decreases down the group.</p>\n<p>B. The basicity of hydrides decreases down the group.</p>\n<p>C. The reducing character increases down the group.</p>\n<p>D. The boiling point increases down the group.</p>\n<p>Choose the correct answer from the options given below :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>A, B & C only</p> "
+   },
+   {
+    "id": "B",
+    "text": "<p>A, B, C& D</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>A & D only</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>B & C only</p>"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p><strong>Hydrides of group 15:</strong> $\\mathrm{NH_3,\\ PH_3,\\ AsH_3,\\ SbH_3}$</p>\n<h3>A. Stability decreases down the group — <strong>Correct</strong></h3>\n<p>Down the group, the $\\mathrm{E-H}$ bond strength decreases because atomic size increases, so overlap becomes poorer. Hence hydrides become less stable:</p>\n<p>$\\mathrm{NH_3 > PH_3 > AsH_3 > SbH_3}$</p>\n<h3>B. Basicity decreases down the group — <strong>Correct</strong></h3>\n<p>Basicity depends on the availability of the lone pair on $\\mathrm{E}$. Down the group, the lone pair becomes more diffused and less available for donation, so basicity decreases:</p>\n<p>$\\mathrm{NH_3 > PH_3 > AsH_3 > SbH_3}$</p>\n<h3>C. Reducing character increases down the group — <strong>Correct</strong></h3>\n<p>Reducing nature increases as the $\\mathrm{E-H}$ bond becomes weaker down the group, so the hydride can donate hydrogen (or get oxidised) more easily:</p>\n<p>$\\mathrm{NH_3 < PH_3 < AsH_3 < SbH_3}$</p>\n<h3>D. Boiling point increases down the group — <strong>Not correct as a general statement</strong></h3>\n<p>Boiling points generally increase down the group due to increasing molar mass, <strong>but $\\mathrm{NH_3}$ is anomalous</strong> because of <strong>hydrogen bonding</strong>, which raises its boiling point above what is expected.</p>\n<p>So the trend is <strong>not strictly increasing from $\\mathrm{NH_3}$ to $\\mathrm{SbH_3}$</strong>.</p>\n\n<h2>Correct option: <strong>Option A (A, B & C only)</strong></h2>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": [
+   "multi_statements"
+  ]
+ },
+ "ml81k4sc": {
+  "id": "ml81k4sc",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-28th-january-morning-shift",
+  "paperTitle": "JEE Main 2026 (Online) 28th January Morning Shift",
+  "year": 2026,
+  "date": "2026-01-28T03:30:00.000Z",
+  "shift": "1",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "chemistry",
+  "chapter": "Biomolecules",
+  "chapterId": "biomolecules",
+  "chapterGroup": "organic-chemistry",
+  "unit": "Organic Chemistry",
+  "topic": "Proteins and Enzymes",
+  "topicId": "proteins-and-enzymes",
+  "concept": "Proteins and Enzymes",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>In the given pentapeptide, find out an essential amino acid $(\\mathrm{Y})$ and the sequence present in the pentapeptide :</p>\n<img src=\"img/1db3e82a5f77515fc139.webp\">\n<p>$\\text { Choose the correct answer from the options given below : }$</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>$\\begin{array}{|c|c|} \\hline \\text { (Y) } & \\text { (Sequence) } \\\\ \\hline \\hline \\text { Serine } & \\text { Thr-Ser-Asp-Ala-Gly } \\\\ \\hline \\end{array}$</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>$\\begin{array}{|c|c|} \\hline \\text { (Y) } & \\text { (Sequence) } \\\\ \\hline \\hline \\text { Serine } & \\text { Ser-Asp-Thr-Ala-Gly } \\\\ \\hline \\end{array}$</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>$\\begin{array}{|c|c|} \\hline \\text { (Y) } & \\text { (Sequence) } \\\\ \\hline \\hline \\text { Threonine } & \\text { Ser-Thr-Asp-Gly-Ala } \\\\ \\hline \\end{array}$</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>$\\begin{array}{|c|c|} \\hline \\text { (Y) } & \\text { (Sequence) } \\\\ \\hline \\hline \\text { Threonine } & \\text { Thr-Ser-Asp-Gly-Ala } \\\\ \\hline \\end{array}$</p>"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<img src=\"img/0cd4a2f40d932d80b744.webp\">",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "ml81k5gb": {
+  "id": "ml81k5gb",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-28th-january-morning-shift",
+  "paperTitle": "JEE Main 2026 (Online) 28th January Morning Shift",
+  "year": 2026,
+  "date": "2026-01-28T03:30:00.000Z",
+  "shift": "1",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "chemistry",
+  "chapter": "Basics of Organic Chemistry",
+  "chapterId": "basics-of-organic-chemistry",
+  "chapterGroup": "organic-chemistry",
+  "unit": "Organic Chemistry",
+  "topic": "Stability of Intermediate",
+  "topicId": "stability-of-intermediate",
+  "concept": "Stability of Intermediate",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>CORRECT order of stability for the following is \n<br/><br/>$\\mathrm{CH}_2=\\mathrm{CH}^{-}, \\mathrm{CH}_3-\\mathrm{CH}_2^{-}, \\mathrm{CH} \\equiv \\mathrm{C}^{-}$</p> ",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>$\\mathrm{CH} \\equiv \\mathrm{C}^{-}>\\mathrm{CH}_3-\\mathrm{CH}_2^{-}>\\mathrm{CH}_2=\\mathrm{CH}^{-}$</p> "
+   },
+   {
+    "id": "B",
+    "text": "<p>$\\mathrm{CH}_2=\\mathrm{CH}^{-}>\\mathrm{CH} \\equiv \\mathrm{C}^{-}>\\mathrm{CH}_3-\\mathrm{CH}_2^{-}$</p> "
+   },
+   {
+    "id": "C",
+    "text": "<p>$\\mathrm{CH} \\equiv \\mathrm{C}^{-}>\\mathrm{CH}_2=\\mathrm{CH}^{-}>\\mathrm{CH}_3-\\mathrm{CH}_2^{-}$</p> "
+   },
+   {
+    "id": "D",
+    "text": "<p>$\\mathrm{CH}_3-\\mathrm{CH}_2^{-}>\\mathrm{CH}_2=\\mathrm{CH}^{-}>\\mathrm{CH} \\equiv \\mathrm{C}^{-}$</p>"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Stability of carbanions depends mainly on how well the carbon can hold the negative charge.</p>\n<h3>Step 1: Use NCERT idea — effect of hybridisation (electronegativity)</h3>\n<p>Greater $s$-character $\\Rightarrow$ carbon is more electronegative $\\Rightarrow$ negative charge is more stable.</p>\n<ul>\n<li><p>$ sp$ carbon: $50\\%$ $s$-character (most electronegative)</p></li>\n<li><p>$ sp^2$ carbon: $33\\%$ $s$-character</p></li>\n<li><p>$ sp^3$ carbon: $25\\%$ $s$-character (least electronegative)</p></li>\n</ul>\n<p>So stability order due to hybridisation is:</p>\n<p>$ sp > sp^2 > sp^3$</p>\n<h3>Step 2: Apply to given carbanions</h3>\n<ul>\n<li><p>$\\mathrm{CH}\\equiv\\mathrm{C}^-$ is on an $sp$ carbon $\\Rightarrow$ most stable  </p></li>\n<li><p>$\\mathrm{CH}_2=\\mathrm{CH}^-$ is on an $sp^2$ carbon $\\Rightarrow$ next  </p></li>\n<li><p>$\\mathrm{CH}_3-\\mathrm{CH}_2^-$ is on an $sp^3$ carbon, and also has $+I$ effect of $\\mathrm{CH}_3$ which <strong>destabilises</strong> the negative charge $\\Rightarrow$ least stable</p></li>\n</ul>\n<h3>Correct order</h3>\n<p>$\\mathrm{CH}\\equiv\\mathrm{C}^- \\;>\\; \\mathrm{CH}_2=\\mathrm{CH}^- \\;>\\; \\mathrm{CH}_3-\\mathrm{CH}_2^-$</p>\n<p><strong>Correct option: C</strong></p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": [
+   "sequence_ordering"
+  ]
+ },
+ "ml81k4t9": {
+  "id": "ml81k4t9",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-28th-january-morning-shift",
+  "paperTitle": "JEE Main 2026 (Online) 28th January Morning Shift",
+  "year": 2026,
+  "date": "2026-01-28T03:30:00.000Z",
+  "shift": "1",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "chemistry",
+  "chapter": "Ionic Equilibrium",
+  "chapterId": "ionic-equilibrium",
+  "chapterGroup": "physical-chemistry",
+  "unit": "Physical Chemistry",
+  "topic": "pH, Buffer and Indicators",
+  "topicId": "ph-buffer-and-indicators",
+  "concept": "pH, Buffer and Indicators",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Consider a weak base ' B ' of $\\mathrm{pK}_{\\mathrm{b}}=5.699$. ' $x$ ' mL of 0.02 M HCl and ' y ' mL of 0.02 M weak base ' B ' are mixed to make 100 mL of a buffer of pH 9 at $25^{\\circ} \\mathrm{C}$. The values of ' $x$ ' and ' $y$ ' respectively are :</p>\n<p>[Given : $\\log 2=0.3010, \\log 3=0.4771, \\log 5=0.699$ ]</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>$\\begin{array}{|c|c|} \\hline x & y \\\\ \\hline \\hline 42.7 & 57.3 \\\\ \\hline \\end{array}$</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>$\\begin{array}{|c|c|} \\hline x & y \\\\ \\hline \\hline 14.3 & 85.7 \\\\ \\hline \\end{array}$</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>$\\begin{array}{|c|c|} \\hline x & y \\\\ \\hline \\hline 85.7 & 14.3 \\\\ \\hline \\end{array}$</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>$\\begin{array}{|c|c|} \\hline x & y \\\\ \\hline \\hline 11.1 & 88.9 \\\\ \\hline \\end{array}$</p>"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>For a buffer of weak base $B$ and its conjugate acid $BH^+$, we use:</p>\n<p>$\\mathrm{pH}=\\mathrm{p}K_a+\\log\\left(\\frac{[B]}{[BH^+]}\\right)$</p>\n<h3>Step 1: Find $\\mathrm{p}K_a$ of $BH^+$</h3>\n<p>Given $\\mathrm{p}K_b=5.699$.</p>\n<p>At $25^\\circ\\mathrm{C}$, $\\mathrm{p}K_w=14$ so</p>\n<p>$\\mathrm{p}K_a=14-\\mathrm{p}K_b=14-5.699=8.301$</p>\n<h3>Step 2: Use buffer equation for pH $=9$</h3>\n<p>$9=8.301+\\log\\left(\\frac{[B]}{[BH^+]}\\right)$</p>\n<p>$\\log\\left(\\frac{[B]}{[BH^+]}\\right)=9-8.301=0.699$</p>\n<p>Given $\\log 5=0.699$, so</p>\n<p>$\\frac{[B]}{[BH^+]}=5$</p>\n<h3>Step 3: Write moles after mixing HCl and base</h3>\n<p>Moles of HCl added:</p>\n<p>$n(\\mathrm{HCl})=0.02\\cdot \\frac{x}{1000}$</p>\n<p>Moles of base $B$ taken:</p>\n<p>$n(B)=0.02\\cdot \\frac{y}{1000}$</p>\n<p>Reaction: $B+\\mathrm{HCl}\\rightarrow BH^+ + Cl^-$</p>\n<p>So after reaction:</p>\n<ul>\n<li><p>$n(BH^+)=n(\\mathrm{HCl})=0.02\\cdot \\frac{x}{1000}$</p></li>\n<li><p>$n(B)=n(B)_{\\text{initial}}-n(\\mathrm{HCl})=0.02\\cdot\\frac{(y-x)}{1000}$</p></li>\n</ul>\n<p>Hence,</p>\n<p>$\\frac{[B]}{[BH^+]}=\\frac{y-x}{x}=5$</p>\n<p>So,</p>\n<p>$y-x=5x \\Rightarrow y=6x$</p>\n<h3>Step 4: Use total volume condition</h3>\n<p>Given final volume is $100\\ \\mathrm{mL}$:</p>\n<p>$x+y=100$</p>\n<p>Substitute $y=6x$:</p>\n<p>$x+6x=100 \\Rightarrow 7x=100 \\Rightarrow x=14.2857$</p>\n<p>$y=100-x=85.7143$</p>\n<h3>Answer</h3>\n<p>$x=14.3\\ \\mathrm{mL},\\quad y=85.7\\ \\mathrm{mL}$</p>\n<p>So, <strong>Option B</strong>.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "ml81k4di": {
+  "id": "ml81k4di",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-28th-january-morning-shift",
+  "paperTitle": "JEE Main 2026 (Online) 28th January Morning Shift",
+  "year": 2026,
+  "date": "2026-01-28T03:30:00.000Z",
+  "shift": "1",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "chemistry",
+  "chapter": "d and f Block Elements",
+  "chapterId": "d-and-f-block-elements",
+  "chapterGroup": "inorganic-chemistry",
+  "unit": "Inorganic Chemistry",
+  "topic": "Properties of Transition Elements",
+  "topicId": "properties-of-transition-elements",
+  "concept": "Properties of Transition Elements",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Given below are two statements :</p>\n<p><b>Statement I :</b> The number of pairs, from the following, in which both the ions are coloured in aqueous solution is 3.</p>\n<p>$\\left[\\mathrm{Sc}^{3+}, \\mathrm{Ti}^{3+}\\right],\\left[\\mathrm{Mn}^{2+}, \\mathrm{Cr}^{2+}\\right],\\left[\\mathrm{Cu}^{2+}, \\mathrm{Zn}^{2+}\\right] \\text { and }\\left[\\mathrm{Ni}^{2+}, \\mathrm{Ti}^{4+}\\right]$</p>\n<p><b>Statement II :</b> $\\mathrm{Th}^{4+}$ is the strongest reducing agent among $\\mathrm{Th}^{4+}, \\mathrm{Ce}^{4+}, \\mathrm{Gd}^{3+}$ and $\\mathrm{Eu}^{2+}$.</p>\n<p>In the light of the above statements, choose the correct answer from the options given below</p> ",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>Statement I is false but Statement II is true</p> "
+   },
+   {
+    "id": "B",
+    "text": "<p>Both Statement I and Statement II are false</p> "
+   },
+   {
+    "id": "C",
+    "text": "<p>Both Statement I and Statement II are true</p> "
+   },
+   {
+    "id": "D",
+    "text": "<p>Statement I is true but Statement II is false</p>"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<h3>Statement I</h3>\n<p>An ion is <strong>coloured in aqueous solution</strong> if it has <strong>partially filled $d$-orbitals</strong> (so that $d\\text{-}d$ transitions are possible). Ions with $d^0$ or $d^{10}$ configurations are <strong>colourless</strong>.</p>\n<p>Now check each pair:</p>\n<ol>\n<li>$\\left[\\mathrm{Sc}^{3+}, \\mathrm{Ti}^{3+}\\right]$  </li>\n</ol>\n<ul>\n<li><p>$\\mathrm{Sc}^{3+}$ : Sc $(Z=21)$ is $[Ar]\\,3d^1 4s^2$; so $\\mathrm{Sc}^{3+} = [Ar]\\,3d^0$ (colourless)  </p></li>\n<li><p>$\\mathrm{Ti}^{3+}$ : Ti $(Z=22)$ is $[Ar]\\,3d^2 4s^2$; so $\\mathrm{Ti}^{3+} = [Ar]\\,3d^1$ (coloured)  </p>\n<p>$\\Rightarrow$ <strong>Both not coloured</strong></p></li>\n</ul>\n<ol>\n<li>$\\left[\\mathrm{Mn}^{2+}, \\mathrm{Cr}^{2+}\\right]$  </li>\n</ol>\n<ul>\n<li><p>$\\mathrm{Mn}^{2+} = [Ar]\\,3d^5$ (coloured)  </p></li>\n<li><p>$\\mathrm{Cr}^{2+} = [Ar]\\,3d^4$ (coloured)  </p>\n<p>$\\Rightarrow$ <strong>Both coloured</strong> ✅</p></li>\n</ul>\n<ol>\n<li>$\\left[\\mathrm{Cu}^{2+}, \\mathrm{Zn}^{2+}\\right]$  </li>\n</ol>\n<ul>\n<li><p>$\\mathrm{Cu}^{2+} = [Ar]\\,3d^9$ (coloured)  </p></li>\n<li><p>$\\mathrm{Zn}^{2+} = [Ar]\\,3d^{10}$ (colourless)  </p>\n<p>$\\Rightarrow$ <strong>Both not coloured</strong></p></li>\n</ul>\n<ol>\n<li>$\\left[\\mathrm{Ni}^{2+}, \\mathrm{Ti}^{4+}\\right]$  </li>\n</ol>\n<ul>\n<li><p>$\\mathrm{Ni}^{2+} = [Ar]\\,3d^8$ (coloured)  </p></li>\n<li><p>$\\mathrm{Ti}^{4+} = [Ar]\\,3d^0$ (colourless)  </p>\n<p>$\\Rightarrow$ <strong>Both not coloured</strong></p></li>\n</ul>\n<p>So, the number of pairs in which <strong>both ions are coloured</strong> is only <strong>$1$</strong>, not $3$.  </p>\n<p>Hence, <strong>Statement I is false</strong>.</p>\n\n<h3>Statement II</h3>\n<p>A <strong>reducing agent</strong> is a species that <strong>gets oxidised</strong> (it donates electrons).</p>\n<ul>\n<li><p>$\\mathrm{Ce}^{4+}$ is a well-known <strong>strong oxidising agent</strong> (it gets reduced to $\\mathrm{Ce}^{3+}$).</p></li>\n<li><p>$\\mathrm{Th}^{4+}$ is also in a high oxidation state and is <strong>not</strong> a strong reducing agent.</p></li>\n<li><p>$\\mathrm{Gd}^{3+}$ is a very stable common oxidation state for Gd; not strongly reducing.</p></li>\n<li><p>$\\mathrm{Eu}^{2+}$ readily gets oxidised to $\\mathrm{Eu}^{3+}$, so it acts as a <strong>strong reducing agent</strong> among the given species.</p></li>\n</ul>\n<p>Therefore, the strongest reducing agent among $\\mathrm{Th}^{4+}, \\mathrm{Ce}^{4+}, \\mathrm{Gd}^{3+}$ and $\\mathrm{Eu}^{2+}$ is <strong>$\\mathrm{Eu}^{2+}$</strong>, not $\\mathrm{Th}^{4+}$.</p>\n<p>Hence, <strong>Statement II is false</strong>.</p>\n\n<h3>Correct Option</h3>\n<p>Since <strong>both Statement I and Statement II are false</strong>, the correct choice is:</p>\n<p><strong>Option B: Both Statement I and Statement II are false</strong>.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": [
+   "assertion_reason"
+  ]
+ },
+ "ml81k4li": {
+  "id": "ml81k4li",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-28th-january-morning-shift",
+  "paperTitle": "JEE Main 2026 (Online) 28th January Morning Shift",
+  "year": 2026,
+  "date": "2026-01-28T03:30:00.000Z",
+  "shift": "1",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "chemistry",
+  "chapter": "Chemical Kinetics and Nuclear Chemistry",
+  "chapterId": "chemical-kinetics-and-nuclear-chemistry",
+  "chapterGroup": "physical-chemistry",
+  "unit": "Physical Chemistry",
+  "topic": "Integrated Rate Law Equations",
+  "topicId": "integrated-rate-law-equations",
+  "concept": "Integrated Rate Law Equations",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>An organic compound undergoes first order decomposition. The time taken for decomposition to $\\left(\\frac{1}{8}\\right)^{\\text {th }}$ and $\\left(\\frac{1}{10}\\right)^{\\text {th }}$ of its initial concentration are $\\mathrm{t}_{1 / 8}$ and $\\mathrm{t}_{1 / 10}$ respectively.</p>\n<p>What is the value of $\\frac{\\mathrm{t}_{1 / 8}}{\\mathrm{t}_{1 / 10}} \\times 10$ ?</p>\n<p>$(\\log 2=0.3)$</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>30</p> "
+   },
+   {
+    "id": "B",
+    "text": "<p>9</p> "
+   },
+   {
+    "id": "C",
+    "text": "<p>3</p> "
+   },
+   {
+    "id": "D",
+    "text": "<p>0.9</p>"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>For a first order reaction, the integrated rate law is</p>\n<p>$t=\\frac{2.303}{k}\\log\\left(\\frac{[A]_0}{[A]_t}\\right)$</p>\n<h3>1) Time to reach $\\left(\\frac{1}{8}\\right)^{\\text{th}}$ of initial concentration</h3>\n<p>Here, $[A]_t=\\frac{[A]_0}{8}$</p>\n<p>$t_{1/8}=\\frac{2.303}{k}\\log\\left(\\frac{[A]_0}{[A]_0/8}\\right) =\\frac{2.303}{k}\\log(8)$</p>\n<p>Now, $\\log(8)=\\log(2^3)=3\\log 2=3\\times 0.3=0.9$</p>\n<p>So,</p>\n<p>$t_{1/8}=\\frac{2.303}{k}\\times 0.9$</p>\n<h3>2) Time to reach $\\left(\\frac{1}{10}\\right)^{\\text{th}}$ of initial concentration</h3>\n<p>Here, $[A]_t=\\frac{[A]_0}{10}$</p>\n<p>$t_{1/10}=\\frac{2.303}{k}\\log\\left(\\frac{[A]_0}{[A]_0/10}\\right) =\\frac{2.303}{k}\\log(10)$</p>\n<p>And $\\log(10)=1$, so</p>\n<p>$t_{1/10}=\\frac{2.303}{k}\\times 1$</p>\n<h3>3) Required ratio</h3>\n<p>$\\frac{t_{1/8}}{t_{1/10}}=\\frac{\\frac{2.303}{k}\\times 0.9}{\\frac{2.303}{k}\\times 1}=0.9$</p>\n<p>So,</p>\n<p>$\\frac{t_{1/8}}{t_{1/10}}\\times 10=0.9\\times 10=9$</p>\n<p><strong>Correct option: B (9)</strong></p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "ml81k5pt": {
+  "id": "ml81k5pt",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-28th-january-morning-shift",
+  "paperTitle": "JEE Main 2026 (Online) 28th January Morning Shift",
+  "year": 2026,
+  "date": "2026-01-28T03:30:00.000Z",
+  "shift": "1",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "chemistry",
+  "chapter": "Haloalkanes and Haloarenes",
+  "chapterId": "haloalkanes-and-haloarenes",
+  "chapterGroup": "organic-chemistry",
+  "unit": "Organic Chemistry",
+  "topic": "Haloalkanes",
+  "topicId": "haloalkanes",
+  "concept": "Haloalkanes",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "$\\mathrm{Ph}-\\mathrm{CH}=\\mathrm{CH}_2 \\xrightarrow[\\mathrm{HBr}]{(\\mathrm{PhCOO})_2}$ Product\n<p>Consider the above reaction</p>\n<p>A. The reaction proceeds through a more stable radical intermediate.</p>\n<p>B. The role of peroxide is to generate ${H^ \\bullet }$ (Hydrogen radical).</p>\n<p>C. During this reaction, benzene is formed as a byproduct.</p>\n<p>D. 1-Bromo-2-phenylethane is formed as the minor product.</p>\n<p>E. The same reaction in absence of peroxide proceeds via carbocation intermediate.</p>\n<p>Identify the correct statements. Choose the correct answer from the options given below :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>A  & E Only</p> "
+   },
+   {
+    "id": "B",
+    "text": "<p>A, B & D Only</p> "
+   },
+   {
+    "id": "C",
+    "text": "<p>A, C & E Only</p> "
+   },
+   {
+    "id": "D",
+    "text": "<p>C, D  & E Only</p>"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>In presence of peroxide, addition of HBr to an alkene follows <strong>free radical mechanism</strong> (peroxide effect).</p>\n<p>For styrene $\\mathrm{Ph{-}CH{=}CH_2}$:</p>\n<h3>Major product (with peroxide)</h3>\n<p>Br• adds in such a way that the <strong>more stable radical</strong> is formed.</p>\n<p>If Br• adds to terminal carbon ($\\mathrm{CH_2}$), the radical comes on benzylic carbon:</p>\n<p>$\\mathrm{Ph{-}\\dot{C}H{-}CH_2Br}$</p>\n<p>This is <strong>benzylic radical</strong> (resonance-stabilised), hence preferred. Then it abstracts H from HBr:</p>\n<p>$\\mathrm{Ph{-}CH_2{-}CH_2Br}$</p>\n<p>So <strong>$1$-bromo-$2$-phenylethane</strong> is the <strong>major</strong> product.</p>\n\n<h2>Checking each statement</h2>\n<h3>A. True</h3>\n<p>The reaction proceeds via the <strong>more stable radical intermediate</strong> (benzylic radical).</p>\n<h3>B. False</h3>\n<p>Peroxide does <strong>not</strong> generate $ \\mathrm{H^\\bullet}$.  </p>\n<p>It generates radicals that ultimately produce <strong>$ \\mathrm{Br^\\bullet}$</strong> (the chain-carrying radical), e.g. by abstraction of H from HBr.</p>\n<h3>C. True</h3>\n<p>Benzoyl peroxide can form phenyl radicals ($\\mathrm{Ph^\\bullet}$), which can abstract H from HBr:</p>\n<p>$\\mathrm{Ph^\\bullet + HBr \\rightarrow PhH + Br^\\bullet}$</p>\n<p>So <strong>benzene ($\\mathrm{PhH}$)</strong> can be formed as a byproduct.</p>\n<h3>D. False</h3>\n<p>$1$-bromo-$2$-phenylethane ($\\mathrm{Ph{-}CH_2{-}CH_2Br}$) is the <strong>major</strong>, not minor, product in presence of peroxide.</p>\n<h3>E. True</h3>\n<p>In absence of peroxide, HBr adds by <strong>electrophilic addition</strong> via a <strong>carbocation intermediate</strong> (here benzylic carbocation), giving Markovnikov product.</p>\n\n<h2>Correct option: <strong>Option C (A, C & E Only)</strong></h2>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": [
+   "multi_statements"
+  ]
+ },
+ "ml81k44x": {
+  "id": "ml81k44x",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-28th-january-morning-shift",
+  "paperTitle": "JEE Main 2026 (Online) 28th January Morning Shift",
+  "year": 2026,
+  "date": "2026-01-28T03:30:00.000Z",
+  "shift": "1",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "chemistry",
+  "chapter": "Haloalkanes and Haloarenes",
+  "chapterId": "haloalkanes-and-haloarenes",
+  "chapterGroup": "organic-chemistry",
+  "unit": "Organic Chemistry",
+  "topic": "Haloalkanes",
+  "topicId": "haloalkanes",
+  "concept": "Haloalkanes",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Consider the following reactions giving major product. Identify the correct reaction.</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<img src=\"img/9ed540553c5756a29f74.webp\">"
+   },
+   {
+    "id": "B",
+    "text": "<img src=\"img/6f75942f21a3a8cd4b4a.webp\">"
+   },
+   {
+    "id": "C",
+    "text": "<img src=\"img/d697d56d36068abb9201.webp\">"
+   },
+   {
+    "id": "D",
+    "text": "<img src=\"img/8b59d691f7401e746b63.webp\">"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<img src=\"img/3f5677f0ecea42762124.webp\">\n<img src=\"img/e405478912e9602e1bc7.webp\">\n<img src=\"img/9a5748eb32f4bff8dbfc.webp\">\n\n<img src=\"img/403323a30d0b206c79e1.webp\">",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "ml81k43o": {
+  "id": "ml81k43o",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-28th-january-morning-shift",
+  "paperTitle": "JEE Main 2026 (Online) 28th January Morning Shift",
+  "year": 2026,
+  "date": "2026-01-28T03:30:00.000Z",
+  "shift": "1",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "chemistry",
+  "chapter": "Solutions",
+  "chapterId": "solutions",
+  "chapterGroup": "physical-chemistry",
+  "unit": "Physical Chemistry",
+  "topic": "Relative Lowering of Vapour Pressure and Roult’s Law",
+  "topicId": "relative-lowering-of-vapour-pressure-and-roult-s-law",
+  "concept": "Relative Lowering of Vapour Pressure and Roult’s Law",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>At $\\mathrm{T}(\\mathrm{K}), 2$ moles of liquid A and 3 moles of liquid B are mixed. The vapour pressure of ideal solution formed is 320 mm Hg . At this stage, one mole of A and one mole of B are added to the solution. The vapour pressure is now measured as 328.6 mm Hg . The vapour pressure (in mm Hg ) of A and B are respectively:</p> ",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>400, 300</p> "
+   },
+   {
+    "id": "B",
+    "text": "<p>600, 400</p> "
+   },
+   {
+    "id": "C",
+    "text": "<p>500, 200</p> "
+   },
+   {
+    "id": "D",
+    "text": "<p>300, 200</p>"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>For an ideal solution, by Raoult’s law:</p>\n<p>$P_{\\text{total}}=x_A P_A^0 + x_B P_B^0$</p>\n<p>where $P_A^0,\\;P_B^0$ are vapour pressures of pure liquids A and B.</p>\n<h3>Step 1: First mixture (2 mol A + 3 mol B)</h3>\n<p>Total moles $=2+3=5$</p>\n<p>$x_A=\\frac{2}{5},\\quad x_B=\\frac{3}{5}$</p>\n<p>Given $P_{\\text{total}}=320$ mm Hg:</p>\n<p>$320=\\frac{2}{5}P_A^0+\\frac{3}{5}P_B^0$</p>\n<p>Multiply by 5:</p>\n<p>$1600=2P_A^0+3P_B^0 \\quad ...(1)$</p>\n<h3>Step 2: After adding 1 mol A and 1 mol B</h3>\n<p>New moles: A $=3$, B $=4$, total $=7$</p>\n<p>$x_A=\\frac{3}{7},\\quad x_B=\\frac{4}{7}$</p>\n<p>Given new vapour pressure $=328.6$ mm Hg:</p>\n<p>$328.6=\\frac{3}{7}P_A^0+\\frac{4}{7}P_B^0$</p>\n<p>Multiply by 7:</p>\n<p>$2300.2=3P_A^0+4P_B^0 \\quad ...(2)$</p>\n<h3>Step 3: Solve the two equations</h3>\n<p>From (1): $2P_A^0+3P_B^0=1600$  </p>\n<p>From (2): $3P_A^0+4P_B^0=2300.2$</p>\n<p>Multiply (1) by 3:</p>\n<p>$6P_A^0+9P_B^0=4800$</p>\n<p>Multiply (2) by 2:</p>\n<p>$6P_A^0+8P_B^0=4600.4$</p>\n<p>Subtract:</p>\n<p>$P_B^0=4800-4600.4=199.6 \\approx 200$</p>\n<p>Put in (1):</p>\n<p>$2P_A^0+3(199.6)=1600$</p>\n<p>$2P_A^0+598.8=1600$</p>\n<p>$2P_A^0=1001.2 \\Rightarrow P_A^0=500.6 \\approx 500$</p>\n<h3>Final Answer</h3>\n<p>Vapour pressures of A and B are approximately:</p>\n<p>$P_A^0=500\\ \\text{mm Hg},\\quad P_B^0=200\\ \\text{mm Hg}$</p>\n<p><strong>Correct option: C (500, 200)</strong></p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "ml81k567": {
+  "id": "ml81k567",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-28th-january-morning-shift",
+  "paperTitle": "JEE Main 2026 (Online) 28th January Morning Shift",
+  "year": 2026,
+  "date": "2026-01-28T03:30:00.000Z",
+  "shift": "1",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "chemistry",
+  "chapter": "Alcohols, Phenols and Ethers",
+  "chapterId": "alcohols-phenols-and-ethers",
+  "chapterGroup": "organic-chemistry",
+  "unit": "Organic Chemistry",
+  "topic": "Properties, Preparation and Uses of Phenols",
+  "topicId": "properties-preparation-and-uses-of-phenols",
+  "concept": "Properties, Preparation and Uses of Phenols",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>$\\text { Consider the following reaction sequence }$</p>\n<p><img src=\"img/b64296328affe8b42800.webp\">Compound $(\\mathrm{y})$ develops characteristic colour with neutral $\\mathrm{FeCl}_3$ solution.</p>\n<p>Identify the <b>INCORRECT</b> statement from the following for the above sequence.</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>Compound y will dissolve in $\\mathrm{NaHCO}_3$ and evolve a gas.</p> "
+   },
+   {
+    "id": "B",
+    "text": "<p>Compound x is more acidic than compound y .</p> "
+   },
+   {
+    "id": "C",
+    "text": "<p>Both compounds x and y will dissolve in NaOH .</p> "
+   },
+   {
+    "id": "D",
+    "text": "<p>Both compounds x and y will burn with sooty flame.</p>"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<img src=\"img/24104d5ff652872f36ca.webp\">\n<img src=\"img/d1a1befef3e108805d47.webp\">",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": [
+   "multi_statements"
+  ]
+ },
+ "ml81k5iv": {
+  "id": "ml81k5iv",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-28th-january-morning-shift",
+  "paperTitle": "JEE Main 2026 (Online) 28th January Morning Shift",
+  "year": 2026,
+  "date": "2026-01-28T03:30:00.000Z",
+  "shift": "1",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "chemistry",
+  "chapter": "Salt Analysis",
+  "chapterId": "salt-analysis",
+  "chapterGroup": "inorganic-chemistry",
+  "unit": "Inorganic Chemistry",
+  "topic": "Systematic Analysis of Anions",
+  "topicId": "systematic-analysis-of-anions",
+  "concept": "Systematic Analysis of Anions",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Given below are two statements:</p>\n<p><b>Statement I :</b> Griss-Ilosvay test is used for the detection of nitrite ion, which involves the use of sulphanilic acid and $\\alpha$-naphthylamine reagent.</p>\n<p><b>Statement II :</b> In the above test, sulphanilic acid is diazotized by the acidified nitrite ion, which on further coupling with $\\alpha$-naphthylamine forms an azo-dye.</p>\n<p>In the light of the above statements, choose the correct answer from the options given below</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>Statement I is true but Statement II is false</p> "
+   },
+   {
+    "id": "B",
+    "text": "<p>Both Statement I and Statement II are false</p> "
+   },
+   {
+    "id": "C",
+    "text": "<p>Statement I is false but Statement II is true</p> "
+   },
+   {
+    "id": "D",
+    "text": "<p>Both Statement I and Statement II are true</p>"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>In <strong>Gries–Ilosvay test</strong> for <strong>nitrite ion $\\left(\\text{NO}_2^-\\right)$</strong>, the reagents used are <strong>sulphanilic acid</strong> and <strong>$\\alpha$-naphthylamine</strong>.</p>\n<ul>\n<li><p>In acidic medium, nitrite ion forms <strong>nitrous acid</strong> $HNO_2$, which <strong>diazotizes sulphanilic acid</strong> to give a <strong>diazonium salt</strong>.</p></li>\n<li><p>This diazonium salt then <strong>couples with $\\alpha$-naphthylamine</strong> to form a <strong>coloured azo dye</strong> (usually reddish/pink).</p></li>\n</ul>\n<p>So, <strong>Statement I is true</strong> and <strong>Statement II is also true</strong>.</p>\n<p><strong>Correct option: D (Both Statement I and Statement II are true)</strong></p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": [
+   "assertion_reason"
+  ]
+ },
+ "ml81k4zp": {
+  "id": "ml81k4zp",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-28th-january-morning-shift",
+  "paperTitle": "JEE Main 2026 (Online) 28th January Morning Shift",
+  "year": 2026,
+  "date": "2026-01-28T03:30:00.000Z",
+  "shift": "1",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "chemistry",
+  "chapter": "Structure of Atom",
+  "chapterId": "structure-of-atom",
+  "chapterGroup": "physical-chemistry",
+  "unit": "Physical Chemistry",
+  "topic": "Hydrogen Spectrum",
+  "topicId": "hydrogen-spectrum",
+  "concept": "Hydrogen Spectrum",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>The wave numbers of three spectral lines of H atom are considered. Identify the set of spectral lines belonging to Balmer series.</p>\n<p>( $\\mathrm{R}=$ Rydberg constant)</p> ",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>$\\frac{5 \\mathrm{R}}{36}, \\frac{3 \\mathrm{R}}{16}, \\frac{21 \\mathrm{R}}{100}$</p> "
+   },
+   {
+    "id": "B",
+    "text": "<p>$\\frac{7 \\mathrm{R}}{144}, \\frac{3 \\mathrm{R}}{16}, \\frac{16 \\mathrm{R}}{255}$</p> "
+   },
+   {
+    "id": "C",
+    "text": "<p>$\\frac{3 \\mathrm{R}}{4}, \\frac{3 \\mathrm{R}}{16}, \\frac{7 \\mathrm{R}}{144}$</p> "
+   },
+   {
+    "id": "D",
+    "text": "<p>$\\frac{5 \\mathrm{R}}{36}, \\frac{8 \\mathrm{R}}{9}, \\frac{15 \\mathrm{R}}{16}$</p>"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Balmer series corresponds to transitions <strong>ending at</strong> $n_1=2$.</p>\n<p>For hydrogen, the wave number is given by</p>\n<p>$\\bar{\\nu}=R\\left(\\frac{1}{n_1^2}-\\frac{1}{n_2^2}\\right), \\quad n_2>n_1$</p>\n<p>For Balmer series: $n_1=2$, so</p>\n<p>$\\bar{\\nu}=R\\left(\\frac{1}{4}-\\frac{1}{n_2^2}\\right), \\quad n_2=3,4,5,\\dots$</p>\n<p>Now compute the first few Balmer lines:</p>\n<ol>\n<li>For $n_2=3$:</li>\n</ol>\n<p>$\\bar{\\nu}=R\\left(\\frac{1}{4}-\\frac{1}{9}\\right)=R\\left(\\frac{9-4}{36}\\right)=\\frac{5R}{36}$</p>\n<ol start=\"2\">\n<li>For $n_2=4$:</li>\n</ol>\n<p>$\\bar{\\nu}=R\\left(\\frac{1}{4}-\\frac{1}{16}\\right)=R\\left(\\frac{4-1}{16}\\right)=\\frac{3R}{16}$</p>\n<ol start=\"3\">\n<li>For $n_2=5$:</li>\n</ol>\n<p>$\\bar{\\nu}=R\\left(\\frac{1}{4}-\\frac{1}{25}\\right)=R\\left(\\frac{25-4}{100}\\right)=\\frac{21R}{100}$</p>\n<p>These three values $\\left(\\frac{5R}{36}, \\frac{3R}{16}, \\frac{21R}{100}\\right)$ match <strong>Option A</strong>.</p>\n<p><strong>Correct option: A</strong></p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "ml81k4fu": {
+  "id": "ml81k4fu",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-28th-january-morning-shift",
+  "paperTitle": "JEE Main 2026 (Online) 28th January Morning Shift",
+  "year": 2026,
+  "date": "2026-01-28T03:30:00.000Z",
+  "shift": "1",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "chemistry",
+  "chapter": "Structure of Atom",
+  "chapterId": "structure-of-atom",
+  "chapterGroup": "physical-chemistry",
+  "unit": "Physical Chemistry",
+  "topic": "Electronic Configuration and Nodes",
+  "topicId": "electronic-configuration-and-nodes",
+  "concept": "Electronic Configuration and Nodes",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<img src=\"img/44d99fb9b6eb4d7d287d.webp\">\n<p>Figure 1. electron probability density for 2 s orbital</p>\n<img src=\"img/abb6663595733ca2c2ed.webp\">\n<p>Figure 2. wave function for 2s orbital</p>\n<p>Which of the following point in Figure 2 most accurately represents the nodal surface as shown in Figure 1?</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>D</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>B</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>C</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>A</p>"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>The nodal surface (as seen in Figure 1) is the place where the probability density becomes zero.</p>\n<p>For an $s$-orbital, this nodal surface is a <b>spherical node</b> (a spherical shell around the nucleus).</p>\n<p>At a spherical (radial) node, the radial wave function becomes zero.</p>\n<p>$\\psi_{\\mathrm{r}}=0$</p>\n<p>So, in Figure 2, the correct point is where the 2s wave function curve <b>cuts the horizontal axis</b> (changes sign). That point represents the spherical node shown in Figure 1.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": [
+   "graph_based"
+  ]
+ }
+}

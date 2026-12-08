@@ -1,0 +1,974 @@
+{
+ "jdwUif7cnDoeoItc8C1kjy0x32p": {
+  "id": "jdwUif7cnDoeoItc8C1kjy0x32p",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2017-paper-2-offline",
+  "paperTitle": "JEE Advanced 2017 Paper 2 Offline",
+  "year": 2017,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Probability",
+  "chapterId": "probability",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Permutation and Combination Based Problem",
+  "topicId": "permutation-and-combination-based-problem",
+  "concept": "Permutation and Combination Based Problem",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Three randomly chosen nonnegative integers x, y and z are found to satisfy the equation $x + y + z = 10$. Then the probability that z is even, is",
+  "options": [
+   {
+    "id": "A",
+    "text": "${1 \\over {2}}$"
+   },
+   {
+    "id": "B",
+    "text": "${36 \\over {55}}$"
+   },
+   {
+    "id": "C",
+    "text": "${6 \\over {11}}$"
+   },
+   {
+    "id": "D",
+    "text": "${5 \\over {11}}$"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>To solve this problem, we need to find the total number of possible solutions to the equation $ x + y + z = 10 $ where $ x, y, $ and $ z $ are nonnegative integers.</p>\n\n<p>First, we employ the \"stars and bars\" method to determine the number of nonnegative integer solutions to this equation. This method states that the number of ways to partition $ n $ identical items (our sum) into $ k $ distinct groups (our variables) is given by:</p>\n\n<p>$\\binom{n + k - 1}{k - 1}$</p>\n\n<p>For $ x + y + z = 10 $, we have $ n = 10 $ and $ k = 3 $. Plugging into the formula, we get:</p>\n\n<p>$\\binom{10 + 3 - 1}{3 - 1} = \\binom{12}{2}$</p>\n\n<p>We calculate the binomial coefficient:</p>\n\n<p>$\\binom{12}{2} = \\frac{12 \\times 11}{2 \\times 1} = 66$</p>\n\n<p>So, there are 66 possible solutions to the equation $ x + y + z = 10 $.</p>\n\n<p>Next, we need to find the number of solutions for which $ z $ is even. Let $ z = 2k $ where $ k $ is a nonnegative integer. Then the equation becomes:</p>\n\n<p>$x + y + 2k = 10$</p>\n\n<p>Rearranging it, we get:</p>\n\n<p>$x + y = 10 - 2k$</p>\n\n<p>Here, $ 10 - 2k $ must be nonnegative, so $ k $ can take values $ 0, 1, 2, 3, 4, 5 $ making total 6 possible values of k.</p>\n\n<p>For each value of $ k $, $ x + y $ must equal the corresponding $ 10 - 2k $. The number of nonnegative integer solutions to $ x + y = m $ for any nonnegative integer $ m $ is given by:</p>\n\n<p>$\\binom{m + 1}{1} = m + 1$</p>\n\n<p>We will sum the solutions for each valid $ k $:</p>\n\n<p>When $ k = 0 $: $ x + y = 10 $, the number of solutions is $ 11 $.<br>\n\n<p>When $ k = 1 $: $ x + y = 8 $, the number of solutions is $ 9 $.<br></p>\n\n<p>When $ k = 2 $: $ x + y = 6 $, the number of solutions is $ 7 $.<br></p>\n\n<p>When $ k = 3 $: $ x + y = 4 $, the number of solutions is $ 5 $.<br></p>\n\n<p>When $ k = 4 $: $ x + y = 2 $, the number of solutions is $ 3 $.<br></p>\n\n<p>When $ k = 5 $: $ x + y = 0 $, the number of solutions is $ 1 $.<br></p></p>\n\n<p>Summing these, we get:</p>\n\n<p>$11 + 9 + 7 + 5 + 3 + 1 = 36$</p>\n\n<p>Thus, there are 36 solutions where $ z $ is even out of a total of 66 solutions. Hence, the probability that $ z $ is even is given by:</p>\n\n<p>$\\frac{36}{66} = \\frac{6}{11}$</p>\n\n<p>Thus, the correct answer is:</p>\n\n<p>Option C: $\\frac{6}{11}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "03NQtweWw5cLYFkFRA1kjy7pnnm": {
+  "id": "03NQtweWw5cLYFkFRA1kjy7pnnm",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2017-paper-2-offline",
+  "paperTitle": "JEE Advanced 2017 Paper 2 Offline",
+  "year": 2017,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Quadratic Equation and Inequalities",
+  "chapterId": "quadratic-equation-and-inequalities",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Relation Between Roots and Coefficients",
+  "topicId": "relation-between-roots-and-coefficients",
+  "concept": "Relation Between Roots and Coefficients",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "$a_{12}$ = ?",
+  "options": [
+   {
+    "id": "A",
+    "text": "$a_{11}$ + $2a_{10}$"
+   },
+   {
+    "id": "B",
+    "text": "$2a_{11}$ + $a_{10}$"
+   },
+   {
+    "id": "C",
+    "text": "$a_{11}$ $-$ $a_{10}$"
+   },
+   {
+    "id": "D",
+    "text": "$a_{11}$ + $a_{10}$"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "$\\alpha$^{2} = $\\alpha$ + 1<br><br>$\\beta$^{2} = $\\beta$ + 1<br><br>$a_{n}$ = p$\\alpha$^{n} + q$\\beta$^{n}<br><br>= p($\\alpha$^{n-1} + $\\alpha$^{n-2}) + q($\\beta$^{n-1} + $\\beta$^{n-2})<br><br>= $a_{n-1}$ + $a_{n-2}$<br><br>$\\therefore$ $a_{12}$ = $a_{11}$ + $a_{10}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "zHZROPLbP4wlV6r2Rp1kjy7ydwb": {
+  "id": "zHZROPLbP4wlV6r2Rp1kjy7ydwb",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2017-paper-2-offline",
+  "paperTitle": "JEE Advanced 2017 Paper 2 Offline",
+  "year": 2017,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Quadratic Equation and Inequalities",
+  "chapterId": "quadratic-equation-and-inequalities",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Relation Between Roots and Coefficients",
+  "topicId": "relation-between-roots-and-coefficients",
+  "concept": "Relation Between Roots and Coefficients",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "If $a_{4}$ = 28, then p + 2q =",
+  "options": [
+   {
+    "id": "A",
+    "text": "14"
+   },
+   {
+    "id": "B",
+    "text": "7"
+   },
+   {
+    "id": "C",
+    "text": "21"
+   },
+   {
+    "id": "D",
+    "text": "12"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "$\\alpha  = {{1 + \\sqrt 5 } \\over 2}$,<br><br>$\\beta  = {{1 - \\sqrt 5 } \\over 2}$<br><br>${a_4} = {a_3} + {a_2}$<br><br>$= 2{a_2} + {a_1}$<br><br>$= 3{a_1} + 2{a_0}$<br><br><br>$28 = p(3\\alpha  + 2) + q(3\\beta  + 2)$<br><br>$28 = (p + q)\\left( {{3 \\over 2} + 2} \\right) + (p - q)\\left( {{{3\\sqrt 5 } \\over 2}} \\right)$<br><br>$\\therefore$ p $-$ q = 0<br><br>and $(p + q) \\times {7 \\over 2} = 28$<br><br>$\\Rightarrow$ p + q = 8<br><br>$\\Rightarrow$ p = q = 4<br><br>$\\therefore$ p + 2q = 12",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "2LZqSaSVCF3Xzj6xMm1kjy1ft3b": {
+  "id": "2LZqSaSVCF3Xzj6xMm1kjy1ft3b",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2017-paper-2-offline",
+  "paperTitle": "JEE Advanced 2017 Paper 2 Offline",
+  "year": 2017,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "3D Geometry",
+  "chapterId": "3d-geometry",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Plane in Space",
+  "topicId": "plane-in-space",
+  "concept": "Plane in Space",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "The equation of the plane passing through the point (1, 1, 1) and perpendicular to the planes 2x + y $-$ 2z = 5 and 3x $-$ 6y $-$ 2z = 7 is",
+  "options": [
+   {
+    "id": "A",
+    "text": "14x + 2y $-$ 15z = 1"
+   },
+   {
+    "id": "B",
+    "text": "$-$14x + 2y + 15z = 3"
+   },
+   {
+    "id": "C",
+    "text": "14x $-$ 2y + 15z = 27"
+   },
+   {
+    "id": "D",
+    "text": "14x + 2y + 15z = 31"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Let the equation of plane be ax + by + cz = 1. Then<br><br>a + b + c = 1<br><br>2a + b $-$ 2c = 0<br><br>3a $-$ 6b $-$ 2c = 0<br><br>$\\Rightarrow$ a = 7b<br><br>c = ${{15b} \\over 2}$<br><br>b = ${{2} \\over 31}$, a = ${{14} \\over 31}$, c = ${{15} \\over 31}$<br><br>$\\therefore$ 14x + 2y + 15z = 31",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "aFiRiIu87JgdTUeLXl1kjy090on": {
+  "id": "aFiRiIu87JgdTUeLXl1kjy090on",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2017-paper-2-offline",
+  "paperTitle": "JEE Advanced 2017 Paper 2 Offline",
+  "year": 2017,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Limits, Continuity and Differentiability",
+  "chapterId": "limits-continuity-and-differentiability",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Differentiability",
+  "topicId": "differentiability",
+  "concept": "Differentiability",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "If f : R $\\to$ R is a twice differentiable function such that f\"(x) > 0 for all x$\\in $R, and $f\\left( {{1 \\over 2}} \\right) = {1 \\over 2}$, f(1) = 1, then ",
+  "options": [
+   {
+    "id": "A",
+    "text": "f'(1) $\\le$ 0"
+   },
+   {
+    "id": "B",
+    "text": "f'(1) > 1"
+   },
+   {
+    "id": "C",
+    "text": "0 < f'(1) $\\le$ ${1 \\over 2}$"
+   },
+   {
+    "id": "D",
+    "text": "${1 \\over 2}$ < f'(1) $\\le$ 1"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "f'(x) is increasing<br><br>For some x in $\\left( {{1 \\over 2},\\,1} \\right)$<br><br>f'(x) = 1 [LMVT]<br><br>$\\therefore$ f'(1) > 1",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "2pI0Uv2eJWGYsUSmzE1kjy5gkrg": {
+  "id": "2pI0Uv2eJWGYsUSmzE1kjy5gkrg",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2017-paper-2-offline",
+  "paperTitle": "JEE Advanced 2017 Paper 2 Offline",
+  "year": 2017,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Limits, Continuity and Differentiability",
+  "chapterId": "limits-continuity-and-differentiability",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Limits of Trigonometric Functions",
+  "topicId": "limits-of-trigonometric-functions",
+  "concept": "Limits of Trigonometric Functions",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let $f(x) = {{1 - x(1 + |1 - x|)} \\over {|1 - x|}}\\cos \\left( {{1 \\over {1 - x}}} \\right)$<br><br>for x $\\ne$ 1. Then",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\mathop {\\lim }\\limits_{x \\to {1^ + }} f(x)$ = 0"
+   },
+   {
+    "id": "B",
+    "text": "$\\mathop {\\lim }\\limits_{x \\to {1^ - }} f(x)$ does not exist"
+   },
+   {
+    "id": "C",
+    "text": "$\\mathop {\\lim }\\limits_{x \\to {1^ - }} f(x)$ = 0"
+   },
+   {
+    "id": "D",
+    "text": "$\\mathop {\\lim }\\limits_{x \\to {1^ + }} f(x)$ does not exist"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "$f(x) = {{1 - x(1 + |1 - x|)} \\over {|1 - x|}}\\cos \\left( {{1 \\over {1 - x}}} \\right)$<br><br>Now, $\\mathop {\\lim }\\limits_{x \\to {1^ - }} f(x)$<br><br>$= \\mathop {\\lim }\\limits_{x \\to {1^ - }} {{1 - x(1 + 1 - x)} \\over {1 - x}}\\cos \\left( {{1 \\over {1 - x}}} \\right)$<br><br>$= \\mathop {\\lim }\\limits_{x \\to {1^ - }} (1 - x)\\cos \\left( {{1 \\over {1 - x}}} \\right) = 0$<br><br>and $\\mathop {\\lim }\\limits_{x \\to {1^ + }} f(x) = \\mathop {\\lim }\\limits_{x \\to {1^ + }}$<br><br>${{1 - x(1 + 1 - x)} \\over {x - 1}}\\cos \\left( {{1 \\over {1 - x}}} \\right)$<br><br>$= \\mathop {\\lim }\\limits_{x \\to {1^ + }}  - (x + 1).cos\\left( {{1 \\over {x + 1}}} \\right)$, which does not exist.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "FiqFm2STaL7txv1i3v1kjy12ulr": {
+  "id": "FiqFm2STaL7txv1i3v1kjy12ulr",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2017-paper-2-offline",
+  "paperTitle": "JEE Advanced 2017 Paper 2 Offline",
+  "year": 2017,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Functions",
+  "chapterId": "functions",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Even and Odd Functions",
+  "topicId": "even-and-odd-functions",
+  "concept": "Even and Odd Functions",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let $S = \\{1, 2, 3, .........., 9\\}$. For k = 1, 2, .........., 5, let $N_{k}$ be the number of subsets of S, each containing five elements out of which exactly k are odd. Then $N_{1}$ + $N_{2}$ + $N_{3}$ + $N_{4}$ + $N_{5}$ = ",
+  "options": [
+   {
+    "id": "A",
+    "text": "210"
+   },
+   {
+    "id": "B",
+    "text": "252"
+   },
+   {
+    "id": "C",
+    "text": "126"
+   },
+   {
+    "id": "D",
+    "text": "125"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "${N_i} = {}^5{C_k} \\times {}^4{C_{5 - k}}$<br><br>$\\eqalign{   & {N_1} = 5 \\times 1  \\cr    & {N_2} = 10 \\times 4  \\cr    & {N_3} = 10 \\times 6  \\cr    & {N_4} = 5 \\times 4  \\cr    & {N_5} = 1  \\cr    & {N_1} + {N_2} + {N_3} + {N_4} + {N_5} = 126 \\cr}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "DoIUpuVQsFrTDWQX1c1kjy0fk2o": {
+  "id": "DoIUpuVQsFrTDWQX1c1kjy0fk2o",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2017-paper-2-offline",
+  "paperTitle": "JEE Advanced 2017 Paper 2 Offline",
+  "year": 2017,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Differential Equations",
+  "chapterId": "differential-equations",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Solution of Differential Equations by Method of Separation Variables and Homogeneous",
+  "topicId": "solution-of-differential-equations-by-method-of-separation-variables-and-homogeneous",
+  "concept": "Solution of Differential Equations by Method of Separation Variables and Homogeneous",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "If y = y(x) satisfies the differential equation<br><br>${8\\sqrt x \\left( {\\sqrt {9 + \\sqrt x } } \\right)dy = {{\\left( {\\sqrt {4 + \\sqrt {9 + \\sqrt x } } } \\right)}^{ - 1}}}$<br><br>dx, x > 0 and y(0) = $\\sqrt 7$, then y(256) = ",
+  "options": [
+   {
+    "id": "A",
+    "text": "16"
+   },
+   {
+    "id": "B",
+    "text": "3"
+   },
+   {
+    "id": "C",
+    "text": "9"
+   },
+   {
+    "id": "D",
+    "text": "80"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "${{dy} \\over {dx}} = {1 \\over {8\\sqrt x  + \\sqrt {9 + \\sqrt x } \\sqrt {4 + \\sqrt {9 + \\sqrt x } } }}$<br><br>$\\Rightarrow y = \\sqrt {4 + \\sqrt { + \\sqrt x } }  + c$<br><br>Now, $y(0) = \\sqrt 7  + c$<br><br>$\\Rightarrow c = 0$<br><br>$y(256) = \\sqrt {4 + \\sqrt {9 + \\sqrt {16} } }  = \\sqrt {4 + 5}  = 3$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "zYowBa7N8hymNQ7iAK1kjy5of7w": {
+  "id": "zYowBa7N8hymNQ7iAK1kjy5of7w",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2017-paper-2-offline",
+  "paperTitle": "JEE Advanced 2017 Paper 2 Offline",
+  "year": 2017,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Differential Equations",
+  "chapterId": "differential-equations",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Solution of Differential Equations by Method of Separation Variables and Homogeneous",
+  "topicId": "solution-of-differential-equations-by-method-of-separation-variables-and-homogeneous",
+  "concept": "Solution of Differential Equations by Method of Separation Variables and Homogeneous",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "If $g(x) = \\int_{\\sin x}^{\\sin (2x)} {{{\\sin }^{ - 1}}} (t)\\,dt$, then",
+  "options": [
+   {
+    "id": "A",
+    "text": "$g'\\left( { - {\\pi  \\over 2}} \\right) = 0$"
+   },
+   {
+    "id": "B",
+    "text": "$g'\\left( { - {\\pi  \\over 2}} \\right) =  - 2\\pi$"
+   },
+   {
+    "id": "C",
+    "text": "$g'\\left( {{\\pi  \\over 2}} \\right) = 2\\pi$"
+   },
+   {
+    "id": "D",
+    "text": "$g'\\left( {{\\pi  \\over 2}} \\right) = 0$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "$g(x) = \\int_{\\sin x}^{\\sin (2x)} {{{\\sin }^{ - 1}}} (t)\\,dt$<br><br>g'(x) = 2cos 2x $sin^{-1}$(sin2 x) $-$ cos x $sin^{-1}$(sin x)<br><br>$g'\\left( {{\\pi  \\over 2}} \\right) =  - 2{\\sin ^{ - 1}}(0) = 0$<br><br>$g'\\left( { - {\\pi  \\over 2}} \\right) =  - 2{\\sin ^{ - 1}}(0) = 0$<br><br>No option is matching.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "oFx6MXQ0jpFPSqBn6r1kjy0qatv": {
+  "id": "oFx6MXQ0jpFPSqBn6r1kjy0qatv",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2017-paper-2-offline",
+  "paperTitle": "JEE Advanced 2017 Paper 2 Offline",
+  "year": 2017,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Matrices and Determinants",
+  "chapterId": "matrices-and-determinants",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Trace of a Matrix",
+  "topicId": "trace-of-a-matrix",
+  "concept": "Trace of a Matrix",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "How many 3 $\\times$ 3 matrices M with entries from {0, 1, 2} are there, for which the sum of the diagonal entries of $M^{T}$M is 5?",
+  "options": [
+   {
+    "id": "A",
+    "text": "198"
+   },
+   {
+    "id": "B",
+    "text": "162"
+   },
+   {
+    "id": "C",
+    "text": "126"
+   },
+   {
+    "id": "D",
+    "text": "135"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Sum of diagonal entries of $M^{T}$M is $\\sum\\limits_{}^{} {a_i^2}$<br><br>$\\sum\\limits_{i = 1}^9 {a_i^2}  = 5$<br><br>Possibilities<br><br>I. 2, 1, 0, 0, 0, 0, 0, 0, 0, which gives ${{9!} \\over {7!}}$ matrices<br><br>II. 1, 1, 1, 1, 1, 0, 0, 0, 0, which gives ${{9!} \\over {4!\\, \\times 5!}}$ matrices<br><br>Total matrices = 9 $\\times$ 8 + 9 $\\times$ 7 $\\times$ 2 = 198",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "KdNfX3XoQ21XC60Hc11kjy19cv3": {
+  "id": "KdNfX3XoQ21XC60Hc11kjy19cv3",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2017-paper-2-offline",
+  "paperTitle": "JEE Advanced 2017 Paper 2 Offline",
+  "year": 2017,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Vector Algebra",
+  "chapterId": "vector-algebra",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Scalar or Dot Product of Two Vectors and Its Applications",
+  "topicId": "scalar-or-dot-product-of-two-vectors-and-its-applications",
+  "concept": "Scalar or Dot Product of Two Vectors and Its Applications",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let O be the origin and let PQR be an arbitrary triangle. The point S is such that<br><br>$\\overrightarrow{OP}$ . $\\overrightarrow{OQ}$ + $\\overrightarrow{OR}$ . $\\overrightarrow{OS}$ = $\\overrightarrow{OR}$ . $\\overrightarrow{OP}$ + $\\overrightarrow{OQ}$ . $\\overrightarrow{OS}$ = $\\overrightarrow{OQ}$ . $\\overrightarrow{OR}$ + $\\overrightarrow{OP}$ . $\\overrightarrow{OS}$<br><br>Then the triangle PQR has S as its",
+  "options": [
+   {
+    "id": "A",
+    "text": "centroid"
+   },
+   {
+    "id": "B",
+    "text": "orthocentre"
+   },
+   {
+    "id": "C",
+    "text": "incentre"
+   },
+   {
+    "id": "D",
+    "text": "circumcentre"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "$\\overrightarrow{OP}$ . $\\overrightarrow{OQ}$ + $\\overrightarrow{OR}$ . $\\overrightarrow{OS}$ = $\\overrightarrow{OR}$ . $\\overrightarrow{OP}$ + $\\overrightarrow{OQ}$ . $\\overrightarrow{OS}$<br><br>$\\Rightarrow$ $\\overrightarrow{OP}$($\\overrightarrow{OQ}$ $-$ $\\overrightarrow{OR}$) + $\\overrightarrow{OS}$($\\overrightarrow{OR}$ $-$ $\\overrightarrow{OQ}$) = 0<br><br>$\\Rightarrow$ ($\\overrightarrow{OP}$ $-$ $\\overrightarrow{OS}$)($\\overrightarrow{OQ}$ $-$ $\\overrightarrow{OR}$) = 0<br><br>$\\Rightarrow$ $\\overrightarrow{SP}$ . $\\overrightarrow{RQ}$ = 0<br><br>Similarly $\\overrightarrow{SR}$ . $\\overrightarrow{PQ}$ = 0 and $\\overrightarrow{SQ}$ . $\\overrightarrow{PR}$ = 0<br><br>$\\therefore \\overrightarrow{S}$ is orthocentre.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "HtelLqyLk5jq7lePUz1kjy7gbll": {
+  "id": "HtelLqyLk5jq7lePUz1kjy7gbll",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2017-paper-2-offline",
+  "paperTitle": "JEE Advanced 2017 Paper 2 Offline",
+  "year": 2017,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Vector Algebra",
+  "chapterId": "vector-algebra",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Vector or Cross Product of Two Vectors and Its Applications",
+  "topicId": "vector-or-cross-product-of-two-vectors-and-its-applications",
+  "concept": "Vector or Cross Product of Two Vectors and Its Applications",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "|$\\overrightarrow{OX}$ $\\times$ $\\overrightarrow{OY}$| = ?",
+  "options": [
+   {
+    "id": "A",
+    "text": "sin(P + Q)"
+   },
+   {
+    "id": "B",
+    "text": "sin(P + R)"
+   },
+   {
+    "id": "C",
+    "text": "sin(Q + R)"
+   },
+   {
+    "id": "D",
+    "text": "sin2R"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p><img src=\"img/48940943a29f15d4c1d3.webp\"></p>\n<p>Now, $\\overrightarrow {OX}  = {{\\overrightarrow {QR} } \\over {QR}}$</p>\n<p>and $\\overrightarrow {OY}  = {{\\overrightarrow {RP} } \\over {RP}}$</p>\n<p>Therefore, $(\\overrightarrow {OX}  \\times \\overrightarrow {OY} ) = {{\\overrightarrow {QR} } \\over {QR}} \\times {{\\overrightarrow {RP} } \\over {RP}} = {{\\overrightarrow {QR}  \\times \\overrightarrow {RP} } \\over {PQ}}$</p>\n<p>$= {{PQ\\sin R} \\over {PQ}} = \\sin R = \\sin (\\pi  - (P + Q) = \\sin (P + Q))$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "amJ45aLthHArK5nSB31kjy2cugg": {
+  "id": "amJ45aLthHArK5nSB31kjy2cugg",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2017-paper-2-offline",
+  "paperTitle": "JEE Advanced 2017 Paper 2 Offline",
+  "year": 2017,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Application of Derivatives",
+  "chapterId": "application-of-derivatives",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Monotonicity",
+  "topicId": "monotonicity",
+  "concept": "Monotonicity",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "f : R $\\to$ R is a differentiable function such that f'(x) > 2f(x) for all x$\\in $R, and f(0) = 1 then",
+  "options": [
+   {
+    "id": "A",
+    "text": "f(x) > $e^{2x}$ in (0, $\\infty$)"
+   },
+   {
+    "id": "B",
+    "text": "f'(x) < $e^{2x}$ in (0, $\\infty$)"
+   },
+   {
+    "id": "C",
+    "text": "f(x) is increasing in (0, $\\infty$)"
+   },
+   {
+    "id": "D",
+    "text": "f(x) is decreasing in (0, $\\infty$)"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "$f'(x) > 2f(x)$<br><br>$\\Rightarrow {{dy} \\over y} > 2dx$<br><br>$\\Rightarrow \\int_1^{f(x)} {{{dy} \\over y} > 2\\int_0^x {dx} }$<br><br>$\\ln (f(x)) > 2x$<br><br>$\\therefore$ $f(x) > {e^{2x}}$<br><br>Also, as $f'(x) > 2f(x)$<br><br>$\\therefore$ $f'(x) > 2{c^{2x}} > 0$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "hg0NtKbysVv7jMdWsw1kjy5xfk7": {
+  "id": "hg0NtKbysVv7jMdWsw1kjy5xfk7",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2017-paper-2-offline",
+  "paperTitle": "JEE Advanced 2017 Paper 2 Offline",
+  "year": 2017,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Application of Derivatives",
+  "chapterId": "application-of-derivatives",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Maxima and Minima",
+  "topicId": "maxima-and-minima",
+  "concept": "Maxima and Minima",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "If $f(x) = \\left| {\\matrix{    {\\cos 2x} & {\\cos 2x} & {\\sin 2x}  \\cr     { - \\cos x} & {\\cos x} & { - \\sin x}  \\cr     {\\sin x} & {\\sin x} & {\\cos x}  \\cr   } } \\right|$,<br><br>then ",
+  "options": [
+   {
+    "id": "A",
+    "text": "f(x) attains its minimum at x = 0"
+   },
+   {
+    "id": "B",
+    "text": "f(x) attains its maximum at x = 0"
+   },
+   {
+    "id": "C",
+    "text": "f'(x) = 0 at more than three points in ($-$$\\pi$, $\\pi$)"
+   },
+   {
+    "id": "D",
+    "text": "f'(x) = 0 at exactly three points in ($-$$\\pi$, $\\pi$)"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "$f(x) = \\left| {\\matrix{    {\\cos 2x} & {\\cos 2x} & {\\sin 2x}  \\cr     { - \\cos x} & {\\cos x} & { - \\sin x}  \\cr     {\\sin x} & {\\sin x} & {\\cos x}  \\cr   } } \\right|$<br><br>$\\cos 2x({\\cos ^2}x + {\\sin ^2}x) - \\cos 2x( - {\\cos ^2}x + {\\sin ^2}x) + \\sin 2x( - \\sin 2x)$<br><br>$= \\cos 2x + \\cos 4x$<br><br>$f'(x) =  - 2\\sin 2x - 4\\sin 4x$<br><br>$=  - 2\\sin 2x(1 + 4\\cos 2x)$<br><br>At x = 0<br><br>f'(x) = 0 and f(x) = 2<br><br>Also, f'(x) = 0 sin2x = 0 or $\\cos 2x = {{ - 1} \\over 4}$<br><br>$\\Rightarrow x = {{n\\pi } \\over 2}$ or $\\cos 2x =  - {1 \\over 4}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "EBM4m4RzyVmW9JmdGh1kjy7dvbh": {
+  "id": "EBM4m4RzyVmW9JmdGh1kjy7dvbh",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2017-paper-2-offline",
+  "paperTitle": "JEE Advanced 2017 Paper 2 Offline",
+  "year": 2017,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Trigonometric Functions & Equations",
+  "chapterId": "trigonometric-functions-and-equations",
+  "chapterGroup": "trigonometry",
+  "unit": "Trigonometry",
+  "topic": "Addition and Subtraction Formula",
+  "topicId": "addition-and-subtraction-formula",
+  "concept": "Addition and Subtraction Formula",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "If the triangle PQR varies, then the minimum value of cos(P + Q) + cos(Q + R) + cos(R + P) is",
+  "options": [
+   {
+    "id": "A",
+    "text": "$- {3 \\over 2}$"
+   },
+   {
+    "id": "B",
+    "text": "${3 \\over 2}$"
+   },
+   {
+    "id": "C",
+    "text": "${5 \\over 3}$"
+   },
+   {
+    "id": "D",
+    "text": "$- {5 \\over 3}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "cos(P + Q) + cos(Q + R) + cos(R + P)<br><br>= $-$ (cosR + cosP + cosQ)<br><br>Max. of cosP + cosQ + cosR = ${3 \\over 2}$<br><br>Min. of cos(P + Q) + cos(Q + R) + cos(R + P) is = $- {3 \\over 2}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "lL3kvicPgsvYHIcX571kjy3qdvy": {
+  "id": "lL3kvicPgsvYHIcX571kjy3qdvy",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2017-paper-2-offline",
+  "paperTitle": "JEE Advanced 2017 Paper 2 Offline",
+  "year": 2017,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Trigonometric Functions & Equations",
+  "chapterId": "trigonometric-functions-and-equations",
+  "chapterGroup": "trigonometry",
+  "unit": "Trigonometry",
+  "topic": "Multiple and Sub Multiple Angle Formula",
+  "topicId": "multiple-and-sub-multiple-angle-formula",
+  "concept": "Multiple and Sub Multiple Angle Formula",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let $\\alpha$ and $\\beta$ be non zero real numbers such that $2(\\cos \\beta  - \\cos \\alpha ) + \\cos \\alpha \\cos \\beta  = 1$. Then which of the following is/are true?",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\sqrt 3 \\tan \\left( {{\\alpha  \\over 2}} \\right) - \\tan \\left( {{\\beta  \\over 2}} \\right) = 2$"
+   },
+   {
+    "id": "B",
+    "text": "$\\tan \\left( {{\\alpha  \\over 2}} \\right) - \\sqrt 3 \\tan \\left( {{\\beta  \\over 2}} \\right) = 0$"
+   },
+   {
+    "id": "C",
+    "text": "$\\tan \\left( {{\\alpha  \\over 2}} \\right) + \\sqrt 3 \\tan \\left( {{\\beta  \\over 2}} \\right) = 0$"
+   },
+   {
+    "id": "D",
+    "text": "$\\sqrt 3 \\tan \\left( {{\\alpha  \\over 2}} \\right) + \\tan \\left( {{\\beta  \\over 2}} \\right) = 2$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "$2(\\cos \\beta  - \\cos \\alpha ) + \\cos \\alpha \\cos \\beta  = 1$<br><br>or $4(\\cos \\beta  - \\cos \\alpha ) + 2\\cos \\alpha \\cos \\beta  = 2$<br><br>$\\Rightarrow 1 - \\cos \\alpha  + \\cos \\beta  - \\cos \\alpha \\cos \\beta$<br><br>$= 3 + 3\\cos \\alpha  - 3\\cos \\beta  - 3\\cos \\alpha \\cos \\beta$<br><br>$\\Rightarrow (1 - \\cos \\alpha )(1 + \\cos \\beta )$<br><br>$= 3(1 + \\cos \\alpha )(1 - \\cos \\beta )$<br><br>$\\Rightarrow {{(1 - \\cos \\alpha )} \\over {(1 + \\cos \\alpha )}} = {{3(1 - \\cos \\beta )} \\over {1 + \\cos \\beta }}$<br><br>$\\Rightarrow {\\tan ^2}{\\alpha  \\over 2} = 3{\\tan ^2}{\\beta  \\over 2}$<br><br>$\\therefore$ $\\tan {\\alpha  \\over 2} \\pm \\sqrt 3 \\tan {\\beta  \\over 2} = 0$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "sCNSO55DXqAgS5jZ5R1kjy2zot7": {
+  "id": "sCNSO55DXqAgS5jZ5R1kjy2zot7",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2017-paper-2-offline",
+  "paperTitle": "JEE Advanced 2017 Paper 2 Offline",
+  "year": 2017,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Definite Integration",
+  "chapterId": "definite-integration",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Properties of Definite Integration",
+  "topicId": "properties-of-definite-integration",
+  "concept": "Properties of Definite Integration",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "If $I = \\sum\\nolimits_{k = 1}^{98} {\\int_k^{k + 1} {{{k + 1} \\over {x(x + 1)}}} dx}$, then",
+  "options": [
+   {
+    "id": "A",
+    "text": "$I > {\\log _e}99$"
+   },
+   {
+    "id": "B",
+    "text": "$I < {\\log _e}99$"
+   },
+   {
+    "id": "C",
+    "text": "$I < {{49} \\over {50}}$"
+   },
+   {
+    "id": "D",
+    "text": "$I > {{49} \\over {50}}$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "$I = \\sum\\limits_{k = 1}^{98} {\\int_k^{k + 1} {{{(k + 1)} \\over {x(x + 1)}}dx} }$<br><br>Clearly, $I = \\sum\\limits_{k = 1}^{98} {\\int_k^{k + 1} {{{(k + 1)} \\over {x{{(x + 1)}^2}}}dx} }$<br><br>$\\Rightarrow I > \\sum\\limits_{k = 1}^{98} {(k + 1)\\int_k^{k + 1} {{1 \\over {{{(x + 1)}^2}}}dx} }$<br><br>$\\Rightarrow I > \\sum\\limits_{k = 1}^{98} {( - (k + 1))\\left[ {{1 \\over {k + 2}} - {1 \\over {k + 1}}} \\right]}$<br><br>$\\Rightarrow I > \\sum\\limits_{k = 1}^{98} {{1 \\over {k + 2}}}$<br><br>$\\Rightarrow I > {1 \\over 3} + ... + {1 \\over {100}} > {{98} \\over {100}}$<br><br>$\\Rightarrow I > {{49} \\over {50}}$<br><br>Also, $I = \\sum\\limits_{k = 1}^{98} {\\int_k^{k + 1} {{{(k + 1)} \\over {x(x + 1)}}dx} }$<br><br>$= \\sum\\limits_{k = 1}^{98} {[{{\\log }_e}(k + 1) - {{\\log }_e}k]}$<br><br>$I < {\\log _e}99$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "gLS6XKhc2PKtpnhLJF1kjy3bufi": {
+  "id": "gLS6XKhc2PKtpnhLJF1kjy3bufi",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2017-paper-2-offline",
+  "paperTitle": "JEE Advanced 2017 Paper 2 Offline",
+  "year": 2017,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Application of Integration",
+  "chapterId": "application-of-integration",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Area Bounded Between The Curves",
+  "topicId": "area-bounded-between-the-curves",
+  "concept": "Area Bounded Between The Curves",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "If the line x = $\\alpha$ divides the area of region R = {(x, y) $\\in $$R^{2}$ : $x^{3}$ $\\le$ y $\\le$ x, 0 $\\le$ x $\\le$ 1} into two equal parts, then",
+  "options": [
+   {
+    "id": "A",
+    "text": "2$\\alpha$^{4} $-$ 4$\\alpha$^{2} + 1 =0"
+   },
+   {
+    "id": "B",
+    "text": "$\\alpha$^{4} + 4$\\alpha$^{2} $-$ 1 =0"
+   },
+   {
+    "id": "C",
+    "text": "${1 \\over 2} < \\alpha  < 1$"
+   },
+   {
+    "id": "D",
+    "text": "0 < $\\alpha$ $\\le$ ${1 \\over 2}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "$\\int_0^1 {(x - {x^3})dx = 2\\int_0^\\alpha  {x - {x^3})dx} }$<br><br>${1 \\over 4} = 2\\left( {{{{\\alpha ^2}} \\over 2} - {{{\\alpha ^2}} \\over 4}} \\right)$<br><br>$2{\\alpha ^2} - 4{\\alpha ^2} + 1 = 0$<br><br>${\\alpha ^2} = {{4 - \\sqrt {16 - 8} } \\over 4}$ ($\\because$ $\\alpha$$\\in$(0, 1))<br><br>$\\because$ ${\\alpha ^2} = 1 - {1 \\over {\\sqrt 2 }}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ }
+}

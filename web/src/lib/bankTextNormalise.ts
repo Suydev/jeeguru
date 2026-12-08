@@ -1,9 +1,10 @@
 /** Mechanical repair of stored PYQ maths before QuestionText rendering.
  *
- * The bank's HTML-to-TeX converter left three always-wrong shapes in stored
- * $…$ spans. Each rule below matches a shape that is never correct TeX, so a
- * correctly rendering record is never altered:
+ * Two generations of rules live here, merged 2026-12-08 for the SpidR bank
+ * swap. Every rule matches a shape that is never correct TeX, so a correctly
+ * rendering record is never altered:
  *
+ * From the old bank's HTML-to-TeX converter (render repair):
  * 1. Empty-group scripts — `\frac{{}^{a}}{{}_{b}}` (stacked sup/sub wrapped as
  *    `{{}^{a}}` instead of `{a}`) typesets as a detached script over an empty
  *    base. Unwrapped back to `{a}`.
@@ -16,9 +17,52 @@
  *    `\frac{\sqrt{\,}}{2}=1.4`). Both are restored to `\sqrt{a}`.
  * A thin space left directly before a script (`\,^{2}`) is the residue of a
  * stripped base; it detaches the exponent, so it is tightened away.
+ *
+ * From the SpidR store (swap repair): double-encoded commands (`\\sin`),
+ * blank-fill underscores inside \text{...}, simple \ce{...} species,
+ * plain-TeX \eqalign/\matrix environments, scripts starting with \left,
+ * `_\limits` bounds, `\circC`, align→aligned, the stacked-fraction
+ * \raise/\hbox idiom, adjacent-span `$$` seams, a lone $\over$ span inside
+ * a prose script group, shredded delimiters, embedded <style> blocks, and
+ * (in QuestionText) table-cell space runs. Each is documented at its rule.
  */
 
 const ENTITY_IN_MATH = /&(lt|gt|le|ge|ne|minus|times|nbsp|quot|#39|apos|amp);/i
+
+/** Read a balanced {...} group starting at `start` (which must be '{').
+ * Returns the inner text and the index just past the closing brace. */
+function readGroup(tex: string, start: number): { inner: string; end: number } | null {
+  if (tex[start] !== '{') return null
+  let depth = 0
+  for (let i = start; i < tex.length; i++) {
+    const ch = tex[i]
+    if (ch === '\\') { i++; continue }
+    if (ch === '{') depth++
+    else if (ch === '}') {
+      depth--
+      if (depth === 0) return { inner: tex.slice(start + 1, i), end: i + 1 }
+    }
+  }
+  return null
+}
+
+/** Index of the `}` matching the `{` at openIdx, or -1. Backslash-escaped braces do not count. */
+function matchBrace(tex: string, openIdx: number): number {
+  let depth = 0
+  for (let i = openIdx; i < tex.length; i++) {
+    const ch = tex[i]
+    if (ch === '\\') {
+      i++
+      continue
+    }
+    if (ch === '{') depth++
+    else if (ch === '}') {
+      depth--
+      if (depth === 0) return i
+    }
+  }
+  return -1
+}
 
 /** `{{}^{a}}` / `{{}_{b}}` — a script on an empty group wrapped in braces —
  * unwraps to `{a}` / `{b}`. Scanner-based so the script content may nest
@@ -55,40 +99,18 @@ function unwrapEmptyScriptGroups(tex: string): string {
   return out
 }
 
-export function decodeEntitiesInMath(tex: string): string {
-  return tex
-    .replace(/&lt;/gi, '\\lt ')
-    .replace(/&gt;/gi, '\\gt ')
-    .replace(/&le;/gi, '\\leq ')
-    .replace(/&ge;/gi, '\\geq ')
-    .replace(/&ne;/gi, '\\neq ')
-    .replace(/&minus;/gi, '-')
-    .replace(/&times;/gi, '\\times ')
-    .replace(/&nbsp;/gi, ' ')
-    .replace(/&quot;/gi, '"')
-    .replace(/&#39;|&apos;/gi, "'")
-    .replace(/&amp;/gi, '&')
-}
-
-function tightenDetachedScripts(tex: string): string {
-  return tex.replace(/(?:\\[,;:!])+(\s*[\^_])/g, '$1')
-}
-
-/** Read a balanced {...} group starting at `start` (which must be '{').
- * Returns the inner text and the index just past the closing brace. */
-function readGroup(tex: string, start: number): { inner: string; end: number } | null {
-  if (tex[start] !== '{') return null
-  let depth = 0
-  for (let i = start; i < tex.length; i++) {
-    const ch = tex[i]
-    if (ch === '\\') { i++; continue }
-    if (ch === '{') depth++
-    else if (ch === '}') {
-      depth--
-      if (depth === 0) return { inner: tex.slice(start + 1, i), end: i + 1 }
-    }
+/** The same empty-group shape with whitespace between the outer brace and
+ * the empty group (`{ {}^{a} }`), which the scanner above does not match.
+ * Regex-based; the script group may nest one level. */
+function unwrapSpacedEmptyScriptGroups(tex: string): string {
+  const pattern = /\{\s*\{\}\s*(?:\\[,;:!> ])*\s*[\^_]\s*(\{(?:[^{}]|\{[^{}]*\})*\})\s*\}/g
+  let out = tex
+  for (let pass = 0; pass < 4; pass++) {
+    const next = out.replace(pattern, (_match, inner: string) => inner)
+    if (next === out) break
+    out = next
   }
-  return null
+  return out
 }
 
 const EMPTY_ROOT = /^\\sqrt\s*\{\s*(?:\\,)?\s*\}$/
@@ -138,10 +160,209 @@ function sqrtFractions(tex: string): string {
   return out
 }
 
-function normalisePlainTex(tex: string): string {
+export function decodeEntitiesInMath(tex: string): string {
   return tex
+    .replace(/&lt;/gi, '\\lt ')
+    .replace(/&gt;/gi, '\\gt ')
+    .replace(/&le;/gi, '\\leq ')
+    .replace(/&ge;/gi, '\\geq ')
+    .replace(/&ne;/gi, '\\neq ')
+    .replace(/&minus;/gi, '-')
+    .replace(/&times;/gi, '\\times ')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/&amp;/gi, '&')
+}
+
+function tightenDetachedScripts(tex: string): string {
+  return tex.replace(/(?:\\[,;:!])+(\s*[\^_])/g, '$1')
+}
+
+const DOUBLE_BACKSLASH_COMMANDS =
+  'left|right|frac|sqrt|sin|cos|tan|sec|csc|cot|log|ln|exp|pi|theta|alpha|beta|gamma|delta|epsilon|lambda|mu|nu|rho|sigma|phi|omega|infty|sum|int|prod|lim|limits|cdot|times|le|ge|ne|to|in|over|mathrm|text|mathop|begin|end|hbar|partial|nabla|approx|pm|mp|div|propto|forall|exists|Delta|Theta|Lambda|Sigma|Omega|Phi|Psi'
+
+/**
+ * SpidR double-encodes some commands as `\\sin` (a line-break token followed by
+ * the command name as plain letters). KaTeX then prints the name instead of the
+ * symbol. Collapse `\\<command>` to `\<command>` only for known command names
+ * and never when a third backslash precedes (a real `\\\sin` row break).
+ */
+function collapseDoubleBackslashCommands(tex: string): string {
+  const re = new RegExp(
+    String.raw`(?<!\\)\\\\(` + DOUBLE_BACKSLASH_COMMANDS + String.raw`)(?![A-Za-z])`,
+    'g',
+  )
+  return tex.replace(re, '\\$1')
+}
+
+/**
+ * Blank-fill underscores inside \text{...} are literal characters, but KaTeX
+ * reads a bare `_` as a subscript marker and fails the whole span. Escape them
+ * inside \text groups only; \mathrm and real subscripts are untouched.
+ */
+function escapeUnderscoresInTextGroups(tex: string): string {
+  const re = /\\text\s*\{/g
+  let out = ''
+  let last = 0
+  let m: RegExpExecArray | null
+  while ((m = re.exec(tex)) !== null) {
+    const openIdx = m.index + m[0].length - 1
+    const closeIdx = matchBrace(tex, openIdx)
+    if (closeIdx < 0) break
+    const inner = tex.slice(openIdx + 1, closeIdx)
+    out += tex.slice(last, openIdx + 1) + inner.replace(/(?<!\\)_/g, '\\_')
+    last = closeIdx
+    re.lastIndex = closeIdx
+  }
+  return out + tex.slice(last)
+}
+
+/**
+ * Narrow \ce{...} (mhchem, unknown to KaTeX) converter for simple species:
+ * element letters stay, digit runs after a letter become subscripts, and
+ * braced ^{...} charge groups pass through verbatim. Anything richer is
+ * left byte-identical so the audit keeps flagging it.
+ */
+function convertChemicalFormulae(tex: string): string {
+  const re = /\\ce\s*\{/g
+  let out = ''
+  let last = 0
+  let m: RegExpExecArray | null
+  while ((m = re.exec(tex)) !== null) {
+    const openIdx = m.index + m[0].length - 1
+    const closeIdx = matchBrace(tex, openIdx)
+    if (closeIdx < 0) break
+    const inner = tex.slice(openIdx + 1, closeIdx)
+    let converted: string | null = null
+    if (/^[A-Za-z0-9{}^+\-]+$/.test(inner) && !inner.includes('\\')) {
+      let buf = ''
+      let ok = true
+      for (let i = 0; i < inner.length; i++) {
+        const ch = inner[i]
+        if (/[0-9]/.test(ch)) {
+          let j = i
+          while (j < inner.length && /[0-9]/.test(inner[j])) j++
+          const prev = buf.slice(-1)
+          if (/[A-Za-z]/.test(prev)) buf += '_{' + inner.slice(i, j) + '}'
+          else if (prev === '}') buf += inner.slice(i, j)
+          else {
+            ok = false
+            break
+          }
+          i = j - 1
+        } else if (ch === '^' && inner[i + 1] === '{') {
+          const end = matchBrace(inner, i + 1)
+          if (end < 0) {
+            ok = false
+            break
+          }
+          buf += inner.slice(i, end + 1)
+          i = end
+        } else if (/[A-Za-z]/.test(ch)) {
+          buf += ch
+        } else {
+          ok = false
+          break
+        }
+      }
+      if (ok) converted = buf
+    }
+    out += tex.slice(last, m.index) + (converted ?? tex.slice(m.index, closeIdx + 1))
+    last = closeIdx + 1
+    re.lastIndex = closeIdx + 1
+  }
+  return out + tex.slice(last)
+}
+
+/**
+ * Plain-TeX \eqalign{...} / \matrix{...} with \cr row breaks are unknown to
+ * KaTeX. Convert to the equivalent aligned / matrix environments, which
+ * typeset the same rows. Bodies are brace-matched, never regex-guessed.
+ */
+function convertPlainTexEnvironments(tex: string): string {
+  const re = /\\(eqalign|matrix)\s*\{/g
+  let out = tex
+  let m: RegExpExecArray | null
+  re.lastIndex = 0
+  while ((m = re.exec(out)) !== null) {
+    const openIdx = m.index + m[0].length - 1
+    const closeIdx = matchBrace(out, openIdx)
+    if (closeIdx < 0) break
+    const body = out.slice(openIdx + 1, closeIdx).replace(/\\cr(?![A-Za-z])/g, '\\\\')
+    const env = m[1] === 'eqalign' ? 'aligned' : 'matrix'
+    const replacement = '\\begin{' + env + '}' + body + '\\end{' + env + '}'
+    out = out.slice(0, m.index) + replacement + out.slice(closeIdx + 1)
+    re.lastIndex = m.index + replacement.length
+  }
+  return out
+}
+
+/**
+ * `x^\left(...\right)` is a KaTeX error: a script cannot start with \left.
+ * Brace the script: `x^{\left(...\right)}`. The \right delimiter token is
+ * part of the script, so the closing brace goes after it.
+ */
+function braceBareLeftScripts(tex: string): string {
+  let out = tex
+  for (let guard = 0; guard < 8; guard++) {
+    const m = /[\^_]\s*\\left/.exec(out)
+    if (!m) break
+    const scriptIdx = m.index
+    const leftIdx = m.index + m[0].length - 5
+    // Find the \right that matches this \left (nesting-aware).
+    let depth = 0
+    let rightEnd = -1
+    const scan = /\\(left|right)/g
+    scan.lastIndex = leftIdx
+    let sm: RegExpExecArray | null
+    while ((sm = scan.exec(out)) !== null) {
+      if (sm[1] === 'left') depth++
+      else {
+        depth--
+        if (depth === 0) {
+          let j = sm.index + sm[0].length
+          if (out[j] === '\\') {
+            j++
+            while (j < out.length && /[A-Za-z]/.test(out[j])) j++
+            if (j === sm.index + sm[0].length + 1) j++ // \&-style single char delimiter like \}
+          } else if (j < out.length) {
+            j++
+          }
+          rightEnd = j
+          break
+        }
+      }
+    }
+    if (rightEnd < 0) break
+    out =
+      out.slice(0, scriptIdx + 1) +
+      '{' +
+      out.slice(scriptIdx + 1, rightEnd) +
+      '}' +
+      out.slice(rightEnd)
+  }
+  return out
+}
+
+function normalisePlainTex(tex: string): string {
+  let out = tex
+    // KaTeX has no align/align* environment; aligned typesets the same rows.
+    .replace(/\\begin\{align\*?\}/g, '\\begin{aligned}')
+    .replace(/\\end\{align\*?\}/g, '\\end{aligned}')
     // SpidR stores operator bounds as _\limits{...}; KaTeX expects _{...}.
     .replace(/_\s*\\limits\s*\{/g, '_{')
+    // Same store, bare-atom form: _\limits1, _\limits\alpha, _\limits 0^{...}.
+    // KaTeX rejects all of these ("Expected group after '_'").
+    .replace(/_\\limits\s*(\\[A-Za-z]+|[A-Za-z0-9])/g, '_{$1}')
+    // \circC is not a command; \circ C is.
+    .replace(/\\circ(?=[A-Za-z])/g, '\\circ ')
+  out = collapseDoubleBackslashCommands(out)
+  out = escapeUnderscoresInTextGroups(out)
+  out = convertChemicalFormulae(out)
+  out = convertPlainTexEnvironments(out)
+  out = braceBareLeftScripts(out)
+  return out
 }
 
 /** Normalise one TeX span without inventing content. */
@@ -149,9 +370,10 @@ export function normaliseBankTex(tex: string): string {
   let out = normalisePlainTex(tex)
   // Unwrap and sqrt-restore depend on each other (a sqrt-fraction can sit
   // inside an empty-group script and vice versa), so run the pair to a
-  // fixpoint.
+  // fixpoint. Both unwrap variants run: the scanner takes the tight shape
+  // at any nesting depth, the regex takes the whitespace-separated shape.
   for (let pass = 0; pass < 3; pass++) {
-    const next = sqrtFractions(unwrapEmptyScriptGroups(out))
+    const next = sqrtFractions(unwrapSpacedEmptyScriptGroups(unwrapEmptyScriptGroups(out)))
     if (next === out) break
     out = next
   }
@@ -161,16 +383,207 @@ export function normaliseBankTex(tex: string): string {
 }
 
 /**
+ * The stacked-fraction idiom `{\raise0.5ex\hbox{$\scriptstyle A$} \kern-0.1em/
+ * \kern-0.15em \lower0.25ex\hbox{$\scriptstyle B$}}` is plain-TeX for A/B.
+ * It contains nested $...$ spans, so it is rewritten on the whole text before
+ * span splitting. A and B are captured with one level of brace nesting.
+ */
+const RAISE_IDIOM =
+  /\{\\raise[0-9.]*ex\\hbox\{\$\\scriptstyle\s*((?:[^{}]|\{[^{}]*\})*?)\$\}\s*\\kern-?[0-9.]+em\/\\kern-?[0-9.]+em\s*\\lower[0-9.]*ex\\hbox\{\$\\scriptstyle\s*((?:[^{}]|\{[^{}]*\})*?)\$\}\}/g
+
+/**
+ * Two inline spans written back to back ($A$$B$) put a `$$` seam in the text.
+ * Later stages read that seam as a display-math opener, which throws every
+ * following span pairing off and leaves the second span's commands as raw
+ * prose. Merge directly adjacent inline spans into one ($A B$): TeX math
+ * mode ignores the joining space, so the typeset result is unchanged.
+ * Genuine display spans are copied verbatim and never merged into, and a
+ * display opener with no closing pair is left for the shredded-delimiter
+ * rules in normaliseBankText.
+ */
+function mergeAdjacentInlineSpans(text: string): string {
+  // Index of the `$` closing an inline span whose content starts at `from`,
+  // or -1. Backslash escapes inside the span do not close it.
+  const inlineClose = (from: number): number => {
+    for (let i = from; i < text.length; i++) {
+      if (text[i] === '\\') {
+        i++
+        continue
+      }
+      if (text[i] === '$') return i
+    }
+    return -1
+  }
+  let out = ''
+  let i = 0
+  while (i < text.length) {
+    if (text[i] !== '$') {
+      out += text[i]
+      i++
+      continue
+    }
+    if (text[i + 1] === '$') {
+      const close = text.indexOf('$$', i + 2)
+      if (close < 0) {
+        out += '$$'
+        i += 2
+        continue
+      }
+      out += text.slice(i, close + 2)
+      i = close + 2
+      continue
+    }
+    const close = inlineClose(i + 1)
+    if (close < 0) {
+      out += '$'
+      i++
+      continue
+    }
+    let content = text.slice(i + 1, close)
+    let end = close
+    // Absorb directly adjacent inline spans into this one. A span opening
+    // with a script (^ or _) bound to an empty base as its own span; merged
+    // bare it would bind to the previous span's last atom instead (changing
+    // the meaning, or erroring as a double script), so give it an empty
+    // group to bind to, exactly as it rendered standalone.
+    while (
+      text[end + 1] === '$' &&
+      text[end + 2] !== undefined &&
+      text[end + 2] !== '$'
+    ) {
+      const nextClose = inlineClose(end + 2)
+      if (nextClose < 0) break
+      const incoming = text.slice(end + 2, nextClose)
+      content += (/^\s*[\^_]/.test(incoming) ? ' {}' : ' ') + incoming
+      end = nextClose
+    }
+    out += '$' + content + '$'
+    i = end + 1
+  }
+  return out
+}
+
+/**
+ * A lone $\over$ span inside a prose script group (e^{-{1 $\over$ 2}}) belongs
+ * to an expression the source converter never delimited. Unbracing the \over
+ * (the rule in normaliseBankText) leaves the whole expression as raw prose,
+ * so wrap the script expression instead — base, script marker and its
+ * balanced group — in dollars with the \over unbraced, and the expression
+ * typesets as one span. The repair is refused (text left byte-identical)
+ * when the group crosses a $ boundary or never closes. $\over$ spans outside
+ * a script group keep the existing treatment.
+ */
+function wrapScriptGroupOver(text: string): string {
+  const OVER_SPAN = '$\\over$'
+  let out = ''
+  let copied = 0
+  let from = 0
+  while (true) {
+    const at = text.indexOf(OVER_SPAN, from)
+    if (at < 0) break
+    // Backward scan for a script brace (^{ or _{) whose group is still open
+    // at `at`. A $ met first means the group crosses a span boundary.
+    let scriptAt = -1
+    let entered = 0
+    for (let j = at - 1; j >= copied; j--) {
+      const ch = text[j]
+      if (ch === '$') break
+      if (ch === '}') entered++
+      else if (ch === '{') {
+        if (entered > 0) {
+          entered--
+          continue
+        }
+        if (text[j - 1] === '^' || text[j - 1] === '_') {
+          scriptAt = j - 1
+          break
+        }
+        // An unclosed non-script group also contains `at`; keep looking out.
+      }
+    }
+    if (scriptAt < 0) {
+      from = at + OVER_SPAN.length
+      continue
+    }
+    // Base: a \command or an alphanumeric run immediately before the marker.
+    let baseStart = scriptAt
+    if (/[A-Za-z0-9]/.test(text[baseStart - 1] ?? '')) {
+      while (baseStart > copied && /[A-Za-z0-9]/.test(text[baseStart - 1])) {
+        baseStart--
+      }
+      if (text[baseStart - 1] === '\\') baseStart--
+    } else {
+      from = at + OVER_SPAN.length
+      continue
+    }
+    // Forward scan for the script brace's matching close. The only $ signs
+    // allowed inside the group are the two of the $\over$ span itself.
+    let depth = 0
+    let close = -1
+    for (let j = scriptAt + 1; j < text.length; j++) {
+      const ch = text[j]
+      if (ch === '$' && j !== at && j !== at + OVER_SPAN.length - 1) break
+      if (ch === '{') depth++
+      else if (ch === '}') {
+        depth--
+        if (depth === 0) {
+          close = j
+          break
+        }
+      }
+    }
+    if (close < 0) {
+      from = at + OVER_SPAN.length
+      continue
+    }
+    const slice = text
+      .slice(baseStart, close + 1)
+      .replace(OVER_SPAN, '\\over')
+    out += text.slice(copied, baseStart) + '$' + slice + '$'
+    copied = close + 1
+    from = close + 1
+  }
+  return out + text.slice(copied)
+}
+
+/**
  * Pre-HTML step: a separately delimited minus immediately before a digit is a
  * stored sign, not a TeX span. Convert it to Unicode minus so the surrounding
- * sup/sub tag can convert normally, and repair maths spans in place.
+ * sup/sub tag can convert normally, and decode HTML entities inside maths spans.
  * Dollar delimiters are intentionally kept here — the sup/sub regex guards on
- * the presence of '$' in its content, so converting to '\\(' prematurely would
+ * the presence of '$' in its content, so converting to '\(' prematurely would
  * let malformed nested spans through.
  */
 export function normaliseBankText(text: string): string {
   if (!text) return text
-  const base = text.replace(/\$\s*-\s*\$(?=\d)/g, '−')
+  let base = text
+    // Embedded stylesheet blocks (encoded or raw) are not question content;
+    // left in, their CSS prints as prose and breaks maths extraction.
+    .replace(/&lt;style[^&]*?&gt;[\s\S]*?&lt;\/style&gt;/gi, '')
+    .replace(/<style[^>]*>[\s\S]*?<\/style>/gi, '')
+    .replace(
+      RAISE_IDIOM,
+      (_m, a: string, b: string) => '{\\frac{' + a.trim() + '}{' + b.trim() + '}}',
+    )
+  // Adjacent-span seams must be merged before the shredded-delimiter rules
+  // below run: they read a seam `$$` as a shredded opener and break the
+  // complete span on its left.
+  base = wrapScriptGroupOver(mergeAdjacentInlineSpans(base))
+    // Shredded delimiters around \over and single commands: the $...$ pairs
+    // were split by the source converter; rejoin the one always-broken shapes.
+    .replace(/\$\$(\\[A-Za-z]+)\$(?!\$)/g, '$$$1')
+    .replace(/\$(\\(?:left|right))\$(?!\$)/g, '\\$1')
+    .replace(/\$\\over\$/g, '\\over')
+    // A span holding only \begin{env} or only \end{env} is always broken;
+    // merge it with the body text between the two halves.
+    .replace(/\$(\\begin\{[A-Za-z*]+\})\$([^\$])/g, '$$$1$2')
+    .replace(/\$(\\end\{[A-Za-z*]+\})\$/g, '\\$1$')
+  // A trailing lone $ (odd delimiter count, $ last) can never close a span.
+  const dollarCount = (base.match(/\$/g) || []).length
+  if (dollarCount % 2 === 1 && /\$\s*$/.test(base)) {
+    base = base.replace(/\$(?=\s*$)/, '')
+  }
+  base = base.replace(/\$\s*-\s*\$(?=\d)/g, '−')
   return base.replace(
     /\$\$([\s\S]*?)\$\$|\$((?:[^$\\]|\\.)*)\$/g,
     (match, display: string | undefined, inline: string | undefined) => {
@@ -179,4 +592,41 @@ export function normaliseBankText(text: string): string {
       return match
     },
   )
+}
+
+/**
+ * Post-HTML step: convert remaining balanced inline dollar spans to parenthesis
+ * delimiters. Run AFTER HTML tag stripping so it does not interfere with the
+ * sup/sub regex in htmlToMarkdownText. The bracket delimiter closes next to a
+ * digit or stripped table markup, where the answer pipeline's currency rule
+ * would refuse a closing dollar.
+ */
+export function rewriteDollarSpans(text: string): string {
+  if (!text) return text
+  // HTML stripping in QuestionText can fuse neighbouring cells' spans into a
+  // seam `$$` that the display pass below would read as a display opener;
+  // merge adjacent inline spans first, exactly as in normaliseBankText.
+  return mergeAdjacentInlineSpans(text)
+    // Display spans first: the single-$ pass below would otherwise eat the
+    // outer pair of $$...$$ and leave the TeX as prose between empty parens.
+    .replace(
+      /\$\$([\s\S]*?)\$\$/g,
+      (_match, inner: string) => '\\[' + inner + '\\]',
+    )
+    .replace(
+      /\$((?:[^$\\]|\\.)*)\$/g,
+      (_match, inner: string) => '\\(' + inner + '\\)',
+    )
+}
+
+/** Decode entities left in prose after safe HTML tags are removed. */
+export function decodeBankProseEntities(text: string): string {
+  return text
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&minus;/gi, '−')
+    .replace(/&times;/gi, '×')
+    .replace(/&rarr;/gi, '→')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
 }

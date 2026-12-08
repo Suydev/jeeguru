@@ -1,0 +1,878 @@
+{
+ "aXuz7a1P5YTLOuisrA1kjns527r": {
+  "id": "aXuz7a1P5YTLOuisrA1kjns527r",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2019-paper-2-offline",
+  "paperTitle": "JEE Advanced 2019 Paper 2 Offline",
+  "year": 2019,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "3D Geometry",
+  "chapterId": "3d-geometry",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Lines in Space",
+  "topicId": "lines-in-space",
+  "concept": "Lines in Space",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Three lines ${L_1}:r = \\lambda \\widehat i$, $\\lambda$ $\\in$ R,<br><br>${L_2}:r = \\widehat k + \\mu \\widehat j$, $\\mu$ $\\in$ R and <br><br>${L_3}:r = \\widehat i + \\widehat j + v\\widehat k$, v $\\in$ R are given.<br><br>For which point(s) Q on $L_{2}$ can we find a point P on $L_{1}$ and a point R on $L_{3}$ so that P, Q and R are collinear?",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\widehat k$"
+   },
+   {
+    "id": "B",
+    "text": "$\\widehat k$ + $\\widehat j$"
+   },
+   {
+    "id": "C",
+    "text": "$\\widehat k$ + ${1 \\over 2}$$\\widehat j$"
+   },
+   {
+    "id": "D",
+    "text": "$\\widehat k$ $-$ ${1 \\over 2}$$\\widehat j$"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Given lines,<br><br>${L_1}:r = \\lambda \\widehat i$, $\\lambda$ $\\in$ R .......(i)<br><br>${L_2}:r = \\widehat k + \\mu \\widehat j$, $\\mu$ $\\in$ R .......(ii)<br><br>and ${L_3}:r = \\widehat i + \\widehat j + v\\widehat k$, v $\\in$ R .......(iii)<br><br>Now, let the point P on $L_{1}$ = ($\\lambda$, 0, 0)<br><br>the point Q on $L_{2}$ = (0, $\\mu$, 1), and <br><br>the point R on $L_{3}$ = (1, 1, v)<br><br>For collinearity of points P, Q and R, there should be a non-zero scalar 'm', such that PQ = m PR<br><br>$\\Rightarrow ( - \\lambda \\widehat i + \\mu \\widehat j + \\widehat k) = m[(1 - \\lambda )\\widehat i + \\widehat j + v\\widehat k]$<br><br>$\\Rightarrow {\\lambda  \\over {\\lambda  - 1}} = {\\mu  \\over 1} = {1 \\over v}$<br><br>$\\Rightarrow v = {1 \\over \\mu }$ and $\\lambda  = {\\mu  \\over {\\mu  - 1}}$<br><br>where, $\\mu  \\ne 0$ and $\\mu  \\ne 1$<br><br>$\\Rightarrow$ $Q \\ne \\widehat k$ and $Q \\ne \\widehat k + \\widehat j$<br><br>Hence, Q can not have coordinator (0, 0, 1 ) and (0, 1, 1)<br><br>Hence, options (c) and (d) are correct.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "WmaUwwhooWtFf9K0w71kjnwez1w": {
+  "id": "WmaUwwhooWtFf9K0w71kjnwez1w",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2019-paper-2-offline",
+  "paperTitle": "JEE Advanced 2019 Paper 2 Offline",
+  "year": 2019,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Limits, Continuity and Differentiability",
+  "chapterId": "limits-continuity-and-differentiability",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Differentiability",
+  "topicId": "differentiability",
+  "concept": "Differentiability",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let f : R be a function. We say that f has <br/><br/>PROPERTY 1 if $\\mathop {\\lim }\\limits_{h \\to 0} {{f(h) - f(0)} \\over {\\sqrt {|h|} }}$ exists and is finite, and <br/><br/>PROPERTY 2 if $\\mathop {\\lim }\\limits_{h \\to 0} {{f(h) - f(0)} \\over {{h^2}}}$ exists and is finite. Then which of the following options is/are correct?",
+  "options": [
+   {
+    "id": "A",
+    "text": "f(x) = sin x has PROPERTY 2"
+   },
+   {
+    "id": "B",
+    "text": "f(x) = $x^{2/3}$ has PROPERTY 1"
+   },
+   {
+    "id": "C",
+    "text": "f(x) = |x| has PROPERTY 1"
+   },
+   {
+    "id": "D",
+    "text": "f(x) = x|x| has PROPERTY 2"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "It is given, that f : R $\\to$ R and<br><br>Property 1 : $\\mathop {\\lim }\\limits_{h \\to 0} {{f(h) - f(0)} \\over {\\sqrt {|h|} }}$ exists and finite, and<br><br><br>Property 2 : $\\mathop {\\lim }\\limits_{h \\to 0} {{f(h) - f(0)} \\over {{h^2}}}$ exists and finite.<br><br>Option A,<br><br> P2 : $\\mathop {\\lim }\\limits_{h \\to 0} {{\\sin h - \\sin 0} \\over {{h^2}}} = \\mathop {\\lim }\\limits_{h \\to 0} {1 \\over h}\\left( {{{\\sin \\,h} \\over h}} \\right)$ =  doesn't exist.<br><br>Option B,<br><br>P1 : $\\mathop {\\lim }\\limits_{h \\to 0} {{{h^{2/3}} - 0} \\over {\\sqrt {|h|} }} = \\mathop {\\lim }\\limits_{h \\to 0} {h^{2/3 - 1/2}} = \\mathop {\\lim }\\limits_{h \\to 0} {h^{1/6}} = 0$ exists and finite.<br><br>Option C,<br><br>P1 : $\\mathop {\\lim }\\limits_{h \\to 0} {{|h| - 0} \\over {\\sqrt {|h|} }} = \\mathop {\\lim }\\limits_{h \\to 0} \\sqrt {|h|}  = 0$, exists and finite.<br><br>Option D,<br><br>P2 : $\\mathop {\\lim }\\limits_{h \\to 0} {{h|h| - 0} \\over {{h^2}}} = \\mathop {\\lim }\\limits_{h \\to 0} {{|h|} \\over h} = \\left\\{ {\\matrix{    1 & {if\\,h \\to {0^ + }}  \\cr     { - 1} & {if\\,h \\to {0^ - }}  \\cr   } } \\right.$<br><br>So, $\\mathop {\\lim }\\limits_{h \\to 0} {{f(h) - f(0)} \\over {{h^2}}}$ does not exist.<br><br>Hence, options (b) and (c) are correct.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "qtXaGWG0Wgf1Gcd7X21kjnvt9eg": {
+  "id": "qtXaGWG0Wgf1Gcd7X21kjnvt9eg",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2019-paper-2-offline",
+  "paperTitle": "JEE Advanced 2019 Paper 2 Offline",
+  "year": 2019,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Limits, Continuity and Differentiability",
+  "chapterId": "limits-continuity-and-differentiability",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Limits of Algebric Function",
+  "topicId": "limits-of-algebric-function",
+  "concept": "Limits of Algebric Function",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "For $a \\in R,\\,|a|\\, > 1$, let <br/><br/>$\\mathop {\\lim }\\limits_{n \\to \\infty } \\left( {{{1 + \\root 3 \\of 2  + ...\\root 3 \\of n } \\over {{n^{7/3}}\\left( {{1 \\over {{{(an + 1)}^2}}} + {1 \\over {{{(an + 2)}^2}}} + ... + {1 \\over {{{(an + n)}^2}}}} \\right)}}} \\right) = 54$",
+  "options": [
+   {
+    "id": "A",
+    "text": "$-$6"
+   },
+   {
+    "id": "B",
+    "text": "$-$7"
+   },
+   {
+    "id": "C",
+    "text": "8"
+   },
+   {
+    "id": "D",
+    "text": "$-$9"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "$\\mathop {\\lim }\\limits_{n \\to \\infty } \\left[ {{{1 + \\root 3 \\of 2  + \\root 3 \\of 3  + ...\\root 3 \\of n } \\over {{n^{7/3}}\\left( {{1 \\over {{{(an + 1)}^2}}} + {1 \\over {{{(an + 2)}^2}}} + ... + {1 \\over {{{(an + n)}^2}}}} \\right)}}} \\right]$, $a \\in R,\\,|a|\\, > 1$<br><br>$= \\mathop {\\lim }\\limits_{n \\to \\infty } {{\\sum\\limits_{r = 1}^n {({r^{1/3}})} } \\over {{n^{7/3}}\\sum\\limits_{r = 1}^n {{1 \\over {{{(an + r)}^2}}}} }}$<br><br>$= \\mathop {\\lim }\\limits_{n \\to \\infty } {{\\sum\\limits_{r = 1}^n {{{\\left( {{r \\over n}} \\right)}^{1/3}}{1 \\over n}} } \\over {\\sum\\limits_{r = 1}^n {{1 \\over {{{(a + {r \\over n})}^2}}}{1 \\over n}} }}$<br><br>$= {{\\int\\limits_0^1 {{x^{1/3}}dx} } \\over {\\int\\limits_0^1 {{{dx} \\over {{{(a + x)}^2}}}} }} = 54$, (given)<br><br>$\\Rightarrow {{{3 \\over 4}[{x^{4/3}}]_0^1} \\over {\\left[ { - {1 \\over {x + a}}} \\right]_0^1}} = 54$<br><br>$\\Rightarrow {{{3 \\over 4}} \\over { - {1 \\over {a + 1}} + {1 \\over a}}} = 54$<br><br>$\\Rightarrow {3 \\over {4 \\times 54}} = {1 \\over {a(a + 1)}}$\n<br/><br/>$\\Rightarrow {a^2} + a = 72$<br><br>$\\Rightarrow {a^2} + 9a - 8a - 72 = 0$<br><br>$\\Rightarrow a(a + 9) - 8(a + 9) = 0$<br><br>$\\Rightarrow (a - 8)(a + 9) = 0$<br><br>$\\Rightarrow a = 8$ or $- 9$<br><br>Hence, options (c) and (d) are correct.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "ilXlxHRaxNJckW0Snh1kjoexcgo": {
+  "id": "ilXlxHRaxNJckW0Snh1kjoexcgo",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2019-paper-2-offline",
+  "paperTitle": "JEE Advanced 2019 Paper 2 Offline",
+  "year": 2019,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Parabola",
+  "chapterId": "parabola",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Common Tangent",
+  "topicId": "common-tangent",
+  "concept": "Common Tangent",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let the circle $C_{1}$ : $x^{2}$ + $y^{2}$ = 9 and $C_{2}$ : (x $-$ 3)^{2} + (y $-$ 4)^{2} = 16, intersect at the points X and Y. Suppose that another circle $C_{3}$ : (x $-$ h)^{2} + (y $-$ k)^{2} = $r^{2}$ satisfies the following conditions :<br><br>(i) centre of $C_{3}$ is collinear with the centers of $C_{1}$ and $C_{2}$.<br><br>(ii) $C_{1}$ and $C_{2}$ both lie inside $C_{3}$, and<br><br>(iii) $C_{3}$ touches $C_{1}$ at M and $C_{2}$ at N.<br><br>Let the line through X and Y intersect $C_{3}$ at Z and W, and let a common tangent of $C_{1}$ and $C_{3}$ be a tangent to the parabola $x^{2}$ = 8$\\alpha $y.<br><br>There are some expression given in the List-I whose values are given in List-II below.<br><br><img src=\"img/e5e33c288e6108f691e1.webp\"><br><br>Which of the following is the only CORRECT combination?",
+  "options": [
+   {
+    "id": "A",
+    "text": "(II), (T)"
+   },
+   {
+    "id": "B",
+    "text": "(I), (S)"
+   },
+   {
+    "id": "C",
+    "text": "(II), (Q)"
+   },
+   {
+    "id": "D",
+    "text": "(I), (U)"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<img src=\"img/40eb07bbd0845451ddb1.webp\">\n<br><br>It is given that, the centres of circles $C_{1}$, $C_{2}$ and $C_{3}$ are co-linear,<br><br>$\\therefore$ $\\left| {\\matrix{    0 & 0 & 1  \\cr     3 & 4 & 1  \\cr     h & k & 1  \\cr   } } \\right| = 0 \\Rightarrow 4h = 3k$ ....(i)<br><br>and MN is the length of diameter of circle $C_{3}$, so<br><br>MN = $3 + \\sqrt {{{(3 - 0)}^2} + {{(4 - 0)}^2}}  + 4$<br><br>= $3 + 5 + 4 = 12$<br><br>So, radius of circle $C_{3}$, r = 6 ......(ii)<br><br>Since, the circle $C_{3}$ touches $C_{1}$ at M and $C_{2}$ at N, so<br><br>|$C_{1} C_{3}$| = |r $-$ 3|<br><br>$\\Rightarrow$ $\\sqrt {{h^2} + {k^2}}  = 3$<br><br>$\\Rightarrow$ $h^{2}$ + $k^{2}$ = 9 .....(iii)<br><br>From Eqs. (i) and (iii), we get<br><br>${h^2} + {{16{h^2}} \\over 9} = 9 \\Rightarrow 25{h^2} = 81$<br><br>$\\Rightarrow h =  + {9 \\over 5}$ and $k =  + {{12} \\over 5}$<br><br>So, $2h + k = {{18} \\over 5} + {{12} \\over 5} = 6$<br><br>Now, equation common chord XY of circles $C_{1}$ and $C_{2}$ is<br><br>$C_{1}$ $-$ $C_{2}$ = 0<br><br>$\\Rightarrow$ 6x + 8y = 18<br><br>$\\Rightarrow$ 3x + 4y = 9 ....(iv)<br><br>Now, $PY^{2}$ = $GY^{2}$ $-$ $GP^{2}$<br><br>= $9 - {{81} \\over {25}} = {{144} \\over {25}}$<br><br>$\\Rightarrow$ PY = ${{12} \\over 5}$<br><br>$\\because$ $XY = 2PY = 2 \\times {{12} \\over 5} = {{24} \\over 5}$\n\n<br><br>Similarly, equation of ZW is 3x + 4y = 9.\n<br><br>Now, So, length of perpendicular from $C_{3}$  to\n\n<br><br>$ ZW = {{\\left| {3\\left( {{9 \\over 5}} \\right) + 4\\left( {{{12} \\over 5}} \\right) - 9} \\right|} \\over 5} = {6 \\over 5}$<br><br>So, $P{W^2} = {C_3}{W^2} - {C_3}{P^2} = 36 - {{36} \\over {25}} = {{864} \\over {25}}$<br><br>{$\\because$ $C_{3}$W = r = 6}<br><br>$\\Rightarrow$ $PW = {{12\\sqrt 6 } \\over 5}$<br><br>$\\because$ $ZW = 2PW = {{24\\sqrt 6 } \\over 5}$<br><br>$\\therefore$ ${{length\\,of\\,ZW} \\over {length\\,of\\,XY}} = \\sqrt 6$<br><br>So, combination (ii), Q is only correct.<br><br>Hence, option (c) is correct.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "lPMc85KAKUfZVMEpKi1kjoecurj": {
+  "id": "lPMc85KAKUfZVMEpKi1kjoecurj",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2019-paper-2-offline",
+  "paperTitle": "JEE Advanced 2019 Paper 2 Offline",
+  "year": 2019,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Parabola",
+  "chapterId": "parabola",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Tangent to Parabola",
+  "topicId": "tangent-to-parabola",
+  "concept": "Tangent to Parabola",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let the circles <br><br>$C_{1}$ : $x^{2}$ + $y^{2}$ = 9 and $C_{2}$ : (x $-$ 3)^{2} + (y $-$ 4)^{2} = 16, intersect at the points X and Y. Suppose that another circle $C_{3}$ : (x $-$ h)^{2} + (y $-$ k)^{2} = $r^{2}$ satisfies the following conditions :<br><br>(i) Centre of $C_{3}$ is collinear with the centres of $C_{1}$ and $C_{2}$.<br><br>(ii) $C_{1}$ and $C_{2}$ both lie inside $C_{3}$ and<br><br>(iii) $C_{3}$ touches $C_{1}$ at M and $C_{2}$ at N.<br><br>Let the line through X and Y intersect $C_{3}$ at Z and W, and let a common tangent of $C_{1}$ and $C_{3}$ be a tangent to the parabola $x^{2}$ = 8$\\alpha $y.<br><br>There are some expression given in the List-I whose values are given in List-II below.<br><br><img src=\"img/e5e33c288e6108f691e1.webp\"><br><br>Which of the following is the only INCORRECT combination?",
+  "options": [
+   {
+    "id": "A",
+    "text": "(III), (R)"
+   },
+   {
+    "id": "B",
+    "text": "(IV), (S)"
+   },
+   {
+    "id": "C",
+    "text": "(I), (P)"
+   },
+   {
+    "id": "D",
+    "text": "(IV), (U)"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<img src=\"img/40eb07bbd0845451ddb1.webp\">\n<br><br>It is given that, the centres of circles $C_{1}$, $C_{2}$ and $C_{3}$ are co-linear,<br><br>$\\therefore$ $\\left| {\\matrix{    0 & 0 & 1  \\cr     3 & 4 & 1  \\cr     h & k & 1  \\cr   } } \\right| = 0 \\Rightarrow 4h = 3k$ ....(i)<br><br>and MN is the length of diameter of circle $C_{3}$, so<br><br>MN = $3 + \\sqrt {{{(3 - 0)}^2} + {{(4 - 0)}^2}}  + 4$<br><br>= $3 + 5 + 4 = 12$<br><br>So, radius of circle $C_{3}$, r = 6 ......(ii)<br><br>Since, the circle $C_{3}$ touches $C_{1}$ at M and $C_{2}$ at N, so<br><br>|$C_{1} C_{3}$| = |r $-$ 3|<br><br>$\\Rightarrow$ $\\sqrt {{h^2} + {k^2}}  = 3$<br><br>$\\Rightarrow$ $h^{2}$ + $k^{2}$ = 9 .....(iii)<br><br>From Eqs. (i) and (iii), we get<br><br>${h^2} + {{16{h^2}} \\over 9} = 9 \\Rightarrow 25{h^2} = 81$<br><br>$\\Rightarrow h =  + {9 \\over 5}$ and $k =  + {{12} \\over 5}$<br><br>So, $2h + k = {{18} \\over 5} + {{12} \\over 5} = 6$<br><br>Now, equation common chord XY of circles $C_{1}$ and $C_{2}$ is<br><br>$C_{1}$ $-$ $C_{2}$ = 0<br><br>$\\Rightarrow$ 6x + 8y = 18<br><br>$\\Rightarrow$ 3x + 4y = 9 ....(iv)<br><br>Now, $PY^{2}$ = $GY^{2}$ $-$ $GP^{2}$<br><br>= $9 - {{81} \\over {25}} = {{144} \\over {25}}$<br><br>$\\Rightarrow$ PY = ${{12} \\over 5}$<br><br>$\\because$ $XY = 2PY = 2 \\times {{12} \\over 5} = {{24} \\over 5}$\n\n<br><br>Similarly, equation of ZW is 3x + 4y = 9.\n<br><br>Now, So, length of perpendicular from $C_{3}$  to\n\n<br><br>$ ZW = {{\\left| {3\\left( {{9 \\over 5}} \\right) + 4\\left( {{{12} \\over 5}} \\right) - 9} \\right|} \\over 5} = {6 \\over 5}$<br><br>So, $P{W^2} = {C_3}{W^2} - {C_3}{P^2} = 36 - {{36} \\over {25}} = {{864} \\over {25}}$<br><br>{$\\because$ $C_{3}$W = r = 6}<br><br>$\\Rightarrow$ $PW = {{12\\sqrt 6 } \\over 5}$<br><br>$\\because$ $ZW = 2PW = {{24\\sqrt 6 } \\over 5}$<br><br>$\\therefore$ ${{length\\,of\\,ZW} \\over {length\\,of\\,XY}} = \\sqrt 6$<br><br>Now, area of <br><br>$\\Delta MZN = {1 \\over 2}(MN)(PZ) = {1 \\over 2} \\times (12)\\left( {{1 \\over 2}WZ} \\right)$<br><br>{$\\because$ MN = 12}<br><br>= $3WZ = 3{{24\\sqrt 6 } \\over 5} = {{72\\sqrt 6 } \\over 5}$<br><br>and area of $\\Delta $ZMW = ${1 \\over 2}$(ZW) (MP)<br><br>= ${1 \\over 2}\\left( {{{24\\sqrt 6 } \\over 5}} \\right)(MG + GP)$<br><br>$= {{12\\sqrt 6 } \\over 5}\\left( {3 + {9 \\over 5}} \\right)$<br><br>{$\\because$ MG = 3 and GP = ${{9 \\over 5}}$}<br><br>$= {{12\\sqrt 6 } \\over 5}\\left( {{{24} \\over 5}} \\right)$<br><br>= ${{288\\sqrt 6 } \\over 5}$<br><br>$\\therefore$ ${{Area\\,of\\,\\Delta MZN} \\over {Area\\,of\\,\\Delta ZMW}} = {{{{72\\sqrt 6 } \\over 5}} \\over {{{288\\sqrt 6 } \\over 5}}} = {5 \\over 4}$<br><br>$\\because$ Common tangent of circles $C_{1}$ and $C_{3}$ is $C_{1}$ $-$ $C_{3}$ = 0<br><br>$\\Rightarrow$ $({x^2} + {y^2} - 9) - \\left[ {{{\\left( {x - {9 \\over 5}} \\right)}^2} + {{\\left( {y - {{12} \\over 5}} \\right)}^2} - 36} \\right] = 0$<br><br>$\\Rightarrow$ ${{18} \\over 5}x + {{24} \\over 5}y + 18 = 0$<br><br>$\\Rightarrow$ 3x + 4y + 15 = 0 ......(v)<br><br>$\\because$ Tangent (v) is also touches the parabola $x^{2}$ = 8$\\alpha $y,<br><br>$\\therefore$ $- 2\\alpha {\\left( { - {3 \\over 4}} \\right)^2} =  - {{15} \\over 4}$<br><br>$\\Rightarrow$ $\\alpha  = {{10} \\over 3}$<br><br>So combination (iv), (S) is only incorrect.<br><br>Hence, option (b) is correct.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "jve1Vauf0brUSCTCgE1kjnyo3ko": {
+  "id": "jve1Vauf0brUSCTCgE1kjnyo3ko",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2019-paper-2-offline",
+  "paperTitle": "JEE Advanced 2019 Paper 2 Offline",
+  "year": 2019,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Matrices and Determinants",
+  "chapterId": "matrices-and-determinants",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Operations on Matrices",
+  "topicId": "operations-on-matrices",
+  "concept": "Operations on Matrices",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let x $\\in$ R and let $P = \\left[ {\\matrix{    1 & 1 & 1  \\cr     0 & 2 & 2  \\cr     0 & 0 & 3  \\cr   } } \\right]$, $Q = \\left[ {\\matrix{    2 & x & x  \\cr     0 & 4 & 0  \\cr     x & x & 6  \\cr   } } \\right]$ and R = $PQP^{-1}$,  which of the following options is/are correct?",
+  "options": [
+   {
+    "id": "A",
+    "text": "There exists a real, number x such that PQ = QP"
+   },
+   {
+    "id": "B",
+    "text": "For $x = 0$, if $R \\left[ {\\matrix{    1  \\cr     a  \\cr     b  \\cr   } } \\right] = 6\\left[ {\\matrix{    1  \\cr     a  \\cr     b  \\cr   } } \\right]$, then $a + b =5$"
+   },
+   {
+    "id": "C",
+    "text": "For x = 1, there exists a unit vector $\\alpha \\widehat i + \\beta \\widehat j + \\gamma \\widehat k$ for which $R\\left[ {\\matrix{    \\alpha   \\cr     \\beta   \\cr     \\gamma   \\cr   } } \\right] = \\left[ {\\matrix{    0  \\cr     0  \\cr     0  \\cr   } } \\right]$"
+   },
+   {
+    "id": "D",
+    "text": "$\\det R = \\det \\left[ {\\matrix{    2 & x & x  \\cr     0 & 4 & 0  \\cr     x & x & 5  \\cr   } } \\right] + 8$, for all x $\\in$ R"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "It is given, that matrices<br><br>$P = \\left[ {\\matrix{    1 & 1 & 1  \\cr     0 & 2 & 2  \\cr     0 & 0 & 3  \\cr   } } \\right]$, $Q = \\left[ {\\matrix{    2 & x & x  \\cr     0 & 4 & 0  \\cr     x & x & 6  \\cr   } } \\right]$<br><br>$\\therefore$ ${P^{ - 1}} = {{adj(P)} \\over {|P|}}$<br><br>as |P| = 6 and adj P = ${\\left[ {\\matrix{    6 & 0 & 0  \\cr     { - 3} & 3 & 0  \\cr     0 & { - 2} & 2  \\cr   } } \\right]^T}$<br><br>$\\Rightarrow$ ${P^{ - 1}} = {1 \\over 6}\\left[ {\\matrix{    6 & { - 3} & 0  \\cr     0 & 3 & { - 2}  \\cr     0 & 0 & 2  \\cr   } } \\right]$<br><br>$\\therefore$ |R| = |$PQP^{-1}$| [$\\because$ R = $PQP^{-1}$ (given)]<br><br>$\\Rightarrow$ |R| = |P||Q||$P^{-1}$| = |Q| [$\\because$ |P| |$P^{-1}$| = |I| = 1]<br><br>$= \\left[ {\\matrix{    2 & x & x  \\cr     0 & 4 & 0  \\cr     x & x & 6  \\cr   } } \\right] = \\left[ {\\matrix{    2 & x & x  \\cr     0 & 4 & 0  \\cr     x & x & 5  \\cr   } } \\right] + \\left[ {\\matrix{    2 & x & 0  \\cr     0 & 4 & 0  \\cr     x & x & 1  \\cr   } } \\right]$<br><br>$= \\left[ {\\matrix{    2 & x & x  \\cr     0 & 4 & 0  \\cr     x & x & 5  \\cr   } } \\right] + 2(4 - 0) - x(0 - 0) + 0(0 - 4x)$<br><br>$= \\left[ {\\matrix{    2 & x & x  \\cr     0 & 4 & 0  \\cr     x & x & 5  \\cr   } } \\right] + 8$, for all x $\\in$ R<br><br>$\\because$ $PQ = \\left[ {\\matrix{    1 & 1 & 1  \\cr     0 & 2 & 2  \\cr     0 & 0 & 3  \\cr   } } \\right]\\left[ {\\matrix{    2 & x & x  \\cr     0 & 4 & 0  \\cr     x & x & 6  \\cr   } } \\right] = \\left[ {\\matrix{    {2 + x} & {4 + 2x} & {x + 6}  \\cr     {2x} & {2x + 8} & {12}  \\cr     {3x} & {3x} & {18}  \\cr   } } \\right]$<br><br>and $QP = \\left[ {\\matrix{    2 & x & x  \\cr     0 & 4 & 0  \\cr     x & x & 6  \\cr   } } \\right]\\left[ {\\matrix{    1 & 1 & 1  \\cr     0 & 2 & 2  \\cr     0 & 0 & 3  \\cr   } } \\right] = \\left[ {\\matrix{    2 & {2 + 2x} & {2 + 5x}  \\cr     0 & 8 & 8  \\cr     x & {3x} & {3x + 18}  \\cr   } } \\right]$<br><br>There is no common value of 'x', for which each corresponding element of matrices PQ and QP is equal.<br><br>For x = 0, $Q = \\left[ {\\matrix{    2 & 0 & 0  \\cr     0 & 4 & 0  \\cr     0 & 0 & 6  \\cr   } } \\right]$<br><br>then, if  $R\\left[ {\\matrix{    1  \\cr     a  \\cr     b  \\cr   } } \\right] = 6\\left[ {\\matrix{    1  \\cr     a  \\cr     b  \\cr   } } \\right]$<br><br>$\\Rightarrow$ $PQ{P^{ - 1}}\\left[ {\\matrix{    1  \\cr     a  \\cr     b  \\cr   } } \\right] = 6\\left[ {\\matrix{    1  \\cr     a  \\cr     b  \\cr   } } \\right]$ [$\\because$ R = $PQP^{-1}$]<br><br>$\\Rightarrow {1 \\over 6}\\left[ {\\matrix{    1 & 1 & 1  \\cr     0 & 2 & 2  \\cr     0 & 0 & 3  \\cr   } } \\right]\\left[ {\\matrix{    2 & 0 & 0  \\cr     0 & 4 & 0  \\cr     0 & 0 & 6  \\cr   } } \\right]\\left[ {\\matrix{    6 & { - 3} & 0  \\cr     0 & 3 & { - 2}  \\cr     0 & 0 & 2  \\cr   } } \\right]\\left[ {\\matrix{    1  \\cr     a  \\cr     b  \\cr   } } \\right] = 6\\left[ {\\matrix{    1  \\cr     a  \\cr     b  \\cr   } } \\right]$<br><br>$\\Rightarrow {1 \\over 6}\\left[ {\\matrix{    2 & 4 & 6  \\cr     0 & 8 & {12}  \\cr     0 & 0 & {18}  \\cr   } } \\right]\\left[ {\\matrix{    6 & { - 3} & 0  \\cr     0 & 3 & { - 2}  \\cr     0 & 0 & 2  \\cr   } } \\right]\\left[ {\\matrix{    1  \\cr     a  \\cr     b  \\cr   } } \\right] = 6\\left[ {\\matrix{    1  \\cr     a  \\cr     b  \\cr   } } \\right]$<br><br>$\\Rightarrow \\left[ {\\matrix{    {12} & 6 & 4  \\cr     0 & {24} & 8  \\cr     0 & 0 & {36}  \\cr   } } \\right]\\left[ {\\matrix{    1  \\cr     a  \\cr     b  \\cr   } } \\right] = 36\\left[ {\\matrix{    1  \\cr     a  \\cr     b  \\cr   } } \\right]$<br><br>$\\Rightarrow \\left[ {\\matrix{    {12} &  +  & {6a} &  +  & {4b}  \\cr     0 &  +  & {24a} &  +  & {8b}  \\cr     0 &  +  & 0 &  +  & {36b}  \\cr   } } \\right] = \\left[ {\\matrix{    {36}  \\cr     {36a}  \\cr     {36b}  \\cr   } } \\right]$<br><br>$\\Rightarrow 6a + 4b = 24$ and $12a = 8b$<br><br>$\\Rightarrow 3a + 2b = 12$ and $3a = 2b$<br><br>$\\Rightarrow a = 2$ and $b = 3$<br><br>So, $a + b = 5$.<br><br>Now, $R\\left[ {\\matrix{    \\alpha   \\cr     \\beta   \\cr     \\gamma   \\cr   } } \\right] = \\left[ {\\matrix{    0  \\cr     0  \\cr     0  \\cr   } } \\right]$<br><br>and $\\alpha \\widehat i + \\beta \\widehat j + \\gamma \\widehat k$ is a unit vector,<br><br>so det (R) = 0<br><br>$\\Rightarrow$ det (Q) = 0 [$\\because$ R = $PQP^{-1}$ So, |R| = |Q|]<br><br>$\\Rightarrow \\left| {\\matrix{    2 & x & x  \\cr     0 & 4 & 0  \\cr     x & x & 6  \\cr   } } \\right| = 0$<br><br>$\\Rightarrow 2(24 - 0) - x(0 - 0) + x(0 - 4x) = 0 \\Rightarrow 48 - 4{x^2} = 0$<br><br>$\\Rightarrow {x^2} = 12 \\Rightarrow x =  \\pm 2\\sqrt 3$<br><br>So, for x = 1, there does not exist a unit vector $\\alpha \\widehat i + \\beta \\widehat j + \\gamma \\widehat k$, for which $R\\left[ {\\matrix{    \\alpha   \\cr     \\beta   \\cr     \\gamma   \\cr   } } \\right] = \\left[ {\\matrix{    0  \\cr     0  \\cr     0  \\cr   } } \\right]$<br><br>Hence, options (b) and (d) are correct.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "r2w54RO33t3Fmx4ErY1kjo0ktuc": {
+  "id": "r2w54RO33t3Fmx4ErY1kjo0ktuc",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2019-paper-2-offline",
+  "paperTitle": "JEE Advanced 2019 Paper 2 Offline",
+  "year": 2019,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Matrices and Determinants",
+  "chapterId": "matrices-and-determinants",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Symmetric and Skew Symmetric Matrices",
+  "topicId": "symmetric-and-skew-symmetric-matrices",
+  "concept": "Symmetric and Skew Symmetric Matrices",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "${P_1} = I = \\left[ {\\matrix{    1 & 0 & 0  \\cr     0 & 1 & 0  \\cr     0 & 0 & 1  \\cr   } } \\right],\\,{P_2} = \\left[ {\\matrix{    1 & 0 & 0  \\cr     0 & 0 & 1  \\cr     0 & 1 & 0  \\cr   } } \\right],\\,{P_3} = \\left[ {\\matrix{    0 & 1 & 0  \\cr     1 & 0 & 0  \\cr     0 & 0 & 1  \\cr   } } \\right],\\,{P_4} = \\left[ {\\matrix{    0 & 1 & 0  \\cr     0 & 0 & 1  \\cr     1 & 0 & 0  \\cr   } } \\right],\\,{P_5} = \\left[ {\\matrix{    0 & 0 & 1  \\cr     1 & 0 & 0  \\cr     0 & 1 & 0  \\cr   } } \\right],\\,{P_6} = \\left[ {\\matrix{    0 & 0 & 1  \\cr     0 & 1 & 0  \\cr     1 & 0 & 0  \\cr   } } \\right]$ and $X = \\sum\\limits_{k = 1}^6 {{P_k}} \\left[ {\\matrix{    2 & 1 & 3  \\cr     1 & 0 & 2  \\cr     3 & 2 & 1  \\cr   } } \\right]P_k^T$<br><br>where $P_k^T$ denotes the transpose of the matrix $P_{k}$. Then which of the following option is/are correct?",
+  "options": [
+   {
+    "id": "A",
+    "text": "X is a symmetric matrix"
+   },
+   {
+    "id": "B",
+    "text": "The sum of diagonal entries of X is 18"
+   },
+   {
+    "id": "C",
+    "text": "X $-$ 30I is an invertible matrix"
+   },
+   {
+    "id": "D",
+    "text": "If $X\\left[ {\\matrix{    1  \\cr     1  \\cr     1  \\cr   } } \\right] = \\alpha \\left[ {\\matrix{    1  \\cr     1  \\cr     1  \\cr   } } \\right]$, then $\\alpha  = 30$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "${P_1} = I = \\left[ {\\matrix{    1 & 0 & 0  \\cr     0 & 1 & 0  \\cr     0 & 0 & 1  \\cr   } } \\right],\\,{P_2} = \\left[ {\\matrix{    1 & 0 & 0  \\cr     0 & 0 & 1  \\cr     0 & 1 & 0  \\cr   } } \\right],\\,{P_3} = \\left[ {\\matrix{    0 & 1 & 0  \\cr     1 & 0 & 0  \\cr     0 & 0 & 1  \\cr   } } \\right],\\,{P_4} = \\left[ {\\matrix{    0 & 1 & 0  \\cr     0 & 0 & 1  \\cr     1 & 0 & 0  \\cr   } } \\right],\\,{P_5} = \\left[ {\\matrix{    0 & 0 & 1  \\cr     1 & 0 & 0  \\cr     0 & 1 & 0  \\cr   } } \\right],\\,{P_6} = \\left[ {\\matrix{    0 & 0 & 1  \\cr     0 & 1 & 0  \\cr     1 & 0 & 0  \\cr   } } \\right]$ and $X = \\sum\\limits_{k = 1}^6 {{P_k}} \\left[ {\\matrix{    2 & 1 & 3  \\cr     1 & 0 & 2  \\cr     3 & 2 & 1  \\cr   } } \\right]P_k^T$<br><br>$\\because$ $P_1^T = {P_1},\\,P_2^T = {P_2},\\,P_3^T = {P_3},\\,P_4^T = {P_5},\\,P_5^T = {P_4}$ and $P_6^T = {P_6}$<br><br>and Let $Q = \\left[ {\\matrix{    2 & 1 & 3  \\cr     1 & 0 & 2  \\cr     3 & 2 & 1  \\cr   } } \\right]$<br><br>and $\\because$ $Q^{T}$ = Q<br><br>Now, <br><br>$X = ({P_1}QP_1^T) + ({P_2}QP_2^T) + ({P_3}QP_3^T) + ({P_4}QP_4^T) + ({P_5}QP_5^T) + ({P_6}QP_6^T)$<br><br>So, ${X^T} = {({P_1}QP_1^T)^T} + {({P_2}QP_2^T)^T} + {({P_3}QP_3^T)^T} + {({P_4}QP_4^T)^T} + {({P_5}QP_5^T)^T} + {({P_6}QP_6^T)^T}$<br><br>= ${P_1}QP_1^T$ + ${P_2}QP_2^T$ + ${P_3}QP_3^T$ + ${P_4}QP_4^T$ + ${P_5}QP_5^T$ + ${P_6}QP_6^T$<br><br>[$\\because$ (ABC)^{T} = $C^{T}B^{T}A^{T}$ and ($A^{T}$)^{T} = A and $Q^{T}$ = Q]<br><br>$\\Rightarrow$ $X^{T}$ = X<br><br>$\\Rightarrow$ X is a symmetric matrix.<br><br>The sum of diagonal entries of X = Tr(X)<br><br>$= \\sum\\limits_{i = 1}^6 {{T_r}({P_i}QP_i^T) = \\sum\\limits_{i = 1}^6 {{T_r}(QP_i^T{P_i})} }$ [$\\because$ $T_{r}$(ABC) = $T_{r}$(BCA)]<br><br>$= \\sum\\limits_{i = 1}^6 {{T_r}(QI)}$<br><br>[$\\because$ $P_{i}$'s are orthogonal matrices]<br><br>$= \\sum\\limits_{i = 1}^6 {{T_r}(Q) = 6{T_r}(Q) = 6 \\times 3 = 18}$<br><br>Now, Let $R = \\left[ {\\matrix{    1  \\cr     1  \\cr     1  \\cr   } } \\right]$, then<br><br>$ XR = \\sum\\limits_{K = 1}^6 {({P_K}} QP_K^T)R = \\sum\\limits_{K = 1}^6 {({P_K}QP_K^TR)}$<br><br>$= \\sum\\limits_{K = 1}^6 {({P_K}QR)}$ [$\\because$ $P_K^T$R = R]<br><br>$= \\sum\\limits_{K = 1}^6 {{P_K}\\left[ {\\matrix{    6  \\cr     3  \\cr     6  \\cr   } } \\right]}$<br><br>$= \\sum\\limits_{K = 1}^6 {{P_K}\\left[ {\\matrix{    6  \\cr     3  \\cr     6  \\cr   } } \\right]}  = \\left[ {\\matrix{    2 & 2 & 2  \\cr     2 & 2 & 2  \\cr     2 & 2 & 2  \\cr   } } \\right]\\left[ {\\matrix{    6  \\cr     3  \\cr     6  \\cr   } } \\right]$<br><br>$\\Rightarrow XR = \\left[ {\\matrix{    {30}  \\cr     {30}  \\cr     {30}  \\cr   } } \\right] \\Rightarrow XR = 30R$<br><br>$\\Rightarrow X\\left[ {\\matrix{    1  \\cr     1  \\cr     1  \\cr   } } \\right] = 30\\left[ {\\matrix{    1  \\cr     1  \\cr     1  \\cr   } } \\right]$<br><br>$\\Rightarrow$ (X $-$ 30I) R = 0 $\\Rightarrow$ |X $-$ 30I| = 0<br><br>So, (X $-$ 30I) is not invertible and value of $\\alpha$ = 30.<br><br>Hence, options (a), (b) and (d) are correct.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "qDeRRvcQlg7vLwNFJa1kjo8fy6s": {
+  "id": "qDeRRvcQlg7vLwNFJa1kjo8fy6s",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2019-paper-2-offline",
+  "paperTitle": "JEE Advanced 2019 Paper 2 Offline",
+  "year": 2019,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Matrices and Determinants",
+  "chapterId": "matrices-and-determinants",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Expansion of Determinant",
+  "topicId": "expansion-of-determinant",
+  "concept": "Expansion of Determinant",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 0.0,
+  "content": "Suppose \n<br/><br/>det $\\left| {\\matrix{    {\\sum\\limits_{k = 0}^n k } & {\\sum\\limits_{k = 0}^n {{}^n{C_k}{k^2}} }  \\cr     {\\sum\\limits_{k = 0}^n {{}^n{C_k}.k} } & {\\sum\\limits_{k = 0}^n {{}^n{C_k}{3^k}} }  \\cr   } } \\right| = 0$\n<br/><br/> holds for some positive integer n. Then $\\sum\\limits_{k = 0}^n {{{{}^n{C_k}} \\over {k + 1}}}$ equals ..............",
+  "options": [],
+  "correct": [],
+  "answer": "6.20",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 6.2
+  },
+  "solution": "It is given that,<br><br>$\\left| {\\matrix{    {\\sum\\limits_{k = 0}^n k } & {\\sum\\limits_{k = 0}^n {{}^n{C_k}{k^2}} }  \\cr     {\\sum\\limits_{k = 0}^n {{}^n{C_k}.k} } & {\\sum\\limits_{k = 0}^n {{}^n{C_k}{3^k}} }  \\cr   } } \\right| = 0$<br><br>$\\Rightarrow \\left| {\\matrix{    {{{n(n + 1)} \\over 2}} & {n(n + 1){2^{n - 2}}}  \\cr     {n{{.2}^{n - 1}}} & {{4^n}}  \\cr   } } \\right| = 0$<br><br>$\\because$ $\\left[ \\matrix{   \\sum\\limits_{k = 0}^n k  = {{n(n + 1)} \\over 2},\\,\\sum\\limits_{k = 0}^n {{}^n{C_k}k = n{{.2}^{n - 1}}}  \\hfill \\cr    \\sum\\limits_{k = 0}^n {} {}^n{C_k}{k^2} = n(n + 1){2^{n - 2}}\\,\\,and\\,\\,\\sum\\limits_{k = 0}^n {} {}^n{C_k}{3^k} = {4^n} \\hfill \\cr}  \\right]$<br><br>$\\Rightarrow {{n(n + 1)} \\over 2}{4^n} - {n^2}(n + 1)\\,{2^{2n - 3}} = 0$<br><br>$\\Rightarrow {{{4^n}} \\over 2} - n{{{4^{n - 1}}} \\over 2} = 0$<br><br>$\\Rightarrow n = 4$<br><br>$\\therefore$ $\\sum\\limits_{k = 0}^n {} {{{}^n{C_k}} \\over {k + 1}} = \\sum\\limits_{k = 0}^4 {} {{{}^4{C_k}} \\over {k + 1}}$<br><br>= ${1 \\over 5}\\sum\\limits_{k = 0}^4 {} {}^5{C_{k + 1}} = {1 \\over 5}({2^5} - 1)$<br><br>$= {1 \\over 5}(32 - 1) = {{31} \\over 5} = 6.20$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "WP1IHjrZdHPOwX1pAI1kjoa7ug1": {
+  "id": "WP1IHjrZdHPOwX1pAI1kjoa7ug1",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2019-paper-2-offline",
+  "paperTitle": "JEE Advanced 2019 Paper 2 Offline",
+  "year": 2019,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Definite Integration",
+  "chapterId": "definite-integration",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Properties of Definite Integration",
+  "topicId": "properties-of-definite-integration",
+  "concept": "Properties of Definite Integration",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 0.0,
+  "content": "The value of the integral $\\int\\limits_0^{\\pi /2} {{{3\\sqrt {\\cos \\theta } } \\over {{{(\\sqrt {\\cos \\theta }  + \\sqrt {\\sin \\theta } )}^5}}}} d\\theta$ equals ..............",
+  "options": [],
+  "correct": [],
+  "answer": "0.5",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 0.5
+  },
+  "solution": "The given integral<br><br>$I = \\int\\limits_0^{\\pi /2} {{{3\\sqrt {\\cos \\theta } } \\over {{{(\\sqrt {\\cos \\theta }  + \\sqrt {\\sin \\theta } )}^5}}}} d\\theta$ ....(i)<br><br>$\\Rightarrow I = \\int\\limits_0^{\\pi /2} {{{3\\sqrt {\\sin \\theta } } \\over {{{(\\sqrt {\\sin \\theta }  + \\sqrt {\\cos \\theta } )}^5}}}} d\\theta$ ....(ii)<br><br>[Using the property $\\int\\limits_0^a {f(x)dx = \\int\\limits_0^a {f(a - x)dx} }$]<br><br>Now, on adding integrals (i) and (ii), we get<br><br>$2I = \\int\\limits_0^{\\pi /2} {{3 \\over {{{(\\sqrt {\\sin \\theta }  + \\sqrt {\\cos \\theta } )}^4}}}} d\\theta$<br><br>$= \\int\\limits_0^{\\pi /2} {{{3{{\\sec }^2}\\theta } \\over {{{(1 + \\sqrt {\\tan \\theta } )}^4}}}} d\\theta$<br><br>Now, let $\\tan \\theta  = {t^2} \\Rightarrow {\\sec ^2}\\theta \\,d\\theta  = 2t\\,dt$<br><br>and at $\\theta  = {\\pi  \\over 2}$, t $\\to$ $\\infty$<br><br>and at $\\theta  = 0$, t $\\to$ 0<br><br>So, $2I = \\int_0^\\infty  {{{6\\,t\\,dt} \\over {{{(1 + t)}^4}}} = 6} \\int_0^\\infty  {{{t + 1 - 1} \\over {{{(t + 1)}^4}}}} dt$<br><br>$\\Rightarrow I = 3\\left[ {\\int_0^\\infty  {{{dt} \\over {{{(t + 1)}^3}}} - } \\int_0^\\infty  {{{dt} \\over {{{(t + 1)}^4}}}} } \\right]$<br><br>$= 3\\left[ { - {1 \\over {2{{(t + 1)}^2}}} + {1 \\over {3{{(t + 1)}^3}}}} \\right]_0^\\infty$<br><br>$\\Rightarrow I = 3\\left[ {{1 \\over 2} - {1 \\over 3}} \\right] = 3\\left( {{1 \\over 6}} \\right) = {1 \\over 2} \\Rightarrow I = 0.5$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "O5uAf6CRqVT99t9JFJ1kjnqc3xl": {
+  "id": "O5uAf6CRqVT99t9JFJ1kjnqc3xl",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2019-paper-2-offline",
+  "paperTitle": "JEE Advanced 2019 Paper 2 Offline",
+  "year": 2019,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Application of Derivatives",
+  "chapterId": "application-of-derivatives",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Maxima and Minima",
+  "topicId": "maxima-and-minima",
+  "concept": "Maxima and Minima",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let f : R $\\to$ R be given by<br><br>$f(x) = (x - 1)(x - 2)(x - 5)$. Define<br><br>$F(x) = \\int\\limits_0^x {f(t)dt}$, x > 0<br><br>Then which of the following options is/are correct?",
+  "options": [
+   {
+    "id": "A",
+    "text": "F(x) $\\ne$ 0 for all x $\\in$ (0, 5)"
+   },
+   {
+    "id": "B",
+    "text": "F has a local maximum at x = 2"
+   },
+   {
+    "id": "C",
+    "text": "F has two local maxima and one local minimum in (0, $\\infty$)"
+   },
+   {
+    "id": "D",
+    "text": "F has a local minimum at x = 1"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Given, f : R $\\to$ and<br><br>f(x) = (x $-$ 1)(x $-$ 2)(x $-$ 5)<br><br>Since, $F(x) = \\int_0^x {f(t)dt}$, x > 0<br><br>So, $F'(x) = f(x) = (x - 1)(x - 2)(x - 5)$<br><br>According to wavy curve method<br><br><img src=\"img/7ed5c29d19058e4d92b3.webp\"><br><br>F'(x) changes, it's sign from negative to positive at x = 1 and 5, so F(x) has minima at x = 1 and 5 and as F'(x) changes, it's sign from positive to negative at x = 2, so F(x) has maxima at x = 2.<br><br>$\\because$ $F'(2) = \\int\\limits_0^2 {f(t)dt = \\int\\limits_0^2 {({t^3} - 8{t^2}} }  + 17t - 10)dt$<br><br>$= \\left[ {{{{t^4}} \\over 4} - 8{{{t^3}} \\over 3} + 17{{{t^2}} \\over 2} - 10t} \\right]_0^2$<br><br>$= 4 - {{64} \\over 3} + 34 - 20 = 38 - {{124} \\over 3} =  - {{10} \\over 3}$<br><br>$\\because$ AT the point of maxima x = 2, the functional value F(2), = $- {{10} \\over 3}$, is negative for the interval, x $\\in$(0, 5), so F(x) $\\ne$ 0 for any value of x $\\in$(0, 5),<br><br>Hence, options (a), (b) and (d) are correct.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "ZFA9e2DJ8SnM50jkid1kjocxh2n": {
+  "id": "ZFA9e2DJ8SnM50jkid1kjocxh2n",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2019-paper-2-offline",
+  "paperTitle": "JEE Advanced 2019 Paper 2 Offline",
+  "year": 2019,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Trigonometric Functions & Equations",
+  "chapterId": "trigonometric-functions-and-equations",
+  "chapterGroup": "trigonometry",
+  "unit": "Trigonometry",
+  "topic": "General Solution and Principal Solution of the Equation",
+  "topicId": "general-solution-and-principal-solution-of-the-equation",
+  "concept": "General Solution and Principal Solution of the Equation",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let f(x) = sin($\\pi$ cos x) and g(x) = cos(2$\\pi$ sin x) be two functions defined for x > 0. Define the following sets whose elements are written in the increasing order :<br><br>X = {x : f(x) = 0}, Y = {x : f'(x) = 0}<br><br>Z = {x : g(x) = 0}, W = {x : g'(x) = 0}<br><br>List - I contains the sets X, Y, Z and W. List - II contains some information regarding these sets.<br><br><img src=\"img/142b34bf81290712704e.webp\"><br> Which of the following combinations is correct? ",
+  "options": [
+   {
+    "id": "A",
+    "text": "(II), (Q), (T)"
+   },
+   {
+    "id": "B",
+    "text": "(II), (R), (S)"
+   },
+   {
+    "id": "C",
+    "text": "(I), (P), (R)"
+   },
+   {
+    "id": "D",
+    "text": "(I), (Q), (U)"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "For, X = {x : f(x) = 0}, x > 0<br><br>Now, f(x) = 0<br><br>$\\Rightarrow$ sin($\\pi$ cos x) = 0, x > 0<br><br>$\\Rightarrow$ $\\pi$ cos x = n$\\pi$, n $\\in$ Integer.<br><br>$\\Rightarrow$ cos x = n<br><br>$\\Rightarrow$ cos x = $-$1, 0, 1<br><br>{$\\because$ cos x $\\in$[$-$1, 1]}\n\n<br/><br/>When cos x = ± 1$\\Rightarrow$ x = n$\\pi$\n<br/><br/>When cos x = 0 $\\Rightarrow$ x = (2n + 1)${{\\pi  \\over 2}}$\n<br><br>Hence, (i) $\\to$ (P), (Q)<br><br>For, Y = {x : f'(x) = 0}, x > 0<br><br>Now, f'(x) = 0<br><br>$\\Rightarrow$ $-$$\\pi$ sin x cos($\\pi$ cos x) = 0<br><br>$\\Rightarrow$ either sin x = 0 $\\Rightarrow$ x = n$\\pi$, n is an integer,<br><br>or cos($\\pi$ cos x) = 0<br><br>$\\Rightarrow$ $\\pi$ cos x = (2n + 1)${{\\pi  \\over 2}}$, n is an integer<br><br>$\\Rightarrow$ cos x = ${{{2n + 1} \\over 2}}$<br><br>$\\Rightarrow$ $\\cos x =  \\pm {1 \\over 2}$ {$\\because$ cos x $\\in$[$-$1, 1]}<br><br>$\\Rightarrow$ x = $2n\\pi  \\pm {\\pi  \\over 3}$ or $2n\\pi  \\pm {{2\\pi } \\over 3}$, n is an integer.<br><br>So, (ii) $\\to$ (Q), (T)<br><br>Hence, option (a) is correct.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "K899ycbaGRzul27tPC1kjo8mylm": {
+  "id": "K899ycbaGRzul27tPC1kjo8mylm",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2019-paper-2-offline",
+  "paperTitle": "JEE Advanced 2019 Paper 2 Offline",
+  "year": 2019,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Permutations and Combinations",
+  "chapterId": "permutations-and-combinations",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Circular Permutations",
+  "topicId": "circular-permutations",
+  "concept": "Circular Permutations",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 0.0,
+  "content": "Five persons A, B, C, D and E are seated in a circular arrangement. If each of them is given a hat of one of the three colours red, blue and green, then the number of ways of distributing the hats such that the persons seated in adjacent seats get different coloured hats is ............",
+  "options": [],
+  "correct": [],
+  "answer": "30",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 30
+  },
+  "solution": "<p>Given that no two persons sitting adjacent have hats of same colour. Also, hats of different colour cannot be used in 1 + 1 + 3 combination because any three hats cannot be of same colour.</p><p>So, only possible combination due to circular arrangement is 2 + 2 + 1.</p>So, there are following three cases of selecting hats are <br><br>2R + 2B + 1G or 2B + 2G + 1R or 2G + 2R + 1B.<br><br>To distribute these 5 hats first we will select a person which we can done in ${{}^5{C_1}}$ ways and distribute that hat which is one of it's colour. And, now the remaining four hats can be distributed in two ways. So, total ways will be 3 $\\times$ ${{}^5{C_1}}$ $\\times$ 2 = 3 $\\times$ 5 $\\times$ 2 = 30",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "giAxqNq7IsBxnhtC9j1kjo7ps2v": {
+  "id": "giAxqNq7IsBxnhtC9j1kjo7ps2v",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2019-paper-2-offline",
+  "paperTitle": "JEE Advanced 2019 Paper 2 Offline",
+  "year": 2019,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Permutations and Combinations",
+  "chapterId": "permutations-and-combinations",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Number of Combinations",
+  "topicId": "number-of-combinations",
+  "concept": "Number of Combinations",
+  "type": "integer",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 0.0,
+  "content": "Let |X| denote the number of elements in a set X. Let $S = \\{1, 2, 3, 4, 5, 6\\}$ be a sample space, where each element is equally likely to occur. If A and B are independent events associated with S, then the number of ordered pairs (A, B) such that 1 $\\le$ |B| < |A|, equals .............",
+  "options": [],
+  "correct": [],
+  "answer": "1523",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 1523
+  },
+  "solution": "Given sample space S = {1, 2, 3, 4, 5, 6} and let there are i elements in set A and j elements in set B.\n\n<br><br>Now, according to information 1 $\\le$ j < i $\\le$ 6. \n<br><br>When number of element in set B = 1 then number of elements in set A can be 2 or 3 or 4 or 5 or 6. Number of such pairs of A and B in this case\n<br><br>= ^{6}$C_{1}$[^{6}$C_{2}$ + ^{6}$C_{3}$ + ^{6}$C_{4}$ + ^{6}$C_{5}$ + ^{6}$C_{6}$]\n<br><br>When number of element in set B = 2 then number of elements in set A can be 3 or 4 or 5 or 6. Number of such pairs of A and B in this case\n<br><br>= ^{6}$C_{2}$[ ^{6}$C_{3}$ + ^{6}$C_{4}$ + ^{6}$C_{5}$ + ^{6}$C_{6}$]\n<br><br>When number of element in set B = 3 then number of elements in set A can be 4 or 5 or 6. Number of such pairs of A and B in this case\n<br><br>= ^{6}$C_{3}$[ ^{6}$C_{4}$ + ^{6}$C_{5}$ + ^{6}$C_{6}$]\n<br><br>When number of element in set B = 4 then number of elements in set A can be 5 or 6. Number of such pairs of A and B in this case\n<br><br>= ^{6}$C_{4}$[ ^{6}$C_{5}$ + ^{6}$C_{6}$]\n<br><br>When number of element in set B = 5 then number of elements in set A can be 6. Number of such pairs of A and B in this case\n<br><br>= ^{6}$C_{5}$[ ^{6}$C_{6}$]\n\n<br><br>So, total number of ways of choosing sets A and B<br><br> =  ^{6}$C_{1}$[^{6}$C_{2}$ + ^{6}$C_{3}$ + ^{6}$C_{4}$ + ^{6}$C_{5}$ + ^{6}$C_{6}$]\n<br><br>+ ^{6}$C_{2}$[ ^{6}$C_{3}$ + ^{6}$C_{4}$ + ^{6}$C_{5}$ + ^{6}$C_{6}$]\n<br><br>+ ^{6}$C_{3}$[ ^{6}$C_{4}$ + ^{6}$C_{5}$ + ^{6}$C_{6}$]\n<br><br>+ ^{6}$C_{4}$[ ^{6}$C_{5}$ + ^{6}$C_{6}$]\n<br><br>+ ^{6}$C_{5}$[ ^{6}$C_{6}$]\n<br><br>= Sum of all possible products of two terms from \n<br><br>^{6}$C_{1}$, ^{6}$C_{2}$, ^{6}$C_{3}$, ......., ^{6}$C_{6}$ = p(Assume)\n<br><br>Now we know,\n<br><br>(^{6}$C_{1}$ + ^{6}$C_{2}$ + .....+ ^{6}$C_{6}$)^{2} \n<br><br>= [ (^{6}$C_{1}$)^{2} + (^{6}$C_{2}$)^{2}+ ....+ (^{6}$C_{6}$)^{2}] + 2[^{6}$C_{1}^{6}C_{2}$ + ^{6}$C_{1}^{6}C_{3}$ + ... +^{6}$C_{1}^{6}C_{6}$\n<br><br>+ ^{6}$C_{2}^{6}C_{3}$ + ^{6}$C_{2}^{6}C_{4}$ + ... +^{6}$C_{2}^{6}C_{6}$+ ....+ ^{6}$C_{5}^{6}C_{6}$]\n<br><br>$\\Rightarrow$ (^{6}$C_{1}$ + ^{6}$C_{2}$ + .....+ ^{6}$C_{6}$)^{2} \n<br><br>= [ (^{6}$C_{1}$)^{2} + (^{6}$C_{2}$)^{2}+ ....+ (^{6}$C_{6}$)^{2}] + 2(p)\n<br><br>$\\Rightarrow$ ($2^{6}$ - ^{6}$C_{0}$)^{2} = [ ^{12}$C_{6}$ - (^{6}$C_{0}$)^{2} ] + 2p\n\n<br><br>$\\Rightarrow$ p $= {{{{({2^6} - 1)}^2} - ({}^{12}{C_6} - 1)} \\over 2}$<br><br>$= {{{{(63)}^2} - {{12!} \\over {6!6!}} + 1} \\over 2}$<br><br>$= {{3969 - 924 + 1} \\over 2} = {{3046} \\over 2} = 1523$\n<br><br><b>Note :</b>\n<br><br>(^{n}$C_{0}$ + ^{n}$C_{1}$ + .....+ ^{n}$C_{n}$)^{2}\n<br><br>= (^{n}$C_{0}$)^{2} + (^{n}$C_{1}$)^{2}+ ....+ (^{n}$C_{n}$)^{2} + 2[ ^{n}$C_{0}^{n}C_{1}$ + ^{n}$C_{0}^{n}C_{2}$ + ... +^{n}$C_{0}^{n}C_{n}$\n<br><br>+ ^{n}$C_{1}^{n}C_{2}$ + ^{n}$C_{1}^{n}C_{3}$ + ... + ^{n}$C_{1}^{n}C_{n}$\n<br><br>+ ^{n}$C_{2}^{n}C_{3}$ + ^{n}$C_{2}^{n}C_{4}$ + ... +^{n}$C_{2}^{n}C_{n}$+ ....+ ^{n}$C_{n - 1}^{n}C_{n}$]\n<br><br>$\\Rightarrow$ ($2^{n}$)^{2} = ^{2n}$C_{n}$ + 2(Sum of all possible products of two terms from \n<br><br>^{n}$C_{1}$, ^{n}$C_{2}$, ^{n}$C_{3}$, ......., ^{n}$C_{n}$)",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "Pz2TUISVJq3S2wPDz91kjocfn0s": {
+  "id": "Pz2TUISVJq3S2wPDz91kjocfn0s",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2019-paper-2-offline",
+  "paperTitle": "JEE Advanced 2019 Paper 2 Offline",
+  "year": 2019,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Trigonometric Functions & Equations",
+  "chapterId": "trigonometric-functions-and-equations",
+  "chapterGroup": "trigonometry",
+  "unit": "Trigonometry",
+  "topic": "Solving Trigonometric Equations",
+  "topicId": "solving-trigonometric-equations",
+  "concept": "Solving Trigonometric Equations",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let f(x) = sin($\\pi$ cos x) and g(x) = cos(2$\\pi$ sin x) be two functions defined for x > 0. Define the following sets whose elements are written in the increasing order:<br><br>X = {x : f(x) = 0}, Y = {x : f'(x) = 0}<br><br>Z = {x : g(x) = 0}, W = {x : g'(x) = 0}<br><br>List - I contains the sets X, Y, Z and W. List - II contains some information regarding these sets.<br><br><img src=\"img/142b34bf81290712704e.webp\"><br><br>Which of the following is the only CORRECT combination?",
+  "options": [
+   {
+    "id": "A",
+    "text": "(IV), (P), (R), (S)"
+   },
+   {
+    "id": "B",
+    "text": "(III), (P), (Q), (U)"
+   },
+   {
+    "id": "C",
+    "text": "(III), (R), (U)"
+   },
+   {
+    "id": "D",
+    "text": "(IV), (Q), (T)"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "For Z = {x : g(x) = 0}, x > 0<br><br>$\\because$ g(x) = cos(2$\\pi$ sin x) = 0<br><br>$\\Rightarrow$ $2\\pi \\sin x = (2n + 1){\\pi  \\over 2},\\,n \\in$ Integer<br><br>$\\Rightarrow$ $\\sin x =  - {3 \\over 4}, - {1 \\over 4},{1 \\over 4},{3 \\over 4}$ [$\\because$ sin x $\\in$ [$-$1, 1]]<br><br>here values of sin x, $- {3 \\over 4}, - {1 \\over 4},{1 \\over 4},{3 \\over 4}$ are in an A.P. but corresponding values of x are not in an AP so, (iii) $\\to$ R.<br><br>For W = {x : g'(x) = 0}, x > 0<br><br>So, g'(x) = $-$2 $\\pi$ cos x sin(2$\\pi$ sin x) = 0<br><br>$\\Rightarrow$ either cos x = 0 or sin(2$\\pi$ sin x) = 0<br><br>$\\Rightarrow$ either $x = (2n + 1){\\pi  \\over 2}$ or 2$\\pi$ sin x = n$\\pi$, n$\\in$ Integers.<br><br>$\\because$ $2\\pi \\sin x = nx$<br><br>$\\Rightarrow$ $\\sin x = {n \\over 2} =  - 1, - {1 \\over 2},0,{1 \\over 2},1$ {$\\because$ sin x $\\in$[$-$1, 1)}<br><br>$\\because$ $x = n\\pi ,\\,(2n + 1){\\pi  \\over 2}$ or $x = n\\pi  + {( - 1)^n}\\left( { \\pm {\\pi  \\over 6}} \\right)$<br><br>$\\Rightarrow$ (iv) $\\to$ P, R, S<br><br>Hence, option (a) is correct.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "oZ9GEOFpxm0iEm69rI1kjobmcq4": {
+  "id": "oZ9GEOFpxm0iEm69rI1kjobmcq4",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2019-paper-2-offline",
+  "paperTitle": "JEE Advanced 2019 Paper 2 Offline",
+  "year": 2019,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Inverse Trigonometric Functions",
+  "chapterId": "inverse-trigonometric-functions",
+  "chapterGroup": "trigonometry",
+  "unit": "Trigonometry",
+  "topic": "Principal Value of Inverse Trigonometric Functions",
+  "topicId": "principal-value-of-inverse-trigonometric-functions",
+  "concept": "Principal Value of Inverse Trigonometric Functions",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 0.0,
+  "content": "The value of <br><br>${\\sec ^{ - 1}}\\left( \\matrix{   {1 \\over 4}\\sum\\limits_{k = 0}^{10} {\\sec \\left( {{{7\\pi } \\over {12}} + {{k\\pi } \\over 2}} \\right)}    \\sec \\left( {{{7\\pi } \\over {12}} + {{(k + 1)\\pi } \\over 2}} \\right) \\hfill \\cr}  \\right)$<br><br>in the interval $\\left[ { - {\\pi  \\over 4},\\,{{3\\pi } \\over 4}} \\right]$ equals ..........",
+  "options": [],
+  "correct": [],
+  "answer": "0",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 0
+  },
+  "solution": "$\\sum\\limits_{k = 0}^{10} {\\sec \\left( {{{7\\pi } \\over {12}} + {{k\\pi } \\over 2}} \\right)} \\sec \\left( {{{7\\pi } \\over {12}} + {{(k + 1)\\pi } \\over 2}} \\right)$<br><br>= $\\sum\\limits_{k = 0}^{10} {{1 \\over {\\cos \\left( {{{7\\pi } \\over {12}} + {{k\\pi } \\over 2}} \\right)\\cos \\left( {{{7\\pi } \\over {12}} + {{(k + 1)\\pi } \\over 2}} \\right)}}}$<br><br>= $\\sum\\limits_{k = 0}^{10} {{{\\sin \\left[ {\\left( {{{7\\pi } \\over {12}} + {{(k + 1)\\pi } \\over 2}} \\right) - \\left( {{{7\\pi } \\over {12}} + {{k\\pi } \\over 2}} \\right)} \\right]} \\over {\\cos \\left( {{{7\\pi } \\over {12}} + {{k\\pi } \\over 2}} \\right)\\cos \\left( {{{7\\pi } \\over {12}} + {{(k + 1)\\pi } \\over 2}} \\right)}}}$<br><br>$\\because$ $\\left[ {{{7\\pi } \\over {12}} + {{(k + 1)\\pi } \\over 2} - \\left( {{{7\\pi } \\over {12}} + {{k\\pi } \\over 2}} \\right) = {\\pi  \\over 2}\\,and\\,sin{\\pi  \\over 2} = 1} \\right]$<br/><br/>$\\sum\\limits_{k = 0}^{10} {{\\matrix{   \\sin \\left( {{{7\\pi } \\over {12}} + {{\\left( {k + 1} \\right)\\pi } \\over 2}} \\right)\\cos \\left( {{{7\\pi } \\over {12}} + {{k\\pi } \\over 2}} \\right) \\hfill \\cr     - \\sin \\left( {{{7\\pi } \\over {12}} + {{k\\pi } \\over 2}} \\right)\\cos \\left( {{{7\\pi } \\over {12}} + {{\\left( {k + 1} \\right)\\pi } \\over 2}} \\right) \\hfill \\cr}  \\over {\\cos \\left( {{{7\\pi } \\over {12}} + {{k\\pi } \\over 2}} \\right)\\cos \\left( {{{7\\pi } \\over {12}} + {{\\left( {k + 1} \\right)\\pi } \\over 2}} \\right)}}}$<br><br>= $\\sum\\limits_{k = 0}^{10} {\\left[ {\\tan \\left( {{{7\\pi } \\over {12}} + {{(k + 1)\\pi } \\over 2}} \\right) - \\tan \\left( {{{7\\pi } \\over {12}} + {{k\\pi } \\over 2}} \\right)} \\right]}$<br><br>= $\\tan \\left( {{{7\\pi } \\over {12}} + {\\pi  \\over 2}} \\right) - \\tan \\left( {{{7\\pi } \\over {12}}} \\right) + \\tan \\left( {{{7\\pi } \\over {12}} + {{2\\pi } \\over 2}} \\right) - \\tan \\left( {{{7\\pi } \\over {12}} + {\\pi  \\over 2}} \\right)$ ....$+ \\tan \\left( {{{7\\pi } \\over {12}} + {{11\\pi } \\over 2}} \\right) - \\tan \\left( {{{7\\pi } \\over {12}} + {{10\\pi } \\over 2}} \\right)$<br><br>= $\\tan \\left( {{{7\\pi } \\over {12}} + {{11\\pi } \\over 2}} \\right) - \\tan {{7\\pi } \\over {12}} = \\tan {{7\\pi } \\over {12}} + \\cot {\\pi  \\over {12}}$<br><br>= ${1 \\over {\\sin {\\pi  \\over {12}}\\cos {\\pi  \\over {12}}}} = {2 \\over {\\sin {\\pi  \\over 6}}} = 4$<br><br>So, ${\\sec ^{ - 1}}\\left( {{1 \\over 4}\\sum\\limits_{k = 0}^{10} {\\sec \\left( {{{7\\pi } \\over {12}} + {{k\\pi } \\over 2}} \\right)\\sec \\left( {{{7\\pi } \\over {12}} + {{(k + 1)\\pi } \\over 2}} \\right)} } \\right)$<br><br>= ${\\sec ^{ - 1}}$ (1) = 0",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "XFVkZxgyyVQmaVE2OX1kjnrao5b": {
+  "id": "XFVkZxgyyVQmaVE2OX1kjnrao5b",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2019-paper-2-offline",
+  "paperTitle": "JEE Advanced 2019 Paper 2 Offline",
+  "year": 2019,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Application of Derivatives",
+  "chapterId": "application-of-derivatives",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Maxima and Minima",
+  "topicId": "maxima-and-minima",
+  "concept": "Maxima and Minima",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let, $f(x) = {{\\sin \\pi x} \\over {{x^2}}}$, x > 0<br><br>Let $x_{1}$ < x_{2} < x_{3} < ... < x_{n} < ... be all the points of local maximum of f and y_{1} < y_{2} < y_{3} < ... < y_{n} < ... be all the points of local minimum of f.<br><br>Then which of the following options is/are correct?",
+  "options": [
+   {
+    "id": "A",
+    "text": "$|{x_n} - {y_n}|\\, > 1$ for every n"
+   },
+   {
+    "id": "B",
+    "text": "${x_{n + 1}} - {x_n}\\, > 2$ for every n"
+   },
+   {
+    "id": "C",
+    "text": "$x_{1}$ < $y_{1}$"
+   },
+   {
+    "id": "D",
+    "text": "${x_n} \\in \\left( {2n,\\,2n + {1 \\over 2}} \\right)$ for every n"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Given, $f(x) = {{\\sin (\\pi x)} \\over {{x^2}}}$, x > 0<br><br>$\\Rightarrow f'(x) = {{{x^2}\\pi cos(\\pi x) - 2x\\sin (\\pi x)} \\over {{x^4}}}$<br><br>$= {{2x\\cos (\\pi x)\\left[ {{{x\\pi } \\over 2} - \\tan (\\pi x)} \\right]} \\over {{x^4}}}$<br><br>$= {{2\\cos (\\pi x)\\left[ {{{x\\pi } \\over 2} - \\tan (\\pi x)} \\right]} \\over {{x^3}}}$<br><br>Since, for maxima and minima of f(x), f'(x) = 0<br><br>$\\cos (\\pi x) = 0$ or $\\tan (\\pi x) = {{\\pi x} \\over 2}$, (as x > 0)<br><br>$\\because$ $\\cos (\\pi x) \\ne 0 \\Rightarrow \\tan (\\pi x) = {{\\pi x} \\over 2}$<br><br> <img src=\"img/e62316c5804b8cf386ea.webp\"> <br><br>$\\because$ $f'(P_1^ - ) < 0$ and $f'(P_1^ + ) > 0$<br><br>$\\Rightarrow$ $x = {P_1} \\in \\left( {1,{3 \\over 2}} \\right)$<br><br>is point of local minimum.<br><br>$\\because$ $f'(P_2^ - ) > 0$ and $f'(P_2^ + ) < 0$<br><br>$\\Rightarrow x = {P_2} \\in \\left( {2,{5 \\over 2}} \\right)$<br><br>is point of local maximum.<br><br>From the graph, for points of maxima $x_{1}$, $x_{2}$, $x_{3}$ .... it is clear that<br><br>${5 \\over 2} - {x_1} > {9 \\over 2} - {x_2} > {{13} \\over 2} - {x_3} > {{17} \\over 2} - {x_4}$ .......<br><br>$\\Rightarrow {x_{n + 1}} - {x_n} > 2$, $\\forall \\,n$.<br><br>From the graph for points of minima $y_{1}$, $y_{2}$, $y_{3}$ ....., it is clear that<br><br>${3 \\over 2} - {y_1} > {5 \\over 2} - {x_1} > {7 \\over 2} - {y_2} > {9 \\over 2} - {x_2}$ ........<br><br>$|{x_n} - {y_n}|\\, > 1$, $\\forall \\,n$ and $x_{1}$ > ($y_{1}$ + 1)<br><br>And ${x_1} \\in \\left( {2,\\,{5 \\over 2}} \\right)$, ${x_2} \\in \\left( {4,\\,{9 \\over 2}} \\right)$, ${x_3} \\in \\left( {6,\\,{{13} \\over 2}} \\right)$ ..........<br><br>$\\Rightarrow$ ${x_n} \\in \\left( {2n,2n + \\,{1 \\over 2}} \\right)$, $\\forall \\,n$.<br><br>Hence, options (a), (b) and (d) are correct.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "7GVPTaqCZlmGoTUzZ11kjo6znph": {
+  "id": "7GVPTaqCZlmGoTUzZ11kjo6znph",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2019-paper-2-offline",
+  "paperTitle": "JEE Advanced 2019 Paper 2 Offline",
+  "year": 2019,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Vector Algebra",
+  "chapterId": "vector-algebra",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Scalar or Dot Product of Two Vectors and Its Applications",
+  "topicId": "scalar-or-dot-product-of-two-vectors-and-its-applications",
+  "concept": "Scalar or Dot Product of Two Vectors and Its Applications",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 0.0,
+  "content": "Let $\\overrightarrow a = 2\\widehat i + \\widehat j - \\widehat k$ and $\\overrightarrow b = \\widehat i + 2\\widehat j + \\widehat k$ be two vectors. Consider a vector c = $\\alpha$$\\overrightarrow a$ + $\\beta$$\\overrightarrow b$, $\\alpha$, $\\beta$ $\\in$ R. If the projection of $\\overrightarrow c$ on the vector ($\\overrightarrow a$ + $\\overrightarrow b$) is $3\\sqrt 2$, then the<br/> minimum value of ($\\overrightarrow c$ $-$($\\overrightarrow a$ $\\times$ $\\overrightarrow b$)).$\\overrightarrow c$ equals ................",
+  "options": [],
+  "correct": [],
+  "answer": "18",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 18
+  },
+  "solution": "Given vectors $\\overrightarrow a$$= 2\\widehat i + \\widehat j - \\widehat k$<br><br>and $\\overrightarrow b = \\widehat i + 2\\widehat j + \\widehat k$<br><br>So, $\\overrightarrow a + \\overrightarrow b = 3\\widehat i + 3\\widehat j \\Rightarrow |\\overrightarrow a + \\overrightarrow b| = 3\\sqrt 2$<br><br>Since, it is given that projection of $\\overrightarrow c$ = $\\alpha $a + $\\beta $b on the vector ($\\overrightarrow a$ + $\\overrightarrow b$) is $3\\sqrt 2$, then <br><br>${{(\\overrightarrow a  + \\overrightarrow b ).\\overrightarrow c } \\over {|\\overrightarrow a + \\overrightarrow b|}} = 3\\sqrt 2$<br><br>$\\Rightarrow (\\overrightarrow a + \\overrightarrow b).(\\alpha \\overrightarrow a + \\beta \\overrightarrow b) = 18$<br><br>$\\Rightarrow \\alpha (\\overrightarrow a.\\overrightarrow a) + \\beta (\\overrightarrow a.\\overrightarrow b) + \\alpha (\\overrightarrow b.\\overrightarrow a) + \\beta (\\overrightarrow a.\\overrightarrow b) = 18$<br><br>$\\Rightarrow 6\\alpha  + 3\\beta  + 3\\alpha  + 6\\beta  = 18$<br><br>$\\Rightarrow 9\\alpha  + 9\\beta  = 18 \\Rightarrow (\\alpha  + \\beta ) = 2$ .....(i)<br><br>Now, for minimum value of <br><br>($\\overrightarrow c$ $-$($\\overrightarrow a$ $\\times$ $\\overrightarrow b$)).$\\overrightarrow c$<br><br>$= (\\alpha \\overrightarrow a + \\beta \\overrightarrow b - (\\overrightarrow a \\times \\overrightarrow b)).(\\alpha \\overrightarrow a + \\beta \\overrightarrow b)$<br><br>$= {\\alpha ^2}(\\overrightarrow a.\\overrightarrow a) + \\alpha \\beta (\\overrightarrow a.\\overrightarrow b) + \\alpha \\beta (\\overrightarrow a.\\overrightarrow b) + {\\beta ^2}(\\overrightarrow b.\\overrightarrow b)$<br><br>[$\\because$ ($\\overrightarrow a$ $\\times$ $\\overrightarrow b$) . $\\overrightarrow a$ = 0 = ($\\overrightarrow a$$\\times$ $\\overrightarrow b$) . $\\overrightarrow b$]<br><br>$6{\\alpha ^2} + 6\\alpha \\beta  + 6{\\beta ^2} = 6({\\alpha ^2} + {\\beta ^2} + \\alpha \\beta )$<br><br>$= 6\\,[{(\\alpha  + \\beta )^2} - \\alpha \\beta ] = 6\\,[4 - \\alpha \\beta ]$<br><br>$= 6\\,[4 - \\alpha (2 - \\alpha )]$<br><br>$= 6\\,[4 - 2\\alpha  + {\\alpha ^2}]$\n<br/><br/>Let f ( $\\alpha$) = $4 - 2\\alpha  + {\\alpha ^2}$\n<br/><br/>f′( $\\alpha$) = –2 + 2$\\alpha$\n<br/><br/>At maximum and minimum f′( $\\alpha$) = 0\n<br/><br/>$\\Rightarrow$ –2 + 2$\\alpha$ $\\Rightarrow$ $\\alpha$ = 1\n<br/><br/>f′'( $\\alpha$) = 2 (+ve)\n\n<br/><br/>Therefore, minimum value of $4 - 2\\alpha  + {\\alpha ^2}$ is (4 – 2 + 1) = 3.\n<br><br>$\\therefore$ The minimum value of<br><br>$6(4 - 2\\alpha  + {\\alpha^2}) = 6(3) = 18$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "PSnauNeOb6iaRPEvB41kjnpusqc": {
+  "id": "PSnauNeOb6iaRPEvB41kjnpusqc",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2019-paper-2-offline",
+  "paperTitle": "JEE Advanced 2019 Paper 2 Offline",
+  "year": 2019,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Trigonometric Functions & Equations",
+  "chapterId": "trigonometric-functions-and-equations",
+  "chapterGroup": "trigonometry",
+  "unit": "Trigonometry",
+  "topic": "Addition and Subtraction Formula",
+  "topicId": "addition-and-subtraction-formula",
+  "concept": "Addition and Subtraction Formula",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "For non-negative integers n, let<br><br>$f(n) = {{\\sum\\limits_{k = 0}^n {\\sin \\left( {{{k + 1} \\over {n + 2}}\\pi } \\right)} \\sin \\left( {{{k + 2} \\over {n + 2}}\\pi } \\right)} \\over {\\sum\\limits_{k = 0}^n {{{\\sin }^2}\\left( {{{k + 1} \\over {n + 2}}\\pi } \\right)} }}$<br><br>Assuming $cos^{-1}$ x takes values in [0, $\\pi$], which of the following options is/are correct?",
+  "options": [
+   {
+    "id": "A",
+    "text": "If $\\alpha$ = tan($cos^{-1}$ f(6)), then $\\alpha$^{2} + 2$\\alpha$ $-$1 = 0"
+   },
+   {
+    "id": "B",
+    "text": "$f(4) = {{\\sqrt 3 } \\over 2}$"
+   },
+   {
+    "id": "C",
+    "text": "sin(7 $cos^{-1}$ f(5)) = 0"
+   },
+   {
+    "id": "D",
+    "text": "$\\mathop {\\lim }\\limits_{n \\to \\infty } \\,f(n) = {1 \\over 2}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "It is given, that for non-negative integers 'n',<br><br>$f(n) = {{\\sum\\limits_{k = 0}^n {\\sin \\left( {{{k + 1} \\over {n + 2}}\\pi } \\right)} \\sin \\left( {{{k + 2} \\over {n + 2}}\\pi } \\right)} \\over {\\sum\\limits_{k = 0}^n {{{\\sin }^2}\\left( {{{k + 1} \\over {n + 2}}\\pi } \\right)} }}$\n<br/><br/>$= {{\\sum\\limits_{k = 0}^n {\\left( {\\cos {\\pi  \\over {n + 2}} - \\cos \\left( {{{2k + 3} \\over {n + 2}}\\pi } \\right)} \\right)} } \\over {\\sum\\limits_{k = 0}^n {\\left( {1 - \\cos \\left( {{{2k + 2} \\over {n + 2}}\\pi } \\right)} \\right)} }}$<br><br>[$\\because$ $2\\sin A\\sin B = \\cos (A - B) - \\cos (A + B)\\,and\\,2si{n^2}A = 1 - \\cos 2A$]<br><br>$={{\\left( {\\cos \\left( {{\\pi  \\over {n + 2}}} \\right)} \\right)\\sum\\limits_{k = 0}^n {1 - \\left\\{ {\\cos {{3\\pi } \\over {n + 2}} + \\cos {{5\\pi } \\over {n + 2}} + \\cos {{7\\pi } \\over {n + 2}} + ... + \\cos \\left( {{{2n + 3} \\over {n + 2}}\\pi } \\right)} \\right\\}} } \\over {\\sum\\limits_{k = 0}^n {1 - \\left\\{ {\\cos {{2\\pi } \\over {n + 2}} + \\cos {{4\\pi } \\over {n + 2}} + \\cos {{6\\pi } \\over {n + 2}} + ... + \\cos \\left( {{{2n + 2} \\over {n + 2}}\\pi } \\right)} \\right\\}} }}$<br><br>$={{(n + 1)\\cos \\left( {{\\pi  \\over {n + 2}}} \\right) - {{\\sin \\left( {{{n\\pi } \\over {n + 2}}} \\right)} \\over {\\sin \\left( {{\\pi  \\over {n + 2}}} \\right)}}\\cos \\left( {{{n + 3} \\over {n + 2}}\\pi } \\right)} \\over {(n + 1) - {{\\sin \\left( {{{n\\pi } \\over {n + 2}}} \\right)} \\over {\\sin \\left( {{\\pi  \\over {n + 2}}} \\right)}}\\cos \\left( {{{n + 3} \\over {n + 2}}\\pi } \\right)}}$<br><br>[$\\because$ $\\cos (\\alpha ) + \\cos (\\alpha  + \\beta ) + cos(\\alpha  + 2\\beta ) + ... + cos(\\alpha  + (n - 1)\\beta ) = {{\\sin \\left( {{{n\\beta } \\over 2}} \\right)} \\over {\\sin \\left( {{\\beta  \\over 2}} \\right)}}\\cos \\left. {\\left( {{{2\\alpha  + (n - 1)\\beta } \\over 2}} \\right)} \\right]$<br><br>$= {{(n + 1)\\cos \\left( {{\\pi  \\over {n + 2}}} \\right) - {{\\sin \\left( {\\pi  - {\\pi  \\over {n + 2}}} \\right)} \\over {\\sin \\left( {{\\pi  \\over {n + 2}}} \\right)}}\\cos \\left( {\\pi  + {\\pi  \\over {n + 2}}} \\right)} \\over {(n + 1) - {{\\sin \\left( {\\pi  - {\\pi  \\over {n + 2}}} \\right)} \\over {\\sin \\left( {{\\pi  \\over {n + 2}}} \\right)}}\\cos (\\pi )}}$<br><br>$= {{(n + 1)\\cos \\left( {{\\pi  \\over {n + 2}}} \\right) + {{\\sin \\left( {{\\pi  \\over {n + 2}}} \\right)} \\over {\\sin \\left( {{\\pi  \\over {n + 2}}} \\right)}}\\cos \\left( {{\\pi  \\over {n + 2}}} \\right)} \\over {(n + 1) + {{\\sin \\left( {{\\pi  \\over {n + 2}}} \\right)} \\over {\\sin \\left( {{\\pi  \\over {n + 2}}} \\right)}}}}$<br><br>$= {{(n + 2)\\cos \\left( {{\\pi  \\over {n + 2}}} \\right)} \\over {(n + 2)}} = \\cos \\left( {{\\pi  \\over {n + 2}}} \\right)$<br><br>$\\Rightarrow f(n) = \\cos \\left( {{\\pi  \\over {n + 2}}} \\right)$<br><br>Now, $f(6) = \\cos \\left( {{\\pi  \\over 8}} \\right)$<br><br>$\\because$ $\\alpha  = \\tan ({\\cos ^{ - 1}}f((6))) = \\tan \\left( {{\\pi  \\over 8}} \\right)$<br><br>$\\left\\{ \\matrix{   {\\cos ^{ - 1}}\\cos x = x \\hfill \\cr    if\\,x \\in \\left( {0,\\,{\\pi  \\over 2}} \\right) \\hfill \\cr}  \\right\\}$\n<br><br>$= \\sqrt 2  - 1$<br><br>$\\Rightarrow (\\alpha  + 1) = \\sqrt 2  \\Rightarrow {(\\alpha  + 1)^2} = 2 \\Rightarrow {\\alpha ^2} + 2\\alpha  + 1 = 2$<br><br>$\\Rightarrow {\\alpha ^2} + 2\\alpha  - 1 = 0$<br><br>Now, $f(4) = \\cos \\left( {{\\pi  \\over {4 + 2}}} \\right) = \\cos \\left( {{\\pi  \\over 6}} \\right) = {{\\sqrt 3 } \\over 2}$,<br><br>Now, $\\sin (7{\\cos ^{ - 1}}f(5)) = \\sin \\left( {7{{\\cos }^{ - 1}}\\left( {\\cos \\left( {{\\pi  \\over {5 + 2}}} \\right)} \\right)} \\right) = \\sin \\left( {7\\left( {{\\pi  \\over 7}} \\right)} \\right) = \\sin \\pi  = 0$<br><br>and Now, $\\mathop {\\lim }\\limits_{n \\to \\infty } f(x) = \\mathop {\\lim }\\limits_{n \\to \\infty } \\cos {\\pi  \\over {n + 2}} = \\cos 0 = 1$<br><br>Hence, options (a), (b) and (c) are correct.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ }
+}

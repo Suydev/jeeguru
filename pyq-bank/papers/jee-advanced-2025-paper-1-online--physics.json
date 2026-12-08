@@ -1,0 +1,718 @@
+{
+ "mb0drf8z": {
+  "id": "mb0drf8z",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2025-paper-1-online",
+  "paperTitle": "JEE Advanced 2025 Paper 1 Online",
+  "year": 2025,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Heat and Thermodynamics",
+  "chapterId": "heat-and-thermodynamics",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Heat Transfer",
+  "topicId": "heat-transfer",
+  "concept": "Heat Transfer",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "<p>Two identical plates P and Q , radiating as perfect black bodies, are kept in vacuum at constant absolute temperatures $\\mathrm{T}_{\\mathrm{P}}$ and $\\mathrm{T}_{\\mathrm{Q}}$, respectively, with $\\mathrm{T}_{\\mathrm{Q}}<\\mathrm{T}_{\\mathrm{P}}$, as shown in Fig. 1. The radiated power transferred per unit area from P to Q is $W_0$. Subsequently, two more plates, identical to P and Q , are introduced between P and Q, as shown in Fig. 2. Assume that heat transfer takes place only between adjacent plates. If the power transferred per unit area in the direction from $P$ to $Q$ (Fig. 2) in the steady state is $W_S$, then the ratio $\\frac{W_0}{W_S}$ is ________.</p>\n<img src=\"img/d5174184d62feeea47fe.webp\">",
+  "options": [],
+  "correct": [],
+  "answer": "3",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 3
+  },
+  "solution": "<img src=\"img/60e2936a2f0d885da09f.webp\">\n<p>Since the plates are blackbodies, they emit radiation according to the Stefan-Boltzmann law. The power emitted per unit area by a blackbody is given by.</p>\n<p>$P=\\sigma T^4 .$</p>\n<p>Where, $\\sigma=$ Stefan - Boltzmann constant</p>\n<p>$\\sigma=5.67 \\times 10^{-8} \\mathrm{W} / \\mathrm{m}^2 \\mathrm{k}^4$</p>\n<p> When two blackbodies face each other, the net power transfer per unit area from $P$ to $Q=$ power emitted by $P$ toward $Q$ - power emitted by $Q$ toward $P$</p>\n<p>So,</p>\n<p>$W_0=\\sigma T_p^4-\\dot{\\sigma} T_a^4=\\sigma\\left(T_p^4-T_a^4\\right)\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)$</p>\n<p>After introducing two additional plates: assuming temperature $T_1$ and $T_2$ for these plates.</p>\n<p>In the steady state, the power transfer per unit area through each interface (From $P$ to plate $1,1 \\rightarrow 2,2 \\rightarrow Q$ ) must be same, because there is no accumulation of energy in the intermediate plates.</p>\n<p>So</p>\n<p>$\\begin{aligned} & \\sigma\\left(T_p^4-T_1^4\\right)=W_S \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(ii)\\\\ & \\sigma\\left(T_1^4-T_2^4\\right)=W_S \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(iii)\\end{aligned}$</p>\n<p>and $\\sigma\\left(T_2^4-T_a^4\\right)=W_S\\,\\,\\,\\,...(iv)$</p>\n<p>by adding $e q^n$ (2), (3) and (4),</p>\n<p>$\\begin{aligned} & \\sigma\\left(T_p^4-T _1^4+T_1^4-T_2^4+T_2^4-T_Q^4\\right)=3 W_S \\\\ \\Rightarrow & \\sigma\\left(T_p^4-T_Q^4\\right)=3 W_S \\\\ \\Rightarrow & W_0=3 W_S \\\\ & \\Rightarrow \\frac{W_0}{W_S}=3 \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mb0dnf8u": {
+  "id": "mb0dnf8u",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2025-paper-1-online",
+  "paperTitle": "JEE Advanced 2025 Paper 1 Online",
+  "year": 2025,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Simple Harmonic Motion",
+  "chapterId": "simple-harmonic-motion",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Simple Harmonic Motion",
+  "topicId": "simple-harmonic-motion",
+  "concept": "Simple Harmonic Motion",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "A person sitting inside an elevator performs a weighing experiment with an object of mass 50 kg . Suppose that the variation of the height $y$ (in m ) of the elevator, from the ground, with time $t$ (in s) is given by $y=8\\left[1+\\sin \\left(\\frac{2 \\pi t}{T}\\right)\\right]$, where $T=40 \\pi \\mathrm{~s}$. Taking acceleration due to gravity, $g=10$ $\\mathrm{m} / \\mathrm{s}^2$, the maximum variation of the object's weight (in N ) as observed in the experiment is ___________.",
+  "options": [],
+  "correct": [],
+  "answer": "2",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 2
+  },
+  "solution": "<p>Here, we will use the formula for apparent weight in elevator as the elevator has some acceleration.</p>\n<p>The normal force (apparent weight) adjusts for the elevations acceleration</p>\n<p>relative to gravity.</p>\n<p>Apparent weight: $w=m(g+a)$, where $a$ is the elevator's acceleration.</p>\n<p>Here, elevator's position, $y$ is given so we can find elevator's acceleration using</p>\n<p>$a=\\frac{d^2 y}{d t^2}$</p>\n<p>Given, $m=50 \\mathrm{~kg}$</p>\n<p>$\\begin{aligned} & \\text { and } y=8\\left[1+\\sin \\left(\\frac{2 \\pi t}{T}\\right)\\right] \\\\ & T=40 \\pi \\mathrm{~s} . \\\\ & \\Rightarrow y=8(1+\\sin (\\omega t)) \\quad\\left(as, \\omega=\\frac{2 \\pi}{T}\\right) \\\\ & \\omega=\\frac{2 \\pi}{40 \\pi}=\\frac{1}{20} \\\\ & a=\\frac{d^2 y}{d t^2}=-8 \\omega^2 \\sin (\\omega t) \\\\ & \\left|a_{\\text {max }}\\right|=8 \\omega^2=8\\left(\\frac{1}{20}\\right)^2=8 \\times \\frac{1}{400}  \\\\ & \\left|a_{\\text {max }}\\right|=\\frac{1}{50} \\end{aligned}$</p>\n<p>$W_{\\text {max }}=m\\left(g+a_{\\text {max }}\\right)$ (when lift goes up)</p>\n<p>and. $W_{\\text {min }}=m\\left(g-a_{\\text {max }}\\right)$ (when lift goes down)</p>\n<p>so</p>\n<p>$\\begin{aligned} \\Delta w & =w_{\\text {max }}-w_{\\text {min }}=2 m a_{\\text {max }} \\\\ & =2 \\times 50 \\times \\frac{1}{50} \\Rightarrow \\Delta w=2 \\mathrm{~N} \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mb0du38r": {
+  "id": "mb0du38r",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2025-paper-1-online",
+  "paperTitle": "JEE Advanced 2025 Paper 1 Online",
+  "year": 2025,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Geometrical Optics",
+  "chapterId": "geometrical-optics",
+  "chapterGroup": "optics",
+  "unit": "Optics",
+  "topic": "Reflection of Light",
+  "topicId": "reflection-of-light",
+  "concept": "Reflection of Light",
+  "type": "integer",
+  "difficulty": "hard",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "<p>A solid glass sphere of refractive index $n=\\sqrt{3}$ and radius $R$ contains a spherical air cavity of radius $\\frac{R}{2}$, as shown in the figure. A very thin glass layer is present at the point 0 so that the air cavity (refractive index $n=1$ ) remains inside the glass sphere. An unpolarized, unidirectional and monochromatic light source $S$ emits a light ray from a point inside the glass sphere towards the periphery of the glass sphere. If the light is reflected from the point 0 and is fully polarized, then the angle of incidence at the inner surface of the glass sphere is $\\theta$. The value of $\\sin \\theta$ is ________.</p>\n<img src=\"img/64e7925a8145f3076775.webp\"> ",
+  "options": [],
+  "correct": [],
+  "answer": "0.5OR0.75",
+  "answerSpec": {
+   "kind": "text",
+   "text": "0.5OR0.75"
+  },
+  "solution": "<img src=\"img/26ce03499cb569e0c501.webp\">\n<p>The reflected light at O is \"fully polarized,\" which means the incident angle at 0 is the Brewster angle. Brewster's angle occurs when the reflected and refracted rays are at $90^{\\circ}$ to each other.</p>\n<p>so Brewster angle is defined by</p>\n<p>$\\tan \\theta_B=\\frac{n_2}{n_1}$</p>\n<p>So $\\tan \\beta=\\frac{\\sqrt{3}}{1}$ (as at the point 0, light travels from air to glass so </p>\n<p></p>\n<p>$\\begin{aligned} & \\text { light, travels } \\left.n_2=\\sqrt{3}, n_1=1\\right) \\\\ & \\Rightarrow \\beta=60^{\\circ} \\end{aligned}$</p>\n<p>$\\text { So } \\angle D N O=60^{\\circ}\\left(\\begin{array}{c} \\text { As in } \\triangle D N O, DO = DN=\\frac{R}{2} \\\\ \\text { so } \\angle D O N=\\angle D N O) \\end{array}\\right.$</p>\n<p>Now, using snell's law at point $N$,</p>\n<p>$\\begin{aligned} & n_1 \\sin \\theta_1=n_2 \\sin \\theta_2 \\\\ \\Rightarrow & \\sqrt{3} \\sin \\alpha=1 \\times \\sin 60^{\\circ} \\\\ \\Rightarrow & \\sqrt{3} \\sin \\alpha=\\frac{\\sqrt{3}}{2} \\\\ \\Rightarrow & \\sin \\alpha=\\frac{1}{2} \\Rightarrow \\alpha=30^{\\circ} \\end{aligned}$</p>\n<p>In $\\triangle D O N, \\angle D\\ O N+\\angle O N D+\\angle N D O=180^{\\circ}$</p>\n<p>$\\begin{aligned} & 60^{\\circ}+60^{\\circ}+\\angle N D O=180^{\\circ} \\\\ & \\Rightarrow \\angle N D O=60^{\\circ} \\end{aligned}$</p>\n<p>So $\\angle C D N_{}=180^{\\circ}-60^{\\circ}=120^{\\circ}$</p>\n<img src=\"img/0b6eb9a0ef33c4f5a8ed.webp\">\n<p>$C N=2 C P$</p>\n<p>we can find $C P$ using $\\triangle D P C$,</p>\n<p>$\\begin{aligned} \\quad \\cos 30^{\\circ} & =\\frac{C P}{C D} \\\\ \\Rightarrow \\quad \\frac{\\sqrt{3}}{2} & =\\frac{C P}{R / 2} \\\\ \\Rightarrow \\quad C P & =\\frac{\\sqrt{3} R}{4} \\\\ \\text { So } \\quad C N & =2\\left(\\frac{\\sqrt{3} R}{4}\\right)=\\frac{\\sqrt{3} R}{2} \\end{aligned}$</p>\n<p>Now, using sine rule in $\\triangle C N M$,</p>\n<p>$\\begin{aligned} & \\frac{\\sin \\theta}{C N}=\\frac{\\sin 120^{\\circ}}{R} \\\\ \\Rightarrow \\quad & \\sin \\theta=\\frac{\\sqrt{3}}{2} B\\left(\\frac{\\sqrt{3}, R}{2}\\right) \\\\ \\Rightarrow \\quad & \\sin \\theta=\\frac{3}{4}=0.75 \\quad \\text { Ans. } \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mb0dhmp2": {
+  "id": "mb0dhmp2",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2025-paper-1-online",
+  "paperTitle": "JEE Advanced 2025 Paper 1 Online",
+  "year": 2025,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Units & Measurements",
+  "chapterId": "units-and-measurements",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Errors in Measurements",
+  "topicId": "errors-in-measurements",
+  "concept": "Errors in Measurements",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>Length, breadth and thickness of a strip having a uniform cross section are measured to be <b>10.5 cm</b>, <b>0.05 mm</b>, and <b>6.0 $\\mu$ m</b>, respectively. Which of the following option(s) give(s) the volume of the strip in $cm^{3}$ with correct significant figures:</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>$3.2 \\times 10^{-5}$</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>$32.0 \\times 10^{-6}$</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>$3.0 \\times 10^{-5}$</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>$3 \\times 10^{-5}$</p>"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$\\begin{aligned} & l=10.5 \\mathrm{~cm} \\rightarrow 3 \\mathrm{SF} \\\\ & b=0.05 \\mathrm{~mm}=5 \\times 10^{-3} \\mathrm{~cm} \\rightarrow 1 \\mathrm{SF} \\\\ & h=6.0 \\mu \\mathrm{~m}=6.0 \\times 10^{-4} \\mathrm{~cm} \\rightarrow 2 \\mathrm{SF} \\end{aligned}$</p>\n<p>we know, $V=$ lbh</p>\n<p></p>\n<p>$\\begin{aligned}So\\,\\,\\,\\, v & =10.5 \\times 5 \\times 10^{-3} \\times 6.0 \\times 10^{-4} \\\\ & =315 \\times 10^{-7} \\mathrm{~cm}^3 \\\\ & =3.15 \\times 10^{-5} \\mathrm{~cm}^3 \\end{aligned}$</p>\n<p>The final answer should have the same number of significant figures as the factor with the fewest significant figures.</p>\n<p>$\\text { So } V=3 \\times 10^{-5} \\mathrm{~cm}^3 \\quad \\rightarrow 1 \\mathrm{SF}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mb0dao4c": {
+  "id": "mb0dao4c",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2025-paper-1-online",
+  "paperTitle": "JEE Advanced 2025 Paper 1 Online",
+  "year": 2025,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Units & Measurements",
+  "chapterId": "units-and-measurements",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Vernier Calipers",
+  "topicId": "vernier-calipers",
+  "concept": "Vernier Calipers",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>Figure 1 shows the configuration of main scale and Vernier scale before measurement. Fig. 2 shows the configuration corresponding to the measurement of diameter <i>D</i> of a tube. The measured value of <i>D</i> is:</p><img src=\"img/985ac091495b8045de21.webp\">",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>0.12 cm</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>0.11 cm</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>0.13 cm</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>0.14 cm</p>"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>For vernier scale,</p>\n<p>$\\begin{aligned} & 10 \\mathrm{div}=7 \\mathrm{~mm} \\\\ & 1 \\mathrm{div}=0.7 \\mathrm{~mm} \\end{aligned}$</p>\n<p>Reading: main scale $=1 \\mathrm{~mm}$</p>\n<p>VS 1 marking matches with MS div</p>\n<p>So VS reads $(1-0.7 \\mathrm{~mm})=0.3 \\mathrm{~mm}$</p>\n<p>$\\begin{aligned} \\text { So total } & =(1+0.3) \\mathrm{mm} \\\\ & =1.3 \\mathrm{~mm} \\\\ & =0.13 \\mathrm{~cm} \\text { Ans. } \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mb0dg715": {
+  "id": "mb0dg715",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2025-paper-1-online",
+  "paperTitle": "JEE Advanced 2025 Paper 1 Online",
+  "year": 2025,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Electromagnetic Induction",
+  "chapterId": "electromagnetic-induction",
+  "chapterGroup": "electricity",
+  "unit": "Electricity",
+  "topic": "Motional EMF and Eddy Current",
+  "topicId": "motional-emf-and-eddy-current",
+  "concept": "Motional EMF and Eddy Current",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>A conducting square loop of side $L$, mass $M$ and resistance $R$ is moving in the $X Y$ plane with its edges parallel to the $X$ and $Y$ axes. The region $y \\geq 0$ has a uniform magnetic field, $\\vec{B}=B_0 \\widehat{k}$. The magnetic field is zero everywhere else. At time $t=0$, the loop starts to enter the magnetic field with an initial velocity $v_0 \\hat{\\jmath} \\mathrm{~m} / \\mathrm{s}$, as shown in the figure. Considering the quantity $K=\\frac{B_0^2 L^2}{R M}$ in appropriate units, ignoring self-inductance of the loop and gravity, which of the following statements is/are correct:</p>\n<p><img src=\"img/c13269b53e3491c4dfd1.webp\"></p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>If $v_0 = 1.5KL$, the loop will stop before it enters completely inside the region of magnetic field.</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>When the complete loop is inside the region of magnetic field, the net force acting on the loop is zero.</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>If $v_0 = \\frac{KL}{10}$, the loop comes to rest at $t = \\left(\\frac{1}{K}\\right) \\ln\\left(\\frac{5}{2}\\right)$.</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>If $v_0 = 3KL$, the complete loop enters inside the region of magnetic field at time $t = \\left(\\frac{1}{K}\\right) \\ln\\left(\\frac{3}{2}\\right)$.</p>"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Here, as the loop enters the field, the magnetic flux through the loop is changing. Changing magnetic flux, according to Faraday's law, induces an EMF in the loop. As the loop has some resistance \n\n<br>So the loop gets an induced current and</p>\n<p> The magnetic force arises from the induced current interacting with the field.</p>\n<p>Flux : $\\phi=B_0$. (Area in Field)</p>\n<p>$\\Rightarrow \\phi=B_0 \\cdot L y$</p>\n<p>EMF: $\\quad V=\\frac{-d \\phi}{d t}=-\\frac{d}{d t}\\left(B_0 L y\\right)$.</p>\n<p>$\\begin{aligned} & \\Rightarrow \\quad v=-B_0 L \\frac{d y}{d t} \\\\ & \\Rightarrow \\quad v=-B_0 L v \\end{aligned}$</p>\n<p>current $(v>0$, so current direction based on Lenz's (law): $I=\\frac{V}{R}=\\frac{-B_0 v L}{R}$</p>\n<p>Force: current in the bottom edge (in field) interacts with $\\vec{B}$</p>\n<p>so force on a segment: $F=B_0 I L$</p>\n<p>$\\begin{aligned} & \\Rightarrow F=B_0\\left(\\frac{-B_0 v L}{R}\\right) L \\\\ & \\Rightarrow F=\\frac{-B_0^2 L^2 v}{R} \\end{aligned}$</p>\n<p><img src=\"img/7fccc53534501392231c.webp\"></p>\n<p>$\\text { Given, } K=\\frac{B_0^2 L^2}{R M}$</p>\n<p>$\\begin{aligned} \\text { or } \\varepsilon & =-B_0 v L \\\\ I & =\\frac{-B_0 v L}{R} \\\\ F & =B_0 I L=B_0\\left(\\frac{-B_0 v L}{R}\\right) L \\end{aligned}$</p>\n<p>$\\Rightarrow \\frac{m d v}{d t}=\\frac{-\\left (B_0^2 L^2\\right) v}{R} \\quad\\left[\\begin{array}{ll} \\text { as } & F=m a \\\\ & =m \\frac{d v}{d t} \\end{array}\\right]$</p>\n<p>$\\begin{aligned} & \\Rightarrow  \\text { } \\frac{mvd v}{d x}=\\frac{-\\left(B_0^2 L^2\\right)}{R} {v} \\\\ & \\Rightarrow \\frac{d v}{d x}=-\\frac{B_0^2 L^2}{M R} \\\\ & \\Rightarrow \\int_{v_0}^v d v=-K \\int_0^{x} dx\\\\ & \\Rightarrow v-v_0=-K x \\\\ & \\text { If } v_0=1.5 \\mathrm{KL} \\text { then for } x=L \\end{aligned}$</p>\n<p>$\\begin{aligned} & \\Rightarrow v-1.5 \\mathrm{KL}=-K L \\\\ & \\Rightarrow \\quad v=1.5 \\mathrm{KL}-\\mathrm{KL}=0.5 \\mathrm{KL} \\\\ & \\Rightarrow \\quad v=0.5 \\mathrm{KL} \\end{aligned}$</p>\n<p>So, the loop will have some velocity, and it will not stop.</p>\n<p>If the loop completely gets inside then $\\Phi$ becomes constant so $\\frac{d \\Phi}{d t}=\\varepsilon=0, \\quad I=0$ \n<br>i.e., no current flows and no force acts. </p><div></div>if $v_0=\\frac{K L}{10}$ then for $v=0$<p></p>\n<p>$\\begin{aligned} & 0+\\frac{K L}{10}=-k x \\Rightarrow x=\\frac{L}{10} \\\\ & \\frac{d v}{d t}=\\frac{-B_0^2 L^2}{M R} v \\\\ & \\Rightarrow \\int_{v_0}^v \\frac{d v}{v}=-k \\int_0^t d t \\\\ & \\Rightarrow[\\ln |v|]_{v_0}^v=-k t \\\\ & \\Rightarrow \\ln \\left|\\frac{v}{v_0}\\right|=-k t \\\\ & \\Rightarrow t=\\frac{1}{K} \\ln \\left|\\frac{v_0}{v}\\right| \\\\ & \\text { for } v=0, t=\\frac{1}{k} \\ln (\\infty)=\\infty \\end{aligned}$</p>\n<p>So it will never stop.</p>\n<p>If $v_0=3 \\mathrm{KL}$ then</p>\n<p>$v$ at $x=L$,</p>\n<p>$v-3 K L=-K L$</p>\n<p>$\\Rightarrow v=3 K L-K L=2 K L$</p>\n<p>So time, $t=\\frac{1}{k} \\ln \\left|\\frac{v_0}{v}\\right|$</p>\n<p>$\\begin{aligned} & \\quad t=\\frac{1}{k} \\ln \\left|\\frac{3 K L}{2 K L}\\right| \\\\ & \\Rightarrow t=\\frac{1}{k} \\ln \\left(\\frac{3}{2}\\right) \\end{aligned}$</p>\n<p>Hence, Options (B) and (D) are correct.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mb0d8d3i": {
+  "id": "mb0d8d3i",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2025-paper-1-online",
+  "paperTitle": "JEE Advanced 2025 Paper 1 Online",
+  "year": 2025,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Electromagnetic Induction",
+  "chapterId": "electromagnetic-induction",
+  "chapterGroup": "electricity",
+  "unit": "Electricity",
+  "topic": "Magnetic Flux, Faraday's and Lenz's Laws",
+  "topicId": "magnetic-flux-faradays-and-lenzs-laws",
+  "concept": "Magnetic Flux, Faraday's and Lenz's Laws",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>A conducting square loop initially lies in the $X Z$ plane with its lower edge hinged along the $X$-axis. Only in the region $y \\geq 0$, there is a time dependent magnetic field pointing along the $Z$-direction, $\\vec{B}(t)=B_0(\\cos \\omega t) \\hat{k}$, where $B_0$ is a constant. The magnetic field is zero everywhere else. At time $t=0$, the loop starts rotating with constant angular speed $\\omega$ about the $X$ axis in the clockwise direction as viewed from the $+X$ axis (as shown in the figure). Ignoring self-inductance of the loop and gravity, which of the following plots correctly represents the induced e.m.f. $(V)$ in the loop as a function of time:</p><img src=\"img/50325bfde2f805d0db40.webp\">",
+  "options": [
+   {
+    "id": "A",
+    "text": "<img src=\"img/bffc3df26e1474a08d9f.webp\">"
+   },
+   {
+    "id": "B",
+    "text": "<img src=\"img/1b2b136a2dfbe67657d8.webp\">"
+   },
+   {
+    "id": "C",
+    "text": "<img src=\"img/89e426f5360e40ace08a.webp\">"
+   },
+   {
+    "id": "D",
+    "text": "<img src=\"img/740915e3777f5ff5ddd0.webp\">"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Here, we will use the magnetic flux formula and Faraday's law. Faraday's law relates the induced EMF to the rate of change of magnetic flux, which is appropriate for a loop in a changing magnetic field and changing orientation.</p>\n<p>magnetic flux formula: $\\phi=\\vec{B} \\cdot \\vec{A}$</p>\n<p>$\\Rightarrow \\phi=B A \\cos \\theta$</p>\n<p>and the induced EMF is given by Faraday's law: $\\quad v=\\frac{-d \\phi}{d t}$</p>\n<p>where, $\\phi=$ magnetic flux through the loop</p>\n<p>$B=$ magnetic field</p>\n<p>$A=$ Area of the loop</p>\n<p>$\\theta=$ Angle between a perpendicular vector to the area and the magnetic field.</p>\n<img src=\"img/303f91201edfc5c99b39.webp\">\n<p>Given: $\\quad \\vec{B}(t)=B_0(\\cos \\omega t) \\hat{k}$</p>\n<p>$\\theta=\\omega t$</p>\n<img src=\"img/cdb32dd75f93861460b8.webp\">\n<p>we know, $\\quad \\phi=\\vec{B} \\cdot \\vec{A}$</p>\n<p>$\\begin{aligned} \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,& =B A \\cos (90-\\theta) \\\\ \\phi & =B A \\sin \\theta\\end{aligned}$</p>\n<p>$\\begin{aligned} &\\begin{aligned} \\Rightarrow \\phi & =B_0 \\cos (\\omega t) A \\sin (\\omega t) \\\\ \\Rightarrow \\phi & =\\frac{B_0 A}{2} \\sin (2 \\omega t) \\\\ \\varepsilon=v & =\\frac{-d \\phi}{d t}=\\frac{-d}{d t}\\left[\\frac{B_0 A}{2} \\sin (2 \\omega t)\\right] \\\\ & =\\frac{-B_0 A}{2}(2 \\omega) \\cos (2 \\omega t) \\\\ \\Rightarrow \\varepsilon & =V=-B_0 \\omega A \\cos (2 \\omega t) \\end{aligned}\\\\ &\\text { (only for half rotation) } \\end{aligned}$</p>\n<p>cos function with time period $=\\frac{2 \\pi}{2 w}$</p>\n<p>$=\\frac{\\pi}{w}$</p>\n<p>Hence, option (A) is correct.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mb0dwfal": {
+  "id": "mb0dwfal",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2025-paper-1-online",
+  "paperTitle": "JEE Advanced 2025 Paper 1 Online",
+  "year": 2025,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Dual Nature of Radiation",
+  "chapterId": "dual-nature-of-radiation",
+  "chapterGroup": "modern-physics",
+  "unit": "Modern Physics",
+  "topic": "Matter Waves",
+  "topicId": "matter-waves",
+  "concept": "Matter Waves",
+  "type": "integer",
+  "difficulty": "hard",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "Consider an electron in the $n=3$ orbit of a hydrogen-like atom with atomic number $Z$. At absolute temperature $T$, a neutron having thermal energy $k_{\\mathrm{B}} T$ has the same de Broglie wavelength as that of this electron. If this temperature is given by $T=\\frac{Z^2 h^2}{\\alpha \\pi^2 a_0^2 m_{\\mathrm{N}} k_{\\mathrm{B}}}$, (where $h$ is the Planck's constant, $k_B$ is the Boltzmann constant, $m_{\\mathrm{N}}$ is the mass of the neutron and $a_0$ is the first Bohr radius of hydrogen atom) then the value of $\\alpha$ is ______.",
+  "options": [],
+  "correct": [],
+  "answer": "72",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 72
+  },
+  "solution": "<p>Here, we will first find the de Broglie wavelength of the electron in the $n=3$ orbit of a hydrogen-like atom with atomic number $Z$. Then we will find the de Broglie wavelength of the Neutron having thermal energy $k_B T$. Thereafter, we will equate both the wavelengths as they are the same (given)</p>\n<p>de Broglie wavelength of the electron:</p>\n<p>Radius in the $n$-th orbit,</p>\n<p>$\\begin{aligned} & r_n=\\frac{n^2 a_0}{Z} \\\\ & n=3 \\text { So } r=\\frac{3^2 a_0}{Z}=\\frac{9 a_0}{Z} \\end{aligned}$</p>\n<p>Using Bohr quantization :</p>\n<p>$\\begin{aligned} & m_e v r=n \\hbar \\\\ \\Rightarrow & m_e v \\cdot \\frac{n^2 a_0}{Z}= \\frac{nh}{2 \\pi} \\\\ \\Rightarrow & p=m_e v=\\frac{\\hbar h}{2 \\pi} \\cdot \\frac{Z}{n^2 a_0}=\\frac{Z h}{2 \\pi n a_0} \\\\ & n=3 \\text { so } p=\\frac{Z h}{6 \\pi a_0} \\end{aligned}$</p>\n<p>de Broglie wavelength, $\\lambda_e=\\frac{h}{p}=\\frac{h}{\\frac{2 h}{6 \\pi q_0}}$</p>\n<p>$\\begin{aligned} &\\Rightarrow \\lambda_e=\\frac{6 \\pi a_0}{Z}\\\\ &\\text { Neutron's de Broglie wavelength : }\\\\ &E=k_B T \\text { (given) } \\end{aligned}$</p>\n<p>$\\begin{aligned} &\\begin{aligned} p & =\\sqrt{2 m_N E}=\\sqrt{2 m_N k_B T} \\\\ \\lambda_n & =\\frac{h}{p}=\\frac{h}{\\sqrt{2 m_N k_B T}} \\end{aligned}\\\\ &\\text { Now, equating the wavelengths, }\\\\ &\\begin{aligned} & \\frac{6 \\pi a_0}{Z}=\\frac{h}{\\sqrt{2 m_N k_B T}} \\\\ \\Rightarrow & \\sqrt{2 m_N k_B T}=\\frac{Z h}{6 \\pi a_0} \\\\ \\Rightarrow & 2 m_N k_B T=\\frac{Z^2 h^2}{36 \\pi^2 a_0^2} \\\\ \\Rightarrow & T=\\frac{Z^2 h^2}{72 m_N k_B \\pi^2 a_0^2} \\\\ & T=\\frac{Z^2 h^2}{\\alpha \\pi^2 a_0^2 m_N k_B} \\text { (given) } \\end{aligned} \\end{aligned}$</p>\n<p>$\\text { So, } \\alpha=72$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mb0dvgpb": {
+  "id": "mb0dvgpb",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2025-paper-1-online",
+  "paperTitle": "JEE Advanced 2025 Paper 1 Online",
+  "year": 2025,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Wave Optics",
+  "chapterId": "wave-optics",
+  "chapterGroup": "optics",
+  "unit": "Optics",
+  "topic": "Diffraction and Doppler Effect of Light",
+  "topicId": "diffraction-and-doppler-effect-of-light",
+  "concept": "Diffraction and Doppler Effect of Light",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "A single slit diffraction experiment is performed to determine the slit width using the equation, $\\frac{b d}{D}=$ $m \\lambda$, where $b$ is the slit width, $D$ the shortest distance between the slit and the screen, $d$ the distance between the $m^{\\text {th }}$ diffraction maximum and the central maximum, and $\\lambda$ is the wavelength. $D$ and $d$ are measured with scales of least count of 1 cm and 1 mm , respectively. The values of $\\lambda$ and $m$ are known precisely to be 600 nm and 3, respectively. The absolute error (in $\\mu \\mathrm{m}$ ) in the value of $b$ estimated using the diffraction maximum that occurs for $m=3$ with $d=5 \\mathrm{~mm}$ and $D=1 \\mathrm{~m}$ is ________.",
+  "options": [],
+  "correct": [],
+  "answer": "75TO79",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 75,
+   "unit": "TO79"
+  },
+  "solution": "<p>Given. $\\frac{b d}{d}=m \\lambda$</p>\n<p>so $\\quad b=\\frac{m \\lambda D}{d}$</p>\n<p>Error propagation:</p>\n<p>$\\frac{\\Delta b}{b}=\\frac{\\Delta m}{m}+\\frac{\\Delta \\lambda}{\\lambda}+\\frac{\\Delta D}{D}+\\frac{\\Delta d}{d}$</p>\n<p>as $\\lambda $ and $ m$ are known precisely so $\\Delta \\lambda$ and $\\Delta $m are zero.</p>\n<p>So ${\\Delta }{b}=\\frac{\\Delta D}{D}+\\frac{\\Delta d}{d}$</p>\n<p>$\\begin{aligned} & \\Rightarrow {\\Delta }{b}=\\left(\\frac{\\Delta D}{D}+\\frac{\\Delta d}{d}\\right)\\left(\\frac{m \\lambda D}{d}\\right) \\\\ & \\Rightarrow  {\\Delta }{b} =\\left(\\frac{1}{100}+\\frac{0.1}{0.5}\\right)\\left(\\frac{3 \\times 600 \\times 10^{} \\times 100}{0.5}\\right) \\\\ &=\\left(\\frac{1+20}{100}\\right)\\left(\\frac{18}{5} \\times \\frac{1}{100}\\right) \\\\ &=\\frac{21}{100} \\times \\frac{18}{5} \\times \\frac{1}{100} \\mathrm{~cm} \\\\ & \\end{aligned}$</p>\n<p>$\\begin{aligned} &\\begin{gathered} \\Delta b=\\frac{1890}{25000} \\times 10 \\mu\\mathrm{m}=\\frac{1890}{25} \\mu\\mathrm{m} \\\\ \\Rightarrow \\Delta b=75.60 \\mu\\mathrm{m} \\end{gathered}\\\\ &\\text {  } \\end{aligned}$</p> ",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mb0eyzb8": {
+  "id": "mb0eyzb8",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2025-paper-1-online",
+  "paperTitle": "JEE Advanced 2025 Paper 1 Online",
+  "year": 2025,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Atoms and Nuclei",
+  "chapterId": "atoms-and-nuclei",
+  "chapterGroup": "modern-physics",
+  "unit": "Modern Physics",
+  "topic": "Bohr's Model and Hydrogen Spectrum",
+  "topicId": "bohrs-model-and-hydrogen-spectrum",
+  "concept": "Bohr's Model and Hydrogen Spectrum",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>List-I shows various functional dependencies of energy $(E)$ on the atomic number $(Z)$. Energies associated with certain phenomena are given in List-II.</p>\n<p>Choose the option that describes the correct match between the entries in List-I to those in List-II.</p>\n<table border=\"1\" cellpadding=\"5\" cellspacing=\"0\">   <tr>     <th>List–I</th>     <th>List–II</th>   </tr>   <tr>     <td>(P) $E \\propto Z^2$</td>     <td>(1) energy of characteristic x-rays</td>   </tr>   <tr>     <td>(Q) $E \\propto (Z - 1)^2$</td>     <td>(2) electrostatic part of the nuclear binding energy for stable nuclei with mass numbers in the range 30 to 170</td>   </tr>   <tr>     <td>(R) $E \\propto Z(Z - 1)$</td>     <td>(3) energy of continuous x-rays</td>   </tr>   <tr>     <td>(S) $E$ is practically independent of $Z$</td>     <td>(4) average nuclear binding energy per nucleon for stable nuclei with mass number in the range 30 to 170</td>   </tr>   <tr>     <td></td>     <td>(5) energy of radiation due to electronic transitions from hydrogen-like atoms</td>   </tr>\n\n</table>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>P→4, Q→3, R→1, S→2</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>P→5, Q→2, R→1, S→4</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>P→5, Q→1, R→2, S→4</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>P→3, Q→2, R→1, S→5</p>"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>(P) For a hydrogen - like atom (atomic. number $z$ ), the energy of an</p>\n<p>electron in the n-th orbit (Bohr model) is, $E_n=\\frac{-13.6 z^2}{n^2} \\mathrm{eV}$</p>\n<p>So $E  \\propto  z^2$</p>\n<p>So energy of radiation due to electronic transitions from hydrogen like atoms can be written as</p>\n<p>$\\begin{aligned} & E=-13.6 z^2\\left(\\frac{1}{n_1^2}-\\frac{1}{n_2^2}\\right) \\\\ \\Rightarrow & E \\propto z^2 \\end{aligned}$</p>\n<p>$\\text { so }(p) \\rightarrow(s)$</p>\n<p>(Q) Characteristic $x$-rays are emitted when an electron from a higher shell fills a vacancy in an inner shell (eg. K-shell). The energy of the emitted $x$-ray corresponds to the energy difference between the shells.</p>\n<p>For $k$-shell $x$-rays,</p>\n<p>$\\text { L- shell }(n=2) \\rightarrow k \\text {-shell }(n=1)$ transition occurs.</p>\n<p> The energy levels, are modified by screening effects as the inner electron sees an effective nuclear charge of approximately $(z-1)$ due to screening by the other $k$-shell electron.</p>\n<p>So using Bohr-like model with effective charge :</p>\n<p>$E_1=\\frac{-13.6(z-1)^2}{1^2}, E_2=\\frac{-13.6(z-1)^2}{2^2}$</p>\n<p>So $\\Delta E=E_2-E_1$</p>\n<p>$\\begin{aligned} & =13 \\cdot 6(z-1)^2\\left[\\frac{1}{1^2}-\\frac{1}{2^2}\\right] \\\\ \\Rightarrow & \\Delta E \\propto(z-1)^2 \\\\ \\Rightarrow & E \\propto(z-1)^2 \\end{aligned}$</p>\n<p>So $($ a $) \\longrightarrow(1)$</p>\n<p>(R) $E \\propto z(z-1)$</p>\n<p>Let's find the electrostatic energy between, protons in the nucleus: A nucleus with atomic number z has z protons.</p>\n<p>The electrostatic (coulomb) energy arises from the repulsion between each pair of protons.</p>\n<p>So number of paps $=z_{c_2}=\\frac{z(z-1)}{2}$</p>\n<p>Coulomb energy between two protons separated by a distance $r$.</p>\n<p>$E_1=\\frac{k q_1 q_2}{r}=\\frac{1}{4 \\pi \\varepsilon_0} \\frac{e \\cdot e}{r}=\\frac{e^2}{4 \\pi \\varepsilon_0 r}$</p>\n<p>So total electrostatic energy.</p>\n<p>$\\begin{aligned} E & =\\text { number of pairs } \\times E_1 \\\\ \\Rightarrow E & =\\frac{z(z-1)}{2} \\cdot \\frac{e^2}{4 \\pi \\varepsilon_0 r} \\\\ \\Rightarrow E & \\propto z(z-1) \\end{aligned}$</p>\n<p>So $(R) \\longrightarrow(2)$</p>\n<p>(s) The binding energy per nucleon is a measure of the stability of a nucleus and is given by the semi-empirical mass formula. For most nuclei (except very light ones), the average binding energy per nucleon is approximately constant, around $8-9 \\mathrm{Mev}$ due to the saturation of nuclear forces. i.e., it is independent of $z$.</p>\n<p>so ( S ) $\\rightarrow$ (4)</p>\n<p>Hence, option (C) is correct.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mb0cyp6v": {
+  "id": "mb0cyp6v",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2025-paper-1-online",
+  "paperTitle": "JEE Advanced 2025 Paper 1 Online",
+  "year": 2025,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Rotational Motion",
+  "chapterId": "rotational-motion",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Combined Translational and Rotational Motion",
+  "topicId": "combined-translational-and-rotational-motion",
+  "concept": "Combined Translational and Rotational Motion",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>The center of a disk of radius $r$ and mass $m$ is attached to a spring of spring constant $k$, inside a ring of radius $R>r$ as shown in the figure. The other end of the spring is attached on the periphery of the ring. Both the ring and the disk are in the same vertical plane. The disk can only roll along the inside periphery of the ring, without slipping. The spring can only be stretched or compressed along the periphery of the ring, following the Hooke's law. In equilibrium, the disk is at the bottom of the ring. Assuming small displacement of the disc, the time period of oscillation of center of mass of the disk is written as $T=\\frac{2 \\pi}{\\omega}$. The correct expression for $\\omega$ is ( $g$ is the acceleration due to gravity):</p>\n<p><img src=\"img/f91c93b44c4e07c9381b.webp\"></p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>$ \\sqrt{\\frac{2}{3} \\left( \\frac{g}{R - r} + \\frac{k}{m} \\right)} $</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>$ \\sqrt{\\frac{2g}{3(R - r)} + \\frac{k}{m}} $</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>$ \\sqrt{\\frac{1}{6} \\left( \\frac{g}{R - r} + \\frac{k}{m} \\right)} $</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>$ \\sqrt{\\frac{1}{4} \\left( \\frac{g}{R - r} + \\frac{k}{m} \\right)} $</p>"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<img src=\"img/3b2dc938b4aea6d2ebdf.webp\"><img src=\"img/d34aaecb24d971d4f743.webp\">\n<p>Let's disc rolls to $\\phi$ angular displacement about its centre:</p>\n<p>As the disc rolls without slipping. we can write,</p>\n<p>$ x=r \\phi=(R-r) \\theta \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)$</p>\n<p>Now, Let's apply $\\tau=I \\alpha$ about contact</p>\n<p>$ \\begin{aligned} & \\text { point } \\\\ & \\tau=m g \\sin \\theta \\cdot r+k x r=\\left(\\frac{m r^2}{2}+m r^2\\right) \\alpha^{\\prime} \\\\ & \\Rightarrow m g \\theta \\cdot r+k(R-r) \\theta r=\\frac{3 m r^2}{2} \\alpha^{\\prime} \\\\ & \\Rightarrow[m g+k(R-r)] \\theta r=\\frac{3}{2} m r^{\\prime} \\alpha^{\\prime} \\\\ & \\Rightarrow[m g+k(R-r)] \\theta=\\frac{3}{2} m r \\alpha^{\\prime}\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(ii) \\end{aligned} $</p>\n<p>here, $\\alpha^{\\prime}=\\frac{d^2 \\phi}{d t^2}$</p>\n<p>from (1), $\\phi=\\left(\\frac{R-r}{r}\\right) 0$</p>\n<p>$ \\begin{aligned} & \\Rightarrow \\quad \\alpha^{\\prime}=\\frac{d^2 \\phi}{d t^2}=\\left(\\frac{R-r}{r}\\right) \\frac{d^2 \\theta}{d t^2} \\\\ & \\Rightarrow \\quad \\alpha^{\\prime \\prime}=\\left(\\frac{R-r}{r}\\right) \\alpha\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(iii) \\end{aligned} $</p>\n<p>Now, from (2) and (3),</p>\n<p>$ \\begin{aligned} & {[m g+k(R-r)] \\theta=\\frac{3}{2} m r\\left(\\frac{R-r}{r}\\right) \\alpha} \\\\ & \\Rightarrow[m g+k(R-r)] \\theta=\\frac{3}{2} m(R-r) \\alpha \\end{aligned} $</p>\n<p>Now, we know, for SHM,</p>\n<p>$\\begin{gathered} \\alpha=\\omega^2 \\theta \\\\ \\Rightarrow \\quad\\left[\\frac{m g+k(R-r)}{\\frac{3}{2} m(R-r)}\\right] \\phi=\\omega^2 \\phi \\\\ \\Rightarrow \\frac{2}{3} \\frac{g}{(R-r)}+\\frac{2}{3} \\frac{k}{m}=\\omega^2 \\\\ \\Rightarrow \\omega=\\sqrt{\\frac{2}{3}\\left[\\frac{g}{(R-r)}+\\frac{k}{m}\\right]} \\end{gathered}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mb0dopns": {
+  "id": "mb0dopns",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2025-paper-1-online",
+  "paperTitle": "JEE Advanced 2025 Paper 1 Online",
+  "year": 2025,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Electromagnetic Waves",
+  "chapterId": "electromagnetic-waves",
+  "chapterGroup": "electricity",
+  "unit": "Electricity",
+  "topic": "Displacement Current and Properties of EM Waves",
+  "topicId": "displacement-current-and-properties-of-em-waves",
+  "concept": "Displacement Current and Properties of EM Waves",
+  "type": "integer",
+  "difficulty": "hard",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "A cube of unit volume contains $35 \\times 10^7$ photons of frequency $10^{15} \\mathrm{~Hz}$. If the energy of all the photons is viewed as the average energy being contained in the electromagnetic waves within the same volume, then the amplitude of the magnetic field is $\\alpha \\times 10^{-9} \\mathrm{~T}$. Taking permeability of free space $\\mu_0=4 \\pi \\times 10^{-7} \\mathrm{Tm} / \\mathrm{A}$, Planck's constant $h=6 \\times 10^{-34} \\mathrm{Js}$ and $\\pi=\\frac{22}{7}$, the value of $\\alpha$ is ____________.",
+  "options": [],
+  "correct": [],
+  "answer": "21TO25",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 21,
+   "unit": "TO25"
+  },
+  "solution": "<p>As the cube has unit volume so energy density, $u=\\frac{E}{1}=E$</p>\n<p>where, $E=$ total energy</p>\n<p>Energy of a photon, $E_1=h \\nu$ \n<br/>So for n photon, $E=n h \\nu$</p>\n<p>Here, the question mentions \"average energy contained in the electromagnetic waves within the same volume\" which means we have to consider standing wave in a cavity (since the photons are in a cube).</p>\n<p>Average energy density for a standing wave : $\\langle u\\rangle=\\frac{1}{2}\\left(\\frac{1}{2} \\varepsilon_0 E_0{ }^2+\\frac{1}{2} \\frac{B_0{ }^2}{\\mu_0}\\right)$</p>\n<p>The factor $\\frac{1}{2}$ comes from averaging $\\sin ^2(k x)$</p>\n<p>over the volume. $\\left\\langle\\sin ^2(k x)\\right\\rangle=\\frac{1}{2}$</p>\n<p>For an $E M$ wave $E=C B$</p>\n<p>$\\text { so } E_0=C B_0$</p>\n<p>Hence, $\\langle u\\rangle=\\frac{1}{2}\\left(\\frac{1}{2} \\varepsilon_0\\left(c B_0\\right)^2+\\frac{B_0^2}{2 \\mu_0}\\right)$</p>\n<p>$=\\frac{1}{2}\\left(\\frac{1}{2} \\varepsilon_0 c^2 B_0^2+\\frac{B_0^2}{2 \\mu_0}\\right)$</p>\n<p>$\\begin{aligned} \\Rightarrow\\langle u\\rangle=\\frac{1}{2} & {\\left[\\frac{1}{2}\\left(\\frac{1}{\\mu_0 c^2}\\right) c^2 B_0^2+\\frac{B_0^2}{2 \\mu_0}\\right]\\left(\\begin{array}{l} As, c=\\frac{1}{\\sqrt{\\mu_0 \\varepsilon_0}} \\\\ \\text { so } \\varepsilon_0=\\frac{1}{\\mu_0 c^2} \\end{array}\\right.} \\\\ \\Rightarrow\\langle u\\rangle & =\\frac{1}{2}\\left[\\frac{B_0^2}{2 \\mu_0}+\\frac{B_0^2}{2 \\mu_0}\\right] \\\\ & \\Rightarrow\\langle u\\rangle=\\frac{B_0^2}{2 \\mu_0} \\end{aligned}$</p>\n<p> Given that this is equal to the photon energy density. so $\\frac{B_0^2}{2 \\mu_0}=n h \\nu$</p>\n<p>Total energy of photons.</p>\n<p>$\\begin{aligned} E & =n h \\nu \\\\ & =35 \\times 10^7 \\times 6 \\times 10^{-34} \\times 1.15 \\\\ \\Rightarrow E & =210 \\times 10^{-12} \\mathrm{~J} \\end{aligned}$</p>\n<p>For $E M$ waves : $E=\\frac{B_0{ }^2}{2 \\mu_0}$</p>\n<p>So $\\frac{B_0^2}{2 \\mu_0}=210 \\times 10^{-12}$</p>\n<p>$\\begin{aligned} & \\Rightarrow B_0^2=2 \\times 4 \\times \\frac{22}{7} \\times 10^{-7} \\times 210 \\times 10^{-12} \\\\ & \\Rightarrow B_0^2=5280 \\times 10^{-19} \\\\ & \\Rightarrow B_0^2=528 \\times 10^{-18} \\\\ & \\Rightarrow B_0=\\sqrt{528} \\times 10^{-9} \\\\ & \\Rightarrow B_0=22.978 \\times 10^{-9} \\mathrm{~T} \\\\ & \\\\ & \\text { = } \\alpha \\times 10^{-9} \\mathrm{~T} \\text { (given) } \\\\ &So, \\alpha=22.98 \\text { Ans. } \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mb0dlvr0": {
+  "id": "mb0dlvr0",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2025-paper-1-online",
+  "paperTitle": "JEE Advanced 2025 Paper 1 Online",
+  "year": 2025,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Wave Optics",
+  "chapterId": "wave-optics",
+  "chapterGroup": "optics",
+  "unit": "Optics",
+  "topic": "Huygens Principle and Interference of Light",
+  "topicId": "huygens-principle-and-interference-of-light",
+  "concept": "Huygens Principle and Interference of Light",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>Consider a system of three connected strings, $S_1, S_2$ and $S_3$ with uniform linear mass densities $\\mu$ $\\mathrm{kg} / \\mathrm{m}, 4 \\mu \\mathrm{~kg} / \\mathrm{m}$ and $16 \\mu \\mathrm{~kg} / \\mathrm{m}$, respectively, as shown in the figure. $S_1$ and $S_2$ are connected at the point $P$, whereas $S_2$ and $S_3$ are connected at the point $Q$, and the other end of $S_3$ is connected to a wall. A wave generator 0 is connected to the free end of $S_1$. The wave from the generator is represented by $y=y_0 \\cos (\\omega t-k x) \\mathrm{cm}$, where $y_0, \\omega$ and $k$ are constants of appropriate dimensions. Which of the following statements is/are correct:</p>\n<p><img src=\"img/2e176c5f06ebb6137547.webp\"></p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "When the wave reflects from $P$ for the first time, the reflected wave is represented by $y=\\alpha_1 \\mathrm{y}_0 \\cos (\\omega t+k x+\\pi) \\mathrm{cm}$, where $\\alpha_1$ is a positive constant. "
+   },
+   {
+    "id": "B",
+    "text": "When the wave transmits through $P$ for the first time, the transmitted wave is represented by $y=\\alpha_2 y_0 \\cos (\\omega t-k x) \\mathrm{cm}$, where $\\alpha_2$ is a positive constant. "
+   },
+   {
+    "id": "C",
+    "text": "When the wave reflects from $Q$ for the first time, the reflected wave is represented by $y=\\alpha_3 \\mathrm{y}_0 \\cos (\\omega t-k x+\\pi) \\mathrm{cm}$, where $\\alpha_3$ is a positive constant. "
+   },
+   {
+    "id": "D",
+    "text": "When the wave transmits through $Q$ for the first time, the transmitted wave is represented by $y=\\alpha_4 y_0 \\cos (\\omega t-4 k x) \\mathrm{cm}$, where $\\alpha_4$ is a positive constant."
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<img src=\"img/21ef6a8deea142768a7e.webp\">\n<p>Given, wave eqn, $y=y_0 \\cos (\\omega t-k x) \\mathrm{cm}$ \n<br>$y_0, w, k$ are constants</p>\n<p>we know, wave speed, $v=\\sqrt{\\frac{T}{\\mu}}$, where $T=$ tension in string</p>\n<p>$\\begin{aligned} &\\text { So speeds : } v_1=\\sqrt{\\frac{T}{\\mu}}, v_2=\\sqrt{\\frac{T}{4 \\mu}}=\\frac{1}{2} \\sqrt{\\frac{T}{\\mu}}\\\\ &\\begin{aligned}\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\, & \\Rightarrow v_2=\\frac{v_1}{2}, v_3=\\sqrt{\\frac{\\tau}{16 \\mu}}=\\frac{1}{4} \\sqrt{\\frac{\\tau}{\\mu}} \\\\ & \\Rightarrow v_3=\\frac{v_1}{4} \\end{aligned} \\end{aligned}$</p>\n<p>wave numbers: $k=\\frac{\\omega}{v}$</p>\n<p>so $k_1=k, k_2=\\frac{\\omega}{v_2}=2 k$</p>\n<p>and $k_3=\\frac{\\omega}{v_3}=4 k$</p>\n<p>Reflection of wave in string from fixed end, reflected wave phase change by $\\pi_0$. \n<br>And reflected wave from free (rarer) end no phase change.</p>\n<p>$\\therefore$ For medium $P Q\\left(s_2\\right)$</p>\n<p>$k_{S_2}=k_{P Q}=2k$</p>\n<p>For medium, $S_3, k_{s_3}=4 k$</p>\n<p>Option ( $A$ ) reflection from $P$, phase change by ' $\\pi$, No Change in ' $K$ '. Hence, ( $A$ ) is the correct option.</p>\n<p>In option (B), $k_{s_2}=2 k$ but in option given $k_s=k$. Hence, wrong option.</p>\n<p>In option (C), the direction of the reflected wave is in the negative direction. Hence wrong,</p>\n<p>option (D), no phase change in transmitted wave and given $k_{s_3}=4 k$</p>\n<p>Here, correct option.</p>\n<p>So (A), (D) are correct.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mb0d1qrq": {
+  "id": "mb0d1qrq",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2025-paper-1-online",
+  "paperTitle": "JEE Advanced 2025 Paper 1 Online",
+  "year": 2025,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Impulse & Momentum",
+  "chapterId": "impulse-and-momentum",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Collision",
+  "topicId": "collision",
+  "concept": "Collision",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>In a scattering experiment, a particle of mass <b>2m</b> collides with another particle of mass <b>m</b>, which is initially at rest. Assuming the collision to be perfectly elastic, the maximum angular deviation <b>θ</b> of the heavier particle, as shown in the figure, in radians is:</p>\n<img src=\"img/697be34c301eccaf1206.webp\">",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>$\\pi$</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>$\\tan^{-1}\\left(\\frac{1}{2}\\right)$</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>$\\frac{\\pi}{3}$</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>$\\frac{\\pi}{6}$</p>"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p><img src=\"img/dcce020844d3501a0cda.webp\"></p> $\\eqalign{   & By\\,\\,applying\\,\\,momentum\\,\\,conservation\\,  \\cr    & along\\,\\,x\\,\\,axis\\,\\,{P_i}\\,\\,\\, = P_f  \\cr    & 2m{v_1}\\,\\, = \\,2m{v_{if}}\\cos \\theta \\, + \\,m{v_{2f}}\\cos \\phi   \\cr    & 2{v_1}\\,\\,\\,\\,\\, = \\,2{v_{if}}\\cos \\theta \\, + {v_{2f}}\\cos \\phi \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)  \\cr    & Along\\,y - axis,\\,\\,\\,{P_i}\\,\\,\\, = P_f  \\cr    & \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,0 = 2m{v_{if\\,}}\\sin \\theta  - m{v_{2f}}\\sin \\phi   \\cr    & \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\, \\Rightarrow 2{v_{1f}}\\sin \\theta \\,\\, = {v_{2f}}\\sin \\phi \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(ii) \\cr}$\n<div></div>By\\,\\,conservation\\,\\,of\\,\\,kinetic\\,\\,energy,\\,\\,K{$E_i$} = K{$E_f$}<div></div> ${1 \\over 2}(2m)v_1^2 = {1 \\over 2}(2m)v_{1f}^2 + {1 \\over 2}mv_{2f}^2$<div></div> $\\eqalign{   & v_1^2 = v_{1f}^2 + {1 \\over 2}v_{2f}^2  \\cr    &  \\Rightarrow 2v_1^2 = 2v_{1f}^2 + v_{2f}^2\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(iii)  \\cr    & from(i),\\,\\,{(2{v_1} - 2{v_{1f}}\\cos \\theta )^2} = {({v_{2f}}\\cos \\phi )^2}  \\cr    &  \\Rightarrow 4v_{_1}^2 + 4v_{1f}^2{\\cos ^2}\\theta  - 8{v_1}{v_{1f}}\\cos \\theta  = v_{2f}^2{\\cos ^2}\\phi   \\cr    &  \\Rightarrow 4v_{_1}^2 + 4v_{1f}^2{\\cos ^2}\\theta  - 8{v_1}{v_{1f}}\\cos \\theta  = v_{2f}^2(1 - si{n^2}\\phi )  \\cr    &  \\Rightarrow 4v_{_1}^2 + 4v_{1f}^2{\\cos ^2}\\theta  - 8{v_1}{v_{1f}}\\cos \\theta  = v_{2f}^2 - v_{2f}^2{\\sin ^2}\\phi   \\cr    &  \\Rightarrow 4v_{_1}^2 + 4v_{1f}^2{\\cos ^2}\\theta  - 8{v_1}{v_{1f}}\\cos \\theta  = v_{2f}^2 - 4v_{1f}^2{\\sin ^2}\\theta (from\\,2) \\cr}$<div></div>$\\eqalign{   &  \\Rightarrow 4v_{_1}^2 + 4v_{1f}^2 - 8{v_1}{v_{1f}}\\cos \\theta  = v_{2f}^2  \\cr    &  \\Rightarrow 4v_{_1}^2 + 4v_{1f}^2 - 8{v_1}{v_{1f}}\\cos \\theta  = v_{2f}^2 - 2v_{1f}^2  \\cr    &  \\Rightarrow 6v_{_1f}^2 - 8{v_1}\\cos \\theta .v_{1f}^{} + 2v_1^2 = 0  \\cr    &  \\Rightarrow 3v_{_1f}^2 - 4{v_1}\\cos \\theta .v_{1f}^{} + v_1^2 = 0  \\cr    & (This\\,\\,is\\,\\,a\\,\\,quadratic\\,\\,eqn\\,\\,in\\,\\,{v_{if}})  \\cr    & So\\,for\\,\\,real\\,\\,roots,\\,\\,{b^2} - 4ac \\ge 0  \\cr    &  \\Rightarrow {( - 4{v_1}\\cos \\theta \\,)^2} - 4(3)({v_1}^2) \\ge 0 \\cr}$<div></div>$\\eqalign{   & {\\cos ^2}\\theta  \\ge {3 \\over 4}  \\cr    &  \\Rightarrow \\cos \\theta  \\ge {{\\sqrt 3 } \\over 2}\\,\\,\\,So\\,\\,\\theta  \\le \\,{\\pi  \\over 6}  \\cr    & hence,\\,\\,\\theta  = {\\pi  \\over 6} \\cr}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mb0eux0p": {
+  "id": "mb0eux0p",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2025-paper-1-online",
+  "paperTitle": "JEE Advanced 2025 Paper 1 Online",
+  "year": 2025,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Alternating Current",
+  "chapterId": "alternating-current",
+  "chapterGroup": "electricity",
+  "unit": "Electricity",
+  "topic": "AC Circuits and Power in AC Circuits",
+  "topicId": "ac-circuits-and-power-in-ac-circuits",
+  "concept": "AC Circuits and Power in AC Circuits",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>A circuit with an electrical load having impedance $Z$ is connected with an AC source as shown in the diagram. The source voltage varies in time as $V(t)=300 \\sin (400 t) \\mathrm{V}$, where $t$ is time in s . List-I shows various options for the load. The possible currents $i(t)$ in the circuit as a function of time are given in List-II.</p>\n<p><img src=\"img/1e360b98899a8a95d2a9.webp\"></p>\n<p>Choose the option that describes the correct match between the entries in List-I to those in ListII.</p>\n<table border=\"1\" cellpadding=\"5\" cellspacing=\"0\">   <tbody><tr>     <th>List–I</th>     <th>List–II</th>   </tr>   <tr>     <td>(P) <img src=\"img/173fbc6be8d1dc43bfd7.webp\"></td>     <td>(1) <img src=\"img/0883d84247fe37a61840.webp\"></td>   </tr>   <tr>     <td>(Q) <img src=\"img/3d91e08dea353d001c18.webp\"></td>     <td>(2) <img src=\"img/2ccaa486fe528cffbaec.webp\"></td>   </tr>   <tr>     <td>(R) <img src=\"img/f2c1b044fe04aec01965.webp\"></td>     <td>(3) <img src=\"img/9bd5f2792343cfaaaca4.webp\"></td>   </tr>   <tr>     <td>(S) <img src=\"img/8135fcdaf5e0cc6f1f3c.webp\"></td>     <td>(4) <img src=\"img/7d772ffaabe10b0f349a.webp\"></td>   </tr>   <tr>     <td></td>     <td>(5) <img src=\"img/9cbc557af8001d6e27ee.webp\"></td>   </tr>\n\n</tbody></table>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$ \\mathrm{P} \\rightarrow 3, \\mathrm{Q} \\rightarrow 5, \\mathrm{R} \\rightarrow 2, \\mathrm{~S} \\rightarrow 1$"
+   },
+   {
+    "id": "B",
+    "text": "$\\mathrm{P} \\rightarrow 1, \\mathrm{Q} \\rightarrow 5, \\mathrm{R} \\rightarrow 2, \\mathrm{~S} \\rightarrow 3$"
+   },
+   {
+    "id": "C",
+    "text": "$\\mathrm{P} \\rightarrow 3, \\mathrm{Q} \\rightarrow 4, \\mathrm{R} \\rightarrow 2, \\mathrm{~S} \\rightarrow 1$"
+   },
+   {
+    "id": "D",
+    "text": "$\\mathrm{P} \\rightarrow 1, \\mathrm{Q} \\rightarrow 4, \\mathrm{R} \\rightarrow 2, \\mathrm{~S} \\rightarrow 5$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p><img src=\"img/4783ae3397dc134d0e2f.webp\"></p>\n<p><img src=\"img/96c78e349729880e6387.webp\"></p>\n<p>$\\begin{aligned} & \\Rightarrow i_0=\\frac{v_0}{R}=\\frac{300}{30}=10 \\mathrm{~A} \\\\ & \\text { and } \\phi=0 \\\\ & \\begin{array}{l}  So (P) \\rightarrow 3 \\end{array} \\end{aligned}$</p>\n<p><img src=\"img/5aa8d546cca1b11e30ea.webp\"></p>\n<p>$\\begin{aligned} z & =\\sqrt{R^2+(\\omega L)^2} \\quad\\left(\\text { as } x_L=\\omega L\\right) \\\\ & =\\sqrt{(30)^2+\\left(400  \\times 100 \\times 10^{-3}\\right)^2} \\\\ & =\\sqrt{900+1600}=\\sqrt{2500} \\\\ z=50 \\Omega & \\end{aligned}$</p>\n<p>$\\begin{aligned} \\text { So } & i_0=\\frac{V_0}{2}=\\frac{300}{50}=6 \\mathrm{~A} \\\\ \\phi & =\\tan ^{-1}\\left(\\frac{x_L}{R}\\right)=\\tan ^{-1}\\left(\\frac{\\omega L}{R}\\right) \\\\ & =\\tan ^{-1}\\left(\\frac{400 \\times 106 \\times 10^{-3}}{36}\\right)=\\tan ^{-1}\\left(\\frac{4}{3}\\right) \\\\ \\Rightarrow \\quad \\phi & =53^{\\circ}(l \\mathrm{ag}) \\\\ & \\therefore Q \\rightarrow 5 \\end{aligned}$</p>\n<p><img src=\"img/f0976103d5588879716e.webp\"></p>\n<p>$\\begin{aligned} z & =\\sqrt{R^2+\\left(x_C-x_L\\right)^2} \\\\ & =\\sqrt{R^2+\\left(\\frac{1}{\\omega c}-\\omega L\\right)^2} \\\\ & =\\sqrt{(30)^2+\\left(\\frac{1}{400 \\times 50 \\times 10^{-6}}-400 \\times 25 \\times 10^{-3}\\right)^2} \\\\ z & =\\sqrt{900+\\left(\\frac{1}{20 \\times 10^{-3}}-10\\right)^2} \\end{aligned}$</p>\n<p>$\\begin{aligned} &\\begin{array}{r} z=\\sqrt{900+(50-10)^2}=\\sqrt{900+1600} \\\\ z=\\sqrt{2500}=50 \\Omega \\\\ i_0=\\frac{v_0}{2}=\\frac{300 }{50}=6 \\mathrm{~A} \\\\ \\phi=\\tan ^{-1}\\left[\\frac{x_L-x_C}{R}\\right]=\\tan ^{-1}\\left[\\frac{10-50}{30}\\right] \\\\ =\\tan ^{-1}\\left|\\frac{40 }{30}\\right|=53^{\\circ} \\text { (Lead) } \\end{array}\\\\ &(R) \\rightarrow 2 \\end{aligned}$</p>\n<p><img src=\"img/1d9cabce723daf57c518.webp\"></p>\n<p>$\\begin{aligned} z & =\\sqrt{(60)^2+\\left(\\frac{1}{400 \\times 50 \\times 10^{-6}}-400 \\times 125 \\times 10^{-3}\\right)^2} \\\\ & =\\sqrt{(60)^2+(50-50)^2} \\\\ z & =60 \\Omega \\\\ & i_0=\\frac{300}{60}=5 \\mathrm{~A} \\\\ \\phi & =\\tan ^{-1}\\left|\\frac{x_L-x_C}{R}\\right|=\\tan ^{-1}\\left|\\frac{0}{60}\\right|=0^{\\circ} \\end{aligned}$</p>\n<p>So $(s) \\rightarrow 1$</p>\n<p>Hence, option (A) is correct.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ }
+}

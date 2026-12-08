@@ -1,0 +1,770 @@
+{
+ "mauuxvts": {
+  "id": "mauuxvts",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2025-paper-1-online",
+  "paperTitle": "JEE Advanced 2025 Paper 1 Online",
+  "year": 2025,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Probability",
+  "chapterId": "probability",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Conditional Probability and Multiplication Theorem",
+  "topicId": "conditional-probability-and-multiplication-theorem",
+  "concept": "Conditional Probability and Multiplication Theorem",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>Three students $S_1, S_2,$ and $S_3$ are given a problem to solve. Consider the following events:</p>\n<p><b>U</b>: At least one of $S_1, S_2,$ and $S_3$ can solve the problem,</p>\n<p><b>V</b>: $S_1$ can solve the problem, given that neither $S_2$ nor $S_3$ can solve the problem,</p>\n<p><b>W</b>: $S_2$ can solve the problem and $S_3$ cannot solve the problem,</p>\n<p><b>T</b>: $S_3$ can solve the problem.</p>\n<p>For any event $E$, let $P(E)$ denote the probability of $E$. If</p>\n<p>$P(U) = \\dfrac{1}{2}$ , $P(V) = \\dfrac{1}{10}$ , and $P(W) = \\dfrac{1}{12}$,</p>\n<p>then $P(T)$ is equal to</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>$\\dfrac{13}{36}$</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>$\\dfrac{1}{3}$</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>$\\dfrac{19}{60}$</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>$\\dfrac{1}{4}$</p>"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>We start with the given probabilities:</p>\n\n<p><p>$ P(U) = \\frac{1}{2} $</p></p>\n<p><p>$ P(V) = \\frac{1}{10} $</p></p>\n<p><p>$ P(W) = \\frac{1}{12} $</p></p>\n\n<p>The event $ U $ indicates that at least one of the students can solve the problem. Thus, its complement $ U' $ (none of the students can solve the problem) is expressed as:</p>\n<p>$ \\mathrm{P}(U') = \\mathrm{P}(S_1' \\cap S_2' \\cap S_3') = 1 - P(U) = \\frac{1}{2} $</p>\n<p>The expression for the probability of the complement is:</p>\n<p>$ \\mathrm{P}(S_1') \\cdot \\mathrm{P}(S_2') \\cdot \\mathrm{P}(S_3') = \\frac{1}{2} $</p>\n<p>From this, we understand:</p>\n<p>$ (1 - \\mathrm{P}(S_1))(1 - \\mathrm{P}(S_2))(1 - \\mathrm{P}(S_3)) = \\frac{1}{2} \\quad \\text{(Equation 1)} $</p>\n<p>Given $ P(V) $, which is the probability that $ S_1 $ solves the problem given that neither $ S_2 $ nor $ S_3 $ can, we have:</p>\n<p>$ \\mathrm{P}(V) = \\frac{\\mathrm{P}(S_1 \\cap S_2' \\cap S_3')}{\\mathrm{P}(S_2' \\cap S_3')} = \\frac{1}{10} $</p>\n<p>$ \\Rightarrow \\mathrm{P}(S_1) \\cdot \\mathrm{P}(S_2') \\cdot \\mathrm{P}(S_3') = \\frac{1}{10} \\cdot \\mathrm{P}(S_2' \\cap S_3') $</p>\n<p>Now, calculate $ \\mathrm{P}(S_2' \\cap S_3') $:</p>\n<p>From $ P(W) $:</p>\n<p>$ \\mathrm{P}(W) = \\mathrm{P}(S_2 \\cap S_3') = \\frac{1}{12} $</p>\n<p>Combining Equations from conditions of complementary events:</p>\n<p>$ \\mathbf{\\frac{P(S_1)}{1 - \\mathrm{P}(S_1)} = \\frac{1}{10}} $</p>\n<p>Next, let's solve:</p>\n<p>$ \\begin{aligned} & (1 - \\mathrm{P}(S_2)) (1 - \\mathrm{P}(S_3)) = \\frac{5}{9} \\\\ & \\text{Given, using } \\mathrm{P}(W), \\; \\mathrm{P}(S_2) \\cdot \\mathrm{P}(S_3') = \\frac{1}{12} \\\\ & \\text{Therefore, from equivalence} \\left(\\frac{\\mathrm{P}(S_2)}{1 - \\mathrm{P}(S_2)} = \\frac{1}{12} \\times \\frac{9}{5}\\right) \\end{aligned} $</p>\n<p>From simplification:</p>\n<p>$ \\begin{aligned} & \\mathrm{P}(S_2) = \\frac{3}{23} \\\\ & \\frac{3}{23} \\cdot (1 - \\mathrm{P}(S_3)) = \\frac{1}{12} \\\\ & 1 - \\mathrm{P}(S_3) = \\frac{23}{36} \\\\ & \\mathrm{P}(S_3) = \\frac{13}{36} \\end{aligned} $</p>\n<p>Thus, the probability that student $ S_3 $ can solve the problem, denoted by $ P(T) $, is:</p>\n<p>$ P(T) = 1 - \\mathrm{P}(S_3') = \\frac{13}{36} $</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mauuxvq2": {
+  "id": "mauuxvq2",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2025-paper-1-online",
+  "paperTitle": "JEE Advanced 2025 Paper 1 Online",
+  "year": 2025,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Quadratic Equation and Inequalities",
+  "chapterId": "quadratic-equation-and-inequalities",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Algebraic Equations of Higher Degree",
+  "topicId": "algebraic-equations-of-higher-degree",
+  "concept": "Algebraic Equations of Higher Degree",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $\\mathbb{R}$ denote the set of all real numbers. Let $a_i, b_i \\in \\mathbb{R}$ for $i \\in \\{1, 2, 3\\}$.</p>\n<p>Define the functions $f: \\mathbb{R} \\to \\mathbb{R}$, $g: \\mathbb{R} \\to \\mathbb{R}$, and $h: \\mathbb{R} \\to \\mathbb{R}$ by</p>\n<p>$f(x) = a_1 + 10x + a_2 x^2 + a_3 x^3 + x^4$</p>\n<p>$g(x) = b_1 + 3x + b_2 x^2 + b_3 x^3 + x^4$</p>\n<p>$h(x) = f(x + 1) - g(x + 2)$</p>\n<p>If $f(x) \\neq g(x)$ for every $x \\in \\mathbb{R}$, then the coefficient of $x^3$ in $h(x)$ is</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>8</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>2</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>-4</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>-6</p>"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>To solve for the coefficient of $ x^3 $ in the function $ h(x) = f(x + 1) - g(x + 2) $, we start by expanding both $ f(x + 1) $ and $ g(x + 2) $.</p>\n<p>First, expand $ f(x + 1) $:</p>\n<p>$ f(x+1) = a_1 + 10(x+1) + a_2 (x+1)^2 + a_3 (x+1)^3 + (x+1)^4 $</p>\n<p>From this expansion, the coefficient of $ x^3 $ in $ f(x+1) $ is $ a_3 + 4 $.</p>\n<p>Next, expand $ g(x + 2) $:</p>\n<p>$ g(x+2) = b_1 + 3(x+2) + b_2 (x+2)^2 + b_3 (x+2)^3 + (x+2)^4 $</p>\n<p>Here, the coefficient of $ x^3 $ in $ g(x+2) $ is $ b_3 + 8 $.</p>\n<p>Now, calculate the coefficient of $ x^3 $ in $ h(x) = f(x+1) - g(x+2) $:</p>\n<p>$ \\text{Coefficient of } x^3 \\text{ in } h(x) = (a_3 + 4) - (b_3 + 8) = a_3 - b_3 - 4 $</p>\n<p>Given that $ f(x) \\neq g(x) $ for every $ x \\in \\mathbb{R} $, it follows that $ f(x) - g(x) \\neq 0 $ for any $ x $. This means the equation:</p>\n<p>$ (a_1 - b_1) + 7x + (a_2 - b_2)x^2 + (a_3 - b_3)x^3 = 0 $</p>\n<p>cannot have any real roots. For this polynomial to have no real roots, the degree of the polynomial must be less than or equal to zero, implying that the coefficients of the highest degree terms must equate to zero. Thus, $ a_3 - b_3 = 0 $.</p>\n<p>Substituting $ a_3 - b_3 = 0 $ into our earlier expression for the coefficient of $ x^3 $ in $ h(x) $ gives:</p>\n<p>$ a_3 - b_3 - 4 = -4 $</p>\n<p>Thus, the coefficient of $ x^3 $ in $ h(x) $ is $-4$.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mauv8dv7": {
+  "id": "mauv8dv7",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2025-paper-1-online",
+  "paperTitle": "JEE Advanced 2025 Paper 1 Online",
+  "year": 2025,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Complex Numbers",
+  "chapterId": "complex-numbers",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Applications of Complex Numbers in Coordinate Geometry",
+  "topicId": "applications-of-complex-numbers-in-coordinate-geometry",
+  "concept": "Applications of Complex Numbers in Coordinate Geometry",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>Let <b>$\\mathbb{R}$</b> denote the set of all real numbers. Let $z_1 = 1 + 2i$ and $z_2 = 3i$ be two complex numbers, where $i = \\sqrt{-1}$. Let</p><p>$S = \\{(x, y) \\in \\mathbb{R} \\times \\mathbb{R} : |x + iy - z_1| = 2|x + iy - z_2| \\}.$</p><p>Then which of the following statements is (are) TRUE?</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>S is a circle with centre $\\left(-\\frac{1}{3}, \\frac{10}{3}\\right)$</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>S is a circle with centre $\\left(\\frac{1}{3}, \\frac{8}{3} \\right)$</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>S is a circle with radius $\\frac{\\sqrt{2}}{3}$</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>S is a circle with radius $\\frac{2\\sqrt{2}}{3}$</p>"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mauv4cc5": {
+  "id": "mauv4cc5",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2025-paper-1-online",
+  "paperTitle": "JEE Advanced 2025 Paper 1 Online",
+  "year": 2025,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "3D Geometry",
+  "chapterId": "3d-geometry",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Lines and Plane",
+  "topicId": "lines-and-plane",
+  "concept": "Lines and Plane",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $L_1$ be the line of intersection of the planes given by the equations</p><p>$2x + 3y + z = 4$ and $x + 2y + z = 5$.</p><p>Let $L_2$ be the line passing through the point $P(2, -1, 3)$ and parallel to $L_1$. Let $M$ denote the plane given by the equation</p><p>$2x + y - 2z = 6$.</p><p>Suppose that the line $L_2$ meets the plane $M$ at the point $Q$. Let $R$ be the foot of the perpendicular drawn from $P$ to the plane $M$.</p><p>Then which of the following statements is (are) TRUE?</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>The length of the line segment $PQ$ is $9\\sqrt{3}$</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>The length of the line segment $QR$ is $15$</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>The area of $\\triangle PQR$ is $\\dfrac{3}{2}\\sqrt{234}$</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>The acute angle between the line segments $PQ$ and $PR$ is $\\cos^{-1}\\left(\\dfrac{1}{2\\sqrt{3}}\\right)$</p>"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>To find the line of intersection $ L_1 $ of the two planes given by the equations $ 2x + 3y + z = 4 $ and $ x + 2y + z = 5 $, we use these equations to obtain the line in standard form:</p>\n<p>$ \\begin{aligned} & L_1: 2x + 3y + z = 4 \\\\ & x + 2y + z = 5  \\end{aligned} $</p>\n<p>Solving these equations gives us the line $ L_1 $ in standard form:</p>\n<p>$ \\frac{x+7}{1} = \\frac{y-6}{-1} = \\frac{z}{1} $</p>\n<p>For the line $ L_2 $ that passes through the point $ P(2, -1, 3) $ and is parallel to $ L_1 $, the equation is:</p>\n<p>$ \\frac{x-2}{1} = \\frac{y+1}{-1} = \\frac{z-3}{1} $</p>\n<p>The equation of the plane $ M $ is:</p>\n<p>$ 2x + y - 2z = 6 $</p>\n<p>To find the coordinates of the point $ Q $ where $ L_2 $ meets the plane $ M $, assume the coordinates of $ Q $ are $ (\\lambda+2, -\\lambda-1, \\lambda+3) $. Since $ Q $ lies on the plane $ M $, substituting these into the equation of the plane gives:</p>\n<p>$ 2(\\lambda+2) + (-\\lambda-1) - 2(\\lambda+3) = 6 $</p>\n<p>Solving, we find:</p>\n<p>$ \\lambda = -9 $</p>\n<p>Thus, the coordinates of $ Q $ are $ (-7, 8, -6) $.</p>\n<p>For the foot of the perpendicular $ R(x_1, y_1, z_1) $ from $ P $ to the plane $ M $, using the formula for the distance from a point to a plane:</p>\n<p>$ \\frac{x_1-2}{2} = \\frac{y_1+1}{1} = \\frac{z_1-3}{-2} = \\frac{-(4-1-6-6)}{9} $</p>\n<p>The solution provides the coordinates of $ R $ as $ (4, 0, 1) $.</p>\n<p><img src=\"img/215a3f425c875d3e64bf.webp\"></p>\n<p>Calculating the line segments:</p>\n\n<p></p><p>$ PQ = 9\\sqrt{3} $ units</p><p></p>\n<p></p><p>$ QR = \\sqrt{234} $ units</p><p></p>\n<p></p><p>$ PR = 3 $ units</p><p></p>\n\n<p>For the acute angle $ \\theta $ between $ PQ $ and $ PR $:</p>\n<p>$ \\cos \\theta = \\frac{1}{3 \\sqrt{3}} $</p>\n<p>$ \\sin \\theta = \\sqrt{\\frac{26}{27}} $</p>\n<p>The area of triangle $ \\triangle PQR $ is given by:</p>\n<p>$ \\text{Area} = \\frac{1}{2} \\times PQ \\times PR \\times \\sin \\theta = \\frac{3}{2} \\sqrt{234} \\text{ square units} $</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mauvk0p1": {
+  "id": "mauvk0p1",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2025-paper-1-online",
+  "paperTitle": "JEE Advanced 2025 Paper 1 Online",
+  "year": 2025,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Limits, Continuity and Differentiability",
+  "chapterId": "limits-continuity-and-differentiability",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Existance of Limits",
+  "topicId": "existance-of-limits",
+  "concept": "Existance of Limits",
+  "type": "integer",
+  "difficulty": "hard",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "<p>Let <b>α</b> and <b>β</b> be the real numbers such that</p>\n<p>$ \\lim\\limits_{x \\to 0} \\frac{1}{x^3} \\left( \\frac{\\alpha}{2} \\int\\limits_0^x \\frac{1}{1-t^2} \\, dt + \\beta x \\cos x \\right) = 2. $</p>\n<p>Then the value of <b>α + β</b> is ___________.</p>",
+  "options": [],
+  "correct": [],
+  "answer": "2.35TO2.45",
+  "answerSpec": {
+   "kind": "text",
+   "text": "2.35TO2.45"
+  },
+  "solution": "",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mauv236k": {
+  "id": "mauv236k",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2025-paper-1-online",
+  "paperTitle": "JEE Advanced 2025 Paper 1 Online",
+  "year": 2025,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Limits, Continuity and Differentiability",
+  "chapterId": "limits-continuity-and-differentiability",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Differentiability",
+  "topicId": "differentiability",
+  "concept": "Differentiability",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $\\mathbb{R}$ denote the set of all real numbers. Define the function $f : \\mathbb{R} \\to \\mathbb{R}$ by</p><p>$f(x)=\\left\\{\\begin{array}{cc}2-2 x^2-x^2 \\sin \\frac{1}{x} & \\text { if } x \\neq 0, \\\\ 2 & \\text { if } x=0 .\\end{array}\\right.$</p><p>Then which one of the following statements is TRUE?</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>The function $f$ is <b>NOT</b> differentiable at $x = 0$</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>There is a positive real number $\\delta$, such that $f$ is a decreasing function on the interval $(0, \\delta)$</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>For any positive real number $\\delta$, the function $f$ is <b>NOT</b> an increasing function on the interval $(-\\delta, 0)$</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>$x = 0$ is a point of local minima of $f$</p>"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>The function $ f : \\mathbb{R} \\to \\mathbb{R} $ is defined by:</p>\n<p>$ f(x) =  \\begin{cases}  2 - 2x^2 - x^2 \\sin \\frac{1}{x}, & \\text{if } x \\neq 0, \\\\ 2, & \\text{if } x = 0. \\end{cases} $</p>\n<p><strong>Explanation:</strong></p>\n<p>(A) To determine differentiability at $ x = 0 $, consider the right-hand derivative (RHD):</p>\n<p>$ \\lim\\limits_{h \\rightarrow 0} \\frac{(2 - 2h^2 - h^2 \\sin \\frac{1}{h}) - 2}{h} = 0 $</p>\n<p>Similarly, for the left-hand derivative (LHD) at $ x = 0 $, we also find it equals 0. Therefore, $ f $ is differentiable at $ x = 0 $.</p>\n<p>(B) For $ x \\in (0, \\delta) $, the derivative of $ f $ is:</p>\n<p>$ f^{\\prime}(x) = -\\left(4x + 2x \\sin \\frac{1}{x}\\right) + \\cos \\frac{1}{x} $</p>\n<p>Thus:</p>\n<p>$ f^{\\prime}(x) = -\\left(2x\\left(4 - \\sin \\frac{1}{x}\\right)\\right) + \\cos \\frac{1}{x} $</p>\n<p>Since $\\cos \\frac{1}{x}$ oscillates, we cannot assert that $ f(x) $ is strictly decreasing on $ (0, \\delta) $.</p>\n<p>(C) For $ x \\in (-\\delta, 0) $ and any $ \\delta > 0 $, $ f(x) $ is not increasing since $\\cos \\frac{1}{x}$ oscillates between -1 and 1.</p>\n<p>(D) Evaluating at $ x = 0 $:</p>\n<p>$ f(0) = 2 $</p>\n<p>For small $ h $:</p>\n<p>$ f(0 + h) < 2 \\quad \\text{and} \\quad f(0 - h) < 2 $</p>\n<p>Therefore, $ x = 0 $ is a local maximum, not a local minimum.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mauw4x4e": {
+  "id": "mauw4x4e",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2025-paper-1-online",
+  "paperTitle": "JEE Advanced 2025 Paper 1 Online",
+  "year": 2025,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Limits, Continuity and Differentiability",
+  "chapterId": "limits-continuity-and-differentiability",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Differentiability",
+  "topicId": "differentiability",
+  "concept": "Differentiability",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $\\mathbb{R}$ denote the set of all real numbers. For a real number $x$, let [ x ] denote the greatest integer less than or equal to $x$. Let $n$ denote a natural number.</p>\n<p>Match each entry in List-I to the correct entry in List-II and choose the correct option.</p>\n<table class=\"tg\"><thead>   <tr>     <th class=\"tg-fymr\">List–I</th>     <th class=\"tg-fymr\" style=\"white-space:nowrap;\">List–II</th>   </tr>\n\n</thead>\n\n<tbody>   <tr>     <td class=\"tg-0pky\">(P) The minimum value of $n$ for which the function $f(x)=\\left[\\frac{10 x^3-45 x^2+60 x+35}{n}\\right]$ is continuous on the interval $[1,2]$, is</td>     <td class=\"tg-0pky\">(1) 8</td>   </tr>   <tr>     <td class=\"tg-0pky\">(Q) The minimum value of $n$ for which $g(x)=\\left(2 n^2-13 n-15\\right)\\left(x^3+3 x\\right)$, $x \\in \\mathbb{R}$, is an increasing function on $\\mathbb{R}$, is</td>     <td class=\"tg-0pky\">(2) 9</td>   </tr>   <tr>     <td class=\"tg-0pky\">(R) The smallest natural number $n$ which is greater than 5 , such that $x=3$ is a point of local minima of $h(x)=\\left(x^2-9\\right)^n\\left(x^2+2 x+3\\right)$  is</td>     <td class=\"tg-0pky\">(3) 5</td>   </tr>   <tr>     <td class=\"tg-0pky\">(S) Number of $x_0 \\in \\mathbb{R}$ such that\n<br/><br/> $l(x)=\\sum\\limits_{k=0}^4\\left(\\sin |x-k|+\\cos \\left|x-k+\\frac{1}{2}\\right|\\right)$\n<br/><br/> $x \\in \\mathbb{R}$, is NOT differentiable at $x_0$, is</td>     <td class=\"tg-0pky\">(4) 6</td>   </tr>   <tr>     <td class=\"tg-0pky\"></td>     <td class=\"tg-0pky\">(5) 10</td>   </tr>\n\n</tbody></table>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>(P) $\\to$ (1)   (Q) $\\to$ (3)   (R) $\\to$ (2)   (S) $\\to$ (5)</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>(P) $\\to$ (2)   (Q) $\\to$ (1)   (R) $\\to$ (4)   (S) $\\to$ (3)</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>(P) $\\to$ (5)   (Q) $\\to$ (1)   (R) $\\to$ (4)   (S) $\\to$ (3)</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>(P) $\\to$ (2)   (Q) $\\to$ (3)   (R) $\\to$ (1)   (S) $\\to$ (5)</p>"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$\\begin{aligned} & \\text { (P) Let } g(x)=10 x^3-45 x^2+60 x+35 \\\\\\\\ & g^{\\prime}(x)=30\\left(x^2-3 x+2\\right)=30(x-1)(x-2)\\end{aligned}$</p>\n<p><img src=\"img/78000174de3a73c44388.webp\"></p>\n<p>$\\Rightarrow g(x)$ is decreasing in $[1,2]$</p>\n<p>Now, $f(1)=\\left[\\frac{g(1)}{n}\\right]=\\left[\\frac{60}{n}\\right], f(2)=\\left[\\frac{55}{n}\\right]$</p>\n<p>For $f(x)$ to be continuous in $[1,2]$ its integral value should remain same in whole interval for $n=9, f(1)=6, f(2)=6$</p>\n<p>$(P) \\rightarrow(2)$</p>\n<p>(Q)</p>\n<p>$\\begin{aligned} & g^{\\prime}(x)=\\left(2 n^2-13 n-15\\right)\\left(3 x^2+3\\right) \\\\ & =(2 n-15)(n+1)\\left(3 x^2+3\\right)>0 \\end{aligned}$</p>\n<p><img src=\"img/3580d5bb4a2cf20e4c21.webp\"></p>\n<p>for $g(x)$ to be increasing $\\min n=8$</p>\n<p>$\\Rightarrow Q \\rightarrow 1$ matching</p>\n<p>(R) $h(x)=\\left(x^2-9\\right)^n\\left(x^2+2 x+3\\right)$</p>\n<p>$h(3)=0$ for $n>5$</p>\n<p>at $n=6 \\Rightarrow n(3+\\delta)>h(3)$</p>\n<p>$n(3-\\delta)>n(3)$</p>\n<p>$\\Rightarrow h(x)$ has local minima at $x=3$ for $n=6$</p>\n<p>$R \\rightarrow 4$ matching</p>\n<p>(S) $\\quad I(x)=\\sin |x|+\\cos \\left|x+\\frac{1}{2}\\right|+\\sin |x-1|+\\cos \\left|x-\\frac{1}{2}\\right|$ $+\\ldots \\ldots+\\sin |x-4|+\\cos \\left|x-\\frac{7}{2}\\right|$ \n\n<br><br>as $\\sin |x-a|$ is non differentiable at $x=a$ \n\n<br><br>but $\\cos |x-a|$ remains differentiable at $x=a$ \n\n<br><br>$\\Rightarrow$ given $I(x)$ is non-differentiable at</p> $\\begin{aligned} & x_0=0,1,2,3,4(5 \\text { points }) \\\\\\\\ & (S) \\rightarrow(3) \\text { matching } \\\\\\\\ & (P) \\rightarrow(2)(Q) \\rightarrow(1)(R) \\rightarrow(4)(S) \\rightarrow(3)\\end{aligned}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mauvk0sj": {
+  "id": "mauvk0sj",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2025-paper-1-online",
+  "paperTitle": "JEE Advanced 2025 Paper 1 Online",
+  "year": 2025,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Functions",
+  "chapterId": "functions",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Functional Equations",
+  "topicId": "functional-equations",
+  "concept": "Functional Equations",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "<p>Let <b>ℝ</b> denote the set of all real numbers. Let <b>f: ℝ → ℝ</b> be a function such that <b>f(x) > 0</b> for all <b>x ∈ ℝ</b>, and <b>f(x+y) = f(x)f(y)</b> for all <b>x, y ∈ ℝ</b>.</p>\n<p>Let the real numbers <b>a₁, a₂, ..., a₅₀</b> be in an arithmetic progression. If <b>f(a₃₁) = 64f(a₂₅)</b>, and</p>\n<p>$ \\sum\\limits_{i=1}^{50} f(a_i) = 3(2^{25}+1), $</p>\n<p>then the value of</p>\n<p>$ \\sum\\limits_{i=6}^{30} f(a_i) $</p>\n<p>is ________________.</p>",
+  "options": [],
+  "correct": [],
+  "answer": "96",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 96
+  },
+  "solution": "",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mauv8drt": {
+  "id": "mauv8drt",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2025-paper-1-online",
+  "paperTitle": "JEE Advanced 2025 Paper 1 Online",
+  "year": 2025,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Functions",
+  "chapterId": "functions",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Composite Functions",
+  "topicId": "composite-functions",
+  "concept": "Composite Functions",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>Let <b>ℕ</b> denote the set of all natural numbers, and <b>ℤ</b> denote the set of all integers. Consider the functions <i>f: ℕ $\\to$ ℤ</i> and <i>g: ℤ $\\to$ ℕ</i> defined by</p><p>$f(n) = \\begin{cases} \\frac{(n + 1)}{2} & \\text{if } n \\text{ is odd,} \\\\ \\frac{(4-n)}{2} & \\text{if } n \\text{ is even,} \\end{cases}$</p><p>and</p><p>$g(n) = \\begin{cases} 3 + 2n & \\text{if } n \\ge 0 , \\\\ -2n & \\text{if } n < 0 . \\end{cases}$ </p><p>Define $(g \\circ f)(n) = g(f(n))$ for all $n \\in \\mathbb{N}$, and $(f \\circ g)(n) = f(g(n))$ for all $n \\in \\mathbb{Z}$.</p><p>Then which of the following statements is (are) TRUE?</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p><b>g $\\circ $ f</b> is <u>NOT</u> one-one and <b>g $\\circ $ f</b> is <u>NOT</u> onto</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p><b>f $\\circ $ g</b> is <u>NOT</u> one-one but <b>f $\\circ $ g</b> is onto</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p><b>g</b> is one-one and <b>g</b> is onto</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p><b>f</b> is <u>NOT</u> one-one but <b>f</b> is onto</p>"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mauvk0vy": {
+  "id": "mauvk0vy",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2025-paper-1-online",
+  "paperTitle": "JEE Advanced 2025 Paper 1 Online",
+  "year": 2025,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Differential Equations",
+  "chapterId": "differential-equations",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Solution of Differential Equations by Method of Separation Variables and Homogeneous",
+  "topicId": "solution-of-differential-equations-by-method-of-separation-variables-and-homogeneous",
+  "concept": "Solution of Differential Equations by Method of Separation Variables and Homogeneous",
+  "type": "integer",
+  "difficulty": "hard",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "<p>For all <b>x > 0</b>, let <b>y₁(x)</b>, <b>y₂(x)</b>, and <b>y₃(x)</b> be the functions satisfying</p>\n<p>$ \\frac{dy_1}{dx} - (\\sin x)^2 y_1 = 0, \\quad y_1(1) = 5, $ <br><br/>$ \\frac{dy_2}{dx} - (\\cos x)^2 y_2 = 0, \\quad y_2(1) = \\frac{1}{3}, $ <br><br/>$ \\frac{dy_3}{dx} - \\frac{(2-x^3)}{x^3} y_3 = 0, \\quad y_3(1) = \\frac{3}{5e}, $</p>\n<p>respectively. Then</p>\n<p>$ \\lim\\limits_{x \\to 0^+} \\frac{y_1(x)y_2(x)y_3(x) + 2x}{e^{3x} \\sin x} $</p>\n<p>is equal to __________________.</p>",
+  "options": [],
+  "correct": [],
+  "answer": "2",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 2
+  },
+  "solution": "",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mauv239x": {
+  "id": "mauv239x",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2025-paper-1-online",
+  "paperTitle": "JEE Advanced 2025 Paper 1 Online",
+  "year": 2025,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Matrices and Determinants",
+  "chapterId": "matrices-and-determinants",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Inverse of a Matrix",
+  "topicId": "inverse-of-a-matrix",
+  "concept": "Inverse of a Matrix",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>Consider the matrix</p><p>$P = \\begin{pmatrix} 2 & 0 & 0 \\\\ 0 & 2 & 0 \\\\ 0 & 0 & 3 \\end{pmatrix}.$</p><p>Let the transpose of a matrix $X$ be denoted by $X^T$. Then the number of $3 \\times 3$ invertible matrices $Q$ with integer entries, such that</p><p>$Q^{-1} = Q^T \\quad \\text{and} \\quad PQ = QP,$</p><p>is</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>32</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>8</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>16</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>24</p>"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>To find the number of $3 \\times 3$ invertible matrices $Q$ with integer entries that satisfy both $Q^{-1} = Q^T$ and $PQ = QP$, consider the given matrix $P$:</p>\n<p>$ P = \\begin{pmatrix} 2 & 0 & 0 \\\\ 0 & 2 & 0 \\\\ 0 & 0 & 3 \\end{pmatrix} $</p>\n<p>The condition $PQ = QP$ implies:</p>\n<p>$ \\begin{pmatrix} 2 & 0 & 0 \\\\ 0 & 2 & 0 \\\\ 0 & 0 & 3 \\end{pmatrix} \\begin{pmatrix} a & b & c \\\\ d & e & f \\\\ g & h & i \\end{pmatrix} = \\begin{pmatrix} a & b & c \\\\ d & e & f \\\\ g & h & i \\end{pmatrix} \\begin{pmatrix} 2 & 0 & 0 \\\\ 0 & 2 & 0 \\\\ 0 & 0 & 3 \\end{pmatrix} $</p>\n<p>This results in:</p>\n<p>$ \\begin{pmatrix} 2a & 2b & 2c \\\\ 2d & 2e & 2f \\\\ 3g & 3h & 3i \\end{pmatrix} = \\begin{pmatrix} 2a & 2b & 3c \\\\ 2d & 2e & 3f \\\\ 2g & 2h & 3i \\end{pmatrix} $</p>\n<p>From this, we derive that:</p>\n<p>$ c = 0, \\quad f = 0, \\quad h = 0, \\quad g = 0 $</p>\n<p>Thus, the matrix $Q$ is of the form:</p>\n<p>$ Q = \\begin{pmatrix} a & b & 0 \\\\ c & d & 0 \\\\ 0 & 0 & e \\end{pmatrix} $</p>\n<p>Next, using the condition $Q^T = Q^{-1}$, we have the equation:</p>\n<p>$ Q Q^T = I $</p>\n<p>This results in:</p>\n<p>$ \\begin{pmatrix} a & b & 0 \\\\ c & d & 0 \\\\ 0 & 0 & i \\end{pmatrix} \\begin{pmatrix} a & c & 0 \\\\ b & d & 0 \\\\ 0 & 0 & i \\end{pmatrix} = \\begin{pmatrix} 1 & 0 & 0 \\\\ 0 & 1 & 0 \\\\ 0 & 0 & 1 \\end{pmatrix} $</p>\n<p>This simplifies to:</p>\n<p>$ \\begin{pmatrix} a^2 + b^2 & ac + bd & 0 \\\\ ac + bd & c^2 + d^2 & 0 \\\\ 0 & 0 & i^2 \\end{pmatrix} = \\begin{pmatrix} 1 & 0 & 0 \\\\ 0 & 1 & 0 \\\\ 0 & 0 & 1 \\end{pmatrix} $</p>\n<p>From which we conclude:</p>\n<p>$ a^2 + b^2 = 1, \\quad ac + bd = 0, \\quad c^2 + d^2 = 1, \\quad i^2 = 1 $</p>\n<p>Considering all possible integer solutions for these equations:</p>\n<p><strong>Case I:</strong> </p>\n\n<p><p>$(a, b) = (0, 1)$ or $(0, -1)$,</p></p>\n<p><p>$(c, d) = (1, 0)$ or $(-1, 0)$</p></p>\n\n<p><strong>Case II:</strong> </p>\n\n<p><p>$(a, b) = (1, 0)$ or $(-1, 0)$,</p></p>\n<p><p>$(c, d) = (0, 1)$ or $(0, -1)$</p></p>\n\n<p>For each case, $e$ can be either 1 or -1 since $i^2=1$. Therefore, $e = \\pm 1$.</p>\n<p>Combining these options, we find a total of 16 possible matrices $Q$.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mauvekzt": {
+  "id": "mauvekzt",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2025-paper-1-online",
+  "paperTitle": "JEE Advanced 2025 Paper 1 Online",
+  "year": 2025,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Permutations and Combinations",
+  "chapterId": "permutations-and-combinations",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Conditional Permutations",
+  "topicId": "conditional-permutations",
+  "concept": "Conditional Permutations",
+  "type": "integer",
+  "difficulty": "hard",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "<p>Let $S$ be the set of all seven-digit numbers that can be formed using the digits $0, 1$ and $2$. For example, $2210222$ is in $S$, but $0210222$ is <b>NOT</b> in $S$.</p><p>Then the number of elements $x$ in $S$ such that at least one of the digits $0$ and $1$ appears exactly twice in $x$, is equal to ____________.</p>",
+  "options": [],
+  "correct": [],
+  "answer": "762",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 762
+  },
+  "solution": "",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mauvekwy": {
+  "id": "mauvekwy",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2025-paper-1-online",
+  "paperTitle": "JEE Advanced 2025 Paper 1 Online",
+  "year": 2025,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Vector Algebra",
+  "chapterId": "vector-algebra",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Algebra and Modulus of Vectors",
+  "topicId": "algebra-and-modulus-of-vectors",
+  "concept": "Algebra and Modulus of Vectors",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "<p>For any two points $M$ and $N$ in the $XY$-plane, let $\\overrightarrow{MN}$ denote the vector from $M$ to $N$, and $\\vec{0}$ denote the zero vector. Let $P, Q$ and $R$ be three distinct points in the $XY$-plane. Let $S$ be a point inside the triangle $\\triangle PQR$ such that</p><p>$\\overrightarrow{SP} + 5\\; \\overrightarrow{SQ} + 6\\; \\overrightarrow{SR} = \\vec{0}.$</p><p>Let $E$ and $F$ be the mid-points of the sides $PR$ and $QR$, respectively. Then the value of</p><p>$\\frac{\\text { length of the line segment } E F}{\\text { length of the line segment } E S}$</p><p>is ________________.</p>",
+  "options": [],
+  "correct": [],
+  "answer": "1.15TO1.25",
+  "answerSpec": {
+   "kind": "text",
+   "text": "1.15TO1.25"
+  },
+  "solution": "",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mauveku0": {
+  "id": "mauveku0",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2025-paper-1-online",
+  "paperTitle": "JEE Advanced 2025 Paper 1 Online",
+  "year": 2025,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Permutations and Combinations",
+  "chapterId": "permutations-and-combinations",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Number of Combinations",
+  "topicId": "number-of-combinations",
+  "concept": "Number of Combinations",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "<p>Let the set of all relations $R$ on the set $\\{a, b, c, d, e, f\\}$, such that $R$ is reflexive and symmetric, and $R$ contains exactly $10$ elements, be denoted by $\\mathcal{S}$.</p><p>Then the number of elements in $\\mathcal{S}$ is ________________.</p>",
+  "options": [],
+  "correct": [],
+  "answer": "105",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 105
+  },
+  "solution": "<img src=\"img/4b202482ffb8392dd10d.webp\">\n<p><strong>Problem restated:</strong> Let $R$ be a relation on $X = \\{a,b,c,d,e,f\\}$.  </p>\n<p>We want $R$ to be reflexive and symmetric, and contain exactly 10 elements.  </p>\n<p>Let $\\mathcal{S} = \\{R : R \\text{ satisfies this}\\}$. Find $|\\mathcal{S}|$.</p>\n\n<h3>Step 1. Size of the universe</h3>\n<p>$|X| = 6$.  </p>\n<p>So $X \\times X$ has $36$ ordered pairs.</p>\n\n<h3>Step 2. Reflexivity</h3>\n<p>Reflexive means we <em>must</em> include all $(x,x)$ pairs.  </p>\n<p>So there are 6 forced elements.</p>\n<p>So any reflexive relation on $X$ automatically contains:</p>\n<p>$ \\{(a,a),(b,b),(c,c),(d,d),(e,e),(f,f)\\}. $</p>\n<p>So our reflexive relation starts with 6 elements.</p>\n\n<h3>Step 3. Symmetry</h3>\n<p>For off-diagonal elements:  </p>\n<p>If we include $(x,y)$ (for $x \\neq y$), we must also include $(y,x)$.  </p>\n<p>So these off-diagonal pairs come in symmetric <em>pairs</em> (each of size 2).</p>\n<p>There are $\\binom{6}{2} = 15$ distinct unordered pairs $\\{x,y\\}$, each would correspond to either including both $(x,y)$ and $(y,x)$, or excluding both. So think of them as independent choices.</p>\n\n<h3>Step 4. Required size</h3>\n<p>Total size should be 10.</p>\n<p>We already have 6 diagonal pairs.  </p>\n<p>So we need 4 more pairs.  </p>\n<p>But each symmetric pair contributes 2 elements.  </p>\n<p>So to get 4 additional, we must include exactly 2 symmetric pairs.</p>\n\n<h3>Step 5. Counting</h3>\n<p>Number of unordered pairs = 15.  </p>\n<p>We must choose 2 of them to include.</p>\n<p>So total = $\\binom{15}{2} = 105$.</p>\n\n<h3>Final Answer:</h3>\n<p>$ |\\mathcal{S}| = \\boxed{105} $</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mauvtgvg": {
+  "id": "mauvtgvg",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2025-paper-1-online",
+  "paperTitle": "JEE Advanced 2025 Paper 1 Online",
+  "year": 2025,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Statistics",
+  "chapterId": "statistics",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Calculation of Standard Deviation, Variance and Mean Deviation of Grouped and Ungrouped Data",
+  "topicId": "calculation-of-standard-deviation-variance-and-mean-deviation-of-grouped-and-ungrouped-data",
+  "concept": "Calculation of Standard Deviation, Variance and Mean Deviation of Grouped and Ungrouped Data",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>Consider the following frequency distribution:</p><style>table {width: 100%;border-collapse: collapse;margin: 20px 0;} th {background-color: blue;color: white;border: 1px solid lightgrey;padding: 10px;} td {border: 1px solid lightgrey;padding: 10px;text-align: left;}</style> <table><tr><th>Value</th><td>4</td><td>5</td><td>8</td><td>9</td><td>6</td><td>12</td><td>11</td></tr><tr><th>Frequency</th><td>5</td><td>$f_1$</td><td>$f_2$</td><td>2</td><td>1</td><td>1</td><td>3</td></tr></table><p>Suppose that the sum of the frequencies is 19 and the median of this frequency distribution is 6.</p><p>For the given frequency distribution, let $\\alpha$ denote the mean deviation about the mean, $\\beta$ denote the mean deviation about the median, and $\\sigma^2$ denote the variance.</p><p>Match each entry in List-I to the correct entry in List-II and choose the correct option.</p><table border=\"1\">   <tr>     <th>List – I</th>     <th>List – II</th>   </tr>   <tr>     <td>(P) 7 $f_{1}$ + 9 $f_{2}$ is equal to</td>     <td>(1) 146</td>   </tr>   <tr>     <td>(Q) 19 α is equal to</td>     <td>(2) 47</td>   </tr>   <tr>     <td>(R) 19 β is equal to</td>     <td>(3) 48</td>   </tr>   <tr>     <td>(S) 19 σ_{2} is equal to</td>     <td>(4) 145</td>   </tr>   <tr>     <td></td>     <td>(5) 55</td>   </tr>\n</table> ",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>(P) → (5)    (Q) → (3)    (R) → (2)    (S) → (4)</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>(P) → (5)    (Q) → (2)    (R) → (3)    (S) → (1)</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>(P) → (5)    (Q) → (3)    (R) → (2)    (S) → (1)</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>(P) → (3)    (Q) → (2)    (R) → (5)    (S) → (4)</p>"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p><img src=\"img/210ff180c8c39afe4b99.webp\"></p>\n<p>Given $12+f_1+f_2=19$</p>\n<p>Median = 6</p>\n<p>$\\Rightarrow \\quad f_1+f_2=7$</p>\n<p>Median $=\\left(\\frac{N+1}{2}\\right)^{\\text {th }}$ term $=\\left(\\frac{19+1}{2}\\right)^{\\text {th }}$ term $=10^{\\text {th }}$ term</p>\n<p>$\\begin{aligned} & \\Rightarrow \\quad 6+f_1=10 \\Rightarrow f_1=4 \\text { and } f_2=3 \\\\ & \\therefore \\quad 7 f_1+9 f_2=7 \\times 4+9 \\times 3 \\\\ & =55 \\Rightarrow P \\rightarrow 5 \\end{aligned}$</p>\n<p>Mean $(\\bar{X})=\\frac{\\Sigma f_i x_i}{\\Sigma f_i}=\\frac{133}{19}=7$</p>\n<p>$\\begin{aligned} & \\text { Mean deviation about mean }(\\alpha)=\\frac{\\Sigma f_i\\left|x_i-\\bar{x}\\right|}{\\Sigma f_i} \\\\ & =\\frac{5(3)+4(2)+1(1)+3(1)+2(2)+3(4)+1(5)}{19}=\\frac{48}{19} \\\\ & \\Rightarrow 19 \\alpha=48 \\quad Q \\rightarrow 3 \\end{aligned}$</p>\n<p>Mean deviation about median $(\\beta)$</p>\n<p>$\\begin{aligned} & =\\frac{\\Sigma f_i\\left|x_i-M\\right|}{\\Sigma f_i} \\\\ & =\\frac{5(2)+4(1)+1(0)+3(2)+2(3)+3(5)+1(6)}{19} \\\\ & =\\frac{47}{19} \\\\ & 19 \\beta=47 \\quad R \\rightarrow 2 \\end{aligned}$</p> $\\begin{aligned} & \\text { Variance }\\left(\\sigma^2\\right)=\\frac{\\Sigma f_i f_i^2}{\\Sigma f_i}-(\\bar{X})^2 \\\\ & =\\frac{5 \\times 16+4 \\times 25+1 \\times 36+3 \\times 64+2 \\times 81+3 \\times 121+1 \\times 144}{19}-(7)^2 \\\\ & =\\frac{1077}{19}-49=\\frac{146}{19} \\\\ & \\Rightarrow 19 \\sigma^2=146 \\\\ & S \\rightarrow 1 \\\\ & P \\rightarrow 5, Q \\rightarrow 3, R \\rightarrow 2, S \\rightarrow 1\\end{aligned}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mauw7nv2": {
+  "id": "mauw7nv2",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2025-paper-1-online",
+  "paperTitle": "JEE Advanced 2025 Paper 1 Online",
+  "year": 2025,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Vector Algebra",
+  "chapterId": "vector-algebra",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Scalar and Vector Triple Product",
+  "topicId": "scalar-and-vector-triple-product",
+  "concept": "Scalar and Vector Triple Product",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $\\vec{w} = \\hat{i} + \\hat{j} - 2\\hat{k}$, and $\\vec{u}$ and $\\vec{v}$ be two vectors, such that $\\vec{u} \\times \\vec{v} = \\vec{w}$ and $\\vec{v} \\times \\vec{w} = \\vec{u}$. Let $\\alpha, \\beta, \\gamma$, and $t$ be real numbers such that </p>\n<p>$\\vec{u} = \\alpha \\hat{i} + \\beta \\hat{j} + \\gamma \\hat{k},\\ \\ \\ - t \\alpha + \\beta + \\gamma = 0,\\ \\ \\ \\alpha - t \\beta + \\gamma = 0,\\ \\ \\ \\alpha + \\beta - t \\gamma = 0.$</p>\n<p>Match each entry in List-I to the correct entry in List-II and choose the correct option.</p>\n<table border=\"1\" cellpadding=\"5\" cellspacing=\"0\">   <tr>     <th>List – I</th>     <th>List – II</th>   </tr>   <tr>     <td>(P) $\\lvert \\vec{v} \\rvert^2$ is equal to</td>     <td>(1) 0</td>   </tr>   <tr>     <td>(Q) If $\\alpha = \\sqrt{3}$, then $\\gamma^2$ is equal to</td>     <td>(2) 1</td>   </tr>   <tr>     <td>(R) If $\\alpha = \\sqrt{3}$, then $(\\beta + \\gamma)^2$ is equal to</td>     <td>(3) 2</td>   </tr>   <tr>     <td>(S) If $\\alpha = \\sqrt{2}$, then $t + 3$ is equal to</td>     <td>(4) 3</td>   </tr>   <tr>     <td></td>     <td>(5) 5</td>   </tr>\n\n</table>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>(P) $\\to$ (2)   (Q) $\\to$ (1)   (R) $\\to$ (4)   (S) $\\to$ (5)</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>(P) $\\to$ (2)   (Q) $\\to$ (4)   (R) $\\to$ (3)   (S) $\\to$ (5)</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>(P) $\\to$ (2)   (Q) $\\to$ (1)   (R) $\\to$ (4)   (S) $\\to$ (3)</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>(P) $\\to$ (5)   (Q) $\\to$ (4)   (R) $\\to$ (1)   (S) $\\to$ (3)</p>"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$\\begin{aligned} & \\vec{u} \\times \\vec{v}=\\vec{w} \\text { and } \\vec{v} \\times \\vec{w}=\\vec{u} \\\\ & \\Rightarrow \\quad \\vec{u}, \\vec{v} \\text { and } \\vec{w} \\text { are mutually perpendicular. } \\\\ & (\\vec{v} \\times \\vec{w}) \\times \\vec{v}=\\vec{w} \\\\ & \\Rightarrow \\quad \\vec{w}(\\vec{v} \\cdot \\vec{v})-\\vec{v}(\\vec{v} \\cdot \\vec{w})=\\vec{w} \\\\ & \\Rightarrow \\quad \\vec{w}\\left(|\\vec{v}|^2-1\\right)-\\vec{v}(\\vec{v} \\cdot \\vec{w})=\\overrightarrow{0}\\end{aligned}$</p>\n<p>$\\begin{aligned} & \\Rightarrow \\quad|\\vec{v}|^2=1 \\text { and } \\vec{v} \\cdot \\vec{w}=0 \\\\ & |\\vec{u}||\\vec{v}|=|\\omega| \\Rightarrow|\\vec{u}|=\\sqrt{6} \\\\ & \\vec{u} \\cdot \\vec{w}=0 \\Rightarrow \\alpha+\\beta-2 \\gamma=0 \\\\ & \\text { and }-t \\alpha+\\beta+\\gamma=0 .......(i) \\\\ & \\alpha-t \\beta+\\gamma=0 ........(ii) \\\\ & \\alpha+\\beta-t \\gamma=0 ........(iii) \\\\ & \\text { (ii) }- \\text { (i) } \\Rightarrow \\quad \\alpha(1+t)=(t+1) \\beta \\\\ & \\text { (iii) }- \\text { (ii) } \\Rightarrow \\quad \\beta(1+t)=(1+t) \\gamma \\\\ & \\Rightarrow \\quad \\alpha(1+t)=\\beta(1+t)=\\gamma(1+t)\\end{aligned}$</p>\n<p>either $t=-1$ or $\\alpha=\\beta=\\gamma$</p>\n<p>$\\begin{aligned} & \\Rightarrow \\quad \\sqrt{\\alpha^2+\\alpha^2+\\alpha^2}=\\sqrt{6} \\\\ & \\Rightarrow \\quad \\alpha=\\sqrt{2},-t \\alpha=-\\alpha-\\alpha \\\\ & \\Rightarrow \\quad t=2 \\end{aligned}$</p>\n<p>Since $\\alpha=\\sqrt{3}$</p>\n<p>$\\begin{aligned} \\Rightarrow & t=-1 \\\\ \\Rightarrow & \\alpha+\\beta+\\gamma=0 \\\\ & \\alpha+\\beta-2 \\gamma=0 \\\\ \\Rightarrow & \\gamma=0 \\end{aligned}$</p>\n<p>$(\\mathrm{Q}) \\rightarrow 1$</p>\n<p>$\\begin{aligned} & \\alpha+\\beta=0 \\Rightarrow(\\beta+\\gamma)=-\\alpha \\Rightarrow(\\beta+\\gamma)^2=\\alpha^2=3,(\\mathrm{R}) \\rightarrow 4 \\\\ & \\Rightarrow|\\vec{v}|^2=1 \\rightarrow(\\mathrm{P}) \\rightarrow 2 \\end{aligned}$</p>\n<p>If $\\alpha=\\sqrt{3} \\Rightarrow \\gamma^2=0 \\rightarrow(\\mathrm{Q}) \\rightarrow 1$</p>\n<p>If $\\alpha=\\sqrt{3} \\Rightarrow(\\beta+\\gamma)^2=(\\sqrt{3})^2=3,(\\mathrm{R}) \\rightarrow 4$</p>\n<p>If $\\alpha=\\sqrt{2}, t+3=(2)+3=5$, (S) $\\rightarrow 5$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ }
+}

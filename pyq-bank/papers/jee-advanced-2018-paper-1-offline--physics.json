@@ -1,0 +1,526 @@
+{
+ "ydJRFIOblumwpRWv": {
+  "id": "ydJRFIOblumwpRWv",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2018-paper-1-offline",
+  "paperTitle": "JEE Advanced 2018 Paper 1 Offline",
+  "year": 2018,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Units & Measurements",
+  "chapterId": "units-and-measurements",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Errors in Measurements",
+  "topicId": "errors-in-measurements",
+  "concept": "Errors in Measurements",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "If the measurement errors in all the independent quantities are known, then it is possible to determine the error in any dependent quantity. This is done by the use of series expansion and truncating the expansion at the first power of the error. For example, consider the relation $z = x/y.$ If the errors in $x,y$ and $z$ are $\\Delta x,\\Delta y$ and $\\Delta z,$ respectively, then \n<br>$z \\pm \\Delta z = {{x \\pm \\Delta x} \\over {y \\pm \\Delta y}} = {x \\over y}\\left( {1 \\pm {{\\Delta x} \\over x}} \\right){\\left( {1 \\pm {{\\Delta y} \\over y}} \\right)^{ - 1}}.$\n<br><br>The series expansion for ${\\left( {1 \\pm {{\\Delta y} \\over y}} \\right)^{ - 1}},$ to first power in $\\Delta y/y.$ is $1 \\pm \\left( {\\Delta y/y} \\right).$ The relative errors in independent variables are always added. So the error in $z$ will be \n<br>$\\Delta z = z\\left( {{{\\Delta x} \\over x} + {{\\Delta y} \\over y}} \\right).$\n<br><br>The above derivation makes the assumption that $\\Delta x/x <  < 1,$ $\\Delta y/y <  < 1.$ Therefore, the higher powers of these quantities are neglected. \n<br><br>Consider the ratio $r = {{\\left( {1 - a} \\right)} \\over {1 + a}}$ to be determined by measuring a dimensionless quantity $a.$ If the error in the measurement of $a$ is $\\Delta a\\left( {\\Delta a/a <  < 1.} \\right.$ then what is the error  $\\Delta r$ in determining $r$?",
+  "options": [
+   {
+    "id": "A",
+    "text": "${{\\Delta a} \\over {{{\\left( {1 + a} \\right)}^2}}}$ "
+   },
+   {
+    "id": "B",
+    "text": "${{2\\Delta a} \\over {{{\\left( {1 + a} \\right)}^2}}}$ "
+   },
+   {
+    "id": "C",
+    "text": "${{2\\Delta a} \\over {\\left( {1 - {a^2}} \\right)}}$ "
+   },
+   {
+    "id": "D",
+    "text": "${{2a\\Delta a} \\over {\\left( {1 - {a^2}} \\right)}}$ "
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Given, ratio $r = {{1 - a} \\over {1 + a}}$ ..... (1)</p>\n<p>Given, error in measurement of a is $\\Delta $a ($\\Delta $a/a << 1)</p>\n<p>Taking natural log of Eq. (1), we get</p>\n<p>$\\ln r = \\ln \\left( {{{1 - a} \\over {1 + a}}} \\right)$</p>\n<p>$\\Rightarrow \\ln r = \\ln (1 - a) - \\ln (1 + a)$</p>\n<p>${{\\Delta r} \\over r} = {{\\Delta a} \\over {1 - a}} + {{\\Delta a} \\over {1 + a}} = {{(1 + a)\\Delta a + (1 - a)\\Delta a} \\over {(1 - a)(1 + a)}}$</p>\n<p>$\\Rightarrow {{\\Delta r} \\over r} = {{2\\Delta a} \\over {(1 - a)(1 + a)}}$</p>\n<p>$\\Rightarrow \\Delta r = r\\,.\\,{{2\\Delta a} \\over {(1 - a)(1 + a)}}$</p>\n<p>Substituting value of r, we get</p>\n<p>$\\Delta r = {{1 - a} \\over {1 + a}}{{2\\Delta a} \\over {(1 - a)(1 + a)}} = {{2\\Delta a} \\over {{{(1 + a)}^2}}}$</p>\n<p>Therefore, error $\\Delta $r in determining r is ${{2\\Delta a} \\over {{{(1 + a)}^2}}}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "IRgtiLRM25qN6UCU": {
+  "id": "IRgtiLRM25qN6UCU",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2018-paper-1-offline",
+  "paperTitle": "JEE Advanced 2018 Paper 1 Offline",
+  "year": 2018,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Units & Measurements",
+  "chapterId": "units-and-measurements",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Errors in Measurements",
+  "topicId": "errors-in-measurements",
+  "concept": "Errors in Measurements",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "If the measurement errors in all the independent quantities are known, then it is possible to determine the error in any dependent quantity. This is done by the use of series expansion and truncating the expansion at the first power of the error. For example, consider the relation $z = x/y.$ If the errors in $x,y$ and $z$ are $\\Delta x,\\Delta y$ and $\\Delta z,$ respectively, then \n<br>$z \\pm \\Delta z = {{x \\pm \\Delta x} \\over {y \\pm \\Delta y}} = {x \\over y}\\left( {1 \\pm {{\\Delta x} \\over x}} \\right){\\left( {1 \\pm {{\\Delta y} \\over y}} \\right)^{ - 1}}.$\n<br><br>The series expansion for ${\\left( {1 \\pm {{\\Delta y} \\over y}} \\right)^{ - 1}},$ to first power in $\\Delta y/y.$ is $1 \\pm \\left( {\\Delta y/y} \\right).$ The relative errors in independent variables are always added. So the error in $z$ will be \n<br>$\\Delta z = z\\left( {{{\\Delta x} \\over x} + {{\\Delta y} \\over y}} \\right).$\n<br><br>The above derivation makes the assumption that $\\Delta x/x <  < 1,$ $\\Delta y/y <  < 1.$ Therefore, the higher powers of these quantities are neglected.  \n<br><br>In an experiment the initial number of radioactive nuclei is $3000.$ It is found that $1000 \\pm 40$  nuclei decayed in the first $1.0s.$ For $\\left| x \\right| <  < 1.$ $\\ln \\left( {1 + x} \\right) = x$ up to first power in $x.$ The error $\\Delta \\lambda ,$ in the determination of the decay constant $\\lambda ,$ in ${s^{ - 1}},$ is ",
+  "options": [
+   {
+    "id": "A",
+    "text": "$0.04$ "
+   },
+   {
+    "id": "B",
+    "text": "$0.03$ "
+   },
+   {
+    "id": "C",
+    "text": "$0.02$ "
+   },
+   {
+    "id": "D",
+    "text": "$0.01$ "
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>The law of radioactive decay gives number of undecayed nuclei N at time $t$ as $N = {N_0}{e^{ - \\lambda t}}$, where $N_{0}$ is number of nuclei at t = 0 and $\\lambda$ is the decay constant. The number of nuclei decayed till time $t$ is given by ${N_d} = {N_0} - N$. Thus, the decay constant is given by</p>\n<p>$\\lambda  = {1 \\over t}\\ln {{{N_0}} \\over N} = {1 \\over t}\\ln {{{N_0}} \\over {{N_0} - {N_d}}}$.</p>\n<p>Since, $N_{0}$ = 3000 and t = 1 s are given without any error, we assume that error in $\\lambda$ is due to error in $N_{d}$ only. Hence, we can write above equation as</p>\n<p>$\\lambda  + \\Delta \\lambda  = {1 \\over t}\\ln {{{N_0}} \\over {{N_0} - ({N_d} + \\Delta {N_d})}}$</p>\n<p>$= {1 \\over t}\\ln {{{N_0}} \\over {({N_0} - {N_d})(1 - \\Delta {N_d}/({N_0} - {N_d}))}}$</p>\n<p>$= {1 \\over t}\\ln {{{N_0}} \\over {{N_0} - {N_d}}} - {1 \\over t}\\ln \\left( {1 - {{\\Delta {N_d}} \\over {{N_0} - {N_d}}}} \\right)$</p>\n<p>$\\approx \\lambda  + {1 \\over t}{{\\Delta {N_d}} \\over {{N_0} - {N_d}}}$,</p>\n<p>which gives $\\Delta \\lambda  = {{\\Delta {N_d}} \\over {t({N_0} - {N_d})}}$. Substitute $\\Delta $$N_{d}$ = 40, t = 1 s, and $N_{d}$ = 1000 to get $\\Delta$$\\lambda$ = 0.02.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "myMILWWHHssYn5at": {
+  "id": "myMILWWHHssYn5at",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2018-paper-1-offline",
+  "paperTitle": "JEE Advanced 2018 Paper 1 Offline",
+  "year": 2018,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Properties of Matter",
+  "chapterId": "properties-of-matter",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Surface Tension, Excess Pressure and Capillarity",
+  "topicId": "surface-tension-excess-pressure-and-capillarity",
+  "concept": "Surface Tension, Excess Pressure and Capillarity",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "A uniform capillary tube of inner radius $r$ is dipped vertically into a beaker filled with water. The water rises to a height $h$ in the capillary tube above the water surface in the beaker. The surface tension of water is $\\sigma .$ The angle of contact between water and the wall of the capillary tube is $\\theta .$ Ignore the mass of water in the meniscus. Which of the following statements is (are) true? ",
+  "options": [
+   {
+    "id": "A",
+    "text": "For a given material of the capillary tube, $h$ decreases with increase in $r$"
+   },
+   {
+    "id": "B",
+    "text": "For a given material of the capillary tube, $h$ is independent of $\\sigma$ "
+   },
+   {
+    "id": "C",
+    "text": "If this experiment is performed in a lift going up with a constant acceleration, then $h$ decreases"
+   },
+   {
+    "id": "D",
+    "text": "$h$ is proportional to contact angle $\\theta$ "
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>We know that,</p>\n<p>$h = {{2\\sigma \\cos \\theta } \\over {r\\,\\rho g}}$..... (1)</p>\n<p>where r is inner radius of capillary tube; $\\sigma$ is surface tension; $\\theta$ is angle between water and wall of capillary tube; h is height of water in capillary tube and g is acceleration due to gravity. From Eq. (1),</p>\n<p>$h \\propto {1 \\over r}$</p>\n<p>Therefore, for a given material of the capillary tube, h decreases with increase in r.</p>\n<p>Hence, option (A) is correct.</p>\n<p>h depends on $\\sigma$, therefore option (B) is incorrect.</p>\n<p>In a lift going up with a constant acceleration a, the force due to surface tension remains same but weight of the water increases i.e., $W_{lift}$ = $\\pi $$r^{2}$h$\\rho$(g + a). Thus, the height of the water rise in a capillary becomes</p>\n<p>$h = {{2\\sigma \\cos \\theta } \\over {r\\,\\rho (g + a)}} = {{2\\sigma \\cos \\theta } \\over {r\\, \\rho{g_{eff}}}}$,</p>\n<p>where $g_{eff}$ is the effective g in the lift. Hence, h decrease if the experiment is performed in a lift going up with a constant acceleration.</p>\n<p>From (1), h $\\propto$ cos $\\theta$ and not $\\theta$, therefore, option (D) is incorrect.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "crjCDv302BO85Lym": {
+  "id": "crjCDv302BO85Lym",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2018-paper-1-offline",
+  "paperTitle": "JEE Advanced 2018 Paper 1 Offline",
+  "year": 2018,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Rotational Motion",
+  "chapterId": "rotational-motion",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Angular Momentum",
+  "topicId": "angular-momentum",
+  "concept": "Angular Momentum",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "The potential energy of a particle of mass $m$ at a distance $r$ from a fixed point $O$ is given by $V\\left( r \\right) = k{r^2}/2,$ where $k$ is a positive constant of appropriate dimensions. This particle is moving in a circular orbit of radius $R$ about the point $O$. If $v$ is the speed of the particle and $L$ is the magnitude of its angular momentum about $O,$ which of the following statements is (are) true? ",
+  "options": [
+   {
+    "id": "A",
+    "text": "$v = \\sqrt {{k \\over {2m}}} R$ "
+   },
+   {
+    "id": "B",
+    "text": "$v = \\sqrt {{k \\over m}} R$ "
+   },
+   {
+    "id": "C",
+    "text": "$L = \\sqrt {mk} {R^2}$"
+   },
+   {
+    "id": "D",
+    "text": "$L = \\sqrt {{{mk} \\over 2}} {R^2}$ "
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "$V = {{k{r^2}} \\over 2}$ ; where k is positive constant, r is radius of circular orbit, V(r) is potential, v is speed of particle, L is angular momentum.<br><br>$F =  - {{dV} \\over {dr}} =  - kr$ (towards centre)<br><br><img src=\"img/01372a3fd0a44122e949.webp\"><br><br>$ kr = {{m{v^2}} \\over R}$ (Centripetal force)\n<br><br>At r = R, $kR = {{m{v^2}} \\over R}$\n<br><br>$v = \\sqrt {{{k{R^2}} \\over m}}  = \\sqrt {{k \\over m}} R$\n<br><br>Hence, option (B) is correct.\n<br><br>Also, we know L = mvR\n<br><br>Substitute the value of v, we get\n<br><br>$L = mvR = \\sqrt {mk} {R^2}$ \n<br><br>Hence, option (C) is correct",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "yXtjEEgMDCgcmrbz": {
+  "id": "yXtjEEgMDCgcmrbz",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2018-paper-1-offline",
+  "paperTitle": "JEE Advanced 2018 Paper 1 Offline",
+  "year": 2018,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Heat and Thermodynamics",
+  "chapterId": "heat-and-thermodynamics",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Thermodynamics Process",
+  "topicId": "thermodynamics-process",
+  "concept": "Thermodynamics Process",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "One mole of a monatomic ideal gas undergoes a cyclic process as shown in the figure (where $V$ is the volume and $T$ is the temperature). Which of the statements below is (are) true? \n<br><br><img src=\"img/d1bc433ec699c9f54ed0.webp\"> ",
+  "options": [
+   {
+    "id": "A",
+    "text": "Process ${\\rm I}$ is an isochoric process"
+   },
+   {
+    "id": "B",
+    "text": "In process ${\\rm II}$, gas absorbs heat"
+   },
+   {
+    "id": "C",
+    "text": "In process ${\\rm IV}$, gas releases heat "
+   },
+   {
+    "id": "D",
+    "text": "Process ${\\rm I}$ and ${\\rm III}$ are <b>not</b> isobaric"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>In process I, volume is changing. Therefore, it is not isochoric. Therefore 'A' is incorrect. <p>\n<p>In process II, q = $\\Delta $U + W . $\\Delta $U = 0 as temperature is constant. Therefore, q = W. Here W = P($V_{f}$ $-$ $V_{i}$) is positive therefore q is positive i.e., gas absorbs heat. Therefore 'B' is correct.</p>\n<p> For process IV, q = $\\Delta $U + W. Here $\\Delta$ = 0 and W is negative (volume decreases). Therefore q is negative i.e., gas releases heat. 'C' is correct.</p>\n<p>For an isobaric process, V $\\propto$ T i.e., we will get a straight inclined line in T-V graph. Therefore I and II are NOT isobaric. 'D' is correct.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "3OjQ0raKU9WR1cjV": {
+  "id": "3OjQ0raKU9WR1cjV",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2018-paper-1-offline",
+  "paperTitle": "JEE Advanced 2018 Paper 1 Offline",
+  "year": 2018,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Magnetism",
+  "chapterId": "magnetism",
+  "chapterGroup": "electricity",
+  "unit": "Electricity",
+  "topic": "Motion of Charged Particle Inside Magnetic Field",
+  "topicId": "motion-of-charged-particle-inside-magnetic-field",
+  "concept": "Motion of Charged Particle Inside Magnetic Field",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 0.0,
+  "content": "In the $xy$-plane, the region $y > 0$ has a uniform magnetic field ${B_1}\\widehat k$ and the region $y < 0$ has another uniform magnetic field ${B_2}\\widehat k.$ A positively charged particle is projected from the origin along the positive $y$-axis with speed ${v_0} = \\pi \\,m{s^{ - 1}}$ at $t=0,$ as shown in the figure. Neglect gravity in this problem. Let $t=T$ be the time when the particle crosses the $x$-axis from below for the first time. If ${B_2} = 4{B_1},$ the average speed of the particle, in $m{s^{ - 1}},$ along the $x$-axis in the time interval $T$ is ___________.\n<br><br><img src=\"img/ffe04bfcfb05c1a34afe.webp\"> ",
+  "options": [],
+  "correct": [],
+  "answer": "2",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 2
+  },
+  "solution": "<p>The charged particle enters the magnetic field region at O. Its velocity is perpendicular to the field direction. The magnetic force on the particle, $qv_{0}B_{1}$, provides centripetal acceleration to move on a circular path from O to P. The radius of the circular path is given by </p>\n<p>${r_1} = m{v_0}/(q{B_1})$.</p>\n<p> <img src=\"img/d87d5aedba10a9d76983.webp\"> </p>\n<p>The time taken by the particle to travel from O to P is</p>\n<p>${T_1} = \\pi {r_1}/{v_0} = \\pi m/(q{B_1})$</p>\n<p>At P, the particle enters the magnetic field $B_{2}$ with its velocity perpendicular to the field direction. The magnetic force $qv_{0}B_{2}$ provides the centripetal acceleration to move in a circular path from P to Q. The radius of the circular path is </p>\n<p>${r_2} = m{v_0}/(q{B_2})$.</p>\n<p>The time taken by the particle to travel from P to Q is </p>\n<p>${T_2} = \\pi {r_2}/{v_0} = \\pi m/(q{B_2})$.</p>\n<p>AT Q, the particle crosses x-axis from below for the first time. Thus, T = $T_{1}$ + $T_{2}$. The average speed of the particle along the x-axis in the time interval T is given by</p>\n<p>$v = {{\\int_0^T {{v_x}dt} } \\over T} = {{\\int_0^{{T_1}} {{v_{x1}}dt + \\int_{{T_1}}^{{T_1} + {T_2}} {{v_{x2}}dt} } } \\over {{T_1} + {T_2}}}$</p>\n<p>$= {{2{r_1} + 2{r_2}} \\over {{T_1} + {T_2}}} = {{{{2m{v_0}} \\over q}\\left( {{1 \\over {{B_1}}} + {1 \\over {{B_2}}}} \\right)} \\over {{{\\pi m} \\over q}\\left( {{1 \\over {{B_1}}} + {1 \\over {{B_2}}}} \\right)}}$</p>\n<p>$= {{2{v_0}} \\over \\pi } = {{2(\\pi )} \\over \\pi } = 2$ m/s</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "gxhMjY0G2z2Ydjhs": {
+  "id": "gxhMjY0G2z2Ydjhs",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2018-paper-1-offline",
+  "paperTitle": "JEE Advanced 2018 Paper 1 Offline",
+  "year": 2018,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Electromagnetic Induction",
+  "chapterId": "electromagnetic-induction",
+  "chapterGroup": "electricity",
+  "unit": "Electricity",
+  "topic": "Inductance (Self and Mutual)",
+  "topicId": "inductance-self-and-mutual",
+  "concept": "Inductance (Self and Mutual)",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "In the figure below, the switches ${S_1}$ and ${S_2}$ are closed simultaneously at $t=0$ and a current starts to flow in the circuit. Both the batteries have the same magnitude of the electromotive force (emf) and the polarities are as indicated  in the figure. Ignore mutual inductance between the inductors.  The current $I$ in the middle wire reaches its maximum magnitude ${I_{\\max }}$ at time $t = \\tau$ . Which of the following statements is (are) true? \n<br><br><img src=\"img/c9fd269ae16ce35ea31f.webp\"> ",
+  "options": [
+   {
+    "id": "A",
+    "text": "${I_{\\max }} = {V \\over {2R}}$ "
+   },
+   {
+    "id": "B",
+    "text": "${I_{max}} = {V \\over {4R}}$ "
+   },
+   {
+    "id": "C",
+    "text": "$\\tau  = {L \\over R}\\ln 2$ "
+   },
+   {
+    "id": "D",
+    "text": "$\\tau  = {{2L} \\over R}\\ln 2$ "
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>${I_1} = {V \\over R}\\left( {1 - {e^{ - {{tR} \\over L}}}} \\right)$</p>\n<p> <img src=\"img/7a7afca37758ee440bd1.webp\"> </p>\n<p>${I_2} = {V \\over R}\\left( {1 - {e^{ - {{tR} \\over {2L}}}}} \\right)$</p>\n<p>From principle of superposition,</p>\n<p>$I = {I_1} - {I_2} \\Rightarrow I = {V \\over R}{e^{ - {{tR} \\over {2L}}}}\\left( {1 - {e^{ - {{tR} \\over {2L}}}}} \\right)$ ...... (i)</p>\n<p>I is maximum when ${{dI} \\over {dt}} = 0$, which gives</p>\n<p>${e^{ - {{tR} \\over {2L}}}} = {1 \\over 2}$ or $t = {{2L} \\over R}\\ln 2$</p>\n<p>Substituting this time in Eq. (i), we get</p>\n<p>${I_{\\max }} = {V \\over {4R}}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "UTh8q6q8A8nWcKcX": {
+  "id": "UTh8q6q8A8nWcKcX",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2018-paper-1-offline",
+  "paperTitle": "JEE Advanced 2018 Paper 1 Offline",
+  "year": 2018,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Electromagnetic Waves",
+  "chapterId": "electromagnetic-waves",
+  "chapterGroup": "electricity",
+  "unit": "Electricity",
+  "topic": "Displacement Current and Properties of EM Waves",
+  "topicId": "displacement-current-and-properties-of-em-waves",
+  "concept": "Displacement Current and Properties of EM Waves",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "In electromagnetic theory, the electric and magnetic phenomena are related to each other. Therefore, the dimensions of electric and magnetic quantities must also be related to each other. In the questions below, $[E]$ and $[B]$ stand for dimensions of electric and magnetic fields respectively, while $\\left[ {{\\varepsilon _0}} \\right]$ and $\\left[ {{\\mu _0}} \\right]$ stand for dimensions of the permittivity and permeability of free space respectively. $\\left[ L \\right]$ and $\\left[ T \\right]$ are dimensions of length and time respectively. All the quantities are given in $SI$ units. \n<br><br>The relation between $\\left[ {{\\varepsilon _0}} \\right]$ and $\\left[ {{\\mu _0}} \\right]$ is ",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\left[ {{\\mu _0}} \\right] = \\left[ {{\\varepsilon _0}} \\right]{\\left[ L \\right]^2}{\\left[ T \\right]^{ - 2}}$ "
+   },
+   {
+    "id": "B",
+    "text": "$\\left[ {{\\mu _0}} \\right] = \\left[ {{\\varepsilon _0}} \\right]{\\left[ L \\right]^{ - 2}}{\\left[ T \\right]^2}$ "
+   },
+   {
+    "id": "C",
+    "text": "$\\left[ {{\\mu _0}} \\right] = {\\left[ {{\\varepsilon _0}} \\right]^{ - 1}}{\\left[ L \\right]^2}{\\left[ T \\right]^{ - 2}}$ "
+   },
+   {
+    "id": "D",
+    "text": "$\\left[ {{\\mu _0}} \\right] = {\\left[ {{\\varepsilon _0}} \\right]^{ - 1}}{\\left[ L \\right]^{ - 2}}{\\left[ T \\right]^2}$ "
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$c = {1 \\over {\\sqrt {{\\mu _0}{\\varepsilon _0}} }}$</p>\n<p>${c^2} = {1 \\over {{\\mu _0}{\\varepsilon _0}}}$</p>\n<p>${\\mu _0} = \\varepsilon _0^{ - 1}\\,.\\,{c^{ - 2}}$</p>\n<p>$[{\\mu _0}] = {[{\\varepsilon _0}]^{ - 1}}[{L^{ - 2}}{T^2}]$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "7QJHfUb2rbcw2ZM9": {
+  "id": "7QJHfUb2rbcw2ZM9",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2018-paper-1-offline",
+  "paperTitle": "JEE Advanced 2018 Paper 1 Offline",
+  "year": 2018,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Electromagnetic Waves",
+  "chapterId": "electromagnetic-waves",
+  "chapterGroup": "electricity",
+  "unit": "Electricity",
+  "topic": "Displacement Current and Properties of EM Waves",
+  "topicId": "displacement-current-and-properties-of-em-waves",
+  "concept": "Displacement Current and Properties of EM Waves",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "In electromagnetic theory, the electric and magnetic phenomena are related to each other. Therefore, the dimensions of electric and magnetic quantities must also be related to each other. In the questions below, $[E]$ and $[B]$ stand for dimensions of electric and magnetic fields respectively, while $\\left[ {{\\varepsilon _0}} \\right]$ and $\\left[ {{\\mu _0}} \\right]$ stand for dimensions of the permittivity and permeability of free space respectively. $\\left[ L \\right]$ and $\\left[ T \\right]$ are dimensions of length and time respectively. All the quantities are given in $SI$ units. \n<br><br>The relation between $[E]$ and $[B]$ is ",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\left[ E \\right] = \\left[ B \\right]\\left[ L \\right]\\left[ T \\right]$ "
+   },
+   {
+    "id": "B",
+    "text": "$\\left[ E \\right] = \\left[ B \\right]{\\left[ L \\right]^{ - 1}}\\left[ T \\right]$ "
+   },
+   {
+    "id": "C",
+    "text": "$\\left[ E \\right] = \\left[ B \\right]\\left[ L \\right]{\\left[ T \\right]^{ - 1}}$ "
+   },
+   {
+    "id": "D",
+    "text": "$\\left[ E \\right] = \\left[ B \\right]{\\left[ L \\right]^{ - 1}}{\\left[ T \\right]^{ - 1}}$ "
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>We know $B = {E \\over c}$ or $E = Bc$</p>\n<p>Now, $[E] = [B][c]$</p>\n<p>We know that $[c] = [L{T^{ - 1}}]$</p>\n<p>Therefore, $[E] = [B][L{T^{ - 1}}] = [B][L]{[T]^{ - 1}}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "HfwIO2skOJfjfVgg": {
+  "id": "HfwIO2skOJfjfVgg",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2018-paper-1-offline",
+  "paperTitle": "JEE Advanced 2018 Paper 1 Offline",
+  "year": 2018,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Magnetism",
+  "chapterId": "magnetism",
+  "chapterGroup": "electricity",
+  "unit": "Electricity",
+  "topic": "Biot-Savart's Law and Magnetic Field Due to Current Carrying Wire",
+  "topicId": "biot-savarts-law-and-magnetic-field-due-to-current-carrying-wire",
+  "concept": "Biot-Savart's Law and Magnetic Field Due to Current Carrying Wire",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Two infinitely long straight wires lie in the $xy$-plane along the lines $x =  \\pm R.$ The wire located at $x =  + R$ carries a constant current ${I_1}$ and the wire located at $x=-R$ carries a constant current ${I_2}.$ A circular loop of radius $R$ is suspended with its center at $\\left( {0,0,\\sqrt 3 R} \\right)$ and in a plane parallel to the $xy$-plane. This loop carries a constant current $I$ in the clockwise direction as seen from above the loop. The current in the wire is taken to be positive if it is in the $+ \\widehat j$ direction. which of the following statements regarding the magnetic field $\\overrightarrow B$ is (are) true? ",
+  "options": [
+   {
+    "id": "A",
+    "text": "If ${I_1} = {I_2},$ then $\\overrightarrow B$ <b>cannot</b>  be equal to zero at the origin $(0,0,0)$ "
+   },
+   {
+    "id": "B",
+    "text": "If ${I_1} > 0$ and ${I_2} < 0,$ then $\\overrightarrow B$ can be equal to zero at the origin $(0,0,0)$ "
+   },
+   {
+    "id": "C",
+    "text": "If ${I_1} < 0$ and ${I_2} > 0,$ then $\\overrightarrow B$ can be equal to zero at the origin $(0,0,0)$ "
+   },
+   {
+    "id": "D",
+    "text": "If ${I_1} = {I_2},$ then the $z$-component of the magnetic field at the center of the loop is $\\left( { - {{{\\mu _0}I} \\over {2R}}} \\right)$ "
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p> <img src=\"img/d07fe9f96b70a47e52eb.webp\"> </p>\n<p>The magnetic field at the origin O (0, 0, 0) due to the infinitely long straight wire located at x = +R is</p>\n<p>${\\overrightarrow B _1}(O) = {{{\\mu _0}{i_1}} \\over {2\\pi R}}\\widehat k$</p>\n<p>and due to the infinitely long straight wire located at x = $-$R is</p>\n<p>${\\overrightarrow B _2}(O) = {{{\\mu _0}{i_2}} \\over {2\\pi R}}( - \\widehat k)$.</p>\n<p>The magnetic field at O due to the circular loop is</p>\n<p>${\\overrightarrow B _3}(O) = {{{\\mu _0}i{R^2}} \\over {2{{({R^2} + {{(\\sqrt 3 R)}^2})}^{3/2}}}}( - \\widehat k) = {{{\\mu _0}i} \\over {16R}}( - \\widehat k)$.</p>\n<p>The resultant magnetic field at the origin (0, 0, 0) is</p>\n<p>${\\overrightarrow B _3}(O) = {\\overrightarrow B _1}(O) + {\\overrightarrow B _2}(O) + {\\overrightarrow B _3}(O)$</p>\n<p>$= {{{\\mu _0}} \\over {16\\pi R}}(8({i_1} - {i_2}) - \\pi i)\\widehat k$.</p>\n<p>Thus, if $i_{1}$ = $i_{2}$ then ${\\overrightarrow B _1}(O) =  - {\\overrightarrow B _2}(O)$ and ${\\overrightarrow B _1}(O) = {\\overrightarrow B _3}(O) \\ne \\overrightarrow 0$.</p>\n<p>If $i_{1}$ > 0 and $i_{2}$ < 0 then both ${\\overrightarrow B _1}(O)$ and ${\\overrightarrow B _2}(O)$ are along $\\widehat k$ but ${\\overrightarrow B _3}(O)$ is along $-$$\\widehat k$. Thus, resultant field $\\overrightarrow B (O)$ can be zero.</p>\n<p>If $i_{1}$ < 0 and i_{2} > 0 then ${\\overrightarrow B _1}(O)$, ${\\overrightarrow B _2}(O)$ and ${\\overrightarrow B _3}(O)$ are all along $-$$\\widehat k$. Thus, resultant field $\\overrightarrow B (O)$ cannot be zero. We encourage you to relate these results with the feasible solutions of 8($i_{1}$ $-$ $i_{2}$) $-$ $\\pi $i = 0 for i > 0.</p>\n<p>Now, let us find the magnetic field at the centre of the loop i.e., point C in the figure.</p>\n<p> <img src=\"img/0abcfa1357ba9b64d4e9.webp\"> </p>\n<p>The magnetic field $\\overrightarrow B_1$ at the point C due to the infinitely long straight wire located x = +R is perpendicular to the line AC (see figure). It lies in the x-z plane and makes an angle 30$^\\circ$ with the x axis. Resolve $\\overrightarrow B_1$ along the x and z directions to get</p>\n<p>${{\\vec B}_1}(C) = {{{\\mu _0}{i_1}} \\over {2\\pi (2R)}}(\\cos 30^\\circ \\widehat i + \\sin 30^\\circ \\widehat k)$.</p>\n<p>Similarly, the magnetic field at C due to the infinitely long straight wire located at x = $-$R is</p>\n<p>${{\\vec B}_2}(C) = {{{\\mu _0}{i_2}} \\over {2\\pi (2R)}}(\\cos 30^\\circ \\widehat i - \\sin 30^\\circ \\widehat k)$.</p>\n<p>The magnetic field at C due to the circular loop is</p>\n<p>${{\\vec B}_3}(C) = {{{\\mu _0}i} \\over {(2R)}}( - \\widehat k)$.</p>\n<p>The resultant magnetic field at C is</p>\n<p>${{\\vec B}_1}(C) = {{\\vec B}_1}(C) + {{\\vec B}_2}(C) + {{\\vec B}_3}(C) = {{{\\mu _0}} \\over {8\\pi R}}\\left( {\\sqrt 3 ({i_1} + {i_2})\\widehat i + ({i_1} - {i_2} - 4\\pi i)\\widehat k} \\right)$.</p>\n<p>If $i_{1}$ = $i_{2}$ then magnitudes of ${{\\vec B}_1}(C)$ and ${{\\vec B}_2}(C)$ are equal and their z-components are equal in magnitude but opposite in direction. Thus, z-component of the magnetic field at C is due to the circular loop only and its value is $\\left( { - {{{\\mu _0}i} \\over {2R}}} \\right)$.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ }
+}

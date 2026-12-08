@@ -1,0 +1,1410 @@
+{
+ "1ktgosazo": {
+  "id": "1ktgosazo",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2021-online-27th-august-evening-shift",
+  "paperTitle": "JEE Main 2021 (Online) 27th August Evening Shift",
+  "year": 2021,
+  "date": "2021-08-27T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Complex Numbers",
+  "chapterId": "complex-numbers",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Argument of Complex Numbers",
+  "topicId": "argument-of-complex-numbers",
+  "concept": "Argument of Complex Numbers",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "Let $z_{1}$ and $z_{2}$ be two complex numbers such that $\\arg ({z_1} - {z_2}) = {\\pi  \\over 4}$ and $z_{1}$, $z_{2}$ satisfy the equation | z $-$ 3 | = Re(z). Then the imaginary part of $z_{1}$ + $z_{2}$ is equal to ___________.",
+  "options": [],
+  "correct": [],
+  "answer": "6",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 6
+  },
+  "solution": "Let $z_{1}$ = $x_{1}$ + iy ; $z_{2}$ = $x_{2}$ + $iy_{2}$<br><br>$z_{1}$ $-$ $z_{2}$ = ($x_{1}$ $-$ $x_{2}$) + i($y_{1}$ $-$ $y_{2}$)<br><br>$\\therefore$ $\\arg ({z_1} - {z_2}) = {\\pi  \\over 4}$ $\\Rightarrow$ ${\\tan ^{ - 1}}\\left( {{{{y_1} - {y_2}} \\over {{x_1} - {x_2}}}} \\right) = {\\pi  \\over 4}$<br><br>${y_1} - {y_2} = {x_1} - {x_2}$ ....... (1)<br><br>$|{z_1} - 3|\\, = {\\mathop{\\rm Re}\\nolimits} ({z_1}) \\Rightarrow {({x_1} - 3)^2} + {y_1}^2 = {x_1}^2$ .... (2)<br><br>$|{z_2} - 3|\\, = {\\mathop{\\rm Re}\\nolimits} ({z_2}) \\Rightarrow {({x_2} - 3)^2} + {y_2}^2 = {x_2}^2$ .... (3)<br><br>sub (2) & (3)<br><br>${({x_1} - 3)^2} - {({x_2} - 3)^2} + {y_1}^2 - {y_2}^2 = {x_1}^2 - {x_2}^2$<br><br>$({x_1} - {x_2})({x_1} + {x_2} - 6) + ({y_1} - {y_2})({y_1} + {y_2})$<br><br>$= ({x_1} - {x_2})({x_1} + {x_2})$<br><br>${x_1} + {x_2} - 6 + {y_1} + {y_2} = {x_1} + {x_2} \\Rightarrow {y_1} + {y_2} = 6$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1ktg3am8n": {
+  "id": "1ktg3am8n",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2021-online-27th-august-evening-shift",
+  "paperTitle": "JEE Main 2021 (Online) 27th August Evening Shift",
+  "year": 2021,
+  "date": "2021-08-27T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Sequences and Series",
+  "chapterId": "sequences-and-series",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Summation of Series",
+  "topicId": "summation-of-series",
+  "concept": "Summation of Series",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "If 0 < x < 1 and $y = {1 \\over 2}{x^2} + {2 \\over 3}{x^3} + {3 \\over 4}{x^4} + ....$, then the value of $e^{1 + y}$ at $x = {1 \\over 2}$ is :",
+  "options": [
+   {
+    "id": "A",
+    "text": "${1 \\over 2}{e^2}$"
+   },
+   {
+    "id": "B",
+    "text": "2e"
+   },
+   {
+    "id": "C",
+    "text": "${1 \\over 2}\\sqrt e$"
+   },
+   {
+    "id": "D",
+    "text": "$2e^{2}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "$y = \\left( {1 - {1 \\over 2}} \\right){x^2} + \\left( {1 - {1 \\over 3}} \\right){x^3} + ....$<br><br>$= ({x^2} + {x^3} + {x^4} + ......) - \\left( {{{{x^2}} \\over 2} + {{{x^3}} \\over 3} + {{{x^4}} \\over 4} + ....} \\right)$<br><br>$= {{{x^2}} \\over {1 - x}} + x - \\left( {x + {{{x^2}} \\over 2} + {{{x^3}} \\over 3} + ....} \\right)$<br><br>$= {x \\over {1 - x}} + \\ln (1 - x)$<br><br>$x = {1 \\over 2} \\Rightarrow y = 1 - \\ln 2$<br><br>${e^{1 + y}} = {e^{1 + 1 - \\ln 2}}$<br><br>$= {e^{2 - \\ln 2}} = {{{e^2}} \\over 2}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1ktgq16qr": {
+  "id": "1ktgq16qr",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2021-online-27th-august-evening-shift",
+  "paperTitle": "JEE Main 2021 (Online) 27th August Evening Shift",
+  "year": 2021,
+  "date": "2021-08-27T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Binomial Theorem",
+  "chapterId": "binomial-theorem",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Divisibility Concept and Remainder Concept",
+  "topicId": "divisibility-concept-and-remainder-concept",
+  "concept": "Divisibility Concept and Remainder Concept",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "3 $\\times$ $7^{22}$ + 2 $\\times$ $10^{22}$ $-$ 44 when divided by 18 leaves the remainder __________.",
+  "options": [],
+  "correct": [],
+  "answer": "15",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 15
+  },
+  "solution": "3(1 + 6)^{22} + 2 . (1 + 9)^{22} $-$ 44 = (3 + 2 $-$ 44) = 18 . I<br><br>= $-$ 39 + 18 . I<br><br>= (54 $-$ 39) + 18(I $-$ 3)<br><br>= 15 + $18I_{1}$<br><br>$\\Rightarrow$ Remainder = 15",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1ktfzhxju": {
+  "id": "1ktfzhxju",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2021-online-27th-august-evening-shift",
+  "paperTitle": "JEE Main 2021 (Online) 27th August Evening Shift",
+  "year": 2021,
+  "date": "2021-08-27T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Parabola",
+  "chapterId": "parabola",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Locus",
+  "topicId": "locus",
+  "concept": "Locus",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "If two tangents drawn from a point P to the <br>parabola $y^{2}$ = 16(x $-$ 3) are at right angles, then the locus of point P is :",
+  "options": [
+   {
+    "id": "A",
+    "text": "x + 3 = 0"
+   },
+   {
+    "id": "B",
+    "text": "x + 1 = 0"
+   },
+   {
+    "id": "C",
+    "text": "x + 2 = 0"
+   },
+   {
+    "id": "D",
+    "text": "x + 4 = 0"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Locus is directrix of parabola<br><br>x $-$ 3 + 4 = 0 $\\Rightarrow$ x + 1 = 0.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1ktg351uo": {
+  "id": "1ktg351uo",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2021-online-27th-august-evening-shift",
+  "paperTitle": "JEE Main 2021 (Online) 27th August Evening Shift",
+  "year": 2021,
+  "date": "2021-08-27T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Height and Distance",
+  "chapterId": "height-and-distance",
+  "chapterGroup": "trigonometry",
+  "unit": "Trigonometry",
+  "topic": "Height and Distance",
+  "topicId": "height-and-distance",
+  "concept": "Height and Distance",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "Two poles, AB of length $a$ metres and CD of length $a$ + b (b $\\ne$ a) metres are erected at the same horizontal level with bases at B and D. If BD = x and tan $\\angle $ACB = ${1 \\over 2}$, then :",
+  "options": [
+   {
+    "id": "A",
+    "text": "$x^{2}$ + 2(a + 2b)x $-$ b(a + b) = 0"
+   },
+   {
+    "id": "B",
+    "text": "$x^{2}$ + 2(a + 2b)x + a(a + b) = 0"
+   },
+   {
+    "id": "C",
+    "text": "$x^{2}$ $-$ 2ax + b(a + b) = 0"
+   },
+   {
+    "id": "D",
+    "text": "$x^{2}$ $-$ 2ax + a(a + b) = 0"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<img src=\"img/85091472639edbd232ad.webp\"> <br><br>$\\tan \\theta  = {1 \\over 2}$<br><br>$\\tan (\\theta  + \\alpha ) = {x \\over b},\\tan \\alpha  = {x \\over {a + b}}$<br><br>$\\Rightarrow {{{1 \\over 2} + {x \\over {a + b}}} \\over {1 - {1 \\over 2} \\times {x \\over {a + b}}}} = {x \\over b}$<br><br>$\\Rightarrow {x^2} - 2ax + ab + {b^2} = 0$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1ktfw40qs": {
+  "id": "1ktfw40qs",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2021-online-27th-august-evening-shift",
+  "paperTitle": "JEE Main 2021 (Online) 27th August Evening Shift",
+  "year": 2021,
+  "date": "2021-08-27T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Matrices and Determinants",
+  "chapterId": "matrices-and-determinants",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Expansion of Determinant",
+  "topicId": "expansion-of-determinant",
+  "concept": "Expansion of Determinant",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "Let $A = \\left( {\\matrix{    {[x + 1]} & {[x + 2]} & {[x + 3]}  \\cr     {[x]} & {[x + 3]} & {[x + 3]}  \\cr     {[x]} & {[x + 2]} & {[x + 4]}  \\cr   } } \\right)$, where [t] denotes the greatest integer less than or equal to t. If det(A) = 192, then the set of values of x is the interval :",
+  "options": [
+   {
+    "id": "A",
+    "text": "[68, 69)"
+   },
+   {
+    "id": "B",
+    "text": "[62, 63)"
+   },
+   {
+    "id": "C",
+    "text": "[65, 66)"
+   },
+   {
+    "id": "D",
+    "text": "[60, 61)"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "$\\left| {\\matrix{    {[x + 1]} & {[x + 2]} & {[x + 3]}  \\cr     {[x]} & {[x + 3]} & {[x + 3]}  \\cr     {[x]} & {[x + 2]} & {[x + 4]}  \\cr   } } \\right| = 192$<br><br>$R_{1}$ $\\to$ $R_{1}$ $-$ $R_{3}$ & $R_{2}$ $\\to$ $R_{2}$ $-$ $R_{3}$<br><br>$\\left[ {\\matrix{    1 & 0 & { - 1}  \\cr     0 & 1 & { - 1}  \\cr     {[x]} & {[x] + 2} & {[x] + 4}  \\cr   } } \\right] = 192$<br><br>$2[x] + 6 + [x] = 192 \\Rightarrow [x] = 62$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1ktg0cvqr": {
+  "id": "1ktg0cvqr",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2021-online-27th-august-evening-shift",
+  "paperTitle": "JEE Main 2021 (Online) 27th August Evening Shift",
+  "year": 2021,
+  "date": "2021-08-27T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Matrices and Determinants",
+  "chapterId": "matrices-and-determinants",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Solutions of System of Linear Equations in Two or Three Variables using Determinants and Matrices",
+  "topicId": "solutions-of-system-of-linear-equations-in-two-or-three-variables-using-determinants-and-matrices",
+  "concept": "Solutions of System of Linear Equations in Two or Three Variables using Determinants and Matrices",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "Let [$\\lambda$] be the greatest integer less than or equal to $\\lambda$. The set of all values of $\\lambda$ for which the system of linear equations <br>x + $y + z = 4$, <br>3x + 2y + 5z = 3, <br>9x + 4y + (28 + [$\\lambda$])z = [$\\lambda$] has a solution is :",
+  "options": [
+   {
+    "id": "A",
+    "text": "R"
+   },
+   {
+    "id": "B",
+    "text": "($-$$\\infty$, $-$9) $\\cup$ ($-$9, $\\infty$)"
+   },
+   {
+    "id": "C",
+    "text": "[$-$9, $-$8)"
+   },
+   {
+    "id": "D",
+    "text": "($-$$\\infty$, $-$9) $\\cup$ [$-$8, $\\infty$)"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "$D = \\left| {\\matrix{    1 & 1 & 1  \\cr     3 & 2 & 5  \\cr     9 & 4 & {28 + [\\lambda ]}  \\cr   } } \\right| =  - 24 - [\\lambda ] + 15 =  - [\\lambda ] - 9$<br><br>if $[\\lambda ] + 9 \\ne 0$ then unique solution<br><br>if $[\\lambda ] + 9 = 0$ then $D_{1}$ = $D_{2}$ = $D_{3}$ = 0<br><br>so infinite solutions<br><br>Hence, $\\lambda$ can be any red number.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1ktgpapht": {
+  "id": "1ktgpapht",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2021-online-27th-august-evening-shift",
+  "paperTitle": "JEE Main 2021 (Online) 27th August Evening Shift",
+  "year": 2021,
+  "date": "2021-08-27T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Hyperbola",
+  "chapterId": "hyperbola",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Normal to Hyperbola",
+  "topicId": "normal-to-hyperbola",
+  "concept": "Normal to Hyperbola",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "Let A (sec $\\theta$, 2tan $\\theta$) and B (sec $\\phi$, 2tan $\\phi$), where $\\theta$ + $\\phi$ = $\\pi$/2, be two points on the hyperbola $2x^{2}$ $-$ $y^{2}$ = 2. If ($\\alpha$, $\\beta$) is the point of the intersection of the normals to the hyperbola at A and B, then (2$\\beta$)^{2} is equal to ____________.",
+  "options": [],
+  "correct": [],
+  "answer": "Bonus",
+  "answerSpec": {
+   "kind": "text",
+   "text": "Bonus"
+  },
+  "solution": "Since, point A (sec $\\theta$, 2tan $\\theta$) lies on the hyperbola $2x^{2}$ $-$ $y^{2}$ = 2<br><br>Therefore, $2sec^{2}$$\\theta$ $-$ $4tan^{2}$$\\theta$ = 2<br><br>$\\Rightarrow$ 2 + $2tan^{2}$$\\theta$ $-$ $4tan^{2}$$\\theta$ = 2<br><br>$\\Rightarrow$ tan $\\theta$ = 0 $\\Rightarrow$ $\\theta$ = 0<br><br>Similarly, for point B, we will get $\\phi$ = 0.<br><br>but according to question $\\theta$ + $\\phi$ = ${\\pi  \\over 2}$ which is not possible.<br><br>Hence, it must be a 'BONUS'.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1ktfvxn17": {
+  "id": "1ktfvxn17",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2021-online-27th-august-evening-shift",
+  "paperTitle": "JEE Main 2021 (Online) 27th August Evening Shift",
+  "year": 2021,
+  "date": "2021-08-27T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "3D Geometry",
+  "chapterId": "3d-geometry",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Direction Cosines and Direction Ratios of a Line",
+  "topicId": "direction-cosines-and-direction-ratios-of-a-line",
+  "concept": "Direction Cosines and Direction Ratios of a Line",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "The angle between the straight lines, whose direction cosines are given by the equations 2l + 2m $-$ n = 0 and mn + nl + lm = 0, is :",
+  "options": [
+   {
+    "id": "A",
+    "text": "${\\pi  \\over 2}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\pi  - {\\cos ^{ - 1}}\\left( {{4 \\over 9}} \\right)$"
+   },
+   {
+    "id": "C",
+    "text": "${\\cos ^{ - 1}}\\left( {{8 \\over 9}} \\right)$"
+   },
+   {
+    "id": "D",
+    "text": "${\\pi  \\over 3}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "n = 2 (l + m)<br><br>lm + n(l + m) = 0<br><br>lm + 2(l + m)^{2} = 0<br><br>$2l^{2}$ + $2m^{2}$ + 5ml = 0<br><br>$2{\\left( {{l \\over m}} \\right)^2} + 2 + 5\\left( {{l \\over m}} \\right) = 0$<br><br>$2t^{2}$ + 5t + 2 = 0<br><br>(t + 2)(2t + 1) = 0<br><br>$\\Rightarrow t =  - 2; - {1 \\over 2}$<br><br>(i) ${l \\over m} =  - 2$<br><br>${n \\over m} =  - 2$<br><br>($-$2m, m, $-$2m)<br><br>($-$2, 1, $-$2)<br><br>(ii) ${l \\over m} =  - {1 \\over 2}$<br><br>n = $-$2l<br><br>(l, $-$2l, $-$2l)<br><br>(1, $-$2, $-$2)<br><br>$\\cos \\theta  = {{ - 2 - 2 + 4} \\over {\\sqrt 9 \\sqrt 9 }} = 0 \\Rightarrow 0 = {\\pi  \\over 2}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1ktfzryxs": {
+  "id": "1ktfzryxs",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2021-online-27th-august-evening-shift",
+  "paperTitle": "JEE Main 2021 (Online) 27th August Evening Shift",
+  "year": 2021,
+  "date": "2021-08-27T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "3D Geometry",
+  "chapterId": "3d-geometry",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Lines and Plane",
+  "topicId": "lines-and-plane",
+  "concept": "Lines and Plane",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "The equation of the plane passing through the line of intersection of the planes $\\overrightarrow r .\\left( {\\widehat i + \\widehat j + \\widehat k} \\right) = 1$ and $\\overrightarrow r .\\left( {2\\widehat i + 3\\widehat j - \\widehat k} \\right) + 4 = 0$ and parallel to the x-axis is :",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\overrightarrow r .\\left( {\\widehat j - 3\\widehat k} \\right) + 6 = 0$"
+   },
+   {
+    "id": "B",
+    "text": "$\\overrightarrow r .\\left( {\\widehat i + 3\\widehat k} \\right) + 6 = 0$"
+   },
+   {
+    "id": "C",
+    "text": "$\\overrightarrow r .\\left( {\\widehat i - 3\\widehat k} \\right) + 6 = 0$"
+   },
+   {
+    "id": "D",
+    "text": "$\\overrightarrow r .\\left( {\\widehat j - 3\\widehat k} \\right) - 6 = 0$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Equation of planes are<br><br>$\\overrightarrow r .\\left( {\\widehat i + \\widehat j + \\widehat k} \\right) - 1 = 0 \\Rightarrow x + y + z - 1 = 0$<br><br>and $\\overrightarrow r .\\left( {2\\widehat i + 3\\widehat j - \\widehat k} \\right) + 4 = 0 \\Rightarrow 2x + 3y - z + 4 = 0$<br><br>equation of planes through line of intersection of these planes is :-<br><br>$(x + y + z - 1) + \\lambda (2x + 3y - z + 4) = 0$<br><br>$\\Rightarrow (1 + 2\\lambda )x + (1 + 3\\lambda )y + (1 - \\lambda )z - 1 + 4\\lambda  = 0$<br><br>But this plane is parallel to x-axis whose direction are (1, 0, 0)<br><br>$\\therefore$ $(1 + 2\\lambda )1 + (1 + 3\\lambda )0 + (1 - \\lambda )0 = 0$<br><br>$\\lambda  =  - {1 \\over 2}$<br><br>$\\therefore$ Required plane is <br><br>$0x + \\left( {1 - {3 \\over 2}} \\right)y + \\left( {1 + {1 \\over 2}} \\right)z - 1 + 4\\left( {{{ - 1} \\over 2}} \\right) = 0$<br><br>$\\Rightarrow {{ - y} \\over 2} + {3 \\over 2}z - 3 = 0$<br><br>$\\Rightarrow y - 3z + 6 = 0$<br><br>$\\Rightarrow \\overrightarrow r .\\left( {\\widehat j - 3\\widehat k} \\right) + 6 = 0$ Ans.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1ktgobl7e": {
+  "id": "1ktgobl7e",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2021-online-27th-august-evening-shift",
+  "paperTitle": "JEE Main 2021 (Online) 27th August Evening Shift",
+  "year": 2021,
+  "date": "2021-08-27T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "3D Geometry",
+  "chapterId": "3d-geometry",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Lines and Plane",
+  "topicId": "lines-and-plane",
+  "concept": "Lines and Plane",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "Let S be the mirror image of the point Q(1, 3, 4) with respect to the plane 2x $-$ y + z + 3 = 0 and let R(3, 5, $\\gamma$) be a point of this plane. Then the square of the length of the line segment SR is ___________.",
+  "options": [],
+  "correct": [],
+  "answer": "72",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 72
+  },
+  "solution": "<img src=\"img/4810d0342c2894a1c680.webp\"> <br><br>Since R(3, 5, $\\gamma$) lies on the plane 2x $-$ y + z + 3 = 0. <br><br>Therefore, 6 $-$ 5 + $\\gamma$ + 3 = 0<br><br>$\\Rightarrow$ $\\gamma$ = $-$4<br><br>Now, <br><br>dr's of line QS are 2, $-$1, 1<br><br>equation of line QS is <br><br>${{x - 1} \\over 2} = {{y - 3} \\over { - 1}} = {{z - 4} \\over 1} = \\lambda$ (say)<br><br>$\\Rightarrow F(2\\lambda  + 1, - \\lambda  + 3,\\lambda  + 4)$<br><br>F lies in the plane<br><br>$\\Rightarrow 2(2\\lambda  + 1) - ( - \\lambda  + 3) + (\\lambda  + 4) + 3$ = 0<br><br>$\\Rightarrow 4\\lambda  + 2 + \\lambda  - 3 + \\lambda  + 7 = 0$<br><br>$\\Rightarrow 6\\lambda  + 6 = 0 \\Rightarrow \\lambda  =  - 1$<br><br>$\\Rightarrow$ F($-$1, 4, 3)<br><br>Since, F is mid-point of QS.<br><br>Therefore, coordinated of S are  ($-$3, 5, 2).<br><br>So, SR = $\\sqrt {36 + 0 + 36}  = \\sqrt {72}$<br><br>$SR^{2}$ = 72.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1ktg2lye2": {
+  "id": "1ktg2lye2",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2021-online-27th-august-evening-shift",
+  "paperTitle": "JEE Main 2021 (Online) 27th August Evening Shift",
+  "year": 2021,
+  "date": "2021-08-27T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Mathematical Reasoning",
+  "chapterId": "mathematical-reasoning",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Logical Connectives",
+  "topicId": "logical-connectives",
+  "concept": "Logical Connectives",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "The Boolean expression (p $\\wedge$ q) $\\Rightarrow$ ((r $\\wedge$ q) $\\wedge$ p) is equivalent to :",
+  "options": [
+   {
+    "id": "A",
+    "text": "(p $\\wedge$ q) $\\Rightarrow$ (r $\\wedge$ q)"
+   },
+   {
+    "id": "B",
+    "text": "(q $\\wedge$ r) $\\Rightarrow$ (p $\\wedge$ q)"
+   },
+   {
+    "id": "C",
+    "text": "(p  $\\wedge$ q) $\\Rightarrow$ (r $\\vee$ q)"
+   },
+   {
+    "id": "D",
+    "text": "(p $\\wedge$ r) $\\Rightarrow$ (p $\\wedge$ q)"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "given statement says<br><br>\"if p and q both happen then p and q and r will happen\"<br><br>it simply implies \"If p and q both happen then 'r' too will happen\"<br><br>i.e.<br><br>\"if p and q both happen then r and p too will happen<br><br>i.e.<br><br>(p $\\wedge$ q) $\\Rightarrow$ (r $\\wedge$ p)",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1ktgp4gdp": {
+  "id": "1ktgp4gdp",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2021-online-27th-august-evening-shift",
+  "paperTitle": "JEE Main 2021 (Online) 27th August Evening Shift",
+  "year": 2021,
+  "date": "2021-08-27T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Permutations and Combinations",
+  "chapterId": "permutations-and-combinations",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Conditional Combinations",
+  "topicId": "conditional-combinations",
+  "concept": "Conditional Combinations",
+  "type": "integer",
+  "difficulty": "hard",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "Let $S = \\{1, 2, 3, 4, 5, 6, 9\\}$. Then the number of elements in the set T = {A $\\subseteq$ S : A $\\ne$ $\\phi$ and the sum of all the elements of A is not a multiple of 3} is _______________.",
+  "options": [],
+  "correct": [],
+  "answer": "80",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 80
+  },
+  "solution": "3n type $\\to$ 3, 6, 9 = P<br><br>3n $-$ 1 type $\\to$ 2, 5 = Q<br><br>3n $-$ 2 type $\\to$ 1, 4 = R<br><br>number of subset of S containing one element which are not divisible by 3 = ${}^2$$C_{1}$ + ${}^2$$C_{1}$ = 4<br><br>number of subset of S containing two numbers whose some is not divisible by 3<br><br>= ${}^3$$C_{1}$ $\\times$ ${}^2$$C_{1}$ + ${}^3$$C_{1}$ $\\times$ ${}^2$$C_{1}$ + ${}^2$$C_{2}$ + ${}^2$$C_{2}$ = 14<br><br>number of subsets containing 3 elements whose sum is not divisible by 3<br><br>= ${}^3$$C_{2}$ $\\times$ ${}^4$$C_{1}$ + (${}^2$$C_{2}$ $\\times$ ${}^2$$C_{1}$)2 + ${}^3$$C_{1}$(${}^2$$C_{2}$ + ${}^2$$C_{2}$) = 22<br><br>number of subsets containing 4 elements whose sum is not divisible by 3<br><br>= ${}^3$$C_{3}$ $\\times$ ${}^4$$C_{1}$ + ${}^3$$C_{2}$(${}^2$$C_{2}$ + ${}^2$$C_{2}$) + (${}^3$$C_{1}$${}^2$$C_{1}$ $\\times$ ${}^2$$C_{2}$)2<br><br>= 4 + 6 + 12 = 22<br><br>number of subsets of S containing 5 elements whose sum is not divisible by 3.<br><br>= ${}^3$$C_{3}$(${}^2$$C_{2}$ + ${}^2$$C_{2}$) + (${}^3$$C_{2}$${}^2$$C_{1}$ $\\times$ ${}^2$$C_{2}$) $\\times$ 2 = 2 + 12 = 14<br><br>number of subsets of S containing 6 elements whose sum is not divisible by 3 = 4<br><br>$\\Rightarrow$ Total subsets of Set A whose sum of digits is not divisible by 3 = 4 + 14 + 22 + 22 + 14 + 4 = 80.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1ktfzg9uq": {
+  "id": "1ktfzg9uq",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2021-online-27th-august-evening-shift",
+  "paperTitle": "JEE Main 2021 (Online) 27th August Evening Shift",
+  "year": 2021,
+  "date": "2021-08-27T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Differential Equations",
+  "chapterId": "differential-equations",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Formation of Differential Equations",
+  "topicId": "formation-of-differential-equations",
+  "concept": "Formation of Differential Equations",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "A differential equation representing the family of parabolas with axis parallel to y-axis and whose length of latus rectum is the distance of the point (2, $-$3) from the line 3x + 4y = 5, is given by :",
+  "options": [
+   {
+    "id": "A",
+    "text": "$10{{{d^2}y} \\over {d{x^2}}} = 11$"
+   },
+   {
+    "id": "B",
+    "text": "$11{{{d^2}x} \\over {d{y^2}}} = 10$"
+   },
+   {
+    "id": "C",
+    "text": "$10{{{d^2}x} \\over {d{y^2}}} = 11$"
+   },
+   {
+    "id": "D",
+    "text": "$11{{{d^2}y} \\over {d{x^2}}} = 10$"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Length of latus rectum<br><br>$= {{|3(2) + 4( - 3) - 5|} \\over 5} = {{11} \\over 5}$<br><br>${(x - h)^2} = {{11} \\over 5}(y - k)$<br><br>differentiate w.r.t. 'x' :-<br><br>$2(x - h) = {{11} \\over 5}{{dy} \\over {dx}}$<br><br>again differentiate<br><br>$2 = {{11} \\over 5}{{{d^2}y} \\over {d{x^2}}}$<br><br>${{11{d^2}y} \\over {d{x^2}}} = 10$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1ktfzz14c": {
+  "id": "1ktfzz14c",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2021-online-27th-august-evening-shift",
+  "paperTitle": "JEE Main 2021 (Online) 27th August Evening Shift",
+  "year": 2021,
+  "date": "2021-08-27T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Differential Equations",
+  "chapterId": "differential-equations",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Linear Differential Equations",
+  "topicId": "linear-differential-equations",
+  "concept": "Linear Differential Equations",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "If the solution curve of the differential equation (2x $-$ $10y^{3}$)dy + ydx = 0, passes through the points (0, 1) and (2, $\\beta$), then $\\beta$ is a root of the equation :",
+  "options": [
+   {
+    "id": "A",
+    "text": "$y^{5}$ $-$ 2y $-$ 2 = 0"
+   },
+   {
+    "id": "B",
+    "text": "$2y^{5}$ $-$ 2y $-$ 1 = 0"
+   },
+   {
+    "id": "C",
+    "text": "$2y^{5}$ $-$ $y^{2}$ $-$ 2 = 0"
+   },
+   {
+    "id": "D",
+    "text": "$y^{5}$ $-$ $y^{2}$ $-$ 1 = 0"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "$(2x - 10{y^3})dy + ydx = 0$<br><br>$\\Rightarrow {{dx} \\over {dy}} + \\left( {{2 \\over y}} \\right)x = 10{y^2}$<br><br>$I.F. = {e^{\\int {{2 \\over y}dy} }} = {e^{2\\ln (y)}} = {y^2}$<br><br>Solution of D.E. is<br><br>$\\therefore$ $x\\,.\\,y = \\int {(10{y^2}){y^2}.\\,dy}$<br><br>$x{y^2} = {{10{y^5}} \\over 5} + C \\Rightarrow x{y^2} = 2{y^5} + C$<br><br>It passes through (0, 1) $\\to$ 0 = 2 + C $\\Rightarrow$ C = $-$2<br><br>$\\therefore$ Curve is $x{y^2} = 2{y^5} - 2$<br><br>Now, it passes through (2, $\\beta$)<br><br>$2{\\beta ^2} = 2{\\beta ^5} - 2 \\Rightarrow {\\beta ^5} - {\\beta ^2} - 1 = 0$<br><br>$\\therefore$ $\\beta$ is root of an equation ${y^5} - {y^2} - 1 = 0$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1ktg2remf": {
+  "id": "1ktg2remf",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2021-online-27th-august-evening-shift",
+  "paperTitle": "JEE Main 2021 (Online) 27th August Evening Shift",
+  "year": 2021,
+  "date": "2021-08-27T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Circle",
+  "chapterId": "circle",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Basic Theorems of a Circle",
+  "topicId": "basic-theorems-of-a-circle",
+  "concept": "Basic Theorems of a Circle",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "Let Z be the set of all integers,<br><br>$A = \\{ (x,y) \\in Z \\times Z:{(x - 2)^2} + {y^2} \\le 4\\}$<br><br>$B = \\{ (x,y) \\in Z \\times Z:{x^2} + {y^2} \\le 4\\}$<br><br>$C = \\{ (x,y) \\in Z \\times Z:{(x - 2)^2} + {(y - 2)^2} \\le 4\\}$<br><br>If the total number of relation from A $\\cap$ B to A $\\cap$ C is $2^{p}$, then the value of p is :",
+  "options": [
+   {
+    "id": "A",
+    "text": "16"
+   },
+   {
+    "id": "B",
+    "text": "25"
+   },
+   {
+    "id": "C",
+    "text": "49"
+   },
+   {
+    "id": "D",
+    "text": "9"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<img src=\"img/52438cea4e52f8350238.webp\"> <br><br>(x $-$ 2)^{2} + $y^{2}$ $\\le$ 4<br><br>$x^{2}$ + $y^{2}$ $\\le$ 4<br><br>No. of points common in $C_{1}$ & $C_{2}$ is 5.<br><br>(0, 0), (1, 0), (2, 0), (1, 1), (1, $-$1)<br><br>Similarly in $C_{2}$ & $C_{3}$ is 5.<br><br>No. of relations = $2^{5 \\times 5}$ = $2^{25}$.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1ktgpx85g": {
+  "id": "1ktgpx85g",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2021-online-27th-august-evening-shift",
+  "paperTitle": "JEE Main 2021 (Online) 27th August Evening Shift",
+  "year": 2021,
+  "date": "2021-08-27T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Circle",
+  "chapterId": "circle",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Pair of Tangents",
+  "topicId": "pair-of-tangents",
+  "concept": "Pair of Tangents",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "Two circles each of radius 5 units touch each other at the point (1, 2). If the equation of their common tangent is 4x + 3y = 10, and $C_{1}$($\\alpha$, $\\beta$) and $C_{2}$($\\gamma$, $\\delta$), $C_{1}$ $\\ne$ $C_{2}$ are their centres, then |($\\alpha$ + $\\beta$) ($\\gamma$ + $\\delta$)| is equal to ___________.",
+  "options": [],
+  "correct": [],
+  "answer": "40",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 40
+  },
+  "solution": "Slope of line joining centres of circles = ${4 \\over 3} = \\tan \\theta$<br><br><img src=\"img/29a5d129fe36d0cd5c4d.webp\"><br>$\\Rightarrow \\cos \\theta  = {3 \\over 5},\\sin \\theta  = {4 \\over 5}$<br><br>Now using parametric form <br><br>${{x - 1} \\over {\\cos \\theta }} = {{y - 2} \\over {\\sin \\theta }} =  \\pm \\,5$<br><br> (x, y) = (1 + 5cos $\\theta$, 2 + 5sin $\\theta$)<br><br>($\\alpha$, $\\beta$) = (4, 6)<br><br> (x, y) = ($\\gamma$, $\\delta$) = (1 $-$ 5cos $\\theta$, 2 $-$ 5sin $\\theta$)<br><br>($\\gamma$, s) = ($-$2, $-$2)<br><br>$\\Rightarrow$ |($\\alpha$ + $\\beta$) ($\\gamma$ + $\\delta$)| = | 10x $-$ 4 | = 40",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1ktg3oaty": {
+  "id": "1ktg3oaty",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2021-online-27th-august-evening-shift",
+  "paperTitle": "JEE Main 2021 (Online) 27th August Evening Shift",
+  "year": 2021,
+  "date": "2021-08-27T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Definite Integration",
+  "chapterId": "definite-integration",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Properties of Definite Integration",
+  "topicId": "properties-of-definite-integration",
+  "concept": "Properties of Definite Integration",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "The value of the integral $\\int\\limits_0^1 {{{\\sqrt x dx} \\over {(1 + x)(1 + 3x)(3 + x)}}}$ is :",
+  "options": [
+   {
+    "id": "A",
+    "text": "${\\pi  \\over 8}\\left( {1 - {{\\sqrt 3 } \\over 2}} \\right)$"
+   },
+   {
+    "id": "B",
+    "text": "${\\pi  \\over 4}\\left( {1 - {{\\sqrt 3 } \\over 6}} \\right)$"
+   },
+   {
+    "id": "C",
+    "text": "${\\pi  \\over 8}\\left( {1 - {{\\sqrt 3 } \\over 6}} \\right)$"
+   },
+   {
+    "id": "D",
+    "text": "${\\pi  \\over 4}\\left( {1 - {{\\sqrt 3 } \\over 2}} \\right)$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "$I = \\int\\limits_0^1 {{{\\sqrt x dx} \\over {(1 + x)(1 + 3x)(3 + x)}}} dx$<br><br>Let x = $t^{2}$ $\\Rightarrow$ dx = 2t . dt<br><br>$I = \\int\\limits_0^1 {{{t(2t)} \\over {({t^2} + 1)(1 + 3{t^2})(3 + {t^2})}}} dt$<br><br>$I = \\int\\limits_0^1 {{{(3{t^2} + 1) - ({t^2} + 1)} \\over {(3{t^2} + 1)({t^2} + 1)(3 + {t^2})}}} dt$<br><br>$I = \\int\\limits_0^1 {{{dt} \\over {({t^2} + 1)(3 + {t^2})}}}  - \\int\\limits_0^1 {{{dt} \\over {(1 + 3{t^2})(3 + {t^2})}}}$<br><br>$= {1 \\over 2}\\int\\limits_0^1 {{{(3 + {t^2}) - ({t^2} + 1)} \\over {({t^2} + 1)(3 + {t^2})}}} dt + {1 \\over 8}\\int\\limits_0^1 {{{(1 + 3{t^2}) - 3(3 + {t^2})} \\over {(1 + 3{t^2})(3 + {t^2})}}} dt$<br><br>$= {1 \\over 2}\\int\\limits_0^1 {{{dt} \\over {1 + {t^2}}} - {1 \\over 2}\\int\\limits_0^1 {{{dt} \\over {{t^2} + 3}} + {1 \\over 8}\\int\\limits_0^1 {{{dt} \\over {{t^2} + 3}} - {3 \\over 8}\\int\\limits_0^1 {{{dt} \\over {(1 + 3{t^2})}}} } } }$<br><br>$= {1 \\over 2}\\int\\limits_0^1 {{{dt} \\over {{t^2} + 1}} - {3 \\over 8}\\int\\limits_0^1 {{{dt} \\over {{t^2} + 3}} - {3 \\over 8}\\int\\limits_0^1 {{{dt} \\over {1 + 3{t^2}}}} } }$<br><br>$= {1 \\over 2}({\\tan ^{ - 1}}(t))_0^1 - {3 \\over {8\\sqrt 3 }}\\left( {{{\\tan }^{ - 1}}\\left( {{t \\over {\\sqrt 3 }}} \\right)} \\right)_0^1 - {3 \\over {8\\sqrt 3 }}\\left( {{{\\tan }^{ - 1}}\\left( {\\sqrt 3 t} \\right)} \\right)_0^1$<br><br>$= {1 \\over 2}\\left( {{\\pi  \\over 4}} \\right) - {{\\sqrt 3 } \\over 8}\\left( {{\\pi  \\over 6}} \\right) - {{\\sqrt 3 } \\over 8}\\left( {{\\pi  \\over 3}} \\right)$<br><br>$= {\\pi  \\over 8} - {{\\sqrt 3 } \\over {16}}\\pi$<br><br>$= {\\pi  \\over 8}\\left( {1 - {{\\sqrt 3 } \\over 2}} \\right)$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1ktg0otbe": {
+  "id": "1ktg0otbe",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2021-online-27th-august-evening-shift",
+  "paperTitle": "JEE Main 2021 (Online) 27th August Evening Shift",
+  "year": 2021,
+  "date": "2021-08-27T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Quadratic Equation and Inequalities",
+  "chapterId": "quadratic-equation-and-inequalities",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Nature of Roots",
+  "topicId": "nature-of-roots",
+  "concept": "Nature of Roots",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "The set of all values of K > $-$1, for which the equation ${(3{x^2} + 4x + 3)^2} - (k + 1)(3{x^2} + 4x + 3)(3{x^2} + 4x + 2) + k{(3{x^2} + 4x + 2)^2} = 0$ has real roots, is :",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\left( {1,{5 \\over 2}} \\right]$"
+   },
+   {
+    "id": "B",
+    "text": "[2, 3)"
+   },
+   {
+    "id": "C",
+    "text": "$\\left[ { - {1 \\over 2},1} \\right)$"
+   },
+   {
+    "id": "D",
+    "text": "$\\left( {{1 \\over 2},{3 \\over 2}} \\right] - \\{ 1\\}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "${(3{x^2} + 4x + 3)^2} - (k + 1)(3{x^2} + 4x + 3)(3{x^2} + 4x + 2) + k{(3{x^2} + 4x + 2)^2} = 0$<br><br>Let $3{x^2} + 4x + 3 = a$<br><br>and $3{x^2} + 4x + 2 = b \\Rightarrow b = a - 1$<br><br>Given equation becomes<br><br>$\\Rightarrow {a^2} - (k + 1)ab + k{b^2} = 0$<br><br>$\\Rightarrow a(a - kb) - b(a - kb) = 0$<br><br>$\\Rightarrow (a - kb)(a - b) = 0 \\Rightarrow a = kb$ or a = b (reject) $\\because$ a = kb<br><br>$\\Rightarrow 3{x^2} + 4x + 3 = k(3{x^2} + 4x + 2)$<br><br>$\\Rightarrow 3(k - 1){x^2} + 4(k - 1)x + (2k - 3) = 0$ for real roots<br><br>D $\\ge$ 0<br><br>$\\Rightarrow 16{(k - 1)^2} - 4(3(k - 1))(2k - 3) \\ge 0$<br><br>$\\Rightarrow 4(k - 1)\\{ 4(k - 1) - 3(2k - 3)\\}  \\ge 0$<br><br>$\\Rightarrow 4(k - 1)\\{  - 2k + 5\\}  \\ge 0$<br><br>$\\Rightarrow  - 4(k - 1)\\{ 2k - 5\\}  \\ge 0$<br><br>$\\Rightarrow (k - 1)(2k - 5) \\le 0$<br><br> <img src=\"img/ff21a3d648f84f2d0b4f.webp\"> <br><br>$\\therefore$ $k \\in \\left[ {1,{5 \\over 2}} \\right]$<br><br>$\\therefore$ $k \\ne 1$<br><br>$\\therefore$ $k \\in \\left( {1,{5 \\over 2}} \\right]$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1ktg2vo7y": {
+  "id": "1ktg2vo7y",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2021-online-27th-august-evening-shift",
+  "paperTitle": "JEE Main 2021 (Online) 27th August Evening Shift",
+  "year": 2021,
+  "date": "2021-08-27T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Area Under The Curves",
+  "chapterId": "area-under-the-curves",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Area Bounded Between The Curves",
+  "topicId": "area-bounded-between-the-curves",
+  "concept": "Area Bounded Between The Curves",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "The area of the region bounded by the parabola (y $-$ 2)^{2} = (x $-$ 1), the tangent to it at the point whose ordinate is 3 and the x-axis is :",
+  "options": [
+   {
+    "id": "A",
+    "text": "9"
+   },
+   {
+    "id": "B",
+    "text": "10"
+   },
+   {
+    "id": "C",
+    "text": "4"
+   },
+   {
+    "id": "D",
+    "text": "6"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "y = 3 $\\Rightarrow$ x = 2<br><br>Point is (2, 3)<br><br>Diff. w.r.t x<br><br>2 (y $-$ 2) y' = 1<br><br>$\\Rightarrow$ $y' = {1 \\over {2(y - 2)}}$<br><br>$\\Rightarrow y{'_{(2,3)}} = {1 \\over 2}$<br><br>$\\Rightarrow {{y - 3} \\over {x - 2}} = {1 \\over 2} \\Rightarrow x - 2y + 4 = 0$<br><br>Area $= \\int\\limits_0^3 {\\left( {{{(y - 2)}^2} + 1 - (2y - 4)} \\right)} \\,dy$<br><br>= 9 sq. units<br><br> <img src=\"img/18f60389550aae0b5805.webp\">",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1ktgqbd07": {
+  "id": "1ktgqbd07",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2021-online-27th-august-evening-shift",
+  "paperTitle": "JEE Main 2021 (Online) 27th August Evening Shift",
+  "year": 2021,
+  "date": "2021-08-27T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Statistics",
+  "chapterId": "statistics",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Calculation of Standard Deviation, Variance and Mean Deviation of Grouped and Ungrouped Data",
+  "topicId": "calculation-of-standard-deviation-variance-and-mean-deviation-of-grouped-and-ungrouped-data",
+  "concept": "Calculation of Standard Deviation, Variance and Mean Deviation of Grouped and Ungrouped Data",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "An online exam is attempted by 50 candidates out of which 20 are boys. The average marks obtained by boys is 12 with a variance 2. The variance of marks obtained by 30 girls is also 2. The average marks of all 50 candidates is 15. If $\\mu$ is the average marks of girls and $\\sigma$^{2} is the variance of marks of 50 candidates, then $\\mu$ + $\\sigma$^{2} is equal to ________________.",
+  "options": [],
+  "correct": [],
+  "answer": "25",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 25
+  },
+  "solution": "$\\sigma _b^2$ = 2 (variance of boys)<br><br>$n_{1}$ = no. of boys<br><br>${\\overline x _b}$ = 12<br><br>$n_{2}$ = no. of girls<br><br>$\\sigma _g^2$ = 2<br><br>${\\overline x _g}$ = ${{50 \\times 15 - 12 \\times {\\sigma _b}} \\over {30}} = {{750 - 12 \\times 20} \\over {30}} = 17 = \\mu$<br><br>variance of combined series<br><br>$\\sigma _{}^2 = {{{n_1}\\sigma _b^2 + {n_2}\\sigma _g^2} \\over {{n_1} + {n_2}}} + {{{n_1}.\\,{n_2}} \\over {{{({n_1} + {n_2})}^2}}}{\\left( {{{\\overline x }_b} - {{\\overline x }_g}} \\right)^2}$<br><br>$\\sigma _{}^2 = {{20 \\times 2 + 30 \\times 2} \\over {20 + 30}} + {{20 \\times 30} \\over {{{(20 + 30)}^2}}}{(12 - 17)^2}$<br><br>$\\sigma$^{2} = 8<br><br>$\\Rightarrow$ $\\mu$ + $\\sigma$^{2} = 17 + 8 = 25",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1ktg3wzp1": {
+  "id": "1ktg3wzp1",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2021-online-27th-august-evening-shift",
+  "paperTitle": "JEE Main 2021 (Online) 27th August Evening Shift",
+  "year": 2021,
+  "date": "2021-08-27T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Limits, Continuity and Differentiability",
+  "chapterId": "limits-continuity-and-differentiability",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Limits of Algebric Function",
+  "topicId": "limits-of-algebric-function",
+  "concept": "Limits of Algebric Function",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "If $\\mathop {\\lim }\\limits_{x \\to \\infty } \\left( {\\sqrt {{x^2} - x + 1}  - ax} \\right) = b$, then the ordered pair (a, b) is :",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\left( {1,{1 \\over 2}} \\right)$"
+   },
+   {
+    "id": "B",
+    "text": "$\\left( {1, - {1 \\over 2}} \\right)$"
+   },
+   {
+    "id": "C",
+    "text": "$\\left( { - 1,{1 \\over 2}} \\right)$"
+   },
+   {
+    "id": "D",
+    "text": "$\\left( { - 1, - {1 \\over 2}} \\right)$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "$\\mathop {\\lim }\\limits_{x \\to \\infty } \\left( {\\sqrt {{x^2} - x + 1} } \\right) - ax = b$ ($\\infty$ $-$ $\\infty$)<br><br>Now, $\\mathop {\\lim }\\limits_{x \\to \\infty } {{({x^2} - x + 1 - {a^2}{x^2}}) \\over {\\sqrt {{x^2} - x + 1}  + ax}} = b$<br><br>$\\Rightarrow \\mathop {\\lim }\\limits_{x \\to \\infty } {{(1 - {a^2}){x^2} - x + 1} \\over {\\sqrt {{x^2} - x + 1}  + ax}} = b$<br><br>$\\Rightarrow \\mathop {\\lim }\\limits_{x \\to \\infty } {{(1 - {a^2}){x^2} - x + 1} \\over {x\\left( {\\sqrt {1 - {1 \\over x} + {1 \\over {{x^2}}}}  + a} \\right)}} = b$<br><br>$\\Rightarrow 1 - {a^2} = 0 \\Rightarrow a = 1$<br><br>Now, $\\mathop {\\lim }\\limits_{x \\to \\infty } {{ - x + 1} \\over {x\\left( {\\sqrt {1 - {1 \\over x} + {1 \\over {{x^2}}}}  + a} \\right)}} = b$<br><br>$\\Rightarrow {{ - 1} \\over {1 + a}} = b \\Rightarrow b =  - {1 \\over 2}$<br><br>$(a,b) = \\left( {1, - {1 \\over 2}} \\right)$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1ktg2hnod": {
+  "id": "1ktg2hnod",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2021-online-27th-august-evening-shift",
+  "paperTitle": "JEE Main 2021 (Online) 27th August Evening Shift",
+  "year": 2021,
+  "date": "2021-08-27T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Application of Derivatives",
+  "chapterId": "application-of-derivatives",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Maxima and Minima",
+  "topicId": "maxima-and-minima",
+  "concept": "Maxima and Minima",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "A box open from top is made from a rectangular sheet of dimension a $\\times$ b by cutting squares each of side x from each of the four corners and folding up the flaps. If the volume of the box is maximum, then x is equal to :",
+  "options": [
+   {
+    "id": "A",
+    "text": "${{a + b - \\sqrt {{a^2} + {b^2} - ab} } \\over {12}}$"
+   },
+   {
+    "id": "B",
+    "text": "${{a + b - \\sqrt {{a^2} + {b^2} + ab} } \\over 6}$"
+   },
+   {
+    "id": "C",
+    "text": "${{a + b - \\sqrt {{a^2} + {b^2} - ab} } \\over 6}$"
+   },
+   {
+    "id": "D",
+    "text": "${{a + b + \\sqrt {{a^2} + {b^2} + ab} } \\over 6}$"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<img src=\"img/ee3bb9d774f38f222f6c.webp\"> <br><br>V = l . b . h = (a $-$ 2x)(b $-$ 2x) x<br><br>$\\Rightarrow$ V(x) = (2x $-$ a)(2x $-$ b) x<br><br>$\\Rightarrow$ V(x) = $4x^{3}$ $-$ 2(a + b)$x^{2}$ + abx<br><br>$\\Rightarrow {d \\over {dx}}v(x) = 12{x^2} - 4(a + b)x + ab$<br><br>${d \\over {dx}}(v(x)) = 0 \\Rightarrow 12{x^2} - 4(a + b)x + ab = 0 < _\\beta ^\\alpha$<br><br>$\\Rightarrow x = {{4(a + b) \\pm \\sqrt {16{{(a + b)}^2} - 48ab} } \\over {2(12)}}$<br><br>$= {{(a + b) \\pm \\sqrt {{a^2} + {b^2} - ab} } \\over 6}$<br><br>Let $x = \\alpha  = {{(a + b) + \\sqrt {{a^2} + {b^2} - ab} } \\over 6}$<br><br>$\\beta  = {{(a + b) - \\sqrt {{a^2} + {b^2} - ab} } \\over 6}$<br><br>Now, $12(x - \\alpha )(x - \\beta ) = 0$<br><br> <img src=\"img/ce05e4b7ee8c9e8d24fe.webp\"> <br><br>$\\therefore$ x = $\\beta$ $= {{a + b - \\sqrt {{a^2} + {b^2} - ab} } \\over b}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1ktgohohi": {
+  "id": "1ktgohohi",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2021-online-27th-august-evening-shift",
+  "paperTitle": "JEE Main 2021 (Online) 27th August Evening Shift",
+  "year": 2021,
+  "date": "2021-08-27T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Probability",
+  "chapterId": "probability",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Probability Distribution of a Random Variable",
+  "topicId": "probability-distribution-of-a-random-variable",
+  "concept": "Probability Distribution of a Random Variable",
+  "type": "integer",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "The probability distribution of random variable X is given by :<br><br><style type=\"text/css\"> .tg  {border-collapse:collapse;border-spacing:0;} .tg td{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;   overflow:hidden;padding:10px 5px;word-break:normal;} .tg th{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;   font-weight:normal;overflow:hidden;padding:10px 5px;word-break:normal;} .tg .tg-0lax{text-align:left;vertical-align:top}\n</style>\n<table class=\"tg\">\n<thead>   <tr>     <th class=\"tg-0lax\">X</th>     <th class=\"tg-0lax\">1</th>     <th class=\"tg-0lax\">2</th>     <th class=\"tg-0lax\">3</th>     <th class=\"tg-0lax\">4</th>     <th class=\"tg-0lax\">5</th>   </tr>\n</thead>\n<tbody>   <tr>     <td class=\"tg-0lax\">P(X)</td>     <td class=\"tg-0lax\">K</td>     <td class=\"tg-0lax\">2K</td>     <td class=\"tg-0lax\">2K</td>     <td class=\"tg-0lax\">3K</td>     <td class=\"tg-0lax\">K</td>   </tr>\n</tbody>\n</table><br><br>Let p = P(1 < X < 4 | X < 3). If 5p = $\\lambda_K$, then $\\lambda$ equal to ___________.",
+  "options": [],
+  "correct": [],
+  "answer": "30",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 30
+  },
+  "solution": "$\\sum {P(X) = 1 \\Rightarrow k + 2k + 3} k + k = 1$<br><br>$\\Rightarrow k = {1 \\over 9}$<br><br>Now, $p = P\\left( {{{kx < 4} \\over {X < 3}}} \\right) = {{P(X = 2)} \\over {P(X < 3)}} = {{{{2k} \\over {9k}}} \\over {{k \\over {9k}} + {{2k} \\over {9k}}}} = {2 \\over 3}$<br><br>$\\Rightarrow p = {2 \\over 3}$<br><br>Now, $5p = \\lambda k$<br><br>$\\Rightarrow (5)\\left( {{2 \\over 3}} \\right) = \\lambda (1/9)$<br><br>$\\Rightarrow \\lambda  = 30$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": [
+   "table_data"
+  ]
+ },
+ "1ktfz7m08": {
+  "id": "1ktfz7m08",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2021-online-27th-august-evening-shift",
+  "paperTitle": "JEE Main 2021 (Online) 27th August Evening Shift",
+  "year": 2021,
+  "date": "2021-08-27T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Probability",
+  "chapterId": "probability",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Binomial Distribution",
+  "topicId": "binomial-distribution",
+  "concept": "Binomial Distribution",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "Each of the persons A and B independently tosses three fair coins. The probability that both of them get the same number of heads is :",
+  "options": [
+   {
+    "id": "A",
+    "text": "${1 \\over 8}$"
+   },
+   {
+    "id": "B",
+    "text": "${5 \\over 8}$"
+   },
+   {
+    "id": "C",
+    "text": "${5 \\over 16}$"
+   },
+   {
+    "id": "D",
+    "text": "1"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Let x be the number of heads obtained by A, and y be the number of heads obtained by B.</p>\n<p>Note that x and y are binomial variable with parameters n = 3 and p = ${1 \\over 2}$</p>\n<p>$\\therefore$ Probability that both A and B obtained the same number of heads is</p>\n<p>$= P(x = 0)\\,.\\,P(y = 0) + P(x = 1)\\,.\\,P(y = 1) + P(x = 2)\\,.\\,P(y = 2) + P(x = 3)\\,.\\,P(y = 3)$</p>\n<p>$= {\\left[ {{3_{{C_0}}}{{\\left( {{1 \\over 2}} \\right)}^3}} \\right]^2} + {\\left[ {{3_{{C_1}}}{{\\left( {{1 \\over 2}} \\right)}^3}} \\right]^2} + {\\left[ {{3_{{C_2}}}{{\\left( {{1 \\over 2}} \\right)}^3}} \\right]^2} + {\\left[ {{3_{{C_3}}}{{\\left( {{1 \\over 2}} \\right)}^3}} \\right]^2}$</p>\n<p>$= {\\left( {{1 \\over 2}} \\right)^6}\\left[ {1 + 9 + 9 + 1} \\right]$</p>\n<p>$= {{20} \\over {64}}$</p>\n<p>$= {5 \\over {16}}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1ktgqhz9h": {
+  "id": "1ktgqhz9h",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2021-online-27th-august-evening-shift",
+  "paperTitle": "JEE Main 2021 (Online) 27th August Evening Shift",
+  "year": 2021,
+  "date": "2021-08-27T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Indefinite Integrals",
+  "chapterId": "indefinite-integrals",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Integration by Partial Fraction",
+  "topicId": "integration-by-partial-fraction",
+  "concept": "Integration by Partial Fraction",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "If $\\int {{{2{e^x} + 3{e^{ - x}}} \\over {4{e^x} + 7{e^{ - x}}}}dx = {1 \\over {14}}(ux + v{{\\log }_e}(4{e^x} + 7{e^{ - x}})) + C}$, where C is a constant of integration, then u + v is equal to _____________.",
+  "options": [],
+  "correct": [],
+  "answer": "7",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 7
+  },
+  "solution": "$2{e^x} + 3{e^{ - x}} = A(4{e^x} + 7{e^{ - x}}) + B(4{e^x} - 7{e^{ - x}}) + \\lambda$<br><br>2 = 4A + 4B ; 3 = 7A $-$ 7B ; $\\lambda$ = 0<br><br>$A + B = {1 \\over 2}$<br><br>$A - B = {3 \\over 7}$<br><br>$A = {1 \\over 2}\\left( {{1 \\over 2} + {3 \\over 7}} \\right) = {{7 + 6} \\over {28}} = {{13} \\over {28}}$<br><br>$B = A - {3 \\over 7} = {{13} \\over {28}} - {3 \\over 7} = {{13 - 12} \\over {28}} = {1 \\over {28}}$<br><br>$\\int {{{13} \\over {28}}dx + {1 \\over {28}}\\int {{{4{e^x} - 7{e^{ - x}}} \\over {4{e^x} + 7{e^{ - x}}}}} dx}$<br><br>= ${{13} \\over {28}}x + {1 \\over {28}}\\ln |4{e^x} + 7{e^{ - x}}| + C$<br><br>$u = {{13} \\over 2};v = {1 \\over 2}$<br><br>$\\Rightarrow$ $u + v = 7$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1ktfwajo8": {
+  "id": "1ktfwajo8",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2021-online-27th-august-evening-shift",
+  "paperTitle": "JEE Main 2021 (Online) 27th August Evening Shift",
+  "year": 2021,
+  "date": "2021-08-27T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Inverse Trigonometric Functions",
+  "chapterId": "inverse-trigonometric-functions",
+  "chapterGroup": "trigonometry",
+  "unit": "Trigonometry",
+  "topic": "Properties of Inverse Trigonometric Functions",
+  "topicId": "properties-of-inverse-trigonometric-functions",
+  "concept": "Properties of Inverse Trigonometric Functions",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "Let M and m respectively be the maximum and minimum values of the function <br>f(x) = $tan^{-1}$ (sin x + cos x) in $\\left[ {0,{\\pi  \\over 2}} \\right]$, then the value of tan(M $-$ m) is equal to :",
+  "options": [
+   {
+    "id": "A",
+    "text": "$2 + \\sqrt 3$"
+   },
+   {
+    "id": "B",
+    "text": "$2 - \\sqrt 3$"
+   },
+   {
+    "id": "C",
+    "text": "$3 + 2\\sqrt 2$"
+   },
+   {
+    "id": "D",
+    "text": "$3 - 2\\sqrt 2$"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Let g(x) = sin x + cos x = $\\sqrt 2$ sin $\\left( {x + {\\pi  \\over 4}} \\right)$<br><br>g(x)$\\in$ $\\left[ {1,\\sqrt 2 } \\right]$ for x$\\in$ [0, $\\pi$/2]<br><br>f(x) = $tan^{-1}$ (sin x + cos x) $\\in$ $\\left[ {{\\pi  \\over 4},{{\\tan }^{ - 1}}\\sqrt 2 } \\right]$<br><br>tan$({\\tan ^{ - 1}}\\sqrt 2  - {\\pi  \\over 4}) = {{\\sqrt 2  - 1} \\over {1 + \\sqrt 2 }} \\times {{\\sqrt 2  - 1} \\over {\\sqrt 2  - 1}} = 3 - 2\\sqrt 2$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1ktg2zxf8": {
+  "id": "1ktg2zxf8",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2021-online-27th-august-evening-shift",
+  "paperTitle": "JEE Main 2021 (Online) 27th August Evening Shift",
+  "year": 2021,
+  "date": "2021-08-27T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Differentiation",
+  "chapterId": "differentiation",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Differentiation of Inverse Trigonometric Function",
+  "topicId": "differentiation-of-inverse-trigonometric-function",
+  "concept": "Differentiation of Inverse Trigonometric Function",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "If $y(x) = {\\cot ^{ - 1}}\\left( {{{\\sqrt {1 + \\sin x}  + \\sqrt {1 - \\sin x} } \\over {\\sqrt {1 + \\sin x}  - \\sqrt {1 - \\sin x} }}} \\right),x \\in \\left( {{\\pi  \\over 2},\\pi } \\right)$, then ${{dy} \\over {dx}}$ at $x = {{5\\pi } \\over 6}$ is :",
+  "options": [
+   {
+    "id": "A",
+    "text": "$- {1 \\over 2}$"
+   },
+   {
+    "id": "B",
+    "text": "$-$1"
+   },
+   {
+    "id": "C",
+    "text": "${1 \\over 2}$"
+   },
+   {
+    "id": "D",
+    "text": "0"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "We have,\n<br/><br/>$y(x)=\\cot ^{-1}\\left(\\frac{\\sqrt{1+\\sin x}+\\sqrt{1-\\sin x}}{\\sqrt{1+\\sin x}-\\sqrt{1-\\sin x}}\\right)$\n<br/><br/>$=\\cot ^{-1} \\frac{\\left|\\cos \\frac{x}{2}+\\sin \\frac{x}{2}\\right|+\\left|\\cos \\frac{x}{2}-\\sin \\frac{x}{2}\\right|}{\\left|\\cos \\frac{x}{2}+\\sin \\frac{x}{2}\\right|-\\left|\\cos \\frac{x}{2}-\\sin \\frac{x}{2}\\right|}$\n<br/><br/>$\\left[\\text { as } \\cos ^2 \\frac{x}{2}+\\sin ^2 \\frac{x}{2}=1\\right.$\n<br/><br/>and $\\left.\\sin x=2 \\sin \\frac{x}{2} \\cos \\frac{x}{2}\\right]$\n<br/><br/>$\\begin{aligned} & =\\cot ^{-1}\\left(\\frac{\\cos \\frac{x}{2}+\\sin \\frac{x}{2}+\\sin \\frac{x}{2}-\\cos \\frac{x}{2}}{\\cos \\frac{x}{2}+\\sin \\frac{x}{2}-\\sin \\frac{x}{2}+\\cos \\frac{x}{2}}\\right) \\forall x \\in\\left(\\frac{\\pi}{2}, \\pi\\right) \\\\ & \\end{aligned}$\n<br/><br/>$=\\cot ^{-1}\\left(\\frac{\\sin \\frac{x}{2}}{\\cos \\frac{x}{2}}\\right)=\\cot ^{-1}\\left(\\tan \\frac{x}{2}\\right)$\n<br/><br/>$=\\frac{\\pi}{2}-\\tan ^{-1}\\left(\\tan \\frac{x}{2}\\right)$\n<br/><br/>$\\begin{aligned} & \\therefore y^{\\prime}(x)=\\frac{\\pi}{2}-\\frac{x}{2} \\\\\\\\ & \\Rightarrow \\frac{d y}{d x}=y^{\\prime}(x)=-\\frac{1}{2}=y^{\\prime}\\left(\\frac{5 \\pi}{6}\\right) \\end{aligned}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1ktgo1kez": {
+  "id": "1ktgo1kez",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2021-online-27th-august-evening-shift",
+  "paperTitle": "JEE Main 2021 (Online) 27th August Evening Shift",
+  "year": 2021,
+  "date": "2021-08-27T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Trigonometric Equations",
+  "chapterId": "trigonometric-equations",
+  "chapterGroup": "trigonometry",
+  "unit": "Trigonometry",
+  "topic": "Solving Trigonometric Equations",
+  "topicId": "solving-trigonometric-equations",
+  "concept": "Solving Trigonometric Equations",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "Let S be the sum of all solutions (in radians) of the equation ${\\sin ^4}\\theta  + {\\cos ^4}\\theta  - \\sin \\theta \\cos \\theta  = 0$ in [0, 4$\\pi$]. Then ${{8S} \\over \\pi }$ is equal to ____________.",
+  "options": [],
+  "correct": [],
+  "answer": "56",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 56
+  },
+  "solution": "Given equation <br><br>${\\sin ^4}\\theta  + {\\cos ^4}\\theta  - \\sin \\theta \\cos \\theta  = 0$<br><br>$\\Rightarrow 1 - {\\sin ^2}\\theta {\\cos ^2}\\theta  - \\sin \\theta \\cos \\theta  = 0$<br><br>$\\Rightarrow 2 - {(\\sin 2\\theta )^2} - \\sin 2\\theta  = 0$<br><br>$\\Rightarrow {(\\sin 2\\theta )^2} + (\\sin 2\\theta ) - 2 = 0$<br><br>$\\Rightarrow (\\sin 2\\theta  + 2)(\\sin 2\\theta  - 1) = 0$<br><br>$\\Rightarrow \\sin 2\\theta  = 1$ or $\\sin 2\\theta  =  - 2$ (Not Possible)<br><br>$\\Rightarrow 2\\theta  = {\\pi  \\over 2},{{5\\pi } \\over 2},{{9\\pi } \\over 2},{{13\\pi } \\over 2}$<br><br>$\\Rightarrow \\theta  = {\\pi  \\over 4},{{5\\pi } \\over 4},{{9\\pi } \\over 4},{{13\\pi } \\over 4}$<br><br>$\\Rightarrow S = {\\pi  \\over 4} + {{5\\pi } \\over 4} + {{9\\pi } \\over 4} + {{13\\pi } \\over 4} = 7\\pi$<br><br>$\\Rightarrow {{8S} \\over \\pi } = {{8 \\times 7\\pi } \\over \\pi } = 56.00$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ }
+}

@@ -140,16 +140,16 @@ class RealBankTests(unittest.TestCase):
         con = sqlite3.connect("data/index.db")
         total = con.execute("SELECT COUNT(*) FROM questions").fetchone()[0]
         with_refs = con.execute("SELECT COUNT(*) FROM questions WHERE image_refs NOT IN ('[]','')").fetchone()[0]
-        self.assertEqual(total, 19100)
+        self.assertEqual(total, 19216)  # SpidR staged bank after swap adjustments: 5730 phys + 6243 chem + 7243 maths
         self.assertGreaterEqual(with_refs, 5000)
-        q = pyq_bank.get_question("PVj9lnQsnNNTeGT1", Path("data/index.db"))
+        q = pyq_bank.get_question("EkSUDJUk8rGHtxFo", Path("data/index.db"))  # SpidR unscored anchor (no options in source)
         self.assertIn("no_correct_option", q["gapFlags"])
         self.assertIn("no_correct_option", q["gap_flags"])
         con.close()
 
     def test_q46_anchor_values_and_crossfill_count(self):
         con = sqlite3.connect("data/index.db")
-        self.assertEqual(con.execute("SELECT value FROM questions_build WHERE key='answers_crossfilled'").fetchone()[0], "5")
+        self.assertEqual(con.execute("SELECT value FROM questions_build WHERE key='answers_crossfilled'").fetchone()[0], "0")  # SpidR answers come from source; no crossfill
         q = pyq_bank.get_question("m6srn3o2", Path("data/index.db"))
         self.assertEqual(q["answer_text"], "BONUS")
         self.assertEqual(q["answerSpec"], {"kind": "text", "text": "BONUS"})

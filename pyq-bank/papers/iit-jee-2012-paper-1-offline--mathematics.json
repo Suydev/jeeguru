@@ -1,0 +1,1002 @@
+{
+ "xg4cskgCDB8Bot3s": {
+  "id": "xg4cskgCDB8Bot3s",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2012-paper-1-offline",
+  "paperTitle": "IIT-JEE 2012 Paper 1 Offline",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Probability",
+  "chapterId": "probability",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Conditional Probability and Multiplication Theorem",
+  "topicId": "conditional-probability-and-multiplication-theorem",
+  "concept": "Conditional Probability and Multiplication Theorem",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "A ship is fitted with three engines ${E_1},{E_2}$ and ${E_3}$. The engines function independently of each other with respective probabilities ${1 \\over 2},{1 \\over 4}$ and ${1 \\over 4}$. For the ship to be operational at least two of its engines must function. Let $X$ denote the event that the ship is operational and Let ${X_1},{X_2}$ and ${X_3}$ denote respectively the events that the engines ${E_1},{E_2}$ and ${E_3}$ are functioning. Which of the following is (are) true?",
+  "options": [
+   {
+    "id": "A",
+    "text": "$P\\left[ {X_1^c|X} \\right] = {3 \\over {16}}$ "
+   },
+   {
+    "id": "B",
+    "text": "$P$ [exactly two engines of the ship are functioning $\\left. {|X} \\right] = {7 \\over 8}$ "
+   },
+   {
+    "id": "C",
+    "text": "$P\\left[ {X|{X_2}} \\right] = {5 \\over {16}}$ "
+   },
+   {
+    "id": "D",
+    "text": "$P\\left[ {X|{X_1}} \\right] = {7 \\over {16}}$ "
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$\\begin{array}{r} \\text { Given, } \\mathrm{P}\\left(\\mathrm{X}_1\\right)=\\frac{1}{2} \\Rightarrow \\mathrm{P}\\left(\\overline{\\mathrm{X}}_1\\right)=1-\\frac{1}{2}=\\frac{1}{2} \\\\ \\mathrm{P}\\left(\\mathrm{X}_2\\right)=\\frac{1}{4} \\Rightarrow \\mathrm{P}\\left(\\bar{X}_2\\right)=1-\\frac{1}{4}=\\frac{3}{4} \\\\ \\mathrm{P}\\left(\\mathrm{X}_3\\right)=\\frac{1}{4} \\Rightarrow \\mathrm{P}\\left(\\bar{X}_3\\right)=1-\\frac{1}{4}=\\frac{3}{4} \\end{array}$</p>\n<p>$\\begin{aligned} & \\text { Now, } P(X)=P\\left(E_1 E_2 E_3\\right)+P\\left(\\bar{E}_1 E_2 E_3\\right)+P\\left(E_1\\right. \\\\ & \\left.\\overline{\\mathrm{E}}_2 \\mathrm{E}_3\\right)+\\mathrm{P}\\left(\\mathrm{E}_1 \\mathrm{E}_2 \\overline{\\mathrm{E}}_3\\right) \\\\ & =\\frac{1}{2} \\cdot \\frac{1}{4} \\cdot \\frac{1}{4}+\\frac{1}{2} \\cdot \\frac{1}{4} \\cdot \\frac{1}{4}+\\frac{1}{2} \\cdot \\frac{3}{4} \\cdot \\frac{1}{4}+\\frac{1}{2} \\cdot \\frac{1}{4} \\cdot \\frac{3}{4} \\\\ \\end{aligned}$</p>\n<p>$\\begin{aligned} & P(X)=\\frac{1}{32}+\\frac{1}{32}+\\frac{3}{32}+\\frac{3}{32} \\\\ & P(X)=\\frac{1}{4} \\end{aligned}$</p>\n<p>(i) $\\mathrm{P}\\left(\\frac{\\mathrm{X}_1^c}{\\mathrm{X}}\\right)=\\frac{\\mathrm{P}\\left(\\mathrm{X}_1^c \\cap \\mathrm{X}\\right)}{\\mathrm{P}(\\mathrm{X})}$</p>\n<p>Now, $X_1^c \\cap X$ indicates the event that the ship is operational but $\\mathrm{E}_1$ is not functioning.</p>\n<p>$\\begin{aligned} & \\therefore \\quad \\mathrm{P}\\left(\\mathrm{X}_1^c \\cap \\mathrm{X}\\right)=\\frac{1}{2} \\times \\frac{1}{4} \\times \\frac{1}{4}=\\frac{1}{32} \\\\ & \\therefore \\mathrm{P}\\left(\\frac{\\mathrm{X}_1^c}{\\mathrm{X}}\\right)=\\frac{\\frac{1}{32}}{\\frac{1}{4}}=\\frac{1}{8} \\end{aligned}$</p>\n<p>(ii) P (Exactly two engines of the ship are functioning $\\mid X$)</p>\n<p>$\\begin{aligned} & =\\frac{\\mathrm{P}\\left(\\overline{\\mathrm{E}}_1 \\mathrm{E}_2 \\mathrm{E}_3\\right)+\\mathrm{P}\\left(\\mathrm{E}_1 \\overline{\\mathrm{E}}_2 \\mathrm{E}_3\\right)+1\\left(\\mathrm{E}_1 \\mathrm{E}_2 \\overline{\\mathrm{E}}_3\\right)}{\\mathrm{P}(\\mathrm{X})} \\\\ & =\\frac{\\frac{1}{2} \\times \\frac{1}{4} \\times \\frac{1}{4}+\\frac{1}{2} \\times \\frac{3}{4} \\times \\frac{1}{4}+\\frac{1}{2} \\times \\frac{1}{4} \\times \\frac{3}{4}}{\\frac{1}{4}} \\\\ & =\\frac{7}{8} \\end{aligned}$</p>\n<p>$\\begin{aligned} \\text { (iii) } & P\\left(X \\mid X_2\\right)=\\frac{P\\left(X \\cap X_2\\right)}{P\\left(X_2\\right)} \\\\ & =\\frac{P\\left(E_1 E_2 E_3\\right)+P\\left(\\bar{E}_1 E_2 E_3\\right)+P\\left(E_1 E_2 \\bar{E}_3\\right)}{P\\left(X_2\\right)} \\\\ & =\\frac{\\frac{1}{2} \\times \\frac{1}{4} \\times \\frac{1}{4}+\\frac{1}{2} \\times \\frac{1}{4} \\times \\frac{1}{4}+\\frac{1}{2} \\times \\frac{1}{4} \\times \\frac{3}{4}}{\\frac{1}{4}} \\\\ & =\\frac{5}{8} \\end{aligned}$</p>\n<p>$\\begin{aligned} \\text { (iv) } & P\\left(X \\mid X_1\\right)=\\frac{P\\left(X \\cap X_1\\right)}{P\\left(X_1\\right)} \\\\ = & \\frac{P\\left(E_1 E_2 E_3\\right)+P\\left(E_1 \\bar{E}_2 E_3\\right)+P\\left(E_1 E_2 \\bar{E}_3\\right)}{P\\left(X_1\\right)} \\\\ = & \\frac{\\frac{1}{2} \\times \\frac{1}{4} \\times \\frac{1}{4}+\\frac{1}{2} \\times \\frac{3}{4} \\times \\frac{1}{4}+\\frac{1}{2} \\times \\frac{1}{4} \\times \\frac{3}{4}}{\\frac{1}{2}} \\\\ = & \\frac{7}{16} \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l24tnt6y": {
+  "id": "1l24tnt6y",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2012-paper-1-offline",
+  "paperTitle": "IIT-JEE 2012 Paper 1 Offline",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Quadratic Equation and Inequalities",
+  "chapterId": "quadratic-equation-and-inequalities",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Algebraic Equations of Higher Degree",
+  "topicId": "algebraic-equations-of-higher-degree",
+  "concept": "Algebraic Equations of Higher Degree",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "<p>The value of $6 + {\\log _{3/2}}\\left( {{1 \\over {3\\sqrt 2 }}\\sqrt {4 - {1 \\over {3\\sqrt 2 }}\\sqrt {4 - {1 \\over {3\\sqrt 2 }}\\sqrt {4 - {1 \\over {3\\sqrt 2 }}...} } } } \\right)$ is __________.</p>",
+  "options": [],
+  "correct": [],
+  "answer": "4",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 4
+  },
+  "solution": "<p>$6 + {\\log _{{3 \\over 2}}}\\left( {{1 \\over {3\\sqrt 2 }}\\sqrt {4 - {1 \\over {3\\sqrt 2 }}\\sqrt {4 - {1 \\over {3\\sqrt 2 }}\\sqrt {4 - {1 \\over {3\\sqrt 2 }}...} } } } \\right)$</p>\n<p>Let $\\sqrt {4 - {1 \\over {3\\sqrt 2 }}\\sqrt {4 - {1 \\over {3\\sqrt 2 }}} \\sqrt {...} }  = y$</p>\n<p>$\\therefore$ $y = \\sqrt {4 - {1 \\over {3\\sqrt 2 }}y}$</p>\n<p>$\\Rightarrow {y^2} + {1 \\over {3\\sqrt 2 }}y - 4 = 0$</p>\n<p>$\\Rightarrow 3\\sqrt 2 {y^2} + y - 12\\sqrt 2  = 0$<?p>\n<p>$\\therefore$ $y = {{ - 1 \\pm 17} \\over {6\\sqrt 2 }}$ or $y = {8 \\over {3\\sqrt 2 }}$</p>\n<p>Now,</p>\n<p>$6 + {\\log _{{3 \\over 2}}}\\left( {{1 \\over {3\\sqrt 2 }}.y} \\right) = 6 + {\\log _{{3 \\over 2}}}\\left( {{1 \\over {3\\sqrt 2 }}.{8 \\over {3\\sqrt 2 }}} \\right)$</p>\n<p>$= 6 + {\\log _{{3 \\over 2}}}\\left( {{4 \\over 9}} \\right) = 6 + {\\log _{{3 \\over 2}}}{\\left( {{3 \\over 2}} \\right)^{ - 2}}$</p>\n<p>$= 6 - 2.{\\log _{{3 \\over 2}}}\\left( {{3 \\over 2}} \\right) = 4$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "arpIODrTgHbKqJTw": {
+  "id": "arpIODrTgHbKqJTw",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2012-paper-1-offline",
+  "paperTitle": "IIT-JEE 2012 Paper 1 Offline",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Complex Numbers",
+  "chapterId": "complex-numbers",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Conjugate of Complex Numbers",
+  "topicId": "conjugate-of-complex-numbers",
+  "concept": "Conjugate of Complex Numbers",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let z be a complex number such that the imaginary part of z is non-zero and $a\\, = \\,{z^2} + \\,z\\, + 1$ is real. Then a cannot take the value",
+  "options": [
+   {
+    "id": "A",
+    "text": "- 1"
+   },
+   {
+    "id": "B",
+    "text": "${1 \\over 3}$ "
+   },
+   {
+    "id": "C",
+    "text": "${1 \\over 2}$ "
+   },
+   {
+    "id": "D",
+    "text": "${3 \\over 4}$ "
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Given, $\\quad a=z^2+z+1$</p>\n<p>$\\Rightarrow z^2+z+1-a=0$</p>\n<p>Using Sridharacharya Rule</p>\n<p>$\\begin{aligned} & \\qquad z=\\frac{-1 \\pm \\sqrt{1^2-4(1-a)}}{2} \\\\ & \\Rightarrow \\quad z=\\frac{-1 \\pm \\sqrt{1-4+4 a}}{2} \\\\ & \\Rightarrow \\quad z=\\frac{-1 \\pm \\sqrt{4 a-3}}{2} \\end{aligned}$</p>\n<p>Now, we can observe that if $\\mathrm{a}=\\frac{3}{4}$, then $z= \\frac{-1}{2}$ which will become purely real.</p>\n<p>Hence, if $a \\neq \\frac{3}{4}$, otherwise $z$ will be purely real.</p>\n<p>(i) Make quadratic equation in $z$ and apply Sridharacharya rule.</p>\n<p>(ii) Analyse the value of '$a$' for which '$z$' becomes purely real.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "sjXweHCJUfMkOoOH": {
+  "id": "sjXweHCJUfMkOoOH",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2012-paper-1-offline",
+  "paperTitle": "IIT-JEE 2012 Paper 1 Offline",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Indefinite Integrals",
+  "chapterId": "indefinite-integrals",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Integration by Substitution",
+  "topicId": "integration-by-substitution",
+  "concept": "Integration by Substitution",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "The integral $\\int \\frac{\\sec ^2 x}{(\\sec x+\\tan x)^{9 / 2}} d x$ equals (for some arbitrary constant $K$) ",
+  "options": [
+   {
+    "id": "A",
+    "text": "$-\\frac{1}{(\\sec x+\\tan x)^{11 / 2}}\\left\\{\\frac{1}{11}-\\frac{1}{7}(\\sec x+\\tan x)^2\\right\\}+K$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{1}{(\\sec x+\\tan x)^{11 / 2}}\\left\\{\\frac{1}{11}-\\frac{1}{7}(\\sec x+\\tan x)^2\\right\\}+K$"
+   },
+   {
+    "id": "C",
+    "text": "$-\\frac{1}{(\\sec x+\\tan x)^{11 / 2}}\\left\\{\\frac{1}{11}+\\frac{1}{7}(\\sec x+\\tan x)^2\\right\\}+K$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{1}{(\\sec x+\\tan x)^{11 / 2}}\\left\\{\\frac{1}{11}+\\frac{1}{7}(\\sec x+\\tan x)^2\\right\\}+K$"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "We have\n<br/><br/>$I=\\int \\frac{\\sec ^2 x}{(\\sec x+\\tan x)^{9 / 2}} d x$\n<br/><br/>Let $\\sec x+\\tan x=t $\n<br/><br/>$\\Rightarrow \\sec x-\\tan x=1 / t$.\n<br/><br/>$\\Rightarrow$ $\\frac{1}{2}\\left(t+\\frac{1}{t}\\right)=\\sec x$\n<br/><br/>Now, $\\left(\\sec x \\tan x+\\sec ^2 x\\right) d x=d t$\n<br/><br/>$\\Rightarrow$ $\\sec x(\\sec x+\\tan x) d x=d t$\n<br/><br/>$\\Rightarrow$ $\\sec x d x=\\frac{d t}{t} $\n<br/><br/>$ I  =\\frac{1}{2} \\int \\frac{\\left(t+\\frac{1}{t}\\right)}{t^{9 / 2}} \\frac{d t}{t}$\n<br/><br/>$=\\frac{1}{2} \\int\\left(t^{-9 / 2}+t^{-13 / 2}\\right) d t $\n<br/><br/>$ =\\frac{1}{2}\\left[\\frac{t^{-\\frac{9}{2}+1}}{-\\frac{9}{2}+1}+\\frac{t^{-\\frac{13}{2}+1}}{-\\frac{13}{2}+1}\\right] $\n<br/><br/>$=\\frac{1}{2}\\left[\\frac{t^{-7 / 2}}{-\\frac{7}{2}}+\\frac{t^{-11 / 2}}{-\\frac{11}{2}}\\right]$\n<br/><br/>$=-\\frac{1}{7} t^{-7 / 2}-\\frac{1}{11} t^{-11 / 2}$\n<br/><br/>$=-\\frac{1}{7} \\frac{1}{t^{7 / 2}}-\\frac{1}{11} \\frac{1}{t^{11 / 2}}$\n<br/><br/>$=-\\frac{1}{t^{11 / 2}}\\left(\\frac{1}{11}+\\frac{t^2}{7}\\right)$\n<br/><br/>$=-\\frac{1}{(\\sec x+\\tan x)^{11 / 2}}\\left\\{\\frac{1}{11}+\\frac{1}{7}(\\sec x+\\tan x)^2\\right\\}+K$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "PTV3GpTweD2Kddnc": {
+  "id": "PTV3GpTweD2Kddnc",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2012-paper-1-offline",
+  "paperTitle": "IIT-JEE 2012 Paper 1 Offline",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Circle",
+  "chapterId": "circle",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Chord of Contact",
+  "topicId": "chord-of-contact",
+  "concept": "Chord of Contact",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "The locus of the mid-point of the chord of contact of tangents drawn from points lying on the straight line 4x - 5y = 20 to the circle ${x^2}\\, + \\,{y^2} = 9$ is ",
+  "options": [
+   {
+    "id": "A",
+    "text": "$20\\,({x^2}\\, + \\,{y^2}) - \\,\\,36x\\,\\, + \\,\\,45y = 0$ "
+   },
+   {
+    "id": "B",
+    "text": "$20\\,({x^2}\\, + \\,{y^2}) + \\,\\,36x\\,\\, - \\,\\,45y = 0$"
+   },
+   {
+    "id": "C",
+    "text": "$36\\,({x^2}\\, + \\,{y^2}) - \\,\\,20x\\,\\, + \\,\\,45y = 0$"
+   },
+   {
+    "id": "D",
+    "text": "$36\\,({x^2}\\, + \\,{y^2}) + \\,\\,20x\\,\\, - \\,\\,45y = 0$ "
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p><img src=\"img/0dd5d7f88f69c5bb1911.webp\"></p>\n<p>Equation of the chord AB is $\\mathrm{T}=0$</p>\n<p>$\\Rightarrow \\alpha x+\\left(\\frac{4 \\alpha-20}{5}\\right) y=9\\quad \\text{... (i)}$</p>\n<p>Also, equation of the chord AB whose mid-point is $(h, k)$ is $\\mathrm{T}=\\mathrm{S}_1$</p>\n<p>$\\begin{aligned} & \\Rightarrow \\quad h x+k y-9=h^2+k^2-9 \\\\ & \\Rightarrow \\quad h x+k y=h^2+k^2 \\quad \\text{... (ii)} \\end{aligned}$</p>\n<p>$\\because$ Equations (i) and (ii) both represent the same line</p>\n<p>$\\begin{aligned} & \\therefore \\frac{\\alpha}{h}=\\frac{\\frac{4 \\alpha-20}{5}}{k}=\\frac{9}{h^2+k^2} \\\\ & \\Rightarrow \\alpha=\\frac{9 h}{h^2+k^2} \\quad \\text { and } \\quad \\frac{4 \\alpha-20}{5}=\\frac{9 k}{h^2+k^2} \\end{aligned}$</p>\n<p>$\\begin{aligned} & \\Rightarrow \\alpha=\\frac{9 h}{h^2+k^2} \\quad \\text { and } \\quad 4 \\alpha=\\frac{45 k}{h^2+k^2}+20 \\\\ & \\Rightarrow \\alpha=\\frac{9 h}{h^2+k^2} \\quad \\text { and } \\quad \\alpha=\\frac{45 k+20\\left(h^2+k^2\\right)}{4\\left(h^2+k^2\\right)} \\end{aligned}$</p>\n<p>$\\begin{array}{ll} \\Rightarrow & \\frac{9 h}{h^2+k^2}=\\frac{45 k+20\\left(h^2+k^2\\right)}{4\\left(h^2+k^2\\right)} \\\\ \\Rightarrow & 36 h=45 k+20\\left(h^2+k^2\\right) \\end{array}$</p>\n<p>$\\Rightarrow 20\\left(x^2+y^2\\right)-36 x+45 y=0$, which is the required locus.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "CWP230Ytf4KdDftE": {
+  "id": "CWP230Ytf4KdDftE",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2012-paper-1-offline",
+  "paperTitle": "IIT-JEE 2012 Paper 1 Offline",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "3D Geometry",
+  "chapterId": "3d-geometry",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Lines and Plane",
+  "topicId": "lines-and-plane",
+  "concept": "Lines and Plane",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "The point $P$ is the intersection of the straight line joining the points $Q(2, 3, 5)$ and $R(1, -1, 4)$ with the plane $5x-4y-z=1.$ If $S$ is the foot of the perpendicular drawn from the point $T(2, 1, 4)$ to $QR,$ then the length of the line segment $PS$ is ",
+  "options": [
+   {
+    "id": "A",
+    "text": "${{1 \\over {\\sqrt 2 }}}$ "
+   },
+   {
+    "id": "B",
+    "text": "${\\sqrt 2 }$ "
+   },
+   {
+    "id": "C",
+    "text": "$2$"
+   },
+   {
+    "id": "D",
+    "text": "${2\\sqrt 2 }$ "
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Equation of line QR is</p>\n<p>$\\frac{x-2}{1}=\\frac{y-3}{4}=\\frac{z-5}{1}=\\lambda$</p>\n<p>General point on QR will be $(\\lambda+2,4 \\lambda+3, \\lambda+5)$</p>\n<p>Let $P \\equiv(\\lambda+2,4 \\lambda+3, \\lambda+5)$</p>\n<p>Since, point P also lies on the plane.</p>\n<p>$\\begin{array}{rrrl} \\therefore & 5(\\lambda+2)-4(4 \\lambda+3)-(\\lambda+5) & =1 \\\\ \\Rightarrow & 5 \\lambda+10-16 \\lambda-12-\\lambda-5 & =1 \\\\ \\Rightarrow & -12 \\lambda-7 & =1 \\end{array}$</p>\n<p>$\\begin{array}{rrrl} \\Rightarrow & \\lambda &=\\frac{-8}{12} \\\\ \\Rightarrow & \\lambda &=\\frac{-2}{3} \\end{array}$</p>\n<p>Hence,</p>\n<p>$\\begin{aligned} P & \\equiv\\left(\\frac{-2}{3}+2,4\\left(\\frac{-2}{3}\\right)+3, \\frac{-2}{3}+5\\right) \\\\ & \\equiv\\left(\\frac{4}{3}, \\frac{1}{3}, \\frac{13}{3}\\right) \\end{aligned}$</p>\n<p><img src=\"img/19e468a02f390873bc83.webp\"></p>\n<p>Now, for TS to be perpendicular to QR,</p>\n<p>$\\begin{array}{rlrl}  & \\lambda+4(4 \\lambda+2)+(\\lambda+1) & =0 \\\\ \\Rightarrow & \\lambda \\lambda+16 \\lambda+8+\\lambda+1 & =0 \\\\ \\Rightarrow & 18 \\lambda =-9 \\\\ \\Rightarrow &  \\lambda =\\frac{-1}{2} \\end{array}$</p>\n<p>$\\begin{aligned} \\therefore \\quad \\text { Point } S & \\equiv\\left(\\frac{-1}{2}+2,4\\left(\\frac{-1}{2}\\right)+3, \\frac{-1}{2}+5\\right) \\\\ & \\equiv\\left(\\frac{3}{2}, 1, \\frac{9}{2}\\right) \\end{aligned}$</p>\n<p>$\\therefore$ Length of line segment PS</p>\n<p>$\\begin{aligned} & =\\sqrt{\\left(\\frac{4}{3}-\\frac{3}{2}\\right)^2+\\left(\\frac{1}{3}-1\\right)^2+\\left(\\frac{13}{3}-\\frac{9}{2}\\right)^2} \\\\ & =\\sqrt{\\frac{1}{36}+\\frac{4}{9}+\\frac{1}{36}} \\\\ & =\\sqrt{\\frac{1+16+1}{36}} \\\\ & =\\sqrt{\\frac{18}{36}} \\\\ & =\\frac{1}{\\sqrt{2}} \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l24tae8x": {
+  "id": "1l24tae8x",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2012-paper-1-offline",
+  "paperTitle": "IIT-JEE 2012 Paper 1 Offline",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Limits, Continuity and Differentiability",
+  "chapterId": "limits-continuity-and-differentiability",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Differentiability",
+  "topicId": "differentiability",
+  "concept": "Differentiability",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $f(x) = \\left\\{ {\\matrix{    {{x^2}\\left| {\\cos {\\pi  \\over x}} \\right|,} & {x \\ne 0}  \\cr     {0,} & {x = 0}  \\cr   } } \\right.$</p>\n<p>x$\\in $R, then f is</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "differentiable both at x = 0 and at x = 2."
+   },
+   {
+    "id": "B",
+    "text": "differentiable at x = 0 but not differentiable at x = 2."
+   },
+   {
+    "id": "C",
+    "text": "not differentiable at x = 0 but differentiable at x = 2."
+   },
+   {
+    "id": "D",
+    "text": "differentiable neither at x = 0 nor at x = 2."
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>To check differentiable at x = 0</p>\n<p>$R\\{ f'(0)\\}  = \\mathop {\\lim }\\limits_{h \\to 0} {{f(0 + h) - f(0)} \\over h}$</p>\n<p>$= \\mathop {\\lim }\\limits_{h \\to 0} {{{h^2}\\left| {\\cos {\\pi  \\over h}} \\right| - 0} \\over h}$</p>\n<p>$= \\mathop {\\lim }\\limits_{h \\to 0} h.\\,\\left| {\\cos {\\pi  \\over h}} \\right| = 0$</p>\n<p>$L\\{ f'(0)\\}  = \\mathop {\\lim }\\limits_{h \\to 0} {{f(0 - h) - f(0)} \\over { - h}}$</p>\n<p>$= \\mathop {\\lim }\\limits_{h \\to 0} {{{h^2}\\left| {\\cos \\left( { - {\\pi  \\over h}} \\right)} \\right| - 0} \\over { - h}}$<?p>\n<p>$= 0$</p>\n<p>So, f(x) is differentiable at x = 0</p>\n<p>To check differentiability at x = 2</p>\n<p>$R\\{ f'(2)\\}  = \\mathop {\\lim }\\limits_{h \\to 0} {{f(2 + h) - f(2)} \\over h}$</p>\n<p>$= \\mathop {\\lim }\\limits_{h \\to 0} {{{{(2 + h)}^2}\\left| {\\cos \\left( {{\\pi  \\over {2 + h}}} \\right)} \\right| - 0} \\over h}$</p>\n<p>$= \\mathop {\\lim }\\limits_{h \\to 0} {{{{(2 + h)}^2}.\\cos \\left( {{\\pi  \\over {2 + h}}} \\right)} \\over h}$</p>\n<p>$= \\mathop {\\lim }\\limits_{h \\to 0} {{{{(2 + h)}^2}.\\sin \\left( {{\\pi  \\over 2} - {\\pi  \\over {2 + h}}} \\right)} \\over h}$</p>\n<p>$= \\mathop {\\lim }\\limits_{h \\to 0} {{{{(2 + h)}^2}.\\sin \\left( {{{\\pi h} \\over {2(2 + h)}}} \\right)} \\over {h.{\\pi  \\over {2(2 + h)}}.{\\pi  \\over {2(2 + h)}}}}$</p>\n<p>$\\Rightarrow R\\left( {f'(2)} \\right) = \\pi$</p>\n<p>$L\\left( {f'(2)} \\right) = \\mathop {\\lim }\\limits_{h \\to 0} {{f(2 - h) - f(2)} \\over { - h}}$</p>\n<p>$= \\mathop {\\lim }\\limits_{h \\to 0} {{{{(2 - h)}^2}.\\left| {\\cos {\\pi  \\over {2 - h}}} \\right| - {2^2}.\\left| {\\cos {\\pi  \\over 2}} \\right|} \\over { - h}}$</p>\n<p>$= \\mathop {\\lim }\\limits_{h \\to 0} {{{{(2 - h)}^2} - \\left( { - \\cos {\\pi  \\over {2 - h}}} \\right) - 0} \\over { - h}}$</p>\n<p>$= \\mathop {\\lim }\\limits_{h \\to 0} {{ - {{(2 - h)}^2}.\\sin \\left( {{\\pi  \\over 2} - {\\pi  \\over {2 - h}}} \\right)} \\over h}$</p>\n<p>$= \\mathop {\\lim }\\limits_{h \\to 0} {{{{(2 - h)}^2}.\\sin \\left( { - {{\\pi h} \\over {2(2 - h)}}} \\right)} \\over {h \\times {{ - \\pi } \\over {2(2 - h)}} \\times {{ - \\pi } \\over {2(2 - h)}}}}$<?p>\n<p>$\\Rightarrow L(f'(2)) =  - \\pi$</p>\n<p>Thus, f(x) is differentiable at x = 0 but not at x = 2.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l24sevw6": {
+  "id": "1l24sevw6",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2012-paper-1-offline",
+  "paperTitle": "IIT-JEE 2012 Paper 1 Offline",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Limits, Continuity and Differentiability",
+  "chapterId": "limits-continuity-and-differentiability",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Limits of Algebric Function",
+  "topicId": "limits-of-algebric-function",
+  "concept": "Limits of Algebric Function",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>If $\\mathop {\\lim }\\limits_{x \\to \\infty } \\left( {{{{x^2} + x + 1} \\over {x + 1}} - ax - b} \\right) = 4$, then</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "a = 1, b = 4"
+   },
+   {
+    "id": "B",
+    "text": "a = 1, b = $-$4"
+   },
+   {
+    "id": "C",
+    "text": "a = 2, b = $-$3"
+   },
+   {
+    "id": "D",
+    "text": "a = 2, b = 3"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$\\mathop {\\lim }\\limits_{x \\to \\infty } \\left( {{{{x^2} + x + 1} \\over {x + 1}} - ax - b} \\right) = 4$</p>\n<p>$\\Rightarrow \\mathop {\\lim }\\limits_{x \\to \\infty } {{{x^2} + x + 1 - a{x^2} - ax - bx - b} \\over {x + 1}} = 4$</p>\n<p>$\\Rightarrow \\mathop {\\lim }\\limits_{x \\to \\infty } {{{x^2}(1 - a) + x(1 - a - b) + (1 - b)} \\over {x + 1}} = 4$</p>\n<p>Here, we make degree of $N^{r}$ = degree of $D^{r}$</p>\n<p>$\\therefore$ $1 - a = 0$</p>\n<p>and $\\mathop {\\lim }\\limits_{x \\to \\infty } {{x(1 - a - b) + (1 - b)} \\over {x + 1}} = 4$</p>\n<p>$\\Rightarrow 1 - a - b = 4$</p>\n<p>$\\Rightarrow b =  - 4$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l24tfla1": {
+  "id": "1l24tfla1",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2012-paper-1-offline",
+  "paperTitle": "IIT-JEE 2012 Paper 1 Offline",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Functions",
+  "chapterId": "functions",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Classification of Functions",
+  "topicId": "classification-of-functions",
+  "concept": "Classification of Functions",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>The function $f:[0,3] \\to [1,29]$, defined by $f(x) = 2{x^3} - 15{x^2} + 36x + 1$, is</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "one-one and onto."
+   },
+   {
+    "id": "B",
+    "text": "onto but not one-one."
+   },
+   {
+    "id": "C",
+    "text": "one-one but not onto."
+   },
+   {
+    "id": "D",
+    "text": "neither one-one nor onto."
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>The function $f:[0,3] \\to [1,29]$, defined by $f(x) = 2x^3 - 15x^2 + 36x + 1$, is :</p>\n\n<p>First, calculate the derivative of $ f $ :</p>\n\n<p>$f'(x) = 6x^2 - 30x + 36$</p>\n\n<p>Which simplifies to :</p>\n\n<p>$f'(x) = 6(x^2 - 5x + 6) = 6(x - 2)(x - 3)$</p>\n\n<p><img src=\"img/9b0c62be650f316e5163.webp\"></p>\n\n<p>For the given domain $[0, 3]$, the function $ f(x) $ is both increasing and decreasing. Therefore, $ f(x) $ is many-to-one.</p>\n\n<p>Setting $ f'(x) = 0 $ gives the critical points :</p>\n\n<p>$x = 2, 3$</p>\n\n<p>We now evaluate the function at these points within the domain to determine the range :</p>\n\n<p>$f(0) = 1$</p>\n\n<p>$f(2) = 29$</p>\n\n<p>$f(3) = 28$</p>\n\n<p>Thus, the range of $ f $ is $[1, 29]$, indicating that the function is onto.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "S1zmowjqpcgNr81J": {
+  "id": "S1zmowjqpcgNr81J",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2012-paper-1-offline",
+  "paperTitle": "IIT-JEE 2012 Paper 1 Offline",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Differential Equations",
+  "chapterId": "differential-equations",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Linear Differential Equations",
+  "topicId": "linear-differential-equations",
+  "concept": "Linear Differential Equations",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "If $y(x)$ satisfies the differential equation $y' - y\\,tan\\,x = 2x\\,secx$ and $y(0)=0,$ then ",
+  "options": [
+   {
+    "id": "A",
+    "text": "$y\\left( {{\\pi  \\over 4}} \\right) = {{{\\pi ^2}} \\over {8\\sqrt 2 }}$ "
+   },
+   {
+    "id": "B",
+    "text": "$y'\\left( {{\\pi  \\over 4}} \\right) = {{{\\pi ^2}} \\over {18}}$ "
+   },
+   {
+    "id": "C",
+    "text": "$y\\left( {{\\pi  \\over 3}} \\right) = {{{\\pi ^2}} \\over 9}$ "
+   },
+   {
+    "id": "D",
+    "text": "$y'\\left( {{\\pi  \\over 3}} \\right) = {{4\\pi } \\over 3} + {{2{\\pi ^2}} \\over {3\\sqrt 3 }}$ "
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Given, $\\frac{d y}{d x}-y \\tan x=2 x \\sec x$</p>\n<p>Comparing with the liner differential form</p>\n<p>$\\begin{gathered} \\frac{d y}{d x}+\\mathrm{P} y=\\mathrm{Q} \\\\ \\Rightarrow \\mathrm{P}=-\\tan x \\text { and } \\mathrm{Q}=2 x \\sec x \\end{gathered}$</p>\n<p>Now, Integrating factor (I.F) $=e^{\\int P d x}$</p>\n<p>$\\begin{aligned} & =e^{\\int-\\tan x d x} \\\\ & =e^{-\\log \\sec x} \\\\ & =\\cos x \\end{aligned}$</p>\n<p>$\\begin{aligned} & \\text { The solution will be } y \\text { (I.F) }=\\int Q \\text { (I.F) } d x \\\\ & \\Rightarrow \\quad y \\cos x=\\int 2 x \\sec x \\cdot \\cos x d x \\\\ & \\Rightarrow \\quad y \\cos x=2 \\frac{x^2}{2}+c \\\\ & \\Rightarrow \\quad y=x^2 \\sec x+c \\sec x \\\\ \\end{aligned}$</p>\n<p>Now, $y(0)=0$</p>\n<p>$\\begin{aligned} & \\Rightarrow \\quad 0=0^2 \\sec 0+\\mathrm{c} \\mathrm{sec} 0 \\\\ & \\Rightarrow \\quad c=0 \\\\ & \\therefore \\quad y=x^2 \\sec x \\\\ & y^{\\prime}=x^2 \\sec x \\cdot \\tan x+2 x \\sec x \\quad \\text{[using Product Rule in Differentiation]}\\\\ \\end{aligned}$</p>\n<p>Now,</p>\n<p>$\\begin{aligned} y\\left(\\frac{\\pi}{4}\\right) & =\\left(\\frac{\\pi}{4}\\right)^2 \\sec \\frac{\\pi}{4}=\\frac{\\pi^2}{16} \\sqrt{2}=\\frac{\\pi^2}{8 \\sqrt{2}} \\\\ y^{\\prime}\\left(\\frac{\\pi}{4}\\right) & =\\left(\\frac{\\pi}{4}\\right)^2 \\sec \\frac{\\pi}{4} \\tan \\frac{\\pi}{4}+2 \\cdot \\frac{\\pi}{4} \\sec \\frac{\\pi}{4} \\\\ & =\\frac{\\pi^2}{16} \\cdot \\sqrt{2} \\cdot 1+\\frac{\\pi}{2} \\cdot \\sqrt{2} \\\\ & =\\frac{\\pi^2}{8 \\sqrt{2}}+\\frac{\\pi}{\\sqrt{2}} \\end{aligned}$</p>\n<p>$\\begin{aligned} y\\left(\\frac{\\pi}{3}\\right) & =\\left(\\frac{\\pi}{3}\\right)^2 \\sec \\frac{\\pi}{3} \\\\ & =\\frac{\\pi^2}{9} \\cdot 2=\\frac{2 \\pi^2}{9} \\\\ y^{\\prime}\\left(\\frac{\\pi}{3}\\right) & =\\left(\\frac{\\pi}{3}\\right)^2 \\sec \\frac{\\pi}{3} \\cdot \\tan \\frac{\\pi}{3}+2 \\cdot \\frac{\\pi}{3} \\cdot \\sec \\frac{\\pi}{3} \\\\ & =\\frac{\\pi^2}{9} \\cdot 2 \\cdot \\sqrt{3}+\\frac{2 \\pi}{3} \\cdot 2 \\\\ & =\\frac{2 \\pi^2}{3 \\sqrt{3}}+\\frac{4 \\pi}{3} \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "8GHt3YLZgyVY4exb": {
+  "id": "8GHt3YLZgyVY4exb",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2012-paper-1-offline",
+  "paperTitle": "IIT-JEE 2012 Paper 1 Offline",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Parabola",
+  "chapterId": "parabola",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Chord of Parabola",
+  "topicId": "chord-of-parabola",
+  "concept": "Chord of Parabola",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "Let $S$ be the focus of the parabola ${y^2} = 8x$ and let $PQ$ be the common chord of the circle ${x^2} + {y^2} - 2x - 4y = 0$ and the given parabola. The area of the triangle $PQS$ is ",
+  "options": [],
+  "correct": [],
+  "answer": "4",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 4
+  },
+  "solution": "<p><img src=\"img/45dd480e652046853644.webp\"></p>\n<p>Given, circle is $x^2+y^2-2 x-4 y=0$ and parabola $y^2=8 x$.</p>\n<p>$\\because$ Both the curves intersect each other at P.</p>\n<p>$\\because \\quad x^2+8 x-2 x-4 \\cdot 2 \\sqrt{2 x}=0$</p>\n<p>$\\begin{array}{lr} \\Rightarrow & x^2+6 x-8 \\sqrt{2 x}=0 \\\\ \\Rightarrow & \\sqrt{x}\\left[x^{\\frac{3}{2}}+6 x^{\\frac{1}{2}}-8 \\sqrt{2}\\right]=0 \\\\ \\Rightarrow & \\text { Let } \\sqrt{x}=t \\\\ \\therefore & t\\left[t^3+6 t-8 \\sqrt{2}\\right]=0 \\\\ \\Rightarrow & t(t-\\sqrt{2})\\left(t^2-\\sqrt{2} t+4\\right)=0 \\\\ \\Rightarrow & t=0 \\text { or } t=\\sqrt{2} \\text { or } t=\\frac{\\sqrt{2} \\pm \\sqrt{2-4(4)}}{2} \\end{array}$</p>\n<p>(rejected because it is imaginary)</p>\n<p>$\\begin{array}{ll} \\Rightarrow t=0 & \\text { or } t=\\sqrt{2} \\\\ \\Rightarrow x=0 & \\text { or } x=2 \\\\ \\Rightarrow y=0 & \\text { or } y=4 \\end{array}$</p>\n<p>Hence, the required coordinates are $\\mathrm{P}(2,4), Q(0,0)$ and $S(2,0)$.</p>\n<p>$\\therefore \\quad$ Area of $\\triangle \\mathrm{PQS}=\\frac{1}{2} \\times 2 \\times 4=4$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l24sskh0": {
+  "id": "1l24sskh0",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2012-paper-1-offline",
+  "paperTitle": "IIT-JEE 2012 Paper 1 Offline",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Matrices and Determinants",
+  "chapterId": "matrices-and-determinants",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Properties of Determinants",
+  "topicId": "properties-of-determinants",
+  "concept": "Properties of Determinants",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $P = [{a_{ij}}]$ be a 3 $\\times$ 3 matrix and let $Q = [{b_{ij}}]$, where ${b_{ij}} = {2^{i + j}}{a_{ij}}$ for $1 \\le i,j \\le 3$. If the determinant of P is 2, then the determinant of the matrix Q is</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$2^{10}$"
+   },
+   {
+    "id": "B",
+    "text": "$2^{11}$"
+   },
+   {
+    "id": "C",
+    "text": "$2^{12}$"
+   },
+   {
+    "id": "D",
+    "text": "$2^{13}$"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Here, $P = {[{a_{ij}}]_{3 \\times 3}} = \\left[ {\\matrix{    {{a_{11}}} & {{a_{12}}} & {{a_{13}}}  \\cr     {{a_{21}}} & {{a_{22}}} & {{a_{23}}}  \\cr     {{a_{31}}} & {{a_{32}}} & {{a_{33}}}  \\cr   } } \\right]$</p>\n<p>$Q = {[{b_{ij}}]_{3 \\times 3}} = \\left[ {\\matrix{    {{b_{11}}} & {{b_{12}}} & {{b_{13}}}  \\cr     {{b_{21}}} & {{b_{22}}} & {{b_{23}}}  \\cr     {{b_{31}}} & {{b_{32}}} & {{b_{33}}}  \\cr   } } \\right]$</p>\n<p>where, ${b_{ij}} = {2^{i + j}}{a_{ij}}$</p>\n<p>$\\therefore$ $\\left| Q \\right| = \\left| {\\matrix{    {4{a_{11}}} & {8{a_{12}}} & {16{a_{13}}}  \\cr     {8{a_{21}}} & {16{a_{22}}} & {32{a_{23}}}  \\cr     {16{a_{31}}} & {32{a_{32}}} & {64{a_{33}}}  \\cr   } } \\right|$</p>\n<p>$= 4 \\times 8 \\times 16\\left| {\\matrix{    {{a_{11}}} & {{a_{12}}} & {{a_{13}}}  \\cr     {2{a_{21}}} & {2{a_{22}}} & {2{a_{23}}}  \\cr     {4{a_{31}}} & {4{a_{32}}} & {4{a_{33}}}  \\cr   } } \\right|$</p>\n<p>$= {2^9} \\times 2 \\times 4\\left| {\\matrix{    {{a_{11}}} & {{a_{12}}} & {{a_{13}}}  \\cr     {{a_{21}}} & {{a_{22}}} & {{a_{23}}}  \\cr     {{a_{31}}} & {{a_{32}}} & {{a_{33}}}  \\cr   } } \\right|$</p>\n<p>$= {2^{12}}.\\left| P \\right| = {2^{12}}.2 = {2^{13}}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "qmpa6SZ3HAqx273C": {
+  "id": "qmpa6SZ3HAqx273C",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2012-paper-1-offline",
+  "paperTitle": "IIT-JEE 2012 Paper 1 Offline",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Application of Derivatives",
+  "chapterId": "application-of-derivatives",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Maxima and Minima",
+  "topicId": "maxima-and-minima",
+  "concept": "Maxima and Minima",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "Let $f:IR \\to IR$ be defined as $f\\left( x \\right) = \\left| x \\right| + \\left| {{x^2} - 1} \\right|.$ The total number of points at which $f$ attains either a local maximum or a local minimum is ",
+  "options": [],
+  "correct": [],
+  "answer": "5",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 5
+  },
+  "solution": "<p>$\\begin{aligned} & \\text { Given, } f(x)=|x|+\\left|x^2-1\\right| \\\\ & \\Rightarrow f(x)=|x|+|x-1||x+1| \\end{aligned}$</p>\n<p><img src=\"img/27247426418c4f4d9fcd.webp\"></p>\n<p>$\\begin{aligned} f(x) & =x^2+x-1, x \\geq 1 \\\\ & =1-x^2+x, 0 \\leq x < 1 \\\\ & =1-x^2-x,-1 < x < 0 \\\\ & =x^2-x-1, x \\leq-1 \\\\ f^{\\prime}(x) & =2 x+1 \\quad(+v e) \\\\ & =1-2 x \\quad x > \\frac{1}{2}(+v e) \\\\ & =-2 x-1 \\quad x > -\\frac{1}{2}(-v e) ; x < \\frac{-1}{2}(+v e) \\\\ & =2 x-1 \\quad(-v e) \\end{aligned}$</p>\n<p>From the figure, total number of points at which $f$ attains either a local maximum or a local minimum is 5.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "W0PqDZs8HHIB6aw4": {
+  "id": "W0PqDZs8HHIB6aw4",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2012-paper-1-offline",
+  "paperTitle": "IIT-JEE 2012 Paper 1 Offline",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Permutations and Combinations",
+  "chapterId": "permutations-and-combinations",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Conditional Permutations",
+  "topicId": "conditional-permutations",
+  "concept": "Conditional Permutations",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "The total number of ways in which 5 balls of different colours can be distributed among 3 persons so that each person gets at least one ball is ",
+  "options": [
+   {
+    "id": "A",
+    "text": "75"
+   },
+   {
+    "id": "B",
+    "text": "150"
+   },
+   {
+    "id": "C",
+    "text": "210"
+   },
+   {
+    "id": "D",
+    "text": "243"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Here, 5 distinct balls are to be distributed amongst 3 persons so that each gets at least one  ball. So, two possible cases arises</p>\n<p>Case I : Two of the persons get one-one ball each and the third person gets three balls.</p>\n<p>i.e. <style type=\"text/css\"> .tg  {border-collapse:collapse;border-spacing:0;} .tg td{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;   overflow:hidden;padding:10px 5px;word-break:normal;} .tg th{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;   font-weight:normal;overflow:hidden;padding:10px 5px;word-break:normal;} .tg .tg-baqh{text-align:center;vertical-align:top}\n</style>\n<table class=\"tg\" style=\"undefined;table-layout: fixed; width: 357px\"><colgroup>\n<col style=\"width: 119px\">\n<col style=\"width: 116px\">\n<col style=\"width: 122px\">\n</colgroup>\n<thead>   <tr>     <th class=\"tg-baqh\">A</th>     <th class=\"tg-baqh\">B</th>     <th class=\"tg-baqh\">C</th>   </tr></thead>\n<tbody>   <tr>     <td class=\"tg-baqh\">1</td>     <td class=\"tg-baqh\">1</td>     <td class=\"tg-baqh\">3</td>   </tr>\n</tbody>\n</table></p>\n<p>Now, A can get the ball in ${ }^5 \\mathrm{C}_1$ ways. After that, $B$ can get one ball in ${ }^4 C_1$ ways and then after $C$ can get three balls in ${ }^3 \\mathrm{C}_3$ ways.</p>\n<p>Hence, Total number of ways</p>\n<p>$\\begin{aligned} & ={ }^5 \\mathrm{C}_1 \\cdot{ }^4 \\mathrm{C}_1 \\cdot{ }^3 \\mathrm{C}_3 \\times \\frac{3!}{2!} \\\\ & =5 \\times 4 \\times 1 \\times \\frac{3 \\times 2 \\times 1}{2 \\times 1} \\\\ & =60 \\end{aligned}$</p>\n<p>Case II : Two of the persons get two-two balls each and the third person gets one ball.</p>\n<p>i.e. <style type=\"text/css\"> .tg  {border-collapse:collapse;border-spacing:0;} .tg td{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;   overflow:hidden;padding:10px 5px;word-break:normal;} .tg th{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;   font-weight:normal;overflow:hidden;padding:10px 5px;word-break:normal;} .tg .tg-baqh{text-align:center;vertical-align:top}\n</style>\n<table class=\"tg\" style=\"undefined;table-layout: fixed; width: 357px\"><colgroup>\n<col style=\"width: 119px\">\n<col style=\"width: 116px\">\n<col style=\"width: 122px\">\n</colgroup>\n<thead>   <tr>     <th class=\"tg-baqh\">A</th>     <th class=\"tg-baqh\">B</th>     <th class=\"tg-baqh\">C</th>   </tr></thead>\n<tbody>   <tr>     <td class=\"tg-baqh\">2</td>     <td class=\"tg-baqh\">2</td>     <td class=\"tg-baqh\">1</td>   </tr>\n</tbody>\n</table></p>\n<p>Now, A can get two balls in ${ }^5 \\mathrm{C}_2$ ways. After that, $B$ can get 2 ball in ${ }^3 \\mathrm{C}_2$ ways and then after $C$ can get 1 ball in ${ }^1 C_1$ way. Hence, total number of ways</p>\n<p>$\\begin{aligned} & ={ }^5 C_2 \\cdot{ }^3 C_2{ }^1 C_1 \\cdot \\frac{3!}{2!} \\\\ & =\\frac{5 \\times 4}{2 \\times 1} \\times \\frac{3 \\times 2}{2 \\times 1} \\times 1 \\times \\frac{3 \\times 2 \\times 1}{2 \\times 1} \\\\ & =90 \\end{aligned}$</p>\n<p>Hence, total number of ways to distribute 5 balls $=60+90=150$</p>\n<p>Combination with Repetition</p>\n<p>(i) Only two possible cases arises:</p>\n<p>Case I :</p>\n<p><style type=\"text/css\"> .tg  {border-collapse:collapse;border-spacing:0;} .tg td{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;   overflow:hidden;padding:10px 5px;word-break:normal;} .tg th{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;   font-weight:normal;overflow:hidden;padding:10px 5px;word-break:normal;} .tg .tg-baqh{text-align:center;vertical-align:top}\n</style>\n<table class=\"tg\" style=\"undefined;table-layout: fixed; width: 357px\"><colgroup>\n<col style=\"width: 119px\">\n<col style=\"width: 116px\">\n<col style=\"width: 122px\">\n</colgroup>\n<thead>   <tr>     <th class=\"tg-baqh\">A</th>     <th class=\"tg-baqh\">B</th>     <th class=\"tg-baqh\">C</th>   </tr></thead>\n<tbody>   <tr>     <td class=\"tg-baqh\">1</td>     <td class=\"tg-baqh\">1</td>     <td class=\"tg-baqh\">3</td>   </tr>\n</tbody>\n</table></p>\n<p>Case II:</p>\n<p><style type=\"text/css\"> .tg  {border-collapse:collapse;border-spacing:0;} .tg td{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;   overflow:hidden;padding:10px 5px;word-break:normal;} .tg th{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;   font-weight:normal;overflow:hidden;padding:10px 5px;word-break:normal;} .tg .tg-baqh{text-align:center;vertical-align:top}\n</style>\n<table class=\"tg\" style=\"undefined;table-layout: fixed; width: 357px\"><colgroup>\n<col style=\"width: 119px\">\n<col style=\"width: 116px\">\n<col style=\"width: 122px\">\n</colgroup>\n<thead>   <tr>     <th class=\"tg-baqh\">A</th>     <th class=\"tg-baqh\">B</th>     <th class=\"tg-baqh\">C</th>   </tr></thead>\n<tbody>   <tr>     <td class=\"tg-baqh\">2</td>     <td class=\"tg-baqh\">2</td>     <td class=\"tg-baqh\">1</td>   </tr>\n</tbody>\n</table></p>\n<p>(iii) Use the concept of combination to find individual ways and then add up the total ways in each case.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "DBdL9jC2rjhdkH8P": {
+  "id": "DBdL9jC2rjhdkH8P",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2012-paper-1-offline",
+  "paperTitle": "IIT-JEE 2012 Paper 1 Offline",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Application of Integration",
+  "chapterId": "application-of-integration",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Area Under Simple Curves in Standard Forms",
+  "topicId": "area-under-simple-curves-in-standard-forms",
+  "concept": "Area Under Simple Curves in Standard Forms",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let $S$ be the area of the region enclosed by $y = {e^{ - {x^2}}}$, $y=0$, $x=0$, and $x=1$; then ",
+  "options": [
+   {
+    "id": "A",
+    "text": "$S \\ge {1 \\over e}$ "
+   },
+   {
+    "id": "B",
+    "text": "$S \\ge 1 - {1 \\over e}$ "
+   },
+   {
+    "id": "C",
+    "text": "$S \\le {1 \\over 4}\\left( {1 + {1 \\over {\\sqrt e }}} \\right)$ "
+   },
+   {
+    "id": "D",
+    "text": "$S \\le {1 \\over {\\sqrt 2 }} + {1 \\over {\\sqrt e }}\\left( {1 - {1 \\over {\\sqrt 2 }}} \\right)$ "
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$\\begin{array}{lc}  & \\mathrm{S}=\\int_0^1 e^{-x^2} d x \\\\ \\text { Now, } & -x^2 \\leq 0 \\\\ \\Rightarrow & e^{-x^2} \\leq 1 \\\\ \\Rightarrow & \\int_0^1 e^{-x^2} d x \\leq 1 \\\\ \\text { Now, } & x<1 \\\\ \\Rightarrow & x^2 \\leq x \\\\ \\Rightarrow & -x^2 \\geq-x \\\\ \\Rightarrow & e^{-x^2} \\geq e^{-x} \\\\ \\Rightarrow & \\mathrm{S} \\geq \\int_0^1 e^{-x} d x \\end{array}$</p>\n<p>$\\begin{array}{ll} \\Rightarrow & S \\geq-\\left(e^{-x}\\right)_0^1 \\\\ \\Rightarrow & S \\geq-\\left(\\frac{1}{e}-1\\right) \\\\ \\Rightarrow & S \\geq 1-\\frac{1}{e} \\Rightarrow(B) \\text { is correct. } \\\\ \\text { Since, } & S \\geq 1-\\frac{1}{e} \\\\ \\Rightarrow & S>\\frac{1}{e} \\Rightarrow(\\mathrm{A}) \\text { is correct. } \\end{array}$</p>\n<p><img src=\"img/d1a7e2fde7d8bd2eb43c.webp\"></p>\n<p>Now, Area of rectangle OAPQ + Area of rectangle QBRS > S</p>\n<p>$\\Rightarrow \\mathrm{S}<\\frac{1}{\\sqrt{2}}(1)+\\left(1-\\frac{1}{\\sqrt{2}}\\right)\\left(\\frac{1}{\\sqrt{e}}\\right) \\Rightarrow(\\mathrm{D})$ is correct.</p>\n<p>Since, $\\quad \\frac{1}{4}\\left(1+\\frac{1}{\\sqrt{e}}\\right)<1-\\frac{1}{e}$</p>\n<p>Hence, $(\\mathrm{C})$ is incorrect.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "nzKS6HZxfsxBCOPI": {
+  "id": "nzKS6HZxfsxBCOPI",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2012-paper-1-offline",
+  "paperTitle": "IIT-JEE 2012 Paper 1 Offline",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Hyperbola",
+  "chapterId": "hyperbola",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Tangent to Hyperbola",
+  "topicId": "tangent-to-hyperbola",
+  "concept": "Tangent to Hyperbola",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Tangents are drawn to the hyperbola ${{{x^2}} \\over 9} - {{{y^2}} \\over 4} = 1,$ parallel to the straight line $2x - y = 1,$ The points of contact of the tangents on the hyperbola are ",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\left( {{9 \\over {2\\sqrt 2 }},{1 \\over {\\sqrt 2 }}} \\right)$ "
+   },
+   {
+    "id": "B",
+    "text": "$\\left( -{{9 \\over {2\\sqrt 2 }},-{1 \\over {\\sqrt 2 }}} \\right)$"
+   },
+   {
+    "id": "C",
+    "text": "$\\left( {3\\sqrt 3 , - 2\\sqrt 2 } \\right)$ "
+   },
+   {
+    "id": "D",
+    "text": "$\\left( -{3\\sqrt 3 ,  2\\sqrt 2 } \\right)$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Since, the tangents are parallel to the straight line $2 x-y=1$.</p>\n<p>$\\therefore$ Equation of the tangents is</p>\n<p>$\\Rightarrow \\quad \\begin{aligned} 2 x-y+\\mathrm{C} & =0 \\\\ y & =2 x+\\mathrm{C} \\end{aligned}$</p>\n<p>$\\Rightarrow$ Slope of the tangents is $m=2$.</p>\n<p>Now, from the standard equation of given hyperbola.</p>\n<p>$\\begin{aligned} & \\quad a^2=9, b^2=4 \\\\ \\therefore \\quad & C^2=a^2 m^2-b^2 \\\\ \\Rightarrow \\quad & C^2=9 \\times 2^2-4 \\\\ \\Rightarrow \\quad & C^2=32 \\\\ \\Rightarrow \\quad & C= \\pm 4 \\sqrt{2} \\end{aligned}$</p>\n<p>$\\therefore$ Point of contact is $\\left( \\pm \\frac{a^2 m}{\\mathrm{C}}, \\pm \\frac{b^2}{\\mathrm{C}}\\right)$</p>\n<p>i.e. $\\left( \\pm \\frac{9 \\times 2}{4 \\sqrt{2}}, \\pm \\frac{4}{4 \\sqrt{2}}\\right)$</p>\n<p>i.e. $\\left( \\pm \\frac{9}{2 \\sqrt{2}}, \\pm \\frac{1}{\\sqrt{2}}\\right)$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "Ld7jm2zRtJDPjWaA": {
+  "id": "Ld7jm2zRtJDPjWaA",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2012-paper-1-offline",
+  "paperTitle": "IIT-JEE 2012 Paper 1 Offline",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Vector Algebra",
+  "chapterId": "vector-algebra",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Algebra and Modulus of Vectors",
+  "topicId": "algebra-and-modulus-of-vectors",
+  "concept": "Algebra and Modulus of Vectors",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "If $\\overrightarrow a ,\\overrightarrow b$ and $\\overrightarrow c$ are unit vectors satisfying \n<br>${\\left| {\\overrightarrow a  - \\overrightarrow b } \\right|^2} + {\\left| {\\overrightarrow b  - \\overrightarrow c } \\right|^2} + {\\left| {\\overrightarrow c  - \\overrightarrow a } \\right|^2} = 9,$ then $\\left| {2\\overrightarrow a  + 5\\overrightarrow b  + 5\\overrightarrow c } \\right|$ is ",
+  "options": [],
+  "correct": [],
+  "answer": "3",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 3
+  },
+  "solution": "<p>$\\begin{aligned} & \\text { Given, }|\\vec{a}-\\vec{b}|^2+|\\vec{b}-\\vec{c}|^2+|\\vec{c}-\\vec{a}|^2=9 \\\\ & \\Rightarrow|\\vec{a}|^2+|\\vec{b}|^2-2 \\vec{a} \\cdot \\vec{b}+|\\vec{b}|^2 \\\\ &|\\vec{c}|^2-2 \\vec{b} \\cdot \\vec{c}+|\\vec{c}|^2+|\\vec{a}|^2-2 \\vec{c} \\cdot \\vec{a}=9 \\\\ & \\Rightarrow 2\\left(|\\vec{a}|^2+|\\vec{b}|^2+|\\vec{c}|^2\\right)-2(\\vec{a} \\cdot \\vec{b}+\\vec{b} \\cdot \\vec{c}+\\vec{c} \\cdot \\vec{a})=9 \\\\ & \\Rightarrow 2(1+1+1)-2(\\vec{a} \\cdot \\vec{b}+\\vec{b} \\cdot \\vec{c}+\\vec{c} \\cdot \\vec{a})=9 \\\\ & \\Rightarrow(\\vec{a} \\cdot \\vec{b}+\\vec{b} \\cdot \\vec{c}+\\vec{c} \\cdot \\vec{a})=\\frac{-3}{2} \\quad \\text{... (i)} \\\\ & \\operatorname{Now},|\\vec{a}+\\vec{b}+\\vec{c}|^2 \\geq 0 \\\\ & \\Rightarrow|\\vec{a}|^2+|\\vec{b}|^2+|\\vec{c}|^2+2(\\vec{a} \\cdot \\vec{b}+\\vec{b} \\cdot \\vec{c}+\\vec{c} \\cdot \\vec{a}) \\geq 0 \\\\ & \\Rightarrow 1+1+1+2(\\vec{a} \\cdot \\vec{b}+\\vec{b} \\cdot \\vec{c}+\\vec{c} \\cdot \\vec{a}) \\geq 0 \\\\ & \\Rightarrow(\\vec{a} \\cdot \\vec{b}+\\vec{b} \\cdot \\vec{c}+\\vec{c} \\cdot \\vec{a}) \\geq \\frac{-3}{2} \\quad \\text{... (ii)} \\end{aligned}$</p>\n<p>From (i) and (ii), we get</p>\n<p>$\\begin{array}{lr} \\Rightarrow & (\\vec{a} \\cdot \\vec{b}+\\vec{b} \\cdot \\vec{c}+\\vec{c} \\cdot \\vec{a})=\\frac{-3}{2} \\\\ \\Rightarrow & |\\vec{a}+\\vec{b}+\\vec{c}|=0 \\\\ \\Rightarrow & \\vec{a}+\\vec{b}+\\vec{c}=0 \\\\ \\Rightarrow & \\vec{b}+\\vec{c}=-\\vec{a} \\quad \\text{.... (iii)} \\end{array}$</p>\n<p>$\\begin{aligned} \\therefore \\quad|2 \\vec{a}+5 \\vec{b}+5 \\vec{c}| & =|2 \\vec{a}+5(\\vec{b}+\\vec{c})| \\\\ & =|2 \\vec{a}+5(-\\vec{a})| \\quad[\\text { [from (iii)] } \\\\ & =|-3 \\vec{a}| \\\\ \\begin{aligned} & =|3 \\vec{a}| \\\\ & =3 \\quad[\\because \\vec{a} \\text { is unit vector }] \\end{aligned} \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "AzrptV50Kkk0Hsrk": {
+  "id": "AzrptV50Kkk0Hsrk",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2012-paper-1-offline",
+  "paperTitle": "IIT-JEE 2012 Paper 1 Offline",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Application of Derivatives",
+  "chapterId": "application-of-derivatives",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Maxima and Minima",
+  "topicId": "maxima-and-minima",
+  "concept": "Maxima and Minima",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "Let $p(x)$ be a real polynomial of least degree which has a local maximum at $x=1$ and a local minimum at $x=3$. If $p(1)=6$ and $p(3)=2$, then $p'(0)$ is ",
+  "options": [],
+  "correct": [],
+  "answer": "9",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 9
+  },
+  "solution": "<p>Since, $p(x)$ has a local maximum at $x=1$ and $a$ local minimum at $x=3$.</p>\n<p>$\\begin{aligned} \\text { Let } & p^{\\prime}(x)=k(x-1)(x-3) \\\\ \\Rightarrow & p^{\\prime}(x)=k\\left(x^2-4 x+3\\right) \\\\ \\Rightarrow & p(x)=k\\left(\\frac{x^3}{3}-\\frac{4 x^2}{2}+3 x\\right)+c \\\\ \\Rightarrow & p(x)=k\\left(\\frac{x^3}{3}-2 x^2+3 x\\right)+c \\end{aligned}$</p>\n<p>Now, $p(1)=6$</p>\n<p>$\\Rightarrow k\\left(\\frac{1^3}{3}-2(1)^2+3(1)\\right)+c=6$</p>\n<p>$\\begin{array}{rrr} \\Rightarrow & k\\left(\\frac{1}{3}-2+3\\right)+c & =6 \\\\ \\Rightarrow & \\frac{4}{3} k+c & =6 \\end{array}$</p>\n<p>Also, $p(3)=2$</p>\n<p>$\\begin{aligned} \\Rightarrow \\quad & k\\left(\\frac{3^3}{3}-2(3)^2+3(3)\\right)+c  =2 \\\\ \\Rightarrow \\quad & k(0)+c =2 \\\\ \\Rightarrow \\quad & c =2 \\end{aligned}$</p>\n<p>$\\begin{aligned} \\text { Now, } \\quad & \\frac{4}{3} k+2  =6 \\\\ \\Rightarrow \\quad & \\frac{4}{3} k  =4 \\end{aligned}$</p>\n<p>$\\begin{array}{rlrl} \\Rightarrow \\quad & k =3 \\\\ \\therefore \\quad & p^{\\prime}(0) =3\\left(0^2-4(0)+3\\right) \\\\ \\qquad =9 \\end{array}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "7iMKEA5Now10gKlN": {
+  "id": "7iMKEA5Now10gKlN",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2012-paper-1-offline",
+  "paperTitle": "IIT-JEE 2012 Paper 1 Offline",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Trigonometric Functions & Equations",
+  "chapterId": "trigonometric-functions-and-equations",
+  "chapterGroup": "trigonometry",
+  "unit": "Trigonometry",
+  "topic": "Solving Trigonometric Equations",
+  "topicId": "solving-trigonometric-equations",
+  "concept": "Solving Trigonometric Equations",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let $\\theta ,\\,\\varphi \\, \\in \\,\\left[ {0,2\\pi } \\right]$ be such that \n<br>$2\\cos \\theta \\left( {1 - \\sin \\,\\varphi } \\right) = {\\sin ^2}\\theta \\,\\,\\left( {\\tan {\\theta  \\over 2} + \\cot {\\theta  \\over 2}} \\right)\\cos \\varphi  - 1,\\,\\tan \\left( {2\\pi  - \\theta } \\right) > 0$ and $- 1 < \\sin \\theta \\, <  - {{\\sqrt 3 } \\over 2},$ \n<p>then $\\varphi$  cannot satisfy</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$0 < \\varphi  < {\\pi  \\over 2}$ "
+   },
+   {
+    "id": "B",
+    "text": "${\\pi  \\over 2} < \\varphi  < {{4\\pi } \\over 3}$ "
+   },
+   {
+    "id": "C",
+    "text": "${{4\\pi } \\over 3} < \\varphi  < {{3\\pi } \\over 2}$ "
+   },
+   {
+    "id": "D",
+    "text": "${{3\\pi } \\over 2} < \\varphi  < 2\\pi$ "
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Given, $\\tan (2 \\pi-\\theta)>0$</p>\n<p>$\\begin{aligned} & \\Rightarrow 0<(2 \\pi-\\theta)<\\frac{\\pi}{2} \\text { or } \\pi<(2 \\pi-\\theta)<\\frac{3 \\pi}{2} \\\\ & \\Rightarrow \\frac{3 \\pi}{2}<\\theta<2 \\pi \\text { or } \\frac{\\pi}{2}<\\theta<\\pi \\quad \\text{... (i)} \\end{aligned}$</p>\n<p>Also, $-1<\\sin \\theta<\\frac{-\\sqrt{3}}{2}$</p>\n<p>$\\Rightarrow \\frac{3 \\pi}{2}<\\theta<\\frac{5 \\pi}{3} \\quad \\text{... (ii)}$</p>\n<p>From (i) and (ii),</p>\n<p>$\\Rightarrow \\theta \\in\\left(\\frac{3 \\pi}{2}, \\frac{5 \\pi}{3}\\right)\\quad \\text{... (iii)}$</p>\n<p>Now,</p>\n<p>$\\begin{aligned} & 2 \\cos \\theta(1-\\sin \\phi)=\\sin ^2 \\theta\\left(\\tan \\frac{\\theta}{2}+\\cot \\frac{\\theta}{2}\\right) \\cos \\phi-1 \\\\ & \\Rightarrow 2 \\cos \\theta(1-\\sin \\phi) \\\\ & =\\sin ^2 \\theta\\left(\\frac{\\sin \\frac{\\theta}{2}}{\\cos \\frac{\\theta}{2}}+\\frac{\\cos \\frac{\\theta}{2}}{\\sin \\frac{\\theta}{2}}\\right) \\cos \\phi-1 \\\\ & \\Rightarrow 2 \\cos \\theta(1-\\sin \\phi) \\\\ & =\\sin ^2 \\theta\\left(\\frac{\\sin ^2 \\frac{\\theta}{2}+\\cos ^2 \\frac{\\theta}{2}}{\\sin \\frac{\\theta}{2} \\cos \\frac{\\theta}{2}}\\right) \\cos \\phi-1 \\end{aligned}$</p>\n<p>$\\begin{aligned} & \\Rightarrow \\quad 2 \\cos \\theta(1-\\sin \\phi) \\\\ &=\\sin \\theta \\cdot \\sin \\theta\\left(\\frac{1}{\\sin \\frac{\\theta}{2} \\cos \\frac{\\theta}{2}}\\right) \\cos \\phi-1 \\end{aligned}$</p>\n<p>$\\begin{aligned} & \\Rightarrow \\quad 2 \\cos (1-\\sin \\phi)=\\frac{2 \\sin \\frac{\\theta}{2} \\cos \\frac{\\theta}{2} \\cdot \\cos \\phi \\cdot \\sin \\theta}{\\sin \\frac{\\theta}{2} \\cos \\frac{\\theta}{2}}-1 \\\\ & \\Rightarrow \\quad 2 \\cos \\theta(1-\\sin \\phi)=2 \\sin \\theta \\cos \\phi-1 \\\\ & \\Rightarrow \\quad 2 \\cos \\theta+1=2 \\sin (\\theta+\\phi) \\\\ & \\text { As } \\theta \\in\\left(\\frac{3 \\pi}{2}, \\frac{5 \\pi}{3}\\right) \\quad \\text{[from (iii)]}\\\\ & \\Rightarrow 2 \\cos \\theta+1 \\in(1,2) \\\\ & \\Rightarrow 1<2 \\sin (\\theta+\\phi)<2 \\\\ & \\Rightarrow \\frac{1}{2}<\\sin (\\theta+\\phi)<1 \\end{aligned}$</p>\n<p>$\\begin{aligned} & \\text { Now, } \\theta, \\phi \\in[0,2 \\pi] \\\\ & \\theta+\\phi \\in[0,4 \\pi] \\\\ & \\Rightarrow \\theta+\\phi \\in\\left(\\frac{\\pi}{6}, \\frac{5 \\pi}{6}\\right) \\text { or } \\theta+\\phi \\in\\left(\\frac{13 \\pi}{6}, \\frac{17 \\pi}{6}\\right) \\\\ & \\Rightarrow \\frac{\\pi}{6}-\\theta<\\phi<\\frac{5 \\pi}{6}-\\theta \\text { or } \\frac{13 \\pi}{6}-\\theta<\\phi<\\frac{17 \\pi}{6}-\\theta \\\\ & \\Rightarrow \\phi \\in\\left(-\\frac{3 \\pi}{2}, \\frac{-2 \\pi}{3}\\right) \\cup\\left(\\frac{2 \\pi}{3}, \\frac{7 \\pi}{6}\\right) \\\\ & {\\left[\\because \\theta \\in\\left(\\frac{3 \\pi}{2}, \\frac{5 \\pi}{3}\\right)\\right] } \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "N3SfpaDc9WtVLsDF": {
+  "id": "N3SfpaDc9WtVLsDF",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2012-paper-1-offline",
+  "paperTitle": "IIT-JEE 2012 Paper 1 Offline",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Ellipse",
+  "chapterId": "ellipse",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Question Based on Basic Definition and Parametric Representation",
+  "topicId": "question-based-on-basic-definition-and-parametric-representation",
+  "concept": "Question Based on Basic Definition and Parametric Representation",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "The ellipse ${E_1}:{{{x^2}} \\over 9} + {{{y^2}} \\over 4} = 1$ is inscribed in a rectangle $R$ whose sides are parallel to the coordinate axes. Another ellipse ${E_2}$ passing through the point $(0, 4)$ circumscribes the rectangle $R$. The eccentricity of the ellipse ${E_2}$ is ",
+  "options": [
+   {
+    "id": "A",
+    "text": "${{\\sqrt 2 } \\over 2}$ "
+   },
+   {
+    "id": "B",
+    "text": "${{\\sqrt 3 } \\over 2}$"
+   },
+   {
+    "id": "C",
+    "text": "${{1 \\over 2}}$"
+   },
+   {
+    "id": "D",
+    "text": "${{3 \\over 4}}$"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p><img src=\"img/bdc743907ae972936f34.webp\"></p><p>Let the equation of ellipse $\\mathrm{E}_2$ is $\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1$.</p>\n<p>Now, it is given that $\\mathrm{E}_2$ passes through $(0,4)$</p>\n<p>$\\begin{aligned} \\Rightarrow \\quad \\frac{0^2}{a^2}+\\frac{4^2}{b^2} & =1 \\\\ b^2 & =16 \\end{aligned}$</p>\n<p>Also, $\\mathrm{E}_2$ passes through $( \\pm 3, \\pm 2)$</p>\n<p>$\\begin{aligned} & \\Rightarrow \\quad \\frac{3^2}{a^2}+\\frac{2^2}{b^2}=1 \\\\ & \\Rightarrow \\quad \\frac{9}{a^2}+\\frac{4}{16}=1 \\\\ & \\Rightarrow \\quad \\frac{9}{a^2}=\\frac{3}{4} \\\\ & \\Rightarrow \\quad a^2=12 \\\\ & \\text { Now, } \\quad b^2>a^2 \\\\ & \\Rightarrow \\quad b>a \\\\ & \\therefore \\quad a^2=b^2\\left(1-e^2\\right) \\\\ & \\Rightarrow \\quad 12=16\\left(1-e^2\\right) \\\\ & \\Rightarrow \\quad \\frac{12}{16}=1-e^2 \\\\ & \\Rightarrow \\quad e^2=1-\\frac{3}{4} \\\\ & \\Rightarrow \\quad e^2=\\frac{1}{4} \\\\ & \\Rightarrow \\quad e=\\frac{1}{2} \\\\ \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ }
+}

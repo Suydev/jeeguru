@@ -1,0 +1,1082 @@
+{
+ "1CPEKtNBQLvGnijd": {
+  "id": "1CPEKtNBQLvGnijd",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2013-paper-2-offline",
+  "paperTitle": "JEE Advanced 2013 Paper 2 Offline",
+  "year": 2013,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Probability",
+  "chapterId": "probability",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Conditional Probability and Multiplication Theorem",
+  "topicId": "conditional-probability-and-multiplication-theorem",
+  "concept": "Conditional Probability and Multiplication Theorem",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "A box ${B_1}$ contains $1$ white ball, $3$ red balls and $2$ black balls. Another box ${B_2}$ contains $2$ white balls, $3$ red balls and $4$ black balls. A third box ${B_3}$ contains $3$ white balls, $4$ red balls and $5$ black balls.\n<p>If $1$ ball is drawn from each of the boxex ${B_1},$ ${B_2}$ and ${B_3},$ the probability that all $3$ drawn balls are of the same colour is </p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "${{82} \\over {648}}$ "
+   },
+   {
+    "id": "B",
+    "text": "${{90} \\over {648}}$"
+   },
+   {
+    "id": "C",
+    "text": "${{558} \\over {648}}$"
+   },
+   {
+    "id": "D",
+    "text": "${{566} \\over {648}}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p><img src=\"img/35ab9fc865748fd542f6.webp\"></p>\n<p>$\\begin{aligned} & \\text { Let } \\mathrm{P} \\text { be the probability of same colour balls } \\\\ & \\text { drawn from each boxes } \\mathrm{B}_1, \\mathrm{~B}_2, \\mathrm{~B}_3 \\\\ & \\therefore \\quad \\mathrm{P}=\\mathrm{P} \\text { (all are white) }+\\mathrm{P} \\text { (all are red) }+\\mathrm{P} \\text { (all } \\\\ & \\quad \\text { are Black) } \\\\ & \\Rightarrow P=\\frac{1}{6} \\times \\frac{2}{9} \\times \\frac{3}{12}+\\frac{3}{6} \\times \\frac{3}{9} \\times \\frac{4}{12}+\\frac{2}{6} \\times \\frac{4}{9} \\times \\frac{5}{12} \\\\ & \\Rightarrow P=\\frac{6}{648}+\\frac{36}{648}+\\frac{40}{648} \\\\ & \\Rightarrow P=\\frac{82}{648} \\end{aligned}$</p>\n<p>Hints:</p>\n<p>The probability of one ball is drawn from each boxes $B_1, B_2, B_3$ is equal to the sum of probabilities of all are white balls, all are red balls and all are Black balls.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "kkPaMmj5fBdLCm5N": {
+  "id": "kkPaMmj5fBdLCm5N",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2013-paper-2-offline",
+  "paperTitle": "JEE Advanced 2013 Paper 2 Offline",
+  "year": 2013,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Probability",
+  "chapterId": "probability",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Bayes Theorem",
+  "topicId": "bayes-theorem",
+  "concept": "Bayes Theorem",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "A box ${B_1}$ contains $1$ white ball, $3$ red balls and $2$ black balls. Another box ${B_2}$ contains $2$ white balls, $3$ red balls and $4$ black balls. A third box ${B_3}$ contains $3$ white balls, $4$ red balls and $5$ black balls.  <p>If $2$ balls are drawn (without replacement) from a randomly selected box and one of the balls is white and the other ball is red, the probability that these $2$ balls are drawn from box ${B_2}$ is</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "${{116} \\over {181}}$ "
+   },
+   {
+    "id": "B",
+    "text": "${{126} \\over {181}}$"
+   },
+   {
+    "id": "C",
+    "text": "${{65} \\over {181}}$"
+   },
+   {
+    "id": "D",
+    "text": "${{55} \\over {181}}$"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Let $E$ be the event of one white and one red balls $A_1, A_2, A_3$ be the events of both balls are from box $\\mathrm{B}_1, \\mathrm{~B}_2, \\mathrm{~B}_3$ respectively</p>\n<p>Now, the probability of one white and one red both balls are drawn from box $B_2$ is $P\\left(\\frac{A_2}{E}\\right)$.</p>\n<p>$\\Rightarrow P\\left(\\frac{A_2}{E}\\right)=\\frac{P\\left(A_2 \\cap E\\right)}{P(E)}$</p>\n<p>$\\begin{aligned} & \\Rightarrow P\\left(\\frac{A_2}{E}\\right)=\\frac{P\\left(A_2\\right) \\cdot P\\left(\\frac{E}{A_2}\\right)}{P\\left(A_1\\right) \\cdot P\\left(\\frac{E}{A_1}\\right)+P\\left(A_2\\right).\\mathrm{P}\\left(\\frac{\\mathrm{E}}{\\mathrm{A}_2}\\right)+\\mathrm{P}\\left(\\mathrm{A}_3\\right) \\cdot \\mathrm{P}\\left(\\frac{\\mathrm{E}}{\\mathrm{A}_3}\\right)} \\\\ & \\Rightarrow \\mathrm{P}\\left(\\frac{\\mathrm{A}_2}{\\mathrm{E}}\\right)=\\frac{\\frac{1}{3} \\times \\frac{{ }^2 \\mathrm{C}_1 \\cdot{ }^3 \\mathrm{C}_1}{{ }^9 \\mathrm{C}_2}}{\\frac{1}{3} \\times \\frac{{ }^1 \\mathrm{C}_1 \\cdot{ }^3 \\mathrm{C}_1}{{ }^6 \\mathrm{C}_2}+\\frac{1}{3} \\times \\frac{{ }^2 \\mathrm{C}_1 \\cdot{ }^3 \\mathrm{C}_1}{{ }^9 \\mathrm{C}_2}+\\frac{1}{3} \\times \\frac{{ }^3 \\mathrm{C}_1 \\cdot{ }^4 \\mathrm{C}_1}{{ }^{12} \\mathrm{C}_2} } \\\\ & \\Rightarrow \\mathrm{P}\\left(\\frac{\\mathrm{A}_2}{\\mathrm{E}}\\right)=\\frac{\\frac{1}{6}}{\\frac{1}{5}+\\frac{1}{6}+\\frac{2}{11}} \\\\ & \\Rightarrow \\mathrm{P}\\left(\\frac{\\mathrm{A}_2}{\\mathrm{E}}\\right)=\\frac{55}{181} \\\\ \\end{aligned}$</p>\n<p>Hints:</p>\n<p>$\\Rightarrow$ Recall the Bay's theorem</p>\n<p>$\\begin{gathered} P\\left(\\frac{A_2}{E}\\right)=\\frac{P\\left(A_2\\right) \\cdot P\\left(\\frac{E}{A_2}\\right)}{P\\left(A_1\\right) \\cdot P\\left(\\frac{E}{A}\\right)+P\\left(A_2\\right) \\cdot P\\left(\\frac{E}{A_2}\\right)+P\\left(A_3\\right) \\cdot P\\left(\\frac{E}{A_3}\\right)}\\\\ \\end{gathered}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "8pIyzIE8iwomP0BU": {
+  "id": "8pIyzIE8iwomP0BU",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2013-paper-2-offline",
+  "paperTitle": "JEE Advanced 2013 Paper 2 Offline",
+  "year": 2013,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Quadratic Equation and Inequalities",
+  "chapterId": "quadratic-equation-and-inequalities",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Algebraic Equations of Higher Degree",
+  "topicId": "algebraic-equations-of-higher-degree",
+  "concept": "Algebraic Equations of Higher Degree",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "If ${3^x}\\, = \\,{4^{x - 1}},$ then $x\\, =$ ",
+  "options": [
+   {
+    "id": "A",
+    "text": "${{2{{\\log }_3}\\,2} \\over {2{{\\log }_3}\\,2 - 1}}$ "
+   },
+   {
+    "id": "B",
+    "text": "${2 \\over {2 - {{\\log }_2}\\,3}}$ "
+   },
+   {
+    "id": "C",
+    "text": "${1 \\over {1 - {{\\log }_4}\\,3}}$ "
+   },
+   {
+    "id": "D",
+    "text": "${{2{{\\log }_2}\\,3} \\over {2{{\\log }_2}\\,3 - 1}}$ "
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Given, $3^x=4^{x-1}$</p>\n<p>Taking $\\log$ on both side with base 3</p>\n<p>$\\begin{aligned} & \\Rightarrow \\log _3 3^x=\\log _3\\left(4^{x-1}\\right) \\\\ & \\Rightarrow x \\log _3 3=(x-1) \\log _3 4 \\\\ & \\Rightarrow \\quad x .1=(x-1) \\log _3 4 \\\\ & \\Rightarrow \\quad x=\\frac{\\log _3 4}{\\log _3 4-1} \\\\ & \\Rightarrow \\quad x=\\frac{1}{1-\\frac{1}{\\log _3 4}} \\\\ \\end{aligned}$</p>\n<p>$\\text { According to base changing rule } \\frac{1}{\\log _3 4}=\\log _4 3$</p>\n<p>$\\begin{array}{ll} \\therefore & x=\\frac{1}{1-\\log _4 3} \\quad \\text{... (i)}\\\\ \\Rightarrow & x=\\frac{1}{1-\\log _{2^2} 3} \\\\ \\Rightarrow & x=\\frac{1}{1-\\frac{1}{2} \\log _2 3} \\quad\\left[\\log _{a^m} x=\\frac{1}{m} \\log _a x\\right] \\\\ \\Rightarrow & x=\\frac{2}{2-\\log _2 3} \\quad \\text{... (ii)} \\end{array}$</p>\n<p>$\\begin{aligned} & \\Rightarrow \\quad x=\\frac{2}{2-\\frac{1}{\\log _3 2}} \\\\ & \\Rightarrow \\quad x=\\frac{2 \\log _3 2}{2 \\log _3 2-1} \\quad \\text{... (iii)} \\end{aligned}$</p>\n<p>From equation (i), (ii) and (iii), it is clear that option (A), (B) and (C) are correct.</p>\n<p>Hints:</p>\n<p>(i) Base changing Rule $\\log _b^a=\\frac{1}{\\log _a^b}$</p>\n<p>(ii) $\\log _a x^n=n \\log _a x$</p>\n<p>(iii) $\\log _{a^m} x=\\frac{1}{m} \\log _a x$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "bpCMTeIB2inxf1Mo": {
+  "id": "bpCMTeIB2inxf1Mo",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2013-paper-2-offline",
+  "paperTitle": "JEE Advanced 2013 Paper 2 Offline",
+  "year": 2013,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Complex Numbers",
+  "chapterId": "complex-numbers",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Modulus of Complex Numbers",
+  "topicId": "modulus-of-complex-numbers",
+  "concept": "Modulus of Complex Numbers",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let $S = {S_1} \\cap {S_2} \\cap {S_3}$, where ${S_1} = \\left\\{ {z \\in C:\\left| z \\right| < 4} \\right\\},{S_2} = \\left\\{ {z \\in C:{\\mathop{\\rm Im}\\nolimits} \\left[ {{{z - 1 + \\sqrt 3 i} \\over {1 - \\sqrt 3 i}}} \\right] > 0} \\right\\}$ and ${S_3} = \\left\\{ {z \\in C:{\\mathop{\\rm Re}\\nolimits} z > 0} \\right\\}\\,$.   \n<p>  $\\,\\mathop {\\min }\\limits_{z \\in S} \\left| {1 - 3i - z} \\right| =$ </p> ",
+  "options": [
+   {
+    "id": "A",
+    "text": "${{2 - \\sqrt 3 } \\over 2}$ "
+   },
+   {
+    "id": "B",
+    "text": "${{2 + \\sqrt 3 } \\over 2}$ "
+   },
+   {
+    "id": "C",
+    "text": "${{3 - \\sqrt 3 } \\over 2}$"
+   },
+   {
+    "id": "D",
+    "text": "${{3 + \\sqrt 3 } \\over 2}$"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>We know $|1-3 i-z|=|z-(1-3 i)|$ implies distance of $z$ from $(1,-3)$.</p>\n<p>Let $P=(1,-3)$</p>\n<p><img src=\"img/ffb4371915c7e276fc96.webp\"></p>\n<p>$\\min _{z \\in \\mathrm{S}}|1-3 i-z|=\\mathrm{PN}$</p>\n<p>$\\begin{aligned} & \\Rightarrow \\min _{z \\in S}|1-3 i-z|=\\frac{|\\sqrt{3} \\cdot 1-3|}{\\sqrt{(\\sqrt{3})^2+1^2}} \\\\ & \\Rightarrow \\min _{z \\in S}|1-3 i-z|=\\frac{3-\\sqrt{3}}{2} \\end{aligned}$</p>\n<p>Hints:</p>\n<p>(i) $\\left|z_1-z_2\\right|$ implies distance between $z_1$ and $z_2$</p>\n<p>(ii) The minimum distance of a point $\\left(x_1, y_1\\right)$ from the line $a x+b y+c=0$ is $\\frac{\\left|a x_1+b y_1+c\\right|}{\\sqrt{a^2+b^2}}$.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "GW1au0Nfd40JkZz3": {
+  "id": "GW1au0Nfd40JkZz3",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2013-paper-2-offline",
+  "paperTitle": "JEE Advanced 2013 Paper 2 Offline",
+  "year": 2013,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Complex Numbers",
+  "chapterId": "complex-numbers",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "De-Moivre's Theorem",
+  "topicId": "de-moivres-theorem",
+  "concept": "De-Moivre's Theorem",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $\\omega=\\frac{\\sqrt{3}+i}{2}$ and $P=\\left\\{\\omega^n: n=1,2,3, \\ldots\\right\\}$. Further \n<br/><br/>$\\mathrm{H}_1=\\left\\{z \\in \\mathrm{C}: \\operatorname{Re} z<\\frac{1}{2}\\right\\}$ and \n<br/><br/>$\\mathrm{H}_2=\\left\\{z \\in \\mathrm{C}: \\operatorname{Re} z<\\frac{-1}{2}\\right\\}$, where C is the \n<br/><br/>set of all complex numbers. If $z_1 \\in \\mathrm{P} \\cap \\mathrm{H}_1, z_2 \\in$ $\\mathrm{P} \\cap \\mathrm{H}_2$ and O \n<br/><br/>represents the origin, then $\\angle z_1 \\mathrm{O} z_2=$</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "${\\pi  \\over 2}$ "
+   },
+   {
+    "id": "B",
+    "text": "${\\pi  \\over 6}\\,$ "
+   },
+   {
+    "id": "C",
+    "text": "${{2\\pi } \\over 3}$ "
+   },
+   {
+    "id": "D",
+    "text": "${{5\\pi } \\over 6}$ "
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Given, $w=\\frac{\\sqrt{3}}{2}+\\frac{i}{2}=e^{\\frac{i \\pi}{6}}$</p>\n<p>And $\\mathrm{P}=\\left\\{w^n: n=1,2,3, \\ldots\\right\\}=e^{\\text {in } \\frac{\\pi}{6}}, n=1,2,3, \\ldots$</p>\n<p>Also given</p>\n<p>$\\begin{aligned} & H_1=\\left\\{Z \\in C: \\operatorname{Re}(Z)>\\frac{1}{2}\\right\\}, \\\\ & H_2=\\left\\{Z \\in C: \\operatorname{Re}(Z)<\\frac{-1}{2}\\right\\} \\end{aligned}$</p>\n<p>And $\\mathrm{Z}_1 \\in \\mathrm{P} \\cap \\mathrm{H}_1, \\mathrm{Z}_2 \\in \\mathrm{P} \\cap \\mathrm{H}_2$</p>\n<p>Here, Possible values of P are $e^{\\frac{i \\pi}{6}}, e^{\\frac{i \\pi}{3}}, e^{\\frac{i \\pi}{2}}, e^{\\frac{i 2 \\pi}{3}}, e^{\\frac{i 5 \\pi}{6}}, e^{i \\pi}, e^{\\frac{i 7 \\pi}{6}}, e^{\\frac{i 4 \\pi}{6}}, e^{\\frac{i 3 \\pi}{2}}, e^{\\frac{i 5 \\pi}{3}}, e^{\\frac{i 11 \\pi}{6}}, e^{i 2 \\pi}$  And $\\mathrm{H}_1$ and $\\mathrm{H}_2$ are the set of all points at lies right side of $x=\\frac{1}{2}$ and left side of $x=-\\frac{1}{2}$ respectively</p>\n<p><img src=\"img/810e8f08dbff7a6c14c4.webp\"></p>\n<p>Here, $\\mathrm{Z}_1=e^{\\frac{i \\pi}{6}}$ or $e^{\\frac{i 11 \\pi}{6}}$ or $e^{i 2 \\pi}$ and $\\mathrm{Z}_2=e^{\\frac{i 5 \\pi}{6}} \\text { or } e^{i \\pi} \\text { or } e^{\\frac{i 7 \\pi}{6}}$</p>\n<p>$\\text { Now, } \\angle \\mathrm{Z}_1 \\mathrm{OZ}_2=\\frac{2 \\pi}{3} \\text { or } \\frac{5 \\pi}{6} \\text { or } \\pi$</p>\n<p>Hints:</p>\n<p>(i) $\\mathrm{H}_1$ are the set of all points that lies right side of line $x=\\frac{1}{2}$ and $\\mathrm{H}_2$ are the set of all points that lies left of the line $x=-\\frac{1}{2}$.</p>\n<p>(ii) $\\mathrm{P}=\\mathrm{W}^n$ has 12 different roots lies on a unit circle and angle between two successive roots is $\\frac{\\pi}{6}$.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "ZycKqWsm9LEf7qWK": {
+  "id": "ZycKqWsm9LEf7qWK",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2013-paper-2-offline",
+  "paperTitle": "JEE Advanced 2013 Paper 2 Offline",
+  "year": 2013,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Complex Numbers",
+  "chapterId": "complex-numbers",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Applications of Complex Numbers in Coordinate Geometry",
+  "topicId": "applications-of-complex-numbers-in-coordinate-geometry",
+  "concept": "Applications of Complex Numbers in Coordinate Geometry",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let $S = {S_1} \\cap {S_2} \\cap {S_3}$, where ${S_1} = \\left\\{ {z \\in C:\\left| z \\right| < 4} \\right\\},{S_2} = \\left\\{ {z \\in C:{\\mathop{\\rm Im}\\nolimits} \\left[ {{{z - 1 + \\sqrt 3 i} \\over {1 - \\sqrt 3 i}}} \\right] > 0} \\right\\}$ and ${S_3} = \\left\\{ {z \\in C:{\\mathop{\\rm Re}\\nolimits} z > 0} \\right\\}\\,$. \n<p> Area of S = </p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "${{10\\pi } \\over 3}$ "
+   },
+   {
+    "id": "B",
+    "text": "${{20\\pi } \\over 3}$ "
+   },
+   {
+    "id": "C",
+    "text": "${{16\\pi } \\over 3}$ "
+   },
+   {
+    "id": "D",
+    "text": "${{32\\pi } \\over 3}$ "
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Given, $S_1=\\{z \\in C:|z|<4\\}$ i.e. $S_1$ lies inside the circle of centre $(0,0)$ and radius 4.</p>\n<p>Given, $S_3=\\{z \\in C: \\operatorname{Re}(z)>0\\}$ i.e. $S_3$ lies right side of the line $x=0$.</p>\n<p>Also given $S_2=\\left\\{z \\in C: \\operatorname{Im}\\left(\\frac{z-1+\\sqrt{3} i}{1-\\sqrt{3} i}\\right)>0\\right\\}$</p>\n<p>Put $z=x+i y$ in $\\operatorname{Im}\\left(\\frac{z-1+\\sqrt{3} i}{1-\\sqrt{3} i}\\right)>0$</p>\n<p>$\\begin{aligned} & \\Rightarrow \\operatorname{Im}\\left(\\frac{x-1+i(y+\\sqrt{3})}{1-\\sqrt{3} i}\\right)>0 \\\\ & \\Rightarrow \\operatorname{Im}\\left(\\frac{(x-1)+i(y+\\sqrt{3})}{1-\\sqrt{3} i} \\times \\frac{1+\\sqrt{3} i}{1+\\sqrt{3} i}\\right)>0 \\\\ & \\Rightarrow \\operatorname{Im}\\left[\\begin{array}{l} \\frac{(x-1)-\\sqrt{3}(y+\\sqrt{3})}{4}+ \\\\ i\\left(\\frac{\\sqrt{3}(x-1)+(y+\\sqrt{3})}{4}\\right) \\end{array}\\right]>0 \\\\ \\end{aligned}$</p>\n<p>$\\begin{aligned} & \\Rightarrow \\quad \\frac{\\sqrt{3} x+y}{4}>0 \\\\ & \\Rightarrow \\sqrt{3} x+y>0 \\end{aligned}$</p>\n<p>$\\text { So, } S_2 \\text { lies above the line } \\sqrt{3} x+y=0$</p>\n<p><img src=\"img/270149457e823914782a.webp\"></p>\n<p>$\\text { Given, } S=S_1 \\cap S_2 \\cap S_3$</p>\n<p><img src=\"img/58eed662cb9747d6c53a.webp\"></p>\n<p>Here, $\\angle \\mathrm{AOC}=\\frac{\\pi}{2}+\\frac{\\pi}{3}=\\frac{5 \\pi}{6}$</p>\n<p>Area of $S=\\frac{1}{2}\\left(\\frac{5 \\pi}{6}\\right) \\cdot 4^2=\\frac{20 \\pi}{3}$ Sq. Units</p>\n<p>Hints:</p>\n<p>(i) $|z| < a$ implies $z$ lies inside the circle of centre $(0,0)$ and radius $a$</p>\n<p>(ii) $\\operatorname{Re}(z)>0$ implies $z$ lies on the right side of the line $x=0$ i.e. $y$-axis.</p>\n<p>(iii) Put $z=x+i y$ in the expression $\\operatorname{Im}\\left(\\frac{z-1+\\sqrt{3} i}{1-\\sqrt{3} i}\\right)>0$</p>\n<p>(iv) If a circular arc $A B$ form $\\theta$ angle at the centre of circle of radius $R$, then the area of this circular section is $\\frac{1}{2} \\theta \\cdot r^2$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "UgWyEJfvGrzrs6vY": {
+  "id": "UgWyEJfvGrzrs6vY",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2013-paper-2-offline",
+  "paperTitle": "JEE Advanced 2013 Paper 2 Offline",
+  "year": 2013,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Circle",
+  "chapterId": "circle",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Intercepts of a Circle",
+  "topicId": "intercepts-of-a-circle",
+  "concept": "Intercepts of a Circle",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Circle (s) touching x-axis at a distance 3 from the origin and having an intercept of length $2\\sqrt 7$ on y-axis is (are) ",
+  "options": [
+   {
+    "id": "A",
+    "text": "${x^2}\\, + \\,{y^2}\\, - \\,6x\\,\\, + 8y\\, + 9 = 0$ "
+   },
+   {
+    "id": "B",
+    "text": "${x^2}\\, + \\,{y^2}\\, - \\,6x\\,\\, + 7y\\, + 9 = 0$ "
+   },
+   {
+    "id": "C",
+    "text": "${x^2}\\, + \\,{y^2}\\, - \\,6x\\,\\, - 8y\\, + 9 = 0$ "
+   },
+   {
+    "id": "D",
+    "text": "${x^2}\\, + \\,{y^2}\\, - \\,6x\\,\\,- 7y\\, + 9 = 0$ "
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Let a circle $x^2+y^2+2 g x+2 f y+c=0$ touches $x$-axis and have $y$-intercept of length $2 \\sqrt{7}$.</p>\n<p>$\\begin{aligned} & \\therefore 2 \\sqrt{g^2-c}=0 \\text { and } 2 \\sqrt{f^2-c}=2 \\sqrt{7} \\\\ & \\Rightarrow g^2=c \\text { and } f^2-c=7 \\\\ & \\Rightarrow c=g^2=f^2-7 \\quad \\text{... (i)} \\end{aligned}$</p>\n<p><img src=\"img/9402513a80c8999adcbd.webp\"></p>\n<p>Given, the circle touches $x$-axis at a distance 3 unit from origin.</p>\n<p>$\\begin{aligned} & \\therefore|-g|=3 \\\\ & \\Rightarrow g= \\pm 3 \\end{aligned}$</p>\n<p>Put $g= \\pm 3$ in the equation</p>\n<p>$\\Rightarrow c=9 \\text { and } f= \\pm 4$</p>\n<p>Hence, the possible equation of circles are</p>\n<p>$\\begin{aligned} & x^2+y^2-6 x+8 y+9=0, \\\\ & x^2+y^2-6 x-8 y+9=0, \\end{aligned}$</p>\n<p>$\\begin{aligned} & x^2+y^2+6 x+8 y+9=0 \\text { and } x^2+y^2+6 x-8 y \\\\ & +9=0 \\end{aligned}$</p>\n<p>Hints:</p>\n<p>The length of X-intercept and Y-intercept of the circle $x^2+y^2+2 g x+2 f y+c=0$ are $2 \\sqrt{g^2-c}$ and $2 \\sqrt{f^2-c}$ respectively.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "ArhQViOfH0bd2cXy": {
+  "id": "ArhQViOfH0bd2cXy",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2013-paper-2-offline",
+  "paperTitle": "JEE Advanced 2013 Paper 2 Offline",
+  "year": 2013,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "3D Geometry",
+  "chapterId": "3d-geometry",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Lines in Space",
+  "topicId": "lines-in-space",
+  "concept": "Lines in Space",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Two lines ${L_1}:x = 5,{y \\over {3 - \\alpha }} = {z \\over { - 2}}$ and ${L_2}:x = \\alpha ,{y \\over { - 1}} = {z \\over {2 - \\alpha }}$  are coplanar. Then $\\alpha$ can take value(s) ",
+  "options": [
+   {
+    "id": "A",
+    "text": "$1$ "
+   },
+   {
+    "id": "B",
+    "text": "$2$"
+   },
+   {
+    "id": "C",
+    "text": "$3$ "
+   },
+   {
+    "id": "D",
+    "text": "$4$"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Given two line</p>\n<p>$\\mathrm{L}_1: \\frac{x-5}{0}=\\frac{y}{3-\\alpha}=\\frac{z}{-2}$ and</p>\n<p>$\\mathrm{L}_2: \\frac{x-\\alpha}{0}=\\frac{y}{-1}=\\frac{z}{2-\\alpha}$</p>\n<p><img src=\"img/944b4aeae5c6f10368b7.webp\"></p>\n<p>$\\Rightarrow \\overrightarrow{\\mathrm{AB}}=(\\alpha-5) \\hat{i}+0 \\hat{j}+0 \\hat{k}$</p>\n<p>$\\therefore \\quad \\mathrm{L}_1$ and $\\mathrm{L}_2$ are coplanar</p>\n<p>$\\therefore$ The scalar triple product of $\\overrightarrow{\\mathrm{AB}}, 0 \\hat{i}+(3-\\alpha) \\hat{j}-2 \\hat{k}$ and $0 \\hat{i}-\\hat{j}+(2-\\alpha) \\hat{k}$ is zero.</p>\n<p>$\\begin{aligned} & \\\\ \\Rightarrow \\quad & \\left|\\begin{array}{ccc} \\alpha-5 & 0 & 0 \\\\ 0 & 3-\\alpha & -2 \\\\ \\alpha & -1 & (2-\\alpha) \\end{array}\\right|=0 \\\\ \\Rightarrow \\quad & (\\alpha-5)[(3-\\alpha)(2-\\alpha)-2]=0 \\\\ \\Rightarrow \\quad & (\\alpha-5)\\left(\\alpha^2-5 \\alpha+4\\right)=0 \\\\ \\Rightarrow \\quad & (\\alpha-5)(\\alpha-1)(\\alpha-4)=0 \\\\ \\Rightarrow \\quad & \\alpha=1,4,5 \\end{aligned}$</p>\n<p>Hints :</p>\n<p>If two line $\\frac{x-x_1}{a_1}=\\frac{y-y_1}{b_1}=\\frac{z-z_1}{c_1}$ and $\\frac{x-x_2}{a_2}=\\frac{y-y_2}{b_2}=\\frac{z-z_2}{c_2}$ are coplanar, then $\\left|\\begin{array}{ccc}x_1-x_2 & y_1-y_2 & y_2-y_3 \\\\ a_1 & b_1 & c_1 \\\\ a_2 & b_2 & c_2\\end{array}\\right|=0$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "hXk2dKr3RZBd36hb": {
+  "id": "hXk2dKr3RZBd36hb",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2013-paper-2-offline",
+  "paperTitle": "JEE Advanced 2013 Paper 2 Offline",
+  "year": 2013,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "3D Geometry",
+  "chapterId": "3d-geometry",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Lines and Plane",
+  "topicId": "lines-and-plane",
+  "concept": "Lines and Plane",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Consider the lines <br/><br/>${L_1}:{{x - 1} \\over 2} = {y \\over { - 1}} = {{z + 3} \\over 1},{L_2} : {{x - 4} \\over 1} = {{y + 3} \\over 1} = {{z + 3} \\over 2}$ <br/><br/>and the planes ${P_1}:7x + y + 2z = 3,{P_2} = 3x + 5y - 6z = 4.$ Let $ax+by+cz=d$ be the equation of the plane passing through the point of intersection of lines ${L_1}$ and ${L_2},$ and perpendicular to planes ${P_1}$ and ${P_2}.$\n<p>Match List $I$ with List $II$ and select the correct answer using the code given below the lists: \n<br><b>List $I$</b>\n<br><b>(P.)</b> $a=$\n<br><b>(Q.)</b> $b=$\n<br><b>(R.)</b> $c=$\n<br><b>(S.)</b> $d=$ </p>\n<p><b>List $II$</b>\n<br><b>(1.)</b> $13$\n<br><b>(2.)</b> $-3$\n<br><b>(3.)</b> $1$\n<br><b>(4.)</b> $-2$</p> ",
+  "options": [
+   {
+    "id": "A",
+    "text": "$P = 3,Q = 2,R = 4,S = 1$ "
+   },
+   {
+    "id": "B",
+    "text": "$P = 1,Q = 3,R = 4,S = 2$"
+   },
+   {
+    "id": "C",
+    "text": "$P = 3,Q = 2,R = 1,S = 4$"
+   },
+   {
+    "id": "D",
+    "text": "$P = 2,Q = 4,R = 1,S = 3$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Let $Q$ is the point of intersection of lines</p>\n<p>$\\begin{aligned} & \\mathrm{L}_1: \\frac{x-1}{2}=\\frac{y}{-1}=\\frac{z+3}{1}=\\lambda \\text { and } \\\\ & \\mathrm{L}_2: \\frac{x-4}{1}=\\frac{y+3}{1}=\\frac{z+3}{2}=\\mu \\\\ & \\mathrm{Q}=(1+2 \\lambda,-\\lambda,-3+\\lambda) \\\\ & =(4+\\mu,-3+\\mu,-3+2 \\mu) \\\\ & \\Rightarrow \\lambda=3-\\mu \\text { and } \\lambda=2 \\mu \\\\ & \\Rightarrow \\lambda=2 \\mu=3-\\mu \\\\ & \\Rightarrow \\mu=1, \\lambda=2 \\\\ & \\therefore \\quad Q=(5,-2,-1) \\\\ \\end{aligned}$</p>\n<p>Given, the plane $a x+b y+c z=d$ passing through the intersection of lines $\\mathrm{L}_1$ and $\\mathrm{L}_2$</p>\n<p>$\\therefore \\quad \\mathrm{Q}(5,-2,-1)$ satisfy the equation</p>\n<p>$\\begin{aligned} & a x+b y+c z=d \\\\ \\Rightarrow & 5 a-2 b-c=d \\quad \\text{... (i)} \\end{aligned}$</p>\n<p>Given, the plane $a x+b y+c z=d$ is perpendicular to both the planes $3 x+5 y-6 z =4$ and $7 x+y+2 z=3$</p>\n<p>$\\therefore \\quad a \\hat{i}+b \\hat{j}+c \\hat{k}$ is parallel to</p>\n<p>$\\begin{aligned} & (7 \\hat{i}+\\hat{j}+2 \\hat{k}) \\times(3 \\hat{i}+5 \\hat{j}-6 \\hat{k}) \\\\ \\Rightarrow & a \\hat{i}+b \\hat{j}+c \\hat{k}=\\gamma\\left|\\begin{array}{ccc} \\hat{i} & \\hat{j} & \\hat{k} \\\\ 7 & 1 & 2 \\\\ 3 & 5 & -6 \\end{array}\\right| \\\\ \\Rightarrow & a \\hat{i}+b \\hat{j}+c \\hat{k}=-16 \\gamma \\hat{i}+48 \\gamma \\hat{j}+32 \\gamma \\hat{k} \\\\ \\Rightarrow & a=-16 \\gamma, b=48 \\gamma, c=32 \\gamma \\end{aligned}$</p>\n<p>If $\\gamma=\\frac{-1}{16}$</p>\n<p>$\\Rightarrow a=1, b=-3, c=-2$</p>\n<p>Put $a=1, b=-3$ and $c=-2$ in the equation (i)</p>\n<p>$\\begin{aligned} & \\Rightarrow d=5+6+2 \\\\ & \\Rightarrow d=13 \\end{aligned}$</p>\n<p>Hints:</p>\n<p>(i) If a plane $\\mathrm{P}=0$ is perpendicular to both planes $P_1=0$ and $P_2=0$, then normal vector of $P$ is parallel to cross Product of normals of planes $\\mathrm{P}_1$ and $\\mathrm{P}_2$.</p>\n<p>(ii) Recall the method of finding the point of intersection of two lines in three Dimensional co-ordinate geometry.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l1mb615b": {
+  "id": "1l1mb615b",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2013-paper-2-offline",
+  "paperTitle": "JEE Advanced 2013 Paper 2 Offline",
+  "year": 2013,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Limits, Continuity and Differentiability",
+  "chapterId": "limits-continuity-and-differentiability",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Limits of Algebric Function",
+  "topicId": "limits-of-algebric-function",
+  "concept": "Limits of Algebric Function",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>$a \\in R$ (the set of all real numbers), a $\\ne$ $-$1, <br/><br/>$\\mathop {\\lim }\\limits_{n \\to \\infty } {{({1^a} + {2^a} + ... + {n^a})} \\over {{{(n + 1)}^{a - 1}}[(na + 1) + (na + 2) + ... + (na + n)]}} = {1 \\over {60}}$, Then a = ?</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "5"
+   },
+   {
+    "id": "B",
+    "text": "7"
+   },
+   {
+    "id": "C",
+    "text": "${{ - 15} \\over 2}$"
+   },
+   {
+    "id": "D",
+    "text": "${{ - 17} \\over 2}$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$\\mathop {\\lim }\\limits_{n \\to \\infty } {{({1^a} + {2^a} + ... + {n^a})} \\over {{{(n + 1)}^{a - 1}}[(na + 1) + (na + 2) + ... + (na + n)]}}$</p>\n<p>$= \\mathop {\\lim }\\limits_{n \\to \\infty } {{\\sum\\limits_{r = 1}^n {{r^a}} } \\over {{{(n + 1)}^{a - 1}}\\left\\{ {{n^2}a + {{n(n + 1)} \\over 2}} \\right\\}}}$</p>\n<p>$= \\mathop {\\lim }\\limits_{n \\to \\infty } {{{1 \\over n}\\sum\\limits_{r = 1}^n {{{\\left( {{r \\over n}} \\right)}^a}} } \\over {{{\\left( {1 + {1 \\over n}} \\right)}^{a - 1}}\\left\\{ {a + {1 \\over 2} + {1 \\over {2n}}} \\right\\}}}$</p>\n<p>$= {{\\int\\limits_a^1 {{x^a}dx} } \\over {a + {1 \\over 2}}} = {1 \\over {(a + 1)\\left( {a + {1 \\over 2}} \\right)}} = {1 \\over {60}}$ given.</p>\n<p>$\\Rightarrow (2a + 1)(a + 1) = 120 \\Rightarrow 2{a^2} + 3a - 119 = 0$</p>\n<p>$\\Rightarrow 2{a^2} - 14a + 17a - 119 = 0$</p>\n<p>$\\Rightarrow 2a(a - 7) + 17(a - 7) = 0 \\Rightarrow (2a + 17)(a - 7) = 0$.</p>\n<p>$\\therefore$ $a = 7,\\, - {{17} \\over 2}$</p>\n<p>But $a =  - {{17} \\over 2}$ has to be discarded because integral $\\int\\limits_a^1 {{x^a}dx}$ converges if a > $-$1</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "sFVJ7llw5Ysw7ymF": {
+  "id": "sFVJ7llw5Ysw7ymF",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2013-paper-2-offline",
+  "paperTitle": "JEE Advanced 2013 Paper 2 Offline",
+  "year": 2013,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Parabola",
+  "chapterId": "parabola",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Tangent to Parabola",
+  "topicId": "tangent-to-parabola",
+  "concept": "Tangent to Parabola",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "A line $L:y=mx+3$ meets $y$-axis at R$(0, 3)$ and the arc of the parabola ${y^2} = 16x,$ $0 \\le y \\le 6$ at the point $F\\left( {{x_0},{y_0}} \\right)$. The tangent to the parabola at $F\\left( {{x_0},{y_0}} \\right)$ intersects the $y$-axis at $G\\left( {0,{y_1}} \\right)$. The slope $m$ of the line $L$ is chosen such that the area of the triangle $EFG$ has  a local maximum.\n<p>Match List $I$ with  List $II$  and select the correct answer using the code given below the lists:</p>\n<p><b>List $I$</b>\n<br>P.$\\,\\,\\,m =$\n<br>Q.$\\,\\,\\,$Maximum area of $\\Delta EFG$ is \n<br>R.$\\,\\,\\,$ ${y_0} =$\n<br>S.$\\,\\,\\,$ ${y_1} =$</p>\n<p><b>List $II$</b>\n<br>1.$\\,\\,\\,$ ${1 \\over 2}$\n<br>2.$\\,\\,\\,$ $4$ \n<br>3.$\\,\\,\\,$ $2$\n<br>4.$\\,\\,\\,$ $1$</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$P = 4,Q = 1,R = 2,S = 3$ "
+   },
+   {
+    "id": "B",
+    "text": "$P = 3,Q = 4,R = 1,S = 2$"
+   },
+   {
+    "id": "C",
+    "text": "$P = 1,Q = 3,R = 2,S = 4$ "
+   },
+   {
+    "id": "D",
+    "text": "$P = 1,Q = 3,R = 4,S = 2$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Given, a parabola $y^2=16 x$</p>\n<p>Let $\\mathrm{F}\\left(x_0, y_0\\right)=\\left(4 t^2, 8 t\\right)$</p>\n<p>$\\Rightarrow \\quad x_0=4 t^2, y_0=8 t$</p>\n<p>Equation of tangent at F is $t y=x+4 t^2$</p>\n<p><img src=\"img/bb24cb5851ac9cff6037.webp\"></p>\n<p>G is the point of intersection of tangent $t y=x +4 t^2$ and $Y$-axis</p>\n<p>$\\therefore  \\mathrm{G}=(0,4 t)$</p>\n<p>Given, $\\mathrm{G}=\\left(0, y_1\\right)$</p>\n<p>$\\therefore \\quad y_1=4 t$</p>\n<p>Let $\\Delta$ be the area of $\\Delta$ EGF</p>\n<p>$\\begin{aligned} & \\Rightarrow \\quad \\Delta=\\frac{1}{2} 4 t^2 \\cdot\\left(3-y_1\\right) \\\\ & \\Rightarrow \\quad \\Delta=2 t^2(3-4 t) \\\\ & \\Rightarrow \\quad \\frac{d \\Delta}{d t}=12 t-24 t^2=0 \\text { at } t=0, \\frac{1}{2} \\\\ & \\Rightarrow \\frac{d^2 \\Delta}{d t^2}=12-48 t<0 \\text { at } t=\\frac{1}{2} \\end{aligned}$</p>\n<p>Hence, $\\Delta$ is maximum at $t=\\frac{1}{2}$</p>\n<p>$\\therefore \\quad \\Delta_{\\max }=\\frac{1}{2}, y_0=8 t=4, y_1=4 t=2$</p>\n<p>Given, $y=m x+3$ intersect the parabola $y^2=16 x$ at $\\mathrm{F}\\left(4 t^2, 8 t\\right)$</p>\n<p>$\\therefore 8 t=4 m t^2+3$</p>\n<p>Put $t=\\frac{1}{2}$</p>\n<p>$\\begin{aligned} & \\Rightarrow \\quad 4=m+3 \\\\ & \\Rightarrow m=1 \\end{aligned}$</p>\n<p>Hints :</p>\n<p>(i) $\\frac{d y}{d x}=0$ at $x=\\alpha$ and $\\frac{d^2 y}{d x^2}<0$ at $x=\\alpha$, then the function has point of local maxima at $x=a$.</p>\n<p>(ii) The parametric point of the parabola $y^2= 4 a x$ is $\\left(a t^2, 2 a t\\right)$</p>\n<p>(iii) The equation of tangent of parabola $y^2=4 a x$ at $\\left(a t^2, 2 a t\\right)$ is $t y=x+a t^2$.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "EOYCvKqHgBVrQCjC": {
+  "id": "EOYCvKqHgBVrQCjC",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2013-paper-2-offline",
+  "paperTitle": "JEE Advanced 2013 Paper 2 Offline",
+  "year": 2013,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Parabola",
+  "chapterId": "parabola",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Tangent to Parabola",
+  "topicId": "tangent-to-parabola",
+  "concept": "Tangent to Parabola",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let $PQ$ be a focal chord of the parabola ${y^2} = 4ax$. The tangents to the parabola at $P$ and $Q$ meet at a point lying on the line $y=2x+a$, $a>0$.\n<p>Length of chord $PQ$ is </p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$7a$ "
+   },
+   {
+    "id": "B",
+    "text": "$5a$ "
+   },
+   {
+    "id": "C",
+    "text": "$2a$ "
+   },
+   {
+    "id": "D",
+    "text": "$3a$ "
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Given, PQ be a focal chord of the parabola $y^2=4 a x$</p>\n<p>Let $\\mathrm{P}=\\left(a t^2, 2 a t\\right)$ and $\\mathrm{Q}\\left(\\frac{a}{t^2},-\\frac{2 a}{t}\\right)$</p>\n<p><img src=\"img/3a23c44def63d18ace5b.webp\"></p>\n<p>Equation of tangent at P is $t y=x+a t^2\\quad \\text{... (i)}$</p>\n<p>Equation of tangent at Q is $-\\frac{y}{t}=x+\\frac{a}{t^2}\\quad \\text{... (ii)}$</p>\n<p>Let $R$ is the point of intersection of tangents at $P$ and $Q$.</p>\n<p>On solving Equation (i) and (ii)</p>\n<p>$\\Rightarrow \\mathrm{R}=\\left(-a, a\\left(t-\\frac{1}{t}\\right)\\right)$</p>\n<p>Given, the tangents of parabola $y^2=4 a x$ at P and $Q$ meet at a point lying on the line $y=2 x +a$.</p>\n<p>$\\therefore \\mathrm{R}$ must be lies on the line $y=2 x+a$</p>\n<p>$\\begin{aligned} & \\Rightarrow \\quad a\\left(t-\\frac{1}{t}\\right)=-2 a+a \\\\ & \\Rightarrow \\quad t-\\frac{1}{t}=-1 \\quad \\text{... (iii)} \\end{aligned}$</p>\n<p>Let the length of chord PQ is L</p>\n<p>$\\begin{aligned} & \\Rightarrow \\mathrm{L}=\\sqrt{\\left(a t^2-\\frac{a}{t^2}\\right)^2+\\left(2 a t+\\frac{2 a}{t}\\right)^2} \\\\ & \\Rightarrow \\mathrm{L}=a \\sqrt{\\left(t-\\frac{1}{t}\\right)^2\\left(t+\\frac{1}{t}\\right)^2+4\\left(t+\\frac{1}{t}\\right)^2} \\\\ & \\Rightarrow \\mathrm{L}=a \\sqrt{\\left(t-\\frac{1}{t}\\right)^2\\left(\\left(t-\\frac{1}{t}\\right)^2+4\\right)+4\\left(\\left(t-\\frac{1}{t}\\right)^2+4\\right)} \\\\ & \\Rightarrow \\mathrm{L}=a \\sqrt{1 \\cdot(1+4)+4 \\cdot(1+4)} \\\\ & \\Rightarrow \\mathrm{L}=5 a \\end{aligned}$</p>\n<p>Hints:</p>\n<p>If $P Q$ is a focal chord of parabola $y^2=4 a x$, then $\\mathrm{P}=\\left(a t^2, 2 a t\\right)$ and $\\mathrm{Q}=\\left(\\frac{a}{t^2}, \\frac{-2 a}{t}\\right)$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "sLLCbv62iZR3DBY3": {
+  "id": "sLLCbv62iZR3DBY3",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2013-paper-2-offline",
+  "paperTitle": "JEE Advanced 2013 Paper 2 Offline",
+  "year": 2013,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Parabola",
+  "chapterId": "parabola",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Tangent to Parabola",
+  "topicId": "tangent-to-parabola",
+  "concept": "Tangent to Parabola",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let $PQ$ be a focal chord of the parabola ${y^2} = 4ax$. The tangents to the parabola at $P$ and $Q$ meet at a point lying on the line $y=2x+a$, $a>0$. \n<p>If chord $PQ$ subtends an angle $\\theta$ at the vertex of ${y^2} = 4ax$, then tan $\\theta  =$</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "${2 \\over 3}\\sqrt 7$ "
+   },
+   {
+    "id": "B",
+    "text": "${-2 \\over 3}\\sqrt 7$"
+   },
+   {
+    "id": "C",
+    "text": "${2 \\over 3}\\sqrt 5$"
+   },
+   {
+    "id": "D",
+    "text": "${-2 \\over 3}\\sqrt 5$"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p><img src=\"img/fecf19cdb4248ae2483c.webp\"></p>\n<p>Equation of tangent at P is $t y=x+a t^2\\quad \\text{.... (i)}$</p>\n<p>Equation of tangent at Q is $\\frac{-y}{t}=x+\\frac{a}{t^2}\\quad \\text{... (ii)}$</p>\n<p>On solving equations (i) and (ii)</p>\n<p>$\\Rightarrow \\mathrm{R}=\\left(-a, a\\left(t-\\frac{1}{t}\\right)\\right)$</p>\n<p>Given, the tangents of parabola $y^2=4 a x$ at P and Q meet at a point lying on the line $y=2 x+a$</p>\n<p>$\\begin{aligned} & \\Rightarrow \\quad a\\left(t-\\frac{1}{t}\\right)=-2 a+a \\\\ & \\Rightarrow \\quad\\left(t-\\frac{1}{t}\\right)=-1 \\quad \\text{... (iii)} \\end{aligned}$</p>\n<p>$\\Rightarrow$ Slope of line $\\mathrm{OP}=\\frac{2}{t}$ and Slope of line OQ $=-2 t$</p>\n<p>Given, $\\angle \\mathrm{POQ}=\\theta$</p>\n<p>$\\begin{aligned} & \\Rightarrow \\quad \\tan \\theta=\\frac{\\frac{2}{t}-(-2 t)}{1+\\frac{2}{t}(-2 t)} \\\\ & \\Rightarrow \\quad \\tan \\theta=\\frac{-2}{3}\\left(t+\\frac{1}{t}\\right) \\\\ & \\Rightarrow \\quad \\tan \\theta=\\frac{-2}{3} \\sqrt{\\left(t-\\frac{1}{t}\\right)^2+4} \\\\ & \\Rightarrow \\quad \\tan \\theta=\\frac{-2 \\sqrt{5}}{3} \\end{aligned}$</p>\n<p>Hints:</p>\n<p>(i) If slope of two lines are $m_1$ and $m_2$, then the angle of intersection between them is equal to $\\tan ^{-1}\\left(\\frac{m_1-m_2}{1+m_1 m_2}\\right)$</p>\n<p>(ii) If PQ is a focal chord of parabola $y^2=4 a x$, then $\\mathrm{P}=\\left(a t^2, 2 a t\\right)$ and $\\mathrm{Q}=\\left(\\frac{a}{t^2},-\\frac{2 a}{t}\\right)$.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "3VES4Zg7vilOvZTK": {
+  "id": "3VES4Zg7vilOvZTK",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2013-paper-2-offline",
+  "paperTitle": "JEE Advanced 2013 Paper 2 Offline",
+  "year": 2013,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Properties of Triangle",
+  "chapterId": "properties-of-triangle",
+  "chapterGroup": "trigonometry",
+  "unit": "Trigonometry",
+  "topic": "Circumcenter, Incenter and Orthocenter",
+  "topicId": "circumcenter-incenter-and-orthocenter",
+  "concept": "Circumcenter, Incenter and Orthocenter",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "In a triangle $PQR$, $P$ is the largest angle and $\\cos P = {1 \\over 3}$. Further the incircle of the triangle touches the sides $PQ$, $QR$ and $RP$ at $N,L$ and $M$ respectively, such that the lengths of $PN, QL$ and $RM$ are consecutive even integers. Then possible length(s) of the side(s) of the triangle is (are)",
+  "options": [
+   {
+    "id": "A",
+    "text": "$16$ "
+   },
+   {
+    "id": "B",
+    "text": "$18$ "
+   },
+   {
+    "id": "C",
+    "text": "$24$ "
+   },
+   {
+    "id": "D",
+    "text": "$22$ "
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p><img src=\"img/052d79f3ba6cd9b14750.webp\"></p>\n<p>For the above circle PN and PM are its pair of tangents. So, its length are equal i.e. $|\\mathrm{PN}|=|\\mathrm{PM}| \\text {. }$</p>\n<p>Similarly $|\\mathrm{QL}|=|\\mathrm{QN}|$ and $|\\mathrm{RL}|=|\\mathrm{RM}|$</p>\n<p>Let $|\\mathrm{PN}|=|\\mathrm{PM}|=x,|\\mathrm{QL}|=|\\mathrm{QN}|=y$ and $|R L|=|R M|=z$</p>\n<p>Given $|\\mathrm{PN}|,|\\mathrm{QL}|$ and $|\\mathrm{RM}|$ are consecutive even integer</p>\n<p>$\\therefore \\quad x=2 n, y=2 n+2 \\text { and } z=2 n+4$</p>\n<p>Given, $\\cos P=\\frac{1}{3}$</p>\n<p>$\\begin{aligned} & \\Rightarrow \\quad \\frac{(4 n+4)^2+(4 n+2)^2-(4 n+6)^2}{2(4 n+4)(4 n+2)}=\\frac{1}{3} \\\\ & \\left(16 n^2+16+32 n\\right)+\\left(16 n^2+4+16 n\\right) \\\\ & \\Rightarrow \\frac{-\\left(16 n^2+36+48 n\\right)}{32 n^2+48 n+16}=\\frac{1}{3} \\\\ & \\Rightarrow \\quad 48 n^2-48=32 n^2+48 n+16 \\\\ & \\Rightarrow \\quad 16 n^2-48 n-64=0 \\\\ & \\Rightarrow \\quad n^2-3 n-4=0 \\\\ & \\Rightarrow \\quad n^2-4 n+n-4=0 \\\\ & \\Rightarrow \\quad(n-4)(n+1)=0 \\\\ & \\Rightarrow \\quad n=4 \\\\ \\end{aligned}$</p>\n<p>$\\begin{aligned} & \\text { Now }|P Q|=4 n+2=18,|Q R|=4 n+6=22 \\\\ & \\text { and }|R P|=4 n+4=20 \\end{aligned}$</p>\n<p>Hints :</p>\n<p>(i) Recall cosine rule in a triangle $\\triangle \\mathrm{ABC}$,</p>\n<p>$\\begin{aligned} & \\cos \\mathrm{A}=\\frac{b^2+c^2-a^2}{2 b c}, \\cos \\mathrm{B}=\\frac{c^2+a^2-b^2}{2 c a} \\\\ \\text{and} \\quad &  \\cos \\mathrm{C}=\\frac{a^2+b^2-c^2}{2 a b}\\end{aligned}$</p>\n<p>(ii) Three consecutive even integers are $2 n, 2 n +2,2 n+4$ where $n$ is an integer.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l1mbmtvf": {
+  "id": "1l1mbmtvf",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2013-paper-2-offline",
+  "paperTitle": "JEE Advanced 2013 Paper 2 Offline",
+  "year": 2013,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Matrices and Determinants",
+  "chapterId": "matrices-and-determinants",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Multiplication of Matrices",
+  "topicId": "multiplication-of-matrices",
+  "concept": "Multiplication of Matrices",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $\\omega$ be a complex cube root of unity with $\\omega$ $\\ne$ 1 and P = [$p_{ij}$] be a n $\\times$ n matrix with $p_{ij}$ = $\\omega$^{i + j}. Then $P^{2}$ $\\ne$ 0, when n = ?</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "57"
+   },
+   {
+    "id": "B",
+    "text": "55"
+   },
+   {
+    "id": "C",
+    "text": "58"
+   },
+   {
+    "id": "D",
+    "text": "56"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>The given matrix $ P = [p_{ij}] $ is an $ n \\times n $ matrix where $ p_{ij} = \\omega^{i + j} $ and $ \\omega $ is a complex cube root of unity with $\\omega \\neq 1$. We need to determine when $ P^2 \\neq 0 $.</p>\n\n<p>For $ n = 1 $:</p>\n\n<p>$ P = [p_{ij}]_{1 \\times 1} = [\\omega^2] $</p>\n\n<p>$ \\Rightarrow P^2 = [\\omega^4] \\neq 0 $</p>\n\n<p>For $ n = 2 $:</p>\n\n<p>$ P = [p_{ij}]_{2 \\times 2} = \\begin{bmatrix} \\omega^2 & \\omega^3 \\\\  \\omega^3 & \\omega^4 \\end{bmatrix} = \\begin{bmatrix} \\omega^2 & 1 \\\\  1 & \\omega \\end{bmatrix} $</p>\n\n<p>$ P^2 = \\begin{bmatrix} \\omega^2 & 1 \\\\  1 & \\omega \\end{bmatrix} \\begin{bmatrix} \\omega^2 & 1 \\\\  1 & \\omega \\end{bmatrix} = \\begin{bmatrix} \\omega^4 + 1 & \\omega^2 + \\omega \\\\  \\omega^2 + \\omega & 1 + \\omega^2 \\end{bmatrix} \\neq 0 $</p>\n\n<p>For $ n = 3 $:</p>\n\n<p>$ P = [p_{ij}]_{3 \\times 3} = \\begin{bmatrix} \\omega^2 & \\omega^3 & \\omega^4 \\\\  1 & \\omega & \\omega^2 \\\\  \\omega & \\omega^2 & 1 \\end{bmatrix} = \\begin{bmatrix} \\omega^2 & 1 & \\omega \\\\  1 & \\omega & \\omega^2 \\\\  \\omega & \\omega^2 & 1 \\end{bmatrix} $</p>\n\n<p>$ P^2 = \\begin{bmatrix} \\omega^2 & 1 & \\omega \\\\  1 & \\omega & \\omega^2 \\\\  \\omega & \\omega^2 & 1 \\end{bmatrix} \\begin{bmatrix} \\omega^2 & 1 & \\omega \\\\  1 & \\omega & \\omega^2 \\\\  \\omega & \\omega^2 & 1 \\end{bmatrix} = \\begin{bmatrix} 0 & 0 & 0 \\\\  0 & 0 & 0 \\\\  0 & 0 & 0 \\end{bmatrix} = 0 $</p>\n\n<p>Thus, $ P^2 = 0 $ when $ n $ is a multiple of 3. Therefore, $ P^2 \\neq 0 $ when $ n $ is not a multiple of 3.</p>\n\n<p>The possible values of $ n $ where $ P^2 \\neq 0 $ are:</p>\n\n<p>$ \\Rightarrow n = 55, 58, 56 $</p>\n\n<style>\n\n<p>table {</p>\n\n<p>width: 100%;</p>\n\n<p>border-collapse: collapse;</p>\n\n<p>margin: 20px 0;</p>\n\n<p>}</p>\n\n<p>th {</p>\n\n<p>background-color: blue;</p>\n\n<p>color: white;</p>\n\n<p>border: 1px solid lightgrey;</p>\n\n<p>padding: 10px;</p>\n\n<p>}</p>\n\n<p>td {</p>\n\n<p>border: 1px solid lightgrey;</p>\n\n<p>padding: 10px;</p>\n\n<p>text-align: left;</p>\n\n<p>}</p>\n\n</style>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "wq3MnqHMxAlAvSXl": {
+  "id": "wq3MnqHMxAlAvSXl",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2013-paper-2-offline",
+  "paperTitle": "JEE Advanced 2013 Paper 2 Offline",
+  "year": 2013,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Vector Algebra",
+  "chapterId": "vector-algebra",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Scalar and Vector Triple Product",
+  "topicId": "scalar-and-vector-triple-product",
+  "concept": "Scalar and Vector Triple Product",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "match List $I$ with List $II$ and select the correct answer using the code given below the lists: \n<p> $\\,\\,\\,\\,$ $\\,\\,\\,\\,$ $\\,\\,\\,\\,$ <b>List $I$</b>\n<br><b>(P.)</b>$\\,\\,\\,\\,$ Volume of parallelopiped determined by vectors $\\overrightarrow a ,\\overrightarrow b$ and $\\overrightarrow c$ is $2.$ Then the volume of the parallelepiped determined by vectors $2\\left( {\\overrightarrow a  \\times \\overrightarrow b } \\right),3\\left( {\\overrightarrow b  \\times \\overrightarrow c } \\right)$ and $\\left( {\\overrightarrow c  \\times \\overrightarrow a } \\right)$ is\n<br><b>(Q.)</b>$\\,\\,\\,\\,$  Volume of parallelopiped determined by vectors $\\overrightarrow a ,\\overrightarrow b$ and $\\overrightarrow c$ is $5.$ Then the volume of the parallelepiped determined by vectors $3\\left( {\\overrightarrow a  + \\overrightarrow b } \\right),\\left( {\\overrightarrow b  + \\overrightarrow c } \\right)$ and $2\\left( {\\overrightarrow c  + \\overrightarrow a } \\right)$ is\n<br><b>(R.)</b>$\\,\\,\\,\\,$ Area of a triangle with adjacent sides determined by vectors ${\\overrightarrow a }$ and ${\\overrightarrow b }$ is $20.$ Then the area of the triangle with adjacent sides determined by vectors $\\left( {2\\overrightarrow a  + 3\\overrightarrow b } \\right)$ and $\\left( {\\overrightarrow a  - \\overrightarrow b } \\right)$ is \n<br><b>(S.)</b>$\\,\\,\\,\\,$ Area of a parallelogram with adjacent sides determined by vectors ${\\overrightarrow a }$ and ${\\overrightarrow b }$ is $30.$ Then the area of the parallelogram with adjacent sides determined by vectors $\\left( {\\overrightarrow a  + \\overrightarrow b } \\right)$ and ${\\overrightarrow a }$ is </p>\n<p>$\\,\\,\\,\\,$ $\\,\\,\\,\\,$ $\\,\\,\\,\\,$ <b>List $II$</b>\n<br><b>(1.)</b>$\\,\\,\\,\\,$ $100$\n<br><b>(2.)</b>$\\,\\,\\,\\,$ $30$\n<br><b>(3.)</b>$\\,\\,\\,\\,$ $24$\n<br><b>(4.)</b>$\\,\\,\\,\\,$ $60$</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$P = 4,Q = 2,R = 3,S = 1$ "
+   },
+   {
+    "id": "B",
+    "text": "$P = 2,Q = 3,R = 1,S = 4$"
+   },
+   {
+    "id": "C",
+    "text": "$P = 3,Q = 4,R = 1,S = 2$"
+   },
+   {
+    "id": "D",
+    "text": "$P = 1,Q = 4,R = 3,S = 2$"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>(P) Given, the volume of parallelopiped formed by $\\vec{a}, \\vec{b}, \\vec{c}$ is 2</p>\n<p>$\\Rightarrow[\\vec{a} \\vec{b} \\vec{c}]=2$</p>\n<p>Let V be the volume of parallelopiped formed by $2(\\vec{a} \\times \\vec{b}), 3(\\vec{b} \\times \\vec{c})$ and $(\\vec{c} \\times \\vec{a})$</p>\n<p>$\\begin{aligned} & \\Rightarrow \\mathrm{V}=\\left[\\begin{array}{lll} 2(\\vec{a} \\times \\vec{b}) & 3(\\vec{b} \\times \\vec{c}) & (\\vec{c} \\times \\vec{a}) \\end{array}\\right] \\\\ & \\Rightarrow \\mathrm{V}=2 \\times 3[(\\vec{a} \\times \\vec{b})(\\vec{b} \\times \\vec{c})(\\vec{c} \\times \\vec{a})] \\\\ & \\Rightarrow \\mathrm{V}=6[\\vec{a} \\vec{b} \\vec{c}]^2 \\\\ & \\Rightarrow \\mathrm{V}=6 \\times 2^2 \\\\ & \\Rightarrow \\mathrm{V}=24 \\\\ \\end{aligned}$</p>\n<p>Hence, P match with 3.</p>\n<p>(Q) Given, the volume of parallelopiped formed by $\\vec{a}, \\vec{b}$ and $\\vec{c}$ is 5.</p>\n<p>$\\Rightarrow[\\vec{a} \\vec{b} \\vec{c}]=5 \\quad \\text{... (i)}$</p>\n<p>Let V be the volume of parallelopiped formed by $3(\\vec{a}+\\vec{b}),(\\vec{b}+\\vec{c})$ and $2(\\vec{c}+\\vec{a})$.</p>\n<p>$\\Rightarrow \\mathrm{V}=\\left[\\begin{array}{lll} 3(\\vec{a}+\\vec{b}) & (\\vec{b}+\\vec{c}) & 2(\\vec{c}+\\vec{a}) \\end{array}\\right]$</p>\n<p>$\\begin{aligned} & \\Rightarrow \\mathrm{V}=3.2[(\\vec{a}+\\vec{b})(\\vec{b}+\\vec{c})(\\vec{c}+\\vec{a})] \\\\ & \\Rightarrow \\mathrm{V}=6 \\times 2\\left[\\begin{array}{lll} \\vec{a} & \\vec{b} & \\vec{c} \\end{array}\\right] \\\\ & \\Rightarrow \\mathrm{V}=12 \\times 5 \\\\ & \\Rightarrow \\mathrm{V}=60 \\end{aligned}$</p>\n<p>Hence, Q match with 4.</p>\n<p>(R) Given, the area of a triangle with adjacent sides $\\vec{a}$ and $\\vec{b}$ is 20 .</p>\n<p>$\\begin{array}{ll} \\Rightarrow & \\frac{1}{2}|\\vec{a} \\times \\vec{b}|=20 \\\\ \\Rightarrow & |\\vec{a} \\times \\vec{b}|=40 \\quad \\text{.... (i)} \\end{array}$</p>\n<p>Let $\\Delta$ be the area of a triangle with adjacent sides $(2 \\vec{a}+3 \\vec{b})$ and $(\\vec{a}-\\vec{b})$.</p>\n<p>$\\begin{aligned} & \\Rightarrow \\quad \\Delta=\\frac{1}{2}|(2 \\vec{a}+3 \\vec{b}) \\times(\\vec{a}-\\vec{b})| \\\\ & \\Rightarrow \\Delta=\\frac{1}{2}|2 \\vec{a} \\times \\vec{a}-2 \\vec{a} \\times \\vec{b}+3 \\vec{b} \\times \\vec{a}-3 \\vec{b} \\times \\vec{b}| \\\\ & \\Rightarrow \\Delta=\\frac{1}{2}|0-2 \\vec{a} \\times \\vec{b}-3 \\vec{a} \\times \\vec{b}-0| \\\\ & \\Rightarrow \\Delta=\\frac{5}{2}|\\vec{a} \\times \\vec{b}| \\\\ & \\Rightarrow \\Delta=\\frac{5}{2} \\times 40 \\\\ & \\Rightarrow \\quad \\Delta=100 \\end{aligned}$</p>\n<p>Hence, R match with 1.</p>\n<p>(S) Given, the area of parallelogram with adjacent sides $\\vec{a}$ and $\\vec{b}$ is 30.</p>\n<p>$\\Rightarrow|\\vec{a} \\times \\vec{b}|=30 \\quad \\text{... (i)}$</p>\n<p>Let, $\\Delta^{\\prime}$ be the area of parallelogram with adjacent sides $(\\vec{a}+\\vec{b})$ and $\\vec{a}$.</p>\n<p>$\\begin{array}{ll} \\Rightarrow & \\Delta^{\\prime}=|(\\vec{a}+\\vec{b}) \\times \\vec{a}| \\\\ \\Rightarrow & \\Delta^{\\prime}=|\\vec{a} \\times \\vec{a}+\\vec{b} \\times \\vec{a}| \\\\ \\Rightarrow & \\Delta^{\\prime}=|0-\\vec{a} \\times \\vec{b}| \\\\ \\Rightarrow & \\Delta^{\\prime}=|\\vec{a} \\times \\vec{b}| \\\\ \\Rightarrow & \\Delta^{\\prime}=30 \\end{array}$</p>\n<p>Hence, S match with 2.</p>\n<p>Hints :</p>\n<p>(i) $[\\vec{a} \\times \\vec{b} \\vec{b} \\times \\vec{c} \\vec{c} \\times \\vec{a}]=[\\vec{a} \\vec{b} \\vec{c}]^2$</p>\n<p>(ii) $\\left[\\begin{array}{lll}\\vec{a}+\\vec{b} & \\vec{b}+\\vec{c} & \\vec{c}+\\vec{a}\\end{array}\\right]=2\\left[\\begin{array}{ll}\\vec{a} \\vec{b} \\vec{c}\\end{array}\\right]$</p>\n<p>(iii) $\\vec{A} \\cdot(\\vec{B} \\times \\vec{C})=[\\vec{A} \\vec{B} \\vec{C}]$</p>\n<p>(iv) $\\vec{A} \\times \\vec{B}=-\\vec{B} \\times \\vec{A}$</p>\n<p>(v) $\\vec{A} \\times \\vec{A}=\\vec{B} \\times \\vec{B}=0$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l1mbu5h0": {
+  "id": "1l1mbu5h0",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2013-paper-2-offline",
+  "paperTitle": "JEE Advanced 2013 Paper 2 Offline",
+  "year": 2013,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Application of Derivatives",
+  "chapterId": "application-of-derivatives",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Maxima and Minima",
+  "topicId": "maxima-and-minima",
+  "concept": "Maxima and Minima",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>The function $f(x) = 2\\left| x \\right| + \\left| {x + 2} \\right| - \\left| {\\left| {x + 2} \\right| - 2\\left| x \\right|} \\right|$ has a local minimum or a local maximum at x =</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$-$2"
+   },
+   {
+    "id": "B",
+    "text": "${{ - 2} \\over 3}$"
+   },
+   {
+    "id": "C",
+    "text": "2"
+   },
+   {
+    "id": "D",
+    "text": "${{  2} \\over 3}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Here, $f(x) = 2\\left| x \\right| + \\left| {x + 2} \\right| - \\left| {\\left| {x + 2} \\right| - 2\\left| x \\right|} \\right|$</p>\n<p>$= \\left\\{ {\\matrix{    { - 2x - (x + 2) + (x - 2),} & {when\\,x \\le  - 2}  \\cr     { - 2x + x + 2 + 3x + 2,} & {when\\, - 2 < x \\le  - {2 \\over 3}}  \\cr     { - 4x,} & {when\\, - {2 \\over 3} < x \\le 0}  \\cr     {4x,} & {when\\,0 < x \\le 2}  \\cr     {2x + 4,} & {when\\,x > 2}  \\cr   } } \\right.$</p>\n<p>$= \\left\\{ {\\matrix{    { - 2x - 4,} & {x \\le  - 2}  \\cr     {2x + 4,} & { - 2 < x \\le  - 2/3}  \\cr     { - 4x,} & { - {2 \\over 3} < x \\le 0}  \\cr     {4x,} & {0 < x \\le 2}  \\cr     {2x + 4,} & {x > 2}  \\cr   } } \\right.$</p>\n<p>Graph for y = f(x) is shown as</p>\n<p><img src=\"img/61147c322dc246c09e93.webp\"></p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "tBYda5IhmewIXAkx": {
+  "id": "tBYda5IhmewIXAkx",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2013-paper-2-offline",
+  "paperTitle": "JEE Advanced 2013 Paper 2 Offline",
+  "year": 2013,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Inverse Trigonometric Functions",
+  "chapterId": "inverse-trigonometric-functions",
+  "chapterGroup": "trigonometry",
+  "unit": "Trigonometry",
+  "topic": "Properties of Inverse Trigonometric Functions",
+  "topicId": "properties-of-inverse-trigonometric-functions",
+  "concept": "Properties of Inverse Trigonometric Functions",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Match List $I$ with List $II$ and select the correct answer using the code given below the lists: \n<p><b>List $I$</b>\n<br>$P.$$\\,\\,\\,\\,\\,$  ${\\left( {{1 \\over {{y^2}}}{{\\left( {{{\\cos \\left( {{{\\tan }^{ - 1}}y} \\right) + y\\sin \\left( {{{\\tan }^{ - 1}}y} \\right)} \\over {\\cot \\left( {{{\\sin }^{ - 1}}y} \\right) + \\tan \\left( {{{\\sin }^{ - 1}}y} \\right)}}} \\right)}^2} + {y^4}} \\right)^{1/2}}$ takes value\n</p><p>$Q.$ $\\,\\,\\,\\,$ If $\\cos x + \\cos y + \\cos z = 0 = \\sin x + \\sin y + \\sin z$ then \n<br>possible value of $\\cos {{x - y} \\over 2}$ is</p>\n<p>$R.$ $\\,\\,\\,\\,\\,$ If $\\cos \\left( {{\\pi  \\over 4} - x} \\right)\\cos 2x + \\sin x\\sin 2\\sec x = \\cos x\\sin 2x\\sec x +$\n<br>$\\cos \\left( {{\\pi  \\over 4} + x} \\right)\\cos 2x$ then possible value of $\\sec x$ is </p>\n<p>$S.$ $\\,\\,\\,\\,\\,$ If $\\cot \\left( {{{\\sin }^{ - 1}}\\sqrt {1 - {x^2}} } \\right) = \\sin \\left( {{{\\tan }^{ - 1}}\\left( {x\\sqrt 6 } \\right)} \\right),\\,\\,x \\ne 0,$\n<br>Then possible value of $x$ is</p>\n<p><b>List $II$</b>\n<br>$1.$ $\\,\\,\\,\\,\\,$ ${1 \\over 2}\\sqrt {{5 \\over 3}}$\n</p><p>$2.$ $\\,\\,\\,\\,\\,$ $\\sqrt 2$</p>\n<p>$3.$ $\\,\\,\\,\\,\\,$ ${1 \\over 2}$</p>\n<p>$1.$ $\\,\\,\\,\\,$ $1$</p> ",
+  "options": [
+   {
+    "id": "A",
+    "text": "$P = 4,Q = 3,R = 1,S = 2$"
+   },
+   {
+    "id": "B",
+    "text": "$P = 4,Q = 3,R = 2,S = 1$"
+   },
+   {
+    "id": "C",
+    "text": "$P = 3,Q = 4,R = 2,S = 1$"
+   },
+   {
+    "id": "D",
+    "text": "$P = 3,Q = 4,R = 1,S = 2$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>For P</p>\n<p>$\\text { Let } t=\\sqrt{\\frac{1}{y^2}\\left(\\frac{\\cos \\left(\\tan ^{-1} y\\right)+y \\cdot \\sin \\left(\\tan ^{-1} y\\right)}{\\cot \\left(\\sin ^{-1} y\\right)+\\tan \\left(\\sin ^{-1} y\\right)}\\right)^2+y^4}$</p>\n<p>We know that</p>\n<p>$\\begin{gathered} \\tan ^{-1} y=\\cos ^{-1}\\left(\\frac{1}{\\sqrt{1+y^2}}\\right)=\\sin ^{-1}\\left(\\frac{y}{\\sqrt{1+y^2}}\\right) \\\\ \\text { and } \\sin ^{-1} y=\\cot ^{-1}\\left(\\frac{\\sqrt{1-y^2}}{y}\\right)=\\tan ^{-1}\\left(\\frac{y}{\\sqrt{1-y^2}}\\right) \\end{gathered}$</p>\n<p>$\\therefore \\quad t = \\sqrt {{1 \\over {{y^2}}}{{\\left[ {{{\\cos \\left( {{{\\cos }^{ - 1}}{1 \\over {\\sqrt {1 + {y^2}} }}} \\right) + y\\,.\\,\\sin \\left( {{{\\sin }^{ - 1}}{y \\over {\\sqrt {1 + {y^2}} }}} \\right)} \\over {\\cot \\left( {{{\\cot }^{ - 1}}{{\\sqrt {1 - {y^2}} } \\over y}} \\right) + \\tan \\left( {{{\\tan }^{ - 1}}{y \\over {\\sqrt {1 - {y^2}} }}} \\right)}}} \\right]}^2} + {y^4}}$</p>\n<p>$\\begin{aligned} & \\Rightarrow t=\\sqrt{\\frac{1}{y^2} \\times\\left[\\frac{\\frac{1}{\\sqrt{1+y^2}}+\\frac{y^2}{\\sqrt{1+y^2}}}{\\frac{\\sqrt{1-y^2}}{y}+\\frac{y}{\\sqrt{1-y^2}}}\\right]^2+y^4} \\\\ & \\Rightarrow t=\\sqrt{\\frac{1}{y^2} \\times\\left[\\frac{\\sqrt{1+y^2}}{\\frac{1-y^2+y^2}{y \\sqrt{1-y^2}}}\\right]^2+y^4} \\\\ & \\Rightarrow t=\\sqrt{\\frac{1}{y^2} \\times y^2\\left(1+y^2\\right)\\left(1-y^2\\right)+y^4} \\\\ & \\Rightarrow t=\\sqrt{\\left(1-y^4\\right)+y^4}=1 \\\\ \\end{aligned}$</p>\n<p>Hence, P match with 4.</p>\n<p>For Q.</p>\n<p>Given $\\cos x+\\cos y+\\cos z=0$</p>\n<p>$\\Rightarrow \\cos x+\\cos y=-\\cos z$</p>\n<p>On squaring both side</p>\n<p>$\\Rightarrow \\cos ^2 x+\\cos ^2 y+2 \\cos x \\cdot \\cos y=\\cos ^2 z\\quad \\text{... (i)}$</p>\n<p>Also given $\\sin x+\\sin y+\\sin z=0$</p>\n<p>$\\Rightarrow \\sin x+\\sin y=-\\sin z$</p>\n<p>On squaring both side</p>\n<p>$\\Rightarrow \\sin ^2 x+\\sin ^2 y+2 \\sin x \\cdot \\sin y=\\sin ^2 z \\quad \\text{... (ii)}$</p>\n<p>Add equation (i) and (ii)</p>\n<p>$\\begin{gathered} \\Rightarrow\\left(\\cos ^2 x+\\sin ^2 x\\right)+\\left(\\cos ^2 y+\\sin ^2 y\\right) \\\\ +2[\\cos x \\cdot \\cos y+\\sin x \\cdot \\sin y] \\\\ =\\cos ^2 z+\\sin ^2 z \\end{gathered}$</p>\n<p>$\\begin{array}{lr} \\Rightarrow & 1+1+2 \\cos (x-y)=1 \\\\ \\Rightarrow & \\cos (x-y)=\\frac{-1}{2} \\\\ \\Rightarrow & 2 \\cos ^2\\left(\\frac{x-y}{2}\\right)-1=\\frac{-1}{2} \\end{array}$</p>\n<p>$\\begin{array}{ll} \\Rightarrow & \\cos ^2\\left(\\frac{x-y}{2}\\right)=\\frac{1}{4} \\\\ \\Rightarrow & \\cos \\left(\\frac{x-y}{2}\\right)= \\pm \\frac{1}{2} \\end{array}$</p>\n<p>Hence, Q match with 3.</p>\n<p>For R</p>\n<p>Given,</p>\n<p>$\\begin{aligned} & \\cos \\left(\\frac{\\pi}{4}-x\\right) \\cos 2 x+\\sin x \\cdot \\sin 2 x \\cdot \\sec x \\\\ & =\\cos x \\cdot \\sin 2 x \\cdot \\sec x+\\cos \\left(\\frac{\\pi}{4}+x\\right) \\cos 2 x \\end{aligned}$</p>\n<p>$\\begin{aligned} \\Rightarrow & {\\left[\\cos \\left(\\frac{\\pi}{4}-x\\right)-\\cos \\left(\\frac{\\pi}{4}+x\\right)\\right] } \\\\ & \\cos 2 x+(\\sin x-\\cos x) \\sin 2 x \\cdot \\sec x=0 \\end{aligned}$</p>\n<p>$\\begin{aligned} \\Rightarrow & 2 \\cdot \\sin \\frac{\\pi}{4} \\cdot \\sin x \\cdot \\cos 2 x+(\\sin x-\\cos x) \\\\ & \\frac{2 \\sin x \\cdot \\cos x}{\\cos x}=0 \\end{aligned}$</p>\n<p>$\\begin{aligned} & \\Rightarrow \\quad \\sqrt{2} \\cos 2 x=2(\\cos x-\\sin x) \\\\ & \\Rightarrow \\quad\\left(\\cos ^2 x-\\sin ^2 x\\right)=\\sqrt{2} (\\cos x-\\sin x) \\\\ \\end{aligned}$</p>\n<p>$\\begin{array}{rlrl} \\Rightarrow & \\cos x+\\sin x =\\sqrt{2} \\\\ \\Rightarrow & (\\cos x+\\sin x)^2 =(\\sqrt{2})^2 \\\\ \\Rightarrow & \\cos ^2 x+\\sin ^2 x+2 \\sin x \\cdot \\cos x =2 \\\\ \\Rightarrow & 1+\\sin 2 x =2 \\\\ \\Rightarrow & \\sin 2 x =1 \\\\ \\Rightarrow &  2 x =\\frac{\\pi}{2} \\\\ \\Rightarrow &  x =\\frac{\\pi}{4} \\\\ \\Rightarrow &  \\sec x =\\sec \\frac{\\pi}{4}=\\sqrt{2} \\end{array}$</p>\n<p>Hence, R match with 2</p>\n<p>For S</p>\n<p>Given,</p>\n<p>$\\begin{aligned} \\cot \\left(\\sin ^{-1} \\sqrt{1-x^2}\\right) & =\\sin \\left(\\tan ^{-1}(x \\sqrt{6})\\right), x \\neq 0 \\\\ \\Rightarrow \\cot \\left(\\cot ^{-1} \\frac{x}{\\sqrt{1-x^2}}\\right) & =\\sin \\left(\\sin ^{-1} \\frac{x \\sqrt{6}}{\\sqrt{1+6 x^2}}\\right) \\\\ \\Rightarrow \\quad \\frac{x}{\\sqrt{1-x^2}} & =\\frac{x \\sqrt{6}}{\\sqrt{1+6 x^2}} \\end{aligned}$</p>\n<p>$\\begin{array}{rlrl} \\Rightarrow & \\frac{1}{\\sqrt{1-x^2}} & =\\frac{\\sqrt{6}}{\\sqrt{1+6 x^2}} \\\\ \\Rightarrow & \\text { on squaring both sides } \\\\ \\Rightarrow & \\frac{1}{1-x^2} =\\frac{6}{1+6 x^2} \\\\ \\Rightarrow & 1+6 x^2=6-6 x^2 \\\\ \\Rightarrow & x^2 =\\frac{5}{12} \\\\ \\Rightarrow & x= \\pm \\sqrt{\\frac{5}{12}}= \\pm \\frac{1}{2} \\sqrt{\\frac{5}{3}} \\end{array}$</p>\n<p>Hence, S match with 1.</p>\n<p>Hints :</p>\n<p>(i) Recall the method of conversion of one inverse trigonometric function into other inverse trigonometric function as</p>\n<p>$\\sin ^{-1} x=\\cos ^{-1} \\sqrt{1-x^2}=\\tan ^{-1} \\frac{x}{\\sqrt{1-x^2}}$</p>\n<p>(ii) Recall $\\cos \\left(\\cos ^{-1} x\\right)=x, \\sin \\left(\\sin ^{-1} x\\right)=x\\tan \\left(\\tan ^{-1} x\\right)=x \\text { etc }$</p>\n<p>(iii) Recall the following trigonometric identities</p>\n<p>(A) $\\sin ^2 x+\\cos ^2 x=1$</p>\n<p>(B) $\\sin 2 x=2 \\sin x \\cdot \\cos x$</p>\n<p>(C) $\\cos 2 x=\\cos ^2 x-\\sin ^2 x=2 \\cos ^2 x-1= 1-2 \\sin ^2 x$</p>\n<p>(D) $\\cos (A-B)-\\cos (A+B)=2 \\sin A \\cdot \\sin B$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "NrhrnboO4Vpt3b2x": {
+  "id": "NrhrnboO4Vpt3b2x",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2013-paper-2-offline",
+  "paperTitle": "JEE Advanced 2013 Paper 2 Offline",
+  "year": 2013,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Application of Derivatives",
+  "chapterId": "application-of-derivatives",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Maxima and Minima",
+  "topicId": "maxima-and-minima",
+  "concept": "Maxima and Minima",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let $f:\\left[ {0,1} \\right] \\to R$ (the set of all real numbers) be a function. Suppose the function $f$ is twice differentiable, <br>$f(0) = f(1)=0$ and satisfies $f''\\left( x \\right) - 2f'\\left( x \\right) + f\\left( x \\right) \\ge .{e^x},x \\in \\left[ {0,1} \\right]$.\n<p>Which of the following is true for $0 < x < 1?$</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$0 < f\\left( x \\right) < \\infty$ "
+   },
+   {
+    "id": "B",
+    "text": "$- {1 \\over 2} < f\\left( x \\right) < {1 \\over 2}$ "
+   },
+   {
+    "id": "C",
+    "text": "$- {1 \\over 4} < f\\left( x \\right) < 1$ "
+   },
+   {
+    "id": "D",
+    "text": "$- \\infty  < f\\left( x \\right) < 0$ "
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Given, $f(0)=f(1)=0$</p>\n<p>$\\begin{aligned} & \\text { And } f^{\\prime \\prime}(x)-2 f^{\\prime}(x)+f(x) \\geq e^x, x \\in[0,1] \\\\ & \\Rightarrow e^{-x} f^{\\prime \\prime}(x)-e^{-x} f^{\\prime}(x)-e^{-x} f^{\\prime}(x)+e^{-x} f(x) \\geq 1 \\\\ & \\Rightarrow\\left(e^{-x} f^{\\prime}(x)\\right)^{\\prime}-\\left(e^{-x} f^{\\prime}(x)\\right)-\\left(e^{-x} f(x)\\right)^{\\prime} \\geq 1 \\\\ & \\Rightarrow\\left(e^{-x} f^{\\prime}(x)-e^{-x} f(x)\\right)^{\\prime} \\geq 1 \\\\ & \\Rightarrow\\left(e^{-x} f(x)\\right)^{\\prime \\prime} \\geq 1 \\end{aligned}$</p>\n<p>Let $g(x)=e^{-x} f(x)$</p>\n<p>Now, $g(0)=e^{-0} f(0)=0$ and $g(1)=e^{-1} f(1)=0$</p>\n<p>Here, $g^{\\prime \\prime}(x)=\\left(e^{-x} f(x)\\right)^{\\prime \\prime} \\geq 1>0$</p>\n<p>$\\therefore$ Concavity of $g(x)$ is up and $g(0)=g(1)=0$</p>\n<p><img src=\"img/1355710ef6a26ed8b1e1.webp\"></p>\n<p>$\\begin{aligned} & \\Rightarrow g(x)=e^{-x} f(x)<0 \\forall x \\in(0,1) \\\\ & \\Rightarrow f(x)<0 \\end{aligned}$</p>\n<p>Hints:</p>\n<p>(i) $f^{\\prime \\prime}(x)>0$ implies the concavity of $f(x)$ is upward and $f^{\\prime \\prime}(x)<0$ implies the concavity of $f(x)$ is downward.</p>\n<p>(ii) $f^{\\prime \\prime}(x)>0 \\quad \\forall x \\in(a, b)$ and $f(a)=f(b)=0$ implies that the concavity of the function is upward and $f(x)$ lies below the $x$-axis in the interval $x \\in(a, b)$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mRl2tac9qTH4ivSY": {
+  "id": "mRl2tac9qTH4ivSY",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2013-paper-2-offline",
+  "paperTitle": "JEE Advanced 2013 Paper 2 Offline",
+  "year": 2013,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Application of Derivatives",
+  "chapterId": "application-of-derivatives",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Maxima and Minima",
+  "topicId": "maxima-and-minima",
+  "concept": "Maxima and Minima",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let $f:\\left[ {0,1} \\right] \\to R$ (the set of all real numbers) be a function. Suppose the function $f$ is twice differentiable, <br>$f(0) = f(1)=0$ and satisfies $f''\\left( x \\right) - 2f'\\left( x \\right) + f\\left( x \\right) \\ge .{e^x},x \\in \\left[ {0,1} \\right]$.\n<p>If the function ${e^{ - x}}f\\left( x \\right)$ assumes its minimum in the interval $\\left[ {0,1} \\right]$ at $x = {1 \\over 4}$, which of the following is true?</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$f'\\left( x \\right) < f\\left( x \\right),{1 \\over 4} < x < {3 \\over 4}$ "
+   },
+   {
+    "id": "B",
+    "text": "$f'\\left( x \\right) > f\\left( x \\right),0 < x < {1 \\over 4}$ "
+   },
+   {
+    "id": "C",
+    "text": "$f'\\left( x \\right) < f\\left( x \\right),0 < x < {1 \\over 4}$ "
+   },
+   {
+    "id": "D",
+    "text": "$f'\\left( x \\right) < f\\left( x \\right),{3 \\over 4} < x < 1$ "
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Given, $e^{-x} f(x)$ has point of minima at $x=\\frac{1}{4}$ in the interval $x \\in[0,1]$</p>\n<p>Also given $f(0)=f(1)=0$</p>\n<p>$\\begin{aligned} & \\text { And } f^{\\prime \\prime}(x)-2 f^{\\prime}(x)+f(x) \\geq e^x, x \\in[0,1] \\\\ & \\Rightarrow e^{-x} f^{\\prime \\prime}(x)-e^{-x} f^{\\prime}(x)-e^{-x} f^{\\prime}(x)+e^{-x} f(x) \\geq 1 \\\\ & \\Rightarrow\\left(e^{-x} f^{\\prime}(x)\\right)^{\\prime}-\\left(e^{-x} f(x)\\right)^{\\prime} \\geq 1 \\\\ & \\Rightarrow\\left(e^{-x} f^{\\prime}(x)-e^{-x} f(x)\\right)^{\\prime} \\geq 1 \\\\ & \\Rightarrow\\left(e^{-x} f(x)\\right)^{\\prime \\prime} \\geq 1>0 \\end{aligned}$</p>\n<p>Hence, the concavity of $e^{-x} f(x)$ is upward and given $x=\\frac{1}{4}$ is the point of local minima of $e^{-x} f(x)$ in $x \\in[0,1]$</p>\n<p><img src=\"img/e5162988efd4090e3a4d.webp\"></p>\n<p>$\\therefore e^{-x} f(x)$ is decreasing in $x \\in\\left(0, \\frac{1}{4}\\right)$ and increasing in $x \\in\\left(\\frac{1}{4}, 1\\right)$</p>\n<p>$\\Rightarrow\\left(e^{-x} f(x)\\right)^{\\prime}<0$ in $x \\in\\left(0, \\frac{1}{4}\\right)$ and $\\left(e^{-x} f(x)\\right)^{\\prime}>0$ in $x \\in\\left(\\frac{1}{4}, 1\\right)$</p>\n<p>$\\Rightarrow e^{-x} f^{\\prime}(x)-e^{-x} f(x)<0$ in $x \\in$</p>\n<p>$\\therefore e^{-x} f(x)$ is decreasing in $x \\in\\left(0, \\frac{1}{4}\\right)$ and increasing in $x \\in\\left(\\frac{1}{4}, 1\\right)$</p>\n<p>$\\Rightarrow\\left(e^{-x} f(x)\\right)^{\\prime}<0, x \\in\\left(0, \\frac{1}{4}\\right)$ and</p>\n<p>$\\left(e^{-x} f(x)\\right)^{\\prime}>0, x \\in\\left(\\frac{1}{4}, 1\\right)$</p>\n<p>$\\Rightarrow e^{-x} f^{\\prime}(x)-e^{-x} f(x)<0, x \\in\\left(0, \\frac{1}{4}\\right)$ and</p>\n<p>$e^{-x} f^{\\prime}(x)-e^{-x} f(x)>0, \\quad x \\in\\left(\\frac{1}{4}, 1\\right)$</p>\n<p>$\\Rightarrow f^{\\prime}(x) < f(x), x \\in\\left(0, \\frac{1}{4}\\right)$ and</p>\n<p>$f^{\\prime}(x) > f(x), x \\in\\left(\\frac{1}{4}, 1\\right)$</p>\n<p>Hints :</p>\n<p>$\\Rightarrow e^{-x} f(x)$ is minimum at $x=\\frac{1}{4}$ in $x \\in\\left[0, \\frac{1}{4}\\right]$ implies $e^{-x} f(x)$ is decreasing in $x \\in\\left[0, \\frac{1}{4}\\right]$ and $e^{-x} f(x)$ is increasing in $x \\in\\left(\\frac{1}{4}, 1\\right)$.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ }
+}

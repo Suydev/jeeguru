@@ -1,0 +1,442 @@
+{
+ "ml98p3m2": {
+  "id": "ml98p3m2",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-24th-january-evening-shift",
+  "paperTitle": "JEE Main 2026 (Online) 24th January Evening Shift",
+  "year": 2026,
+  "date": "2026-01-24T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Current Electricity",
+  "chapterId": "current-electricity",
+  "chapterGroup": "electricity",
+  "unit": "Electricity",
+  "topic": "Combination of Resistances",
+  "topicId": "combination-of-resistances",
+  "concept": "Combination of Resistances",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>A regular hexagon is formed by six wires each of resistance $r \\Omega$ and the corners are joined to the centre by wires of same resistance. If the current enters at one corner and leaves at the opposite corner, the equivalent resistance of the hexagon between the two opposite corners will be</p> ",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>$\\frac{3}{5} r$</p> "
+   },
+   {
+    "id": "B",
+    "text": "<p>$\\frac{4}{5} r$</p> "
+   },
+   {
+    "id": "C",
+    "text": "<p>$\\frac{5}{8} r$</p> "
+   },
+   {
+    "id": "D",
+    "text": "<p>$\\frac{3}{4} r$</p>"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p><img src=\"img/0f3665a1de8a181a944a.webp\"></p>\n<p>Because the hexagon is regular and the entry/exit points (A and D ) are symmetrical, we can identify points with equal potential relative to the axis AD :</p>\n<ul>\n\n<li><p>1. Points B and F are at the same potential due to symmetry relative to the axis $\\mathrm{AD} \\Rightarrow \\mathrm{V}_{\\mathrm{B}}=\\mathrm{V}_{\\mathrm{F}}$.</p></li>\n\n<li><p>2. Points C and E are also at the same potential $\\Rightarrow \\mathrm{V}_{\\mathrm{C}}=\\mathrm{V}_{\\mathrm{E}}$.</p></li>\n\n<li><p>3. The centre point O lies exactly halfway between the entry and exit points on the direct path AOD.</p></li>\n\n</ul>\n<p><img src=\"img/d3471ea75d2fccb6fb67.webp\"></p>\n<p>$R_{B{O_1} C}=r+r=2 r$ and this is in parallel with point $B$ and $C$,</p>\n<p>$R_{B C}=\\frac{r \\times 2 r}{r+2 r}=\\frac{2 r}{3}$</p>\n<p>Now, $R_{A B}, R_{B C}$ and $R_{C D}$ are in series,</p>\n<p>$R_{A B C D}=r+\\frac{2 r}{3}+r=\\frac{8 r}{3}$</p>\n<p>Similarly, due to symmetry, $\\mathrm{R}_{\\text {AFED }}=\\frac{8 \\mathrm{r}}{3}$</p>\n<p>$R_{A O}$ and $R_{O D}$ are in series, $R_{O D}=r+r=2 r$</p>\n<p>The resulting circuit is,</p>\n<p><img src=\"img/8bfcaf90c4e84ceb6d3a.webp\"></p>\n<p>Now, all are in parallel, so the equivalent resistance between A and D is,</p>\n<p>$\\frac{1}{R}=\\frac{1}{R_{A B C D}}+\\frac{1}{R_{A O B}}+\\frac{1}{R_{A F E D}}=\\frac{1}{(8 r / 3)}+\\frac{1}{(2 r)}+\\frac{1}{(8 r / 3)}=\\frac{3}{8 r}+\\frac{1}{2 r}+\\frac{3}{8 r}=\\frac{3+4+3}{8 r}$</p>\n<p>$\\Rightarrow$ $\\frac{1}{R}=\\frac{10}{8 r} \\Rightarrow R=\\frac{4 r}{5}$</p>\n<p>Therefore, the equivalent resistance between any two corners opposite to each other is $\\frac{4 \\mathrm{r}}{5}$. </p>\n<p>Hence, the correct option is (B).</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "ml98p5kv": {
+  "id": "ml98p5kv",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-24th-january-evening-shift",
+  "paperTitle": "JEE Main 2026 (Online) 24th January Evening Shift",
+  "year": 2026,
+  "date": "2026-01-24T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Magnetic Effect of Current",
+  "chapterId": "magnetic-effect-of-current",
+  "chapterGroup": "electricity",
+  "unit": "Electricity",
+  "topic": "Biot-Savart's Law and Magnetic Field Due to Current Carrying Wire",
+  "topicId": "biot-savarts-law-and-magnetic-field-due-to-current-carrying-wire",
+  "concept": "Biot-Savart's Law and Magnetic Field Due to Current Carrying Wire",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Two identical circular loops $P$ and $Q$ each of radius $r$ are lying in parallel planes such that they have common axis. The current through $P$ and $Q$ are $I$ and $4 I$ respectively in clockwise direction as seen from $O$. The net magnetic field at $O$ is :</p>\n<img src=\"img/9558e565279d9c617c48.webp\">",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>$\\frac{\\mu_{\\mathrm{o}} I}{4 \\sqrt{2} r}$ towards $Q$</p> "
+   },
+   {
+    "id": "B",
+    "text": "<p>$\\frac{3 \\mu_{\\mathrm{o}} I}{4 \\sqrt{2} r}$ towards $Q$</p> "
+   },
+   {
+    "id": "C",
+    "text": "<p>$\\frac{3 \\mu_0 I}{4 \\sqrt{2} r}$ towards $P$</p> "
+   },
+   {
+    "id": "D",
+    "text": "<p>$\\frac{\\mu_{\\mathrm{o}} I}{4 \\sqrt{2} r}$ towards $P$</p>"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>The magnetic field (B) on the axis of a circular loop of radius $r$ at a distance $x$ from its center is given by :</p>\n<p>$\\mathrm{B}=\\frac{\\mu_0 \\mathrm{Ir}^2}{2\\left(\\mathrm{r}^2+\\mathrm{x}^2\\right)^{3 / 2}}$</p>\n<p>The point O is at a distance $\\mathrm{x}=\\mathrm{r}$ from the center of both loops P and Q .</p>\n<p>For loop P :</p>\n<p>Current is $\\mathrm{i}=\\mathrm{I}$.</p>\n<p>The magnetic field $\\mathrm{B}_{\\mathrm{P}}$ at O due to loop P is :</p>\n<p>$\\mathrm{B}_{\\mathrm{P}}=\\frac{\\mu_0 \\mathrm{Ir}^2}{2\\left(\\mathrm{r}^2+\\mathrm{r}^2\\right)^{3 / 2}}=\\frac{\\mu_0 \\mathrm{I}}{4 \\sqrt{2} \\mathrm{r}}$</p>\n<p>Using the right-hand thumb rule, the current is clockwise as seen from O , so the field $\\mathrm{B}_{\\mathrm{P}}$ due to loop P points towards P.</p>\n<p>For loop Q :</p>\n<p>Current is $\\mathrm{i}=4 \\mathrm{I}$.</p>\n<p>The magnetic field $\\mathrm{B}_{\\mathrm{Q}}$ at O due to loop Q is:</p>\n<p>$B_Q=\\frac{\\mu_0(4 I) r^2}{2\\left(r^2+r^2\\right)^{3 / 2}}=\\frac{4 \\mu_0 I}{4 \\sqrt{2} r}$</p>\n<p>Using the right-hand thumb rule, the current is clockwise as seen from O , so the field $\\mathrm{B}_{\\mathrm{Q}}$ due to loop Q points towards Q.</p>\n<p><img src=\"img/172ac34eaa96e9a50ac7.webp\"></p>\n<p>The net magnetic field $\\left(B_{n e t}\\right)$ at $O$ is the vector sum of these opposing fields. Since $B_Q>B_P$, the net field will be in the direction of $\\mathrm{B}_{\\mathrm{Q}}$ (towards Q ):</p>\n<p>$B_{n e t}=B_Q-B_P=\\frac{4 \\mu_0 I}{4 \\sqrt{2} r}-\\frac{\\mu_0 I}{4 \\sqrt{2} r}=\\frac{3 \\mu_0 I}{4 \\sqrt{2} r}$</p>\n<p>Therefore, the resulting magnetic field at the midpoint is $\\frac{3 \\mu_0 I}{4 \\sqrt{2} r}$ towards $Q$. </p>\n<p>Hence, the correct option is (B).</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "ml98p4d0": {
+  "id": "ml98p4d0",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-24th-january-evening-shift",
+  "paperTitle": "JEE Main 2026 (Online) 24th January Evening Shift",
+  "year": 2026,
+  "date": "2026-01-24T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Geometrical Optics",
+  "chapterId": "geometrical-optics",
+  "chapterGroup": "optics",
+  "unit": "Optics",
+  "topic": "Lenses",
+  "topicId": "lenses",
+  "concept": "Lenses",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Five persons $P_1, P_2, P_3, P_4$ and $P_5$ recorded object distance $(u)$ and image distance (v) using same convex lens having power +5 D as $(25,96),(30,62),(35,37),(45,35)$ and $(50,32)$ respectively. Identify correct statement</p> ",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>Readings recorded by $P_3$ and $P_2$ persons are incorrect</p> "
+   },
+   {
+    "id": "B",
+    "text": "<p>Readings recorded by all persons are correct</p> "
+   },
+   {
+    "id": "C",
+    "text": "<p>Readings recorded by $P_3$ person are incorrect</p> "
+   },
+   {
+    "id": "D",
+    "text": "<p>Readings recorded by $P_4$ and $P_5$ persons are incorrect</p>"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>The power $(\\mathrm{P})$ of the lens is given as +5 D .</p>\n<p>The relationship between power and focal length (f) in meters is $\\mathrm{P}=\\frac{1}{\\mathrm{f}}$.</p>\n<p>$\\mathrm{f}=\\frac{1}{\\mathrm{P}}=\\frac{1}{5} \\mathrm{~m}=20 \\mathrm{~cm}$</p>\n<p>For a convex lens forming a real image, the lens formula is:</p>\n<p>$\\frac{1}{f}=\\frac{1}{v}-\\frac{1}{u}$</p>\n<p>Using sign convention for a real object ( $u$ is negative) and a real image ( $v$ is positive):</p>\n<p>$\\frac{1}{20}=\\frac{1}{v}-\\frac{1}{-u} \\Rightarrow \\frac{1}{20}=\\frac{1}{v}+\\frac{1}{u}$</p>\n<p>The theoretical image distance $\\left(\\mathrm{v}_{\\text {th }}\\right)$ for each person can be determined for given object distance $(\\mathrm{u})$ using $\\mathrm{v}_{\\text {th }}=\\frac{\\mathrm{uf}}{\\mathrm{u}-\\mathrm{f}}$ (where u is the magnitude).</p>\n<p>For person $\\mathrm{P}_1$ the object distance</p>\n<table border=\"1\" cellpadding=\"8\" cellspacing=\"0\"\n\n       style=\"border-collapse:collapse; font-family:Times New Roman, serif; width:100%;\">   <tr>     <th>Person</th>     <th>u</th>     <th>$v_{th}$</th>     <th>Measured v</th>     <th>Absolute Error</th>   </tr>   <tr>     <td>$P_{1}$ (25,96)</td>     <td>25</td>     <td>       <div style=\"text-align:center;\">         <span>25 × 20</span><br>         <span style=\"border-top:1px solid #000; display:inline-block;\">25 − 20</span>       </div>       = 100 cm     </td>     <td>96</td>     <td>|100 − 96| = 4 cm</td>   </tr>   <tr>     <td>$P_{2}$ (30,62)</td>     <td>30</td>     <td>       <div style=\"text-align:center;\">         <span>30 × 20</span><br>         <span style=\"border-top:1px solid #000; display:inline-block;\">30 − 20</span>       </div>       = 60 cm     </td>     <td>62</td>     <td>|60 − 62| = 2 cm</td>   </tr>   <tr>     <td>$P_{3}$ (35,37)</td>     <td>35</td>     <td>       <div style=\"text-align:center;\">         <span>35 × 20</span><br>         <span style=\"border-top:1px solid #000; display:inline-block;\">35 − 20</span>       </div>       = 46.6 cm     </td>     <td>37</td>     <td>|46.6 − 37| = 9.6 cm</td>   </tr>   <tr>     <td>$P_{4}$ (45,35)</td>     <td>45</td>     <td>       <div style=\"text-align:center;\">         <span>45 × 20</span><br>         <span style=\"border-top:1px solid #000; display:inline-block;\">45 − 20</span>       </div>       = 36 cm     </td>     <td>35</td>     <td>|36 − 35| = 1 cm</td>   </tr>   <tr>     <td>$P_{5}$ (50,32)</td>     <td>50</td>     <td>       <div style=\"text-align:center;\">         <span>50 × 20</span><br>         <span style=\"border-top:1px solid #000; display:inline-block;\">50 − 20</span>       </div>       = 33.3 cm     </td>     <td>32</td>     <td>|33.3 − 32| = 1.3 cm</td>   </tr>\n\n</table>\n<p>Most readings have slight experimental errors (within 2-4 cm). However, for Person $\\mathrm{P}_3$, the recorded value of 37 cm is significantly different from the theoretical value of 46.6 cm (an error of 9.6 cm ). This makes $\\mathrm{P}_3$ 's reading distinctly incorrect compared to the others.</p>\n<p>Therefore, the data recorded by person $P_3$ is mathematically inconsistent with the properties of a lens with 20 cm focal length. </p>\n<p>Hence, the correct option is (C).</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": [
+   "table_data"
+  ]
+ },
+ "ml98p6pg": {
+  "id": "ml98p6pg",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-24th-january-evening-shift",
+  "paperTitle": "JEE Main 2026 (Online) 24th January Evening Shift",
+  "year": 2026,
+  "date": "2026-01-24T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Capacitor",
+  "chapterId": "capacitor",
+  "chapterGroup": "electricity",
+  "unit": "Electricity",
+  "topic": "Capacitors with Dielectric",
+  "topicId": "capacitors-with-dielectric",
+  "concept": "Capacitors with Dielectric",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Three parallel plate capacitors each with area $A$ and separation $d$ are filled with two dielectric ( $k_1$ and $k_2$ ) in the following fashion. Which of the following is true?</p>\n<p>$\\left(k_1>k_2\\right)$</p>\n<img src=\"img/65a99659e965dace4071.webp\">",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>$C_C>C_B>C_A$</p> "
+   },
+   {
+    "id": "B",
+    "text": "<p>$C_B>C_C>C_A$</p> "
+   },
+   {
+    "id": "C",
+    "text": "<p>$C_A>C_C>C_B$</p> "
+   },
+   {
+    "id": "D",
+    "text": "<p>$C_C>C_A>C_B$</p>"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>The capacitance of a parallel plate capacitor is $C=\\frac{k \\epsilon_0 A}{d}$, where $k$ is the dielectric constant of the material, $A$ is the area of the plate and d is the separation between the plates.</p>\n<p>When capacitors are in parallel then the equivalent capacitance is given as</p>\n<p>$C_{e q}=C_1+C_2+\\cdots+C_n$</p>\n<p>When capacitors are in series then the equivalent capacitance is given as</p>\n<p>$\\frac{1}{\\mathrm{C}_{\\mathrm{eq}}}=\\frac{1}{\\mathrm{C}_1}+\\frac{1}{\\mathrm{C}_2}+\\cdots+\\frac{1}{\\mathrm{C}_n}$</p>\n<p>Let $\\mathrm{C}_0=\\frac{\\epsilon_0 \\mathrm{~A}}{\\mathrm{~d}}$.</p>\n<p>For Capacitor (A)</p>\n<p><img src=\"img/b2a610ccde8c8de54bef.webp\"></p>\n<p>The capacitance, $C_{A 1}=\\frac{\\mathrm{k}_1 \\epsilon_0 \\mathrm{~A}}{\\mathrm{~d} / 2}=\\frac{2 \\mathrm{k}_1 \\epsilon_0 \\mathrm{~A}}{\\mathrm{~d}}=2 \\mathrm{k}_1 \\mathrm{C}_0$</p>\n<p>The capacitance, $C_{A 2}=\\frac{k_1 \\epsilon_0\\left(\\frac{A}{2}\\right)}{d / 2}=\\frac{k_1 \\epsilon_0 A}{d}=k_1 C_0$</p>\n<p>The capacitance, $\\mathrm{C}_{\\mathrm{A} 3}=\\frac{\\mathrm{k}_2 \\epsilon_0 \\mathrm{~A} / 2}{\\mathrm{~d} / 2}=\\frac{\\mathrm{k}_2 \\epsilon_0 \\mathrm{~A}}{\\mathrm{~d}}=\\mathrm{k}_2 \\mathrm{C}_0$</p>\n<p>$\\mathrm{C}_{\\mathrm{A} 2}$ and $\\mathrm{C}_{\\mathrm{A} 3}$ are in parallel,</p>\n<p>$\\mathrm{C}_{\\mathrm{A}(2,3)}=\\mathrm{k}_1 \\mathrm{C}_0+\\mathrm{k}_2 \\mathrm{C}_0=\\left(\\mathrm{k}_1+\\mathrm{k}_2\\right) \\mathrm{C}_0$</p>\n<p>Now, $C_{A 1}$ and $C_{A(2,3)}$ are in series, so the equivalent capacitance of capacitor $A$ is</p>\n<p>$\\frac{1}{C_A}=\\frac{1}{C_{A 1}}+\\frac{1}{C_{A(2,3)}}=\\frac{1}{2 k_1 C_0}+\\frac{1}{\\left(k_1+k_2\\right) C_0}$</p>\n<p>$\\Rightarrow$ $\\frac{1}{\\mathrm{C}_{\\mathrm{A}}}=\\frac{\\mathrm{k}_1+\\mathrm{k}_2+2 \\mathrm{k}_1}{2 \\mathrm{k}_1\\left(\\mathrm{k}_1+\\mathrm{k}_2\\right) \\mathrm{C}_0}=\\frac{3 \\mathrm{k}_1+\\mathrm{k}_2}{2 \\mathrm{k}_1\\left(\\mathrm{k}_1+\\mathrm{k}_2\\right) \\mathrm{C}_0}$</p>\n<p>So, $C_A=\\frac{2 \\mathrm{k}_1\\left(\\mathrm{k}_1+\\mathrm{k}_2\\right) \\mathrm{C}_0}{3 \\mathrm{k}_1+\\mathrm{k}_2}$.</p>\n<p>For Capacitor (B)</p>\n<p><img src=\"img/00d8ca73a1e0a3525a0a.webp\"></p>\n<p>The capacitance, $C_{B 1}=\\frac{\\mathrm{k}_2 \\epsilon_0 \\mathrm{~A}}{\\mathrm{~d} / 2}=\\frac{2 \\mathrm{k}_2 \\epsilon_0 \\mathrm{~A}}{\\mathrm{~d}}=2 \\mathrm{k}_2 \\mathrm{C}_0$</p>\n<p>The capacitance, $C_{B 2}=\\frac{\\mathrm{k}_1 \\epsilon_0\\left(\\frac{\\mathrm{~A}}{2}\\right)}{\\mathrm{d} / 2}=\\frac{\\mathrm{k}_1 \\epsilon_0 \\mathrm{~A}}{\\mathrm{~d}}=\\mathrm{k}_1 \\mathrm{C}_0$</p>\n<p>The capacitance, $C_{B 3}=\\frac{\\mathrm{k}_2 \\epsilon_0 \\mathrm{~A} / 2}{\\mathrm{~d} / 2}=\\frac{\\mathrm{k}_2 \\epsilon_0 \\mathrm{~A}}{\\mathrm{~d}}=\\mathrm{k}_2 \\mathrm{C}_0$</p>\n<p>$\\mathrm{C}_{\\mathrm{B} 2}$ and $\\mathrm{C}_{\\mathrm{B} 3}$ are in parallel,</p>\n<p>$\\mathrm{C}_{\\mathrm{B}(2,3)}=\\mathrm{k}_1 \\mathrm{C}_0+\\mathrm{k}_2 \\mathrm{C}_0=\\left(\\mathrm{k}_1+\\mathrm{k}_2\\right) \\mathrm{C}_0$</p>\n<p>Now, $C_{B 1}$ and $C_{B(2,3)}$ are in series, so the equivalent capacitance of capacitor $B$ is</p>\n<p>$\\frac{1}{C_B}=\\frac{1}{C_{B 1}}+\\frac{1}{C_{B(2,3)}}=\\frac{1}{2 \\mathrm{k}_2 \\mathrm{C}_0}+\\frac{1}{\\left(\\mathrm{k}_1+\\mathrm{k}_2\\right) \\mathrm{C}_0}$</p>\n<p>$\\Rightarrow$ $\\frac{1}{\\mathrm{C}_{\\mathrm{A}}}=\\frac{\\mathrm{k}_1+\\mathrm{k}_2+2 \\mathrm{k}_2}{2 \\mathrm{k}_2\\left(\\mathrm{k}_1+\\mathrm{k}_2\\right) \\mathrm{C}_0}=\\frac{\\mathrm{k}_1+3 \\mathrm{k}_2}{2 \\mathrm{k}_2\\left(\\mathrm{k}_1+\\mathrm{k}_2\\right) \\mathrm{C}_0}$</p>\n<p>So, $C_B=\\frac{2 \\mathrm{k}_2\\left(\\mathrm{k}_1+\\mathrm{k}_2\\right) \\mathrm{C}_0}{\\mathrm{k}_1+3 \\mathrm{k}_2}$.</p>\n<p>For Capacitor (C)</p>\n<p><img src=\"img/89ca02cc926ac1de8ea9.webp\"></p>\n<p>The capacitance, $C_{C 1}=\\frac{\\mathrm{k}_1 \\epsilon_0 \\mathrm{~A} / 2}{\\mathrm{~d} / 2}=\\frac{\\mathrm{k}_1 \\epsilon_0 \\mathrm{~A}}{\\mathrm{~d}}=\\mathrm{k}_1 \\mathrm{C}_0$</p>\n<p>The capacitance, $C_{C 2}=\\frac{\\mathrm{k}_2 \\epsilon_0 \\mathrm{~A} / 2}{\\mathrm{~d} / 2}=\\frac{\\mathrm{k}_2 \\epsilon_0 \\mathrm{~A}}{\\mathrm{~d}}=\\mathrm{k}_2 \\mathrm{C}_0$</p>\n<p>The capacitance, $C_{C 3}=\\frac{\\mathrm{k}_2 \\epsilon_0 \\mathrm{~A} / 2}{\\mathrm{~d} / 2}=\\frac{\\mathrm{k}_2 \\epsilon_0 \\mathrm{~A}}{\\mathrm{~d}}=\\mathrm{k}_2 \\mathrm{C}_0$</p>\n<p>The capacitance, $\\mathrm{C}_{\\mathrm{C} 4}=\\frac{\\mathrm{k}_1 \\epsilon_0 \\mathrm{~A} / 2}{\\mathrm{~d} / 2}=\\frac{\\mathrm{k}_1 \\epsilon_0 \\mathrm{~A}}{\\mathrm{~d}}=\\mathrm{k}_1 \\mathrm{C}_0$</p>\n<p>$\\mathrm{C}_{\\mathrm{C} 1}$ and $\\mathrm{C}_{\\mathrm{C} 2}$ are in parallel,</p>\n<p>$\\mathrm{C}_{\\mathrm{C}(1,2)}=\\mathrm{k}_1 \\mathrm{C}_0+\\mathrm{k}_2 \\mathrm{C}_0=\\left(\\mathrm{k}_1+\\mathrm{k}_2\\right) \\mathrm{C}_0$</p>\n<p>Now, $\\mathrm{C}_{\\mathrm{C} 3}$ and $\\mathrm{C}_{\\mathrm{C} 4}$ are in parallel,</p>\n<p>$\\mathrm{C}_{\\mathrm{C}(3,4)}=\\mathrm{k}_2 \\mathrm{C}_0+\\mathrm{k}_1 \\mathrm{C}_0=\\left(\\mathrm{k}_1+\\mathrm{k}_2\\right) \\mathrm{C}_0$</p>\n<p>Now, $\\mathrm{C}_{\\mathrm{C}(1,2)}$ and $\\mathrm{C}_{\\mathrm{C}(3,4)}$ are in series, so the equivalent capacitance of capacitor C is</p>\n<p>$\\frac{1}{\\mathrm{C}_{\\mathrm{C}}}=\\frac{1}{\\mathrm{C}_{\\mathrm{C}(1,2)}}+\\frac{1}{\\mathrm{C}_{\\mathrm{C}(3,4)}}=\\frac{1}{\\left(\\mathrm{k}_1+\\mathrm{k}_2\\right) \\mathrm{C}_0}+\\frac{1}{\\left(\\mathrm{k}_1+\\mathrm{k}_2\\right) \\mathrm{C}_0}$</p>\n<p>$\\Rightarrow$ $\\frac{1}{\\mathrm{C}_{\\mathrm{C}}}=\\frac{2}{\\left(\\mathrm{k}_1+\\mathrm{k}_2\\right) \\mathrm{C}_0}$</p>\n<p>So, $\\mathrm{C}_{\\mathrm{C}}=\\frac{\\left(\\mathrm{k}_1+\\mathrm{k}_2\\right) \\mathrm{C}_0}{2}$.</p>\n<p>It is given that $\\mathrm{k}_1>\\mathrm{k}_2$, let $\\mathrm{k}_1=2$ and $\\mathrm{k}_2=1$</p>\n<p>$C_A=\\frac{2 \\times 2 \\times 3}{7} C_0=\\frac{12}{7} C_0 \\approx 1.71 C_0$</p>\n<p>$C_B=\\frac{2 \\times 1 \\times 3}{5} C_0=\\frac{6}{5} C_0=1.2 C_0$</p>\n<p>$\\mathrm{C}_{\\mathrm{C}}=2 \\times 2 \\times \\frac{1}{3} \\mathrm{C}_0=\\frac{4}{3} \\mathrm{C}_0 \\approx 1.33 \\mathrm{C}_0$</p>\n<p>$\\Rightarrow \\mathrm{C}_{\\mathrm{A}}>\\mathrm{C}_{\\mathrm{C}}>\\mathrm{C}_{\\mathrm{B}}$</p>\n<p>Hence, the correct option is (C).</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": [
+   "sequence_ordering"
+  ]
+ },
+ "ml98p5k3": {
+  "id": "ml98p5k3",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-24th-january-evening-shift",
+  "paperTitle": "JEE Main 2026 (Online) 24th January Evening Shift",
+  "year": 2026,
+  "date": "2026-01-24T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Semiconductor",
+  "chapterId": "semiconductor",
+  "chapterGroup": "modern-physics",
+  "unit": "Modern Physics",
+  "topic": "Digital Circuits",
+  "topicId": "digital-circuits",
+  "concept": "Digital Circuits",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>$\\text { Identify the correct truth table of the given logic circuit. }$</p>\n<img src=\"img/ee872349e25160968f7b.webp\">",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>$\\begin{array}{|c|c|c|} \\hline \\text { A } & \\text { B } & \\text { Y } \\\\ \\hline \\hline 0 & 0 & 0 \\\\ \\hline \\hline 0 & 1 & 0 \\\\ \\hline 1 & 0 & 1 \\\\ \\hline 1 & 1 & 0 \\\\ \\hline \\end{array}$</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>$\\begin{array}{|c|c|c|} \\hline \\text { A } & \\text { B } & \\text { Y } \\\\ \\hline \\hline 0 & 0 & 0 \\\\ \\hline \\hline 0 & 1 & 1 \\\\ \\hline 1 & 0 & 1 \\\\ \\hline 1 & 1 & 0 \\\\ \\hline \\end{array}$</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>$\\begin{array}{|c|c|c|} \\hline \\text { A } & \\text { B } & \\text { Y } \\\\ \\hline \\hline 0 & 0 & 1 \\\\ \\hline \\hline 0 & 1 & 1 \\\\ \\hline \\hline 1 & 0 & 1 \\\\ \\hline \\hline 1 & 1 & 0 \\\\ \\hline \\end{array}$</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>$\\begin{array}{|c|c|c|} \\hline \\text { A } & \\text { B } & \\text { Y } \\\\ \\hline \\hline 0 & 0 & 1 \\\\ \\hline \\hline 0 & 1 & 0 \\\\ \\hline 1 & 0 & 1 \\\\ \\hline 1 & 1 & 0 \\\\ \\hline \\end{array}$</p>"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p><img src=\"img/785c7ac61afbcb15fb78.webp\"></p>\n<p>Logic gate 1 is an AND gate with both inputs shorted together to $A$. So, the output $\\left(Y_1\\right)$ is just $A$.</p>\n<p>$\\begin{array}{|c|c|c|} \\hline A & B & Y_1 \\\\ \\hline 0 & 0 & 0 \\\\ \\hline 0 & 1 & 0 \\\\ \\hline 1 & 0 & 1 \\\\ \\hline 1 & 1 & 1 \\\\ \\hline \\end{array}$</p>\n<p>Logic Gate 2 is an NAND gate with inputs A and B and its output is $\\mathrm{Y}_2$.</p>\n<p>$\\begin{array}{|c|c|c|c|} \\hline A & B & A \\cdot B & Y_2=\\overline{A \\cdot B} \\\\ \\hline 0 & 0 & 0 & 1 \\\\ \\hline 0 & 1 & 0 & 1 \\\\ \\hline 1 & 0 & 0 & 1 \\\\ \\hline 1 & 1 & 1 & 0 \\\\ \\hline \\end{array}$</p>\n<p>Logic gate 3 is an AND gate with both inputs shorted to the output of the logic gate 2. So, the output ( $Y_3$ ) is just the output of logic gate 2.</p>\n<p>$\\begin{array}{|c|c|c|c|c|} \\hline A & B & A \\cdot B & Y_2=\\overline{A \\cdot B} & Y_3 \\\\ \\hline 0 & 0 & 0 & 1 & 1 \\\\ \\hline 0 & 1 & 0 & 1 & 1 \\\\ \\hline 1 & 0 & 0 & 1 & 1 \\\\ \\hline 1 & 1 & 1 & 0 & 0 \\\\ \\hline \\end{array}$</p>\n<p>Logic gate 4 is an AND gate that takes the output from the outputs $(\\mathrm{Y})$ of logic gate 1 and the logic gate 3.</p>\n<p>$\\begin{array}{|c|c|c|c|c|} \\hline A & B & Y_1 & Y_3 & Y=Y_1 \\cdot Y_3 \\\\ \\hline 0 & 0 & 0 & 1 & 0 \\\\ \\hline 0 & 1 & 0 & 1 & 0 \\\\ \\hline 1 & 0 & 1 & 1 & 1 \\\\ \\hline 1 & 1 & 1 & 0 & 0 \\\\ \\hline \\end{array}$</p>\n<p>Therefore, the truth table of the given logic gate is,</p>\n<p>$\\begin{aligned} &\\begin{array}{|c|c|c|} \\hline A & B & Y \\\\ \\hline 0 & 0 & 0 \\\\ \\hline 0 & 1 & 0 \\\\ \\hline 1 & 0 & 1 \\\\ \\hline 1 & 1 & 0 \\\\ \\hline \\end{array}\\\\ &\\text { Hence, the correct option is (A) } \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": [
+   "table_data"
+  ]
+ },
+ "ml98p5ja": {
+  "id": "ml98p5ja",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-24th-january-evening-shift",
+  "paperTitle": "JEE Main 2026 (Online) 24th January Evening Shift",
+  "year": 2026,
+  "date": "2026-01-24T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Circular Motion",
+  "chapterId": "circular-motion",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Non-Uniform Circular Motion",
+  "topicId": "non-uniform-circular-motion",
+  "concept": "Non-Uniform Circular Motion",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>In case of vertical circular motion of a particle by a thread of length $r$ if the tension in the thread is zero at an angle $30^{\\circ}$ shown in figure, the velocity at the bottom point $(A)$ of the circular path is (g = gravitational acceleration)</p>\n<img src=\"img/d6aaf9185958c29c5b4c.webp\">",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>$\\sqrt{\\frac{7}{2} g r}$</p> "
+   },
+   {
+    "id": "B",
+    "text": "<p>$\\sqrt{4 g r}$</p> "
+   },
+   {
+    "id": "C",
+    "text": "<p>$\\sqrt{\\frac{5}{2} g r}$</p> "
+   },
+   {
+    "id": "D",
+    "text": "<p>$\\sqrt{5 g r}$</p>"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Let the point where the tension becomes zero be P .</p>\n<p><img src=\"img/b491978ed2f863967a6a.webp\"></p>\n<p>At any point in vertical circular motion, the net radial force provides the necessary centripetal force. The forces acting on the particle at point P are :</p>\n<ul>\n\n<li><p>1. Tension (T) is acting towards the centre.</p></li>\n\n<li><p>2. Weight (mg) is acting vertically downwards.</p></li>\n\n</ul>\n<p>The component of weight acting away along the radius is $\\mathrm{mg} \\sin \\left(30^{\\circ}\\right)$. Thus, the equation of motion is :</p>\n<p>$\\mathrm{T}+\\mathrm{mg} \\sin \\left(30^{\\circ}\\right)=\\frac{\\mathrm{m} \\mathrm{v}_{\\mathrm{P}}^2}{\\mathrm{r}}$</p>\n<p>The problem states that at this point, the tension $\\mathrm{T}=0$. Substituting this :</p>\n<p>$0+m g \\sin \\left(30^{\\circ}\\right)=\\frac{m v_p^2}{r}$</p>\n<p>$\\Rightarrow$ $\\mathrm{mg}\\left(\\frac{1}{2}\\right)=\\frac{\\mathrm{mv}_{\\mathrm{p}}^2}{\\mathrm{r}}$</p>\n<p>$\\Rightarrow$ $\\mathrm{v}_{\\mathrm{p}}^2=\\frac{\\mathrm{gr}}{2} \\ldots (i)$</p>\n<p>We need to find the vertical height of point P relative to the bottom point A .</p>\n<p>From bottom A to the centre, the height is r . And from the centre to point P , the vertical displacement is $\\mathrm{r} \\sin \\left(30^{\\circ}\\right)$.</p>\n<p>Total height h from A to $\\mathrm{P}=\\mathrm{h}=\\mathrm{r}+\\mathrm{r} \\sin \\left(30^{\\circ}\\right)=\\mathrm{r}+\\frac{\\mathrm{r}}{2}=\\frac{3 \\mathrm{r}}{2}$</p>\n<p>Applying law of conservation of energy between points A and P ,</p>\n<p>Total Mechanical Energy at $\\mathrm{A}=$ Total Mechanical Energy at P</p>\n<p>Let $\\mathrm{v}_{\\mathrm{A}}$ be the velocity at the bottom point. Taking point A as the reference for zero potential energy :</p>\n<p>$\\frac{1}{2} m v_{\\mathrm{A}}^2=\\frac{1}{2} m v_{\\mathrm{P}}^2+m g h$</p>\n<p>$\\Rightarrow$ $\\frac{v_A^2}{2}=\\frac{1}{2}\\left(\\frac{g r}{2}\\right)+g\\left(\\frac{3 r}{2}\\right)$</p>\n<p>$\\Rightarrow$ $\\frac{\\mathrm{v}_{\\mathrm{A}}^2}{2}=\\frac{\\mathrm{gr}}{4}+\\frac{3 \\mathrm{gr}}{2}$</p>\n<p>$\\Rightarrow$ $\\mathrm{v}_{\\mathrm{A}}^2=\\frac{\\mathrm{gr}}{2}+3 \\mathrm{gr}=\\frac{7}{2} \\mathrm{gr}$</p>\n<p>$\\Rightarrow$ $\\mathrm{v}_{\\mathrm{A}}=\\sqrt{\\frac{7}{2} \\mathrm{gr}}$</p>\n<p>The velocity at the bottom point A is $\\sqrt{\\frac{7}{2} \\mathrm{gr}}$. \n<br><br>Hence, the correct option is (A).</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "ml98p4vl": {
+  "id": "ml98p4vl",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-24th-january-evening-shift",
+  "paperTitle": "JEE Main 2026 (Online) 24th January Evening Shift",
+  "year": 2026,
+  "date": "2026-01-24T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Motion in a Straight Line",
+  "chapterId": "motion-in-a-straight-line",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Graph Based Problem",
+  "topicId": "graph-based-problem",
+  "concept": "Graph Based Problem",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>The velocity $(v)$ - Distance $(x)$ graph is shown in figure. Which graph represents acceleration(a) versus distance ( $x$ ) variation of this system?</p>\n<img src=\"img/3c0c31881cc12dbede42.webp\">",
+  "options": [
+   {
+    "id": "A",
+    "text": "<img src=\"img/9d914fba3dd1e6bee500.webp\">"
+   },
+   {
+    "id": "B",
+    "text": "<img src=\"img/e2091cf5d410dcce0be7.webp\">"
+   },
+   {
+    "id": "C",
+    "text": "<img src=\"img/f62aa0f3f41f7538eb5f.webp\">"
+   },
+   {
+    "id": "D",
+    "text": "<img src=\"img/271e3dc5658ad2f2d67f.webp\">"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>For the given graph shows a straight line with a negative slope and a positive y -intercept.</p>\n<p>We can represent this line using the standard equation for a straight line, $\\mathrm{y}=\\mathrm{mx}+\\mathrm{c}$ :</p>\n<p>$\\mathrm{v}=-\\mathrm{mx}+\\mathrm{v}_0$</p>\n<p>Where:</p>\n<ul>\n\n<li><p>1. $-m$ is the constant negative slope $(m>0)$.</p></li>\n\n<li><p>2. $\\mathrm{v}_0$ is the initial velocity at $\\mathrm{x}=0$ (the y -intercept).</p></li>\n\n</ul>\n<p>Acceleration a can be expressed in terms of velocity $v$ and position x using the following formula :</p>\n<p>$a=v \\frac{d v}{d x}$</p>\n<p>$\\Rightarrow$ $\\mathrm{a}=\\left(-\\mathrm{mx}+\\mathrm{v}_0\\right) \\frac{\\mathrm{d}}{\\mathrm{dx}}\\left[-\\mathrm{mx}+\\mathrm{v}_0\\right]$</p>\n<p>$\\Rightarrow$ $\\mathrm{a}=\\left(-\\mathrm{mx}+\\mathrm{v}_0\\right)[-\\mathrm{m}]$</p>\n<p>$\\Rightarrow$ $\\mathrm{a}=\\mathrm{m}^2 \\mathrm{x}-\\mathrm{mv}_0$</p>\n<p>The equation $\\mathrm{a}=\\mathrm{m}^2 \\mathrm{x}-\\mathrm{mv}_0$ (linear function of x ) is also the equation of a straight line ( $\\mathrm{y}=\\mathrm{MX}+\\mathrm{C}$ ) where,</p>\n<ul>\n\n<li><p>Slope, $\\mathrm{M}=\\mathrm{m}^2>0$. So the slope is positive.</p></li>\n\n<li><p>Intercept, $\\mathrm{C}=-\\mathrm{mv}_0$. Since both m and $\\mathrm{v}_0$ are positive values from our initial graph, the intercept is negative.</p></li>\n\n</ul>\n<p>So, the resulting graph is,</p>\n<p><img src=\"img/49248dc773e69733da48.webp\"></p>\n<p>Therefore, the correct graph representing the acceleration versus distance variation is option D.</p>\n<p>Hence, the correct option is (D).</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": [
+   "graph_based"
+  ]
+ },
+ "ml98p62r": {
+  "id": "ml98p62r",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-24th-january-evening-shift",
+  "paperTitle": "JEE Main 2026 (Online) 24th January Evening Shift",
+  "year": 2026,
+  "date": "2026-01-24T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Waves",
+  "chapterId": "waves",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Basic of Waves and Progressive Waves",
+  "topicId": "basic-of-waves-and-progressive-waves",
+  "concept": "Basic of Waves and Progressive Waves",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>A point source is kept at the center of a spherically enclosed detector. If the volume of the detector increased by 8 times, the intensity will</p> ",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>increase by 64 times</p> "
+   },
+   {
+    "id": "B",
+    "text": "<p>decrease by 4 times</p> "
+   },
+   {
+    "id": "C",
+    "text": "<p>decrease by 8 times</p> "
+   },
+   {
+    "id": "D",
+    "text": "<p>increase by 8 times</p>"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>The volume ( $V$ ) of a sphere of radius $R$ is given by the formula :</p>\n<p>$V=\\frac{4}{3} \\pi R^3$ .......(i)</p>\n<p>According to the problem, the volume increases by 8 times ( $\\mathrm{V}^{\\prime}=8 \\mathrm{~V}$ ) :</p>\n<p>$8 V=\\frac{4}{3} \\pi\\left(R^{\\prime}\\right)^3 \\ldots$(ii)</p>\n<p>$\\Rightarrow$ $8 \\times \\frac{4}{3} \\pi R^3=\\frac{4}{3} \\pi\\left(R^{\\prime}\\right)^3 \\Rightarrow R^{\\prime}=2 R$</p>\n<p>The intensity (I) of a point source (of power P) is the power spread over the surface area of the sphere. The formula for intensity is :</p>\n<p>$I=\\frac{P}{A}=\\frac{P}{4 \\pi R^2} \\Rightarrow I \\propto \\frac{1}{R^2}$</p>\n<p>Using the new radius $R^{\\prime}=2 R$ :</p>\n<p>$\\frac{\\mathrm{I}^{\\prime}}{\\mathrm{I}}=\\frac{\\left(1 / \\mathrm{R}^{\\prime 2}\\right)}{\\left(\\frac{1}{\\mathrm{R}^2}\\right)}=\\frac{\\mathrm{R}^2}{\\mathrm{R}^{\\prime 2}}=\\frac{\\mathrm{R}^2}{4 \\mathrm{R}^2}=\\frac{1}{4}$</p>\n<p>$\\Rightarrow$ $\\mathrm{I}^{\\prime}=\\frac{\\mathrm{I}}{4}$</p>\n<p>Therefore, when the volume of the spherical detector increases by 8 times, the intensity decreases by 4 times. Hence, the correct option is (B).</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ }
+}

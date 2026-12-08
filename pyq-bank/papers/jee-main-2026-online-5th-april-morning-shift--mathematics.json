@@ -1,0 +1,1272 @@
+{
+ "mnswhwzy": {
+  "id": "mnswhwzy",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-5th-april-morning-shift",
+  "paperTitle": "JEE Main 2026 (Online) 5th April Morning Shift",
+  "year": 2026,
+  "date": "2026-04-05T03:30:00.000Z",
+  "shift": "1",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Complex Numbers",
+  "chapterId": "complex-numbers",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Algebra of Complex Numbers",
+  "topicId": "algebra-of-complex-numbers",
+  "concept": "Algebra of Complex Numbers",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $a, b \\in \\mathbb{C}$. Let $\\alpha, \\beta$ be the roots of the equation $x^2+a x+b=0$. If $\\beta-\\alpha=\\sqrt{11}$ and $\\beta^2-\\alpha^2=3 i \\sqrt{11}$, then $\\left(\\beta^3-\\alpha^3\\right)^2$ is equal to:</p> ",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>160</p> "
+   },
+   {
+    "id": "B",
+    "text": "<p>176</p> "
+   },
+   {
+    "id": "C",
+    "text": "<p>194</p> "
+   },
+   {
+    "id": "D",
+    "text": "<p>187</p>"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Given:</p>\n<ul>\n<li><p>$\\alpha,\\beta$ are roots of $x^2+ax+b=0$</p></li>\n<li><p>$\\beta-\\alpha=\\sqrt{11}$</p></li>\n<li><p>$\\beta^2-\\alpha^2=3i\\sqrt{11}$</p></li>\n</ul>\n<p>We have to find $\\left(\\beta^3-\\alpha^3\\right)^2$.</p>\n<p>Now,</p>\n<p>$\\beta^2-\\alpha^2=(\\beta-\\alpha)(\\beta+\\alpha)$</p>\n<p>Substituting the given values,</p>\n<p>$3i\\sqrt{11}=\\sqrt{11}(\\beta+\\alpha)$</p>\n<p>Since $\\sqrt{11}\\neq 0$, we get</p>\n<p>$\\beta+\\alpha=3i$</p>\n<p>Now use the identity</p>\n<p>$\\beta^3-\\alpha^3=(\\beta-\\alpha)(\\beta^2+\\alpha\\beta+\\alpha^2)$</p>\n<p>So first let us find $\\beta^2+\\alpha\\beta+\\alpha^2$.</p>\n<p>We know</p>\n<p>$(\\beta+\\alpha)^2=\\beta^2+\\alpha^2+2\\alpha\\beta$</p>\n<p>Also,</p>\n<p>$\\alpha\\beta=\\frac{(\\alpha+\\beta)^2-(\\beta-\\alpha)^2}{4}$</p>\n<p>Substitute the values:</p>\n<p>$\\alpha+\\beta=3i,\\qquad \\beta-\\alpha=\\sqrt{11}$</p>\n<p>Thus,</p>\n<p>$\\alpha\\beta=\\frac{(3i)^2-(\\sqrt{11})^2}{4} =\\frac{-9-11}{4} =\\frac{-20}{4} =-5$</p>\n<p>Now,</p>\n<p>$\\alpha^2+\\beta^2=(\\alpha+\\beta)^2-2\\alpha\\beta$</p>\n<p>So,</p>\n<p>$\\alpha^2+\\beta^2=(3i)^2-2(-5)=-9+10=1$</p>\n<p>Hence,</p>\n<p>$\\beta^2+\\alpha\\beta+\\alpha^2=1+(-5)=-4$</p>\n<p>Therefore,</p>\n<p>$\\beta^3-\\alpha^3=(\\beta-\\alpha)(\\beta^2+\\alpha\\beta+\\alpha^2) =\\sqrt{11}\\cdot(-4) =-4\\sqrt{11}$</p>\n<p>Now square it:</p>\n<p>$\\left(\\beta^3-\\alpha^3\\right)^2=\\left(-4\\sqrt{11}\\right)^2=16\\cdot 11=176$</p>\n<p>So the correct answer is:</p>\n<p>$\\boxed{176}$</p>\n<p>Hence, Option B is correct.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mnswhpsf": {
+  "id": "mnswhpsf",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-5th-april-morning-shift",
+  "paperTitle": "JEE Main 2026 (Online) 5th April Morning Shift",
+  "year": 2026,
+  "date": "2026-04-05T03:30:00.000Z",
+  "shift": "1",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Sequences and Series",
+  "chapterId": "sequences-and-series",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Arithmetic Progression (A.P)",
+  "topicId": "arithmetic-progression-a-p",
+  "concept": "Arithmetic Progression (A.P)",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let the sum of the first $n$ terms of an A.P. be $3 n^2+5 n$. Then the sum of squares of the first 10 terms of the A.P. is:</p> ",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>10220</p> "
+   },
+   {
+    "id": "B",
+    "text": "<p>12860</p> "
+   },
+   {
+    "id": "C",
+    "text": "<p>15220</p> "
+   },
+   {
+    "id": "D",
+    "text": "<p>19780</p>"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Given,</p>\n<p>$S_n = 3n^2 + 5n$</p>\n<p>where $S_n$ is the sum of the first $n$ terms of the A.P.</p>\n<p>To get the $n$ th term, we use</p>\n<p>$a_n = S_n - S_{n-1}$</p>\n<p>So,</p>\n<p>$S_{n-1} = 3(n-1)^2 + 5(n-1)$</p>\n<p>$= 3(n^2 - 2n + 1) + 5n - 5$</p>\n<p>$= 3n^2 - 6n + 3 + 5n - 5$</p>\n<p>$= 3n^2 - n - 2$</p>\n<p>Now,</p>\n<p>$a_n = (3n^2 + 5n) - (3n^2 - n - 2)$</p>\n<p>$a_n = 6n + 2$</p>\n<p>So the terms of the A.P. are:</p>\n<p>$8,\\ 14,\\ 20,\\dots$</p>\n<p>Now we need the sum of squares of the first $10$ terms:</p>\n<p>$\\sum_{n=1}^{10} (6n+2)^2$</p>\n<p>Expand:</p>\n<p>$(6n+2)^2 = 36n^2 + 24n + 4$</p>\n<p>So,</p>\n<p>$\\sum_{n=1}^{10} (6n+2)^2 = 36\\sum_{n=1}^{10} n^2 + 24\\sum_{n=1}^{10} n + 4\\sum_{n=1}^{10} 1$</p>\n<p>Now use the standard sums:</p>\n<p>$\\sum_{n=1}^{10} n^2 = \\frac{10 \\cdot 11 \\cdot 21}{6} = 385$</p>\n<p>$\\sum_{n=1}^{10} n = \\frac{10 \\cdot 11}{2} = 55$</p>\n<p>$\\sum_{n=1}^{10} 1 = 10$</p>\n<p>Substitute:</p>\n<p>$36(385) + 24(55) + 4(10)$</p>\n<p>$= 13860 + 1320 + 40$</p>\n<p>$= 15220$</p>\n<p>So the correct answer is</p>\n<p>$\\boxed{15220}$</p>\n<p>Option C</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mnswhvv2": {
+  "id": "mnswhvv2",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-5th-april-morning-shift",
+  "paperTitle": "JEE Main 2026 (Online) 5th April Morning Shift",
+  "year": 2026,
+  "date": "2026-04-05T03:30:00.000Z",
+  "shift": "1",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Sequences and Series",
+  "chapterId": "sequences-and-series",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Summation of Series",
+  "topicId": "summation-of-series",
+  "concept": "Summation of Series",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>$\\sum_{n=1}^{10}\\left(\\frac{528}{n(n+1)(n+2)}\\right)$ is equal to:</p> ",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>65</p> "
+   },
+   {
+    "id": "B",
+    "text": "<p>130</p> "
+   },
+   {
+    "id": "C",
+    "text": "<p>220</p> "
+   },
+   {
+    "id": "D",
+    "text": "<p>440</p>"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$ S=\\sum_{n=1}^{10}\\frac{528}{n(n+1)(n+2)} $</p>\n<p>We will simplify the general term using partial fractions.</p>\n<h2>Step 1: Use the standard identity</h2>\n<p>$ \\frac{1}{n(n+1)(n+2)}=\\frac{1}{2}\\left(\\frac{1}{n(n+1)}-\\frac{1}{(n+1)(n+2)}\\right) $</p>\n<p>So,</p>\n<p>$ \\frac{528}{n(n+1)(n+2)} =528\\cdot \\frac{1}{2}\\left(\\frac{1}{n(n+1)}-\\frac{1}{(n+1)(n+2)}\\right) $</p>\n<p>$ =264\\left(\\frac{1}{n(n+1)}-\\frac{1}{(n+1)(n+2)}\\right) $</p>\n<p>Hence,</p>\n<p>$ S=264\\sum_{n=1}^{10}\\left(\\frac{1}{n(n+1)}-\\frac{1}{(n+1)(n+2)}\\right) $</p>\n<h2>Step 2: Write a few terms</h2>\n<p>$ S=264\\Bigg[\\left(\\frac{1}{1\\cdot 2}-\\frac{1}{2\\cdot 3}\\right) +\\left(\\frac{1}{2\\cdot 3}-\\frac{1}{3\\cdot 4}\\right) +\\left(\\frac{1}{3\\cdot 4}-\\frac{1}{4\\cdot 5}\\right) +\\cdots +\\left(\\frac{1}{10\\cdot 11}-\\frac{1}{11\\cdot 12}\\right)\\Bigg] $</p>\n<p>Now the middle terms cancel out telescopically.</p>\n<p>So we get</p>\n<p>$ S=264\\left(\\frac{1}{1\\cdot 2}-\\frac{1}{11\\cdot 12}\\right) $</p>\n<p>$ S=264\\left(\\frac{1}{2}-\\frac{1}{132}\\right) $</p>\n<p>Take LCM:</p>\n<p>$ \\frac{1}{2}=\\frac{66}{132} $</p>\n<p>So,</p>\n<p>$ \\frac{1}{2}-\\frac{1}{132}=\\frac{66-1}{132}=\\frac{65}{132} $</p>\n<p>Therefore,</p>\n<p>$ S=264\\cdot \\frac{65}{132} $</p>\n<p>$ S=2\\cdot 65=130 $</p>\n<p>$ \\boxed{130} $</p>\n<p>So, the correct option is <strong>Option B</strong>.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mnswhx0t": {
+  "id": "mnswhx0t",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-5th-april-morning-shift",
+  "paperTitle": "JEE Main 2026 (Online) 5th April Morning Shift",
+  "year": 2026,
+  "date": "2026-04-05T03:30:00.000Z",
+  "shift": "1",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Binomial Theorem",
+  "chapterId": "binomial-theorem",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "General Term",
+  "topicId": "general-term",
+  "concept": "General Term",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>If the sum of the coefficients of $x^7$ and $x^{14}$ in the expansion of $\\left(\\frac{1}{x^3}-x^4\\right)^n, x \\neq 0$, is zero, then the value of $n$ is $\\_\\_\\_\\_$ .</p>",
+  "options": [],
+  "correct": [],
+  "answer": "21",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 21
+  },
+  "solution": "<p>For  </p>\n<p>$\\left(\\frac{1}{x^3}-x^4\\right)^n = \\left(x^{-3}-x^4\\right)^n,$</p>\n<p>let us write the general term in the expansion.</p>\n<p>The general term is</p>\n<p>$T_{r+1}=\\binom{n}{r}(x^{-3})^{\\,n-r}(-x^4)^r$</p>\n<p>$=\\binom{n}{r}(-1)^r x^{-3(n-r)}x^{4r}$</p>\n<p>$=\\binom{n}{r}(-1)^r x^{-3n+3r+4r}$</p>\n<p>$=\\binom{n}{r}(-1)^r x^{-3n+7r}.$</p>\n<p>So, the coefficient of $x^k$ comes from the term for which</p>\n<p>$-3n+7r=k.$</p>\n<p>Now find the coefficients of $x^7$ and $x^{14}$.</p>\n<p>For $x^7$:</p>\n<p>$-3n+7r=7$</p>\n<p>$7r=3n+7$</p>\n<p>$r=\\frac{3n+7}{7}.$</p>\n<p>For $x^{14}$:</p>\n<p>$-3n+7r=14$</p>\n<p>$7r=3n+14$</p>\n<p>$r=\\frac{3n+14}{7}.$</p>\n<p>Since $r$ must be an integer, $3n+7$ and $3n+14$ must both be divisible by $7$.</p>\n<p>Now,</p>\n<p>$3n+7\\equiv 0 \\pmod{7} \\Rightarrow 3n\\equiv 0 \\pmod{7}.$</p>\n<p>Since $3$ and $7$ are coprime,</p>\n<p>$n\\equiv 0 \\pmod{7}.$</p>\n<p>So let</p>\n<p>$n=7m.$</p>\n<p>Then the two corresponding values of $r$ are</p>\n<p>For $x^7$:</p>\n<p>$r_1=\\frac{3(7m)+7}{7}=3m+1.$</p>\n<p>For $x^{14}$:</p>\n<p>$r_2=\\frac{3(7m)+14}{7}=3m+2.$</p>\n<p>Hence the coefficients are</p>\n<p>$\\binom{n}{3m+1}(-1)^{3m+1} \\quad \\text{and} \\quad \\binom{n}{3m+2}(-1)^{3m+2}.$</p>\n<p>Their sum is zero, so</p>\n<p>$\\binom{n}{3m+1}(-1)^{3m+1}+\\binom{n}{3m+2}(-1)^{3m+2}=0.$</p>\n<p>Taking common sign,</p>\n<p>$-\\binom{n}{3m+1}+\\binom{n}{3m+2}=0$</p>\n<p>or</p>\n<p>$\\binom{n}{3m+2}=\\binom{n}{3m+1}.$</p>\n<p>Using the NCERT result:</p>\n<p>$\\binom{n}{r}=\\binom{n}{r+1} \\Rightarrow r+1=\\frac{n}{2}$</p>\n<p>or equivalently,</p>\n<p>$2r+1=n.$</p>\n<p>Here,</p>\n<p>$r=3m+1.$</p>\n<p>So,</p>\n<p>$2(3m+1)+1=7m$</p>\n<p>$6m+2+1=7m$</p>\n<p>$6m+3=7m$</p>\n<p>$m=3.$</p>\n<p>Therefore,</p>\n<p>$n=7m=21.$</p>\n<p>Hence, the value of $n$ is</p>\n<p>$\\boxed{21}.$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mnswhxut": {
+  "id": "mnswhxut",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-5th-april-morning-shift",
+  "paperTitle": "JEE Main 2026 (Online) 5th April Morning Shift",
+  "year": 2026,
+  "date": "2026-04-05T03:30:00.000Z",
+  "shift": "1",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Matrices and Determinants",
+  "chapterId": "matrices-and-determinants",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Adjoint of a Matrix",
+  "topicId": "adjoint-of-a-matrix",
+  "concept": "Adjoint of a Matrix",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let A be a $3 \\times 3$ matrix such that</p>\n<p>$\\mathrm{A}^{\\mathrm{T}}\\left[\\begin{array}{l} 1 \\\\ 0 \\\\ 1 \\end{array}\\right]=\\left[\\begin{array}{l} 5 \\\\ 2 \\\\ 2 \\end{array}\\right], \\mathrm{A}^{\\mathrm{T}}\\left[\\begin{array}{l} 0 \\\\ 0 \\\\ 1 \\end{array}\\right]=\\left[\\begin{array}{l} 3 \\\\ 1 \\\\ 1 \\end{array}\\right], \\mathrm{A}\\left[\\begin{array}{l} 1 \\\\ 0 \\\\ 1 \\end{array}\\right]=\\left[\\begin{array}{l} 3 \\\\ 4 \\\\ 4 \\end{array}\\right] \\text { and } \\mathrm{A}\\left[\\begin{array}{l} 0 \\\\ 0 \\\\ 1 \\end{array}\\right]=\\left[\\begin{array}{l} 1 \\\\ 3 \\\\ 1 \\end{array}\\right] .$</p>\n<p>If $\\operatorname{det}(A)=1$, then $\\operatorname{det}\\left(\\operatorname{adj}\\left(A^2+A\\right)\\right)$ is equal to:</p> ",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>16</p> "
+   },
+   {
+    "id": "B",
+    "text": "<p>25</p> "
+   },
+   {
+    "id": "C",
+    "text": "<p>49</p> "
+   },
+   {
+    "id": "D",
+    "text": "<p>64</p>"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Let</p>\n<p>$u=\\begin{bmatrix}1\\\\0\\\\1\\end{bmatrix}, \\qquad v=\\begin{bmatrix}0\\\\0\\\\1\\end{bmatrix}$</p>\n<p>We are given</p>\n<p>$A^T u=\\begin{bmatrix}5\\\\2\\\\2\\end{bmatrix}, \\qquad A^T v=\\begin{bmatrix}3\\\\1\\\\1\\end{bmatrix}$</p>\n<p>and</p>\n<p>$ Au=\\begin{bmatrix}3\\\\4\\\\4\\end{bmatrix}, \\qquad Av=\\begin{bmatrix}1\\\\3\\\\1\\end{bmatrix}$</p>\n<p>We have to find</p>\n<p>$\\det\\left(\\operatorname{adj}(A^2+A)\\right)$</p>\n<p>given that</p>\n<p>$\\det(A)=1$</p>\n\n<h3>Step 1: Use the relation $A(u-v)$</h3>\n<p>First note that</p>\n<p>$u-v=\\begin{bmatrix}1\\\\0\\\\1\\end{bmatrix}-\\begin{bmatrix}0\\\\0\\\\1\\end{bmatrix} =\\begin{bmatrix}1\\\\0\\\\0\\end{bmatrix}$</p>\n<p>So,</p>\n<p>$A\\begin{bmatrix}1\\\\0\\\\0\\end{bmatrix}=A(u-v)=Au-Av$</p>\n<p>Now,</p>\n<p>$ Au-Av= \\begin{bmatrix}3\\\\4\\\\4\\end{bmatrix}- \\begin{bmatrix}1\\\\3\\\\1\\end{bmatrix} = \\begin{bmatrix}2\\\\1\\\\3\\end{bmatrix}$</p>\n<p>Hence the first column of $A$ is</p>\n<p>$A\\begin{bmatrix}1\\\\0\\\\0\\end{bmatrix} = \\begin{bmatrix}2\\\\1\\\\3\\end{bmatrix}$</p>\n<p>Also, since</p>\n<p>$A\\begin{bmatrix}0\\\\0\\\\1\\end{bmatrix} = \\begin{bmatrix}1\\\\3\\\\1\\end{bmatrix}$</p>\n<p>the third column of $A$ is</p>\n<p>$\\begin{bmatrix}1\\\\3\\\\1\\end{bmatrix}$</p>\n<p>Now use</p>\n<p>$A\\begin{bmatrix}1\\\\0\\\\1\\end{bmatrix} = A\\begin{bmatrix}1\\\\0\\\\0\\end{bmatrix} + A\\begin{bmatrix}0\\\\0\\\\1\\end{bmatrix}$</p>\n<p>which gives</p>\n<p>$\\begin{bmatrix}3\\\\4\\\\4\\end{bmatrix} = \\begin{bmatrix}2\\\\1\\\\3\\end{bmatrix} + \\begin{bmatrix}1\\\\3\\\\1\\end{bmatrix}$</p>\n<p>This is consistent.</p>\n<p>So let</p>\n<p>$A= \\begin{bmatrix} 2 & a & 1\\\\ 1 & b & 3\\\\ 3 & c & 1 \\end{bmatrix}$</p>\n<p>Now use $\\det(A)=1$.</p>\n\n<h3>Step 2: Find the second column using determinant</h3>\n<p>Compute determinant:</p>\n<p>$\\det(A)= \\begin{vmatrix} 2 & a & 1\\\\ 1 & b & 3\\\\ 3 & c & 1 \\end{vmatrix}$</p>\n<p>Expanding along the first row,</p>\n<p>$\\det(A)=2\\begin{vmatrix}b&3\\\\ c&1\\end{vmatrix} -a\\begin{vmatrix}1&3\\\\ 3&1\\end{vmatrix} +1\\begin{vmatrix}1&b\\\\ 3&c\\end{vmatrix}$</p>\n<p>$=2(b-3c)-a(1-9)+(c-3b)$</p>\n<p>$=2b-6c+8a+c-3b$</p>\n<p>$=8a-b-5c$</p>\n<p>Given $\\det(A)=1$,</p>\n<p>$8a-b-5c=1$</p>\n<p>But we still need more information. For that use the conditions involving $A^T$.</p>\n\n<h3>Step 3: Use transpose conditions</h3>\n<p>Since</p>\n<p>$A^T\\begin{bmatrix}0\\\\0\\\\1\\end{bmatrix} = \\begin{bmatrix}3\\\\1\\\\1\\end{bmatrix}$</p>\n<p>this means the third column of $A^T$ is $\\begin{bmatrix}3\\\\1\\\\1\\end{bmatrix}$, so the third row of $A$ is</p>\n<p>$\\begin{bmatrix}3&1&1\\end{bmatrix}$</p>\n<p>Thus,</p>\n<p>$c=1$</p>\n<p>Now $A$ becomes</p>\n<p>$A= \\begin{bmatrix} 2 & a & 1\\\\ 1 & b & 3\\\\ 3 & 1 & 1 \\end{bmatrix}$</p>\n<p>Next, use</p>\n<p>$A^T\\begin{bmatrix}1\\\\0\\\\1\\end{bmatrix} = \\begin{bmatrix}5\\\\2\\\\2\\end{bmatrix}$</p>\n<p>But</p>\n<p>$A^T\\begin{bmatrix}1\\\\0\\\\1\\end{bmatrix} = A^T\\begin{bmatrix}1\\\\0\\\\0\\end{bmatrix} + A^T\\begin{bmatrix}0\\\\0\\\\1\\end{bmatrix}$</p>\n<p>Now $A^T\\begin{bmatrix}1\\\\0\\\\0\\end{bmatrix}$ is the first column of $A^T$, i.e. the first row of $A$, which is</p>\n<p>$\\begin{bmatrix}2\\\\a\\\\1\\end{bmatrix}$</p>\n<p>And</p>\n<p>$A^T\\begin{bmatrix}0\\\\0\\\\1\\end{bmatrix} = \\begin{bmatrix}3\\\\1\\\\1\\end{bmatrix}$</p>\n<p>Therefore,</p>\n<p>$\\begin{bmatrix}2\\\\a\\\\1\\end{bmatrix} + \\begin{bmatrix}3\\\\1\\\\1\\end{bmatrix} = \\begin{bmatrix}5\\\\2\\\\2\\end{bmatrix}$</p>\n<p>So,</p>\n<p>$\\begin{bmatrix}5\\\\a+1\\\\2\\end{bmatrix} = \\begin{bmatrix}5\\\\2\\\\2\\end{bmatrix}$</p>\n<p>Hence,</p>\n<p>$a=1$</p>\n<p>Now use $\\det(A)=1$:</p>\n<p>$8a-b-5c=1$</p>\n<p>with $a=1,\\ c=1$,</p>\n<p>$8-b-5=1$</p>\n<p>$3-b=1$</p>\n<p>$b=2$</p>\n<p>Thus,</p>\n<p>$A= \\begin{bmatrix} 2&1&1\\\\ 1&2&3\\\\ 3&1&1 \\end{bmatrix}$</p>\n\n<h3>Step 4: Find $A^2+A$</h3>\n<p>First compute $A^2$:</p>\n<p>$A^2= \\begin{bmatrix} 2&1&1\\\\ 1&2&3\\\\ 3&1&1 \\end{bmatrix} \\begin{bmatrix} 2&1&1\\\\ 1&2&3\\\\ 3&1&1 \\end{bmatrix}$</p>\n<p>Multiplying row by column:</p>\n<p>$A^2= \\begin{bmatrix} 8&5&6\\\\ 13&8&10\\\\ 10&6&7 \\end{bmatrix}$</p>\n<p>So,</p>\n<p>$A^2+A= \\begin{bmatrix} 8&5&6\\\\ 13&8&10\\\\ 10&6&7 \\end{bmatrix} + \\begin{bmatrix} 2&1&1\\\\ 1&2&3\\\\ 3&1&1 \\end{bmatrix} = \\begin{bmatrix} 10&6&7\\\\ 14&10&13\\\\ 13&7&8 \\end{bmatrix}$</p>\n\n<h3>Step 5: Use determinant property</h3>\n<p>For a $3\\times 3$ matrix $M$,</p>\n<p>$\\det(\\operatorname{adj} M)=\\det(M)^{3-1}=\\det(M)^2$</p>\n<p>So we first find</p>\n<p>$\\det(A^2+A)$</p>\n<p>Now,</p>\n<p>$A^2+A=A(A+I)$</p>\n<p>Hence,</p>\n<p>$\\det(A^2+A)=\\det(A)\\det(A+I)$</p>\n<p>Given $\\det(A)=1$, so</p>\n<p>$\\det(A^2+A)=\\det(A+I)$</p>\n<p>Now</p>\n<p>$A+I= \\begin{bmatrix} 3&1&1\\\\ 1&3&3\\\\ 3&1&2 \\end{bmatrix}$</p>\n<p>Its determinant is</p>\n<p>$\\det(A+I)= \\begin{vmatrix} 3&1&1\\\\ 1&3&3\\\\ 3&1&2 \\end{vmatrix}$</p>\n<p>Expanding along the first row:</p>\n<p>$=3\\begin{vmatrix}3&3\\\\1&2\\end{vmatrix} -1\\begin{vmatrix}1&3\\\\3&2\\end{vmatrix} +1\\begin{vmatrix}1&3\\\\3&1\\end{vmatrix}$</p>\n<p>$=3(6-3)-(2-9)+(1-9)$</p>\n<p>$=3\\cdot 3-(-7)-8$</p>\n<p>$=9+7-8=8$</p>\n<p>So,</p>\n<p>$\\det(A^2+A)=8$</p>\n<p>Therefore,</p>\n<p>$\\det(\\operatorname{adj}(A^2+A))=\\det(A^2+A)^2=8^2=64$</p>\n\n<h3>Final Answer</h3>\n<p>$\\boxed{64}$</p>\n<p>So, the correct option is <strong>D</strong>.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mnswhve2": {
+  "id": "mnswhve2",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-5th-april-morning-shift",
+  "paperTitle": "JEE Main 2026 (Online) 5th April Morning Shift",
+  "year": 2026,
+  "date": "2026-04-05T03:30:00.000Z",
+  "shift": "1",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Matrices and Determinants",
+  "chapterId": "matrices-and-determinants",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Solutions of System of Linear Equations in Two or Three Variables using Determinants and Matrices",
+  "topicId": "solutions-of-system-of-linear-equations-in-two-or-three-variables-using-determinants-and-matrices",
+  "concept": "Solutions of System of Linear Equations in Two or Three Variables using Determinants and Matrices",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Consider the system of linear equations in $x, y, z$ :</p>\n<p>$\\begin{aligned} & x+2 y+t z=0 \\\\ & 6 x+y+5 t z=0 \\\\ & 3 x+t^2 y+f(t) z=0 \\end{aligned}$</p>\n<p>where $f: \\mathbb{R} \\rightarrow \\mathbb{R}$ is a differentiable function. If this system has infinitely many solutions for all $t \\in \\mathbb{R}$, then $f$</p> ",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>is a constant function</p> "
+   },
+   {
+    "id": "B",
+    "text": "<p>is strictly increasing on $\\mathbb{R}$</p> "
+   },
+   {
+    "id": "C",
+    "text": "<p>is strictly decreasing on $R$</p> "
+   },
+   {
+    "id": "D",
+    "text": "<p>has two critical points</p>"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>For a homogeneous system of three linear equations in $x,y,z$ to have infinitely many solutions, the coefficient matrix must be singular for every $t \\in \\mathbb{R}$.</p>\n<p>So, we form the coefficient matrix:</p>\n<p>$A= \\begin{pmatrix} 1 & 2 & t\\\\ 6 & 1 & 5t\\\\ 3 & t^2 & f(t) \\end{pmatrix}$</p>\n<p>Since the system has infinitely many solutions for all $t$, we must have</p>\n<p>$\\det(A)=0 \\quad \\text{for all } t \\in \\mathbb{R}.$</p>\n<p>Now compute the determinant.</p>\n<p>$\\det(A)= \\begin{vmatrix} 1 & 2 & t\\\\ 6 & 1 & 5t\\\\ 3 & t^2 & f(t) \\end{vmatrix}$</p>\n<p>Expanding along the first row,</p>\n<p>$\\det(A)= 1\\begin{vmatrix}1&5t\\\\ t^2&f(t)\\end{vmatrix} -2\\begin{vmatrix}6&5t\\\\ 3&f(t)\\end{vmatrix} +t\\begin{vmatrix}6&1\\\\ 3&t^2\\end{vmatrix}$</p>\n<p>Now evaluate each minor:</p>\n<p>$\\begin{vmatrix}1&5t\\\\ t^2&f(t)\\end{vmatrix} = f(t)-5t^3$</p>\n<p>$\\begin{vmatrix}6&5t\\\\ 3&f(t)\\end{vmatrix} = 6f(t)-15t$</p>\n<p>$\\begin{vmatrix}6&1\\\\ 3&t^2\\end{vmatrix} = 6t^2-3$</p>\n<p>So,</p>\n<p>$\\det(A)=\\big(f(t)-5t^3\\big)-2\\big(6f(t)-15t\\big)+t(6t^2-3)$</p>\n<p>$= f(t)-5t^3-12f(t)+30t+6t^3-3t$</p>\n<p>$= -11f(t)+t^3+27t$</p>\n<p>Since this is zero for all $t$,</p>\n<p>$-11f(t)+t^3+27t=0$</p>\n<p>Hence,</p>\n<p>$f(t)=\\frac{t^3+27t}{11}$</p>\n<p>Now differentiate:</p>\n<p>$f'(t)=\\frac{3t^2+27}{11} =\\frac{3(t^2+9)}{11}$</p>\n<p>Since $t^2+9>0$ for all $t\\in\\mathbb{R}$, we get</p>\n<p>$f'(t)>0 \\quad \\text{for all } t\\in\\mathbb{R}.$</p>\n<p>Therefore, $f$ is strictly increasing on $\\mathbb{R}$.</p>\n<p>Hence, the correct option is:</p>\n<p>$\\boxed{\\text{Option B}}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mnswhtbb": {
+  "id": "mnswhtbb",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-5th-april-morning-shift",
+  "paperTitle": "JEE Main 2026 (Online) 5th April Morning Shift",
+  "year": 2026,
+  "date": "2026-04-05T03:30:00.000Z",
+  "shift": "1",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "3D Geometry",
+  "chapterId": "3d-geometry",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Lines in Space",
+  "topicId": "lines-in-space",
+  "concept": "Lines in Space",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>The square of the distance of the point $\\mathrm{P}(5,6,7)$ from the line $\\frac{x-2}{2}=\\frac{y-5}{3}=\\frac{z-2}{4}$ is equal to:</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>3</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>5</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>6</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>8</p>"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Write the given line in vector form.</p>\n<p>From  </p>\n<p>$\\frac{x-2}{2}=\\frac{y-5}{3}=\\frac{z-2}{4},$</p>\n<p>a point on the line is  </p>\n<p>$A(2,5,2)$</p>\n<p>and its direction vector is  </p>\n<p>$\\vec{b} = 2\\hat{i}+3\\hat{j}+4\\hat{k}.$</p>\n<p>Given point is  </p>\n<p>$P(5,6,7).$</p>\n<p>Now,</p>\n<p>$\\overrightarrow{AP} = (5-2)\\hat{i}+(6-5)\\hat{j}+(7-2)\\hat{k} = 3\\hat{i}+\\hat{j}+5\\hat{k}.$</p>\n<p>The distance $d$ of point $P$ from the line is given by</p>\n<p>$d = \\frac{|\\overrightarrow{AP}\\times \\vec{b}|}{|\\vec{b}|}.$</p>\n<p>Since we need the square of the distance,</p>\n<p>$d^2=\\frac{|\\overrightarrow{AP}\\times \\vec{b}|^2}{|\\vec{b}|^2}.$</p>\n<p>Now calculate the cross product:</p>\n<p>$\\overrightarrow{AP}\\times \\vec{b} = \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k}\\\\ 3 & 1 & 5\\\\ 2 & 3 & 4 \\end{vmatrix}$</p>\n<p>$= \\hat{i}(1\\cdot 4-5\\cdot 3)-\\hat{j}(3\\cdot 4-5\\cdot 2)+\\hat{k}(3\\cdot 3-1\\cdot 2)$</p>\n<p>$= \\hat{i}(4-15)-\\hat{j}(12-10)+\\hat{k}(9-2)$</p>\n<p>$= -11\\hat{i}-2\\hat{j}+7\\hat{k}.$</p>\n<p>So,</p>\n<p>$|\\overrightarrow{AP}\\times \\vec{b}|^2 = (-11)^2+(-2)^2+7^2 = 121+4+49=174.$</p>\n<p>Also,</p>\n<p>$|\\vec{b}|^2 = 2^2+3^2+4^2=4+9+16=29.$</p>\n<p>Therefore,</p>\n<p>$d^2=\\frac{174}{29}=6.$</p>\n<p>So, the square of the distance is  </p>\n<p>$\\boxed{6}$</p>\n<p>Hence, the correct option is <strong>Option C</strong>.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mnswhuiy": {
+  "id": "mnswhuiy",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-5th-april-morning-shift",
+  "paperTitle": "JEE Main 2026 (Online) 5th April Morning Shift",
+  "year": 2026,
+  "date": "2026-04-05T03:30:00.000Z",
+  "shift": "1",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "3D Geometry",
+  "chapterId": "3d-geometry",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Lines in Space",
+  "topicId": "lines-in-space",
+  "concept": "Lines in Space",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>$\\vec{r}=(\\hat{i}+\\hat{j}-\\hat{k})+\\lambda(a \\hat{i}-\\hat{j}), a \\neq 0$ and $\\vec{r}=(4 \\hat{i}-\\hat{k})+\\mu(2 \\hat{i}+a \\hat{k})$ from the origin is :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>5</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>10</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>17</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>26</p>"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>For the first line, the equation is:</p>\n<p>$\\vec{r}_1 = (\\hat{i} + \\hat{j} - \\hat{k}) + \\lambda(a \\hat{i} - \\hat{j})$</p>\n<p>We can group the components along the $\\hat{i}$, $\\hat{j}$, and $\\hat{k}$ directions:</p>\n<p>$\\vec{r}_1 = (1 + a\\lambda)\\hat{i} + (1 - \\lambda)\\hat{j} - \\hat{k}$</p>\n<p>For the second line, the equation is:</p>\n<p>$\\vec{r}_2 = (4 \\hat{i} - \\hat{k}) + \\mu(2 \\hat{i} + a \\hat{k})$</p>\n<p>Grouping the components similarly:</p>\n<p>$\\vec{r}_2 = (4 + 2\\mu)\\hat{i} + 0\\hat{j} + (a\\mu - 1)\\hat{k}$</p>\n<p>If the two lines intersect, there must be a common point. This means that for some value of $\\lambda$ and $\\mu$, their position vectors will be exactly the same. We can find this by equating the corresponding components of $\\vec{r}_1$ and $\\vec{r}_2$:</p>\n<ol>\n<li>Equating the $\\hat{j}$ components:</li>\n</ol>\n<p>$1 - \\lambda = 0$</p>\n<p>$\\lambda = 1$</p>\n<ol start=\"2\">\n<li>Equating the $\\hat{k}$ components:</li>\n</ol>\n<p>$-1 = a\\mu - 1$</p>\n<p>$a\\mu = 0$</p>\n<p>Since the question specifies that $a \\neq 0$, it must be true that $\\mu = 0$.</p>\n<ol start=\"3\">\n<li>Equating the $\\hat{i}$ components:</li>\n</ol>\n<p>$1 + a\\lambda = 4 + 2\\mu$</p>\n<p>Now, substitute the values of $\\lambda = 1$ and $\\mu = 0$ into this equation:</p>\n<p>$1 + a(1) = 4 + 2(0)$</p>\n<p>$1 + a = 4$</p>\n<p>$a = 3$</p>\n<p>Now that we have $\\mu = 0$ (and $\\lambda = 1$), we can substitute either of these back into the respective line equations to find the position vector of the point of intersection. Let us use the second line's equation by substituting $\\mu = 0$:</p>\n<p>$\\vec{r} = (4 + 2(0))\\hat{i} + (3(0) - 1)\\hat{k}$</p>\n<p>$\\vec{r} = 4\\hat{i} - \\hat{k}$</p>\n<p>So, the coordinates of the point of intersection are $(4, 0, -1)$.</p>\n<p>Next, we calculate the distance $d$ of this point of intersection from the origin $(0,0,0)$ using the distance formula:</p>\n<p>$d = \\sqrt{x^2 + y^2 + z^2}$</p>\n<p>$d = \\sqrt{(4)^2 + (0)^2 + (-1)^2}$</p>\n<p>$d = \\sqrt{16 + 0 + 1}$</p>\n<p>$d = \\sqrt{17}$</p>\n<p>Looking at the given options, the problem asks for the square of the distance from the origin. </p>\n<p>The square of the distance is:</p>\n<p>$d^2 = (\\sqrt{17})^2 = 17$</p>\n<p>Therefore, the correct choice is Option C.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mnswhwf6": {
+  "id": "mnswhwf6",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-5th-april-morning-shift",
+  "paperTitle": "JEE Main 2026 (Online) 5th April Morning Shift",
+  "year": 2026,
+  "date": "2026-04-05T03:30:00.000Z",
+  "shift": "1",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Permutations and Combinations",
+  "chapterId": "permutations-and-combinations",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Conditional Combinations",
+  "topicId": "conditional-combinations",
+  "concept": "Conditional Combinations",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Two players A and B play a series of games of badminton. The player, who wins 5 games first, wins the series. Assuming that no game ends in a draw, the number of ways, in which player A wins the series is $\\_\\_\\_\\_$ .</p>",
+  "options": [],
+  "correct": [],
+  "answer": "126",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 126
+  },
+  "solution": "<p>For player A to win the series, A must win the $5^\\text{th}$ game before B does.</p>\n<p>So, when the series ends:</p>\n<ul>\n<li><p>A has won exactly $5$ games.</p></li>\n<li><p>B can have won $0,1,2,3,$ or $4$ games.</p></li>\n</ul>\n<p>Now count each case.</p>\n<h3>Case 1: B wins $0$ games</h3>\n<p>Then the sequence is only</p>\n<p>$ AAAAA$</p>\n<p>Number of ways $= 1$</p>\n\n<h3>Case 2: B wins $1$ game</h3>\n<p>The series has $6$ games, and the last game must be won by A.</p>\n<p>So in the first $5$ games, A must win $4$ games and B must win $1$ game.</p>\n<p>Number of ways</p>\n<p>$\\binom{5}{1} = 5$</p>\n\n<h3>Case 3: B wins $2$ games</h3>\n<p>The series has $7$ games, and the last game must be won by A.</p>\n<p>So in the first $6$ games, A must win $4$ games and B must win $2$ games.</p>\n<p>Number of ways</p>\n<p>$\\binom{6}{2} = 15$</p>\n\n<h3>Case 4: B wins $3$ games</h3>\n<p>The series has $8$ games, and the last game must be won by A.</p>\n<p>So in the first $7$ games, A must win $4$ games and B must win $3$ games.</p>\n<p>Number of ways</p>\n<p>$\\binom{7}{3} = 35$</p>\n\n<h3>Case 5: B wins $4$ games</h3>\n<p>The series has $9$ games, and the last game must be won by A.</p>\n<p>So in the first $8$ games, A must win $4$ games and B must win $4$ games.</p>\n<p>Number of ways</p>\n<p>$\\binom{8}{4} = 70$</p>\n\n<h3>Total number of ways</h3>\n<p>$1 + 5 + 15 + 35 + 70 = 126$</p>\n<p>Hence, the number of ways in which player A wins the series is</p>\n<p>$\\boxed{126}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mnswhvw7": {
+  "id": "mnswhvw7",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-5th-april-morning-shift",
+  "paperTitle": "JEE Main 2026 (Online) 5th April Morning Shift",
+  "year": 2026,
+  "date": "2026-04-05T03:30:00.000Z",
+  "shift": "1",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Straight Lines and Pair of Straight Lines",
+  "chapterId": "straight-lines-and-pair-of-straight-lines",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Centers of Triangle",
+  "topicId": "centers-of-triangle",
+  "concept": "Centers of Triangle",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>In an equilateral triangle $P Q R$, let the vertex $P$ be at $(3,5)$ and the side $Q R$ be along the line $x+y=4$. If the orthocentre of the triangle PQR is $(\\alpha, \\beta)$, then $9(\\alpha+\\beta)$ is equal to:</p> ",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>16</p> "
+   },
+   {
+    "id": "B",
+    "text": "<p>27</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>36</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>48</p>"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Since $QR$ lies on the line</p>\n<p>$x+y=4,$</p>\n<p>and $P=(3,5)$, first find the altitude from $P$ to the side $QR$.</p>\n<p>In an equilateral triangle, all altitudes, medians and angle bisectors coincide. Also, the orthocentre lies on the altitude from each vertex and divides the altitude in the ratio $2:1$ from the vertex.</p>\n<p>So let us proceed step by step.</p>\n<p>The line $QR$ has equation</p>\n<p>$x+y-4=0.$</p>\n<p>Distance of point $P(3,5)$ from this line is</p>\n<p>$d=\\frac{|3+5-4|}{\\sqrt{1^2+1^2}} =\\frac{4}{\\sqrt{2}} =2\\sqrt{2}.$</p>\n<p>This is the altitude of the equilateral triangle from vertex $P$.</p>\n<p>Now, the foot of the perpendicular from $P$ to the line $x+y=4$ lies on the altitude. Since in an equilateral triangle the orthocentre lies at $\\frac{2}{3}$ of the altitude from the vertex, we can find it along the perpendicular direction.</p>\n<p>The slope of $x+y=4$ is $-1$, so the perpendicular slope is $1$.</p>\n<p>Hence the altitude through $P(3,5)$ is</p>\n<p>$y-5=1(x-3)$</p>\n<p>or</p>\n<p>$y=x+2.$</p>\n<p>The orthocentre lies on this line.</p>\n<p>Now find the foot of perpendicular from $P$ to $x+y=4$ by solving</p>\n<p>$y=x+2$</p>\n<p>and</p>\n<p>$x+y=4.$</p>\n<p>Substitute $y=x+2$ into $x+y=4$:</p>\n<p>$x+(x+2)=4$</p>\n<p>$2x=2$</p>\n<p>$x=1,\\quad y=3.$</p>\n<p>So the foot is $(1,3)$.</p>\n<p>Thus the altitude segment is from $P(3,5)$ to $(1,3)$.</p>\n<p>The orthocentre divides this altitude in the ratio $2:1$ from vertex $P$. Therefore,</p>\n<p>$H=\\left(\\frac{2\\cdot 1+1\\cdot 3}{3},\\frac{2\\cdot 3+1\\cdot 5}{3}\\right)$</p>\n<p>This is incorrect ratio placement, so let us use the correct section carefully:</p>\n<p>If $H$ divides the segment from $P$ to foot $D$ in the ratio $2:1$, then</p>\n<p>$H=P+\\frac{2}{3}(D-P).$</p>\n<p>Here,</p>\n<p>$D-P=(1-3,\\,3-5)=(-2,-2).$</p>\n<p>So</p>\n<p>$H=(3,5)+\\frac{2}{3}(-2,-2) =\\left(3-\\frac{4}{3},\\,5-\\frac{4}{3}\\right) =\\left(\\frac{5}{3},\\,\\frac{11}{3}\\right).$</p>\n<p>Thus,</p>\n<p>$\\alpha=\\frac{5}{3},\\qquad \\beta=\\frac{11}{3}.$</p>\n<p>So,</p>\n<p>$\\alpha+\\beta=\\frac{5}{3}+\\frac{11}{3}=\\frac{16}{3}.$</p>\n<p>Therefore,</p>\n<p>$9(\\alpha+\\beta)=9\\cdot \\frac{16}{3}=48.$</p>\n<p>Hence the correct answer is</p>\n<p>$\\boxed{48}$</p>\n<p>So, Option D is correct.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mnswhtxb": {
+  "id": "mnswhtxb",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-5th-april-morning-shift",
+  "paperTitle": "JEE Main 2026 (Online) 5th April Morning Shift",
+  "year": 2026,
+  "date": "2026-04-05T03:30:00.000Z",
+  "shift": "1",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Differential Equations",
+  "chapterId": "differential-equations",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Solution of Differential Equations by Method of Separation Variables and Homogeneous",
+  "topicId": "solution-of-differential-equations-by-method-of-separation-variables-and-homogeneous",
+  "concept": "Solution of Differential Equations by Method of Separation Variables and Homogeneous",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $y=y(x)$ be the solution of the differential equation $x \\sin \\left(\\frac{y}{x}\\right) d y=\\left(y \\sin \\left(\\frac{y}{x}\\right)-x\\right) d x, y(1)=\\frac{\\pi}{2}$ and let $\\alpha=\\cos \\left(\\frac{y\\left(e^{12}\\right)}{e^{12}}\\right)$. Then the number of integral value of $p$, for which the equation $x^2+y^2-2 p x+2 p y+\\alpha+2=0$ represents a circle of radius $r \\leq 6$, is $\\_\\_\\_\\_$ .</p>",
+  "options": [],
+  "correct": [],
+  "answer": "11",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 11
+  },
+  "solution": "<p>We are given the differential equation  </p>\n<p>$ x \\sin\\left(\\frac{y}{x}\\right) dy = \\left(y \\sin\\left(\\frac{y}{x}\\right) - x\\right) dx $</p>\n<p>with initial condition $ y(1) = \\frac{\\pi}{2} $.</p>\n\n<h3>Step 1: Express the differential equation in standard form</h3>\n<p>$ x \\sin\\left(\\frac{y}{x}\\right) \\frac{dy}{dx} = y \\sin\\left(\\frac{y}{x}\\right) - x $</p>\n<p>$ \\Rightarrow \\frac{dy}{dx} = \\frac{y \\sin\\left(\\frac{y}{x}\\right) - x}{x \\sin\\left(\\frac{y}{x}\\right)} $</p>\n<p>$ \\Rightarrow \\frac{dy}{dx} = \\frac{y}{x} - \\frac{1}{\\sin\\left(\\frac{y}{x}\\right)} $</p>\n\n<h3>Step 2: Substitution $ y = vx $</h3>\n<p>Let $ y = vx $, where $v$ is a function of $x$.</p>\n<p>Then  </p>\n<p>$ \\frac{dy}{dx} = v + x \\frac{dv}{dx} $</p>\n<p>Substitute in the differential equation:</p>\n<p>$ v + x \\frac{dv}{dx} = v - \\frac{1}{\\sin v} $</p>\n<p>Simplify:</p>\n<p>$ x \\frac{dv}{dx} = -\\frac{1}{\\sin v} $</p>\n<p>$ \\Rightarrow \\sin v\\, dv = -\\frac{dx}{x} $</p>\n\n<h3>Step 3: Integrate both sides</h3>\n<p>$ \\int \\sin v\\, dv = -\\int \\frac{dx}{x} $</p>\n<p>$ - \\cos v = - \\ln|x| + C $</p>\n<p>$ \\Rightarrow \\cos v = \\ln|x| + C $</p>\n<p>Now recall $ v = \\frac{y}{x} $, so:</p>\n<p>$ \\boxed{\\cos\\left(\\frac{y}{x}\\right) = \\ln|x| + C} $</p>\n\n<h3>Step 4: Apply the initial condition $ y(1) = \\frac{\\pi}{2} $</h3>\n<p>$ x = 1, \\, y = \\frac{\\pi}{2} \\Rightarrow \\frac{y}{x} = \\frac{\\pi}{2} $</p>\n<p>$ \\cos\\left(\\frac{\\pi}{2}\\right) = 0 = \\ln 1 + C \\Rightarrow C = 0 $</p>\n<p>So the particular solution is:</p>\n<p>$ \\boxed{\\cos\\left(\\frac{y}{x}\\right) = \\ln x} $</p>\n\n<h3>Step 5: Find $ \\alpha $</h3>\n<p>We are told that </p>\n<p>$ \\alpha = \\cos\\left( \\frac{y(e^{12})}{e^{12}} \\right) $</p>\n<p>From the equation above:</p>\n<p>$ \\cos\\left(\\frac{y}{x}\\right) = \\ln x $</p>\n<p>Thus at $ x = e^{12} $:</p>\n<p>$ \\alpha = \\ln(e^{12}) = 12 $</p>\n<p>$ \\boxed{\\alpha = 12} $</p>\n\n<h3>Step 6: Equation of circle</h3>\n<p>Given:</p>\n<p>$ x^2 + y^2 - 2px + 2py + \\alpha + 2 = 0 $</p>\n<p>Substitute $ \\alpha = 12 $:</p>\n<p>$ x^2 + y^2 - 2px + 2py + 14 = 0 $</p>\n\n<h3>Step 7: Write in standard form of circle</h3>\n<p>We know:</p>\n<p>$ x^2 + y^2 - 2gx - 2fy + c = 0 $</p>\n<p>represents a circle with center $ (g, f) $ and radius $ r = \\sqrt{g^2 + f^2 - c} $.</p>\n<p>Compare with the given equation:</p>\n<p>$ x^2 + y^2 - 2px + 2py + 14 = 0 $</p>\n<p>We can write $ +2py = -2f y \\Rightarrow f = -p $.  </p>\n<p>Hence:</p>\n<p>$ g = p, \\quad f = -p, \\quad c = 14 $</p>\n<p>Radius:</p>\n<p>$ r = \\sqrt{g^2 + f^2 - c} = \\sqrt{p^2 + (-p)^2 - 14} = \\sqrt{2p^2 - 14} $</p>\n\n<h3>Step 8: Condition for $ r \\leq 6 $</h3>\n<p>$ \\sqrt{2p^2 - 14} \\leq 6 $</p>\n<p>$ \\Rightarrow 2p^2 - 14 \\leq 36 $</p>\n<p>$ \\Rightarrow 2p^2 \\leq 50 $</p>\n<p>$ \\Rightarrow p^2 \\leq 25 $</p>\n<p>$ \\Rightarrow -5 \\leq p \\leq 5 $</p>\n\n<h3>Step 9: Count the integral values</h3>\n<p>Integral values of $ p $ are:</p>\n<p>$ -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5 $</p>\n<p>Hence, total number of integral values $ = 11 $.</p>\n\n<p>$ \\boxed{11} $</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mnswhtul": {
+  "id": "mnswhtul",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-5th-april-morning-shift",
+  "paperTitle": "JEE Main 2026 (Online) 5th April Morning Shift",
+  "year": 2026,
+  "date": "2026-04-05T03:30:00.000Z",
+  "shift": "1",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Vector Algebra",
+  "chapterId": "vector-algebra",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Vector or Cross Product of Two Vectors and Its Applications",
+  "topicId": "vector-or-cross-product-of-two-vectors-and-its-applications",
+  "concept": "Vector or Cross Product of Two Vectors and Its Applications",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $\\vec{a}=\\sqrt{7} \\hat{i}+\\hat{j}-\\hat{k}$ and $\\vec{b}=\\hat{j}+2 \\hat{k}$. If $\\vec{r}$ is a vector such that $\\vec{r} \\times \\vec{a}+\\vec{a} \\times \\vec{b}=\\overrightarrow{0}$ and $\\vec{r} \\cdot \\vec{a}=0$, then $|3 \\vec{r}|^2$ is equal to:</p> ",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>44</p> "
+   },
+   {
+    "id": "B",
+    "text": "<p>54</p> "
+   },
+   {
+    "id": "C",
+    "text": "<p>86</p> "
+   },
+   {
+    "id": "D",
+    "text": "<p>132</p>"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Given  </p>\n<p>$\\vec{a}=\\sqrt{7}\\,\\hat{i}+\\hat{j}-\\hat{k}, \\qquad \\vec{b}=\\hat{j}+2\\hat{k}$</p>\n<p>and  </p>\n<p>$\\vec{r}\\times \\vec{a}+\\vec{a}\\times \\vec{b}=\\vec{0}, \\qquad \\vec{r}\\cdot \\vec{a}=0$</p>\n<p>We have to find $|3\\vec{r}|^2$.</p>\n\n<p>From</p>\n<p>$\\vec{r}\\times \\vec{a}+\\vec{a}\\times \\vec{b}=\\vec{0}$</p>\n<p>note that</p>\n<p>$\\vec{a}\\times \\vec{b}=-(\\vec{b}\\times \\vec{a})$</p>\n<p>So,</p>\n<p>$\\vec{r}\\times \\vec{a}=\\vec{b}\\times \\vec{a}$</p>\n<p>Hence,</p>\n<p>$(\\vec{r}-\\vec{b})\\times \\vec{a}=0$</p>\n<p>This means $\\vec{r}-\\vec{b}$ is parallel to $\\vec{a}$. Therefore,</p>\n<p>$\\vec{r}=\\vec{b}+\\lambda \\vec{a}$</p>\n<p>for some scalar $\\lambda$.</p>\n\n<p>Now use the condition</p>\n<p>$\\vec{r}\\cdot \\vec{a}=0$</p>\n<p>Substitute $\\vec{r}=\\vec{b}+\\lambda \\vec{a}$:</p>\n<p>$(\\vec{b}+\\lambda \\vec{a})\\cdot \\vec{a}=0$</p>\n<p>So,</p>\n<p>$\\vec{b}\\cdot \\vec{a}+\\lambda (\\vec{a}\\cdot \\vec{a})=0$</p>\n<p>Now calculate these dot products.</p>\n<h3>1. Find $\\vec{b}\\cdot \\vec{a}$</h3>\n<p>$\\vec{b}=(0,1,2), \\qquad \\vec{a}=(\\sqrt{7},1,-1)$</p>\n<p>Thus,</p>\n<p>$\\vec{b}\\cdot \\vec{a}=0\\cdot \\sqrt{7}+1\\cdot 1+2\\cdot(-1)=1-2=-1$</p>\n<h3>2. Find $\\vec{a}\\cdot \\vec{a}$</h3>\n<p>$\\vec{a}\\cdot \\vec{a}=(\\sqrt{7})^2+1^2+(-1)^2=7+1+1=9$</p>\n<p>Therefore,</p>\n<p>$-1+9\\lambda=0$</p>\n<p>So,</p>\n<p>$\\lambda=\\frac{1}{9}$</p>\n<p>Hence,</p>\n<p>$\\vec{r}=\\vec{b}+\\frac{1}{9}\\vec{a}$</p>\n\n<p>Now find $|\\vec{r}|^2$.</p>\n<p>Using</p>\n<p>$\\vec{r}=\\vec{b}+\\frac{1}{9}\\vec{a}$</p>\n<p>we get</p>\n<p>$|\\vec{r}|^2=\\left|\\vec{b}+\\frac{1}{9}\\vec{a}\\right|^2$</p>\n<p>Expand:</p>\n<p>$|\\vec{r}|^2=|\\vec{b}|^2+\\frac{1}{81}|\\vec{a}|^2+\\frac{2}{9}(\\vec{a}\\cdot \\vec{b})$</p>\n<p>Now,</p>\n<p>$|\\vec{b}|^2=0^2+1^2+2^2=5$</p>\n<p>$|\\vec{a}|^2=9$</p>\n<p>$\\vec{a}\\cdot \\vec{b}=-1$</p>\n<p>So,</p>\n<p>$|\\vec{r}|^2=5+\\frac{9}{81}+\\frac{2}{9}(-1)$</p>\n<p>$=5+\\frac{1}{9}-\\frac{2}{9} =5-\\frac{1}{9} =\\frac{44}{9}$</p>\n<p>Therefore,</p>\n<p>$|3\\vec{r}|^2=9|\\vec{r}|^2=9\\cdot \\frac{44}{9}=44$</p>\n<p>So the correct answer is:</p>\n<p>$\\boxed{44}$</p>\n<p>Hence, <strong>Option A</strong>.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mnswhwe8": {
+  "id": "mnswhwe8",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-5th-april-morning-shift",
+  "paperTitle": "JEE Main 2026 (Online) 5th April Morning Shift",
+  "year": 2026,
+  "date": "2026-04-05T03:30:00.000Z",
+  "shift": "1",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Ellipse",
+  "chapterId": "ellipse",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Question Based on Basic Definition and Parametric Representation",
+  "topicId": "question-based-on-basic-definition-and-parametric-representation",
+  "concept": "Question Based on Basic Definition and Parametric Representation",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let a focus of the ellipse $\\mathrm{E}: \\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1$ be $\\mathrm{S}(4,0)$ and its eccentricity be $\\frac{4}{5}$. If the point $\\mathrm{P}(3, \\alpha)$ lies on E and O is the origin, then the area of $\\triangle \\mathrm{POS}$ is equal to:</p> ",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>12/5</p> "
+   },
+   {
+    "id": "B",
+    "text": "<p>14/5</p> "
+   },
+   {
+    "id": "C",
+    "text": "<p>24/5</p> "
+   },
+   {
+    "id": "D",
+    "text": "<p>48/5</p>"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>For the ellipse</p>\n<p>$E:\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1$</p>\n<p>a focus is $S(4,0)$ and eccentricity is</p>\n<p>$e=\\frac{4}{5}$</p>\n<p>We need the area of $\\triangle POS$, where $P(3,\\alpha)$ lies on the ellipse and $O=(0,0)$.</p>\n\n<p>Since the focus is on the $x$-axis, the ellipse has major axis along the $x$-axis.</p>\n<p>For such an ellipse, focus is at $(\\pm ae,0)$.</p>\n<p>Given one focus is $(4,0)$, so</p>\n<p>$ ae=4$</p>\n<p>and $e=\\frac{4}{5}$. Therefore,</p>\n<p>$a\\cdot \\frac{4}{5}=4$</p>\n<p>$a=5$</p>\n<p>Now,</p>\n<p>$c=ae=4$</p>\n<p>and for ellipse,</p>\n<p>$b^2=a^2-c^2$</p>\n<p>So,</p>\n<p>$b^2=25-16=9$</p>\n<p>Hence the ellipse is</p>\n<p>$\\frac{x^2}{25}+\\frac{y^2}{9}=1$</p>\n\n<p>Since $P(3,\\alpha)$ lies on the ellipse, substitute $x=3$:</p>\n<p>$\\frac{3^2}{25}+\\frac{\\alpha^2}{9}=1$</p>\n<p>$\\frac{9}{25}+\\frac{\\alpha^2}{9}=1$</p>\n<p>$\\frac{\\alpha^2}{9}=1-\\frac{9}{25} =\\frac{16}{25}$</p>\n<p>$\\alpha^2=\\frac{144}{25}$</p>\n<p>$\\alpha=\\pm \\frac{12}{5}$</p>\n\n<p>Now find the area of triangle with vertices</p>\n<p>$O(0,0),\\quad P(3,\\alpha),\\quad S(4,0)$</p>\n<p>Using base $OS$:</p>\n<p>$ OS=4$</p>\n<p>Since $OS$ lies on the $x$-axis, the height from $P$ to $OS$ is $|\\alpha|$.</p>\n<p>So area is</p>\n<p>$\\frac{1}{2}\\times 4\\times |\\alpha| =2|\\alpha|$</p>\n<p>$=2\\times \\frac{12}{5} =\\frac{24}{5}$</p>\n<p>Therefore, the area of $\\triangle POS$ is</p>\n<p>$\\boxed{\\frac{24}{5}}$</p>\n<p>So, the correct option is:</p>\n<p>$\\boxed{\\text{Option C}}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mnswhui3": {
+  "id": "mnswhui3",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-5th-april-morning-shift",
+  "paperTitle": "JEE Main 2026 (Online) 5th April Morning Shift",
+  "year": 2026,
+  "date": "2026-04-05T03:30:00.000Z",
+  "shift": "1",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Circle",
+  "chapterId": "circle",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Basic Theorems of a Circle",
+  "topicId": "basic-theorems-of-a-circle",
+  "concept": "Basic Theorems of a Circle",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let P be a moving point on the circle $x^2+y^2-6 x-8 y+21=0$. Then, the maximum distance of P from the vertex of the parabola $x^2+6 x+y+13=0$ is equal to:</p> ",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>8</p> "
+   },
+   {
+    "id": "B",
+    "text": "<p>10</p> "
+   },
+   {
+    "id": "C",
+    "text": "<p>12</p> "
+   },
+   {
+    "id": "D",
+    "text": "<p>9</p>"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>First, find the vertex of the parabola.</p>\n<p>The parabola is</p>\n<p>$x^2+6x+y+13=0$</p>\n<p>Rewrite it by completing the square:</p>\n<p>$x^2+6x+y+13=0$</p>\n<p>$x^2+6x+9+y+13-9=0$</p>\n<p>$(x+3)^2+y+4=0$</p>\n<p>$y=-(x+3)^2-4$</p>\n<p>So, the vertex of the parabola is</p>\n<p>$(-3,-4)$</p>\n<p>Now, find the centre and radius of the circle.</p>\n<p>Given circle:</p>\n<p>$x^2+y^2-6x-8y+21=0$</p>\n<p>Complete the squares:</p>\n<p>$x^2-6x+y^2-8y+21=0$</p>\n<p>$(x^2-6x+9)+(y^2-8y+16)+21-9-16=0$</p>\n<p>$(x-3)^2+(y-4)^2-4=0$</p>\n<p>$(x-3)^2+(y-4)^2=4$</p>\n<p>Hence, centre of the circle is</p>\n<p>$(3,4)$</p>\n<p>and radius is</p>\n<p>$r=2$</p>\n<p>Now we need the maximum distance of a point $P$ on this circle from the vertex $(-3,-4)$.</p>\n<p>Let $V=(-3,-4)$ and centre of circle be $C=(3,4)$.</p>\n<p>First find $VC$:</p>\n<p>$ VC=\\sqrt{(3+3)^2+(4+4)^2} =\\sqrt{6^2+8^2} =\\sqrt{36+64} =\\sqrt{100} =10$</p>\n<p>For a point moving on a circle, the maximum distance from an external point is</p>\n<p>$ VC+r$</p>\n<p>So,</p>\n<p>$\\text{Maximum distance}=10+2=12$</p>\n<p>Therefore, the correct answer is</p>\n<p>$\\boxed{12}$</p>\n<p>So, <strong>Option C</strong> is correct.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mnswhv2f": {
+  "id": "mnswhv2f",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-5th-april-morning-shift",
+  "paperTitle": "JEE Main 2026 (Online) 5th April Morning Shift",
+  "year": 2026,
+  "date": "2026-04-05T03:30:00.000Z",
+  "shift": "1",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Definite Integration",
+  "chapterId": "definite-integration",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Properties of Definite Integration",
+  "topicId": "properties-of-definite-integration",
+  "concept": "Properties of Definite Integration",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>The value of the integral $\\int\\limits_0^{\\infty} \\frac{\\log _e(x)}{x^2+4} d x$ is:</p> ",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>$\\frac{\\pi \\log _e(2)}{2}$</p> "
+   },
+   {
+    "id": "B",
+    "text": "<p>$\\frac{\\pi \\log _e(2)}{4}$</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>$1+\\pi \\log _e(2)$</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>$2+\\pi \\log _e(2)$</p>"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Let</p>\n<p>$I=\\int_0^{\\infty}\\frac{\\ln x}{x^2+4}\\,dx$</p>\n<p>We will use a standard substitution, as done in NCERT-type definite integral problems.</p>\n<p>Take</p>\n<p>$x=2t$</p>\n<p>Then</p>\n<p>$ dx=2\\,dt$</p>\n<p>and when $x=0,\\ t=0$, and when $x\\to\\infty,\\ t\\to\\infty$.</p>\n<p>So,</p>\n<p>$I=\\int_0^{\\infty}\\frac{\\ln(2t)}{(2t)^2+4}\\cdot 2\\,dt$</p>\n<p>Simplify the denominator:</p>\n<p>$(2t)^2+4=4t^2+4=4(1+t^2)$</p>\n<p>Hence,</p>\n<p>$I=\\int_0^{\\infty}\\frac{\\ln(2t)}{4(1+t^2)}\\cdot 2\\,dt =\\frac12\\int_0^{\\infty}\\frac{\\ln(2t)}{1+t^2}\\,dt$</p>\n<p>Now use</p>\n<p>$\\ln(2t)=\\ln 2+\\ln t$</p>\n<p>So,</p>\n<p>$I=\\frac12\\int_0^{\\infty}\\frac{\\ln 2}{1+t^2}\\,dt+\\frac12\\int_0^{\\infty}\\frac{\\ln t}{1+t^2}\\,dt$</p>\n<p>That is,</p>\n<p>$I=\\frac{\\ln 2}{2}\\int_0^{\\infty}\\frac{dt}{1+t^2}+\\frac12\\int_0^{\\infty}\\frac{\\ln t}{1+t^2}\\,dt$</p>\n<p>Now,</p>\n<p>$\\int_0^{\\infty}\\frac{dt}{1+t^2}=\\left[\\tan^{-1} t\\right]_0^{\\infty}=\\frac{\\pi}{2}$</p>\n<p>Also, let</p>\n<p>$J=\\int_0^{\\infty}\\frac{\\ln t}{1+t^2}\\,dt$</p>\n<p>Using the substitution $t=\\frac1u$, we get</p>\n<p>$ dt=-\\frac{1}{u^2}\\,du$</p>\n<p>Then</p>\n<p>$J=\\int_{\\infty}^{0}\\frac{\\ln(1/u)}{1+1/u^2}\\left(-\\frac{1}{u^2}\\right)du$</p>\n<p>This simplifies to</p>\n<p>$J=\\int_0^{\\infty}\\frac{-\\ln u}{1+u^2}\\,du =-J$</p>\n<p>Therefore,</p>\n<p>$J=0$</p>\n<p>So,</p>\n<p>$I=\\frac{\\ln 2}{2}\\cdot \\frac{\\pi}{2} =\\frac{\\pi\\ln 2}{4}$</p>\n<p>Hence, the value of the integral is</p>\n<p>$\\boxed{\\frac{\\pi\\ln 2}{4}}$</p>\n<p>So, the correct option is:</p>\n<p>$\\boxed{\\text{Option B}}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mnswhrap": {
+  "id": "mnswhrap",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-5th-april-morning-shift",
+  "paperTitle": "JEE Main 2026 (Online) 5th April Morning Shift",
+  "year": 2026,
+  "date": "2026-04-05T03:30:00.000Z",
+  "shift": "1",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Definite Integration",
+  "chapterId": "definite-integration",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Newton-Lebnitz Rule of Differentiation",
+  "topicId": "newton-lebnitz-rule-of-differentiation",
+  "concept": "Newton-Lebnitz Rule of Differentiation",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>The value of the integral $\\int\\limits_{\\frac{\\pi}{6}}^{\\frac{\\pi}{3}}\\left(\\frac{4-\\operatorname{cosec}^2 x}{\\cos ^4 x}\\right) d x$ is :</p> ",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>$\\frac{11}{\\sqrt{3}}$</p> "
+   },
+   {
+    "id": "B",
+    "text": "<p>$\\frac{16}{\\sqrt{3}}$</p> "
+   },
+   {
+    "id": "C",
+    "text": "<p>$\\frac{32}{3 \\sqrt{3}}$</p> "
+   },
+   {
+    "id": "D",
+    "text": "<p>$\\frac{64}{3 \\sqrt{3}}$</p>"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$\\begin{aligned} & \\text { Put } x=2 t \\Rightarrow d x=2 d t \\\\ & I=\\int_0^{\\infty} \\frac{\\ell n 2 t}{4 t^2+4}(2 d t)=\\frac{1}{2} \\int_0^{\\infty} \\frac{\\ell n 2+\\ell n t}{t^2+1} d t \\\\ & =\\frac{1}{2} \\int_0^{\\infty} \\frac{\\ell n 2}{t^2+1} d t+\\frac{1}{2} \\int_0^{\\infty} \\frac{\\ell n t}{t^2+1} d t\\end{aligned}$</p>\n<p>= $\\left[\\frac{\\ln 2}{2} \\tan ^{-1} \\mathrm{t}\\right]_0^{\\infty}+\\mathrm{I}_1$</p>\n<p>$=\\frac{\\ell \\mathrm{n} 2}{2} \\cdot \\frac{\\pi}{2}+\\mathrm{I}_1$</p>\n<p>$\\mathrm{I}_2=\\frac{1}{2} \\int_0^{\\infty} \\frac{\\ell \\mathrm{nt}}{\\mathrm{t}^2+1} \\mathrm{dt}$</p>\n<p>$t=\\frac{1}{u} \\Rightarrow d t=-\\frac{d u}{u^2}$</p>\n<p>$\\begin{aligned} & =\\frac{1}{2} \\int_{\\infty}^0 \\frac{\\ell \\mathrm{n}(1 / \\mathrm{u})}{\\frac{1}{\\mathrm{u}^2}+1}\\left(-\\frac{\\mathrm{du}}{\\mathrm{u}^2}\\right) \\\\ & \\operatorname{Add} \\Rightarrow \\mathrm{I}_1=0 \\\\ & \\mathrm{I}=\\frac{\\pi \\ell \\mathrm{n} 2}{4}\\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mnswhr9i": {
+  "id": "mnswhr9i",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-5th-april-morning-shift",
+  "paperTitle": "JEE Main 2026 (Online) 5th April Morning Shift",
+  "year": 2026,
+  "date": "2026-04-05T03:30:00.000Z",
+  "shift": "1",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Area Under The Curves",
+  "chapterId": "area-under-the-curves",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Area Bounded Between The Curves",
+  "topicId": "area-bounded-between-the-curves",
+  "concept": "Area Bounded Between The Curves",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>The area of the region $\\mathrm{R}=\\left\\{(x, y): x y \\leq 27,1 \\leq y \\leq x^2\\right\\}$ is equal to :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>$78 \\log _e 3-\\frac{52}{3}$</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>$54 \\log _e 3-\\frac{52}{3}$</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>$54 \\log _e 3-\\frac{26}{3}$</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>$54 \\log _e 3+\\frac{26}{3}$</p>"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p><img src=\"img/6b80ab9c64862d3233a7.webp\"></p>\n<p>$\\begin{aligned} & \\text { Area }=\\int_1^3\\left(x^2-1\\right) d x+\\int_3^{27}\\left(\\frac{27}{x}-1\\right) d x \\\\ & =\\left[\\frac{x^3}{3}-x\\right]_1^3+[27 \\ell n x-x]_3^{27} \\\\ & =\\frac{26}{3}-2+27 \\ln 9-24 \\\\ & =27 \\ln 9-\\frac{26 \\times 2}{3} \\\\ & =54 \\ln 3-\\frac{52}{3}\\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mnswhptd": {
+  "id": "mnswhptd",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-5th-april-morning-shift",
+  "paperTitle": "JEE Main 2026 (Online) 5th April Morning Shift",
+  "year": 2026,
+  "date": "2026-04-05T03:30:00.000Z",
+  "shift": "1",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Statistics",
+  "chapterId": "statistics",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Calculation of Standard Deviation, Variance and Mean Deviation of Grouped and Ungrouped Data",
+  "topicId": "calculation-of-standard-deviation-variance-and-mean-deviation-of-grouped-and-ungrouped-data",
+  "concept": "Calculation of Standard Deviation, Variance and Mean Deviation of Grouped and Ungrouped Data",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>The mean deviation about the mean for the data</p>\n<p>$\\begin{array}{|c|c|c|c|c|c|c|} \\hline x_i & 5 & 7 & 9 & 10 & 12 & 15 \\\\ \\hline f_i & 8 & 6 & 2 & 2 & 2 & 6 \\\\ \\hline \\end{array}$</p>\n<p>$\\text { is equal to: }$</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>$\\frac{40}{13}$</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>$\\frac{42}{13}$</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>$\\frac{44}{13}$</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>$\\frac{46}{13}$</p>"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>For a discrete frequency distribution, the mean deviation about the mean is</p>\n<p>$\\text{M.D. about mean}=\\frac{\\sum f_i |x_i-\\bar{x}|}{\\sum f_i}$</p>\n<p>First, find the mean $\\bar{x}$.</p>\n<h2>Step 1: Calculate $\\sum f_i$ and $\\sum f_i x_i$</h2>\n<p>$ \\begin{array}{|c|c|c|c|} \\hline x_i & f_i & f_i x_i \\\\ \\hline 5 & 8 & 40 \\\\ 7 & 6 & 42 \\\\ 9 & 2 & 18 \\\\ 10 & 2 & 20 \\\\ 12 & 2 & 24 \\\\ 15 & 6 & 90 \\\\ \\hline \\end{array} $</p>\n<p>Now,</p>\n<p>$\\sum f_i = 8+6+2+2+2+6=26$</p>\n<p>and</p>\n<p>$\\sum f_i x_i = 40+42+18+20+24+90=234$</p>\n<p>So, the mean is</p>\n<p>$\\bar{x}=\\frac{\\sum f_i x_i}{\\sum f_i}=\\frac{234}{26}=9$</p>\n<h2>Step 2: Calculate $\\sum f_i |x_i-\\bar{x}|$</h2>\n<p>Since $\\bar{x}=9$, we find $|x_i-9|$:</p>\n<p>$ \\begin{array}{|c|c|c|c|} \\hline x_i & f_i & |x_i-9| & f_i|x_i-9| \\\\ \\hline 5 & 8 & 4 & 32 \\\\ 7 & 6 & 2 & 12 \\\\ 9 & 2 & 0 & 0 \\\\ 10 & 2 & 1 & 2 \\\\ 12 & 2 & 3 & 6 \\\\ 15 & 6 & 6 & 36 \\\\ \\hline \\end{array} $</p>\n<p>Now,</p>\n<p>$\\sum f_i |x_i-\\bar{x}| = 32+12+0+2+6+36=88$</p>\n<h2>Step 3: Find mean deviation about the mean</h2>\n<p>$\\text{M.D. about mean}=\\frac{88}{26}=\\frac{44}{13}$</p>\n<p>So, the correct answer is</p>\n<p>$\\boxed{\\frac{44}{13}}$</p>\n<p>Hence, Option C is correct.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mnswhtc6": {
+  "id": "mnswhtc6",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-5th-april-morning-shift",
+  "paperTitle": "JEE Main 2026 (Online) 5th April Morning Shift",
+  "year": 2026,
+  "date": "2026-04-05T03:30:00.000Z",
+  "shift": "1",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Limits, Continuity and Differentiability",
+  "chapterId": "limits-continuity-and-differentiability",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Limits of Trigonometric Functions",
+  "topicId": "limits-of-trigonometric-functions",
+  "concept": "Limits of Trigonometric Functions",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>The product of all possible values of $\\alpha$, for which \n<br/><br/>$\\lim \\limits_{x \\rightarrow 0}\\left(\\frac{1-\\cos (\\alpha x) \\cos ((\\alpha+1) x) \\cos ((\\alpha+2) x)}{\\sin ^2((\\alpha+1) x)}\\right)=2$, is :</p> ",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>-2</p> "
+   },
+   {
+    "id": "B",
+    "text": "<p>1</p> "
+   },
+   {
+    "id": "C",
+    "text": "<p>-1</p> "
+   },
+   {
+    "id": "D",
+    "text": "<p>${\\frac{5}{4}}$</p>"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$\\lim\\limits_{x \\rightarrow 0} \\frac{1-\\cos \\alpha x \\cdot \\cos ((\\alpha+1) x) \\cos ((\\alpha+2) x)}{(\\alpha+1)^2 x^2}$</p>\n<p>By using L.H. Rule we get</p>\n<p>$\\begin{aligned} & \\Rightarrow \\frac{1}{2}(\\alpha+1)^2\\left[\\alpha^2+(\\alpha+1)^2+(\\alpha+2)^2\\right]=2 \\\\ & \\alpha^2+(\\alpha+1)^2+(\\alpha+2)^2=4(\\alpha+1)^2 \\\\ & \\alpha^2+(\\alpha+2)^2=3(\\alpha+1)^2 \\\\ & \\Rightarrow \\alpha^2+2 \\alpha-1=0 \\\\ & \\text { Product }=-1 \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mnswhyie": {
+  "id": "mnswhyie",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-5th-april-morning-shift",
+  "paperTitle": "JEE Main 2026 (Online) 5th April Morning Shift",
+  "year": 2026,
+  "date": "2026-04-05T03:30:00.000Z",
+  "shift": "1",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Application of Derivatives",
+  "chapterId": "application-of-derivatives",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Maxima and Minima",
+  "topicId": "maxima-and-minima",
+  "concept": "Maxima and Minima",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $f: \\mathbb{R} \\rightarrow \\mathbb{R}$ be a differentiable function such that $f\\left(\\frac{x+y}{3}\\right)=\\frac{f(x)+f(y)}{3}$ for all $x, y \\in \\mathbb{R}$, and $f^{\\prime}(0)=3$. Then the minimum value of the function $g(x)=3+e^x f(x)$, is:</p> ",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>$3\\left(\\frac{e+1}{e}\\right)$</p> "
+   },
+   {
+    "id": "B",
+    "text": "<p>$3\\left(\\frac{e-1}{e}\\right)$</p> "
+   },
+   {
+    "id": "C",
+    "text": "<p>$\\frac{3-e}{e}$</p> "
+   },
+   {
+    "id": "D",
+    "text": "<p>3e</p>"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Given</p>\n<p>$f\\left(\\frac{x+y}{3}\\right)=\\frac{f(x)+f(y)}{3}\\quad \\text{for all }x,y\\in \\mathbb{R},$</p>\n<p>and</p>\n<p>$f'(0)=3.$</p>\n<p>We have to find the minimum value of</p>\n<p>$g(x)=3+e^x f(x).$</p>\n<h2>Step 1: Find the form of $f(x)$</h2>\n<p>We are given a functional equation. We will use it carefully.</p>\n<p>Let</p>\n<p>$\\frac{x+y}{3}=t.$</p>\n<p>Then</p>\n<p>$x+y=3t.$</p>\n<p>The relation becomes</p>\n<p>$f(t)=\\frac{f(x)+f(y)}{3}\\quad \\text{whenever }x+y=3t.$</p>\n<p>We now choose suitable values.</p>\n<h3>Put $x=y=0$</h3>\n<p>Then</p>\n<p>$f(0)=\\frac{f(0)+f(0)}{3}=\\frac{2f(0)}{3}.$</p>\n<p>So,</p>\n<p>$3f(0)=2f(0)\\implies f(0)=0.$</p>\n<h3>Put $y=0$</h3>\n<p>Then</p>\n<p>$f\\left(\\frac{x}{3}\\right)=\\frac{f(x)+f(0)}{3}=\\frac{f(x)}{3}.$</p>\n<p>Thus,</p>\n<p>$f(x)=3f\\left(\\frac{x}{3}\\right).$</p>\n<p>Now differentiate both sides with respect to $x$:</p>\n<p>$f'(x)=3\\cdot f'\\left(\\frac{x}{3}\\right)\\cdot \\frac{1}{3}=f'\\left(\\frac{x}{3}\\right).$</p>\n<p>So,</p>\n<p>$f'(x)=f'\\left(\\frac{x}{3}\\right).$</p>\n<p>Repeating this,</p>\n<p>$f'(x)=f'\\left(\\frac{x}{3}\\right)=f'\\left(\\frac{x}{3^2}\\right)=\\cdots=f'\\left(\\frac{x}{3^n}\\right).$</p>\n<p>As $n\\to\\infty$,</p>\n<p>$\\frac{x}{3^n}\\to 0.$</p>\n<p>Since $f$ is differentiable, $f'$ is defined at $0$, so we get</p>\n<p>$f'(x)=f'(0)=3.$</p>\n<p>Hence,</p>\n<p>$f'(x)=3\\quad \\text{for all }x.$</p>\n<p>Therefore,</p>\n<p>$f(x)=3x+c.$</p>\n<p>But $f(0)=0$, so</p>\n<p>$c=0.$</p>\n<p>Thus,</p>\n<p>$f(x)=3x.$</p>\n<h2>Step 2: Write $g(x)$</h2>\n<p>Now</p>\n<p>$g(x)=3+e^x f(x)=3+e^x(3x)=3+3xe^x.$</p>\n<p>So,</p>\n<p>$g(x)=3\\bigl(1+xe^x\\bigr).$</p>\n<h2>Step 3: Minimise $xe^x$</h2>\n<p>Let</p>\n<p>$h(x)=xe^x.$</p>\n<p>Then</p>\n<p>$h'(x)=e^x+xe^x=e^x(1+x).$</p>\n<p>Since $e^x>0$ for all $x$, we have</p>\n<p>$h'(x)=0 \\iff 1+x=0 \\iff x=-1.$</p>\n<p>Now,</p>\n<ul>\n<li><p>for $x<-1$, $h'(x)<0$, so $h$ is decreasing,</p></li>\n<li><p>for $x>-1$, $h'(x)>0$, so $h$ is increasing.</p></li>\n</ul>\n<p>Hence $h(x)$ has a minimum at $x=-1$.</p>\n<p>Its minimum value is</p>\n<p>$h(-1)=(-1)e^{-1}=-\\frac{1}{e}.$</p>\n<p>Therefore,</p>\n<p>$g_{\\min}=3\\left(1-\\frac{1}{e}\\right)=3\\left(\\frac{e-1}{e}\\right).$</p>\n<h2>Final Answer</h2>\n<p>$\\boxed{3\\left(\\frac{e-1}{e}\\right)}$</p>\n<p>So the correct option is <strong>B</strong>.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mnswhygl": {
+  "id": "mnswhygl",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-5th-april-morning-shift",
+  "paperTitle": "JEE Main 2026 (Online) 5th April Morning Shift",
+  "year": 2026,
+  "date": "2026-04-05T03:30:00.000Z",
+  "shift": "1",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Trigonometric Ratio and Identites",
+  "chapterId": "trigonometric-ratio-and-identites",
+  "chapterGroup": "trigonometry",
+  "unit": "Trigonometry",
+  "topic": "Addition and Subtraction Formula",
+  "topicId": "addition-and-subtraction-formula",
+  "concept": "Addition and Subtraction Formula",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $\\tan A, \\tan B$, where $A, B \\in\\left(-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right)$, be the roots of the quadratic equation $x^2-2 x-5=0$. Then $20 \\sin ^2\\left(\\frac{A+B}{2}\\right)$ is equal to:</p> ",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>$10+\\sqrt{10}$</p> "
+   },
+   {
+    "id": "B",
+    "text": "<p>$10-2 \\sqrt{10}$</p> "
+   },
+   {
+    "id": "C",
+    "text": "<p>10-3 $\\sqrt{10}$</p> "
+   },
+   {
+    "id": "D",
+    "text": "<p>$10-\\sqrt{10}$</p>"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Let the roots of the equation</p>\n<p>$x^2-2x-5=0$</p>\n<p>be $\\tan A$ and $\\tan B$.</p>\n<p>So, by using relations between roots and coefficients,</p>\n<p>$\\tan A+\\tan B=2$</p>\n<p>and</p>\n<p>$\\tan A \\tan B=-5.$</p>\n<p>We have to find</p>\n<p>$20\\sin^2\\left(\\frac{A+B}{2}\\right).$</p>\n\n<p>First, find $\\tan(A+B)$ using the formula</p>\n<p>$\\tan(A+B)=\\frac{\\tan A+\\tan B}{1-\\tan A\\tan B}.$</p>\n<p>Substituting the values:</p>\n<p>$\\tan(A+B)=\\frac{2}{1-(-5)}=\\frac{2}{6}=\\frac{1}{3}.$</p>\n<p>Now let</p>\n<p>$\\theta=A+B.$</p>\n<p>Then</p>\n<p>$\\tan\\theta=\\frac{1}{3}.$</p>\n<p>We need $\\sin^2 \\frac{\\theta}{2}$.</p>\n<p>Using the identity</p>\n<p>$\\sin^2\\frac{\\theta}{2}=\\frac{1-\\cos\\theta}{2},$</p>\n<p>we first find $\\cos\\theta$.</p>\n<p>Since</p>\n<p>$\\tan\\theta=\\frac{1}{3},$</p>\n<p>take a right triangle with opposite side $1$, adjacent side $3$. Then hypotenuse is</p>\n<p>$\\sqrt{1^2+3^2}=\\sqrt{10}.$</p>\n<p>So,</p>\n<p>$\\cos\\theta=\\frac{3}{\\sqrt{10}}.$</p>\n<p>Hence,</p>\n<p>$\\sin^2\\frac{\\theta}{2} = \\frac{1-\\frac{3}{\\sqrt{10}}}{2}.$</p>\n<p>Therefore,</p>\n<p>$20\\sin^2\\frac{\\theta}{2} = 20\\cdot \\frac{1-\\frac{3}{\\sqrt{10}}}{2} = 10\\left(1-\\frac{3}{\\sqrt{10}}\\right) = 10-\\frac{30}{\\sqrt{10}}.$</p>\n<p>Now simplify:</p>\n<p>$\\frac{30}{\\sqrt{10}}=3\\sqrt{10}.$</p>\n<p>So,</p>\n<p>$20\\sin^2\\left(\\frac{A+B}{2}\\right)=10-3\\sqrt{10}.$</p>\n<p>Therefore, the correct answer is</p>\n<p>$\\boxed{10-3\\sqrt{10}}$</p>\n<p>So, <strong>Option C</strong> is correct.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mnswhyhe": {
+  "id": "mnswhyhe",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-5th-april-morning-shift",
+  "paperTitle": "JEE Main 2026 (Online) 5th April Morning Shift",
+  "year": 2026,
+  "date": "2026-04-05T03:30:00.000Z",
+  "shift": "1",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Probability",
+  "chapterId": "probability",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Bayes Theorem",
+  "topicId": "bayes-theorem",
+  "concept": "Bayes Theorem",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>A letter is known to have arrived by post either from KANPUR or from ANANTPUR. On the envelope just two consecutive letters AN are visible. The probability, that the letter came from ANANTPUR, is:</p> ",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>$\\frac{7}{10}$</p> "
+   },
+   {
+    "id": "B",
+    "text": "<p>$\\frac{10}{17}$</p> "
+   },
+   {
+    "id": "C",
+    "text": "<p>$\\frac{12}{19}$</p> "
+   },
+   {
+    "id": "D",
+    "text": "<p>$\\frac{7}{19}$</p>"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Let</p>\n<ul>\n<li><p>$A$ = event that the letter came from <strong>ANANTPUR</strong></p></li>\n<li><p>$K$ = event that the letter came from <strong>KANPUR</strong></p></li>\n<li><p>$B$ = event that on the envelope, the two visible consecutive letters are <strong>AN</strong></p></li>\n</ul>\n<p>We have to find:</p>\n<p>$P(A \\mid B)$</p>\n<p>Using Bayes’ theorem,</p>\n<p>$P(A \\mid B)=\\frac{P(A)\\,P(B\\mid A)}{P(A)\\,P(B\\mid A)+P(K)\\,P(B\\mid K)}$</p>\n<p>Since the letter is known to have come either from ANANTPUR or KANPUR, and no other information is given, we take</p>\n<p>$P(A)=P(K)=\\frac{1}{2}$</p>\n<p>So,</p>\n<p>$P(A \\mid B)=\\frac{P(B\\mid A)}{P(B\\mid A)+P(B\\mid K)}$</p>\n<p>Now we find these probabilities.</p>\n<h3>1. Probability of seeing AN in ANANTPUR</h3>\n<p>Word: <strong>ANANTPUR</strong></p>\n<p>Its consecutive pairs are:</p>\n<p>$ AN,\\ NA,\\ AN,\\ NT,\\ TP,\\ PU,\\ UR$</p>\n<p>There are $7$ consecutive pairs in all, and <strong>AN</strong> occurs $2$ times.</p>\n<p>Therefore,</p>\n<p>$P(B\\mid A)=\\frac{2}{7}$</p>\n<h3>2. Probability of seeing AN in KANPUR</h3>\n<p>Word: <strong>KANPUR</strong></p>\n<p>Its consecutive pairs are:</p>\n<p>$ KA,\\ AN,\\ NP,\\ PU,\\ UR$</p>\n<p>There are $5$ consecutive pairs in all, and <strong>AN</strong> occurs $1$ time.</p>\n<p>Therefore,</p>\n<p>$P(B\\mid K)=\\frac{1}{5}$</p>\n<h3>3. Apply Bayes’ theorem</h3>\n<p>$P(A \\mid B)=\\frac{\\frac{2}{7}}{\\frac{2}{7}+\\frac{1}{5}}$</p>\n<p>Take LCM:</p>\n<p>$\\frac{2}{7}+\\frac{1}{5}=\\frac{10+7}{35}=\\frac{17}{35}$</p>\n<p>So,</p>\n<p>$P(A \\mid B)=\\frac{\\frac{2}{7}}{\\frac{17}{35}} =\\frac{2}{7}\\cdot\\frac{35}{17} =\\frac{10}{17}$</p>\n<p>Therefore, the required probability is</p>\n<p>$\\boxed{\\frac{10}{17}}$</p>\n<p>So, the correct option is <strong>B</strong>.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mnswhtw7": {
+  "id": "mnswhtw7",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-5th-april-morning-shift",
+  "paperTitle": "JEE Main 2026 (Online) 5th April Morning Shift",
+  "year": 2026,
+  "date": "2026-04-05T03:30:00.000Z",
+  "shift": "1",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Functions",
+  "chapterId": "functions",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Classification of Functions",
+  "topicId": "classification-of-functions",
+  "concept": "Classification of Functions",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $\\mathrm{A}=\\{1,2,3,4,5,6\\}$. The number of one-one functions $f: \\mathrm{A} \\rightarrow \\mathrm{A}$ such that $f(1) \\geq 3, f(3) \\leq 4$ and $f(2)+f(3)=5$, is $\\_\\_\\_\\_$ .</p>",
+  "options": [],
+  "correct": [],
+  "answer": "72",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 72
+  },
+  "solution": "<p>We need the number of one-one functions $f : A \\to A$, where</p>\n<p>$A=\\{1,2,3,4,5,6\\}$</p>\n<p>and the conditions are:</p>\n<ol>\n<li><p>$f(1)\\geq 3$</p></li>\n<li><p>$f(3)\\leq 4$</p></li>\n<li><p>$f(2)+f(3)=5$</p></li>\n</ol>\n<p>Since $f$ is one-one and domain and codomain are the same finite set, such a function is a permutation of $A$.</p>\n<p>Now let us count carefully.</p>\n\n<p>From</p>\n<p>$f(2)+f(3)=5$</p>\n<p>and since values are from $A=\\{1,2,3,4,5,6\\}$, the possible pairs are:</p>\n<p>$(f(2),f(3))=(1,4),(2,3),(3,2),(4,1)$</p>\n<p>Also $f(3)\\leq 4$, which is already satisfied by all these cases.</p>\n<p>Now we use the condition that $f$ is one-one, so all function values must be distinct.</p>\n<p>We also have:</p>\n<p>$f(1)\\geq 3 \\implies f(1)\\in \\{3,4,5,6\\}$</p>\n<p>But $f(1)$ must be different from both $f(2)$ and $f(3)$.</p>\n\n<h3>Case 1: $(f(2),f(3))=(1,4)$</h3>\n<p>Then $f(1)\\in \\{3,4,5,6\\}$, but it cannot be $4$ because function is one-one.</p>\n<p>So,</p>\n<p>$f(1)\\in \\{3,5,6\\}$</p>\n<p>Number of choices for $f(1)$ = $3$.</p>\n<p>After fixing $f(1), f(2), f(3)$, the remaining $3$ elements of the domain can be mapped to the remaining $3$ elements of the codomain in</p>\n<p>$3! = 6$</p>\n<p>ways.</p>\n<p>So total in this case:</p>\n<p>$3\\times 6 = 18$</p>\n\n<h3>Case 2: $(f(2),f(3))=(2,3)$</h3>\n<p>Then $f(1)\\in \\{3,4,5,6\\}$, but it cannot be $3$.</p>\n<p>So,</p>\n<p>$f(1)\\in \\{4,5,6\\}$</p>\n<p>Number of choices for $f(1)$ = $3$.</p>\n<p>Remaining mappings can be done in</p>\n<p>$3!=6$</p>\n<p>ways.</p>\n<p>Total in this case:</p>\n<p>$3\\times 6=18$</p>\n\n<h3>Case 3: $(f(2),f(3))=(3,2)$</h3>\n<p>Then $f(1)\\in \\{3,4,5,6\\}$, but it cannot be $3$.</p>\n<p>So again number of choices for $f(1)$ = $3$.</p>\n<p>Remaining mappings:</p>\n<p>$3!=6$</p>\n<p>Total:</p>\n<p>$3\\times 6=18$</p>\n\n<h3>Case 4: $(f(2),f(3))=(4,1)$</h3>\n<p>Then $f(1)\\in \\{3,4,5,6\\}$, but it cannot be $4$.</p>\n<p>So number of choices for $f(1)$ = $3$.</p>\n<p>Remaining mappings:</p>\n<p>$3!=6$</p>\n<p>Total:</p>\n<p>$3\\times 6=18$</p>\n\n<h3>Total number of functions</h3>\n<p>$18+18+18+18=72$</p>\n<p>Hence, the required number of one-one functions is</p>\n<p>$\\boxed{72}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mnswhv35": {
+  "id": "mnswhv35",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-5th-april-morning-shift",
+  "paperTitle": "JEE Main 2026 (Online) 5th April Morning Shift",
+  "year": 2026,
+  "date": "2026-04-05T03:30:00.000Z",
+  "shift": "1",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Inverse Trigonometric Functions",
+  "chapterId": "inverse-trigonometric-functions",
+  "chapterGroup": "trigonometry",
+  "unit": "Trigonometry",
+  "topic": "Sum upto n-terms and Infinite Terms of Inverse Series",
+  "topicId": "sum-upto-n-terms-and-infinite-terms-of-inverse-series",
+  "concept": "Sum upto n-terms and Infinite Terms of Inverse Series",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>If $\\frac{\\pi}{4}+\\sum\\limits_{p=1}^{11} \\tan ^{-1}\\left(\\frac{2^{p-1}}{1+2^{2 p-1}}\\right)=\\alpha$, then $\\tan \\alpha$ is equal to $\\_\\_\\_\\_$ .</p>",
+  "options": [],
+  "correct": [],
+  "answer": "2048",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 2048
+  },
+  "solution": "<p>Use the identity</p>\n<p>$\\tan^{-1}\\left(\\frac{x-y}{1+xy}\\right)=\\tan^{-1}x-\\tan^{-1}y$</p>\n<p>when $xy>-1$.</p>\n<p>Now observe the given term:</p>\n<p>$\\frac{2^{p-1}}{1+2^{2p-1}}$</p>\n<p>We want to write it in the form</p>\n<p>$\\frac{x-y}{1+xy}$</p>\n<p>Take</p>\n<p>$x=2^p,\\qquad y=2^{p-1}$</p>\n<p>Then</p>\n<p>$x-y=2^p-2^{p-1}=2^{p-1}$</p>\n<p>and</p>\n<p>$ xy=2^p\\cdot 2^{p-1}=2^{2p-1}$</p>\n<p>So,</p>\n<p>$\\frac{2^{p-1}}{1+2^{2p-1}} = \\frac{2^p-2^{p-1}}{1+2^p\\cdot 2^{p-1}}$</p>\n<p>Hence,</p>\n<p>$\\tan^{-1}\\left(\\frac{2^{p-1}}{1+2^{2p-1}}\\right) = \\tan^{-1}(2^p)-\\tan^{-1}(2^{p-1})$</p>\n<p>Therefore,</p>\n<p>$\\sum_{p=1}^{11}\\tan^{-1}\\left(\\frac{2^{p-1}}{1+2^{2p-1}}\\right) = \\sum_{p=1}^{11}\\left[\\tan^{-1}(2^p)-\\tan^{-1}(2^{p-1})\\right]$</p>\n<p>This is a telescoping sum:</p>\n<p>$= \\left(\\tan^{-1}2-\\tan^{-1}1\\right) +\\left(\\tan^{-1}4-\\tan^{-1}2\\right) +\\cdots+ \\left(\\tan^{-1}2^{11}-\\tan^{-1}2^{10}\\right)$</p>\n<p>So all middle terms cancel, and we get</p>\n<p>$\\sum_{p=1}^{11}\\tan^{-1}\\left(\\frac{2^{p-1}}{1+2^{2p-1}}\\right) = \\tan^{-1}(2^{11})-\\tan^{-1}(1)$</p>\n<p>Since</p>\n<p>$\\tan^{-1}(1)=\\frac{\\pi}{4}$</p>\n<p>given</p>\n<p>$\\alpha=\\frac{\\pi}{4}+\\sum_{p=1}^{11}\\tan^{-1}\\left(\\frac{2^{p-1}}{1+2^{2p-1}}\\right)$</p>\n<p>becomes</p>\n<p>$\\alpha=\\frac{\\pi}{4}+\\tan^{-1}(2^{11})-\\frac{\\pi}{4} =\\tan^{-1}(2^{11})$</p>\n<p>Thus,</p>\n<p>$\\tan\\alpha=\\tan\\left(\\tan^{-1}(2^{11})\\right)=2^{11}=2048$</p>\n<p>So, the answer is</p>\n<p>$\\boxed{2048}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mnswhta8": {
+  "id": "mnswhta8",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-5th-april-morning-shift",
+  "paperTitle": "JEE Main 2026 (Online) 5th April Morning Shift",
+  "year": 2026,
+  "date": "2026-04-05T03:30:00.000Z",
+  "shift": "1",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Trigonometric Equations",
+  "chapterId": "trigonometric-equations",
+  "chapterGroup": "trigonometry",
+  "unit": "Trigonometry",
+  "topic": "Solving Trigonometric Equations",
+  "topicId": "solving-trigonometric-equations",
+  "concept": "Solving Trigonometric Equations",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>The sum of all the integral values of $p$ such that the equation $3 \\sin ^2 x+12 \\cos x-3=p, x \\in \\mathbb{R}$, has at least one solution, is:</p> ",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>-54</p> "
+   },
+   {
+    "id": "B",
+    "text": "<p>-60</p> "
+   },
+   {
+    "id": "C",
+    "text": "<p>-75</p> "
+   },
+   {
+    "id": "D",
+    "text": "<p>-84</p>"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Given</p>\n<p>$3\\sin^2 x + 12\\cos x - 3 = p,\\qquad x\\in \\mathbb{R}$</p>\n<p>We need all integral values of $p$ for which this equation has at least one real solution.</p>\n<p>Now use the identity</p>\n<p>$\\sin^2 x = 1 - \\cos^2 x$</p>\n<p>So,</p>\n<p>$3(1-\\cos^2 x)+12\\cos x-3 = p$</p>\n<p>Simplifying,</p>\n<p>$3 - 3\\cos^2 x + 12\\cos x - 3 = p$</p>\n<p>$-3\\cos^2 x + 12\\cos x = p$</p>\n<p>Let</p>\n<p>$t = \\cos x$</p>\n<p>Then</p>\n<p>$-1 \\le t \\le 1$</p>\n<p>So we have</p>\n<p>$p = -3t^2 + 12t$</p>\n<p>Now we need the range of</p>\n<p>$f(t) = -3t^2 + 12t,\\qquad -1 \\le t \\le 1$</p>\n<p>This is a downward opening parabola.</p>\n<p>Find its values at the endpoints:</p>\n<p>$f(-1) = -3(1) + 12(-1) = -3 - 12 = -15$</p>\n<p>$f(1) = -3(1) + 12(1) = -3 + 12 = 9$</p>\n<p>Also,</p>\n<p>$f'(t) = -6t + 12$</p>\n<p>For $-1 \\le t \\le 1$, we have</p>\n<p>$-6t + 12 > 0$</p>\n<p>so $f(t)$ is increasing on $[-1,1]$.</p>\n<p>Hence the range of $p$ is</p>\n<p>$-15 \\le p \\le 9$</p>\n<p>Therefore all integral values of $p$ are</p>\n<p>$-15,-14,-13,\\dots,9$</p>\n<p>This is an AP with first term $-15$, last term $9$.</p>\n<p>Number of terms:</p>\n<p>$n = 9-(-15)+1 = 25$</p>\n<p>Sum:</p>\n<p>$S = \\frac{n}{2}(a+l) = \\frac{25}{2}(-15+9) = \\frac{25}{2}(-6) = -75$</p>\n<p>Hence, the required sum is</p>\n<p>$\\boxed{-75}$</p>\n<p>So, the correct option is:</p>\n<p>$\\boxed{\\text{Option C}}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ }
+}

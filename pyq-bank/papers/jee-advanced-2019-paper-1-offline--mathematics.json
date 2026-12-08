@@ -1,0 +1,878 @@
+{
+ "GV1HgilEcLEAYh8Z4z1kjgpwvom": {
+  "id": "GV1HgilEcLEAYh8Z4z1kjgpwvom",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2019-paper-1-offline",
+  "paperTitle": "JEE Advanced 2019 Paper 1 Offline",
+  "year": 2019,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Probability",
+  "chapterId": "probability",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Conditional Probability and Multiplication Theorem",
+  "topicId": "conditional-probability-and-multiplication-theorem",
+  "concept": "Conditional Probability and Multiplication Theorem",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "There are three bags $B_{1}$, $B_{2}$ and $B_{3}$. The bag $B_{1}$ contains 5 red and 5 green balls, $B_{2}$ contains 3 red and 5 green balls, and $B_{3}$ contains 5 red and 3 green balls. Bags $B_{1}$, $B_{2}$ and $B_{3}$ have probabilities ${3 \\over {10}}$, ${3 \\over {10}}$ and ${4 \\over {10}}$ respectively of being chosen. A bag is selected at random and a ball is chosen at random from the bag. Then which of the following options is/are correct?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Probability that the chosen ball is green, given that the selected bag is $B_{3}$, equals ${3 \\over 8}$."
+   },
+   {
+    "id": "B",
+    "text": "Probability that the selected bag is $B_{3}$, given that the chosen ball is green, equals ${5 \\over 13}$."
+   },
+   {
+    "id": "C",
+    "text": "Probability that the chosen ball is green equals ${39 \\over 80}$."
+   },
+   {
+    "id": "D",
+    "text": "Probability that the selected bag is $B_{3}$ and the chosen ball is green equals ${3 \\over 10}$."
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "It is given that there are three bags $B_{1}$, $B_{2}$ and $B_{3}$ and probabilities of being chosen $B_{1}$, $B_{2}$ and $B_{3}$ are respectively.<br><br>$\\therefore$ $P({B_1}) = {3 \\over {10}},\\,P({B_2}) = {3 \\over {10}}$ and $P({B_3}) = {4 \\over {10}}$.<br><br> <img src=\"img/dee60f55e075f556f9a9.webp\"> <br><br>Now, probability that the chosen ball is green, given that selected bag is<br><br>${B_3} = P\\left( {{G \\over {{B_3}}}} \\right) = {3 \\over 8}$<br><br>Now, probability that the selected bag is $B_{3}$, given that the chosen ball is green = $P\\left( {{{{B_3}} \\over G}} \\right)$<br><br>$= {{P\\left( {{G \\over {{B_3}}}} \\right)P({B_3})} \\over {P\\left( {{G \\over {{B_1}}}} \\right)P({B_1}) + P\\left( {{G \\over {{B_2}}}} \\right)P({B_2}) + P\\left( {{G \\over {{B_3}}}} \\right)P({B_3})}}$<br><br>[by Baye's theorem]<br><br>= ${{\\left( {{3 \\over 8} \\times {4 \\over {10}}} \\right)} \\over {\\left( {{5 \\over {10}} \\times {3 \\over {10}}} \\right) + \\left( {{5 \\over 8} \\times {3 \\over {10}}} \\right) + \\left( {{3 \\over 8} \\times {4 \\over {10}}} \\right)}}$<br><br>$= {{{1 \\over 2}} \\over {{1 \\over 2} + {5 \\over 8} + {1 \\over 2}}} = {4 \\over {13}}$<br><br>Now, probability that the chosen ball is green = P(G)<br><br>= $P({B_1})P\\left( {{G \\over {{B_1}}}} \\right) + P({B_2})P\\left( {{G \\over {{B_2}}}} \\right) + P({B_3})P\\left( {{G \\over {{B_3}}}} \\right)$<br><br>[By using theorem of total probability]<br><br>= $\\left( {{3 \\over {10}} \\times {5 \\over {10}}} \\right) + \\left( {{3 \\over {10}} \\times {5 \\over 8}} \\right) + \\left( {{4 \\over {10}} \\times {3 \\over 8}} \\right)$<br><br>= ${3 \\over {20}} + {3 \\over {16}} + {3 \\over {20}} = {{12 + 15 + 12} \\over {80}} = {{39} \\over {80}}$<br><br>Now, probability that the selected bag is $B_{3}$ and the chosen ball is green<br><br>= $P({B_3}) \\times P\\left( {{G \\over {{B_3}}}} \\right) = {4 \\over {10}} \\times {3 \\over 8} = {3 \\over {20}}$<br><br>Hence, options (a) and (c) are correct.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "I2FTxLiX66jB1ppLrX1kjgv6glf": {
+  "id": "I2FTxLiX66jB1ppLrX1kjgv6glf",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2019-paper-1-offline",
+  "paperTitle": "JEE Advanced 2019 Paper 1 Offline",
+  "year": 2019,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Probability",
+  "chapterId": "probability",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Conditional Probability and Multiplication Theorem",
+  "topicId": "conditional-probability-and-multiplication-theorem",
+  "concept": "Conditional Probability and Multiplication Theorem",
+  "type": "integer",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 0.0,
+  "content": "Let S be the sample space of all 3 $\\times$ 3 matrices with entries from the set {0, 1}. Let the events $E_{1}$ and $E_{2}$ be given by<br><br>$E_{1}$ = {A$\\in $S : det A = 0} and<br><br>$E_{2}$ = {A$\\in $S : sum of entries of A is 7}.<br><br>If a matrix is chosen at random from S, then the conditional probability P($E_{1}$ | $E_{2}$) equals ...............",
+  "options": [],
+  "correct": [],
+  "answer": "0.5",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 0.5
+  },
+  "solution": "Given sample space (S) of al 3 $\\times$ 3 matrices with entries from the set {0, 1} and events<br><br>$E_{1}$ = {A$\\in $S : det(A) = 0} and<br><br>$E_{2}$ = {A$\\in $S : sum of entries of A is 7}.<br><br>For event $E_{2}$, means sum of entries of matrix A is 7, then we need seven 1s and two 0s.<br><br>$\\therefore$ Number of different possible matrices = ${{9!} \\over {7!2!}}$<br><br>$\\Rightarrow$ n($E_{2}$) = 36<br><br>For event $E_{1}$, |A| = 0, both the zeroes must be in same row/column.<br><br>$\\therefore$ Number of matrices such that their determinant is zero = $6 \\times {{3!} \\over {2!}}$ = 18 = $n({E_1} \\cap {E_2})$<br><br>$\\therefore$ Required probability,<br><br>$P\\left( {{{{E_1}} \\over {{E_2}}}} \\right) = {{n({E_1} \\cap {E_2})} \\over {n({E_2})}}$<br><br>$= {{18} \\over {36}}$<br><br>$= {1 \\over 2} = 0.50$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "RGEG5kHNfZeW5twFmB1kjfs80zw": {
+  "id": "RGEG5kHNfZeW5twFmB1kjfs80zw",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2019-paper-1-offline",
+  "paperTitle": "JEE Advanced 2019 Paper 1 Offline",
+  "year": 2019,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Quadratic Equation and Inequalities",
+  "chapterId": "quadratic-equation-and-inequalities",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Relation Between Roots and Coefficients",
+  "topicId": "relation-between-roots-and-coefficients",
+  "concept": "Relation Between Roots and Coefficients",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let $\\alpha$ and $\\beta$ be the roots of${x^2} - x - 1 = 0$, with $\\alpha$ > $\\beta$. For all positive integers n, define<br><br>${a_n} = {{{\\alpha ^n} - {\\beta ^n}} \\over {\\alpha  - \\beta }},\\,n \\ge 1$<br><br>${b_1} = 1\\,and\\,{b_n} = {a_{n - 1}} + {a_{n + 1}},\\,n \\ge 2$<br><br>Then which of the following options is/are correct?",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\sum\\limits_{n = 1}^\\infty  {{{{b_n}} \\over {{{10}^n}}}}  = {8 \\over {89}}$"
+   },
+   {
+    "id": "B",
+    "text": "$b_{n}$ = $\\alpha$^{n} + $\\beta$^{n} for all n $\\ge$ 1"
+   },
+   {
+    "id": "C",
+    "text": "$a_{1}$ + $a_{2}$ + $a_{3}$ + ... + $a_{n}$ = $a_{n+2}$ $-$ 1 for all n $\\ge$ 1"
+   },
+   {
+    "id": "D",
+    "text": "$\\sum\\limits_{n = 1}^\\infty  {{{{a_n}} \\over {{{10}^n}}}}  = {10 \\over {89}}$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Given quadratic equation<br><br>${x^2} - x - 1 = 0$ having roots $\\alpha$ and $\\beta$, ($\\alpha$ > $\\beta$)<br><br>So, $\\alpha  = {{1 + \\sqrt 5 } \\over 2}$ and $\\beta  = {{1 - \\sqrt 5 } \\over 2}$<br><br>and $\\alpha  + \\beta  = 1$, $\\alpha$$\\beta$ = $- 1$<br><br>$\\because$ ${a_n} = {{{\\alpha ^n} - {\\beta ^n}} \\over {\\alpha  - \\beta }},\\,n \\ge 1$<br><br>So, ${a_{n + 1}} = {{{\\alpha ^{n + 1}} - {\\beta ^{n + 1}}} \\over {\\alpha  - \\beta }}$<br><br>${\\alpha ^n} + {\\alpha ^{n - 1}}\\beta  + {\\alpha ^{n - 2}}{\\beta ^2} + ... + \\alpha {\\beta ^{n - 1}} + {\\beta ^n}$<br><br>${\\alpha ^n} - {\\alpha ^{n - 2}} - {\\alpha ^{n - 3}}\\beta  - ... - {\\beta ^{n - 2}} + {\\beta ^n}$<br><br>[as $\\alpha$$\\beta$ = $-$1]<br><br>= ${\\alpha ^n} + {\\beta ^n} - ({\\alpha ^{n - 2}} + {\\alpha ^{n - 3}}\\beta  + ... + {\\beta ^{n - 2}})$<br><br>= ${\\alpha ^n} + {\\beta ^n} - {a_{n - 1}}$<br><br>$\\left[ {as\\,{a_{n - 1}} = {{{\\alpha ^{n - 1}} - {\\beta ^{n - 1}}} \\over {\\alpha  - \\beta }} = {\\alpha ^{n - 2}} + {\\alpha ^{n - 3}}\\beta  + ... + {\\beta ^{n - 2}}} \\right]$<br><br>$\\Rightarrow$ ${a_{n + 1}} + {a_{n - 1}} = {\\alpha ^n} + {\\beta ^n} = {b_n},\\,\\forall n \\ge 1$<br><br>So, option (b) is correct.<br><br>Now, $\\sum\\limits_{n = 1}^\\infty  {{{{b_n}} \\over {{{10}^n}}}}  = \\sum\\limits_{n = 1}^\\infty  {{{{\\alpha ^n} + {\\beta ^n}} \\over {{{10}^n}}}}$<br><br>[as, $b_{n}$ = $\\alpha$^{n} + $\\beta$^{n}]<br><br>= $\\sum\\limits_{n = 1}^\\infty  {{{\\left( {{\\alpha  \\over {10}}} \\right)}^n}}  + \\sum\\limits_{n = 1}^\\infty  {{{\\left( {{\\beta  \\over {10}}} \\right)}^n}}$<br><br>$\\because$ $\\left[ {\\left| {{\\alpha  \\over {10}}} \\right| < 1\\,and\\,\\left| {{\\beta  \\over {10}}} \\right| < 1} \\right]$<br><br>$= {{{\\alpha  \\over {10}}} \\over {1 - {\\alpha  \\over {10}}}} + {{{\\beta  \\over {10}}} \\over {1 - {\\beta  \\over {10}}}} = {\\alpha  \\over {10 - \\alpha }} + {\\beta  \\over {10 - \\beta }}$<br><br>$= {{10\\alpha  - \\alpha \\beta  + 10\\beta  - \\alpha \\beta } \\over {(10 - \\alpha )(10 - \\beta )}}$<br><br>$= {{10(\\alpha  + \\beta ) - 2\\alpha \\beta } \\over {100 - 10(\\alpha  + \\beta ) + \\alpha \\beta }}$<br><br>$= {{10(1) - 2( - 1)} \\over {100 - 10(1) - 1}}$<br><br>[as $\\alpha$ + $\\beta$ = 1 and $\\alpha$$\\beta$ = $-$1]<br><br>$= {{12} \\over {89}}$<br><br>So, option (a) is not correct.<br><br>$\\because$ ${\\alpha ^2} = \\alpha  + 1$ and ${\\beta ^2} = \\beta  + 1$<br><br>$\\Rightarrow$${\\alpha ^{n + 2}} = {\\alpha ^{n + 1}} + {\\alpha ^n}$ and ${\\beta ^{n + 2}} = {\\beta ^{n + 1}} + {\\beta ^n}$<br><br>$\\Rightarrow$ $({\\alpha ^{n + 2}} + {\\beta ^{n + 2}}) = ({\\alpha ^{n + 1}} + {\\beta ^{n + 1}}) + ({\\alpha ^n} + {\\beta ^n})$<br><br>$\\Rightarrow {a_{n + 2}} = {a_{n + 1}} + {a_n}$<br><br>Similarly, ${a_{n + 1}} = {a_n} + {a_{n - 1}}$<br><br>${a_n} = {a_{n - 1}} + {a_{n - 2}}$<br><br>..............<br><br>............<br><br>${a_3} = {a_2} + {a_1}$<br><br>On adding, we get<br><br>${a_{n + 2}} = ({a_n} + {a_{n - 1}} + {a_{n - 2}} + ... + {a_2} + {a_1}) + {a_2}$<br><br>$\\because$ $\\left[ {{a_2} = {{{\\alpha ^2} - {\\beta ^2}} \\over {\\alpha  - \\beta }} = \\alpha  + \\beta  = 1} \\right]$<br><br>So, ${a_{n + 2}} - 1 = {a_1} + {a_2} + {a_3} + ...... + {a_n}$<br><br>So, option (c) is also correct.<br><br>And, now $\\sum\\limits_{n = 1}^\\infty  {{{{a_n}} \\over {{{10}^n}}}}  = \\sum\\limits_{n = 1}^\\infty  {{{{\\alpha ^n} - {\\beta ^n}} \\over {(\\alpha  - \\beta ){{10}^n}}}}$<br><br>$= {1 \\over {\\alpha  - \\beta }}\\left[ {\\sum\\limits_{n = 1}^\\infty  {{{\\left( {{a \\over {10}}} \\right)}^n}}  - \\sum\\limits_{n = 1}^\\infty  {{{\\left( {{\\beta  \\over {10}}} \\right)}^n}} } \\right]$<br><br>$= {1 \\over {\\alpha  - \\beta }}\\left[ {{{{\\alpha  \\over {10}}} \\over {1 - {\\alpha  \\over {10}}}} - {{{\\beta  \\over {10}}} \\over {1 - {\\beta  \\over {10}}}}} \\right]$,<br><br>$\\left[ {as\\left| {{\\alpha  \\over {10}}} \\right| < 1\\,and\\,\\left| {{\\beta  \\over {10}}} \\right| < 1} \\right]$<br><br>$= {{10(\\alpha  - \\beta )} \\over {(\\alpha  - \\beta )[100 - 10(\\alpha  + \\beta ) + \\alpha \\beta ]}}$<br><br>$= {{10} \\over {100 - 10 - 1}} = {{10} \\over {89}}$<br><br>Hence, options (b), (c) and (d) are correct.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "0pIGKuNb44fWhWtR2g1kjfg9wex": {
+  "id": "0pIGKuNb44fWhWtR2g1kjfg9wex",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2019-paper-1-offline",
+  "paperTitle": "JEE Advanced 2019 Paper 1 Offline",
+  "year": 2019,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Complex Numbers",
+  "chapterId": "complex-numbers",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Argument of Complex Numbers",
+  "topicId": "argument-of-complex-numbers",
+  "concept": "Argument of Complex Numbers",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let S be the set of all complex numbers z satisfying $\\left| {z - 2 + i} \\right| \\ge \\sqrt 5$. If the complex number $z_{0}$ is such that ${1 \\over {\\left| {{z_0} - 1} \\right|}}$ is the maximum of the set $\\left\\{ {{1 \\over {\\left| {{z_0} - 1} \\right|}}:z \\in S} \\right\\}$, then the principal argument of ${{4 - {z_0} - {{\\overline z }_0}} \\over {{z_0} - {{\\overline z }_0} + 2i}}$ is",
+  "options": [
+   {
+    "id": "A",
+    "text": "${\\pi  \\over 4}$"
+   },
+   {
+    "id": "B",
+    "text": "${3\\pi  \\over 4}$"
+   },
+   {
+    "id": "C",
+    "text": "$-$${\\pi  \\over 2}$"
+   },
+   {
+    "id": "D",
+    "text": "${\\pi  \\over 2}$"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "The complex number z satisfying $\\left| {z - 2 + i} \\right| \\ge \\sqrt 5$, which represents the region outside the circle (including the circumference) having centre (2, ${ - 1}$) and radius $\\sqrt 5$ units.<br><br> <img src=\"img/4ca8f713720288994ed7.webp\"> <br><br>Now, for ${{z_0} \\in S{1 \\over {\\left| {{z_0} - 1} \\right|}}}$ is maximum.<br><br>When ${\\left| {{z_0} - 1} \\right|}$ is minimum. And for this it is required that ${{z_0} \\in S}$, such that $z_{0}$ is collinear with the points (2, $-$1) and (1, 0) and lies on the circumference of the circle $\\left| {z - 2 + i} \\right|$ = $\\sqrt 5$.<br><br>So let $z_{0}$ = x + iy, and from the figure 0 < x < 1 and y >0.<br><br>So, ${{4 - {z_0} - {{\\overline z }_0}} \\over {{z_0} - {{\\overline z }_0} + 2i}} = {{4 - x - iy - x + iy} \\over {x + iy - x + iy + 2i}} = {{2(2 - x)} \\over {2i(y + 1)}} =  - i\\left( {{{2 - x} \\over {y + 1}}} \\right)$<br><br>$\\because$ ${{{2 - x} \\over {y + 1}}}$ is a positive real number, so ${{4 - {z_0} - {{\\overline z }_0}} \\over {{z_0} - {{\\overline z }_0} + 2i}}$ is purely negative imaginary number.<br><br>$\\Rightarrow$ $\\arg \\left( {{{4 - {z_0} - {{\\overline z }_0}} \\over {{z_0} - {{\\overline z }_0} + 2i}}} \\right) =  - {\\pi  \\over 2}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "nHsjBMNAmiB2KcyTWe1kjgw60wf": {
+  "id": "nHsjBMNAmiB2KcyTWe1kjgw60wf",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2019-paper-1-offline",
+  "paperTitle": "JEE Advanced 2019 Paper 1 Offline",
+  "year": 2019,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Complex Numbers",
+  "chapterId": "complex-numbers",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Cube Roots of Unity",
+  "topicId": "cube-roots-of-unity",
+  "concept": "Cube Roots of Unity",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 0.0,
+  "content": "Let $\\omega  \\ne 1$ be a cube root of unity. Then the minimum of the set $\\{ {\\left| {a + b\\omega  + c{\\omega ^2}} \\right|^2}:a,b,c$ distinct non-zero integers} equals ..................",
+  "options": [],
+  "correct": [],
+  "answer": "3",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 3
+  },
+  "solution": "Given, $\\omega  \\ne 1$ be a cube root of unity, then ${\\left| {a + b\\omega  + c{\\omega ^2}} \\right|^2}$<br><br>= $(a + b\\omega  + c{\\omega ^2})\\overline {(a + b\\omega  + c{\\omega ^2})}$,<br><br>[$\\because$ $z\\overline z  = |z{|^2}$]<br><br>= $(a + b\\omega  + c{\\omega ^2})$ ${(a + b\\overline \\omega   + 2c{{\\overline \\omega  }^2})}$<br><br>[$\\because$ ${\\overline \\omega  }$ = $\\omega$^{2} and ${{{\\overline \\omega  }^2}}$ = $\\omega$]<br><br>= ${a^2} + {b^2} + {c^2} + ab({\\omega ^2} + \\omega ) + bc({\\omega ^2} + {\\omega ^4}) + ac(\\omega  + {\\omega ^2})$<br><br>[as ${\\omega ^3} = 1$]<br><br>$= {a^2} + {b^2} + {c^2} + ab( - 1) + bc( - 1) + ac( - 1)$<br><br>[as $\\omega  + {\\omega ^2} =  - 1,\\,{\\omega ^4} = \\omega$]<br><br><br>$= {a^2} + {b^2} + {c^2} - ab - bc - ca$<br><br>$= {1 \\over 2}\\{ {(a - b)^2} + {(b - c)^2} + {(c - a)^2}\\}$<br><br>$\\because$ a, b and c are distinct non-zero integers. For minimum value a= 1, b = 2 and c = 3<br><br>$\\therefore$ $|a + b\\omega  + c{\\omega ^2}|_{\\min }^2 = {1 \\over 2}\\{ {1^2} + {1^2} + {2^2}\\}  = {6 \\over 2} = 3.00$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "NSBBPRVzdJOPXVc50W1kjfj8ezo": {
+  "id": "NSBBPRVzdJOPXVc50W1kjfj8ezo",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2019-paper-1-offline",
+  "paperTitle": "JEE Advanced 2019 Paper 1 Offline",
+  "year": 2019,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Circle",
+  "chapterId": "circle",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Chord with A Given Middle Point",
+  "topicId": "chord-with-a-given-middle-point",
+  "concept": "Chord with A Given Middle Point",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "A line y = mx + 1 intersects the circle ${(x - 3)^2} + {(y + 2)^2}$ = 25 at the points P and Q. If the midpoint of the line segment PQ has x-coordinate $- {3 \\over 5}$, then which one of the following options is correct?",
+  "options": [
+   {
+    "id": "A",
+    "text": "6 $\\le$ m < 8"
+   },
+   {
+    "id": "B",
+    "text": "$-$3 $\\le$ m < $-$1"
+   },
+   {
+    "id": "C",
+    "text": "4 $\\le$ m < 6"
+   },
+   {
+    "id": "D",
+    "text": "2 $\\le$ m < 4"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "It is given that points P and Q are intersecting points of circle  ${(x - 3)^2} + {(y + 2)^2}$ = 25 .....(i)<br><br>Line  y = mx + 1 .....(ii)<br><br>And, the mid-point of PQ is A having x-coordinate $- {3 \\over 5}$<br><br>so y-coordinate is $1 - {3 \\over 5}$ m.<br><br>So, $A\\left( { - {3 \\over 5},1 - {3 \\over 5}m} \\right)$<br><br>From the figure,<br><br>$\\because$ AC $\\bot$ PQ<br><br> <img src=\"img/73a7395ce809bb0d6210.webp\"> <br><br>$\\Rightarrow$ (slope of AC) $\\times$ (slope of PQ) = $-$1<br><br>$\\Rightarrow$ $\\left( {{{ - 2 - 1 + {3 \\over 5}m} \\over {3 + {3 \\over 5}}}} \\right) \\times m =  - 1$<br><br>$\\Rightarrow {{(3/5)m - 3} \\over {18/5}}m =  - 1$<br><br>$\\Rightarrow \\left( {{{3m - 15} \\over {18}}} \\right)m =  - 1$<br><br>$\\Rightarrow 3{m^2} - 15m + 18 = 0$<br><br>$\\Rightarrow {m^2} - 5m + 6 = 0$<br><br>$\\Rightarrow$ m = 2 or 3",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "7VJyPPyoptj5PR65IW1kjgvk9zh": {
+  "id": "7VJyPPyoptj5PR65IW1kjgvk9zh",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2019-paper-1-offline",
+  "paperTitle": "JEE Advanced 2019 Paper 1 Offline",
+  "year": 2019,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Circle",
+  "chapterId": "circle",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Number of Common Tangents and Position of Two Circle",
+  "topicId": "number-of-common-tangents-and-position-of-two-circle",
+  "concept": "Number of Common Tangents and Position of Two Circle",
+  "type": "integer",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 0.0,
+  "content": "Let the point B be the reflection of the point A(2, 3) with respect to the line $8x - 6y - 23 = 0$. Let $\\Gamma_{A}$ and $\\Gamma_{B}$ be circles of radii 2 and 1 with centres A and B respectively. Let T be a common tangent to the circles $\\Gamma_{A}$ and $\\Gamma_{B}$ such that both the circles are on the same side of T. If C is the point of intersection of T and the line passing through A and B, then the length of the line segment AC is .................",
+  "options": [],
+  "correct": [],
+  "answer": "10",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 10
+  },
+  "solution": "According to given information the figure is as following<br><br> <img src=\"img/9d1f87bf634b456d2d02.webp\"> <br><br>From the figure,<br><br>$ AC = {2 \\over {\\sin \\theta }}$ ....(i)<br><br>$\\because$ $\\sin \\theta  = {1 \\over {CB}}$ (from $\\Delta $CPB) .... (ii)<br><br>and $\\sin \\theta  = {2 \\over {AC}} = {2 \\over {CB + AB}}$ (from $\\Delta $CQA) ....(iii)<br><br>$\\because$ AB = AM + MB = 2AM [$\\because$ AM = MB]<br><br>$= 2{{\\left| {(8 \\times 2) - (6 \\times 3) - 23} \\right|} \\over {\\sqrt {64 + 36} }}$<br><br>$= {{2 \\times 25} \\over {10}} = 5.00$<br><br>From Eqs. (ii) and (iii), we get<br><br>$\\sin \\theta  = {1 \\over {CB}} = {2 \\over {CB + AB}}$<br><br>$\\Rightarrow {1 \\over {CB}} = {2 \\over {CB + 5}}$ [$\\because$ AB = 5]<br><br>$\\Rightarrow CB + 5 = 2CB \\Rightarrow CB = 5 = {1 \\over {\\sin \\theta }}$<br><br>From the Eq. (i), we get<br><br>$ AC = {2 \\over {\\sin \\theta }} = 2 \\times 5 = 10.00$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "bdpkK0Jd5LervxBzKk1kjftcu0n": {
+  "id": "bdpkK0Jd5LervxBzKk1kjftcu0n",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2019-paper-1-offline",
+  "paperTitle": "JEE Advanced 2019 Paper 1 Offline",
+  "year": 2019,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "3D Geometry",
+  "chapterId": "3d-geometry",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Lines in Space",
+  "topicId": "lines-in-space",
+  "concept": "Lines in Space",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let $L_{1}$ and $L_{2}$ denote the lines<br><br>$r = \\widehat i + \\lambda ( - \\widehat i + 2\\widehat j + 2\\widehat k)$, $\\lambda$$\\in$ R \n<br/><br/>and $r = \\mu (2\\widehat i - \\widehat j + 2\\widehat k),\\,\\mu  \\in R$ <br/><br/>respectively. If $L_{3}$ is a line which is perpendicular to both $L_{1}$ and $L_{2}$ and cuts both of them, then which of the following options describe(s) $L_{3}$?",
+  "options": [
+   {
+    "id": "A",
+    "text": "$r = {2 \\over 9}(2\\widehat i - \\widehat j + 2\\widehat k) + t(2\\widehat i + 2\\widehat j - \\widehat k),\\,t \\in R$"
+   },
+   {
+    "id": "B",
+    "text": "$r = {1 \\over 3}(2\\widehat i + k) + t(2\\widehat i + 2\\widehat j - \\widehat k),\\,t \\in R$"
+   },
+   {
+    "id": "C",
+    "text": "$r = {2 \\over 9}(4\\widehat i + \\widehat j + \\widehat k) + t(2\\widehat i + 2\\widehat j - \\widehat k),\\,t \\in R$"
+   },
+   {
+    "id": "D",
+    "text": "r = $t(2\\widehat i + 2\\widehat j - \\widehat k)$, $t \\in R$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Given lines<br><br>${L_1}:r = \\widehat i + \\lambda ( - \\widehat i + 2\\widehat j + 2\\widehat k),\\,\\lambda  \\in R$ and <br><br>${L_2}:r = \\mu (2\\widehat i - \\widehat j + 2\\widehat k),\\,\\mu  \\in R$<br><br>and since line $L_{3}$ is perpendicular to both lines $L_{1}$ and $L_{2}$.<br><br>Then a vector along $L_{3}$ will be,<br><br>$\\left| {\\matrix{    {\\widehat i} & {\\widehat j} & {\\widehat k}  \\cr     { - 1} & 2 & 2  \\cr     2 & { - 1} & 2  \\cr   } } \\right| = \\widehat i(4 + 2) - \\widehat j( - 2 - 4) + \\widehat k(1 - 4)$<br><br>$= 6\\widehat i + 6\\widehat j - 3\\widehat k = 3(2\\widehat i + 2\\widehat j - \\widehat k)$ ....(i)<br><br>Now, let a general point on line $L_{1}$.<br><br>$P(1 - \\lambda ,\\,2\\lambda ,\\,2\\lambda )$ and on line $L_{2}$ as $Q(2\\mu  - \\mu ,\\,2\\mu )$ and let P and Q are point of intersection of lines $L_{1}$, $L_{3}$ and $L_{2}$, $L_{3}$, so direction ratio's of $L_{3}$<br><br>$(2\\mu  + \\lambda  - 1,\\, - \\mu  - 2\\lambda ,\\,\\,2\\mu  - 2\\lambda )$ ....(ii)<br><br>Now, ${{2\\mu  + \\lambda  - 1} \\over 2} = {{\\, - \\mu  - 2\\lambda } \\over 2}\\, = {{\\,2\\mu  - 2\\lambda } \\over 1}$<br><br>[from Eqs. (i) and (ii)]<br><br>$\\Rightarrow \\lambda  = {1 \\over 9}$ and $\\mu  = {2 \\over 3}$<br><br>So, $P\\left( {{8 \\over 9},{2 \\over 9},{2 \\over 9}} \\right)$ and $Q\\left( {{4 \\over 9}, - {2 \\over 9},{4 \\over 9}} \\right)$<br><br>Now, we can take equation of line $L_{3}$ as $r = a + t(2\\widehat i + 2\\widehat j - \\widehat k)$, where a is position vector of any point on line $L_{3}$ and possible vector of a are<br><br>$\\left( {{8 \\over 9}\\widehat i + {2 \\over 9}\\widehat j + {2 \\over 9}\\widehat k} \\right)$ or $\\left( {{4 \\over 9}\\widehat i - {2 \\over 9}\\widehat j + {4 \\over 9}\\widehat k} \\right)$ or $\\left( {{2 \\over 3}\\widehat i + {1 \\over 3}\\widehat k} \\right)$<br><br>Hence, options (a), (b) and (c) are correct.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "ayEbpU4LkiW4vf3k8f1kjh3mtud": {
+  "id": "ayEbpU4LkiW4vf3k8f1kjh3mtud",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2019-paper-1-offline",
+  "paperTitle": "JEE Advanced 2019 Paper 1 Offline",
+  "year": 2019,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "3D Geometry",
+  "chapterId": "3d-geometry",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Lines and Plane",
+  "topicId": "lines-and-plane",
+  "concept": "Lines and Plane",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 0.0,
+  "content": "Three lines are given by <br><br>$r = \\lambda \\widehat i,\\,\\lambda  \\in R$, <br><br>$r = \\mu (\\widehat i + \\widehat j),\\,\\mu  \\in R$ and <br><br>$r = v(\\widehat i + \\widehat j + \\widehat k),\\,v\\, \\in R$<br><br>Let the lines cut the plane $x + y + z = 1$ at the points A, B and C respectively. If the area of the triangle ABC is $\\Delta$ then the value of (6$\\Delta$)^{2} equals ..............",
+  "options": [],
+  "correct": [],
+  "answer": "0.75",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 0.75
+  },
+  "solution": "Given three lines<br><br>$r = \\lambda \\widehat i,\\,\\lambda  \\in R$, $r = \\mu (\\widehat i + \\widehat j),\\,\\mu  \\in R$ and $r = v(\\widehat i + \\widehat j + \\widehat k),\\,v\\, \\in R$<br><br>cuts the plane $x + y + z = 1$ at the points A, B and C, respectively. So, for point A, put ($\\lambda$, 0, 0) in the plane, we get $\\lambda$ + 0 + 0 = 1 $\\Rightarrow$ $\\lambda$ = 1 $\\Rightarrow$ A $\\equiv$ (1, 0, 0).<br><br>Similarly, for point B, put ($\\mu$, $\\mu$, 0) in the plane, we get $\\mu$ + $\\mu$ + 0 = 1 $\\Rightarrow$ $\\mu$ = ${1 \\over 2}$<br><br>$\\Rightarrow$ B $\\equiv$ $\\left( {{1 \\over 2},{1 \\over 2},0} \\right)$.<br><br>and for point C, p;ut (v, v, v) in the plane we get<br><br>v + $v + v = 1$ $\\Rightarrow$ v = ${{1 \\over 3}}$ $\\Rightarrow$ C $\\equiv$ $\\left( {{1 \\over 3},{1 \\over 3},{1 \\over 3}} \\right)$<br><br>Now, are of $\\Delta $ABC = ${{1 \\over 2}|AB \\times AC| = \\Delta }$<br><br>$\\because$ AB = ${ - {1 \\over 2}\\widehat i + {1 \\over 2}\\widehat j}$,<br><br>and AC = ${ - {2 \\over 3}\\widehat i + {1 \\over 3}\\widehat j + {1 \\over 3}\\widehat k}$<br><br>$\\therefore$ AB $\\times$ AC = $\\left| {\\matrix{    {\\widehat i} & {\\widehat j} & {\\widehat k}  \\cr     { - 1/2} & {1/2} & 0  \\cr     { - 2/3} & {1/3} & {1/3}  \\cr   } } \\right|$<br><br>= $\\widehat i\\left( {{1 \\over 6}} \\right) - \\widehat j\\left( { - {1 \\over 6}} \\right) + \\widehat k\\left( { - {1 \\over 6} + {2 \\over 6}} \\right)$<br><br>$= {1 \\over 6}(\\widehat i + \\widehat j + \\widehat k)$<br><br>$\\Rightarrow |AB \\times AC| = {1 \\over 6}\\sqrt 3  = {1 \\over {2\\sqrt 3 }}$<br><br>$\\Rightarrow \\Delta  = {1 \\over {4\\sqrt 3 }}$<br><br>$\\Rightarrow {(6\\Delta )^2} = 36{1 \\over {16 \\times 3}} = {3 \\over 4} = 0.75$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "eUzVhRFplAXVF4KnyR1kjguipo5": {
+  "id": "eUzVhRFplAXVF4KnyR1kjguipo5",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2019-paper-1-offline",
+  "paperTitle": "JEE Advanced 2019 Paper 1 Offline",
+  "year": 2019,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Limits, Continuity and Differentiability",
+  "chapterId": "limits-continuity-and-differentiability",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Continuity",
+  "topicId": "continuity",
+  "concept": "Continuity",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let f : R $\\to$ R be given by<br><br>$f(x) = \\left\\{ {\\matrix{    {{x^5} + 5{x^4} + 10{x^3} + 10{x^2} + 3x + 1,} & {x < 0;}  \\cr     {{x^2} - x + 1,} & {0 \\le x < 1;}  \\cr     {{2 \\over 3}{x^3} - 4{x^2} + 7x - {8 \\over 3},} & {1 \\le x < 3;}  \\cr     {(x - 2){{\\log }_e}(x - 2) - x + {{10} \\over 3},} & {x \\ge 3;}  \\cr   } } \\right\\}$<br><br>Then which of the following options is/are correct?",
+  "options": [
+   {
+    "id": "A",
+    "text": "f is increasing on ($-$$\\infty$, 0)"
+   },
+   {
+    "id": "B",
+    "text": "f' is not differentiable at x = 1"
+   },
+   {
+    "id": "C",
+    "text": "f is onto"
+   },
+   {
+    "id": "D",
+    "text": "f' has a local maximum at x = 1"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Given function f : R $\\to$ R is<br><br>$f(x) = \\left\\{ {\\matrix{    {{x^5} + 5{x^4} + 10{x^3} + 10{x^2} + 3x + 1,} & {x < 0;}  \\cr     {{x^2} - x + 1,} & {0 \\le x < 1;}  \\cr     {{2 \\over 3}{x^3} - 4{x^2} + 7x - {8 \\over 3},} & {1 \\le x < 3;}  \\cr     {(x - 2){{\\log }_e}(x - 2) - x + {{10} \\over 3},} & {x \\ge 3;}  \\cr   } } \\right\\}$<br><br>So, <br><br>$f'(x) = \\left\\{ {\\matrix{    {{5x^4} + 20{x^3} + 30{x^2} + 20x + 3,} & {x < 0;}  \\cr     {2x - 1,} & {0 \\le x < 1;}  \\cr     {2{x^2} + 8x + 7,} & {1 \\le x < 3;}  \\cr     {{{\\log }_e}(x - 2),} & {x \\ge 3;}  \\cr   } } \\right\\}$<br><br>At x = 1, f\"($1^{-}$) = 2 > 0 and f\"($1^{+}$) = 4$-$8 = $-$4 < 0<br><br>$\\thereforef'(x) is not differentiable at x = 1 and f'(x) has a local maximum at x = 1.<br><br>For x\\in$ ($-$$\\infty$, 0)<br><br>f'(x) = $5x^{4}$ + $20x^{3}$ + $30x^{2}$ + 20x + 3<br><br>and since<br><br>f'($-$1) = 5$-$20 + 20 + 30 $-$ 20 + 3 = $-$2 < 0<br><br>So, f(x) is not increasing on x $\\in$($-$$\\infty$, 0).<br><br>Now, as the range of function f(x) is R, so f is onto function.<br><br>Hence, options (b), (c) and (d) are correct.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "iYSp0M0BpjuCSr65wn1kjfm1b7t": {
+  "id": "iYSp0M0BpjuCSr65wn1kjfm1b7t",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2019-paper-1-offline",
+  "paperTitle": "JEE Advanced 2019 Paper 1 Offline",
+  "year": 2019,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Differential Equations",
+  "chapterId": "differential-equations",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Formation of Differential Equations",
+  "topicId": "formation-of-differential-equations",
+  "concept": "Formation of Differential Equations",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let $\\Gamma$ denote a curve y = y(x) which is in the first quadrant and let the point (1, 0) lie on it. Let the tangent to I` at a point P intersect the y-axis at $Y_{P}$. If $PY_{P}$ has length 1 for each point P on I`, then which of the following options is/are correct?",
+  "options": [
+   {
+    "id": "A",
+    "text": "$xy' + \\sqrt {1 - {x^2}}  = 0$"
+   },
+   {
+    "id": "B",
+    "text": "$xy' - \\sqrt {1 - {x^2}}  = 0$"
+   },
+   {
+    "id": "C",
+    "text": "$y = {\\log _e}\\left( {{{1 + \\sqrt {1 - {x^2}} } \\over x}} \\right) - \\sqrt {1 - {x^2}}$"
+   },
+   {
+    "id": "D",
+    "text": "$y =  - {\\log _e}\\left( {{{1 + \\sqrt {1 - {x^2}} } \\over x}} \\right) + \\sqrt {1 - {x^2}}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Let a point P(h, k) on the curve y = y(x), so equation of tangent to the curve at point P is<br><br>$y - k = {\\left( {{{dy} \\over {dx}}} \\right)_{h,k}}(x - h)$ ....(i)<br><br>Now, the tangent (i) intersect the Y-axis at $Y_{p}$, so coordinates $Y_{p}$ is $\\left( {0,k - h{{dy} \\over {dx}}} \\right)$,<br><br>where ${{{dy} \\over {dx}}}$ = ${\\left( {{{dy} \\over {dx}}} \\right)}$_{(h,k)}<br><br>So, $PY_{p}$ = 1 (given)<br><br>$\\Rightarrow \\sqrt {{h^2} + {h^2}{{\\left( {{{dy} \\over {dx}}} \\right)}^2}}  = 1$<br><br>$\\Rightarrow {{dy} \\over {dx}} =  \\pm {{\\sqrt {1 - {x^2}} } \\over x}$<br><br>[on replacing h by x]<br><br>$\\Rightarrow dy =  \\pm {{\\sqrt {1 - {x^2}} } \\over x}dx$<br><br>On puting x = sin $\\theta$, dx = cos $\\theta $d$\\theta$, we get<br><br>$ dy =  \\pm {{\\sqrt {1 - {{\\sin }^2}\\theta } } \\over {\\sin \\theta }}\\cos \\theta d\\theta$<br><br>$=  \\pm {{{{\\cos }^2}\\theta } \\over {\\sin \\theta }}d\\theta$<br><br>$=  \\pm (\\cos ec\\theta  - \\sin \\theta )d\\theta$<br><br>$\\Rightarrow y =  \\pm [1n(\\cos ec\\theta  - \\cot \\theta ) + \\cos \\theta ] + C$<br><br>$\\Rightarrow y =  \\pm \\left[ {1n\\left( {{{1 - \\cos \\theta } \\over {\\sin \\theta }}} \\right) + \\cos \\theta } \\right] + C$<br><br>$\\Rightarrow y =  \\pm \\left[ {1n\\left( {{{1 - \\sqrt {1 - {{\\sin }^2}\\theta } } \\over {\\sin \\theta }}} \\right) + \\sqrt {1 - {{\\sin }^2}\\theta } } \\right] + C$<br><br>$\\Rightarrow y =  \\pm \\left[ {1n\\left( {{{1 - \\sqrt {1 - {x^2}} } \\over x}} \\right) + \\sqrt {1 - {x^2}} } \\right] + C$<br><br>[$\\because$ x = sin $\\theta$]<br><br>$=  \\pm \\left[ { - 1n{{1 + \\sqrt {1 - {x^2}} } \\over x} + \\sqrt {1 - {x^2}} } \\right] + C$<br><br>[on rationalization]<br><br>$\\because$ The curve is in the first quadrant so y must be positive, so<br><br>$y = 1n\\left( {{{1 + \\sqrt {1 - {x^2}} } \\over x}} \\right) - \\sqrt {1 - {x^2}}  + C$<br><br>As curve passes through (1, 0), so<br><br>$0 = 0 - 0 + c \\Rightarrow c = 0$, so required curve is<br><br>$y = 1n\\left( {{{1 + \\sqrt {1 - {x^2}} } \\over x}} \\right) - \\sqrt {1 - {x^2}}$<br><br>and required differential eaquation is<br><br>${{dy} \\over {dx}} =  - {{\\sqrt {1 - {x^2}} } \\over x}$<br><br>$\\Rightarrow xy' + \\sqrt {1 - {x^2}}  = 0$<br><br>Hence, options (a) and (c) are correct.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "wYFfKWm22qs0XEYbkv1kjh3yrbr": {
+  "id": "wYFfKWm22qs0XEYbkv1kjh3yrbr",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2019-paper-1-offline",
+  "paperTitle": "JEE Advanced 2019 Paper 1 Offline",
+  "year": 2019,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Sequences and Series",
+  "chapterId": "sequences-and-series",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Arithmetic Progression (A.P)",
+  "topicId": "arithmetic-progression-a-p",
+  "concept": "Arithmetic Progression (A.P)",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 0.0,
+  "content": "Let AP(a; d) denote the set of all the terms of an infinite arithmetic progression with first term a and common difference d > 0. If $AP(1;3) \\cap AP(2;5) \\cap AP(3;7)$ = AP(a ; d), then a + d equals ..............",
+  "options": [],
+  "correct": [],
+  "answer": "157",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 157
+  },
+  "solution": "Given that, AP(a ; d) denote the set of all the terms of an infinite arithmetic progression with first term 'a' and common difference d > 0.<br><br>Now, let $m^{th}$ term of first progression<br><br>$ AP(1;3) = 1 + (m - 1)3 = 3m - 2$ .... (i)<br><br>and $n^{th}$ term of progression<br><br>$ AP(2;5) = 2 + (n - 1)5 = 5m - 3$ .... (ii)<br><br>and $r^{th}$ term of third progression <br><br>$ AP(3;7) = 3 + (r - 1)7 = 7m - 4$ .... (iii) are equal.<br><br>Then, $3m - 2 = 5n - 3 = 7r - 4$<br><br>Now, for $AP(1;3) \\cap AP(2;5) \\cap AP(3;7)$,<br><br> the common terms of first and second progressions, $m = {{5n - 1} \\over 3}$<br><br>$\\Rightarrow$ n = 2, 5, 11, ... <br><br>and the common terms of second and the third progressions,<br><br>$r = {{5n + 1} \\over 7}$ $\\Rightarrow$ n = 4, 11, ....<br><br>Now, the first common term of first, second and third progressions (when n = 11), so <br><br>a = 2 + (11 - 1)5 = 52<br><br>and d = LCM (3, 5, 7) = 105<br><br>So, $AP(1;3) \\cap AP(2;5) \\cap AP(3;7)$ = AP(52; 105)<br><br>So, a = 52 and d = 105<br><br>$\\Rightarrow$ $a + d = 157$.00",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "gbyuTwuRvTkCluh0xg1kjfozxcj": {
+  "id": "gbyuTwuRvTkCluh0xg1kjfozxcj",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2019-paper-1-offline",
+  "paperTitle": "JEE Advanced 2019 Paper 1 Offline",
+  "year": 2019,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Properties of Triangle",
+  "chapterId": "properties-of-triangle",
+  "chapterGroup": "trigonometry",
+  "unit": "Trigonometry",
+  "topic": "Circumcenter, Incenter and Orthocenter",
+  "topicId": "circumcenter-incenter-and-orthocenter",
+  "concept": "Circumcenter, Incenter and Orthocenter",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "In a non-right-angled triangle $\\Delta $PQR, let p, q, r denote the lengths of the sides opposite to the angles At P, Q, R respectively. The median from R meets the side PQ at S, the perpendicular from P meets the side QR at E, and RS and PE intersect at O. If p = ${\\sqrt 3 }$, q = 1, and the radius of the circumcircle of the $\\Delta $PQR equals 1, then which of the following options is/are correct?",
+  "options": [
+   {
+    "id": "A",
+    "text": "Length of OE = ${1 \\over 6}$"
+   },
+   {
+    "id": "B",
+    "text": "Length of RS = ${{\\sqrt 7 } \\over 2}$"
+   },
+   {
+    "id": "C",
+    "text": "Area of $\\Delta $SOE = ${{\\sqrt 3 } \\over {12}}$"
+   },
+   {
+    "id": "D",
+    "text": "Radius of incircle of $\\Delta $PQR = ${{\\sqrt 3 } \\over {2}}$(${2 - \\sqrt 3 }$)"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Let a non-right angled $\\Delta $PQR.<br><br>Now, by sine rule<br><br> <img src=\"img/d20585c6ad804b8ec874.webp\"> <br><br>${P \\over {\\sin P}} = {q \\over {\\sin Q}} = {r \\over {\\sin R}} = 2 \\times$ circumradius<br><br>$\\Rightarrow {{\\sqrt 3 } \\over {\\sin P}} = {1 \\over {\\sin Q}} = {r \\over {\\sin R}} = 2 \\times 1$<br><br>[circumradius = 1 unit]<br><br>$\\Rightarrow$ ${\\sin P}$ = ${{\\sqrt 3 } \\over 2}$ and sinQ = ${1 \\over 2}$<br><br>$\\Rightarrow P = 120^\\circ$ and $\\Rightarrow Q = 30^\\circ$<br><br>($\\because$ $\\Delta $PQR is non-right angled triangle)<br><br>So, R = 30$^\\circ$<br><br>$\\Rightarrow$ r = 1, so $\\Delta $PQR is an isosceles triangle. And, since RS and PE are the median of $\\Delta $PQR, so 'O' is centroid of the $\\Delta $PQR.<br><br>Now, <br><br>Option (a),<br><br>From Apollonius theorem,<br><br>$2(P{E^2} + Q{E^2}) = P{Q^2} + P{R^2}$<br><br>$\\Rightarrow 2\\left( {P{E^2} + {3 \\over 4}} \\right) = 1 + 1$<br><br>$\\Rightarrow P{E^2} = 1 - {3 \\over 4} \\Rightarrow P{E^2} = {1 \\over 4}$<br><br>$\\Rightarrow PE = {1 \\over 2}$ units<br><br>and $OE = {1 \\over 3}PE = {1 \\over 6}$ units<br><br>[$\\because$ O divides PE is 2 : 1]<br><br>Option (b),<br><br>Again from Apollonius theorem,<br><br>2 ($PS^{2}$ + $RS^{2}$) = $PR^{2}$ + $QR^{2}$<br><br>$\\Rightarrow 2\\left( {{1 \\over 4} + R{S^2}} \\right) = 1 + 3$<br><br>$\\Rightarrow R{S^2} = 2 - {1 \\over 4} \\Rightarrow R{S^2} = {7 \\over 4}$<br><br>$\\Rightarrow RS = {{\\sqrt 7 } \\over 2}$ units<br><br>Option (c),<br><br>Area of $\\Delta $SOE = ${1 \\over 2}(OE)\\,(ST)$<br><br>= ${1 \\over 2} \\times {1 \\over 6}[(PS)sin60^\\circ ]$<br><br>= ${1 \\over {12}} \\times {1 \\over 2} \\times {{\\sqrt 3 } \\over 2}$<br><br>= ${{\\sqrt 3 } \\over {48}}$ square units<br><br>Option (d),<br><br>$\\because$ Inradius of<br><br>$\\Delta PQR = {\\Delta  \\over s} = {{{1 \\over 2}pq\\sin R} \\over {{1 \\over 2}(p + q + r)}} = {{{1 \\over 2}(\\sqrt 2 )(1){1 \\over 2}} \\over {{1 \\over 2}(\\sqrt 3  + 1 + 1)}}$<br><br>$= {{\\sqrt 3 } \\over 2}(2 - \\sqrt 3 )$ units<br><br>Hence, options (a), (b) and (d) are correct.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "JxVCw2Pq4c3NSbUZn31kjgromw4": {
+  "id": "JxVCw2Pq4c3NSbUZn31kjgromw4",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2019-paper-1-offline",
+  "paperTitle": "JEE Advanced 2019 Paper 1 Offline",
+  "year": 2019,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Matrices and Determinants",
+  "chapterId": "matrices-and-determinants",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Adjoint of a Matrix",
+  "topicId": "adjoint-of-a-matrix",
+  "concept": "Adjoint of a Matrix",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let $M = \\left[ {\\matrix{    0 & 1 & a  \\cr     1 & 2 & 3  \\cr     3 & b & 1  \\cr   } } \\right]$ and<br><br>adj $M = \\left[ {\\matrix{    { - 1} & 1 & { - 1}  \\cr     8 & { - 6} & 2  \\cr     { - 5} & 3 & { - 1}  \\cr   } } \\right]$<br><br>where a and b are real numbers. Which of the following options is/are correct?",
+  "options": [
+   {
+    "id": "A",
+    "text": "det(adj $M^{2}$) = 81"
+   },
+   {
+    "id": "B",
+    "text": "If $M\\left[ {\\matrix{    \\alpha   \\cr     \\beta   \\cr     \\gamma   \\cr   } } \\right] = \\left[ {\\matrix{    1  \\cr     2  \\cr     3  \\cr   } } \\right]$, then $\\alpha  - \\beta  + \\gamma  = 3$"
+   },
+   {
+    "id": "C",
+    "text": "${(adj\\,M)^{ - 1}} + adj\\,{M^{ - 1}} =  - M$"
+   },
+   {
+    "id": "D",
+    "text": "$a + b = 3$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Given square matrix<br><br>$M = \\left[ {\\matrix{    0 & 1 & a  \\cr     1 & 2 & 3  \\cr     3 & b & 1  \\cr   } } \\right]$<br><br>and adj $(M) = \\left[ {\\matrix{    { - 1} & 1 & { - 1}  \\cr     8 & { - 6} & 2  \\cr     { - 5} & 3 & { - 1}  \\cr   } } \\right]$<br><br>$\\because$ |adj (M)| = |M|^{2} = $\\left[ {\\matrix{    { - 1} & 1 & { - 1}  \\cr     8 & { - 6} & 2  \\cr     { - 5} & 3 & { - 1}  \\cr   } } \\right]$<br><br>$\\Rightarrow$ $|M{|^2} =  - 1(6 - 6) - 1( - 8 + 10) - 1(24 - 30) =  - 2 + 6 = 4$<br><br>$\\Rightarrow$ $|M| =  \\pm 2$<br><br>$\\therefore$ det (adj $M^{2}$) = $|{M^2}{|^2} = |M{|^4} = 16$<br><br>As we know A(adj A) = |A| I<br><br>$\\Rightarrow$ M = |M| (adj M)^{-1} ....(i)<br><br>$\\because$ (adj M)^{-1} = ${1 \\over {|adj\\,M|}}{\\left[ {\\matrix{    0 & { - 2} & { - 6}  \\cr     { - 2} & { - 4} & { - 2}  \\cr     { - 4} & { - 6} & { - 2}  \\cr   } } \\right]^T}$<br><br>= ${1 \\over 4}\\left[ {\\matrix{    0 & { - 2} & { - 4}  \\cr     { - 2} & { - 4} & { - 6}  \\cr     { - 6} & { - 2} & { - 2}  \\cr   } } \\right]$<br><br>So $\\left[ {\\matrix{    0 & 1 & a  \\cr     1 & 2 & 3  \\cr     3 & b & 1  \\cr   } } \\right] = {{|M|} \\over 4}\\left[ {\\matrix{    0 & { - 2} & { - 4}  \\cr     { - 2} & { - 4} & { - 6}  \\cr     { - 6} & { - 2} & { - 2}  \\cr   } } \\right]$<br><br>$\\Rightarrow$ M = $\\left[ {\\matrix{    0 & 1 & 2  \\cr     1 & 2 & 3  \\cr     3 & 1 & 1  \\cr   } } \\right]$<br><br>Now, If M$\\left[ {\\matrix{    \\alpha   \\cr     \\beta   \\cr     \\gamma   \\cr   } } \\right] = \\left[ {\\matrix{    1  \\cr     2  \\cr     3  \\cr   } } \\right]$<br><br>$\\Rightarrow$ $\\left[ {\\matrix{    0 & 1 & 2  \\cr     1 & 2 & 3  \\cr     3 & 1 & 1  \\cr   } } \\right]\\left[ {\\matrix{    \\alpha   \\cr     \\beta   \\cr     \\gamma   \\cr   } } \\right] = \\left[ {\\matrix{    1  \\cr     2  \\cr     3  \\cr   } } \\right]$<br><br>$\\Rightarrow$ $\\beta$ + 2$\\gamma$ = 1, $\\alpha$ + 2$\\beta$ + 3$\\gamma$ = 2 and 3$\\alpha$ + $\\beta$ + $\\gamma$ = 3<br><br>$\\Rightarrow$ $\\alpha$ = 1, $\\beta$ = -1 and $\\gamma$ = 1<br><br>$\\therefore$ $\\alpha$ - $\\beta$ + $\\gamma$ = 3<br><br>And ${(adj\\,M)^{ - 1}} + adj\\,({M^{ - 1}}) = 2{(adj\\,M)^{ - 1}}$<br><br>[$\\because$ adj ($M^{-1}$) = (adj M)^{-1}]<br><br>= $2\\left( { - {M \\over 2}} \\right) =  - M$<br><br>[$\\because$ (adj M)-^{1} = ${M \\over {|M|}}$ from Eq. (i) ]<br><br>and $\\because$ a = 2 and b = 1, so a + b = 3<br><br>Hence, options (b), (c) and (d) are correct.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "CwFNpWMv5DwfoS0IN21kjfhizjv": {
+  "id": "CwFNpWMv5DwfoS0IN21kjfhizjv",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2019-paper-1-offline",
+  "paperTitle": "JEE Advanced 2019 Paper 1 Offline",
+  "year": 2019,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Matrices and Determinants",
+  "chapterId": "matrices-and-determinants",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Inverse of a Matrix",
+  "topicId": "inverse-of-a-matrix",
+  "concept": "Inverse of a Matrix",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let $M = \\left[ {\\matrix{    {{{\\sin }^4}\\theta }  \\cr     {1 + {{\\cos }^2}\\theta }  \\cr   } \\matrix{    { - 1 - {{\\sin }^2}\\theta }  \\cr     {{{\\cos }^4}\\theta }  \\cr   } } \\right] = \\alpha I + \\beta {M^{ - 1}}$,<br><br>where $\\alpha$ = $\\alpha$($\\theta$) and $\\beta$ = $\\beta$($\\theta$) are real numbers, and I is the 2 $\\times$ 2 identity matrix. If $\\alpha$^{*} is the minimum of the set {$\\alpha$($\\theta$) : $\\theta$ $\\in$ [0, 2$\\pi$)} and {$\\beta$($\\theta$) : $\\theta$ $\\in$ [0, 2$\\pi$)}, then the value of $\\alpha$^{*} + $\\beta$^{*} is",
+  "options": [
+   {
+    "id": "A",
+    "text": "$- {{17} \\over {16}}$"
+   },
+   {
+    "id": "B",
+    "text": "$- {{31} \\over {16}}$"
+   },
+   {
+    "id": "C",
+    "text": "$- {{37} \\over {16}}$"
+   },
+   {
+    "id": "D",
+    "text": "$- {{29} \\over {16}}$"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "It is given that matrix <br><br>$M = \\left[ {\\matrix{    {{{\\sin }^4}\\theta }  \\cr     {1 + {{\\cos }^2}\\theta }  \\cr   } \\matrix{    { - 1 - {{\\sin }^2}\\theta }  \\cr     {{{\\cos }^4}\\theta }  \\cr   } } \\right] = \\alpha I + \\beta {M^{ - 1}}$, where<br><br><br>$\\alpha$ = $\\alpha$($\\theta$) and $\\beta$ = $\\beta$($\\theta$) are real numbers and I is the 2 $\\times$ 2 identity matrix.<br><br>Now, <br><br>$(M) = \\left| M \\right| = {\\sin ^4}\\theta {\\cos ^4}\\theta  + 1 + {\\sin ^2}\\theta  + {\\cos ^2}\\theta  + {\\sin ^2}\\theta {\\cos ^2}\\theta$<br><br>= ${\\sin ^4}\\theta {\\cos ^4}\\theta  + {\\sin ^2}\\theta {\\cos ^2}\\theta  + 2$<br><br>and $\\left[ {\\matrix{    {{{\\sin }^4}\\theta }  \\cr     {1 + {{\\cos }^2}\\theta }  \\cr   } \\matrix{    { - 1 - {{\\sin }^2}\\theta }  \\cr     {{{\\cos }^4}\\theta }  \\cr   } } \\right] = \\left[ {\\matrix{    \\alpha   \\cr     0  \\cr   } \\,\\matrix{    0  \\cr     \\alpha   \\cr   } } \\right]$$+ {\\beta  \\over {\\left| M \\right|}}(adj\\,M)$<br><br>$\\because$ $\\left[ {{M^{ - 1}} = {{adj\\,M} \\over {\\left| M \\right|}}} \\right]$<br><br>$\\Rightarrow$ $\\left[ {\\matrix{    {{{\\sin }^4}\\theta }  \\cr     {1 + {{\\cos }^2}\\theta }  \\cr   } \\matrix{    { - 1 - {{\\sin }^2}\\theta }  \\cr     {{{\\cos }^4}\\theta }  \\cr   } } \\right] = \\left[ {\\matrix{    \\alpha   \\cr     0  \\cr   } \\,\\matrix{    0  \\cr     \\alpha   \\cr   } } \\right] + {\\beta  \\over {\\left| M \\right|}}\\left[ {\\matrix{    {{{\\cos }^4}\\theta }  \\cr     { - 1 - {{\\cos }^2}\\theta }  \\cr   } \\matrix{    {1 + {{\\sin }^2}\\theta }  \\cr     {{{\\sin }^4}\\theta }  \\cr   } } \\right]$<br><br>$\\because$ $\\left\\{ {adj\\left[ {\\matrix{    a & b  \\cr     c & d  \\cr   } } \\right] = \\left[ {\\matrix{    d & { - b}  \\cr     { - c} & a  \\cr   } } \\right]} \\right\\}$<br><br>$\\Rightarrow \\beta  =  - \\left| M \\right|$ and $\\alpha  = {\\sin ^4}\\theta  + {\\cos ^4}\\theta$<br><br>$\\Rightarrow \\alpha  = \\alpha (\\theta ) = 1 - {1 \\over 2}{\\sin ^2}(2\\theta )$, and $\\beta  = \\beta (\\theta ) =  - \\left\\{ {{{\\left( {{{\\sin }^2}\\theta {{\\cos }^2}\\theta  + {1 \\over 2}} \\right)}^2} + {7 \\over 4}} \\right\\} =  - \\left\\{ {{{\\left( {{{{{\\sin }^2}(2\\theta )} \\over 4} + {1 \\over 2}} \\right)}^2} + {7 \\over 4}} \\right\\}$<br><br>Now, ${\\alpha ^*} = {\\alpha _{\\min }} = {1 \\over 2}$<br><br>and ${\\beta ^*} = {\\beta _{\\min }} =  - {{37} \\over {16}}$<br><br>$\\because$ $\\alpha$ is minimum at $sin^{2}$(2$\\theta$) = 1 and $\\beta$ is minimum at $sin^{2}$(2$\\theta$) = 1<br><br>So, ${\\alpha ^*} + {\\beta ^*} = {1 \\over 2} - {{37} \\over {16}} =  - {{29} \\over {16}}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "A9YFtiiSBXEPZX6jLc1kjgwuzwi": {
+  "id": "A9YFtiiSBXEPZX6jLc1kjgwuzwi",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2019-paper-1-offline",
+  "paperTitle": "JEE Advanced 2019 Paper 1 Offline",
+  "year": 2019,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Definite Integration",
+  "chapterId": "definite-integration",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Properties of Definite Integration",
+  "topicId": "properties-of-definite-integration",
+  "concept": "Properties of Definite Integration",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 0.0,
+  "content": "If $I = {2 \\over \\pi }\\int\\limits_{ - \\pi /4}^{\\pi /4} {{{dx} \\over {(1 + {e^{\\sin x}})(2 - \\cos 2x)}}}$, then $27I^{2}$ equals .................",
+  "options": [],
+  "correct": [],
+  "answer": "4",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 4
+  },
+  "solution": "Given, <br><br>$I = {2 \\over \\pi }\\int_{ - \\pi /4}^{\\pi /4} {{{dx} \\over {(1 + {e^{\\sin x}})(2 - \\cos 2x)}}}$ .... (i)<br><br>On applying property<br><br>$\\int_a^b {f(x)dx}  = \\int_a^b {f(a + b - x)dx}$, we get<br><br>$I = {2 \\over \\pi }\\int_{ - \\pi /4}^{\\pi /4} {{{{e^{\\sin x}}dx} \\over {(1 + {e^{\\sin x}})(2 - \\cos 2x)}}}$ ..... (ii)<br><br>On adding integrals (i) and (ii), we get<br><br>$2I = {2 \\over \\pi }\\int_{ - \\pi /4}^{\\pi /4} {{{dx} \\over {2 - \\cos 2x}}}$<br><br>$\\Rightarrow$ $I = {1 \\over \\pi }\\int_{ - \\pi /4}^{\\pi /4} {{{dx} \\over {2 - {{1 - {{\\tan }^2}x} \\over {1 + {{\\tan }^2}x}}}}}$<br><br>$\\left[ {as\\,\\cos \\,2x = {{1 - {{\\tan }^2}x} \\over {1 + {{\\tan }^2}x}}} \\right]$<br><br>= ${2 \\over \\pi }\\int_0^{\\pi /4} {{{{{\\sec }^2}x} \\over {1 + 3{{\\tan }^2}x}}dx}$<br><br>[$\\because$ ${{{{{\\sec }^2}x} \\over {1 + 3{{\\tan }^2}x}}}$ is even function]<br><br>Put $\\sqrt 3 \\tan \\,x = t \\Rightarrow \\sqrt 3 {\\sec ^2}dx = dt$, and at x = 0, t = 0 and at x = $\\sqrt 3$, t = $\\sqrt 3$<br><br>So, $I = {2 \\over \\pi }\\int_0^{\\sqrt 3 } {{1 \\over {\\sqrt 3 }}{{dt} \\over {1 + {t^2}}}}  = {2 \\over {\\sqrt 3 \\pi }}[{\\tan ^{ - 1}}t]_0^{\\sqrt 3 }$<br><br>$= {2 \\over {\\sqrt 3 \\pi }}\\left( {{\\pi  \\over 3}} \\right) = {2 \\over {3\\sqrt 3 }} \\Rightarrow 27{I^2} = 4.00$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "Rt7QIopyO027p4HYiS1kjfo7i06": {
+  "id": "Rt7QIopyO027p4HYiS1kjfo7i06",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2019-paper-1-offline",
+  "paperTitle": "JEE Advanced 2019 Paper 1 Offline",
+  "year": 2019,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Ellipse",
+  "chapterId": "ellipse",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Question Based on Basic Definition and Parametric Representation",
+  "topicId": "question-based-on-basic-definition-and-parametric-representation",
+  "concept": "Question Based on Basic Definition and Parametric Representation",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Define the collections {$E_{1}$, $E_{2}$, $E_{3}$, ...} of ellipses and {$R_{1}$, $R_{2}$, $R_{3}$.....} of rectangles as follows :<br><br>${E_1}:{{{x^2}} \\over 9} + {{{y^2}} \\over 4} = 1$<br><br>$R_{1}$ : rectangle of largest area, with sides parallel to the axes, inscribed in $E_{1}$;<br><br>En : ellipse ${{{x^2}} \\over {a_n^2}} + {{{y^2}} \\over {b_n^2}} = 1$ of the largest area inscribed in ${R_{n - 1}},n > 1$;<br><br>$R_{n}$ : rectangle of largest area, with sides parallel to the axes, inscribed in $E_{n}$, n > 1.<br><br>Then which of the following options is/are correct?",
+  "options": [
+   {
+    "id": "A",
+    "text": "The eccentricities of $E_{18}$ and $E_{19}$ are not equal."
+   },
+   {
+    "id": "B",
+    "text": "The distance of a focus from the centre in $E_{9}$ is ${{\\sqrt 5 } \\over {32}}$."
+   },
+   {
+    "id": "C",
+    "text": "$\\sum\\limits_{n = 1}^N {(area\\,of\\,{R_n})}$ < 24, for each positive integer N."
+   },
+   {
+    "id": "D",
+    "text": "The length of latusrectum of $E_{9}$ is ${1 \\over 6}$"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Given equation of ellipse<br><br>${E_1}:{{{x^2}} \\over 9} + {{{y^2}} \\over 4} = 1$ ... (i)<br><br>Now, let a vertex of rectangle of largest area with sides parallel to the axes, inscribed in $E_{1}$ be (3cos $\\theta$, 2sin $\\theta$).<br><br>So, area of rectangle<br><br>$R_{1}$ = 2(3cos $\\theta$) $\\times$ 2(2sin $\\theta$) = 12sin(2$\\theta$)<br><br> <img src=\"img/224ac63d8c44bdf2219d.webp\"> <br><br>The area of $R_{1}$ will be maximum, $\\theta  = {\\pi  \\over 4}$ and maximum area is 12 square units and length of sides of rectangle $R_{1}$ are $2a\\cos \\theta  = \\sqrt 2 a = 3\\sqrt 2$ = length of major axis of ellipse $E_{2}$ and<br><br>$2b\\sin \\theta  = \\sqrt 2 b = 2\\sqrt 2$ = length of minor axis of ellipse $E_{2}$.<br><br>So, ${E_2}:{{{x^2}} \\over {{{\\left( {{a \\over {\\sqrt 2 }}} \\right)}^2}}} + {{{y^2}} \\over {{{\\left( {{b \\over {\\sqrt 2 }}} \\right)}^2}}} = 1$ and <br><br>maximum area of rectangle <br><br>${R_2}:2\\left( {{a \\over {\\sqrt 2 }}} \\right)\\left( {{b \\over {\\sqrt 2 }}} \\right)$ and so on.<br><br>So, ${E_n} = {{{x^2}} \\over {{{\\left( {{a \\over {{{(\\sqrt 2 )}^{n - 1}}}}} \\right)}^2}}} + {{{y^2}} \\over {{{\\left( {{b \\over {{{(\\sqrt 2 )}^{n - 1}}}}} \\right)}^2}}} = 1$,<br><br>and maximum area of rectangle<br><br>${R_n} = 2\\left( {{a \\over {{{(\\sqrt 2 )}^{n - 1}}}}} \\right) + \\left( {{b \\over {{{(\\sqrt 2 )}^{n - 1}}}}} \\right)$<br><br>Now option (a),<br><br>Since, eccentricity of ellipse<br><br>${E_n} = e{'_n} = \\sqrt {1 - {{{{({b_n})}^2}} \\over {{{({a_n})}^2}}}}$<br><br>$= \\sqrt {1 - {{{{\\left( {{b \\over {(\\sqrt {2{)^{n - 1}}} }}} \\right)}^2}} \\over {{{\\left( {{a \\over {(\\sqrt {2{)^{n - 1}}} }}} \\right)}^2}}}}$<br><br>$= \\sqrt {1 - {{{b^2}} \\over {{a^2}}}}  = \\sqrt {1 - {4 \\over 9}}  = {{\\sqrt 5 } \\over 3}$<br><br>is independent of 'n', so eccentricity of $E_{18}$ and $E_{19}$ are equal.<br><br>Option (b),<br><br>Distance between focus and centre of <br><br>${E_9} = e.{a_9} = {a \\over {{{(\\sqrt 2 )}^8}}}(e)$<br><br>$= {3 \\over {{2^4}}} \\times {{\\sqrt 5 } \\over 3} = {{\\sqrt 5 } \\over {16}}$ unit<br><br>Option (c),<br><br>$\\because$ $\\sum\\limits_{n = 1}^N {(area\\,of\\,{R_n})}  < (area\\,of\\,{R_1}) + (area\\,of\\,{R_2}) + .....\\infty$<br><br>$< 2ab + 2{{ab} \\over 2} + 2{{ab} \\over {{2^2}}} + .......$<br><br>$< 2ab\\left( {1 + {1 \\over 2} + {1 \\over {{2^2}}} + .....} \\right)$<br><br>$< 12\\left( {{1 \\over {1 - 1/2}}} \\right)$<br><br>$\\Rightarrow \\sum\\limits_{n = 1}^N {(area\\,of\\,{R_n}} ) < 24$, for each positive integer N.<br><br>Option (d),<br><br>Length of latusrectum ${E_9} = {{2b_9^2} \\over {{a_9}}} = {{2{b^2}} \\over {a{{(\\sqrt 2 )}^8}}}$<br><br>$= {{2 \\times 4} \\over {3 \\times 16}} = {1 \\over 6}$ units<br><br>Hence, options (c) and (d) are correct.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "u6cHwlTJ0kG8J6MwkX1kjfl4wel": {
+  "id": "u6cHwlTJ0kG8J6MwkX1kjfl4wel",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2019-paper-1-offline",
+  "paperTitle": "JEE Advanced 2019 Paper 1 Offline",
+  "year": 2019,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Application of Integration",
+  "chapterId": "application-of-integration",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Area Bounded Between The Curves",
+  "topicId": "area-bounded-between-the-curves",
+  "concept": "Area Bounded Between The Curves",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "The area of the region<br><br>{(x, y) : xy $\\le$ 8, 1 $\\le$ y $\\le$ $x^{2}$} is",
+  "options": [
+   {
+    "id": "A",
+    "text": "$8{\\log _e}2 - {{14} \\over 3}$"
+   },
+   {
+    "id": "B",
+    "text": "$8{\\log _e}2 - {{7} \\over 3}$"
+   },
+   {
+    "id": "C",
+    "text": "$16{\\log _e}2 - {{14} \\over 3}$"
+   },
+   {
+    "id": "D",
+    "text": "$16{\\log _e}2 - 6$"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "The given region<br><br>{(x, y) : xy $\\le$ 8, 1 $\\le$ y $\\le$ $x^{2}$}.<br><br>From the figure, region A and B satisfy the given region, but only A is bounded region, so area of bounded region<br><br> <img src=\"img/10a33758555286b7e1ec.webp\"> <br><br>$A = \\int_1^2 {({x^2} - 1)} dx + \\int_2^8 {\\left( {{8 \\over x} - 1} \\right)} dx$<br><br>[$\\therefore$ Points P(1, 1), Q(2, 4) and R(8, 1)]<br><br>$= \\left[ {{{{x^3}} \\over 3} - x} \\right]_1^2 + [8\\log |x| - x]_2^8$<br><br>$= \\left( {{8 \\over 3} - 2 - {1 \\over 3} + 1} \\right) + 8\\log 8 - 8 - 8\\log 2 + 2$<br><br>$=  - {{14} \\over 3} + 16\\log 2$<br><br>$= 16\\log 2 - {{14} \\over 3}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ }
+}

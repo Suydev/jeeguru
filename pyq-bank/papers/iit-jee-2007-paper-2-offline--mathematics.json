@@ -1,0 +1,704 @@
+{
+ "86EBnqhber2dmieC": {
+  "id": "86EBnqhber2dmieC",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2007-paper-2-offline",
+  "paperTitle": "IIT-JEE 2007 Paper 2 Offline",
+  "year": 2007,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Probability",
+  "chapterId": "probability",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Conditional Probability and Multiplication Theorem",
+  "topicId": "conditional-probability-and-multiplication-theorem",
+  "concept": "Conditional Probability and Multiplication Theorem",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let ${E^c}$ denote the complement of an event $E.$ Let $E, F, G$ be pairwise independent events with $P\\left( G \\right) > 0$ and $P\\left( {E \\cap F \\cap G} \\right) = 0.$ Then $P\\left( {{E^c} \\cap {F^c}|G} \\right)$ equals ",
+  "options": [
+   {
+    "id": "A",
+    "text": "$P\\left( {{E^c}} \\right) + P\\left( {{F^c}} \\right)$ "
+   },
+   {
+    "id": "B",
+    "text": "$P\\left( {{E^c}} \\right) - P\\left( {{F^c}} \\right)$  "
+   },
+   {
+    "id": "C",
+    "text": "$P\\left( {{E^c}} \\right) - P\\left( F \\right)$ "
+   },
+   {
+    "id": "D",
+    "text": "$P\\left( E \\right) - P\\left( {{F^c}} \\right)$ "
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$\\begin{aligned} & \\mathrm{E}_{1} f_{1} G \\text { are pairwise independent events. } \\\\\\\\ & \\therefore \\quad \\mathrm{P}(\\mathrm{E} \\cap \\mathrm{F})=\\mathrm{P}(\\mathrm{E}) \\cdot \\mathrm{P}(\\mathrm{F}) \\\\\\\\ & \\mathrm{P}(\\mathrm{F} \\cap \\mathrm{G})=\\mathrm{P}(\\mathrm{F}) \\cdot \\mathrm{P}(\\mathrm{G}) \\\\\\\\ & \\mathrm{P}(\\mathrm{G} \\cap \\mathrm{E})=\\mathrm{P}(\\mathrm{G}) \\cdot \\mathrm{P}(\\mathrm{E}) \\\\\\\\ & \\mathrm{P}\\left(\\frac{\\mathrm{E}^{\\mathrm{c}} \\cap \\mathrm{F}^{\\mathrm{c}}}{\\mathrm{G}}\\right)=\\mathrm{P}\\left(\\frac{\\left(E^{\\mathrm{c}} \\cap \\mathrm{F}^{\\mathrm{c}}\\right) \\cap G}{\\mathrm{P}(\\mathrm{G})}\\right) \\\\\\\\ &=\\frac{\\mathrm{P}(\\mathrm{G})-\\mathrm{P}(\\mathrm{G} \\cap \\mathrm{E})-\\mathrm{P}(\\mathrm{G} \\cap \\mathrm{F})}{\\mathrm{P}(\\mathrm{G})} \\\\\\\\ &=1-\\mathrm{P}(\\mathrm{E})-\\mathrm{P}(\\mathrm{F}) \\\\\\\\ &=\\mathrm{P}\\left(\\mathrm{E}^{\\mathrm{c}}\\right)-\\mathrm{P}(\\mathrm{F}) . \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lg5a1mhv": {
+  "id": "1lg5a1mhv",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2007-paper-2-offline",
+  "paperTitle": "IIT-JEE 2007 Paper 2 Offline",
+  "year": 2007,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Indefinite Integrals",
+  "chapterId": "indefinite-integrals",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Integration by Substitution",
+  "topicId": "integration-by-substitution",
+  "concept": "Integration by Substitution",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $f(x)=\\frac{x}{\\left(1+x^{n}\\right)^{1 / n}}$ for $n \\geq 2$ and $g(x)=\\underbrace{(f o f o \\ldots . o f)}_{f \\text { occurs } n \\text { times }}(x)$. Then $\\int x^{n-2} g(x) d x$ equals :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{1}{n(n-1)}\\left(1+n x^{n}\\right)^{1-\\frac{1}{n}}+k$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{1}{n(n+1)}\\left(1+n x^{n}\\right)^{1-\\frac{1}{n}}+k$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{1}{n(n-1)}\\left(1+n x^{n}\\right)^{1-\\frac{1}{n}}+k$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{1}{(n+1)}\\left(1+n x^{n}\\right)^{1+\\frac{1}{n}}+k$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$\\begin{aligned} & \\text { Given, } f(x)=\\frac{x}{\\left(1+x^{n}\\right)^{\\frac{1}{n}}} \\\\ & \\therefore f(f(x))=\\frac{y}{\\left(1+y^{n}\\right)^{\\frac{1}{n}}} \\text {, where } y=\\frac{x}{\\left(1+x^{n}\\right)^{\\frac{1}{n}}} \\\\ & =\\frac{x}{\\left(1+2 x^{n}\\right)^{\\frac{1}{n}}} ~~......(\\mathrm{i})\\end{aligned}$</p>\n<p>Similarly, $f(f(f(x)))=\\frac{x}{\\left(1+3 x^{n}\\right)^{\\frac{1}{n}}}$ and</p>\n<p>$\\begin{aligned} \\frac{(f \\circ f \\circ f \\circ \\ldots f)(x)}{n \\text { times }} & =g(x)=\\frac{x}{\\left(1+n x^{n}\\right)^{\\frac{1}{n}}}~~......(\\mathrm{ii}) \\\\ \\int x^{n-2} g(x) d x & =\\int \\frac{x^{n-1}}{\\left(1+n x^{n}\\right)^{1 / n}} d x \\\\ & =\\frac{1}{n^{2}} \\int n^{2}\\left[x^{n-1}\\left(1+n x^{n}\\right)^{\\frac{-1}{n}}\\right] d x \\\\ & =\\frac{1}{n^{2}} \\cdot \\frac{\\left(1+n x^{n}\\right)^{1-\\frac{1}{n}}}{1-\\frac{1}{n}}+k \\\\ & =\\frac{\\left(1+n x^{n}\\right)^{1-\\frac{1}{n}}}{n(n-1)}+k \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lg59u2cr": {
+  "id": "1lg59u2cr",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2007-paper-2-offline",
+  "paperTitle": "IIT-JEE 2007 Paper 2 Offline",
+  "year": 2007,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Circle",
+  "chapterId": "circle",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Tangent and Normal",
+  "topicId": "tangent-and-normal",
+  "concept": "Tangent and Normal",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $\\mathrm{ABCD}$ be a quadrilateral with area 18 , with side $\\mathrm{A B}$ parallel to the side $\\mathrm{C D}$ and $\\mathrm{A B}=2 \\mathrm{CD}$. Let $\\mathrm{AD}$ be perpendicular to $\\mathrm{AB}$ and $\\mathrm{CD}$. If a circle is drawn inside the quadrilateral ABCD touching all the sides, then its radius is :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "3"
+   },
+   {
+    "id": "B",
+    "text": "2"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{3}{2}$"
+   },
+   {
+    "id": "D",
+    "text": "1"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p><img src=\"img/3ca1b018af7a668b9cb6.webp\"></p>\n<p>Area = $\\frac{1}{2}$ (sum of parallel sides height)</p>\n<p>$18=\\frac{1}{2}(3 \\alpha)(2 r) \\Rightarrow \\alpha r=6$</p>\n<p>Line, $y=\\frac{-2 r}{\\alpha}(x-2 \\alpha)$ is tangent to circle $(x-r)^{2}+(y-r)^{2}=r^{2}$</p>\n<p>$2 \\alpha=3 r$ and $\\alpha r=6$</p>\n<p>$\\Rightarrow r=2$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lg5dgl7v": {
+  "id": "1lg5dgl7v",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2007-paper-2-offline",
+  "paperTitle": "IIT-JEE 2007 Paper 2 Offline",
+  "year": 2007,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Circle",
+  "chapterId": "circle",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Number of Common Tangents and Position of Two Circle",
+  "topicId": "number-of-common-tangents-and-position-of-two-circle",
+  "concept": "Number of Common Tangents and Position of Two Circle",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>Match the statements in Column I with the properties Column II.</p>\n<p><style type=\"text/css\"> .tg  {border-collapse:collapse;border-spacing:0;} .tg td{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;   overflow:hidden;padding:10px 5px;word-break:normal;} .tg th{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;   font-weight:normal;overflow:hidden;padding:10px 5px;word-break:normal;} .tg .tg-c3ow{border-color:inherit;text-align:center;vertical-align:top} .tg .tg-7btt{border-color:inherit;font-weight:bold;text-align:center;vertical-align:top} .tg .tg-0pky{border-color:inherit;text-align:left;vertical-align:top}\n</style>\n<table class=\"tg\" style=\"undefined;table-layout: fixed; width: 472px\">\n<colgroup>\n<col style=\"width: 48px\">\n<col style=\"width: 192px\">\n<col style=\"width: 53px\">\n<col style=\"width: 179px\">\n</colgroup>\n<thead>   <tr>     <th class=\"tg-7btt\"></th>     <th class=\"tg-7btt\">Column I</th>     <th class=\"tg-7btt\"></th>     <th class=\"tg-7btt\">Column II</th>   </tr>\n</thead>\n<tbody>   <tr>     <td class=\"tg-c3ow\">(A)</td>     <td class=\"tg-0pky\">Two intersecting circles</td>     <td class=\"tg-c3ow\">(P)</td>     <td class=\"tg-0pky\">have a common tangent</td>   </tr>   <tr>     <td class=\"tg-c3ow\">(B)</td>     <td class=\"tg-0pky\">Two mutually external circles</td>     <td class=\"tg-c3ow\">(Q)</td>     <td class=\"tg-0pky\">have a common normal</td>   </tr>   <tr>     <td class=\"tg-c3ow\">(C)</td>     <td class=\"tg-0pky\">Two circles, one strictly inside the other</td>     <td class=\"tg-c3ow\">(R)</td>     <td class=\"tg-0pky\">do not have a common tangent</td>   </tr>   <tr>     <td class=\"tg-c3ow\">(D)</td>     <td class=\"tg-0pky\">Two branches of a hyperbola</td>     <td class=\"tg-c3ow\">(S)</td>     <td class=\"tg-0pky\">do not have a common normal</td>   </tr>\n</tbody>\n</table></p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\mathrm{A-(p);B-(p),(q);C-(q),(r);D-(q)}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\mathrm{A-(p),(q);B-(q);C-(r);D-(q),(r)}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\mathrm{A-(q);B-(p),(q);C-(q),(r);D-(r)}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\mathrm{A-(p),(q);B-(p),(q);C-(q),(r);D-(q),(r)}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>(A) $\\to (p),(q)$</p>\n<p><img src=\"img/65619ffda77f453de552.webp\"></p>\n<p>It is clear from the fig, that two intersecting circles have a common tangent and a common normal joining the centres.</p>\n<p>(B) $\\to (p),(q)$</p>\n<p><img src=\"img/5c3987742802200f556e.webp\"></p>\n<p>(C) $\\to (q),(r)$</p>\n<p>Two circles when one is completely inside the other have a common normal C$_1$ C$_2$ but not common tangent.</p>\n<p><img src=\"img/35dd62d936bced7af1e7.webp\"></p>\n<p>(D) $\\to (q),(r)$</p>\n<p>Two branches of hyperbola have no common tangent but have a common normal joining S$_1$ and S$_2$.</p>\n<p><img src=\"img/77973289f944cbe50d10.webp\"></p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lg5awyx3": {
+  "id": "1lg5awyx3",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2007-paper-2-offline",
+  "paperTitle": "IIT-JEE 2007 Paper 2 Offline",
+  "year": 2007,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "3D Geometry",
+  "chapterId": "3d-geometry",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Lines and Plane",
+  "topicId": "lines-and-plane",
+  "concept": "Lines and Plane",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>Consider the planes $3 x-6 y-2 z=15$ and $2 x+y-2 z=5$.</p>\n<p><b>STATEMENT - 1 :</b> The parametric equations of the line of intersection of the given planes are $x=3+14 t, y=1+2 t, z=15 t$</p>\n<p><b>STATEMENT - 2 :</b> The vectors $14 \\hat{i}+2 \\hat{j}+15 \\hat{k}$ is parallel to the line of intersection of the given planes.</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "Statement-1 is True, Statement-2 is True; Statement-2 is a correct explanation for Statement-1"
+   },
+   {
+    "id": "B",
+    "text": "Statement-1 is True, Statement-2 is True; Statement-2 is NOT a correct explanation for Statement-1"
+   },
+   {
+    "id": "C",
+    "text": "Statement-1 is True, Statement-2 is False"
+   },
+   {
+    "id": "D",
+    "text": "Statement-1 is False, Statement-2 is True"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>The line of intersection of given plane is</p>\n<p>$3 x-6 y-2 z-15=0$</p>\n<p>$2 x+y-2 z=5 \\Rightarrow 2 x+y-2 z-5=0$</p>\n<p>For $z=0$, we obtain</p>\n<p>$x=3$ and $y=-1$</p>\n<p>$\\therefore$ line passes through $(3,-1,0)$</p>\n<p>Let $a, b, c$ be the d'rs of line of intersection, then $3 a-6 b-2 c=0$ and $2 a+b-2 c=0$</p>\n<p>Solving the above equation using cross product method</p>\n<p>$a: b: c=14: 2: 15$</p>\n<p>$\\therefore$ Equation of line is</p>\n<p>$\\frac{x-3}{14}=\\frac{y+1}{2}=\\frac{z}{15}=t$</p>\n<p>Whose parametric form is $x=3+14 t, y=-1+2 t, z=15 t$</p>\n<p>$\\therefore$ Statement $\\mathrm{I}$ is false</p>\n<p>Since $\\mathrm{dr}$'s of line intersection of given planes are $14,2,15$</p>\n<p>$\\therefore 14 \\hat{i}+2 \\hat{j}+15 \\hat{k}$ is parallel to this line.</p>\n<p>Statement 2 is true.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lg5b677f": {
+  "id": "1lg5b677f",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2007-paper-2-offline",
+  "paperTitle": "IIT-JEE 2007 Paper 2 Offline",
+  "year": 2007,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Limits, Continuity and Differentiability",
+  "chapterId": "limits-continuity-and-differentiability",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Differentiability",
+  "topicId": "differentiability",
+  "concept": "Differentiability",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $f(x)=2+\\cos x$ for all real $x$.</p>\n<p><b>STATEMENT - 1 :</b> For each real $t$, there exists a point $c$ in $[t, t+\\pi]$ such that $f^{\\prime}(C)=0$.</p>\n<p><b>STATEMENT - 2 :</b> $f(t)=f(t+2 \\pi)$ for each real $t$.</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "Statement-1 is True, Statement-2 is True; Statement-2 is a correct explanation for Statement-1"
+   },
+   {
+    "id": "B",
+    "text": "Statement-1 is True, Statement-2 is True; Statement-2 is NOT a correct explanation for Statement-1"
+   },
+   {
+    "id": "C",
+    "text": "Statement-1 is True, Statement-2 is False"
+   },
+   {
+    "id": "D",
+    "text": "Statement-1 is False, Statement-2 is True"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$f(x)=2+\\cos x$ is differentiable everywhere and $f'(x)=-\\sin x$</p>\n<p>$\\therefore f'(c)=0 \\Rightarrow c=0, \\pm \\pi, \\pm 2 \\pi, \\pm 3 \\pi \\ldots \\ldots$.</p>\n<p>$\\therefore$ for each real $t,[t, t+\\pi]$ contains a value from $(0, \\pm \\pi, \\pm 2 \\pi, \\pm 3 \\pi \\ldots)$</p>\n<p>$\\therefore$ Statement 1 is true.</p>\n<p>$f(t+2 \\pi)=2+\\cos (t+2 \\pi)=2+\\cos t=f(t)$</p>\n<p>So, statement 2 is true.</p>\n<p>Therefore, $f(x)$ is a periodic function of period $2 \\pi$.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lg5cyl0u": {
+  "id": "1lg5cyl0u",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2007-paper-2-offline",
+  "paperTitle": "IIT-JEE 2007 Paper 2 Offline",
+  "year": 2007,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Limits, Continuity and Differentiability",
+  "chapterId": "limits-continuity-and-differentiability",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Limits of Algebric Function",
+  "topicId": "limits-of-algebric-function",
+  "concept": "Limits of Algebric Function",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $f(x) = {{{x^2} - 6x + 5} \\over {{x^2} - 5x + 6}}$.</p>\n<p>Match the conditions/expressions in Column I with statements in Column II.</p>\n<p><style type=\"text/css\"> .tg  {border-collapse:collapse;border-spacing:0;} .tg td{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;   overflow:hidden;padding:10px 5px;word-break:normal;} .tg th{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;   font-weight:normal;overflow:hidden;padding:10px 5px;word-break:normal;} .tg .tg-c3ow{border-color:inherit;text-align:center;vertical-align:top} .tg .tg-7btt{border-color:inherit;font-weight:bold;text-align:center;vertical-align:top} .tg .tg-0pky{border-color:inherit;text-align:left;vertical-align:top}\n</style>\n<table class=\"tg\" style=\"undefined;table-layout: fixed; width: 472px\">\n<colgroup>\n<col style=\"width: 48px\">\n<col style=\"width: 192px\">\n<col style=\"width: 53px\">\n<col style=\"width: 179px\">\n</colgroup>\n<thead>   <tr>     <th class=\"tg-7btt\"></th>     <th class=\"tg-7btt\">Column I</th>     <th class=\"tg-7btt\"></th>     <th class=\"tg-7btt\">Column II</th>   </tr>\n</thead>\n<tbody>   <tr>     <td class=\"tg-c3ow\">(A)</td>     <td class=\"tg-0pky\">If $- 1 < x < 1$, then $f(x)$ satisfies</td>     <td class=\"tg-c3ow\">(P)</td>     <td class=\"tg-0pky\">$0 < f(x) < 1$</td>   </tr>   <tr>     <td class=\"tg-c3ow\">(B)</td>     <td class=\"tg-0pky\">If $1 < x < 2$, then $f(x)$ satisfies</td>     <td class=\"tg-c3ow\">(Q)</td>     <td class=\"tg-0pky\">$f(x) < 0$</td>   </tr>   <tr>     <td class=\"tg-c3ow\">(C)</td>     <td class=\"tg-0pky\">If $3 < x < 5$, then $f(x)$ satisfies</td>     <td class=\"tg-c3ow\">(R)</td>     <td class=\"tg-0pky\">$f(x) > 0$</td>   </tr>   <tr>     <td class=\"tg-c3ow\">(D)</td>     <td class=\"tg-0pky\">If $x > 5$, then $f(x)$ satisfies</td>     <td class=\"tg-c3ow\">(S)</td>     <td class=\"tg-0pky\">$f(x) < 1$</td>   </tr>\n</tbody>\n</table></p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\mathrm{A-(p), (s);B-(q),(s);C-(q),(s);D-(p),(r)}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\mathrm{A-(p), (q), (s);B-(q),(s);C-(q),(s);D-(p),(r),(s)}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\mathrm{A-(s);B-(q),(s);C-(q),(s);D-(s)}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\mathrm{A-(p), (q), (s);B-(q),(s);C-(s);D-(r),(s)}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>First, factor the numerator and denominator of $f(x)$:</p>\n<p>$f(x)=\\frac{x^{2}-6x+5}{x^{2}-5x+6} = \\frac{(x-5)(x-1)}{(x-2)(x-3)}$</p>\n<p><b>(A) When $-1 < x < 1$:</b></p>\n<p>Let's check the sign of each factor in this interval:</p>\n<p> For $x$ between $-1$ and $1$:\n\n<ul>   <li>$x-5 < 0$ (negative)</li>   <li>$x-1 < 0$ (negative)</li>   <li>$x-2 < 0$ (negative)</li>   <li>$x-3 < 0$ (negative)</li>\n\n</ul>\n\n</p>\n<p>So, multiplying two negatives in the numerator and two negatives in the denominator: $f(x) = \\frac{(negative) \\times (negative)}{(negative) \\times (negative)} = \\frac{positive}{positive} > 0$</p>\n<p>Now check if $f(x) < 1$. \n\nLet's look at $f(x) - 1$: $f(x)-1 = \\frac{-(x+1)}{(x-2)(x-3)}$</p>\n<p>For $-1 < x < 1$, $(x+1) > 0$ and $(x-2), (x-3) < 0$. \n\nSo numerator is negative, denominator is positive (since two negatives). Therefore, $f(x)-1 < 0 \\implies f(x) < 1$.</p>\n<p>So, for $-1 < x < 1$: $0 < f(x) < 1$. This matches option (P).</p>\n<p><b>(B) When $1 < x < 2$:</b></p>\n<p>\n\n<ul>   <li>$x-5 < 0$ (negative)</li>   <li>$x-1 > 0$ (positive)</li>   <li>$x-2 < 0$ (negative)</li>   <li>$x-3 < 0$ (negative)</li>\n\n</ul>\n\n</p>\n<p>So, numerator: $negative \\times positive = negative$. Denominator: negative $\\times$ negative = positive.</p>\n<p>So $f(x) = \\frac{negative}{positive} = negative$, i.e., $f(x) < 0$. This matches (Q).</p>\n<p><b>(C) When $3 < x < 5$:</b></p>\n<p>\n\n<ul>   <li>$x-5 < 0$ (negative)</li>   <li>$x-1 > 0$ (positive)</li>   <li>$x-2 > 0$ (positive)</li>   <li>$x-3 > 0$ (positive)</li>\n\n</ul>\n\n</p>\n<p>Numerator: $negative \\times positive = negative$.<br> Denominator: $positive \\times positive = positive$.</p>\n<p>So $f(x) = \\frac{negative}{positive} = negative$, so $f(x) < 0$. This matches (Q).</p>\n<p><b>(D) When $x > 5$:</b></p>\n<p>\n\n<ul>   <li>$x-5 > 0$ (positive)</li>   <li>$x-1 > 0$ (positive)</li>   <li>$x-2 > 0$ (positive)</li>   <li>$x-3 > 0$ (positive)</li>\n\n</ul>\n\n</p>\n<p>Numerator: $positive \\times positive = positive$.<br> Denominator: $positive \\times positive = positive$.</p>\n<p>So $f(x) = \\frac{positive}{positive} = positive$, i.e., $f(x) > 0$.</p>\n<p>Also, let's check $f(x) < 1$ again. Use previous result: $f(x) - 1 = \\frac{-(x+1)}{(x-2)(x-3)}$ For $x > 5$, numerator is negative, denominator is positive, so $f(x)-1 < 0$, so $f(x) < 1$.</p>\n<p>Therefore, for $x > 5$, $0 < f(x) < 1$, which matches (P).</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lg59j3ur": {
+  "id": "1lg59j3ur",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2007-paper-2-offline",
+  "paperTitle": "IIT-JEE 2007 Paper 2 Offline",
+  "year": 2007,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Differential Equations",
+  "chapterId": "differential-equations",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Formation of Differential Equations",
+  "topicId": "formation-of-differential-equations",
+  "concept": "Formation of Differential Equations",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>The differential equation $\\frac{d y}{d x}=\\frac{\\sqrt{1-y^{2}}}{y}$ determines a family of circles with :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": " variable radii and a fixed centre at $(0,1)$"
+   },
+   {
+    "id": "B",
+    "text": "variable radii and a fixed centre at $(0,-1)$"
+   },
+   {
+    "id": "C",
+    "text": "fixed radius 1 and variable centres along the $x$-axis"
+   },
+   {
+    "id": "D",
+    "text": "fixed radius 1 and variable centres along the $y$-axis"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Given, $\\frac{d y}{d x}=\\frac{\\sqrt{1-y^{2}}}{y}$</p>\n<p>$\\Rightarrow \\int \\frac{y}{\\sqrt{1-y^{2}}} d y=\\int d x$</p>\n<p>$\\Rightarrow -\\sqrt{1-y^{2}}=x+c \\Rightarrow(x+c)^{2}+y^{2}=1$</p>\n<p>Here, centre $(-c, 0)$ and radius $=1$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lg5b0vbb": {
+  "id": "1lg5b0vbb",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2007-paper-2-offline",
+  "paperTitle": "IIT-JEE 2007 Paper 2 Offline",
+  "year": 2007,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Parabola",
+  "chapterId": "parabola",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Question Based on Basic Definition and Parametric Representation",
+  "topicId": "question-based-on-basic-definition-and-parametric-representation",
+  "concept": "Question Based on Basic Definition and Parametric Representation",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p><b>STATEMENT - 1 :</b> The curve $y=\\frac{-x^{2}}{2}+x+1$ is symmetric with respect to the line $x=1$.</p>\n<p><b>STATEMENT - 2 :</b> A parabola is symmetric about its axis.</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "Statement- 1 is True, Statement-2 is true; Statement-2 is a correct explanation for Statement-1"
+   },
+   {
+    "id": "B",
+    "text": "Statement-1 is True, Statement-2 is true; Statement- 2 is NOT a correct explanation for Statement-1"
+   },
+   {
+    "id": "C",
+    "text": "Statement-1 is True, Statement-2 is False"
+   },
+   {
+    "id": "D",
+    "text": "Statement-1 is False, Statement-2 is True"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$\\begin{aligned} & y=\\frac{-x^{2}}{2}+x+1 \\\\ & 2 y=-x^{2}+2 x+2 \\\\ & 2 y=-\\left(x^{2}-2 x+1\\right)+3 \\end{aligned}$</p>\n<p>$(2 y-3)=-(x-1)^{2} \\Rightarrow$ parabola is symmetric with respect to $x=1$</p>\n<p>Also statement 1 is true statement 2 is correct explanation of statement 1.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lg5bxfbg": {
+  "id": "1lg5bxfbg",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2007-paper-2-offline",
+  "paperTitle": "IIT-JEE 2007 Paper 2 Offline",
+  "year": 2007,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Sequences and Series",
+  "chapterId": "sequences-and-series",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "AM, GM and HM",
+  "topicId": "am-gm-and-hm",
+  "concept": "AM, GM and HM",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>Which one of the following statements is correct?</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$A_{1} > A_{2} > A_{3} > \\ldots$"
+   },
+   {
+    "id": "B",
+    "text": "$\\mathrm{A}_{1} < \\mathrm{A}_{2} < \\mathrm{A}_{3} < \\ldots$"
+   },
+   {
+    "id": "C",
+    "text": "$A_{1} > A_{3} > A_{5}>\\ldots$ and $A_{2} < A_{4} < A_{6} <  \\ldots$"
+   },
+   {
+    "id": "D",
+    "text": "$A_{1} < A_{3} < A_{5} < \\ldots$ and $A_{2}>A_{4} > A_{6} > \\ldots$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$A_{2}$ is A.M. of $A_{1}, H_{1}$ and $A_{1} > H$</p>\n<p>$\\Rightarrow \\mathrm{A}_{1} > \\mathrm{A}_{2} > \\mathrm{H}_{1}$</p>\n<p>$\\mathrm{A}_{3}$ is A.M. of $\\mathrm{A}_{2}, \\mathrm{H}_{2}$</p>\n<p>$\\mathrm{A}_{2} > \\mathrm{A}_{3} > \\mathrm{H}_{2}$</p>\n<p>$\\therefore \\mathrm{A}_{1} > \\mathrm{A}_{2} > \\mathrm{A}_{3} \\ldots \\ldots$.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lg58vsqi": {
+  "id": "1lg58vsqi",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2007-paper-2-offline",
+  "paperTitle": "IIT-JEE 2007 Paper 2 Offline",
+  "year": 2007,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Straight Lines and Pair of Straight Lines",
+  "chapterId": "straight-lines-and-pair-of-straight-lines",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Centers of Triangle",
+  "topicId": "centers-of-triangle",
+  "concept": "Centers of Triangle",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $\\mathrm{O(0,0), P(3,4), Q(6,0)}$ be the vertices of the triangle OPQ. The point R inside the triangle OPQ is such that the triangles OPR, PQR, OQR are of equal area. The coordinates of R are</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\left(\\frac{4}{3}, 3\\right)$"
+   },
+   {
+    "id": "B",
+    "text": "$\\left(3, \\frac{2}{3}\\right)$"
+   },
+   {
+    "id": "C",
+    "text": "$\\left(3, \\frac{4}{3}\\right)$"
+   },
+   {
+    "id": "D",
+    "text": "$\\left(\\frac{4}{3}, \\frac{2}{3}\\right)$"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p><img src=\"img/453491d50ebf5ad86fab.webp\"></p>\n<p>$\\because$ ar. $(\\triangle \\mathrm{OPR}=$ ar. $(\\triangle \\mathrm{PQR})=$ ar. $(\\triangle \\mathrm{OQR})$</p>\n<p>R should be the centroid of $\\triangle \\mathrm{OPQ}$</p>\n<p>$\\begin{aligned}R(x, y) & =\\left(\\frac{0+3+6}{3}, \\frac{0+4+0}{3}\\right) \\\\ & =\\left(\\frac{9}{3}, \\frac{4}{3}\\right) \\\\ & =\\left(3, \\frac{4}{3}\\right) \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lg5bbozr": {
+  "id": "1lg5bbozr",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2007-paper-2-offline",
+  "paperTitle": "IIT-JEE 2007 Paper 2 Offline",
+  "year": 2007,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Straight Lines and Pair of Straight Lines",
+  "chapterId": "straight-lines-and-pair-of-straight-lines",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Angle Bisector",
+  "topicId": "angle-bisector",
+  "concept": "Angle Bisector",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>Lines $\\mathrm{L}_{1}: y-x=0$ and $\\mathrm{L}_{2}: 2 x+y=0$ intersect the line $\\mathrm{L}_{3}: y+2=0$ at $\\mathrm{P}$ and $\\mathrm{Q}$, respectively. The bisector of the acute angle between $L_{1}$ and $L_{2}$ intersects $L_{3}$ at $R$.</p>\n<p><b>STATEMENT - 1 :</b> The ratio PR : RQ equals $2 \\sqrt{2}: \\sqrt{5}$.</p>\n<p><b>STATEMENT - 2 :</b> In any triangle, bisector of an angle divides the triangle into two similar triangles.</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "Statement-1 is True, Statement-2 is true; Statement-2 is a correct explanation for Statement-1"
+   },
+   {
+    "id": "B",
+    "text": "Statement-1 is True, Statement-2 is True; Statement-2 is NOT a correct explanation for Statement-1"
+   },
+   {
+    "id": "C",
+    "text": "Statement-1 is True, Statement-2 is False"
+   },
+   {
+    "id": "D",
+    "text": "Statement-1 is False, Statement-2 is True"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Intersection of $\\mathrm{L}_{1}$ and $\\mathrm{L}_{3}$ is $\\mathrm{P}=(-2,-2)$</p>\n<p>Intersection of $\\mathrm{L}_{2}$ and $\\mathrm{L}_{3}$ is $\\mathrm{Q}=(1,-2)$</p>\n<p>Now, Intersection of $\\mathrm{L}_{1}$ and $\\mathrm{L}_{2}$ is $\\mathrm{O}(0,0)$ equation of angular bisector of $\\triangle \\mathrm{OPQ}$ will be $(\\sqrt{5}+2 \\sqrt{2}) x=(\\sqrt{5}-\\sqrt{2}) y$</p>\n<p>In $\\triangle \\mathrm{OPQ}$, angle of bisector of $\\mathrm{O}$ divides $\\mathrm{PQ}$ in the ratio of OP : OQ which is $2 \\sqrt{2}: \\sqrt{5}$ but it does not divide triangle into two similar triangle. Statement 1 is true, statements 2 is false.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lg5d9soz": {
+  "id": "1lg5d9soz",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2007-paper-2-offline",
+  "paperTitle": "IIT-JEE 2007 Paper 2 Offline",
+  "year": 2007,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Inverse Trigonometric Functions",
+  "chapterId": "inverse-trigonometric-functions",
+  "chapterGroup": "trigonometry",
+  "unit": "Trigonometry",
+  "topic": "Properties of Inverse Trigonometric Functions",
+  "topicId": "properties-of-inverse-trigonometric-functions",
+  "concept": "Properties of Inverse Trigonometric Functions",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $(x,y)$ be such that ${\\sin ^{ - 1}}(ax) + {\\cos ^{ - 1}}(y) + {\\cos ^{ - 1}}(bxy) = {\\pi  \\over 2}$.</p>\n<p>Match the statements in Column I with the statements in Column II.</p>\n<p><style type=\"text/css\"> .tg  {border-collapse:collapse;border-spacing:0;} .tg td{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;   overflow:hidden;padding:10px 5px;word-break:normal;} .tg th{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;   font-weight:normal;overflow:hidden;padding:10px 5px;word-break:normal;} .tg .tg-c3ow{border-color:inherit;text-align:center;vertical-align:top} .tg .tg-7btt{border-color:inherit;font-weight:bold;text-align:center;vertical-align:top} .tg .tg-0pky{border-color:inherit;text-align:left;vertical-align:top}\n</style>\n<table class=\"tg\" style=\"undefined;table-layout: fixed; width: 472px\">\n<colgroup>\n<col style=\"width: 48px\">\n<col style=\"width: 192px\">\n<col style=\"width: 53px\">\n<col style=\"width: 179px\">\n</colgroup>\n<thead>   <tr>     <th class=\"tg-7btt\"></th>     <th class=\"tg-7btt\">Column I</th>     <th class=\"tg-7btt\"></th>     <th class=\"tg-7btt\">Column II</th>   </tr>\n</thead>\n<tbody>   <tr>     <td class=\"tg-c3ow\">(A)</td>     <td class=\"tg-0pky\">If $a=1$ and $b=0$, then $(x,y)$</td>     <td class=\"tg-c3ow\">(P)</td>     <td class=\"tg-0pky\">lies on the circle $x^2+y^2=1$</td>   </tr>   <tr>     <td class=\"tg-c3ow\">(B)</td>     <td class=\"tg-0pky\">If $a=1$ and $b=1$, then $(x,y)$</td>     <td class=\"tg-c3ow\">(Q)</td>     <td class=\"tg-0pky\">lies on $(x^2-1)(y^2-1)=0$</td>   </tr>   <tr>     <td class=\"tg-c3ow\">(C)</td>     <td class=\"tg-0pky\">If $a=1$ and $b=2$, then $(x,y)$</td>     <td class=\"tg-c3ow\">(R)</td>     <td class=\"tg-0pky\">lies on $y=x$</td>   </tr>   <tr>     <td class=\"tg-c3ow\">(D)</td>     <td class=\"tg-0pky\">If $a=2$ and $b=2$, then $(x,y)$</td>     <td class=\"tg-c3ow\">(S)</td>     <td class=\"tg-0pky\">lies on $(4x^2-1)(y^2-1)=0$</td>   </tr>\n</tbody>\n</table></p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\mathrm{A-(p),B-(q),C-(s),D-(p)}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\mathrm{A-(q),B-(p),C-(p),D-(s)}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\mathrm{A-(p),B-(q),C-(p),D-(s)}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\mathrm{A-(p),B-(r),C-(p),D-(s)}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>(A) If $a=1$ and $b=0$ then</p>\n<p>$\\begin{aligned} & \\sin ^{-1} x+\\cos ^{-1} y+\\frac{\\pi}{2}=\\frac{\\pi}{2} \\\\ & \\sin ^{-1} x=-\\cos ^{-1} y \\\\ & \\sin ^{-1} x=-\\sin ^{-1} \\sqrt{1-y^{2}} \\\\ &-x=\\sqrt{1-y^{2}} \\\\ & x^{2}+y^{2}=1 \\\\ & \\text { (A) } \\rightarrow(p) \\end{aligned}$</p>\n<p>(B) If $a=1$ and $b=1$ then</p>\n<p>$\\begin{aligned} & \\sin ^{-1} x+\\cos ^{-1} y+\\cos ^{-1} x y=\\frac{\\pi}{2} \\\\ & \\cos ^{-1} x-\\cos ^{-1} y=\\cos ^{-1} x y \\\\ & x y+\\sqrt{1-y^{2}} \\sqrt{1-x^{2}}=x y \\\\ & =\\left(x^{2}-1\\right)\\left(y^{2}-1\\right)=0 \\\\ & (\\mathrm{~B}) \\rightarrow(q) \\end{aligned}$</p>\n<p>(C) If $a=1$ and $b=2$ then</p>\n<p>$\\begin{aligned} & \\sin ^{-1} x+\\cos ^{-1} y+\\cos ^{-1}(2 x y) \\\\ & =-\\cos ^{-1} x-\\cos ^{-1} y=\\cos ^{-1}(2 x y) \\\\ & \\quad x y+\\sqrt{1-x^{2}} \\sqrt{1-y^{2}}=2 x y \\end{aligned}$</p>\n<p>$\\begin{gathered} \\sqrt{1-x^{2}} \\sqrt{1-y^{2}}=x y \\\\ 1-x^{2}-y^{2}+x^{2} y^{2}=x^{2} y^{2} \\\\ x^{2}+y^{2}=1 \\\\ (\\mathrm{C}) \\rightarrow(p) \\end{gathered}$</p>\n<p>(D) If $a=2$ and $b=2$, we get</p>\n<p>$\\begin{gathered} \\sin ^{-1} 2 x+\\cos ^{-1}(2 x y)+\\cos ^{-1} y=\\frac{\\pi}{2} \\\\ \\cos ^{-1}(2 x)-\\cos ^{-1} y=\\cos ^{-1}(2 x y) \\\\ 2 x y+\\sqrt{4 x^{2}-1} \\sqrt{1-y^{2}}=2 x y \\\\ \\left(4 x^{2}-1\\right)\\left(y^{2}-1\\right)=0 \\\\ \\text { (D) } \\rightarrow(\\mathrm{s}) \\end{gathered}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ }
+}

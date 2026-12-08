@@ -1,0 +1,846 @@
+{
+ "jcB4OEvYn7wYvlX22L1kjtq6n0b": {
+  "id": "jcB4OEvYn7wYvlX22L1kjtq6n0b",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2018-paper-1-offline",
+  "paperTitle": "JEE Advanced 2018 Paper 1 Offline",
+  "year": 2018,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Probability",
+  "chapterId": "probability",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Permutation and Combination Based Problem",
+  "topicId": "permutation-and-combination-based-problem",
+  "concept": "Permutation and Combination Based Problem",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "There are five students $S_{1}$, $S_{2}$, $S_{3}$, $S_{4}$ and $S_{5}$ in a music class and for them there are five seats $R_{1}$, $R_{2}$, $R_{3}$, $R_{4}$ and $R_{5}$ arranged in a row, where initially the seat $R_{i}$ is allotted to the student $S_{i}$, i = 1, 2, 3, 4, 5. But, on the examination day, the five students are randomly allotted the five seats.<br><br>(There are two questions based on Paragraph \"A\", the question given below is one of them)<br><br>The probability that, on the examination day, the student $S_{1}$ gets the previously allotted seat $R_{1}$, and NONE of the remaining students gets the seat previously allotted to him/her is",
+  "options": [
+   {
+    "id": "A",
+    "text": "${3 \\over {40}}$"
+   },
+   {
+    "id": "B",
+    "text": "${1 \\over 8}$"
+   },
+   {
+    "id": "C",
+    "text": "${7 \\over 40}$"
+   },
+   {
+    "id": "D",
+    "text": "${1 \\over 5}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Here, five students $S_{1}$, $S_{1}$, $S_{3}$, $S_{4}$ and $S_{5}$ and five seats $R_{1}$, $R_{2}$, $R_{3}$, $R_{4}$ and $R_{5}$<br><br>$\\therefore$ Total number of arrangement of sitting five students is 5! = 120<br><br>Here, $S_{1}$ gets previously allotted seat $R_{1}$<br><br>$\\therefore$ $S_{2}$, $S_{3}$, $S_{4}$ and $S_{5}$ not get previously seats. <br><br>Total number of way $S_{2}$, $S_{3}$, $S_{4}$ and $S_{5}$ not get previously seats is<br><br>$4!\\left( {1 - {1 \\over {1!}} + {1 \\over {2!}} - {1 \\over {3!}} + {1 \\over {4!}}} \\right)$<br><br>$= 24\\left( {1 - 1 + {1 \\over 2} - {1 \\over 6} + {1 \\over {24}}} \\right)$<br><br>$= 24\\left( {{{12 - 4 + 1} \\over {24}}} \\right) = 9$<br><br>$\\therefore$ Required probability = ${9 \\over {120}} = {3 \\over {40}}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "4DDFjPjhulOTlP9dJd1kjtqo5u6": {
+  "id": "4DDFjPjhulOTlP9dJd1kjtqo5u6",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2018-paper-1-offline",
+  "paperTitle": "JEE Advanced 2018 Paper 1 Offline",
+  "year": 2018,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Probability",
+  "chapterId": "probability",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Permutation and Combination Based Problem",
+  "topicId": "permutation-and-combination-based-problem",
+  "concept": "Permutation and Combination Based Problem",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "There are five students $S_{1}$, $S_{2}$, $S_{3}$, $S_{4}$ and $S_{5}$ in a music class and for them there are five seats $R_{1}$, $R_{2}$, $R_{3}$, $R_{4}$ and $R_{5}$ arranged in a row, where initially the seat $R_{i}$ is allotted to the student $S_{i}$, i = 1, 2, 3, 4, 5. But, on the examination day, the five students are randomly allotted the five seats.<br><br>(There are two questions based on Paragraph \"A\", the question given below is one of them)<br><br>For i = 1, 2, 3, 4, let $T_{i}$ denote the event that the students $S_{i}$ and $S_{i+1}$ do NOT sit adjacent to each other on the day of the examination. Then, the probability of the event ${T_1} \\cap {T_2} \\cap {T_3} \\cap {T_4}$ is",
+  "options": [
+   {
+    "id": "A",
+    "text": "${1 \\over {15}}$"
+   },
+   {
+    "id": "B",
+    "text": "${1 \\over {10}}$"
+   },
+   {
+    "id": "C",
+    "text": "${7 \\over {60}}$"
+   },
+   {
+    "id": "D",
+    "text": "${1 \\over {5}}$"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Here, $n({T_1} \\cap {T_2} \\cap {T_3} \\cap {T_4})$ = Total $- n(\\overline {{T_1}}  \\cup \\overline {{T_2}}  \\cup \\overline {{T_3}}  \\cup \\overline {{T_4}} )$<br><br>$\\Rightarrow$ $n({T_1} \\cap {T_2} \\cap {T_3} \\cap {T_4})$<br><br>$= 5! - [{}^4{C_1}4!2!\\, - ({}^3{C_1}3!2! + {}^3{C_1}3!2!2!) + ({}^2{C_1}2!2!\\, + \\,{}^4{C_1}2.2!) - 2]$<br><br>$\\Rightarrow$ $n({T_1} \\cap {T_2} \\cap {T_3} \\cap {T_4})$<br><br>$= 120 - [192 - (36 + 72) + (8 + 16) - 2]$<br><br>$= 120 - [192 - 108 + 24 - 2] = 14$<br><br>$\\therefore$ Required probability = ${{14} \\over {120}} = {7 \\over {60}}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "MdPyGhTD43B1oClCbU1kjtnvlql": {
+  "id": "MdPyGhTD43B1oClCbU1kjtnvlql",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2018-paper-1-offline",
+  "paperTitle": "JEE Advanced 2018 Paper 1 Offline",
+  "year": 2018,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Quadratic Equation and Inequalities",
+  "chapterId": "quadratic-equation-and-inequalities",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Nature of Roots",
+  "topicId": "nature-of-roots",
+  "concept": "Nature of Roots",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 0.0,
+  "content": "Let a, b, c three non-zero real numbers such that the equation $\\sqrt 3 a\\cos x + 2b\\sin x = c,x \\in \\left[ { - {\\pi  \\over 2},{\\pi  \\over 2}} \\right]$, has two distinct real roots $\\alpha$ and $\\beta$ with $\\alpha  + \\beta  = {\\pi  \\over 3}$. Then, the value of ${b \\over a}$ is ............",
+  "options": [],
+  "correct": [],
+  "answer": "0.5",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 0.5
+  },
+  "solution": "We have, $\\alpha$, $\\beta$ are the roots of <br><br>$\\sqrt 3 a\\cos x + 2b\\sin x = c$<br><br>$\\therefore$ $\\sqrt 3 a\\cos \\alpha + 2b\\sin \\alpha  = c$ ... (i)<br><br>and $\\sqrt 3 a\\cos \\beta  + 2b\\sin \\beta  = c$ ... (ii)<br><br>On subtracting Eq. (ii) from Eq. (i), we get<br><br>$\\sqrt 3 a(\\cos \\alpha  - \\cos \\beta ) + 2b(\\sin \\alpha  - \\sin \\beta ) = 0$<br><br>$\\Rightarrow \\sqrt 3 a\\left( { - 2\\sin \\left( {{{\\alpha  + \\beta } \\over 2}} \\right)} \\right)\\sin \\left( {{{\\alpha  - \\beta } \\over 2}} \\right) + 2b\\left( {2\\cos \\left( {{{\\alpha  + \\beta } \\over 2}} \\right)} \\right)\\sin \\left( {{{\\alpha  - \\beta } \\over 2}} \\right) = 0$<br><br>$\\Rightarrow \\sqrt 3 a\\sin \\left( {{{\\alpha  + \\beta } \\over 2}} \\right) = 2b\\cos \\left( {{{\\alpha  + \\beta } \\over 2}} \\right)$<br><br>$\\Rightarrow \\tan \\left( {{{\\alpha  + \\beta } \\over 2}} \\right) = {{2b} \\over {\\sqrt 3 a}}$<br><br>$\\Rightarrow \\tan \\left( {{\\pi  \\over 6}} \\right) = {{2b} \\over {\\sqrt 3 a}}$ [$\\because$ $\\alpha$ + $\\beta$ = ${\\pi  \\over 3}$, given]<br><br>$\\Rightarrow {1 \\over {\\sqrt 3 }} = {{2b} \\over {\\sqrt 3 a}} \\Rightarrow {b \\over a} = {1 \\over 2}$<br><br>$\\Rightarrow {b \\over a} = 0.5$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "yppGuvqv9alrvclYWX1kjsqahrf": {
+  "id": "yppGuvqv9alrvclYWX1kjsqahrf",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2018-paper-1-offline",
+  "paperTitle": "JEE Advanced 2018 Paper 1 Offline",
+  "year": 2018,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Complex Numbers",
+  "chapterId": "complex-numbers",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Argument of Complex Numbers",
+  "topicId": "argument-of-complex-numbers",
+  "concept": "Argument of Complex Numbers",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "For a non-zero complex number z, let arg(z) denote the principal argument with $-$ $\\pi$ < arg(z) $\\le$ $\\pi$. Then, which of the following statement(s) is (are) FALSE?",
+  "options": [
+   {
+    "id": "A",
+    "text": "arg($-$1$-$i) = ${\\pi  \\over 4}$, where i = $\\sqrt { - 1}$"
+   },
+   {
+    "id": "B",
+    "text": "The function f : R $\\to$ ($-$$\\pi$, $\\pi$), defined by f(t) = arg ($-$1 + it) for all t $\\in$ R, is continuous at all points of R, where i = $\\sqrt { - 1}$."
+   },
+   {
+    "id": "C",
+    "text": "For any two non-zero complex numbers $z_{1}$ and $z_{2}$, arg $\\left( {{{{z_1}} \\over {{z_2}}}} \\right)$$-$ arg ($z_{1}$) + arg($z_{2}$) is an integer multiple of 2$\\pi$."
+   },
+   {
+    "id": "D",
+    "text": "For any three given distinct complex numbers $z_{1}$, $z_{2}$ and $z_{3}$, the locus of the point z satisfying the condition arg $\\left( {{{(z - {z_1})({z_2} - {z_3})} \\over {(z - {z_3})({z_2} - {z_1})}}} \\right) = \\pi$, lies on a straight line."
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "(a) Let z= $-$1$-$i and arg(z) = $\\theta$<br><br>Now, $\\tan \\theta  = \\left| {{{im(z)} \\over {{\\mathop{\\rm Re}\\nolimits} (z)}}} \\right| = \\left| {{{ - 1} \\over { - 1}}} \\right| = 1$<br><br>$\\Rightarrow$ $\\theta  = {\\pi  \\over 4}$<br><br>Since, x < 0, y < 0<br><br>$\\therefore$ $\\arg (z) =  - \\left( {\\pi  - {\\pi  \\over 4}} \\right) =  - {{3\\pi } \\over 4}$<br><br>(b) We have, f(t) = arg($-$1 + it)<br><br>$\\arg ( - 1 + it) = \\left\\{ \\matrix{   \\pi  - {\\tan ^{ - 1}}t,\\,t \\ge 0 \\hfill \\cr     - (\\pi  + {\\tan ^{ - 1}}t),\\,t < 0 \\hfill \\cr}  \\right.$<br><br>This function is discontinuous at t = 0.<br><br>(c) We have,<br><br>$\\arg \\left( {{{{z_1}} \\over {{z_2}}}} \\right) = arg({z_1}) - arg({z_2}) + 2n\\pi$<br><br>$\\therefore$ $\\arg \\left( {{{{z_1}} \\over {{z_2}}}} \\right) - arg({z_1}) + arg({z_2})$<br><br>= arg($z_{1}$) $-$ arg($z_{2}$) + 2n$\\pi$ $-$ arg($z_{1}$) + arg($z_{2}$) = 2n$\\pi$<br><br>So, given expression is multiple of 2$\\pi$.<br><br>(d) We have, $\\arg \\left( {{{(z - {z_1})({z_2} - {z_3})} \\over {(z - {z_3})({z_2} - {z_1})}}} \\right) = \\pi$<br><br><img src=\"img/48a6e86c53ab9806aa78.webp\"><br> Now, $\\arg \\left( {{{{z_1} - z} \\over {{z_3} - z}}} \\right) = \\theta$\n<br><br>and $\\arg \\left( {{{{z_3} - {z_2}} \\over {{z_1} - {z_2}}}} \\right) = \\pi  - \\theta$\n<br><br>Therefore, $\\arg \\left( {{{{z_1} - z} \\over {{z_3} - z}}} \\right) + \\arg \\left( {{{{z_3} - {z_2}} \\over {{z_1} - {z_2}}}} \\right) = \\theta  + \\pi  - \\theta$\n<br><br>That is,\n<br><br>$\\arg \\left( {{{{z_1} - z} \\over {{z_3} - z}}.{{{z_3} - {z_2}} \\over {{z_1} - {z_2}}}} \\right) = \\arg \\left( {{{\\left( {{z_1} - z} \\right)\\left( {{z_3} - {z_2}} \\right)} \\over {\\left( {{z_3} - z} \\right)\\left( {{z_1} - {z_2}} \\right)}}} \\right) = \\pi$\n<br><br>This implies that for any three given distinct complex numbers $z_{1}$ , $z_{2}$  and $z_{3}$ , the locus of the point z satisfying the condition\n<br>$\\arg \\left( {{{\\left( {{z_1} - z} \\right)\\left( {{z_3} - {z_2}} \\right)} \\over {\\left( {{z_3} - z} \\right)\\left( {{z_1} - {z_2}} \\right)}}} \\right) = \\pi$, lies on a circle.\n<br><br>$\\therefore$ (a), (b), (d) are false statement.<br><br>Hence, option (a), (b), (d) are correct answer.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "db7nMMF8dZffj6fiLs1kjtol1y7": {
+  "id": "db7nMMF8dZffj6fiLs1kjtol1y7",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2018-paper-1-offline",
+  "paperTitle": "JEE Advanced 2018 Paper 1 Offline",
+  "year": 2018,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Circle",
+  "chapterId": "circle",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Tangent and Normal",
+  "topicId": "tangent-and-normal",
+  "concept": "Tangent and Normal",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let S be the circle in the XY-plane defined the equation $x^{2}$ + $y^{2}$ = 4.<br><br>Let $E_{1}E_{2}$ and $F_{1}F_{2}$ be the chords of S passing through the point $P_{0}$ (1, 1) and parallel to the X-axis and the Y-axis, respectively. Let $G_{1}G_{2}$ be the chord of S passing through $P_{0}$ and having slope$-$1. Let the tangents to S at $E_{1}$ and $E_{2}$ meet at $E_{3}$, then tangents to S at $F_{1}$ and $F_{2}$ meet at $F_{3}$, and the tangents to S at $G_{1}$ and $G_{2}$ meet at $G_{3}$. Then, the points $E_{3}$, $F_{3}$ and $G_{3}$ lie on the curve",
+  "options": [
+   {
+    "id": "A",
+    "text": "$x + y = 4$"
+   },
+   {
+    "id": "B",
+    "text": "(x $-$ 4)^{2} + (y $-$ 4)^{2} = 16"
+   },
+   {
+    "id": "C",
+    "text": "(x $-$ 4)(y $-$ 4) = 4"
+   },
+   {
+    "id": "D",
+    "text": "xy = 4"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<img src=\"img/c88aa8638f9b0634a6af.webp\"><br><br>Equation of tangent at ${E_1}( - \\sqrt 3 ,1)$ is <br><br>$- \\sqrt 3$$x + y = 4$ and at ${E_2}(\\sqrt 3 ,1)$ is $\\sqrt 3$x + y = 4<br><br>Intersection point of tangent at $E_{1}$ and $E_{2}$ is (0, 4)<br><br>$\\therefore$ Coordinates of $E_{3}$ is (0, 4)<br><br>Similarly, equation of tangent at <br><br>${F_1}(1, - \\sqrt 3 )$ and ${F_2}(1,\\sqrt 3 )$ are x $-$ $\\sqrt 3$y = 4 and <br><br>x + $\\sqrt 3$y = 4, respectively and intersection point<br> is (4, 0), i.e., $F_{3}$(4, 0) and equation of tangent at $G_{1}$(0, 2) and $G_{2}$(2, 0) are 2y = 4 and 2x = 4, respectively and intersection point<br> is (2, 2) i.e., $G_{3}$(2, 2).<br><br>Point $E_{3}$(0, 4), $F_{3}$(4, 0) and $G_{3}$(2, 2) satisfies the line $x + y = 4$.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "3MXpC3avKiCKpRgEXD1kjsta2z9": {
+  "id": "3MXpC3avKiCKpRgEXD1kjsta2z9",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2018-paper-1-offline",
+  "paperTitle": "JEE Advanced 2018 Paper 1 Offline",
+  "year": 2018,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "3D Geometry",
+  "chapterId": "3d-geometry",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Plane in Space",
+  "topicId": "plane-in-space",
+  "concept": "Plane in Space",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let $P_{1}$ : 2x + y $-$ z = 3 and $P_{2}$ : x + 2y  + z = 2 be two planes. Then, which of the following statement(s) is(are) TRUE?",
+  "options": [
+   {
+    "id": "A",
+    "text": "The line of intersection of $P_{1}$ and $P_{2}$ has direction ratios 1, 2, $-$1"
+   },
+   {
+    "id": "B",
+    "text": "The line ${{3x - 4} \\over 9} = {{1 - 3y} \\over 9} = {z \\over 3}$ is perpendicular to the line of intersection of $P_{1}$ and $P_{2}$"
+   },
+   {
+    "id": "C",
+    "text": "The acute angle between $P_{1}$ and $P_{2}$ is 60$^\\circ$"
+   },
+   {
+    "id": "D",
+    "text": "If $P_{3}$ is the plane passing through the point (4, 2, $-$2) and perpendicular to the line of intersection of $P_{1}$ and $P_{2}$, then the distance of the point (2, 1, 1) from the plane $P_{3}$ is ${2 \\over {\\sqrt 3 }}$"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "We have, <br><br>and $\\eqalign{   & {P_1}:2x + y - z = 3  \\cr    & {P_2}:x + 2y + z = 2 \\cr}$<br><br>Here, $\\overrightarrow {{n_1}}  = 2\\widehat i + \\widehat j - \\widehat k$<br><br>and $\\overrightarrow {{n_2}}  = \\widehat i + 2\\widehat j + \\widehat k$<br><br>(a) Direction ratio of the line of intersection of $P_{1}$ and $P_{2}$ is $\\theta$ $\\overrightarrow {{n_1}}  \\times \\overrightarrow {{n_2}}$<br><br>i.e. $\\left| {\\matrix{    {\\widehat i} & {\\widehat j} & {\\widehat k}  \\cr     2 & 1 & { - 1}  \\cr     1 & 2 & 1  \\cr   } } \\right|$<br><br>$= (1 + 2)\\widehat i - (2 + 1)\\widehat j + (4 - 1)\\widehat k$<br><br>$= 3(\\widehat i - \\widehat j + \\widehat k)$<br><br>Hence, statement a is false.<br><br>(b) We have,<br><br>${{3x - 4} \\over 9} = {{1 - 3y} \\over 9} = {z \\over 3}$<br><br>$\\Rightarrow {{x - {4 \\over 3}} \\over 3} = {{\\left( {y - {1 \\over 3}} \\right)} \\over { - 3}} = {z \\over 3}$<br><br>This line is parallel to the line of intersection of $P_{1}$ and $P_{2}$.<br><br>Hence, statement (b) is false.<br><br>(c) Let acute angle between $P_{1}$ and $P_{2}$ be $\\theta$.<br><br>We know that,<br><br>$\\cos \\theta  = {{\\overrightarrow {{n_1}} .\\overrightarrow {{n_2}} } \\over {|\\overrightarrow {{n_1}} ||\\overrightarrow {{n_2}} |}}$<br><br>$= {{(2\\widehat i + \\widehat j - \\widehat k).(\\widehat i + 2\\widehat j + \\widehat k)} \\over {|2\\widehat i + \\widehat j - \\widehat k||\\widehat i + 2\\widehat j + \\widehat k|}}$<br><br>$= {{2 + 2 - 1} \\over {\\sqrt 6  \\times \\sqrt 6 }} = {1 \\over 2}$<br><br>$\\theta  = 60^\\circ$<br><br>Hence, statement (c) is true.<br><br>(d) Equation of plane passing through the point (4, 2, $-$2) and perpendicular to the line of intersection of $P_{1}$ and $P_{2}$ is<br><br>$\\eqalign{   & 3(x - 4) - 3(y - 2) + 3(z + 2) = 0  \\cr    &  \\Rightarrow 3x - 3y + 3z - 12 + 6 + 6 = 0 \\cr}$<br><br>$\\Rightarrow 3x - 3y + 3z - 12 + 6 + 6 = 0$<br><br>$\\Rightarrow x - y + z = 0$<br><br>Now, distance of the point (2, 1, 1) from the plane x $-$ $y + z = 0$ is<br><br>$D = \\left| {{{2 - 1 + 1} \\over {\\sqrt {1 + 1 + 1} }}} \\right| = {2 \\over {\\sqrt 3 }}$<br><br>Hence, statement (d) is true.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "wbbrKgGHj0qYnoygPU1kjte847a": {
+  "id": "wbbrKgGHj0qYnoygPU1kjte847a",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2018-paper-1-offline",
+  "paperTitle": "JEE Advanced 2018 Paper 1 Offline",
+  "year": 2018,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Limits, Continuity and Differentiability",
+  "chapterId": "limits-continuity-and-differentiability",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Differentiability",
+  "topicId": "differentiability",
+  "concept": "Differentiability",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "For every twice differentiable function $f:R \\to [ - 2,2]$ with ${(f(0))^2} + {(f'(0))^2} = 85$, which of the following statement(s) is(are) TRUE?",
+  "options": [
+   {
+    "id": "A",
+    "text": "There exist r, s $\\in$ R, where r < s, such that f is one-one on the open interval (r, s)"
+   },
+   {
+    "id": "B",
+    "text": "There exists $x_{0}$ $\\in$ ($-$4, 0) such that |f'($x_{0}$)| $\\le$ 1"
+   },
+   {
+    "id": "C",
+    "text": "$\\mathop {\\lim }\\limits_{x \\to \\infty } f(x) = 1$"
+   },
+   {
+    "id": "D",
+    "text": "There exists $\\alpha$$\\in$($-$4, 4) such that f($\\alpha$) + f\"($\\alpha$) = 0 and f'($\\alpha$) $\\ne$ 0"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "We have,<br><br>${(f(0))^2} + {(f'(0))^2} = 85$<br><br>and $f:R \\to [ - 2,2]$<br><br>(a) Since, f is twice differentiable function, so f is continuous function.<br><br>$\\therefore$ This is true for every continuous function.<br><br>Hence, we can always find x $\\in$ (r, s), where f(x) is one-one.<br><br>$\\therefore$ This statement is true.<br><br>(b) By L.M.V.T.<br><br>$f'(c) = {{f(b) - f(a)} \\over {b - a}}$<br><br>$\\Rightarrow |f'(c)| = \\left| {{{f(b) - f(a)} \\over {b - a}}} \\right|$<br><br>$\\Rightarrow |f'({x_0})| = \\left| {{{f(0) - f( - 4)} \\over {0 + 4}}} \\right|$<br><br>$= \\left| {{{f(0) - f( - 4)} \\over 4}} \\right|$<br><br>Range of f is [$-$2, 2]<br><br>$\\therefore$ $- 4 \\le f(0) - f( - 4) \\le 4$<br><br>$\\Rightarrow 0 \\le \\left| {{{f(0) - f( - 4)} \\over 4}} \\right| \\le 1$<br><br>Hence, |f'($x_{0}$)| = 1.<br><br>Hence, statement is true.<br><br>(c) As no function is given, then we assume<br><br>$f(x) = 2\\sin \\left( {{{\\sqrt {85} x} \\over 2}} \\right)$<br><br>$\\therefore$ $f'(x) = \\sqrt {85} \\cos \\left( {{{\\sqrt {85} x} \\over 2}} \\right)$<br><br>Now, ${(f(0))^2} + {(f'(0))^2} = {(2\\sin 0)^2} + {(\\sqrt {85} \\cos 0)^2}$<br><br>${(f(0))^2} + {(f'(0))^2} = 85$<br><br>and $\\mathop {\\lim }\\limits_{x \\to \\infty } f(x)$ does not exists.<br><br>Hence, statement is false.<br><br>(d) From option b, $|f'({x_0})|\\, \\le 1$<br><br>${x_0} \\in ( - 4,0)$<br><br>$\\therefore$ ${(f'({x_0}))^2}\\, \\le 1$<br><br>Hence, $g({x_0}) = {(f({x_0}))^2} + {(f'({x_0}))^2}\\, \\le 4 + 1$<br><br>[$\\because$ f($x_{0}$) $\\in$ [$-$2, 2]<br><br>$\\Rightarrow g({x_0})\\, \\le 5$<br><br>Now, let p $\\in$ ($-$4, 0) for which g(p) = 5<br><br>Similarly, let q be smallest positive number q $\\in$ (0, 4)<br><br>such that g(q) = 5<br><br>Hence, by Rolle's theorem is (p, q)<br><br>g'(c) = 0 for $\\alpha$ $\\in$ ($-$4, 4) and since g(x) is greater than 5 as we move from x = p to x = q<br><br>and f(x))^{2} $\\le$ 4<br><br>$\\Rightarrow$ (f'(x))^{2} $\\ge$ 1 in (p, q)<br><br>Thus, g'(c) = 0<br><br>$\\Rightarrow$ f'f + f'f\" = 0<br><br>So, f($\\alpha$) + f\"($\\alpha$) = 0 and f'($\\alpha$) $\\ne$ 0<br><br>Hence, statement is true.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "y7O1HQyyVZdVut5VBA1kjtewsez": {
+  "id": "y7O1HQyyVZdVut5VBA1kjtewsez",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2018-paper-1-offline",
+  "paperTitle": "JEE Advanced 2018 Paper 1 Offline",
+  "year": 2018,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Limits, Continuity and Differentiability",
+  "chapterId": "limits-continuity-and-differentiability",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Differentiability",
+  "topicId": "differentiability",
+  "concept": "Differentiability",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let f : R $\\to$ R and g : R $\\to$ R be two non-constant differentiable functions. If f'(x) = ($e^{(f(x) - g(x))}$) g'(x) for all x $\\in$ R and f(1) = g(2) = 1, then which of the following statement(s) is (are) TRUE?",
+  "options": [
+   {
+    "id": "A",
+    "text": "f(2) < 1 $-$ $log_{e}$ 2"
+   },
+   {
+    "id": "B",
+    "text": "f(2) > 1 $-$ $log_{e}$ 2"
+   },
+   {
+    "id": "C",
+    "text": "g(1) > 1 $-$ $log_{e}$ 2"
+   },
+   {
+    "id": "D",
+    "text": "g(1) < 1 $-$ $log_{e}$ 2"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "We have,<br><br>$f'(x) = {e^{(f(x) - g(x))}}g'(x)\\forall x \\in R$<br><br>$\\Rightarrow f'(x) = {{{e^{f(x)}}} \\over {{e^{g(x)}}}}g'(x)$<br><br>$\\Rightarrow {{f'(x)} \\over {{e^{f(x)}}}} = {{g'(x)} \\over {{e^{g(x)}}}}$<br><br>$\\Rightarrow {e^{ - f(x)}}f'(x) = {e^{ - g(x)}}g'(x)$<br><br>On integrating both side, we get<br><br>${e^{ - f(x)}}$ = ${e^{ - g(x)}}$ + C<br><br>At x = 1<br><br>${e^{ - f(1)}}$ = ${e^{ - g(1)}}$ + C<br><br>${e^{ - 1}} = {e^{ - g(1)}} + C$ [$\\because$ f(1) = 1] ...(i)<br><br>At x = 2<br><br>${e^{ - f(2)}}$ = ${e^{ - g(2)}}$ + C<br><br>$\\Rightarrow$ ${e^{ - f(2)}}$ = ${e^{ - 1}}$ + C [$\\because$ g(2) = 1] .... (ii)<br><br>From Eqs. (i) and (ii)<br><br>${e^{ - f(2)}}$ = $2{e^{ - 1}}$ $-$ ${{e^{ - g(1)}}}$ ...(iii)<br><br>$\\Rightarrow$ ${e^{ - f(2)}}$ > $2{e^{ - 1}}$<br><br>We know that, $e^{-x}$ is decreasing<br><br>$\\therefore$ $-$f(2) < log_{e} 2$-$1<br><br>f(2) > 1 $-$ $log_{e}$ 2<br><br>$\\Rightarrow$ ${{e^{ - g(1)}}}$ + ${e^{ - f(2)}}$ = $2{e^{ - 1}}$ [from Eq. (iii)]<br><br>$\\Rightarrow$ ${{e^{ - g(1)}}}$ < $2{e^{ - 1}}$ $-$g(1) < log_{e} 2 $-$1<br><br>$\\Rightarrow$ g(1) >$-$$log_{e}$ 2",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "R5XYqyMrRxDibGRVXB1kjtg9z2p": {
+  "id": "R5XYqyMrRxDibGRVXB1kjtg9z2p",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2018-paper-1-offline",
+  "paperTitle": "JEE Advanced 2018 Paper 1 Offline",
+  "year": 2018,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Limits, Continuity and Differentiability",
+  "chapterId": "limits-continuity-and-differentiability",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Limits of Logarithmic Functions",
+  "topicId": "limits-of-logarithmic-functions",
+  "concept": "Limits of Logarithmic Functions",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 0.0,
+  "content": "The value of ${({({\\log _2}9)^2})^{{1 \\over {{{\\log }_2}({{\\log }_2}9)}}}} \\times {(\\sqrt 7 )^{{1 \\over {{{\\log }_4}7}}}}$ is ....................",
+  "options": [],
+  "correct": [],
+  "answer": "8",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 8
+  },
+  "solution": "${({({\\log _2}9)^2})^{{1 \\over {{{\\log }_2}({{\\log }_2}9)}}}} \\times {(\\sqrt 7 )^{{1 \\over {{{\\log }_4}7}}}}$<br><br>$= {({\\log _2}9)^{{{2.{{\\log }_2}} \\over {{{\\log }_2}9}}}} \\times {7^{{1 \\over 2}.{{\\log }_7}4}}$<br><br>$= {({\\log _2}9)^{{{\\log }_{\\log {2^{{9^{{2^2}}}}}}}}} \\times {7^{{{\\log }_7}2}}$<br><br>$= {2^2} \\times 2 = 8$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "08JGFthR7Ni6FPyKrX1kjth3gqn": {
+  "id": "08JGFthR7Ni6FPyKrX1kjth3gqn",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2018-paper-1-offline",
+  "paperTitle": "JEE Advanced 2018 Paper 1 Offline",
+  "year": 2018,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Sequences and Series",
+  "chapterId": "sequences-and-series",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Arithmetic Progression (A.P)",
+  "topicId": "arithmetic-progression-a-p",
+  "concept": "Arithmetic Progression (A.P)",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 0.0,
+  "content": "Let X be the set consisting of the first 2018 terms of the arithmetic progression 1, 6, 11, ...., and Y be the set consisting of the first 2018 terms of the arithmetic progression 9, 16, 23, .... . Then, the number of elements in the set X $\\cup$ Y is .........",
+  "options": [],
+  "correct": [],
+  "answer": "3748",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 3748
+  },
+  "solution": "Here, X = {1, 6, 11, ....., 10086}<br><br>[$\\because$ $a_{n}$ = a + (n $-$ 1)d]<br><br>and Y = {9, 16, 23, ..., 14128}<br><br>X $\\cap$ Y = {16, 51, 86, ...}<br><br>$t_{n}$ of X $\\cap$ Y is less than or equal to 10086<br><br>$\\therefore$ $t_{n}$ = 16 + (n $-$ 1) 35 $\\le$ 10086<br><br>$\\Rightarrow$ n $\\le$ 288.7<br><br>$\\therefore$ n = 288<br><br>$\\because$ n(X $\\cap$ Y) = n(X) + n(Y) $-$ n(X $\\cap$ Y)<br><br>$\\therefore$ n(X $\\cap$ Y) = 2018 + 2018 $-$ 288 = 3748",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "YfR7gWLGX5xk61tlCN1kjtn1s8c": {
+  "id": "YfR7gWLGX5xk61tlCN1kjtn1s8c",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2018-paper-1-offline",
+  "paperTitle": "JEE Advanced 2018 Paper 1 Offline",
+  "year": 2018,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Application of Derivatives",
+  "chapterId": "application-of-derivatives",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Monotonicity",
+  "topicId": "monotonicity",
+  "concept": "Monotonicity",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 0.0,
+  "content": "For each positive integer n, let <br/><br/><p>${y_n} = {1 \\over n}(n + 1)(n + 2)...{(n + n)^{{1 \\over n}}}$.</p> For x$\\in $R, let [x] be the greatest integer less than or equal to x. If $\\mathop {\\lim }\\limits_{n \\to \\infty } {y_n} = L$, then the value of [L] is ..............",
+  "options": [],
+  "correct": [],
+  "answer": "1",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 1
+  },
+  "solution": "We have,<br><br>${y_n} = {1 \\over n}(n + 1)(n + 2)...{(n + n)^{1/n}}$ and $\\mathop {\\lim }\\limits_{n \\to \\infty } {y_n} = L$<br><br>$\\Rightarrow L = \\mathop {\\lim }\\limits_{n \\to \\infty } {1 \\over n}{[(n + 1)(n + 2)(n + 3)...(n + n)]^{1/n}}$<br><br>$\\Rightarrow L = \\mathop {\\lim }\\limits_{n \\to \\infty } {\\left[ {\\left( {1 + {1 \\over n}} \\right)\\left( {1 + {2 \\over n}} \\right)\\left( {1 + {3 \\over n}} \\right)...\\left( {1 + {n \\over n}} \\right)} \\right]^{{1 \\over n}}}$<br><br>$\\Rightarrow \\log L = \\mathop {\\lim }\\limits_{n \\to \\infty } {1 \\over n}\\left[ {\\log \\left( {1 + {1 \\over n}} \\right) + \\log \\left( {1 + {2 \\over n}} \\right)...\\log \\left( {1 + {n \\over n}} \\right)} \\right]$<br><br>$\\Rightarrow \\log L = \\mathop {\\lim }\\limits_{n \\to \\infty } {1 \\over n}\\sum\\limits_{r = 1}^n {\\log \\left( {1 + {r \\over n}} \\right)}$<br><br>$\\Rightarrow \\log L = \\int_0^1 {_{II}^1 \\times \\mathop {\\log }\\limits_I } (1 + x)\\,dx$<br><br>$\\Rightarrow \\log L = (x.\\log (1 + x)_0^1 - \\int_0^1 {\\left[ {{d \\over {dx}}(\\log (1 + x)\\int {dx} } \\right]} dx$<br><br>[by using integration by parts]<br><br>$\\Rightarrow \\log L = [x\\log (1 + x)]_0^1 - \\int_0^1 {{x \\over {1 + x}}} dx$<br><br>$\\Rightarrow \\log L = \\log 2 - \\int_0^1 {\\left( {{{x + 1} \\over {x + 1}} - {1 \\over {x + 1}}} \\right)} dx$<br><br>$\\Rightarrow \\log L = \\log 2 - [x]_0^1 + [\\log (x + 1)]_0^1$<br><br>$\\Rightarrow \\log L = \\log 2 - 1 + \\log 2 - 0$<br><br>$\\Rightarrow \\log L = \\log 4 - \\log e = \\log {4 \\over e}$<br><br>$\\Rightarrow L = {4 \\over e}$<br><br>$\\Rightarrow [L] = \\left[ {{4 \\over e}} \\right] = 1$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "xdL3WOPxuiUX34VIDs1kjtgwfjf": {
+  "id": "xdL3WOPxuiUX34VIDs1kjtgwfjf",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2018-paper-1-offline",
+  "paperTitle": "JEE Advanced 2018 Paper 1 Offline",
+  "year": 2018,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Permutations and Combinations",
+  "chapterId": "permutations-and-combinations",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Divisibility of Numbers",
+  "topicId": "divisibility-of-numbers",
+  "concept": "Divisibility of Numbers",
+  "type": "integer",
+  "difficulty": "easy",
+  "marks": 3.0,
+  "negMarks": 0.0,
+  "content": "The number of 5 digit numbers which are divisible by 4, with digits from the set {1, 2, 3, 4, 5} and the repetition of digits is allowed, is .................",
+  "options": [],
+  "correct": [],
+  "answer": "625",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 625
+  },
+  "solution": "A number is divisible by 4 if last 2 digit number is divisible by 4.<br><br>$\\therefore$ Last two digit number divisible by 4 from (1, 2, 3, 4, 5) are 12, 24, 32, 44, 52<br><br>$\\therefore$ The number of 5 digit number which are divisible by 4, from the digit (1, 2, 3, 4, 5) and digit is repeated is 5 $\\times$ 5 $\\times$ 5 $\\times$ (5 $\\times$ 1) = 625",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "WoXG2p3HZ4b78RN7t01kjtfo280": {
+  "id": "WoXG2p3HZ4b78RN7t01kjtfo280",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2018-paper-1-offline",
+  "paperTitle": "JEE Advanced 2018 Paper 1 Offline",
+  "year": 2018,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Application of Integration",
+  "chapterId": "application-of-integration",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Area Bounded Between The Curves",
+  "topicId": "area-bounded-between-the-curves",
+  "concept": "Area Bounded Between The Curves",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let f : [0, $\\infty$) $\\to$ R be a continuous function such that<br><br>$f(x) = 1 - 2x + \\int_0^x {{e^{x - t}}f(t)dt}$ for all x $\\in$ [0, $\\infty$). Then, which of the following statement(s) is (are) TRUE?",
+  "options": [
+   {
+    "id": "A",
+    "text": "The curve y = f(x) passes through the point (1, 2)"
+   },
+   {
+    "id": "B",
+    "text": "The curve y = f(x) passes through the point (2, $-$1)"
+   },
+   {
+    "id": "C",
+    "text": "The area of the region $\\{ (x,y) \\in [0,1] \\times R:f(x) \\le y \\le \\sqrt {1 - {x^2}} \\}$ is ${{\\pi  - 2} \\over 4}$"
+   },
+   {
+    "id": "D",
+    "text": "The area of the region $\\{ (x,y) \\in [0,1] \\times R:f(x) \\le y \\le \\sqrt {1 - {x^2}} \\}$ is ${{\\pi  - 1} \\over 4}$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "We have, $f(x) = 1 - 2x + \\int_0^x {{e^{x - t}}f(t)dt}$<br><br>On multiplying $e^{-x}$ both sides, we get<br><br>${e^{ - x}}f(x) = {e^{ - x}} - 2x{e^{ - x}} + \\int_0^x {{e^{x - t}}f(t)dt}$<br><br>On differentiating both side w.r.t. x, we get<br><br>${e^{ - x}}f'(x) - {e^{ - x}}f(x) =  - {e^{ - x}} - 2{e^{ - x}} + 2{e^{ - x}} + {e^{ - x}}f(x)$<br><br>$\\Rightarrow$ f'(x) $-$ 2f (x) = 2x $-$ 3<br><br>[dividing both sides by $e^{-x}$]<br><br>Let f(x) = y<br><br>$\\Rightarrow$ $f'(x) = {{dy} \\over {dx}}$<br><br>$\\therefore$ ${{dy} \\over {dx}} - 2y = 2x - 3$<br><br>which is linear differential equation of the form ${{dy} \\over {dx}} + Py = Q$. Here, P = $-$2 and Q = 2x $-$ 3<br><br>Now, $IF = {e^{\\int {P\\,dx} }} = {e^{\\int { - 2\\,dx} }} = {e^{ - 2x}}$<br><br>$\\therefore$ Solution of the given differential equation is <br><br>$y.{e^{ - 2x}} = \\int {(2x - 3){e^{ - 2x}}} dx + C$<br><br>$y.{e^{ - 2x}} = {{ - (2x - 3).{e^{ - 2x}}} \\over 2} + 2\\int {{{{e^{ - 2x}}} \\over 2}dx + C}$<br><br>[by using integration by parts]<br><br>$\\Rightarrow$ $y.{e^{ - 2x}} = {{ - (2x - 3)\\,{e^{ - 2x}}} \\over 2} - {{{e^{ - 2x}}} \\over 2} + C$<br><br>$\\Rightarrow$ y = (1 $-$ x) + $Ce^{2x}$<br><br>On putting x = 0 and y = 1, we get<br><br>1 = 1 + C $\\Rightarrow$ C = 0<br><br>$\\therefore$ y = 1 $-$ x<br><br>y = 1 $-$ x passes through (2, $-$ 1)<br><br>Now, area of region bounded by curve y = $\\sqrt {1 - {x^2}}$ and y = 1 $-$ x is shows as<br><br> <img src=\"img/c170c833610be8a9f507.webp\"> <br><br>$\\therefore$ Area of shaded region<br><br> = Area of 1st quadrant of a circle $-$ Area of $\\Delta $OAB<br><br>= ${\\pi  \\over 4}{(1)^2} - {1 \\over 2} \\times 1 \\times 1$<br><br>$= {\\pi  \\over 4} - {1 \\over 2} = {{\\pi  - 2} \\over 4}$<br><br>Hence, options b and c are correct.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "tNaqIzxOACF1XZB6wI1kjtoxn6d": {
+  "id": "tNaqIzxOACF1XZB6wI1kjtoxn6d",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2018-paper-1-offline",
+  "paperTitle": "JEE Advanced 2018 Paper 1 Offline",
+  "year": 2018,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Ellipse",
+  "chapterId": "ellipse",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Locus",
+  "topicId": "locus",
+  "concept": "Locus",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let S be the circle in the XY-plane defined the equation $x^{2}$ + $y^{2}$ = 4.<br><br>Let P be a point on the circle S with both coordinates being positive. Let the tangent to S at P intersect the coordinate axes at the points M and N. Then, the mid-point of the line segment MN must lie on the curve",
+  "options": [
+   {
+    "id": "A",
+    "text": "(x + y)^{2} = 3xy"
+   },
+   {
+    "id": "B",
+    "text": "$x^{2/3}$ + $y^{2/3}$ = $2^{4/3}$"
+   },
+   {
+    "id": "C",
+    "text": "$x^{2}$ + $y^{2}$ = 2xy"
+   },
+   {
+    "id": "D",
+    "text": "$x^{2}$ + $y^{2}$ = $x^{2}y^{2}$"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "We have,<br><br>$x^{2}$ + $y^{2}$ = 4<br><br>Let P(2 cos $\\theta$, 2 sin $\\theta$) be a point on a circle.<br><br>$\\therefore$ Tangent at P is<br><br>2 cos $\\theta $x + 2 sin $\\theta $y = 4<br><br>$\\Rightarrow$ x cos $\\theta$ + y sin $\\theta$ = 2<br><br><img src=\"img/6b4f2eaf94cb06791fd8.webp\"><br>$\\therefore$ The coordinates at $M\\left( {{2 \\over {\\cos \\theta }},0} \\right)$ and $N\\left( {0,{2 \\over {\\sin \\theta }}} \\right)$<br><br>Let (h, k) is mid-point of MN<br><br>$\\therefore$ $h = {1 \\over {\\cos \\theta }}$ and $k = {1 \\over {\\sin \\theta }}$<br><br>$\\Rightarrow$ $\\cos \\theta  = {1 \\over h}$<br><br>and $\\sin \\theta  = {1 \\over k}$<br><br>$\\Rightarrow$ ${\\cos ^2}\\theta  + {\\sin ^2}\\theta  = {1 \\over {{h^2}}} + {1 \\over {{k^2}}}$<br><br>$\\Rightarrow 1 = {{{h^2} + {k^2}} \\over {{h^2}.{k^2}}}$<br><br>${h^2} + {k^2} = {h^2}{k^2}$<br><br>$\\therefore$ Mid-point of MN lie on the curve<br><br>${x^2} + {y^2} = {x^2}{y^2}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "gHILKlfdx1WdOL1oXI1kjtngo4e": {
+  "id": "gHILKlfdx1WdOL1oXI1kjtngo4e",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2018-paper-1-offline",
+  "paperTitle": "JEE Advanced 2018 Paper 1 Offline",
+  "year": 2018,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Vector Algebra",
+  "chapterId": "vector-algebra",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Vector or Cross Product of Two Vectors and Its Applications",
+  "topicId": "vector-or-cross-product-of-two-vectors-and-its-applications",
+  "concept": "Vector or Cross Product of Two Vectors and Its Applications",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 0.0,
+  "content": "Let a and b be two unit vectors such that a . b = 0. For some x, y$\\in $R, let $\\overrightarrow c  = x\\overrightarrow a  + y\\overrightarrow b  + \\overrightarrow a  \\times \\overrightarrow b$. If | $\\overrightarrow c$| = 2 and the vector c is inclined at the same angle $\\alpha$ to both a and b, then the value of $8{\\cos ^2}\\alpha$ is ..............",
+  "options": [],
+  "correct": [],
+  "answer": "3",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 3
+  },
+  "solution": "We have,<br><br>$\\overrightarrow c  = x\\overrightarrow a  + y\\overrightarrow b  + \\overrightarrow a  \\times \\overrightarrow b$ and $\\overrightarrow a .\\overrightarrow b$ = 0<br><br>|$\\overrightarrow a$| = |$\\overrightarrow b$| = 1<br><br>and |$\\overrightarrow c$| = 2<br><br>Also, given $\\overrightarrow c$ is inclined on $\\overrightarrow a$ and $\\overrightarrow b$ with same angle $\\alpha$.<br><br>$\\therefore$ $\\overrightarrow a .\\overrightarrow c  = x|\\overrightarrow a {|^2} + y(\\overrightarrow a .\\overrightarrow b ) + \\overrightarrow a .(\\overrightarrow a  \\times \\overrightarrow b )$<br><br>$|\\overrightarrow a ||\\overrightarrow c |cos\\alpha  = x + 0 + 0$<br><br>x = 2cos $\\alpha$<br><br>Similarly,<br><br>$|\\overrightarrow b ||\\overrightarrow c |cos\\alpha  = 0 + y + 0$<br><br>$\\Rightarrow$ y = 2cos $\\alpha$<br><br>$|\\overrightarrow c {|^2} = {x^2} + {y^2} + |\\overrightarrow a \\, \\times \\,\\overrightarrow b {|^2}$<br><br>$4 = 8{\\cos ^2}\\alpha  + |a{|^2}|b{|^2}{\\sin ^2}90^\\circ$<br><br>$4 = 8{\\cos ^2}\\alpha  + 1$<br><br>$\\Rightarrow$ $8{\\cos ^2}\\alpha$ = 3",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1KwkKCzTXwgwFsEpmz1kjsqychg": {
+  "id": "1KwkKCzTXwgwFsEpmz1kjsqychg",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2018-paper-1-offline",
+  "paperTitle": "JEE Advanced 2018 Paper 1 Offline",
+  "year": 2018,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Trigonometric Functions & Equations",
+  "chapterId": "trigonometric-functions-and-equations",
+  "chapterGroup": "trigonometry",
+  "unit": "Trigonometry",
+  "topic": "Trigonometric Ratio of Standard Angles",
+  "topicId": "trigonometric-ratio-of-standard-angles",
+  "concept": "Trigonometric Ratio of Standard Angles",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "In a $\\Delta $PQR = 30$^\\circ$ and the sides PQ and QR have lengths 10$\\sqrt 3$ and 10, respectively. Then, which of the following statement(s) is(are) TRUE?",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\angle QPR = 45^\\circ$"
+   },
+   {
+    "id": "B",
+    "text": "The area of the $\\Delta PQR$ is $25\\sqrt 3$ and $\\angle QRP = 120^\\circ$"
+   },
+   {
+    "id": "C",
+    "text": "The radius of the incircle of the $\\Delta PQR$ is $10\\sqrt 3$ $-$ 15"
+   },
+   {
+    "id": "D",
+    "text": "The area of the circumcircle of the $\\Delta PQR$ is 100$\\pi$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "We have, <br><br>In $\\Delta $PQR<br><br>$\\angle PQR = 30^\\circ$<br><br>$ PQ = 10\\sqrt 3$<br><br>$ QR = 10$<br><br><img src=\"img/1cf0e8eaaa220a8cd105.webp\"><br><br>By cosine rule<br><br>$\\cos 30^\\circ  = {{P{Q^2} + Q{R^2} - P{R^2}} \\over {2PQ.QR}}$<br><br>$\\Rightarrow {{\\sqrt 3 } \\over 2} = {{300 + 100 - P{R^2}} \\over {200\\sqrt 3 }}$<br><br>$\\Rightarrow 300 = 300 + 100 - P{R^2}$<br><br>$\\Rightarrow PR = 10$<br><br>Since, $PR = QR = 10$<br><br>$\\therefore$ $\\angle QPR = 30^\\circ$ and $\\angle QRP = 120^\\circ$<br><br>Area of $\\Delta PQR = {1 \\over 2}PQ.QR.\\sin 30^\\circ$<br><br>$= {1 \\over 2} \\times 10\\sqrt 3  \\times 10 \\times {1 \\over 2} = 25\\sqrt 3$<br><br>Radius of incircle of <br><br>$\\Delta PQR = {{Area\\,of\\,\\Delta PQR} \\over {Semi - perimetre\\,of\\,\\Delta PQR}}$<br><br>i.e. $r = {\\Delta  \\over s} = {{25\\sqrt 3 } \\over {{{10\\sqrt 3  + 10 + 10} \\over 2}}} = {{25\\sqrt 3 } \\over {5(\\sqrt 3  + 2)}}$<br><br>$\\Rightarrow r = 5\\sqrt 3 (2 - \\sqrt 3 ) = 10\\sqrt 3  - 15$<br><br>and radius of circumcircle<br><br>$(R) = {{abc} \\over {4\\Delta }} = {{10\\sqrt 3  \\times 10 \\times 10} \\over {4 \\times 25\\sqrt 3 }} = 10$<br><br>$\\therefore$ Area of circumcircle of<br><br>$\\Delta PQR = \\pi {R^2} = 100\\pi$<br><br>Hence, option (b), (c) and (d) are correct answer.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "Vj0gOSPlddXUJYGiGA1kjto4z9d": {
+  "id": "Vj0gOSPlddXUJYGiGA1kjto4z9d",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2018-paper-1-offline",
+  "paperTitle": "JEE Advanced 2018 Paper 1 Offline",
+  "year": 2018,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Application of Integration",
+  "chapterId": "application-of-integration",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Area Bounded Between The Curves",
+  "topicId": "area-bounded-between-the-curves",
+  "concept": "Area Bounded Between The Curves",
+  "type": "integer",
+  "difficulty": "easy",
+  "marks": 3.0,
+  "negMarks": 0.0,
+  "content": "A farmer $F_{1}$ has a land in the shape of a triangle with vertices at P(0, 0), Q(1, 1) and R(2, 0). From this land, a neighbouring farmer $F_{2}$ takes away the region which lies between the sides PQ and a curve of the form y = $x^{n}$ (n > 1). If the area of the region taken away by the farmer $F_{2}$ is exactly 30% of the area of $\\Delta $PQR, then the value of n is .................",
+  "options": [],
+  "correct": [],
+  "answer": "4",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 4
+  },
+  "solution": "We have,<br><br>y = $x^{n}$, n > 1<br><br>$\\because$ P(0, 0) Q(1, 1) and R(2, 0) are vertices of $\\Delta $PQR.<br><br> <img src=\"img/7be52408b9cb1cafafc7.webp\"> <br><br>$\\therefore$ Area of shaded region = 30% of area of $\\Delta $PQR<br><br>$\\Rightarrow \\int_0^1 {(x - {x^n})dx = {{30} \\over {100}} \\times {1 \\over 2} \\times 2 \\times 1}$<br><br>$\\Rightarrow \\left[ {{{{x^2}} \\over 2} - {{{x^{n + 1}}} \\over {n + 1}}} \\right]_0^1 = {3 \\over {10}}$<br><br>$\\Rightarrow \\left( {{1 \\over 2} - {1 \\over {n + 1}}} \\right) = {3 \\over {10}}$<br><br>$\\Rightarrow {1 \\over {n + 1}} = {1 \\over 2} - {3 \\over {10}} = {2 \\over {10}} = {1 \\over 5}$<br><br>$\\Rightarrow n + 1 = 5 \\Rightarrow n = 4$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "Dxizz5uBRpPXGISFqn1kjti0cg5": {
+  "id": "Dxizz5uBRpPXGISFqn1kjti0cg5",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2018-paper-1-offline",
+  "paperTitle": "JEE Advanced 2018 Paper 1 Offline",
+  "year": 2018,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Inverse Trigonometric Functions",
+  "chapterId": "inverse-trigonometric-functions",
+  "chapterGroup": "trigonometry",
+  "unit": "Trigonometry",
+  "topic": "Sum upto n-terms and Infinite Terms of Inverse Series",
+  "topicId": "sum-upto-n-terms-and-infinite-terms-of-inverse-series",
+  "concept": "Sum upto n-terms and Infinite Terms of Inverse Series",
+  "type": "integer",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 0.0,
+  "content": "The number of real solutions of the equation $\\eqalign{   & {\\sin ^{ - 1}}\\left( {\\sum\\limits_{i = 1}^\\infty  {} {x^{i + 1}} - x\\sum\\limits_{i = 1}^\\infty  {} {{\\left( {{x \\over 2}} \\right)}^i}} \\right)  \\cr    &  = {\\pi  \\over 2} - {\\cos ^1}\\left( {\\sum\\limits_{i = 1}^\\infty  {} {{\\left( {{{ - x} \\over 2}} \\right)}^i} - \\sum\\limits_{i = 1}^\\infty  {} {{\\left( { - x} \\right)}^i}} \\right) \\cr}$ lying in the interval $\\left( { - {1 \\over 2},{1 \\over 2}} \\right)$ is ........... .<br><br>(Here, the inverse trigonometric functions $sin^{-1}$ x and $cos^{-1}$ x assume values in ${\\left[ { - {\\pi  \\over 2},{\\pi  \\over 2}} \\right]}$ and ${\\left[ {0,\\pi } \\right]}$, respectively.)",
+  "options": [],
+  "correct": [],
+  "answer": "2",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 2
+  },
+  "solution": "We have,<br><br>${\\sin ^{ - 1}}\\left( {\\sum\\limits_{i = 1}^\\infty  {} {x^{i + 1}} - x\\sum\\limits_{i = 1}^\\infty  {} {{\\left( {{x \\over 2}} \\right)}^i}} \\right)$<br><br>$= {\\pi  \\over 2} - {\\cos ^1}\\left( {\\sum\\limits_{i = 1}^\\infty  {} {{\\left( {{{ - x} \\over 2}} \\right)}^i} - \\sum\\limits_{i = 1}^\\infty  {} {{\\left( { - x} \\right)}^i}} \\right)$<br><br>$\\Rightarrow {\\sin ^{ - 1}}\\left[ {{{{x^2}} \\over {1 - x}} - {{x.{x \\over 2}} \\over {1 - {x \\over 2}}}} \\right]$<br><br>$= {\\pi  \\over 2} - {\\cos ^{ - 1}}\\left[ {{{{{ - x} \\over 2}} \\over {1 + {x \\over 2}}} - {{( - x)} \\over {1 + x}}} \\right]$<br><br>$\\because$ $\\left[ {\\sum\\limits_{i = 1}^\\infty  {} {x^{i + 1}} = {x^2} + {x^3} + {x^4} + .... = {{{x^2}} \\over {1 - x}}} \\right]$ using sum of infinite terms of GP<br><br>$\\Rightarrow {\\sin ^{ - 1}}\\left[ {{{{x^2}} \\over {1 - x}} - {{{x^2}} \\over {2 - x}}} \\right] = {\\pi  \\over 2} - {\\cos ^{ - 1}}\\left[ {{x \\over {1 + x}} - {x \\over {2 + x}}} \\right]$<br><br>$\\Rightarrow {\\sin ^{ - 1}}\\left[ {{{{x^2}} \\over {1 - x}} - {{{x^2}} \\over {2 - x}}} \\right] = {\\sin ^{ - 1}}\\left[ {{x \\over {1 + x}} - {x \\over {2 + x}}} \\right]$<br><br>$\\because$ $\\left[ {{{\\sin }^{ - 1}}x = {\\pi  \\over 2} - {{\\cos }^{ - 1}}x} \\right]$<br><br>$\\Rightarrow {{{x^2}} \\over {1 - x}} - {{{x^2}} \\over {2 - x}} = {x \\over {1 + x}} - {x \\over {2 + x}}$<br><br>$\\Rightarrow {x^2}\\left( {{{2 - x - 1 + x} \\over {(1 - x)(2 - x)}}} \\right) = x{{(2 + x - 1 - x)} \\over {(1 + x)(2 + x)}}$<br><br>$\\Rightarrow {x \\over {2 - 3x + {x^2}}} = {1 \\over {2 + 3x + {x^2}}}$ or x = 0<br><br>$\\Rightarrow {x^3} + 3{x^2} + 2x = {x^2} - 3x + 2$<br><br>$\\Rightarrow {x^3} + 2{x^2} + 5x - 2 = 0$ or x = 0<br><br>Let $f(x) = {x^3} + 2{x^2} + 5x - 2$<br><br>$f'(x) = 3{x^2} + 4x + 5$<br><br>$f'(x) > 0,\\,\\forall x \\in R$<br><br>$\\therefore$ ${x^3} + 2{x^2} + 5x - 2$ has only one real roots<br><br>Therefore, total number of real solution is 2.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ }
+}

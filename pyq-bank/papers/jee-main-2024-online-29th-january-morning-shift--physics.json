@@ -1,0 +1,1360 @@
+{
+ "jaoe38c1lsf0z1zf": {
+  "id": "jaoe38c1lsf0z1zf",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-29th-january-morning-shift",
+  "paperTitle": "JEE Main 2024 (Online) 29th January Morning Shift",
+  "year": 2024,
+  "date": "2024-01-29T03:30:00.000Z",
+  "shift": "1",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Units & Measurements",
+  "chapterId": "units-and-measurements",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Errors in Measurements",
+  "topicId": "errors-in-measurements",
+  "concept": "Errors in Measurements",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>The resistance $R=\\frac{V}{I}$ where $\\mathrm{V}=(200 \\pm 5) \\mathrm{V}$ and $I=(20 \\pm 0.2) \\mathrm{A}$, the percentage error in the measurement of $\\mathrm{R}$ is :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "5.5%"
+   },
+   {
+    "id": "B",
+    "text": "3%"
+   },
+   {
+    "id": "C",
+    "text": "7%"
+   },
+   {
+    "id": "D",
+    "text": "3.5%"
+   }
+  ],
+  "correct": [],
+  "answer": null,
+  "answerSpec": {
+   "kind": "none"
+  },
+  "solution": "<p>$\\mathrm{R}=\\frac{\\mathrm{V}}{1}$</p>\n<p>According to error analysis</p>\n<p>$\\begin{aligned} & \\frac{\\mathrm{dR}}{\\mathrm{R}}=\\frac{\\mathrm{dV}}{\\mathrm{V}}+\\frac{\\mathrm{dI}}{\\mathrm{I}} \\\\ & \\frac{\\mathrm{dR}}{\\mathrm{R}}=\\frac{5}{200}+\\frac{0.2}{20} \\\\ & \\frac{\\mathrm{dR}}{\\mathrm{R}}=\\frac{7}{200} \\\\ & \\% \\text { error } \\frac{\\mathrm{dR}}{\\mathrm{R}} \\times 100=\\frac{7}{200} \\times 100=3.5 \\% \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "jaoe38c1lsf22kej": {
+  "id": "jaoe38c1lsf22kej",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-29th-january-morning-shift",
+  "paperTitle": "JEE Main 2024 (Online) 29th January Morning Shift",
+  "year": 2024,
+  "date": "2024-01-29T03:30:00.000Z",
+  "shift": "1",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Rotational Motion",
+  "chapterId": "rotational-motion",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Combined Translational and Rotational Motion",
+  "topicId": "combined-translational-and-rotational-motion",
+  "concept": "Combined Translational and Rotational Motion",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>A cylinder is rolling down on an inclined plane of inclination $60^{\\circ}$. It's acceleration during rolling down will be $\\frac{x}{\\sqrt{3}} m / s^2$, where $x=$ ________ (use $\\mathrm{g}=10 \\mathrm{~m} / \\mathrm{s}^2$).</p>",
+  "options": [],
+  "correct": [],
+  "answer": "10",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 10
+  },
+  "solution": "<p>To determine the acceleration of a cylinder rolling down an inclined plane without slipping, we can use Newton's second law and the concept of rolling motion. For an inclined plane at an angle $\\theta$, the component of gravitational acceleration along the plane is $g \\sin \\theta$. However, because the cylinder is rolling and not sliding, not all of this component accelerates the center of mass; some of it goes into causing rotational acceleration about the center of mass.</p>\n\n<p>For a rolling cylinder, the moment of inertia $I$ is $I = \\frac{1}{2} m r^2$, where $m$ is the mass of the cylinder and $r$ is the radius. The condition for rolling without slipping is that the linear acceleration $a$ of the center of mass is equal to the radius $r$ times the angular acceleration $\\alpha$, i.e., $a = r \\alpha$.</p>\n\n<p>To find the linear acceleration $a$, we use the torque $\\tau$ about the center of mass caused by the gravitational force down the incline. The torque due to gravity is $\\tau = mg \\sin \\theta \\cdot r$, and from Newton's second law for rotation, the angular acceleration is given by</p> $\\alpha = \\frac{\\tau}{I} = \\frac{mg \\sin \\theta \\cdot r}{\\frac{1}{2} m r^2} = \\frac{2g \\sin \\theta}{r}$\n\n<p>Now using $a = r \\alpha$:</p> $a = r \\left( \\frac{2g \\sin \\theta}{r} \\right) = 2g \\sin \\theta$\n\n<p>But we must account for the fact that only a portion of the gravitational acceleration goes into translating the cylinder down the plane due to the rolling condition. This is where we apply the concept of the ``rolling factor'' for a cylinder, which is $\\frac{2}{3}$ for a solid cylinder, meaning $\\frac{2}{3}$ of the gravitational component is used for translation.</p>\n\n<p>The acceleration of the center of mass for the cylinder is therefore:</p> $a = \\frac{2}{3} g \\sin \\theta$\n\n<p>Now we plug in the values of $\\theta = 60^{\\circ}$ (which has $\\sin 60^{\\circ} = \\frac{\\sqrt{3}}{2}$) and $g = 10 \\; m/s^2$:</p> $a = \\frac{2}{3} \\cdot 10 \\cdot \\frac{\\sqrt{3}}{2} = \\frac{10 \\sqrt{3}}{3}$\n\n<p>To match the given expression $\\frac{x}{\\sqrt{3}} m / s^2$, let's manipulate our expression for $a$:</p> $a = \\frac{10 \\sqrt{3}}{3} = \\frac{10 \\sqrt{3}}{3} \\cdot \\frac{\\sqrt{3}}{\\sqrt{3}} = \\frac{10 \\cdot 3}{3 \\cdot \\sqrt{3}} = \\frac{10}{\\sqrt{3}} m/s^2$\n\n<p>Hence, the value of $x$ is $10$.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "jaoe38c1lsf1aj1u": {
+  "id": "jaoe38c1lsf1aj1u",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-29th-january-morning-shift",
+  "paperTitle": "JEE Main 2024 (Online) 29th January Morning Shift",
+  "year": 2024,
+  "date": "2024-01-29T03:30:00.000Z",
+  "shift": "1",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Heat and Thermodynamics",
+  "chapterId": "heat-and-thermodynamics",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Thermodynamics Process",
+  "topicId": "thermodynamics-process",
+  "concept": "Thermodynamics Process",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>A thermodynamic system is taken from an original state $\\mathrm{A}$ to an intermediate state $B$ by a linear process as shown in the figure. It's volume is then reduced to the original value from $\\mathrm{B}$ to $\\mathrm{C}$ by an isobaric process. The total work done by the gas from $A$ to $B$ and $B$ to $C$ would be :</p>\n<p><img src=\"img/5c45f30de652c79d8c08.webp\"></p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "800 J"
+   },
+   {
+    "id": "B",
+    "text": "2200 J"
+   },
+   {
+    "id": "C",
+    "text": "33800 J"
+   },
+   {
+    "id": "D",
+    "text": "1200 J"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p><img src=\"img/837dbbac9f411722817c.webp\"></p>\n<p>Work done $\\mathrm{AB}=\\frac{1}{2}(8000+4000)$ Dyne$/\\mathrm{cm}^2 \\times 4 \\mathrm{~m}^3=\\left(6000\\right.$ Dyne $\\left./\\mathrm{cm}^2\\right) \\times 4 \\mathrm{~m}^3$</p>\n<p>Work done $\\mathrm{BC}=-\\left(4000\\right.$ Dyne $\\left./\\mathrm{cm}^2\\right) \\times 4 \\mathrm{~m}^3$</p>\n<p>Total work done $=2000$ Dyne$/\\mathrm{cm}^2 \\times 4 \\mathrm{~m}^3$</p>\n<p>$\\begin{aligned} =2 \\times 10^3 & \\times \\frac{1}{10^5} \\frac{\\mathrm{N}}{\\mathrm{cm}^2} \\times 4 \\mathrm{~m}^3 \\\\ & =2 \\times 10^{-2} \\times \\frac{\\mathrm{N}}{10^{-4} \\mathrm{~m}^2} \\times 4 \\mathrm{~m}^3 \\\\ & =2 \\times 10^2 \\times 4 \\mathrm{Nm}=800 \\mathrm{~J} \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": [
+   "graph_based"
+  ]
+ },
+ "jaoe38c1lsf1r1av": {
+  "id": "jaoe38c1lsf1r1av",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-29th-january-morning-shift",
+  "paperTitle": "JEE Main 2024 (Online) 29th January Morning Shift",
+  "year": 2024,
+  "date": "2024-01-29T03:30:00.000Z",
+  "shift": "1",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Heat and Thermodynamics",
+  "chapterId": "heat-and-thermodynamics",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Kinetic Theory of Gases and Gas Laws",
+  "topicId": "kinetic-theory-of-gases-and-gas-laws",
+  "concept": "Kinetic Theory of Gases and Gas Laws",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Two vessels $A$ and $B$ are of the same size and are at same temperature. A contains $1 \\mathrm{~g}$ of hydrogen and $B$ contains $1 \\mathrm{~g}$ of oxygen. $\\mathrm{P}_{\\mathrm{A}}$ and $\\mathrm{P}_{\\mathrm{B}}$ are the pressures of the gases in $\\mathrm{A}$ and $\\mathrm{B}$ respectively, then $\\frac{P_A}{P_B}$ is:</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "4"
+   },
+   {
+    "id": "B",
+    "text": "32"
+   },
+   {
+    "id": "C",
+    "text": "8"
+   },
+   {
+    "id": "D",
+    "text": "16"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$\\begin{aligned} & \\frac{\\mathrm{P}_{\\mathrm{A}} \\mathrm{V}_{\\mathrm{A}}}{\\mathrm{P}_{\\mathrm{B}} \\mathrm{V}_{\\mathrm{B}}}=\\frac{\\mathrm{n}_{\\mathrm{A}} R T_{\\mathrm{A}}}{\\mathrm{n}_{\\mathrm{B}} \\mathrm{RT}_{\\mathrm{B}}} \\\\ & \\text { Given } \\mathrm{V}_{\\mathrm{A}}=\\mathrm{V}_{\\mathrm{B}} \\\\ & \\text { And } \\mathrm{T}_{\\mathrm{A}}=\\mathrm{T}_{\\mathrm{B}} \\\\ & \\frac{\\mathrm{P}_{\\mathrm{A}}}{\\mathrm{P}_{\\mathrm{B}}}=\\frac{\\mathrm{n}_{\\mathrm{A}}}{\\mathrm{n}_{\\mathrm{B}}} \\\\ & \\frac{\\mathrm{P}_{\\mathrm{A}}}{\\mathrm{P}_{\\mathrm{B}}}=\\frac{1 / 2}{1 / 32}=16 \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "jaoe38c1lsf1fzjr": {
+  "id": "jaoe38c1lsf1fzjr",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-29th-january-morning-shift",
+  "paperTitle": "JEE Main 2024 (Online) 29th January Morning Shift",
+  "year": 2024,
+  "date": "2024-01-29T03:30:00.000Z",
+  "shift": "1",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Work Power & Energy",
+  "chapterId": "work-power-and-energy",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Work",
+  "topicId": "work",
+  "concept": "Work",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>A block of mass $100 \\mathrm{~kg}$ slides over a distance of $10 \\mathrm{~m}$ on a horizontal surface. If the co-efficient of friction between the surfaces is 0.4, then the work done against friction $(\\operatorname{in} J$) is :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "3900"
+   },
+   {
+    "id": "B",
+    "text": "4500"
+   },
+   {
+    "id": "C",
+    "text": "4200"
+   },
+   {
+    "id": "D",
+    "text": "4000"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$\\begin{aligned} & \\text { Given } \\mathrm{m}=100 \\mathrm{~kg} \\\\ & \\mathrm{~s}=10 \\mathrm{~m} \\\\ & \\mu=0.4 \\\\ & \\text { As } \\mathrm{f}=\\mu \\mathrm{mg}=0.4 \\times 100 \\times 10=400 \\mathrm{~N} \\\\ & \\text { Now } \\mathrm{W}=\\mathrm{f} . \\mathrm{s}=400 \\times 10=4000 \\mathrm{~J} \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "jaoe38c1lsf1whjx": {
+  "id": "jaoe38c1lsf1whjx",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-29th-january-morning-shift",
+  "paperTitle": "JEE Main 2024 (Online) 29th January Morning Shift",
+  "year": 2024,
+  "date": "2024-01-29T03:30:00.000Z",
+  "shift": "1",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Work Power & Energy",
+  "chapterId": "work-power-and-energy",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Energy",
+  "topicId": "energy",
+  "concept": "Energy",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>The potential energy function (in $J$ ) of a particle in a region of space is given as $U=\\left(2 x^2+3 y^3+2 z\\right)$. Here $x, y$ and $z$ are in meter. The magnitude of $x$-component of force (in $N$ ) acting on the particle at point $P(1,2,3) \\mathrm{m}$ is :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "4"
+   },
+   {
+    "id": "B",
+    "text": "2"
+   },
+   {
+    "id": "C",
+    "text": "8"
+   },
+   {
+    "id": "D",
+    "text": "6"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>The force acting on a particle can be determined from the potential energy function by using the negative gradient. In three-dimensional space, the force vector <strong>F</strong> is related to the potential energy function $ U $ by:</p>\n<p>$\\mathbf{F} = -\\nabla U$</p>\n<p>where $ \\nabla U $ (the gradient of $ U $) is a vector with components given by the partial derivatives of $ U $ with respect to $ x $, $ y $, and $ z $:</p>\n<p>$\\nabla U = \\left( \\frac{\\partial U}{\\partial x}, \\frac{\\partial U}{\\partial y}, \\frac{\\partial U}{\\partial z} \\right)$</p>\n<p>Given the potential energy function:</p>\n<p>$U = 2x^2 + 3y^3 + 2z$</p>\n<p>Calculate the partial derivative of $ U $ with respect to $ x $ to find the $ x $-component of the force:</p>\n\n<p><strong>Partial Derivative with respect to $ x $:</strong></p>\n\n<p>$\\frac{\\partial U}{\\partial x} = \\frac{\\partial}{\\partial x}(2x^2 + 3y^3 + 2z) = 4x$</p>\n<ol start=\"2\">\n<p><strong>Calculate the $ x $-component of the force:</strong></p>\n\n<p>Since $ F_x = -\\frac{\\partial U}{\\partial x} $, the $ x $-component of the force is:</p>\n<p>$F_x = -4x$</p>\n<ol start=\"3\">\n<p><strong>Evaluate at point $ P(1,2,3) $:</strong></p>\n\n<p>Substitute $ x = 1 $ into the expression for $ F_x $:</p>\n<p>$F_x = -4(1) = -4$</p>\n<p>The magnitude of the $ x $-component of the force is:</p>\n<p>$|F_x| = 4 \\, \\text{N}$</p>\n<p>Thus, the correct answer is <strong>Option A: 4</strong>.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "jaoe38c1lsf21czh": {
+  "id": "jaoe38c1lsf21czh",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-29th-january-morning-shift",
+  "paperTitle": "JEE Main 2024 (Online) 29th January Morning Shift",
+  "year": 2024,
+  "date": "2024-01-29T03:30:00.000Z",
+  "shift": "1",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Wave Optics",
+  "chapterId": "wave-optics",
+  "chapterGroup": "optics",
+  "unit": "Optics",
+  "topic": "Huygens Principle and Interference of Light",
+  "topicId": "huygens-principle-and-interference-of-light",
+  "concept": "Huygens Principle and Interference of Light",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>In a double slit experiment shown in figure, when light of wavelength $400 \\mathrm{~nm}$ is used, dark fringe is observed at $P$. If $\\mathrm{D}=0.2 \\mathrm{~m}$, the minimum distance between the slits $S_1$ and $S_2$ is _________ $\\mathrm{mm}$.</p>\n<p><img src=\"img/555deff795d55192686a.webp\"></p>",
+  "options": [],
+  "correct": [],
+  "answer": "0.20",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 0.2
+  },
+  "solution": "<p>Path difference for minima at $\\mathrm{P}$</p>\n<p>$\\begin{aligned} & 2 \\sqrt{\\mathrm{D}^2+\\mathrm{d}^2}-2 \\mathrm{D}=\\frac{\\lambda}{2} \\\\ & \\therefore \\sqrt{\\mathrm{D}^2+\\mathrm{d}^2}-\\mathrm{D}=\\frac{\\lambda}{4} \\\\ & \\therefore \\sqrt{\\mathrm{D}^2+\\mathrm{d}^2}=\\frac{\\lambda}{4}+\\mathrm{D} \\\\ & \\Rightarrow \\mathrm{D}^2+\\mathrm{d}^2=\\mathrm{D}^2+\\frac{\\lambda^2}{16}+\\frac{\\mathrm{D} \\lambda}{2} \\\\ & \\Rightarrow \\mathrm{d}^2=\\frac{\\mathrm{D} \\lambda}{2}+\\frac{\\lambda^2}{16} \\\\ & \\Rightarrow \\mathrm{d}^2=\\frac{0.2 \\times 400 \\times 10^{-9}}{2}+\\frac{4 \\times 10^{-14}}{4} \\\\ & \\Rightarrow \\mathrm{d}^2 \\approx 400 \\times 10^{-10} \\\\ & \\therefore \\mathrm{d}=20 \\times 10^{-5} \\\\ & \\Rightarrow \\mathrm{d}=0.20 \\mathrm{~mm} \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "jaoe38c1lsf1v1sw": {
+  "id": "jaoe38c1lsf1v1sw",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-29th-january-morning-shift",
+  "paperTitle": "JEE Main 2024 (Online) 29th January Morning Shift",
+  "year": 2024,
+  "date": "2024-01-29T03:30:00.000Z",
+  "shift": "1",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Current Electricity",
+  "chapterId": "current-electricity",
+  "chapterGroup": "electricity",
+  "unit": "Electricity",
+  "topic": "Electric Current, Current Density and Drift Velocity",
+  "topicId": "electric-current-current-density-and-drift-velocity",
+  "concept": "Electric Current, Current Density and Drift Velocity",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>The electric current through a wire varies with time as $I=I_0+\\beta t$, where $I_0=20 \\mathrm{~A}$ and $\\beta=3 \\mathrm{~A} / \\mathrm{s}$. The amount of electric charge crossed through a section of the wire in $20 \\mathrm{~s}$ is :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "80 C"
+   },
+   {
+    "id": "B",
+    "text": "800 C"
+   },
+   {
+    "id": "C",
+    "text": "1000 C"
+   },
+   {
+    "id": "D",
+    "text": "1600 C"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>To calculate the amount of electric charge $Q$ that crosses through a section of the wire over a period of $20$ seconds, given the current varies with time as $I = I_0 + \\beta t$, where $I_0 = 20$ A (initial current) and $\\beta = 3$ A/s (rate of change of current with time), we use the concept of integration from calculus because the current is not constant but changes linearly with time.</p>\n\n<p>The electric charge $Q$ is the integral of current $I$ over the time interval from $0$ to $20$ seconds. The formula for $Q$ is given by:</p>\n\n<p>$Q = \\int_{0}^{T} I(t) \\, dt$</p>\n\n<p>Where $I(t) = I_0 + \\beta t$ and $T = 20$ s. Substituting the given values:</p>\n\n<p>$Q = \\int_{0}^{20} (20 + 3t) \\, dt$</p>\n\n<p>This integral can be solved in two parts:</p>\n\n<p>1. The integral of the constant term $20$:</p>\n\n<p>$\\int 20 \\, dt = 20t$</p>\n\n<p>2. The integral of the linear term $3t$:</p>\n\n<p>$\\int 3t \\, dt = \\frac{3}{2}t^2$</p>\n\n<p>Thus, combining these and evaluating from $0$ to $20$ seconds:</p>\n\n<p>$Q = \\left[20t + \\frac{3}{2}t^2\\right]_{0}^{20}$</p>\n\n<p>$Q = \\left[20(20) + \\frac{3}{2}(20)^2\\right] - \\left[20(0) + \\frac{3}{2}(0)^2\\right]$</p>\n\n<p>$Q = 400 + 600 = 1000$ C</p>\n\n<p>Therefore, the amount of electric charge that crosses through a section of the wire in $20$ seconds is $1000$ C.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "jaoe38c1lsf144o3": {
+  "id": "jaoe38c1lsf144o3",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-29th-january-morning-shift",
+  "paperTitle": "JEE Main 2024 (Online) 29th January Morning Shift",
+  "year": 2024,
+  "date": "2024-01-29T03:30:00.000Z",
+  "shift": "1",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Current Electricity",
+  "chapterId": "current-electricity",
+  "chapterGroup": "electricity",
+  "unit": "Electricity",
+  "topic": "Galvanometer, Voltmeter and Ammeter",
+  "topicId": "galvanometer-voltmeter-and-ammeter",
+  "concept": "Galvanometer, Voltmeter and Ammeter",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>The deflection in moving coil galvanometer falls from 25 divisions to 5 division when a shunt of $24 \\Omega$ is applied. The resistance of galvanometer coil will be :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$48 \\Omega$ "
+   },
+   {
+    "id": "B",
+    "text": "$100 \\Omega$ "
+   },
+   {
+    "id": "C",
+    "text": "$96 \\Omega$ "
+   },
+   {
+    "id": "D",
+    "text": "$12 \\Omega$"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Let x = current/division</p>\n<p><img src=\"img/649bb801f0ff61d70271.webp\"></p>\n<p>After applying shunt</p>\n<p><img src=\"img/395924cdbbe8dac60f54.webp\"></p>\n<p>Now $5 \\mathrm{x} \\times \\mathrm{G}=20 \\mathrm{x} \\times 24$</p>\n<p>$\\begin{aligned} & \\mathrm{G}=4 \\times 24 \\\\ & \\mathrm{G}=96 \\Omega \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "jaoe38c1lsf18uwe": {
+  "id": "jaoe38c1lsf18uwe",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-29th-january-morning-shift",
+  "paperTitle": "JEE Main 2024 (Online) 29th January Morning Shift",
+  "year": 2024,
+  "date": "2024-01-29T03:30:00.000Z",
+  "shift": "1",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Current Electricity",
+  "chapterId": "current-electricity",
+  "chapterGroup": "electricity",
+  "unit": "Electricity",
+  "topic": "Galvanometer, Voltmeter and Ammeter",
+  "topicId": "galvanometer-voltmeter-and-ammeter",
+  "concept": "Galvanometer, Voltmeter and Ammeter",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>A galvanometer having coil resistance $10 \\Omega$ shows a full scale deflection for a current of $3 \\mathrm{~mA}$. For it to measure a current of $8 \\mathrm{~A}$, the value of the shunt should be:</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$3.75 \\times 10^{-3} \\Omega$ "
+   },
+   {
+    "id": "B",
+    "text": "$3 \\times 10^{-3} \\Omega$ "
+   },
+   {
+    "id": "C",
+    "text": "$4.85 \\times 10^{-3} \\Omega$ "
+   },
+   {
+    "id": "D",
+    "text": "$2.75 \\times 10^{-3} \\Omega$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p><img src=\"img/e948caf8a107d96acf55.webp\"></p><p>To determine the value of the shunt resistor required to convert the galvanometer into an ammeter capable of measuring a current of $8 \\mathrm{~A}$, we need to use the concept of shunting where the additional resistor (shunt) is placed in parallel with the galvanometer.</p>\n\n<p>The formula for calculating the value of the shunt resistor $ R_s $ is given by:</p>\n\n<p>$R_s = \\frac{R_g \\cdot I_g}{I - I_g}$</p>\n\n<p>Where:</p>\n\n<p>$ R_g $ = resistance of the galvanometer = $10 \\Omega$<br>\n\n</p><p>$ I_g $ = full-scale deflection current of the galvanometer = $3 \\mathrm{~mA}$ = $0.003 \\mathrm{~A}$<br></p>\n\n<p>$ I $ = total current to be measured = $8 \\mathrm{~A}$</p><p></p>\n\n<p>Substituting these values into the formula:</p>\n\n<p>$R_s = \\frac{10 \\Omega \\cdot 0.003 \\mathrm{~A}}{8 \\mathrm{~A} - 0.003 \\mathrm{~A}}$</p>\n\n<p>Perform the calculations:</p>\n\n<p>$R_s = \\frac{0.03 \\Omega \\cdot \\mathrm{~A}}{7.997 \\mathrm{~A}}$</p>\n\n<p>$R_s \\approx 3.75 \\times 10^{-3} \\Omega$</p>\n\n<p>Thus, the value of the shunt resistor should be:</p>\n\n<p><b>Option A</b>: $3.75 \\times 10^{-3} \\Omega$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "jaoe38c1lsf12puz": {
+  "id": "jaoe38c1lsf12puz",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-29th-january-morning-shift",
+  "paperTitle": "JEE Main 2024 (Online) 29th January Morning Shift",
+  "year": 2024,
+  "date": "2024-01-29T03:30:00.000Z",
+  "shift": "1",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Geometrical Optics",
+  "chapterId": "geometrical-optics",
+  "chapterGroup": "optics",
+  "unit": "Optics",
+  "topic": "Reflection of Light",
+  "topicId": "reflection-of-light",
+  "concept": "Reflection of Light",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>A convex mirror of radius of curvature $30 \\mathrm{~cm}$ forms an image that is half the size of the object. The object distance is :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$-$45 cm"
+   },
+   {
+    "id": "B",
+    "text": "$-$15 cm"
+   },
+   {
+    "id": "C",
+    "text": "45 cm"
+   },
+   {
+    "id": "D",
+    "text": "15 cm"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p><img src=\"img/71c8d0701f9281ce1563.webp\"></p>\n<p>Given $\\mathrm{R}=30 \\mathrm{~cm}$</p>\n<p>$\\mathrm{f}=\\mathrm{R} / 2=+15 \\mathrm{~cm}$</p>\n<p>Magnification $(\\mathrm{m})= \\pm \\frac{1}{2}$</p>\n<p>For convex mirror, virtual image is formed for real object.</p>\n<p>Therefore, $\\mathrm{m}$ is +ve</p>\n<p>$\\begin{aligned} & \\frac{1}{2}=\\frac{f}{f-u} \\\\ & u=-15 \\mathrm{~cm} \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "jaoe38c1lsf1dkee": {
+  "id": "jaoe38c1lsf1dkee",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-29th-january-morning-shift",
+  "paperTitle": "JEE Main 2024 (Online) 29th January Morning Shift",
+  "year": 2024,
+  "date": "2024-01-29T03:30:00.000Z",
+  "shift": "1",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Geometrical Optics",
+  "chapterId": "geometrical-optics",
+  "chapterGroup": "optics",
+  "unit": "Optics",
+  "topic": "Lenses",
+  "topicId": "lenses",
+  "concept": "Lenses",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>A biconvex lens of refractive index 1.5 has a focal length of $20 \\mathrm{~cm}$ in air. Its focal length when immersed in a liquid of refractive index 1.6 will be:</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$-$16 cm"
+   },
+   {
+    "id": "B",
+    "text": "+16 cm"
+   },
+   {
+    "id": "C",
+    "text": "+160 cm"
+   },
+   {
+    "id": "D",
+    "text": "$-$160 cm"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$\\begin{aligned} & \\mu_1=1.5 \\\\ & \\mu_m=1.6 \\\\ & f_a=20 \\mathrm{~cm} \\\\ & \\text { As } \\frac{f_m}{f_a}=\\frac{\\left(\\mu_1-1\\right) \\mu_m}{\\left(\\mu_1-\\mu_m\\right)} \\\\ & \\frac{f_m}{20}=\\frac{(1.5-1) 1.6}{(1.5-1.6)} \\\\ & f_m=-160 \\mathrm{~cm} \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "jaoe38c1lsf2c9hr": {
+  "id": "jaoe38c1lsf2c9hr",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-29th-january-morning-shift",
+  "paperTitle": "JEE Main 2024 (Online) 29th January Morning Shift",
+  "year": 2024,
+  "date": "2024-01-29T03:30:00.000Z",
+  "shift": "1",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Motion in a Plane",
+  "chapterId": "motion-in-a-plane",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Projectile Motion",
+  "topicId": "projectile-motion",
+  "concept": "Projectile Motion",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>A ball rolls off the top of a stairway with horizontal velocity $u$. The steps are $0.1 \\mathrm{~m}$ high and $0.1 \\mathrm{~m}$ wide. The minimum velocity $u$ with which that ball just hits the step 5 of the stairway will be $\\sqrt{x} \\mathrm{~ms}^{-1}$ where $x=$ __________ [use $\\mathrm{g}=10 \\mathrm{~m} / \\mathrm{s}^2$ ].</p>",
+  "options": [],
+  "correct": [],
+  "answer": "2",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 2
+  },
+  "solution": "<p><img src=\"img/af1a44387e8672c15be5.webp\"></p>\n<p>The ball needs to just cross 4 steps to just hit $5^{\\text {th }}$ step</p>\n<p>Therefore, horizontal range $(R)=0.4 \\mathrm{~m}$</p>\n<p>$\\mathrm{R}=\\text { u.t }$</p>\n<p>Similarly, in vertical direction</p>\n<p>$\\begin{aligned} & \\mathrm{h}=\\frac{1}{2} \\mathrm{gt}^2 \\\\ & 0.4=\\frac{1}{2} \\mathrm{gt}^2 \\\\ & 0.4=\\frac{1}{2} \\mathrm{~g}\\left(\\frac{0.4}{\\mathrm{u}}\\right)^2 \\\\ & \\mathrm{u}^2=2 \\\\ & \\mathrm{u}=\\sqrt{2} \\mathrm{~m} / \\mathrm{s} \\end{aligned}$</p>\n<p>Therefore, $\\mathrm{x}=2$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "jaoe38c1lsf28w8s": {
+  "id": "jaoe38c1lsf28w8s",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-29th-january-morning-shift",
+  "paperTitle": "JEE Main 2024 (Online) 29th January Morning Shift",
+  "year": 2024,
+  "date": "2024-01-29T03:30:00.000Z",
+  "shift": "1",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Magnetic Properties of Matter",
+  "chapterId": "magnetic-properties-of-matter",
+  "chapterGroup": "electricity",
+  "unit": "Electricity",
+  "topic": "Bar Magnet or Magnetic Dipole",
+  "topicId": "bar-magnet-or-magnetic-dipole",
+  "concept": "Bar Magnet or Magnetic Dipole",
+  "type": "integer",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>The magnetic potential due to a magnetic dipole at a point on its axis situated at a distance of $20 \\mathrm{~cm}$ from its center is $1.5 \\times 10^{-5} \\mathrm{~T} \\mathrm{~m}$. The magnetic moment of the dipole is _________ $A \\mathrm{~m}^2$. (Given : $\\frac{\\mu_o}{4 \\pi}=10^{-7} \\mathrm{Tm} A^{-1}$ )</p>",
+  "options": [],
+  "correct": [],
+  "answer": "6",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 6
+  },
+  "solution": "<p>$\\begin{aligned} & \\mathrm{V}=\\frac{\\mu_0}{4 \\pi} \\frac{\\mathrm{M}}{\\mathrm{r}^2} \\\\ & \\Rightarrow 1.5 \\times 10^{-5}=10^{-7} \\times \\frac{\\mathrm{M}}{\\left(20 \\times 10^{-2}\\right)^2} \\\\ & \\Rightarrow \\mathrm{M}=\\frac{1.5 \\times 10^{-5} \\times 20 \\times 20 \\times 10^{-4}}{10^{-7}} \\\\ & \\mathrm{M}=1.5 \\times 4=6 \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "jaoe38c1lsf2deu8": {
+  "id": "jaoe38c1lsf2deu8",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-29th-january-morning-shift",
+  "paperTitle": "JEE Main 2024 (Online) 29th January Morning Shift",
+  "year": 2024,
+  "date": "2024-01-29T03:30:00.000Z",
+  "shift": "1",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Properties of Matter",
+  "chapterId": "properties-of-matter",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Fluid Flow, Bernoulli's Principle and Viscosity",
+  "topicId": "fluid-flow-bernoullis-principle-and-viscosity",
+  "concept": "Fluid Flow, Bernoulli's Principle and Viscosity",
+  "type": "integer",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>In a test experiment on a model aeroplane in wind tunnel, the flow speeds on the upper and lower surfaces of the wings are $70 \\mathrm{~ms}^{-1}$ and $65 \\mathrm{~ms}^{-1}$ respectively. If the wing area is $2 \\mathrm{~m}^2$, the lift of the wing is _________ $N$.</p>\n<p>(Given density of air $=1.2 \\mathrm{~kg} \\mathrm{~m}^{-3}$)</p>",
+  "options": [],
+  "correct": [],
+  "answer": "810",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 810
+  },
+  "solution": "<p>$\\begin{aligned} & \\mathrm{F}=\\frac{1}{2} \\rho\\left(\\mathrm{v}_1^2-\\mathrm{v}_2^2\\right) \\mathrm{A} \\\\ & \\mathrm{F}=\\frac{1}{2} \\times 1.2 \\times\\left(70^2-65^2\\right) \\times 2 \\\\ & =810 \\mathrm{~N} \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "jaoe38c1lsf1inbp": {
+  "id": "jaoe38c1lsf1inbp",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-29th-january-morning-shift",
+  "paperTitle": "JEE Main 2024 (Online) 29th January Morning Shift",
+  "year": 2024,
+  "date": "2024-01-29T03:30:00.000Z",
+  "shift": "1",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Properties of Matter",
+  "chapterId": "properties-of-matter",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Surface Tension, Excess Pressure and Capillarity",
+  "topicId": "surface-tension-excess-pressure-and-capillarity",
+  "concept": "Surface Tension, Excess Pressure and Capillarity",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Given below are two statements:</p>\n<p>Statement I : If a capillary tube is immersed first in cold water and then in hot water, the height of capillary rise will be smaller in hot water.</p>\n<p>Statement II : If a capillary tube is immersed first in cold water and then in hot water, the height of capillary rise will be smaller in cold water.</p>\n<p>In the light of the above statements, choose the most appropriate from the options given below</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "Both Statement I and Statement II are false "
+   },
+   {
+    "id": "B",
+    "text": "Both Statement I and Statement II are true "
+   },
+   {
+    "id": "C",
+    "text": "Statement I is true but Statement II is false "
+   },
+   {
+    "id": "D",
+    "text": "Statement I is false but Statement II is true"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Surface tension will be less as temperature increases</p>\n<p>$\\mathrm{h}=\\frac{2 \\mathrm{~T} \\cos \\theta}{\\rho \\mathrm{gr}}$</p>\n<p>Height of capillary rise will be smaller in hot water and larger in cold water.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": [
+   "assertion_reason"
+  ]
+ },
+ "jaoe38c1lsf15ms4": {
+  "id": "jaoe38c1lsf15ms4",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-29th-january-morning-shift",
+  "paperTitle": "JEE Main 2024 (Online) 29th January Morning Shift",
+  "year": 2024,
+  "date": "2024-01-29T03:30:00.000Z",
+  "shift": "1",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Alternating Current",
+  "chapterId": "alternating-current",
+  "chapterGroup": "electricity",
+  "unit": "Electricity",
+  "topic": "Growth and Decay of Current",
+  "topicId": "growth-and-decay-of-current",
+  "concept": "Growth and Decay of Current",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>A capacitor of capacitance $100 \\mu \\mathrm{F}$ is charged to a potential of $12 \\mathrm{~V}$ and connected to a $6.4 \\mathrm{~mH}$ inductor to produce oscillations. The maximum current in the circuit would be :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "2.0 A"
+   },
+   {
+    "id": "B",
+    "text": "3.2 A"
+   },
+   {
+    "id": "C",
+    "text": "1.5 A"
+   },
+   {
+    "id": "D",
+    "text": "1.2 A"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>By energy conservation</p>\n<p>$\\begin{aligned} & \\frac{1}{2} \\mathrm{CV}^2=\\frac{1}{2} \\mathrm{LI}_{\\text {max }}^2 \\\\ & \\mathrm{I}_{\\max }=\\sqrt{\\frac{\\mathrm{C}}{\\mathrm{L}}} \\mathrm{V} \\\\ & =\\sqrt{\\frac{100 \\times 10^{-6}}{6.4 \\times 10^{-3}}} \\times 12 \\\\ & =\\frac{12}{8}=\\frac{3}{2}=1.5 \\mathrm{~A} \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "jaoe38c1lsf29y5g": {
+  "id": "jaoe38c1lsf29y5g",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-29th-january-morning-shift",
+  "paperTitle": "JEE Main 2024 (Online) 29th January Morning Shift",
+  "year": 2024,
+  "date": "2024-01-29T03:30:00.000Z",
+  "shift": "1",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Capacitor",
+  "chapterId": "capacitor",
+  "chapterGroup": "electricity",
+  "unit": "Electricity",
+  "topic": "Electric Energy Stored by Capacitor",
+  "topicId": "electric-energy-stored-by-capacitor",
+  "concept": "Electric Energy Stored by Capacitor",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>A $16 \\Omega$ wire is bend to form a square loop. A $9 \\mathrm{~V}$ battery with internal resistance $1 \\Omega$ is connected across one of its sides. If a $4 \\mu F$ capacitor is connected across one of its diagonals, the energy stored by the capacitor will be $\\frac{x}{2} \\mu J$, where $x=$ _________</p>",
+  "options": [],
+  "correct": [],
+  "answer": "81",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 81
+  },
+  "solution": "<p><img src=\"img/a90340e8f8306e9c7891.webp\"></p>\n<p>$\\begin{aligned} & I=\\frac{V}{R_{\\text {eq }}} I=\\frac{V}{R_{\\text {eq }}}=\\frac{9}{1+\\frac{12 \\times 4}{12+4}}=\\frac{9}{4} \\\\ & I_1=\\frac{9}{4} \\times \\frac{4}{16}=\\frac{9}{16} \\\\ & V_A-V_B=I_1 \\times 8=\\frac{9}{16} \\times 8=\\frac{9}{2} V \\\\ & \\therefore U=\\frac{1}{2} \\times 4 \\times \\frac{81}{4} \\mu J \\\\ & \\therefore U=\\frac{81}{2} \\mu J \\\\ & \\therefore x=81 \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "jaoe38c1lsf266gl": {
+  "id": "jaoe38c1lsf266gl",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-29th-january-morning-shift",
+  "paperTitle": "JEE Main 2024 (Online) 29th January Morning Shift",
+  "year": 2024,
+  "date": "2024-01-29T03:30:00.000Z",
+  "shift": "1",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Atoms and Nuclei",
+  "chapterId": "atoms-and-nuclei",
+  "chapterGroup": "modern-physics",
+  "unit": "Modern Physics",
+  "topic": "Bohr's Model and Hydrogen Spectrum",
+  "topicId": "bohrs-model-and-hydrogen-spectrum",
+  "concept": "Bohr's Model and Hydrogen Spectrum",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>When a hydrogen atom going from $n=2$ to $n=1$ emits a photon, its recoil speed is $\\frac{x}{5} \\mathrm{~m} / \\mathrm{s}$. Where $x=$ ________. (Use, mass of hydrogen atom $=1.6 \\times 10^{-27} \\mathrm{~kg}$)</p>",
+  "options": [],
+  "correct": [],
+  "answer": "17",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 17
+  },
+  "solution": "<p><img src=\"img/2db306cac8161fa8089a.webp\"></p>\n<p>$\\begin{aligned} & \\Delta \\mathbf{E}=\\mathbf{1 0 . 2} \\mathrm{eV} \\\\ & \\text { Recoil speed }(\\mathrm{v})=\\frac{\\Delta \\mathrm{E}}{\\mathrm{mc}} \\\\ & =\\frac{10.2 \\mathrm{eV}}{1.6 \\times 10^{-27} \\times 3 \\times 10^8} \\\\ & =\\frac{10.2 \\times 1.6 \\times 10^{-19}}{1.6 \\times 10^{-27} \\times 3 \\times 10^8} \\\\ & \\mathrm{v}=3.4 \\mathrm{~m} / \\mathrm{s}=\\frac{17}{5} \\mathrm{~m} / \\mathrm{s} \\end{aligned}$</p>\n<p>Therefore, $x=17$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "jaoe38c1lsf1s97s": {
+  "id": "jaoe38c1lsf1s97s",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-29th-january-morning-shift",
+  "paperTitle": "JEE Main 2024 (Online) 29th January Morning Shift",
+  "year": 2024,
+  "date": "2024-01-29T03:30:00.000Z",
+  "shift": "1",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Semiconductor",
+  "chapterId": "semiconductor",
+  "chapterGroup": "modern-physics",
+  "unit": "Modern Physics",
+  "topic": "Semiconductor and p-n Junction Diode",
+  "topicId": "semiconductor-and-p-n-junction-diode",
+  "concept": "Semiconductor and p-n Junction Diode",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>In the given circuit, the breakdown voltage of the Zener diode is $3.0 \\mathrm{~V}$. What is the value of $\\mathrm{I}_{\\mathrm{z}}$ ?</p>\n<p><img src=\"img/18b389b1331099ba2fd1.webp\"></p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "3.3 mA"
+   },
+   {
+    "id": "B",
+    "text": "10 mA"
+   },
+   {
+    "id": "C",
+    "text": "5.5 mA"
+   },
+   {
+    "id": "D",
+    "text": "7 mA"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p><img src=\"img/aa3e00cea59c12ba138f.webp\"></p>\n<p>$\\mathrm{V}_{\\mathrm{z}}=3 \\mathrm{~V}$</p>\n<p>Let potential at $\\mathrm{B}=0 \\mathrm{~V}$</p>\n<p>Potential at $E\\left(V_E\\right)=10 V$</p>\n<p>$\\begin{aligned} & V_C=V_A=3 V \\\\ & I_z+I_1=I \\\\ & I=\\frac{10-3}{1000}=\\frac{7}{1000} A \\\\ & I_1=\\frac{3}{2000} A \\end{aligned}$</p>\n<p>Therefore $I_z=\\frac{7-1.5}{1000}=5.5 \\mathrm{~mA}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "jaoe38c1lsf1k2mp": {
+  "id": "jaoe38c1lsf1k2mp",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-29th-january-morning-shift",
+  "paperTitle": "JEE Main 2024 (Online) 29th January Morning Shift",
+  "year": 2024,
+  "date": "2024-01-29T03:30:00.000Z",
+  "shift": "1",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Circular Motion",
+  "chapterId": "circular-motion",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Uniform Circular Motion",
+  "topicId": "uniform-circular-motion",
+  "concept": "Uniform Circular Motion",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>If the radius of curvature of the path of two particles of same mass are in the ratio $3: 4$, then in order to have constant centripetal force, their velocities will be in the ratio of :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$1: \\sqrt{3}$ "
+   },
+   {
+    "id": "B",
+    "text": "$2: \\sqrt{3}$ "
+   },
+   {
+    "id": "C",
+    "text": "$\\sqrt{3}: 2$ "
+   },
+   {
+    "id": "D",
+    "text": "$\\sqrt{3}: 1$"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Given $\\mathrm{m}_1=\\mathrm{m}_2$</p>\n<p>$\\text { and } \\frac{r_1}{r_2}=\\frac{3}{4}$</p>\n<p>As centripetal force $\\mathrm{F}=\\frac{\\mathrm{mv}^2}{\\mathrm{r}}$</p>\n<p>In order to have constant (same in this question) centripetal force</p>\n<p>$\\begin{aligned} & \\mathrm{F}_1=\\mathrm{F}_2 \\\\ & \\frac{\\mathrm{m}_1 \\mathrm{v}_1^2}{\\mathrm{r}_1}=\\frac{\\mathrm{m}_2 \\mathrm{v}_2^2}{\\mathrm{r}_2} \\\\ & \\Rightarrow \\frac{\\mathrm{v}_1}{\\mathrm{v}_2}=\\sqrt{\\frac{\\mathrm{r}_1}{\\mathrm{r}_2}}=\\frac{\\sqrt{3}}{2} \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "jaoe38c1lsf24sv2": {
+  "id": "jaoe38c1lsf24sv2",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-29th-january-morning-shift",
+  "paperTitle": "JEE Main 2024 (Online) 29th January Morning Shift",
+  "year": 2024,
+  "date": "2024-01-29T03:30:00.000Z",
+  "shift": "1",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Electrostatics",
+  "chapterId": "electrostatics",
+  "chapterGroup": "electricity",
+  "unit": "Electricity",
+  "topic": "Electric Field and Electric Field Intensity",
+  "topicId": "electric-field-and-electric-field-intensity",
+  "concept": "Electric Field and Electric Field Intensity",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>An electron is moving under the influence of the electric field of a uniformly charged infinite plane sheet $\\mathrm{S}$ having surface charge density $+\\sigma$. The electron at $t=0$ is at a distance of $1 \\mathrm{~m}$ from $S$ and has a speed of $1 \\mathrm{~m} / \\mathrm{s}$. The maximum value of $\\sigma$ if the electron strikes $S$ at $t=1 \\mathrm{~s}$ is $\\alpha\\left[\\frac{m \\epsilon_0}{e}\\right] \\frac{C}{m^2}$, the value of $\\alpha$ is ___________.</p>",
+  "options": [],
+  "correct": [],
+  "answer": "8",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 8
+  },
+  "solution": "<p>$\\begin{aligned} & \\mathrm{u}=1 \\mathrm{~m} / \\mathrm{s} ; \\mathrm{a}=-\\frac{\\sigma \\mathrm{e}}{2 \\varepsilon_0 \\mathrm{~m}} \\\\ & \\mathrm{t}=1 \\mathrm{~s} \\\\ & \\mathrm{~S}=-1 \\mathrm{~m} \\\\ & \\text { Using } \\mathrm{S}=\\mathrm{ut}+\\frac{1}{2} \\mathrm{at}^2 \\\\ & -1=1 \\times 1-\\frac{1}{2} \\times \\frac{\\sigma \\mathrm{e}}{2 \\varepsilon_0 \\mathrm{~m}} \\times(1)^2 \\\\ & \\therefore \\sigma=8 \\frac{\\varepsilon_0 \\mathrm{~m}}{\\mathrm{e}} \\\\ & \\therefore \\alpha=8 \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "jaoe38c1lsf1c6hx": {
+  "id": "jaoe38c1lsf1c6hx",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-29th-january-morning-shift",
+  "paperTitle": "JEE Main 2024 (Online) 29th January Morning Shift",
+  "year": 2024,
+  "date": "2024-01-29T03:30:00.000Z",
+  "shift": "1",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Electrostatics",
+  "chapterId": "electrostatics",
+  "chapterGroup": "electricity",
+  "unit": "Electricity",
+  "topic": "Electric Flux and Gauss Law",
+  "topicId": "electric-flux-and-gauss-law",
+  "concept": "Electric Flux and Gauss Law",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Two charges of $5 Q$ and $-2 Q$ are situated at the points $(3 a, 0)$ and $(-5 a, 0)$ respectively. The electric flux through a sphere of radius '$4 a$' having center at origin is :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{2 Q}{\\varepsilon_0}$ "
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{7 Q}{\\varepsilon_0}$ "
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{3 Q}{\\varepsilon_0}$ "
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{5 Q}{\\varepsilon_0}$"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>The electric flux through any closed surface is given by Gauss's law, which can be stated as:</p> $\\Phi = \\frac{Q_{\\text{enc}}}{\\varepsilon_0}$\n\n<p>where:</p>\n\n<ul>     <li>$\\Phi$ = electric flux</li>     <li>$Q_{\\text{enc}}$ = total charge enclosed by the surface</li>     <li>$\\varepsilon_0$ = permittivity of free space (electric constant)</li>\n</ul>\n\n<p>In this scenario, we have a sphere of radius $4a$ with its center at the origin and two charges, $5Q$ at point (3a, 0) and $-2Q$ at point (-5a, 0). Since the sphere's radius is $4a$, the charge $5Q$, which is located at (3a, 0), lies inside the sphere, whereas the charge $-2Q$, located at (-5a, 0), lies outside the sphere. Gauss's law only considers charges that are enclosed within the surface.</p>\n\n<p>Thus, the charge $-2Q$ has no impact on the electric flux through the sphere because it is not enclosed by the sphere. Only the charge $5Q$ contributes to the electric flux inside the sphere.</p>\n\n<p>The electric flux through the sphere is therefore given simply by the enclosed charge:</p> $\\Phi = \\frac{5Q}{\\varepsilon_0}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "jaoe38c1lsf1p9jn": {
+  "id": "jaoe38c1lsf1p9jn",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-29th-january-morning-shift",
+  "paperTitle": "JEE Main 2024 (Online) 29th January Morning Shift",
+  "year": 2024,
+  "date": "2024-01-29T03:30:00.000Z",
+  "shift": "1",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Electromagnetic Induction",
+  "chapterId": "electromagnetic-induction",
+  "chapterGroup": "electricity",
+  "unit": "Electricity",
+  "topic": "Magnetic Flux, Faraday's and Lenz's Laws",
+  "topicId": "magnetic-flux-faradays-and-lenzs-laws",
+  "concept": "Magnetic Flux, Faraday's and Lenz's Laws",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Match List I with List II</p>\n<p><style type=\"text/css\"> .tg  {border-collapse:collapse;border-spacing:0;} .tg td{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;   overflow:hidden;padding:10px 5px;word-break:normal;} .tg th{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;   font-weight:normal;overflow:hidden;padding:10px 5px;word-break:normal;} .tg .tg-c3ow{border-color:inherit;text-align:center;vertical-align:top} .tg .tg-7btt{border-color:inherit;font-weight:bold;text-align:center;vertical-align:top} .tg .tg-0pky{border-color:inherit;text-align:left;vertical-align:top}\n</style>\n<table class=\"tg\" style=\"undefined;table-layout: fixed; width: 523px\">\n<colgroup>\n<col style=\"width: 70px\">\n<col style=\"width: 184px\">\n<col style=\"width: 94px\">\n<col style=\"width: 175px\">\n</colgroup>\n<thead>   <tr>     <th class=\"tg-7btt\"></th>     <th class=\"tg-7btt\">List - I</th>     <th class=\"tg-7btt\"></th>     <th class=\"tg-7btt\">List - II</th>   </tr>\n</thead>\n<tbody>   <tr>     <td class=\"tg-c3ow\">(A)</td>     <td class=\"tg-0pky\">$\\oint \\vec{B} \\cdot \\overrightarrow{d l}=\\mu_o i_c+\\mu_o \\varepsilon_o \\frac{d \\phi_E}{d t}$</td>     <td class=\"tg-c3ow\">(I)</td>     <td class=\"tg-0pky\">Gauss' law for electricity</td>   </tr>   <tr>     <td class=\"tg-c3ow\">(B)</td>     <td class=\"tg-0pky\">$\\oint \\vec{E} \\cdot \\overrightarrow{d l}=\\frac{d \\phi_B}{d t}$</td>     <td class=\"tg-c3ow\">(II)</td>     <td class=\"tg-0pky\">Gauss' law for magnetism</td>   </tr>   <tr>     <td class=\"tg-c3ow\">(C)</td>     <td class=\"tg-0pky\">$\\oint \\vec{E} \\cdot \\overrightarrow{d A}=\\frac{Q}{\\varepsilon_o}$</td>     <td class=\"tg-c3ow\">(III)</td>     <td class=\"tg-0pky\">Faraday law</td>   </tr>   <tr>     <td class=\"tg-c3ow\">(D)</td>     <td class=\"tg-0pky\">$\\oint \\vec{B} \\cdot \\overrightarrow{d A}=0$</td>     <td class=\"tg-c3ow\">(IV)</td>     <td class=\"tg-0pky\">Ampere - Maxwell law</td>   </tr>\n</tbody>\n</table><p>\n<p>Choose the correct answer from the options given below:</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "A-IV, B-III, C-I, D-II "
+   },
+   {
+    "id": "B",
+    "text": "A-I, B-II, C-III, D-IV "
+   },
+   {
+    "id": "C",
+    "text": "A-IV, B-I, C-III, D-II "
+   },
+   {
+    "id": "D",
+    "text": "A-II, B-III, C-I, D-IV"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Ampere-Maxwell law</p>\n<p>$\\rightarrow \\oint \\overrightarrow{\\mathrm{B}} \\cdot \\overrightarrow{\\mathrm{dl}}=\\mu_0 \\mathrm{i}_{\\mathrm{c}}+\\mu_0 \\varepsilon_0 \\frac{\\mathrm{d} \\phi_{\\mathrm{E}}}{\\mathrm{dt}}$</p>\n<p>Faraday law $\\rightarrow \\oint \\vec{E} \\cdot \\overrightarrow{d l}=\\frac{d \\phi_{\\mathrm{B}}}{d t}$</p>\n<p>Gauss' law for electricity $\\rightarrow \\oint \\overrightarrow{\\mathrm{E}} \\cdot \\overrightarrow{\\mathrm{dA}}=\\frac{\\mathrm{Q}}{\\varepsilon_0}$</p>\n<p>Gauss ' law for magnetism $\\rightarrow \\oint \\vec{B} \\cdot \\overrightarrow{d A}=0$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": [
+   "matching_table"
+  ]
+ },
+ "jaoe38c1lsf27ly3": {
+  "id": "jaoe38c1lsf27ly3",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-29th-january-morning-shift",
+  "paperTitle": "JEE Main 2024 (Online) 29th January Morning Shift",
+  "year": 2024,
+  "date": "2024-01-29T03:30:00.000Z",
+  "shift": "1",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Electromagnetic Induction",
+  "chapterId": "electromagnetic-induction",
+  "chapterGroup": "electricity",
+  "unit": "Electricity",
+  "topic": "Magnetic Flux, Faraday's and Lenz's Laws",
+  "topicId": "magnetic-flux-faradays-and-lenzs-laws",
+  "concept": "Magnetic Flux, Faraday's and Lenz's Laws",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>A square loop of side $10 \\mathrm{~cm}$ and resistance $0.7 \\Omega$ is placed vertically in east-west plane. A uniform magnetic field of $0.20 T$ is set up across the plane in north east direction. The magnetic field is decreased to zero in $1 \\mathrm{~s}$ at a steady rate. Then, magnitude of induced emf is $\\sqrt{x} \\times 10^{-3} \\mathrm{~V}$. The value of $x$ is __________.</p>",
+  "options": [],
+  "correct": [],
+  "answer": "2",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 2
+  },
+  "solution": "<p><img src=\"img/ecec878264e7d383ddf2.webp\"></p>\n<p>$\\begin{aligned} & \\overrightarrow{\\mathrm{A}}=(0.1)^2 \\hat{\\mathrm{j}} \\\\ & \\overrightarrow{\\mathrm{B}}=\\frac{0.2}{\\sqrt{2}} \\hat{\\mathrm{i}}+\\frac{0.2}{\\sqrt{2}} \\hat{\\mathrm{j}} \\end{aligned}$</p>\n<p>Magnitude of induced emf</p>\n<p>$\\mathrm{e}=\\frac{\\Delta \\phi}{\\Delta \\mathrm{t}}=\\frac{\\overrightarrow{\\mathrm{B}} \\cdot \\overrightarrow{\\mathrm{A}}-0}{1}=\\sqrt{2} \\times 10^{-3} \\mathrm{~V}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "jaoe38c1lsf1tqy7": {
+  "id": "jaoe38c1lsf1tqy7",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-29th-january-morning-shift",
+  "paperTitle": "JEE Main 2024 (Online) 29th January Morning Shift",
+  "year": 2024,
+  "date": "2024-01-29T03:30:00.000Z",
+  "shift": "1",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Motion in a Straight Line",
+  "chapterId": "motion-in-a-straight-line",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Constant Acceleration Motion",
+  "topicId": "constant-acceleration-motion",
+  "concept": "Constant Acceleration Motion",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>A body starts moving from rest with constant acceleration covers displacement $S_1$ in first $(p-1)$ seconds and $\\mathrm{S}_2$ in first $p$ seconds. The displacement $\\mathrm{S}_1+\\mathrm{S}_2$ will be made in time :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$(2 p+1) s$ "
+   },
+   {
+    "id": "B",
+    "text": "$(2 p-1) s$ "
+   },
+   {
+    "id": "C",
+    "text": "$\\left(2 p^2-2 p+1\\right) s$ "
+   },
+   {
+    "id": "D",
+    "text": "$\\sqrt{\\left(2 p^2-2 p+1\\right)} s$"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Let's denote the constant acceleration with which the body moves as $a$. We know that the displacement $S$ covered by a body starting from rest under a constant acceleration $a$ in time $t$ is given by the equation of motion: $S = \\frac{1}{2} a t^2$.</p>\n\n<p>Considering the displacement $\\mathrm{S}_1$ in first $(p-1)$ seconds, we apply the equation of motion:</p> $\\mathrm{S}_1 = \\frac{1}{2} a (p-1)^2$\n\n<p>Similarly, for the displacement $\\mathrm{S}_2$ in first $p$ seconds:</p> $\\mathrm{S}_2 = \\frac{1}{2} a p^2$\n\n<p>To find out the total time it will take to cover the displacement $\\mathrm{S}_1+\\mathrm{S}_2$, we first find the sum of these two displacements:</p> $\\mathrm{S}_1+\\mathrm{S}_2 = \\frac{1}{2} a (p-1)^2 + \\frac{1}{2} a p^2$\n\n<p>Let's simplify this:</p> $\\mathrm{S}_1+\\mathrm{S}_2 = \\frac{1}{2} a \\left((p-1)^2 + p^2\\right)$ $\\mathrm{S}_1+\\mathrm{S}_2 = \\frac{1}{2} a \\left(p^2 - 2p + 1 + p^2\\right)$ $\\mathrm{S}_1+\\mathrm{S}_2 = \\frac{1}{2} a \\left(2p^2 - 2p + 1\\right)$ $\\mathrm{S}_1+\\mathrm{S}_2 = a \\left(\\frac{2p^2 - 2p + 1}{2}\\right)$\n\n<p>If we consider the total displacement $\\mathrm{S}_1+\\mathrm{S}_2$ is to be covered in a time $t$ seconds from rest, we should set this equal to the equation of motion:</p> $\\mathrm{S}_1+\\mathrm{S}_2 = \\frac{1}{2} a t^2$\n\n<p>Equating the two equations:</p> $a \\left(\\frac{2p^2 - 2p + 1}{2}\\right) = \\frac{1}{2} a t^2$\n\n<p>Since $a \\neq 0$, we can simplify by dividing both sides by $\\frac{1}{2} a$:</p> $\\frac{2p^2 - 2p + 1}{2} = \\frac{t^2}{2}$ $2p^2 - 2p + 1 = t^2$\n\n<p>To find $t$, we take the square root of both sides:</p> $t = \\sqrt{2p^2 - 2p + 1}$\n\n<p>Therefore, the time taken to cover the displacement $\\mathrm{S}_1+\\mathrm{S}_2$ will be:</p> $t = \\sqrt{(2p^2 - 2p + 1)}\\ s$\n\n<p>Hence, the correct option would be:</p> Option D: $\\sqrt{(2p^2 - 2p + 1)}\\ s$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "jaoe38c1lsf1734z": {
+  "id": "jaoe38c1lsf1734z",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-29th-january-morning-shift",
+  "paperTitle": "JEE Main 2024 (Online) 29th January Morning Shift",
+  "year": 2024,
+  "date": "2024-01-29T03:30:00.000Z",
+  "shift": "1",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Gravitation",
+  "chapterId": "gravitation",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Acceleration due to Gravity and its Variation",
+  "topicId": "acceleration-due-to-gravity-and-its-variation",
+  "concept": "Acceleration due to Gravity and its Variation",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>At what distance above and below the surface of the earth a body will have same weight. (take radius of earth as $R$.)</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{\\sqrt{3} R-R}{2}$ "
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{R}{2}$ "
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{\\sqrt{5} R-R}{2}$ "
+   },
+   {
+    "id": "D",
+    "text": "$\\sqrt{5} R-R$"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p><img src=\"img/0e3f018794345b9ff2de.webp\"></p>\n<p>$\\begin{aligned} & g_p=\\frac{g R^2}{(R+h)^2} \\\\ & g_q=g\\left(1-\\frac{h}{R}\\right) \\\\ & g_p=g_q \\\\ & \\frac{g}{\\left(1+\\frac{h}{R}\\right)^2}=g\\left(1-\\frac{h}{R}\\right) \\\\ & \\left(1-\\frac{h^2}{R^2}\\right)\\left(1+\\frac{h}{R}\\right)=1 \\end{aligned}$</p>\n<p>Take $\\frac{\\mathrm{h}}{\\mathrm{R}}=\\mathrm{x}$</p>\n<p>So</p>\n<p>$\\begin{aligned} & \\mathrm{x}^3-\\mathrm{x}+\\mathrm{x}^2=0 \\\\ & \\mathrm{x}=\\frac{\\sqrt{5}-1}{2} \\\\ & \\mathrm{~h}=\\frac{\\mathrm{R}}{2}(\\sqrt{5}-1) \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "jaoe38c1lsf2apoc": {
+  "id": "jaoe38c1lsf2apoc",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-29th-january-morning-shift",
+  "paperTitle": "JEE Main 2024 (Online) 29th January Morning Shift",
+  "year": 2024,
+  "date": "2024-01-29T03:30:00.000Z",
+  "shift": "1",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Simple Harmonic Motion",
+  "chapterId": "simple-harmonic-motion",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Simple Harmonic Motion",
+  "topicId": "simple-harmonic-motion",
+  "concept": "Simple Harmonic Motion",
+  "type": "integer",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>When the displacement of a simple harmonic oscillator is one third of its amplitude, the ratio of total energy to the kinetic energy is $\\frac{x}{8}$, where $x=$ _________.</p>",
+  "options": [],
+  "correct": [],
+  "answer": "9",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 9
+  },
+  "solution": "<p>$\\begin{aligned} & \\text { Let total energy }=\\mathrm{E}=\\frac{1}{2} \\mathrm{KA}^2 \\\\ & \\mathrm{U}=\\frac{1}{2} \\mathrm{~K}\\left(\\frac{\\mathrm{A}}{3}\\right)^2=\\frac{\\mathrm{KA}^2}{2 \\times 9}=\\frac{\\mathrm{E}}{9} \\\\ & \\mathrm{KE}=\\mathrm{E}-\\frac{\\mathrm{E}}{9}=\\frac{8 \\mathrm{E}}{9} \\\\ & \\text { Ratio } \\frac{\\text { Total }}{\\mathrm{KE}}=\\frac{\\mathrm{E}}{\\frac{8 \\mathrm{E}}{9}}=\\frac{9}{8} \\\\ & \\mathrm{x}=9 \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ }
+}

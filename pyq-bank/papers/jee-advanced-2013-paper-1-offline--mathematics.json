@@ -1,0 +1,1002 @@
+{
+ "AaiRPIf9dd8y9rEB": {
+  "id": "AaiRPIf9dd8y9rEB",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2013-paper-1-offline",
+  "paperTitle": "JEE Advanced 2013 Paper 1 Offline",
+  "year": 2013,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Probability",
+  "chapterId": "probability",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Conditional Probability and Multiplication Theorem",
+  "topicId": "conditional-probability-and-multiplication-theorem",
+  "concept": "Conditional Probability and Multiplication Theorem",
+  "type": "integer",
+  "difficulty": "hard",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "Of the three independent events ${E_1},{E_2}$ and ${E_3},$ the probability that only ${E_1}$ occurs is $\\alpha ,$ only ${E_2}$ occurs is $\\beta$ and only ${E_3}$ occurs is $\\gamma .$ Let the probability $p$ that none of events ${E_1},{E_2}$ or  ${E_3}$ occurs satisfy the equations $\\left( {\\alpha -2\\beta } \\right)p = \\alpha \\beta$ and $\\left( {\\beta  - 3\\gamma } \\right)p = 2\\beta \\gamma .$  All the given probabilities are assumed to lie in the interval $(0, 1)$. \n<p>Then ${{\\Pr obability\\,\\,of\\,\\,occurrence\\,\\,of\\,\\,{E_1}} \\over {\\Pr obability\\,\\,of\\,\\,occurrence\\,\\,of\\,\\,{E_3}}}$  </p>",
+  "options": [],
+  "correct": [],
+  "answer": "6",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 6
+  },
+  "solution": "<p>Given, three independent events $\\mathrm{E}_1, \\mathrm{E}_2$ and $\\mathrm{E}_3$.</p>\n<p>Probability that only</p>\n<p>$\\mathrm{E}_1 \\text { occurs }=\\mathrm{P}\\left(\\mathrm{E}_1 \\cap \\overline{\\mathrm{E}}_2 \\cap \\overline{\\mathrm{E}}_3\\right)=\\alpha$</p>\n<p>Probability that only</p>\n<p>$\\mathrm{E}_2 \\text { occurs }=\\mathrm{P}\\left(\\mathrm{E}_1 \\cap \\overline{\\mathrm{E}}_2 \\cap \\overline{\\mathrm{E}}_3\\right)=\\beta$</p>\n<p>Probability that only</p>\n<p>$\\mathrm{E}_3 \\text { occurs }=P\\left(\\bar{E}_1 \\cap \\bar{E}_2 \\cap E_3\\right)=\\gamma$</p>\n<p>Probability that none of $E_1, E_2$ or $E_3$ occurs</p>\n<p>$=P\\left(\\overline{\\mathrm{E}}_1 \\cap \\overline{\\mathrm{E}}_2 \\cap \\overline{\\mathrm{E}}_3\\right)=\\rho$</p>\n<p>$\\begin{aligned} & \\text { Let } \\mathrm{P}\\left(\\mathrm{E}_1\\right)=x, \\mathrm{P}\\left(\\mathrm{E}_2\\right)=y \\text { and } \\mathrm{P}\\left(\\mathrm{E}_3\\right)=z \\\\ & \\alpha=\\mathrm{P}\\left(\\mathrm{E}_1\\right) \\cdot \\mathrm{P}\\left(\\overline{\\mathrm{E}}_2\\right) \\cdot \\mathrm{P}\\left(\\overline{\\mathrm{E}}_3\\right) \\\\ & \\Rightarrow \\quad \\alpha=x(1-y)(1-z) \\quad \\text{... (i)}\\\\ & \\beta=\\mathrm{P}\\left(\\overline{\\mathrm{E}}_1\\right) \\cdot \\mathrm{P}\\left(\\mathrm{E}_2\\right) \\cdot \\mathrm{P}\\left(\\overline{\\mathrm{E}}_3\\right) \\\\ & \\Rightarrow \\quad \\beta=(1-x) \\cdot(y)(1-z) \\quad \\text{... (ii)}\\\\ & \\gamma=\\mathrm{P}\\left(\\overline{\\mathrm{E}}_1\\right) \\cdot \\mathrm{P}\\left(\\overline{\\mathrm{E}}_2\\right) \\cdot \\mathrm{P}\\left(\\mathrm{E}_3\\right) \\\\ & \\Rightarrow \\quad \\gamma=(1-x)(1-y) z \\quad \\text{... (iii)}\\\\ & \\rho=\\mathrm{P}\\left(\\overline{\\mathrm{E}}_1\\right) \\cdot \\mathrm{P}\\left(\\overline{\\mathrm{E}}_2\\right) \\cdot \\mathrm{P}\\left(\\overline{\\mathrm{E}}_3\\right) \\\\ & \\Rightarrow \\quad \\rho=(1-x)(1-y)(1-z) \\quad \\text{... (iv)}\\\\ \\end{aligned}$</p>\n<p>Given $(\\alpha-2 \\beta) \\rho=a \\beta$ and $(\\beta-3 \\gamma) \\rho=2 b \\gamma$</p>\n<p>$\\begin{aligned} \\Rightarrow \\quad & {[x(1-y)(1-z)-2(1-x) y(1-z)](1-x) } \\\\ & (1-y)(1-z) \\\\ & =x(1-y)(1-z) \\cdot(1-x) y(1-z) \\text { and } \\\\ & {[(1-x) y(1-z)-3(1-x)(1-y) z](1-x) } \\\\ & (1-y)(1-z) \\\\ & =2(1-x) y(1-z) \\cdot(1-x)(1-y) z \\\\ \\Rightarrow \\quad & {[x-x y-2 y+2 x y](1-x)(1-y)(1-z)^2 } \\\\ & =x y(1-x)(1-y)(1-z)^2 \\text { and } \\\\ & {[y-y z-3 z+3 y z](1-x)^2(1-y)(1-z) } \\\\ & =2 y z(1-x)^2(1-y)(1-z) \\\\ \\Rightarrow \\quad & (x-2 y+x y)=x y \\text { and }(y-3 z+2 y z)=2 y z \\\\ \\Rightarrow \\quad & x=2 y \\text { and } y=3 z \\\\ \\Rightarrow \\quad & \\frac{x}{2}=y=3 z \\\\ \\Rightarrow \\quad & \\frac{x}{Z}=6 \\end{aligned}$</p>\n<p>$\\Rightarrow \\frac{\\text { Probability of occurrence of } E_1}{\\text { Probability of occurrence of } E_3}=\\frac{x}{Z}=6$</p>\n<p>Hints :</p>\n<p>If $\\mathrm{A}, \\mathrm{B}, \\mathrm{C}$ are independent events, then probability of occurrence of only event A</p>\n<p>$=\\mathrm{P}(\\mathrm{A} \\cap \\overline{\\mathrm{B}} \\cap \\overline{\\mathrm{C}})=\\mathrm{P}(\\mathrm{A}) \\cdot \\mathrm{P}(\\overline{\\mathrm{B}}) \\cdot \\mathrm{P}(\\overline{\\mathrm{C}})$.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "dPMaS1us2oufdREb": {
+  "id": "dPMaS1us2oufdREb",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2013-paper-1-offline",
+  "paperTitle": "JEE Advanced 2013 Paper 1 Offline",
+  "year": 2013,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Probability",
+  "chapterId": "probability",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Total Probability Theorem",
+  "topicId": "total-probability-theorem",
+  "concept": "Total Probability Theorem",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Four persons independently solve a certain problem correctly with probabilities ${1 \\over 2},{3 \\over 4},{1 \\over 4},{1 \\over 8}.$ Then the probability that the problem is solved correctly by at least one of them is ",
+  "options": [
+   {
+    "id": "A",
+    "text": "${{235} \\over {256}}$ "
+   },
+   {
+    "id": "B",
+    "text": "${{21} \\over {256}}$"
+   },
+   {
+    "id": "C",
+    "text": "${{3} \\over {256}}$"
+   },
+   {
+    "id": "D",
+    "text": "${{253} \\over {256}}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Let A, B, C, D are the events of solving a problem.</p>\n<p>Given: $\\mathrm{P}(\\mathrm{A})=\\frac{1}{2}, \\mathrm{P}(\\mathrm{B})=\\frac{3}{4}, \\mathrm{P}(\\mathrm{C})=\\frac{1}{4}, \\mathrm{P}(\\mathrm{D})=\\frac{1}{8}$</p>\n<p>Also given A, B, C, D are independent events.</p>\n<p>Let P is the probability of solved by at least one person.</p>\n<p>$\\Rightarrow \\mathrm{P}=1-$ (Probability that none of the person can solve the problem)</p>\n<p>$\\begin{aligned} & \\Rightarrow \\mathrm{P}=1-\\mathrm{P}(\\overline{\\mathrm{A}} \\cap \\overline{\\mathrm{B}} \\cap \\overline{\\mathrm{C}} \\cap \\overline{\\mathrm{D}}) \\\\ & \\Rightarrow \\mathrm{P}=1-\\mathrm{P}(\\overline{\\mathrm{A}}) \\cdot \\mathrm{P}(\\overline{\\mathrm{B}}) \\cdot \\mathrm{P}(\\overline{\\mathrm{C}}) \\cdot \\mathrm{P}(\\overline{\\mathrm{D}}) \\\\ & \\Rightarrow \\mathrm{P}=1-(1-\\mathrm{P}(\\mathrm{A}))(1-\\mathrm{P}(\\mathrm{B}))(1-\\mathrm{P}(\\mathrm{C}))(1-\\mathrm{P}(\\mathrm{D})) \\\\ & \\Rightarrow \\mathrm{P}=1-\\left(1-\\frac{1}{2}\\right)\\left(1-\\frac{3}{4}\\right)\\left(1-\\frac{1}{4}\\right)\\left(1-\\frac{1}{8}\\right) \\\\ & \\Rightarrow \\mathrm{P}=1-\\frac{1}{2} \\times \\frac{1}{4} \\times \\frac{3}{4} \\times \\frac{7}{8} \\\\ & \\Rightarrow \\mathrm{P}=1-\\frac{21}{256}\\\\ & \\Rightarrow \\mathrm{P}=\\frac{235}{256} \\end{aligned}$</p>\n<p>Hints:</p>\n<p>$\\Rightarrow$ (i) If $A$ and $B$ are independent events, then</p>\n<p>$\\begin{aligned} & \\rightarrow \\mathrm{P}(\\mathrm{A} \\cap \\mathrm{B})=\\mathrm{P}(\\mathrm{A}) \\cdot \\mathrm{P}(\\mathrm{B}) \\\\ & \\rightarrow \\mathrm{P}(\\overline{\\mathrm{A}} \\cap \\overline{\\mathrm{B}})=\\mathrm{P}(\\overline{\\mathrm{A}}) \\cdot \\mathrm{P}(\\overline{\\mathrm{B}})=(1-\\mathrm{P}(\\mathrm{A}))(1-\\mathrm{P}(\\mathrm{B})) \\\\ & \\rightarrow \\mathrm{P}(\\overline{\\mathrm{A}} \\cap \\mathrm{B})=\\mathrm{P}(\\overline{\\mathrm{A}}) \\cdot \\mathrm{P}(\\mathrm{B})=(1-\\mathrm{P}(\\mathrm{A})) \\mathrm{P}(\\mathrm{B}) \\\\ & \\rightarrow \\mathrm{P}(\\mathrm{A} \\cap \\overline{\\mathrm{B}})=\\mathrm{P}(\\mathrm{A}) \\cdot \\mathrm{P}(\\overline{\\mathrm{B}})=\\mathrm{P}(\\mathrm{A}) \\cdot(1-\\mathrm{P}(\\mathrm{B})) \\end{aligned}$</p>\n<p>(ii) Probability of at least one person can solve the problem $= 1-$ Probability that none of the persons can solve that problem.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "eUDGT101pGJLol0F": {
+  "id": "eUDGT101pGJLol0F",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2013-paper-1-offline",
+  "paperTitle": "JEE Advanced 2013 Paper 1 Offline",
+  "year": 2013,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Complex Numbers",
+  "chapterId": "complex-numbers",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Applications of Complex Numbers in Coordinate Geometry",
+  "topicId": "applications-of-complex-numbers-in-coordinate-geometry",
+  "concept": "Applications of Complex Numbers in Coordinate Geometry",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let complex numbers $\\alpha \\,and\\,{1 \\over {\\overline \\alpha  }}\\,$ lie on circles ${\\left( {x - {x_0}} \\right)^2} + \\,\\,{\\left( {y - {y_0}} \\right)^2} = {r^2}$ and $\\,{\\left( {x - {x_0}} \\right)^2} + \\,\\,{\\left( {y - {y_0}} \\right)^2} = 4{r^2}$ respextively. If ${z_0} = {x_0} + i{y_0}$ satisfies the equation $2{\\left| {{z_0}} \\right|^2}\\, = {r^2} + 2,\\,then\\,\\left| a \\right| =$",
+  "options": [
+   {
+    "id": "A",
+    "text": "${1 \\over {\\sqrt 2 }}$ "
+   },
+   {
+    "id": "B",
+    "text": "${1 \\over 2}\\,$ "
+   },
+   {
+    "id": "C",
+    "text": "${1 \\over {\\sqrt 7 }}$ "
+   },
+   {
+    "id": "D",
+    "text": "${1 \\over 3}$ "
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>If $z=x+i y$, then $\\left(x-x_0\\right)^2+\\left(y-y_0\\right)^2=r^2$ and $\\left(x-x_0\\right)^2+\\left(y-y_0\\right)^2=4 r^2$ can be written as $\\left|Z-Z_0\\right|^2=r^2$ and $\\left|Z-Z_0\\right|^2=4 r^2$ respectively where, $\\mathrm{Z}_0=x_0+i y_0$ (given)</p> <p>$\\Rightarrow\\left|Z-Z_0\\right|^2=r^2$ and $\\left|Z-Z_0\\right|^2=4 r^2$</p> <p>$\\Rightarrow\\left(Z-Z_0\\right)\\left(\\bar{Z}-\\bar{Z}_0\\right)=r^2$ and $\\left(Z-Z_0\\right)\\left(\\bar{Z}-\\bar{Z}_0\\right)=4 r^2\\left(|Z|^2=Z \\bar{Z}\\right)$</p>\n<p>$\\begin{aligned} & \\text { Given, } \\alpha \\text { and } \\frac{1}{\\bar{\\alpha}} \\text { line on circles }\\left(x-x_0\\right)^2+\\left(y-y_0\\right)^2 \\\\ & =r^2 \\text { and }\\left(x-x_0\\right)^2+\\left(y-y_0\\right)^2=4 r^2 \\text { respectively } \\\\ & \\begin{array}{l} \\therefore \\quad\\left(\\alpha-Z_0\\right)\\left(\\bar{\\alpha}-\\bar{Z}_0\\right)=r^2 \\text { and } \\\\ \\quad\\left(\\frac{1}{\\bar{\\alpha}}-Z_0\\right)\\left(\\frac{1}{\\alpha}-\\bar{Z}_0\\right)=4 r^2 \\end{array} \\end{aligned}$</p>\n<p>$\\begin{aligned} \\Rightarrow & |\\alpha|^2-\\alpha \\bar{Z}_0-\\bar{\\alpha} Z_0+\\left|Z_0\\right|^2=r^2 \\text { and } \\\\ & \\frac{1}{|\\alpha|^2}-\\frac{1}{\\bar{\\alpha}} \\bar{Z}_0-\\frac{1}{\\alpha} Z_0+\\left|\\bar{Z}_0\\right|^2=4 r^2 \\\\ \\Rightarrow & \\alpha Z_0+\\bar{\\alpha} Z_0=|\\alpha|^2+\\left|Z_0\\right|^2-r^2 \\text { and } \\\\ & \\frac{\\alpha \\bar{Z}_0}{|\\alpha|^2}+\\frac{\\bar{\\alpha} Z_0}{|\\alpha|^2}=\\frac{1}{|\\alpha|^2}+\\left|Z_0\\right|^2-4 r^2 \\\\ \\Rightarrow & \\alpha \\bar{Z}_0+\\bar{\\alpha} Z_0=|\\alpha|^2+\\left|Z_0\\right|^2-r^2 =|\\alpha|^2\\left(\\frac{1}{\\left|\\alpha^2\\right|}+\\left|Z_0^2\\right|-4 r^2\\right) \\end{aligned}$</p>\n<p>$\\Rightarrow|\\alpha|^2+\\left|Z_0\\right|^2-r^2=1+|\\alpha|^2\\left|Z_0\\right|^2-4|\\alpha|^2 r^2 \\quad\\text{... (i)}$</p>\n<p>Given, $2\\left|Z_0\\right|^2=r^2+2$</p>\n<p>Put $\\left|Z_0\\right|^2=\\frac{r^2}{2}+1$ in the equation (i)</p>\n<p>$\\begin{aligned} & \\Rightarrow|\\alpha|^2+\\frac{r^2}{2}+1-r^2=1+|\\alpha|^2\\left(\\frac{r^2}{2}+1\\right)-4|\\alpha|^2 r^2 \\\\ & \\Rightarrow|\\alpha|^2-\\frac{r^2}{2}=\\frac{1}{2}|\\alpha|^2 r^2+|\\alpha|^2-4|\\alpha|^2 r^2 \\end{aligned}$</p>\n<p>$\\begin{array}{ll} \\Rightarrow & -\\frac{r^2}{2}=\\frac{1}{2}|\\alpha|^2 r^2-4|\\alpha|^2 r^2 \\\\ \\Rightarrow & -\\frac{1}{2}=\\frac{1}{2}(\\alpha)^2-4|\\alpha|^2 \\\\ \\Rightarrow & \\frac{-1}{2}=-\\frac{7}{2}|\\alpha|^2 \\\\ \\Rightarrow & |\\alpha|^2=\\frac{1}{7} \\\\ \\Rightarrow & |\\alpha|=\\frac{1}{\\sqrt{7}} \\end{array}$</p>\n<p>Hints :</p>\n<p>(i) Apply the property $Z \\cdot \\bar{Z}=|\\bar{Z}|^2$</p>\n<p>(ii) If $Z=(x+i y)$ and $Z_0=\\left(x_0+i y_0\\right)$ then $\\left(x-x_0\\right)^2+\\left(y-y_0\\right)^2=r^2$ and $\\left(x-x_0\\right)^2+ \\left(y-y_0\\right)^2=4 r^2$ can be written as $\\left|Z-Z_0\\right|^2=r^2$ and $\\left|Z-Z_0\\right|^2=4 r^2$ respectively.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "zmO3QVuQN4eYKIhH": {
+  "id": "zmO3QVuQN4eYKIhH",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2013-paper-1-offline",
+  "paperTitle": "JEE Advanced 2013 Paper 1 Offline",
+  "year": 2013,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "3D Geometry",
+  "chapterId": "3d-geometry",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Lines in Space",
+  "topicId": "lines-in-space",
+  "concept": "Lines in Space",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "A line $l$ passing through the origin is perpendicular to the lines  $\\,{l_1}:\\left( {3 + t} \\right)\\widehat i + \\left( { - 1 + 2t} \\right)\\widehat j + \\left( {4 + 2t} \\right)\\widehat k,\\,\\,\\,\\,\\, - \\infty  < t < \\infty$ ${l_2}:\\left( {3 + 2s} \\right)\\widehat i + \\left( {3 + 2s} \\right)\\widehat j + \\left( {2 + s} \\right)\\widehat k,\\,\\,\\,\\,\\, - \\infty  < s < \\infty$\n<br>Then, the coordinate(s) of the points(s) on ${l_2}$ at a distance of $\\sqrt {17}$ from the point of intersection of $l$ and ${l_1}$ is (are) ",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\left( {{7 \\over 3},{7 \\over 3},{5 \\over 3}} \\right)$ "
+   },
+   {
+    "id": "B",
+    "text": "$\\left( { - 1, - 1,0} \\right)$ "
+   },
+   {
+    "id": "C",
+    "text": "$\\left( {1,1,1} \\right)$ "
+   },
+   {
+    "id": "D",
+    "text": "$\\left( {{7 \\over 9},{7 \\over 9},{8 \\over 9}} \\right)$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Given two lines.</p>\n<p>$\\begin{gathered} l_1:(3+t) \\hat{i}+(-1+2 t) \\hat{j}+(4+2 t) \\hat{k} \\text { and } \\\\ l_2:(3+2 s) \\hat{i}+(3+2 s) \\hat{j}+(2+s) \\hat{k} \\\\ \\Rightarrow l_1: \\frac{x-3}{1}=\\frac{y+1}{2}=\\frac{z-4}{2}=t \\text { and } \\\\ \\quad l_2: \\frac{x-3}{2}=\\frac{y-3}{2}=\\frac{z-2}{1}=s \\end{gathered}$</p>\n<p>Given, a line $l$ is perpendicular to $l_1$ and $l_2$</p>\n<p>$\\therefore \\quad l$ is parallel to $l_1 \\times l_2$</p>\n<p>$\\begin{aligned} & \\Rightarrow \\vec{l}_1 \\times \\vec{l}_2=\\left|\\begin{array}{lll} \\hat{i} & \\hat{j} & \\hat{k} \\\\ 1 & 2 & 2 \\\\ 2 & 2 & 1 \\end{array}\\right| \\\\ & \\Rightarrow \\vec{l}_1 \\times \\vec{l}_2=-2 \\hat{i}+3 \\hat{j}-2 \\hat{k} \\end{aligned}$</p>\n<p>The equation of line $l$ passing through origin and parallel to $-2 \\hat{i}+3 \\hat{j}-2 \\hat{k}$ is</p>\n<p>$l: \\frac{x}{-2}=\\frac{y}{3}=\\frac{z}{-2}=\\lambda$</p>\n<p>Let P is the point of intersection of $l$ and $l_1$</p>\n<p>$\\begin{aligned} & \\Rightarrow \\mathrm{P}=(-2 \\lambda, 3 \\lambda,-2 \\lambda)=(3+t,-1+2 t, 4+2 t) \\\\ & \\Rightarrow \\lambda=\\frac{3+t}{-2}=\\frac{-1+2 t}{3}=\\frac{4+2 t}{-2} \\\\ & \\Rightarrow t=-1, \\lambda=-1 \\end{aligned}$</p>\n<p>$\\text { So, } \\mathrm{P}=(2,-3,2)$</p>\n<p>Let Q is a point on the line $l_2$</p>\n<p>$Q=(3+2 s, 3+2 s, 2+s)$</p>\n<p>Apply $|\\mathrm{PQ}|=\\sqrt{17}$</p>\n<p>$\\begin{aligned} & \\Rightarrow \\sqrt{(3+2 s-2)^2+(3+2 s+3)^2+(2+s-2)^2} \\\\ & =\\sqrt{17} \\\\ & \\Rightarrow \\sqrt{9 s^2+28 s+37}=\\sqrt{17} \\\\ & \\Rightarrow \\quad 9 s^2+28 s+37=17 \\\\ & \\Rightarrow \\quad 9 s^2+28 s+20=0 \\\\ & \\Rightarrow \\mathrm{s}=\\frac{-28 \\pm \\sqrt{28^2-4 \\times 9 \\times 20}}{2.9} \\\\ & \\Rightarrow \\mathrm{s}=\\frac{-28 \\pm 8}{18} \\\\ & \\Rightarrow \\mathrm{s}=\\frac{-10}{9},-2 \\\\ \\end{aligned}$</p>\n<p>If $s=-2$, then $Q=(-1,-1,0)$</p>\n<p>$\\text { If } s=-\\frac{10}{9} \\text {, then } Q=\\left(\\frac{7}{9}, \\frac{7}{9}, \\frac{8}{9}\\right)$</p>\n<p>Hints :</p>\n<p>(i) If $l$ is perpendicular to $\\vec{l}_1$ and $\\vec{l}_2$, then $l$ is parallel to $\\vec{l}_1 \\times \\vec{l}_2$.</p>\n<p>(ii) A general point on the line</p>\n<p>$\\begin{gathered} \\quad \\frac{x-x_1}{a}=\\frac{y-y_1}{b}=\\frac{z-z_1}{c}=\\lambda \\text { is } \\\\ \\left(x_1+\\lambda a, y_1+\\lambda b, z_1+\\lambda c\\right) . \\end{gathered}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "lefBpWQSnZBEBhlh": {
+  "id": "lefBpWQSnZBEBhlh",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2013-paper-1-offline",
+  "paperTitle": "JEE Advanced 2013 Paper 1 Offline",
+  "year": 2013,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "3D Geometry",
+  "chapterId": "3d-geometry",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Lines and Plane",
+  "topicId": "lines-and-plane",
+  "concept": "Lines and Plane",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Perpendiculars are drawn from points on the line $\\frac{x+2}{2}=\\frac{y+1}{-1}=\\frac{z}{3}$ to the plane $x+y+$ $z=3$. The foot of perpendiculars lie on the line",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{x}{5}=\\frac{y-1}{8}=\\frac{z-2}{-13}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{x}{2}=\\frac{y-1}{3}=\\frac{z-2}{-5}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{x}{4}=\\frac{y-1}{3}=\\frac{z-2}{-7}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{x}{2}=\\frac{y-1}{-7}=\\frac{z-2}{5}$"
+   }
+  ],
+  "correct": [],
+  "answer": null,
+  "answerSpec": {
+   "kind": "none"
+  },
+  "solution": "<p>Let $ P $ be a general point on the line :</p>\n\n<p>$\\frac{x+2}{2} = \\frac{y+1}{-1} = \\frac{z}{3} = \\lambda$</p>\n\n<p>Therefore, the coordinates of $ P $ can be expressed as :</p>\n\n<p>$P = (-2 + 2\\lambda, -1 - \\lambda, 3\\lambda)$</p>\n\n<p>Now, let $(h, k, w)$ represent the foot of the perpendicular from $ P $ to the plane $ x + y + z = 3 $.</p>\n\n<p>We use the formula for the foot of the perpendicular from a point to a plane :</p>\n\n<p>$h = \\frac{-1 \\cdot (-2 + 2\\lambda - 1 - \\lambda + 3\\lambda - 3)}{1^2 + 1^2 + 1^2} + (-2 + 2\\lambda), \\\\   k = \\frac{-1 \\cdot (-2 + 2\\lambda - 1 - \\lambda + 3\\lambda - 3)}{1^2 + 1^2 + 1^2} + (-1 - \\lambda), \\\\  w = \\frac{-1 \\cdot (-2 + 2\\lambda - 1 - \\lambda + 3\\lambda - 3)}{1^2 + 1^2 + 1^2} + 3\\lambda$</p>\n\n<p>Simplifying these, we get :</p>\n\n<p>$h = \\frac{+2\\lambda}{3}, \\\\  k = \\frac{-7\\lambda}{3} + 1, \\\\  w = \\frac{5\\lambda}{3} + 2$</p>\n\n<p>So, we can express $ \\lambda $ and the coordinates $ (h, k, w) $ as :</p>\n\n<p>$\\frac{h}{2} = \\frac{k - 1}{-7} = \\frac{w - 2}{5} = \\frac{\\lambda}{3}$</p>\n\n<p>Therefore, the locus of the foot of the perpendiculars is :</p>\n\n<p>$\\frac{x}{2} = \\frac{y - 1}{-7} = \\frac{z - 2}{5} = \\frac{\\lambda}{3}$</p>\n\n<p>Thus, the line on which the feet of the perpendiculars lie is represented as :</p>\n\n<p>$\\frac{x}{2} = \\frac{y - 1}{-7} = \\frac{z - 2}{5}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "RAdycwC4rYEDFR49": {
+  "id": "RAdycwC4rYEDFR49",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2013-paper-1-offline",
+  "paperTitle": "JEE Advanced 2013 Paper 1 Offline",
+  "year": 2013,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Differential Equations",
+  "chapterId": "differential-equations",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Solution of Differential Equations by Method of Separation Variables and Homogeneous",
+  "topicId": "solution-of-differential-equations-by-method-of-separation-variables-and-homogeneous",
+  "concept": "Solution of Differential Equations by Method of Separation Variables and Homogeneous",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "A curve passes through the point $\\left( {1,{\\pi  \\over 6}} \\right)$. Let the slope of \n<br>the curve at each point $(x,y)$ be ${y \\over x} + \\sec \\left( {{y \\over x}} \\right),x > 0.$\n<br>Then the equation of the curve is",
+  "options": [
+   {
+    "id": "A",
+    "text": "$sin\\left( {{y \\over x}} \\right) = \\log x + {1 \\over 2}$ "
+   },
+   {
+    "id": "B",
+    "text": "$cos\\,ec\\left( {{y \\over x}} \\right) = \\log x + 2$ "
+   },
+   {
+    "id": "C",
+    "text": "$\\,s\\,ec\\left( {{{2y} \\over x}} \\right) = \\log x + 2\\,$ "
+   },
+   {
+    "id": "D",
+    "text": "$\\,cos\\left( {{{2y} \\over x}} \\right) = \\log x + {1 \\over 2}$ "
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Given, the slope of curve at $(x,y)$ is</p>\n<p>$\\begin{aligned} & \\frac{y}{x}+\\sec \\left(\\frac{y}{x}\\right), x>0 . \\\\ \\therefore \\quad & \\frac{d y}{d x}=\\frac{y}{x}+\\sec \\left(\\frac{y}{x}\\right) \\quad \\text{... (i)} \\end{aligned}$</p>\n<p>Put $y=v x \\Rightarrow \\frac{d y}{d x}=v+x \\frac{d v}{d x}$ in the equation (i)</p>\n<p>$\\begin{aligned} & \\Rightarrow \\quad v+x \\frac{d v}{d x}=\\frac{v x}{x}+\\sec \\left(\\frac{v x}{x}\\right) \\\\ & \\Rightarrow \\quad v+x \\frac{d v}{d x}=v+\\sec (v) \\\\ & \\Rightarrow \\quad x \\frac{d v}{d x}=\\sec v \\\\ & \\Rightarrow \\quad \\cos v d v=\\frac{d x}{x} \\\\ & \\Rightarrow \\quad \\int \\cos v d v=\\int \\frac{d x}{x} \\\\ & \\Rightarrow \\quad \\sin v=\\ln x+c \\\\ & \\Rightarrow \\quad \\sin \\left(\\frac{y}{x}\\right)=\\ln x+c \\quad \\text{... (i)} \\end{aligned}$</p>\n<p>Put $x=1$ and $y=\\frac{\\pi}{6}$ in the equation (ii)</p>\n<p>$\\begin{aligned} \\Rightarrow & & \\sin \\frac{\\pi}{6} & =\\log 1+c \\\\ \\Rightarrow & & \\frac{1}{2} & =0+c \\\\ \\Rightarrow & & c & =\\frac{1}{2} \\end{aligned}$</p>\n<p>Put $c=\\frac{1}{2}$ in the equation (ii)</p>\n<p>$\\Rightarrow \\quad \\sin \\frac{y}{x}=\\log x+\\frac{1}{2}$</p>\n<p>Hints:</p>\n<p>(i) the slope of a curve at $(x, y)$ is equal to $\\frac{d y}{d x}$</p>\n<p>(ii) For the solution of homogeneous differential equation $\\frac{d y}{d x}=f\\left(\\frac{y}{x}\\right)$ put $y=v x$ i.e. $\\frac{d y}{d x}=v+x \\frac{d v}{d x}$.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "kFbxeMO15CgczCgE": {
+  "id": "kFbxeMO15CgczCgE",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2013-paper-1-offline",
+  "paperTitle": "JEE Advanced 2013 Paper 1 Offline",
+  "year": 2013,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Sequences and Series",
+  "chapterId": "sequences-and-series",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Arithmetic Progression (A.P)",
+  "topicId": "arithmetic-progression-a-p",
+  "concept": "Arithmetic Progression (A.P)",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "A pack contains $n$ cards numbered from $1$ to $n.$ Two consecutive numbered cards are removed from the pack and the sum of the numbers on the remaining cards is $1224.$ If the smaller of the numbers on the removed cards is $k,$ then $k-20=$",
+  "options": [],
+  "correct": [],
+  "answer": "5",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 5
+  },
+  "solution": "<p>Let number of removed cards are $k$ and $k+1$.</p>\n<p>Given, the sum of numbers on the cards after removing $k$ and $k+1$ is 1224.</p>\n<p>$\\begin{aligned} & \\therefore(1+2+3+\\ldots .+n)-(k+(k+1))=1224 \\\\ & \\Rightarrow \\quad \\frac{n(n+1)}{2}-2 k-1=1224 \\\\ & \\Rightarrow \\quad \\frac{n(n+1)}{2}-2 k=1225 \\\\ & \\Rightarrow \\quad n^2+n-4 k=2450 \\\\ & \\Rightarrow \\quad n^2+n-2450=4 k \\\\ & \\Rightarrow(n+50)(n-49)=4 k \\\\ & \\therefore \\quad n>49 \\\\ & \\text { Let } n=50 \\\\ & \\Rightarrow \\quad 100 \\times 1=4 k \\\\ \\end{aligned}$</p>\n<p>$\\begin{aligned} \\Rightarrow \\quad k =25 \\\\ \\Rightarrow \\quad k-20 =5 \\end{aligned}$</p>\n<p>Hints :</p>\n<p>(i) Recall $1+2+3+\\ldots+n=\\frac{n(n+1)}{2}$</p>\n<p>(ii) If $k$ is the smallest number on two consecutive numbers, then the second number is $k+1$.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "YX6wNaeYRHsTMnej": {
+  "id": "YX6wNaeYRHsTMnej",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2013-paper-1-offline",
+  "paperTitle": "JEE Advanced 2013 Paper 1 Offline",
+  "year": 2013,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Sequences and Series",
+  "chapterId": "sequences-and-series",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Summation of Series",
+  "topicId": "summation-of-series",
+  "concept": "Summation of Series",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let ${S_n} = {\\sum\\limits_{k = 1}^{4n} {\\left( { - 1} \\right)} ^{{{k\\left( {k + 1} \\right)} \\over 2}}}{k^2}.$ Then ${S_n}$ can take value(s)",
+  "options": [
+   {
+    "id": "A",
+    "text": "1056 "
+   },
+   {
+    "id": "B",
+    "text": "1088 "
+   },
+   {
+    "id": "C",
+    "text": "1120 "
+   },
+   {
+    "id": "D",
+    "text": "1332 "
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$\\begin{aligned} & \\text { Given, } \\mathrm{S}_n=\\sum_{k=1}^{4 n}(-1)^{\\frac{k(k+1)}{2}} \\cdot \\mathrm{K}^2 \\\\ & \\Rightarrow \\mathrm{S}_n=-1^2-2^2+3^2+4^2-5^2-6^2+7^2 +8^2-9^2-10^2+11^2+12^2 \\ldots \\ldots . 4 n \\text { terms } \\end{aligned}$</p>\n<p>$\\begin{aligned} \\Rightarrow \\mathrm{S}_n= & -\\left[1^2+5^2+9^2+\\ldots . n \\text { terms }\\right] \\\\ & -\\left[2^2+6^2+10^2+\\ldots n \\text { terms }\\right] \\\\ & +\\left[3^2+7^2+11^2+\\ldots n \\text { terms }\\right] \\\\ & +\\left[4^2+8^2+12^2+\\ldots n \\text { terms }\\right] \\end{aligned}$</p>\n<p>$\\Rightarrow \\mathrm{S}_n=-\\sum_\\limits{r=1}^n(4 r-3)^2-\\sum_\\limits{r=1}^n(4 r-2)^2 +\\sum_\\limits{r=1}^n(4 r-1)^2+\\sum_\\limits{r=1}^n(4 r)^2$</p>\n<p>$\\begin{aligned} & \\Rightarrow \\mathrm{S}_n=\\sum_{r=1}^n\\left((4 r)^2+(4 r-1)^2-(4 r-2)^2-(4 r-3)^2\\right) \\\\ & \\Rightarrow \\mathrm{S}_n=\\sum_{r=1}^n(32 r-12) \\\\ & \\Rightarrow \\mathrm{S}_n=32 \\sum_{r=1}^n r-\\sum_{r=1}^n 12 \\\\ & \\Rightarrow \\mathrm{S}_n=32 \\cdot \\frac{n(n+1)}{2}-12 n \\\\ & \\Rightarrow \\mathrm{S}_n=16 n^2+16 n-12 n \\\\ & \\Rightarrow \\mathrm{S}_n=4 n(4 n+1) \\end{aligned}$</p>\n<p>If $n=9$, then $\\mathrm{S}_9=1332$</p>\n<p>If $n=8$, then $\\mathrm{S}_8=1056$</p>\n<p>Hints :</p>\n<p>(i) Recall $\\sum_\\limits{\\mathrm{K}=1}^{4 n}(-1)^{\\frac{k(k+1)}{2}} \\cdot \\mathrm{K}^2=-\\sum_\\limits{r=1}^n(4 r-3)^2-\\sum_\\limits{r=1}^n(4 r-2)^2+\\sum_\\limits{r=1}^n(4 r-1)^2+\\sum_\\limits{r=1}^n(4 r)^2$</p>\n<p>(ii) $\\sum_\\limits{r=1}^n a \\cdot f(r)+b \\cdot g(r)-c \\cdot h(r) = \\sum_\\limits{r=1}^n a \\cdot f(r)+\\sum_\\limits{r=1}^n b \\cdot g(r)-\\sum_\\limits{r=1}^n c \\cdot h(r)$</p>\n<p>$=a \\sum_\\limits{r=1}^n f(r)+b \\sum_\\limits{r=1}^n g(r)-c \\sum_\\limits{r=1}^n h(r)$</p>\n<p>(iii) $\\sum_\\limits{r=1}^n r=\\frac{n(n+1)}{2}, \\sum_\\limits{r=1}^n a=a r$ where is a constant.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "zzmZMk8UKu3tAU6Z": {
+  "id": "zzmZMk8UKu3tAU6Z",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2013-paper-1-offline",
+  "paperTitle": "JEE Advanced 2013 Paper 1 Offline",
+  "year": 2013,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Matrices and Determinants",
+  "chapterId": "matrices-and-determinants",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Symmetric and Skew Symmetric Matrices",
+  "topicId": "symmetric-and-skew-symmetric-matrices",
+  "concept": "Symmetric and Skew Symmetric Matrices",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "For 3 × 3 matrices M and N, which of the following statement(s) is(are) NOT correct?",
+  "options": [
+   {
+    "id": "A",
+    "text": "$N^{T}$MN is symmetric or skew symmetric, according as M is symmetric or skew symmetric."
+   },
+   {
+    "id": "B",
+    "text": "MN – NM is skew symmetric for all symmetric matrices M and N."
+   },
+   {
+    "id": "C",
+    "text": "MN is symmetric for all symmetric matrices M and N."
+   },
+   {
+    "id": "D",
+    "text": "(adj M)·(adj N) = adj(MN) for all invertible matrices M and N."
+   }
+  ],
+  "correct": [],
+  "answer": null,
+  "answerSpec": {
+   "kind": "none"
+  },
+  "solution": "<p>In case of option (A),</p>\n<p>${({N^T}MN)^T} = {N^T}{M^T}{({N^T})^T} = {N^T}{M^T}N$</p>\n<p>Now, ${N^T}{M^T}N = \\left\\{ \\matrix{   {N^T}MN,\\,when\\,{M^T} = M \\hfill \\cr     - {N^T}MN,\\,when\\,{M^T} =  - M \\hfill \\cr}  \\right.$</p>\n<p>$\\therefore$ $N^{T}$MN is symmetric or skew symmetric according as M is symmetric or skew symmetric.</p>\n<p>In case of option (B),</p>\n<p>${(MN - NM)^T} = {(MN)^T} - {(NM)^T}$</p>\n<p>$= {N^T}{M^T} - {M^T}{N^T}$</p>\n<p>$= NM - MN$ [$\\because$ ${M^T} = M,\\,{N^T} = N$]</p>\n<p>$=  - (MN - NM)$</p>\n<p>$\\therefore$ $MN - NM$ is skew symmetric matrix.</p>\n<p>In case of option (C),</p>\n<p>${(MN)^T} = {N^T}{M^T} = NM$ [$\\because$ ${M^T} = M,\\,{N^T} = N$]</p>\n<p>Now, MN cannot always be equal to NM</p>\n<p>$\\therefore$ MN is not symmetric matrix.</p>\n<p>In case of option (D),</p>\n<p>$(Adj\\,M)(Adj\\,N) = Adj(NM) \\ne Adj(MN)$</p>\n<p>Therefore, (C) and (D) are the correct options.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "0Gg98OAC092u8UdS": {
+  "id": "0Gg98OAC092u8UdS",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2013-paper-1-offline",
+  "paperTitle": "JEE Advanced 2013 Paper 1 Offline",
+  "year": 2013,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Vector Algebra",
+  "chapterId": "vector-algebra",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Scalar and Vector Triple Product",
+  "topicId": "scalar-and-vector-triple-product",
+  "concept": "Scalar and Vector Triple Product",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let $\\overrightarrow{\\mathrm{PR}}=3 \\hat{i}+\\hat{j}-2 \\hat{k}$ and $ \\overrightarrow{\\mathrm{SQ}}=\\hat{i}-3 \\hat{j}-4 \\hat{k}$ determine diagonals of a parallelogram $P Q R S$ and $\\overrightarrow{\\mathrm{PT}}=\\hat{i}+2 \\hat{j}+3 \\hat{k}$ be another vector. Then the volume of the parallelopiped determined by the vectors $\\overrightarrow{\\mathrm{PT}}, \\overrightarrow{\\mathrm{PQ}}$ and $\\overrightarrow{\\mathrm{PS}}$ is :",
+  "options": [
+   {
+    "id": "A",
+    "text": "5 units"
+   },
+   {
+    "id": "B",
+    "text": "20 units"
+   },
+   {
+    "id": "C",
+    "text": "10 units"
+   },
+   {
+    "id": "D",
+    "text": "30 units"
+   }
+  ],
+  "correct": [],
+  "answer": null,
+  "answerSpec": {
+   "kind": "none"
+  },
+  "solution": "<p>Given that $\\overrightarrow{\\mathrm{PR}} = 3 \\hat{i} + \\hat{j} - 2 \\hat{k}$ and $\\overrightarrow{\\mathrm{SQ}} = \\hat{i} - 3 \\hat{j} - 4 \\hat{k}$ are the diagonals of the parallelogram $PQRS$,</p>\n\n<img src=\"img/356dca06a2f3fd65ce26.webp\">\n\n<p>we have the following relationships:</p>\n\n<p>$ \\begin{aligned} \\overrightarrow{\\mathrm{PR}} &= \\overrightarrow{\\mathrm{PQ}} + \\overrightarrow{\\mathrm{QR}} \\\\ \\overrightarrow{\\mathrm{SQ}} &= \\overrightarrow{\\mathrm{PQ}} - \\overrightarrow{\\mathrm{PS}} \\\\ \\end{aligned} $</p>\n\n<p>Since $\\overrightarrow{\\mathrm{QR}} = \\overrightarrow{\\mathrm{PS}}$,</p>\n\n<p>$ \\overrightarrow{\\mathrm{PQ}} = \\frac{\\overrightarrow{\\mathrm{PR}} + \\overrightarrow{\\mathrm{SQ}}}{2} $</p>\n\n<p>and</p>\n\n<p>$ \\overrightarrow{\\mathrm{PS}} = \\frac{\\overrightarrow{\\mathrm{PR}} - \\overrightarrow{\\mathrm{SQ}}}{2}. $</p>\n\n<p>Substituting the values of $\\overrightarrow{\\mathrm{PR}}$ and $\\overrightarrow{\\mathrm{SQ}}$,</p>\n\n<p>$ \\begin{aligned} \\overrightarrow{\\mathrm{PQ}} &= \\frac{(3 \\hat{i} + \\hat{j} - 2 \\hat{k}) + (\\hat{i} - 3 \\hat{j} - 4 \\hat{k})}{2} \\\\ &= \\frac{4 \\hat{i} - 2 \\hat{j} - 6 \\hat{k}}{2} \\\\ &= 2 \\hat{i} - \\hat{j} - 3 \\hat{k}, \\end{aligned} $</p>\n\n<p>$ \\begin{aligned} \\overrightarrow{\\mathrm{PS}} &= \\frac{(3 \\hat{i} + \\hat{j} - 2 \\hat{k}) - (\\hat{i} - 3 \\hat{j} - 4 \\hat{k})}{2} \\\\ &= \\frac{2 \\hat{i} + 4 \\hat{j} + 2 \\hat{k}}{2} \\\\ &= \\hat{i} + 2 \\hat{j} + \\hat{k}. \\end{aligned} $</p>\n\n<p>Given $\\overrightarrow{\\mathrm{PT}} = \\hat{i} + 2 \\hat{j} + 3 \\hat{k}$,</p>\n\n<p>To find the volume $V$ of the parallelepiped formed by $\\overrightarrow{\\mathrm{PT}}, \\overrightarrow{\\mathrm{PQ}},$ and $\\overrightarrow{\\mathrm{PS}}$, we calculate the determinant of the following matrix:</p>\n\n<p>$ V = \\left| \\begin{array}{ccc} 1 & 2 & 3 \\\\ 2 & -1 & -3 \\\\ 1 & 2 & 1 \\end{array} \\right|. $</p>\n\n<p>Calculating this determinant:</p>\n\n<p>$ \\begin{aligned} V &= 1(-1 \\times 1 + 6) - 2(2 + 3) + 3(4 + 1) \\\\\\\\   &= 1 \\times 5 - 2 \\times 5 + 3 \\times 5 \\\\\\\\  &= 5 - 10 + 15\\\\\\\\   &= 10. \\end{aligned} $</p>\n\n<p>Thus, the volume of the parallelepiped is 10 units.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "XDsAok3i8x7hr5BH": {
+  "id": "XDsAok3i8x7hr5BH",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2013-paper-1-offline",
+  "paperTitle": "JEE Advanced 2013 Paper 1 Offline",
+  "year": 2013,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Trigonometric Functions & Equations",
+  "chapterId": "trigonometric-functions-and-equations",
+  "chapterGroup": "trigonometry",
+  "unit": "Trigonometry",
+  "topic": "Solving Trigonometric Equations",
+  "topicId": "solving-trigonometric-equations",
+  "concept": "Solving Trigonometric Equations",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let $f\\left( x \\right) = x\\sin \\,\\pi x,\\,x > 0.$ Then for all natural numbers $n,\\,f'\\left( x \\right)$ vanishes at ",
+  "options": [
+   {
+    "id": "A",
+    "text": "A unique point in the interval $\\left( {n,\\,n + {1 \\over 2}} \\right)$ "
+   },
+   {
+    "id": "B",
+    "text": "A unique point in the interval $\\left( {n + {1 \\over 2},n + 1} \\right)$ "
+   },
+   {
+    "id": "C",
+    "text": "A unique point in the interval $\\left( {n,\\,n + 1} \\right)$ "
+   },
+   {
+    "id": "D",
+    "text": "Two points in the interval $\\left( {n,\\,n + 1} \\right)$ "
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Given, ,$f(x)=x \\cdot \\sin \\pi x, x>0$</p>\n<p>$\\Rightarrow \\quad f^{\\prime}(x)=1 \\cdot \\sin \\pi x+x \\cdot \\pi \\cos \\pi x$</p>\n<p>Apply $f^{\\prime}(x)=0$</p>\n<p>$\\begin{aligned} & \\Rightarrow \\sin \\pi x+\\pi x \\cos \\pi x=0 \\\\ & \\Rightarrow \\sin \\pi x=-\\pi x \\cos \\pi x \\\\ & \\Rightarrow \\frac{\\sin \\pi x}{\\cos \\pi x}=-\\pi x \\\\ & \\Rightarrow \\tan \\pi x=-\\pi x \\end{aligned}$</p>\n<p>Draw the graph of $y=\\tan \\pi x$ and $y=-\\pi x$ for $x>0$</p>\n<p><img src=\"img/793373ceea02a8b82af7.webp\"></p>\n<p>It is clear that $y=\\tan \\pi x$ and $y=-\\pi x$ intersect at a unique point if $\\frac{1}{2} < x < 1$ as $\\frac{3}{2} < x < 2$ as $\\frac{5}{2} < x < 3$ or.....</p>\n<p>So, $y=\\tan \\pi x$ and $y=-\\pi x$ intersect at a unique point is $x \\in\\left(n+\\frac{1}{2}, n+1\\right)$ as $(n, n+1)$.</p>\n<p>Hints:</p>\n<p>The number of point of intersection of graphs of $y=f(x)$ and $y=g(x)$ is equal to the number of solution of $f(x)=g(x)$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "CCGV2AZuBEepNgwP": {
+  "id": "CCGV2AZuBEepNgwP",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2013-paper-1-offline",
+  "paperTitle": "JEE Advanced 2013 Paper 1 Offline",
+  "year": 2013,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Inverse Trigonometric Functions",
+  "chapterId": "inverse-trigonometric-functions",
+  "chapterGroup": "trigonometry",
+  "unit": "Trigonometry",
+  "topic": "Sum upto n-terms and Infinite Terms of Inverse Series",
+  "topicId": "sum-upto-n-terms-and-infinite-terms-of-inverse-series",
+  "concept": "Sum upto n-terms and Infinite Terms of Inverse Series",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "The value of $\\cot \\left( {\\sum\\limits_{n = 1}^{23} {{{\\cot }^{ - 1}}} \\left( {1 + \\sum\\limits_{k = 1}^n {2k} } \\right)} \\right)$   is",
+  "options": [
+   {
+    "id": "A",
+    "text": "${{23} \\over {25}}$ "
+   },
+   {
+    "id": "B",
+    "text": "${{25} \\over {23}}$ "
+   },
+   {
+    "id": "C",
+    "text": "${{23} \\over {24}}$"
+   },
+   {
+    "id": "D",
+    "text": "${{24} \\over {23}}$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$\\cot \\left( {\\sum\\limits_{n = 1}^{23} {{{\\cot }^{ - 1}}\\left( {1 + \\sum\\limits_{k = 1}^n {2k} } \\right)} } \\right)$</p>\n<p>$= \\cot \\left( {\\sum\\limits_{n = 1}^{23} {{{\\cot }^{ - 1}}\\left( {1 + 2 \\times {{n(n + 1)} \\over 2}} \\right)} } \\right)$</p>\n<p>$= \\cot \\left( {\\sum\\limits_{n = 1}^{23} {{{\\cot }^{ - 1}}(1 + n(n + 1))} } \\right)$</p>\n<p>$= \\cot \\left( {\\sum\\limits_{n = 1}^{23} {{{\\cot }^{ - 1}}\\left( {{{n(n + 1) + 1} \\over {(n + 1) - n}}} \\right)} } \\right)$</p>\n<p>$= \\cot \\left( {\\sum\\limits_{n = 1}^{23} {{{\\cot }^{ - 1}}n - {{\\cot }^{ - 1}}(n + 1)} } \\right)$</p>\n<p>$= \\cot (({\\cot ^{ - 1}}1 + {\\cot ^{ - 1}}2 + {\\cot ^{ - 1}}3 + .... + {\\cot ^{ - 1}}23) - ({\\cot ^{ - 1}}2 + {\\cot ^{ - 1}}3 + .... + {\\cot ^{ - 1}}23 + {\\cot ^{ - 1}}24))$</p>\n<p>$= \\cot ({\\cot ^{ - 1}}1 - {\\cot ^{ - 1}}24)$</p>\n<p>$= \\cot \\left( {{{\\cot }^{ - 1}}{{24 \\times 1 + 1} \\over {24 - 1}}} \\right) = {{25} \\over {23}}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "j6bE8GuS1hH49EoY": {
+  "id": "j6bE8GuS1hH49EoY",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2013-paper-1-offline",
+  "paperTitle": "JEE Advanced 2013 Paper 1 Offline",
+  "year": 2013,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Straight Lines and Pair of Straight Lines",
+  "chapterId": "straight-lines-and-pair-of-straight-lines",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Various Forms of Straight Line",
+  "topicId": "various-forms-of-straight-line",
+  "concept": "Various Forms of Straight Line",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "For $a > b > c > 0,$ the distance between $(1, 1)$ and the point of intersection of the lines $ax + by + c = 0$ and $bx + ay + c = 0$ is less than $\\left( {2\\sqrt 2 } \\right)$. Then ",
+  "options": [
+   {
+    "id": "A",
+    "text": "$a + b - c > 0$ "
+   },
+   {
+    "id": "B",
+    "text": "$a - b + c < 0$ "
+   },
+   {
+    "id": "C",
+    "text": "$a - b + c = > 0$ "
+   },
+   {
+    "id": "D",
+    "text": "$a + b - c < 0$ "
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Let P is the point of intersection of line $a x+b y +c=0$ and $b x+a y-c=0$</p>\n<p>$\\mathrm{P}=\\left(\\frac{-c}{a+b}, \\frac{-c}{a+b}\\right)$</p>\n<p>Given, the distance between $(1,1)$ and $P$ is less than $2 \\sqrt{2}$</p>\n<p>$\\begin{aligned} & \\therefore \\sqrt{\\left(1+\\frac{c}{a+b}\\right)^2+\\left(1+\\frac{c}{a+b}\\right)^2}<2 \\sqrt{2} \\\\ & \\Rightarrow \\sqrt{2}\\left|\\frac{a+b+c}{a+b}\\right|<2 \\sqrt{2} \\\\ & \\Rightarrow\\left|\\frac{a+b+c}{a+b}\\right|<2 \\\\ & \\therefore a>b>c>0 \\\\ & \\therefore \\frac{a+b+c}{a+b}<2 \\\\ & \\Rightarrow a+b+c<2 a+2 b \\\\ & \\Rightarrow a+b-c>0 \\end{aligned}$</p>\n<p>Hence, option (A) correct</p>\n<p>$\\therefore$ Given $a > b > c > 0$</p>\n<p>$\\therefore a-b$ is positive and c is also positive</p>\n<p>$\\Rightarrow a-b+c>0$</p>\n<p>Hence, option (C) is also true.</p>\n<p>Hints :</p>\n<p>Given, $a > b > c > 0$</p>\n<p>So, $a-b, a-c, b$ and $c$ all are positive</p>\n<p>$\\therefore \\quad a-b+c>0, a-c+b>0$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "IO6pAiMSiKhh9jPn": {
+  "id": "IO6pAiMSiKhh9jPn",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2013-paper-1-offline",
+  "paperTitle": "JEE Advanced 2013 Paper 1 Offline",
+  "year": 2013,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Definite Integration",
+  "chapterId": "definite-integration",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Properties of Definite Integration",
+  "topicId": "properties-of-definite-integration",
+  "concept": "Properties of Definite Integration",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let $f$ $:\\,\\,\\left[ {{1 \\over 2},1} \\right] \\to R$ (the set of all real number) be a positive, \n<br>non-constant and differentiable function such that \n<br>$f'\\left( x \\right) < 2f\\left( x \\right)$ and $f\\left( {{1 \\over 2}} \\right) = 1.$  Then the value of $\\int\\limits_{1/2}^1 {f\\left( x \\right)} \\,dx$ lies in the interval ",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\left( {2e - 1,2e} \\right)$ "
+   },
+   {
+    "id": "B",
+    "text": "$\\left( {e - 1,\\,2e - 1} \\right)$ "
+   },
+   {
+    "id": "C",
+    "text": "$\\left( {{{e - 1} \\over 2},e - 1} \\right)$ "
+   },
+   {
+    "id": "D",
+    "text": "$\\left( {0,{{e - 1} \\over 2}} \\right)$ "
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Given, $f(x)$ be a positive, non-constant and differentiable function and $f\\left(\\frac{1}{2}\\right)=1$.</p>\n<p>Also given $f^{\\prime}(x)<2 f(x)$</p>\n<p>$\\Rightarrow f^{\\prime}(x)-2 f(x)<0$</p>\n<p>Multiply both side by $e^{-2 x}$</p>\n<p>$\\begin{aligned} & \\Rightarrow e^{-2 x} f^{\\prime}(x)-2 e^{-2 x} f(x)<0 \\\\ & \\Rightarrow d\\left(e^{-2 x} f(x)\\right)<0 \\end{aligned}$</p>\n<p>Let $g(x)=e^{-2 x} f(x) \\forall x \\in\\left[\\frac{1}{2}, 1\\right]$</p>\n<p>$\\Rightarrow d(g(x))<0$</p>\n<p>Hence, $g(x)$ is a decreasing function in the Given, domain $x \\in\\left[\\frac{1}{2}, 1\\right]$</p>\n<p>$\\begin{aligned} & \\because \\quad g(x)< g\\left(\\frac{1}{2}\\right) \\\\ & \\Rightarrow e^{-2 x} f(x) < e^{-1} \\cdot f\\left(\\frac{1}{2}\\right) \\\\ & \\Rightarrow f(x) < e^{2 x-1} \\cdot 1 \\\\ & \\therefore \\quad f(x) \\text { is always positive } \\\\ & \\therefore \\quad 0 < f(x) < e^{2 x-1} \\\\ & \\Rightarrow 0 < \\int_{\\frac{1}{2}}^1 f(x) d x < \\int_{\\frac{1}{2}}^1 e^{2 x-1} d x \\\\ & \\Rightarrow 0 < \\int_{\\frac{1}{2}}^1 f(x) d x < \\left[\\frac{e^{2 x-1}}{2}\\right]_{\\frac{1}{2}}^1 \\\\ & \\Rightarrow 0 < \\int_{\\frac{1}{2}}^1 f(x) d x < \\frac{e-1}{2} \\\\ & \\Rightarrow \\int_{\\frac{1}{2}}^1 f(x) d x \\in\\left(0, \\frac{e-1}{2}\\right) \\end{aligned}$</p>\n<p>Hints:</p>\n<p>$\\Rightarrow$ (i) if $f(x)$ is a decreasing function for $x \\in[a, b]$, then $f(b) < f(x) < f(a)$</p>\n<p>(ii) Recall that $e^{-2 x} f^{\\prime}(x)-2 e^{-2 x} f(x)=d\\left(e^{-2 x} f(x)\\right)$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "CItJCN6Q16IxgNHP": {
+  "id": "CItJCN6Q16IxgNHP",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2013-paper-1-offline",
+  "paperTitle": "JEE Advanced 2013 Paper 1 Offline",
+  "year": 2013,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Application of Derivatives",
+  "chapterId": "application-of-derivatives",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Maxima and Minima",
+  "topicId": "maxima-and-minima",
+  "concept": "Maxima and Minima",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "A rectangular sheet of fixed perimeter with sides having their lengths in the ratio $8:15$ is converted into an open rectangular box by folding after removing squares of equal area from all four corners. If the total area of removed squares is $100$, the resulting box has maximum volume. Then the lengths of the vsides of the rectangular sheet are ",
+  "options": [
+   {
+    "id": "A",
+    "text": "$24$"
+   },
+   {
+    "id": "B",
+    "text": "$32$ "
+   },
+   {
+    "id": "C",
+    "text": "$45$ "
+   },
+   {
+    "id": "D",
+    "text": "$60$ "
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Let $a$ rectangular sheet with sides $15 a$ and $8 a$ and four squares of side length $b$ removing from each corners of the rectangular sheet</p>\n<p><img src=\"img/2fa179d248cdafe57530.webp\"></p>\n<p>Given, the perimeter of rectangular sheet is constant.</p>\n<p>$\\therefore 15 a+8 a=$ Constant</p>\n<p>$\\Rightarrow a$ is constant</p>\n<p>Let $V$ be the volume of open rectangular box</p>\n<p><img src=\"img/1d593ac1592bcaa5a30d.webp\"></p>\n<p>$\\begin{aligned} & \\Rightarrow \\quad \\mathrm{V}=(15 a-2 b) b(8 a-2 b) \\\\ & \\Rightarrow \\quad \\mathrm{V}=4 b^3-46 a b^2+120 a^2 b \\\\ & \\Rightarrow \\quad \\frac{d \\mathrm{~V}}{d b}=12 b^2-92 a b+120 a^2=0 \\\\ & \\Rightarrow \\quad \\frac{d \\mathrm{~V}}{d b}=4(3 b-5 a)(b-6 a)=0 \\\\ & \\Rightarrow \\quad b=\\frac{5 a}{3}, 6 a \\\\ \\end{aligned}$</p>\n<p>Now $\\frac{d^2 v}{d b^2}=24 b-92 a<0$ at $b=\\frac{5 a}{3}$</p>\n<p>So, $b=\\frac{5 a}{3}$ is the point of local maxima</p>\n<p>Given, the area of removed squares is 100</p>\n<p>$\\begin{aligned} & \\therefore & 4 b^2 & =100 \\\\ & \\Rightarrow & b^2 & =25 \\\\ & \\Rightarrow & \\left(\\frac{5 a}{3}\\right)^2 & =25 \\\\ & \\Rightarrow & a & =3 \\end{aligned}$</p>\n<p>Hence, the side length of the given rectangular sheet are $15 a=45$ and $8 a=24$.</p>\n<p>Hints:</p>\n<p>$\\Rightarrow$ If $x=x_0$ is the point of local maxima of a function $y=f(x)$, then $f^{\\prime}\\left(x_0\\right)=0$ and $f^{\\prime \\prime}\\left(x_0\\right)<0$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "sJeO2kQoUmmUQX5Y": {
+  "id": "sJeO2kQoUmmUQX5Y",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2013-paper-1-offline",
+  "paperTitle": "JEE Advanced 2013 Paper 1 Offline",
+  "year": 2013,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Trigonometric Functions & Equations",
+  "chapterId": "trigonometric-functions-and-equations",
+  "chapterGroup": "trigonometry",
+  "unit": "Trigonometry",
+  "topic": "Solving Trigonometric Equations",
+  "topicId": "solving-trigonometric-equations",
+  "concept": "Solving Trigonometric Equations",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "The number of points in $\\left( { - \\infty \\,\\infty } \\right),$ for which ${x^2} - x\\sin x - \\cos x = 0,$ is ",
+  "options": [
+   {
+    "id": "A",
+    "text": "6 "
+   },
+   {
+    "id": "B",
+    "text": "4 "
+   },
+   {
+    "id": "C",
+    "text": "2 "
+   },
+   {
+    "id": "D",
+    "text": "0 "
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$\\text { We know the graph of } y=x \\sin x \\text { is }$</p>\n<p><img src=\"img/f1d803d4e52641bdd03d.webp\"></p>\n<p>And the graph of $y=\\cos x$ is</p>\n<p><img src=\"img/1d7115d2c2102fd1aa7c.webp\"></p>\n<p>Now add the graph of $y=x \\sin x$ and $y=\\cos x$ and also draw the graph of $y=x^2$</p>\n<p><img src=\"img/7bf0248475bfda263e22.webp\"></p>\n<p>It is clear that the graph of $y=x^2$ and $y=x \\sin x +\\cos x$ intersect at two points</p>\n<p>$\\therefore$ The equation $x^2=x \\sin x+x$ satisfy for two values of $x$.</p>\n<p>Hints:</p>\n<p>(i) Recall the graph of $y=x \\sin x, y=\\cos x$ and $y=x^2$.</p>\n<p>(ii) Recall the method of addition of two graphs.</p>\n<p>(iii) The number of point of intersection of graphs of $y=f(x)$ and $y=g(x)$ is equal to the number of solution of $f(x)=g(x)$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "AHlovGUPUHgYC2Iv": {
+  "id": "AHlovGUPUHgYC2Iv",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2013-paper-1-offline",
+  "paperTitle": "JEE Advanced 2013 Paper 1 Offline",
+  "year": 2013,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Mathematical Induction and Binomial Theorem",
+  "chapterId": "mathematical-induction-and-binomial-theorem",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Problems Based on Binomial Co-Efficient and Collection of Binomial Co-Efficient",
+  "topicId": "problems-based-on-binomial-co-efficient-and-collection-of-binomial-co-efficient",
+  "concept": "Problems Based on Binomial Co-Efficient and Collection of Binomial Co-Efficient",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "The  coefficient of three consecutive terms of ${\\left( {1 + x} \\right)^{n + 5}}$ are in the ratio $5:10:14.$ Then $n$ =",
+  "options": [],
+  "correct": [],
+  "answer": "6",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 6
+  },
+  "solution": "<p>We know $(1+x)^{n+5}=\\sum_\\limits{r=0}^{n+5}{ }^{n+5} \\mathrm{C}_r \\cdot x^r$</p>\n<p>Given, the coefficients of three consecutive terms of $(1+x)^{n+5}$ are in the ratio $5: 10: 14$.</p>\n<p>$\\begin{aligned} & \\Rightarrow{ }^{n+5} \\mathrm{C}_r:{ }^{n+5} \\mathrm{C}_{r+1}:{ }^{n+5} \\mathrm{C}_{r+2}=5: 10: 14 \\\\ & \\Rightarrow \\frac{{ }^{n+5} \\mathrm{C}_{r+1}}{{ }^{n+5} \\mathrm{C}_r}=\\frac{10}{5} \\text { and } \\frac{{ }^{n+5} \\mathrm{C}_{r+2}}{{ }^{n+5} \\mathrm{C}_{r+1}}=\\frac{14}{10} \\\\ & \\Rightarrow{ }^{n+5} \\mathrm{C}_{r+1}=2 .{ }^{n+5} \\mathrm{C}_r \\text { and } 5 .{ }^{n+5} \\mathrm{C}_{r+2}=7 .{ }^{n+5} \\mathrm{C}_{r+1} \\end{aligned}$</p>\n<p>$\\Rightarrow {{\\left| \\!{\\underline {\\,   {n + 5} \\,}} \\right. } \\over {\\left| \\!{\\underline {\\,   {r + 1} \\,}} \\right. \\,\\left| \\!{\\underline {\\,   {n - r + 4} \\,}} \\right. }} = 2{{\\left| \\!{\\underline {\\,   {n + 5} \\,}} \\right. } \\over {\\left| \\!{\\underline {\\,   r \\,}} \\right. \\,\\left| \\!{\\underline {\\,   {n - r + 5} \\,}} \\right. }}$ and</p>\n<p>$\\,\\,\\,\\,\\,\\,\\,{{5\\left| \\!{\\underline {\\,   {n + 5} \\,}} \\right. } \\over {\\left| \\!{\\underline {\\,   {r + 2} \\,}} \\right. \\,\\left| \\!{\\underline {\\,   {n - r + 3} \\,}} \\right. }} = {{7\\left| \\!{\\underline {\\,   {n + 5} \\,}} \\right. } \\over {\\left| \\!{\\underline {\\,   {r + 1} \\,}} \\right. \\,\\left| \\!{\\underline {\\,   {n - r + 4} \\,}} \\right. }}$</p>\n<p>$\\begin{aligned} \\Rightarrow \\quad & \\frac{1}{r+1}=\\frac{2}{n-r+5} \\text { and } \\frac{5}{r+2}=\\frac{7}{n-r+4} \\\\ \\Rightarrow \\quad & n-r+5=2 r+2 \\text { and } \\\\ & 5 n-5 r+20=7 r+14 \\\\ \\Rightarrow \\quad & n=3 r-3=\\frac{12 r-6}{5} \\\\ \\Rightarrow \\quad & n=3(r-1) \\text { and } 15 r-15=12 r-6 \\\\ \\Rightarrow \\quad & r=3 \\text { and } n=6 \\\\ \\Rightarrow \\quad & n=6 \\end{aligned}$</p>\n<p>Hints :</p>\n<p>(i) Recall $(1+x)^m=\\sum_\\limits{r=1}^m{ }^m C_r \\cdot x^r$</p>\n<p>(ii) The coefficients of three consecutive terms $(1+x)^m$ are ${ }^m \\mathrm{C}_r,{ }^m \\mathrm{C}_{r+1},{ }^m \\mathrm{C}_{r+2}$.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "ITcoaTOffgsSZr8x": {
+  "id": "ITcoaTOffgsSZr8x",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2013-paper-1-offline",
+  "paperTitle": "JEE Advanced 2013 Paper 1 Offline",
+  "year": 2013,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Permutations and Combinations",
+  "chapterId": "permutations-and-combinations",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Number of Combinations",
+  "topicId": "number-of-combinations",
+  "concept": "Number of Combinations",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "Consider the set of eight vectors $V = \\left\\{ {a\\,\\hat i + b\\,\\hat j + c\\hat k:a,\\,b,\\,c\\, \\in \\left\\{ { - 1,\\,1} \\right\\}} \\right\\}$. Three non-coplanar vectors can be chosen from v in ${2^p}$ ways. Then p is ",
+  "options": [],
+  "correct": [],
+  "answer": "5",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 5
+  },
+  "solution": "<p>Given, the set of eight vectors</p>\n<p>$\\mathrm{V}=\\{a \\hat{i}+b \\hat{j}+c \\hat{k}: a, b, c \\in\\{-1,1\\}\\} .$</p>\n<p>Now, the eight vectors are $\\hat{i}+\\hat{j}+\\hat{k}, \\hat{i}+\\hat{j}-\\hat{k}$,</p>\n<p>$\\begin{aligned} & \\hat{i}-\\hat{j}+\\hat{k},-\\hat{i}+\\hat{j}+\\hat{k}, \\hat{i}-\\hat{j}-\\hat{k}, \\\\ & -\\hat{i}+\\hat{j}-\\hat{k},-\\hat{i}-\\hat{j}+\\hat{k} \\text { and }-\\hat{i}-\\hat{j}-\\hat{k} . \\end{aligned}$</p>\n<p>Here, $\\hat{i}+\\hat{j}+\\hat{k}$ and $-\\hat{i}-\\hat{j}-\\hat{k}, \\hat{i}+\\hat{j}-\\hat{k}$ and $-\\hat{i}-\\hat{j}+\\hat{k}, \\hat{i}-\\hat{j}+\\hat{k}$ and $-\\hat{i}+\\hat{j}-\\hat{k},-\\hat{i}+\\hat{j}+\\hat{k}$ and $\\hat{i}-\\hat{j}-\\hat{k}$ are collinear vectors.</p>\n<p>$\\begin{aligned} \\text{Let} \\quad & \\mathrm{S}_1=\\{\\hat{i}+\\hat{j}+\\hat{k},-\\hat{i}-\\hat{j}-\\hat{k}\\}, \\\\ & \\mathrm{S}_2=\\{\\hat{i}+\\hat{j}-\\hat{k},-\\hat{i}-\\hat{j}+\\hat{k}\\}, \\\\ & \\mathrm{S}_3=\\{\\hat{i}-\\hat{j}+\\hat{k},-\\hat{i}+\\hat{j}-\\hat{k}\\} \\text { and } \\\\ & \\mathrm{S}_4=\\{-\\hat{i}+\\hat{j}+\\hat{k}, \\hat{i}-\\hat{j}-\\hat{k}\\} \\end{aligned}$</p>\n<p>For the set of three non - coplanar vector, we have to select three set out of $\\mathrm{S}_1, \\mathrm{~S}_2, \\mathrm{~S}_3, \\mathrm{~S}_4$ and select one vector in every selected set of $\\mathrm{S_1, S_2}, \\mathrm{S}_3, \\mathrm{~S}_4$</p>\n<p>$\\begin{aligned} & \\Rightarrow{ }^4 C_3 \\cdot{ }^2 C_1 \\cdot{ }^2 C_1{ }^2 C_1=2^p \\\\ & \\Rightarrow \\quad 4.2 .2 .2=2^p \\\\ & \\Rightarrow \\quad 2^5=2^p \\\\ & \\Rightarrow \\quad p=5 \\\\ \\end{aligned}$</p>\n<p>Hints :</p>\n<p>Recall that $\\hat{i}+\\hat{j}+\\hat{k}$ and $-\\hat{i}-\\hat{j}-\\hat{k}, \\hat{i}+\\hat{j}-\\hat{k}$ and $-\\hat{i}-\\hat{j}+\\hat{k}, \\hat{i}-\\hat{j}+\\hat{k}$ and $-\\hat{i}+\\hat{j}-\\hat{k},-\\hat{i}+\\hat{j}+\\hat{k}$ and $\\hat{i}-\\hat{j}-\\hat{k}$ are collinear vectors.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "2UwaeUKodid1rZLa": {
+  "id": "2UwaeUKodid1rZLa",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2013-paper-1-offline",
+  "paperTitle": "JEE Advanced 2013 Paper 1 Offline",
+  "year": 2013,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Application of Integration",
+  "chapterId": "application-of-integration",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Area Bounded Between The Curves",
+  "topicId": "area-bounded-between-the-curves",
+  "concept": "Area Bounded Between The Curves",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "The area enclosed by the curves $y = \\sin x + {\\mathop{\\rm cosx}\\nolimits}$ and $y = \\left| {\\cos x - \\sin x} \\right|$ over the interval $\\left[ {0,{\\pi  \\over 2}} \\right]$ is ",
+  "options": [
+   {
+    "id": "A",
+    "text": "$4\\left( {\\sqrt 2  - 1} \\right)$ "
+   },
+   {
+    "id": "B",
+    "text": "$2\\sqrt 2 \\left( {\\sqrt 2  - 1} \\right)$ "
+   },
+   {
+    "id": "C",
+    "text": "$2\\left( {\\sqrt 2  + 1} \\right)$"
+   },
+   {
+    "id": "D",
+    "text": "$2\\sqrt 2 \\left( {\\sqrt 2  + 1} \\right)$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Draw the graph of $y=\\sin x+\\cos x$ and $y=|\\cos x-\\sin x|$</p>\n<p>$\\text { For } x \\in\\left[0, \\frac{\\pi}{2}\\right]$</p>\n<p><img src=\"img/b2dc1e9fb67b526fcaca.webp\"></p>\n<p>Let A be the area bounded by curves $y=\\sin x +\\cos x$ and $y=|\\cos x+\\sin x|$ for $x \\in\\left[0, \\frac{\\pi}{2}\\right]$</p>\n<p>$\\begin{aligned} \\mathrm{A} & =2 \\int_\\limits0^{\\frac{\\pi}{4}}((\\sin x+\\cos x)-(\\cos x-\\sin x)) d x \\\\ \\mathrm{~A} & =4 \\int_\\limits0^{\\frac{\\pi}{4}} \\sin x d x \\\\ \\Rightarrow \\mathrm{A} & =4[-\\cos x]_0^{\\frac{\\pi}{4}} \\\\ \\Rightarrow \\mathrm{A} & =4\\left[\\frac{-1}{\\sqrt{2}}+1\\right] \\\\ \\Rightarrow \\mathrm{A} & =2 \\sqrt{2}(\\sqrt{2}-1) \\text { sq. units } \\end{aligned}$</p>\n<p>Hints:</p>\n<p>(i) the area bounded by curves $y=f(x)$ and $y=g(x)$ and the lines $x=a$ and $x=b(b>a)$ is $\\int_\\limits a^b|f(x)-g(x)| d x$</p>\n<p>(ii) Recall the graph of $y=\\sin x+\\cos x$ and $y=\\cos x-\\sin x$</p>\n<p>(iii) Recall the graphical transformation $y=f (x)$ in to $y=|f(x)|$.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "zlkuUYD5GJLqGIyZ": {
+  "id": "zlkuUYD5GJLqGIyZ",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2013-paper-1-offline",
+  "paperTitle": "JEE Advanced 2013 Paper 1 Offline",
+  "year": 2013,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Ellipse",
+  "chapterId": "ellipse",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Tangent to Ellipse",
+  "topicId": "tangent-to-ellipse",
+  "concept": "Tangent to Ellipse",
+  "type": "integer",
+  "difficulty": "hard",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "A vertical line passing through the point $(h,0)$ intersects the ellipse ${{{x^2}} \\over 4} + {{{y^2}} \\over 3} = 1$ at the points $P$ and $Q$. Let the tangents to the ellipse at $P$ and $Q$ meet at the point $R$. If  $\\Delta \\left( h \\right)$$=$ area of the triangle $PQR$, ${{\\Delta _1}}$ $= \\mathop {\\max }\\limits_{1/2 \\le h \\le 1} \\Delta \\left( h \\right)$ and ${{\\Delta _2}}$ $= \\mathop {\\min }\\limits_{1/2 \\le h \\le 1} \\Delta \\left( h \\right)$, then ${8 \\over {\\sqrt 5 }}{\\Delta _1} - 8{\\Delta _2} =$",
+  "options": [],
+  "correct": [],
+  "answer": "9",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 9
+  },
+  "solution": "<p><img src=\"img/788970bfdfec6b00ca42.webp\"></p>\n<p>A vertical line passing through $(h, 0)$ is $x=h$ and this vertical line intersect the ellipse $\\frac{x^2}{4}+\\frac{y^2}{3}=1$ at P and Q.</p>\n<p>Put $x=h$ in the ellipse $\\frac{x^2}{4}+\\frac{y^2}{3}=1$</p>\n<p>$\\begin{aligned} & \\Rightarrow \\frac{h^2}{4}+\\frac{y^2}{3}=1 \\\\ & \\Rightarrow y= \\pm \\sqrt{3-\\frac{3 h^2}{4}} \\end{aligned}$</p>\n<p>So $\\mathrm{P}=\\left(h, \\sqrt{3-\\frac{3 h^2}{4}}\\right)$ and $\\mathrm{Q}=\\left(h,-\\sqrt{3-\\frac{3 h^2}{4}}\\right)$</p>\n<p>Equation of tangent of ellipse $\\frac{x^2}{4}+\\frac{y^2}{3}=1$ at P is</p>\n<p>$\\frac{h x}{4}+\\frac{y}{3} \\sqrt{3-\\frac{3 h^2}{4}}=1 \\quad \\text{... (i)}$</p>\n<p>Equation of tangent of ellipse $\\frac{x^2}{4}+\\frac{y^2}{3}=1$ at Q is</p>\n<p>$\\frac{h x}{4}-\\frac{y}{3} \\sqrt{3-\\frac{3 h^2}{4}}=1 \\quad \\text{... (ii)}$</p>\n<p>Given, $R$ is the point of intersection of tangents at $P$ and at $Q$.</p>\n<p>On solving the equations (i) and (ii)</p>\n<p>$\\Rightarrow \\quad \\mathrm{R}=\\left(\\frac{8}{h}, 0\\right)$</p>\n<p>Given, $\\Delta(h)=$ Area of $\\Delta \\mathrm{PQR}$</p>\n<p>$\\begin{aligned} \\Rightarrow \\quad \\Delta(h) & =\\frac{1}{2}\\left(\\frac{8}{h}-h\\right) \\cdot 2 \\sqrt{3-\\frac{3 h^2}{4}} \\\\ \\Rightarrow \\quad \\Delta(h) & =\\frac{\\sqrt{3}}{2}\\left(\\frac{8}{h}-h\\right) \\sqrt{4-h^2} \\\\ \\Rightarrow \\quad \\frac{d \\Delta(h)}{d h}= & \\frac{\\sqrt{3}}{2}\\left(\\frac{-8}{h^2}-1\\right) \\sqrt{4-h^2} +\\frac{\\sqrt{3}}{2}\\left(\\frac{8}{h}-h\\right) \\cdot \\frac{(-2 h)}{2 \\sqrt{4-h^2}} \\end{aligned}$</p>\n<p>$\\begin{aligned} \\Rightarrow \\quad \\frac{d \\Delta(h)}{d h}= & \\frac{-\\sqrt{3}}{2 \\sqrt{4-h^2}} \\\\ & {\\left[\\left(\\frac{8}{h^2}+1\\right)\\left(4-h^2\\right)+\\left(\\frac{8}{h}-h\\right) h\\right] } \\end{aligned}$</p>\n<p>$\\begin{aligned} & \\Rightarrow \\quad \\frac{d \\Delta(h)}{d h}=\\frac{-\\sqrt{3}}{2 \\sqrt{4-h^2}}\\left[\\frac{32}{h^2}-8+4-\\hbar^2+8-h^2\\right] \\\\ & \\Rightarrow \\quad \\frac{d \\Delta(h)}{d h}=\\frac{-\\sqrt{3}}{2 \\sqrt{4-h^2}}\\left[-2 h^2+\\frac{32}{h^2}+4\\right] \\\\ & \\Rightarrow \\quad \\frac{d \\Delta(h)}{d h}=\\frac{\\sqrt{3}}{h^2 \\sqrt{4-h^2}}\\left[h^4-2 h^2-16\\right] \\\\ & \\Rightarrow \\quad \\frac{d \\Delta(h)}{d h}=\\frac{\\sqrt{3}}{h^2 \\sqrt{4-h^2}}\\left[\\left(h^2-1\\right)^2-17\\right] \\end{aligned}$</p>\n<p>For, $\\frac{1}{2} \\leq h \\leq 1, \\quad \\frac{d \\Delta(h)}{d h}<0$</p>\n<p>$\\therefore \\quad \\Delta(h)$ is a decreasing function for $x \\in\\left[\\frac{1}{2}, 1\\right]$</p>\n<p>$\\Rightarrow \\Delta(1) \\leq \\Delta(h) \\leq \\Delta\\left(\\frac{1}{2}\\right)$</p>\n<p>Given $\\quad \\Delta_1=\\max _{\\frac{1}{2} \\leq h \\leq 1} \\Delta(h)$ and</p>\n<p>$\\begin{aligned} \\Delta_2 & =\\min _{\\frac{1}{2} \\leq h \\leq 1} \\Delta(h) \\\\ \\Rightarrow \\quad \\Delta_1 & =\\Delta\\left(\\frac{1}{2}\\right) \\text { and } \\Delta_2=\\Delta(1) \\\\ \\Rightarrow \\quad \\Delta_1 & =\\frac{\\sqrt{3}}{2}\\left(16-\\frac{1}{2}\\right) \\sqrt{4-\\frac{1}{4}} \\text { and } \\\\ \\Delta_2 & =\\frac{\\sqrt{3}}{2}(8-1) \\sqrt{4-1} \\\\ \\Rightarrow \\quad \\Delta_1 & =\\frac{\\sqrt{3}}{2} \\times \\frac{31}{2} \\times \\frac{\\sqrt{5} \\cdot \\sqrt{3}}{2} \\text { and } \\Delta_2=\\frac{21}{2} \\\\ \\Rightarrow \\quad \\frac{8 \\Delta_1}{\\sqrt{5}} & =93 \\text { and } 8 \\Delta_2=84 \\end{aligned}$</p>\n<p>$\\Rightarrow \\frac{8 \\Delta_1}{\\sqrt{5}}-8 \\Delta_2=9$</p>\n<p>Hints: </p>\n<p>(i) If $f(x)$ is a decreasing function in $x \\in[a, b]$, then $f(b) \\leq f(x) \\leq f(a)$</p>\n<p>(ii) If $\\left(x_1, y_1\\right)$ is a point on the curve $\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1$, then equation of tangent at $\\left(x_1, y_1\\right)$ is $\\frac{x x_1}{a^2}+\\frac{y y_1}{b^2}=1$.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ }
+}

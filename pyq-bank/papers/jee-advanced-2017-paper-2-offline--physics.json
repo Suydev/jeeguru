@@ -1,0 +1,704 @@
+{
+ "laTVuZ2Pk6uUJXs8": {
+  "id": "laTVuZ2Pk6uUJXs8",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2017-paper-2-offline",
+  "paperTitle": "JEE Advanced 2017 Paper 2 Offline",
+  "year": 2017,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Electrostatics",
+  "chapterId": "electrostatics",
+  "chapterGroup": "electricity",
+  "unit": "Electricity",
+  "topic": "Electric Flux and Gauss Law",
+  "topicId": "electric-flux-and-gauss-law",
+  "concept": "Electric Flux and Gauss Law",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "A point charge $+Q$ is placed just outside an imaginary hemispherical surface of radius $R$ as shown in the figure.  Which of the following statements is/are correct? \n<br><br><img src=\"img/cdf90fe47d0cb37b9cd1.webp\"> ",
+  "options": [
+   {
+    "id": "A",
+    "text": "The electric flux passing through the curved surface of the hemisphere is \n<br><br>$- {Q \\over {2{\\varepsilon _0}}}$ $\\left( {1 - {1 \\over {\\sqrt 2 }}} \\right)$ "
+   },
+   {
+    "id": "B",
+    "text": "Total flux through the curved and the flat surfaces is ${Q \\over {{\\varepsilon _0}}}$ "
+   },
+   {
+    "id": "C",
+    "text": "The component of the electric field normal to the flat surface is constant over the surface "
+   },
+   {
+    "id": "D",
+    "text": "The circumference of the flat surface is an equipotential "
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Since charge $Q$ is outside the hemispherical surface, the net flux passing through the curved surface of hemispherical surface and flat surface is zero.</p>\n<p><img src=\"img/b54d6745450bc97b36c1.webp\"></p>\n<p>Therefore,</p>\n<p>$\\phi$_{curved} + $\\phi$_{flat} = 0 ....... (1)</p>\n<p>Hence, option (B) is incorrect.</p>\n<p>Now,</p>\n<p>${\\phi _{flat}} = \\int {\\overrightarrow E .\\,d\\overrightarrow A  = \\int {EdA\\cos \\theta } }$</p>\n<p>and $E = {1 \\over {4\\pi {\\varepsilon _0}}}{Q \\over {{{(\\sqrt {{R^2} + {r^2}} )}^2}}} = {1 \\over {4\\pi {\\varepsilon _0}}}{Q \\over {({R^2} + {r^2})}}$</p>\n<p>Also,</p>\n<p>$\\cos \\theta  = {R \\over {\\sqrt {{R^2} + {r^2}} }}$</p>\n<p>and</p>\n<p>$A = 2\\pi r \\Rightarrow dA = 2\\pi rdr$</p>\n<p>Therefore,</p>\n<p>${\\phi _{flat}} = \\int\\limits_0^R {{1 \\over {4\\pi {\\varepsilon _0}}}{Q \\over {{R^2} + {r^2}}}2\\pi rdr{R \\over {\\sqrt {{R^2} + {r^2}} }}}$</p>\n<p>${\\phi _{flat}} = {{QR} \\over {2{\\varepsilon _0}}}\\int\\limits_0^R {{{rdr} \\over {{{({R^2} + {r^2})}^{3/2}}}}}$</p>\n<p>Substituting $R^{2}$ + $r^{2}$ = t, we get</p>\n<p>$2rdr = dt$</p>\n<p>$\\Rightarrow {\\phi _{flat}} = {{QR} \\over {2{\\varepsilon _0}}}\\int\\limits_0^R {{{dt} \\over 2}{1 \\over {{t^{3/2}}}} = {{QR} \\over {2{\\varepsilon _0}}}\\left[ {{1 \\over 2}{{{t^{ - 1/2}}} \\over { - 1/2}}} \\right]_0^R}$</p>\n<p>Substituting $t = {R^2} + {r^2}$, we get</p>\n<p>${\\phi _{flat}} = {{QR} \\over {2{\\varepsilon _0}}}\\left[ {{1 \\over 2}{{{{({R^2} + {r^2})}^{ - 1/2}}} \\over { - 1/2}}} \\right]_0^R$</p>\n<p>$= {{QR} \\over {2{\\varepsilon _0}}}\\left[ {{{ - 1} \\over {\\sqrt {{R^2} + {r^2}} }}} \\right]_0^R = {{QR} \\over {2{\\varepsilon _0}}}\\left( {{{ - 1} \\over {\\sqrt {{R^2} + {R^2}} }} + {1 \\over {\\sqrt {{R^2}} }}} \\right)$</p>\n<p>$= {{QR} \\over {2{\\varepsilon _0}}}\\left( {{{ - 1} \\over {\\sqrt {2{R^2}} }} + {1 \\over {\\sqrt {{R^2}} }}} \\right) = {{QR} \\over {2{\\varepsilon _0}}}\\left( {{{ - 1} \\over {\\sqrt 2 R}} + {1 \\over R}} \\right)$</p>\n<p>$= {{QR} \\over {2{\\varepsilon _0}}}{1 \\over R}\\left( {{{ - 1} \\over {\\sqrt 2 }} + 1} \\right) = {Q \\over {2{\\varepsilon _0}}}\\left( {{{ - 1} \\over {\\sqrt 2 }} + 1} \\right)$</p>\n<p>Using Eq. (1), we get</p>\n<p>${\\phi _{curved}} =  - {\\phi _{flat}} =  - {Q \\over {2{\\varepsilon _0}}}\\left( {{{ - 1} \\over {\\sqrt 2 }} + 1} \\right) =  - {Q \\over {2{\\varepsilon _0}}}\\left( {1 - {1 \\over {\\sqrt 2 }}} \\right)$</p>\n<p>Hence, option (A) is correct.</p>\n<p>The potential at any point on the circumference of the flat surface is ${1 \\over {4\\pi {\\varepsilon _0}}}{Q \\over {\\sqrt 2 R}}$.</p>\n<p>Thus, the circumference of flat surface is equipotential.</p>\n<p></p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "88dK1uZPxDLqBmxh": {
+  "id": "88dK1uZPxDLqBmxh",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2017-paper-2-offline",
+  "paperTitle": "JEE Advanced 2017 Paper 2 Offline",
+  "year": 2017,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Motion",
+  "chapterId": "motion",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Variable Acceleration",
+  "topicId": "variable-acceleration",
+  "concept": "Variable Acceleration",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Consider an expanding sphere of instantaneous radius $R$ whose total mass remains constant. The expansion is such that the instantaneous density $\\rho$ remains uniform throughout the volume. The rate of fractional change in density $\\left( {{1 \\over \\rho }  {{d\\rho } \\over {dt}}} \\right)$ is constant. The velocity $v$ of any point on the surface of the expanding sphere is proportional to ",
+  "options": [
+   {
+    "id": "A",
+    "text": "$R$ "
+   },
+   {
+    "id": "B",
+    "text": "${R^3}$ "
+   },
+   {
+    "id": "C",
+    "text": "${1 \\over R}$ "
+   },
+   {
+    "id": "D",
+    "text": "${R^{2/3}}$ "
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Density $\\rho  = {{mass\\,(m)} \\over {volume\\,(V)}}$</p>\n<p>Volume of sphere $= {4 \\over 3}\\pi {R^3} \\Rightarrow \\rho  = {m \\over {{4 \\over 3}\\pi {R^3}}} = {{3m} \\over {4\\pi {R^3}}}$</p>\n<p>Rearranging it we get</p>\n<p>$\\rho {R^2} = {3 \\over {4\\pi }}m$</p>\n<p>It is given that mas m remains constant. Let the constant be k. Therefore,</p>\n<p>$\\rho {R^3} = k$</p>\n<p>Differentiating it w.r.t. time, we get</p>\n<p>${d \\over {dt}}(\\rho {R^3}) = 0$ (Since, differentiation of constant is zero)</p>\n<p>${R^3}{{d\\rho } \\over {dt}} + 3{R^2}\\rho {{dR} \\over {dt}} = 0$</p>\n<p>Now ${{dR} \\over {dt}}$, that is, rate of change of radius is equal to velocity. Therefore,</p>\n<p>${R^3}{{d\\rho } \\over {dt}} + 3{R^2}\\rho v = 0 \\Rightarrow 3{R^2}\\rho v =  - {R^3}{{d\\rho } \\over {dt}}$</p>\n<p>$\\Rightarrow v = {{ - 1} \\over 3}{{{R^3}} \\over {{R^2}}}{1 \\over \\rho }{{d\\rho } \\over {dt}} = {{ - 1R} \\over 3}{1 \\over \\rho }{{d\\rho } \\over {dt}}$</p>\n<p>It is given that rate of fractional change in density $\\left( {{1 \\over \\rho }{{d\\rho } \\over {dt}}} \\right)$ is constant. Thus,</p>\n<p>v $\\propto$ R</p>\n<p>Thus velocity of any point on surface of expanding sphere is proportional to R.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1kz186g2a": {
+  "id": "1kz186g2a",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2017-paper-2-offline",
+  "paperTitle": "JEE Advanced 2017 Paper 2 Offline",
+  "year": 2017,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Capacitor",
+  "chapterId": "capacitor",
+  "chapterGroup": "electricity",
+  "unit": "Electricity",
+  "topic": "RC Circuit",
+  "topicId": "rc-circuit",
+  "concept": "RC Circuit",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "In Process 2, total energy dissipated across the resistance $E_{D}$ is",
+  "options": [
+   {
+    "id": "A",
+    "text": "${E_D} = {1 \\over 3}\\left( {{1 \\over 2}CV_0^2} \\right)$"
+   },
+   {
+    "id": "B",
+    "text": "${E_D} = 3\\left( {{1 \\over 2}CV_0^2} \\right)$"
+   },
+   {
+    "id": "C",
+    "text": "${E_D} = 3CV_0^2$"
+   },
+   {
+    "id": "D",
+    "text": "${E_D} = {1 \\over 2}CV_0^2$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Process 1 :<br/><br/>Voltage is set to $V_{0}$/3<br/><br/>Charge supplied = ${{C{V_0}} \\over 3}$<br/><br/>Energy supplied = ${{{V_0}} \\over 3} \\times {{C{V_0}} \\over 3} = {{CV_0^2} \\over 9}$<br/><br/>Process 2 :<br/><br/>Voltage is raised to $2V_{0}$/3<br/><br/>additional charge supplied = ${{2{V_0}C} \\over 3} - {{{V_0}C} \\over 3} = {{C{V_0}} \\over 3}$<br/><br/>Energy supplied = ${{2{V_0}} \\over 3} \\times {{C{V_0}} \\over 3} = {{2CV_0^2} \\over 9}$<br/><br/>Process 3 :<br/><br/>Voltage is raised to $V_{0}$<br/><br/>additional charge supplied = ${V_0}C - {{2{V_0}C} \\over 3} = {{C{V_0}} \\over 3}$<br/><br/>Energy supplied = ${V_0} \\times {{C{V_0}} \\over 3} = {{CV_0^2} \\over 3}$<br/><br/>Total energy supplied to circuit = ${{CV_0^2} \\over 9} + {{2CV_0^2} \\over 9} + {{CV_0^2} \\over 3}$<br/><br/>$= {6 \\over 9}CV_0^2 = {2 \\over 3}CV_0^2$<br/><br/>Final energy stored in capacitor = ${1 \\over 2}CV_0^2$<br/><br/>Therefore,<br/><br/>Energy dissipated $E_{D}$ = Energy supplied $-$ Energy stored<br/><br/>$= {2 \\over 3}CV_0^2 - {1 \\over 2}CV_0^2$<br/><br/>$= {{4CV_0^2 - 3CV_0^2} \\over 6} = {1 \\over 6}CV_0^2$<br/><br/>$= {1 \\over 3}\\left( {{1 \\over 2}CV_0^2} \\right)$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1kz18m6e9": {
+  "id": "1kz18m6e9",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2017-paper-2-offline",
+  "paperTitle": "JEE Advanced 2017 Paper 2 Offline",
+  "year": 2017,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Rotational Motion",
+  "chapterId": "rotational-motion",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Moment of Inertia",
+  "topicId": "moment-of-inertia",
+  "concept": "Moment of Inertia",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "The total kinetic energy of the ring is ",
+  "options": [
+   {
+    "id": "A",
+    "text": "$M\\omega _0^2{(R - r)^2}$"
+   },
+   {
+    "id": "B",
+    "text": "${1 \\over 2}M\\omega _0^2{(R - r)^2}$"
+   },
+   {
+    "id": "C",
+    "text": "$M\\omega _0^2{R^2}$"
+   },
+   {
+    "id": "D",
+    "text": "${1 \\over 2}M\\omega _0^2[{(R - r)^2} + {R^2}]$"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Let P be the contact point of the finger and the ring. The point P revolves with an angular velocity $\\omega$_{0} in a circle of radius $r$ centred at the point O (see figure). The contact point P, the centre O and the centre of the ring C are in a straight line because P is common to both the circles (i.e., circular trajectory and circular ring). Thus, the line CP will have same angular velocity as the line OP i.e., angular velocity of the line CP (or the ring) is $\\omega$_{0}.<br><br> <img src=\"img/5ad4d3c7df7e0ca67d9c.webp\"> <br>The velocity of the finger at the point P is $\\omega$_{0}r tangential to the circle in which it revolves. The ring rolls without slipping. Thus, velocity of the ring at the point P is also $\\omega$_{0}r tangential to the circle in which the finger revolves. Let velocity of C be $v_{cm}$. Since P and C lie on the ring (a rigid body), the velocities of C and P are related by ${\\overrightarrow v _C} = {\\overrightarrow v _P} + \\overrightarrow \\omega   \\times \\overrightarrow {PC}$ which gives<br><br>$v_{cm}$ = $\\omega$_{0}(R $-$ r).<br><br>The ring rotates with an angular velocity $\\omega$ = $\\omega$_{0} and its centre of mass translates with a velocity $v$_{cm} = $\\omega$_{0}(R $-$ r). Thus, kinetic energy of the ring is given by<br><br>$K = {1 \\over 2}Mv_{cm}^2 + {1 \\over 2}{I_{cm}}{\\omega ^2}$<br><br>$= {1 \\over 2}M\\omega _0^2{(R - r)^2} + {1 \\over 2}M{R^2}\\omega _0^2$<br><br>$= {1 \\over 2}M\\omega _0^2[{(R - r)^2} + {R^2}]$.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "kVjEmcKaei1UcKCr": {
+  "id": "kVjEmcKaei1UcKCr",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2017-paper-2-offline",
+  "paperTitle": "JEE Advanced 2017 Paper 2 Offline",
+  "year": 2017,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Rotational Motion",
+  "chapterId": "rotational-motion",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Combined Translational and Rotational Motion",
+  "topicId": "combined-translational-and-rotational-motion",
+  "concept": "Combined Translational and Rotational Motion",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Consider regular polygons with number of sides $n=3,4,5....$ as shown in the figure. The center of mass of all the polygons is at height $h$ from the ground. They roll on a horizontal surface about the leading vertex without slipping and sliding as depicted. The maximum increase in height of the locus of the center of mass  for each polygon is $\\Delta$. Then $\\Delta$ depends on $n$ and $h$ as \n<br><br><img src=\"img/c94b16dccad999167bc4.webp\"> ",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\Delta  = h{\\sin ^2}\\left( {{\\pi  \\over n}} \\right)$  "
+   },
+   {
+    "id": "B",
+    "text": "$\\Delta  = h\\left( {{1 \\over {\\cos \\left( {{\\pi  \\over n}} \\right)}} - 1} \\right)$ "
+   },
+   {
+    "id": "C",
+    "text": "$\\Delta  = h\\sin \\left( {{{2\\pi } \\over n}} \\right)$ "
+   },
+   {
+    "id": "D",
+    "text": "$\\Delta  = h\\,{\\tan ^2}\\left( {{\\pi  \\over {2n}}} \\right)$ "
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Let n be the number of sides of a regular polygon. By symmetry, its centre of mass $O$ will be equidistant from each vertex i.e., it lies at the centre of the circumscribed circle. Let r be the radius of circumscribed circle and h be the perpendicular distance of O from any side (see figure). The angle subtended by any side on the centre O is 2$\\pi$/n and $\\angle $PON = $\\pi$/n.</p>\n<p><img src=\"img/fc580f415c0dc3622cce.webp\"></p>\n<p>When polygon rolls about the vertex P (without slipping or sliding), the point O moves in a circle of radius $r$ centred at P. The point O reaches the maximum height (point O' in the figure) when PO' is perpendicular to PQ. Thus, the maximum increase in height of the locus of the centre of mass $O$ is given by</p>\n<p>$\\Delta  = r - h = {h \\over {\\cos (\\pi /n)}} - h = h\\left( {{1 \\over {\\cos (\\pi /n)}} - 1} \\right)$.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "rsNpxFO9Xbdn6l38": {
+  "id": "rsNpxFO9Xbdn6l38",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2017-paper-2-offline",
+  "paperTitle": "JEE Advanced 2017 Paper 2 Offline",
+  "year": 2017,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Dual Nature of Radiation",
+  "chapterId": "dual-nature-of-radiation",
+  "chapterGroup": "modern-physics",
+  "unit": "Modern Physics",
+  "topic": "Photoelectric Effect",
+  "topicId": "photoelectric-effect",
+  "concept": "Photoelectric Effect",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "A photoelectric material having work-function ${\\phi _0}$ is illuminated with light of wavelength $\\lambda \\left( {\\lambda  < {{he} \\over {{\\phi _0}}}} \\right).$ The fastest photoelectron has a de-Broglic wavelength ${\\lambda _d}.$ A change in wavelength of the incident light by $\\Delta \\lambda$ result in a change $\\Delta {\\lambda _d}$ in ${\\lambda _d}.$ Then the ratio $\\Delta {\\lambda _d}/\\Delta \\lambda$ is proportional to ",
+  "options": [
+   {
+    "id": "A",
+    "text": "${\\lambda _d}/\\lambda$ "
+   },
+   {
+    "id": "B",
+    "text": "$\\lambda _d^2/{\\lambda ^2}$ "
+   },
+   {
+    "id": "C",
+    "text": "$\\lambda _d^3/\\lambda$ "
+   },
+   {
+    "id": "D",
+    "text": "$\\lambda _d^3/{\\lambda ^2}$ "
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Here, $\\lambda$ is the wavelength of incident light and $\\lambda$_{d} is the de Broglie wavelength of the fastest photoelectron. The fastest ejected photoelectron has the maximum kinetic energy which is given by</p>\n<p>${K_{\\max }} = {{hc} \\over \\lambda } - {\\phi _0}$ .....(1)</p>\n<p>The de Broglie wavelength of the photoelectron having kinetic energy ${K_{\\max }} = {{{p^2}} \\over {2m}}$ is given by</p>\n<p>${\\lambda _d} = {h \\over p} = {h \\over {\\sqrt {2m{K_{\\max }}} }}$ ..... (2)</p>\n<p>where m is the mass of the electron and p is its linear momentum. Eliminate $K_{max}$ from equations (1) and (2) to get</p>\n<p>${{{h^2}} \\over {2m\\lambda _d^2}} = {{hc} \\over \\lambda } - {\\phi _0}$ ...... (3)</p>\n<p>Differentiate equation (3) to get</p>\n<p>$( - 2){{{h^2}} \\over {2m\\lambda _d^3}}\\Delta {\\lambda _d} = ( - 1){{hc} \\over {{\\lambda ^2}}}\\Delta \\lambda$,</p>\n<p>which gives</p>\n<p>${{\\Delta {\\lambda _d}} \\over {\\Delta \\lambda }} = {{mc} \\over h}{{\\lambda _d^3} \\over {{\\lambda ^2}}}$.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1kz18utk8": {
+  "id": "1kz18utk8",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2017-paper-2-offline",
+  "paperTitle": "JEE Advanced 2017 Paper 2 Offline",
+  "year": 2017,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Rotational Motion",
+  "chapterId": "rotational-motion",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Combined Translational and Rotational Motion",
+  "topicId": "combined-translational-and-rotational-motion",
+  "concept": "Combined Translational and Rotational Motion",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "The minimum value of $\\omega$_{0} below which the ring will drop down is",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\sqrt {{g \\over {2\\mu (R - r)}}}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\sqrt {{{3g} \\over {2\\mu (R - r)}}}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\sqrt {{g \\over {\\mu (R - r)}}}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\sqrt {{{2g} \\over {\\mu (R - r)}}}$"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Let the ring makes an angle $\\alpha$ with the horizontal and the finger makes an angle $\\beta$ with the vertical (see figure). The forces acting on the ring are its weight mg at the centre C, normal reaction N and the frictional force $f$ at the contact point P. Resolve the forces in the horizontal and the vertical directions. The centre of mass $C$ rotates with an angular velocity $\\omega$_{0} in a horizontal circle of radius (R $-$ r) cos $\\alpha$ centred at O. Apply Newton's second law in the horizontal and the vertical directions to get<br><br>$f\\cos \\beta  - N\\sin \\beta  - Mg = 0$ ..... (1)<br><br>$N\\cos \\beta  + f\\sin \\beta  = M\\omega _0^2(R - r)\\cos \\alpha$ .... (2)<br><br> <img src=\"img/a323b5644f1f35c30bcc.webp\"> <br>The minimum value of $\\omega$_{0} occurs when the frictional force attains its limiting value i.e.,<br><br>$f = \\mu N$....... (3)<br><br>Eliminate f and N from equations (1) - (3) to get<br><br>${\\omega _{0,\\,\\min }} = {\\left[ {{{(\\cos \\beta  + \\mu \\sin \\beta )g} \\over {(\\mu \\cos \\beta  - \\sin \\beta )(R - r)\\cos \\alpha }}} \\right]^{1/2}}$<br><br>$\\approx {\\left[ {{g \\over {\\mu (R - r)}}} \\right]^{1/2}}$ ($\\because$ $\\alpha$ = 0 and $\\beta$ = 0).",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "JzrnhzuTIFo3pVEx": {
+  "id": "JzrnhzuTIFo3pVEx",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2017-paper-2-offline",
+  "paperTitle": "JEE Advanced 2017 Paper 2 Offline",
+  "year": 2017,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Motion",
+  "chapterId": "motion",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Graph Based Problem",
+  "topicId": "graph-based-problem",
+  "concept": "Graph Based Problem",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Three vectors $\\overrightarrow P ,\\overrightarrow Q$ and $\\overrightarrow R$  are shown in the figure. Let $S$ be any point on the vector $\\overrightarrow R .$ The distance between the points $P$ and $S$ is $b\\left| {\\overrightarrow R } \\right|.$ The general relation among vectors $\\overrightarrow P ,\\overrightarrow Q$ and $\\overrightarrow S$ is :\n<br><br><img src=\"img/b1cefb1a914916b43fd8.webp\">",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\overrightarrow S  = \\left( {1 - b} \\right)\\overrightarrow P  + b\\overrightarrow Q$ "
+   },
+   {
+    "id": "B",
+    "text": "$\\overrightarrow S  = \\left( {b - 1} \\right)\\overrightarrow P  + b\\overrightarrow Q$ "
+   },
+   {
+    "id": "C",
+    "text": "$\\overrightarrow S  = \\left( {1 - {b^2}} \\right)\\overrightarrow P  + b\\overrightarrow Q$ "
+   },
+   {
+    "id": "D",
+    "text": "$\\overrightarrow S  = \\left( {1 - b} \\right)\\overrightarrow P  + {b^2}\\overrightarrow Q$ "
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>From figure we can write</p>\n<p>$\\overrightarrow P  = b\\overrightarrow R  = \\overrightarrow S$</p>\n<p><img src=\"img/65c44d4d02d721d2176c.webp\"></p>\n<p>It is given that $\\overrightarrow R  = \\overrightarrow Q  - \\overrightarrow P$. Put in above equation we get</p>\n<p>$\\overrightarrow P  + b(\\overrightarrow Q  - \\overrightarrow P ) = \\overrightarrow S  \\Rightarrow \\overrightarrow P  + b\\overrightarrow Q  - b\\overrightarrow P  = \\overrightarrow S$</p>\n<p>$\\Rightarrow \\overrightarrow S  = \\overrightarrow P (1 - \\overrightarrow b ) + b\\overrightarrow Q$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "B7RqWVXy1AXhtvh2": {
+  "id": "B7RqWVXy1AXhtvh2",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2017-paper-2-offline",
+  "paperTitle": "JEE Advanced 2017 Paper 2 Offline",
+  "year": 2017,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Magnetism",
+  "chapterId": "magnetism",
+  "chapterGroup": "electricity",
+  "unit": "Electricity",
+  "topic": "Biot-Savart's Law and Magnetic Field Due to Current Carrying Wire",
+  "topicId": "biot-savarts-law-and-magnetic-field-due-to-current-carrying-wire",
+  "concept": "Biot-Savart's Law and Magnetic Field Due to Current Carrying Wire",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "A symmetric star shaped conducting wire loop is carrying a steady state current ${\\rm I}$ as shown in the figure. The distance between the diametrically opposite vertices of the star is $4a.$ The magnitude of the magnetic field at the center of the loop is \n<br><br><img src=\"img/9b246077356b3c6931bb.webp\"> ",
+  "options": [
+   {
+    "id": "A",
+    "text": "${{{\\mu _0}1} \\over {4\\pi a}}6\\left[ {\\sqrt 3  - 1} \\right]$ "
+   },
+   {
+    "id": "B",
+    "text": "${{{\\mu _0}1} \\over {4\\pi a}}6\\left[ {\\sqrt 3  + 1} \\right]$ "
+   },
+   {
+    "id": "C",
+    "text": "${{{\\mu _0}1} \\over {4\\pi a}}3\\left[ {\\sqrt 3  - 1} \\right]$ "
+   },
+   {
+    "id": "D",
+    "text": "${{{\\mu _0}1} \\over {4\\pi a}}3\\left[ {2 - \\sqrt 3 } \\right]$ "
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>The star shape is composed of 12 wires. Thus, the total magnetic field at centre is 12 times of magnetic field due to one wire.</p>\n<p><img src=\"img/f2370bc1fb58987c2e87.webp\"></p>\n<p>Let us first calculate the magnetic field due to element AB. Perpendicular distance of centre O from element AB, OP = a</p>\n<p>Angle subtended by centre at element are $\\theta$_{1} = 30$^\\circ$, $\\theta$_{2} = 60$^\\circ$ as shown in figure.</p>\n<p>$\\therefore$ $\\overrightarrow B  = {{{\\mu _0}I} \\over {4\\pi a}}(\\cos 30^\\circ  - \\cos 60^\\circ ) \\odot$</p>\n<p>$= {{{\\mu _0}I} \\over {4\\pi a}}\\left( {{{\\sqrt 3 } \\over 2} - {1 \\over 2}} \\right) \\odot  = {{{\\mu _0}I} \\over {8\\pi a}}(\\sqrt 3  - 1) \\odot$</p>\n<p>Since the direction of magnetic field due to each element side is out of the paper</p>\n<p>$\\therefore$ Net magnetic field at O $= 12 \\times {{{\\mu _0}I} \\over {8\\pi a}}(\\sqrt 3  - 1)$</p>\n<p>$= {{{\\mu _0}I} \\over {4\\pi a}}6(\\sqrt 3  - 1)$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1kz16y3j7": {
+  "id": "1kz16y3j7",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2017-paper-2-offline",
+  "paperTitle": "JEE Advanced 2017 Paper 2 Offline",
+  "year": 2017,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Rotational Motion",
+  "chapterId": "rotational-motion",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Torque",
+  "topicId": "torque",
+  "concept": "Torque",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "A wheel of radius $R$ and mass $M$ is placed at the bottom of a fixed step of height R as shown in the figure. A constant force is continuously applied on the surface of the wheel so that it just climbs the step without slipping. Consider the torque $\\tau$ about an axis normal to the plane of the paper passing through the point Q. Which of the following options is/are correct?<br><br> <img src=\"img/ed1b7abaaf8a8910440e.webp\">",
+  "options": [
+   {
+    "id": "A",
+    "text": "If the force is applied normal to the circumference at point P, then $\\tau$ is zero"
+   },
+   {
+    "id": "B",
+    "text": "If the force is applied tangentially at point S, then $\\tau$ $\\ne$ 0 but the wheel never climbs the step"
+   },
+   {
+    "id": "C",
+    "text": "If the force is applied at point P tangentially, then $\\tau$ decreases continuously as the wheel climbs"
+   },
+   {
+    "id": "D",
+    "text": "If the force is applied normal to the circumference at point X, then $\\tau$ is constant"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<img src=\"img/e35926aeb71e7d73eb1a.webp\"> <br>(a) If force is applied normal to surface at P, then line of action of force will pass from Q and thus $\\tau$ = 0.<br><br>(b) Wheel can climb.<br><br>(c) $\\tau$ = F(2Rcos $\\theta$) $-$ mgRcos $\\theta$<br><br>$\\Rightarrow$ $\\tau$ $\\propto$ cos $\\theta$<br><br> <img src=\"img/c7b21e26adbcd109ca43.webp\"><br>Hence, as $\\theta$ increases, $\\tau$ decreases. So its correct.<br><br>(d) <img src=\"img/667aa136692fd1871e31.webp\"> <br>$\\tau$ = $Fr_{\\bot}$ $-$ mgcos $\\theta$ ; $\\tau$ increases with $\\theta$.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1kz17lg67": {
+  "id": "1kz17lg67",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2017-paper-2-offline",
+  "paperTitle": "JEE Advanced 2017 Paper 2 Offline",
+  "year": 2017,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Electromagnetic Induction",
+  "chapterId": "electromagnetic-induction",
+  "chapterGroup": "electricity",
+  "unit": "Electricity",
+  "topic": "Inductance (Self and Mutual)",
+  "topicId": "inductance-self-and-mutual",
+  "concept": "Inductance (Self and Mutual)",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "A source of constant voltage V is connected to a resistance R and two ideal inductors $L_{1}$ and $L_{2}$ through a switch S as shown. There is no mutual inductance between the two inductors. The switch S is initially open. At t = 0, the switch is closed and current begins to flow. Which of the following options is/are correct?<br><br> <img src=\"img/5e1fa72118bc1b66c017.webp\">",
+  "options": [
+   {
+    "id": "A",
+    "text": "After a long time, the current through $L_{1}$ will be ${V \\over R}{{{L_2}} \\over {{L_1} + {L_2}}}$"
+   },
+   {
+    "id": "B",
+    "text": "After a long time, the current through $L_{2}$ will be ${V \\over R}{{{L_1}} \\over {{L_1} + {L_2}}}$"
+   },
+   {
+    "id": "C",
+    "text": "The ratio of the currents through $L_{1}$ and $L_{2}$ is fixed at all times (t > 0)"
+   },
+   {
+    "id": "D",
+    "text": "At t = 0, the current through the resistance R is ${V \\over R}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Let $i_{1}$ be the current through $L_{1}$, $i_{2}$ be the current through $L_{2}$ and i be the current through R.</p>\n\n<img src=\"img/3e8247c04f78c7f29f61.webp\">\n\n<p>The inductors $ L_1 $ and $ L_2 $ are connected in parallel. Therefore, the self-induced emf in $ L_1 $ and $ L_2 $ are equal, which can be expressed as:</p>\n\n<p>$ \\varepsilon_1 = -L_1 \\frac{d i_1}{dt} = \\varepsilon_2 = -L_2 \\frac{d i_2}{dt} $</p>\n\n<p>Upon integrating this equation, we get :</p>\n\n<p>$ L_1 i_1 = L_2 i_2 $ ............(1)</p>\n\n<p>This indicates that the ratio of the currents through $ L_1 $ and $ L_2 $ is constant.</p>\n\n<p>Using Kirchhoff's current law at junction A, we have :</p>\n\n<p>$ i = i_1 + i_2 $ .............(2)</p>\n\n<p>At the moment the switch is closed (t = 0), the inductors act as open circuits (since the inductive reactance $ X_L = \\omega L $ approaches infinity as $ \\omega \\to \\infty $). Therefore, initially :</p>\n\n<p>$ i = i_1 + i_2 = 0 $</p>\n\n<p>and the current through the resistor is :</p>\n\n<p>$ i = i_1 + i_2 = 0 $</p>\n\n<p>After a long time, the inductive reactance of the inductors becomes zero. Applying Kirchhoff's loop law, the current through the resistor $ R $ is :</p>\n\n<p>$ i = \\frac{V}{R} $</p>\n\n<p>Substituting $ i = \\frac{V}{R} $ into equation (2) and solving equations (1) and (2), we find :</p>\n\n<p>$ i_1 = \\frac{V}{R} \\frac{L_2}{L_1 + L_2} $</p>\n\n<p>$ i_2 = \\frac{V}{R} \\frac{L_1}{L_1 + L_2} $</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "7KYtumdigFmIzXQi": {
+  "id": "7KYtumdigFmIzXQi",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2017-paper-2-offline",
+  "paperTitle": "JEE Advanced 2017 Paper 2 Offline",
+  "year": 2017,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Units & Measurements",
+  "chapterId": "units-and-measurements",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Errors in Measurements",
+  "topicId": "errors-in-measurements",
+  "concept": "Errors in Measurements",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "A person measures the depth of a well by measuring the time interval between dropping a stone and receiving the sound of impact with the bottom of the well. The error in his measurement of time is $\\delta T = 0.01$ seconds and he measures the depth of the well to be $L=20$ meters. Take the acceleration due to gravity $g = 10m{s^{ - 2}}$ and the velocity of sound is $300$ $m{s^{ - 1}}$. Then the fractional error in the measurement, $\\delta L/L,$ is closest to ",
+  "options": [
+   {
+    "id": "A",
+    "text": "$0.2\\%$"
+   },
+   {
+    "id": "B",
+    "text": "$1\\%$ "
+   },
+   {
+    "id": "C",
+    "text": "3%"
+   },
+   {
+    "id": "D",
+    "text": "5%"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Let the time taken by stone to reach bottom of will be $t_{1}$ and time taken by sound to reach the observer be $t_{2}$ then<br><br>${t_1} = \\sqrt {{{2L} \\over g}}$ .... (1_)<br><br>and ${t_2} = {L \\over {{v_s}}}$ .... (2)<br><br>Where L is depth of well<br><br>g is acceleration due to gravity<br><br>$v_{s}$ is velocity of sound<br><br>Total time taken, $T = {t_1} + {t_2} = {{\\sqrt {2L} } \\over g} + {L \\over {{v_s}}}$ ..... (3)<br><br>If $\\delta $L is error in depth of well measured and $\\delta $T is error is time measured then<br><br>$T + \\delta T = \\sqrt {{{2(L + \\delta L)} \\over g}}  + {{(L + \\delta L)} \\over {{v_s}}}$<br><br>$T + \\delta T = \\sqrt {{{2L} \\over g}\\left( {1 + {{\\delta L} \\over L}} \\right)}  + {L \\over {{v_s}}}\\left( {1 + {{\\delta L} \\over L}} \\right)$<br><br>expanding ${\\left( {1 + {{\\delta L} \\over L}} \\right)^{1/2}}$ using binomial approximation<br><br>$T + \\delta T = \\sqrt {{{2L} \\over g}} \\left( {1 + {1 \\over 2}{{\\delta L} \\over L}} \\right) + {L \\over {{V_s}}}\\left( {1 + {{\\delta L} \\over L}} \\right)$<br><br>$= \\sqrt {{{2L} \\over g}}  + \\sqrt {{{2L} \\over g}} \\left( {{1 \\over 2}{{\\delta L} \\over L}} \\right) + {L \\over {{v_s}}} + {L \\over {{v_s}}}{{\\delta L} \\over L}$<br><br>$= \\sqrt {{{2L} \\over g}}  + {L \\over {{v_s}}} + \\left( {{1 \\over 2}\\sqrt {{{2L} \\over g}}  + {L \\over {{v_s}}}} \\right){{\\delta L} \\over L}$<br><br>given, L = 20 m, g = 10 m/s, $v_{s}$ = 300 m/s and using equation (3) : $\\sqrt {{{2L} \\over g}}  + {L \\over {{v_s}}} = T$, above equation becomes<br><br>$T + \\delta T = T + \\left( {{1 \\over 2}\\sqrt {{{2 \\times 20} \\over {10}}}  + {{20} \\over {300}}} \\right){{\\delta L} \\over L}$<br><br>$\\Rightarrow \\delta T = \\left( {{1 \\over 2}\\sqrt 4  + {1 \\over {15}}} \\right){{\\delta L} \\over L} = \\left( {1 + {1 \\over {15}}} \\right){{\\delta L} \\over L} = \\left( {{{16} \\over {15}}} \\right){{\\delta L} \\over L}$<br><br>$\\Rightarrow {{\\delta L} \\over L} = \\delta T\\left( {{{15} \\over {16}}} \\right)$<br><br>It is given that $\\delta $T = 0.01 sec, therefore,<br><br>$\\left( {{{\\delta L} \\over L}} \\right) \\times 100\\%  = {{15} \\over {16}} \\times {1 \\over {100}} \\times 100\\%  = {{15} \\over {16}}\\%$<br><br>error $\\simeq 1\\%$<br><br>Answer (B)",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1kz178s38": {
+  "id": "1kz178s38",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2017-paper-2-offline",
+  "paperTitle": "JEE Advanced 2017 Paper 2 Offline",
+  "year": 2017,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Rotational Motion",
+  "chapterId": "rotational-motion",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Combined Translational and Rotational Motion",
+  "topicId": "combined-translational-and-rotational-motion",
+  "concept": "Combined Translational and Rotational Motion",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "A rigid uniform bar AB of length $L$ is slipping from its vertical position on a frictionless floor (as shown in the figure). At some instant of time, the angle made by the bar with the vertical is $\\theta$. Which of the following statements about its motion is/are correct?<br><br> <img src=\"img/f591f3d22af56912d328.webp\">",
+  "options": [
+   {
+    "id": "A",
+    "text": "Instantaneous torque about the point in contact with the floor is proportional to sin $\\theta$"
+   },
+   {
+    "id": "B",
+    "text": "The trajectory of the point A is parabola "
+   },
+   {
+    "id": "C",
+    "text": "The mid-point of the bar will fall vertically downward"
+   },
+   {
+    "id": "D",
+    "text": "When the bar makes an angle $\\theta$ with the vertical, the displacement of its mid-point from the initial position is proportional to (1 $-$ cos $\\theta$)"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "We discuss the options as follows:<br><br> <img src=\"img/1e901b5eea0c7566bb61.webp\"><br>$\\bullet$ For option (A) : When the bar makes an angle $\\theta$ with the floor, the height of the midpoint is ${L \\over 2}\\cos \\theta$. this is height of centre of mass.<br><br>A force mg acts vertically downward. Thus, the midpoint of bar falls vertically downward. Hence, option (A) is correct.<br><br>$\\bullet$ For option (B) : Here, we have $x = {L \\over 2}\\sin \\theta$ and $y = L\\cos \\theta$; therefore,<br><br>$\\sin \\theta  = {x \\over {L/2}}$ and $\\cos \\theta  = {y \\over L}$<br><br>Using the condition ${\\sin ^2}\\theta  + {\\cos ^2}\\theta  = 1$, we get<br><br>${{{x^2}} \\over {{{(L/2)}^2}}} + {{{y^2}} \\over {{L^2}}} = 1$ (equation of ellipse)<br><br>Thus, trajectory of point A is not parabola. Hence, option (B) is incorrect.<br><br>$\\bullet$ For option (C) : The torque acting about the point of contact with floor, that is, at point B is<br><br>$\\tau  = \\overrightarrow F  \\times \\overrightarrow r  = mg{L \\over 2}\\sin \\theta$<br><br>Thus, the torque is proportional to sin $\\theta$. Hence, option (C) is correct.<br><br>$\\bullet$ For option (D) : The displacement of midpoint is <br><br>${L \\over 2} - {L \\over 2}\\cos \\theta  = {L \\over 2}(1 - \\cos \\theta )$<br><br>That is,<br><br>Displacement $\\propto$ (1 $-$ cos $\\theta$)<br><br>Hence, option (D) is correct.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ }
+}

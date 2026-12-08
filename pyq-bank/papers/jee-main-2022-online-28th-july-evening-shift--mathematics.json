@@ -1,0 +1,1470 @@
+{
+ "1l6npfu6z": {
+  "id": "1l6npfu6z",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-28th-july-evening-shift",
+  "paperTitle": "JEE Main 2022 (Online) 28th July Evening Shift",
+  "year": 2022,
+  "date": "2022-07-28T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Complex Numbers",
+  "chapterId": "complex-numbers",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Algebra of Complex Numbers",
+  "topicId": "algebra-of-complex-numbers",
+  "concept": "Algebra of Complex Numbers",
+  "type": "integer",
+  "difficulty": "hard",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $\\mathrm{z}=a+i b, b \\neq 0$ be complex numbers satisfying $z^{2}=\\bar{z} \\cdot 2^{1-z}$. Then the least  value of $n \\in N$, such that $z^{n}=(z+1)^{n}$, is equal to __________.</p>",
+  "options": [],
+  "correct": [],
+  "answer": "6",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 6
+  },
+  "solution": "<p>$\\because$ ${z^2} = \\overline z \\,.\\,{2^{1 - |z|}}$ ...... (1)</p>\n<p>$\\Rightarrow |z{|^2} = |\\overline z |\\,.\\,{2^{1 - |z|}}$</p>\n<p>$\\Rightarrow |z| = {2^{1 - |z|}}$,</p>\n<p>$\\because$ $b \\ne 0 \\Rightarrow |z| \\ne 0$</p>\n<p>$\\therefore$ $|z| = 1$ ...... (2)</p>\n<p>$\\because$ $z = a + ib$ then $\\sqrt {{a^2} + {b^2}}  = 1$ ...... (3)</p>\n<p>Now again from equation (1), equation (2), equation (3) we get :</p>\n<p>${a^2} - {b^2} + i2ab = (a - ib){2^0}$</p>\n<p>$\\therefore$ ${a^2} - {b^2} = a$ and $2ab =  - b$</p>\n<p>$\\therefore$ $a =  - {1 \\over 2}$ and $b = \\, \\pm \\,{{\\sqrt 3 } \\over 2}$</p>\n<p>$z =  - {1 \\over 2} + {{\\sqrt 3 } \\over 2}i$ or $z =  - {1 \\over 2} - {{\\sqrt 3 } \\over 2}i$</p>\n<p>${z^n} = {(z + 1)^n} \\Rightarrow {\\left( {{{z + 1} \\over z}} \\right)^n} = 1$</p>\n<p>${\\left( {1 + {1 \\over z}} \\right)^n} = 1$</p>\n<p>$\\left( {{{1 + \\sqrt 3 i} \\over 2}} \\right) = 1$, then minimum value of n is 6.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l6npcsi3": {
+  "id": "1l6npcsi3",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-28th-july-evening-shift",
+  "paperTitle": "JEE Main 2022 (Online) 28th July Evening Shift",
+  "year": 2022,
+  "date": "2022-07-28T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Sequences and Series",
+  "chapterId": "sequences-and-series",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Summation of Series",
+  "topicId": "summation-of-series",
+  "concept": "Summation of Series",
+  "type": "integer",
+  "difficulty": "hard",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "${6 \\over {{3^{12}}}} + {{10} \\over {{3^{11}}}} + {{20} \\over {{3^{10}}}} + {{40} \\over {{3^9}}} + \\,\\,...\\,\\, + \\,\\,{{10240} \\over 3} = {2^n}\\,.\\,m$, where m is odd, then m . n is equal to ____________.",
+  "options": [],
+  "correct": [],
+  "answer": "12",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 12
+  },
+  "solution": "<p>${1 \\over {{3^{12}}}} + 5\\left( {{{{2^0}} \\over {{3^{12}}}} + {{{2^1}} \\over {{3^{11}}}} + {{{2^2}} \\over {{3^{10}}}}\\, + \\,.......\\, + \\,{{{2^{11}}} \\over 3}} \\right) = {2^n}\\,.\\,m$</p>\n<p>$\\Rightarrow {1 \\over {{3^{12}}}} + 5\\left( {{1 \\over {{3^{12}}}}{{\\left( {{{(6)}^2} - 1} \\right)} \\over {(6 - 1)}}} \\right) = {2^n}\\,.\\,m$</p>\n<p>$\\Rightarrow {1 \\over {{3^{12}}}} + {5 \\over 5}\\left( {{1 \\over {{3^{12}}}}\\,.\\,{2^{12}}\\,.\\,{3^{12}} - {1 \\over {{3^{12}}}}} \\right) = {2^n}\\,.\\,m$</p>\n<p>$\\Rightarrow {1 \\over {{3^{12}}}} + {2^{12}} - {1 \\over {{3^{12}}}} = {2^n}\\,.\\,m$</p>\n<p>$\\Rightarrow {2^n}\\,.\\,m = {2^{12}}$</p>\n<p>$\\Rightarrow m = 1$ and $n = 12$</p>\n<p>$m\\,.\\,n = 12$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l6novn6c": {
+  "id": "1l6novn6c",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-28th-july-evening-shift",
+  "paperTitle": "JEE Main 2022 (Online) 28th July Evening Shift",
+  "year": 2022,
+  "date": "2022-07-28T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Binomial Theorem",
+  "chapterId": "binomial-theorem",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Middle Term",
+  "topicId": "middle-term",
+  "concept": "Middle Term",
+  "type": "integer",
+  "difficulty": "hard",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let the coefficients of the middle terms in the expansion of $\\left(\\frac{1}{\\sqrt{6}}+\\beta x\\right)^{4},(1-3 \\beta x)^{2}$ and $\\left(1-\\frac{\\beta}{2} x\\right)^{6}, \\beta>0$, respectively form the first three terms of an A.P. If d is the common difference of this A.P. , then $50-\\frac{2 d}{\\beta^{2}}$ is equal to __________.</p>",
+  "options": [],
+  "correct": [],
+  "answer": "57",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 57
+  },
+  "solution": "<p>Coefficients of middle terms of given expansions are ${}^4{C_2}{1 \\over 6}{\\beta ^2},\\,{}^2{C_1}( - 3\\beta ),\\,{}^6{C_3}{\\left( {{{ - \\beta } \\over 2}} \\right)^3}$ form an A.P.</p>\n<p>$\\therefore$ $2.2( - 3\\beta ) = {\\beta ^2} - {{5{\\beta ^3}} \\over 2}$</p>\n<p>$\\Rightarrow  - 24 = 2\\beta  - 5{\\beta ^2}$</p>\n<p>$\\Rightarrow 5{\\beta ^2} - 2\\beta  - 24 = 0$</p>\n<p>$\\Rightarrow 5{\\beta ^2} - 12\\beta  + 10\\beta  - 24 = 0$</p>\n<p>$\\Rightarrow \\beta (5\\beta  - 12) + 2(5\\beta  - 12) = 0$</p>\n<p>$\\beta  = {{12} \\over 5}$</p>\n<p>$d =  - 6\\beta  - {\\beta ^2}$</p>\n<p>$\\therefore$ $50 - {{2d} \\over {{\\beta ^2}}} = 50 - 2{{( - 6\\beta  - {\\beta ^2})} \\over {{\\beta ^2}}} = 50 + {{12} \\over \\beta } + 2 = 57$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l6np70mw": {
+  "id": "1l6np70mw",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-28th-july-evening-shift",
+  "paperTitle": "JEE Main 2022 (Online) 28th July Evening Shift",
+  "year": 2022,
+  "date": "2022-07-28T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Binomial Theorem",
+  "chapterId": "binomial-theorem",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Problems Based on Binomial Co-Efficient and Collection of Binomial Co-Efficient",
+  "topicId": "problems-based-on-binomial-co-efficient-and-collection-of-binomial-co-efficient",
+  "concept": "Problems Based on Binomial Co-Efficient and Collection of Binomial Co-Efficient",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>If $1 + (2 + {}^{49}{C_1} + {}^{49}{C_2} + \\,\\,...\\,\\, + \\,\\,{}^{49}{C_{49}})({}^{50}{C_2} + {}^{50}{C_4} + \\,\\,...\\,\\, + \\,\\,{}^{50}{C_{50}})$ is equal to $2^{\\mathrm{n}} \\cdot \\mathrm{m}$, where $\\mathrm{m}$ is odd, then $\\mathrm{n}+\\mathrm{m}$ is equal to __________.</p>",
+  "options": [],
+  "correct": [],
+  "answer": "99",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 99
+  },
+  "solution": "<p>$l = 1 + (1 + {}^{49}{C_0} + {}^{49}{C_1}\\, + \\,....\\, + \\,{}^{49}{C_{49}})({}^{50}{C_2} + {}^{50}{C_4}\\, + \\,....\\, + \\,{}^{50}{C_{50}})$</p>\n<p>As ${}^{49}{C_0} + {}^{49}{C_1}\\, + \\,.....\\, + \\,{}^{49}{C_{49}} = {2^{49}}$</p>\n<p>and ${}^{50}{C_0} + {}^{50}{C_2}\\, + \\,....\\, + \\,{}^{50}{C_{50}} = {2^{49}}$</p>\n<p>$\\Rightarrow {}^{50}{C_2} + {}^{50}{C_4}\\, + \\,....\\, + \\,{}^{50}{C_{50}} = {2^{49}} - 1$</p>\n<p>$\\therefore$ $l = 1 + ({2^{49}} + 1)({2^{49}} - 1)$</p>\n<p>$= {2^{98}}$</p>\n<p>$\\therefore$ $m = 1$ and $n = 98$</p>\n<p>$m + n = 99$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l6np9p51": {
+  "id": "1l6np9p51",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-28th-july-evening-shift",
+  "paperTitle": "JEE Main 2022 (Online) 28th July Evening Shift",
+  "year": 2022,
+  "date": "2022-07-28T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Parabola",
+  "chapterId": "parabola",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Common Tangent",
+  "topicId": "common-tangent",
+  "concept": "Common Tangent",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Two tangent lines $l_{1}$ and $l_{2}$ are drawn from the point $(2,0)$ to the parabola $2 \\mathrm{y}^{2}=-x$. If the lines $l_{1}$ and $l_{2}$ are also tangent to the circle $(x-5)^{2}+y^{2}=r$, then 17r is equal to ___________.</p>",
+  "options": [],
+  "correct": [],
+  "answer": "9",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 9
+  },
+  "solution": "<p>Given : ${y^2} = {{ - x} \\over 2}$</p>\n<p>$\\eqalign{   & T \\equiv y = mx - {1 \\over {8m}}  \\cr    & \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\, \\downarrow (2,0) \\cr}$</p>\n<p>$\\Rightarrow {m^2} = {1 \\over {16}} \\Rightarrow m = \\, \\pm \\,{1 \\over 4}$</p>\n<p>Tangents are $y = {1 \\over 4}x - {1 \\over 2},\\,y = {{ - x} \\over 4} + {1 \\over 2}$</p>\n<p>$4y = x - 2$ and $4y + x = 2$</p>\n<p>If these are also tangent to circle then ${d_c} = r$</p>\n<p>$\\Rightarrow \\left| {{{5 - 2} \\over {\\sqrt {17} }}} \\right| = \\sqrt r  \\Rightarrow r = {\\left( {{3 \\over {\\sqrt {17} }}} \\right)^2}$</p>\n<p>$\\Rightarrow 17r = 17\\,.\\,{9 \\over {17}} = 9$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l6nnwt7m": {
+  "id": "1l6nnwt7m",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-28th-july-evening-shift",
+  "paperTitle": "JEE Main 2022 (Online) 28th July Evening Shift",
+  "year": 2022,
+  "date": "2022-07-28T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Height and Distance",
+  "chapterId": "height-and-distance",
+  "chapterGroup": "trigonometry",
+  "unit": "Trigonometry",
+  "topic": "Height and Distance",
+  "topicId": "height-and-distance",
+  "concept": "Height and Distance",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>A horizontal park is in the shape of a triangle $\\mathrm{OAB}$ with $\\mathrm{AB}=16$. A vertical lamp post $\\mathrm{OP}$ is erected at the point $\\mathrm{O}$ such that $\\angle \\mathrm{PAO}=\\angle \\mathrm{PBO}=15^{\\circ}$ and $\\angle \\mathrm{PCO}=45^{\\circ}$, where $\\mathrm{C}$ is the midpoint of $\\mathrm{AB}$. Then $(\\mathrm{OP})^{2}$ is equal to :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{32}{\\sqrt{3}}(\\sqrt{3}-1)$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{32}{\\sqrt{3}}(2-\\sqrt{3})$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{16}{\\sqrt{3}}(\\sqrt{3}-1)$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{16}{\\sqrt{3}}(2-\\sqrt{3})$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p><img src=\"img/c8b157bb502ce3ec159d.webp\"></p>\n<p>$ OP = OA\\tan 15 = OB\\tan 15$ ...... (i)</p>\n<p>$ OP = OC\\tan 45 \\Rightarrow OP = OC$ ...... (ii)</p>\n<p>$ OA = OB$ ....... (iii)</p>\n<p>$O{C^2} + {8^2} = O{A^2}$</p>\n<p>$O{P^2} + 64 = O{P^2}{\\left( {{{\\sqrt 3  + 1} \\over {\\sqrt 3  - 1}}} \\right)^2}$</p>\n<p>$64 = O{P^2}\\left[ {{{{{\\left( {\\sqrt 3  + 1} \\right)}^2} - {{\\left( {\\sqrt {3 - 1} } \\right)}^2}} \\over {{{\\left( {\\sqrt 3  - 1} \\right)}^2}}}} \\right]$</p>\n<p>$= O{P^2}\\left( {{{4\\sqrt 3 } \\over {{{\\left( {\\sqrt 3  - 1} \\right)}^2}}}} \\right)$</p>\n<p>$O{P^2} = {{64{{\\left( {\\sqrt 3  - 1} \\right)}^2}} \\over {4\\sqrt 3 }} = {{32} \\over {\\sqrt 3 }}\\left( {2 - \\sqrt 3 } \\right)$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l6nl9px1": {
+  "id": "1l6nl9px1",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-28th-july-evening-shift",
+  "paperTitle": "JEE Main 2022 (Online) 28th July Evening Shift",
+  "year": 2022,
+  "date": "2022-07-28T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Matrices and Determinants",
+  "chapterId": "matrices-and-determinants",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Symmetric and Skew Symmetric Matrices",
+  "topicId": "symmetric-and-skew-symmetric-matrices",
+  "concept": "Symmetric and Skew Symmetric Matrices",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $\\mathrm{A}$ and $\\mathrm{B}$ be any two $3 \\times 3$ symmetric and skew symmetric matrices respectively. Then which of the following is NOT true?</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\mathrm{A}^{4}-\\mathrm{B}^{4}$ is a smmetric matrix"
+   },
+   {
+    "id": "B",
+    "text": "$\\mathrm{AB}-\\mathrm{BA}$ is a symmetric matrix"
+   },
+   {
+    "id": "C",
+    "text": "$\\mathrm{B}^{5}-\\mathrm{A}^{5}$ is a skew-symmetric matrix"
+   },
+   {
+    "id": "D",
+    "text": "$\\mathrm{AB}+\\mathrm{BA}$ is a skew-symmetric matrix"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>(A) $M = {A^4} - {B^4}$</p>\n<p>${M^T} = {({A^4} - {B^4})^T} = {({A^T})^4} - {({B^T})^4}$</p>\n<p>$= {A^4} - {( - B)^4} = {A^4} - {B^4} = M$</p>\n<p>(B) $M = AB - BA$</p>\n<p>${M^T} = {(AB - BA)^T} = {(AB)^T} - {(BA)^T}$</p>\n<p>$= {B^T}{A^T} - {A^T}{B^T}$</p>\n<p>$=  - BA - A( - B)$</p>\n<p>$= AB - BA = M$</p>\n<p>(C) $M = {B^5} - {A^5}$</p>\n<p>${M^T} = {({B^T})^5} - {({A^T})^5} =  - ({B^5} + {A^5}) \\ne  - M$</p>\n<p>(D) $M = AB + BA$</p>\n<p>${M^T} = {(AB)^T} + {(BA)^T}$</p>\n<p>$= {B^T}{A^T} + {A^T}{B^T} =  - BA - AB =  - M$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": [
+   "multi_statements"
+  ]
+ },
+ "1l6nni0or": {
+  "id": "1l6nni0or",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-28th-july-evening-shift",
+  "paperTitle": "JEE Main 2022 (Online) 28th July Evening Shift",
+  "year": 2022,
+  "date": "2022-07-28T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Hyperbola",
+  "chapterId": "hyperbola",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Question Based on Basic Definition and Parametric Representation",
+  "topicId": "question-based-on-basic-definition-and-parametric-representation",
+  "concept": "Question Based on Basic Definition and Parametric Representation",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let the hyperbola $H: \\frac{x^{2}}{a^{2}}-\\frac{y^{2}}{b^{2}}=1$ pass through the point $(2 \\sqrt{2},-2 \\sqrt{2})$. A parabola is drawn whose focus is same as the focus of $\\mathrm{H}$ with positive abscissa and the directrix of the parabola passes through the other focus of $\\mathrm{H}$. If the length of the latus rectum of the parabola is e times the length of the latus rectum of $\\mathrm{H}$, where e is the eccentricity of H, then which of the following points lies on the parabola?</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$(2 \\sqrt{3}, 3 \\sqrt{2})$"
+   },
+   {
+    "id": "B",
+    "text": "$\\mathbf(3 \\sqrt{3},-6 \\sqrt{2})$"
+   },
+   {
+    "id": "C",
+    "text": "$(\\sqrt{3},-\\sqrt{6})$"
+   },
+   {
+    "id": "D",
+    "text": "$(3 \\sqrt{6}, 6 \\sqrt{2})$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$H:{{{x^2}} \\over {{a^2}}} - {{{y^2}} \\over {{b^2}}} = 1$</p>\n<p>Focus of parabola : $(ae,\\,0)$</p>\n<p>Directrix : $x =  - ae$.</p>\n<p>Equation of parabola $\\equiv {y^2} = 4aex$</p>\n<p>Length of latus rectum of parabola $= 4ae$</p>\n<p>Length of latus rectum of hyperbola $= {{2.{b^2}} \\over a}$</p>\n<p>as given, $4ae = {{2{b^2}} \\over a}\\,.\\,e$</p>\n<p>$2 = {{{b^2}} \\over {{a^2}}}$ ...... (i)</p>\n<p>$\\because$ H passes through $\\left( {2\\sqrt 2 , - 2\\sqrt 2 } \\right) \\Rightarrow {8 \\over {{a^2}}} - {8 \\over {{b^2}}} = 1$ ........ (ii)</p>\n<p>From (i) and (ii) ${a^2} = 4$ and ${b^2} = 8 \\Rightarrow e = \\sqrt 3$</p>\n<p>$\\Rightarrow$ Equation of parabola is ${y^2} = 8\\sqrt 3 x$.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l6nnoffv": {
+  "id": "1l6nnoffv",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-28th-july-evening-shift",
+  "paperTitle": "JEE Main 2022 (Online) 28th July Evening Shift",
+  "year": 2022,
+  "date": "2022-07-28T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "3D Geometry",
+  "chapterId": "3d-geometry",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Plane in Space",
+  "topicId": "plane-in-space",
+  "concept": "Plane in Space",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>A plane P is parallel to two lines whose direction ratios are $-2,1,-3$ and $-1,2,-2$ and it contains the point $(2,2,-2)$. Let P intersect the co-ordinate axes at the points $\\mathrm{A}, \\mathrm{B}, \\mathrm{C}$ making the intercepts $\\alpha, \\beta, \\gamma$. If $\\mathrm{V}$ is the volume of the tetrahedron $\\mathrm{OABC}$, where $\\mathrm{O}$ is the origin, and $\\mathrm{p}=\\alpha+\\beta+\\gamma$, then the ordered pair $(\\mathrm{V}, \\mathrm{p})$ is equal to :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$(48,-13)$"
+   },
+   {
+    "id": "B",
+    "text": "$(24,-13)$"
+   },
+   {
+    "id": "C",
+    "text": "$(48,11)$"
+   },
+   {
+    "id": "D",
+    "text": "$(24,-5)$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Let ${\\overrightarrow a _1} = ( - 2,1, - 3)$ and ${\\overrightarrow a _2} = ( - 1,2, - 2)$</p>\n<p>Vector normal to plane $\\overline n  = {\\overrightarrow a _1} \\times {\\overrightarrow a _2}$</p>\n<p>$\\overline n  = (4, - 1, - 3)$</p>\n<p>Plane through $(2,2, - 2)$ and normal to $\\overline n$</p>\n<p>$(x - 2,y - 2,z + 2)\\,.\\,(4, - 1, - 3) = 0$</p>\n<p>$\\Rightarrow 4x - y - 3z = 12$</p>\n<p>$\\Rightarrow {x \\over 3} + {y \\over { - 12}} + {z \\over { - 4}} = 1$</p>\n<p>Intercepts $\\alpha$, $\\beta$, $\\gamma$ are $3, - 12, - 4$</p>\n<p>$P = \\alpha  + \\beta  + \\gamma  =  - 13$</p>\n<p>$V = {1 \\over 6} \\times 3 \\times 12 \\times 4 = 24$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l6nnkfa5": {
+  "id": "1l6nnkfa5",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-28th-july-evening-shift",
+  "paperTitle": "JEE Main 2022 (Online) 28th July Evening Shift",
+  "year": 2022,
+  "date": "2022-07-28T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "3D Geometry",
+  "chapterId": "3d-geometry",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Lines and Plane",
+  "topicId": "lines-and-plane",
+  "concept": "Lines and Plane",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let the lines <br/><br/>$\\frac{x-1}{\\lambda}=\\frac{y-2}{1}=\\frac{z-3}{2}$ and <br/><br/>$\\frac{x+26}{-2}=\\frac{y+18}{3}=\\frac{z+28}{\\lambda}$ be coplanar <br/><br/>and $\\mathrm{P}$ be the plane containing these two lines. <br/><br/>Then which of the following points does <b>NOT</b> lie on P?</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$(0,-2,-2)$"
+   },
+   {
+    "id": "B",
+    "text": "$(-5,0,-1)$"
+   },
+   {
+    "id": "C",
+    "text": "$(3,-1,0)$"
+   },
+   {
+    "id": "D",
+    "text": "$(0,4,5)$"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>${L_1}:{{x - 1} \\over \\lambda } = {{y - 2} \\over 1} = {{z - 3} \\over 2}$,</p>\n<p>through a point ${\\overrightarrow a _1} \\equiv (1,2,3)$</p>\n<p>parallel to ${\\overrightarrow b _1} \\equiv (\\lambda ,1,2)$</p>\n<p>${L_2}:{{x + 26} \\over { - 2}} = {{y + 18} \\over 3} = {{z + 28} \\over \\lambda }$</p>\n<p>through a point ${\\overrightarrow a _2} = ( - 26, - 18, - 28)$</p>\n<p>parallel to ${\\overrightarrow b _2} = ( - 2,3,1)$</p>\n<p>If lines are coplanar then, $({\\overrightarrow a _2} - {\\overrightarrow a _1})\\,.\\,{\\overrightarrow b _1} \\times {\\overrightarrow b _2} = 0$</p>\n<p>$\\Rightarrow \\left| {\\matrix{    {27} & {20} & {31}  \\cr     \\lambda  & 1 & 2  \\cr     { - 2} & 3 & \\lambda   \\cr   } } \\right| = 0 \\Rightarrow \\lambda  = 3$</p>\n<p>Vector normal to the required plane $\\overrightarrow n  = {\\overrightarrow b _1} \\times {\\overrightarrow b _2}$</p>\n<p>$\\Rightarrow \\overrightarrow n  = \\left| {\\matrix{    {\\widehat i} & {\\widehat j} & {\\widehat k}  \\cr     3 & 1 & 2  \\cr     { - 2} & 3 & 3  \\cr   } } \\right| =  - 3\\widehat i - 13\\widehat j + 11\\widehat k$</p>\n<p>Equation of plane</p>\n<p>$\\equiv ((x - 1),(y - 2),(z - 3))\\,.\\,( - 3, - 13,11) = 0$</p>\n<p>$\\Rightarrow 3x + 13y - 11z + 4 = 0$</p>\n<p>Checking the option gives (0, 4, 5) does not lie on the plane.</p> ",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": [
+   "odd_one_out"
+  ]
+ },
+ "1l6notty1": {
+  "id": "1l6notty1",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-28th-july-evening-shift",
+  "paperTitle": "JEE Main 2022 (Online) 28th July Evening Shift",
+  "year": 2022,
+  "date": "2022-07-28T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Mathematical Reasoning",
+  "chapterId": "mathematical-reasoning",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Logical Statement",
+  "topicId": "logical-statement",
+  "concept": "Logical Statement",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let</p>\n<p>$\\mathrm{p}$ : Ramesh listens to music.</p>\n<p>$\\mathrm{q}$ : Ramesh is out of his village.</p>\n<p>$\\mathrm{r}$ : It is Sunday.</p>\n<p>$\\mathrm{s}$ : It is Saturday.</p>\n<p>Then the statement \"Ramesh listens to music only if he is in his village and it is Sunday or Saturday\" can be expressed as",
+  "options": [
+   {
+    "id": "A",
+    "text": "$((\\sim q) \\wedge(r \\vee s)) \\Rightarrow p$"
+   },
+   {
+    "id": "B",
+    "text": "$(\\mathrm{q} \\wedge(\\mathrm{r} \\vee \\mathrm{s})) \\Rightarrow \\mathrm{p}$"
+   },
+   {
+    "id": "C",
+    "text": "$p \\Rightarrow(q \\wedge(r \\vee s))$"
+   },
+   {
+    "id": "D",
+    "text": "$\\mathrm{p} \\Rightarrow((\\sim \\mathrm{q}) \\wedge(\\mathrm{r} \\vee \\mathrm{s}))$"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>p : Ramesh listens to music</p>\n<p>q : Ramesh is out of his village</p>\n<p>r : It is Sunday</p>\n<p>s : It is Saturday</p>\n<p>p $\\to$ q conveys the same p only if q</p>\n<p>Statement \"Ramesh listens to music only if he is in his village and it is Sunday or Saturday\"</p>\n<p>$p \\Rightarrow (( \\sim \\,q)\\, \\wedge \\,(r\\, \\vee \\,s))$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l6nox8pu": {
+  "id": "1l6nox8pu",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-28th-july-evening-shift",
+  "paperTitle": "JEE Main 2022 (Online) 28th July Evening Shift",
+  "year": 2022,
+  "date": "2022-07-28T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Permutations and Combinations",
+  "chapterId": "permutations-and-combinations",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Number of Combinations",
+  "topicId": "number-of-combinations",
+  "concept": "Number of Combinations",
+  "type": "integer",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>A class contains b boys and g girls. If the number of ways of selecting 3 boys and 2 girls from the class is 168 , then $\\mathrm{b}+3 \\mathrm{~g}$ is equal to ____________.</p>",
+  "options": [],
+  "correct": [],
+  "answer": "17",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 17
+  },
+  "solution": "<p>${}^b{C_3}\\,.\\,{}^g{C_2} = 168$</p>\n<p>$\\Rightarrow {{b(b - 1)(b - 2)} \\over 6}\\,.\\,{{g(g - 1)} \\over 2} = 168$</p>\n<p>$\\Rightarrow b(b - 1)(b - 2)\\,\\,\\,\\,\\,\\,g(g - 1) = {2^5}{.3^2}.7$</p>\n<p>$\\Rightarrow b(b - 1)(b - 2)\\,\\,\\,\\,\\,\\,g(g - 1) = 6\\,.\\,7\\,.\\,8\\,.\\,3\\,.\\,2$</p>\n<p>$\\therefore$ $b = 8$ and $g = 3$</p>\n<p>$\\therefore$ $b + 3g = 17$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l6nn544i": {
+  "id": "1l6nn544i",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-28th-july-evening-shift",
+  "paperTitle": "JEE Main 2022 (Online) 28th July Evening Shift",
+  "year": 2022,
+  "date": "2022-07-28T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Differential Equations",
+  "chapterId": "differential-equations",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Formation of Differential Equations",
+  "topicId": "formation-of-differential-equations",
+  "concept": "Formation of Differential Equations",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>The differential equation of the family of circles passing through the points $(0,2)$ and $(0,-2)$ is :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$2 x y \\frac{d y}{d x}+\\left(x^{2}-y^{2}+4\\right)=0$"
+   },
+   {
+    "id": "B",
+    "text": "$2 x y \\frac{d y}{d x}+\\left(x^{2}+y^{2}-4\\right)=0$"
+   },
+   {
+    "id": "C",
+    "text": "$2 x y \\frac{d y}{d x}+\\left(y^{2}-x^{2}+4\\right)=0$"
+   },
+   {
+    "id": "D",
+    "text": "$2 x y \\frac{d y}{d x}-\\left(x^{2}-y^{2}+4\\right)=0$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Family of circles passing through the points (0, 2) and (0, $-$2)</p>\n<p>${x^2} + (y - 2)(y + 2) + \\lambda x = 0,\\,\\lambda  \\in R$</p>\n<p>${x^2} + {y^2} + \\lambda x - 4 = 0$ ...... (1)</p>\n<p>Differentiate w.r.t x</p>\n<p>$2x + 2y{{dy} \\over {dx}} + \\lambda  = 0$ ....... (2)</p>\n<p>Using (1) and (2), eliminate $\\lambda$</p>\n<p>${x^2} + {y^2} - \\left( {2x + 2y{{dy} \\over {dx}}} \\right)x - 4 = 0$</p>\n<p>$2xy{{dy} \\over {dx}} + {x^2} - {y^2} + 4 = 0$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l6nmgd64": {
+  "id": "1l6nmgd64",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-28th-july-evening-shift",
+  "paperTitle": "JEE Main 2022 (Online) 28th July Evening Shift",
+  "year": 2022,
+  "date": "2022-07-28T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Differential Equations",
+  "chapterId": "differential-equations",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Linear Differential Equations",
+  "topicId": "linear-differential-equations",
+  "concept": "Linear Differential Equations",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $y=y(x)$ be the solution curve of the differential equation $\\frac{d y}{d x}+\\frac{1}{x^{2}-1} y=\\left(\\frac{x-1}{x+1}\\right)^{1 / 2}$, $x >1$  passing through the point $\\left(2, \\sqrt{\\frac{1}{3}}\\right)$. Then $\\sqrt{7}\\, y(8)$ is equal to :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$11+6 \\log _{e} 3$"
+   },
+   {
+    "id": "B",
+    "text": "19"
+   },
+   {
+    "id": "C",
+    "text": "$12-2 \\log _{\\mathrm{e}} 3$"
+   },
+   {
+    "id": "D",
+    "text": "$19-6 \\log _{\\mathrm{e}} 3$"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>${{dy} \\over {dx}} + {1 \\over {{x^2} - 1}}y = \\sqrt {{{x - 1} \\over {x + 1}}} ,\\,x > 1$</p>\n<p>Integrating factor I.F. $= {e^{\\int {{1 \\over {{x^2} - 1}}dx} }} = {e^{{1 \\over 2}\\ln \\left| {{{x - 1} \\over {x + 1}}} \\right|}}$</p>\n<p>$= \\sqrt {{{x - 1} \\over {x + 1}}}$</p>\n<p>Solution of differential equation</p>\n<p>$y\\sqrt {{{x - 1} \\over {x + 1}}}  = \\int {{{x - 1} \\over {x + 1}}dx = \\int {\\left( {1 - {2 \\over {x + 1}}} \\right)dx} }$</p>\n<p>$y\\sqrt {{{x - 1} \\over {x + 1}}}  = x - 2\\ln |x + 1| + C$</p>\n<p>Curve passes through $\\left( {2,\\sqrt {{1 \\over 3}} } \\right)$</p>\n<p>${1 \\over {\\sqrt 3 }} \\times {1 \\over {\\sqrt 3 }} = 2 - 2\\ln 3 + C$</p>\n<p>$C = 2\\ln 3 - {5 \\over 3}$</p>\n<p>$y(8) \\times {{\\sqrt 7 } \\over 3} = 8 - 2\\ln 9 + 2\\ln 3 - {5 \\over 3}$</p>\n<p>$\\sqrt 7 \\,.\\,y(8) = 19 - 6\\ln 3$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l6nnts5x": {
+  "id": "1l6nnts5x",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-28th-july-evening-shift",
+  "paperTitle": "JEE Main 2022 (Online) 28th July Evening Shift",
+  "year": 2022,
+  "date": "2022-07-28T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Vector Algebra",
+  "chapterId": "vector-algebra",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Scalar or Dot Product of Two Vectors and Its Applications",
+  "topicId": "scalar-or-dot-product-of-two-vectors-and-its-applications",
+  "concept": "Scalar or Dot Product of Two Vectors and Its Applications",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let S be the set of all a $\\in R$ for which the angle between the vectors $\\vec{u}=a\\left(\\log _{e} b\\right) \\hat{i}-6 \\hat{j}+3 \\hat{k}$ and $\\vec{v}=\\left(\\log _{e} b\\right) \\hat{i}+2 \\hat{j}+2 a\\left(\\log _{e} b\\right) \\hat{k}$, $(b>1)$ is acute. Then S is equal to :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\left(-\\infty,-\\frac{4}{3}\\right)$"
+   },
+   {
+    "id": "B",
+    "text": "$\\Phi$"
+   },
+   {
+    "id": "C",
+    "text": "$\\left(-\\frac{4}{3}, 0\\right)$"
+   },
+   {
+    "id": "D",
+    "text": "$\\left(\\frac{12}{7}, \\infty\\right)$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$\\overrightarrow u  = a({\\log _e}b)\\widehat i - 6\\widehat j + 3\\widehat k$</p>\n<p>$\\overrightarrow v  = ({\\log _e}b)\\widehat i + 2\\widehat j + 2a({\\log _e}b)\\widehat k$</p>\n<p>For acute angle $\\overrightarrow u \\,.\\,\\overrightarrow v  > 0$</p>\n<p>$\\Rightarrow a{({\\log _e}b)^2} - 12 + 6a({\\log _e}b) > 0$</p>\n<p>$\\because$ $b > 1$</p>\n<p>Let ${\\log _e}b = t \\Rightarrow t > 0$ as $b > 1$</p>\n<p>$a{t^2} + 6at - 12 > 0\\,\\,\\,\\,\\,\\,\\,\\forall t > 0$</p>\n<p>$\\Rightarrow a \\in \\phi$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l6nozbu0": {
+  "id": "1l6nozbu0",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-28th-july-evening-shift",
+  "paperTitle": "JEE Main 2022 (Online) 28th July Evening Shift",
+  "year": 2022,
+  "date": "2022-07-28T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Ellipse",
+  "chapterId": "ellipse",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Tangent to Ellipse",
+  "topicId": "tangent-to-ellipse",
+  "concept": "Tangent to Ellipse",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let the tangents at the points $\\mathrm{P}$ and $\\mathrm{Q}$ on the ellipse $\\frac{x^{2}}{2}+\\frac{y^{2}}{4}=1$ meet at the point $R(\\sqrt{2}, 2 \\sqrt{2}-2)$. If $\\mathrm{S}$ is the focus of the ellipse on its negative major axis, then $\\mathrm{SP}^{2}+\\mathrm{SQ}^{2}$ is equal to ___________.</p>",
+  "options": [],
+  "correct": [],
+  "answer": "13",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 13
+  },
+  "solution": "<p>$E \\equiv {{{x^2}} \\over 2} + {{{y^2}} \\over 4} = 1$</p>\n<p>$\\eqalign{   & T \\equiv y = mx\\, \\pm \\,\\sqrt {2{m^2} + 4}   \\cr    & \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\, \\downarrow \\left( {\\sqrt 2 ,2\\sqrt 2  - 2} \\right) \\cr}$</p>\n<p>$\\Rightarrow \\left( {2\\sqrt 2  - 2 - m\\sqrt 2 } \\right) =  \\pm \\,\\sqrt {2{m^2} + 4}$</p>\n<p>$\\Rightarrow 2{m^2} - 2m\\sqrt 2 \\left( {2\\sqrt {2 - 2} } \\right) + 4(3 - 2\\sqrt 2 ) = 2{m^2} + 4$</p>\n<p>$\\Rightarrow  - 2\\sqrt 2 m(2\\sqrt 2  - 2) = 4 - 12 + 8\\sqrt 2$</p>\n<p>$\\Rightarrow  - 4\\sqrt 2 m(\\sqrt 2  - 1) = 8(\\sqrt 2  - 1)$</p>\n<p>$\\Rightarrow m =  - \\sqrt 2$ and $m \\to \\infty$</p>\n<p>$\\therefore$ Tangents are $x = \\sqrt 2$ and $y =  - \\sqrt 2 x + \\sqrt 8$</p>\n<p>$\\therefore$ $P(\\sqrt 2 ,0)$ and $Q(1,\\sqrt 2 )$</p>\n<p>and $S = (0, - \\sqrt 2 )$</p>\n<p>$\\therefore$ ${(PS)^2} + {(QS)^2} = 4 + 9 = 13$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l6nndhie": {
+  "id": "1l6nndhie",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-28th-july-evening-shift",
+  "paperTitle": "JEE Main 2022 (Online) 28th July Evening Shift",
+  "year": 2022,
+  "date": "2022-07-28T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Circle",
+  "chapterId": "circle",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Tangent and Normal",
+  "topicId": "tangent-and-normal",
+  "concept": "Tangent and Normal",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let the tangents at two points $\\mathrm{A}$ and $\\mathrm{B}$ on the circle $x^{2}+\\mathrm{y}^{2}-4 x+3=0$ meet at origin $\\mathrm{O}(0,0)$. Then the area of the triangle $\\mathrm{OAB}$ is :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{3 \\sqrt{3}}{2}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{3 \\sqrt{3}}{4}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{3}{2 \\sqrt{3}}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{3}{4 \\sqrt{3}}$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>${x^2} + {y^2} - 4x + 3 = 0$</p>\n<p>$\\Rightarrow {(x - 2)^2} + {y^2} = 1$</p>\n<p><img src=\"img/9296df760ef1b22e6061.webp\"></p>\n<p>$ AO = \\sqrt {{{(OC)}^2} - {{(AC)}^2}}$</p>\n<p>$= \\sqrt {4 - 1}  = \\sqrt 3$</p>\n<p>$\\sin \\theta  = {1 \\over 2} \\Rightarrow \\theta  = {\\pi  \\over 6}$</p>\n<p>Also, $AO = BO$</p>\n<p>Area of $\\Delta OAB = {1 \\over 2}\\,.\\,OA\\,.\\,OB\\sin 60^\\circ$</p>\n<p>$= {1 \\over 2} \\times \\sqrt 3 \\,.\\,\\sqrt 3 \\,.\\,{{\\sqrt 3 } \\over 2} = {{3\\sqrt 3 } \\over 4}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l6nm7c4a": {
+  "id": "1l6nm7c4a",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-28th-july-evening-shift",
+  "paperTitle": "JEE Main 2022 (Online) 28th July Evening Shift",
+  "year": 2022,
+  "date": "2022-07-28T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Definite Integration",
+  "chapterId": "definite-integration",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Properties of Definite Integration",
+  "topicId": "properties-of-definite-integration",
+  "concept": "Properties of Definite Integration",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $I_{n}(x)=\\int_{0}^{x} \\frac{1}{\\left(t^{2}+5\\right)^{n}} d t, n=1,2,3, \\ldots .$ Then :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$50 I_{6}-9 I_{5}=x I_{5}^{\\prime}$"
+   },
+   {
+    "id": "B",
+    "text": "$50 I_{6}-11 I_{5}=x I_{5}^{\\prime}$"
+   },
+   {
+    "id": "C",
+    "text": "$50 I_{6}-9 I_{5}=I_{5}^{\\prime}$"
+   },
+   {
+    "id": "D",
+    "text": "$50 I_{6}-11 I_{5}=I_{5}^{\\prime}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>${I_n}(x) = \\int\\limits_0^x {{1 \\over {{{({t^2} + 5)}^n}}}dt}$</p>\n<p>$= \\int\\limits_0^x {{1 \\over {\\underbrace {{{({t^2} + 5)}^n}}_I}} \\times \\mathop I\\limits_{II} \\,dt}$</p>\n<p>$= \\left. {{t \\over {{{({t^2} + 5)}^n}}}} \\right|_0^x - \\int\\limits_0^x {{{ - 2nt} \\over {{{({t^2} + 5)}^{n + 1}}}} \\times t\\,dt}$</p>\n<p>$= {x \\over {{{({x^2} + 5)}^n}}} + \\int\\limits_0^x {2n\\left( {{{{t^2} + 5 - 5} \\over {{{({t^2} + 5)}^{n + 1}}}}} \\right)dt}$</p>\n<p>${I_n}(x) = {x \\over {{{({x^2} + 5)}^n}}} + 2n\\,{I_n}(x) - 10n\\,{I_{n + 1}}(x)$</p>\n<p>$10n\\,{I_{n + 1}}(x) - (2n - 1)\\,{I_n}(x) = xI{'_n}(x)$</p>\n<p>For $n = 5$</p>\n<p>$50{I_6}(x) - 9{I_5}(x) = xI{'_5}(x)$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l6npjdpk": {
+  "id": "1l6npjdpk",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-28th-july-evening-shift",
+  "paperTitle": "JEE Main 2022 (Online) 28th July Evening Shift",
+  "year": 2022,
+  "date": "2022-07-28T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Definite Integration",
+  "chapterId": "definite-integration",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Properties of Definite Integration",
+  "topicId": "properties-of-definite-integration",
+  "concept": "Properties of Definite Integration",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>The value of the integral $\\int\\limits_{0}^{\\frac{\\pi}{2}} 60 \\frac{\\sin (6 x)}{\\sin x} d x$ is equal to _________.</p>",
+  "options": [],
+  "correct": [],
+  "answer": "104",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 104
+  },
+  "solution": "<p>$I = \\int\\limits_0^{{\\pi  \\over 2}} {60\\,.\\,{{\\sin 6x} \\over {\\sin x}}dx}$</p>\n<p>$= 60\\,.\\,2\\int\\limits_0^{{\\pi  \\over 2}} {(3 - 4{{\\sin }^2}x)(4{{\\cos }^2}x - 3)\\cos x\\,dx}$</p>\n<p>$= 120\\int\\limits_0^{{\\pi  \\over 2}} {(3 - 4{{\\sin }^2}x)(1 - 4{{\\sin }^2}x)\\cos x\\,dx}$</p>\n<p>Let $\\sin x = t \\Rightarrow \\cos xdx = dt$</p>\n<p>$= 120\\int\\limits_0^1 {(3 - 4{t^2})(1 - 4{t^2})dt}$</p>\n<p>$= 120\\int\\limits_0^1 {(3 - 16{t^2} + 16{t^4})dt}$</p>\n<p>$= 120\\left[ {3t - {{16{t^3}} \\over 3} + {{16{t^5}} \\over 5}} \\right]_0^1$</p>\n<p>$= 104$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l6nl5cn4": {
+  "id": "1l6nl5cn4",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-28th-july-evening-shift",
+  "paperTitle": "JEE Main 2022 (Online) 28th July Evening Shift",
+  "year": 2022,
+  "date": "2022-07-28T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Quadratic Equation and Inequalities",
+  "chapterId": "quadratic-equation-and-inequalities",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Relation Between Roots and Coefficients",
+  "topicId": "relation-between-roots-and-coefficients",
+  "concept": "Relation Between Roots and Coefficients",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $\\alpha$, $\\beta$ be the roots of the equation $x^{2}-\\sqrt{2} x+\\sqrt{6}=0$ and $\\frac{1}{\\alpha^{2}}+1, \\frac{1}{\\beta^{2}}+1$ be the roots of the equation $x^{2}+a x+b=0$. Then the roots of the equation $x^{2}-(a+b-2) x+(a+b+2)=0$ are :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "non-real complex numbers"
+   },
+   {
+    "id": "B",
+    "text": "real and both negative"
+   },
+   {
+    "id": "C",
+    "text": "real and both positive"
+   },
+   {
+    "id": "D",
+    "text": "real and exactly one of them is positive"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$\\alpha  + \\beta  = \\sqrt 2$, $\\alpha \\beta  = \\sqrt 6$</p>\n<p>${1 \\over {{\\alpha ^2}}} + 1 + {1 \\over {{\\beta ^2}}} + 1 = 2 + {{{\\alpha ^2} + {\\beta ^2}} \\over 6}$</p>\n<p>$= 2 + {{2 - 2\\sqrt 6 } \\over 6} =  - a$</p>\n<p>$\\left( {{1 \\over {{\\alpha ^2}}} + 1} \\right)\\left( {{1 \\over {{\\beta ^2}}} + 1} \\right) = 1 + {1 \\over {{\\alpha ^2}}} + {1 \\over {{\\beta ^2}}} + {1 \\over {{\\alpha ^2}{\\beta ^2}}}$</p>\n<p>$= {7 \\over 6} + {{2 - 2\\sqrt 6 } \\over 6} = b$</p>\n<p>$\\Rightarrow a + b = {{ - 5} \\over 6}$</p>\n<p>So, equation is ${x^2} + {{17x} \\over 6} + {7 \\over 6} = 0$</p>\n<p>OR $6{x^2} + 17x + 7 = 0$</p>\n<p>Both roots of equation are $-$ve and distinct</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l6nl1la8": {
+  "id": "1l6nl1la8",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-28th-july-evening-shift",
+  "paperTitle": "JEE Main 2022 (Online) 28th July Evening Shift",
+  "year": 2022,
+  "date": "2022-07-28T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Quadratic Equation and Inequalities",
+  "chapterId": "quadratic-equation-and-inequalities",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Modulus Function",
+  "topicId": "modulus-function",
+  "concept": "Modulus Function",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>$\\text { Let } S=\\left\\{x \\in[-6,3]-\\{-2,2\\}: \\frac{|x+3|-1}{|x|-2} \\geq 0\\right\\} \\text { and }$<br/><br/>$T=\\left\\{x \\in \\mathbb{Z}: x^{2}-7|x|+9 \\leq 0\\right\\} \\text {. }$</p>\n<p>Then the number of elements in $\\mathrm{S} \\cap \\mathrm{T}$ is :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "7"
+   },
+   {
+    "id": "B",
+    "text": "5"
+   },
+   {
+    "id": "C",
+    "text": "4"
+   },
+   {
+    "id": "D",
+    "text": "3"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$|{x^2}| - 7|x| + 9 \\le 0$</p>\n<p>$\\Rightarrow |x| \\in \\left[ {{{7 - \\sqrt {13} } \\over 2},{{7 + \\sqrt {13} } \\over 2}} \\right]$</p>\n<p>As $x \\in Z$</p>\n<p>So, x can be $\\pm \\,2, \\pm \\,3, \\pm \\,4, \\pm \\,5$</p>\n<p>Out of these values of x,</p>\n<p>$x = 3, - 4, - 5$</p>\n<p>satisfy S as well</p>\n<p>$n(S \\cap T) = 3$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l6nmba5c": {
+  "id": "1l6nmba5c",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-28th-july-evening-shift",
+  "paperTitle": "JEE Main 2022 (Online) 28th July Evening Shift",
+  "year": 2022,
+  "date": "2022-07-28T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Area Under The Curves",
+  "chapterId": "area-under-the-curves",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Area Bounded Between The Curves",
+  "topicId": "area-bounded-between-the-curves",
+  "concept": "Area Bounded Between The Curves",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>The area enclosed by the curves $y=\\log _{e}\\left(x+\\mathrm{e}^{2}\\right), x=\\log _{e}\\left(\\frac{2}{y}\\right)$ and $x=\\log _{\\mathrm{e}} 2$, above the line $y=1$ is:</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$2+\\mathrm{e}-\\log _{\\mathrm{e}} 2$"
+   },
+   {
+    "id": "B",
+    "text": "$1+e-\\log _{e} 2$"
+   },
+   {
+    "id": "C",
+    "text": "$e-\\log _{e} 2$"
+   },
+   {
+    "id": "D",
+    "text": "$1+\\log _{e} 2$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<img src=\"img/045280a4e37417fc8549.webp\"><br> According to NTA, the required region $A_2$ which is shaded in crossed lines and comes out to be<br><br> $A_2=\\int_1^2\\left(\\ln \\frac{2}{y}-e^y+e^2\\right) d y=1+e-\\ln 2$<br><br> But according to us the required region $A_1$ comes out to be shaded in parallel lines, which can be obtained as<br><br> $\\begin{aligned} A_1 &=\\int_0^{\\ln 2}\\left(\\ln \\left(x+e^2\\right)-2 e^{-x}\\right) d x \\\\\\\\ &=\\left.\\left\\{\\left(x+e^2\\right) \\ln \\left(x+e^2\\right)-x+2 e^{-x}\\right\\}\\right|_0 ^{\\ln 2} \\\\\\\\ &=\\left(\\ln 2+e^2\\right) \\ln \\left(\\ln 2+e^2\\right)-\\ln 2+1 \\\\\\\\ & \\quad-2 e^2-2 \\\\\\\\ &=\\left(\\ln 2+e^2\\right) \\ln \\left(\\ln 2+e^2\\right)-\\ln 2-2 e^2-1 \\end{aligned}$<br><br> Not given in any option.<br><br> The region asked in the question is bounded by three curves<br><br> $\\begin{aligned} &y=\\ln \\left(x+e^2\\right) \\\\\\\\ &x=\\ln \\left(\\frac{2}{y}\\right) \\\\\\\\ &x=\\ln 2 \\end{aligned}$<br><br> There is only one region which satisfies above requirement and which also lies above line $y=1$<br><br> Line $y=1$ may or may not be the boundary of the region.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l6nlhfp1": {
+  "id": "1l6nlhfp1",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-28th-july-evening-shift",
+  "paperTitle": "JEE Main 2022 (Online) 28th July Evening Shift",
+  "year": 2022,
+  "date": "2022-07-28T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Limits, Continuity and Differentiability",
+  "chapterId": "limits-continuity-and-differentiability",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Continuity",
+  "topicId": "continuity",
+  "concept": "Continuity",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>The function $f: \\mathbb{R} \\rightarrow \\mathbb{R}$ defined by <br/><br/>$f(x)=\\lim\\limits_{n \\rightarrow \\infty} \\frac{\\cos (2 \\pi x)-x^{2 n} \\sin (x-1)}{1+x^{2 n+1}-x^{2 n}}$ is continuous for all x in :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$R-\\{-1\\}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\mathbb{R}-\\{-1,1\\}$"
+   },
+   {
+    "id": "C",
+    "text": "$R-\\{1\\}$"
+   },
+   {
+    "id": "D",
+    "text": "$R-\\{0\\}$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$f(x) = \\mathop {\\lim }\\limits_{n \\to \\infty } {{\\cos (2\\pi x) - {x^{2n}}\\sin (x - 1)} \\over {1 + {x^{2n + 1}} - {x^{2n}}}}$</p>\n<p>For $|x| < 1,\\,f(x) = \\cos 2\\pi x$, continuous function</p>\n<p>$|x| > 1,\\,f(x) = \\mathop {\\lim }\\limits_{n \\to \\infty } {{{1 \\over {{x^{2n}}}}\\cos 2\\pi x - \\sin (x - 1)} \\over {{1 \\over {{x^{2n}}}} + x - 1}}$</p>\n<p>$= {{ - \\sin (x - 1)} \\over {x - 1}}$, continuous</p>\n<p>For $|x| = 1,\\,f(x) = \\left\\{ {\\matrix{    1 & {\\mathrm{if}} & {x = 1}  \\cr     { - (1 + \\sin 2)} & {\\mathrm{if}} & {x =  - 1}  \\cr   } } \\right.$</p>\n<p>Now,</p>\n<p>$\\mathop {\\lim }\\limits_{x \\to {1^ + }} f(x) =  - 1,\\,\\mathop {\\lim }\\limits_{x \\to {1^ - }} f(x) = 1$, so discontinuous at $x = 1$</p>\n<p>$\\mathop {\\lim }\\limits_{x \\to {1^ + }} f(x) = 1,\\,\\mathop {\\lim }\\limits_{x \\to  - {1^ - }} f(x) =  - {{\\sin 2} \\over 2}$, so discontinuous at $x =  - 1$</p>\n<p>$\\therefore$ $f(x)$ is continuous for all $x \\in R - \\{  - 1,1\\}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l6nm1791": {
+  "id": "1l6nm1791",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-28th-july-evening-shift",
+  "paperTitle": "JEE Main 2022 (Online) 28th July Evening Shift",
+  "year": 2022,
+  "date": "2022-07-28T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Application of Derivatives",
+  "chapterId": "application-of-derivatives",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Monotonicity",
+  "topicId": "monotonicity",
+  "concept": "Monotonicity",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>The function $f(x)=x \\mathrm{e}^{x(1-x)}, x \\in \\mathbb{R}$, is :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "increasing in $\\left(-\\frac{1}{2}, 1\\right)$"
+   },
+   {
+    "id": "B",
+    "text": "decreasing in $\\left(\\frac{1}{2}, 2\\right)$"
+   },
+   {
+    "id": "C",
+    "text": "increasing in $\\left(-1,-\\frac{1}{2}\\right)$"
+   },
+   {
+    "id": "D",
+    "text": "decreasing in $\\left(-\\frac{1}{2}, \\frac{1}{2}\\right)$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$f(x) = x{e^{x(1 - x)}},\\,x \\in R$</p>\n<p>$f'(x) = x{e^{x(1 - x)}}\\,.\\,(1 - 2x) + {e^{x(1 - x)}}$</p>\n<p>$= {e^{x(1 - x)}}[x - 2{x^2} + 1]$</p>\n<p>$=  - {e^{x(1 - x)}}[2{x^2} - x - 1]$</p>\n<p>$=  - {e^{x(1 - x)}}(2x + 1)(x - 1)$</p>\n<p>$\\therefore$ $f(x)$ is increasing in $\\left( { - {1 \\over 2},1} \\right)$ and decreasing in $\\left( { - \\infty ,\\, - {1 \\over 2}} \\right) \\cup \\left( {1,\\infty } \\right)$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": [
+   "multi_statements"
+  ]
+ },
+ "1l6no0j1z": {
+  "id": "1l6no0j1z",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-28th-july-evening-shift",
+  "paperTitle": "JEE Main 2022 (Online) 28th July Evening Shift",
+  "year": 2022,
+  "date": "2022-07-28T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Probability",
+  "chapterId": "probability",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Conditional Probability and Multiplication Theorem",
+  "topicId": "conditional-probability-and-multiplication-theorem",
+  "concept": "Conditional Probability and Multiplication Theorem",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $\\mathrm{A}$ and $\\mathrm{B}$ be two events such that $P(B \\mid A)=\\frac{2}{5}, P(A \\mid B)=\\frac{1}{7}$ and $P(A \\cap B)=\\frac{1}{9} \\cdot$ Consider</p>\n<p>(S1) $P\\left(A^{\\prime} \\cup B\\right)=\\frac{5}{6}$,</p>\n<p>(S2) $P\\left(A^{\\prime} \\cap B^{\\prime}\\right)=\\frac{1}{18}$</p>\n<p>Then :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "Both (S1) and (S2) are true"
+   },
+   {
+    "id": "B",
+    "text": "Both (S1) and (S2) are false"
+   },
+   {
+    "id": "C",
+    "text": "Only (S1) is true"
+   },
+   {
+    "id": "D",
+    "text": "Only (S2) is true"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$P(A/B) = {1 \\over 7} \\Rightarrow {{P(A \\cap B)} \\over {P(B)}} = {1 \\over 7}$</p>\n<p>$\\Rightarrow P(B) = {7 \\over 9}$</p>\n<p>$P(B/A) = {2 \\over 5} \\Rightarrow {{P(A \\cap B)} \\over {P(A)}} = {2 \\over 5}$</p>\n<p>$P(A) = {5 \\over 2}\\,.\\,{1 \\over 9} = {5 \\over {18}}$</p>\n<p>$S2:P(A' \\cap B') = {1 \\over {18}}$</p>\n<p>$S1:$ and $P(A' \\cup B) = {1 \\over 9} + {6 \\over 9} + {1 \\over {18}} = {5 \\over 6}.$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": [
+   "multi_statements"
+  ]
+ },
+ "1l6npi0xr": {
+  "id": "1l6npi0xr",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-28th-july-evening-shift",
+  "paperTitle": "JEE Main 2022 (Online) 28th July Evening Shift",
+  "year": 2022,
+  "date": "2022-07-28T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Probability",
+  "chapterId": "probability",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Probability Distribution of a Random Variable",
+  "topicId": "probability-distribution-of-a-random-variable",
+  "concept": "Probability Distribution of a Random Variable",
+  "type": "integer",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>A bag contains 4 white and 6 black balls. Three balls are drawn at random from the bag. Let $\\mathrm{X}$ be the number of white balls, among the drawn balls. If $\\sigma^{2}$ is the variance of $\\mathrm{X}$, then $100 \\sigma^{2}$ is equal to ________.</p>",
+  "options": [],
+  "correct": [],
+  "answer": "57",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 57
+  },
+  "solution": "<p>$X =$ Number of white ball drawn</p>\n<p>$P(X = 0) = {{{}^6{C_3}} \\over {{}^{10}{C_3}}} = {1 \\over 6}$</p>\n<p>$P(X = 1) = {{{}^6{C_2} \\times {}^4{C_1}} \\over {{}^{10}{C_3}}} = {1 \\over 2},$</p>\n<p>$P(X = 2) = {{{}^6{C_1} \\times {}^4{C_2}} \\over {{}^{10}{C_3}}} = {3 \\over {10}}$</p>\n<p>and $P(X = 3) = {{{}^6{C_0} \\times {}^4{C_3}} \\over {{}^{10}{C_3}}} = {1 \\over {30}}$</p>\n<p>Variance $= {\\sigma ^2} = \\sum {{P_i}X_i^2 - {{\\left( {\\sum {{P_i}{X_i}} } \\right)}^2}}$</p>\n<p>${\\sigma ^2} = {1 \\over 2} + {{12} \\over {10}} + {3 \\over {10}} - {\\left( {{1 \\over 2} + {6 \\over {10}} + {1 \\over {10}}} \\right)^2}$</p>\n<p>$= {{56} \\over {100}}$</p>\n<p>$100{\\sigma ^2} = 56.$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l6nld95e": {
+  "id": "1l6nld95e",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-28th-july-evening-shift",
+  "paperTitle": "JEE Main 2022 (Online) 28th July Evening Shift",
+  "year": 2022,
+  "date": "2022-07-28T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Functions",
+  "chapterId": "functions",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Functional Equations",
+  "topicId": "functional-equations",
+  "concept": "Functional Equations",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>$\\text { Let } f(x)=a x^{2}+b x+c \\text { be such that } f(1)=3, f(-2)=\\lambda \\text { and }$ $f(3)=4$. If $f(0)+f(1)+f(-2)+f(3)=14$, then $\\lambda$ is equal to :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$-$4"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{13}{2}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{23}{2}$"
+   },
+   {
+    "id": "D",
+    "text": "4"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$f(1) = a + b + c = 3$ ..... (i)</p>\n<p>$f(3) = 9a + 3b + c = 4$ .... (ii)</p>\n<p>$f(0) + f(1) + f( - 2) + f(3) = 14$</p>\n<p>OR $c + 3 + (4a - 2b + c) + 4 = 14$</p>\n<p>OR $4a - 2b + 2c = 7$ ..... (iii)</p>\n<p>From (i) and (ii) $8a + 2b = 1$ ..... (iv)</p>\n<p>From (iii) $- (2) \\times$ (i)</p>\n<p>$\\Rightarrow 2a - 4b = 1$ ..... (v)</p>\n<p>From (iv) and (v) $a = {1 \\over 6},\\,b = {{ - 1} \\over 6}$ and $c = 3$</p>\n<p>$f( - 2) = 4a - 2b + c$</p>\n<p>$= {4 \\over 6} + {2 \\over 6} + 3 = 4$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l6nm2vtd": {
+  "id": "1l6nm2vtd",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-28th-july-evening-shift",
+  "paperTitle": "JEE Main 2022 (Online) 28th July Evening Shift",
+  "year": 2022,
+  "date": "2022-07-28T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Inverse Trigonometric Functions",
+  "chapterId": "inverse-trigonometric-functions",
+  "chapterGroup": "trigonometry",
+  "unit": "Trigonometry",
+  "topic": "Properties of Inverse Trigonometric Functions",
+  "topicId": "properties-of-inverse-trigonometric-functions",
+  "concept": "Properties of Inverse Trigonometric Functions",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>The sum of the absolute maximum and absolute minimum values of the function $f(x)=\\tan ^{-1}(\\sin x-\\cos x)$ in the interval $[0, \\pi]$ is :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "0"
+   },
+   {
+    "id": "B",
+    "text": "$\\tan ^{-1}\\left(\\frac{1}{\\sqrt{2}}\\right)-\\frac{\\pi}{4}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\cos ^{-1}\\left(\\frac{1}{\\sqrt{3}}\\right)-\\frac{\\pi}{4}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{-\\pi}{12}$"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$f(x) = {\\tan ^{ - 1}}(\\sin x - \\cos x),\\,\\,\\,\\,\\,[0,\\pi ]$</p>\n<p>Let $g(x) = \\sin x - \\cos x$</p>\n<p>$= \\sqrt 2 \\sin \\left( {x - {\\pi  \\over 4}} \\right)$ and $x - {\\pi  \\over 4} \\in \\left[ {{{ - \\pi } \\over 4},\\,{{3\\pi } \\over 4}} \\right]$</p>\n<p>$\\therefore$ $g(x) \\in \\left[ { - 1,\\,\\sqrt 2 } \\right]$</p>\n<p>and ${\\tan ^{ - 1}}x$ is an increasing function</p>\n<p>$\\therefore$ $f(x) \\in \\left[ {{{\\tan }^{ - 1}}( - 1),\\,{{\\tan }^{ - 1}}\\sqrt 2 } \\right]$</p>\n<p>$\\in \\left[ { - {\\pi  \\over 4},\\,{{\\tan }^{ - 1}}\\sqrt 2 } \\right]$</p>\n<p>$\\therefore$ Sum of ${f_{\\max }}$ and ${f_{\\min }} = {\\tan ^{ - 1}}\\sqrt 2  - {\\pi  \\over 4}$</p>\n<p>$= {\\cos ^{ - 1}}\\left( {{1 \\over {\\sqrt 3 }}} \\right) - {\\pi  \\over 4}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l6nm5311": {
+  "id": "1l6nm5311",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-28th-july-evening-shift",
+  "paperTitle": "JEE Main 2022 (Online) 28th July Evening Shift",
+  "year": 2022,
+  "date": "2022-07-28T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Differentiation",
+  "chapterId": "differentiation",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Differentiation of Parametric Function",
+  "topicId": "differentiation-of-parametric-function",
+  "concept": "Differentiation of Parametric Function",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $x(t)=2 \\sqrt{2} \\cos t \\sqrt{\\sin 2 t}$ and <br/><br/>$y(t)=2 \\sqrt{2} \\sin t \\sqrt{\\sin 2 t}, t \\in\\left(0, \\frac{\\pi}{2}\\right)$. <br/><br/>Then $\\frac{1+\\left(\\frac{d y}{d x}\\right)^{2}}{\\frac{d^{2} y}{d x^{2}}}$ at $t=\\frac{\\pi}{4}$ is equal to :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{-2 \\sqrt{2}}{3}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{2}{3}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{1}{3}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{-2}{3}$"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$x = 2\\sqrt 2 \\cos t\\sqrt {\\sin 2t} ,\\,y = 2\\sqrt 2 \\sin t\\sqrt {\\sin 2t}$</p>\n<p>$\\therefore$ ${{dx} \\over {dt}} = {{2\\sqrt 2 \\cos 3t} \\over {\\sqrt {\\sin 2t} }},\\,{{dy} \\over {dt}} = {{2\\sqrt 2 \\sin 3t} \\over {\\sqrt {\\sin 2t} }}$</p>\n<p>$\\therefore$ ${{dy} \\over {dx}} = \\tan 3t,\\,\\left( {\\mathrm{at}\\,t = {\\pi  \\over 4},\\,{{dy} \\over {dx}} =  - 1} \\right)$</p>\n<p>and ${{{d^2}y} \\over {d{x^2}}} = 3{\\sec ^2}3t\\,.\\,{{dt} \\over {dx}} = {{3{{\\sec }^2}3t\\,.\\,\\sqrt {\\sin 2t} } \\over {2\\sqrt 2 \\cos 3t}}$</p>\n<p>$\\left( {\\mathrm{At}\\,t = {\\pi  \\over 4},\\,{{{d^2}y} \\over {d{x^2}}} =  - 3} \\right)$</p>\n<p>$\\therefore$ ${{1 + {{\\left( {{{dy} \\over {dx}}} \\right)}^2}} \\over {{{{d^2}y} \\over {d{x^2}}}}} = {2 \\over { - 3}} = {{ - 2} \\over 3}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l6npemk6": {
+  "id": "1l6npemk6",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-28th-july-evening-shift",
+  "paperTitle": "JEE Main 2022 (Online) 28th July Evening Shift",
+  "year": 2022,
+  "date": "2022-07-28T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Trigonometric Equations",
+  "chapterId": "trigonometric-equations",
+  "chapterGroup": "trigonometry",
+  "unit": "Trigonometry",
+  "topic": "Solving Trigonometric Equations",
+  "topicId": "solving-trigonometric-equations",
+  "concept": "Solving Trigonometric Equations",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $S=\\left[-\\pi, \\frac{\\pi}{2}\\right)-\\left\\{-\\frac{\\pi}{2},-\\frac{\\pi}{4},-\\frac{3 \\pi}{4}, \\frac{\\pi}{4}\\right\\}$. Then the number of elements in the set $\\mid A=\\{\\theta \\in S: \\tan \\theta(1+\\sqrt{5} \\tan (2 \\theta))=\\sqrt{5}-\\tan (2 \\theta)\\}$ is __________.</p>",
+  "options": [],
+  "correct": [],
+  "answer": "5",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 5
+  },
+  "solution": "<p>Let $\\tan \\alpha  = \\sqrt 5$</p>\n<p>$\\therefore$ $\\tan \\theta  = {{\\tan \\alpha  - \\tan 2\\theta } \\over {1 + \\tan \\alpha \\tan 2\\theta }}$</p>\n<p>$\\therefore$ $\\tan \\theta  = \\tan (\\alpha  - 2\\theta )$</p>\n<p>$\\alpha  - 2\\theta  = n\\pi  + \\theta$</p>\n<p>$\\Rightarrow 3\\theta  = \\alpha  - n\\pi$</p>\n<p>$\\Rightarrow \\theta  = {\\alpha  \\over 3} - {{n\\pi } \\over 3}\\,\\,\\,\\,\\,\\,\\,\\,\\,;\\,n \\in Z$</p>\n<p>If $\\theta  \\in [ - \\pi ,\\,\\pi /2]$ then $n = 0,1,2,3,4$ are acceptable</p>\n<p>$\\therefore$ 5 solutions.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ }
+}

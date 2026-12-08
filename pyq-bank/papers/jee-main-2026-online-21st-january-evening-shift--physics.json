@@ -1,0 +1,976 @@
+{
+ "ml7rj2u1": {
+  "id": "ml7rj2u1",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-21st-january-evening-shift",
+  "paperTitle": "JEE Main 2026 (Online) 21st January Evening Shift",
+  "year": 2026,
+  "date": "2026-01-21T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Units & Measurements",
+  "chapterId": "units-and-measurements",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Errors in Measurements",
+  "topicId": "errors-in-measurements",
+  "concept": "Errors in Measurements",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>A spherical body of radius $r$ and density $\\sigma$ falls freely through a viscous liquid having density $\\rho$ and viscosity $\\eta$ and attains a terminal velocity $v_0$. Estimated maximum error in the quantity $\\eta$ is : (Ignore errors associated with $\\sigma$, $\\rho$ and $g$, gravitational acceleration)</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>$2 \\left[ \\frac{\\Delta r}{r} - \\frac{\\Delta v_0}{v_0} \\right]$</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>$2 \\left[ \\frac{\\Delta r}{r} + \\frac{\\Delta v_0}{v_0} \\right]$</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>$\\frac{2 \\Delta r}{r} + \\frac{\\Delta v_0}{v_0}$</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>$2 \\frac{\\Delta r}{r} - \\frac{\\Delta v_0}{v_0}$</p>"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>When a spherical body falls through a viscous liquid, the forces acting on it are,</p>\n<ul>\n\n<li><p>Weight ( W ) which is acting downwards.</p></li>\n\n<li><p>Up thrust ( $\\mathrm{F}_{\\mathrm{b}}$ ) is acting upwards (due to buoyancy).</p></li>\n\n<li><p>Viscous Drag $\\left(\\mathrm{F}_{\\mathrm{v}}\\right)$ is acting upwards (opposing the motion).</p></li>\n\n</ul>\n<p><img src=\"img/df85785ccdba6bba696d.webp\"></p>\n<p>The radius of the spherical body is $r$.</p>\n<p>The density of the body is $\\sigma$</p>\n<p>So, the weight of the spherical body is,</p>\n<p>$\\mathrm{W}=\\mathrm{mg}=(\\sigma \\mathrm{V}) \\mathrm{g}=\\sigma\\left[\\frac{4}{3} \\pi \\mathrm{r}^3\\right] \\mathrm{g}$</p>\n<p>The density of the liquid is $\\rho$, and when body is completely inside the liquid, the up thrust is,</p>\n<p>$\\mathrm{F}_{\\mathrm{B}}=\\rho \\mathrm{Vg}=\\frac{4}{3} \\pi \\mathrm{r}^3 \\rho \\mathrm{~g}$</p>\n<p>The viscous drag acting on the body is</p>\n<p>$\\mathrm{F}_{\\mathrm{v}}=6 \\pi \\eta \\mathrm{rv}$</p>\n<p>Terminal velocity is reached when the net force on the body becomes zero (acceleration is zero).</p>\n<p>$\\mathrm{W}=\\mathrm{F}_{\\mathrm{B}}+\\mathrm{F}_{\\mathrm{v}}$</p>\n<p>$\\Rightarrow$ $\\frac{4}{3} \\pi r^3 \\sigma g=\\frac{4}{3} \\pi r^3 \\rho g+6 \\pi \\eta r v_0$</p>\n<p>$\\Rightarrow$ $6 \\pi \\eta r v_0=\\frac{4}{3} \\pi r^3 g(\\sigma-\\rho)$</p>\n<p>$\\Rightarrow$ $\\eta=\\frac{\\frac{4}{3} \\pi r^3 g(\\sigma-\\rho)}{6 \\pi r v_0}$</p>\n<p>$\\Rightarrow$ $\\eta=\\frac{2 r^2 g(\\sigma-\\rho)}{9 v_0}$</p>\n<p>$\\Rightarrow$ $\\eta=\\frac{\\left[\\frac{2 g(\\sigma-\\rho)}{9}\\right] r^2}{v_0}$</p>\n<p>As it is given to ignore errors associated with $\\sigma, \\rho$, and g . Therefore, $\\left[\\frac{2 \\mathrm{~g}(\\sigma-\\rho)}{9}\\right]$ is a constant $(\\mathrm{k})$.</p>\n<p>$\\eta=\\mathrm{k} \\cdot \\frac{\\mathrm{r}^2}{\\mathrm{v}_0}$</p>\n<p>Taking natural logarithm on both sides:</p>\n<p>$\\ln (\\eta)=\\ln (\\mathrm{k})+2 \\ln (\\mathrm{r})-\\ln \\left(\\mathrm{v}_0\\right)$</p>\n<p>On differentiating both sides:</p>\n<p>$\\frac{d \\eta}{\\eta}=0+\\frac{2 d r}{r}-\\frac{d v_0}{v_0}$</p>\n<p>For maximum error, we sum the absolute values of the individual errors because errors always propagate in a way that maximizes the uncertainty:</p>\n<p>$\\frac{\\Delta \\eta}{\\eta}=\\frac{2 \\Delta r}{r}+\\frac{\\Delta v_0}{v_0} \\text { or } \\frac{\\Delta \\eta}{\\eta}=-\\frac{2 \\Delta r}{r}-\\frac{\\Delta v_0}{v_0}$</p>\n<p>Therefore, the correct option is (C).</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "ml7rl0df": {
+  "id": "ml7rl0df",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-21st-january-evening-shift",
+  "paperTitle": "JEE Main 2026 (Online) 21st January Evening Shift",
+  "year": 2026,
+  "date": "2026-01-21T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Units & Measurements",
+  "chapterId": "units-and-measurements",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Errors in Measurements",
+  "topicId": "errors-in-measurements",
+  "concept": "Errors in Measurements",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Keeping the significant figures in view, the sum of the physical quantities 52.01 m, 153.2 m and 0.123 m is :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>205.3 m</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>205 m</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>205.333 m</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>205.33 m</p>"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>In addition, or subtraction, the final result should be reported to the same number of decimal places as the measurement with the least number of decimal places. This ensures the result is no more precise than the least precise measurement.</p>\n<p>The given measured values are,</p>\n<ul>\n<li><p>$52.01 \\mathrm{~m}: 2$ decimal places.</p></li>\n<li><p>153.2 m : 1 decimal place.</p></li>\n<li><p>0.123 m : 3 decimal places.</p></li>\n</ul>\n<p>The measurement with the least number of decimal places is 153.2 m ( 1 decimal place). Therefore, our final answer must be rounded to one decimal place.</p>\n<p>$52.01+153.2+0.123=205.333 \\mathrm{~m}$</p>\n<p>Now, we round 205.333 to one decimal place :</p>\n<ul>\n<li><p>The digit at the first decimal place is $3 \\rightarrow 205.33$</p></li>\n<li><p>The digit following it is 3 (which is less than 5 ) → 205.3</p></li>\n</ul>\n<p>Therefore, the rounded result is 205.3 m . Hence, the correct option is (A)</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "ml7sw87m": {
+  "id": "ml7sw87m",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-21st-january-evening-shift",
+  "paperTitle": "JEE Main 2026 (Online) 21st January Evening Shift",
+  "year": 2026,
+  "date": "2026-01-21T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Rotational Motion",
+  "chapterId": "rotational-motion",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Rotational Motion about Fixed Axis of Rigid Body",
+  "topicId": "rotational-motion-about-fixed-axis-of-rigid-body",
+  "concept": "Rotational Motion about Fixed Axis of Rigid Body",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>The pulley shown in figure is made using a thin rim and two rods of length equal to diameter of the rim. The rim and each rod have a mass of <b>M</b>. Two blocks of mass of <b>M</b> and <b>m</b> are attached to two ends of a light string passing over the pulley, which is hinged to rotate freely in vertical plane about its center. The magnitudes of the acceleration experienced by the blocks is ________ (assume no slipping of string on pulley).</p><p><img src=\"img/9d9620f574a26d7f1764.webp\"></p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\dfrac{(M-m) g}{\\left[\\left(\\frac{8}{3}\\right) M+m\\right]}$"
+   },
+   {
+    "id": "B",
+    "text": "<p>$ \\dfrac{(M - m)g}{2M + m} $</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>$ \\dfrac{(M - m)g}{M + m} $</p>"
+   },
+   {
+    "id": "D",
+    "text": "$\\dfrac{(M-m) g}{\\left[\\left(\\frac{13}{6}\\right) M+m\\right]}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>For a hoop of mass $M$ and radius $R$, the moment of inertia is given as,</p>\n<p>$\\mathrm{I}_{\\mathrm{rim}}=\\mathrm{MR}^2$</p>\n<p>Each rod has mass $M$ and length $L=2 R$. The moment of inertia of a rod rotating about its center is $\\frac{1}{12} M L^2$.</p>\n<p>$\\mathrm{I}_{\\text {rod }}=2 \\times \\frac{1}{12} \\mathrm{M}(2 \\mathrm{R})^2=\\frac{8 \\mathrm{MR}^2}{12}=\\frac{2}{3} \\mathrm{MR}^2$</p>\n<p>Total moment of inertia of the system is,</p>\n<p>$\\mathrm{I}=\\mathrm{I}_{\\text {rim }}+\\mathrm{I}_{\\text {rod }}=\\mathrm{MR}^2+\\frac{2}{3} \\mathrm{MR}^2=\\frac{5}{3} \\mathrm{MR}^2$</p>\n<p>Let a be the linear acceleration of the blocks and $\\alpha$ be the angular acceleration of the pulley. Assuming no slipping, $\\mathrm{a}=\\mathrm{R} \\alpha$.</p>\n<p><img src=\"img/57730c80cb0aa1b75acb.webp\"></p>\n<p>For Mass $M$,</p>\n<p>$\\mathrm{Mg}-\\mathrm{T}_1=\\mathrm{Ma} \\ldots \\text { (i) }$</p>\n<p>For Mass $m$,</p>\n<p>$\\mathrm{T}_2-\\mathrm{mg}=\\mathrm{ma} .$</p>\n<p>The net torque $\\tau$ about the centre of pulley is provided by the difference in tensions:</p>\n<p>$\\tau=\\left(\\mathrm{T}_1-\\mathrm{T}_2\\right) \\mathrm{R}=\\mathrm{I} \\alpha$</p>\n<p>Substituting $\\mathrm{I}=\\frac{5}{3} \\mathrm{MR}^2$ and $\\alpha=\\frac{\\mathrm{a}}{\\mathrm{R}}$ :</p>\n<p>$\\begin{aligned} \\left(\\mathrm{T}_1-\\mathrm{T}_2\\right) \\mathrm{R} & =\\left(\\frac{5}{3} \\mathrm{MR}^2\\right) \\frac{\\mathrm{a}}{\\mathrm{R}} \\\\ \\Rightarrow \\mathrm{T}_1-\\mathrm{T}_2 & =\\frac{5}{3} \\mathrm{Ma} \\ldots(\\text { iii }) \\end{aligned}$</p>\n<p>Adding equations (i) and (ii):</p>\n<p>$\\begin{aligned} & \\left(M g-T_1\\right)+\\left(T_2-m g\\right)=M a+m a \\\\\\\\ & \\Rightarrow (M-m) g-\\left(T_1-T_2\\right)=(M+m) a \\end{aligned}$</p>\n<p>Substituting the value of ( $\\mathrm{T}_1-\\mathrm{T}_2$ ) from equation (iii) :</p>\n<p>$(M-m) g-\\frac{5}{3} M a=(M+m) a$</p>\n<p>$\\Rightarrow$ $(M-m) g=(M+m) a+\\frac{5}{3} M a$</p>\n<p>$\\Rightarrow$ $(M-m) g=\\left(M+m+\\frac{5}{3} M\\right) a$</p>\n<p>$\\Rightarrow$ $(M-m) g=\\left(\\frac{8}{3} M+m\\right) a$</p>\n<p>$\\Rightarrow$ $a=\\frac{(M-m) g}{\\left(\\frac{8}{3} M+m\\right)}$</p>\n<p>Therefore, the acceleration of the blocks is $\\frac{(M-m) g}{\\left(\\frac{8}{3} M+m\\right)}$. </p>\n<p>Hence, the correct option is (A).</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "ml7rrwgw": {
+  "id": "ml7rrwgw",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-21st-january-evening-shift",
+  "paperTitle": "JEE Main 2026 (Online) 21st January Evening Shift",
+  "year": 2026,
+  "date": "2026-01-21T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Heat and Thermodynamics",
+  "chapterId": "heat-and-thermodynamics",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Kinetic Theory of Gases and Gas Laws",
+  "topicId": "kinetic-theory-of-gases-and-gas-laws",
+  "concept": "Kinetic Theory of Gases and Gas Laws",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>The r.m.s. speed of oxygen molecules at 47 ^$\\circC$ is equal to that of the hydrogen molecules kept at _________ ^$\\circC$. (Mass of oxygen molecule/mass of hydrogen molecule = 32/2)</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>-100</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>-253</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>-20</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>-235</p>"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>According to the Kinetic Theory of Gases, the r.m.s speed of an ideal gas is given by :</p>\n<p>$\\mathrm{v}_{\\mathrm{rms}}=\\sqrt{\\frac{3 \\mathrm{RT}}{\\mathrm{M}}}$</p>\n<p>Where T is the absolute temperature and M is the molecular mass (in kg ).</p>\n<p>It is given that the r.m.s. speed of oxygen $\\left(\\mathrm{O}_2\\right)$ at $\\mathrm{T}_{\\mathrm{O}_2}$ is equal to the r.m.s. speed of hydrogen $\\left(\\mathrm{H}_2\\right)$ at $\\mathrm{T}_{\\mathrm{H}_2}$.</p>\n<p>$\\mathrm{V}_{\\mathrm{rms}\\left(\\mathrm{O}_2\\right)}=\\mathrm{V}_{\\mathrm{rms}\\left(\\mathrm{H}_2\\right)}$</p>\n<p>$\\Rightarrow$ $\\sqrt{\\frac{3 \\mathrm{RT}_{\\mathrm{O}_2}}{\\mathrm{M}_{\\mathrm{O}_2}}}=\\sqrt{\\frac{3 \\mathrm{RT}_{\\mathrm{H}_2}}{\\mathrm{M}_{\\mathrm{H}_2}}}$</p>\n<p>$\\Rightarrow$ $\\frac{\\mathrm{T}_{\\mathrm{O}_2}}{\\mathrm{M}_{\\mathrm{O}_2}}=\\frac{\\mathrm{T}_{\\mathrm{H}_2}}{\\mathrm{M}_{\\mathrm{H}_2}}$</p>\n<p>Temperature of oxygen is $\\mathrm{T}_{\\mathrm{O}_2}=47+273=320 \\mathrm{~K}$.</p>\n<p>Molar masses are $\\mathrm{M}_{\\mathrm{O}_2}=32 \\times 10^{-3} \\mathrm{~kg}$ and $\\mathrm{M}_{\\mathrm{H}_2}=2 \\times 10^{-3} \\mathrm{~kg}$.</p>\n<p>$\\frac{320}{32}=\\frac{\\mathrm{T}_{\\mathrm{H}_2}}{2}$</p>\n<p>$\\Rightarrow$ $10=\\frac{\\mathrm{T}_{\\mathrm{H}_2}}{2} \\Rightarrow \\mathrm{~T}_{\\mathrm{H}_2}=20 \\mathrm{~K}$</p>\n<p>$\\Rightarrow$ $\\mathrm{T}_{\\mathrm{H}_2}=20-273$</p>\n<p>$\\Rightarrow$ $\\mathrm{T}_{\\mathrm{H}_2}=-253^{\\circ} \\mathrm{C}$</p>\n<p>Therefore, the rms speed of oxygen molecules at $47^{\\circ} \\mathrm{C}$ is equal to that of the hydrogen molecules kept at $-253^{\\circ} \\mathrm{C}$. \n<br/><br/>Hence, the correct option is (B).</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "ml7sayvk": {
+  "id": "ml7sayvk",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-21st-january-evening-shift",
+  "paperTitle": "JEE Main 2026 (Online) 21st January Evening Shift",
+  "year": 2026,
+  "date": "2026-01-21T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Wave Optics",
+  "chapterId": "wave-optics",
+  "chapterGroup": "optics",
+  "unit": "Optics",
+  "topic": "Huygens Principle and Interference of Light",
+  "topicId": "huygens-principle-and-interference-of-light",
+  "concept": "Huygens Principle and Interference of Light",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Given below are two statements :</p><p><b>Statement I</b> : In a Young's double slit experiment, the angular separation of fringes will increase as the screen is moved away from the plane of the slits</p><p><b>Statement II</b> : In a Young's double slit experiment, the angular separation of fringes will increase when monochromatic source is replaced by another monochromatic source of higher wavelength</p><p>In the light of the above statements, choose the <b>correct answer</b> from the options given below :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>Both <b>Statement I</b> and <b>Statement II</b> are true</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p><b>Statement I</b> is true but <b>Statement II</b> is false</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p><b>Statement I</b> is false but <b>Statement II</b> is true</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>Both <b>Statement I</b> and <b>Statement II</b> are false</p>"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>In YDSE, the linear position of the $\\mathrm{n}^{\\text {th }}$ bright fringe on the screen is given by :</p>\n<p>$\\mathrm{y}_{\\mathrm{n}}=\\frac{\\mathrm{n} \\lambda \\mathrm{D}}{\\mathrm{~d}}$</p>\n<p>Where :</p>\n<ul>\n\n<li><p>$\\lambda=$ wavelength of light used.</p></li>\n\n<li><p>$\\mathrm{D}=$ distance between the slits and the screen.</p></li>\n\n<li><p>$\\mathrm{d}=$ distance between the two slits.</p></li>\n\n</ul>\n<p><img src=\"img/73ca2fd80bb038b3b590.webp\"></p>\n<p>The linear fringe width $(\\beta)$, which is the distance between two consecutive bright or dark fringes, is :</p>\n<p>$\\beta=y_{n+1}-y_n=\\frac{\\lambda D}{d}$</p>\n<p>The angular separation (or angular fringe width) $\\theta_\\beta$ is the angle subtended by the fringe width at the slits. For small angles :</p>\n<p>$\\theta_\\beta \\approx \\frac{\\beta}{D}$</p>\n<p>Substituting the value of $\\beta$ :</p>\n<p>$\\theta_\\beta=\\frac{\\left(\\frac{\\lambda \\mathrm{D}}{\\mathrm{~d}}\\right)}{\\mathrm{D}}=\\frac{\\lambda}{\\mathrm{d}}$</p>\n<p>Statement I says that angular separation $\\left(\\theta_\\beta\\right)$ increases as the screen is moved away (D increases).</p>\n<p>From the formula $\\theta_\\beta=\\lambda / d$, we can see that $\\theta_\\beta$ depends only on the wavelength ( $\\lambda$ ) and the slit separation (d).</p>\n<p>$\\theta_\\beta \\propto \\lambda \\ldots \\text { (i), } \\quad \\theta_\\beta \\propto \\frac{1}{d} \\ldots \\text { (ii) }$</p>\n<p>It is independent of the distance to the screen (D).</p>\n<p>Therefore, Statement I is false.</p>\n<p>Statement II says that $\\theta$ increases when a source of higher wavelength is used.</p>\n<p>From the formula $\\theta_\\beta \\propto \\lambda$, i.e., if $\\lambda$ increases, $\\theta$ must also increase.</p>\n<p>Therefore, Statement II is true.</p>\n<p>Therefore, Statement I is false and Statement II is true. </p>\n<p>Hence, the correct option is (C).</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": [
+   "assertion_reason"
+  ]
+ },
+ "ml7sqypu": {
+  "id": "ml7sqypu",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-21st-january-evening-shift",
+  "paperTitle": "JEE Main 2026 (Online) 21st January Evening Shift",
+  "year": 2026,
+  "date": "2026-01-21T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Current Electricity",
+  "chapterId": "current-electricity",
+  "chapterGroup": "electricity",
+  "unit": "Electricity",
+  "topic": "Electric Power and Heating Effect of Current",
+  "topicId": "electric-power-and-heating-effect-of-current",
+  "concept": "Electric Power and Heating Effect of Current",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>A battery with EMF $E$ and internal resistance $r$ is connected across a resistance $R$. The power consumption in $R$ will be maximum when:</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>$R = \\sqrt{2} \\, r$</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>$R = 2r$</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>$R = \\frac{r}{2}$</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>$R = r$</p>"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p><img src=\"img/2afd370168a0a4c05669.webp\"></p>\n<p>The total resistance of the circuit is $(R+r)$.</p>\n<p>Using Ohm's Law, the current I flowing through the circuit is:</p>\n<p>$I=\\frac{E}{R+r}$</p>\n<p>The power consumption P in the external resistor R is given by the formula:</p>\n<p>$\\mathrm{P}=\\mathrm{I}^2 \\mathrm{R}$</p>\n<p>Substituting the expression for I:</p>\n<p>$P=\\left(\\frac{E}{R+r}\\right)^2 R=\\frac{E^2 R}{(R+r)^2}$</p>\n<p>To find the value of R for which P is maximum, we differentiate P with respect to R and set the derivative to zero ( $\\frac{\\mathrm{dP}}{\\mathrm{dR}}=0$ ).</p>\n<p>$\\frac{d P}{d R}=E^2\\left[\\frac{(R+r)^2 1-R \\cdot 2(R+r)}{(R+r)^4}\\right]=0$</p>\n<p>$\\Rightarrow$ $(R+r)^2-2 R(R+r)=0$</p>\n<p>$\\Rightarrow$ $(R+r)-2 R=0$</p>\n<p>$\\Rightarrow$ $r-R=0$</p>\n<p>$\\Rightarrow$ $\\mathrm{R}=\\mathrm{r}$</p>\n<p>Therefore, the power consumption in the external load R is at its maximum when the external resistance is equal to the internal resistance of the battery, $\\mathrm{r}=\\mathrm{R}$. </p>\n<p>Hence, the correct option is (D).</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "ml7s6gk4": {
+  "id": "ml7s6gk4",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-21st-january-evening-shift",
+  "paperTitle": "JEE Main 2026 (Online) 21st January Evening Shift",
+  "year": 2026,
+  "date": "2026-01-21T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Current Electricity",
+  "chapterId": "current-electricity",
+  "chapterGroup": "electricity",
+  "unit": "Electricity",
+  "topic": "Potentiometer",
+  "topicId": "potentiometer",
+  "concept": "Potentiometer",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>The total length of potentiometer wire AB is 50 cm in the arrangement as shown in the figure. If <i>P</i> is the point where the galvanometer shows zero reading then the length AP is ________ cm.</p><img src=\"img/b2123a797506254b7ed1.webp\">",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>25</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>30</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>15</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>20</p>"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>When the galvanometer (G) shows a zero reading, it means no current is flowing through the galvanometer branch. This occurs when the circuit is in a balanced state.</p>\n<p><img src=\"img/aee68a09970c7d549004.webp\"></p>\n<p>Resistance $\\mathrm{R}_1=6 \\Omega$.</p>\n<p>Resistance $\\mathrm{R}_2=4 \\Omega$.</p>\n<p>Let the length be l . Its resistance is $\\mathrm{R}_{\\mathrm{AP}}$.</p>\n<p>Since the total length AB is 50 cm , the length of PB is ( $50-\\mathrm{l}$ ). Its resistance is $\\mathrm{R}_{\\mathrm{PB}}$.</p>\n<p>The resistance R of a uniform wire is given by the formula :</p>\n<p>$\\mathrm{R}=\\frac{\\rho \\mathrm{L}}{\\mathrm{~A}}$</p>\n<p>Where $\\rho$ is resistivity, L is length, and A is the cross-sectional area. Since the wire is uniform, the resistance is directly proportional to the length ( $\\mathrm{R} \\propto \\mathrm{L}$ ).</p>\n<p>$\\mathrm{R}_{\\mathrm{AP}}=\\mathrm{k} \\cdot \\mathrm{l}$</p>\n<p>$\\Rightarrow$ $\\mathrm{R}_{\\mathrm{PB}}=\\mathrm{k} \\cdot(50-\\mathrm{l})$</p>\n<p>where $\\mathrm{k}=\\frac{\\rho}{\\mathrm{A}}$ is a constant.</p>\n<p>For a balanced bridge:</p>\n<p>$\\frac{\\mathrm{R}_1}{\\mathrm{R}_2}=\\frac{\\mathrm{R}_{\\mathrm{AP}}}{\\mathrm{R}_{\\mathrm{PB}}}$</p>\n<p>Substituting the known values :</p>\n<p>$\\frac{6}{4}=\\frac{\\mathrm{k} \\cdot \\mathrm{l}}{\\mathrm{k} \\cdot(50-\\mathrm{l})}$</p>\n<p>$\\Rightarrow$ $\\frac{3}{2}=\\frac{1}{50-1}$</p>\n<p>$\\Rightarrow$ $3(50-l)=2 l$</p>\n<p>$\\Rightarrow$ $150-3 l=2 l$</p>\n<p>$\\Rightarrow$ $150=5l$</p>\n<p>$\\Rightarrow$ $\\mathrm{l}=\\frac{150}{5}=30 \\mathrm{~cm}$</p>\n<p>Therefore, the length of AP is 30 cm . Hence, the correct option is (B).</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "ml7sj673": {
+  "id": "ml7sj673",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-21st-january-evening-shift",
+  "paperTitle": "JEE Main 2026 (Online) 21st January Evening Shift",
+  "year": 2026,
+  "date": "2026-01-21T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Magnetic Effect of Current",
+  "chapterId": "magnetic-effect-of-current",
+  "chapterGroup": "electricity",
+  "unit": "Electricity",
+  "topic": "Biot-Savart's Law and Magnetic Field Due to Current Carrying Wire",
+  "topicId": "biot-savarts-law-and-magnetic-field-due-to-current-carrying-wire",
+  "concept": "Biot-Savart's Law and Magnetic Field Due to Current Carrying Wire",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>An infinitely long straight wire carrying current $I$ is bent in a planar shape as shown in the diagram. The radius of the circular part is $r$. The magnetic field at the centre $O$ of the circular loop is :</p><img src=\"img/a7e8b85dff74476afe30.webp\">",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>$-\\frac{\\mu_0}{2\\pi} \\frac{I}{r} (\\pi + 1) \\hat{i}$</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>$-\\frac{\\mu_0}{2\\pi} \\frac{I}{r} (\\pi - 1) \\hat{i}$</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>$\\frac{\\mu_0}{2\\pi} \\frac{I}{r} (\\pi + 1) \\hat{i}$</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>$\\frac{\\mu_0}{2\\pi} \\frac{I}{r} (\\pi - 1) \\hat{i}$</p>"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>The segments AB and DE together form an infinitely long straight wire.</p>\n<p>For an infinite wire the magnitude of the magnetic field at distance $r$ is given as</p>\n<p>$\\mathrm{B}_{\\text {straight }}=\\frac{\\mu_0 \\mathrm{I}}{2 \\pi \\mathrm{r}}$</p>\n<p>Using the Right-Hand Thumb Rule, if the thumb points in the direction of current I (along +y ), the fingers curl out of the page at point O , i.e., in the -x direction.</p>\n<p>$\\overrightarrow{\\mathrm{B}}_{\\text {straight }}=\\frac{\\mu_0 \\mathrm{I}}{2 \\pi \\mathrm{r}} \\hat{\\imath}$</p>\n<p>The circular part is a nearly complete loop of radius $r$ .</p>\n<p>For a circular loop at its centre the magnitude of the magnetic field is given as,</p>\n<p>$\\mathrm{B}_{\\text {loop }}=\\frac{\\mu_0 \\mathrm{I}}{2 \\mathrm{r}}$</p>\n<p>Using the Right-Hand Rule for loops, curling the fingers in the direction of the current (clockwise in the yz -plane) the thumb points into the page, which is the -x direction.</p>\n<p>$\\overrightarrow{\\mathrm{B}}_{\\mathrm{loop}}=-\\frac{\\mu_0 \\mathrm{I}}{2 \\mathrm{r}} \\hat{\\mathrm{i}}$</p>\n<p>The total field is the vector sum of both parts :</p>\n<p>$\\overrightarrow{\\mathrm{B}}_{\\text {total }}=\\overrightarrow{\\mathrm{B}}_{\\text {straight }}+\\overrightarrow{\\mathrm{B}}_{\\mathrm{loop}}$</p>\n<p>$\\Rightarrow$ $\\overrightarrow{\\mathrm{B}}_{\\mathrm{total}}=\\left(\\frac{\\mu_0 \\mathrm{I}}{2 \\pi \\mathrm{r}}\\right) \\hat{\\mathrm{i}}+\\left(-\\frac{\\mu_0 \\mathrm{I}}{2 \\mathrm{r}}\\right) \\hat{\\mathrm{i}}$</p>\n<p>$\\Rightarrow$ $\\overrightarrow{\\mathrm{B}}_{\\text {total }}=\\frac{\\mu_0 \\mathrm{I}}{2 \\mathrm{r}}\\left[\\frac{1}{\\pi}-1\\right] \\hat{\\mathrm{i}}=\\frac{\\mu_0 \\mathrm{I}}{2 \\pi \\mathrm{r}}[1-\\pi] \\hat{\\mathrm{i}}=-\\frac{\\mu_0 \\mathrm{I}}{2 \\pi \\mathrm{r}}[\\pi-1] \\hat{\\mathrm{i}}$</p>\n<p>So, the magnetic field at the centre O of the circular loop is $=-\\frac{\\mu_0 \\mathrm{I}}{2 \\pi \\mathrm{r}}[\\pi-1] \\hat{1}$. </p>\n<p>Hence, the correct option is (B).</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "ml7sny68": {
+  "id": "ml7sny68",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-21st-january-evening-shift",
+  "paperTitle": "JEE Main 2026 (Online) 21st January Evening Shift",
+  "year": 2026,
+  "date": "2026-01-21T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Geometrical Optics",
+  "chapterId": "geometrical-optics",
+  "chapterGroup": "optics",
+  "unit": "Optics",
+  "topic": "Refraction, TIR and Prism",
+  "topicId": "refraction-tir-and-prism",
+  "concept": "Refraction, TIR and Prism",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>As shown in the diagram, when the incident ray is parallel to base of the prism, the emergent ray grazes along the second surface.</p><img src=\"img/c564ad8ce1d5d73bbbb4.webp\"><p>If refractive index of the material of prism is $\\sqrt{2}$, the angle $\\theta$ of prism is.</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>$75^{\\circ}$</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>$90^{\\circ}$</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>$60^{\\circ}$</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>$45^{\\circ}$</p>"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>The incident ray is parallel to the base where the base angle is $45^{\\circ}$.</p>\n<p><img src=\"img/f59eac99bd688148b154.webp\"></p>\n<p>If the ray is parallel to the base, the angle of incidence i with the normal to the first surface is also $45^{\\circ}$</p>\n<p>Let the refractive index of the prism be $\\mu=\\sqrt{2}$ and air be $\\mu_{\\text {air }}=1$.</p>\n<p>Applying Snell's Law at the first surface :</p>\n<p>$\\mu_{\\mathrm{air}} \\sin (\\mathrm{i})=\\mu \\sin \\left(\\mathrm{r}_1\\right)$</p>\n<p>$\\Rightarrow$ $1 \\times \\sin \\left(45^{\\circ}\\right)=\\sqrt{2} \\times \\sin \\left(\\mathrm{r}_1\\right)$</p>\n<p>$\\Rightarrow$ $\\frac{1}{\\sqrt{2}}=\\sqrt{2} \\sin \\left(\\mathrm{r}_1\\right)$</p>\n<p>$\\Rightarrow$ $\\sin \\left(r_1\\right)=\\frac{1}{2}$</p>\n<p>$\\Rightarrow$ $r_1=30^{\\circ}$</p>\n<p>It is given that the emergent ray grazes along the second surface. This means the angle of emergence e is $90^{\\circ}$.</p>\n<p>This occurs when the angle of incidence inside the prism at the second surface $\\left(\\mathrm{r}_2\\right)$ is equal to the critical angle (C).</p>\n<p>Applying Snell's Law at the second surface :</p>\n<p>$\\mu \\sin \\left(\\mathrm{r}_2\\right)=\\mu_{\\mathrm{air}} \\sin \\left(90^{\\circ}\\right)$</p>\n<p>$\\Rightarrow$ $\\sqrt{2} \\times \\sin \\left(\\mathrm{r}_2\\right)=1 \\times 1$</p>\n<p>$\\Rightarrow$ $\\sin \\left(r_2\\right)=\\frac{1}{\\sqrt{2}}$</p>\n<p>$\\Rightarrow$ $\\mathrm{r}_2=45^{\\circ}$</p>\n<p>For any prism, the relationship between the apex angle A and the internal refracted angles is :</p>\n<p>$\\mathrm{A}=\\mathrm{r}_1+\\mathrm{r}_2$</p>\n<p>$\\Rightarrow$ $\\mathrm{A}=30^{\\circ}+45^{\\circ}=75^{\\circ}$</p>\n<p>Sum of angles in a triangle is $180^{\\circ}$ :</p>\n<p>$45^{\\circ}+\\theta+\\mathrm{A}=180^{\\circ}$</p>\n<p>$\\Rightarrow$ $45^{\\circ}+\\theta+75^{\\circ}=180^{\\circ}$</p>\n<p>$\\Rightarrow$ $120^{\\circ}+\\theta=180^{\\circ}$</p>\n<p>$\\Rightarrow$ $\\theta=60^{\\circ}$</p>\n<p>So, the angle $\\theta$ of prism is $60^{\\circ}$. </p>\n<p>Hence, the correct option is (C).</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "ml7svsva": {
+  "id": "ml7svsva",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-21st-january-evening-shift",
+  "paperTitle": "JEE Main 2026 (Online) 21st January Evening Shift",
+  "year": 2026,
+  "date": "2026-01-21T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Motion in a Plane",
+  "chapterId": "motion-in-a-plane",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "River Boat Problems",
+  "topicId": "river-boat-problems",
+  "concept": "River Boat Problems",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>A river of width 200 m is flowing from west to east with a speed of $18\\text{ km/h}$. A boat, moving with speed of $36\\text{ km/h}$ in still water, is made to travel one-round trip (bank to bank of the river). Minimum time taken by the boat for this journey and also the displacement along the river bank are ______ and ______ respectively.</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>20 s and 100 m</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>40 s and 100 m</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>40 s and 200 m</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>40 s and 0 m</p>"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>The speed of river is $v_r=18 \\times \\frac{5}{18}=5 \\mathrm{~m} / \\mathrm{s}$</p>\n<p>The speed of boat in still water is $\\mathrm{v}_{\\mathrm{b}}=36 \\times \\frac{5}{18}=10 \\mathrm{~m} / \\mathrm{s}$</p>\n<p>The width of river is $\\mathrm{w}=200 \\mathrm{~m}$</p>\n<p><img src=\"img/ad35d442bcf82a8a75b5.webp\"></p>\n<p>The time taken to cross a river is determined solely by the component of the boat's velocity perpendicular to the river banks.</p>\n<p>$t=\\frac{w}{v_b \\sin \\theta}$</p>\n<p>Where theta is the angle with the bank. Time is minimum when the boat heads straight across ( $\\theta=90^{\\circ}$ ), so $\\sin \\theta=1$.</p>\n<p>$t_{\\min 1 \\rightarrow 2}=\\frac{w}{v_b}=\\frac{200}{10}=20 \\mathrm{~s}$</p>\n<p>Also, while returning to initial bank in minimum time,</p>\n<p>$t_{\\min 2 \\rightarrow 1}=\\frac{w}{v_b}=\\frac{200}{10}=20 \\mathrm{~s}$</p>\n<p>Total time of journey is,</p>\n<p>$\\mathrm{T}_{\\text {total }}=\\mathrm{t}_{\\min 1 \\rightarrow 2}+\\mathrm{t}_{\\min 2 \\rightarrow 1}=2 \\times 20=40 \\mathrm{~s}$</p>\n<p>When the boat heads straight across to minimize time, the river flow carries it downstream. This horizontal distance is,</p>\n<p>Drift (one way) $=\\mathrm{v}_{\\mathrm{r}} \\times \\mathrm{t}_{\\text {min } 1 \\rightarrow 2}=5 \\times 20 \\mathrm{~s}=100 \\mathrm{~m}$ east</p>\n<p>The boat again heads straight across to minimize time. The river still flows from west to east, so the boat drifts another 100 m east.</p>\n<p>Total Displacement along the bank:</p>\n<p>$\\Delta \\mathrm{x}=100 \\mathrm{~m} \\text { (east) }+100 \\mathrm{~m} \\text { (east) }=200 \\mathrm{~m}$</p>\n<p>Therefore, the minimum time is 40 s and the displacement along the bank is 200 m . Hence, the correct option is (C).</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "ml7s95nz": {
+  "id": "ml7s95nz",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-21st-january-evening-shift",
+  "paperTitle": "JEE Main 2026 (Online) 21st January Evening Shift",
+  "year": 2026,
+  "date": "2026-01-21T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Properties of Matter",
+  "chapterId": "properties-of-matter",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Surface Tension, Excess Pressure and Capillarity",
+  "topicId": "surface-tension-excess-pressure-and-capillarity",
+  "concept": "Surface Tension, Excess Pressure and Capillarity",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Surface tension of two liquids (having same densities), $T_1$ and $T_2$, are measured using capillary rise method utilizing two tubes with inner radii of $r_1$ and $r_2$ where $r_1 > r_2$. The measured liquid heights in these tubes are $h_1$ and $h_2$ respectively. [Ignore the weight of the liquid above the lowest point of miniscus]. The heights $h_1$ and $h_2$ and surface tensions $T_1$ and $T_2$ satisfy the relation :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>$h_1 > h_2$ and $T_1 = T_2$</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>$h_1 < h_2$ and $T_1 = T_2$</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>$h_1 > h_2$ and $T_1 < T_2$</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>$h_1 = h_2$ and $T_1 = T_2$</p>"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>When a capillary tube is dipped in a liquid, the liquid rises due to surface tension until the upward force of surface tension is balanced by the weight of the liquid column.</p>\n<p>The surface tension T acts along the circumference of the meniscus. If $\\theta$ is the contact angle, the vertical component of the force is :</p>\n<p>$\\mathrm{F}_{\\mathrm{up}}=\\mathrm{T} \\cos \\theta \\times(2 \\pi \\mathrm{r})$</p>\n<p>The weight of the liquid column of height h is :</p>\n<p>$W=\\left(\\pi r^2 h\\right) \\rho g$</p>\n<p>At equilibrium :</p>\n<p>$\\mathrm{T} \\cos \\theta(2 \\pi \\mathrm{r})=\\pi \\mathrm{r}^2 \\mathrm{~h} \\rho \\mathrm{~g}$</p>\n<p>$\\Rightarrow$ $\\mathrm{h}=\\frac{2 \\mathrm{~T} \\cos \\theta}{\\mathrm{r} \\rho \\mathrm{~g}}$</p>\n<p>If we assume the two liquids refers to the same substance, then:</p>\n<ul>\n<li><p>$\\mathrm{T}_1=\\mathrm{T}_2 \\ldots$ (i) (Surface tension is a property of the material and temperature).</p></li>\n<li><p>$\\rho$ and $g$ are constant.</p></li>\n<li><p>$\\theta$ is constant.</p></li>\n</ul>\n<p>This results the relationship: $\\mathrm{h} \\propto \\frac{1}{\\mathrm{r}}$.</p>\n<p>We are given that $r_1>r_2 \\Rightarrow \\frac{r_1}{r_2}>1$.</p>\n<p>So, the ratio of heights of capillary rise,</p>\n<p>$\\frac{\\mathrm{h}_1}{\\mathrm{~h}_2}=\\frac{\\mathrm{r}_2}{\\mathrm{r}_2}<1 \\Rightarrow \\mathrm{~h}_1<\\mathrm{h}_2 \\ldots (ii)$</p>\n<p>From both the relations, $\\mathrm{h}_1<\\mathrm{h}_2$ and $\\mathrm{T}_1=\\mathrm{T}_2$. </p>\n<p>Hence, the correct option is (B).</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "ml7su4y4": {
+  "id": "ml7su4y4",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-21st-january-evening-shift",
+  "paperTitle": "JEE Main 2026 (Online) 21st January Evening Shift",
+  "year": 2026,
+  "date": "2026-01-21T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Alternating Current",
+  "chapterId": "alternating-current",
+  "chapterGroup": "electricity",
+  "unit": "Electricity",
+  "topic": "AC Circuits and Power in AC Circuits",
+  "topicId": "ac-circuits-and-power-in-ac-circuits",
+  "concept": "AC Circuits and Power in AC Circuits",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>A capacitor C is first charged fully with potential difference of $V_0$ and disconnected from the battery. The charged capacitor is connected across an inductor having inductance L. In $t$ s, 25% of the initial energy in the capacitor is transferred to the inductor. The value of $t$ is ________ s.</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>$\\frac{\\pi \\sqrt{LC}}{3}$</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>$\\frac{\\pi \\sqrt{LC}}{2}$</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>$\\pi \\sqrt{\\frac{LC}{2}}$</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>$\\frac{\\pi \\sqrt{LC}}{6}$</p>"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>When a charged capacitor is connected to an inductor, the energy oscillates between the electric field of the capacitor and the magnetic field of the inductor.</p>\n<p>The charge $q$ on the capacitor at any time $t$ is given by :</p>\n<p>$\\mathrm{q}(\\mathrm{t})=\\mathrm{Q}_0 \\cos (\\omega \\mathrm{t})$</p>\n<p>Where :</p>\n<ul>\n\n<li><p>$\\mathrm{Q}_0$ is the initial maximum charge.</p></li>\n\n<li><p>$\\omega$ is the angular frequency, defined as $\\omega=\\frac{1}{\\sqrt{\\mathrm{LC}}}$.</p></li>\n\n</ul>\n<p>Initially all energy is in the capacitor.</p>\n<p><img src=\"img/49b7ae1af8c7d5863253.webp\"></p>\n<p>$\\mathrm{U}_0=\\frac{\\mathrm{Q}_0^2}{2 \\mathrm{C}}$</p>\n<p>Energy in capacitor at time $t$ is :</p>\n<p>$U_C(t)=\\frac{q(t)^2}{2 C}=\\frac{\\left(Q_0 \\cos (\\omega t)\\right)^2}{2 C}=U_0 \\cos ^2(\\omega t)$</p>\n<p>By conservation of energy the energy stored in inductor as magnetic field,</p>\n<p>$\\mathrm{U}_{\\mathrm{L}}=\\mathrm{U}_0-\\mathrm{U}_{\\mathrm{C}}$\n\n<br><br>$\\Rightarrow$ $\\mathrm{U}_{\\mathrm{L}}(\\mathrm{t})=\\mathrm{U}_0\\left(1-\\cos ^2(\\omega \\mathrm{t})\\right)=\\mathrm{U}_0 \\sin ^2(\\omega \\mathrm{t})$</p>\n<p>It is that $25 \\%$ of the initial energy is transferred to the inductor :</p>\n<p>$\\mathrm{U}_{\\mathrm{L}}=\\frac{1}{4} \\mathrm{U}_0$</p>\n<p>$\\Rightarrow$ $U_0 \\sin ^2(\\omega t)=\\frac{1}{4} U_0$</p>\n<p>$\\Rightarrow$  $\\sin ^2(\\omega \\mathrm{t})=\\frac{1}{4} $\n<br><br>$\\Rightarrow$$ \\sin (\\omega \\mathrm{t})=\\frac{1}{2} $\n<br><br>$\\Rightarrow$$ \\omega \\mathrm{t}=\\frac{\\pi}{6} $\n<br><br>$\\Rightarrow$$ \\frac{\\mathrm{t}}{\\sqrt{\\mathrm{LC}}}=\\frac{\\pi}{6} $\n<br><br>$\\Rightarrow$ $ \\mathrm{t}=\\frac{\\pi \\sqrt{\\mathrm{LC}}}{6}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "ml7skk0g": {
+  "id": "ml7skk0g",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-21st-january-evening-shift",
+  "paperTitle": "JEE Main 2026 (Online) 21st January Evening Shift",
+  "year": 2026,
+  "date": "2026-01-21T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Atoms and Nuclei",
+  "chapterId": "atoms-and-nuclei",
+  "chapterGroup": "modern-physics",
+  "unit": "Modern Physics",
+  "topic": "Bohr's Model and Hydrogen Spectrum",
+  "topicId": "bohrs-model-and-hydrogen-spectrum",
+  "concept": "Bohr's Model and Hydrogen Spectrum",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>The energy of an electron in an orbit of the Bohr's atom is $-0.04E_0$ eV where $E_0$ is the ground state energy. If $L$ is the angular momentum of the electron in this orbit and $h$ is the Planck's constant, then</p>\n<p>$ \\frac{2\\pi L}{h} $ is ________ :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>6</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>2</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>5</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>4</p>"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>In the Bohr model of the atom, the energy of an electron in the $n^{\\text {th }}$ orbit $\\left(E_n\\right)$ is related to the ground state energy ( $\\mathrm{E}_0$ ) by the formula :</p>\n<p>$\\mathrm{E}_{\\mathrm{n}}=-\\frac{\\mathrm{E}_0}{\\mathrm{n}^2}$</p>\n<p>It is given that the energy in the current orbit is $-0.04 \\mathrm{E}_0 \\mathrm{eV}$.</p>\n<p>$-0.04 \\mathrm{E}_0=-\\frac{\\mathrm{E}_0}{\\mathrm{n}^2}$</p>\n<p>$\\Rightarrow$ $0.04=\\frac{1}{\\mathrm{n}^2}$</p>\n<p>$\\Rightarrow$ $\\mathrm{n}^2=\\frac{100}{4}=25$</p>\n<p>$\\Rightarrow$ $\\mathrm{n}=\\sqrt{25}=5$</p>\n<p>So, the electron is in the $5^{\\text {th }}$ orbit of the Bohr's atom.</p>\n<p>Bohr's second postulate states that the angular momentum of an electron is quantized and is an integral multiple of $\\mathrm{h} / 2 \\pi$ :</p>\n<p>$\\mathrm{L}=\\frac{\\mathrm{nh}}{2 \\pi}$</p>\n<p>Where n is the principal quantum number (orbit number).</p>\n<p>$\\frac{2 \\pi L}{h}=n=5$</p>\n<p>Therefore, the value of $\\frac{2 \\pi L}{h}$ is 5 . </p>\n<p>Hence, the correct option is (C).</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "ml7syi39": {
+  "id": "ml7syi39",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-21st-january-evening-shift",
+  "paperTitle": "JEE Main 2026 (Online) 21st January Evening Shift",
+  "year": 2026,
+  "date": "2026-01-21T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Semiconductor",
+  "chapterId": "semiconductor",
+  "chapterGroup": "modern-physics",
+  "unit": "Modern Physics",
+  "topic": "Semiconductor and p-n Junction Diode",
+  "topicId": "semiconductor-and-p-n-junction-diode",
+  "concept": "Semiconductor and p-n Junction Diode",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>The charge stored by the capacitor C in the given circuit in the steady state is __________ µC.</p><img src=\"img/70f6cf80a26cd0bb0c81.webp\">",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>7.5</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>5</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>10</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>12.5</p>"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>At steady state (very long time), in a DC circuit, a capacitor is fully charged and it acts as an open circuit. No current flows through the branch containing the capacitor.</p>\n<p>The diodes are ideal which acts as a closed switch (conducting) in forward-biased state and acts as a open switch (non-conducting) in reverse-biased state.</p>\n<p>$1 \\Omega$ resistor is connected directly across the battery. So, the current flows here.</p>\n<p>$2 \\Omega$ resistor is connected directly across the battery. Current flows here before reaching steady state.</p>\n<p>The diode $D_1$ is pointing toward the positive terminal. This means it is reverse-biased. So, no current flows through this branch.</p>\n<p>The diode $\\mathrm{D}_2$ is pointing away from the positive terminal toward the negative terminal. This means it is forward-biased. Current flows through this branch.</p>\n<p><img src=\"img/b741f595f2ee7172d306.webp\"></p>\n<p>In the steady state, when capacitor is fully charged and acts as open circuit; the resulting circuit will be,</p>\n<p><img src=\"img/c8411bbc9cb573218bc6.webp\"></p>\n<p>The voltage across the capacitor is equal to the voltage across points B and G , i.e., between A and H .</p>\n<p>The current in the close loop ABCDEFGH ,</p>\n<p>$\\mathrm{i}=\\frac{2.5}{1+4} \\mathrm{~A}=0.5 \\mathrm{~A}$</p>\n<p>So, the voltage across the capacitor is, $\\mathrm{V}_{\\mathrm{BG}}=\\mathrm{V}_{\\mathrm{AH}}=(2.5-1 \\times 0.5) \\mathrm{V}=2.0 \\mathrm{~V}$</p>\n<p>The formula for charge stored in a capacitor is :</p>\n<p>$\\mathrm{Q}=\\mathrm{C} \\times \\mathrm{V}$</p>\n<p>The capacitance is $\\mathrm{C}=5 \\mu \\mathrm{~F}$</p>\n<p>$Q=5 \\mu \\mathrm{~F} \\times 2.0 \\mathrm{~V}$\n<br><br>$\\Rightarrow$ $Q=10.0 \\mu \\mathrm{C}$</p>\n<p>Therefore, the charge stored by the capacitor in the steady state is $10.0 \\mu \\mathrm{C}$.</p>\n<p>Hence, the correct option is (C).</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "ml7ro30t": {
+  "id": "ml7ro30t",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-21st-january-evening-shift",
+  "paperTitle": "JEE Main 2026 (Online) 21st January Evening Shift",
+  "year": 2026,
+  "date": "2026-01-21T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Circular Motion",
+  "chapterId": "circular-motion",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Uniform Circular Motion",
+  "topicId": "uniform-circular-motion",
+  "concept": "Uniform Circular Motion",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>A large drum having radius $R$ is spinning around its axis with angular velocity $\\omega$, as shown in figure.<br> The minimum value of $\\omega$ so that a body of mass $M$ remains stuck to the inner wall of the drum, taking the coefficient of friction between the drum surface and mass $M$ as $\\mu$, is :<img src=\"img/33cfef983efc091903fd.webp\"></p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>$\\sqrt{\\dfrac{2g}{\\mu R}}$</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>$\\sqrt{\\dfrac{g}{2\\mu R}}$</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>$\\sqrt{\\dfrac{\\mu g}{R}}$</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>$\\sqrt{\\dfrac{g}{\\mu R}}$</p>"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>When the drum rotates, the mass $M$ experiences forces :</p>\n<ul>\n\n<li><p>1. Weight $(\\mathrm{Mg})$ acts vertically downwards.</p></li>\n\n<li><p>2. Normal reaction ( N ) acts horizontally toward the centre of the drum. This provides the necessary centripetal force.</p></li>\n\n<li><p>3. Frictional force (f) acts vertically upwards, opposing the tendency of the mass to slide down due to gravity.</p></li>\n\n</ul>\n<p><img src=\"img/f0e4b016bd67569ffc48.webp\"></p>\n<p>For the body to remain rest with respect to the cylindrical surface, the vertical forces must be balanced :</p>\n<p>$\\mathrm{f}=\\mathrm{Mg}$</p>\n<p>The horizontal normal force provides the centripetal acceleration ( $\\mathrm{a}_{\\mathrm{c}}=\\mathrm{R} \\omega^2$ ) :</p>\n<p>$N=M R \\omega^2$</p>\n<p>The frictional force (f) is a self-adjusting force up to a maximum limit (limiting friction). For the body to stay at rest relative to the wall :</p>\n<p>$\\mathrm{f} \\leq \\mathrm{f}_{\\max }$</p>\n<p>$\\Rightarrow$ $\\mathrm{f} \\leq \\mu \\mathrm{N}$</p>\n<p>Substituting the values of f and N into this inequality :</p>\n<p>$M g \\leq \\mu\\left(M R \\omega^2\\right)$</p>\n<p>$\\Rightarrow$ $g \\leq \\mu R \\omega^2$</p>\n<p>$\\Rightarrow$ $\\omega^2 \\geq \\frac{g}{\\mu R}$</p>\n<p>$\\Rightarrow$ $\\omega \\geq \\sqrt{\\frac{g}{\\mu R}}$</p>\n<p>Therefore, the minimum angular speed is $\\omega_{\\min }=\\sqrt{\\frac{\\mathrm{g}}{\\mu \\mathrm{R}}}$. </p>\n<p>Hence, the correct option is (D).</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "ml7sfuat": {
+  "id": "ml7sfuat",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-21st-january-evening-shift",
+  "paperTitle": "JEE Main 2026 (Online) 21st January Evening Shift",
+  "year": 2026,
+  "date": "2026-01-21T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Circular Motion",
+  "chapterId": "circular-motion",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Uniform Circular Motion",
+  "topicId": "uniform-circular-motion",
+  "concept": "Uniform Circular Motion",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Two cars <b>A</b> and <b>B</b> each of mass $10^3$ kg are moving on parallel tracks separated by a distance of  $10\\text{ m}$ , in same direction with speeds 72 km/h and 36 km/h. The magnitude of angular momentum of car <b>A</b> with respect to car <b>B</b> is ________ J·s.</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>$3.6 \\times 10^{5}$</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>$10^{5}$</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>$3 \\times 10^{5}$</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>$2 \\times 10^{5}$</p>"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Speed of car $A, v_A=72 \\times \\frac{5}{18}=20 \\mathrm{~m} / \\mathrm{s}$</p>\n<p>Speed of car B, $\\mathrm{v}_{\\mathrm{B}}=36 \\times \\frac{5}{18}=10 \\mathrm{~m} / \\mathrm{s}$</p>\n<p>Since both cars are moving in the same direction, the relative velocity of car $A$ with respect to $\\operatorname{car} B\\left(\\vec{v}_{A B}\\right)$ is :</p>\n<p>$\\overrightarrow{\\mathrm{v}}_{\\mathrm{AB}}=\\overrightarrow{\\mathrm{v}}_{\\mathrm{A}}-\\overrightarrow{\\mathrm{v}}_{\\mathrm{B}}$</p>\n<p>$\\Rightarrow$ $\\overrightarrow{\\mathrm{v}}_{\\mathrm{AB}}=20-10=10 \\mathrm{~m} / \\mathrm{s}$</p>\n<p><img src=\"img/c3fcb104790daa6d4f92.webp\"></p>\n<p>Angular momentum of a point mass relative to an observer is defined as:</p>\n<p>$\\overrightarrow{\\mathrm{L}}=\\overrightarrow{\\mathrm{r}} \\times \\overrightarrow{\\mathrm{p}}$</p>\n<p>Where $\\overrightarrow{\\mathrm{r}}$ is the position vector and $\\overrightarrow{\\mathrm{p}}$ is the linear momentum ( $\\mathrm{m} \\overrightarrow{\\mathrm{v}}$ ).</p>\n<p>The perpendicular distance $\\left(\\mathrm{r}_{\\perp}=\\mathrm{d}\\right)$ between the two parallel tracks:</p>\n<p>$\\mathrm{L}=\\mathrm{m} \\cdot \\mathrm{v}_{\\text {relative }} \\cdot \\mathrm{r}_{\\perp}$</p>\n<p>Given values are,</p>\n<ul>\n\n<li><p>Mass $\\mathrm{m}=10^3 \\mathrm{~kg}$</p></li>\n\n<li><p>Relative speed $\\mathrm{v}_{\\mathrm{AB}}=10 \\mathrm{~m} / \\mathrm{s}$</p></li>\n\n<li><p>Perpendicular distance $\\mathrm{r}_{\\perp}=10 \\mathrm{~m}$</p></li>\n\n</ul>\n<p>Substituting the values into the formula :</p>\n<p>$L=\\left(10^3\\right) \\times(10) \\times(10)$</p>\n<p>$\\Rightarrow$ $\\mathrm{L}=10^5 \\mathrm{~J} . \\mathrm{s}$</p>\n<p>Therefore, the angular momentum of the car A with respect to B is $10^5 \\mathrm{~J}$. s. </p>\n<p>Hence, the correct option is (B).</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "ml7ss7ck": {
+  "id": "ml7ss7ck",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-21st-january-evening-shift",
+  "paperTitle": "JEE Main 2026 (Online) 21st January Evening Shift",
+  "year": 2026,
+  "date": "2026-01-21T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Electrostatics",
+  "chapterId": "electrostatics",
+  "chapterGroup": "electricity",
+  "unit": "Electricity",
+  "topic": "Electric Potential Energy and Electric Potential",
+  "topicId": "electric-potential-energy-and-electric-potential",
+  "concept": "Electric Potential Energy and Electric Potential",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Consider two identical metallic spheres of radius $R$ each having charge $Q$ and mass $m$. Their centers have an initial separation of $4R$. Both the spheres are given an initial speed of $u$ towards each other. The minimum value of $u$, so that they can just touch each other is:</p><p>(Take $k = \\frac{1}{4 \\pi \\epsilon_0}$ and assume $kQ^2 > Gm^2$ where $G$ is the Gravitational constant)</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>$ \\sqrt{\\frac{kQ^2}{4mR} \\left(1 + \\frac{Gm^2}{kQ^2} \\right)} $</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>$ \\sqrt{\\frac{kQ^2}{2mR} \\left(1 - \\frac{Gm^2}{2kQ^2} \\right)} $</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>$ \\sqrt{\\frac{kQ^2}{2mR} \\left(1 - \\frac{Gm^2}{kQ^2} \\right)} $</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>$ \\sqrt{\\frac{kQ^2}{4mR} \\left(1 - \\frac{Gm^2}{kQ^2} \\right)} $</p>"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p><img src=\"img/2ff763bd4a0a13360386.webp\"></p>\n<p>At the start, the spheres are moving towards each other.</p>\n<p>Since there are two spheres of mass $m$ moving with speed $u$, so the initial kinetic energy is,</p>\n<p>$\\mathrm{K}_{\\mathrm{i}}=\\frac{1}{2} \\mathrm{mu}^2+\\frac{1}{2} \\mathrm{mu}^2=\\mathrm{mu}^2$</p>\n<p>Initial electrostatic potential energy is,</p>\n<p>$\\mathrm{U}_{\\mathrm{ei}}=\\frac{\\mathrm{kQ}^2}{4 \\mathrm{R}}$</p>\n<p>Initial gravitational potential energy is :</p>\n<p>$U_{g i}=-\\frac{G \\mathrm{~m}^2}{4 \\mathrm{R}}$</p>\n<p>When the spheres just touch, their centres are separated by a distance equal to the sum of their radii $(R+R=2 R)$. To find the minimum $u$, we assume they come to a momentary rest at this point.</p>\n<p>Total final kinetic energy, $\\mathrm{K}_{\\mathrm{f}}=0$</p>\n<p>Final electrostatic potential energy is,</p>\n<p>$\\mathrm{U}_{\\mathrm{ef}}=\\frac{\\mathrm{k} \\mathrm{Q}^2}{2 \\mathrm{R}}$</p>\n<p>Final gravitational potential energy is :</p>\n<p>$\\mathrm{U}_{\\mathrm{gf}}=-\\frac{\\mathrm{Gm}^2}{2 \\mathrm{R}}$</p>\n<p>The total energy remains constant :</p>\n<p>$K_i+U_{e i}+U_{g i}=K_f+U_{e f}+U_{g f}$</p>\n<p>$\\Rightarrow$ $\\mathrm{mu}^2+\\frac{\\mathrm{kQ}^2}{4 \\mathrm{R}}-\\frac{\\mathrm{Gm}^2}{4 \\mathrm{R}}=0+\\frac{\\mathrm{kQ}^2}{2 \\mathrm{R}}-\\frac{\\mathrm{Gm}^2}{2 \\mathrm{R}}$</p>\n<p>$\\Rightarrow$ $\\mathrm{mu}^2=\\left(\\frac{\\mathrm{kQ}^2}{2 \\mathrm{R}}-\\frac{\\mathrm{kQ}^2}{4 \\mathrm{R}}\\right)-\\left(\\frac{\\mathrm{Gm}^2}{2 \\mathrm{R}}-\\frac{\\mathrm{Gm}^2}{4 \\mathrm{R}}\\right)$</p>\n<p>$\\Rightarrow$ $\\mathrm{mu}^2=\\frac{\\mathrm{kQ}^2}{4 \\mathrm{R}}-\\frac{\\mathrm{Gm}^2}{4 \\mathrm{R}}$</p>\n<p>$\\Rightarrow$ $\\mathrm{mu}^2=\\frac{\\mathrm{kQ}^2}{4 \\mathrm{R}}\\left(1-\\frac{\\mathrm{Gm}^2}{\\mathrm{kQ}^2}\\right)$</p>\n<p>$\\Rightarrow$ $\\mathrm{u}^2=\\frac{\\mathrm{kQ}^2}{4 \\mathrm{mR}}\\left(1-\\frac{\\mathrm{Gm}^2}{\\mathrm{kQ}^2}\\right)$</p>\n<p>$\\Rightarrow$ $u=\\sqrt{\\frac{k Q^2}{4 m R}\\left(1-\\frac{G m^2}{k Q^2}\\right)}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "ml7sec83": {
+  "id": "ml7sec83",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-21st-january-evening-shift",
+  "paperTitle": "JEE Main 2026 (Online) 21st January Evening Shift",
+  "year": 2026,
+  "date": "2026-01-21T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Simple Harmonic Motion",
+  "chapterId": "simple-harmonic-motion",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Simple Harmonic Motion",
+  "topicId": "simple-harmonic-motion",
+  "concept": "Simple Harmonic Motion",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>The kinetic energy of a simple harmonic oscillator is oscillating with angular frequency of 176 rad/s. The frequency of this simple harmonic oscillator is ______ Hz. <b>[ take $\\pi = \\frac{22}{7}$ ]</b></p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>88</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>14</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>28</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>176</p>"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>In simple harmonic motion, the kinetic energy oscillates with angular frequency $2\\omega$, where $\\omega$ is the angular frequency of the oscillator.</p>\n<p>Given:</p>\n<p>$2\\omega = 176 \\ \\text{rad/s}$</p>\n<p>So,</p>\n<p>$\\omega = \\frac{176}{2} = 88 \\ \\text{rad/s}$</p>\n<p>Now, frequency is related to angular frequency by:</p>\n<p>$\\omega = 2\\pi f$</p>\n<p>Therefore,</p>\n<p>$f = \\frac{\\omega}{2\\pi} = \\frac{88}{2 \\times \\frac{22}{7}}$</p>\n<p>$f = \\frac{88}{\\frac{44}{7}} = 88 \\times \\frac{7}{44}$</p>\n<p>$f = 2 \\times 7 = 14 \\ \\text{Hz}$</p>\n<p>So, the correct answer is:</p>\n<p>$\\boxed{14}$</p>\n<p>Option B.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ }
+}

@@ -1,0 +1,802 @@
+{
+ "mp9u48x2": {
+  "id": "mp9u48x2",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2026-paper-1-online",
+  "paperTitle": "JEE Advanced 2026 Paper 1 Online",
+  "year": 2026,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Probability",
+  "chapterId": "probability",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Conditional Probability and Multiplication Theorem",
+  "topicId": "conditional-probability-and-multiplication-theorem",
+  "concept": "Conditional Probability and Multiplication Theorem",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>Suppose that Box I contains 6 red balls and 9 green balls, and Box II contains 8 red balls and 12 green balls. All the balls of Box I and Box II are mixed together and a ball is chosen at random from them. Let $E_1$ be the event that the ball chosen belonged to Box I and let $E_2$ be the event that the ball chosen belonged to Box II. Let $F_1$ be the event that the ball chosen is red and let $F_2$ be the event that the ball chosen is green.</p><p>Then which of the following statements is (are) TRUE?</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>The events $E_1$ and $F_1$ are independent</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>The events $E_2$ and $F_2$ are dependent</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>The conditional probability $P(F_1|E_1)$ is equal to the conditional probability $P(F_1|E_2)$</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>The conditional probability $P(F_1|E_1)$ is greater than the conditional probability $P(F_2|E_2)$</p>"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p><img src=\"img/d4a10392fb0d456c018d.webp\"></p>\n<p>The first step is to define the given events clearly:</p>\n<p>$\\begin{array}{ll} E_1 \\rightarrow \\text{Ball from Box I} & F_1 \\rightarrow \\text{Red Ball} \\\\\\\\ E_2 \\rightarrow \\text{Ball from Box II} & F_2 \\rightarrow \\text{Green Ball} \\end{array}$</p>\n<p><b>Find total and individual probabilities.</b></p>\n<p>Total number of balls in both boxes = $15 + 20 = 35$.</p>\n<p>So, we have:</p>\n<p>$\\begin{array}{ll} P(E_1) = \\frac{15}{35}, & P(E_2) = \\frac{20}{35} \\\\\\\\ P(F_1) = \\frac{14}{35}, & P(F_2) = \\frac{21}{35} \\\\\\\\ P(E_1 \\cap F_1) = \\frac{6}{35}, & P(E_1 \\cap F_2) = \\frac{9}{35} \\\\\\\\ P(E_2 \\cap F_1) = \\frac{8}{35}, & P(E_2 \\cap F_2) = \\frac{12}{35} \\end{array}$</p>\n<p><b>Check the given options.</b></p>\n<p><b>Option (A):</b></p>\n<p>$P(E_1) \\cdot P(F_1) = \\frac{15}{35} \\times \\frac{14}{35} = \\frac{6}{35} = P(E_1 \\cap F_1)$</p>\n<p>This statement is true.</p>\n<p><b>Option (B):</b></p>\n<p>$P(E_2) \\cdot P(F_2) = \\frac{20}{35} \\times \\frac{21}{35} = \\frac{12}{35} = P(E_2 \\cap F_2)$</p>\n<p>This statement also appears correct numerically, but let’s recheck later with the next steps.</p>\n<p><b>Option (C):</b></p>\n<p>Find the conditional probabilities:</p>\n<p>$\\begin{array}{r} P(F_1 | E_1) = \\frac{\\frac{6}{35}}{\\frac{15}{35}} = \\frac{6}{15} = \\frac{2}{5}, \\\\\\\\ P(F_1 | E_2) = \\frac{\\frac{8}{35}}{\\frac{20}{35}} = \\frac{4}{20} = \\frac{2}{5} \\end{array}$</p>\n<p>Since both are equal, $P(F_1 | E_1) = P(F_1 | E_2)$, this statement is true.</p>\n<p><b>Option (D):</b></p>\n<p>$P(F_2 | E_2) = \\frac{\\frac{12}{35}}{\\frac{20}{35}} = \\frac{3}{5} > P(F_1 | E_1)$</p>\n<p>This means more green balls are likely from Box II than red balls from Box I.</p>\n<p><b>Conclusion</b></p>\n<p>The correct statements are <b>Options (A) and (C)</b>.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mp9umk47": {
+  "id": "mp9umk47",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2026-paper-1-online",
+  "paperTitle": "JEE Advanced 2026 Paper 1 Online",
+  "year": 2026,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Complex Numbers",
+  "chapterId": "complex-numbers",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Cube Roots of Unity",
+  "topicId": "cube-roots-of-unity",
+  "concept": "Cube Roots of Unity",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>Match each entry in List-I to the correct entry in List-II and choose the correct option. </p>\n<p><p></p>\n<style>   table {       width: 100%;       border-collapse: collapse;       margin: 20px 0;   }   th {       background-color: blue;       color: white;       border: 1px solid lightgrey;       padding: 10px;   }   td {       border: 1px solid lightgrey;       padding: 10px;       text-align: left;   }\n\n</style>\n<table>   <tr>     <th>List-I</th>     <th>List-II</th>   </tr>   <tr>     <td>(P) If $\\alpha$ and $\\beta$ are the distinct roots of the equation $x^2 + x + 1 = 0$, then the quadratic equation with roots $\\frac{1}{(\\alpha+1)^{2026}}$ and $\\frac{1}{(\\beta+1)^{2026}}$ is</td>     <td>(1) $x^2 + x + 1 = 0$</td>   </tr>   <tr>     <td>(Q) If $\\alpha$ and $\\beta$ are the distinct roots of the equation $x^2 + x + 1 = 0$, then the quadratic equation with roots $\\frac{1}{(\\alpha+1)^{2027}}$ and $\\frac{1}{(\\beta+1)^{2027}}$ is</td>     <td>(2) $x^2 - x + 1 = 0$</td>   </tr>   <tr>     <td>(R) If $\\gamma$ and $\\delta$ are the distinct roots of the equation $x^2 - x + 1 = 0$, then the value of $\\frac{1}{(\\gamma-1)^{2026}} + \\frac{1}{(\\delta-1)^{2026}}$ is</td>     <td>(3) $x^2 + x - 1 = 0$</td>   </tr>   <tr>     <td>(S) If $p$ and $r$ are the distinct roots of the equation $x^2 + x - 1 = 0$, then the value of $\\frac{1}{(p+1)^3} + \\frac{1}{(r+1)^3}$ is</td>     <td>(4) $-1$</td>   </tr>   <tr>     <td></td>     <td>(5) $-4$</td>   </tr>\n\n</table>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>(P) $\\rightarrow$ (1), (Q) $\\rightarrow$ (2), (R) $\\rightarrow$ (5), (S) $\\rightarrow$ (4)</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>(P) $\\rightarrow$ (3), (Q) $\\rightarrow$ (1), (R) $\\rightarrow$ (4), (S) $\\rightarrow$ (5)</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>(P) $\\rightarrow$ (1), (Q) $\\rightarrow$ (2), (R) $\\rightarrow$ (4), (S) $\\rightarrow$ (5)</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>(P) $\\rightarrow$ (2), (Q) $\\rightarrow$ (3), (R) $\\rightarrow$ (5), (S) $\\rightarrow$ (4)</p>"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>(P)</p>\n<p>$\\begin{aligned} & x^2+x+1=0 \\Rightarrow x=\\omega, \\omega^2 \\text { where } \\omega=e^{i \\frac{2 \\pi}{3}} \\\\ & \\Rightarrow(\\alpha+1)=1+\\omega=-\\omega^2 \\Rightarrow(\\alpha+1)^{2026}=\\left(-\\omega^2\\right)^{2026}=\\omega^2 \\\\ & \\Rightarrow \\frac{1}{(\\alpha+1)^{2026}}=\\frac{1}{\\omega^2}=\\omega \\\\ & \\Rightarrow \\beta+1=1+\\omega^2=-\\omega \\Rightarrow(-\\omega)^{2026}=(\\beta+1)^{2026}=\\omega \\\\ & \\Rightarrow \\frac{1}{(\\beta+1)^{2026}}=\\frac{1}{\\omega}=\\omega^2 \\\\ & \\Rightarrow \\frac{1}{(\\alpha+1)^{2026}}, \\frac{1}{(\\beta+1)^{2026}} \\text { are roots of } x^2+x+1=0 \\\\ & P \\rightarrow 1 \\end{aligned}$</p>\n<p>(Q)</p>\n<p>$\\begin{aligned} & \\frac{1}{(\\alpha+1)^{2027}}=\\frac{1}{(\\alpha+1)^{2026} \\cdot(1+\\alpha)}=\\frac{1}{\\omega^2 \\cdot\\left(-\\omega^2\\right)}=-\\frac{1}{\\omega}=-\\omega^2 \\\\ & \\frac{1}{(\\beta+1)^{2027}}=\\frac{1}{(\\beta+1)^{2026} \\cdot(\\beta+1)}=\\frac{1}{\\omega(-\\omega)}=-\\omega \\\\ & \\Rightarrow \\frac{1}{(\\alpha+1)^{2027}}, \\frac{1}{(\\beta+1)^{2027}} \\text { are roots of } x^2-x+1=0 \\\\ & Q \\rightarrow 2 \\end{aligned}$</p>\n<p>(R)</p>\n<p>$\\begin{aligned} & \\gamma=-\\omega, \\delta=-\\omega^2, \\text { where } \\omega=e^{i \\frac{2 \\pi}{3}} \\\\ & \\Rightarrow \\gamma-1=-\\omega-1=\\omega^2 \\Rightarrow(\\gamma-1)^{2026}=\\left(\\omega^2\\right)^{2026}=\\omega^2 \\\\ & \\Rightarrow \\delta-1=-\\omega^2-1=\\omega \\Rightarrow(\\delta-1)^{2026}=\\omega^{2026}=\\omega \\\\ & \\Rightarrow \\frac{1}{(\\gamma-1)^{2026}}=\\omega, \\frac{1}{(\\delta-1)^{2026}}=\\omega^2 \\Rightarrow \\omega+\\omega^2=-1 \\\\ & \\mathrm{R} \\rightarrow 4 \\end{aligned}$</p>\n<p>(S)</p>\n<p>$\\begin{aligned} & x^2+x-1=0 \\Rightarrow x(x+1)=1 \\Rightarrow(x+1)=\\frac{1}{x} \\\\ & \\Rightarrow \\frac{1}{(p+1)^3}+\\frac{1}{(r+1)^3}=p^3+r^3=(p+r)^3-3 p r(p+r)=(-1)^3-3(-1)(-1)=-4 \\\\ & \\mathrm{~S} \\rightarrow 5 \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mp9ufwqo": {
+  "id": "mp9ufwqo",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2026-paper-1-online",
+  "paperTitle": "JEE Advanced 2026 Paper 1 Online",
+  "year": 2026,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Complex Numbers",
+  "chapterId": "complex-numbers",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "nth Roots of Unity",
+  "topicId": "nth-roots-of-unity",
+  "concept": "nth Roots of Unity",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "<p>Let</p><p>$\\alpha = \\left( 1 - 2\\cos\\left(\\frac{\\pi}{11}\\right) \\right) \\left( 1 - 2\\cos\\left(\\frac{3\\pi}{11}\\right) \\right) \\left( 1 - 2\\cos\\left(\\frac{9\\pi}{11}\\right) \\right) \\left( 1 - 2\\cos\\left(\\frac{27\\pi}{11}\\right) \\right) \\left( 1 - 2\\cos\\left(\\frac{81\\pi}{11}\\right) \\right).$</p><p>Then the value of $5 - \\alpha^2$ is ______________.</p>",
+  "options": [],
+  "correct": [],
+  "answer": "3.9TO4.1",
+  "answerSpec": {
+   "kind": "text",
+   "text": "3.9TO4.1"
+  },
+  "solution": "<p>Let $\\theta=\\frac{\\pi}{11}$ then</p>\n<p>$a=(1-2 \\cos \\theta)(1-2 \\cos 3 \\theta)(1-2 \\cos 9 \\theta) \\ldots(1-2 \\cos 81 \\theta)$</p>\n<p>$\\begin{aligned} & \\because 1-2 \\cos \\theta \\\\ & =1-2\\left(2 \\cos ^2 \\frac{\\theta}{2}-1\\right) \\\\ & =3-4 \\cos ^2 \\frac{\\theta}{2} \\\\ & =\\frac{\\left(3-4 \\cos ^2 \\frac{\\theta}{2}\\right) \\cos \\frac{\\theta}{2}}{\\cos \\frac{\\theta}{2}} \\\\ & =-\\frac{\\left(4 \\cos ^3 \\frac{\\theta}{2}-3 \\cos \\frac{\\theta}{2}\\right)}{\\cos \\frac{\\theta}{2}} \\\\ & =-\\frac{\\cos \\frac{3 \\theta}{2}}{\\cos \\frac{\\theta}{2}}\\end{aligned}$</p>\n<p>$\\begin{aligned} & \\therefore \\alpha=\\left(-\\frac{\\cos \\frac{3 \\theta}{2}}{\\cos \\frac{\\theta}{2}}\\right) \\times\\left(-\\frac{\\cos \\left(\\frac{9 \\theta}{2}\\right)}{\\cos \\frac{3 \\theta}{2}}\\right) \\times \\ldots\\left(-\\frac{\\cos \\frac{243 \\theta}{2}}{\\cos \\frac{81 \\theta}{2}}\\right) \\\\ & \\alpha=-\\frac{\\cos \\frac{243 \\theta}{2}}{\\cos \\frac{\\theta}{2}} \\\\ & \\text { Now } \\frac{243 \\theta}{2}=\\frac{243 \\pi}{22}=11 \\pi+\\frac{\\pi}{22} \\\\ & \\Rightarrow \\alpha=\\frac{-\\cos \\left(11 \\pi+\\frac{\\pi}{22}\\right)}{\\cos \\left(\\frac{\\pi}{22}\\right)}=1\\end{aligned}$</p>\n<p>$\\Rightarrow 5-\\alpha^2=5-1=4$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mp9u00eu": {
+  "id": "mp9u00eu",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2026-paper-1-online",
+  "paperTitle": "JEE Advanced 2026 Paper 1 Online",
+  "year": 2026,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Circle",
+  "chapterId": "circle",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Tangent and Normal",
+  "topicId": "tangent-and-normal",
+  "concept": "Tangent and Normal",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $P$ be the point on the parabola $y = x^2$ such that the slope of the tangent to the parabola at the point $P$ is $4$. Let $Q$ be the point in the first quadrant lying on the circle $x^2 + y^2 = 2$ such that the slope of the tangent to the circle at the point $Q$ is $-1$. Let $R$ be the point in the first quadrant lying on the ellipse $x^2 + 4y^2 = 8$ such that the slope of the tangent to the ellipse at the point $R$ is $-\\frac{1}{2}$. Then the radius of the circle passing through the points $P, Q$ and $R$ is</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p> $\\sqrt{10}$ </p>"
+   },
+   {
+    "id": "B",
+    "text": "<p> $\\sqrt{5}$ </p>"
+   },
+   {
+    "id": "C",
+    "text": "<p> $\\sqrt{\\dfrac{5}{2}}$ </p>"
+   },
+   {
+    "id": "D",
+    "text": "<p> $2\\sqrt{5}$ </p>"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>The equation of the parabola is $y = x^2.$</p>\n<p>Differentiate to find the slope of the tangent: $\\frac{dy}{dx} = 2x.$</p>\n<p>Given that the slope is 4, $2x = 4 \\Rightarrow x = 2.$</p>\n<p>Substitute $x = 2$ into $y = x^2$: $y = (2)^2 = 4.$</p>\n<p>Hence, $P(2, 4)$.</p>\n<p>For the circle $x^2 + y^2 = 2$, differentiate: $2x + 2y\\frac{dy}{dx} = 0 \\Rightarrow \\frac{dy}{dx} = -\\frac{x}{y}.$</p>\n<p>Given that the slope is $-1$, $-\\frac{x}{y} = -1 \\Rightarrow x = y.$</p>\n<p>Since $Q$ is in the first quadrant, substitute $x = y$ into the circle’s equation: $x^2 + x^2 = 2 \\Rightarrow 2x^2 = 2 \\Rightarrow x = 1, y = 1.$</p>\n<p>Hence, $Q(1, 1)$.</p>\n<p>For the ellipse $x^2 + 4y^2 = 8$, differentiate: $2x + 8y\\frac{dy}{dx} = 0 \\Rightarrow \\frac{dy}{dx} = -\\frac{x}{4y}.$</p>\n<p>Given that the slope is $-\\frac{1}{2}$, $-\\frac{x}{4y} = -\\frac{1}{2} \\Rightarrow x = 2y.$</p>\n<p>Since $R$ is in the first quadrant, substitute $x = 2y$ into the ellipse: $(2y)^2 + 4y^2 = 8 \\Rightarrow 8y^2 = 8 \\Rightarrow y = 1.$</p>\n<p>Then $x = 2y = 2$, so $R(2, 1)$.</p>\n<p><img src=\"img/eb060ff954b1db659c75.webp\"></p>\n<p>The triangle $ \\triangle PQR $ is right-angled.</p>\n<p>Now, find the length $PQ$: $PQ = \\sqrt{(2 - 1)^2 + (4 - 1)^2} = \\sqrt{10}.$</p>\n<p>The radius of the circle passing through the three points is half the hypotenuse, so $\\text{Radius} = \\frac{\\sqrt{10}}{2} = \\sqrt{\\frac{5}{2}}.$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mp9u5cn0": {
+  "id": "mp9u5cn0",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2026-paper-1-online",
+  "paperTitle": "JEE Advanced 2026 Paper 1 Online",
+  "year": 2026,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "3D Geometry",
+  "chapterId": "3d-geometry",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Plane in Space",
+  "topicId": "plane-in-space",
+  "concept": "Plane in Space",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>Let <b>P</b> be the plane such that it contains the straight line $\\frac{x-1}{2}=\\frac{y-3}{3}=\\frac{z+2}{1}$ and is perpendicular to the plane $x+2y+3z=4$. Let $P_1$ be the plane which passes through the point $(4,2,2)$ and is parallel to <b>P</b>.</p><p>Then which of the following statements is (are) TRUE?</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>The equation of the plane <b>P</b> is $7x - 5y + z = -10$</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>The distance between the planes <b>P</b> and $P_1$ is $30$</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>The distance of the plane <b>P</b> from the origin is $2\\sqrt{3}$</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>The acute angle between the plane <b>P</b> and the plane $2x+2y+z=3$ is $\\cos^{-1}\\left(\\frac{1}{3\\sqrt{3}}\\right)$</p>"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>The plane <b>P</b> contains the line</p>\n<p>$\\mathrm{L}: \\frac{\\mathrm{x}-1}{2}=\\frac{\\mathrm{y}-3}{3}=\\frac{\\mathrm{z}+2}{1}$</p>\n<p>and is also perpendicular to the plane $x + 2y + 3z = 4.$</p>\n\n<p>The direction ratios of line $L$ are $2, 3, 1.$<br> The normal vector of the given plane $x + 2y + 3z = 4$ is $1, 2, 3.$</p>\n<p>Since plane $P$ is perpendicular to this plane, its normal vector $\\vec{n}$ must be perpendicular to $(1, 2, 3)$ and also perpendicular to the line’s direction $(2, 3, 1).$</p>\n<p>Thus, $\\vec{n}$ is given by the cross product:</p>\n<p>$\\vec{n}=\\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ 2 & 3 & 1 \\\\ 1 & 2 & 3 \\end{vmatrix}$</p>\n<p>On simplifying,</p>\n<p>$\\vec{n}=7\\hat{i}-5\\hat{j}+\\hat{k}$</p>\n\n<p>The line passes through the point $(1, 3, -2)$, and since this point lies on the plane $P$, we use the point-normal form:</p>\n<p>$7(x-1) - 5(y-3) + (z+2) = 0$</p>\n<p>On simplifying,</p>\n<p>$7x - 5y + z + (-7 + 15 + 2) = 0 \\Rightarrow 7x - 5y + z = -10$</p>\n<p>Hence, equation of plane $P$ is:</p>\n<p>$7x - 5y + z = -10$</p>\n<p><b>Option A is correct.</b></p>\n\n<p>Plane $P_1$ is parallel to $P$. Hence it will have the same normal vector, so the general equation is:</p>\n<p>$7x - 5y + z = d$</p>\n<p>Since $P_1$ passes through the point $(4, 2, 2)$, substitute these coordinates:</p>\n<p>$7(4) - 5(2) + 2 = d$</p>\n<p>$28 - 10 + 2 = d \\Rightarrow d = 20$</p>\n<p>Therefore, equation of $P_1$ is</p>\n<p>$7x - 5y + z = 20$</p>\n\n<p>The distance between two parallel planes $A x + B y + C z + D_1 = 0$ and $A x + B y + C z + D_2 = 0$ is:</p>\n<p>$\\frac{|D_1 - D_2|}{\\sqrt{A^2 + B^2 + C^2}}$</p>\n<p>Here, $D_1 = -10$, $D_2 = -20$ (taking standard form). So,</p>\n<p>$\\text{Distance} = \\frac{|-10 - 20|}{\\sqrt{7^2 + (-5)^2 + 1^2}} = \\frac{30}{\\sqrt{75}}$</p>\n<p><b>Option B is incorrect.</b></p>\n\n<p>The formula for the perpendicular distance from point $(x_1, y_1, z_1)$ to plane $A x + B y + C z + D = 0$ is:</p>\n<p>$\\frac{|A x_1 + B y_1 + C z_1 + D|}{\\sqrt{A^2 + B^2 + C^2}}$</p>\n<p>For origin $(0, 0, 0)$:</p>\n<p>$\\text{Distance} = \\frac{|0 + 0 + 0 - 10|}{\\sqrt{75}} = \\frac{10}{\\sqrt{75}} = \\frac{2}{\\sqrt{3}} = \\frac{2\\sqrt{3}}{3}$</p>\n<p><b>Option C is incorrect.</b></p>\n<p><b>Acute angle between planes P and $2x + 2y + z = 3$</b></p>\n<p>Let the normal vectors be:</p>\n<p>$\\vec{n}_1 = (7, -5, 1)$ and $\\vec{n}_2 = (2, 2, 1)$.</p>\n<p>The cosine of the angle between two planes is given by:</p>\n<p>$\\cos\\theta = \\frac{|\\vec{n}_1 \\cdot \\vec{n}_2|}{|\\vec{n}_1| |\\vec{n}_2|}$</p>\n<p>Substitute the values:</p>\n<p>$\\cos\\theta = \\frac{|7(2) + (-5)(2) + 1(1)|}{\\sqrt{75} \\times 3} = \\frac{1}{3\\sqrt{3}}$</p>\n<p>Hence,</p>\n<p>$\\theta = \\cos^{-1}\\left(\\frac{1}{3\\sqrt{3}}\\right)$</p>\n<p><b>Option D is correct.</b></p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mp9u7555": {
+  "id": "mp9u7555",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2026-paper-1-online",
+  "paperTitle": "JEE Advanced 2026 Paper 1 Online",
+  "year": 2026,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Limits, Continuity and Differentiability",
+  "chapterId": "limits-continuity-and-differentiability",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Differentiability",
+  "topicId": "differentiability",
+  "concept": "Differentiability",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $\\mathbb{R}$ denote the set of all real numbers. Let $f : \\mathbb{R} \\to \\mathbb{R}$ be an arbitrary function and let $g : \\mathbb{R} \\to \\mathbb{R}$ be the function defined by</p><p>$g(x) = x f(x), \\quad \\text{for all } x \\in \\mathbb{R}.$</p><p>Then which of the following statements is (are) TRUE?</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>The function $g$ is always continuous at $x = 0$</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>If $f$ is continuous at $x = 0$, then $g$ is differentiable at $x = 0$</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>If $g$ is differentiable at $x = 0$, then $f$ is continuous at $x = 0$</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>If $g$ is differentiable at $x = 0$, then $\\lim_\\limits{x \\to 0} f(x)$ exists</p>"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p><b>(A)</b></p>\n<p>Let</p>\n<p>$f(x)=\\begin{cases} \\dfrac{1}{x}\\sin\\left(\\dfrac{1}{x}\\right), & x\\neq 0\\\\\\\\ 0, & x=0 \\end{cases}$</p>\n<p>Now,</p>\n<p>$g(x)=x f(x)=\\begin{cases} \\sin\\left(\\dfrac{1}{x}\\right), & x\\neq 0\\\\\\\\ 0, & x=0 \\end{cases}$</p>\n<p>When $x \\neq 0$, the function $g(x)$ is $\\sin\\left(\\dfrac{1}{x}\\right)$, which keeps oscillating between $-1$ and $1$ as $x \\to 0$. So, $\\lim\\limits_{x \\to 0} g(x)$ does not exist. Therefore, $g(x)$ is <b>not continuous</b> at $x=0$.</p>\n<p><b>(B)</b></p>\n<p>Assume that $f(x)$ is continuous at $x=0$. This means $f(0^-) = f(0^+) = f(0)$.</p>\n<p>Now consider the derivative of $g(x)$ at $x=0$:</p>\n<p>$g'(0)=\\lim\\limits_{h\\to 0}\\dfrac{g(h)-g(0)}{h}$</p>\n<p>Since $g(0)=0$, this becomes</p>\n<p>$g'(0)=\\lim\\limits_{h\\to 0}\\dfrac{g(h)}{h}=\\lim\\limits_{h\\to 0}\\dfrac{h f(h)}{h}$</p>\n<p>$g'(0)=\\lim\\limits_{h\\to 0} f(h)=f(0)$</p>\n<p>This limit exists and is finite because $f(x)$ is continuous at $x=0$. Hence, $g(x)$ is <b>differentiable</b> at $x=0$.</p>\n<p><b>(C)</b></p>\n<p>From the above, if $g(x)$ is differentiable at $x=0$, then</p>\n<p>$g'(0)=\\lim\\limits_{h\\to 0} f(h)$</p>\n<p>This shows that the limit of $f(h)$ as $h \\to 0$ exists. However, we cannot say anything about the value of $f(0)$. So, even if $g(x)$ is differentiable at $x=0$, we cannot conclude that $f(x)$ is continuous at $x=0$.</p>\n<p><b>(D)</b></p>\n<p>This statement is correct and follows from the reasoning in option (C).</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mp9uchft": {
+  "id": "mp9uchft",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2026-paper-1-online",
+  "paperTitle": "JEE Advanced 2026 Paper 1 Online",
+  "year": 2026,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Limits, Continuity and Differentiability",
+  "chapterId": "limits-continuity-and-differentiability",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Differentiability",
+  "topicId": "differentiability",
+  "concept": "Differentiability",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "<p>Consider the function $f:\\left(-\\frac{\\pi}{2},\\frac{\\pi}{2}\\right) \\to (-\\infty, \\infty)$ defined by</p><p>$f(x) = (|x| + |x-1|) \\sin x + \\left[ x \\sin x \\right],$</p><p>where $\\left[ x \\sin x \\right]$ is the greatest integer less than or equal to $x \\sin x$.</p><p>Let $\\alpha$ be the total number of points in the interval $\\left(-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right)$ at which $f$ is <b>NOT</b> continuous, and let $\\beta$ be the total number of points in the interval $\\left(-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right)$ at which $f$ is <b>NOT</b> differentiable.</p><p>Then the value of $\\alpha + \\beta$ is ____________.</p>",
+  "options": [],
+  "correct": [],
+  "answer": "5",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 5
+  },
+  "solution": "<p>Let us write the function as $ f(x) = g(x) + h(x) $, where</p>\n<p> $ g(x) = (|x| + |x - 1|)\\sin x $ and $ h(x) = [x \\sin x] $.</p>\n<p><b>Check continuity of $ g(x) $</b></p>\n<p>The expression $ |x| + |x - 1| $ is made up of absolute value functions. Absolute value functions are always continuous, and sine is also continuous. Therefore, $ g(x) $ is continuous for all $ x $ in $ \\left(-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right) $.</p>\n<p><b>Check continuity of $ h(x) = [x \\sin x] $</b></p>\n<p>The greatest integer function $ [x \\sin x] $ is discontinuous whenever $ x \\sin x $ takes an integer value, because the value jumps at those points. So we must find where $ x \\sin x $ equals an integer.</p>\n<p><b>Case (i):</b> $ x \\sin x = 0 \\Rightarrow x = 0 $</p>\n<p>At $ x = 0 $, the function $ h(x) = [x \\sin x] $ does not actually jump, so it is continuous at $ x = 0 $. Hence, $ f(x) $ is continuous there.</p>\n<p><b>Case (ii):</b> $ x \\sin x = 1 \\Rightarrow x = x_1 $ and because $ x \\sin x $ is even, we also have another point $ x = -x_1 $.</p>\n<p>Just before $ x_1 $, $ [x \\sin x] = 0 $; just after $ x_1 $, $ [x \\sin x] = 1 $. So there is a jump at $ x = x_1 $ and at $ x = -x_1 $.</p>\n<p>Therefore, $ f(x) $ is <b>not continuous</b> at $ x = x_1 $ and $ x = -x_1 $.</p>\n<p>Hence, $ \\alpha = 2 $.</p>\n<p><b>Check differentiability</b></p>\n<p>We already know $ f(x) $ is not continuous at $ x = x_1, -x_1 $, so it cannot be differentiable there either.</p>\n<p>We must also test $ x = 0 $ and $ x = 1 $, since $ g(x) $ involves absolute values and these points can cause problems with slope.</p>\n<p>At $ x = 0 $:</p>\n<p> $ f'(0^-) = f'(0^+) = 1 $, hence $ f(x) $ is differentiable at $ x = 0 $.</p>\n<p>At $ x = 1 $:</p>\n<p> $ f'(1^-) = \\cos 1 $ and $ f'(1^+) = \\cos 1 + 2\\sin 1 $</p>\n<p>Since these two are not equal, $ f(x) $ is <b>not differentiable</b> at $ x = 1 $.</p>\n<p>Therefore, the points of non-differentiability are $ x = x_1, -x_1 $, and $ 1 $.</p>\n<p>Hence, $ \\beta = 3 $.</p>\n<p><b>Final Answer:</b></p>\n<p>$\\alpha + \\beta = 5$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mp9u1du9": {
+  "id": "mp9u1du9",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2026-paper-1-online",
+  "paperTitle": "JEE Advanced 2026 Paper 1 Online",
+  "year": 2026,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Matrices and Determinants",
+  "chapterId": "matrices-and-determinants",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Operations on Matrices",
+  "topicId": "operations-on-matrices",
+  "concept": "Operations on Matrices",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>Which one of the following matrices can be obtained by performing elementary row transformations on the $3 \\times 3$ identity matrix?</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>$\\begin{bmatrix} 1 & 1 & 1 \\\\ 1 & 1 & 1 \\\\ 1 & 1 & 1 \\end{bmatrix}$</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>$\\begin{bmatrix} 1 & 1 & 1 \\\\ 2 & 3 & 4 \\\\ 1 & 2 & 1 \\end{bmatrix}$</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>$\\begin{bmatrix} 1 & 1 & 1 \\\\ 2 & 3 & 4 \\\\ 2 & 5 & 8 \\end{bmatrix}$</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>$\\begin{bmatrix} 1 & 1 & 1 \\\\ -1 & 1 & 2 \\\\ 0 & 2 & 3 \\end{bmatrix}$</p>"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Let us assume that the new matrix we get after performing elementary row operations on the identity matrix is $A$.</p>\n<p>This means,</p>\n<p>$A = E_n E_{n-1} \\ldots E_1 I$</p>\n<p>Here, each $E_i$ represents an elementary matrix (a matrix obtained by performing one elementary row operation on the identity matrix).</p>\n<p>Now, the determinant of $A$ can be written as:</p>\n<p>$\\det(A) = \\prod\\limits_{k=1}^{n} \\det(E_k)$</p>\n<p>For an elementary matrix, $\\det(E_k)$ can be either $1$, $-1$, or any non-zero number $k$. Therefore,</p>\n<p>$\\det(A) \\ne 0$</p>\n<p>This tells us that any matrix obtained from the identity matrix through elementary row transformations must have a non-zero determinant.</p>\n<p>Now, let’s check the determinant of each given option:</p>\n<p>(A) $\\det\\left(\\begin{bmatrix}1 & 1 & 1\\\\1 & 1 & 1\\\\1 & 1 & 1\\end{bmatrix}\\right) = 0$</p>\n<p>(B) $\\det\\left(\\begin{bmatrix}1 & 1 & 1\\\\2 & 3 & 4\\\\1 & 2 & 1\\end{bmatrix}\\right) = -2 \\ne 0$</p>\n<p>(C) $\\det\\left(\\begin{bmatrix}1 & 1 & 1\\\\2 & 3 & 4\\\\2 & 5 & 8\\end{bmatrix}\\right) = 0$</p>\n<p>(D) $\\det\\left(\\begin{bmatrix}1 & 1 & 1\\\\-1 & 1 & 2\\\\0 & 2 & 3\\end{bmatrix}\\right) = 0$</p>\n<p>Since only option (B) has a non-zero determinant, this means that it can be obtained from the identity matrix through elementary row operations.</p>\n<p>The steps to obtain matrix (B) from the $3 \\times 3$ identity matrix are shown below:</p>\n<p>Start with:</p>\n<p>$I = \\begin{bmatrix}1 & 0 & 0\\\\0 & 1 & 0\\\\0 & 0 & 1\\end{bmatrix}$</p>\n<p>Perform $R_2 \\rightarrow R_2 + 2R_3$ :</p>\n<p>$\\begin{bmatrix}1 & 0 & 0\\\\0 & 1 & 2\\\\0 & 0 & 1\\end{bmatrix}$</p>\n<p>Next, $R_1 \\rightarrow R_1 - R_3$ :</p>\n<p>$\\begin{bmatrix}1 & 0 & -1\\\\0 & 1 & 2\\\\0 & 0 & 1\\end{bmatrix}$</p>\n<p>Then, $R_3 \\rightarrow -2R_3$ :</p>\n<p>$\\begin{bmatrix}1 & 0 & -1\\\\0 & 1 & 2\\\\0 & 0 & -2\\end{bmatrix}$</p>\n<p>Now, $R_3 \\rightarrow R_3 + R_2$ :</p>\n<p>$\\begin{bmatrix}1 & 0 & -1\\\\0 & 1 & 2\\\\0 & 1 & 0\\end{bmatrix}$</p>\n<p>Next, $R_1 \\rightarrow R_1 + R_2$ :</p>\n<p>$\\begin{bmatrix}1 & 1 & 1\\\\0 & 1 & 2\\\\0 & 1 & 0\\end{bmatrix}$</p>\n<p>Then, $R_3 \\rightarrow R_3 + R_1$ :</p>\n<p>$\\begin{bmatrix}1 & 1 & 1\\\\0 & 1 & 2\\\\1 & 2 & 1\\end{bmatrix}$</p>\n<p>Finally, $R_2 \\rightarrow R_2 + 2R_1$ :</p>\n<p>$\\begin{bmatrix}1 & 1 & 1\\\\2 & 3 & 4\\\\1 & 2 & 1\\end{bmatrix}$</p>\n<p>Hence, option (B) can indeed be obtained by performing elementary row transformations on the $3 \\times 3$ identity matrix.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mp9u9lac": {
+  "id": "mp9u9lac",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2026-paper-1-online",
+  "paperTitle": "JEE Advanced 2026 Paper 1 Online",
+  "year": 2026,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Matrices and Determinants",
+  "chapterId": "matrices-and-determinants",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Inverse of a Matrix",
+  "topicId": "inverse-of-a-matrix",
+  "concept": "Inverse of a Matrix",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>Consider the matrix</p> <p>$M = \\begin{bmatrix} 2 & -1 \\\\ 1 & 0 \\end{bmatrix}.$</p> <p>Let $p, q, r, s, a, b, c$ and $d$ be integers such that</p> <p>$M^{26} = \\begin{bmatrix} p & q \\\\ r & s \\end{bmatrix} \\quad \\text{and} \\quad \\sum\\limits_{k=1}^{26} M^k = \\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}.$</p> <p>Then which of the following statements is (are) TRUE?</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>There exists a $2 \\times 2$ invertible matrix $N$ with real entries such that</p><p>$ MN = N \\begin{bmatrix} 1 & 1 \\\\ 0 & 1 \\end{bmatrix}$</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>The value of $a$ is $378$</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>For any two given integers $m$ and $n$, there exist unique integers $x$ and $y$ such that</p><p>$ px + qy = m \\quad \\text{and} \\quad rx + sy = n$</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>For each positive real number $t$, the system of linear equations</p><p> $\\begin{align*}$ (a + t)x + by &= 1 \\\\ cx + (d + t)y &= -1 $\\end{align*}$ </p><p>has a unique solution</p>"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>We can write the matrix as</p>\n<p>$M = \\begin{bmatrix}2 & -1 \\\\ 1 & 0\\end{bmatrix} = \\begin{bmatrix}1 & -1 \\\\ 1 & -1\\end{bmatrix} + \\begin{bmatrix}1 & 0 \\\\ 0 & 1\\end{bmatrix}$</p>\n<p>So, let $ B = \\begin{bmatrix}1 & -1 \\\\ 1 & -1\\end{bmatrix} $. Then $ M = B + I $.</p>\n<p><b>Find $ B^2 $</b></p>\n<p>$B^2 = \\begin{bmatrix}1 & -1 \\\\ 1 & -1\\end{bmatrix} \\begin{bmatrix}1 & -1 \\\\ 1 & -1\\end{bmatrix} = \\begin{bmatrix}0 & 0 \\\\ 0 & 0\\end{bmatrix}$</p>\n<p>This means $ B $ is a nilpotent matrix, i.e., its square is a zero matrix.</p>\n<p><b>Expand $ M^{26} $ using the Binomial Theorem</b></p>\n<p>$M^{26} = (B + I)^{26} = {^{26}C_0} I + {^{26}C_1} B + {^{26}C_2} B^2 + \\ldots + {^{26}C_{26}} B^{26}$</p>\n<p>As $ B^2 = 0 $, all higher powers of $ B $ are zero. So,</p>\n<p>$M^{26} = I + 26B$</p>\n<p><b>Substitute the values</b></p>\n<p>$M^{26} = \\begin{bmatrix}1 & 0 \\\\ 0 & 1\\end{bmatrix} + 26 \\begin{bmatrix}1 & -1 \\\\ 1 & -1\\end{bmatrix} = \\begin{bmatrix}27 & -26 \\\\ 26 & -25\\end{bmatrix}$</p>\n<p>So, $ p = 27, \\, q = -26, \\, r = 26, \\, s = -25. $</p>\n<p><b>Find the sum $ D = \\sum_{k=1}^{26} M^k $</b></p>\n<p>$D = M + M^2 + M^3 + \\ldots + M^{26}$</p>\n<p>Substitute $ M = B + I $:</p>\n<p>$D = (B + I) + (B + I)^2 + (B + I)^3 + \\ldots + (B + I)^{26}$</p>\n<p>Since $ (B + I)^k = I + kB $, we have</p>\n<p>$D = (I + B) + (I + 2B) + (I + 3B) + \\ldots + (I + 26B)$</p>\n<p>Combine like terms:</p>\n<p>$D = 26I + B(1 + 2 + 3 + \\ldots + 26)$</p>\n<p>The sum $ 1 + 2 + 3 + \\ldots + 26 = 351 $, so</p>\n<p>$D = 26I + 351B$</p>\n<p>Substitute the matrices:</p>\n<p>$\\sum_{k=1}^{26} M^k = \\begin{bmatrix}377 & -351 \\\\ 351 & -325\\end{bmatrix} = \\begin{bmatrix}a & b \\\\ c & d\\end{bmatrix}$</p>\n<p>Hence, $ a = 377, \\, b = -351, \\, c = 351, \\, d = -325. $</p>\n<p>So, option (B) is incorrect.</p>\n<p><b>Check option (C)</b></p>\n<p>Given system of equations:</p>\n<p>$27x - 26y = m$</p>\n<p>$26x - 25y = n$</p>\n<p>Determinant of coefficients:</p>\n<p>$\\left|\\begin{array}{rr} 27 & -26 \\\\ 26 & -25 \\end{array}\\right| \\neq 0$</p>\n<p>Since the determinant is non-zero, a unique solution exists.</p>\n<p>On solving, we get:</p>\n<p>$x = -24n - 25m, \\quad y = -23n - 26m$</p>\n<p>Both $ x $ and $ y $ are integers. Hence, option (C) is correct.</p>\n<p><b>Check option (D)</b></p>\n<p>We have:</p>\n<p>$\\left|\\begin{array}{cc} a + t & b \\\\ c & d + t \\end{array}\\right| = ad + at + dt + t^2 - bc$</p>\n<p>Substitute $ a = 377, b = -351, c = 351, d = -325 $:</p>\n<p>$= (377)(-325) + t(52) + t^2 + (351)(351) = t^2 + 52t + 676 = (t + 26)^2$</p>\n<p>Since $ (t + 26)^2 \\neq 0 $ for all $ t > 0 $, the determinant is non-zero, so a unique solution exists. Option (D) is correct.</p>\n<p><b>Check option (A)</b></p>\n<p>Let $ N = \\begin{bmatrix}j & k \\\\ l & m\\end{bmatrix} $.</p>\n<p>Compute $ MN $:</p>\n<p>$ MN = \\begin{bmatrix}2 & -1 \\\\ 1 & 0\\end{bmatrix} \\begin{bmatrix}j & k \\\\ l & m\\end{bmatrix} = \\begin{bmatrix}2j - l & 2k - m \\\\ j & k\\end{bmatrix}$</p>\n<p>Compute $ N\\begin{bmatrix}1 & 1 \\\\ 0 & 1\\end{bmatrix} $:</p>\n<p>$N\\begin{bmatrix}1 & 1 \\\\ 0 & 1\\end{bmatrix} = \\begin{bmatrix}j & j + k \\\\ l & l + m\\end{bmatrix}$</p>\n<p>Comparing both, we get $ j = l $ and $ 2k - m = j + k $ ⟹ $ m - k = j $.</p>\n<p>Determinant of $ N $:</p>\n<p>$|N| = jm - lk = j(m - k)$</p>\n<p>This is not always zero if $ j \\neq 0 $ and $ m \\neq k $, which means $ N $ can be invertible. Hence, option (A) is correct.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mp9uvk3d": {
+  "id": "mp9uvk3d",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2026-paper-1-online",
+  "paperTitle": "JEE Advanced 2026 Paper 1 Online",
+  "year": 2026,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Vector Algebra",
+  "chapterId": "vector-algebra",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Scalar and Vector Triple Product",
+  "topicId": "scalar-and-vector-triple-product",
+  "concept": "Scalar and Vector Triple Product",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>For real numbers $\\alpha$, $\\beta$, $\\gamma$, $\\delta$ and $\\mu$, consider the matrix</p>\n<p>$M = \\begin{bmatrix} \\alpha & \\frac{1}{\\sqrt{2}} & -\\frac{1}{\\sqrt{2}} \\\\ \\frac{1}{\\sqrt{3}} & \\beta & \\frac{1}{\\sqrt{3}} \\\\ \\gamma & \\delta & \\mu \\end{bmatrix}.$</p>\n<p>Suppose that $MM^{T} = I$, where $M^{T}$ is the transpose of the matrix $M$, and $I$ is the $3 \\times 3$ identity matrix. Let</p>\n<p>$\\vec{u} = \\alpha\\,\\hat{i} + \\frac{1}{\\sqrt{3}}\\hat{j} + \\gamma\\,\\hat{k}, \\qquad \\vec{v} = \\frac{1}{\\sqrt{2}}\\hat{i} + \\beta\\hat{j} + \\delta\\hat{k} \\qquad \\text{and} \\qquad \\vec{w} = -\\frac{1}{\\sqrt{2}}\\hat{i} + \\frac{1}{\\sqrt{3}}\\hat{j} + \\mu\\hat{k}.$</p>\n<p>Match each entry in List-I to the correct entry in List-II and choose the correct option.</p>\n<table style=\"width:100%; border-collapse:collapse; font-family:Arial, sans-serif; border:1px solid #ccc;\">   <thead>     <tr style=\"background-color:#007BFF; color:white;\">       <th style=\"padding:12px; border:1px solid #ccc; text-align:left;\">List-I</th>       <th style=\"padding:12px; border:1px solid #ccc; text-align:left;\">List-II</th>     </tr>   </thead>   <tbody>     <tr>       <td style=\"padding:12px; border:1px solid #ccc; vertical-align:top;\">         <strong>(P)</strong> The value of         $\\gamma^2 + \\delta^2$         is       </td>       <td style=\"padding:12px; border:1px solid #ccc; vertical-align:top;\">         (1) 0       </td>     </tr>     <tr>       <td style=\"padding:12px; border:1px solid #ccc; vertical-align:top;\">         <strong>(Q)</strong> If         $x\\vec{u} + y\\vec{v} + z\\vec{w} = \\hat{j}$         for some real numbers $x$, $y$ and $z$, then the value of $x$ is       </td>       <td style=\"padding:12px; border:1px solid #ccc; vertical-align:top;\">         (2) 1       </td>     </tr>     <tr>       <td style=\"padding:12px; border:1px solid #ccc; vertical-align:top;\">         <strong>(R)</strong> The value of         $\\left|\\vec{u} \\cdot (\\vec{v} \\times \\vec{w})\\right|$         is       </td>       <td style=\"padding:12px; border:1px solid #ccc; vertical-align:top;\">         (3)         $\\frac{1}{\\sqrt{2}}$       </td>     </tr>     <tr>       <td style=\"padding:12px; border:1px solid #ccc; vertical-align:top;\">         <strong>(S)</strong> The value of         $\\left|\\vec{u} \\times (\\vec{v} \\times \\vec{w})\\right|$         is       </td>       <td style=\"padding:12px; border:1px solid #ccc; vertical-align:top;\">         (4)         $\\frac{1}{\\sqrt{3}}$       </td>     </tr>\n\n<tr>\n\n<td></td>\n\n<td> (5)         $\\frac{5}{6}$</td>\n\n</tr>   </tbody>\n\n</table>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>(P) → (5), (Q) → (4), (R) → (2), (S) → (1)</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>(P) → (4), (Q) → (5), (R) → (1), (S) → (2)</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>(P) → (5), (Q) → (3), (R) → (2), (S) → (1)</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>(P) → (5), (Q) → (4), (R) → (1), (S) → (2)</p>"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Given the matrix</p>\n<p>$M = \\begin{bmatrix} \\alpha & \\frac{1}{\\sqrt{2}} & -\\frac{1}{\\sqrt{2}} \\\\ \\frac{1}{\\sqrt{3}} & \\beta & \\frac{1}{\\sqrt{3}} \\\\ \\gamma & \\delta & \\mu \\end{bmatrix},$</p>\n<p>and $ MM^{T} = I $, this means that the rows of $ M $ are orthonormal vectors (that is, each has unit length and they are mutually perpendicular).</p>\n<p>Let</p>\n<p>$\\vec{u} = \\alpha \\hat{i} + \\frac{1}{\\sqrt{3}} \\hat{j} + \\gamma \\hat{k}, \\quad \\vec{v} = \\frac{1}{\\sqrt{2}} \\hat{i} + \\beta \\hat{j} + \\delta \\hat{k}, \\quad \\vec{w} = -\\frac{1}{\\sqrt{2}} \\hat{i} + \\frac{1}{\\sqrt{3}} \\hat{j} + \\mu \\hat{k}.$</p>\n<p><b>Length condition for each row (unit vectors)</b></p>\n<p>For $ \\vec{u} $, the condition $ |\\vec{u}| = 1 $ gives</p>\n<p>$\\alpha^2 + \\frac{1}{3} + \\gamma^2 = 1$</p>\n<p>Thus,</p>\n<p>$\\alpha^2 + \\gamma^2 = \\frac{2}{3} \\tag{1}$</p>\n<p>For $ \\vec{v} $, the condition $ |\\vec{v}| = 1 $ gives</p>\n<p>$\\frac{1}{2} + \\beta^2 + \\delta^2 = 1$</p>\n<p>Therefore,</p>\n<p>$\\beta^2 + \\delta^2 = \\frac{1}{2} \\tag{2}$</p>\n<p>For $ \\vec{w} $, the condition $ |\\vec{w}| = 1 $ gives</p>\n<p>$\\frac{1}{2} + \\frac{1}{3} + \\mu^2 = 1$</p>\n<p>Hence,</p>\n<p>$\\mu^2 = \\frac{1}{6} \\tag{3}$</p>\n<p><b>Using the third row’s condition</b></p>\n<p>The third row of $ M $ also has unit length, so</p>\n<p>$\\gamma^2 + \\delta^2 + \\mu^2 = 1$</p>\n<p>Substitute $ \\mu^2 = \\frac{1}{6} $:</p>\n<p>$\\gamma^2 + \\delta^2 = 1 - \\frac{1}{6} = \\frac{5}{6}$</p>\n<p>So, for (P), the value of $ \\gamma^2 + \\delta^2 = \\frac{5}{6}. $</p>\n<p><b>Finding $ x $ when $ x\\vec{u} + y\\vec{v} + z\\vec{w} = \\hat{j} $</b></p>\n<p>Taking the dot product with $ \\vec{u} $ on both sides:</p>\n<p>$x(\\vec{u} \\cdot \\vec{u}) + y(\\vec{v} \\cdot \\vec{u}) + z(\\vec{w} \\cdot \\vec{u}) = \\vec{u} \\cdot \\hat{j}$</p>\n<p>Since the vectors are mutually perpendicular, $ \\vec{u} \\cdot \\vec{v} = 0 $ and $ \\vec{u} \\cdot \\vec{w} = 0 $. So,</p>\n<p>$x(1) = \\frac{1}{\\sqrt{3}}$</p>\n<p>Therefore, $ x = \\frac{1}{\\sqrt{3}}. $</p>\n<p><b>Value of $ |\\vec{u} \\cdot (\\vec{v} \\times \\vec{w})| $</b></p>\n<p>For an orthogonal matrix, the determinant is $ \\pm 1 $, meaning the scalar triple product equals 1 in magnitude. Hence,</p>\n<p>$|\\vec{u} \\cdot (\\vec{v} \\times \\vec{w})| = 1.$</p>\n<p><b>Value of $ |\\vec{u} \\times (\\vec{v} \\times \\vec{w})| $</b></p>\n<p>Using vector identity $ \\vec{a} \\times (\\vec{b} \\times \\vec{c}) = (\\vec{a} \\cdot \\vec{c})\\vec{b} - (\\vec{a} \\cdot \\vec{b})\\vec{c} $, and since the vectors are perpendicular, both $ \\vec{u} \\cdot \\vec{v} = 0 $ and $ \\vec{u} \\cdot \\vec{w} = 0 $. Thus,</p>\n<p>$\\vec{u} \\times (\\vec{v} \\times \\vec{w}) = 0,$</p>\n<p>and its magnitude is 0.</p>\n<p><b>Final Matching:</b></p>\n<p>(P) → (5) $ \\dfrac{5}{6} $<br>(Q) → (4) $ \\dfrac{1}{\\sqrt{3}} $<br>(R) → (2) $ 1 $<br>(S) → (1) $ 0 $</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mp9tuhs7": {
+  "id": "mp9tuhs7",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2026-paper-1-online",
+  "paperTitle": "JEE Advanced 2026 Paper 1 Online",
+  "year": 2026,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Application of Derivatives",
+  "chapterId": "application-of-derivatives",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Maxima and Minima",
+  "topicId": "maxima-and-minima",
+  "concept": "Maxima and Minima",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>Consider the function <b>$f : (0, \\infty) \\to (-\\infty, \\infty)$</b> given by </p>\n<p>$f(x) = \\sqrt{x} \\log_e(x) - x + 1$.</p><p>Then which one of the following statements is TRUE?</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>The derivative of the function $f$ is decreasing in the interval $(0, 1)$</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>The function $f$ has a local maximum at some point $a \\in (0, \\infty)$</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>The function $f$ has a local minimum at some point $b \\in (0, \\infty)$</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>The function $f$ has <b>NEITHER</b> a point of local maximum <b>NOR</b> a point of local minimum in the interval $(0, \\infty)$</p>"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>We are given the function:</p>\n<p>$f(x)= \\sqrt{x}\\ln x - x + 1$</p>\n\n<p>To find where the function increases or decreases, we take the derivative:</p>\n<p>$f'(x)=\\frac{1}{\\sqrt{x}}+\\frac{\\ln x}{2\\sqrt{x}}-1$</p>\n\n<p>$f'(x)=\\frac{2+\\ln x-2\\sqrt{x}}{2\\sqrt{x}}$</p>\n\n<p>$f'(x)=\\frac{\\ln x+2}{2\\sqrt{x}}-1$</p>\n\n<p>The second derivative tells us how the slope is changing:</p>\n<p>$f''(x)=\\frac{\\left(\\frac{1}{x}\\right)(2\\sqrt{x})-(\\ln x+2)\\left(\\frac{1}{\\sqrt{x}}\\right)}{4x}$</p>\n\n<p>$f''(x)=-\\frac{\\ln x}{4x\\sqrt{x}}$</p>\n\n<p>For $ x \\in (0,1) $, $ \\ln x < 0 $. Therefore,</p>\n<p>$f''(x) > 0$</p>\n<p>This means $ f'(x) $ is increasing in $ (0,1) $.</p>\n\n<p>$\\frac{\\ln x + 2}{2\\sqrt{x}} - 1 = 0$</p>\n<p>$\\Rightarrow \\ln x + 2 = 2\\sqrt{x}$</p>\n<p>Rearranging, we define:</p>\n<p>$g(x) = 2\\sqrt{x} - \\ln x - 2$</p>\n\n<p>$g'(x) = \\frac{1}{\\sqrt{x}} - \\frac{1}{x} = \\frac{\\sqrt{x} - 1}{x}$</p>\n<p>So, $ g'(x) = 0 $ when $ x = 1 $.</p>\n<p>For $ x < 1 $, $ g'(x) < 0 $ (decreasing), and for $ x > 1 $, $ g'(x) > 0 $ (increasing).</p>\n<p>Thus, minimum value of $ g(x) $ occurs at $ x = 1 $.</p>\n<p>At $ x = 1 $, $ g(1) = 2(1) - \\ln(1) - 2 = 0 $.</p>\n<p>Hence, $ g(x) \\geq 0 $ for all $ x > 0 $.</p>\n\n<p>$f'(x) = -\\frac{g(x)}{2\\sqrt{x}}$</p>\n<p>Since $ g(x) \\geq 0 $, we get $ f'(x) \\leq 0 $ for all $ x > 0 $.</p>\n<p>$ f'(x) = 0 $ only when $ x = 1 $.</p>\n\n<p>The derivative $ f'(x) $ is negative everywhere except at $ x = 1 $ where it is zero. However, the sign of the derivative does not change around $ x = 1 $.</p>\n<p>Therefore, the function $ f(x) $ is strictly decreasing throughout its domain, and the tangent at $ x = 1 $ is horizontal but not a turning point.</p>\n<p>Hence, the function has no local maximum or minimum.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mp9u29ee": {
+  "id": "mp9u29ee",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2026-paper-1-online",
+  "paperTitle": "JEE Advanced 2026 Paper 1 Online",
+  "year": 2026,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Inverse Trigonometric Functions",
+  "chapterId": "inverse-trigonometric-functions",
+  "chapterGroup": "trigonometry",
+  "unit": "Trigonometry",
+  "topic": "Principal Value of Inverse Trigonometric Functions",
+  "topicId": "principal-value-of-inverse-trigonometric-functions",
+  "concept": "Principal Value of Inverse Trigonometric Functions",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p><b>Considering only the principal values of the inverse trigonometric functions, the value of</b></p> <p>$\\cot^{-1}(\\cot(-11)) + 10 \\sin\\left(2 \\cos^{-1}\\left(\\frac{1}{\\sqrt{2}}\\right)\\right) + 10\\sin(2 \\tan^{-1}(2))$</p><p>is</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>$3\\pi + 7$</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>$7$</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>$4\\pi + 7$</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>$3\\pi - 5$</p>"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>We need to find the value of</p>\n<p>$\\cot^{-1}(\\cot(-11)) + 10\\sin\\left(2\\cos^{-1}\\left(\\frac{1}{\\sqrt{2}}\\right)\\right) + 10\\sin(2\\tan^{-1}(2))$</p>\n<p><b>Simplify</b> $ \\cot^{-1}(\\cot(-11)) $</p>\n<p>The principal value of $ \\cot^{-1}x $ lies in the interval $ (0, \\pi) $.  \n\nWe need to find an angle in this range that has the same cotangent as $ -11 $.</p>\n<p>Now, $ -11 $ radians is less than $ 0 $. If we add multiples of $ \\pi $ till it falls in $ (0, \\pi) $, we get $ 4\\pi - 11 $, which lies in $ (0, \\pi) $.</p>\n<p>Hence, $ \\cot^{-1}(\\cot(-11)) = 4\\pi - 11 $.</p>\n<p>Simplify $ 10\\sin\\left(2\\cos^{-1}\\left(\\frac{1}{\\sqrt{2}}\\right)\\right) $</p>\n<p>Let $ \\cos^{-1}\\left(\\frac{1}{\\sqrt{2}}\\right) = \\alpha $. Then, $ \\cos \\alpha = \\frac{1}{\\sqrt{2}} $.  \n\nThis gives $ \\alpha = \\frac{\\pi}{4} $.</p>\n<p>Now, $ 2\\alpha = \\frac{\\pi}{2} $.   $\\sin\\left(2\\alpha\\right) = \\sin\\left(\\frac{\\pi}{2}\\right) = 1.$</p>\n<p>Therefore, this term becomes $ 10 \\times 1 = 10.$</p>\n<p> Simplify $ 10\\sin(2\\tan^{-1}2) $</p>\n<p>Let $ \\tan^{-1}2 = \\theta $, so $ \\tan\\theta = 2 $. Here, $ \\theta \\in \\left(0, \\frac{\\pi}{2}\\right) $.</p>\n<p>We use the double angle formula:   $\\sin(2\\theta) = \\frac{2\\tan\\theta}{1+\\tan^2\\theta} = \\frac{2\\times 2}{1 + 2^2} = \\frac{4}{5}.$</p>\n<p>Hence, $ 10\\sin(2\\tan^{-1}2) = 10 \\times \\frac{4}{5} = 8.$</p>\n<p><b> Combine all terms</b></p>\n<p>$\\cot^{-1}(\\cot(-11)) + 10\\sin\\left(2\\cos^{-1}\\left(\\frac{1}{\\sqrt{2}}\\right)\\right) + 10\\sin(2\\tan^{-1}(2))$</p>\n<p>$= (4\\pi - 11) + 10 + 8$</p>\n<p>$= 4\\pi + 7$</p>\n<p><b>Final Answer:</b> $ 4\\pi + 7 $</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mp9v047i": {
+  "id": "mp9v047i",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2026-paper-1-online",
+  "paperTitle": "JEE Advanced 2026 Paper 1 Online",
+  "year": 2026,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Hyperbola",
+  "chapterId": "hyperbola",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Position of Point and Chord Joining of Two Points",
+  "topicId": "position-of-point-and-chord-joining-of-two-points",
+  "concept": "Position of Point and Chord Joining of Two Points",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>Match each entry in List-I to the correct entry in List-II and choose the correct option. </p>\n<table style=\"width:100%; border-collapse:collapse; font-family:Arial, sans-serif; border:1px solid #ccc;\">   <thead>     <tr style=\"background-color:#007BFF; color:white;\">       <th style=\"padding:12px; border:1px solid #ccc; text-align:left;\">List-I</th>       <th style=\"padding:12px; border:1px solid #ccc; text-align:left;\">List-II</th>     </tr>   </thead>   <tbody>     <tr>       <td style=\"padding:12px; border:1px solid #ccc; vertical-align:top;\">         <strong>(P)</strong> The circle with centre $(1,2)$ and touching the straight line         $3x + 4y = 1$         passes through       </td>       <td style=\"padding:12px; border:1px solid #ccc; vertical-align:top;\">         (1) the point $(1,1)$       </td>     </tr>     <tr>       <td style=\"padding:12px; border:1px solid #ccc; vertical-align:top;\">         <strong>(Q)</strong> The common tangent to the circle         $x^2 + y^2 = 2$         and the parabola         $y^2 = 8x$         with positive slope, passes through       </td>       <td style=\"padding:12px; border:1px solid #ccc; vertical-align:top;\">         (2) the point $(7,9)$       </td>     </tr>     <tr>       <td style=\"padding:12px; border:1px solid #ccc; vertical-align:top;\">         <strong>(R)</strong> Let $M$ be the end point of the latus rectum of the ellipse         $3x^2 + 4y^2 = 48$         such that $M$ lies in the first quadrant. Then the normal to the ellipse drawn at $M$ passes through       </td>       <td style=\"padding:12px; border:1px solid #ccc; vertical-align:top;\">         (3) the point $(3,2)$       </td>     </tr>     <tr>       <td style=\"padding:12px; border:1px solid #ccc; vertical-align:top;\">         <strong>(S)</strong> Let $H$ be the hyperbola whose centre is at the origin, one of the foci is at $(5,0)$, and one directrix is         $5x + 16 = 0$\n<br/><br/>         Then $H$ passes through       </td>       <td style=\"padding:12px; border:1px solid #ccc; vertical-align:top;\">         (4) the point $(2,5)$       </td>     </tr>\n\n<tr>\n<td></td>\n<td>(5) the point $(8, 3\\sqrt{3})$</td>\n</tr>   </tbody>\n\n</table>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>(P) → (3), (Q) → (4), (R) → (1), (S) → (2)</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>(P) → (3), (Q) → (2), (R) → (1), (S) → (5)</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>(P) → (3), (Q) → (2), (R) → (4), (S) → (5)</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>(P) → (4), (Q) → (1), (R) → (2), (S) → (3)</p>"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p><img src=\"img/adb9d1ea9f5fe535d739.webp\"></p>\n<p>$r=\\frac{|3(1)+4(2)-1|}{\\sqrt{3^2+4^2}}=\\frac{10}{5}=2$</p>\n<p>$\\therefore$ Equation of circle is $(x-1)^2+(y-2)^2=4$</p>\n<p>Passes through $(3,2) \\Rightarrow \\mathrm{P} \\rightarrow 3$</p>\n<p>(Q) Tangent to parabola: $y=m x+\\frac{2}{m}$</p>\n<p>Radius of circle, $r=\\sqrt{2}$</p>\n<p>Distance from $(0,0)$ to $m x-y+\\frac{2}{m}=0$ must be $\\sqrt{2}$</p>\n<p>$\\begin{aligned} & \\therefore \\frac{\\frac{2}{m}}{\\sqrt{m^2+1}}=\\sqrt{2} \\Rightarrow \\frac{4}{m^2}=2\\left(m^2+1\\right) \\\\ & \\Rightarrow m^4+m^2-2=0 \\\\ & \\Rightarrow m^2=1 \\end{aligned}$</p>\n<p>For positive slope, $m=1$</p>\n<p>$\\therefore$ Equation is $y=x+2$ passes through $(7,9) \\Rightarrow Q \\rightarrow 2$</p>\n<p><img src=\"img/e8f75470924bcd4605c9.webp\"></p>\n<p>$\\frac{x^2}{16}+\\frac{y^2}{12}=1, a^2=16, b^2=12, e=\\sqrt{1-\\frac{12}{16}}=\\frac{1}{2}$</p>\n<p>Latus rectum point $M\\left(1^{\\text {st }}\\right.$ quadrant $): x=a e=4 \\times \\frac{1}{2}=2$</p>\n<p>$\\begin{aligned} & y=\\frac{b^2}{a}=\\frac{12}{4}=3 \\\\ & \\therefore M(2,3) \\end{aligned}$</p>\n<p>Equation of normal at $(2,3)$ is</p>\n<p>$\\frac{a^2 x}{x_1}-\\frac{b^2 y}{y_1}=a^2 e^2 \\Rightarrow 2 x-y=1$</p>\n<p>which passes through $(1,1)$</p>\n<p><img src=\"img/9e4d640c68278f34d889.webp\"></p>\n<p>$\\begin{aligned} & a e=5, \\frac{a}{e}=\\frac{16}{5} \\\\ & a^2=16 \\Rightarrow a=4 \\\\ & \\therefore e=\\frac{5}{4} \\\\ & b^2=a^2\\left(e^2-1\\right)=9 \\\\ & \\therefore \\frac{x^2}{16}-\\frac{y^2}{9}=1 \\text { passes through }(8,3 \\sqrt{3}) \\Rightarrow S \\rightarrow 5 \\\\ & (P) \\rightarrow(3),(Q) \\rightarrow(2),(R) \\rightarrow(1),(S) \\rightarrow(5) \\end{aligned}$</p>\n<p>Option (B) is correct</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mp9uas69": {
+  "id": "mp9uas69",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2026-paper-1-online",
+  "paperTitle": "JEE Advanced 2026 Paper 1 Online",
+  "year": 2026,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Permutations and Combinations",
+  "chapterId": "permutations-and-combinations",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Number of Combinations",
+  "topicId": "number-of-combinations",
+  "concept": "Number of Combinations",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "<p>Let $S = \\{1, 2, 3, \\ldots, 10\\}$. Consider the set</p> <p>$X = \\{R : R \\text{ is an equivalence relation on the set } S \\text{ such that } R \\text{ has exactly 42 elements}\\}$.</p> <p>Then the number of elements in $X$ is ____________.</p>",
+  "options": [],
+  "correct": [],
+  "answer": "2520",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 2520
+  },
+  "solution": "<p>An <b>equivalence relation</b> divides the given set into disjoint groups, called <b>equivalence classes</b>. Together, these classes form a complete <b>partition</b> of the set.</p>\n<p>Here, the set is $ S = \\{1, 2, 3, \\ldots, 10\\} $. So, we must divide it into parts (subsets) such that the total number of elements across all parts is 10.</p>\n<p>For an equivalence relation, if one class has $ n_i $ elements, then all possible ordered pairs inside this class are related. Hence, it contributes $ n_i^2 $ related pairs to the relation.</p>\n<p>Because the total number of related pairs is given as 42, we need to find positive integers $ n_1, n_2, \\ldots, n_k $ satisfying both:</p>\n<p>$n_1 + n_2 + \\ldots + n_k = 10$</p>\n<p>and</p>\n<p>$n_1^2 + n_2^2 + \\ldots + n_k^2 = 42$</p>\n<p>Now, we search for combinations of squares that add up to 42, while the corresponding numbers add up to 10.</p>\n<p>Possible combinations are:</p>\n<p>$42 = 36 + 4 + 1 + 1 \\ \\Rightarrow \\ \\{6, 2, 1, 1\\}$</p>\n<p>$42 = 25 + 16 + 1 \\ \\Rightarrow \\ \\{5, 4, 1\\}$</p>\n<p>Hence, the partitions can be $ \\{6, 2, 1, 1\\} $ and $ \\{5, 4, 1\\} $.</p>\n<h4>Case 1: Partition {5, 4, 1}</h4>\n<p>First choose 5 elements out of 10 for one class, then choose 4 out of the remaining 5 for the next class, and the last one forms a single-element class. The number of ways is:</p>\n<p>${^{10}C_5} \\times {^{5}C_4} \\times {^{1}C_1} = 1260$</p>\n<h4>Case 2: Partition {6, 2, 1, 1}</h4>\n<p>First choose 6 elements out of 10, then 2 from the remaining 4, and the last two each become single-element classes. Since the two single-element groups are identical, we divide by 2! to adjust for overcounting. So the number of ways is:</p>\n<p>${^{10}C_6} \\times {^{4}C_2} \\times \\frac{{^{2}C_1 \\times ^{1}C_1}}{2} = 1260$</p>\n<p>Therefore, the total number of such equivalence relations is the sum of both cases:</p>\n<p>$1260 + 1260 = 2520$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mp9ucy4w": {
+  "id": "mp9ucy4w",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2026-paper-1-online",
+  "paperTitle": "JEE Advanced 2026 Paper 1 Online",
+  "year": 2026,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Permutations and Combinations",
+  "chapterId": "permutations-and-combinations",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Conditional Combinations",
+  "topicId": "conditional-combinations",
+  "concept": "Conditional Combinations",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "<p>The number of ways to distribute <b>10</b> identical red pens and <b>14</b> identical blue pens among four persons such that each person gets <b>6</b> pens, is ______________.</p>",
+  "options": [],
+  "correct": [],
+  "answer": "206",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 206
+  },
+  "solution": "<p>We have to distribute 10 identical red pens and 14 identical blue pens among four persons so that each person gets 6 pens in total.</p>\n<p>For every possible way of giving out the red pens, the blue pens will automatically be distributed, because the total number of pens each person receives is fixed at 6. Hence, we only need to count the number of ways to distribute the red pens.</p>\n<p>Let the number of red pens received by the four persons be $ x_1, x_2, x_3, x_4 $. Then,</p>\n<p>$x_1 + x_2 + x_3 + x_4 = 10$</p>\n<p>and since each person can receive a maximum of 6 pens, $ 0 \\leq x_i \\leq 6 $.</p>\n<p>The number of non-negative integer solutions to the equation $ x_1+x_2+x_3+x_4=10 $ with $ x_i \\le 6 $ can be obtained by finding the coefficient of $ x^{10} $ in the expansion of $ (1+x+x^2+\\ldots+x^6)^4 $.</p>\n<p>We know that:</p>\n<p>$(1+x+x^2+\\ldots+x^6) = \\frac{1-x^7}{1-x}$</p>\n<p>Therefore,</p>\n<p>$(1+x+x^2+\\ldots+x^6)^4 = \\left( \\frac{1-x^7}{1-x} \\right)^4 = (1-x^7)^4(1-x)^{-4}$</p>\n<p>Now, we need the coefficient of $ x^{10} $ in this expansion. Expanding $ (1-x^7)^4 $, we get:</p>\n<p>$(1-x^7)^4 = 1 - 4x^7 + \\ldots$</p>\n<p>Thus, the required coefficient of $ x^{10} $ is:</p>\n<p>$\\text{Coeff. of } x^{10} \\text{ in } (1-x)^{-4} - 4 \\times \\text{Coeff. of } x^{3} \\text{ in } (1-x)^{-4}$</p>\n<p>We know that the coefficient of $ x^r $ in $ (1-x)^{-n} $ is $ {^{n+r-1}C_{r}} $. Hence,</p>\n<p>${^{13}C_3} - 4 \\times {^{6}C_3} = 286 - 80 = 206$</p>\n<p><b>Therefore, the total number of ways = 206.</b></p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mp9ur0wt": {
+  "id": "mp9ur0wt",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2026-paper-1-online",
+  "paperTitle": "JEE Advanced 2026 Paper 1 Online",
+  "year": 2026,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Trigonometric Functions & Equations",
+  "chapterId": "trigonometric-functions-and-equations",
+  "chapterGroup": "trigonometry",
+  "unit": "Trigonometry",
+  "topic": "Solving Trigonometric Equations",
+  "topicId": "solving-trigonometric-equations",
+  "concept": "Solving Trigonometric Equations",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Match each entry in List-I to the correct entry in List-II and choose the correct option. \n<table style=\"width:100%; border-collapse:collapse; font-family:Arial, sans-serif; border:1px solid #ccc;\">   <thead>     <tr style=\"background-color:#007BFF; color:white;\">       <th style=\"padding:12px; border:1px solid #ccc; text-align:left;\">List-I</th>       <th style=\"padding:12px; border:1px solid #ccc; text-align:left;\">List-II</th>     </tr>   </thead>   <tbody>     <tr>       <td style=\"padding:12px; border:1px solid #ccc; vertical-align:top;\">         <strong>(P)</strong> The number of elements in the set <br><br>         $\\left\\{x \\in [-\\pi,\\pi] : \\sin^6 x + \\cos^4 x = 1 \\right\\}$       </td>       <td style=\"padding:12px; border:1px solid #ccc; vertical-align:top;\">         (1) is 1       </td>     </tr>     <tr>       <td style=\"padding:12px; border:1px solid #ccc; vertical-align:top;\">         <strong>(Q)</strong> The number of elements in the set <br><br>         $\\left\\{x \\in \\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right] : \\sin^2 x + \\cos^6 x = 1 \\right\\}$       </td>       <td style=\"padding:12px; border:1px solid #ccc; vertical-align:top;\">         (2) is 2       </td>     </tr>     <tr>       <td style=\"padding:12px; border:1px solid #ccc; vertical-align:top;\">         <strong>(R)</strong> The number of elements in the set <br><br>         $\\left\\{x \\in [-\\pi,\\pi] : \\cos^2\\left(\\frac{x}{2}\\right) - \\sin^2 x = \\frac{1}{2} \\right\\}$       </td>       <td style=\"padding:12px; border:1px solid #ccc; vertical-align:top;\">         (3) is 3       </td>     </tr>     <tr>       <td style=\"padding:12px; border:1px solid #ccc; vertical-align:top;\">         <strong>(S)</strong> The number of elements in the set <br><br>         $\\left\\{x \\in [-2\\pi,2\\pi] : 6\\sin^2\\left(\\frac{x}{2}\\right) - \\cos 3x = 3 \\right\\}$       </td>       <td style=\"padding:12px; border:1px solid #ccc; vertical-align:top;\">         (4) is 4 <br><br>         (5) is 5       </td>     </tr>   </tbody>\n</table>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>(P) $\\to$ (2), (Q) $\\to$ (5), (R) $\\to$ (3), (S) $\\to$ (4)</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>(P) $\\to$ (5), (Q) $\\to$ (3), (R) $\\to$ (2), (S) $\\to$ (4)</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>(P) $\\to$ (5), (Q) $\\to$ (4), (R) $\\to$ (1), (S) $\\to$ (3)</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>(P) $\\to$ (4), (Q) $\\to$ (3), (R) $\\to$ (2), (S) $\\to$ (5)</p>"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>(P)</p>\n<p>$\\begin{aligned} & \\sin ^6 x+\\cos ^2 x=1, x \\in[-\\pi, \\pi] \\\\ & \\because \\sin ^6 x \\leq \\sin ^2 x \\text { and } \\cos ^4 x \\leq \\cos ^2 x \\text { for } x \\in[-\\pi, \\pi] \\\\ & \\therefore \\sin ^6 x+\\cos ^4 x \\leq \\sin ^2 x+\\cos ^2 x-1 \\end{aligned}$</p>\n<p>Equality holds only when $\\sin ^6 x=\\sin ^2 x$ and $\\cos ^4 x=\\cos ^2 x$</p>\n<p>This occurs when $\\sin x \\in\\{-1,0,1\\}$ and $\\cos x \\in\\{-1,0,1\\}$</p>\n<p>$\\therefore x \\in\\left\\{-\\pi, \\frac{-\\pi}{2}, 0, \\frac{\\pi}{2}, \\pi\\right\\} \\Rightarrow 5 \\text { solutions } \\Rightarrow 5 \\text { elements }$</p>\n<p>(Q)</p>\n<p>$\\begin{aligned} & \\sin ^2 x+\\cos ^6 x=1 \\\\ & 1-\\cos ^2 x+\\cos ^6 x=1 \\\\ & \\cos ^6 x-\\cos ^2 x=0 \\\\ & \\cos ^2 x\\left(\\cos ^4 x-1\\right)=0 \\\\ & \\cos ^2 x\\left(\\cos ^2 x-1\\right)\\left(\\cos ^2 x+1\\right)=0 \\\\ & \\because \\cos ^2 x+1 \\neq 0 \\\\ & \\therefore \\cos ^2 x=0 \\Rightarrow x=\\frac{\\pi}{2}, \\frac{-\\pi}{2} \\\\ & \\cos ^2 x=1 \\Rightarrow x=0 \\\\ & \\therefore 3 \\text { elements. } \\end{aligned}$</p>\n<p>(R)</p>\n<p>$\\begin{aligned} & \\cos ^2 \\frac{x}{2}-\\sin ^2 x=\\frac{1}{2} \\\\ & \\frac{1+\\cos x}{2}-\\left(1-\\cos ^2 x\\right)=\\frac{1}{2} \\\\ & \\Rightarrow 1+\\cos x-2+2 \\cos ^2 x=1 \\\\ & 2 \\cos ^2 x+\\cos -2=0 \\\\ & \\cos x=\\frac{-1 \\pm \\sqrt{1+16}}{4} \\\\ & \\cos x=\\frac{-1+\\sqrt{17}}{4}, \\frac{-1-\\sqrt{17}}{4} \\\\ & \\text { only possibility } \\cos x=\\frac{-1+\\sqrt{17}}{4}, \\frac{-1-\\sqrt{17}}{4} \\end{aligned}$</p>\n<p><img src=\"img/d3b12288c23ce540aa5f.webp\"></p>\n<p>Number of elements in $[-\\pi, \\pi]$ is 2</p>\n<p>(S)</p>\n<p>$\\begin{aligned} & 6 \\sin ^2 \\frac{x}{2}-\\cos 3 x=3, x \\in[-2 \\pi, 2 \\pi] \\\\ & 3(1-\\cos x)-\\cos 3 x=3 \\\\ & \\Rightarrow-3 \\cos x-\\cos 3 x=0 \\\\ & \\Rightarrow \\cos 3 x+3 \\cos x=0 \\\\ & \\Rightarrow 4 \\cos ^3 x=0 \\Rightarrow \\cos x=0 \\end{aligned}$</p>\n<p>For $x \\in[-2 \\pi, 2 \\pi]$</p>\n<p>$\\cos x=0 \\Rightarrow x \\in\\left\\{\\frac{-3 \\pi}{2}, \\frac{-\\pi}{2}, \\frac{\\pi}{2}, \\frac{3 \\pi}{2}\\right\\}$</p>\n<p>$\\Rightarrow 4$ elements.</p>\n<p>$(P) \\rightarrow(5),(Q) \\rightarrow(3),(R) \\rightarrow(2),(S) \\rightarrow(4)$</p>\n<p>Option (B) is correct.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ }
+}

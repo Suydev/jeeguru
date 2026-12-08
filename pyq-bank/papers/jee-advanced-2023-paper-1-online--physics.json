@@ -1,0 +1,787 @@
+{
+ "liipoo3i": {
+  "id": "liipoo3i",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2023-paper-1-online",
+  "paperTitle": "JEE Advanced 2023 Paper 1 Online",
+  "year": 2023,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Heat and Thermodynamics",
+  "chapterId": "heat-and-thermodynamics",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Zeroth and First Law of Thermodynamics",
+  "topicId": "zeroth-and-first-law-of-thermodynamics",
+  "concept": "Zeroth and First Law of Thermodynamics",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "A closed container contains a homogeneous mixture of two moles of an ideal monatomic gas $(\\gamma=5 / 3)$ and one mole of an ideal diatomic gas $(\\gamma=7 / 5)$. Here, $\\gamma$ is the ratio of the specific heats at constant pressure and constant volume of an ideal gas. The gas mixture does a work of  $66\\text{ J}$ oule when heated at constant pressure. The change in its internal energy is _______ Joule.",
+  "options": [],
+  "correct": [],
+  "answer": "121",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 121
+  },
+  "solution": "First, we identify the heat capacities at constant volume for monatomic and diatomic gases. \n\n<br/><br/>For a monatomic ideal gas, the heat capacity at constant volume, $C_{v1}$, is $\\left(\\frac{3}{2}\\right)R$. This comes from the degrees of freedom for a monatomic gas, which are three (x, y, and z motions). \n\n<br/><br/>For a diatomic ideal gas, the heat capacity at constant volume, $C_{v2}$, is $\\left(\\frac{5}{2}\\right)R$. This comes from the degrees of freedom for a diatomic gas, which are five (x, y, and z motions and rotation about two axes).\n\n<br/><br/>Next, we find the average heat capacity at constant volume for the gas mixture, $C_{v_{\\text{mix}}}$, which is a weighted average based on the number of moles of each gas :\n\n<br/><br/>$C_{v_{\\text{mix}}} = \\frac{n_1 C_{v1} + n_2 C_{v2}}{n_1 + n_2} = \\frac{2 \\times \\left(\\frac{3}{2}\\right)R + 1 \\times \\left(\\frac{5}{2}\\right)R}{2 + 1} = \\frac{11R}{6}$\n\n<br/><br/>The change in internal energy $\\Delta U$ for a given number of moles $n$ and change in temperature $\\Delta T$ is given by :\n\n<br/><br/>$\\Delta U = n C_{v} \\Delta T$ \n\n<br/><br/>Given that the work done by the system at constant pressure is :\n\n<br/><br/>$W = n R \\Delta T$ \n\n<br/><br/>We can replace $\\Delta T = \\frac{W}{nR}$ in the equation for $\\Delta U$ to get :\n\n<br/><br/>$\\Delta U = n C_{v_{\\text{mix}}} \\times \\frac{W}{n R} = C_{v_{\\text{mix}}} \\times \\frac{W}{ R} = \\frac{11R}{6} \\times \\frac{66}{ R} = 121 \\, \\text{Joule}$\n\n<br/><br/>So the change in internal energy is indeed 121 Joule. ",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "liippacs": {
+  "id": "liippacs",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2023-paper-1-online",
+  "paperTitle": "JEE Advanced 2023 Paper 1 Online",
+  "year": 2023,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Motion",
+  "chapterId": "motion",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Relative Motion in One Dimension",
+  "topicId": "relative-motion-in-one-dimension",
+  "concept": "Relative Motion in One Dimension",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "A person of height $1.6 \\mathrm{~m}$ is walking away from a lamp post of height $4 \\mathrm{~m}$ along a straight path on the flat ground. The lamp post and the person are always perpendicular to the ground. If the speed of the person is $60 \\mathrm{~cm} \\mathrm{~s}^{-1}$, the speed of the tip of the person's shadow on the ground with respect to the person is ____________ $\\mathrm{cm}~ \\mathrm{s}^{-1}$.",
+  "options": [],
+  "correct": [],
+  "answer": "40",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 40
+  },
+  "solution": "Given that $\\frac{d x_1}{d t}=$ speed of person $=60 \\mathrm{~cm} / \\mathrm{s}$\n<br><br><img src=\"img/1fa39cc31cc01c722262.webp\">\n<br><br>Also $\\frac{d x_2}{d t}=$ speed of tip of person's shadow\n<br><br>Applying similar triangle rule in $\\triangle A B E $ and $ \\triangle D C E$\n<br><br>$\\begin{aligned} & \\frac{4}{x_2}=\\frac{1.6}{x_2-x_1} \\\\\\\\ & 4 x_2-4 x_1=1.6 x_2 \\\\\\\\ & 2.4 x_2=4 x_1 \\end{aligned}$\n<br><br>Differentiate both sides w.r.t. $t$\n<br><br>$\\begin{aligned} & 2.4 \\frac{d x_2}{d t}=4 \\frac{d x_1}{d t} \\\\\\\\ & \\frac{d x_2}{d t}=\\frac{4}{2.4}(60) \\\\\\\\ &=100 \\mathrm{~cm} / \\mathrm{s} \\end{aligned}$\n<br><br>This is the speed of the tip of the person's shadow with respect to the lamp post. But, we need to find the speed of the shadow's tip with respect to the person, which is the relative speed :\n<br><br>$\\begin{aligned} \\vec{v}_{S P} & =\\vec{v}_{S G}-\\vec{v}_{P G} \\\\\\\\ v_{S P} & =100 \\mathrm{~cm} \\mathrm{~s}^{-1}-60 \\mathrm{~cm} \\mathrm{~s}^{-1} \\\\\\\\ & =40 \\mathrm{~cm} \\mathrm{~s}^{-1} \\end{aligned}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "liip6fqr": {
+  "id": "liip6fqr",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2023-paper-1-online",
+  "paperTitle": "JEE Advanced 2023 Paper 1 Online",
+  "year": 2023,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Impulse & Momentum",
+  "chapterId": "impulse-and-momentum",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Collision",
+  "topicId": "collision",
+  "concept": "Collision",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "A slide with a frictionless curved surface, which becomes horizontal at its lower end, is fixed on the terrace of a building of height $3 h$ from the ground, as shown in the figure. A spherical ball of mass $m$ is released on the slide from rest at a height $h$ from the top of the terrace. The ball leaves the slide with a velocity $\\vec{u}_0=u_0 \\hat{x}$ and falls on the ground at a distance $d$ from the building making an angle $\\theta$ with the horizontal. It bounces off with a velocity $\\vec{v}$ and reaches a maximum height $h_1$. The acceleration due to gravity is $g$ and the coefficient of restitution of the ground is $1 / \\sqrt{3}$. Which of the following statement(s) is(are) correct?<br><br>\n<img src=\"img/903e4779556baa1fc883.webp\">",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\overrightarrow{\\mathrm{u}}_0=\\sqrt{2 g h} \\hat{x}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\vec{v}=\\sqrt{2 g h}(\\hat{x}-\\hat{z})$"
+   },
+   {
+    "id": "C",
+    "text": "$\\theta=60^{\\circ}$"
+   },
+   {
+    "id": "D",
+    "text": "$d / h_1=2 \\sqrt{3}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Reflect on the scenario of a ball sliding down a frictionless slope. Initially at rest, the ball descends through a height <b>h</b>. Applying the principle of conservation of mechanical energy, we deduce that the initial speed $ u_0 $ is given by $ u_0 = \\sqrt{2gh} $. Consequently, the velocity of the ball as it reaches the end of the slide can be expressed as :\n<br><br>$ \\vec{u}_0 = \\sqrt{2gh} \\, \\hat{\\imath} . $</p>\n<p><img src=\"img/c1114fb3234dbd4036e7.webp\"></p>\n<p>In this scenario where a ball is launched horizontally with an initial speed $ u_0 $ from the top of a building that is $ 3h $ tall, we calculate the time $ t $ it takes for the ball to descend the vertical distance of $ 3h $. This time duration can be determined using the equation of motion under gravity, leading to :\n<br><br>$ t = \\sqrt{\\frac{2(3h)}{g}} = \\sqrt{\\frac{6h}{g}}. $</p>\n<p>Considering the horizontal distance covered over the time period t, we can express it as :\n<br><br>$  d = u_0 t = \\sqrt{2gh} \\cdot \\sqrt{\\frac{6h}{g}} = 2\\sqrt{3}h $ ..............(1)</p>\n<p>When the ball impacts the ground, its velocity $\\vec{u}$ comprises two components : a horizontal component $u_x$ along $\\hat{\\imath}$ and a vertical component $u_y$ along $\\hat{\\jmath}$. The horizontal velocity component remains unchanged throughout the motion and is given by $u_x = \\sqrt{2gh}$. On the other hand, the vertical velocity component just before the ball hits the ground can be described as :\n<br><br>$ u_y = -\\sqrt{2g(3h)} = -\\sqrt{6gh} $</p>\n<p>Now, let's focus on the ball's impact with the ground. Since the ground can only exert an impulse in the vertical direction, the horizontal momentum of the ball remains unchanged. This means the horizontal component of the ball's velocity after collision (represented as $ v \\cos \\phi )$ is equal to its horizontal velocity component before the collision. Therefore, we can write this relationship as :\n<br><br>$  v \\cos \\phi = u_x = \\sqrt{2gh} $ ..........(2)</p>\n<p>In the vertical axis, the approach velocity, denoted as $ v_a $, equals the absolute value of $ u_y $, which is $ \\sqrt{6gh} $. The separation velocity, denoted as $ v_s $, is expressed as $ v \\sin \\phi $. Using the coefficient of restitution $ e $, which is defined as $ \\frac{1}{\\sqrt{3}} $, we can establish the relationship :\n<br><br>$  e = \\frac{1}{\\sqrt{3}} = \\frac{v_s}{v_a} = \\frac{v \\sin \\phi}{\\sqrt{6gh}}. $\n<br><br>This equation leads to the conclusion that :\n<br><br>$  v \\sin \\phi = \\sqrt{2gh} $ ...............(3)</p>\n\n<p>From these two equations (2) and (3), it's clear that $ v \\cos \\phi $ and $ v \\sin \\phi $ are equal. This equality suggests that $ \\phi = 45^\\circ $, as the sine and cosine of 45 degrees are equal.</p>\n<p>To find $ v $, we can use either of the two equations. Let's use the first one :</p>\n<p>$ v \\cos 45^\\circ = \\sqrt{2gh} $</p>\n<p>Since $ \\cos 45^\\circ = \\frac{1}{\\sqrt{2}} $, we can rearrange and solve for $ v $:</p>\n<p>$ v = \\sqrt{2gh} \\times \\sqrt{2} = \\sqrt{4gh} $</p>\n<p>Thus, $ \\phi = 45^\\circ $ and $ v = \\sqrt{4gh} $.</p>\n\n<p>The ball bounces off with velocity $ \\vec{v} $ composed of both horizontal and vertical components, as we have established that both $ v \\cos \\phi $ and $ v \\sin \\phi $) are equal to $ \\sqrt{2gh} $, and the angle $ \\phi $ is $ 45^\\circ $. </p>\n<p>In vector form, the velocity of the ball after bouncing can be represented as the sum of its horizontal and vertical components. Given that both components are equal to $ \\sqrt{2gh} $ and considering the direction of these components along the unit vectors $ \\hat{\\imath} $ (horizontal) and $ \\hat{\\jmath} $ (vertical), the velocity vector $ \\vec{v} $ can be expressed as :\n<br><br>$  \\vec{v} = \\sqrt{2gh}\\hat{\\imath} + \\sqrt{2gh}\\hat{\\jmath}. $</p>\n<p> $\\Rightarrow$ $  \\vec{v} = \\sqrt{2gh}(\\hat{\\imath} + \\hat{\\jmath}). $</p>\n<p>This equation indicates that after the collision, the ball bounces off with equal horizontal and vertical velocity components, each of magnitude $ \\sqrt{2gh} $.</p>\n\n<p>The peak height, $ h_1 $, achieved during the projectile's trajectory from point C to D, can be calculated using the formula :\n<br><br>$  h_1 = \\frac{v^2 \\sin^2 \\phi}{2g}. $\n<br><br>In this scenario, where $ v = \\sqrt{4gh} $ and $ \\phi = 45^\\circ $, the expression becomes :\n<br><br>$  h_1 = \\frac{(\\sqrt{4gh})^2 \\sin^2 45^\\circ}{2g}. $\n<br><br>Using the fact that $ \\sin 45^\\circ $ is $ \\frac{1}{\\sqrt{2}} $ and simplifying, we find that :\n<br><br>$  h_1 = h = \\frac{d}{2\\sqrt{3}}, $\n<br><br>where the equation (1) has been applied to establish the relationship.</p> ",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "liipkldv": {
+  "id": "liipkldv",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2023-paper-1-online",
+  "paperTitle": "JEE Advanced 2023 Paper 1 Online",
+  "year": 2023,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Gravitation",
+  "chapterId": "gravitation",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Acceleration due to Gravity and its Variation",
+  "topicId": "acceleration-due-to-gravity-and-its-variation",
+  "concept": "Acceleration due to Gravity and its Variation",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Two satellites $\\mathrm{P}$ and $\\mathrm{Q}$ are moving in different circular orbits around the Earth (radius $R$ ). The heights of $\\mathrm{P}$ and $\\mathrm{Q}$ from the Earth surface are $h_{\\mathrm{P}}$ and $h_{\\mathrm{Q}}$, respectively, where $h_{\\mathrm{P}}=R / 3$. The accelerations of $\\mathrm{P}$ and $\\mathrm{Q}$ due to Earth's gravity are $g_{\\mathrm{P}}$ and $g_{\\mathrm{Q}}$, respectively. If $g_{\\mathrm{P}} / g_{\\mathrm{Q}}=36 / 25$, what is the value of $h_{\\mathrm{Q}}$ ?",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{3 R}{5}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{R}{6}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{6 R}{5}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{5 R}{5}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>The formula to calculate the acceleration due to gravity at a height ( h ) from the surface of the Earth is expressed as :\n<br/><br/>$ g = \\frac{G M_e}{(R_e + h)^2} $</p>\n<p>To find the ratio of gravitational acceleration at two different heights ( $h_P$ ) and ( $h_Q$ ) above the Earth's surface, use the formula for each and form a ratio :\n<br/><br/>$ \\frac{g_P}{g_Q} = \\frac{\\frac{G M_e}{(R_e + h_P)^2}}{\\frac{G M_e}{(R_e + h_Q)^2}} = \\frac{(R_e + h_Q)^2}{(R_e + h_P)^2} $</p>\n<p>Given $ h_P = \\frac{R_e}{3} $, the ratio simplifies to:\n<br/><br/>$ \\frac{g_P}{g_Q} = \\frac{(R_e + h_Q)^2}{(R_e + \\frac{R_e}{3})^2} = \\frac{36}{25} $</p>\n<p>Solving for $ h_Q $ in terms of $ R_e $ yields $ h_Q = \\frac{3R_e}{5} $.</p> ",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "liiq56yz": {
+  "id": "liiq56yz",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2023-paper-1-online",
+  "paperTitle": "JEE Advanced 2023 Paper 1 Online",
+  "year": 2023,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Alternating Current",
+  "chapterId": "alternating-current",
+  "chapterGroup": "electricity",
+  "unit": "Electricity",
+  "topic": "AC Circuits and Power in AC Circuits",
+  "topicId": "ac-circuits-and-power-in-ac-circuits",
+  "concept": "AC Circuits and Power in AC Circuits",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "A series LCR circuit is connected to a $45 \\sin (\\omega t)$ Volt source. The resonant angular frequency of the circuit is $10^5 ~\\mathrm{rad}~ \\mathrm{s}^{-1}$ and current amplitude at resonance is $I_0$. When the angular frequency of the source is $\\omega=8 \\times 10^4 ~\\mathrm{rad} ~\\mathrm{s}^{-1}$, the current amplitude in the circuit is $0.05 I_0$. If $L=50 ~\\mathrm{mH}$, match each entry in List-I with an appropriate value from List-II and choose the correct option.<br/><br/>\n<style type=\"text/css\"> .tg  {border-collapse:collapse;border-spacing:0;width:100%} .tg td{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;   overflow:hidden;padding:10px 5px;word-break:normal;} .tg th{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;   font-weight:normal;overflow:hidden;padding:10px 5px;word-break:normal;} .tg .tg-1wig{font-weight:bold;text-align:left;vertical-align:top} .tg .tg-0lax{text-align:left;vertical-align:top}\n</style>\n<table class=\"tg\">\n<thead>   <tr>     <th class=\"tg-1wig\">List - I</th>     <th class=\"tg-1wig\">List - II</th>   </tr>\n</thead>\n<tbody>   <tr>     <td class=\"tg-0lax\">(P) $I_0$ in $\\mathrm{mA}$</td>     <td class=\"tg-0lax\">(1) 44.4</td>   </tr>   <tr>     <td class=\"tg-0lax\">(Q) The quality factor of the circuit</td>     <td class=\"tg-0lax\">(2) 18</td>   </tr>   <tr>     <td class=\"tg-0lax\">(R) The bandwidth of the circuit in $\\mathrm{rad}~ \\mathrm{s}^{-1}$</td>     <td class=\"tg-0lax\">(3) 400</td>   </tr>   <tr>     <td class=\"tg-0lax\">(S) The peak power dissipated at resonance in Watt</td>     <td class=\"tg-0lax\">(4) 2250</td>   </tr>   <tr>     <td class=\"tg-0lax\"></td>     <td class=\"tg-0lax\">(5) 500</td>   </tr>\n</tbody>\n</table>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$P \\rightarrow 2, Q \\rightarrow 3, R \\rightarrow 5, S \\rightarrow 1$"
+   },
+   {
+    "id": "B",
+    "text": "$P \\rightarrow 3, Q \\rightarrow 1, R \\rightarrow 4, S \\rightarrow 2$"
+   },
+   {
+    "id": "C",
+    "text": "$P \\rightarrow 4, Q \\rightarrow 5, R \\rightarrow 3, S \\rightarrow 1$"
+   },
+   {
+    "id": "D",
+    "text": "$P \\rightarrow 4, Q \\rightarrow 2, R \\rightarrow 1, S \\rightarrow 5$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "$\\begin{aligned} & \\omega_0=10^5 \\mathrm{rad} \\mathrm{s}^{-1}, L=50 \\times 10^{-3} \\mathrm{H} \\\\\\\\ & \\Rightarrow X_L=5000 \\Omega=X_C \\text { (at resonance) } \\\\\\\\ & \\frac{1}{\\sqrt{L C}}=\\omega_0 \\\\\\\\ & \\Rightarrow L_C=\\frac{1}{\\omega_0^2} \\\\\\\\ & \\Rightarrow C=2 \\times 10^{-9} \\mathrm{~F} \\\\\\\\ & I_0=\\frac{\\varepsilon_0}{\\sqrt{R^2+\\left(X_L-X_C\\right)^2}} \\\\\\\\ & I_0=\\frac{\\varepsilon_0}{R} ..........(i) \\end{aligned}$\n<br/><br/> $\\begin{aligned}  0.05 I_0 & =\\frac{\\varepsilon_0}{\\sqrt{R^2+\\left(X_L-X_C\\right)^2}}  ..........(ii) \\\\\\\\ \\text { At } \\omega & =8 \\times 10^4 \\mathrm{rad} \\mathrm{s}^{-1} \\\\\\\\ X_L & =8 \\times 10^4 \\times 50 \\times 10^{-3}=4000 \\Omega \\\\\\\\ X_C & =\\frac{1}{\\omega_C}=6250 \\Omega \\end{aligned}$\n<br/><br/>From (i) and (ii), we get\n<br/><br/>$\\begin{aligned} & \\sqrt{R^2+\\left(X_L-X_C\\right)^2}  =\\frac{R}{0.05} \\\\\\\\ & R^2+(6250-4000)^2  =400 R^2 \\\\\\\\ & \\Rightarrow R^2 \\simeq \\frac{(2250)^2}{400}  \\\\\\\\ & R  =\\frac{2250}{20}=112.5 \\Omega \\\\\\\\ &I_0  =\\frac{\\varepsilon_0}{R}=\\frac{45}{112.5} \\\\\\\\ & =400 \\mathrm{~m} \\mathrm{~A} \\end{aligned}$\n<br/><br/>$(\\mathrm{P} \\rightarrow 3)$\n<br/><br/>$\\begin{aligned} \\rightarrow Q & =\\frac{1}{R} \\sqrt{\\frac{L}{C}} \\\\\\\\ \\Rightarrow Q & =\\frac{2}{2250} \\times \\sqrt{\\frac{50 \\times 10^{-3}}{2 \\times 10^{-7}}}=\\frac{10^4}{225} \\\\\\\\ & =44.4\\\\\\\\ (\\mathrm{Q} \\rightarrow 1) \\\\\\\\ Q & =\\frac{\\omega_0}{B W}\\end{aligned}$\n<br/><br/>$\\Rightarrow B W=\\frac{\\omega_0}{Q}=\\frac{10^5}{\\frac{10^4}{225}}=2250$\n<br/><br/>$(\\mathrm{R} \\rightarrow 4)$\n<br/><br/>$\\begin{array}{rrr}P  =\\frac{\\varepsilon_0^2}{R}  \\text { (peak power) } \\\\\\\\ =\\frac{45^2}{112.5}=18 \\mathrm{~W}  \\end{array}$\n<br/><br/>$(S \\rightarrow 2)$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "liiprg7j": {
+  "id": "liiprg7j",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2023-paper-1-online",
+  "paperTitle": "JEE Advanced 2023 Paper 1 Online",
+  "year": 2023,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Rotational Motion",
+  "chapterId": "rotational-motion",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Torque",
+  "topicId": "torque",
+  "concept": "Torque",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "Two point-like objects of masses $20 ~\\mathrm{gm}$ and $30 ~\\mathrm{gm}$ are fixed at the two ends of a rigid massless rod of length $10 \\mathrm{~cm}$. This system is suspended vertically from a rigid ceiling using a thin wire attached to its center of mass, as shown in the figure. The resulting torsional pendulum undergoes small oscillations. The torsional constant of the wire is $1.2 \\times 10^{-8} \\mathrm{~N} \\mathrm{~m}  ~\\mathrm{rad}^{-1}$. The angular frequency of the oscillations in $n \\times 10^{-3} ~\\mathrm{rad} ~\\mathrm{s}^{-1}$. The value of $n$ is _________ .<br><br>\n<img src=\"img/1049ffaa8dee63bd6997.webp\">",
+  "options": [],
+  "correct": [],
+  "answer": "10",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 10
+  },
+  "solution": "$\\begin{aligned} & m_1=30 \\mathrm{gm} \\\\\\\\ & m_2=20 \\mathrm{gm}\\end{aligned}$\n<br><br><img src=\"img/200f1858343a046bb187.webp\">\n<br><br>Moment of inertia about the axis of rotation is\n<br><br>$I=m_1 r_1^2+m_2 r_2^2$\n\n<br><br>Clearly $r_1=4 \\mathrm{~cm}$\n<br><br>And $r_2=6 \\mathrm{~cm}$\n<br><br>$\\begin{aligned} & \\therefore I=\\left(30 \\times 10^{-3} \\times 16 \\times 10^{-4}\\right)+\\left(20 \\times 10^{-3} \\times 36 \\times 10^{-4}\\right) \\\\\\\\ & \\Rightarrow I=1200 \\times 10^{-7} \\mathrm{~kg} \\mathrm{~m}^2 \\end{aligned}$\n<br><br>If the system is rotated by small angle ' $\\theta$ ', the restoring torque is $\\tau_{(R)}=-k \\theta$ \n<br><br>And $\\frac{d^2 \\theta}{d t^2}=\\frac{-k}{l} \\cdot \\theta=-\\omega^2 \\theta=\\frac{-1.2 \\times 10^{-8}}{1200 \\times 10^{-7}} \\cdot \\theta$\n<br><br>$\\therefore \\omega^2=10^{-4}$\n<br><br>$\\begin{aligned} & \\text { So, } \\omega=\\frac{1}{100} \\mathrm{rad} / \\mathrm{s} \\\\\\\\ & \\Rightarrow \\omega=10 \\times 10^{-3} \\mathrm{rad} / \\mathrm{s}\\end{aligned}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "liiq146t": {
+  "id": "liiq146t",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2023-paper-1-online",
+  "paperTitle": "JEE Advanced 2023 Paper 1 Online",
+  "year": 2023,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Heat and Thermodynamics",
+  "chapterId": "heat-and-thermodynamics",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Heat Transfer",
+  "topicId": "heat-transfer",
+  "concept": "Heat Transfer",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Match the temperature of a black body given in List-I with an appropriate statement in List-II, and choose the correct option.<br/><br/> [Given: Wien's constant as $2.9 \\times 10^{-3} \\mathrm{~m}-\\mathrm{K}$ and $\\frac{h c}{e}=1.24 \\times 10^{-6} \\mathrm{~V}-\\mathrm{m}$ ]<br/><br/>\n<style type=\"text/css\"> .tg  {border-collapse:collapse;border-spacing:0;width:100%} .tg td{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;   overflow:hidden;padding:10px 5px;word-break:normal;} .tg th{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;   font-weight:normal;overflow:hidden;padding:10px 5px;word-break:normal;} .tg .tg-1wig{font-weight:bold;text-align:left;vertical-align:top} .tg .tg-0lax{text-align:left;vertical-align:top}\n</style>\n<table class=\"tg\">\n<thead>   <tr>     <th class=\"tg-1wig\">List - I</th>     <th class=\"tg-1wig\">List - II</th>   </tr>\n</thead>\n<tbody>   <tr>     <td class=\"tg-0lax\">(P) $2000 \\mathrm{~K}$</td>     <td class=\"tg-0lax\">(1) The radiation at peak wavelength can lead to emission of photoelectrons from a metal of work function  $4\\text{ eV}$ .</td>   </tr>   <tr>     <td class=\"tg-0lax\">(Q) $3000 \\mathrm{~K}$</td>     <td class=\"tg-0lax\">(2) The radiation at peak wavelength is visible to human eye.</td>   </tr>   <tr>     <td class=\"tg-0lax\">(R) $5000 \\mathrm{~K}$</td>     <td class=\"tg-0lax\">(3) The radiation at peak emission wavelength will result in the widest central maximum of a single slit diffraction.</td>   </tr>   <tr>     <td class=\"tg-0lax\">(S) $10000 \\mathrm{~K}$</td>     <td class=\"tg-0lax\">(4) The power emitted per unit area is $1 / 16$ of that emitted by a blackbody at temperature $6000 \\mathrm{~K}$.</td>   </tr>   <tr>     <td class=\"tg-0lax\"></td>     <td class=\"tg-0lax\">(5) The radiation at peak emission wavelength can be used to image human bones.</td>   </tr>\n</tbody>\n</table>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$P \\rightarrow 3, Q \\rightarrow 5, R \\rightarrow 2, S \\rightarrow 3$"
+   },
+   {
+    "id": "B",
+    "text": "$P \\rightarrow 3, Q \\rightarrow 2, R \\rightarrow 4, S \\rightarrow 1$"
+   },
+   {
+    "id": "C",
+    "text": "$P \\rightarrow 3, Q \\rightarrow 4, R \\rightarrow 2, S \\rightarrow 1$"
+   },
+   {
+    "id": "D",
+    "text": "$P \\rightarrow 1, Q \\rightarrow 2, R \\rightarrow 5, S \\rightarrow 3$"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "$\\lambda_m T=b$\n<br/><br/>For option $(\\mathrm{P})$ temperature is minimum hence $\\lambda _\\mathrm{m}$ will be maximum.\n<br/><br/>$\\lambda_m=\\frac{b}{T}=\\frac{2.9 \\times 10^{-3}}{2000}=1.45 \\times 10^{-6} \\mathrm{~m}=1450 \\mathrm{~nm}$\n<br/><br/>$\\begin{aligned} & \\sin \\theta=\\frac{\\lambda}{d} \\\\\\\\ & 2 \\theta=\\text { width of central maximum } \\\\\\\\ \\Rightarrow & \\text { width } \\propto \\lambda . \\\\\\\\ \\Rightarrow & \\text {maximum width of }(\\mathrm{P}) \\\\\\\\ & \\mathrm{P} \\rightarrow 3\\end{aligned}$\n<br/><br/>$\\begin{aligned} & \\Rightarrow \\text { For option }(\\mathrm{Q}),\\mathrm{T}=3000 \\\\\\\\ & \\\\ & \\lambda_\\mathrm{m}=\\frac{\\mathrm{b}}{\\mathrm{T}}=\\frac{2.9 \\times 10^{-3}}{30000} \\\\\\\\ & \\lambda_\\mathrm{m}=\\frac{2.9}{3} \\times 10^{-6} \\\\\\\\ & =0.96 \\times 10^{-6} \\\\\\\\ & =966.6 \\mathrm{~nm} \\\\\\\\ & \\mathrm{P}_{3000}=6 \\mathrm{~A}(3000)^4 \\\\\\\\ & \\mathrm{P}_{6000}=6 \\mathrm{~A}(6000)^4 \\\\\\\\ & \\frac{\\mathrm{P}_{3000}}{\\mathrm{P}_{6000}}=\\left(\\frac{1}{2}\\right)^4=\\frac{1}{16} \\\\\\\\ & \\mathrm{P}_{3000}=\\frac{1}{16} \\mathrm{P}_{6000} \\\\\\\\ & \\mathrm{Q}-4\\end{aligned}$\n<br/><br/>$\\begin{aligned} \\Rightarrow & \\text { For }(\\mathrm{R}), \\mathrm{T}=5000 \\mathrm{~K} \\\\\\\\ & \\lambda_\\mathrm{m}=\\frac{2.9 \\times 10^{-3}}{5 \\times 10^3}=0.58 \\times 10^{-6} \\\\\\\\ & =580 \\mathrm{~nm} \\\\\\\\ & \\text { Visible to human eyes } \\\\\\\\ & \\mathrm{R}-2\\end{aligned}$\n<br/><br/>For $(S), T=10,000 K$\n<br/><br/>$\\lambda_m T=b \\Rightarrow \\lambda_m=\\frac{2.9 \\times 10^{-3}}{10,000}=290 \\mathrm{~nm}$\n<br/><br/>$\\begin{aligned} \\phi & =4 e \\mathrm{~V} \\\\\\\\ \\Rightarrow \\lambda_{\\mathrm{T}} & =\\frac{1240}{4}=310 \\mathrm{n} \\mathrm{m} \\end{aligned}$\n\n<br/><br/>To emit photoelectron\n<br/><br/>$\\begin{aligned} & \\lambda_0 < \\lambda_{\\mathrm{T}} \\\\\\\\ & \\Rightarrow \\mathrm{S} \\rightarrow 1 \\end{aligned}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "liipjiv7": {
+  "id": "liipjiv7",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2023-paper-1-online",
+  "paperTitle": "JEE Advanced 2023 Paper 1 Online",
+  "year": 2023,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Heat and Thermodynamics",
+  "chapterId": "heat-and-thermodynamics",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Kinetic Theory of Gases and Gas Laws",
+  "topicId": "kinetic-theory-of-gases-and-gas-laws",
+  "concept": "Kinetic Theory of Gases and Gas Laws",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "One mole of an ideal gas expands adiabatically from an initial state $\\left(T_{\\mathrm{A}}, V_0\\right)$ to final state $\\left(T_{\\mathrm{f}}, 5 V_0\\right)$. Another mole of the same gas expands isothermally from a different initial state $\\left(T_{\\mathrm{B}}, V_0\\right)$ to the same final state $\\left(T_{\\mathrm{f}}, 5 V_0\\right)$. The ratio of the specific heats at constant pressure and constant volume of this ideal gas is $\\gamma$. What is the ratio $T_{\\mathrm{A}} / T_{\\mathrm{B}}$ ?",
+  "options": [
+   {
+    "id": "A",
+    "text": "$5^{\\gamma-1}$"
+   },
+   {
+    "id": "B",
+    "text": "$5^{1-\\gamma}$"
+   },
+   {
+    "id": "C",
+    "text": "$5^\\gamma$"
+   },
+   {
+    "id": "D",
+    "text": "$5^{1+\\gamma}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<img src=\"img/4c4cbb59ab446cf0f484.webp\">\n<p>The expansion of an ideal gas can be analyzed using the thermodynamic relations for adiabatic and isothermal processes. </p>\n<ol>\n<li><p><strong>Adiabatic Expansion</strong>: For an adiabatic process, we use the relation involving temperatures and volumes at the initial and final states, which is given by :\n<br><br>$ TV^{\\gamma-1} = \\text{constant} $\n<br><br>Therefore, for the adiabatic expansion from $(T_A, V_0)$ to $(T_f, 5V_0)$, we have :\n<br><br>$ T_A V_0^{\\gamma-1} = T_f (5V_0)^{\\gamma-1} $\n<br><br>Simplifying, we get : $ T_A = T_f \\times 5^{\\gamma-1} $</p>\n</li>\n<li><p><strong>Isothermal Expansion</strong> : In an isothermal process, the temperature remains constant. So, $ T_B = T_f $ for the isothermal expansion from $(T_B, V_0)$ to $(T_f, 5V_0)$.</p>\n</li>\n</ol>\n<p>To find the ratio $ T_A / T_B $, we substitute the expressions for $ T_A $ and $ T_B $ :\n<br><br>$ \\frac{T_A}{T_B} = \\frac{T_f \\times 5^{\\gamma-1}}{T_f} $\n<br><br>$ \\frac{T_A}{T_B} = 5^{\\gamma-1} $</p>\n<p>Therefore, the ratio $ T_A / T_B $ is $ 5^{\\gamma-1} $, which corresponds to Option A.</p> ",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "liipib6p": {
+  "id": "liipib6p",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2023-paper-1-online",
+  "paperTitle": "JEE Advanced 2023 Paper 1 Online",
+  "year": 2023,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Capacitor",
+  "chapterId": "capacitor",
+  "chapterGroup": "electricity",
+  "unit": "Electricity",
+  "topic": "Capacitors with Dielectric",
+  "topicId": "capacitors-with-dielectric",
+  "concept": "Capacitors with Dielectric",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "A container has a base of $50 \\mathrm{~cm} \\times 5 \\mathrm{~cm}$ and height $50 \\mathrm{~cm}$, as shown in the figure. It has two parallel electrically conducting walls each of area $50 \\mathrm{~cm} \\times 50 \\mathrm{~cm}$. The remaining walls of the container are thin and non-conducting. The container is being filled with a liquid of dielectric constant 3 at a uniform rate of $250 \\mathrm{~cm}^3 \\mathrm{~s}^{-1}$. What is the value of the capacitance of the container after 10 seconds?<br><br> [Given: Permittivity of free space $\\epsilon_0=9 \\times 10^{-12} \\mathrm{C}^2 \\mathrm{~N}^{-1} \\mathrm{~m}^{-2}$, the effects of the non-conducting walls on the capacitance are negligible]<br><br>\n<img src=\"img/88dffb2b7f91dbae6583.webp\">",
+  "options": [
+   {
+    "id": "A",
+    "text": "$27 ~\\mathrm{pF}$"
+   },
+   {
+    "id": "B",
+    "text": "$63 ~\\mathrm{pF}$"
+   },
+   {
+    "id": "C",
+    "text": "$81 ~\\mathrm{pF}$"
+   },
+   {
+    "id": "D",
+    "text": "$135 ~\\mathrm{pF}$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<img src=\"img/aa12636b4e2b9cd11a43.webp\">\n<br><br>Volume of dielectric filled in  $10\\text{ sec}$ \n<br><br>$\\begin{aligned} & =250 \\times 10=2500 \\mathrm{~cm}^3 \\\\\\\\ h \\times 50 \\times 5 & =2500 \\\\\\\\ \\Rightarrow h & =10 \\mathrm{~cm} \\end{aligned}$\n<br><br><img src=\"img/dd8bef57c4f1ccdc12b2.webp\">\n<br>$C_1=\\frac{\\varepsilon_0 A_1}{d}, C_2=\\frac{\\varepsilon_0 A_2}{d} K$\n<br><br>$\\begin{aligned} A_1 & =50 \\times(50-h) \\\\\\\\ A_2 & =50 \\times h \\\\\\\\ C_{\\text {eq }} & =C_1+C_2 \\\\\\\\ & =\\frac{\\varepsilon_0 50(50-h) \\mathrm{cm}^2}{5 \\mathrm{~cm}}+\\frac{3 \\times \\varepsilon_0 \\times 50 \\times h}{5 \\mathrm{~cm}} \\\\\\\\ & =\\varepsilon_0\\left[\\frac{50 \\times 40}{5}+\\frac{3 \\times 50 \\times 10}{5}\\right] \\times 10^{-2} \\\\\\\\ & =7 \\varepsilon_0=63 \\times 10^{-12} \\\\\\\\ & =63 \\mathrm{pF}\\end{aligned}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "liiqbows": {
+  "id": "liiqbows",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2023-paper-1-online",
+  "paperTitle": "JEE Advanced 2023 Paper 1 Online",
+  "year": 2023,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Electromagnetic Induction",
+  "chapterId": "electromagnetic-induction",
+  "chapterGroup": "electricity",
+  "unit": "Electricity",
+  "topic": "Motional EMF and Eddy Current",
+  "topicId": "motional-emf-and-eddy-current",
+  "concept": "Motional EMF and Eddy Current",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "A thin conducting rod $M N$ of mass $20 ~\\mathrm{gm}$, length $25 \\mathrm{~cm}$ and resistance $10 ~\\Omega$ is held on frictionless, long, perfectly conducting vertical rails as shown in the figure. There is a uniform magnetic field $B_0=4 \\mathrm{~T}$ directed perpendicular to the plane of the rod-rail arrangement. The rod is released from rest at time $t=0$ and it moves down along the rails. Assume air drag is negligible. Match each quantity in List-I with an appropriate value from List-II, and choose the correct option.<br><br> [Given: The acceleration due to gravity $g=10 \\mathrm{~m} \\mathrm{~s}^{-2}$ and $e^{-1}=0.4$ ]<br><br>\n<img src=\"img/2ca44264c5c0730302c7.webp\"><br>\n<style type=\"text/css\"> .tg  {border-collapse:collapse;border-spacing:0;width:100%} .tg td{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;   overflow:hidden;padding:10px 5px;word-break:normal;} .tg th{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;   font-weight:normal;overflow:hidden;padding:10px 5px;word-break:normal;} .tg .tg-1wig{font-weight:bold;text-align:left;vertical-align:top} .tg .tg-0lax{text-align:left;vertical-align:top}\n</style>\n<table class=\"tg\">\n<thead>   <tr>     <th class=\"tg-1wig\">List - I</th>     <th class=\"tg-1wig\">List - II</th>   </tr>\n</thead>\n<tbody>   <tr>     <td class=\"tg-0lax\">(P) At $t=0.2 \\mathrm{~s}$, the magnitude of the induced emf in Volt</td>     <td class=\"tg-0lax\">(1) 0.07</td>   </tr>   <tr>     <td class=\"tg-0lax\">(Q) At $t=0.2 \\mathrm{~s}$, the magnitude of the magnetic force in Newton</td>     <td class=\"tg-0lax\">(2) 0.14</td>   </tr>   <tr>     <td class=\"tg-0lax\">(R) At $t=0.2 \\mathrm{~s}$, the power dissipated as heat in Watt</td>     <td class=\"tg-0lax\">(3) 1.20</td>   </tr>   <tr>     <td class=\"tg-0lax\">(S) The magnitude of terminal velocity of the rod in $\\mathrm{m} \\mathrm{s}^{-1}$</td>     <td class=\"tg-0lax\">(4) 0.12</td>   </tr>   <tr>     <td class=\"tg-0lax\"></td>     <td class=\"tg-0lax\">(5) 2.00</td>   </tr>\n</tbody>\n</table>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$P \\rightarrow 5, Q \\rightarrow 2, R \\rightarrow 3, S \\rightarrow 1$"
+   },
+   {
+    "id": "B",
+    "text": "$P \\rightarrow 3, Q \\rightarrow 1, R \\rightarrow 4, S \\rightarrow 5$"
+   },
+   {
+    "id": "C",
+    "text": "$P \\rightarrow 4, Q \\rightarrow 3, R \\rightarrow 1, S \\rightarrow 2$"
+   },
+   {
+    "id": "D",
+    "text": "$P \\rightarrow 3, Q \\rightarrow 4, R \\rightarrow 2, S \\rightarrow 5$"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "From force equation\n<br/><br/>$\\begin{aligned} & \\mathrm{mg}-\\mathrm{Bi} \\ell=\\frac{\\mathrm{mdv}}{\\mathrm{dt}} \\\\\\\\ & \\mathrm{mg}-\\frac{\\mathrm{BBi} \\ell}{\\mathrm{R}} \\times \\ell=\\frac{\\mathrm{mdv}}{\\mathrm{dt}} \\\\\\\\ & \\frac{\\mathrm{mgR}}{\\mathrm{B}^2 \\ell^2}-\\mathrm{v}=\\frac{\\mathrm{mR}}{\\mathrm{B}^2 \\ell^2} \\frac{\\mathrm{dv}}{\\mathrm{dt}} \\\\\\\\ & \\frac{\\mathrm{B}^2 \\ell^2}{\\mathrm{mR}} \\int\\limits_{\\mathrm{t}=0}^{\\mathrm{t}} \\mathrm{dt}=\\int\\limits_0^{\\mathrm{v}} \\frac{\\mathrm{dv}}{\\left(\\frac{\\mathrm{mgR}}{\\mathrm{B}^2 \\ell^2}-\\mathrm{v}\\right)} \\end{aligned}$\n<br/><br/>Now $\\frac{\\mathrm{mgR}}{\\mathrm{B}^2 \\ell^2}=\\frac{20 \\times 10^{-3} \\times 10 \\times 10}{16 \\times \\frac{1}{16}}=2$\n<br/><br/>And $\\frac{\\mathrm{B}^2 \\ell^2}{\\mathrm{mR}}=\\frac{16 \\times \\frac{1}{16}}{20 \\times 10^{-3} \\times 10}=\\frac{1}{0.2}=5$\n<br/><br/>$\\begin{aligned} & \\therefore 5 \\mathrm{t}=[-\\ln (2-\\mathrm{v})]_0^{\\mathrm{v}} \\\\\\\\ & -5 \\mathrm{t}=\\ell \\mathrm{n}\\left[\\frac{2-\\mathrm{v}}{\\mathrm{v}}\\right] \\\\\\\\ & \\therefore \\mathrm{v}=2\\left(1-\\mathrm{e}^{-5 \\mathrm{t}}\\right)\\end{aligned}$\n<br/><br/>At $\\mathrm{t}=0.2 \\mathrm{sec}$\n<br/><br/>$\\begin{aligned} & \\mathrm{v}=2\\left(1-\\mathrm{e}^{-5 \\times 0.2}\\right) \\\\\\\\ & \\mathrm{v}=2(1-0.4) \\\\\\\\ & \\mathrm{v}=1.2 \\mathrm{~m} / \\mathrm{s}\\end{aligned}$\n<br/><br/>(P) Now at $\\mathrm{t}=0.2 \\mathrm{sec}$\n<br/><br/>The magnitude of the induced emf $=\\mathrm{E}=\\mathrm{Bv} \\ell$\n<br/><br/>$=4 \\times 1.2 \\times \\frac{1}{4}=1.2 \\mathrm{Volt}$\n<br/><br/>(Q) At $\\mathrm{t}=0.2 \\mathrm{sec}$, the magnitude of magnetic force $=\\mathrm{BI} \\ell \\sin \\theta$\n<br/><br/>$\\begin{aligned} & =\\mathrm{B} \\times \\frac{\\mathrm{B} \\ell \\mathrm{v}}{\\mathrm{R}} \\times \\ell \\times \\sin 90^{\\circ} \\\\\\\\ & =\\frac{4 \\times 4 \\times \\frac{1}{4} \\times 1.3 \\times \\frac{1}{4}}{10}=0.12 \\text { Newton } \\end{aligned}$\n<br/><br/>(R) At t $=0.2 \\mathrm{sec}$, the power dissipated as heat\n<br/><br/>$\\begin{aligned} & P=i^2 R=\\frac{v^2}{R}=\\frac{1.2 \\times 1.2}{10} \\\\\\\\ & P=0.144 \\text { watt } \\end{aligned}$\n<br/><br/>(S) Magnitude of terminal velocity\n<br/><br/>At terminal velocity, the net force become zero\n<br/><br/>$\\begin{aligned} & \\therefore \\mathrm{mg}=\\mathrm{Bi} \\ell \\\\\\\\ & \\mathrm{mg}=\\mathrm{B} \\times \\frac{\\mathrm{B} \\ell \\mathrm{v}_{\\mathrm{t}}}{\\mathrm{R}} \\times \\ell \\\\\\\\ & \\therefore \\mathrm{v}_{\\mathrm{T}}=\\frac{\\mathrm{mgR}}{\\mathrm{B}^2 \\ell^2}=\\frac{20 \\times 10^{-3} \\times 10 \\times 10}{16 \\times \\frac{1}{16}} \\\\\\\\ & \\mathrm{v}_{\\mathrm{T}}=2 \\mathrm{~m} / \\mathrm{s} \\end{aligned}$\n\n<br/><br/>Hence, Answer is (D)",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "liiplvs8": {
+  "id": "liiplvs8",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2023-paper-1-online",
+  "paperTitle": "JEE Advanced 2023 Paper 1 Online",
+  "year": 2023,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Dual Nature of Radiation",
+  "chapterId": "dual-nature-of-radiation",
+  "chapterGroup": "modern-physics",
+  "unit": "Modern Physics",
+  "topic": "Photoelectric Effect",
+  "topicId": "photoelectric-effect",
+  "concept": "Photoelectric Effect",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "A Hydrogen-like atom has atomic number $Z$. Photons emitted in the electronic transitions from level $n=4$ to level $n=3$ in these atoms are used to perform photoelectric effect experiment on a target metal. The maximum kinetic energy of the photoelectrons generated is  $1.95\\text{ eV}$ . If the photoelectric threshold wavelength for the target metal is $310 \\mathrm{~nm}$, the value of $Z$ is _________.<br/><br/> [Given: $h c=1240 \\mathrm{eV}-\\mathrm{nm}$ and $R h c=13.6 \\mathrm{eV}$, where $R$ is the Rydberg constant, $h$ is the Planck's constant and $c$ is the speed of light in vacuum]",
+  "options": [],
+  "correct": [],
+  "answer": "3",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 3
+  },
+  "solution": "<p>To find the atomic number $Z$ for the hydrogen-like atom emitting photons that cause photoelectrons to eject from the metal surface with a maximum kinetic energy of  $1.95\\text{ eV}$ , we need to make use of the concept of energy transitions in atoms, as well as the photoelectric effect equation. We are given the photoelectric threshold wavelength for the metal and the constants $h c$ and $R h c$.</p>\n<p>First, let's calculate the energy of the photon emitted during the transition from level $n=4$ to level $n=3$ in the hydrogen-like atom. The energy of a photon emitted when an electron transitions between two levels in a hydrogen-like atom is given by :</p>\n<p>$\\Delta E = Z^2 R h c \\left( \\frac{1}{n_1^2} - \\frac{1}{n_2^2} \\right)$</p>\n<p>where:</p>\n<ul>\n<li>$Z$ is the atomic number.</li>\n<li>$R h c$ is the ionization energy of hydrogen (13.6 eV).</li>\n<li>$n_1$ and $n_2$ are the principal quantum numbers of the initial and final energy levels, respectively.</li>\n</ul>\n<p>For the transition from $n_1 = 4$ to $n_2 = 3$, the energy of the photon is:</p>\n<p>$\\Delta E = Z^2 \\cdot 13.6 \\cdot \\left( \\frac{1}{3^2} - \\frac{1}{4^2} \\right) \\mathrm{eV}$</p>\n<p>$\\Delta E = Z^2 \\cdot 13.6 \\cdot \\left( \\frac{1}{9} - \\frac{1}{16} \\right) \\mathrm{eV}$</p>\n<p>$\\Delta E = Z^2 \\cdot 13.6 \\cdot \\left( \\frac{16 - 9}{144} \\right) \\mathrm{eV}$</p>\n<p>$\\Delta E = Z^2 \\cdot 13.6 \\cdot \\frac{7}{144} \\mathrm{eV}$</p>\n<p>Next, using the photoelectric effect equation, the maximum kinetic energy (K.E.) of the ejected photoelectrons is equal to the energy of the incident photon minus the work function ($\\phi$). The work function can be calculated using the given threshold wavelength :</p>\n<p>$\\phi = \\frac{h c}{\\lambda}$</p>\n<p>Given: $\\lambda = 310 \\mathrm{nm}$ $h c = 1240 \\mathrm{eV} \\cdot \\mathrm{nm}$</p>\n<p>So the work function is:</p>\n<p>$\\phi = \\frac{1240}{310} \\mathrm{eV}$</p>\n<p>$\\phi = 4 \\mathrm{eV}$</p>\n<p>The maximum kinetic energy is given by :</p>\n<p>$K.E. = \\Delta E - \\phi$</p>\n<p>We are given $K.E. = 1.95 \\mathrm{eV}$, hence :</p>\n<p>$1.95 = Z^2 \\cdot 13.6 \\cdot \\frac{7}{144} - 4$</p>\n<p>$\\Rightarrow$ $Z^2 \\cdot 13.6 \\cdot \\frac{7}{144} = 1.95 + 4$</p>\n<p>$\\Rightarrow$ $Z^2 = \\frac{1.95 + 4}{13.6 \\cdot \\frac{7}{144}}$</p>\n<p>$\\Rightarrow$ $Z^2 = \\frac{5.95 \\times 144}{13.6 \\times 7}$</p>\n<p>$\\Rightarrow$ $Z^2 = \\frac{856.8}{95.2}$</p>\n<p>$\\Rightarrow$ $Z^2 = 9$</p>\n<p>$\\Rightarrow$ $Z = \\sqrt{9}$</p>\n<p>$\\Rightarrow$ $Z = 3$</p> ",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "liipx40l": {
+  "id": "liipx40l",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2023-paper-1-online",
+  "paperTitle": "JEE Advanced 2023 Paper 1 Online",
+  "year": 2023,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Atoms and Nuclei",
+  "chapterId": "atoms-and-nuclei",
+  "chapterGroup": "modern-physics",
+  "unit": "Modern Physics",
+  "topic": "Nucleus and Radioactivity",
+  "topicId": "nucleus-and-radioactivity",
+  "concept": "Nucleus and Radioactivity",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "List-I shows different radioactive decay processes and List-II provides possible emitted particles. Match each entry in List-I with an appropriate entry from List-II, and choose the correct option.<br/><br/>\n<style type=\"text/css\"> .tg  {border-collapse:collapse;border-spacing:0;width:100%} .tg td{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;   overflow:hidden;padding:10px 5px;word-break:normal;} .tg th{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;   font-weight:normal;overflow:hidden;padding:10px 5px;word-break:normal;} .tg .tg-1wig{font-weight:bold;text-align:left;vertical-align:top} .tg .tg-0lax{text-align:left;vertical-align:top}\n</style>\n<table class=\"tg\">\n<thead>   <tr>     <th class=\"tg-1wig\">List - I</th>     <th class=\"tg-1wig\">List - II</th>   </tr>\n</thead>\n<tbody>   <tr>     <td class=\"tg-0lax\">(P) ${ }_{92}^{238} U \\rightarrow{ }_{91}^{234} \\mathrm{~Pa}$</td>     <td class=\"tg-0lax\">(1) one $\\alpha$ particle and one $\\beta^{+}$particle</td>   </tr>   <tr>     <td class=\"tg-0lax\">(Q) ${ }_{82}^{214} \\mathrm{~Pb} \\rightarrow{ }_{82}^{210} \\mathrm{~Pb}$</td>     <td class=\"tg-0lax\">(2) three $\\beta^{-}$ particles and one $\\alpha$ particle</td>   </tr>   <tr>     <td class=\"tg-0lax\">(R) ${ }_{81}^{210} \\mathrm{Tl} \\rightarrow{ }_{82}^{206} \\mathrm{~Pb}$</td>     <td class=\"tg-0lax\">(3) two $\\beta^{-}$ particles and one $\\alpha$ particle</td>   </tr>   <tr>     <td class=\"tg-0lax\">(S) ${ }_{91}^{228} \\mathrm{~Pa} \\rightarrow{ }_{88}^{224} \\mathrm{Ra}$</td>     <td class=\"tg-0lax\">(4) one $\\alpha$ particle and one $\\beta^{-}$particle</td>   </tr>   <tr>     <td class=\"tg-0lax\"></td>     <td class=\"tg-0lax\">(5) one $\\alpha$ particle and two $\\beta^{+}$particles</td>   </tr>\n</tbody>\n</table>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$P \\rightarrow 4, Q \\rightarrow 3, R \\rightarrow 2, S \\rightarrow 1$"
+   },
+   {
+    "id": "B",
+    "text": "$P \\rightarrow 4, Q \\rightarrow 1, R \\rightarrow 2, S \\rightarrow 5$ "
+   },
+   {
+    "id": "C",
+    "text": "$P \\rightarrow 5, Q \\rightarrow 3, R \\rightarrow 1, S \\rightarrow 4$"
+   },
+   {
+    "id": "D",
+    "text": "$P \\rightarrow 5, Q \\rightarrow 1, R \\rightarrow 3, S \\rightarrow 2$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "In the given nuclear reaction :\n\n<br/><br/>${}_{{Z_1}}{Z^{{A_1}}} \\to {}_{{Z_2}}{Y^{{A_2}}} + {N_1}\\,\\,\\left( {{}_2{H^4}} \\right) + {N_2}\\,\\,\\left( {{}_1{e^0}} \\right) + {N_3}\\,\\,\\left( {{}_{ - 1}{e^0}} \\right)$\n<br/><br/>we have the conservation of charge expressed as :\n\n<br/><br/>$ Z_1 = Z_2 + 2N_{1} + N_{2} - N_{3} $ ...............(i)\n\n<br/><br/>and the conservation of nucleons (mass number) is given by :\n\n<br/><br/>$ \\begin{aligned} A_1 &= A_2 + 4N_{1} \\\\\\\\ N_{1} &= \\frac{A_1 - A_2}{4} ..........(ii) \\end{aligned} $\n<br/><br/>From (i) and (ii), we get\n<br/><br/>$\\mathrm{N}_2-\\mathrm{N}_3=\\mathrm{Z}_1-\\mathrm{Z}_2-\\left(\\frac{\\mathrm{A}_1-\\mathrm{A}_2}{2}\\right)$\n<br/><br/>$\\begin{aligned} & \\text { (P) }{ }_{92} \\mathrm{U}^{238} \\rightarrow{ }_{91} \\mathrm{~Pa}^{234} \\\\\\\\ & \\mathrm{~N}_1=\\frac{238-234}{4}=1 \\rightarrow 1 \\alpha \\\\\\\\ & \\mathrm{N}_2-\\mathrm{N}_3=(92-91)-\\left(\\frac{4}{2}\\right)=-1 \\rightarrow 1 \\beta^{-}\\end{aligned}$\n<br/><br/>$\\begin{aligned} & \\text { (Q) }{ }_{82} \\mathrm{~Pb}^{214} \\rightarrow { }_{82} \\mathrm{~Pb}^{210} \\\\\\\\ & \\quad \\mathrm{~N}_1=\\frac{214-210}{4}=1 \\rightarrow 1 \\alpha \\\\\\\\ & \\mathrm{N}_2-\\mathrm{N}_3=(82-82)-\\left(\\frac{4}{2}\\right)=-2 \\rightarrow 2 \\beta^{-}\\end{aligned}$\n<br/><br/>$\\begin{aligned} & (\\mathrm{R}){ }_{81} \\mathrm{~T} \\ell^{210} \\rightarrow { }_{82} \\mathrm{~Pb}^{206} \\\\\\\\ & \\mathrm{~N}_1=\\frac{210-206}{4}=1 \\rightarrow 1 \\alpha \\\\\\\\ & \\mathrm{N}_2-\\mathrm{N}_3=(81-83)-\\frac{4}{2}=-3 \\rightarrow 3 \\beta^{-}\\end{aligned}$\n<br/><br/>$\\begin{aligned} & \\text { (S) }{ }_{91} \\mathrm{~Pa}^{228} \\rightarrow_{88} \\mathrm{Ra}^{224} \\\\\\\\ & \\mathrm{~N}_1=\\frac{228-224}{4}=1 \\rightarrow 1 \\alpha \\\\\\\\ & \\mathrm{N}_2-\\mathrm{N}_3=(91-88)-\\frac{4}{2}=1 \\beta^{+}\\end{aligned}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "liip9jo8": {
+  "id": "liip9jo8",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2023-paper-1-online",
+  "paperTitle": "JEE Advanced 2023 Paper 1 Online",
+  "year": 2023,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Geometrical Optics",
+  "chapterId": "geometrical-optics",
+  "chapterGroup": "optics",
+  "unit": "Optics",
+  "topic": "Refraction, TIR and Prism",
+  "topicId": "refraction-tir-and-prism",
+  "concept": "Refraction, TIR and Prism",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "A plane polarized blue light ray is incident on a prism such that there is no reflection from the surface of the prism. The angle of deviation of the emergent ray is $\\delta=60^{\\circ}$ (see Figure-1). The angle of minimum deviation for red light from the same prism is $\\delta_{\\min }=30^{\\circ}$ (see Figure-2). The refractive index of the prism material for blue light is $\\sqrt{3}$. Which of the following statement(s) is(are) correct?<br><br>\n<img src=\"img/75e19e6448440cc2936a.webp\">",
+  "options": [
+   {
+    "id": "A",
+    "text": "The blue light is polarized in the plane of incidence."
+   },
+   {
+    "id": "B",
+    "text": "The angle of the prism is $45^{\\circ}$."
+   },
+   {
+    "id": "C",
+    "text": " The refractive index of the material of the prism for red light is $\\sqrt{2}$."
+   },
+   {
+    "id": "D",
+    "text": "The angle of refraction for blue light in air at the exit plane of the prism is $60^{\\circ}$."
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "When light strikes a surface at Brewster's angle, it becomes polarized perpendicular to the plane of incidence. \n\n<br><br>Therefore, there is no reflection of blue light observed.\n\n<br><br>This implies that the light must be polarized within the plane of incidence.\n<br><br><img src=\"img/c6ef92eb9a50a6dee0ba.webp\">\n<br><br>$\\begin{aligned} \\tan i & =\\sqrt{3} \\\\\\\\ i & =60^{\\circ} \\\\\\\\ \\delta & =i+e-A \\\\\\\\ 60 & =60+e-A \\\\\\\\ \\Rightarrow A & =e\\end{aligned}$\n<br><br>$\\begin{aligned} \\frac{\\sin i}{\\sin r_1} & =\\sqrt{3} \\\\\\\\ \\Rightarrow \\frac{\\sin 60}{\\sin r_1} & =\\sqrt{3} \\Rightarrow r_1=30^{\\circ}\\end{aligned}$\n<br><br>$\\begin{array}{rlrl}r_2  =A-r_1 \\\\\\\\  r \\sin \\left(A-r_1\\right)  =\\sin e \\\\\\\\ \\Rightarrow  \\sqrt{3} \\sin (A-30)  =\\sin A \\\\\\\\  r_3\\left[\\sin A \\cos 30^{\\circ}-\\cos A\\right.  \\sin 30]=\\sin A \\\\\\\\  \\Rightarrow  \\frac{\\sqrt{3}}{2}(\\sqrt{3}-\\cot A)  =1 \\\\\\\\ \\Rightarrow  \\cot A  =\\sqrt{3}-\\frac{2}{\\sqrt{3}}=\\frac{1}{\\sqrt{3}} \\\\\\\\ \\Rightarrow  \\cot A  =\\frac{1}{\\sqrt{3}} \\\\\\\\ \\Rightarrow  A =60^{\\circ}\\end{array}$\n<br><br>So, $\\quad e=60^{\\circ}$ (for blue)\n<br><br>For red,\n<br><br>$\\begin{aligned} \\mu & =\\frac{\\sin \\left(\\frac{\\delta_m+A}{2}\\right)}{\\sin \\frac{A}{2}} \\\\\\\\ & =\\frac{\\sin \\left(\\frac{30+60}{2}\\right)}{\\sin \\frac{60}{2}}=\\frac{\\sin 45}{\\sin 30}=\\frac{1 / \\sqrt{2}}{1 / 2} \\\\\\\\ \\mu_{\\text {red }} & =\\sqrt{2} \\end{aligned}$\n<br><br>(A), (C), (D) are correct.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "liipdhq4": {
+  "id": "liipdhq4",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2023-paper-1-online",
+  "paperTitle": "JEE Advanced 2023 Paper 1 Online",
+  "year": 2023,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Capacitor",
+  "chapterId": "capacitor",
+  "chapterGroup": "electricity",
+  "unit": "Electricity",
+  "topic": "RC Circuit",
+  "topicId": "rc-circuit",
+  "concept": "RC Circuit",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "In a circuit shown in the figure, the capacitor $C$ is initially uncharged and the key $K$ is open. In this condition, a current of $1 \\mathrm{~A}$ flows through the $1 \\Omega$ resistor. The key is closed at time $t=t_0$. Which of the following statement(s) is(are) correct?<br><br> [Given: $e^{-1}=0.36$ ]<br><br>\n<img src=\"img/d314d62a01ddda72b0df.webp\">",
+  "options": [
+   {
+    "id": "A",
+    "text": "The value of the resistance $R$ is $3 \\Omega$."
+   },
+   {
+    "id": "B",
+    "text": " For $t < t_0 $, the value of current $I_1$ is $2 \\mathrm{~A}$."
+   },
+   {
+    "id": "C",
+    "text": "At $t=t_0+7.2 \\mu \\mathrm{s}$, the current in the capacitor is $0.6 \\mathrm{~A}$."
+   },
+   {
+    "id": "D",
+    "text": "For $t \\rightarrow \\infty$, the charge on the capacitor is $12 \\mu \\mathrm{C}$."
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "At $\\mathbf{t}<\\mathbf{t}_0$,\n<br><img src=\"img/5838a118904ee1ab7714.webp\">\n<br><img src=\"img/69b6855d41ce9f913d6b.webp\">\n<br><img src=\"img/73b2355edcf6527b55d3.webp\">\n<br><br>At $\\mathbf{t} < \\mathbf{t}_0$\n<br><br>$\\begin{aligned} i & =\\frac{\\left(\\frac{45}{3+R}\\right)-5}{1=\\frac{3 R}{3+R}} \\\\\\\\ 1 & =\\frac{45-15-5 R}{3+4 R} \\\\\\\\ \\Rightarrow R & =3 \\Omega \\end{aligned}$\n<br><br>(A) is correct.\n<br><br>$I_1=\\frac{\\frac{15}{2}}{3+\\frac{3}{4}} \\Rightarrow I_1=2 \\mathrm{~A}$\n<br><br>(B) is correct.\n<br><br>At $\\mathbf{t} > \\mathbf{t}_0$\n<br><br><img src=\"img/70b7763e3849e1d71259.webp\">\n<br><br>$\\begin{aligned} \\frac{\\varepsilon}{r} & =\\frac{15}{3}+\\frac{5}{1}+\\frac{0}{3} \\\\\\\\ \\frac{1}{r} & =\\frac{1}{3}+\\frac{1}{1}+\\frac{1}{3}=\\frac{5}{3} \\\\\\\\ \\varepsilon & =10 \\times \\frac{3}{5} \\Rightarrow 6 \\mathrm{~V} \\\\\\\\ \\text { At } t \\rightarrow \\infty & \\\\\\\\ q & =\\mathrm{C} \\varepsilon \\\\\\\\ & =2 \\times 10^{-6} \\times 6=12 \\mu \\mathrm{C}\\end{aligned}$\n<br><br>$\\begin{aligned} & \\text { Time constant } \\tau=R C \\\\\\\\ & =(r+3) 2 \\mu \\mathrm{C} \\\\\\\\ & =\\left(\\frac{3}{5}+3\\right) \\times 12=7.2 \\mu \\mathrm{s} \\\\\\\\ & i=i . e^{-t / \\tau} \\\\\\\\ & i_0=\\frac{\\varepsilon}{r+3}=\\frac{6}{\\left(3+\\frac{3}{5}\\right)}\\end{aligned}$\n<br><br>$\\begin{aligned} \\Rightarrow \\quad i & =\\frac{6}{\\frac{18}{5}} \\times e^{-7.2 / 1.2} \\\\\\\\ & =\\frac{5}{3} \\times 0.36=0.6 \\mathrm{~A} \\end{aligned}$\n\n<br><br>All options are correct.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "liipnj2c": {
+  "id": "liipnj2c",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2023-paper-1-online",
+  "paperTitle": "JEE Advanced 2023 Paper 1 Online",
+  "year": 2023,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Geometrical Optics",
+  "chapterId": "geometrical-optics",
+  "chapterGroup": "optics",
+  "unit": "Optics",
+  "topic": "Lenses",
+  "topicId": "lenses",
+  "concept": "Lenses",
+  "type": "integer",
+  "difficulty": "hard",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "An optical arrangement consists of two concave mirrors $M_1$ and $M_2$, and a convex lens $L$ with a common principal axis, as shown in the figure. The focal length of $\\mathrm{L}$ is $10 \\mathrm{~cm}$. The radii of curvature of $M_1$ and $M_2$ are $20 \\mathrm{~cm}$ and $24 \\mathrm{~cm}$, respectively. The distance between $L$ and $M_2$ is $20 \\mathrm{~cm}$. A point object $S$ is placed at the mid-point between $\\mathrm{L}$ and $M_2$ on the axis. When the distance between $\\mathrm{L}$ and $\\mathrm{M}_1$ is $n / 7 \\mathrm{~cm}$, one of the images coincides with $\\mathrm{S}$. The value of $n$ is _______.<br><br>\n<img src=\"img/a0308a741b7c57ee4826.webp\">",
+  "options": [],
+  "correct": [],
+  "answer": "80OR150OR220",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 80,
+   "unit": "OR150OR220"
+  },
+  "solution": "<b>Case-1 : if $\\mathrm{I}^{\\text {st }}$ refraction on lens :</b>\n<img src=\"img/bed98363fba62fdf1e39.webp\">\n<p> Given that the object is positioned at the focal point, the resulting light rays will transition to a parallel alignment.\n<br><br> Upon the first reflection at Mirror $ M_1 $:\n<br>As the incoming light rays are parallel, the resultant image will be formed at the focal point.</p>\n<br>$\\mathrm{II}^{\\text {nd }}$ refraction from $\\mathrm{L}$ :-\n<br><br>$\\begin{aligned} & \\mathrm{u}=-(\\mathrm{d}-10) \\\\\\\\ & \\mathrm{f}=10 \\mathrm{~cm} \\\\\\\\ & \\frac{1}{\\mathrm{v}}-\\frac{1}{\\mu}=\\frac{1}{\\mathrm{f}} \\\\\\\\ & \\frac{1}{\\mathrm{v}}+\\frac{1}{\\mathrm{~d}-10}=\\frac{1}{10} \\\\\\\\ & \\frac{1}{\\mathrm{v}}=\\frac{1}{10}-\\frac{1}{(\\mathrm{~d}-10)} .......(i) \\end{aligned}$\n<br><br>This $v$ will be object for $M_2$, and image should be at $10 \\mathrm{~cm}$\n<br><br>$\\begin{aligned} & \\frac{1}{\\mu}+\\frac{1}{v_1}=\\frac{1}{f} \\\\\\\\ & -\\frac{1}{(20-v)}-\\frac{1}{10}=-\\frac{1}{12} \\\\\\\\ & \\frac{1}{12}-\\frac{1}{10}=\\frac{1}{20-v} \\\\\\\\ & -\\frac{2}{120}=\\frac{1}{20-v} \\\\\\\\ & 20-v=-60 \\\\\\\\ & v=80 \\mathrm{~cm} \\end{aligned}$\n<br><br>From equation (i), we get\n<br><br>$\\begin{aligned} & \\frac{1}{80}=\\frac{1}{10}-\\frac{1}{d-10} \\\\\\\\ & \\frac{1}{d-10}=\\frac{1}{10}-\\frac{1}{80} \\\\\\\\ & \\frac{1}{d-10}=\\frac{80-10}{800}=\\frac{70}{800} \\\\\\\\ & d-10=\\frac{80}{7} \\Rightarrow d=10+\\frac{80}{7}=\\frac{150}{7} \\\\\\\\ & n=150 \\end{aligned}$\n<br><br><b>Case-2 : If $1^{\\text {st }}$ reflection on mirror $m_2$ :</b>\n<br><br><img src=\"img/1918b378ca681ec68453.webp\">\n<br><br>For $\\mathrm{m}_2$\n<br><br>$\\begin{aligned} & \\frac{1}{\\mathrm{~V}_1}+\\frac{1}{-10}=\\frac{1}{-12} \\\\\\\\ & \\mathrm{~V}_1=60 \\mathrm{~cm} \\end{aligned}$\n\n<br><br>Then refraction on lens $\\mathrm{L}$\n<br><br>$\\begin{aligned} & \\mathrm{u}_2=80 \\mathrm{~cm} \\\\\\\\ & \\frac{1}{\\mathrm{~V}_2}-\\frac{1}{-60}=\\frac{1}{10} \\\\\\\\ & \\mathrm{~V}_2=\\frac{80}{7} \\end{aligned}$\n\n<br><br>Then reflection on $\\mathrm{m}_2$\n<br><br>Either $V_2$ is at centre (normal incidence)\n<br><br>$\\begin{aligned} & \\mathrm{d}-\\frac{80}{7}=20 \\\\\\\\ & \\mathrm{~d}=\\frac{220}{7} \\\\\\\\ & \\frac{\\mathrm{n}}{7}=\\frac{220}{7} \\\\\\\\ & \\mathrm{n}=220 \\end{aligned}$\n<br><br>$V_2$ is at pole of $m_2$\n<br><br>$\\begin{aligned} & \\mathrm{d}-\\frac{80}{7}=0 \\\\\\\\ & \\mathrm{~d}=\\frac{80}{7} \\\\\\\\ & \\frac{\\mathrm{n}}{7}=\\frac{80}{7} \\\\\\\\ & \\mathrm{n}=80 \\end{aligned}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "liipg39r": {
+  "id": "liipg39r",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2023-paper-1-online",
+  "paperTitle": "JEE Advanced 2023 Paper 1 Online",
+  "year": 2023,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Rotational Motion",
+  "chapterId": "rotational-motion",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Moment of Inertia",
+  "topicId": "moment-of-inertia",
+  "concept": "Moment of Inertia",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "A bar of mass $M=1.00 \\mathrm{~kg}$ and length $L=0.20 \\mathrm{~m}$ is lying on a horizontal frictionless surface. One end of the bar is pivoted at a point about which it is free to rotate. A small mass $m=0.10 \\mathrm{~kg}$ is moving on the same horizontal surface with $5.00 \\mathrm{~m} \\mathrm{~s}^{-1}$ speed on a path perpendicular to the bar. It hits the bar at a distance $L / 2$ from the pivoted end and returns back on the same path with speed $v$. After this elastic collision, the bar rotates with an angular velocity $\\omega$. <br/><br/>Which of the following statement is correct?",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\omega=6.98 ~\\mathrm{rad}~ \\mathrm{s}^{-1}$ and $\\mathrm{v}=4.30 \\mathrm{~m} \\mathrm{~s}^{-1}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\omega=3.75 ~\\mathrm{rad} ~\\mathrm{s}^{-1}$ and $\\mathrm{v}=4.30 \\mathrm{~m} \\mathrm{~s}^{-1}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\omega=3.75 ~\\mathrm{rad}~ \\mathrm{s}^{-1}$ and $\\mathrm{v}=10.0 \\mathrm{~m} \\mathrm{~s}^{-1}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\omega=6.80 ~\\mathrm{rad} ~\\mathrm{s}^{-1}$ and $\\mathrm{v}=4.10 \\mathrm{~m} \\mathrm{~s}^{-1}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>A bar, having a mass of $ M = 1 $ kg and a length of $ L = 0.2 $ m, is hinged at a point P. A particle with a mass of $ m = 0.1 $ kg moves in a direction perpendicular to the bar at a velocity of $ u = 5 $ m/s. This particle collides elastically with the bar at a point that is $ \\frac{L}{2} $ (0.1 m) away from the pivot point P. As a result of this collision, the bar begins to rotate with an angular velocity $ \\omega $, and the particle recoils with a new velocity $ v $.</p>\n<br>\n<img src=\"img/70095c0d133cad1f063c.webp\">\n<br><br> We can analyze the bar and the particle as a combined system. Initially, before the impact occurs, the system's angular momentum around the pivot point P is in a clockwise direction. The magnitude of this initial angular momentum can be expressed as \n<br><br>$ L_i = m u \\left( \\frac{L}{2} \\right) $\n\n<br><br>Following the collision, the angular momentum of the system about the pivot point P changes. This final angular momentum can be represented as \n<br><br>$ L_f = I_{\\text{bar}} \\omega - m v \\left( \\frac{L}{2} \\right) $\n<br><br>Here, $ I_{\\text{bar}} $, the moment of inertia of the bar, is given by $ \\frac{1}{3} M L^2 $, and the term $ -\\frac{1}{2} m v L $ accounts for the particle's contribution post-collision.\n<br><br>During the collision, the angular momentum of the system around the pivot point P is conserved. This means $ L_i = L_f $. Applying this principle, we derive the following relationship :\n<br><br>$ 2 M L \\omega = 3 m (u + v) $ ..........(i)\n<br><br>This equation represents the conservation of angular momentum in the system, correlating the initial and final states of the bar and the particle.\n<br><br>The kinetic energy of the system is conserved in an elastic collision. The kinetic energy of the system before the collision is\n<br><br>$K_i=\\frac{1}{2} m u^2 .$\n<br><br>In an elastic collision, the total kinetic energy of the system is preserved. Prior to the collision, the kinetic energy of the system can be quantified as \n<br><br>$ K_i = \\frac{1}{2} m u^2 $\n<br><br>This equation denotes the initial kinetic energy, primarily attributed to the particle's motion.\n<br><br>After the collision takes place, the kinetic energy of the system can be expressed as :\n<br><br>$ K_f = \\frac{1}{2} m v^2 + \\frac{1}{2} I_{\\text{rot}} \\omega^2 = \\frac{1}{2} m v^2 + \\frac{1}{2} \\times \\frac{1}{3} M L^2 \\omega^2 $\n\n<br><br>Here, the first term represents the kinetic energy due to the particle's velocity post-collision, and the second term represents the rotational kinetic energy of the bar.\n\n<br><br>By applying the principle of conservation of kinetic energy, which states $ K_i = K_f $, we obtain the following relation :\n<br><br>$ M L^2 \\omega^2 = 3 m(u^2 - v^2) $ ............(ii)\n\n<br><br>This equation links the initial and final kinetic energies of the system, comprising the particle and the rotating bar.\n<br><br>By resolving equations (i) and (ii), we determine that the velocity $ v $ of the particle post-collision is $ 4.3 $ m/s and the angular velocity $ \\omega $ of the bar is $ 6.98 $ rad/s.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ }
+}

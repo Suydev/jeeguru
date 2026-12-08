@@ -1,0 +1,923 @@
+{
+ "1ky3zv2p9": {
+  "id": "1ky3zv2p9",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2014-paper-1-offline",
+  "paperTitle": "JEE Advanced 2014 Paper 1 Offline",
+  "year": 2014,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Heat and Thermodynamics",
+  "chapterId": "heat-and-thermodynamics",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Heat Engine, Second Law of Thermodynamics and Carnot Engine",
+  "topicId": "heat-engine-second-law-of-thermodynamics-and-carnot-engine",
+  "concept": "Heat Engine, Second Law of Thermodynamics and Carnot Engine",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 0.0,
+  "content": "A thermodynamic system is taken from an initial state i with internal energy $U$_{i} = 100 J to the final state f along two different paths iaf and ibf, as schematically shown in the figure. The work done by the system along the paths af, ib and bf are $W_{af}$ = 200 J, $W_{ib}$ = 50 J and $W_{bf}$ = 100 J respectively. The heat supplied to the system along the path iaf, ib and bf are $Q_{iaf}$, $Q_{ib}$ and $Q_{bf}$ respectively. If the internal energy of the system in the state b is $U_{b}$ = 200 J and $Q_{iaf}$ = 500 J, the ratio $Q_{bf}$ / $Q_{ib}$ is <br><br> <img src=\"img/a6dbd9086f62bb3dfef2.webp\">",
+  "options": [],
+  "correct": [],
+  "answer": "2",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 2
+  },
+  "solution": "In a thermodynamics process, the heat supplied to the system, the increase in internal energy of the system, and the work done by the system are related by the first law of thermodynamics, $\\Delta Q = \\Delta U + \\Delta W$. <br/><br/>The first law of thermodynamics for the process iaf gives<br/><br/>${Q_{iaf}} = {U_{iaf}} + {W_{iaf}} = ({U_f} - {U_i}) + ({W_{ia}} + {W_{af}})$ ..... (1)<br/><br/>Substitute $Q_{iaf}$ = 500 J, $U_{i}$ = 100 J, $W_{ia}$ = 0 (constant volume), and $W_{af}$ = 200 J in equation (1) to get $U_{f}$ = 400 J.<br/><br/>In the process ib,<br/><br/>${Q_{ib}} = {U_{ib}} + {W_{ib}} = ({U_b} - {U_i}) + {W_{ib}}$ ..... (2)<br/><br/>Substitute $U_{b}$ = 200 J, $U_{i}$ = 100 J, and $W_{ib}$ = 50 J in equation (2) to get $Q_{ib}$ = 150 J.<br/><br/>In the process bf,<br/><br/>${Q_{bf}} = {U_{bf}} + {W_{bf}} = ({U_f} - {U_b}) + {W_{bf}}$ ..... (3)<br/><br/>Substitute $U_{f}$ = 400 J, $U_{b}$ = 200 J and $W_{bf}$ = 100 J in equation (3) to get $Q_{bf}$ = 300 J. Thus, $Q_{bf}$/$Q_{ib}$ = 300/150 = 2.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "hDLa8dPP9n2TeA4n": {
+  "id": "hDLa8dPP9n2TeA4n",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2014-paper-1-offline",
+  "paperTitle": "JEE Advanced 2014 Paper 1 Offline",
+  "year": 2014,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Electrostatics",
+  "chapterId": "electrostatics",
+  "chapterGroup": "electricity",
+  "unit": "Electricity",
+  "topic": "Electric Flux and Gauss Law",
+  "topicId": "electric-flux-and-gauss-law",
+  "concept": "Electric Flux and Gauss Law",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let ${E_1}\\left( r \\right),{E_2}\\left( r \\right)$ and ${E_3}\\left( r \\right)$ be the respective electric field at a distance $r$ from a point charge $Q,$ an infinitely long wire with constant linear charge density $\\lambda ,$ and an infinite plane with uniform surface charge density $\\sigma .$ If $E{}_1\\left( {{r_0}} \\right) = {E_2}\\left( {{r_0}} \\right) = {E_3}\\left( {{r_0}} \\right)$ at  a given distance ${r_0}.$ then",
+  "options": [
+   {
+    "id": "A",
+    "text": "$Q = 4\\sigma \\pi r_0^2$ "
+   },
+   {
+    "id": "B",
+    "text": "${r_0} = {\\lambda  \\over {2\\pi \\sigma }}$ "
+   },
+   {
+    "id": "C",
+    "text": "${E_1}\\left( {{r_0}/2} \\right) = 2{E_2}\\left( {{r_0}/2} \\right)$ "
+   },
+   {
+    "id": "D",
+    "text": "${E_2}\\left( {{r_0}/2} \\right) = 4{E_3}\\left( {{r_0}/2} \\right)$ "
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>${E_1}(r) = {1 \\over {4\\pi {\\varepsilon _0}}}{Q \\over {{r^2}}}$</p>\n<p>${E_2}(r) = {\\lambda  \\over {2\\pi {\\varepsilon _0}r}}$</p>\n<p>${E_3}(r) = {\\sigma  \\over {2{\\varepsilon _0}}}$</p>\n<p>At $r = {r_0}$,</p>\n<p>${E_1}({r_0}) = {1 \\over {4\\pi {\\varepsilon _0}}}{Q \\over {r_0^2}}$</p>\n<p>${E_2}({r_0}) = {\\lambda  \\over {2\\pi {\\varepsilon _0}{r_0}}}$</p>\n<p>${E_3}({r_0}) = {\\sigma  \\over {2{\\varepsilon _0}}}$</p>\n<p>As ${E_1}({r_0}) = {E_2}({r_0}) = {E_3}({r_0})$ (Given)</p>\n<p>$\\therefore$ ${1 \\over {4\\pi {\\varepsilon _0}}}{Q \\over {r_0^2}} = {\\lambda  \\over {2\\pi {\\varepsilon _0}{r_0}}} = {\\sigma  \\over {2{\\varepsilon _0}}}$</p>\n<p>Then</p>\n<p>${1 \\over {4\\pi {\\varepsilon _0}}}{Q \\over {r_0^2}} = {\\sigma  \\over {2{\\varepsilon _0}}}$</p>\n<p>or $Q = \\sigma \\pi r_0^2$</p>\n<p>Hence, option (a) is incorrect.</p>\n<p>Now, ${\\lambda  \\over {2\\pi {\\varepsilon _0}{r_0}}} = {\\sigma  \\over {2{\\varepsilon _0}}}$ or ${r_0} = {\\lambda  \\over {\\pi \\sigma }}$</p>\n<p>Hence, option (b) is incorrect.</p>\n<p>At $r = {r_0}/2$,</p>\n<p>${E_1}({r_0}/2) = {1 \\over {4\\pi {\\varepsilon _0}}}{Q \\over {{{({r_0}/2)}^2}}} = {4 \\over {4\\pi {\\varepsilon _0}}}{Q \\over {r_0^2}} = 4{E_1}({r_0})$</p>\n<p>or, ${E_1}({r_0}) = {1 \\over 4}{E_1}({r_0}/2)$</p>\n<p>${E_2}({r_0}/2) = {\\lambda  \\over {2\\pi {\\varepsilon _0}({r_0}/2)}} = {{2\\lambda } \\over {2\\pi {\\varepsilon _0}{r_0}}} = 2{E_2}({r_0})$</p>\n<p>or, ${E_2}({r_0}) = {1 \\over 2}{E_2}({r_0}/2)$</p>\n<p>$\\because$${E_1}({r_0}) = {E_2}({r_0})$</p>\n<p>$\\therefore$ ${1 \\over 4}{E_1}({r_0}/2) = {1 \\over 2}{E_2}({r_0}/2)$</p>\n<p>or, ${E_1}({r_0}/2) = 2{E_2}({r_0}/2)$</p>\n<p>Hence, option (c) is correct.</p>\n<p>${E_3}({r_0}/2) = {\\sigma  \\over {2{\\varepsilon _0}}} = {E_3}({r_0})$</p>\n<p>$\\because$ ${E_2}({r_0}) = {E_3}({r_0})$</p>\n<p>$\\therefore$ ${1 \\over 2}{E_2}({{{r_0}} \\over 2}) = {E_3}({{{r_0}} \\over 2})$</p>\n<p>or, ${E_2}({r_0}/2) = 2{E_3}({r_0}/2)$</p>\n<p>Hence, option (d) is incorrect.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "B2YrbUgESIjpu3BX": {
+  "id": "B2YrbUgESIjpu3BX",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2014-paper-1-offline",
+  "paperTitle": "JEE Advanced 2014 Paper 1 Offline",
+  "year": 2014,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Motion",
+  "chapterId": "motion",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Relative Motion in Two Dimension",
+  "topicId": "relative-motion-in-two-dimension",
+  "concept": "Relative Motion in Two Dimension",
+  "type": "integer",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 0.0,
+  "content": "Airplanes A and B are flying with constant velocity in the same vertical plane at angles $30^\\circ$ and $60^\\circ$ with respect to the horizontal respectively as shown in the figure. The speed of A is $100\\sqrt 3$ m/s. At time $t$ = 0 s, an observer in A finds B at a distance of  $500\\text{ m}$ . This observer sees B moving with a constant velocity perpendicular to the line of motion of A. If at t = $t_{0}$, A just escapes being hit by B, $t_{0}$ in seconds is\n<br><br><img src=\"img/9b4852692fc6d0a03d53.webp\">",
+  "options": [],
+  "correct": [],
+  "answer": "5",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 5
+  },
+  "solution": "<p><img src=\"img/053d3aa214c8a4c866ab.webp\"></p>\n<p>Since A observes B as moving normal to it</p>\n<p>${v_B}\\cos 30^\\circ  = {v_A}$</p>\n<p>${v_B}{{\\sqrt 3 } \\over 2} = 100\\sqrt 3$</p>\n<p>${v_B} = 200$ m/s</p>\n<p>Therefore, ${t_0} = {{500} \\over {200\\sin 30^\\circ }} = 5$ s</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "5b2iFSoSXb9vlnQo": {
+  "id": "5b2iFSoSXb9vlnQo",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2014-paper-1-offline",
+  "paperTitle": "JEE Advanced 2014 Paper 1 Offline",
+  "year": 2014,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Work Power & Energy",
+  "chapterId": "work-power-and-energy",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Energy",
+  "topicId": "energy",
+  "concept": "Energy",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 0.0,
+  "content": "Consider an elliptically shaped rail PQ in the vertical plane with OP = 3 m and OQ = 4 m. A block of mass 1 kg is pulled along the rail from P to Q with a force of  $18\\text{ N}$ , which is always parallel to line PQ (see the figure given). Assuming no frictional losses, the kinetic energy of the block when it reaches Q is (n × 10) Joules. The value of n is (take acceleration due to gravity = 10 $ms^{-2}$)\n<br><br> <img src=\"img/5bfdd59c34c854e2ec40.webp\">",
+  "options": [],
+  "correct": [],
+  "answer": "5",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 5
+  },
+  "solution": "<p>Work done by the gravitational force is ${W_g} = mgh\\cos 180^\\circ$</p>\n<p>= $-$ mgh = $-$1 $\\times$ 10 $\\times$ 4 = $-$40 J</p>\n<p>Work done by the applied force $F$</p>\n<p>${W_F} = Fd\\cos 0^\\circ  = Fd = 18 \\times 5 = 90$ J</p>\n<p>According to work-energy theorem</p>\n<p>$\\Delta $K = $W_{g}$ + $W_{F}$</p>\n<p>$\\Delta $K = $-$40 J + 90J = 50 J = (5 $\\times$ 10) J</p>\n<p>$\\therefore$ n = 5</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1ky3x47mu": {
+  "id": "1ky3x47mu",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2014-paper-1-offline",
+  "paperTitle": "JEE Advanced 2014 Paper 1 Offline",
+  "year": 2014,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Waves",
+  "chapterId": "waves",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Basic of Waves and Progressive Waves",
+  "topicId": "basic-of-waves-and-progressive-waves",
+  "concept": "Basic of Waves and Progressive Waves",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "One end of a taut string of length 3 m along the x-axis is fixed at x = 0. The speed of the waves in the string is 100 $ms^{-1}$. The other end of the string is vibrating in the y-direction so that stationary waves are set up in the string. The possible waveform(s) of these stationary wave is (are)",
+  "options": [
+   {
+    "id": "A",
+    "text": "$y(t) = A\\sin {{\\pi x} \\over 6}\\cos {{50\\pi t} \\over 3}$"
+   },
+   {
+    "id": "B",
+    "text": "$y(t) = A\\sin {{\\pi x} \\over 3}\\cos {{100\\pi t} \\over 3}$"
+   },
+   {
+    "id": "C",
+    "text": "$y(t) = A\\sin {{5\\pi x} \\over 6}\\cos {{250\\pi t} \\over 3}$"
+   },
+   {
+    "id": "D",
+    "text": "$y(t) = A\\sin {{5\\pi x} \\over 2}\\cos 250\\pi t$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "The displacement of a stationary wave is given by <br><br>$y(x,t) = A\\sin \\left( {{{2\\pi x} \\over \\lambda }} \\right)\\cos (2\\pi vt)$.<br><br>The boundary conditions give node at x = 0 and anti-node at x = 3 m i.e.,<br><br>y(0, t) = 0, ....... (1)<br><br>y(3, t) = $\\pm $A. ..... (2)<br><br> <img src=\"img/d3a27633059d212ea09f.webp\"> <br>The fundamental frequency is given by<br><br>${v_0} = {v \\over \\lambda } = {v \\over {4l}} = {{100} \\over {4(3)}} = {{25} \\over 3}$ Hz.<br><br>Thus, the waveform will satisfy equations (1) and (2), and the permissible frequencies will be odd multiples of $v_{0}$.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1ky3zai22": {
+  "id": "1ky3zai22",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2014-paper-1-offline",
+  "paperTitle": "JEE Advanced 2014 Paper 1 Offline",
+  "year": 2014,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Magnetism",
+  "chapterId": "magnetism",
+  "chapterGroup": "electricity",
+  "unit": "Electricity",
+  "topic": "Motion of Charged Particle Inside Magnetic Field",
+  "topicId": "motion-of-charged-particle-inside-magnetic-field",
+  "concept": "Motion of Charged Particle Inside Magnetic Field",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 0.0,
+  "content": "Two parallel wires in the plane of the paper are distance $X$_{0} apart. A point charge is moving with speed $u$ between the wires in the same plane at a distance $X$_{1} from one of the wires. When the wires carry current of magnitude I in the same direction, the radius of curvature of the path of the point charge is $R_{1}$. In contrast, if the currents I in the two wires have directions opposite to each other, the radius of curvature of the path is $R_{2}$. If ${{{X_0}} \\over {{X_1}}} = 3$, and value of $R_{1}$/$R_{2}$ is",
+  "options": [],
+  "correct": [],
+  "answer": "3",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 3
+  },
+  "solution": "<img src=\"img/61b0dafe1993602c0f71.webp\"> <br>When current in wires is in same direction, the magnetic fields due to two wires all in opposite direction.<br><br>From $B = {{{\\mu _0}} \\over {4\\pi }}.{{2I} \\over r}$, we get<br><br>${B_1} = {{{\\mu _0}} \\over {4\\pi }}.2I\\left[ {{1 \\over {{x_1}}} - {1 \\over {({x_0} - {x_1})}}} \\right]$<br><br>$= {{{\\mu _0}I} \\over {2\\pi }}\\left[ {{{{x_0} - {x_1} - {x_1}} \\over {{x_1}({x_0} - {x_1})}}} \\right]$<br><br>$= {{{\\mu _0}I} \\over {2\\pi }}\\left[ {{{{x_0} - 2{x_1}} \\over {{x_1}({x_0} - {x_1})}}} \\right]$ ..... (1)<br><br>When the direction of current in two wires is opposite, field will be in the same direction.<br><br>${B_2} = {{{\\mu _0}I} \\over {2\\pi }}\\left[ {{1 \\over {{x_1}}} + {1 \\over {({x_0} - {x_1})}}} \\right]$<br><br>${B_2} = {{{\\mu _0}I} \\over {2\\pi }}\\left[ {{{{x_0} - {x_1} + {x_1}} \\over {{x_1}({x_0} - {x_1})}}} \\right]$<br><br>${B_2} = {{{\\mu _0}I} \\over {2\\pi }}\\left[ {{{{x_0}} \\over {{x_1}({x_0} - {x_1})}}} \\right]$<br><br>From ${{m{v^2}} \\over r} = qvB$ or $v = {{qBr} \\over m}$ or $r = {{mv} \\over {qB}}$<br><br>$B \\propto {1 \\over r}$<br><br>Therefore, ${{{R_1}} \\over {{R_2}}} = {{{B_2}} \\over {{B_1}}} = {{{x_0}} \\over {({x_0} - 2{x_1})}}$<br><br>${{{R_1}} \\over {{R_2}}} = {{{x_0}/{x_1}} \\over {({x_0}/{x_1}) - (2{x_1}/{x_1})}} = {3 \\over {3 - 2}} = 3$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1ky3ysovo": {
+  "id": "1ky3ysovo",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2014-paper-1-offline",
+  "paperTitle": "JEE Advanced 2014 Paper 1 Offline",
+  "year": 2014,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Current Electricity",
+  "chapterId": "current-electricity",
+  "chapterGroup": "electricity",
+  "unit": "Electricity",
+  "topic": "Wheatstone Bridge",
+  "topicId": "wheatstone-bridge",
+  "concept": "Wheatstone Bridge",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Two ideal batteries of emf $V_{1}$ and $V_{2}$ and three resistances $R_{1}$, $R_{2}$ and $R_{3}$ are connected as shown in the figure. The current in resistance $R_{2}$ would be zero if<br><br> <img src=\"img/b915fb932fb3fb2b5973.webp\">",
+  "options": [
+   {
+    "id": "A",
+    "text": "$V_{1}$ = $V_{2}$ and $R_{1}$ = $R_{2}$ = $R_{3}$"
+   },
+   {
+    "id": "B",
+    "text": "$V_{1}$ = $V_{2}$ and $R_{1}$ = $2R_{2}$ = $R_{3}$"
+   },
+   {
+    "id": "C",
+    "text": "$V_{1}$ = $2V_{2}$ and $2R_{1}$ = $2R_{2}$ = $R_{3}$"
+   },
+   {
+    "id": "D",
+    "text": "$2V_{1}$ = $V_{2}$ and $2R_{1}$ = $R_{2}$ = $R_{3}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Let $i_{1}$ and $i_{2}$ be the currents as shown in the figure.<br><br> <img src=\"img/7d3ab7b8e10ca6e74e6d.webp\"> <br>Apply Kirchhoff's law in the loop ABCDA and CEFDC to get<br><br>${i_1}{R_1} + ({i_1} - {i_2}){R_2} = {V_1}$ ..... (1)<br><br>${i_2}{R_3} - ({i_1} - {i_2}){R_2} = {V_2}$ ...... (2)<br><br>Multiply equation (1) by $R_{3}$ and (2) by $R_{1}$ and then subtract to get the current through $R_{2}$ as<br><br>$({i_1} - {i_2}) = {{{V_1}{R_3} - {V_2}{R_1}} \\over {{R_1}{R_3} + {R_2}{R_3} - {R_1}{R_2}}}$. <br><br>The current through $R_{2}$ becomes zero when $V_{1}R_{3}$ = $V_{2}R_{1}$.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1ky3zic8b": {
+  "id": "1ky3zic8b",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2014-paper-1-offline",
+  "paperTitle": "JEE Advanced 2014 Paper 1 Offline",
+  "year": 2014,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Current Electricity",
+  "chapterId": "current-electricity",
+  "chapterGroup": "electricity",
+  "unit": "Electricity",
+  "topic": "Galvanometer, Voltmeter and Ammeter",
+  "topicId": "galvanometer-voltmeter-and-ammeter",
+  "concept": "Galvanometer, Voltmeter and Ammeter",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 0.0,
+  "content": "A galvanometer gives full scale deflection with 0.006 A current. By connecting it to a 4990 $\\Omega$ resistance, it can be converted into a voltmeter of range 0-30V. If connected to a ${{2n} \\over {249}}\\Omega$ resistance, it becomes an ammeter of range 0-1.5 A. The value of n is ",
+  "options": [],
+  "correct": [],
+  "answer": "5",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 5
+  },
+  "solution": "<img src=\"img/6d2511f85a571b6f1ec1.webp\"> <br>${i_g}(G + 4990) = V$<br><br>$\\Rightarrow {6 \\over {1000}}(G + 4990) = 30$<br><br>$\\Rightarrow G + 4990 = {{30,000} \\over 6} = 5000$<br><br>$\\Rightarrow G = 10\\,\\Omega$<br><br>${V_{ab}} = {V_{cd}}$<br><br>$\\Rightarrow {i_g}G = (1.5 - {i_g})S$<br><br> <img src=\"img/ce6630c84198d9f1c0f2.webp\"> <br>$\\Rightarrow {6 \\over {1000}} \\times 10 = \\left( {1.5 - {6 \\over {1000}}} \\right)S$<br><br>$\\Rightarrow S = {{60} \\over {1494}} = {{2n} \\over {249}}$<br><br>$\\Rightarrow n = {{249 \\times 30} \\over {1494}} = {{2490} \\over {498}} = 5$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "whzHcybAibpIM7my": {
+  "id": "whzHcybAibpIM7my",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2014-paper-1-offline",
+  "paperTitle": "JEE Advanced 2014 Paper 1 Offline",
+  "year": 2014,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Units & Measurements",
+  "chapterId": "units-and-measurements",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Dimensions of Physical Quantities",
+  "topicId": "dimensions-of-physical-quantities",
+  "concept": "Dimensions of Physical Quantities",
+  "type": "integer",
+  "difficulty": "easy",
+  "marks": 3.0,
+  "negMarks": 0.0,
+  "content": "To find the distance $d$ over which a signal can be seen clearly in foggy conditions, a railways engineer uses dimensional analysis and assumes that the distance depends on the mass density $\\rho$ of the fog, intensity (power/area) S of the light from the signal and its frequency f. The engineer finds that d is proportional to $S^{1/n}$. The value of n is",
+  "options": [],
+  "correct": [],
+  "answer": "3",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 3
+  },
+  "solution": "<p>Given $d \\propto {\\rho ^a}{S^b}{b^c}$</p>\n<p>${M^0}L{T^0} \\propto {(M{L^{ - 3}})^a}{(M{T^{ - 3}})^b}{({T^{ - 1}})^c}$</p>\n<p>${M^0}L{T^0} \\propto {M^{(a + b)}}{L^{ - 3a}}{T^{ - 3b - c}}$</p>\n<p>Equating the coefficients, we get</p>\n<p>$a + b = 0 - 3a = 1 - 3b - c = 0$</p>\n<p>$b =  - a$ $a =  - {1 \\over 3} - c = 3b$</p>\n<p>$b = {1 \\over 3}c =  - 3b \\Rightarrow c = 1$</p>\n<p>Therefore, $b = {1 \\over n} = {1 \\over 3} \\Rightarrow n = 3$.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "0CMiGoQ9uNvDBMlN": {
+  "id": "0CMiGoQ9uNvDBMlN",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2014-paper-1-offline",
+  "paperTitle": "JEE Advanced 2014 Paper 1 Offline",
+  "year": 2014,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Units & Measurements",
+  "chapterId": "units-and-measurements",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Vernier Calipers",
+  "topicId": "vernier-calipers",
+  "concept": "Vernier Calipers",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 0.0,
+  "content": "During Searle's experiment, zero of the Vernier scale lies between 3.20 $\\times$ $10^{-2}$ m and 3.25 $\\times$ $10^{-2}$ m of the main scale. The $20^{th}$ division of the Vernier scale exactly coincides with one of the main scale divisions. When an additional load of 2 kg is applied to the wire, the zero of the Vernier scale still lies between 3.20 $\\times$ $10^{-2}$ m and 3.25 $\\times$ $10^{-2}$ m of the main scale but now the $45^{th}$ division of Vernier scale coincides with one of the main scale divisions. The length of the thin metallic wire is 2 m and its cross-sectional area is 8 $\\times$ $10^{-7} m^{2}$. The least count of the Vernier scale is 1.0 $\\times$ $10^{-5}$ m. The maximum percentage error in the Young's modulus of the wire is ",
+  "options": [],
+  "correct": [],
+  "answer": "4",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 4
+  },
+  "solution": "<p>The difference between the two measurements by Vernier scale gives elongation of the wire caused by the additional load of 2 kg. In the first measurement, main scale reading is MSR = 3.20 $\\times$ $10^{-2}$ m and Vernier scale reading is VSR = 20. The least count of Vernier scale is LC = 1 $\\times$ $10^{-5}$ m. Thus, the first measurement by Vernier scale is</p>\n<p>$L_{1}$ = MSR + VSR $\\times$ LC</p>\n<p>= 3.20 $\\times$ $10^{-2}$ + 20(1 $\\times$ $10^{-5}$)</p>\n<p>= 3.220 $\\times$ $10^{-2}$ m.</p>\n<p>In the second measurement, MSR = 3.20 $\\times$ $10^{-2}$ m and VSR = 45. Thus, the second measurement by Vernier scale is</p>\n<p>$L_{2}$ = 3.20 $\\times$ $10^{-2}$ + 45(1 $\\times$ $10^{-5}$)</p>\n<p>= 3.245 $\\times$ $10^{-2}$ m.</p>\n<p>The elongation of the wire due to force $F$ = 2g is</p>\n<p>l = $L_{2}$ $-$ $L_{1}$ = 0.025 $\\times$ $10^{-2}$ m.</p>\n<p>The maximum error in the measurement of l is $\\Delta $l = LC = 1 $\\times$ $10^{-5}$ m. Young's modulus is given by Y = ${{FL} \\over {lA}}$. The maximum percentage error in the measurement of Y is</p>\n<p>${{\\Delta Y} \\over Y} \\times 100 = {{\\Delta l} \\over l} \\times 100 = {{1 \\times {{10}^{ - 5}}} \\over {0.025 \\times {{10}^{ - 2}}}} \\times 100 = 4\\%$.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1ky3yym7r": {
+  "id": "1ky3yym7r",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2014-paper-1-offline",
+  "paperTitle": "JEE Advanced 2014 Paper 1 Offline",
+  "year": 2014,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Rotational Motion",
+  "chapterId": "rotational-motion",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Combined Translational and Rotational Motion",
+  "topicId": "combined-translational-and-rotational-motion",
+  "concept": "Combined Translational and Rotational Motion",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 0.0,
+  "content": "A uniform circular disc of mass 1.5 kg and radius 0.5 m is initially at rest on a horizontal frictionless surface. Three forces of equal magnitude F = 0.5 N are applied simultaneously along the three sides of an equilateral triangle XYZ with its vertices on the perimeter of the disc (see figure). One second after applying the forces, the angular speed of the disc in rad $s^{-1}$ is<br><br> <img src=\"img/6637fa12899ce610985c.webp\">",
+  "options": [],
+  "correct": [],
+  "answer": "2",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 2
+  },
+  "solution": "In triangle OZP, the distances OZ = R and OP = R sin30$^\\circ$ = R/2.<br><br> <img src=\"img/d64c6244760e170f872a.webp\"> <br>The total torque by the three forces about the centre of mass $O$ is<br><br>$\\tau$ = 3F| OP | = 3F R/2.<br><br>The monent of inertia of the disc about the axis of rotation is $I = {1 \\over 2}M{R^2}$. Using $\\tau$ = I$\\alpha$, we get<br><br>$\\alpha  = {\\tau  \\over I} = {{3F} \\over {MR}} = {{3 \\times 0.5} \\over {1.5 \\times 0.5}} = 2$ rad/$s^{2}$.<br><br>The angular velocity after t = 1 is given by<br><br>$\\omega  = {\\omega _0} + \\alpha t = 0 + 2 \\times 1 = 2$ rad/s.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1ky3zmxsz": {
+  "id": "1ky3zmxsz",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2014-paper-1-offline",
+  "paperTitle": "JEE Advanced 2014 Paper 1 Offline",
+  "year": 2014,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Rotational Motion",
+  "chapterId": "rotational-motion",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Combined Translational and Rotational Motion",
+  "topicId": "combined-translational-and-rotational-motion",
+  "concept": "Combined Translational and Rotational Motion",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 0.0,
+  "content": "<img src=\"img/d62d50cf57ba102a3cc0.webp\"> <br>A horizontal circular platform of radius 0.5 m and mass 0.45 kg is free to rotate about its axis. Two massless spring toy-guns, each carrying a steel ball of mass 0.05 kg are attached to the platform at a distance 0.25 m from the centre on its either sides along its diameter (see figure). Each gun simultaneously fires the balls horizontally and perpendicular to the diameter in opposite directions. After leaving the platform, the balls have horizontal speed of  $9\\text{ m}$ $s^{-1}$ with respect to the ground. The rotational speed of the platform in rad $s^{-1}$ after the balls leave the platform is",
+  "options": [],
+  "correct": [],
+  "answer": "4",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 4
+  },
+  "solution": "Consider the balls and the platform together as a system. There is no external torque on the system about its centre. Hence, angular momentum of the system about its centre is conserved. Initial and final angular momentum of the system are<br/><br/>${L_i} = 0$, <br/><br/>${L_f} = mvr + mvr + I\\omega  = 2mvr + {1 \\over 2}M{R^2}\\omega$.<br/><br/>The conservation of angular momentum, $L_{i}$ = $L_{f}$, gives<br/><br/>$\\omega  =  - {{4mvr} \\over {M{R^2}}} =  - {{4(0.05)(9)(0.25)} \\over {0.45{{(0.5)}^2}}} =  - 4$ rad/s.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1ky3wz28v": {
+  "id": "1ky3wz28v",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2014-paper-1-offline",
+  "paperTitle": "JEE Advanced 2014 Paper 1 Offline",
+  "year": 2014,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Wave Optics",
+  "chapterId": "wave-optics",
+  "chapterGroup": "optics",
+  "unit": "Optics",
+  "topic": "Huygens Principle and Interference of Light",
+  "topicId": "huygens-principle-and-interference-of-light",
+  "concept": "Huygens Principle and Interference of Light",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "A light source, width emits two wavelengths $\\lambda$_{1} = 400 nm and $\\lambda$_{2} = 600 nm, is used in a Young's double-slit experiment. If recorded fringe widths for $\\lambda$_{1} and $\\lambda$_{2} are $\\beta$_{1} and $\\beta$_{2} and the number of fringes for them within a distance $y$ on one side of the central maximum are $m_{1}$ and $m_{2}$, respectively, then",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\beta$_{2} > $\\beta$_{1}"
+   },
+   {
+    "id": "B",
+    "text": "$m_{1}$ > $m_{2}$"
+   },
+   {
+    "id": "C",
+    "text": "from the central maximum, 3rd maximum of $\\lambda$_{2} overlaps with 5th minimum of $\\lambda$_{1}"
+   },
+   {
+    "id": "D",
+    "text": "the angular separation of fringes of $\\lambda$_{1} is greater than $\\lambda$_{2}"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Fringe width $\\beta  = {{\\lambda D} \\over d}$; $\\lambda$_{1} = 400 nm; $\\lambda$_{2} = 400 nm<br/><br/>Since $\\lambda$_{2} > $\\lambda$_{1}, $\\beta$_{2} > $\\beta$_{1}<br/><br/>Number of fringes within a distance $y$ is given by <br/><br/>${m_1} = {y \\over {{\\beta _1}}}$<br/><br/>${m_2} = {y \\over {{\\beta _2}}}$<br/><br/>Since, $\\beta$_{2} > $\\beta$_{1}, we get $m_{2}$ < m_{1}.<br/><br/>Position of $3^{rd}$ maxima of $\\lambda$_{2} : <br/><br/>$y' = {D \\over d}(3{\\lambda _2}) = 1800{D \\over d}$<br/><br/>Position of $5^{th}$ minima of $\\lambda$_{1} :<br/><br/>$y'' = {D \\over d}\\left( {{{9{\\lambda _1}} \\over 2}} \\right) = 1800{D \\over d}$<br/><br/>Hence, y' = y''.<br/><br/>Angular fringe width is $\\theta  = {\\beta  \\over D} = {\\lambda  \\over d}$<br/><br/>Since, $\\beta$_{2} > $\\beta$_{1} $\\Rightarrow$ $\\theta$_{2} > $\\theta$_{1}",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1ky3ycir0": {
+  "id": "1ky3ycir0",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2014-paper-1-offline",
+  "paperTitle": "JEE Advanced 2014 Paper 1 Offline",
+  "year": 2014,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Laws of Motion",
+  "chapterId": "laws-of-motion",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Equilibrium of a Particle",
+  "topicId": "equilibrium-of-a-particle",
+  "concept": "Equilibrium of a Particle",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "In the figure, a ladder of mass $m$ is shown leaning against a wall. It is in static equilibrium making an angle $\\theta$ with the horizontal floor. The coefficient of friction between the wall and the ladder is $\\mu$_{1} and that between the floor and the ladder is $\\mu$_{2}. The normal reaction of the wall on the ladder is $N_{1}$ and that of the floor is $N_{2}$. If the ladder is about to slip, then<br><br> <img src=\"img/9284f9dbdf84229288bb.webp\">",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\mu$_{1} = 0, $\\mu$_{2} $\\ne$ 0 and ${N_2}\\tan \\theta  = {{mg} \\over 2}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\mu$_{1} $\\ne$ 0, $\\mu$_{2} = 0 and ${N_1}\\tan \\theta  = {{mg} \\over 2}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\mu$_{1} $\\ne$ 0, $\\mu$_{2} $\\ne$ 0 and ${N_2} = {{mg} \\over {1 + {\\mu _1}{\\mu _2}}}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\mu$_{1} = 0, $\\mu$_{2} $\\ne$ 0 and ${N_1}\\tan \\theta  = {{mg} \\over 2}$"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "As the rod is about to slip, wall and floor exert limiting friction on the ladder.\n\n<img src=\"img/c2673da3dbb79babddd3.webp\">\n<br><br>Case 1 : If $\\mu$_{1} = 0, $\\sum {{{\\overrightarrow \\tau  }_A} = \\overrightarrow 0 }$<br><br>$ mg\\left( {{l \\over 2}\\cos \\theta } \\right) = {N_1}(l\\sin \\theta )$<br><br>${N_1} = {{mg\\cot \\theta } \\over 2}$<br><br>or ${N_1}\\tan \\theta  = {{mg} \\over 2}$<br><br>and ${N_2} = mg$<br><br>Case 2 : If $\\mu$_{2} = 0, $N_{1}$ remain unbalanced and rod can never be in equilibrium.<br><br>Case 3 : If $\\mu$_{1} $\\ne$ 0, $\\mu$_{2} $\\ne$ 0<br><br>${N_1} = {f_2} = {\\mu _2}{N_2}$<br><br>${N_2} + {f_1} = mg$<br><br>or ${N_2} + {\\mu _1}{N_1} = mg$<br><br>or ${N_2} + {\\mu _1}({\\mu _2}{N_2}) = mg$<br><br>or ${N_2} = {{mg} \\over {1 + {\\mu _1}{\\mu _2}}}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "Fi2m4394FaboJkh3": {
+  "id": "Fi2m4394FaboJkh3",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2014-paper-1-offline",
+  "paperTitle": "JEE Advanced 2014 Paper 1 Offline",
+  "year": 2014,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Motion",
+  "chapterId": "motion",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Relative Motion in One Dimension",
+  "topicId": "relative-motion-in-one-dimension",
+  "concept": "Relative Motion in One Dimension",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 0.0,
+  "content": "A rocket is moving in a gravity free space with a constant acceleration of 2 $ms^{-2}$ along + x direction (see figure). The length of a chamber inside the rocket is 4 m. A ball is thrown from the left end of the chamber in + x direction with a speed of  $0.3\\text{ m}$ $s^{-1}$ relative to the rocket. At the same time, another ball is thrown in - x direction with a speed of\n $0.2\\text{ m}$ $s^{-1}$ from its right end relative to the rocket. The time in seconds when the two balls hit each other is\n<img src=\"img/28136c05997b3faf3516.webp\">",
+  "options": [],
+  "correct": [],
+  "answer": "2OR8",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 2,
+   "unit": "OR8"
+  },
+  "solution": "<p><img src=\"img/e38b8fa86ee86a78db0e.webp\"></p>\n<p>Consider the motion of two balls with respect to rocket.</p>\n<p>Distance travelled by ball A from left end of the chamber is</p>\n<p>$= {{{u^2}} \\over {2a}} = {{{{(0.3)}^2}} \\over {2 \\times 2}} = {{0.09} \\over 4} \\approx 0.02$ m</p>\n<p>So, collision of two balls will take place very near to left end of the chamber.</p>\n<p>For ball B</p>\n<p>$S = ut{1 \\over 2}a{t^2}$</p>\n<p>$- 4 =  - 0.2 \\times t - {1 \\over 2} \\times 2 \\times {t^2}$</p>\n<p>${t^2} + 0.2t - 4 = 0$</p>\n<p>$t = {{ - 0.2 \\pm \\sqrt {{{(0.2)}^2} - 4(1)( - 4)} } \\over 2} = {{ - 0.2 \\pm \\sqrt {0.04 + 16} } \\over 2}$</p>\n<p>t = 1.9 s, $-$2.1 s</p>\n<p>Since t can't be negative</p>\n<p>$\\therefore$ t = 1.9 s</p>\n<p>Nearest integer is 2 s.</p>\n<p>Also, from</p>\n<p>$S = ut + {1 \\over 2}a{t^2}$</p>\n<p>${S_A} = 0.3t + {1 \\over 2}( - 2){t^2} = 0.3t - {t^2}$</p>\n<p>${S_B} = 0.2t + {1 \\over 2}(2){t^2} = 0.2t + {t^2}$</p>\n<p>$\\because$ ${S_A} + {S_B} = 4$</p>\n<p>$\\Rightarrow$ 0.5 t = 4 or t = 8 s</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1ky3xiazk": {
+  "id": "1ky3xiazk",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2014-paper-1-offline",
+  "paperTitle": "JEE Advanced 2014 Paper 1 Offline",
+  "year": 2014,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Waves",
+  "chapterId": "waves",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Basic of Waves and Progressive Waves",
+  "topicId": "basic-of-waves-and-progressive-waves",
+  "concept": "Basic of Waves and Progressive Waves",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "A student is performing an experiment using a resonance column and a tuning fork of frequency 244 $s^{-1}$. He is told that the air in the tube has been replaced by another gas (assume that the column remains filled with the gas). If the minimum height at which resonance occurs is (0.350 $\\pm$ 0.005) m, the gas in the tube is<br/><br/>(Useful information : $\\sqrt {167RT}$ = 640 $J^{1/2} mol^{-1/2}$; $\\sqrt {140RT}$ = 590 $J^{1/2} mol^{-1/2}$. The molar mass $M$ in grams is given in the options. Take the values of $\\sqrt {10/M}$ for each gas as given there.)",
+  "options": [
+   {
+    "id": "A",
+    "text": "Neon $\\left( {M = 20,\\sqrt {{{10} \\over {20}}}  = {7 \\over {10}}} \\right)$"
+   },
+   {
+    "id": "B",
+    "text": "Nitrogen $\\left( {M = 28,\\sqrt {{{10} \\over {28}}}  = {3 \\over 5}} \\right)$"
+   },
+   {
+    "id": "C",
+    "text": "Oxygen $\\left( {M = 32,\\sqrt {{{10} \\over {32}}}  = {9 \\over {16}}} \\right)$"
+   },
+   {
+    "id": "D",
+    "text": "Argon $\\left( {M = 36,\\sqrt {{{10} \\over {36}}}  = {{17} \\over {32}}} \\right)$"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Minimum length $= {\\lambda  \\over 4} \\Rightarrow \\lambda  = 4l$<br/><br/>Now, v = f $\\lambda$ = (244) $\\times$ 4 $\\times$ l <br/><br/>as l = 0.350 $\\pm$ 0.005<br/><br/>$\\Rightarrow$ v lies between 336.7 m/s to 346.5 m/s<br/><br/>Now, $v = \\sqrt {{{\\gamma RT} \\over {M \\times {{10}^{ - 3}}}}}$, here M is molecular mass in gram $= \\sqrt {100\\gamma RT}  \\times \\sqrt {{{10} \\over m}}$.<br/><br/>For monoatomic gas,<br/><br/>$\\gamma$ = 1.67<br/><br/>$\\Rightarrow$ $v = 640 \\times \\sqrt {{{10} \\over m}}$<br/><br/>For diatomic gas,<br/><br/>$\\gamma  = 1.4 \\Rightarrow v = 590 \\times \\sqrt {{{10} \\over m}}$<br/><br/>$\\therefore$ ${v_{Ne}} = 640 \\times {7 \\over {10}} = 448$ m/s<br/><br/>${v_{Ar}} = 640 \\times {{17} \\over {32}} = 340$ m/s<br/><br/>${v_{{O_2}}} = 590 \\times {9 \\over {16}}=331.8$ m/s<br/><br/>${v_{{N_2}}} = 590 \\times {3 \\over 5} = 354$ m/s<br/><br/>$\\therefore$ Only possible answer is Argon.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "ulbGmZh0T43KcyaH": {
+  "id": "ulbGmZh0T43KcyaH",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2014-paper-1-offline",
+  "paperTitle": "JEE Advanced 2014 Paper 1 Offline",
+  "year": 2014,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Capacitor",
+  "chapterId": "capacitor",
+  "chapterGroup": "electricity",
+  "unit": "Electricity",
+  "topic": "Capacitors with Dielectric",
+  "topicId": "capacitors-with-dielectric",
+  "concept": "Capacitors with Dielectric",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "A parallel plate capacitor has a dielectric slab of dielectric constant $K$ between its plates that covers $1/3$ of the area of its plates, as shown in the figure. The total capacitance of the capacitor is $C$ while that of the portion with dielectric in between is ${C_1}.$ When the capacitor is charged, the plate area covered by the dielectric gets charge ${Q_1}$ and the rest of the area gets charge ${Q_2}.$ The electric field in the dielectric is ${E_1}$ and that in the other portion is ${E_2}.$ Choose the correct option/ options, ignoring edge effects. \n<br><br> <img src=\"img/5648cc997215df0d5c02.webp\">",
+  "options": [
+   {
+    "id": "A",
+    "text": "${{{E_1}} \\over {{E_2}}} = 1$ "
+   },
+   {
+    "id": "B",
+    "text": "${{{E_1}} \\over {{E_2}}} = {1 \\over K}$ "
+   },
+   {
+    "id": "C",
+    "text": "${{{Q_1}} \\over {{Q_2}}} = {3 \\over K}$ "
+   },
+   {
+    "id": "D",
+    "text": "${C \\over {{C_1}}} = {{2 + K} \\over K}$ "
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p><img src=\"img/3c82b60e5d036668860b.webp\"></p>\n<p>Let A be area of each plate and d is the distance between the plates.</p>\n<p>The given capacitor is equivalent to two capacitors in parallel with capacitances</p>\n<p>${C_1} = {{K{\\varepsilon _0}(A/3)} \\over d} = {{K{\\varepsilon _0}A} \\over {3d}}$</p>\n<p>${C_2} = {{{\\varepsilon _0}(2A/3)} \\over d} = {{2{\\varepsilon _0}A} \\over {3d}}$</p>\n<p>$\\therefore$ $C = {C_1} + {C_2}$</p>\n<p>$= {{K{\\varepsilon _0}A} \\over {3d}} + {{2{\\varepsilon _0}A} \\over {3d}} = {{{\\varepsilon _0}A} \\over {3d}}(K + 2)$</p>\n<p>$\\therefore$ ${C \\over {{C_1}}} = {{K + 2} \\over K}$</p>\n<p>Hence, option (d) is correct.</p>\n<p>Let V be potential difference between the plates. Then</p>\n<p>${E_1} = {V \\over d}$ and ${E_2} = {V \\over d}$</p>\n<p>$\\therefore$ ${{{E_1}} \\over {{E_2}}} = 1$</p>\n<p>Hence, option (a) is correct and option (b) is incorrect.</p>\n<p>${Q_1} = {C_1}V = {{K{\\varepsilon _0}A} \\over {3d}}V$ and ${Q_2} = {C_2}V = {{2{\\varepsilon _0}A} \\over {3d}}V$</p>\n<p>$\\therefore$ ${{{Q_1}} \\over {{Q_2}}} = {K \\over 2}$</p>\n<p>Hence, option (c) is incorrect.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1ky3wobvu": {
+  "id": "1ky3wobvu",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2014-paper-1-offline",
+  "paperTitle": "JEE Advanced 2014 Paper 1 Offline",
+  "year": 2014,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Alternating Current",
+  "chapterId": "alternating-current",
+  "chapterGroup": "electricity",
+  "unit": "Electricity",
+  "topic": "AC Circuits and Power in AC Circuits",
+  "topicId": "ac-circuits-and-power-in-ac-circuits",
+  "concept": "AC Circuits and Power in AC Circuits",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "At time $t$ = 0, terminal A in the circuit shown in the figure is connected to B by a key and an alternating current I(t) = $I_{0}$ cos ($\\omega $t), with $I_{0}$ = 1 A and $\\omega$ = 500 rad $s^{-1}$ starts flowing in it with the initial direction shown in the figure. At $t = {{7\\pi } \\over {6\\omega }}$, the key is switched from B to D. Now onwards only A and D are connected. A total charge $Q$ flows from the battery to charge the capacitor fully. If C = 20 $\\mu $F, R = 10 $\\Omega$ and the battery is ideal with emf of 50 V, identify the correct statement(s).<br><br> <img src=\"img/4c635787fe92e4312e03.webp\">",
+  "options": [
+   {
+    "id": "A",
+    "text": "Magnitude of the maximum charge on the capacitor before $t = {{7\\pi } \\over {6\\omega }}$ is 1 $\\times$ $10^{-3}$ C"
+   },
+   {
+    "id": "B",
+    "text": "The current in the left part of the circuit just before $t = {{7\\pi } \\over {6\\omega }}$ is clockwise"
+   },
+   {
+    "id": "C",
+    "text": "Immediately after A is connected to D, the current in R is 10 A"
+   },
+   {
+    "id": "D",
+    "text": "Q = 2 $\\times$ $10^{-3}$ C"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "The current flowing through the capacitor and its charge are given by<br/><br/>$i = {i_0}\\cos \\omega t$, .... (1)<br/><br/>$Q = \\int {idt = \\int {{i_0}\\cos \\omega t\\,dt = {{{i_0}} \\over \\omega }\\sin \\omega t + k} }$ $= {{{i_0}} \\over \\omega }\\sin \\omega t$, ...... (2)<br/><br/>where we have used the initial condition, Q = 0 at t = 0, to get the integration constant k = 0. The charge attains the maximum value $Q_{max}$ at t = $\\pi$ / (2$\\omega$),<br/><br/>$Q_{max}$ = $i_{0}$/$\\omega$ = 1/500 = 2 $\\times$ $10^{-3}$ C.<br/><br/>The key is switched from B to D at the time $t$ = 7$\\pi$/6$\\omega$. Substitute t = 7$\\pi$/6$\\omega$ in equations (1) and (2) to get current and charge<br/><br/>i = $i_{0}$ cos(7$\\pi$/6) = cos($\\pi$ + $\\pi$/6) = $-$ cos($\\pi$/6)<br/><br/>$=  - \\sqrt 3 /2$ A,<br/><br/>$Q_{i}$ = ($i_{0}$/$\\omega$) sin(7$\\pi$/6) = 2 $\\times$ $10^{-3}$ sin($\\pi$ + $\\pi$/6)<br/><br/>= $-$ 1 $\\times$ $10^{-3}$ C.<br/><br/>Note that negative sign in i indicates the counterclockwise direction of current and negative sign in $Q_{i}$ indicates the negative charge on the upper plate.<br/><br/>The potential across the capacitor is ${V_C} = {{{Q_i}} \\over C} =  - {{1 \\times {{10}^{ - 3}}} \\over {20 \\times {{10}^{ - 6}}}}$ = $-$ 50 V (upper plate at lower potential). Immediately after A is connected to D, the potential across the resistor is $V_{R}$ = 100 V and hence the current through it is i = $V_{R}$/R = 100/10 = 10 A (counterclockwise). The potential across the capacitor when it is fully charged is equal to the battery emf. Thus, the charge on the capacitor in fully charged condition is<br/><br/>$Q_{f}$ = V/C = 50/(20 $\\times$ $10^{-6}$) = 1 $\\times$ $10^{-3}$ C.<br/><br/>The sign of $Q_{f}$ indicates the positive charge on the upper plate. Hence, charge that flows through the battery is<br/><br/>Q = $Q_{f}$ $-$ $Q_{i}$ = 1 $\\times$ $10^{-3}$ $-$ ($-$ 1 $\\times$ $10^{-3}$) = 2 $\\times$ $10^{-3}$ C.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1ky3xwu86": {
+  "id": "1ky3xwu86",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2014-paper-1-offline",
+  "paperTitle": "JEE Advanced 2014 Paper 1 Offline",
+  "year": 2014,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Properties of Matter",
+  "chapterId": "properties-of-matter",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Mechanical Properties of Solids",
+  "topicId": "mechanical-properties-of-solids",
+  "concept": "Mechanical Properties of Solids",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Heater of an electric kettle is made of a wire of length $L$ and diameter d. It takes 4 minutes to raise the temperature of  $0.5\\text{ kg}$ water by 40 K. This heater is replaced by a new heater having two wires of the same material, each of length $L$ and diameter 2d. The way these wires are connected is given in the options. How much time in minutes will it take to raise the temperature of the same amount of water by 40 K?",
+  "options": [
+   {
+    "id": "A",
+    "text": "4, if wires are in parallel"
+   },
+   {
+    "id": "B",
+    "text": "2, if wires are in series"
+   },
+   {
+    "id": "C",
+    "text": "1, if wires are in series"
+   },
+   {
+    "id": "D",
+    "text": "0.5, if wires are in parallel"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Resistance of initially given kettle<br/><br/>$R = \\rho {l \\over A}$<br/><br/>$= \\rho {L \\over {\\pi {{(d/2)}^2}}} = {{4\\rho L} \\over {\\pi {d^2}}}$<br/><br/>Resistance of two replaced kettles<br/><br/>${R_1} = {{\\rho L} \\over {\\pi {d^2}}}$ and <br/><br/>${R_2} = {{\\rho L} \\over {\\pi {d^2}}}$<br/><br/>So, ${R_1} = {R_2} = {R \\over 4}$<br/><br/>If wires are in parallel then equivalent resistance<br/><br/>${R_P} = {{{R_1}{R_2}} \\over {{R_1} + {R_2}}} = {R \\over 8}$ ....... (1)<br/><br/>If wires are in series then equivalent resistance<br/><br/>${R_S} = {R_1} + {R_2} = {R \\over 2}$ ..... (2)<br/><br/>Let V be the applied voltage, m = 0.5 kg be the mass of the water, and S be the specific heat of the water. Initially, the heat produced by a resistance $R_{1}$ in time $t$_{1} = 4 min is $V^{2}t_{1}$/$R_{1}$. This heat is used to raise the temperature of the water by $\\Delta $T = 40 K. Thus,<br/><br/>${V^2}{t_1}/{R_1} = mS\\Delta T$. ....... (3)<br/><br/>Let $t_{s}$ and $t_{p}$ be the time taken to raise the temperature of same amount of water by $\\Delta $T when the resistances are connected in series and parallel. Thus,<br/><br/>${V^2}{t_s}/{R_s} = mS\\Delta T$ ....... (4)<br/><br/>${V^2}{t_p}/{R_p} = mS\\Delta T$ ....... (5)<br/><br/>Divide equation (4) by (3) and use the equation (1) to get ${t_s} = {{{R_s}} \\over {{R_1}}}{t_1} = {1 \\over 2} \\times 4 = 2$ min. Similarly, divide equation (5) by (3) and use the equation (2) to get ${t_p} = {{{R_p}} \\over {{R_1}}}{t_1} = {1 \\over 8} \\times 4 = 0.5$ min.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1ky3ynbr8": {
+  "id": "1ky3ynbr8",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2014-paper-1-offline",
+  "paperTitle": "JEE Advanced 2014 Paper 1 Offline",
+  "year": 2014,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Geometrical Optics",
+  "chapterId": "geometrical-optics",
+  "chapterGroup": "optics",
+  "unit": "Optics",
+  "topic": "Lenses",
+  "topicId": "lenses",
+  "concept": "Lenses",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<img src=\"img/7be4d8e50ace5d3d66d1.webp\"> <br>A transparent thin film of uniform thickness and refractive index $n_{1}$ = 1.4 is coated on the convex spherical surface of radius $R$ at one end of a long solid glass cylinder of refractive index $n_{2}$ = 1.5, as shown in the figure. Rays of light parallel to the axis of the cylinder traversing through the film from air to glass get focused at distance $f$_{1} from the film, while rays of light traversing from glass to air get focused at distance $f$_{2} from the film. Then",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\left| {{f_1}} \\right| = 3R$"
+   },
+   {
+    "id": "B",
+    "text": "$\\left| {{f_1}} \\right| = 2.8R$"
+   },
+   {
+    "id": "C",
+    "text": "$\\left| {{f_2}} \\right| = 2R$"
+   },
+   {
+    "id": "D",
+    "text": "$\\left| {{f_2}} \\right| = 1.4R$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "As the film has $R_{1}$ = $R_{2}$ = R (say), its focal length <br><br>${1 \\over f} = ({n_1} - 1)\\left( {{1 \\over R} - {1 \\over R}} \\right)$<br><br> <img src=\"img/ca8df5eff2d310cc62af.webp\"> <br>${1 \\over f} = 0$ or $f = \\infty$. It will not cause refraction.<br><br>Refraction will take place at air and glass cylinder. Given u = $\\infty$<br><br>$- {{{n_1}} \\over u} + {{{n_2}} \\over v} = {{{n_2} - {n_1}} \\over R}$<br><br>$- {{{n_1}} \\over \\infty } + {1.5 \\over {{f_1}}} = {{1.5 - 1} \\over R}$ or ${f_1} = 3R$<br><br>For glass-air refraction, we have<br><br>$- {{{n_2}} \\over u} + {{{n_1}} \\over v} = {{{n_1} - {n_2}} \\over R}$<br><br>$- {{{n_2}} \\over \\infty } + {1 \\over {{b_2}}} = {{1 - 1.5} \\over R}$<br><br>or ${f_2} =  - 2R$ or $\\left| {{f_2}} \\right| = 2R$.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ }
+}

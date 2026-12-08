@@ -1,0 +1,1082 @@
+{
+ "BTPanyBwA1gOTteP": {
+  "id": "BTPanyBwA1gOTteP",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2012-paper-2-offline",
+  "paperTitle": "IIT-JEE 2012 Paper 2 Offline",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Probability",
+  "chapterId": "probability",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Conditional Probability and Multiplication Theorem",
+  "topicId": "conditional-probability-and-multiplication-theorem",
+  "concept": "Conditional Probability and Multiplication Theorem",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let $X$ and $Y$ be two events such that $P\\left( {X|Y} \\right) = {1 \\over 2},$ $P\\left( {Y|X} \\right) = {1 \\over 3}$ and $P\\left( {X \\cap Y} \\right) = {1 \\over 6}.$ Which of the following is (are) correct ?",
+  "options": [
+   {
+    "id": "A",
+    "text": "$P\\left( {X \\cup Y} \\right) = {2 \\over 3}$ "
+   },
+   {
+    "id": "B",
+    "text": "$X$ and $Y$ are independent "
+   },
+   {
+    "id": "C",
+    "text": "$X$ and $Y$ are not independent  "
+   },
+   {
+    "id": "D",
+    "text": "$P\\left( {{X^c} \\cap Y} \\right) = {1 \\over 3}$ "
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Let's analyze the given conditions and evaluate which options are correct.</p>\n\n<p>Given:</p>\n\n<ol>\n<li>$P(X|Y) = \\frac{1}{2}$</li><br>\n<li>$P(Y|X) = \\frac{1}{3}$</li><br>\n<li>$P(X \\cap Y) = \\frac{1}{6}$</li>\n</ol>\n<p>Now, let's proceed step by step through each option.</p>\n\n<p><strong>Option A:</strong> $P(X \\cup Y) = \\frac{2}{3}$</p>\n\n<p>We can use the formula for the union of two events:</p>\n\n<p>$P(X \\cup Y) = P(X) + P(Y) - P(X \\cap Y)$</p>\n\n<p>To find $P(X)$ and $P(Y)$, we use the definitions of conditional probability:</p>\n\n<p>$P(X|Y) = \\frac{P(X \\cap Y)}{P(Y)}$</p>\n\n<p>$\\frac{1}{2} = \\frac{\\frac{1}{6}}{P(Y)}$</p>\n\n<p>$P(Y) = \\frac{1}{6} \\times 2 = \\frac{1}{3}$</p>\n\n<p>Similarly,</p>\n\n<p>$P(Y|X) = \\frac{P(X \\cap Y)}{P(X)}$</p>\n\n<p>$\\frac{1}{3} = \\frac{\\frac{1}{6}}{P(X)}$</p>\n\n<p>$P(X) = \\frac{1}{6} \\times 3 = \\frac{1}{2}$</p>\n\n<p>Now, substituting these values into the union formula:</p>\n\n<p>$P(X \\cup Y) = \\frac{1}{2} + \\frac{1}{3} - \\frac{1}{6}$</p>\n\n<p>To add these fractions, we need a common denominator. The common denominator is 6:</p>\n\n<p>$P(X \\cup Y) = \\frac{3}{6} + \\frac{2}{6} - \\frac{1}{6} = \\frac{4}{6} = \\frac{2}{3}$</p>\n\n<p>Hence, <strong>Option A is correct</strong>.</p>\n\n<p><strong>Option B:</strong> $X$ and $Y$ are independent</p>\n\n<p>For two events $X$ and $Y$ to be independent, the following condition should hold:</p>\n\n<p>$P(X \\cap Y) = P(X) \\times P(Y)$</p>\n\n<p>We already found that:</p>\n\n<p>$P(X) = \\frac{1}{2}$</p>\n\n<p>$P(Y) = \\frac{1}{3}$</p>\n\n<p>$P(X \\cap Y) = \\frac{1}{6}$</p>\n\n<p>Checking the independence condition:</p>\n\n<p>$P(X) \\times P(Y) = \\frac{1}{2} \\times \\frac{1}{3} = \\frac{1}{6}$</p>\n\n<p>Since this is equal to $P(X \\cap Y)$, $X$ and $Y$ are indeed independent.</p>\n\n<p>Hence, <strong>Option B is correct</strong>.</p>\n\n<p><strong>Option C:</strong> $X$ and $Y$ are not independent</p>\n\n<p>From the previous analysis, we have shown that $X$ and $Y$ are independent.</p>\n\n<p>Hence, <strong>Option C is not correct</strong>.</p>\n\n<p><strong>Option D:</strong> $P((X^c) \\cap Y) = \\frac{1}{3}$</p>\n\n<p>To find $P((X^c) \\cap Y)$, we use the fact that:</p>\n\n<p>$P(Y) = P((X \\cap Y) \\cup (X^c \\cap Y))$</p>\n\n<p>Since $(X \\cap Y)$ and $(X^c \\cap Y)$ are disjoint events, we can write:</p>\n\n<p>$P(Y) = P(X \\cap Y) + P(X^c \\cap Y)$</p>\n\n<p>Given:</p>\n\n<p>$P(Y) = \\frac{1}{3}$</p>\n\n<p>$P(X \\cap Y) = \\frac{1}{6}$</p>\n\n<p>Substituting these,</p>\n\n<p>$\\frac{1}{3} = \\frac{1}{6} + P(X^c \\cap Y)$</p>\n\n<p>Solving for $P(X^c \\cap Y)$:</p>\n\n<p>$P(X^c \\cap Y) = \\frac{1}{3} - \\frac{1}{6} = \\frac{2}{6} - \\frac{1}{6} = \\frac{1}{6}$</p>\n\n<p>This contradicts Option D, as it says $\\frac{1}{3}$.</p>\n\n<p>Hence, <strong>Option D is not correct</strong>.</p>\n\n<p>In conclusion:</p>\n\n<p><strong>Option A and Option B are correct.</strong></p>\n\n<p><strong>Option C and Option D are not correct.</strong></p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "HPjVCyibQqixM1Q6": {
+  "id": "HPjVCyibQqixM1Q6",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2012-paper-2-offline",
+  "paperTitle": "IIT-JEE 2012 Paper 2 Offline",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Probability",
+  "chapterId": "probability",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Conditional Probability and Multiplication Theorem",
+  "topicId": "conditional-probability-and-multiplication-theorem",
+  "concept": "Conditional Probability and Multiplication Theorem",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Four fair dice ${D_1,}$ ${D_2,}$ ${D_3}$ and ${D_4}$ ; each having six faces numbered $1, 2, 3, 4, 5$ and $6$ are rolled simultaneously. The probability that ${D_4}$ shows a number appearing on one of ${D_1},$ ${D_2}$ and ${D_3}$ is",
+  "options": [
+   {
+    "id": "A",
+    "text": "${{91} \\over {216}}$ "
+   },
+   {
+    "id": "B",
+    "text": "${{108} \\over {216}}$"
+   },
+   {
+    "id": "C",
+    "text": "${{125} \\over {216}}$"
+   },
+   {
+    "id": "D",
+    "text": "${{127} \\over {216}}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>For the given condition, the sample space $=6^4$</p>\n<p>For favourable condition</p>\n<p>Case I : For $D_4$ there are ${ }^6 C_1$ way. Now, it appears on any one of $D_1, D_2, D_3$ i.e. ${ }^3 C_1 \\cdot 1$, for other two there are $5 \\times 5$ ways.</p>\n<p>$\\Rightarrow{ }^6 \\mathrm{C}_1 \\cdot{ }^3 \\mathrm{C}_1 \\cdot 1 \\cdot 5^2=450 \\text { Ways }$</p>\n<p>Case II : For $\\mathrm{D}_4$ there are ${ }^6 \\mathrm{C}_1$ ways. Now, it appears on any two of $D_1, D_2, D_3$ i.e. ${ }^3 \\mathrm{C}_2 .1 .1$, for other one there are 5 ways.</p>\n<p>$\\Rightarrow{ }^6 \\mathrm{C}_1 \\cdot{ }^3 \\mathrm{C}_2 \\cdot 1^2 \\cdot 5=90 \\text { Ways }$</p>\n<p>Case III : For $\\mathrm{D}_4$ there are ${ }^6 \\mathrm{C}_1$ ways. Now, it appears on all i.e. $1^3$.</p>\n<p>$\\Rightarrow{ }^6 \\mathrm{C}_1 \\cdot 1^3=6$</p>\n<p>Total number of favourable cases</p>\n<p>$\\begin{aligned} & =450+90+6 \\\\ & =546 \\text { ways } \\end{aligned}$</p>\n<p>Thus, Probability $=\\frac{546}{6^4}=\\frac{91}{216}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l24wgr4v": {
+  "id": "1l24wgr4v",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2012-paper-2-offline",
+  "paperTitle": "IIT-JEE 2012 Paper 2 Offline",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Quadratic Equation and Inequalities",
+  "chapterId": "quadratic-equation-and-inequalities",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Relation Between Roots and Coefficients",
+  "topicId": "relation-between-roots-and-coefficients",
+  "concept": "Relation Between Roots and Coefficients",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $\\alpha$(a) and $\\beta$(a) be the roots of the equation $(\\root 3 \\of {1 + a}  - 1){x^2} + (\\sqrt {1 + a}  - 1)x + (\\root 6 \\of {1 + a}  - 1) = 0$ where $a >  - 1$. Then $\\mathop {\\lim }\\limits_{a \\to {0^ + }} \\alpha (a)$ and $\\mathop {\\lim }\\limits_{a \\to {0^ + }} \\beta (a)$ are</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$- {5 \\over 2}$"
+   },
+   {
+    "id": "B",
+    "text": "$- {1 \\over 2}$"
+   },
+   {
+    "id": "C",
+    "text": "$- {7 \\over 2}$"
+   },
+   {
+    "id": "D",
+    "text": "$- {9 \\over 2}$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Let a + 1 = $t^{6}$. Thus, when a $\\to$ 0, t $\\to$ 1.</p>\n<p>$\\therefore$ $({t^2} - 1){x^2} + ({t^3} - 1)x + (t - 1) = 0$</p>\n<p>$\\Rightarrow (t - 1)\\{ (t + 1){x^2} + ({t^2} + t + 1)x + 1\\}  = 0$,</p>\n<p>as t $\\to$ 1</p>\n<p>$2{x^2} + 3x + 1 = 0$</p>\n<p>$\\Rightarrow 2{x^2} + 2x + x + 1 = 0$</p>\n<p>$\\Rightarrow (2x + 1)(x + 1) = 0$</p>\n<p>Thus, x = $-$1, $-$1/2</p>\n<p>or, $\\mathop {\\lim }\\limits_{a \\to {0^ + }} \\alpha (a) =  - {1 \\over 2}$</p>\n<p>and $\\mathop {\\lim }\\limits_{a \\to {0^ + }} \\beta (a) =  - 1$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "FUimmXPitzm9AEY0": {
+  "id": "FUimmXPitzm9AEY0",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2012-paper-2-offline",
+  "paperTitle": "IIT-JEE 2012 Paper 2 Offline",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Circle",
+  "chapterId": "circle",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Tangent and Normal",
+  "topicId": "tangent-and-normal",
+  "concept": "Tangent and Normal",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "A tangent PT is drawn to the circle ${x^2}\\, + {y^2} = 4$ at the point P $\\left( {\\sqrt 3 ,1} \\right)$. A straight line L, perpendicular to PT is a tangent to the circle ${(x - 3)^2}$ + ${y^2}$ = 1.\n<p> A possible equation of L is </p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "${x - \\sqrt 3 \\,y = 1}$ "
+   },
+   {
+    "id": "B",
+    "text": "${x + \\sqrt 3 \\,y = 1}$"
+   },
+   {
+    "id": "C",
+    "text": "${x - \\sqrt 3 \\,y = -1}$"
+   },
+   {
+    "id": "D",
+    "text": "${x + \\sqrt 3 \\,y = 5}$ "
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Equation of tangent PT of the circle $x^2+y^2=4$ at $\\mathrm{P}(\\sqrt{3}, 1)$ is</p>\n<p>$\\Rightarrow \\quad \\sqrt{3} x+y=4$</p>\n<p>Given, L is a line perpendicular to PT</p>\n<p>$\\therefore \\quad \\mathrm{L} \\equiv x-\\sqrt{3} y=\\lambda$</p>\n<p>Also given L is the tangent of circle</p>\n<p>$(x-3)^2+y^2=1$</p>\n<p>$\\begin{array}{ll} \\Rightarrow & 1=\\frac{|3-\\sqrt{3} \\cdot 0-\\lambda|}{\\sqrt{1^2+(-\\sqrt{3})^2}} \\\\ \\Rightarrow & |3-\\lambda|=2 \\\\ \\Rightarrow & 3-\\lambda= \\pm 2 \\\\ \\Rightarrow & \\lambda=1,5 \\end{array}$</p>\n<p>Hence, the possible equation of line L are $x-\\sqrt{3} y=1$ and $x-\\sqrt{3} y=5$.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "Ltyt0bLaplzmripE": {
+  "id": "Ltyt0bLaplzmripE",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2012-paper-2-offline",
+  "paperTitle": "IIT-JEE 2012 Paper 2 Offline",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Circle",
+  "chapterId": "circle",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Number of Common Tangents and Position of Two Circle",
+  "topicId": "number-of-common-tangents-and-position-of-two-circle",
+  "concept": "Number of Common Tangents and Position of Two Circle",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "A tangent PT is drawn to the circle ${x^2}\\, + {y^2} = 4$ at the point P $\\left( {\\sqrt 3 ,1} \\right)$. A straight line L, perpendicular to PT is a tangent to the circle ${(x - 3)^2}$ + ${y^2}$ = 1\n<p> A common tangent of the two circles is </p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "x = 4"
+   },
+   {
+    "id": "B",
+    "text": "y = 2"
+   },
+   {
+    "id": "C",
+    "text": "${x + \\sqrt 3 \\,y = 4}$"
+   },
+   {
+    "id": "D",
+    "text": "${x +2 \\sqrt 2 \\,y = 6}$"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>The equation of tangent of the circle $x^2+y^2=4$ is $y=m x \\pm 2 \\sqrt{1+m^2}\\quad \\text{.... (i)}$</p>\n<p>Let $y=m x \\pm 2 \\sqrt{1+m^2}$ also touches $(x-3)^2+ y^2=1$</p>\n<p>$\\Rightarrow(x-3)^2+\\left(m x \\pm 2 \\sqrt{1+m^2}\\right)^2=1$</p>\n<p>$\\Rightarrow x^2-6 x+9+m^2 x^2+4\\left(1+m^2\\right) \\pm 4 m \\sqrt{1+m^2} x=1$</p>\n<p>$\\Rightarrow\\left(1+m^2\\right) x^2+\\left(-6 \\pm 4 m \\sqrt{1+m^2}\\right) x+4\\left(m^2+3\\right)=0$</p>\n<p>Apply</p>\n<p>$\\begin{aligned} & \\quad \\left(-6 \\pm 4 m \\sqrt{1+m^2}\\right)^2-4\\left(1+m^2\\right) \\cdot 4\\left(m^2+3\\right)=0 \\\\ \\Rightarrow \\quad & 36+16 m^2\\left(1+m^2\\right) \\pm 48 m \\sqrt{1+m^2} \\\\ & \\quad -16\\left(m^4+4 m^2+3\\right)=0 \\\\ \\Rightarrow \\quad & 4 m^2+1= \\pm 4 m \\sqrt{1+m^2} \\end{aligned}$</p>\n<p>On squaring both side</p>\n<p>$\\begin{array}{rlrl} \\Rightarrow & 16 m^4+1+8 m^2 =16 m^2+16 m^4 \\\\ \\Rightarrow & m^2 =\\frac{1}{8} \\\\ \\Rightarrow & m = \\pm \\frac{1}{2 \\sqrt{2}} \\end{array}$</p>\n<p>$\\begin{array}{ll} \\text { Put } & m= \\pm \\frac{1}{2 \\sqrt{2}} \\text { in the equation (i) } \\\\ \\Rightarrow & y= \\pm \\frac{x}{2 \\sqrt{2}} \\pm \\frac{6}{2 \\sqrt{2}} \\\\ \\Rightarrow & 2 \\sqrt{2} y= \\pm x \\pm 6 \\end{array}$</p>\n<p>Hence, the equation of common tangent of given circles are $2 \\sqrt{2} y=-x+6,2 \\sqrt{2} y=x+6, 2 \\sqrt{2} y=-x-6$ and $2 \\sqrt{2} y=x-6$.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "ANQeNwIm3HJ3Hu0e": {
+  "id": "ANQeNwIm3HJ3Hu0e",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2012-paper-2-offline",
+  "paperTitle": "IIT-JEE 2012 Paper 2 Offline",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "3D Geometry",
+  "chapterId": "3d-geometry",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Lines and Plane",
+  "topicId": "lines-and-plane",
+  "concept": "Lines and Plane",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "The equation of a plane passing through the line of intersection of the planes $x+2y+3z=2$ and $x-y+z=3$ and at a distance ${2 \\over {\\sqrt 3 }}$ from the point $(3, 1, -1)$ is ",
+  "options": [
+   {
+    "id": "A",
+    "text": "$5x-11y+z=17$"
+   },
+   {
+    "id": "B",
+    "text": "$\\sqrt 2 x + y = 3\\sqrt 2  - 1$ "
+   },
+   {
+    "id": "C",
+    "text": "$x + y + z = \\sqrt 3$ "
+   },
+   {
+    "id": "D",
+    "text": "$x - \\sqrt 2 y = 1 - \\sqrt 2$ "
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>The equation of plane passing through the intersection of planes $x+2 y+3 z-2=0$ and $x-y+z-3=0$ is</p>\n<p>$\\begin{aligned} & \\Rightarrow(x+2 y+3 z-2)+\\lambda(x-y+z-3)=0 \\\\ & \\Rightarrow(\\lambda+1) x+(-\\lambda+2) y+(\\lambda+3) z-(3 \\lambda+2)=0 \\quad \\text{... (i)} \\end{aligned}$</p>\n<p>$\\text { Given, the distance from }(3,1,-1) \\text { is } \\frac{2}{\\sqrt{3}}$</p>\n<p>$\\begin{aligned} & \\Rightarrow \\frac{2}{\\sqrt{3}}=\\frac{|3(\\lambda+1)+1 \\cdot(-\\lambda+2)-1 \\cdot(\\lambda+3)-(3 \\lambda+2)|}{\\sqrt{(\\lambda+1)^2+(-\\lambda+2)^2+(\\lambda+3)^2}} \\\\ & \\Rightarrow \\frac{2}{\\sqrt{3}}=\\frac{|-2 \\lambda|}{\\sqrt{3 \\lambda^2+4 \\lambda+14}} \\\\ & \\Rightarrow 2 \\sqrt{3 \\lambda^2+4 \\lambda+14}=2|\\lambda| \\sqrt{3} \\\\ & \\Rightarrow \\sqrt{3 x^2+4 \\lambda+14}=\\sqrt{3}|\\lambda| \\end{aligned}$</p>\n<p>On squaring both side</p>\n<p>$\\begin{aligned} & \\Rightarrow 3 \\lambda^2+4 \\lambda+14=3 \\lambda^2 \\\\ & \\Rightarrow \\lambda=-\\frac{7}{2} \\end{aligned}$</p>\n<p>Put $\\lambda=-\\frac{7}{2}$ in the equation (i)</p>\n<p>$\\begin{aligned} & \\Rightarrow\\left(-\\frac{7}{2}+1\\right) x+\\left(\\frac{7}{2}+2\\right) y+\\left(-\\frac{7}{2}+3\\right) z  +\\frac{21}{2}-2=0 \\\\ & \\Rightarrow \\frac{-5}{2} x+\\frac{11}{2} y-\\frac{1}{2} z+\\frac{17}{2}=0 \\\\ & \\Rightarrow \\quad 5 x-11 y+z=17 \\\\ \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "PTkdEVtGNbNzRPcc": {
+  "id": "PTkdEVtGNbNzRPcc",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2012-paper-2-offline",
+  "paperTitle": "IIT-JEE 2012 Paper 2 Offline",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "3D Geometry",
+  "chapterId": "3d-geometry",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Lines and Plane",
+  "topicId": "lines-and-plane",
+  "concept": "Lines and Plane",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "If the straight lines $\\,{{x - 1} \\over 2} = {{y + 1} \\over k} = {z \\over 2}$ and ${{x + 1} \\over 5} = {{y + 1} \\over 2} = {z \\over k}$ are coplanar, then the plane (s) containing these two lines is (are) ",
+  "options": [
+   {
+    "id": "A",
+    "text": "$y+2z=-1$ "
+   },
+   {
+    "id": "B",
+    "text": "$y+z=-1$"
+   },
+   {
+    "id": "C",
+    "text": "$y-z=-1$"
+   },
+   {
+    "id": "D",
+    "text": "$y-2z=-1$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Given, the lines $\\frac{x-1}{2}=\\frac{y+1}{k}=\\frac{z}{2}$ and $\\frac{x+1}{5}=\\frac{y+1}{2}=\\frac{z}{k}$ are coplanar.</p>\n<p><img src=\"img/0d001782433bba7e55a7.webp\"></p>\n<p>Apply the scalar triple product of $(2 \\hat{i}+k \\hat{j}+2 \\hat{k}),(5 \\hat{i}+2 \\hat{j}+k \\hat{k})$ and $(-2 \\hat{i}+0 \\hat{j}+0 \\hat{k})$ is zero.</p>\n<p>$\\begin{aligned} & \\Rightarrow\\left|\\begin{array}{ccc}\n-2 & 0 & 0 \\\\ 2 & k & 2 \\\\ 5 & 2 & k \\end{array}\\right|=0 \\\\ & \\Rightarrow-2\\left(k^2-4\\right)=0 \\\\ & \\Rightarrow \\quad k= \\pm 2 \\\\ \\end{aligned}$</p>\n<p>For the equation of plane containing given lines, apply scalar triple product of $(x-1) \\hat{i}+(y+1) \\hat{j}+z \\hat{k}, 2 \\hat{i}$ and $2 \\hat{i}+k \\hat{j}+2 \\hat{k}$ is zero.</p>\n<p>$\\begin{array}{lrl} \\Rightarrow & \\left|\\begin{array}{ccc} x-1 & y+1 & z \\\\\n-2 & 0 & 0 \\\\ 2 & \\pm 2 & 2 \\end{array}\\right|=0 \\\\ \\Rightarrow & 4(y+1)-2 k z=0 \\\\ \\Rightarrow & 2(y+1)-( \\pm 2) z=0 \\\\ \\Rightarrow & y+1 \\mp z=0 \\\\ \\Rightarrow & y-z+1=0, y+z+1=0 \\end{array}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l24wt7w2": {
+  "id": "1l24wt7w2",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2012-paper-2-offline",
+  "paperTitle": "IIT-JEE 2012 Paper 2 Offline",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Limits, Continuity and Differentiability",
+  "chapterId": "limits-continuity-and-differentiability",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Continuity",
+  "topicId": "continuity",
+  "concept": "Continuity",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>For every integer n, let $a_{n}$ and $b_{n}$ be real numbers. Let function f : R $\\to$ R be given by</p>\n<p>$f(x) = \\left\\{ {\\matrix{    {{a_n} + \\sin \\pi x,} & {for\\,x \\in [2n,2n + 1]}  \\cr     {{b_n} + \\cos \\pi x,} & {for\\,x \\in (2n - 1,2n)}  \\cr   } } \\right.$, for all integers n. If f is continuous, then which of the following hold(s) for all n ?</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$a_{n - 1}$ $-$ $b_{n - 1}$ = 0"
+   },
+   {
+    "id": "B",
+    "text": "$a_{n}$ $-$ $b_{n}$ = 1"
+   },
+   {
+    "id": "C",
+    "text": "$a_{n}$ $-$ $b_{n + 1}$ = 1"
+   },
+   {
+    "id": "D",
+    "text": "$a_{n - 1}$ $-$ $b_{n}$ = $-$1"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>We have at the points x = 2n</p>\n<p>f(2n) = $a_{n}$ + sin2n$\\pi$ = $a_{n}$</p>\n<p>Also for the L.H.L., we have</p>\n<p>L.H.L. = $\\mathop {\\lim }\\limits_{h \\to 0} ({b_n} + \\cos \\pi (2n - h)) = {b_{n + 1}}$</p>\n<p>R.H.L. = $\\mathop {\\lim }\\limits_{h \\to 0} ({a_n} + \\sin \\pi (2n + h)) = {a_n}$</p>\n<p>For continuity ${b_{n + 1}} = {a_n}$</p>\n<p>Again at $x = 2n + 1$</p>\n<p>L.H.L. = $\\mathop {\\lim }\\limits_{h \\to 0} ({a_n} + \\sin (\\pi (2n + 1 - h))) = {a_n}$</p>\n<p>R.H.L.  = $\\mathop {\\lim }\\limits_{h \\to 0} ({b_{n + 1}} + \\cos (\\pi (2n + 1) - h)) = {b_{n + 1}} - 1$</p>\n<p>Also, $f(2n + 1) = {a_n}$</p>\n<p>For continuity we require ${b_n} + 1 = {a_n}$ $\\therefore$ ${a_n} - {b_n} = 1$</p>\n<p>Also, ${a_n} = {b_{n + 1}} - 1$ <br/><br/>$\\therefore$ ${a_{n - 1}} - {b_n} =  - 1$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l24x6hjc": {
+  "id": "1l24x6hjc",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2012-paper-2-offline",
+  "paperTitle": "IIT-JEE 2012 Paper 2 Offline",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Functions",
+  "chapterId": "functions",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Functional Equations",
+  "topicId": "functional-equations",
+  "concept": "Functional Equations",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $f:( - 1,1) \\to R$ be such that $f(\\cos 4\\theta ) = {2 \\over {2 - {{\\sec }^2}\\theta }}$ for $\\theta  \\in \\left( {0,{\\pi  \\over 4}} \\right) \\cup \\left( {{\\pi  \\over 4},{\\pi  \\over 2}} \\right)$. Then the value(s) of $f\\left( {{1 \\over 3}} \\right)$ is(are)</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$1 - \\sqrt {{3 \\over 2}}$"
+   },
+   {
+    "id": "B",
+    "text": "$1 + \\sqrt {{3 \\over 2}}$"
+   },
+   {
+    "id": "C",
+    "text": "$1 - \\sqrt {{2 \\over 3}}$"
+   },
+   {
+    "id": "D",
+    "text": "$1 + \\sqrt {{2 \\over 3}}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$f(\\cos 4\\theta ) = {2 \\over {2 - {{\\sec }^2}\\theta }}$</p>\n<p>Let $\\cos 4\\theta  = t$</p>\n<p>$\\Rightarrow 2{\\cos ^2}2\\theta  - 1 = t \\Rightarrow {\\cos ^2}2\\theta  = {2 \\over 3}$</p>\n<p>For $t = {1 \\over 3}$ we have ${\\cos ^2}2\\theta  = {2 \\over 3}$</p>\n<p>$\\cos 2\\theta  = \\sqrt {{2 \\over 3}}$ or $\\cos 2\\theta  =  - \\sqrt {{2 \\over 3}}$</p>\n<p>$f(\\cos 4\\theta ) = {2 \\over {2 - {1 \\over {{{\\cos }^2}\\theta }}}} = {{2{{\\cos }^2}\\theta } \\over {2{{\\cos }^2}\\theta  - 1}} = {{1 + \\cos 2\\theta } \\over {\\cos 2\\theta }} = 1 + {1 \\over {\\cos 2\\theta }}$</p>\n<p>Hence, $f\\left( {{1 \\over 3}} \\right) = 1 + \\sqrt {{3 \\over 2}}$ or $1 - \\sqrt {{3 \\over 2}}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "eh0X92nOWiaPhkER": {
+  "id": "eh0X92nOWiaPhkER",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2012-paper-2-offline",
+  "paperTitle": "IIT-JEE 2012 Paper 2 Offline",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Sequences and Series",
+  "chapterId": "sequences-and-series",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Harmonic Progression (H.P)",
+  "topicId": "harmonic-progression-h-p",
+  "concept": "Harmonic Progression (H.P)",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let ${a_1},{a_2},{a_3},.....$ be in harmonic progression with ${a_1} = 5$ and ${a_{20}} = 25.$ The least positive integer $n$ for which ${a_n} < 0$ is ",
+  "options": [
+   {
+    "id": "A",
+    "text": "22 "
+   },
+   {
+    "id": "B",
+    "text": "23 "
+   },
+   {
+    "id": "C",
+    "text": "24 "
+   },
+   {
+    "id": "D",
+    "text": "25 "
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Given: $a_1=5$ and $a_{20}=25$</p>\n<p>Also given, $a_1, a_2, a_3, \\ldots \\ldots \\ldots$ are in H.P.</p>\n<p>$\\Rightarrow \\frac{1}{a_1}, \\frac{1}{a_2}, \\frac{1}{a_3}, \\ldots \\ldots \\ldots$ are in A.P.</p>\n<p>Let D be the common difference of above A. P.</p>\n<p>$\\begin{array}{ll} \\therefore & \\frac{1}{a_{20}}=\\frac{1}{a_1}+(20-1) d \\\\ \\Rightarrow & \\frac{1}{25}=\\frac{1}{5}+19 d \\\\ \\Rightarrow & d=\\frac{-4}{475} \\end{array}$</p>\n<p>$\\begin{aligned} & \\text { Now, } \\quad \\frac{1}{a_n}=\\frac{1}{a_1}+(n-1) d \\\\ & \\Rightarrow \\quad \\frac{1}{a_n}=\\frac{1}{5}+(n-1) \\cdot\\left(\\frac{-4}{475}\\right) \\\\ & \\Rightarrow \\quad \\frac{1}{a_n}=\\frac{95-4 n+4}{475} \\\\ & \\Rightarrow \\quad a_n=\\frac{475}{99-4 n} \\\\ \\end{aligned}$</p>\n<p>Apply $\\quad a_n<0$</p>\n<p>$\\Rightarrow \\quad \\frac{475}{99-4 n}<0$</p>\n<p>The least positive integral value of $n$ is 25 which satisfy the above condition.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "GQoOEHfW5J6KKNWU": {
+  "id": "GQoOEHfW5J6KKNWU",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2012-paper-2-offline",
+  "paperTitle": "IIT-JEE 2012 Paper 2 Offline",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Properties of Triangle",
+  "chapterId": "properties-of-triangle",
+  "chapterGroup": "trigonometry",
+  "unit": "Trigonometry",
+  "topic": "Area of Triangle",
+  "topicId": "area-of-triangle",
+  "concept": "Area of Triangle",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let $PQR$ be a triangle of area $\\Delta$ with $a=2$, $b = {7 \\over 2}$ and $c = {5 \\over 2}$; where $a, b,$ and $c$ are the lengths of the sides of the triangle opposite to the angles at $P.Q$ and $R$ respectively. Then ${{2\\sin P - \\sin 2P} \\over {2\\sin P + \\sin 2P}}$ equals. ",
+  "options": [
+   {
+    "id": "A",
+    "text": "${3 \\over {4\\Delta }}$ "
+   },
+   {
+    "id": "B",
+    "text": "${45 \\over {4\\Delta }}$"
+   },
+   {
+    "id": "C",
+    "text": "${\\left( {{3 \\over {4\\Delta }}} \\right)^2}$ "
+   },
+   {
+    "id": "D",
+    "text": "${\\left( {{45 \\over {4\\Delta }}} \\right)^2}$"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Given, $\\Delta$ be the area of $\\triangle \\mathrm{PQR}$ of side length</p>\n<p>$\\begin{gathered} a=2, b=\\frac{7}{2} \\text { and } c=\\frac{5}{2} \\\\ \\Rightarrow s=\\frac{a+b+c}{2}=\\frac{2+\\frac{7}{2}+\\frac{5}{2}}{2}=4 \\end{gathered}$</p>\n<p>$\\begin{aligned} \\text { Now, } & \\frac{2 \\sin \\mathrm{P}-\\sin 2 \\mathrm{P}}{2 \\sin \\mathrm{P}+\\sin 2 \\mathrm{P}} \\\\ &=\\frac{2 \\sin \\mathrm{P}-2 \\sin \\mathrm{P} \\cdot \\cos \\mathrm{P}}{2 \\sin \\mathrm{P}+2 \\sin \\mathrm{P} \\cdot \\cos \\mathrm{P}} \\\\ & \\quad(\\sin 2 \\theta=2 \\sin \\theta \\cdot \\cos \\theta) \\end{aligned}$</p>\n<p>$\\begin{aligned} & =\\frac{1-\\cos \\mathrm{P}}{1+\\cos \\mathrm{P}} \\\\ & =\\frac{1-\\left(1-2 \\sin ^2 \\frac{\\mathrm{P}}{2}\\right)}{1+\\left(2 \\cos ^2 \\frac{\\mathrm{P}}{2}-1\\right)} \\\\ & \\quad\\left(\\cos 2 \\theta=2 \\cos ^2 \\theta-1=1-2 \\sin ^2 \\theta\\right) \\\\ & =\\tan ^2 \\frac{\\mathrm{P}}{2} \\\\ & =\\left(\\sqrt{\\left.\\frac{(s-b)(s-c)}{s(s-a)}\\right)^2}\\right. \\\\ & =\\left(\\frac{(s-b)(s-c)}{\\sqrt{s(s-a)(s-b)(s-c)}}\\right)^2 \\end{aligned}$</p>\n<p>$\\begin{aligned} & =\\left(\\frac{(s-b)(s-c)}{\\Delta}\\right)^2 \\\\ & \\therefore \\quad(\\Delta=\\sqrt{s(s-a)(s-b)(s-c)}) \\\\ & =\\frac{\\left(4-\\frac{7}{2}\\right)^2\\left(4-\\frac{5}{2}\\right)^2}{\\Delta^2} \\\\ & =\\frac{9}{16 \\Delta^2} \\\\ & =\\left(\\frac{3}{4 \\Delta}\\right)^2 \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l24w32n7": {
+  "id": "1l24w32n7",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2012-paper-2-offline",
+  "paperTitle": "IIT-JEE 2012 Paper 2 Offline",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Matrices and Determinants",
+  "chapterId": "matrices-and-determinants",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Transpose of a Matrix",
+  "topicId": "transpose-of-a-matrix",
+  "concept": "Transpose of a Matrix",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>If P is a 3 $\\times$ 3 matrix such that $P^{T}$ = 2P + I, where $P^{T}$ is the transpose of P and I is the 3 $\\times$ 3 identity matrix, then there exists a column matrix $X = \\left[ {\\matrix{    x  \\cr     y  \\cr     z  \\cr   } } \\right] \\ne \\left[ {\\matrix{    0  \\cr     0  \\cr     0  \\cr   } } \\right]$ such that</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$PX = \\left[ {\\matrix{    0  \\cr     0  \\cr     0  \\cr   } } \\right]$"
+   },
+   {
+    "id": "B",
+    "text": "PX = X"
+   },
+   {
+    "id": "C",
+    "text": "PX = 2X"
+   },
+   {
+    "id": "D",
+    "text": "PX = $-$X"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>We have ${P^T} = 2P + I$</p>\n<p>We get ${P^T} - 2P = I$ ..... (i)</p>\n<p>Taking transpose, we have ${({P^T} - 2P)^T} = {I^T}$</p>\n<p>$\\Rightarrow P - 2{P^T} = I$ ..... (ii)</p>\n<p>From (i) and (ii) on eliminating $P^{T}$ we have</p>\n<p>$- 4P + P = 3I \\Rightarrow P =  - I$ $\\therefore$ $P + I = 0$</p>\n<p>Thus, $(P + 1)X = 0 \\Rightarrow PX =  - X$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l24wyv5c": {
+  "id": "1l24wyv5c",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2012-paper-2-offline",
+  "paperTitle": "IIT-JEE 2012 Paper 2 Offline",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Matrices and Determinants",
+  "chapterId": "matrices-and-determinants",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Adjoint of a Matrix",
+  "topicId": "adjoint-of-a-matrix",
+  "concept": "Adjoint of a Matrix",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>If the ad joint of a 3 $\\times$ 3 matrix P is $\\left[ {\\matrix{    1 & 4 & 4  \\cr     2 & 1 & 7  \\cr     1 & 1 & 3  \\cr   } } \\right]$, then the possible value(s) of the determinant of P is(are)</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$-$2"
+   },
+   {
+    "id": "B",
+    "text": "$-$1"
+   },
+   {
+    "id": "C",
+    "text": "1"
+   },
+   {
+    "id": "D",
+    "text": "2"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Concept Involved If $\\left| {{A_{n \\times n}}} \\right| = \\Delta$, then $\\left| {adj\\,A} \\right| = {\\Delta ^{n - 1}}$</p>\n<p>Here, ${P_{3 \\times 3}} = \\left[ {\\matrix{    1 & 4 & 4  \\cr     2 & 1 & 7  \\cr     1 & 1 & 3  \\cr   } } \\right]$</p>\n<p>$\\Rightarrow \\left| {adj\\,P} \\right| = {\\left| P \\right|^2}$</p>\n<p>$\\therefore$ $\\left| {adj\\,P} \\right| = \\left| {\\matrix{    1 & 4 & 4  \\cr     2 & 1 & 7  \\cr     1 & 1 & 3  \\cr   } } \\right|$</p>\n<p>$= 1(3 - 7) - 4(6 - 7) + 4(2 - 1)$</p>\n<p>$=  - 4 + 4 + 4 = 4$</p>\n<p>$\\Rightarrow \\left| P \\right| =  \\pm \\,2$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "GHH8MH02WXDaVEqj": {
+  "id": "GHH8MH02WXDaVEqj",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2012-paper-2-offline",
+  "paperTitle": "IIT-JEE 2012 Paper 2 Offline",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Definite Integration",
+  "chapterId": "definite-integration",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Properties of Definite Integration",
+  "topicId": "properties-of-definite-integration",
+  "concept": "Properties of Definite Integration",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "The value of the integral $\\int\\limits_{ - \\pi /2}^{\\pi /2} {\\left( {{x^2} + 1n{{\\pi  + x} \\over {\\pi  - x}}} \\right)\\cos xdx}$ is ",
+  "options": [
+   {
+    "id": "A",
+    "text": "$0$"
+   },
+   {
+    "id": "B",
+    "text": "${{{\\pi ^2}} \\over 2} - 4$ "
+   },
+   {
+    "id": "C",
+    "text": "${{{\\pi ^2}} \\over 2} + 4$"
+   },
+   {
+    "id": "D",
+    "text": "${{{\\pi ^2}} \\over 2}$ "
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>We know the property</p>\n<p>$\\begin{aligned} & \\int_{-a}^a f(x) d x \\\\ & =\\left\\{\\begin{array}{cc} 2 \\int_0^a f(x) d x, & \\text { when } f(x) \\text { is an even function } \\\\ 0, & \\text { when } f(x) \\text { is an odd function } \\end{array}\\right. \\end{aligned}$</p>\n<p>Let, $\\mathrm{I}=\\int_{\\frac{-\\pi}{2}}^{\\frac{\\pi}{2}}\\left(x^2+\\ln \\left(\\frac{\\pi+x}{\\pi-x}\\right)\\right) \\cos x \\cdot d x$</p>\n<p>$\\Rightarrow \\mathrm{I}=\\int_{\\frac{-\\pi}{2}}^{\\frac{\\pi}{2}} x^2 \\cdot \\cos x d x+\\int_{\\frac{-\\pi}{2}}^{\\frac{\\pi}{2}} \\cos x \\cdot \\ln \\left(\\frac{\\pi+x}{\\pi-x}\\right) d x$</p>\n<p>Here, $x^2 \\cos x$ is an even function and $\\cos x \\cdot \\ln \\left(\\frac{\\pi+x}{\\pi-x}\\right)$ is an odd function.</p>\n<p>$\\begin{aligned} & \\therefore \\mathrm{I}=2 \\int_0^{\\frac{\\pi}{2}} x^2 \\cos x d x+0 \\\\ & \\Rightarrow \\mathrm{I}=2\\left[\\left(\\sin x \\cdot x^2\\right)_0^{\\frac{\\pi}{2}}-\\int_0^{\\frac{\\pi}{2}} 2 x \\sin x \\cdot d x\\right] \\\\ & \\Rightarrow \\mathrm{I}=\\frac{\\pi^2}{2}-4 \\int_0^{\\frac{\\pi}{2}} x \\sin x \\cdot d x \\\\ & \\Rightarrow \\mathrm{I}=\\frac{\\pi^2}{2}-4\\left[(x(-\\cos x))_0^{\\frac{\\pi}{2}}-\\int_0^{\\frac{\\pi}{2}} 1 \\cdot(-\\cos x) d x\\right] \\\\ & \\Rightarrow \\mathrm{I}=\\frac{\\pi^2}{2}-4 \\int_0^{\\frac{\\pi}{2}} \\cos x d x \\\\ & \\Rightarrow \\mathrm{I}=\\frac{\\pi^2}{2}-4[\\sin x]_0^{\\frac{\\pi}{2}} \\\\ & \\Rightarrow \\mathrm{I}=\\frac{\\pi^2}{2}-4 \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "TYB4fTZOUaReT8PK": {
+  "id": "TYB4fTZOUaReT8PK",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2012-paper-2-offline",
+  "paperTitle": "IIT-JEE 2012 Paper 2 Offline",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Vector Algebra",
+  "chapterId": "vector-algebra",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Vector or Cross Product of Two Vectors and Its Applications",
+  "topicId": "vector-or-cross-product-of-two-vectors-and-its-applications",
+  "concept": "Vector or Cross Product of Two Vectors and Its Applications",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "If  $\\overrightarrow a$ and $\\overrightarrow b$ are vectors such that $\\left| {\\overrightarrow a  + \\overrightarrow b } \\right| = \\sqrt {29}$ and $\\,\\overrightarrow a  \\times \\left( {2\\widehat i + 3\\widehat j + 4\\widehat k} \\right) = \\left( {2\\widehat i + 3\\widehat j + 4\\widehat k} \\right) \\times \\widehat b,$ then a possible value of $\\left( {\\overrightarrow a  + \\overrightarrow b } \\right).\\left( { - 7\\widehat i + 2\\widehat j + 3\\widehat k} \\right)$ is ",
+  "options": [
+   {
+    "id": "A",
+    "text": "$0$ "
+   },
+   {
+    "id": "B",
+    "text": "$3$"
+   },
+   {
+    "id": "C",
+    "text": "$4$ "
+   },
+   {
+    "id": "D",
+    "text": "$8$"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$\\begin{aligned} & \\text { Given, } \\vec{a} \\times(2 \\hat{i}+3 \\hat{j}+4 \\hat{k})=(2 \\hat{i}+3 \\hat{j}+4 \\hat{k}) \\times \\vec{b} \\\\ & \\begin{aligned} & \\Rightarrow \\vec{a} \\times(2 \\hat{i}+3 \\hat{j}+4 \\hat{k})-(2 \\hat{i}+3 \\hat{j}+4 \\hat{k}) \\times \\vec{b}=0 \\\\ & \\Rightarrow \\vec{a} \\times(2 \\hat{i}+3 \\hat{j}+4 \\hat{k})+\\vec{b} \\times(2 \\hat{i}+3 \\hat{j}+4 \\hat{k})=0 \\\\ & \\therefore(\\overrightarrow{\\mathrm{A}} \\times \\overrightarrow{\\mathrm{B}}=-\\overrightarrow{\\mathrm{B}} \\times \\overrightarrow{\\mathrm{A}}) \\\\ & \\Rightarrow \\quad (\\vec{a}+\\vec{b}) \\times(2 \\hat{i}+3 \\hat{j}+4 \\hat{k})=0 \\end{aligned} \\end{aligned}$</p>\n<p>Hence, $\\vec{a}+\\vec{b}$ is collinear to $2 \\hat{i}+3 \\hat{j}+4 \\hat{k}$</p>\n<p>Let $\\vec{a}+\\vec{b}=\\lambda(2 \\hat{i}+3 \\hat{j}+4 \\hat{k})\\quad \\text{... (i)}$</p>\n<p>$\\begin{array}{l} \\Rightarrow & |\\vec{a}+\\vec{b}|=|\\lambda| \\sqrt{2^2+3^2+4^2} \\\\ \\Rightarrow & \\sqrt{29}=|\\lambda| \\sqrt{29} \\quad \\text { (Given, }|\\vec{a}+\\vec{b}|=\\sqrt{29}) \\\\ \\Rightarrow & |\\lambda|=1 \\\\ \\Rightarrow & |\\lambda|= \\pm 1 \\\\ \\therefore & \\vec{a}+\\vec{b}= \\pm(2 \\hat{i}+3 \\hat{j}+4 \\hat{k}) \\end{array}$</p>\n<p>$\\begin{aligned} \\text { Now, } &(\\vec{a}+\\vec{b}) \\cdot(-7 \\hat{i}+2 \\hat{j}+3 \\hat{k}) \\\\ &= \\pm(2 \\hat{i}+3 \\hat{j}+4 \\hat{k}) \\cdot(-7 \\hat{i}+2 \\hat{j}+3 \\hat{k}) \\\\ &= \\pm(-14+6+12) \\\\ &= \\pm 4 \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "l8tP7y80IGIOx65m": {
+  "id": "l8tP7y80IGIOx65m",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2012-paper-2-offline",
+  "paperTitle": "IIT-JEE 2012 Paper 2 Offline",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Application of Derivatives",
+  "chapterId": "application-of-derivatives",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Monotonicity",
+  "topicId": "monotonicity",
+  "concept": "Monotonicity",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let $f\\left( x \\right) = {\\left( {1 - x} \\right)^2}\\,\\,{\\sin ^2}\\,\\,x + {x^2}$ for all $x \\in IR$ and let \n<br>$g\\left( x \\right) = \\int\\limits_1^x {\\left( {{{2\\left( {t - 1} \\right)} \\over {t + 1}} - In\\,t} \\right)f\\left( t \\right)dt}$ for all $x \\in \\left( {1,\\,\\infty } \\right)$.\n<p>Which of the following is true?</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$g$ is increasing on $\\left( {1,\\infty } \\right)$ "
+   },
+   {
+    "id": "B",
+    "text": "$g$ is decreasing on $\\left( {1,\\infty } \\right)$ "
+   },
+   {
+    "id": "C",
+    "text": "$g$ is increasing on $(1, 2)$ and decreasing on $\\left( {2,\\infty } \\right)$"
+   },
+   {
+    "id": "D",
+    "text": "$g$ is decreasing on $(1, 2)$ and increasing on $\\left( {2,\\infty } \\right)$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Given,</p>\n<p>$\\begin{aligned} g(x) & =\\int_1^x\\left(\\frac{2(t-1)}{t+1}-\\ln t\\right) f(t) d t \\\\ \\text { and } f(x) & =(1-x)^2 \\sin ^2 x+x^2 \\\\ \\Rightarrow g(x) & =\\int_1^x\\left(\\frac{2(t-1)}{t+1}-\\ln t\\right)\\left((1-t)^2 \\sin ^2 t+t^2\\right) d t \\end{aligned}$</p>\n<p>On differentiating the above equation w.r.t. $x$</p>\n<p>$\\begin{aligned} & \\Rightarrow g^{\\prime}(x)=\\left(\\frac{2(x-1)}{x+1}-\\ln x\\right)\\left((1-x)^2 \\sin ^2 x+x^2\\right) \\\\ & \\Rightarrow g^{\\prime}(x)=\\left(2-\\frac{4}{x+1}-\\ln x\\right)\\left((1-x)^2 \\sin ^2 x+x^2\\right) \\end{aligned}$</p>\n<p>Here $(1-x)^2 \\sin ^2 x+x^2>0$ for all $x \\in \\mathrm{R}$</p>\n<p>Now, draw the graph of $y=2-\\frac{4}{x+1}$ and $y=-\\ln x$</p>\n<p>For $x>0$</p>\n<p><img src=\"img/24e3b9357bc60061f9b5.webp\"></p>\n<p>$\\text { Add the graph of } y=-\\ln x \\text { and } y=2-\\frac{4}{x+1}$</p>\n<p><img src=\"img/e0fcd77144b4476520da.webp\"></p>\n<p>$\\Rightarrow g^{\\prime}(x)<0 \\text { for } x \\in(1, \\infty)$</p>\n<p>Hence, $g(x)$ is decreasing function for $x \\in(1, \\infty)$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "6b7NalFdDIS8hJEB": {
+  "id": "6b7NalFdDIS8hJEB",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2012-paper-2-offline",
+  "paperTitle": "IIT-JEE 2012 Paper 2 Offline",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Application of Derivatives",
+  "chapterId": "application-of-derivatives",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Maxima and Minima",
+  "topicId": "maxima-and-minima",
+  "concept": "Maxima and Minima",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let $f\\left( x \\right) = {\\left( {1 - x} \\right)^2}\\,\\,{\\sin ^2}\\,\\,x + {x^2}$ for all $x \\in IR$ and let \n<br>$g\\left( x \\right) = \\int\\limits_1^x {\\left( {{{2\\left( {t - 1} \\right)} \\over {t + 1}} - In\\,t} \\right)f\\left( t \\right)dt}$ for all $x \\in \\left( {1,\\,\\infty } \\right)$.\n<p>Consider the statements:\n<br>$P:$ There exists some $x \\in R$ such that $f\\left( x \\right) + 2x = 2\\left( {1 + {x^2}} \\right)$\n<br>$Q:\\,\\,$  There exists some $x \\in R$ such that $2\\,f\\left( x \\right) + 1 = 2x\\left( {1 + x} \\right)$ \n<br>Then</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "both $P$ and $Q$ are true"
+   },
+   {
+    "id": "B",
+    "text": "$P$ is true and $Q$ is false"
+   },
+   {
+    "id": "C",
+    "text": "$P$ is false and $Q$ is true "
+   },
+   {
+    "id": "D",
+    "text": "both $P$ and $Q$ are false "
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>For statement $P$</p>\n<p>$\\begin{aligned} & f(x)+2 x=2\\left(1+x^2\\right) \\\\ \\Rightarrow & (1-x)^2 \\sin ^2 x+x^2+2 x=2+2 x^2 \\\\ \\Rightarrow & (1-x)^2 \\sin ^2 x=x^2-2 x+1+1 \\\\ \\Rightarrow & (1-x)^2 \\sin ^2 x=(1-x)^2+1 \\\\ \\Rightarrow & -(1-x)^2\\left(1-\\sin ^2 x\\right)=1 \\\\ \\Rightarrow & -\\cos ^2 x=\\frac{1}{(1-x)^2}>0 \\\\ \\Rightarrow & \\cos ^2 x<0 \\end{aligned}$</p>\n<p>Here, no value of $x$ that satisfy the above equation.</p>\n<p>$\\therefore$ Statement P is false</p>\n<p>For Statement Q</p>\n<p>$\\begin{aligned} & 2 f(x)+1=2 x(1+x) \\\\ \\Rightarrow \\quad & 2(1-x)^2 \\sin ^2 x+2 x^2+1=2 x+2 x^2 \\\\ \\Rightarrow \\quad & 2(x-1)^2 \\sin ^2 x=2 x-1 \\\\ \\Rightarrow \\quad & \\sin ^2 x=\\frac{2 x-1}{2(x-1)^2} \\\\ \\Rightarrow \\quad & \\sin ^2 x=\\frac{1}{x-1}+\\frac{1}{2(x-1)^2} \\quad \\text{... (i)} \\end{aligned}$</p>\n<p>$\\begin{aligned} \\text { Let } B(x) & =\\frac{1}{x-1}+\\frac{1}{2(x-1)^2} \\\\ \\Rightarrow \\quad B^{\\prime}(x) & =\\frac{-1}{(x-1)^2}-\\frac{1}{(x-1)^3}=\\frac{-x}{(x-1)^3} \\text { and } \\\\ B^{\\prime \\prime}(x) & =\\frac{2 x+1}{(x-1)^4} \\end{aligned}$</p>\n<p>Hence, $\\mathrm{B}(x)$ is increasing function on $x \\in(0,1)$ and decreasing on $x \\in(-\\infty, 0) \\cup(1, \\infty), \\mathrm{B}^{\\prime \\prime}(x)=0$ at $x=-\\frac{1}{2}$ and $\\mathrm{B}^{\\prime \\prime}(x) \\geq 0$ for $x \\in \\mathrm{R}-\\left\\{\\frac{-1}{2}, 1\\right\\} \\text {. }$</p>\n<p>Draw the graph of the $y=\\sin ^2 x$ and $y=\\frac{1}{x+1}+\\frac{1}{2(x-1)^2}$</p>\n<p><img src=\"img/8cddd22aa07eb5c6e8a3.webp\"></p>\n<p>The graph of $y=\\sin ^2 x$ and $y=\\frac{1}{x+1}+\\frac{1}{2(x-1)^2}$ intersect at some $x$.</p>\n<p>Hence, statement $Q$ is true.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "yuDApgsWo6UEzX9E": {
+  "id": "yuDApgsWo6UEzX9E",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2012-paper-2-offline",
+  "paperTitle": "IIT-JEE 2012 Paper 2 Offline",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Permutations and Combinations",
+  "chapterId": "permutations-and-combinations",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Conditional Permutations",
+  "topicId": "conditional-permutations",
+  "concept": "Conditional Permutations",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let ${{a_n}}$ denote the number of all n-digit positive integers formed  by the digits 0, 1 or both such that no consecutive digits in them are 0.Let ${{b_n}}$ = the number of such n-digit integers ending with digit 1 and ${{c_n}}$ =the number of such n-digit integers ending with digit 0. \n<p> Which of the following is correct? </p> ",
+  "options": [
+   {
+    "id": "A",
+    "text": "${a_{17}} = {a_{16}} + {a_{15}}$ "
+   },
+   {
+    "id": "B",
+    "text": "${c_{17}} \\ne {c_{16}} + {c_{15}}$ "
+   },
+   {
+    "id": "C",
+    "text": "${b_{17}} \\ne {b_{16}} + {c_{16}}$ "
+   },
+   {
+    "id": "D",
+    "text": "${a_{17}} = {c_{17}} + {b_{16}}$ "
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>For $a_n$</p>\n<p>Case I : If the unit digit is 1, and rest $(n-1)$ places are filled as $a_{n-1}$</p>\n<p>$\\mathrm{\\underbrace {1\\underline {} \\,\\underline {} \\,\\underline {} \\,\\underline {...} \\,\\underline {...} \\,\\underline {} }_{(n - 1)\\,places}\\underline 1}$</p>\n<p>Case II : If the unit digit is 0, then tenth place must be 1 and rest $(n-2)$ places are filled as $a_{n-2}$</p>\n<p>$\\mathrm{\\underbrace {1\\underline {} \\,\\underline {} \\,\\underline {} \\,\\underline {} \\,....\\,\\underline {} }_{(n - 2)\\,place}\\underline 1 \\underline 0}$</p>\n<p>$\\begin{aligned} & \\text { Hence, } a_n =a_{n-1}+a_{n-2} \\\\ \\Rightarrow \\quad & a_{17} =a_{16}+a_{15} \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "ONozbc970aybf5BT": {
+  "id": "ONozbc970aybf5BT",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2012-paper-2-offline",
+  "paperTitle": "IIT-JEE 2012 Paper 2 Offline",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Application of Derivatives",
+  "chapterId": "application-of-derivatives",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Maxima and Minima",
+  "topicId": "maxima-and-minima",
+  "concept": "Maxima and Minima",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "If $f\\left( x \\right) = \\int_0^x {{e^{{t^2}}}} \\left( {t - 2} \\right)\\left( {t - 3} \\right)dt$ for all $x \\in \\left( {0,\\infty } \\right),$ then ",
+  "options": [
+   {
+    "id": "A",
+    "text": "$f$ has a local maximum at $x=2$ "
+   },
+   {
+    "id": "B",
+    "text": "$f$ is decreasing on $(2, 3)$ "
+   },
+   {
+    "id": "C",
+    "text": "there exists some $c \\in \\left( {0,\\infty } \\right),$ such that $f'(c)=0$"
+   },
+   {
+    "id": "D",
+    "text": "$f$ has a local minimum at $x=3$ "
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$\\begin{aligned} & \\text { Given, } f(x)=\\int_0^x e^{t^2}(t-2)(t-3) d t, x \\in(0, \\infty) \\\\ & \\Rightarrow \\quad f^{\\prime}(x)=e^{x^2}(x-2)(x-3) \\end{aligned}$</p>\n<p><img src=\"img/a68afcadac9b5d249a38.webp\"></p>\n<p>Here, $f^{\\prime}(x)$ changes its sign $+v e$ to $-v e$ about $x=2$ and $f^{\\prime}(x)$ changes its sign $-v \\mathrm{e}$ to $+v \\mathrm{e}$ about $x=3$</p>\n<p>Hence, $x=2$ is the point of local maxima and $x=3$ is the point of local minima</p>\n<p>$\\because f^{\\prime}(x)<0$ for $x \\in(2,3)$</p>\n<p>$\\therefore f(x)$ is decreasing on $x \\in(2,3)$</p>\n<p>$\\because \\quad f^{\\prime}(x)$ is continuous and differentiable for all $x(0, \\infty)$ and $f^{\\prime}(2)=f^{\\prime}(3)=0$</p>\n<p>$\\therefore$ According to Rolle's theorem, $f^{\\prime \\prime}(c)=0$ must have at least one root $\\in(2,3)$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "gvynjs3yUpVrCYMy": {
+  "id": "gvynjs3yUpVrCYMy",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2012-paper-2-offline",
+  "paperTitle": "IIT-JEE 2012 Paper 2 Offline",
+  "year": 2012,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Permutations and Combinations",
+  "chapterId": "permutations-and-combinations",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Number of Permutations",
+  "topicId": "number-of-permutations",
+  "concept": "Number of Permutations",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let ${{a_n}}$ denote the number of all n-digit positive integers formed  by the digits 0, 1 or both such that no consecutive digits in them are 0.Let ${{b_n}}$ = the number of such n-digit integers ending with digit 1 and ${{c_n}}$ =the number of such n-digit integers ending with digit 0.\n<p> The value of ${{b_6}}$ is </p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "7 "
+   },
+   {
+    "id": "B",
+    "text": "8 "
+   },
+   {
+    "id": "C",
+    "text": "9 "
+   },
+   {
+    "id": "D",
+    "text": "11 "
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Given, $b_n$ denotes the number of $n$-digit integer formed by the digits 0, 1 or both such that $n$-digit integer ending with 1 and no consecutive digits are '0'.</p>\n<p>$\\therefore \\quad b_6=$ six digit number ending with 1.</p>\n<p>Like 1 ........... 1, and rest four places are filled as Case No. (I) : Use four ' 1 '</p>\n<p>$\\text { Case No. (I) : Use four ' } 1 \\text { ' }$</p>\n<p>$\\underline 1 \\underbrace {\\underline 1 \\,\\underline 1 \\,\\underline 1 \\,\\underline 1 }_{}\\underline 1$</p>\n<p>Number of ways = 1</p>\n<p>Case No. (II) : Use three '1' and one '0'</p>\n<p>$\\underline 1 \\underbrace {\\underline 1 \\,\\underline 1 \\,\\underline 1 \\,\\underline 0 }_{}\\underline 1$</p>\n<p>Number of ways $=\\frac{4!}{3!}=4$</p>\n<p>Case No. (III) : Use two '1' and two '0'</p>\n<p>$\\underline 1 \\underbrace {\\underline 1 \\,\\underline 0 \\,\\underline 1 \\,\\underline 0 }_{}\\underline 1$</p>\n<p>or</p>\n<p>$\\underline 1 \\underbrace {\\underline 1 \\,\\underline 1 \\,\\underline 0 \\,\\underline 1 }_{}\\underline 1$</p>\n<p>or</p>\n<p>$\\underline 1 \\underbrace {\\underline 0 \\,\\underline 1 \\,\\underline 1 \\,\\underline 0 }_{}\\underline 1$</p>\n<p>No. of ways = 3</p>\n<p>Hence, $b_6=1+4+3=8$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ }
+}

@@ -12,6 +12,43 @@ import 'katex/dist/katex.min.css'
  * (span protection + golden fixtures); this component exists to prove
  * the bundled-KaTeX path end to end in the shell.
  */
+
+/**
+ * The question bank stores plain-TeX constructs that KaTeX does not implement.
+ * Without them KaTeX gives up on the span and prints the source, so a student
+ * sees raw code. Each macro maps the plain-TeX form onto its LaTeX equivalent;
+ * a macro only fires for a span that uses the command, so maths that already
+ * renders is untouched.
+ */
+const BANK_MACROS: Record<string, string> = {
+  // Plain TeX alignment: \matrix{a & b \cr c & d} → LaTeX matrix rows.
+  '\\matrix': '\\begin{matrix}#1\\end{matrix}',
+  '\\cr': '\\\\',
+  // \buildrel <over> \over <base>: a symbol set above a relation (reaction arrows).
+  '\\buildrel': '\\overset{#1}{#3}',
+  // \root n \of x: plain TeX's n-th root.
+  '\\root': '\\sqrt[#1]{#3}',
+  // Plain TeX glue inside stored array rows; no effect on a typeset formula.
+  '\\hfill': '',
+}
+
+/**
+ * The bank's HTML-to-TeX conversion dropped the space after a command name, so
+ * a Greek letter absorbs the identifier that follows it (\alphax, \lambdat).
+ * KaTeX sees one unknown command and prints the source. Split a known command
+ * from the trailing letters; the rendered maths is the same otherwise.
+ */
+const GREEK = [
+  'alpha', 'beta', 'gamma', 'delta', 'epsilon', 'zeta', 'eta', 'theta',
+  'iota', 'kappa', 'lambda', 'mu', 'nu', 'xi', 'pi', 'rho', 'sigma', 'tau',
+  'upsilon', 'phi', 'chi', 'psi', 'omega',
+]
+const FUSED_COMMAND = new RegExp(`\\\\(${GREEK.join('|')})(?=[A-Za-z])`, 'g')
+
+function splitFusedCommands(tex: string): string {
+  return tex.replace(FUSED_COMMAND, '\\$1 ')
+}
+
 export function Tex({
   tex,
   display = false,
@@ -21,11 +58,12 @@ export function Tex({
 }) {
   const html = useMemo(
     () =>
-      katex.renderToString(tex, {
+      katex.renderToString(splitFusedCommands(tex), {
         displayMode: display,
         throwOnError: false,
         minRuleThickness: 0.06,
         errorColor: 'var(--text-2)',
+        macros: { ...BANK_MACROS },
       }),
     [tex, display],
   )

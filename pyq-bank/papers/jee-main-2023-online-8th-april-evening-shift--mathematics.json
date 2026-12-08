@@ -1,0 +1,1462 @@
+{
+ "1lgyl12p4": {
+  "id": "1lgyl12p4",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2023-online-8th-april-evening-shift",
+  "paperTitle": "JEE Main 2023 (Online) 8th April Evening Shift",
+  "year": 2023,
+  "date": "2023-04-08T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Complex Numbers",
+  "chapterId": "complex-numbers",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Algebra of Complex Numbers",
+  "topicId": "algebra-of-complex-numbers",
+  "concept": "Algebra of Complex Numbers",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p> Let $A=\\left\\{\\theta \\in(0,2 \\pi): \\frac{1+2 i \\sin \\theta}{1-i \\sin \\theta}\\right.$ is purely imaginary $\\}$. Then the sum of the elements in $\\mathrm{A}$ is :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$3 \\pi$"
+   },
+   {
+    "id": "B",
+    "text": "$\\pi$"
+   },
+   {
+    "id": "C",
+    "text": "$2 \\pi$"
+   },
+   {
+    "id": "D",
+    "text": "$4 \\pi$"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "$\\begin{aligned} & \\text { Here, } z=\\frac{1+2 i \\sin \\theta}{1-i \\sin \\theta} \\times \\frac{1+i \\sin \\theta}{1+i \\sin \\theta} \\\\\\\\ & \\frac{1+i \\sin \\theta+2 i \\sin \\theta-2 \\sin ^2 \\theta}{1-i^2 \\sin ^2 \\theta} \\\\\\\\ & =\\frac{\\left(1-2 \\sin ^2 \\theta\\right)+i(3 \\sin \\theta)}{1+\\sin ^2 \\theta} \\end{aligned}$\n<br/><br/>$\\because z$ is purely imaginary, so $\\operatorname{Re} z=0$\n<br/><br/>$\\begin{aligned} & \\Rightarrow \\frac{1-2 \\sin ^2 \\theta}{1+\\sin ^2 \\theta}=0 \\\\\\\\ & \\Rightarrow 2 \\sin ^2 \\theta=1 \\Rightarrow \\sin ^2 \\theta=\\frac{1}{2} \\\\\\\\ & \\Rightarrow \\sin \\theta= \\pm \\frac{1}{\\sqrt{2}} \\end{aligned}$\n<br/><br/>$\\begin{aligned} & \\therefore A=\\left[\\frac{\\pi}{4}, \\frac{3 \\pi}{4}, \\frac{5 \\pi}{4}, \\frac{7 \\pi}{4}\\right] \\because \\theta \\in(0,2 \\pi)\\\\\\\\ & \\therefore \\text { Sum }=\\frac{\\pi+3 \\pi+5 \\pi+7 \\pi}{4}=\\frac{16 \\pi}{4}=4 \\pi \\end{aligned}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lgypzf6s": {
+  "id": "1lgypzf6s",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2023-online-8th-april-evening-shift",
+  "paperTitle": "JEE Main 2023 (Online) 8th April Evening Shift",
+  "year": 2023,
+  "date": "2023-04-08T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Sequences and Series",
+  "chapterId": "sequences-and-series",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Arithmetico-Geometric Progression",
+  "topicId": "arithmetico-geometric-progression",
+  "concept": "Arithmetico-Geometric Progression",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $0 < z < y < x$ be three real numbers such that $\\frac{1}{x}, \\frac{1}{y}, \\frac{1}{z}$ are in an arithmetic progression and $x, \\sqrt{2} y, z$ are in a geometric progression. If $x y+y z+z x=\\frac{3}{\\sqrt{2}} x y z$ , then $3(x+y+z)^{2}$ is equal to ____________.</p>",
+  "options": [],
+  "correct": [],
+  "answer": "150",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 150
+  },
+  "solution": "$\\because \\frac{1}{x}, \\frac{1}{y}, \\frac{1}{z}$ are in A.P.\n<br/><br/>$\\Rightarrow \\frac{1}{x}+\\frac{1}{z}=\\frac{2}{y}$ ........... (i)\n<br/><br/>and $x, \\sqrt{2} y, z$ are in G.P.\n<br/><br/>$\\Rightarrow 2 y^2=x z$ .......... (ii)\n<br/><br/>from (i), $\\frac{2}{y}=\\frac{x+z}{x z}=\\frac{x+z}{2 y^2}$\n<br/><br/>$\\Rightarrow 4 y=x+z$\n<br/><br/>$\\begin{aligned} & \\text { Also, } x y+y z+z x=\\frac{3}{\\sqrt{2}} x y z \\\\\\\\ & y(4 y)+x z=\\frac{3}{\\sqrt{2}}\\left(2 y^2\\right) y \\\\\\\\ & \\Rightarrow 4 y^2+2 y^2=3 \\sqrt{2} y^3 \\\\\\\\ & \\Rightarrow 6 y^2=3 \\sqrt{2} y^3 \\Rightarrow y=\\sqrt{2} \\\\\\\\ & \\therefore 3(x+y+z)^2=3(5 y)^2=3(5 \\sqrt{2})^2 \\\\\\\\ & =150 \\end{aligned}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lgyl2od3": {
+  "id": "1lgyl2od3",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2023-online-8th-april-evening-shift",
+  "paperTitle": "JEE Main 2023 (Online) 8th April Evening Shift",
+  "year": 2023,
+  "date": "2023-04-08T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Sequences and Series",
+  "chapterId": "sequences-and-series",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Summation of Series",
+  "topicId": "summation-of-series",
+  "concept": "Summation of Series",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $\\mathrm{a}_{\\mathrm{n}}$ be the $\\mathrm{n}^{\\text {th }}$ term of the series $5+8+14+23+35+50+\\ldots$ and $\\mathrm{S}_{\\mathrm{n}}=\\sum_\\limits{k=1}^{n} a_{k}$. Then $\\mathrm{S}_{30}-a_{40}$ is equal to :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "11280"
+   },
+   {
+    "id": "B",
+    "text": "11290"
+   },
+   {
+    "id": "C",
+    "text": "11310"
+   },
+   {
+    "id": "D",
+    "text": "11260"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Let $\\mathrm{S}_n=5+8+14+23+\\ldots .+a_n$ \n<br/><br/>and $\\mathrm{S}_n=0+5+8+14+\\ldots .+a_n$ \n<br/><br/>On subtracting, we get\n<br/><br/>$\\begin{aligned} & 0=5+3+6 \\ldots-a_n \\\\\\\\ & \\Rightarrow a_n=5+3+6+9+\\ldots(n-1) \\text { terms } \\\\\\\\ & =5+\\left[\\frac{(n-1)}{2}(6+(n-2) 3)\\right] \\end{aligned}$\n<br/><br/>$\\begin{aligned} & =5+\\left[\\frac{(n-1)}{2}(6+3 n-6)\\right] \\\\\\\\ & =5+\\frac{(n-1)(3 n)}{2} \\\\\\\\ & =\\frac{10+3 n^2-3 n}{2} \\end{aligned}$\n<br/><br/>$\\begin{aligned} & \\text { So, } a_{40}=\\frac{3(40)^2-3(40)+10}{2} \\\\\\\\ & =\\frac{4800-120+10}{2}=2345 \\end{aligned}$\n<br/><br/>$\\begin{aligned} & \\text { Now, } S_n=\\sum_{k=1}^n a_k \\\\\\\\ & \\Rightarrow S_{30}=\\frac{3 \\sum_{n=1}^{30} n^2-3 \\sum_{n=1}^{30} n+10 \\sum_{n=1}^{30} 1}{2} \\\\\\\\ & =\\frac{3 \\times(30)(30+1)(60+1)}{12}-\\frac{3 \\times 30 \\times 31}{4}  +\\frac{10 \\times 30}{2} \\end{aligned}$\n<br/><br/>$\\begin{aligned} & =\\frac{28365-1395+300}{2}=\\frac{27270}{2} \\\\\\\\ & =13635 \\\\\\\\ & \\therefore S_{30}-a_{40}=13635-2345=11290 \\end{aligned}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lgyliytd": {
+  "id": "1lgyliytd",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2023-online-8th-april-evening-shift",
+  "paperTitle": "JEE Main 2023 (Online) 8th April Evening Shift",
+  "year": 2023,
+  "date": "2023-04-08T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Binomial Theorem",
+  "chapterId": "binomial-theorem",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "General Term",
+  "topicId": "general-term",
+  "concept": "General Term",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>The absolute difference of the coefficients of $x^{10}$ and $x^{7}$ in the expansion of $\\left(2 x^{2}+\\frac{1}{2 x}\\right)^{11}$ is equal to :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$11^{3}-11$"
+   },
+   {
+    "id": "B",
+    "text": "$13^{3}-13$"
+   },
+   {
+    "id": "C",
+    "text": "$12^{3}-12$"
+   },
+   {
+    "id": "D",
+    "text": "$10^{3}-10$"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "General term of $\\left(2 x^2+\\frac{1}{2 x}\\right)^{11}$ is :\n<br/><br/>$\\begin{aligned} & \\mathrm{T}_{\\mathrm{r}+1}={ }^{11} \\mathrm{C}_r\\left(2 x^2\\right){ }^{11-r}\\left(\\frac{1}{2 x}\\right)^r \\\\\\\\ & ={ }^{11} \\mathrm{C}_r 2^{11-r} x^{22-2 r} 2^{-r} x^{-r} \\\\\\\\ & ={ }^{11} \\mathrm{C}_r 2^{11-r} x^{22-3 r} \\end{aligned}$\n<br/><br/>Now, $22-2 r=10$ and $22-3 r=7$\n<br/><br/>$\\begin{array}{ll} \\Rightarrow 3 r = \\frac{1}{2} &&& \\Rightarrow 3 r=15 \\\\\\\\ \\Rightarrow r=4 &&& \\Rightarrow r=5 \\end{array}$\n<br/><br/>$\\therefore$ Coeff. of $x^{10}={ }^{11} \\mathrm{C}_4 \\cdot 2^{11-8}={ }^{11} \\mathrm{C}_4 \\times 8$\n<br/><br/>Coeff. of $x^7={ }^{11} C_5 \\cdot 2^{11-10}={ }^{11} C_4 \\times 2$\n<br/><br/>Now, required difference\n<br/><br/>$\\begin{aligned} & ={ }^{11} \\mathrm{C}_4 \\times 8-{ }^{11} \\mathrm{C}_5 \\times 2 \\\\\\\\ & =\\frac{11 \\times 10 \\times 9 \\times 8 \\times 7 !}{4 ! \\times 7 !} \\times 8-\\frac{11 \\times 10 \\times 9 \\times 8 \\times 7 \\times 6 ! \\times 2}{5 ! 6 !} \\end{aligned}$\n<br/><br/>$\\begin{aligned} & =\\frac{11 \\times 10 \\times 9 \\times 8 \\times 8}{24}-\\frac{11 \\times 10 \\times 9 \\times 8 \\times 7 \\times 2}{120} \\\\\\\\ & =11 \\times 10 \\times 8 \\times 3-11 \\times 3 \\times 4 \\times 7 \\\\\\\\ & =11 \\times 3 \\times 4[20-7] \\\\\\\\ & =11 \\times 12 \\times 13=(12-1) \\times 12 \\times(12+1) \\\\\\\\ & =12\\left(12^2-1\\right)=12^3-12 \\end{aligned}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lgyl43d6": {
+  "id": "1lgyl43d6",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2023-online-8th-april-evening-shift",
+  "paperTitle": "JEE Main 2023 (Online) 8th April Evening Shift",
+  "year": 2023,
+  "date": "2023-04-08T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Binomial Theorem",
+  "chapterId": "binomial-theorem",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Divisibility Concept and Remainder Concept",
+  "topicId": "divisibility-concept-and-remainder-concept",
+  "concept": "Divisibility Concept and Remainder Concept",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>$25^{190}-19^{190}-8^{190}+2^{190}$ is divisible by :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "14 but not by 34"
+   },
+   {
+    "id": "B",
+    "text": "neither 14 nor 34"
+   },
+   {
+    "id": "C",
+    "text": "both 14 and 34"
+   },
+   {
+    "id": "D",
+    "text": "34 but not by 14"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "The given expression is divisible by 6 and 17 .\n<br/><br/>Also, $25^{190}-8^{190}$ is not divisible by 7\n<br/><br/>but $19^{190}-2^{190}$ is divisible by 7 ,\n<br/><br/>So, $25^{190}-19^{190}-8^{190}+2^{190}$ is divisible by 34 but not by 14 .",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lgym0ipz": {
+  "id": "1lgym0ipz",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2023-online-8th-april-evening-shift",
+  "paperTitle": "JEE Main 2023 (Online) 8th April Evening Shift",
+  "year": 2023,
+  "date": "2023-04-08T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Parabola",
+  "chapterId": "parabola",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Tangent to Parabola",
+  "topicId": "tangent-to-parabola",
+  "concept": "Tangent to Parabola",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $\\mathrm{A}(0,1), \\mathrm{B}(1,1)$ and $\\mathrm{C}(1,0)$ be the mid-points of the sides of a triangle with incentre at the point $\\mathrm{D}$. If the focus of the parabola $y^{2}=4 \\mathrm{ax}$ passing through $\\mathrm{D}$ is $(\\alpha+\\beta \\sqrt{2}, 0)$, where $\\alpha$ and $\\beta$ are rational numbers, then $\\frac{\\alpha}{\\beta^{2}}$ is equal to :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{9}{2}$"
+   },
+   {
+    "id": "B",
+    "text": "12"
+   },
+   {
+    "id": "C",
+    "text": "6"
+   },
+   {
+    "id": "D",
+    "text": "8"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<img src=\"img/ba7398ed86f7fc41bb1c.webp\">\n<br><br>$\\begin{aligned} & \\text { So, } \\mathrm{D} \\equiv\\left(\\frac{4}{2+2+2 \\sqrt{2}}, \\frac{4}{2+2+2 \\sqrt{2}}\\right) \\\\\\\\ & \\equiv\\left(\\frac{2}{2+\\sqrt{2}}, \\frac{2}{2+\\sqrt{2}}\\right) \\\\\\\\ & =\\left(\\frac{2}{2+\\sqrt{2}} \\times \\frac{2-\\sqrt{2}}{2-\\sqrt{2}}, \\frac{2}{2+\\sqrt{2}} \\times \\frac{2-\\sqrt{2}}{2-\\sqrt{2}}\\right) \\\\\\\\ & \\equiv(2-\\sqrt{2}, 2-\\sqrt{2}) \\end{aligned}$\n<br><br>$\\begin{aligned} & \\because y^2=4 a x \\\\\\\\ & (2-\\sqrt{2})^2=4 a(2-\\sqrt{2}) \\\\\\\\ & \\Rightarrow 4 a=2-\\sqrt{2} \\Rightarrow a=\\frac{2-\\sqrt{2}}{4} \\\\\\\\ & \\Rightarrow \\frac{1}{2}-\\frac{\\sqrt{2}}{4}=\\alpha+\\beta \\sqrt{2} \\\\\\\\ & \\Rightarrow \\alpha=\\frac{1}{2}, \\beta=\\frac{-1}{4} \\\\\\\\ & \\text { So, } \\frac{\\alpha}{\\beta^2}=\\frac{\\frac{1}{2}}{\\frac{1}{16}}=8 \\end{aligned}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lgypxtlo": {
+  "id": "1lgypxtlo",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2023-online-8th-april-evening-shift",
+  "paperTitle": "JEE Main 2023 (Online) 8th April Evening Shift",
+  "year": 2023,
+  "date": "2023-04-08T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Parabola",
+  "chapterId": "parabola",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Pair of Tangents",
+  "topicId": "pair-of-tangents",
+  "concept": "Pair of Tangents",
+  "type": "integer",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>The ordinates of the points P and $\\mathrm{Q}$ on the parabola with focus $(3,0)$ and directrix $x=-3$ are in the ratio $3: 1$. If $\\mathrm{R}(\\alpha, \\beta)$ is the point of intersection of the tangents to the parabola at $\\mathrm{P}$ and $\\mathrm{Q}$, then $\\frac{\\beta^{2}}{\\alpha}$ is equal to _______________.</p>",
+  "options": [],
+  "correct": [],
+  "answer": "16",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 16
+  },
+  "solution": "$\\begin{aligned} & \\text { Give parabola is : } y^2=12 x \\quad(\\because a=3) \\\\\\\\ & \\text { So, } \\mathrm{P} \\equiv\\left(a t_1^2, 2 a t_1\\right) \\\\\\\\ & \\mathrm{Q} \\equiv\\left(a t_2^2, 2 a t_2\\right) \\\\\\\\ & \\text { So, point } \\mathrm{R}(\\alpha, \\beta) \\equiv\\left(a t_1 t_2, a\\left(t_1+t_2\\right)\\right) \\\\\\\\ & \\equiv((3 t)(3 t), 3(t+3 t))=\\left(9 t^2, 12 t\\right) \\\\\\\\ & \\therefore \\frac{\\beta^2}{\\alpha}=\\frac{144 t^2}{9 t^2}=16 \\end{aligned}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lgylvto4": {
+  "id": "1lgylvto4",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2023-online-8th-april-evening-shift",
+  "paperTitle": "JEE Main 2023 (Online) 8th April Evening Shift",
+  "year": 2023,
+  "date": "2023-04-08T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Matrices and Determinants",
+  "chapterId": "matrices-and-determinants",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Inverse of a Matrix",
+  "topicId": "inverse-of-a-matrix",
+  "concept": "Inverse of a Matrix",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>If $A=\\left[\\begin{array}{cc}1 & 5 \\\\ \\lambda & 10\\end{array}\\right], \\mathrm{A}^{-1}=\\alpha \\mathrm{A}+\\beta \\mathrm{I}$ and $\\alpha+\\beta=-2$, then $4 \\alpha^{2}+\\beta^{2}+\\lambda^{2}$ is equal to :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "12"
+   },
+   {
+    "id": "B",
+    "text": "10"
+   },
+   {
+    "id": "C",
+    "text": "19"
+   },
+   {
+    "id": "D",
+    "text": "14"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "$\\begin{aligned} & \\mathrm{A}=\\left[\\begin{array}{cc} 1 & 5 \\\\ \\lambda & 10 \\end{array}\\right] \\\\\\\\ & \\Rightarrow|\\mathrm{A}-x \\mathrm{I}|=0 \\\\\\\\ & \\Rightarrow\\left|\\begin{array}{cc} 1-x & 5 \\\\ \\lambda & 10-x \\end{array}\\right|=0 \\\\\\\\ & \\Rightarrow(1-x)(10-x)-5 \\lambda=0 \\\\\\\\ & \\Rightarrow 10-11 x+x^2-5 \\lambda=0 \\end{aligned}$\n<br/><br/>Also, $\\Rightarrow \\mathrm{A}^{-1}=\\alpha \\mathrm{A}+\\beta \\mathrm{I}$\n<br/><br/>$\\Rightarrow \\alpha A^2+\\beta A-I=0$\n<br/><br/>and $A^2-11 A+(10-5 \\lambda) I=0$\n<br/><br/>On solving, we get\n<br/><br/>$\\alpha=\\frac{1}{5}, \\beta=-\\frac{11}{5}$\n<br/><br/>$\\begin{aligned} & \\text { So, } 5 \\lambda-10=5 \\Rightarrow \\lambda=3 \\\\\\\\ & \\therefore 4 \\alpha^2+\\beta^2+\\lambda^2 \\\\\\\\ & =4\\left(\\frac{1}{25}\\right)+\\left(\\frac{121}{25}\\right)+9 \\\\\\\\ & =\\frac{125}{25}+9=14 \\end{aligned}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lgym2kp0": {
+  "id": "1lgym2kp0",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2023-online-8th-april-evening-shift",
+  "paperTitle": "JEE Main 2023 (Online) 8th April Evening Shift",
+  "year": 2023,
+  "date": "2023-04-08T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Matrices and Determinants",
+  "chapterId": "matrices-and-determinants",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Solutions of System of Linear Equations in Two or Three Variables using Determinants and Matrices",
+  "topicId": "solutions-of-system-of-linear-equations-in-two-or-three-variables-using-determinants-and-matrices",
+  "concept": "Solutions of System of Linear Equations in Two or Three Variables using Determinants and Matrices",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let S be the set of all values of $\\theta \\in[-\\pi, \\pi]$ for which the system of linear equations</p>\n<p>$x+y+\\sqrt{3} z=0$</p>\n<p>$-x+(\\tan \\theta) y+\\sqrt{7} z=0$</p>\n<p>$x+y+(\\tan \\theta) z=0$</p>\n<p>has non-trivial solution. Then $\\frac{120}{\\pi} \\sum_\\limits{\\theta \\in \\mathrm{s}} \\theta$ is equal to :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "40"
+   },
+   {
+    "id": "B",
+    "text": "30"
+   },
+   {
+    "id": "C",
+    "text": "10"
+   },
+   {
+    "id": "D",
+    "text": "20"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Since, the given system has a non trivial solution,\n<br/><br/>$\\text { So, } \\Delta=0$\n<br/><br/>$\\Rightarrow \\Delta=\\left|\\begin{array}{ccc} 1 & 1 & \\sqrt{3} \\\\\n-1 & \\tan \\theta & \\sqrt{7} \\\\ 1 & 1 & \\tan \\theta \\end{array}\\right|=0$\n<br/><br/>$\\begin{aligned} & \\Rightarrow 1\\left(\\tan ^2 \\theta-\\sqrt{7}\\right)-1(-\\tan \\theta-\\sqrt{7})+\\sqrt{3}(-1-\\tan \\theta)=0 \\\\\\\\ & \\Rightarrow \\tan ^2 \\theta-\\sqrt{7}+\\tan \\theta+\\sqrt{7}-\\sqrt{3}-\\sqrt{3} \\tan \\theta=0 \\\\\\\\ & \\Rightarrow \\tan \\theta(\\tan \\theta-\\sqrt{3})+1(\\tan \\theta-\\sqrt{3})=0 \\\\\\\\ & \\Rightarrow \\tan \\theta=\\sqrt{3} \\text { or } \\tan \\theta=-1 \\\\\\\\ & \\therefore \\theta=\\left\\{\\frac{\\pi}{3}, \\frac{-2 \\pi}{3}, \\frac{-\\pi}{4}, \\frac{3 \\pi}{4}\\right\\} \\\\\\\\ & \\text { So, } \\frac{120}{\\pi} \\sum \\theta=\\frac{120}{\\pi}\\left\\{\\frac{4 \\pi-8 \\pi-3 \\pi+9 \\pi}{12}\\right\\} \\\\\\\\ & =\\frac{120}{\\pi}\\left[\\frac{2 \\pi}{12}\\right]=20 \\end{aligned}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lgyop0gk": {
+  "id": "1lgyop0gk",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2023-online-8th-april-evening-shift",
+  "paperTitle": "JEE Main 2023 (Online) 8th April Evening Shift",
+  "year": 2023,
+  "date": "2023-04-08T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "3D Geometry",
+  "chapterId": "3d-geometry",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Plane in Space",
+  "topicId": "plane-in-space",
+  "concept": "Plane in Space",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $\\mathrm{P}_{1}$ be the plane $3 x-y-7 z=11$ and $\\mathrm{P}_{2}$ be the plane passing through the points $(2,-1,0),(2,0,-1)$, and $(5,1,1)$. If the foot of the perpendicular drawn from the point $(7,4,-1)$ on the line of intersection of the planes $P_{1}$ and $P_{2}$ is $(\\alpha, \\beta, \\gamma)$, then $\\alpha+\\beta+\\gamma$ is equal to ___________.</p>",
+  "options": [],
+  "correct": [],
+  "answer": "11",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 11
+  },
+  "solution": "Equation of plane $\\mathrm{P}_2$ passing through $(2,-1,0),(2,0$, $-1)$ and $(5,1,1)$ is\n<br/><br/>$\\begin{aligned} & \\left|\\begin{array}{ccc} x-5 & y-1 & z-1 \\\\ 3 & 2 & 1 \\\\ 3 & 1 & 2 \\end{array}\\right|=0 \\\\\\\\ & \\Rightarrow(x-5)(4-1)-(y-1)(6-3)+(z-1)(3-6)=0 \\\\\\\\ & \\Rightarrow 3 x-15-3 y+3-3 z+3=0 \\\\\\\\ & \\Rightarrow 3 x-3 y-3 z-9=0 \\\\\\\\ & \\Rightarrow x-y-z=3 .......(i) \\end{aligned}$\n<br/><br/>Now, direction ratios of line of intersection of $P_1$ and $\\mathrm{P}_2$ is\n<br/><br/>$\\begin{aligned} & \\left|\\begin{array}{ccc} \\hat{i} & \\hat{j} & \\hat{k} \\\\ 1 & -1 & -1 \\\\ 3 & -1 & -7 \\end{array}\\right| \\\\\\\\ & =\\hat{i}(7-1)-\\hat{j}(-7+3)+\\hat{k}(-1+3) \\\\\\\\ & =6 \\hat{i}+4 \\hat{j}+2 \\hat{k} \\end{aligned}$\n<br/><br/>At $z=0, x-y=3$ [from (i)]\n<br/><br/>$3 x-y=11$\n<br/><br/>On solving, we get\n<br/><br/>$x=4 \\text { and } y=1$\n<br/><br/>So, equation of line is\n<br/><br/>$\\frac{x-4}{6}=\\frac{y-1}{4}=\\frac{z-2}{6}=k$\n<br/><br/>$\\begin{aligned} & \\therefore(\\alpha, \\beta, \\gamma)=(6 k+4,4 k+1,2 k) \\\\\\\\ & \\Rightarrow(6)(\\alpha-7)+4(\\beta-4)+2(\\gamma+1)=0 \\\\\\\\ & \\Rightarrow 6(6 k+4-7)+4(4 k+1-4)+2(2 k+1)=0 \\\\\\\\ & \\Rightarrow 36 k-18+16 k-12+4 k+4=0 \\\\\\\\ & \\Rightarrow 56 k=26 \\Rightarrow k=\\frac{1}{2} \\\\\\\\ & \\text { So, } \\alpha=7, \\beta=3 \\text { and } \\gamma=1 \\\\\\\\ & \\therefore \\alpha+\\beta+\\gamma=7+3+1=11 \\end{aligned}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lgylgam9": {
+  "id": "1lgylgam9",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2023-online-8th-april-evening-shift",
+  "paperTitle": "JEE Main 2023 (Online) 8th April Evening Shift",
+  "year": 2023,
+  "date": "2023-04-08T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "3D Geometry",
+  "chapterId": "3d-geometry",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Lines and Plane",
+  "topicId": "lines-and-plane",
+  "concept": "Lines and Plane",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>For $\\mathrm{a}, \\mathrm{b} \\in \\mathbb{Z}$ and $|\\mathrm{a}-\\mathrm{b}| \\leq 10$, let the angle between the plane $\\mathrm{P}: \\mathrm{ax}+y-\\mathrm{z}=\\mathrm{b}$ and the line $l: x-1=\\mathrm{a}-y=z+1$ be $\\cos ^{-1}\\left(\\frac{1}{3}\\right)$. If the distance of the point $(6,-6,4)$ from the plane P is $3 \\sqrt{6}$, then $a^{4}+b^{2}$ is equal to :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "48"
+   },
+   {
+    "id": "B",
+    "text": "85"
+   },
+   {
+    "id": "C",
+    "text": "32"
+   },
+   {
+    "id": "D",
+    "text": "25"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "We have, $\\theta=\\cos ^{-1} \\frac{1}{3}$\n<br/><br/>$\\begin{aligned} & \\Rightarrow \\cos \\theta=\\frac{1}{3} \\\\\\\\ & \\therefore \\sin \\theta=\\sqrt{1-\\left(\\frac{1}{3}\\right)^2}=\\sqrt{\\frac{8}{9}}=\\frac{2 \\sqrt{2}}{3} \\end{aligned}$\n<br/><br/>The given plane line and are\n<br/><br/>$a x+y-z=b$\n<br/><br/>$x-1=a-y=z+1$\n<br/><br/>$\\begin{aligned} & \\therefore \\sin \\theta=\\frac{a \\cdot 1+(1)(-1)+(-1)(1)}{\\sqrt{a^2+1^2+1^2} \\sqrt{1^2+1^2+1^2}} \\\\\\\\ & \\Rightarrow \\frac{a-1-1}{\\sqrt{a^2+2} \\sqrt{3}}=\\frac{2 \\sqrt{2}}{3} \\\\\\\\ & \\Rightarrow 3(a-2)=2 \\sqrt{6} \\sqrt{a^2+2} \\\\\\\\ & \\Rightarrow 9\\left(a^2+4-4 a\\right)=24\\left(a^2+2\\right) \\\\\\\\ & \\Rightarrow 9 a^2+36-36 a=24 a^2+48 \\\\\\\\ & \\Rightarrow 15 a^2+36 a+12=0 \\\\\\\\ & \\Rightarrow 5 a^2+12 a+4=0 \\\\\\\\ & \\Rightarrow 5 a^2+10 a+2 a+4=0 \\\\\\\\ & \\Rightarrow 5 a(a+2)+2(a+2)=0 \\\\\\\\ & \\Rightarrow a=\\frac{-2}{5},-2 \\end{aligned}$\n<br/><br/>So, $a=-2$ [$\\because a \\in Z$]\n<br/><br/>Hence, the eqn. of plane is $-2 x+y-z-b=0$\n<br/><br/>$\\begin{aligned} & \\text { Now, } d=\\left|\\frac{-12-6-4-b}{\\sqrt{4+1+1}}\\right|=3 \\sqrt{6} \\\\\\\\ & \\Rightarrow|-(b+22)|=18 \\\\\\\\ & \\Rightarrow b=18-22=-4 \\\\\\\\ & \\therefore a^4+b^2=(-2)^4+(-4)^2 \\\\\\\\ & =16+16=32 \\end{aligned}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lgylmp2h": {
+  "id": "1lgylmp2h",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2023-online-8th-april-evening-shift",
+  "paperTitle": "JEE Main 2023 (Online) 8th April Evening Shift",
+  "year": 2023,
+  "date": "2023-04-08T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "3D Geometry",
+  "chapterId": "3d-geometry",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Lines and Plane",
+  "topicId": "lines-and-plane",
+  "concept": "Lines and Plane",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $\\mathrm{P}$ be the plane passing through the line <br/><br/>$\\frac{x-1}{1}=\\frac{y-2}{-3}=\\frac{z+5}{7}$ and the point $(2,4,-3)$. <br/><br/>If the image of the point $(-1,3,4)$ in the plane P <br/><br/>is $(\\alpha, \\beta, \\gamma)$ then $\\alpha+\\beta+\\gamma$ is equal to :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "10"
+   },
+   {
+    "id": "B",
+    "text": "12"
+   },
+   {
+    "id": "C",
+    "text": "9"
+   },
+   {
+    "id": "D",
+    "text": "11"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Equation of line : $\\frac{x-1}{1}=\\frac{y-2}{-3}=\\frac{z+5}{7}$\n<br><br>Let $B \\equiv(2,4,-3)$\n<br><br><img src=\"img/a0e72fb1c2b83e207cb2.webp\">\n<br>So, $\\overrightarrow{\\mathrm{AB}}=(2-1) \\hat{i}+(4-2) \\hat{j}+(-3+5) \\hat{k}$ <br><br>$=\\hat{i}+2 \\hat{j}+2 \\hat{k}$\n<br><br>$\\begin{aligned} & \\vec{n}=\\left|\\begin{array}{ccc} \\hat{i} & \\hat{j} & \\hat{k} \\\\ 1 & -3 & 7 \\\\ 1 & 2 & 2 \\end{array}\\right|=(-6-14) \\hat{i}-(2-7) \\hat{j}+(2+3) \\hat{k} \\\\\\\\ & =-20 \\hat{i}+5 \\hat{j}+5 \\hat{k} \\\\\\\\ & =-5(4 \\hat{i}-\\hat{j}-\\hat{k}) \\end{aligned}$\n<br><br>$\\therefore$ Equation of plane is :\n<br><br>$4(x-1)+(-1)(y-2)-1(z+5)=0$\n<br><br>$\\begin{aligned} & \\Rightarrow 4 x-4-y+2-z-5=0 \\\\\\\\ & \\Rightarrow 4 x-y-z-7=0 \\end{aligned}$\n<br><br>$\\because$ Image of point $(-1,3,4)$ is $(\\alpha, \\beta, \\gamma)$\n<br><br>$\\begin{aligned} & \\text { So, } \\frac{\\alpha+1}{4}=\\frac{\\beta-3}{-1}=\\frac{\\gamma-4}{-1}=\\frac{-2(-4-3-4-7)}{16+1+1}=2 \\\\\\\\ & \\Rightarrow \\alpha=7, \\beta=1, \\gamma=2 \\\\\\\\ & \\text { So, } \\alpha+\\beta+\\gamma=10 \\end{aligned}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lgylheex": {
+  "id": "1lgylheex",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2023-online-8th-april-evening-shift",
+  "paperTitle": "JEE Main 2023 (Online) 8th April Evening Shift",
+  "year": 2023,
+  "date": "2023-04-08T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Mathematical Reasoning",
+  "chapterId": "mathematical-reasoning",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Logical Connectives",
+  "topicId": "logical-connectives",
+  "concept": "Logical Connectives",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>The negation of $(p \\wedge(\\sim q)) \\vee(\\sim p)$ is equivalent to :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$p \\wedge q$"
+   },
+   {
+    "id": "B",
+    "text": "$p \\wedge(\\sim q)$"
+   },
+   {
+    "id": "C",
+    "text": "$p \\wedge(q \\wedge(\\sim p))$"
+   },
+   {
+    "id": "D",
+    "text": "$p \\vee(q \\vee(\\sim p))$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "$\\begin{aligned} & (p \\wedge(\\sim q)) \\vee(\\sim p) \\\\\\\\ & \\equiv(p \\vee \\sim p) \\wedge(\\sim q \\vee \\sim p) \\\\\\\\ & \\equiv \\mathrm{T} \\wedge(\\sim q \\vee \\sim p) \\\\\\\\ & \\equiv \\sim q \\vee \\sim p \\text { negation } p \\wedge q \\end{aligned}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lgylnv0d": {
+  "id": "1lgylnv0d",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2023-online-8th-april-evening-shift",
+  "paperTitle": "JEE Main 2023 (Online) 8th April Evening Shift",
+  "year": 2023,
+  "date": "2023-04-08T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Permutations and Combinations",
+  "chapterId": "permutations-and-combinations",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Conditional Permutations",
+  "topicId": "conditional-permutations",
+  "concept": "Conditional Permutations",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>If the number of words, with or without meaning, which can be made using all the letters of the word MATHEMATICS in which $\\mathrm{C}$ and $\\mathrm{S}$ do not come together, is $(6 !) \\mathrm{k}$, then $\\mathrm{k}$ is equal to :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "5670"
+   },
+   {
+    "id": "B",
+    "text": "1890"
+   },
+   {
+    "id": "C",
+    "text": "2835"
+   },
+   {
+    "id": "D",
+    "text": "945"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "$\\text { Total number of words }=\\frac{11 !}{2 ! 2 ! 2 !}$\n<br/><br/>Number of words in which $\\mathrm{C}$ and $\\mathrm{S}$ are together\n<br/><br/>$=\\frac{10 !}{2 ! 2 ! 2 !} \\times 2 \\text { ! }$\n<br/><br/>So, required number of words\n<br/><br/>$\\begin{aligned} & =\\frac{11 !}{2 ! 2 ! 2 !}-\\frac{10 !}{2 ! 2 !} \\\\\\\\ & =\\frac{11 \\times 10 !}{2 ! 2 ! 2 !}-\\frac{10 !}{2 ! 2 !} \\\\\\\\ & =\\frac{10 !}{2 ! 2 !}\\left[\\frac{11}{2}-1\\right]=\\frac{10 !}{2 ! 2 !} \\times \\frac{9}{2} \\\\\\\\ & =5670 \\times 6 ! \\\\\\\\ & \\Rightarrow k(6 !)=5670 \\times 6 ! \\\\\\\\ & \\Rightarrow k=5670 \\end{aligned}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lgyq0yd0": {
+  "id": "1lgyq0yd0",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2023-online-8th-april-evening-shift",
+  "paperTitle": "JEE Main 2023 (Online) 8th April Evening Shift",
+  "year": 2023,
+  "date": "2023-04-08T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Differential Equations",
+  "chapterId": "differential-equations",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Linear Differential Equations",
+  "topicId": "linear-differential-equations",
+  "concept": "Linear Differential Equations",
+  "type": "integer",
+  "difficulty": "hard",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let the solution curve $x=x(y), 0 < y < \\frac{\\pi}{2}$, of the differential equation $\\left(\\log _{e}(\\cos y)\\right)^{2} \\cos y \\mathrm{~d} x-\\left(1+3 x \\log _{e}(\\cos y)\\right) \\sin \\mathrm{y} d y=0$ satisfy $x\\left(\\frac{\\pi}{3}\\right)=\\frac{1}{2 \\log _{e} 2}$. If $x\\left(\\frac{\\pi}{6}\\right)=\\frac{1}{\\log _{e} m-\\log _{e} n}$, where $m$ and $n$ are coprime, then $m n$ is equal to __________.</p>",
+  "options": [],
+  "correct": [],
+  "answer": "12",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 12
+  },
+  "solution": "$\\begin{aligned} & (\\cos y)(\\ln (\\cos y))^2 d x=(1+3 x \\ln \\cos y) \\sin y d y \\\\\\\\ & \\Rightarrow \\frac{d x}{d y}=\\frac{(1+3 x \\ln \\cos y) \\sin y}{(\\ln \\cos y)^2 \\cos y} \\\\\\\\ & =\\tan y\\left[\\frac{1}{(\\ln \\cos y)^2}+\\frac{3 x}{\\ln \\cos y}\\right] \\\\\\\\ & \\Rightarrow \\frac{d x}{d y}-\\left(\\frac{3 \\tan y}{\\ln \\cos y}\\right) x=\\frac{\\tan y}{(\\ln \\cos y)^2} \\end{aligned}$\n<br/><br/>Which is a linear differential equation.\n<br/><br/>$\\text { I.F. }=e^{-\\int \\frac{3 \\tan y}{\\ln \\cos y} d y}=(\\ln \\cos y)^3$\n<br/><br/>So, the solution is :\n<br/><br/>$\\begin{aligned} & x \\times(\\ln \\cos y)^3=\\int\\left((\\ln \\cos y)^3 \\times \\frac{\\tan y}{(\\ln \\cos y)^2}\\right) d y \\\\\\\\ & x \\times(\\ln \\cos y)^3=\\frac{-(\\ln \\cos y)^2}{2}+C \\end{aligned}$\n<br/><br/>$\\text { At } y=\\frac{\\pi}{3} \\text {, }$\n<br/><br/>$\\begin{aligned} & \\frac{1}{2 \\ln 2} \\times\\left(\\ln \\left(\\frac{1}{2}\\right)\\right)^3=-\\frac{\\left(\\ln \\left(\\frac{1}{2}\\right)\\right)^2}{2}+C \\\\\\\\ & \\Rightarrow C=0 \\end{aligned}$\n<br/><br/>$\\begin{aligned} & \\text { So, } x \\times \\ln ^3 \\cos y=\\frac{-\\ln ^2 \\cos y}{2} \\\\\\\\ & \\text { At } y=\\frac{\\pi}{6}, x \\times\\left(\\ln \\left(\\frac{\\sqrt{3}}{2}\\right)\\right)^3=-\\frac{1}{2}\\left(\\ln \\left(\\frac{\\sqrt{3}}{2}\\right)\\right)^2 \\\\\\\\ & \\Rightarrow x=-\\frac{1}{2 \\ln \\left(\\frac{\\sqrt{3}}{2}\\right)} \\end{aligned}$\n<br/><br/>$\\begin{aligned} & =-\\frac{1}{2[\\ln \\sqrt{3}-\\ln 2]}=\\frac{-1}{2\\left[\\frac{1}{2} \\ln 3-\\ln 2\\right]} \\\\\\\\ & =\\frac{-1}{2\\left[\\frac{\\ln 3-\\ln 4}{2}\\right]}=\\frac{1}{\\ln 4-\\ln 3} \\\\\\\\ & \\Rightarrow m=4, n=3 \\\\\\\\ & \\Rightarrow m n=12 \\end{aligned}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lgylle5f": {
+  "id": "1lgylle5f",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2023-online-8th-april-evening-shift",
+  "paperTitle": "JEE Main 2023 (Online) 8th April Evening Shift",
+  "year": 2023,
+  "date": "2023-04-08T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Vector Algebra",
+  "chapterId": "vector-algebra",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Vector or Cross Product of Two Vectors and Its Applications",
+  "topicId": "vector-or-cross-product-of-two-vectors-and-its-applications",
+  "concept": "Vector or Cross Product of Two Vectors and Its Applications",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>The area of the quadrilateral $\\mathrm{ABCD}$ with vertices $\\mathrm{A}(2,1,1), \\mathrm{B}(1,2,5), \\mathrm{C}(-2,-3,5)$ and $\\mathrm{D}(1,-6,-7)$ is equal to :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "48"
+   },
+   {
+    "id": "B",
+    "text": "$8 \\sqrt{38}$"
+   },
+   {
+    "id": "C",
+    "text": "54"
+   },
+   {
+    "id": "D",
+    "text": "$9 \\sqrt{38}$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "$\\begin{aligned} & \\text { Here } \\overrightarrow{\\mathrm{AC}}=(-2-2) \\hat{i}+(-3-1) \\hat{j}+(5-1) \\hat{k} \\\\\\\\ & =-4 \\hat{i}-4 \\hat{j}+4 \\hat{k} \\\\\\\\ & \\overrightarrow{\\mathrm{BD}}=(1-1) \\hat{i}+(-6-2) \\hat{j}+(-7-5) \\hat{k} \\\\\\\\ & =-8 \\hat{j}-12 \\hat{k} \\end{aligned}$\n<br/><br/>So, area of quadrilateral $=\\frac{1}{2}| \\overrightarrow{\\mathrm{AC}} \\times \\overrightarrow{\\mathrm{BD}} \\mid$\n<br/><br/>$\\begin{aligned} & =\\frac{1}{2}\\left\\|\\begin{array}{ccc} \\hat{i} & \\hat{j} & \\hat{k} \\\\\n-4 & -4 & 4 \\\\ 0 & -8 & -12 \\end{array}\\right\\| \\\\\\\\ & =\\frac{1}{2}|(48+32) \\hat{i}-(48-0) \\hat{j}+(32-0) \\hat{k}| \\\\\\\\ & =\\frac{1}{2}|80 \\hat{i}-48 \\hat{j}+32 \\hat{k}| \\\\\\\\ & =\\frac{1}{2} 16|15 \\hat{i}-3 \\hat{j}+2 \\hat{k}| \\\\\\\\ & =8 \\sqrt{25+9+4}=8 \\sqrt{38} \\text { sq units. } \\end{aligned}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lgyl6v9x": {
+  "id": "1lgyl6v9x",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2023-online-8th-april-evening-shift",
+  "paperTitle": "JEE Main 2023 (Online) 8th April Evening Shift",
+  "year": 2023,
+  "date": "2023-04-08T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Vector Algebra",
+  "chapterId": "vector-algebra",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Scalar and Vector Triple Product",
+  "topicId": "scalar-and-vector-triple-product",
+  "concept": "Scalar and Vector Triple Product",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let the vectors $\\vec{u}_{1}=\\hat{i}+\\hat{j}+a \\hat{k}, \\vec{u}_{2}=\\hat{i}+b \\hat{j}+\\hat{k}$ and $\\vec{u}_{3}=c \\hat{i}+\\hat{j}+\\hat{k}$ be coplanar. If the vectors $\\vec{v}_{1}=(a+b) \\hat{i}+c \\hat{j}+c \\hat{k}, \\vec{v}_{2}=a \\hat{i}+(b+c) \\hat{j}+a \\hat{k}$ and $\\vec{v}_{3}=b \\hat{i}+b \\hat{j}+(c+a) \\hat{k}$ are also coplanar, then $6(\\mathrm{a}+\\mathrm{b}+\\mathrm{c})$ is equal to :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "12"
+   },
+   {
+    "id": "B",
+    "text": "6"
+   },
+   {
+    "id": "C",
+    "text": "0"
+   },
+   {
+    "id": "D",
+    "text": "4"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Since, $\\vec{u}_1, \\vec{u}_2, \\vec{u}_3$ are coplanar.\n<br/><br/>So, $\\left[\\begin{array}{lll}\\vec{u}_1 & \\vec{u}_2 & \\vec{u}_3\\end{array}\\right]=0$\n<br/><br/>$\\begin{aligned} & \\Rightarrow\\left|\\begin{array}{lll} 1 & 1 & a \\\\ 1 & b & 1 \\\\ c & 1 & 1 \\end{array}\\right|=0 \\\\\\\\ & \\Rightarrow 1(b-1)-1(1-c)+a(1-b c)=0 \\\\\\\\ & \\Rightarrow b-1-1+c+a-a b c=0 \\\\\\\\ & \\Rightarrow a+b+c-2=a b c ........... (i) \\end{aligned}$\n<br/><br/>Also, $\\left[\\begin{array}{lll}\\vec{v}_1 & \\vec{v}_2 & \\vec{v}_3\\end{array}\\right]=0$\n<br/><br/>$\\begin{aligned} & \\Rightarrow\\left|\\begin{array}{ccc} a+b & c & c \\\\ a & b+c & a \\\\ b & b & c+a \\end{array}\\right|=0 \\\\ & \\Rightarrow(a+b)\\left[b c+b a+c^2+c a-a b\\right]-c\\left[a c+a^2-a b\\right] \\\\\\\\ & \\quad+c\\left[a b-b^2-b c\\right]=0 \\end{aligned}$\n<br/><br/>$\\begin{aligned} & \\Rightarrow a b c+a c^2+a^2 c+b^2 c+b c^2+a b c-a c^2-a^2 c \\\\\\\\ & +a b c+a b c-b^2 c-b c^2=0 \\\\\\\\ & \\Rightarrow 4 a b c=0 \\Rightarrow a b c=0 \\\\\\\\ & \\begin{array}{lr} \\text { So, } a+b+c-2=0 [from (i)]\\\\\\\\ \\Rightarrow a+b+c=2 \\end{array} \\\\\\\\ & \\Rightarrow 6(a+b+c)=12 \\end{aligned}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lgykzejb": {
+  "id": "1lgykzejb",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2023-online-8th-april-evening-shift",
+  "paperTitle": "JEE Main 2023 (Online) 8th April Evening Shift",
+  "year": 2023,
+  "date": "2023-04-08T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Circle",
+  "chapterId": "circle",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Tangent and Normal",
+  "topicId": "tangent-and-normal",
+  "concept": "Tangent and Normal",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let O be the origin and OP and OQ be the tangents to the circle $x^2+y^2-6x+4y+8=0$ at the points P and Q on it. If the circumcircle of the triangle OPQ passes through the point $\\left( {\\alpha ,{1 \\over 2}} \\right)$, then a value of $\\alpha$ is :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "1"
+   },
+   {
+    "id": "B",
+    "text": "$-\\frac{1}{2}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{5}{2}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{3}{2}$"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Centre $(3,-2)$\n<br/><br/>Equation of circumcircle is\n<br/><br/>$\\begin{aligned} & x(x-3)+y(y+2)=0 \\\\\\\\ & \\Rightarrow x^2-3 x+y^2+2 y=0 \\end{aligned}$\n<br/><br/>Since $\\left(\\alpha, \\frac{1}{2}\\right)$ is on the circle\n<br/><br/>$\\begin{aligned} & \\text { So } \\alpha^2-3 \\alpha+\\frac{1}{4}+1=0 \\\\\\\\ & \\Rightarrow 4 \\alpha^2-12 \\alpha+5=0 \\\\\\\\ & \\Rightarrow \\alpha=\\frac{12 \\pm \\sqrt{144-80}}{8} \\\\\\\\ & =\\frac{12 \\pm \\sqrt{64}}{8}=\\frac{12 \\pm 8}{8} \\\\\\\\ & \\alpha=\\frac{20}{8}, \\frac{4}{8}=\\frac{5}{2}, \\frac{1}{2} \\end{aligned}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lgyoktep": {
+  "id": "1lgyoktep",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2023-online-8th-april-evening-shift",
+  "paperTitle": "JEE Main 2023 (Online) 8th April Evening Shift",
+  "year": 2023,
+  "date": "2023-04-08T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Definite Integration",
+  "chapterId": "definite-integration",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Properties of Definite Integration",
+  "topicId": "properties-of-definite-integration",
+  "concept": "Properties of Definite Integration",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $[t]$ denote the greatest integer function. If $\\int_\\limits{0}^{2.4}\\left[x^{2}\\right] d x=\\alpha+\\beta \\sqrt{2}+\\gamma \\sqrt{3}+\\delta \\sqrt{5}$, then $\\alpha+\\beta+\\gamma+\\delta$ is equal to __________.</p>",
+  "options": [],
+  "correct": [],
+  "answer": "6",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 6
+  },
+  "solution": "$\\begin{aligned} \\int\\limits_0^{2.4}\\left[x^2\\right] d x & =\\int\\limits_0^1\\left[x^2\\right] d x+\\int\\limits_1^{\\sqrt{2}}\\left[x^2\\right] d x \\\\\\\\ & +\\int\\limits_{\\sqrt{2}}^{\\sqrt{3}}\\left[x^2\\right] d x+\\int\\limits_{\\sqrt{3}}^2\\left[x^2\\right] d x+\\int\\limits_2^{\\sqrt{5}}\\left[x^2\\right] d x+\\int\\limits_{\\sqrt{5}}^{2.4}\\left[x^2\\right] d x \\end{aligned}$\n<br/><br/>$\\begin{aligned} & =\\int_0 0 . d x+\\int_1^{\\sqrt{2}} 1 \\cdot d x+\\int_{\\sqrt{2}}^{\\sqrt{3}} 2 d x+\\int_{\\sqrt{3}}^2 3 d x+\\int_2^{\\sqrt{5}} 4 d x+\\int_{\\sqrt{5}}^{2.4} 5 d x \\\\\\\\ & = 0+[x]_1^{\\sqrt{2}}+2[x]_{\\sqrt{2}}^{\\sqrt{3}}+3[x]_{\\sqrt{3}}^2+4[x]_2^{\\sqrt{5}}+5[x]_{\\sqrt{5}}^{2.4} \\\\\\\\ & =\\sqrt{2}-1+2 \\sqrt{3}-2 \\sqrt{2}+6-3 \\sqrt{3}+4 \\sqrt{5}-8+12-5 \\sqrt{5} \\\\\\\\ & =-\\sqrt{2}-\\sqrt{3}-\\sqrt{5}+9 \\\\\\\\ & \\therefore \\alpha=9, \\beta=-1, \\gamma=-1, \\delta=-1 \\\\\\\\ & \\text { So, } \\alpha+\\beta+\\gamma+\\delta=9-1-1-1=6 \\end{aligned}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lgyonh22": {
+  "id": "1lgyonh22",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2023-online-8th-april-evening-shift",
+  "paperTitle": "JEE Main 2023 (Online) 8th April Evening Shift",
+  "year": 2023,
+  "date": "2023-04-08T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Quadratic Equation and Inequalities",
+  "chapterId": "quadratic-equation-and-inequalities",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Nature of Roots",
+  "topicId": "nature-of-roots",
+  "concept": "Nature of Roots",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p> Let m and $\\mathrm{n}$ be the numbers of real roots of the quadratic equations $x^{2}-12 x+[x]+31=0$ and $x^{2}-5|x+2|-4=0$ respectively, where $[x]$ denotes the greatest integer $\\leq x$. Then $\\mathrm{m}^{2}+\\mathrm{mn}+\\mathrm{n}^{2}$ is equal to __________.</p>",
+  "options": [],
+  "correct": [],
+  "answer": "9",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 9
+  },
+  "solution": "The givne eqn is : $x^2-12 x+[x]+31=0$\n<br/><br/>$\\begin{aligned} & \\Rightarrow\\{x\\}-x=x^2-12 x+31 \\\\\\\\ & \\Rightarrow\\{x\\}=x^2-11 x+31 \\end{aligned}$\n<br/><br/>So, $0 \\leq x^2-11 x+31<1$\n<br/><br/>$\\begin{aligned} & \\Rightarrow x^2-11 x+30 \\leq 0 \\\\\\\\ & \\Rightarrow(x-5)(x-6)<0 \\\\\\\\ & \\Rightarrow x \\in(5,6) \\\\\\\\ & \\therefore[x]=5 \\end{aligned}$\n<br/><br/>$\\begin{aligned} & \\therefore x^2-12 x+5+31=0 \\\\\\\\ & \\Rightarrow x^2-12 x+36=0 \\\\\\\\ & \\Rightarrow(x-6)^2=0 \\Rightarrow x=6 \\end{aligned}$\n<br/><br/>Hence, $x \\in \\phi$\n<br/><br/>$(\\because x \\in(5,6))$\n<br/><br/>$\\therefore m=0$\n<br/><br/>Another equation is $x^2-5[x+2]-4=0$\n<br/><br/><b>Case I :</b> $x \\geq-2$\n<br/><br/>$x^2-5 x-14=0 \\Rightarrow x=7,-2$\n<br/><br/><b>Case II :</b> $x<-2$\n<br/><br/>$\\begin{aligned} & x^2+5 x+6=0 \\Rightarrow x=-3-2 \\\\\\\\ & \\therefore x \\in\\{-3,-2,7\\} \\end{aligned}$\n<br/><br/>$\\therefore n=3$\n<br/><br/>Hence, $m^2+m x+n^2=0+0+9=9$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lgyom5cr": {
+  "id": "1lgyom5cr",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2023-online-8th-april-evening-shift",
+  "paperTitle": "JEE Main 2023 (Online) 8th April Evening Shift",
+  "year": 2023,
+  "date": "2023-04-08T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Area Under The Curves",
+  "chapterId": "area-under-the-curves",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Area Bounded Between The Curves",
+  "topicId": "area-bounded-between-the-curves",
+  "concept": "Area Bounded Between The Curves",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let the area enclosed by the lines $x+y=2, \\mathrm{y}=0, x=0$ and the curve $f(x)=\\min \\left\\{x^{2}+\\frac{3}{4}, 1+[x]\\right\\}$ where $[x]$  denotes the greatest integer $\\leq x$, be $\\mathrm{A}$. Then the value of $12 \\mathrm{~A}$ is _____________.</p>",
+  "options": [],
+  "correct": [],
+  "answer": "17",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 17
+  },
+  "solution": "<img src=\"img/face4a2fdcc94cb837a1.webp\">\n<br><br>$\\text { Required area }=\\left[\\int\\limits_0^{\\frac{1}{2}}\\left(x^2+\\frac{3}{4}\\right) d x\\right]+\\left[\\frac{1}{2}\\left(\\frac{3}{2}+\\frac{1}{2}\\right) \\times 1\\right]$\n<br><br>$\\begin{aligned} & =\\left[\\frac{x^3}{3}+\\frac{3 x}{4}\\right]_0^{\\frac{1}{2}}+1 \\\\\\\\ & =\\frac{1}{24}+\\frac{3}{8}-0+1=\\frac{1+9+24}{24}=\\frac{34}{24}=\\frac{17}{12} \\end{aligned}$\n<br><br>$\\text { So, } 12 \\mathrm{~A}=12 \\times \\frac{17}{12}=17$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lgylem09": {
+  "id": "1lgylem09",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2023-online-8th-april-evening-shift",
+  "paperTitle": "JEE Main 2023 (Online) 8th April Evening Shift",
+  "year": 2023,
+  "date": "2023-04-08T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Statistics",
+  "chapterId": "statistics",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Calculation of Standard Deviation, Variance and Mean Deviation of Grouped and Ungrouped Data",
+  "topicId": "calculation-of-standard-deviation-variance-and-mean-deviation-of-grouped-and-ungrouped-data",
+  "concept": "Calculation of Standard Deviation, Variance and Mean Deviation of Grouped and Ungrouped Data",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let the mean and variance of 12 observations be $\\frac{9}{2}$ and 4 respectively. Later on, it was observed that two observations were considered as 9 and 10 instead of 7 and 14 respectively. If the correct variance is $\\frac{m}{n}$, where $\\mathrm{m}$ and $\\mathrm{n}$ are coprime, then $\\mathrm{m}+\\mathrm{n}$ is equal to :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "317"
+   },
+   {
+    "id": "B",
+    "text": "316"
+   },
+   {
+    "id": "C",
+    "text": "314"
+   },
+   {
+    "id": "D",
+    "text": "315"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "$\\begin{aligned} & \\text { Since, Mean }=\\frac{9}{2} \\\\\\\\ & \\Rightarrow \\Sigma x=\\frac{9}{2} \\times 12=54 \\end{aligned}$\n<br/><br/>Also, variance $=4$\n<br/><br/>$\\begin{aligned} & \\Rightarrow \\frac{\\sum x^2}{12}=\\left[\\frac{\\sum x_i}{12}\\right]^2=4 \\\\\\\\ & \\Rightarrow \\frac{\\sum x^2}{12}=4+\\frac{81}{4}=\\frac{97}{4} \\\\\\\\ & \\Rightarrow \\sum x^2=291 \\end{aligned}$\n<br/><br/>$\\begin{aligned} & \\sum x^{\\prime}=54-(9+10)+7+14 \\\\\\\\ & =54-19+21=56 \\\\\\\\ & \\text { and } \\sum x^2=291-(81+100)+49+196 \\\\\\\\ & =291-181+49+196=355 \\end{aligned}$\n<br/><br/>$\\begin{aligned} & \\text { So, } \\sigma_{\\text {new }}^2=\\frac{\\sum x_{\\text {new }}^2}{12}-\\left(\\frac{\\sum x_{\\text {new }}}{12}\\right)^2 \\\\\\\\ & =\\frac{355}{12}-\\left(\\frac{56}{12}\\right)^2 \\\\\\\\ & =\\frac{4260-3136}{144}=\\frac{1124}{144}=\\frac{281}{36} \\\\\\\\ & =\\frac{m}{n} \\\\\\\\ & \\Rightarrow m=281, n=36 \\\\\\\\ & \\Rightarrow m+n=281+36=317 \\end{aligned}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lgyld2f2": {
+  "id": "1lgyld2f2",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2023-online-8th-april-evening-shift",
+  "paperTitle": "JEE Main 2023 (Online) 8th April Evening Shift",
+  "year": 2023,
+  "date": "2023-04-08T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Sets and Relations",
+  "chapterId": "sets-and-relations",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Symmetric, Transitive and Reflexive Properties",
+  "topicId": "symmetric-transitive-and-reflexive-properties",
+  "concept": "Symmetric, Transitive and Reflexive Properties",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $\\mathrm{A}=\\{1,2,3,4,5,6,7\\}$. Then the relation $\\mathrm{R}=\\{(x, y) \\in \\mathrm{A} \\times \\mathrm{A}: x+y=7\\}$ is :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "reflexive but neither symmetric nor transitive"
+   },
+   {
+    "id": "B",
+    "text": "transitive but neither symmetric nor reflexive"
+   },
+   {
+    "id": "C",
+    "text": "symmetric but neither reflexive nor transitive"
+   },
+   {
+    "id": "D",
+    "text": "an equivalence relation"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Here, $A=\\{1,2,3,4,5,6,7\\}$\n<br/><br/>Since, $x+y=7 \\Rightarrow y=7-x$\n<br/><br/>So, $\\mathrm{R}=\\{(1,6),(2,5),(3,4),(4,3),(5,2),(6,1)\\}$\n<br/><br/>$\\because(a, b) \\in \\mathrm{R} \\Rightarrow(b, a) \\in \\mathrm{R}$\n<br/><br/>$\\therefore \\mathrm{R}$ is symmetric only.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lgylxsd8": {
+  "id": "1lgylxsd8",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2023-online-8th-april-evening-shift",
+  "paperTitle": "JEE Main 2023 (Online) 8th April Evening Shift",
+  "year": 2023,
+  "date": "2023-04-08T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Limits, Continuity and Differentiability",
+  "chapterId": "limits-continuity-and-differentiability",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Limits of Trigonometric Functions",
+  "topicId": "limits-of-trigonometric-functions",
+  "concept": "Limits of Trigonometric Functions",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>If $\\alpha > \\beta > 0$ are the roots of the equation $a x^{2}+b x+1=0$, and $\\lim_\\limits{x \\rightarrow \\frac{1}{\\alpha}}\\left(\\frac{1-\\cos \\left(x^{2}+b x+a\\right)}{2(1-\\alpha x)^{2}}\\right)^{\\frac{1}{2}}=\\frac{1}{k}\\left(\\frac{1}{\\beta}-\\frac{1}{\\alpha}\\right), \\text { then } \\mathrm{k} \\text { is equal to }$ :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$2 \\beta$"
+   },
+   {
+    "id": "B",
+    "text": "$\\beta$"
+   },
+   {
+    "id": "C",
+    "text": "$\\alpha$"
+   },
+   {
+    "id": "D",
+    "text": "$2 \\alpha$"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Since, $\\alpha, \\beta$ are roots of $a x^2+b x+1=0$\n<br/><br/>Replace $x \\rightarrow \\frac{1}{x}$\n<br/><br/>$\\frac{a}{x^2}+\\frac{b}{x}+1=0 \\Rightarrow x^2+b x+a=0$\n<br/><br/>So, $\\frac{1}{\\alpha}, \\frac{1}{\\beta}$ are the roots.\n<br/><br/>Now, $\\lim\\limits_{x \\rightarrow \\frac{1}{\\alpha}}\\left[\\frac{1-\\cos \\left(x^2+b x+a\\right)}{2(1-\\alpha x)^2}\\right]^{\\frac{1}{2}}$\n<br/><br/>$=\\lim\\limits_{x \\rightarrow \\frac{1}{\\alpha}}\\left[\\frac{2 \\sin ^2\\left(\\frac{x^2+b x+a}{2}\\right)}{2(1-\\alpha x)^2}\\right]^{\\frac{1}{2}}$\n<br/><br/>$\\begin{aligned} & =\\lim _{x \\rightarrow \\frac{1}{\\alpha}}\\left[\\frac{2 \\sin ^2 \\frac{\\left(x-\\frac{1}{\\alpha}\\right)\\left(x-\\frac{1}{\\beta}\\right)}{2}}{4 \\times 2 \\alpha^2 \\frac{\\left(x-\\frac{1}{\\alpha}\\right)^2\\left(x-\\frac{1}{\\beta}\\right)^2}{4}\\left(x-\\frac{1}{\\beta}\\right)^2}\\right]^{\\frac{1}{2}} \\\\\\\\ & =\\lim _{x \\rightarrow \\frac{1}{\\alpha}}\\left[ \\pm \\frac{1}{2} \\frac{\\sin \\frac{\\left(x-\\frac{1}{\\alpha}\\right)\\left(x-\\frac{1}{\\beta}\\right)}{2}}{\\alpha \\frac{\\left(x-\\frac{1}{\\alpha}\\right)\\left(x-\\frac{1}{\\beta}\\right)}{2}}\\left(x-\\frac{1}{\\beta}\\right)\\right] \\\\\\\\ & =\\frac{1}{2 \\alpha}\\left[\\frac{-1}{\\alpha}+\\frac{1}{\\beta}\\right) \\\\\\\\ & \\Rightarrow \\frac{1}{k}\\left[\\frac{1}{\\beta}-\\frac{1}{\\alpha}\\right]=\\frac{1}{2 \\alpha}\\left[\\frac{1}{\\beta}-\\frac{1}{\\alpha}\\right] \\\\\\\\ & \\Rightarrow k=2 \\alpha \\end{aligned}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lgyorpkh": {
+  "id": "1lgyorpkh",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2023-online-8th-april-evening-shift",
+  "paperTitle": "JEE Main 2023 (Online) 8th April Evening Shift",
+  "year": 2023,
+  "date": "2023-04-08T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Limits, Continuity and Differentiability",
+  "chapterId": "limits-continuity-and-differentiability",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Differentiability",
+  "topicId": "differentiability",
+  "concept": "Differentiability",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $\\mathrm{k}$ and $\\mathrm{m}$ be positive real numbers such that the function $f(x)=\\left\\{\\begin{array}{cc}3 x^{2}+k \\sqrt{x+1}, & 0 < x < 1 \\\\ m x^{2}+k^{2}, & x \\geq 1\\end{array}\\right.$ is differentiable for all $x > 0$. Then $\\frac{8 f^{\\prime}(8)}{f^{\\prime}\\left(\\frac{1}{8}\\right)}$ is equal to ____________.</p>",
+  "options": [],
+  "correct": [],
+  "answer": "309",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 309
+  },
+  "solution": "Here, $f(x)=\\left\\{\\begin{array}{cc}3 x^{2}+k \\sqrt{x+1}, & 0 < x < 1 \\\\ m x^{2}+k^{2}, & x \\geq 1\\end{array}\\right.$\n<br/><br/>$\\because f(x)$ is differentiable at $x>0$\n<br/><br/>So, $f(x)$ is differentiable at $x=1$\n<br/><br/>$\\begin{gathered} f\\left(1^{-}\\right)=f(1)=f\\left(1^{+}\\right) \\\\\\\\ 3+k \\sqrt{2}=m+k^2 ......(i) \\end{gathered}$\n<br/><br/>$\\begin{aligned} & f^{\\prime}\\left(1^{-}\\right)=f^{\\prime}\\left(1^{+}\\right) \\\\\\\\ & 6(1)+\\frac{k}{2 \\sqrt{1+1}}=2 m(1) \\\\\\\\ & \\Rightarrow 6+\\frac{k}{2 \\sqrt{2}}=2 m ......(ii) \\end{aligned}$\n<br/><br/>Using (i) and (ii),\n<br/><br/>$\\begin{aligned} & 3+k \\sqrt{2}=3+\\frac{k}{4 \\sqrt{2}}+k^2 \\\\\\\\ & \\Rightarrow k^2+k\\left[\\frac{1}{4 \\sqrt{2}}-\\sqrt{2}\\right]=0 \\end{aligned}$\n<br/><br/>$\\Rightarrow k\\left[k+\\frac{1-8}{4 \\sqrt{2}}\\right]=0 \\Rightarrow k=0, \\frac{7}{4 \\sqrt{2}}$\n<br/><br/>As the problem specifies k to be a positive real number, we can rule out k = 0. Hence, k = $\\frac{7}{4 \\sqrt{2}}$\n<br/><br/>$\\begin{aligned} & \\text { for } k=\\frac{7}{4 \\sqrt{2}}, m=3+\\frac{\\frac{7}{4 \\sqrt{2}}}{4 \\sqrt{2}} \\\\\\\\ & =3+\\frac{7}{32}=\\frac{96+7}{32}=\\frac{103}{32} \\end{aligned}$\n<br/><br/>$\\text { So, } \\frac{8 f^{\\prime}(8)}{f^{\\prime}\\left(\\frac{1}{8}\\right)}=\\frac{8 \\times\\left[2 \\times \\frac{103}{32} \\times 8\\right]}{6 \\times \\frac{1}{8}+\\frac{7}{4 \\sqrt{2}} \\times 2 \\sqrt{918}}$\n<br/><br/>$=\\frac{412}{\\frac{3}{4}+\\frac{7}{12}}=\\frac{412}{\\frac{9+7}{12}}=\\frac{412 \\times 12}{16}=309$\n<br/><br/><b>Concept :</b>\n<br/><br/>$f(x)$ is differentiable at $x=a$, if $f^{\\prime}\\left(a^{-}\\right)=f'\\left(a^{+}\\right)$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lgylyp94": {
+  "id": "1lgylyp94",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2023-online-8th-april-evening-shift",
+  "paperTitle": "JEE Main 2023 (Online) 8th April Evening Shift",
+  "year": 2023,
+  "date": "2023-04-08T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Trigonometric Ratio and Identites",
+  "chapterId": "trigonometric-ratio-and-identites",
+  "chapterGroup": "trigonometry",
+  "unit": "Trigonometry",
+  "topic": "Trigonometric Ratio of Standard Angles",
+  "topicId": "trigonometric-ratio-of-standard-angles",
+  "concept": "Trigonometric Ratio of Standard Angles",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>The value of $36\\left(4 \\cos ^{2} 9^{\\circ}-1\\right)\\left(4 \\cos ^{2} 27^{\\circ}-1\\right)\\left(4 \\cos ^{2} 81^{\\circ}-1\\right)\\left(4 \\cos ^{2} 243^{\\circ}-1\\right)$ is :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "18"
+   },
+   {
+    "id": "B",
+    "text": "36"
+   },
+   {
+    "id": "C",
+    "text": "54"
+   },
+   {
+    "id": "D",
+    "text": "27"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "$\\begin{aligned} & 4 \\cos ^2 \\theta-1=4\\left(1-\\sin ^2 \\theta\\right)-1 \\\\\\\\ & =3-4 \\sin ^2 \\theta \\\\\\\\ & =\\frac{3 \\sin \\theta-4 \\sin ^3 \\theta}{\\sin \\theta} \\\\\\\\ & =\\frac{\\sin 3 \\theta}{\\sin \\theta} \\end{aligned}$\n<br/><br/>$36\\left(4 \\cos ^{2} 9^{\\circ}-1\\right)\\left(4 \\cos ^{2} 27^{\\circ}-1\\right)\\left(4 \\cos ^{2} 81^{\\circ}-1\\right)\\left(4 \\cos ^{2} 243^{\\circ}-1\\right)$\n<br/><br/>$\\begin{aligned} & =36\\left[\\frac{\\sin 27^{\\circ}}{\\sin 9^{\\circ}} \\times \\frac{\\sin 81^{\\circ}}{\\sin 27^{\\circ}} \\times \\frac{\\sin 243^{\\circ}}{\\sin 81^{\\circ}} \\times \\frac{\\sin 729^{\\circ}}{\\sin 243^{\\circ}}\\right] \\\\\\\\ & =36\\left[\\frac{\\sin 729^{\\circ}}{\\sin 9^{\\circ}}\\right]=36 \\times 1=36 \\end{aligned}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lgyl9ba2": {
+  "id": "1lgyl9ba2",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2023-online-8th-april-evening-shift",
+  "paperTitle": "JEE Main 2023 (Online) 8th April Evening Shift",
+  "year": 2023,
+  "date": "2023-04-08T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Probability",
+  "chapterId": "probability",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Probability Distribution of a Random Variable",
+  "topicId": "probability-distribution-of-a-random-variable",
+  "concept": "Probability Distribution of a Random Variable",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>If the probability that the random variable $\\mathrm{X}$ takes values $x$ is given by $\\mathrm{P}(\\mathrm{X}=x)=\\mathrm{k}(x+1) 3^{-x}, x=0,1,2,3, \\ldots$, where $\\mathrm{k}$ is a constant, then $\\mathrm{P}(\\mathrm{X} \\geq 2)$ is equal to :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{7}{18}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{20}{27}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{7}{27}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{11}{18}$"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "As, we know that sum of all the probabilities $=1$\n<br/><br/>$\\begin{aligned} & \\text { So, } \\sum_{x=1}^{\\infty} \\mathrm{P}(\\mathrm{X}=x)=1 \\\\\\\\ & \\Rightarrow k\\left[1+2 \\cdot 3^{-1}+3 \\cdot 3^{-2}+\\ldots . \\infty\\right]=1 \\end{aligned}$\n<br/><br/>$\\begin{aligned} & \\text { Let } S=1+\\frac{2}{3}+\\frac{3}{3^2}+\\ldots .+\\infty \\\\\\\\ & \\Rightarrow \\frac{S}{3}=0+\\frac{1}{3}+\\frac{2}{3^2}+\\frac{3}{3^3}+\\ldots .+\\infty \\end{aligned}$\n<br/><br/>On subtracting, we get\n<br/><br/>$\\begin{aligned} & \\frac{2 S}{3}=1+\\frac{1}{3}+\\frac{1}{3^2}+\\ldots .+\\infty \\\\\\\\ & \\Rightarrow \\frac{2 S}{3}=\\frac{1}{1-\\frac{1}{3}}=\\frac{1}{\\frac{2}{3}} \\\\\\\\ & \\Rightarrow \\frac{2 S}{3}=\\frac{3}{2} \\\\\\\\ & \\Rightarrow S=\\frac{9}{4} \\end{aligned}$\n<br/><br/>$\\begin{aligned} & \\text { So, } k \\times \\frac{9}{4}=1 \\Rightarrow k=\\frac{4}{9} \\\\\\\\ & \\text { Now, } \\mathrm{P}(\\mathrm{X} \\geq 2)=1-\\mathrm{P}(\\mathrm{X}<2) \\\\\\\\ & =1-\\mathrm{P}(\\mathrm{X}=0)-\\mathrm{P}(\\mathrm{X}=1) \\\\\\\\ & =1-\\frac{4}{9}(1)-\\frac{4}{9} \\times \\frac{2}{3} \\\\\\\\ & =1-\\frac{4}{9}-\\frac{8}{27}=\\frac{27-12-8}{27}=\\frac{7}{27} \\end{aligned}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lgyq24t0": {
+  "id": "1lgyq24t0",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2023-online-8th-april-evening-shift",
+  "paperTitle": "JEE Main 2023 (Online) 8th April Evening Shift",
+  "year": 2023,
+  "date": "2023-04-08T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Functions",
+  "chapterId": "functions",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Domain",
+  "topicId": "domain",
+  "concept": "Domain",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>If domain of the function $\\log _{e}\\left(\\frac{6 x^{2}+5 x+1}{2 x-1}\\right)+\\cos ^{-1}\\left(\\frac{2 x^{2}-3 x+4}{3 x-5}\\right)$ is $(\\alpha, \\beta) \\cup(\\gamma, \\delta]$, then $18\\left(\\alpha^{2}+\\beta^{2}+\\gamma^{2}+\\delta^{2}\\right)$ is equal to ______________.</p>",
+  "options": [],
+  "correct": [],
+  "answer": "20",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 20
+  },
+  "solution": "Domain of $\\log _e\\left(\\frac{6 x^2+5 x+1}{2 x-1}\\right)$\n<br/><br/>So, $\\frac{6 x^2+5 x+1}{2 x-1}>0$\n<br/><br/>$\\begin{aligned} & \\Rightarrow \\frac{(3 x+1)(2 x+1)}{2 x-1}>0 \\\\\\\\ & \\Rightarrow x \\in\\left(\\frac{-1}{2}, \\frac{-1}{3}\\right) \\cup\\left(\\frac{1}{2}, \\infty\\right) \\end{aligned}$\n<br/><br/>Domain of $\\cos ^{-1} x \\rightarrow[-1,1]$\n<br/><br/>$\\text { For domain of } \\cos ^{-1}\\left(\\frac{2 x^2-3 x+4}{3 x-5}\\right)$\n<br/><br/>$\\begin{aligned} & -1 \\leq \\frac{2 x^2-3 x+4}{3 x-5} \\leq 1 \\\\\\\\ & \\frac{2 x^2-1}{3 x-5} \\geq 0 \\text { and } \\frac{2 x^2-6 x+9}{3 x-5} \\leq 0 \\end{aligned}$\n<br/><br/>$\\Rightarrow x \\in\\left[\\frac{-1}{\\sqrt{2}}, \\frac{1}{\\sqrt{2}}\\right] \\cup\\left(\\frac{5}{3}, \\infty\\right)$\n<br/><br/>So, common domain is $\\left(\\frac{-1}{2}, \\frac{-1}{3}\\right) \\cup\\left[\\frac{1}{2}, \\frac{1}{\\sqrt{2}}\\right]$\n<br/><br/>$\\begin{aligned} & \\therefore 18\\left(\\alpha^2+\\beta^2+\\gamma^2+\\delta^2\\right)=18\\left(\\frac{1}{4}+\\frac{1}{9}+\\frac{1}{4}+\\frac{1}{2}\\right) \\\\\\\\ & =18\\left(\\frac{9+4+9+18}{36}\\right)=\\frac{1}{2}(40)=20 \\end{aligned}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lgyoqd24": {
+  "id": "1lgyoqd24",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2023-online-8th-april-evening-shift",
+  "paperTitle": "JEE Main 2023 (Online) 8th April Evening Shift",
+  "year": 2023,
+  "date": "2023-04-08T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Functions",
+  "chapterId": "functions",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Classification of Functions",
+  "topicId": "classification-of-functions",
+  "concept": "Classification of Functions",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $\\mathrm{R}=\\{\\mathrm{a}, \\mathrm{b}, \\mathrm{c}, \\mathrm{d}, \\mathrm{e}\\}$ and $\\mathrm{S}=\\{1,2,3,4\\}$. Total number of onto functions $f: \\mathrm{R} \\rightarrow \\mathrm{S}$ such that $f(\\mathrm{a}) \\neq 1$, is equal to ______________.</p>",
+  "options": [],
+  "correct": [],
+  "answer": "180",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 180
+  },
+  "solution": "Total number of onto functions\n<br/><br/>$\\begin{aligned} & =\\frac{5 !}{3 ! 2 !} \\times 4 ! \\\\\\\\ & =\\frac{5 \\times 4}{2} \\times 24=240 \\end{aligned}$\n<br/><br/>When $f(a)=1$, number of onto functions\n<br/><br/>$\\begin{aligned} & =4 !+\\frac{4 !}{2 ! 2 !} \\times 3 ! \\\\\\\\ & =24+36=60 \\end{aligned}$\n<br/><br/>So, required number of onto functions <br/><br/>$=240-60=180$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lgyl5enm": {
+  "id": "1lgyl5enm",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2023-online-8th-april-evening-shift",
+  "paperTitle": "JEE Main 2023 (Online) 8th April Evening Shift",
+  "year": 2023,
+  "date": "2023-04-08T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Indefinite Integrals",
+  "chapterId": "indefinite-integrals",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Standard Integral",
+  "topicId": "standard-integral",
+  "concept": "Standard Integral",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>The integral $\\int\\left[\\left(\\frac{x}{2}\\right)^x+\\left(\\frac{2}{x}\\right)^x\\right] \\ln \\left(\\frac{e x}{2}\\right) d x$ is equal to :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\left(\\frac{x}{2}\\right)^{x}+\\left(\\frac{2}{x}\\right)^{x}+C$"
+   },
+   {
+    "id": "B",
+    "text": "$\\left(\\frac{x}{2}\\right)^{x}-\\left(\\frac{2}{x}\\right)^{x}+C$"
+   },
+   {
+    "id": "C",
+    "text": "$\\left(\\frac{x}{2}\\right)^{x} \\log _{2}\\left(\\frac{2}{x}\\right)+C$"
+   },
+   {
+    "id": "D",
+    "text": "None"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>To solve the integral:</p>\n<p>$ I = \\int\\left[\\left(\\frac{x}{2}\\right)^x+\\left(\\frac{2}{x}\\right)^x\\right] \\ln \\left(\\frac{e x}{2}\\right) \\, dx $</p>\n<p>we start by simplifying the logarithmic term:</p>\n<p>$ \\ln\\left(\\frac{e x}{2}\\right) = \\ln(e) + \\ln\\left(\\frac{x}{2}\\right) = 1 + \\ln\\left(\\frac{x}{2}\\right) $</p>\n<p>So the integral becomes:</p>\n<p>$ I = \\int \\left[ \\left( \\frac{x}{2} \\right)^x + \\left( \\frac{2}{x} \\right)^x \\right] \\left[ 1 + \\ln\\left( \\frac{x}{2} \\right) \\right] \\, dx $</p>\n<p>Let's denote:</p>\n\n<p><p>$ A = \\left( \\dfrac{x}{2} \\right)^x $</p></p>\n<p><p>$ B = \\left( \\dfrac{2}{x} \\right)^x $</p></p>\n\n<p>Then, the integral can be split:</p>\n<p>$ I = \\int \\left[ A(1 + \\ln\\left( \\frac{x}{2} \\right)) + B(1 + \\ln\\left( \\frac{x}{2} \\right)) \\right] \\, dx $</p>\n<h3>Calculating $ \\int A(1 + \\ln\\left( \\frac{x}{2} \\right)) \\, dx $:</h3>\n<p>First, find the derivative of $ A $:</p>\n<p>$ \\frac{dA}{dx} = A \\left[ \\ln\\left( \\frac{x}{2} \\right) + 1 \\right] $</p>\n<p>This means:</p>\n<p>$ A \\left[ 1 + \\ln\\left( \\frac{x}{2} \\right) \\right] = \\frac{dA}{dx} $</p>\n<p>Therefore:</p>\n<p>$ \\int A \\left[ 1 + \\ln\\left( \\frac{x}{2} \\right) \\right] \\, dx = \\int \\frac{dA}{dx} \\, dx = A + C_1 = \\left( \\frac{x}{2} \\right)^x + C_1 $</p>\n<h3>Calculating $ \\int B(1 + \\ln\\left( \\frac{x}{2} \\right)) \\, dx $:</h3>\n<p>Note that:</p>\n<p>$ \\ln\\left( \\frac{x}{2} \\right) = \\ln x - \\ln 2 $</p>\n<p>$ \\ln\\left( \\frac{2}{x} \\right) = \\ln 2 - \\ln x $</p>\n<p>The derivative of $ B $ is:</p>\n<p>$ \\frac{dB}{dx} = B \\left[ \\ln\\left( \\frac{2}{x} \\right) + 1 \\right] = B \\left[ \\ln 2 - \\ln x + 1 \\right] $</p>\n<p>But in our integrand, we have $ B \\left[ 1 + \\ln\\left( \\frac{x}{2} \\right) \\right] = B \\left[ 1 + \\ln x - \\ln 2 \\right] $. Notice that:</p>\n<p>$ 1 + \\ln x - \\ln 2 = - \\left( \\ln 2 - \\ln x + 1 \\right) $</p>\n<p>Thus:</p>\n<p>$ B \\left[ 1 + \\ln\\left( \\frac{x}{2} \\right) \\right] = - \\frac{dB}{dx} $</p>\n<p>Therefore:</p>\n<p>$ \\int B \\left[ 1 + \\ln\\left( \\frac{x}{2} \\right) \\right] \\, dx = -\\int \\frac{dB}{dx} \\, dx = -B + C_2 = -\\left( \\frac{2}{x} \\right)^x + C_2 $</p>\n<h3>Combining the Results:</h3>\n<p>Adding both integrals:</p>\n<p>$ I = \\left( \\frac{x}{2} \\right)^x - \\left( \\frac{2}{x} \\right)^x + C $</p>\n<p><strong>Answer: Option B</strong></p>\n<p>$ \\left( \\frac{x}{2} \\right)^x - \\left( \\frac{2}{x} \\right)^x + C $</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ }
+}

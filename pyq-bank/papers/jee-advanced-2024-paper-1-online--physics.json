@@ -1,0 +1,824 @@
+{
+ "lwpv8za6": {
+  "id": "lwpv8za6",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2024-paper-1-online",
+  "paperTitle": "JEE Advanced 2024 Paper 1 Online",
+  "year": 2024,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Heat and Thermodynamics",
+  "chapterId": "heat-and-thermodynamics",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Specific Heat Capacity, Calorimetry & Change of State",
+  "topicId": "specific-heat-capacity-calorimetry-and-change-of-state",
+  "concept": "Specific Heat Capacity, Calorimetry & Change of State",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "<p>The specific heat capacity of a substance is temperature dependent and is given by the formula $C=k T$, where $k$ is a constant of suitable dimensions in SI units, and $T$ is the absolute temperature. If the heat required to raise the temperature of $1 \\mathrm{~kg}$ of the substance from $-73^{\\circ} \\mathrm{C}$ to $27^{\\circ} \\mathrm{C}$ is $n k$, the value of $n$ is ________.</p>\n\n<p>[Given: $0 \\mathrm{~K}=-273{ }^{\\circ} \\mathrm{C}$.]</p>",
+  "options": [],
+  "correct": [],
+  "answer": "25000",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 25000
+  },
+  "solution": "<p>To solve this problem, we need to integrate the heat capacity over the given temperature range because the specific heat capacity is temperature dependent. We are given that the specific heat capacity $C$ is defined as $C = kT$, where $k$ is a constant, and $T$ is the absolute temperature.</p>\n\n<p>The heat required to raise the temperature, $Q$, can be found using the following integral:</p>\n\n<p>$Q = \\int_{T_1}^{T_2} C \\, dT$</p>\n\n<p>Given $C = kT$, the integral becomes:</p>\n\n<p>$Q = \\int_{T_1}^{T_2} kT \\, dT$</p>\n\n<p>We need to convert the given temperatures from Celsius to Kelvin. The temperatures given are:</p>\n\n<ul>\n<li>Initial temperature: $-73^{\\circ} \\mathrm{C}$</li>\n<li>Final temperature: $27^{\\circ} \\mathrm{C}$</li>\n</ul>\n\n<p>In Kelvin, these temperatures are:</p>\n\n<ul>\n<li>$T_1 = -73^{\\circ} \\mathrm{C} + 273 = 200 \\, \\mathrm{K}$</li>\n<li>$T_2 = 27^{\\circ} \\mathrm{C} + 273 = 300 \\, \\mathrm{K}$</li>\n</ul>\n\n<p>Now we can evaluate the integral:</p>\n\n<p>$Q = k \\int_{200}^{300} T \\, dT$</p>\n\n<p>Integrating, we get:</p>\n\n<p>$Q = k \\left[ \\frac{T^2}{2} \\right]_{200}^{300}$</p>\n\n<p>Substituting the limits of integration:</p>\n\n<p>$Q = k \\left[ \\frac{300^2}{2} - \\frac{200^2}{2} \\right]$</p>\n\n<p>Solving the values inside the brackets:</p>\n\n<p>$Q = k \\left[ \\frac{90000}{2} - \\frac{40000}{2} \\right]$</p>\n\n<p>$Q = k \\left[ 45000 - 20000 \\right]$</p>\n\n<p>$Q = k \\cdot 25000$</p>\n\n<p>We are given that this heat is equal to $nk$:</p>\n\n<p>$ nk = k \\cdot 25000$</p>\n\n<p>Dividing both sides by $k$, we get:</p>\n\n<p>$n = 25000$</p>\n\n<p>Thus, the value of $n$ is 25000.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "lwpvsvv4": {
+  "id": "lwpvsvv4",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2024-paper-1-online",
+  "paperTitle": "JEE Advanced 2024 Paper 1 Online",
+  "year": 2024,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Waves",
+  "chapterId": "waves",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Doppler Effect",
+  "topicId": "doppler-effect",
+  "concept": "Doppler Effect",
+  "type": "integer",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "A source (S) of sound has frequency $240 \\mathrm{~Hz}$. When the observer (O) and the source move towards each other at a speed $v$ with respect to the ground (as shown in Case 1 in the figure), the observer measures the frequency of the sound to be $288 \\mathrm{~Hz}$. However, when the observer and the source move away from each other at the same speed $v$ with respect to the ground (as shown in Case 2 in the figure), the observer measures the frequency of sound to be $n \\mathrm{~Hz}$. The value of $n$ is ___________.\n<img src=\"img/170da6181f36f24df71a.webp\">",
+  "options": [],
+  "correct": [],
+  "answer": "200",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 200
+  },
+  "solution": "<p>Frequency received by observer</p>\n<p>$\\mathrm{f_0=\\left(\\frac{C \\pm V_0}{C \\pm V_S}\\right) f_s, C}$ is speed of sound</p>\n<p>Case-1:</p>\n<p>$\\begin{aligned} & \\mathrm{f}_1=\\left(\\frac{\\mathrm{C}+\\mathrm{V}}{\\mathrm{C}-\\mathrm{V}}\\right) \\mathrm{f}_{\\mathrm{s}} \\\\ & 288=\\left(\\frac{\\mathrm{C}+\\mathrm{V}}{\\mathrm{C}-\\mathrm{V}}\\right) 240 \\end{aligned}$</p>\n<p>Case-2:</p>\n<p>$\\begin{aligned} & \\mathrm{f}_2=\\left(\\frac{\\mathrm{C}-\\mathrm{V}}{\\mathrm{C}+\\mathrm{V}}\\right) \\mathrm{f}_{\\mathrm{s}} \\\\ & \\mathrm{n}=\\left(\\frac{\\mathrm{C}-\\mathrm{V}}{\\mathrm{C}+\\mathrm{V}}\\right) 240 \\end{aligned}$</p>\n<p>multiply the two equations, we get.</p>\n<p>$\\begin{aligned} & (288)(\\mathrm{n})=(240)(240) \\\\ & \\mathrm{N}=200 \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "lwpuha9v": {
+  "id": "lwpuha9v",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2024-paper-1-online",
+  "paperTitle": "JEE Advanced 2024 Paper 1 Online",
+  "year": 2024,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Impulse & Momentum",
+  "chapterId": "impulse-and-momentum",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Impulse-Momentum Theorem",
+  "topicId": "impulse-momentum-theorem",
+  "concept": "Impulse-Momentum Theorem",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>A block of mass $5 \\mathrm{~kg}$ moves along the $x$-direction subject to the force $F=(-20 x+10) \\mathrm{N}$, with the value of $x$ in metre. At time $t=0 \\mathrm{~s}$, it is at rest at position $x=1 \\mathrm{~m}$. The position and momentum of the block at $t={\\pi  \\over 4} \\mathrm{s}$ are</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$-0.5 \\mathrm{~m}, 5 \\mathrm{~kg} \\mathrm{~m} / \\mathrm{s}$"
+   },
+   {
+    "id": "B",
+    "text": "$0.5 \\mathrm{~m}, 0 \\mathrm{~kg} \\mathrm{~m} / \\mathrm{s}$"
+   },
+   {
+    "id": "C",
+    "text": "$0.5 \\mathrm{~m},-5 \\mathrm{~kg} \\mathrm{~m} / \\mathrm{s}$"
+   },
+   {
+    "id": "D",
+    "text": "$-1 \\mathrm{~m}, 5 \\mathrm{~kg} \\mathrm{~m} / \\mathrm{s}$"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Let's solve the problem step by step. We are given a block of mass $5 \\mathrm{~kg}$ subjected to a force $F = (-20x + 10) \\mathrm{N}$. To find the position and momentum of the block at $t = \\frac{\\pi}{4}$ seconds, we'll use the equations of motion and integrate the force to find the acceleration, velocity, and position.</p>\n\n<p>First, we start with Newton's second law:</p>\n\n<p> $F = m \\cdot a$\n</p>\n\n<p>Given:</p>\n\n<p> $m = 5 \\mathrm{~kg}$ $F = -20x + 10$\n</p>\n\n<p>So, the acceleration $a$ can be expressed as:</p>\n\n<p> $a = \\frac{F}{m} = \\frac{-20x + 10}{5} = -4x + 2$\n</p>\n\n<p>Acceleration is the second derivative of position with respect to time:</p>\n\n<p> $a = \\frac{d^2 x}{dt^2} = -4x + 2$\n</p>\n\n<p>To solve this differential equation, let's solve it step by step. Assume a solution of the form $x(t) = A \\cos(\\omega t) + B \\sin(\\omega t) + C$. Consider using the method of undetermined coefficients:</p>\n\n<p>We first need to find the homogeneous solution (no forcing term):</p>\n\n<p> $\\frac{d^2 x_h}{dt^2} + 4x_h = 0$\n</p>\n\n<p>This is a second-order homogeneous differential equation with constant coefficients. Its characteristic equation is:</p>\n\n<p> $r^2 + 4 = 0$\n</p>\n\n<p>Solving for $r$:</p>\n\n<p> $r = \\pm 2i$\n</p>\n\n<p>Thus, the general solution to the homogeneous equation is:</p>\n\n<p> $x_h(t) = A \\cos(2t) + B \\sin(2t)$\n</p>\n\n<p>Next, we need a particular solution to the non-homogeneous equation:</p>\n\n<p> $x_p = C$\n</p>\n\n<p>Substituting $x_p$ into the differential equation:</p>\n\n<p> $a = -4C + 2 = 0 \\implies C = \\frac{1}{2}$\n</p>\n\n<p>Therefore, the general solution of the differential equation is:</p>\n\n<p> $x(t) = A \\cos(2t) + B \\sin(2t) + \\frac{1}{2}$\n</p>\n\n<p>Using the initial conditions to determine $A$ and $B$:</p>\n\n<p>At $t = 0$, $x(0) = 1$:</p>\n\n<p> $1 = A \\cdot \\cos(0) + B \\cdot \\sin(0) + \\frac{1}{2} \\implies 1 = A + \\frac{1}{2} \\implies A = \\frac{1}{2}$\n</p>\n\n<p>Since the block is initially at rest, $\\frac{dx}{dt}|_{t=0} = 0$:</p>\n\n<p> $\\frac{dx}{dt} = -2A \\sin(2t) + 2B \\cos(2t)$\n</p>\n\n<p>At $t = 0$:</p>\n\n<p> $0 = -2A \\cdot \\sin(0) + 2B \\cdot \\cos(0) = 2B \\implies B = 0$\n</p>\n\n<p>Therefore, the position equation simplifies to:</p>\n\n<p> $x(t) = \\frac{1}{2} \\cos(2t) + \\frac{1}{2}$\n</p>\n\n<p>Now, we find the position at $t = \\frac{\\pi}{4}$ seconds:</p>\n\n<p> $x\\left(\\frac{\\pi}{4}\\right) = \\frac{1}{2} \\cos\\left(2 \\cdot \\frac{\\pi}{4}\\right) + \\frac{1}{2} = \\frac{1}{2} \\cos\\left(\\frac{\\pi}{2}\\right) + \\frac{1}{2} = \\frac{1}{2} \\cdot 0 + \\frac{1}{2} = \\frac{1}{2} \\mathrm{~m}$\n</p>\n\n<p>To find the momentum, we first find the velocity by differentiating the position function:</p>\n\n<p> $v(t) = \\frac{dx}{dt} = -\\sin(2t)$\n</p>\n\n<p>Thus, the velocity at $t = \\frac{\\pi}{4}$ is:</p>\n\n<p> $v\\left(\\frac{\\pi}{4}\\right) = -\\sin\\left(2 \\cdot \\frac{\\pi}{4}\\right) = -\\sin\\left(\\frac{\\pi}{2}\\right) = -1$\n</p>\n\n<p>Finally, the momentum $p$ is given by:</p>\n\n<p> $p = m \\cdot v = 5 \\mathrm{~kg} \\cdot -1 \\mathrm{~m/s} = -5 \\mathrm{~kg \\cdot m/s}$\n</p>\n\n<p>Therefore, the position and momentum of the block at $t = \\frac{\\pi}{4} \\mathrm{s}$ are:</p>\n\n<p>Position: $0.5 \\mathrm{~m}$</p>\n<p>Momentum: $-5 \\mathrm{~kg \\cdot m/s}$</p>\n\n<p>The correct option is:</p>\n<p>Option C: $0.5 \\mathrm{~m}, -5 \\mathrm{~kg} \\cdot \\mathrm{m} / \\mathrm{s}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "lwoo801m": {
+  "id": "lwoo801m",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2024-paper-1-online",
+  "paperTitle": "JEE Advanced 2024 Paper 1 Online",
+  "year": 2024,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Units & Measurements",
+  "chapterId": "units-and-measurements",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Dimensions of Physical Quantities",
+  "topicId": "dimensions-of-physical-quantities",
+  "concept": "Dimensions of Physical Quantities",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>A dimensionless quantity is constructed in terms of electronic charge $e$, permittivity of free space $\\varepsilon_0$, Planck's constant $h$, and speed of light $c$. If the dimensionless quantity is written as $e^\\alpha \\varepsilon_0{ }^\\beta h^\\gamma c^\\delta$ and $n$ is a non-zero integer, then $(\\alpha, \\beta, \\gamma, \\delta)$ is given by :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$(2 n,-n,-n,-n)$"
+   },
+   {
+    "id": "B",
+    "text": "$(n,-n,-2 n,-n)$"
+   },
+   {
+    "id": "C",
+    "text": "$(n,-n,-n,-2 n)$"
+   },
+   {
+    "id": "D",
+    "text": "$(2 n,-n,-2 n,-2 n)$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>To find the values of $(\\alpha, \\beta, \\gamma, \\delta)$ for which the expression $e^\\alpha \\varepsilon_0{ }^\\beta h^\\gamma c^\\delta$ is dimensionless, we need to ensure that the product of the quantities has no overall physical dimensions. This means the dimensions of charge ($e$), permittivity ($\\varepsilon_0$), Planck's constant ($h$), and speed of light ($c$) need to cancel each other out.</p>\n\n<p>Let's look at the dimensions of each of the physical quantities:</p>\n\n<p><strong>Electronic charge ($e$):</strong> The dimension of charge in terms of fundamental dimensions is:</p>\n\n<p>$[e] = [A \\cdot T]$</p>\n\n<p>where $A$ is the dimension of current and $T$ is the dimension of time.</p>\n\n<p><strong>Permittivity of free space ($\\varepsilon_0$):</strong> The dimension is given by:</p>\n\n<p>$[\\varepsilon_0] = [\\text{M}^{-1} \\text{L}^{-3} \\text{T}^4 \\text{A}^2]$</p>\n\n<p><strong>Planck's constant ($h$):</strong> The dimension is:</p>\n\n<p>$[h] = [\\text{M} \\text{L}^2 \\text{T}^{-1}]$</p>\n\n<p><strong>Speed of light ($c$):</strong> The dimension is:</p>\n\n<p>$[c] = [\\text{L} \\text{T}^{-1}]$</p>\n\n<p>Now, we write the expression for the dimensionless quantity and set its dimensions to zero:</p>\n\n<p>$[e^\\alpha \\varepsilon_0{ }^\\beta h^\\gamma c^\\delta] = [A^\\alpha T^\\alpha] [\\text{M}^{-\\beta} \\text{L}^{-3\\beta} \\text{T}^{4\\beta} \\text{A}^{2\\beta}] [\\text{M}^\\gamma \\text{L}^{2\\gamma} \\text{T}^{-\\gamma}] [\\text{L}^\\delta \\text{T}^{-\\delta}]$</p>\n\n<p>Combining the dimensions, we get:</p>\n\n<p>$[e^\\alpha \\varepsilon_0{ }^\\beta h^\\gamma c^\\delta] = [\\text{M}^{-\\beta + \\gamma} \\text{L}^{-3\\beta + 2\\gamma + \\delta} \\text{T}^{\\alpha + 4\\beta - \\gamma - \\delta} \\text{A}^{\\alpha + 2\\beta}]$</p>\n\n<p>For the quantity to be dimensionless, the exponents of $\\text{M}$, $\\text{L}$, $\\text{T}$, and $\\text{A}$ must all be zero:</p>\n\n<ul>\n\n<li>$-\\beta + \\gamma = 0$</li>\n\n<li>$-3\\beta + 2\\gamma + \\delta = 0$</li>\n\n<li>$\\alpha + 4\\beta - \\gamma - \\delta = 0$</li>\n\n<li>$\\alpha + 2\\beta = 0$</li>\n\n</ul>\n\n<p>Solving the above set of equations, we start with the fourth equation:</p>\n\n<p>$\\alpha + 2\\beta = 0 \\Rightarrow \\alpha = -2\\beta$</p>\n\n<p>Substituting $\\alpha = -2\\beta$ into the third equation, we get:</p>\n\n<p>$-2\\beta + 4\\beta - \\gamma - \\delta = 0 \\Rightarrow 2\\beta - \\gamma - \\delta = 0 \\Rightarrow \\gamma + \\delta = 2\\beta$</p>\n\n<p>From the first equation:</p>\n\n<p>$-\\beta + \\gamma = 0 \\Rightarrow \\gamma = \\beta$</p>\n\n<p>Then, substituting $\\gamma = \\beta$ into $\\gamma + \\delta = 2\\beta$:</p>\n\n<p>$\\beta + \\delta = 2\\beta \\Rightarrow \\delta = \\beta$</p>\n\n<p>Thus, we have:</p>\n\n<p>$\\alpha = -2\\beta$</p>\n\n<p>$\\gamma = \\beta$</p>\n\n<p>$\\delta = \\beta$</p>\n\n<p>Let $\\beta = -n$ where $n$ is a non-zero integer. Then, we can write the values as:</p>\n\n<p>$\\alpha = -2(-n) = 2n$</p>\n\n<p>$\\beta = -n$</p>\n\n<p>$\\gamma = -n$</p>\n\n<p>$\\delta = -n$</p>\n\n<p>Hence, the tuple $(\\alpha, \\beta, \\gamma, \\delta)$ is given by:</p>\n\n<p>$(2n, -n, -n, -n)$</p>\n\n<p>So, the correct option is <strong>Option A:</strong> $(2n,-n,-n,-n)$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "lwpy8ybu": {
+  "id": "lwpy8ybu",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2024-paper-1-online",
+  "paperTitle": "JEE Advanced 2024 Paper 1 Online",
+  "year": 2024,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Alternating Current",
+  "chapterId": "alternating-current",
+  "chapterGroup": "electricity",
+  "unit": "Electricity",
+  "topic": "AC Circuits and Power in AC Circuits",
+  "topicId": "ac-circuits-and-power-in-ac-circuits",
+  "concept": "AC Circuits and Power in AC Circuits",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>The circuit shown in the figure contains an inductor $L$, a capacitor $C_0$, a resistor $R_0$ and an ideal battery. The circuit also contains two keys $\\mathrm{K}_1$ and $\\mathrm{K}_2$. Initially, both the keys are open and there is no charge on the capacitor. At an instant, key $\\mathrm{K}_1$ is closed and immediately after this the current in $R_0$ is found to be $I_1$. After a long time, the current attains a steady state value $I_2$. Thereafter, $\\mathrm{K}_2$ is closed and simultaneously $\\mathrm{K}_1$ is opened and the voltage across $C_0$ oscillates with amplitude $V_0$ and angular frequency $\\omega_0$.</p>\n\n<img src=\"img/a7ab68bb2accc385cb68.webp\">\n\n<p>Match the quantities mentioned in <b>List-I</b> with their values in <b>List-II</b> and choose the correct option.</p>\n\n<table>\n\n<style>         table {             width: 100%;             border-collapse: collapse;         }         th {             background-color: #1E90FF;             color: white;         }         th, td {             border: 1px solid lightgrey;             padding: 8px;             text-align: left;         }         body[data-theme='dark'] th, body[data-theme='dark'] td {             border: 1px solid white;         }     </style>     <thead>         <tr>             <th>List-I</th>             <th>List-II</th>         </tr>     </thead>     <tbody>         <tr>             <td>(P) The value of $I_1$ in Ampere is</td>             <td>(1) $0$</td>         </tr>         <tr>             <td>(Q) The value of $I_2$ in Ampere is</td>             <td>(2) $2$</td>         </tr>         <tr>             <td>(R) The value of $\\omega_0$ in kilo-radians/s is</td>             <td>(3) $4$</td>         </tr>         <tr>             <td>(S) The value of $V_0$ in Volt is</td>             <td>(4) $20$</td>         </tr>         <tr>             <td></td>             <td>(5) $200$</td>         </tr>     </tbody>\n</table> ",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\mathrm{P} \\rightarrow 1 ; \\mathrm{Q} \\rightarrow 3 ; \\mathrm{R} \\rightarrow 2 ; \\mathrm{S} \\rightarrow 5$"
+   },
+   {
+    "id": "B",
+    "text": "$\\mathrm{P} \\rightarrow 1 ; \\mathrm{Q} \\rightarrow 2 ; \\mathrm{R} \\rightarrow 3 ; \\mathrm{S} \\rightarrow 5$"
+   },
+   {
+    "id": "C",
+    "text": "$\\mathrm{P} \\rightarrow 1 ; \\mathrm{Q} \\rightarrow 3 ; \\mathrm{R} \\rightarrow 2 ; \\mathrm{S} \\rightarrow 4$"
+   },
+   {
+    "id": "D",
+    "text": "$\\mathrm{P} \\rightarrow 2 ; \\mathrm{Q} \\rightarrow 5 ; \\mathrm{R} \\rightarrow 3 ; \\mathrm{S} \\rightarrow 4$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p><img src=\"img/f84d9b3c00f3be5cda3a.webp\"></p>\n<p>(P) When $K_1$ is closed current in $R_0$ is $I_1$</p>\n<p>At $\\mathrm{t}=0$; circuit will be</p>\n<p><img src=\"img/c29718ee30702e12600d.webp\"></p>\n<p>$\\begin{aligned} & \\mathrm{I}_1=0 \\\\ & \\mathrm{P} \\rightarrow(1) \\end{aligned}$</p>\n<p>(Q) After long time inductor behave as a wire so $I_2$</p>\n<p><img src=\"img/ed649b54e492b54808d3.webp\"></p>\n<p>$\\begin{aligned} & \\mathrm{I}_2=\\frac{20}{5}=4 \\mathrm{~A} \\\\ & \\mathrm{Q} \\rightarrow(3) \\end{aligned}$</p>\n<p>$\\text { (R) When } K_2 \\text { is closed and } K_1 \\text { open }$</p>\n<p><img src=\"img/469391afb577f28ff9c2.webp\"></p>\n<p>$\\begin{aligned} & \\omega_0=\\frac{1}{\\sqrt{\\mathrm{LC}}} \\\\ & \\omega_0=\\frac{1}{\\sqrt{25 \\times 10^{-3} \\times 10 \\times 10^{-6}}}=\\frac{1}{5 \\times 10^{-4}} \\\\ & \\omega_0=2 \\times 10^3 \\mathrm{rad} / \\mathrm{s} \\\\ & \\omega_0=2 \\mathrm{kilo}-\\mathrm{radian} / \\mathrm{s} \\\\ & \\mathrm{R} \\rightarrow(2) \\end{aligned}$</p>\n<p>(S) Now $K_2$ is closed and $K_1$ open</p>\n<p><img src=\"img/469391afb577f28ff9c2.webp\"></p>\n<p>$\\begin{aligned} & \\frac{1}{2} \\mathrm{LI}_2^2=\\frac{1}{2} \\mathrm{CV}_0^2 \\\\ & 25 \\times 10^{-3} \\times(4)^2=10 \\times 10^{-6} \\times \\mathrm{V}_0^2 \\\\ & \\mathrm{~V}_0^2=2500 \\times 16 \\\\ & \\mathrm{~V}_0=50 \\times 4=200 \\mathrm{~V} \\\\ & \\mathrm{~S} \\rightarrow(5) \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "lwpvptzi": {
+  "id": "lwpvptzi",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2024-paper-1-online",
+  "paperTitle": "JEE Advanced 2024 Paper 1 Online",
+  "year": 2024,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Wave Optics",
+  "chapterId": "wave-optics",
+  "chapterGroup": "optics",
+  "unit": "Optics",
+  "topic": "Polarisation",
+  "topicId": "polarisation",
+  "concept": "Polarisation",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "A point source $\\mathrm{S}$ emits unpolarized light uniformly in all directions. At two points $\\mathrm{A}$ and $\\mathrm{B}$, the ratio $r=I_A / I_B$ of the intensities of light is 2 . If a set of two polaroids having $45^{\\circ}$ angle between their pass-axes is placed just before point $\\mathrm{B}$, then the new value of $r$ will be __________.",
+  "options": [],
+  "correct": [],
+  "answer": "8",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 8
+  },
+  "solution": "<p>To solve this problem, we start by understanding the information given and how the polarization of light affects light intensity.</p>\n\n<p>Initially, we have respectively. The ratio of $\\frac{\\lambda_e}{\\lambda_p}$ is given by:</p>\n\n<p>\n\n<p>$I_{B2} = I_{B1} \\cos^2(45^\\circ)$</p>\n\n</p>\n\n<p>We know that:</p>\n\n<p>\n\n<p>$\\cos(45^\\circ) = \\frac{1}{\\sqrt{2}}$</p>\n\n</p>\n\n<p>Thus,</p>\n\n<p>\n\n<p>$I_{B2} = \\frac{1}{2} I_B \\left(\\frac{1}{\\sqrt{2}}\\right)^2 = \\frac{1}{2} I_B \\cdot \\frac{1}{2} = \\frac{1}{4} I_B$</p>\n\n</p>\n\n<p>Now, the new intensity at point B is $I_{B2}$. We need to calculate the new ratio $r'$ of the intensities at points A and B:</p>\n\n<p>\n\n<p>$r' = \\frac{I_A}{I_{B2}}$</p>\n\n</p>\n\n<p>Substituting the values $I_A = 2I_B$ and $I_{B2} = \\frac{1}{4} I_B$, we get:</p>\n\n<p>\n\n<p>$r' = \\frac{2 I_B}{\\frac{1}{4} I_B} = 2 \\times 4 = 8$</p>\n\n</p>\n\n<p>Therefore, the new value of $r$ will be:</p>\n\n<p>\n\n<p>$r' = 8$</p>\n\n</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "lwpub6f6": {
+  "id": "lwpub6f6",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2024-paper-1-online",
+  "paperTitle": "JEE Advanced 2024 Paper 1 Online",
+  "year": 2024,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Electrostatics",
+  "chapterId": "electrostatics",
+  "chapterGroup": "electricity",
+  "unit": "Electricity",
+  "topic": "Electric Charges and Coulomb's Law",
+  "topicId": "electric-charges-and-coulombs-law",
+  "concept": "Electric Charges and Coulomb's Law",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>Two beads, each with charge $q$ and mass $m$, are on a horizontal, frictionless, non-conducting, circular hoop of radius $a$. One of the beads is glued to the hoop at some point, while the other one performs small oscillations about its equilibrium position along the hoop. The square of the angular frequency of the small oscillations is given by</p>\n\n<p>[ $\\varepsilon_0$ is the permittivity of free space.]</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "${{{q^2}} \\over {4\\pi {\\varepsilon _0}{a^3}m}}$"
+   },
+   {
+    "id": "B",
+    "text": "${{{q^2}} \\over {32\\pi {\\varepsilon _0}{a^3}m}}$"
+   },
+   {
+    "id": "C",
+    "text": "${{{q^2}} \\over {8\\pi {\\varepsilon _0}{a^3}m}}$"
+   },
+   {
+    "id": "D",
+    "text": "${{{q^2}} \\over {16\\pi {\\varepsilon _0}{a^3}m}}$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Consider a circular hoop of radius $a$ with centre $O$.  </p>\n<p>Bead $A$ is fixed to the hoop, while bead $B$ can slide freely along its circumference.</p>\n<p><strong>Forces on bead $B$:</strong>  </p>\n<p></p><p><strong>Electrostatic force</strong> due to bead $A$, acting along the line $AB$.  </p><p></p>\n<p></p><p><strong>Normal reaction</strong> from the hoop, directed radially inward toward $O$.</p><p></p>\n<p>Because these two forces are the only interactions, bead $B$ reaches equilibrium at the point $C$—the position diametrically opposite $A$—where the Coulomb repulsion is exactly balanced by the hoop’s normal reaction.</p>\n<p><img src=\"img/29fafe573383a9d3287a.webp\"></p>\n<p>Displace bead $B$ slightly from its equilibrium point $C$ by a small angle $\\theta$ measured at the centre $O$.</p>\n<p><strong>1. Geometry of the configuration</strong></p>\n<p>In the isosceles triangle $OAB$ (see figure)</p>\n\n\n<p>$\\angle A=\\dfrac{\\theta}{2}$</p>\n\n<p>$\\angle O = 180^{\\circ}-\\theta$</p>\n\n<p>The side opposite $\\angle O$ is $AB$.  Using the cosine rule,</p>\n\n\n<p>$ AB^{2}=a^{2}+a^{2}-2a^{2}\\cos(180^{\\circ}-\\theta)=4a^{2}\\cos^{2}\\!\\frac{\\theta}{2}.$</p>\n<p>Hence the separation of the charges is</p>\n<p>$r=AB=2a\\cos\\frac{\\theta}{2}.$</p>\n<hr>\n<p><strong>2. Coulomb force on $B$</strong></p>\n<p>$F=\\frac{q^{2}}{4\\pi\\varepsilon_{0}r^{2}}   =\\frac{q^{2}}{16\\pi\\varepsilon_{0}a^{2}\\cos^{2}\\dfrac{\\theta}{2}}.$</p>\n<hr>\n<p><strong>3. Components along the hoop</strong></p>\n\n\n<p>The force makes an angle $\\dfrac{\\theta}{2}$ with the radial line $OB$.</p>\n\n<p>Normal component: $F\\cos\\dfrac{\\theta}{2}$  (balanced by the normal reaction of the hoop).</p>\n\n<p>Tangential component: $F\\sin\\dfrac{\\theta}{2}$  (provides the restoring acceleration).</p>\n\n\n<p>Applying Newton’s second law tangentially,</p>\n<p>$ ma\\frac{d^{2}\\theta}{dt^{2}}       =-F\\sin\\frac{\\theta}{2}       =-\\frac{q^{2}}{16\\pi\\varepsilon_{0}a^{2}\\cos^{2}\\dfrac{\\theta}{2}}\\,         \\sin\\frac{\\theta}{2}.$</p>\n<p>(The minus sign shows the couple is restoring.)</p>\n<hr>\n<p><strong>4. Small-angle approximation</strong></p>\n<p>$ \\sin\\frac{\\theta}{2}\\simeq\\frac{\\theta}{2},\\qquad \\cos\\frac{\\theta}{2}\\simeq1. $</p>\n<p>Substituting,</p>\n<p>$ \\frac{d^{2}\\theta}{dt^{2}}       =-\\frac{q^{2}}{32\\pi\\varepsilon_{0}ma^{3}}\\;\\theta       =-\\omega^{2}\\theta, $</p>\n<p>where</p>\n<p>$ \\boxed{\\displaystyle \\omega^{2}         =\\frac{q^{2}}{32\\pi\\varepsilon_{0}ma^{3}} }. $</p>\n<p>The motion is simple harmonic, with angular frequency $\\omega$ given above.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "lwpupiej": {
+  "id": "lwpupiej",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2024-paper-1-online",
+  "paperTitle": "JEE Advanced 2024 Paper 1 Online",
+  "year": 2024,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Atoms and Nuclei",
+  "chapterId": "atoms-and-nuclei",
+  "chapterGroup": "modern-physics",
+  "unit": "Modern Physics",
+  "topic": "Bohr's Model and Hydrogen Spectrum",
+  "topicId": "bohrs-model-and-hydrogen-spectrum",
+  "concept": "Bohr's Model and Hydrogen Spectrum",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>A particle of mass $m$ is moving in a circular orbit under the influence of the central force $F(r)=-k r$, corresponding to the potential energy $V(r)=k r^2 / 2$, where $k$ is a positive force constant and $r$ is the radial distance from the origin. According to the Bohr's quantization rule, the angular momentum of the particle is given by $L=n \\hbar$, where $\\hbar=h /(2 \\pi), h$ is the Planck's constant, and $n$ a positive integer. If $v$ and $E$ are the speed and total energy of the particle, respectively, then which of the following expression(s) is(are) correct?</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$r^2=n \\hbar \\sqrt{\\frac{1}{m k}}$"
+   },
+   {
+    "id": "B",
+    "text": "$v^2=n \\hbar \\sqrt{\\frac{k}{m^3}}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{L}{m r^2}=\\sqrt{\\frac{k}{m}}$"
+   },
+   {
+    "id": "D",
+    "text": "$E=\\frac{n \\hbar}{2} \\sqrt{\\frac{k}{m}}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>The central force will provide necessary centripetal force</p>\n<p>$\\Rightarrow \\mathrm{kr}=\\frac{\\mathrm{mv}^2}{\\mathrm{r}}$</p>\n<p>or, $\\mathrm{kr}^2=\\mathrm{mv}^2\\quad \\text{... (1)}$</p>\n<p>By quantisation rule $\\mathrm{n} \\hbar=\\mathrm{mvr}$</p>\n<p>or, $\\frac{\\mathrm{n} \\hbar}{\\mathrm{r}}=\\mathrm{mv}\\quad \\text{... (2)}$</p>\n<p>$\\begin{aligned} & \\frac{(1)}{(2)^2} \\Rightarrow \\frac{\\mathrm{kr}^2}{\\frac{\\mathrm{n}^2 \\hbar^2}{\\mathrm{r}^2}}=\\frac{\\mathrm{mv}^2}{\\mathrm{~m}^2 \\mathrm{v}^2} \\\\ & \\Rightarrow \\frac{\\mathrm{k}}{\\mathrm{n}^2 \\hbar^2} \\mathrm{r}^4=\\frac{1}{\\mathrm{~m}} \\\\ & \\Rightarrow \\mathrm{r}=\\left(\\frac{\\mathrm{n}^2 \\hbar^2}{\\mathrm{~km}}\\right)^{\\frac{1}{4}} \\Rightarrow \\mathrm{r}^2=\\frac{\\mathrm{n} \\hbar}{\\sqrt{\\mathrm{mk}}} \\end{aligned}$</p>\n<p>(B) Using (1), $\\mathrm{K} \\cdot \\frac{\\mathrm{n} \\hbar}{\\sqrt{\\mathrm{mk}}}=\\mathrm{mv}^2$</p>\n<p>$\\Rightarrow \\mathrm{v}^2=\\mathrm{n} \\hbar \\sqrt{\\frac{\\mathrm{k}}{\\mathrm{m}^3}}$</p>\n<p>(C) $\\frac{\\mathrm{L}}{\\mathrm{mr}^2}=\\frac{\\mathrm{mvr}}{\\mathrm{mr}^2}=\\frac{\\mathrm{v}}{\\mathrm{r}}=\\sqrt{\\frac{\\mathrm{k}}{\\mathrm{m}}}$ from (1)</p>\n<p>(D) $\\mathrm{E}=\\frac{1}{2} \\mathrm{mv}^2+\\frac{1}{2} \\mathrm{kr}^2=\\frac{\\mathrm{n} \\hbar}{2} \\sqrt{\\frac{\\mathrm{k}}{\\mathrm{m}}}+\\frac{1}{2} \\mathrm{k} \\frac{\\mathrm{n} \\hbar}{\\sqrt{\\mathrm{mk}}}$</p>\n<p>$\\mathrm{E}=\\mathrm{n} \\hbar \\sqrt{\\frac{\\mathrm{k}}{\\mathrm{m}}}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "lwpv5whv": {
+  "id": "lwpv5whv",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2024-paper-1-online",
+  "paperTitle": "JEE Advanced 2024 Paper 1 Online",
+  "year": 2024,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Geometrical Optics",
+  "chapterId": "geometrical-optics",
+  "chapterGroup": "optics",
+  "unit": "Optics",
+  "topic": "Refraction, TIR and Prism",
+  "topicId": "refraction-tir-and-prism",
+  "concept": "Refraction, TIR and Prism",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>A glass beaker has a solid, plano-convex base of refractive index 1.60, as shown in the figure. The radius of curvature of the convex surface (SPU) is $9 \\mathrm{~cm}$, while the planar surface (STU) acts as a mirror. This beaker is filled with a liquid of refractive index $n$ up to the level QPR. If the image of a point object $\\mathrm{O}$ at a height of $h$ (OT in the figure) is formed onto itself, then, which of the following option(s) is(are) correct?</p>\n<img src=\"img/4b67d0d640773cc559cd.webp\">",
+  "options": [
+   {
+    "id": "A",
+    "text": "For $n=1.42, h=50 \\mathrm{~cm}$."
+   },
+   {
+    "id": "B",
+    "text": "For $n=1.35, h=36 \\mathrm{~cm}$."
+   },
+   {
+    "id": "C",
+    "text": "For $n=1.45, h=65 \\mathrm{~cm}$."
+   },
+   {
+    "id": "D",
+    "text": "For $n=1.48, h=85 \\mathrm{~cm}$."
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Since STU is a plane mirror, we can take mirror image of the whole situation about it and final image can be assumed to be at a distance $h$ below the base.</p>\n<p><img src=\"img/788130c43b8617a04688.webp\"></p>\n<p>Since object and image are at same distance from equivalent lens, hence $\\mathrm{h}=2 \\mathrm{~F}_{\\mathrm{qq}}$</p>\n<p>$\\begin{aligned} & \\frac{1}{\\mathrm{~F}_{\\mathrm{eq}}}=\\left(\\frac{1.6-1}{1}\\right)\\left(\\frac{2}{9}\\right)+\\frac{(\\mathrm{n}-1)}{1}\\left(\\frac{-2}{9}\\right) \\\\ & \\frac{1}{\\frac{\\mathrm{h}}{2}}=\\frac{1.2}{9}+\\frac{2(1-\\mathrm{n})}{9} \\\\ & \\frac{2}{\\mathrm{~h}}=\\frac{3.2-2 \\mathrm{n}}{9} \\\\ & \\mathrm{~h}=\\frac{9}{1.6-\\mathrm{n}} \\mathrm{cm} \\end{aligned}$</p>\n<p>(A) for $\\mathrm{n}=1.42, \\mathrm{~h}=50 \\mathrm{~cm}$</p>\n<p>(B) for $\\mathrm{n}=1.35, \\mathrm{~h}=36 \\mathrm{~cm}$</p>\n<p>(C) for $\\mathrm{n}=1.45, \\mathrm{~h}=60 \\mathrm{~cm}$</p>\n<p>(D) for $\\mathrm{n}=1.48, \\mathrm{~h}=75 \\mathrm{~cm}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "lwpu5ile": {
+  "id": "lwpu5ile",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2024-paper-1-online",
+  "paperTitle": "JEE Advanced 2024 Paper 1 Online",
+  "year": 2024,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Magnetism",
+  "chapterId": "magnetism",
+  "chapterGroup": "electricity",
+  "unit": "Electricity",
+  "topic": "Ampere's Circuital Law",
+  "topicId": "amperes-circuital-law",
+  "concept": "Ampere's Circuital Law",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>An infinitely long wire, located on the $z$-axis, carries a current $I$ along the $+z$-direction and produces the magnetic field $\\vec{B}$. The magnitude of the line integral $\\int \\vec{B} \\cdot \\overrightarrow{d l}$ along a straight line from the point $(-\\sqrt{3} a, a, 0)$ to $(a, a, 0)$ is given by</p>\n\n<p>[ $\\mu_0$ is the magnetic permeability of free space.]</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "${{7{\\mu _0}I} \\over {24}}$"
+   },
+   {
+    "id": "B",
+    "text": "${{7{\\mu _0}I} \\over {12}}$"
+   },
+   {
+    "id": "C",
+    "text": "${{{\\mu _0}I} \\over {8}}$"
+   },
+   {
+    "id": "D",
+    "text": "${{{\\mu _0}I} \\over {6}}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p><img src=\"img/1fcc32cdb57af1de4cb5.webp\"></p>\n<p>$\\begin{aligned} & \\Rightarrow|\\overrightarrow{\\mathrm{d} \\ell}|=\\mathrm{rd} \\theta \\\\ & \\Rightarrow|\\overrightarrow{\\mathrm{B}}|=\\frac{\\mu_0 \\mathrm{I}}{2 \\pi \\mathrm{r}} \\\\ & \\Rightarrow \\int \\overrightarrow{\\mathrm{B}} \\cdot \\overrightarrow{\\mathrm{d} \\ell}=\\int|\\overline{\\mathrm{B}}||\\overrightarrow{\\mathrm{d} \\ell}| \\cos 0^{\\circ} \\\\ & =\\int\\left(\\frac{\\mu_0 \\mathrm{I}}{2 \\pi \\mathrm{r}}\\right) \\times(\\mathrm{rd} \\theta) \\\\ & =\\int_\\limits{\\theta_1}^{\\theta_2} \\frac{\\mu_0 \\mathrm{I}}{2 \\pi} \\mathrm{d} \\theta=\\frac{\\mu_0 \\mathrm{I}}{2 \\pi}\\left[\\theta_2-\\left(-\\theta_1\\right)\\right] \\end{aligned}$</p>\n<p>$\\text { [ } \\theta_1 \\text { is anticlockwise hence taken negative] }$</p>\n<p><img src=\"img/0dd77c0f041376d79aa8.webp\"></p>\n<p>$\\begin{aligned} & \\Rightarrow \\tan \\theta_1=\\frac{a \\sqrt{3}}{a}=\\sqrt{3} \\\\ & \\theta_1=\\frac{\\pi}{3} \\\\ & \\Rightarrow \\tan \\theta_2=\\frac{a}{a}=1 \\\\ & \\theta_2=\\frac{\\pi}{4} \\\\ & \\Rightarrow \\int B \\cdot d \\ell=\\frac{\\mu_0 I}{2 \\pi}\\left[\\frac{\\pi}{3}+\\frac{\\pi}{4}\\right] \\\\ & =\\frac{7 \\mu_0 I}{24} \\\\ & \\Rightarrow \\text { Ans. Option (A) } \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "lwpvd5g2": {
+  "id": "lwpvd5g2",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2024-paper-1-online",
+  "paperTitle": "JEE Advanced 2024 Paper 1 Online",
+  "year": 2024,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Rotational Motion",
+  "chapterId": "rotational-motion",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Angular Momentum",
+  "topicId": "angular-momentum",
+  "concept": "Angular Momentum",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "A disc of mass $M$ and radius $R$ is free to rotate about its vertical axis as shown in the figure. A battery operated motor of negligible mass is fixed to this disc at a point on its circumference. Another disc of the same mass $M$ and radius $R / 2$ is fixed to the motor's thin shaft. Initially, both the discs are at rest. The motor is switched on so that the smaller disc rotates at a uniform angular speed $\\omega$. If the angular speed at which the large disc rotates is $\\omega / n$, then the value of $n$ is ___________.\n<img src=\"img/8fbcff257ddeda4a9109.webp\">",
+  "options": [],
+  "correct": [],
+  "answer": "12",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 12
+  },
+  "solution": "<p><img src=\"img/7d0339fb28229068ac7e.webp\">\n</p><p>On applying conservation of angular momentum about axis of larger disc.</p>\n<p>$\\begin{aligned} & \\frac{1}{2} \\cdot M\\left(\\frac{R}{2}\\right)^2 \\cdot \\omega-M\\left(\\omega^{\\prime} R\\right) \\cdot R-\\frac{M R^2}{2} \\cdot \\omega^{\\prime}=0 \\\\ & \\Rightarrow \\frac{\\omega}{8}=\\frac{3 \\omega^{\\prime}}{2} \\\\ & \\Rightarrow \\omega^{\\prime}=\\frac{\\omega}{12} \\quad \\text { Hence, } \\mathrm{n}=12 \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "lwpwb8k6": {
+  "id": "lwpwb8k6",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2024-paper-1-online",
+  "paperTitle": "JEE Advanced 2024 Paper 1 Online",
+  "year": 2024,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Rotational Motion",
+  "chapterId": "rotational-motion",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Angular Momentum",
+  "topicId": "angular-momentum",
+  "concept": "Angular Momentum",
+  "type": "integer",
+  "difficulty": "hard",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "A thin uniform rod of length $L$ and certain mass is kept on a frictionless horizontal table with a massless string of length $L$ fixed to one end (top view is shown in the figure). The other end of the string is pivoted to a point $\\mathrm{O}$. If a horizontal impulse $P$ is imparted to the rod at a distance $x={L \\over n}$ from the mid-point of the rod (see figure), then the rod and string revolve together around the point $\\mathrm{O}$, with the rod remaining aligned with the string. In such a case, the value of $n$ is ___________.\n<br><br><img src=\"img/4e2b91d044d9764d59e2.webp\">",
+  "options": [],
+  "correct": [],
+  "answer": "18",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 18
+  },
+  "solution": "<p>Linear impulse $\\int \\mathrm{Fdt}=\\Delta$ momentum</p>\n<p>$\\begin{aligned} & =\\mathrm{m}\\left(\\mathrm{V}_{\\mathrm{cm}}-0\\right) \\\\ & \\mathrm{P}=\\mathrm{m}\\left(\\omega \\mathrm{r}_{\\mathrm{cm}}\\right) \\\\ & =\\mathrm{m} \\omega\\left(\\mathrm{L}+\\frac{\\mathrm{L}}{2}\\right) \\\\ & \\mathrm{P}=\\mathrm{m} \\omega\\left(\\frac{3 \\mathrm{~L}}{2}\\right) \\quad \\text{... (i)} \\end{aligned}$</p>\n<p>Angular impulse $\\int \\tau \\mathrm{dt}=\\Delta$ angular momentum</p>\n<p>$\\int \\mathrm{r} \\times \\mathrm{Fdt}=\\Delta \\mathrm{L}$</p>\n<p>$\\mathrm{r} \\times \\int \\mathrm{Fdt}=\\mathrm{I}(\\omega-0)$, and I is moment of inertia about axis of rotation.</p>\n<p>$\\begin{aligned} \\left(\\mathrm{L}+\\frac{\\mathrm{L}}{2}\\right. & +\\mathrm{x}) \\times \\mathrm{P}=\\left(\\mathrm{I}_{\\mathrm{cm}}+\\mathrm{md}^2\\right) \\omega \\\\ & =\\left(\\frac{\\mathrm{mL}^2}{12}+\\mathrm{m}\\left(\\mathrm{L}+\\frac{\\mathrm{L}}{2}\\right)^2\\right) \\omega \\end{aligned}$</p>\n<p>$\\begin{aligned} \\left(\\frac{3 L}{2}+x\\right) P & =m L^2\\left(\\frac{1}{12}+\\left(\\frac{3}{2}\\right)^2\\right) \\omega \\\\ \\left(\\frac{3 L}{2}+x\\right) P & =m L^2\\left(\\frac{7}{3}\\right) \\omega \\quad \\text{... (ii)} \\end{aligned}$</p>\n<p>Divide eq.-(i) & (ii)</p>\n<p>$\\begin{aligned} & \\left(\\frac{3 L}{2}+x\\right)=\\frac{L\\left(\\frac{7}{3}\\right)}{\\left(\\frac{3}{2}\\right)} \\\\ & \\frac{3 L}{2}+x=L\\left(\\frac{14}{9}\\right) \\\\ & x=\\frac{L}{18} \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "lwpxucp9": {
+  "id": "lwpxucp9",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2024-paper-1-online",
+  "paperTitle": "JEE Advanced 2024 Paper 1 Online",
+  "year": 2024,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Geometrical Optics",
+  "chapterId": "geometrical-optics",
+  "chapterGroup": "optics",
+  "unit": "Optics",
+  "topic": "Refraction, TIR and Prism",
+  "topicId": "refraction-tir-and-prism",
+  "concept": "Refraction, TIR and Prism",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>A light ray is incident on the surface of a sphere of refractive index $n$ at an angle of incidence $\\theta_0$. The ray partially refracts into the sphere with angle of refraction $\\phi_0$ and then partly reflects from the back surface. The reflected ray then emerges out of the sphere after a partial refraction. The total angle of deviation of the emergent ray with respect to the incident ray is $\\alpha$. Match the quantities mentioned in List-I with their values in List-II and choose the correct option.</p>\n\n\n<table>\n<style>         table {             width: 100%;             border-collapse: collapse;         }         th {             background-color: #1E90FF;             color: white;         }         th, td {             border: 1px solid lightgrey;             padding: 8px;             text-align: left;         }         body[data-theme='dark'] th, body[data-theme='dark'] td {             border: 1px solid white;         }     </style>     <thead>         <tr>             <th>List-I</th>             <th>List-II</th>         </tr>     </thead>     <tbody>         <tr>             <td>(P) If $n = 2$ and $\\alpha = 180^\\circ$, then all the possible values of $\\theta_0$ will be</td>             <td>(1) $30^\\circ$ and $0^\\circ$</td>         </tr>         <tr>             <td>(Q) If $n = \\sqrt{3}$ and $\\alpha = 180^\\circ$, then all the possible values of $\\theta_0$ will be</td>             <td>(2) $60^\\circ$ and $0^\\circ$</td>         </tr>         <tr>             <td>(R) If $n = \\sqrt{3}$ and $\\alpha = 180^\\circ$, then all the possible values of $\\phi_0$ will be</td>             <td>(3) $45^\\circ$ and $0^\\circ$</td>         </tr>         <tr>             <td>(S) If $n = \\sqrt{2}$ and $\\theta_0 = 45^\\circ$, then all the possible values of $\\alpha$ will be</td>             <td>(4) $150^\\circ$</td>         </tr>         <tr>             <td></td>             <td>(5) $0^\\circ$</td>         </tr>     </tbody>\n</table> ",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\mathrm{P} \\rightarrow 5 ; \\mathrm{Q} \\rightarrow 2 ; \\mathrm{R} \\rightarrow 1 ; \\mathrm{S} \\rightarrow 4$"
+   },
+   {
+    "id": "B",
+    "text": "$\\mathrm{P} \\rightarrow 5 ; \\mathrm{Q} \\rightarrow 1 ; \\mathrm{R} \\rightarrow 2 ; \\mathrm{S} \\rightarrow 4$"
+   },
+   {
+    "id": "C",
+    "text": "$\\mathrm{P} \\rightarrow 3 ; \\mathrm{Q} \\rightarrow 2 ; \\mathrm{R} \\rightarrow 1 ; \\mathrm{S} \\rightarrow 4$"
+   },
+   {
+    "id": "D",
+    "text": "$\\mathrm{P} \\rightarrow 3 ; \\mathrm{Q} \\rightarrow 1 ; \\mathrm{R} \\rightarrow 2 ; \\mathrm{S} \\rightarrow 5$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p><img src=\"img/6f71e598bda94048d84d.webp\"></p>\n<p>$\\begin{aligned} &\\begin{aligned} & \\alpha=\\left(\\theta_0-\\phi_0\\right)+\\left(180-2 \\phi_0\\right)+\\left(\\theta_0-2 \\phi_0\\right) \\\\ & \\alpha=180+2 \\theta_0-4 \\phi_0 \\end{aligned}\\\\ &\\begin{aligned} & \\text { (P) } \\alpha=180+2 \\theta_0-4 \\phi_0 \\\\ & 180=180+2 \\theta_0-4 \\phi_0 \\Rightarrow \\theta_0=2 \\phi_0 \\quad \\text{... (i}\\\\ & \\sin \\theta_0=2 \\sin \\phi_0 \\quad \\text{... (ii} \\end{aligned} \\end{aligned}$</p>\n<p>From (i) & (ii)</p>\n<p>$\\begin{aligned} & \\sin \\theta_0=2 \\sin \\left(\\theta_0 / 2\\right) \\Rightarrow \\cos \\left(\\frac{\\theta_0}{2}\\right)=1 \\\\ & \\frac{\\theta_0}{2}=0 \\\\ & \\Rightarrow \\theta_0=0 \\end{aligned}$</p>\n<p>$\\begin{aligned} & \\text { (Q) } \\theta_0=2 \\phi_0 \\quad \\text{... (i)}\\\\ & \\sin \\theta_0=\\sqrt{3} \\sin \\phi_0 \\quad \\text{... (ii)} \\end{aligned}$</p>\n<p>From (i) & (ii)</p>\n<p>$\\begin{aligned} & \\sin \\theta_0=\\sqrt{3} \\sin \\left(\\frac{\\theta_0}{2}\\right) \\\\ & \\Rightarrow \\cos \\left(\\frac{\\theta_0}{2}\\right)=\\frac{\\sqrt{3}}{2} \\\\ & \\frac{\\theta_0}{2}=30,150 \\\\ & \\theta_0=60,300 \\text { (Rejected) } \\\\ & \\theta_0=60 & 0 \\end{aligned}$</p>\n<p>$\\begin{aligned} & \\text { (R) } \\theta_0=2 \\phi_0 \\\\ & \\sin \\theta_0=\\sqrt{3} \\sin \\phi_0 \\\\ & \\sin 2 \\theta_0=\\sqrt{3} \\sin \\phi_0 \\\\ & \\cos \\phi_0=\\frac{\\sqrt{3}}{2} \\\\ & \\phi_0=30,150 \\text { (Rejected) } \\end{aligned}$</p>\n<p>$\\begin{aligned} & \\phi_0=30 & 0 \\quad \\text{... (i)}\\\\ & (S) \\sin 45=\\sqrt{2} \\cos \\phi_0 \\\\ & \\cos \\phi_0=1 / 2 \\\\ & \\phi_0=60 \\\\ & \\alpha=180+2 \\theta_0-4 \\phi_0 \\end{aligned}$</p>\n<p>$\\begin{aligned} & \\alpha=180+90-120  \\quad \\text{... (iv)}\\\\ & =180-30 ; \\alpha=150^{\\circ} \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "lwpvw9zj": {
+  "id": "lwpvw9zj",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2024-paper-1-online",
+  "paperTitle": "JEE Advanced 2024 Paper 1 Online",
+  "year": 2024,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Properties of Matter",
+  "chapterId": "properties-of-matter",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Fluid Flow, Bernoulli's Principle and Viscosity",
+  "topicId": "fluid-flow-bernoullis-principle-and-viscosity",
+  "concept": "Fluid Flow, Bernoulli's Principle and Viscosity",
+  "type": "integer",
+  "difficulty": "hard",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "Two large, identical water tanks, 1 and 2 , kept on the top of a building of height $H$, are filled with water up to height $h$ in each tank. Both the tanks contain an identical hole of small radius on their sides, close to their bottom. A pipe of the same internal radius as that of the hole is connected to tank 2 , and the pipe ends at the ground level. When the water flows from the tanks 1 and 2 through the holes, the times taken to empty the tanks are $t_1$ and $t_2$, respectively. If $H=\\left(\\frac{16}{9}\\right) h$, then the ratio $t_1 / t_2$ is ___________.",
+  "options": [],
+  "correct": [],
+  "answer": "3",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 3
+  },
+  "solution": "<p><img src=\"img/cb8928eca7832871407a.webp\"></p>\n<p>$\\begin{aligned} & A v=\\mathrm{av}_1 \\\\ & A\\left(-\\frac{d y}{d t}\\right)=a \\sqrt{2 g y} ; d t=\\frac{A}{a \\sqrt{2 g}} \\cdot \\frac{-d y}{\\sqrt{y}} \\\\ & \\int_\\limits 0^{t_1} d t=\\frac{A}{a \\sqrt{2 g}} \\int_\\limits h^0-\\frac{d y}{\\sqrt{y}} \\\\ & t_1=\\frac{A}{a \\sqrt{2 g}} 2 \\sqrt{h} ; t_1=\\frac{A}{a} \\sqrt{\\frac{2 h}{g}} \\end{aligned}$</p>\n<p><img src=\"img/5ff0e7b232a5410d34e0.webp\"></p>\n<p>$A v^{\\prime}=a v_2$</p>\n<p>$\\begin{aligned} & A\\left(-\\frac{d y}{d t}\\right)=a \\sqrt{2 g(H+y)} \\\\ & d t=-\\frac{A}{a \\sqrt{2 g}} \\frac{d y}{\\sqrt{H+y}} \\\\ & \\int_\\limits0^{t_2} d t=-\\frac{A}{a \\sqrt{2 g}} \\int_\\limits{\\mathrm{H}}^0 \\frac{d y}{\\sqrt{H+y}} \\\\ & t_2=\\frac{A}{a \\sqrt{2 g}}(2)(\\sqrt{H+h}-\\sqrt{H}) & H=\\frac{16 h}{9} \\\\ & =\\frac{A}{a} \\sqrt{\\frac{2 h}{g}}\\left(\\frac{5}{3}-\\frac{4}{3}\\right) \\\\ & t_2=\\frac{A}{a} \\sqrt{\\frac{2 h}{g}}\\left(\\frac{1}{3}\\right) \\\\ & \\text { ratio } \\frac{t_1}{t_2}=3 \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "lwpuuk1b": {
+  "id": "lwpuuk1b",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2024-paper-1-online",
+  "paperTitle": "JEE Advanced 2024 Paper 1 Online",
+  "year": 2024,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Waves",
+  "chapterId": "waves",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Superposition and Reflection of Waves",
+  "topicId": "superposition-and-reflection-of-waves",
+  "concept": "Superposition and Reflection of Waves",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>Two uniform strings of mass per unit length $\\mu$ and $4 \\mu$, and length $L$ and $2 L$, respectively, are joined at point $\\mathrm{O}$, and tied at two fixed ends $\\mathrm{P}$ and $\\mathrm{Q}$, as shown in the figure. The strings are under a uniform tension $T$. If we define the frequency $v_0=\\frac{1}{2 L} \\sqrt{\\frac{T}{\\mu}}$, which of the following statement(s) is(are) correct?</p>\n<img src=\"img/bf5d9e8a4d33b2faa5b7.webp\">",
+  "options": [
+   {
+    "id": "A",
+    "text": "With a node at $\\mathrm{O}$, the minimum frequency of vibration of the composite string is $v_0$."
+   },
+   {
+    "id": "B",
+    "text": "With an antinode at $\\mathrm{O}$, the minimum frequency of vibration of the composite string is $2 v_0$."
+   },
+   {
+    "id": "C",
+    "text": "When the composite string vibrates at the minimum frequency with a node at $\\mathrm{O}$, it has 6 nodes, including the end nodes."
+   },
+   {
+    "id": "D",
+    "text": "No vibrational mode with an antinode at $\\mathrm{O}$ is possible for the composite string."
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p><img src=\"img/ac06981fd423193f52c0.webp\"></p>\n<p>$C_1=\\sqrt{\\frac{T}{\\mu}}, C_2=\\sqrt{\\frac{T}{4 \\mu}}=\\frac{C_1}{2}$</p>\n<p>For node at O :</p>\n<p>$\\begin{aligned} & \\mathrm{L}=\\frac{\\mathrm{n} \\lambda_1}{2}, 2 \\mathrm{~L}=\\frac{\\mathrm{m} \\lambda_2}{2}(\\mathrm{n}, \\mathrm{m} \\text { are integers }) \\\\ & \\lambda_1=\\frac{2 \\mathrm{~L}}{\\mathrm{n}}, \\lambda_2=\\frac{4 \\mathrm{~L}}{\\mathrm{~m}} \\\\ & \\frac{\\mathrm{C}_1}{\\lambda_1}=\\frac{\\mathrm{C}_2}{\\lambda_2} \\\\ & \\Rightarrow \\frac{\\mathrm{C}_1}{\\frac{2 \\mathrm{~L}}{\\mathrm{n}}}=\\frac{\\frac{\\mathrm{C}_1}{2}}{\\frac{2 \\mathrm{~L}}{\\mathrm{~m}}} \\\\ & \\Rightarrow 4 \\mathrm{n}=\\mathrm{m} \\end{aligned}$</p>\n<p>For minimum frequency, $\\mathrm{n}=1, \\mathrm{~m}=4$</p>\n<p>$\\therefore v_{\\min }=\\frac{\\mathrm{C}_1 \\times 1}{2 \\mathrm{~L}}=\\frac{1}{2 \\mathrm{~L}} \\sqrt{\\frac{\\mathrm{T}}{\\mu}}=v_0$</p>\n<p>The string will look like</p>\n<p><img src=\"img/8e6712e6431652253a0b.webp\"></p>\n<p>Total no. of nodes $=6$ including the end nodes</p>\n<p>For antinode at O :</p>\n<p>$\\begin{aligned} & \\mathrm{L}=(2 \\mathrm{n}+1) \\frac{\\lambda_1}{4} ; 2 \\mathrm{~L}=(2 \\mathrm{n}+1) \\frac{\\lambda_2}{4} \\quad \\text { ( } \\mathrm{n}, \\mathrm{m} \\text { are integers) } \\\\ & \\lambda_1=\\frac{4 \\mathrm{~L}}{(2 \\mathrm{n}+1)} ; \\lambda_2=\\frac{8 \\mathrm{~L}}{(2 \\mathrm{~m}+1)} \\\\ & \\frac{C_1}{\\lambda_1}=\\frac{C_2}{\\lambda_2} \\\\ & \\frac{\\mathrm{C}_1}{\\mathrm{C}_2}=\\frac{\\lambda_1}{\\lambda_2} \\\\ & 2=\\frac{\\frac{4 L}{(2 n+1)}}{\\frac{8 \\mathrm{~L}}{(2 m+1)}} \\\\ \\end{aligned}$</p>\n<p>$4=\\frac{(2 m+1)}{(2 n+1)} \\Rightarrow \\text { even }=\\frac{\\text { odd }}{\\text { odd }} \\Rightarrow \\text { This node is not possible }$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "lwpwlwhe": {
+  "id": "lwpwlwhe",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2024-paper-1-online",
+  "paperTitle": "JEE Advanced 2024 Paper 1 Online",
+  "year": 2024,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Heat and Thermodynamics",
+  "chapterId": "heat-and-thermodynamics",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Thermodynamics Process",
+  "topicId": "thermodynamics-process",
+  "concept": "Thermodynamics Process",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>One mole of a monatomic ideal gas undergoes the cyclic process $\\mathrm{J} \\rightarrow \\mathrm{K} \\rightarrow \\mathrm{L} \\rightarrow \\mathrm{M} \\rightarrow \\mathrm{J}$, as shown in the P-T diagram.</p>\n\n<img src=\"img/e4fa109848fa3863f64d.webp\">\n\n<p>Match the quantities mentioned in List-I with their values in List-II and choose the correct option.</p>\n\n<p>[ $\\mathcal{R}$ is the gas constant.]</p>\n\n\n<table>  <style>         table {             width: 100%;             border-collapse: collapse;         }         th {             background-color: #1E90FF;             color: white;         }         th, td {             border: 1px solid lightgrey;             padding: 8px;             text-align: left;         }         body[data-theme='dark'] th, body[data-theme='dark'] td {             border: 1px solid white;         }     </style>     <thead>         <tr>             <th>List-I</th>             <th>List-II</th>         </tr>     </thead>     <tbody>         <tr>             <td>(P) Work done in the complete cyclic process</td>             <td>(1) $RT_0 - 4RT_0 \\ln 2$</td>         </tr>         <tr>             <td>(Q) Change in the internal energy of the gas in the process JK</td>             <td>(2) $0$</td>         </tr>         <tr>             <td>(R) Heat given to the gas in the process KL</td>             <td>(3) $3RT_0$</td>         </tr>         <tr>             <td>(S) Change in the internal energy of the gas in the process MJ</td>             <td>(4) $-2RT_0 \\ln 2$</td>         </tr>         <tr>             <td></td>             <td>(5) $-3RT_0 \\ln 2$</td>         </tr>     </tbody>\n</table> ",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\mathrm{P} \\rightarrow 1 ; \\mathrm{Q} \\rightarrow 3 ; \\mathrm{R} \\rightarrow 5 ; \\mathrm{S} \\rightarrow 4$"
+   },
+   {
+    "id": "B",
+    "text": "$\\mathrm{P} \\rightarrow 4 ; \\mathrm{Q} \\rightarrow 3 ; \\mathrm{R} \\rightarrow 5 ; \\mathrm{S} \\rightarrow 2$"
+   },
+   {
+    "id": "C",
+    "text": "$\\mathrm{P} \\rightarrow 4 ; \\mathrm{Q} \\rightarrow 1 ; \\mathrm{R} \\rightarrow 2 ; \\mathrm{S} \\rightarrow 2$"
+   },
+   {
+    "id": "D",
+    "text": "$\\mathrm{P} \\rightarrow 2 ; \\mathrm{Q} \\rightarrow 5 ; \\mathrm{R} \\rightarrow 3 ; \\mathrm{S} \\rightarrow 4$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$\\begin{aligned} & \\mathrm{J}\\left(\\mathrm{P}_0, \\mathrm{~V}_0, \\mathrm{~T}_0\\right) \\\\ & K\\left(P_0, 3 V_0, 3 T_0\\right) \\\\ & \\mathrm{M}\\left(2 \\mathrm{P}_0, \\frac{\\mathrm{V}_0}{2}, \\mathrm{~T}_0\\right) \\\\ & \\mathrm{L}\\left(2 \\mathrm{P}_{\\circ}, \\frac{3 \\mathrm{~V}_0}{2}, 3 \\mathrm{~T}_0\\right) \\\\ & \\mathrm{P}_0 \\mathrm{~V}_0=\\mathrm{nRT}_0 \\\\ & \\mathrm{JK} \\rightarrow \\text { isobaric } \\Rightarrow \\mathrm{W}=\\mathrm{P}_0\\left(2 \\mathrm{~V}_0\\right)=2 \\mathrm{nRT}_0 \\\\ & \\Delta \\mathrm{U}=\\frac{3}{2} \\mathrm{nR}\\left(2 \\mathrm{~T}_0\\right)=3 \\mathrm{nRT}_0 \\\\ & \\mathrm{KL} \\rightarrow \\text { isothermal } \\rightarrow \\mathrm{W}=\\mathrm{nR}(3 \\mathrm{~T}) \\ell \\mathrm{n}\\left(\\frac{1}{2}\\right)=-3 \\mathrm{nRT}_0 \\ell \\mathrm{n} 2 \\\\ & \\Delta \\mathrm{U}=0 \\Rightarrow \\mathrm{Q}=-3 \\mathrm{nRT}_0 \\ell \\mathrm{n} 2 \\\\ & \\mathrm{LM} \\rightarrow \\text { isobaric }=2 \\mathrm{P}_0\\left(-\\mathrm{V}_0\\right)=-2 \\mathrm{nRT}_0 \\\\ & \\mathrm{MJ} \\rightarrow \\text { isothermal } \\Rightarrow \\mathrm{nRT}_0 \\ln 2 ; \\Delta \\mathrm{U}=0 \\\\ & \\mathrm{WD}_{\\text {nes }}=-2 \\mathrm{nRT}_0 \\ln 2 \\\\ & \\mathrm{P} \\rightarrow 4, \\mathrm{Q} \\rightarrow 3, \\mathrm{R} \\rightarrow 5, \\mathrm{~S} \\rightarrow 2 \\\\ & \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "lwpxhkdj": {
+  "id": "lwpxhkdj",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2024-paper-1-online",
+  "paperTitle": "JEE Advanced 2024 Paper 1 Online",
+  "year": 2024,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Capacitor",
+  "chapterId": "capacitor",
+  "chapterGroup": "electricity",
+  "unit": "Electricity",
+  "topic": "Combination of Capacitors",
+  "topicId": "combination-of-capacitors",
+  "concept": "Combination of Capacitors",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>Four identical thin, square metal sheets, $S_1, S_2, S_3$ and $S_4$, each of side $a$ are kept parallel to each other with equal distance $d(\\ll a)$ between them, as shown in the figure. Let ${C_0} = {{{\\varepsilon _0}{a^2}} \\over d}$, where $\\varepsilon_0$ is the permittivity of free space.</p>\n\n<img src=\"img/17f7a54b6222ef71f3c4.webp\">\n\n<p>Match the quantities mentioned in <b>List-I</b> with their values in <b>List-II</b> and choose the correct option.</p>\n\n\n<table>\n<style>         table {             width: 100%;             border-collapse: collapse;         }         th {             background-color: #1E90FF;             color: white;         }         th, td {             border: 1px solid lightgrey;             padding: 8px;             text-align: left;         }         body[data-theme='dark'] th, body[data-theme='dark'] td {             border: 1px solid white;         }     </style>     <thead>         <tr>             <th>List-I</th>             <th>List-II</th>         </tr>     </thead>     <tbody>         <tr>             <td>(P) The capacitance between $S_1$ and $S_4$, with $S_2$ and $S_3$ not connected, is</td>             <td>(1) $3C_0$</td>         </tr>         <tr>             <td>(Q) The capacitance between $S_1$ and $S_4$, with $S_2$ shorted to $S_3$, is</td>             <td>(2) $\\frac{C_0}{2}$</td>         </tr>         <tr>             <td>(R) The capacitance between $S_1$ and $S_3$, with $S_2$ shorted to $S_4$, is</td>             <td>(3) $\\frac{C_0}{3}$</td>         </tr>         <tr>             <td>(S) The capacitance between $S_1$ and $S_2$, with $S_3$ shorted to $S_1$, and $S_2$ shorted to $S_4$, is</td>             <td>(4) $\\frac{2C_0}{3}$</td>         </tr>         <tr>             <td></td>             <td>(5) $2C_0$</td>         </tr>     </tbody>\n</table> ",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\mathrm{P} \\rightarrow 3 ; \\mathrm{Q} \\rightarrow 2 ; \\mathrm{R} \\rightarrow 4 ; \\mathrm{S} \\rightarrow 5$"
+   },
+   {
+    "id": "B",
+    "text": "$\\mathrm{P} \\rightarrow 2 ; \\mathrm{Q} \\rightarrow 3 ; \\mathrm{R} \\rightarrow 2 ; \\mathrm{S} \\rightarrow 1$"
+   },
+   {
+    "id": "C",
+    "text": "$\\mathrm{P} \\rightarrow 3 ; \\mathrm{Q} \\rightarrow 2 ; \\mathrm{R} \\rightarrow 4 ; \\mathrm{S} \\rightarrow 1$"
+   },
+   {
+    "id": "D",
+    "text": "$\\mathrm{P} \\rightarrow 3 ; \\mathrm{Q} \\rightarrow 2 ; \\mathrm{R} \\rightarrow 2 ; \\mathrm{S} \\rightarrow 5$"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<img src=\"img/f4899183e846cad6a955.webp\">\n\n<img src=\"img/8af33f9961817bd2ca87.webp\">\n\n<img src=\"img/0a5c41bcfb630f6444b5.webp\">\n\n<img src=\"img/133b4962031c8293a36c.webp\">\n\n<img src=\"img/997602a810aeea73badf.webp\">",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ }
+}

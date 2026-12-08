@@ -1,0 +1,1462 @@
+{
+ "1l57ntha9": {
+  "id": "1l57ntha9",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-27th-june-morning-shift",
+  "paperTitle": "JEE Main 2022 (Online) 27th June Morning Shift",
+  "year": 2022,
+  "date": "2022-06-27T03:30:00.000Z",
+  "shift": "1",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Complex Numbers",
+  "chapterId": "complex-numbers",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Conjugate of Complex Numbers",
+  "topicId": "conjugate-of-complex-numbers",
+  "concept": "Conjugate of Complex Numbers",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>The area of the polygon, whose vertices are the non-real roots of the equation $\\overline z  = i{z^2}$ is :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "${{3\\sqrt 3 } \\over 4}$"
+   },
+   {
+    "id": "B",
+    "text": "${{3\\sqrt 3 } \\over 2}$"
+   },
+   {
+    "id": "C",
+    "text": "${3 \\over 2}$"
+   },
+   {
+    "id": "D",
+    "text": "${3 \\over 4}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$\\overline z  = i{z^2}$</p>\n<p>Let $z = x + iy$</p>\n<p>$x - iy = i({x^2} - {y^2} + 2xiy)$</p>\n<p>$x - iy = i({x^2} - {y^2}) - 2xy$</p>\n<p>$\\therefore$ $x =  - 2yx$ or ${x^2} - {y^2} =  - y$</p>\n<p>$x = 0$ or $y =  - {1 \\over 2}$</p>\n<p>Case - I</p>\n<p>$x = 0$</p>\n<p>$- {y^2} =  - y$</p>\n<p>$y = 0,\\,\\,1$</p>\n<p>Case - II</p>\n<p>$y =  - {1 \\over 2}$</p>\n<p>$\\Rightarrow {x^2} - {1 \\over 4} = {1 \\over 2} \\Rightarrow x =  \\pm {{\\sqrt 3 } \\over 2}$</p>\n<p>$x = \\left\\{ {0,i,{{\\sqrt 3 } \\over 2} - {i \\over 2},{{ - \\sqrt 3 } \\over 2} - {i \\over 2}} \\right\\}$</p>\n<p>Area of polygon $= {1 \\over 2}\\left| {\\matrix{    0 & 1 & 1  \\cr     {{{\\sqrt 3 } \\over 2}} & {{{ - 1} \\over 2}} & 1  \\cr     {{{ - \\sqrt 3 } \\over 2}} & {{{ - 1} \\over 2}} & 1  \\cr   } } \\right|$</p>\n<p>$= {1 \\over 2}\\left| { - \\sqrt 3 \\,\\,\\, - {{\\sqrt 3 } \\over 2}} \\right| = {{3\\sqrt 3 } \\over 4}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l57nygjf": {
+  "id": "1l57nygjf",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-27th-june-morning-shift",
+  "paperTitle": "JEE Main 2022 (Online) 27th June Morning Shift",
+  "year": 2022,
+  "date": "2022-06-27T03:30:00.000Z",
+  "shift": "1",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Sequences and Series",
+  "chapterId": "sequences-and-series",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Harmonic Progression (H.P)",
+  "topicId": "harmonic-progression-h-p",
+  "concept": "Harmonic Progression (H.P)",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>$x = \\sum\\limits_{n = 0}^\\infty  {{a^n},y = \\sum\\limits_{n = 0}^\\infty  {{b^n},z = \\sum\\limits_{n = 0}^\\infty  {{c^n}} } }$, where a, b, c are in A.P. and |a| < 1, |b| < 1, |c| < 1, abc $\\ne$ 0, then :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "x, y, z are in A.P."
+   },
+   {
+    "id": "B",
+    "text": "x, y, z are in G.P."
+   },
+   {
+    "id": "C",
+    "text": "${1 \\over x}$, ${1 \\over y}$, ${1 \\over z}$ are in A.P."
+   },
+   {
+    "id": "D",
+    "text": "${1 \\over x}$ + ${1 \\over y}$ + ${1 \\over z}$ = 1 $-$ (a + b + c)"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$x = \\sum\\limits_{n = 0}^\\infty  {{a^n} = {1 \\over {1 - a}};\\,y = \\sum\\limits_{n = 0}^\\infty  {{b^n} = {1 \\over {1 - b}};\\,z = \\sum\\limits_{n = 0}^\\infty  {{c^n} = {1 \\over {1 - c}}} } }$</p>\n<p>Now,</p>\n<p>a, b, c $\\to$ AP</p>\n<p>1 $-$ a, 1 $-$ b, 1 $-$ c $\\to$ AP</p>\n<p>${1 \\over {1 - a}},\\,{1 \\over {1 - b}},\\,{1 \\over {1 - c}} \\to HP$</p>\n<p>x, y, z $\\to$ HP</p>\n<p>$\\therefore$ ${1 \\over x},{1 \\over y},{1 \\over z} \\to AP$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l57p5mqd": {
+  "id": "1l57p5mqd",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-27th-june-morning-shift",
+  "paperTitle": "JEE Main 2022 (Online) 27th June Morning Shift",
+  "year": 2022,
+  "date": "2022-06-27T03:30:00.000Z",
+  "shift": "1",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Sequences and Series",
+  "chapterId": "sequences-and-series",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Summation of Series",
+  "topicId": "summation-of-series",
+  "concept": "Summation of Series",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>If the sum of the first ten terms of the series</p>\n<p>${1 \\over 5} + {2 \\over {65}} + {3 \\over {325}} + {4 \\over {1025}} + {5 \\over {2501}} + \\,\\,....$</p>\n<p>is ${m \\over n}$, where m and n are co-prime numbers, then m + n is equal to ______________.</p>",
+  "options": [],
+  "correct": [],
+  "answer": "276",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 276
+  },
+  "solution": "<p>${T_r} = {r \\over {{{(2{r^2})}^2} + 1}}$</p>\n<p>$= {r \\over {{{(2{r^2} + 1)}^2} - {{(2r)}^2}}}$</p>\n<p>$= {1 \\over 4}{{4r} \\over {(2{r^2} + 2r + 1)(2{r^2} - 2r + 1)}}$</p>\n<p>${S_{10}} = {1 \\over 4}\\sum\\limits_{r = 1}^{10} {\\left( {{1 \\over {(2{r^2} - 2r + 1)}} - {1 \\over {(2{r^2} + 2r + 1)}}} \\right)}$</p>\n<p>$= {1 \\over 4}\\left[ {1 - {1 \\over 5} + {1 \\over 5} - {1 \\over {13}} + \\,\\,....\\,\\, + \\,\\,{1 \\over {181}} - {1 \\over {221}}} \\right]$</p>\n<p>$\\Rightarrow {S_{10}} = {1 \\over 4}\\,.\\,{{220} \\over {221}} = {{55} \\over {221}} = {m \\over n}$</p>\n<p>$\\therefore$ $m + n = 276$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l57p2f15": {
+  "id": "1l57p2f15",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-27th-june-morning-shift",
+  "paperTitle": "JEE Main 2022 (Online) 27th June Morning Shift",
+  "year": 2022,
+  "date": "2022-06-27T03:30:00.000Z",
+  "shift": "1",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Binomial Theorem",
+  "chapterId": "binomial-theorem",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "General Term",
+  "topicId": "general-term",
+  "concept": "General Term",
+  "type": "integer",
+  "difficulty": "hard",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>If the coefficient of $x^{10}$ in the binomial expansion of ${\\left( {{{\\sqrt x } \\over {{5^{{1 \\over 4}}}}} + {{\\sqrt 5 } \\over {{x^{{1 \\over 3}}}}}} \\right)^{60}}$ is ${5^k}\\,.\\,l$, where l, k $\\in$ N and l is co-prime to 5, then k is equal to _____________.</p>",
+  "options": [],
+  "correct": [],
+  "answer": "5",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 5
+  },
+  "solution": "<p>Given Binomial Expansion</p>\n<p>$= {\\left( {{{\\sqrt x } \\over {{5^{{1 \\over 4}}}}} + {{\\sqrt x } \\over {{5^{{1 \\over 3}}}}}} \\right)^{60}}$</p>\n<p>$\\therefore$ General term</p>\n<p>${T_{r + 1}} = {}^{60}{C_r}\\,.\\,{\\left( {{{{x^{1/2}}} \\over {{5^{1/4}}}}} \\right)^{60 - r}}\\,.\\,{\\left( {{{{5^{1/2}}} \\over {{x^{1/3}}}}} \\right)^r}$</p>\n<p>$= {}^{60}{C_r}\\,.\\,{5^{\\left( {{r \\over 4} - 15 + {r \\over 2}} \\right)}}\\,.\\,{x^{\\left( {30 - {r \\over 2} - {r \\over 3}} \\right)}}$</p>\n<p>$= {}^{60}{C_r}\\,.\\,{5^{\\left( {{{3r - 60} \\over 4}} \\right)}}\\,.\\,{x^{\\left( {{{180 - 5r} \\over 6}} \\right)}}$</p>\n<p>For $x^{10}$ term,</p>\n<p>${{180 - 5r} \\over 6} = 10$</p>\n<p>$\\Rightarrow 5r = 120$</p>\n<p>$\\Rightarrow r = 24$</p>\n<p>$\\therefore$ Coefficient of ${x^{10}} = {}^{60}{C_{24}}\\,.\\,{5^{\\left( {{{3 \\times 24 - 60} \\over 4}} \\right)}}$</p>\n<p>$= {}^{60}{C_{24}}\\,.\\,{5^3}$</p>\n<p>$= {{60!} \\over {24!\\,\\,36!}}\\,.\\,{5^3}$</p>\n<p>It is given that,</p>\n<p>${{60!} \\over {24!\\,\\,36!}}\\,.\\,{5^3} = {5^k}\\,.\\,l$ ...... (1)</p>\n<p>Also given that, l is coprime to 5 means l can't be multiple of 5. So we have to find all the factors of 5 in 60!, 24! and 36!</p>\n<p>[Note : Formula for exponent or degree of prime number in n!.</p>\n<p>Exponent of p in $n! = \\left\\lceil {{n \\over p}} \\right\\rceil  + \\left\\lceil {{n \\over {{p^2}}}} \\right\\rceil  + \\left\\lceil {{n \\over {{p^3}}}} \\right\\rceil  +$ ..... until 0 comes</p>\n<p>here p is a prime number. ]</p>\n<p>$\\therefore$ Exponent of 5 in 60!</p>\n<p>$= \\left\\lceil {{{60} \\over 5}} \\right\\rceil  + \\left\\lceil {{{60} \\over {{5^2}}}} \\right\\rceil  + \\left\\lceil {{{60} \\over {{5^3}}}} \\right\\rceil  +$ .....</p>\n<p>$= 12 + 2 + 0 +$ .....</p>\n<p>$= 14$</p>\n<p>Exponent of 5 in 24!</p>\n<p>$= \\left\\lceil {{{24} \\over 5}} \\right\\rceil  + \\left\\lceil {{{24} \\over {{5^2}}}} \\right\\rceil  + \\left\\lceil {{{24} \\over {{5^3}}}} \\right\\rceil  +$ ......</p>\n<p>$= 4 + 0 + 0$ ......</p>\n<p>$= 4$</p>\n<p>Exponent of 5 in 36!</p>\n<p>$= \\left\\lceil {{{36} \\over 5}} \\right\\rceil  + \\left\\lceil {{{36} \\over {{5^2}}}} \\right\\rceil  + \\left\\lceil {{{36} \\over {{5^3}}}} \\right\\rceil  +$ .......</p>\n<p>$= 7 + 1 + 0$ ......</p>\n<p>$= 8$</p>\n<p>$\\therefore$ From equation (1), exponent of 5 overall</p>\n<p>${{{5^{14}}} \\over {{5^4}\\,.\\,{5^8}}}\\,.\\,{5^3} = {5^k}$</p>\n<p>$\\Rightarrow {5^5} = {5^k}$</p>\n<p>$\\Rightarrow k = 5$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l57p81t3": {
+  "id": "1l57p81t3",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-27th-june-morning-shift",
+  "paperTitle": "JEE Main 2022 (Online) 27th June Morning Shift",
+  "year": 2022,
+  "date": "2022-06-27T03:30:00.000Z",
+  "shift": "1",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Parabola",
+  "chapterId": "parabola",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Tangent to Parabola",
+  "topicId": "tangent-to-parabola",
+  "concept": "Tangent to Parabola",
+  "type": "integer",
+  "difficulty": "hard",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>A circle of radius 2 unit passes through the vertex and the focus of the parabola $y^{2}$ = 2x and touches the parabola $y = {\\left( {x - {1 \\over 4}} \\right)^2} + \\alpha$, where $\\alpha$ > 0. Then (4$\\alpha$ $-$ 8)^{2} is equal to ______________.</p>",
+  "options": [],
+  "correct": [],
+  "answer": "63",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 63
+  },
+  "solution": "<p><img src=\"img/e04c9ce67460176d3de7.webp\"></p>\n<p>Let the equation of circle be</p>\n<p>$x\\left( {x - {1 \\over 2}} \\right) + {y^2} + \\lambda y = 0$</p>\n<p>$\\Rightarrow {x^2} + {y^2} - {1 \\over 2}x + \\lambda y = 0$</p>\n<p>Radius $= \\sqrt {{1 \\over {16}} + {{{\\lambda ^2}} \\over 4}}  = 2$</p>\n<p>$\\Rightarrow {\\lambda ^2} = {{63} \\over 4}$</p>\n<p>$\\Rightarrow {\\left( {x - {1 \\over 4}} \\right)^2} + {\\left( {y + {\\lambda  \\over 2}} \\right)^2} = 4$</p>\n<p>$\\because$ This circle and parabola $y - \\alpha  = {\\left( {x - {1 \\over 4}} \\right)^2}$ touch each other, so</p>\n<p>$\\alpha  =  - {\\lambda  \\over 2} + 2$</p>\n<p>$\\Rightarrow \\alpha  - 2 =  - {\\lambda  \\over 2}$</p>\n<p>$\\Rightarrow {(\\alpha  - 2)^2} = {{{\\lambda ^2}} \\over 4} = {{63} \\over {16}}$</p>\n<p>$\\Rightarrow {(4\\alpha  - 8)^2} = 63$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l57p0n9c": {
+  "id": "1l57p0n9c",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-27th-june-morning-shift",
+  "paperTitle": "JEE Main 2022 (Online) 27th June Morning Shift",
+  "year": 2022,
+  "date": "2022-06-27T03:30:00.000Z",
+  "shift": "1",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Matrices and Determinants",
+  "chapterId": "matrices-and-determinants",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Properties of Determinants",
+  "topicId": "properties-of-determinants",
+  "concept": "Properties of Determinants",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>The positive value of the determinant of the matrix A, whose</p>\n<p>Adj(Adj(A)) = $\\left( {\\matrix{    {14} & {28} & { - 14}  \\cr     { - 14} & {14} & {28}  \\cr     {28} & { - 14} & {14}  \\cr   } } \\right)$, is _____________.</p>",
+  "options": [],
+  "correct": [],
+  "answer": "14",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 14
+  },
+  "solution": "<p>$\\left| {adj(adj(A))} \\right| = {\\left| A \\right|^{{2^2}}} = {\\left| A \\right|^4}$</p>\n<p>$\\therefore$ ${\\left| A \\right|^4} = \\left| {\\matrix{    {14} & {28} & { - 14}  \\cr     { - 14} & {14} & {28}  \\cr     {28} & { - 14} & {14}  \\cr   } } \\right|$</p>\n<p>$= {(14)^3}\\left| {\\matrix{    1 & 2 & { - 1}  \\cr     { - 1} & 1 & 2  \\cr     2 & { - 1} & 1  \\cr   } } \\right|$</p>\n<p>$= {(14)^3}(3 - 2( - 5) - 1( - 1))$</p>\n<p>${\\left| A \\right|^4} = {(14)^4} \\Rightarrow \\left| A \\right| = 14$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l57nuni9": {
+  "id": "1l57nuni9",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-27th-june-morning-shift",
+  "paperTitle": "JEE Main 2022 (Online) 27th June Morning Shift",
+  "year": 2022,
+  "date": "2022-06-27T03:30:00.000Z",
+  "shift": "1",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Matrices and Determinants",
+  "chapterId": "matrices-and-determinants",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Solutions of System of Linear Equations in Two or Three Variables using Determinants and Matrices",
+  "topicId": "solutions-of-system-of-linear-equations-in-two-or-three-variables-using-determinants-and-matrices",
+  "concept": "Solutions of System of Linear Equations in Two or Three Variables using Determinants and Matrices",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let the system of linear equations <br/>$x + 2y + z = 2$, <br/>$\\alpha x + 3y - z = \\alpha$, <br/>$- \\alpha x + y + 2z =  - \\alpha$ <br/>be inconsistent. Then $\\alpha$ is equal to :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "${5 \\over 2}$"
+   },
+   {
+    "id": "B",
+    "text": "$-$${5 \\over 2}$"
+   },
+   {
+    "id": "C",
+    "text": "${7 \\over 2}$"
+   },
+   {
+    "id": "D",
+    "text": "$-$${7 \\over 2}$"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$x + 2y + z = 2$</p>\n<p>$\\alpha x + 3y - z = \\alpha$</p>\n<p>$- \\alpha x + y + 2z =  - \\alpha$</p>\n<p>$\\Delta  = \\left| {\\matrix{    1 & 2 & 1  \\cr     \\alpha  & 3 & { - 1}  \\cr     { - \\alpha } & 1 & 2  \\cr   } } \\right| = 1(6 + 1) - 2(2\\alpha  - \\alpha ) + 1(\\alpha  + 3\\alpha )$</p>\n<p>$= 7 + 2\\alpha$</p>\n<p>$\\Delta  = 0 \\Rightarrow \\alpha  =  - {7 \\over 2}$</p>\n<p>${\\Delta _1} = \\left| {\\matrix{    2 & 2 & 1  \\cr     \\alpha  & 3 & { - 1}  \\cr     { - \\alpha } & 1 & 2  \\cr   } } \\right| = 14 + 2\\alpha  \\ne 0$ for $\\alpha  =  - {7 \\over 2}$</p>\n<p>$\\therefore$ For no solution $\\alpha  =  - {7 \\over 2}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l57oj6hy": {
+  "id": "1l57oj6hy",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-27th-june-morning-shift",
+  "paperTitle": "JEE Main 2022 (Online) 27th June Morning Shift",
+  "year": 2022,
+  "date": "2022-06-27T03:30:00.000Z",
+  "shift": "1",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "3D Geometry",
+  "chapterId": "3d-geometry",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Direction Cosines and Direction Ratios of a Line",
+  "topicId": "direction-cosines-and-direction-ratios-of-a-line",
+  "concept": "Direction Cosines and Direction Ratios of a Line",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>If two straight lines whose direction cosines are given by the relations $l + m - n = 0$, $3{l^2} + {m^2} + cnl = 0$ are parallel, then the positive value of c is :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "6"
+   },
+   {
+    "id": "B",
+    "text": "4"
+   },
+   {
+    "id": "C",
+    "text": "3"
+   },
+   {
+    "id": "D",
+    "text": "2"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Given that the direction cosines satisfy $l + m - n = 0$, we find that $n = l + m$.</p>\n<p>The other equation is $3l^2 + m^2 + cnl = 0$, and substituting $n = l + m$ gives $3l^2 + m^2 + cl(l + m) = 0$.</p>\n<p>This simplifies to $(3 + c)l^2 + clm + m^2 = 0$.</p>\n<p>As the lines are parallel, they share the same direction ratios, so we can express $l$ in terms of $m$, say $l = km$. Substituting this into our equation gives $(3 + c)(km)^2 + ckm^2 + m^2 = 0$.</p>\n<p>This simplifies to $m^2[k^2(3 + c) + kc + 1] = 0$.</p>\n<p>Since $m \\neq 0$, we must have $k^2(3 + c) + kc + 1 = 0$. Here, we consider the ratio $k = \\frac{l}{m}$ to be constant, since the lines are parallel. The equation then becomes a quadratic equation in $k$.</p>\n<p>As the lines are parallel, the discriminant of the quadratic equation must be equal to zero for the equation to have equal roots. Hence, the discriminant $D = (c^2 - 4(3 + c)) = 0$.</p>\n<p>Solving this quadratic equation gives $c^2 - 4c - 12 = 0$. </p>\n<p>Factoring this equation gives $(c - 6)(c + 2) = 0$.</p>\n<p>Solving for $c$ gives $c = 6, -2$. </p>\n<p>However, we are looking for the positive value of $c$, so $c = 6$.</p>\n<p>Therefore, the correct answer is 6</p> ",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l57p9hh3": {
+  "id": "1l57p9hh3",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-27th-june-morning-shift",
+  "paperTitle": "JEE Main 2022 (Online) 27th June Morning Shift",
+  "year": 2022,
+  "date": "2022-06-27T03:30:00.000Z",
+  "shift": "1",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "3D Geometry",
+  "chapterId": "3d-geometry",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Plane in Space",
+  "topicId": "plane-in-space",
+  "concept": "Plane in Space",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let the mirror image of the point (a, b, c) with respect to the plane 3x $-$ 4y + 12z + 19 = 0 be (a $-$ 6, $\\beta$, $\\gamma$). If $a + b + c = 5$, then 7$\\beta$ $-$ 9$\\gamma$ is equal to ______________.</p>",
+  "options": [],
+  "correct": [],
+  "answer": "137",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 137
+  },
+  "solution": "<p>${{x - a} \\over 3} = {{y - b} \\over { - 4}} = {{z - c} \\over {12}} = {{ - 2(3a - 4b + 12c + 19)} \\over {{3^2} + {{( - 4)}^2} + {{12}^2}}}$</p>\n<p>${{x - a} \\over 3} = {{y - b} \\over { - 4}} = {{z - c} \\over {12}} = {{ - 6a + 8b - 24c - 38} \\over {169}}$</p>\n<p>$(x,y,z) \\equiv (a - 6,\\,\\beta ,\\gamma )$</p>\n<p>${{(a - 6) - a} \\over 3} = {{\\beta  - b} \\over { - 4}} = {{\\gamma  - c} \\over {12}} = {{ - 6a + 8b - 24c - 38} \\over {169}}$</p>\n<p>${{\\beta  - b} \\over { - 4}} =  - 2 \\Rightarrow \\beta  = 8 + b$</p>\n<p>${{\\gamma  - c} \\over {12}} =  - 2 \\Rightarrow \\gamma  =  - 24 + c$</p>\n<p>${{ - 6a + 8b - 24c - 38} \\over {169}} =  - 2$</p>\n<p>$\\Rightarrow 3a - 4b + 12c = 150$ ..... (1)</p>\n<p>$a + b + c = 5$</p>\n<p>$3a + 3b + 3c = 15$ ...... (2)</p>\n<p>Applying (1) - (2)</p>\n<p>$- 7b + 9c = 135$</p>\n<p>$7b - 9c =  - 135$</p>\n<p>$7\\beta  - 9\\gamma  = 7(8 + b) - 9( - 24 + c)$</p>\n<p>$= 56 + 216 + 7b - 9c$</p>\n<p>$= 56 + 216 - 135 = 137$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l57ouws7": {
+  "id": "1l57ouws7",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-27th-june-morning-shift",
+  "paperTitle": "JEE Main 2022 (Online) 27th June Morning Shift",
+  "year": 2022,
+  "date": "2022-06-27T03:30:00.000Z",
+  "shift": "1",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Mathematical Reasoning",
+  "chapterId": "mathematical-reasoning",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Logical Connectives",
+  "topicId": "logical-connectives",
+  "concept": "Logical Connectives",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>The boolean expression $( \\sim (p \\wedge q)) \\vee q$ is equivalent to :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$q \\to (p \\wedge q)$"
+   },
+   {
+    "id": "B",
+    "text": "$p \\to q$"
+   },
+   {
+    "id": "C",
+    "text": "$p \\to (p \\to q)$"
+   },
+   {
+    "id": "D",
+    "text": "$p \\to (p \\vee q)$"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Making truth table</p>\n<p><style type=\"text/css\"> .tg  {border-collapse:collapse;border-spacing:0;} .tg td{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;   overflow:hidden;padding:10px 5px;word-break:normal;} .tg th{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;   font-weight:normal;overflow:hidden;padding:10px 5px;word-break:normal;} .tg .tg-baqh{text-align:center;vertical-align:top}\n</style>\n<table class=\"tg\" style=\"undefined;table-layout: fixed; width: 972px\">\n<colgroup>\n<col style=\"width: 49px\">\n<col style=\"width: 52px\">\n<col style=\"width: 139px\">\n<col style=\"width: 187px\">\n<col style=\"width: 214px\">\n<col style=\"width: 100px\">\n<col style=\"width: 89px\">\n<col style=\"width: 142px\">\n</colgroup>\n<thead>   <tr>     <th class=\"tg-baqh\">p</th>     <th class=\"tg-baqh\">q</th>     <th class=\"tg-baqh\">p $\\wedge$ q</th>     <th class=\"tg-baqh\">$\\sim$ p $\\wedge$ q</th>     <th class=\"tg-baqh\">($\\sim$ (p $\\wedge$ q)) $\\vee$ q</th>     <th class=\"tg-baqh\">p $\\vee$ q</th>     <th class=\"tg-baqh\">p $\\to$ q</th>     <th class=\"tg-baqh\">p $\\to$ (p $\\vee$ q)</th>   </tr>\n</thead>\n<tbody>   <tr>     <td class=\"tg-baqh\">T</td>     <td class=\"tg-baqh\">T</td>     <td class=\"tg-baqh\">T</td>     <td class=\"tg-baqh\">F</td>     <td class=\"tg-baqh\">T</td>     <td class=\"tg-baqh\">T</td>     <td class=\"tg-baqh\">T</td>     <td class=\"tg-baqh\">T</td>   </tr>   <tr>     <td class=\"tg-baqh\">T</td>     <td class=\"tg-baqh\">F</td>     <td class=\"tg-baqh\">F</td>     <td class=\"tg-baqh\">T</td>     <td class=\"tg-baqh\">T</td>     <td class=\"tg-baqh\">T</td>     <td class=\"tg-baqh\">F</td>     <td class=\"tg-baqh\">T</td>   </tr>   <tr>     <td class=\"tg-baqh\">F</td>     <td class=\"tg-baqh\">F</td>     <td class=\"tg-baqh\">F</td>     <td class=\"tg-baqh\">T</td>     <td class=\"tg-baqh\">T</td>     <td class=\"tg-baqh\">T</td>     <td class=\"tg-baqh\">T</td>     <td class=\"tg-baqh\">T</td>   </tr>   <tr>     <td class=\"tg-baqh\">F</td>     <td class=\"tg-baqh\">F</td>     <td class=\"tg-baqh\">F</td>     <td class=\"tg-baqh\">T</td>     <td class=\"tg-baqh\">T</td>     <td class=\"tg-baqh\">F</td>     <td class=\"tg-baqh\">T</td>     <td class=\"tg-baqh\">T</td>   </tr>   <tr>     <td class=\"tg-baqh\"></td>     <td class=\"tg-baqh\"></td>     <td class=\"tg-baqh\"></td>     <td class=\"tg-baqh\"></td>     <td class=\"tg-baqh\">Tautology</td>     <td class=\"tg-baqh\"></td>     <td class=\"tg-baqh\"></td>     <td class=\"tg-baqh\">Tautology</td>   </tr>\n</tbody>\n</table></p>\n<p>$\\therefore$ ($\\sim$ (p $\\wedge$ q)) $\\vee$ q $\\equiv$ p $\\to$ (p $\\vee$ q)</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l57p1hn1": {
+  "id": "1l57p1hn1",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-27th-june-morning-shift",
+  "paperTitle": "JEE Main 2022 (Online) 27th June Morning Shift",
+  "year": 2022,
+  "date": "2022-06-27T03:30:00.000Z",
+  "shift": "1",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Permutations and Combinations",
+  "chapterId": "permutations-and-combinations",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Conditional Combinations",
+  "topicId": "conditional-combinations",
+  "concept": "Conditional Combinations",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>The number of ways, 16 identical cubes, of which 11 are blue and rest are red, can be placed in a row so that between any two red cubes there should be at least 2 blue cubes, is _____________.</p>",
+  "options": [],
+  "correct": [],
+  "answer": "56",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 56
+  },
+  "solution": "First we arrange 5 red cubes in a row and assume $x_{1}$, $x_{2}$, $x_{3}$, $x_{4}$, $x_{5}$ and $x_{6}$ number of blue cubes between them<br><br>\n<img src=\"img/cf76ceca40ccbe5adc3c.webp\"><br><br> Here, $x_1+x_2+x_3+x_4+x_5+x_6=11$ and $x_2, x_3, x_4, x_5 \\geq 2$<br><br> So $x_1+x_2+x_3+x_4+x_5+x_6=3$<br><br> No. of solutions $={ }^8 C_5=56$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l57oeszr": {
+  "id": "1l57oeszr",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-27th-june-morning-shift",
+  "paperTitle": "JEE Main 2022 (Online) 27th June Morning Shift",
+  "year": 2022,
+  "date": "2022-06-27T03:30:00.000Z",
+  "shift": "1",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Straight Lines and Pair of Straight Lines",
+  "chapterId": "straight-lines-and-pair-of-straight-lines",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Centers of Triangle",
+  "topicId": "centers-of-triangle",
+  "concept": "Centers of Triangle",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>In an isosceles triangle ABC, the vertex A is (6, 1) and the equation of the base BC is 2x + y = 4. Let the point B lie on the line x + 3y = 7. If ($\\alpha$, $\\beta$) is the centroid of $\\Delta $ABC, then 15($\\alpha$ + $\\beta$) is equal to :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "39"
+   },
+   {
+    "id": "B",
+    "text": "41"
+   },
+   {
+    "id": "C",
+    "text": "51"
+   },
+   {
+    "id": "D",
+    "text": "63"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p><img src=\"img/42dd18a3d7f15b03f47f.webp\"></p>\n<p>$\\left. \\matrix{   2x + y = 4 \\hfill \\cr    2x + 6y = 14 \\hfill \\cr}  \\right\\}y = 2,\\,x = 3$</p>\n<p>B(1, 2)</p>\n<p>Let C(k, 4 $-$ 2k)</p>\n<p>Now $A{B^2} = A{C^2}$</p>\n<p>${5^2} + {( - 1)^2} = {(6 - k)^2} + {( - 3 + 2k)^2}$</p>\n<p>$\\Rightarrow 5{k^2} - 24k + 19 = 0$</p>\n<p>$(5k - 19)(k - 1) = 0 \\Rightarrow k = {{19} \\over 5}$</p>\n<p>$C\\left( {{{19} \\over 5}, - {{18} \\over 5}} \\right)$</p>\n<p>Centroid ($\\alpha$, $\\beta$)</p>\n<p>$\\alpha  = {{6 + 1 + {{19} \\over 5}} \\over 3} = {{18} \\over 5}$</p>\n<p>$\\beta  = {{1 + 2 - {{18} \\over 5}} \\over 3} =  - {1 \\over 5}$</p>\n<p>Now $15(\\alpha  + \\beta )$</p>\n<p>$15\\left( {{{17} \\over 5}} \\right) = 51$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l57o2hul": {
+  "id": "1l57o2hul",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-27th-june-morning-shift",
+  "paperTitle": "JEE Main 2022 (Online) 27th June Morning Shift",
+  "year": 2022,
+  "date": "2022-06-27T03:30:00.000Z",
+  "shift": "1",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Differential Equations",
+  "chapterId": "differential-equations",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Formation of Differential Equations",
+  "topicId": "formation-of-differential-equations",
+  "concept": "Formation of Differential Equations",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let ${{dy} \\over {dx}} = {{ax - by + a} \\over {bx + cy + a}}$, where a, b, c are constants, represent a circle passing through the point (2, 5). Then the shortest distance of the point (11, 6) from this circle is :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "10"
+   },
+   {
+    "id": "B",
+    "text": "8"
+   },
+   {
+    "id": "C",
+    "text": "7"
+   },
+   {
+    "id": "D",
+    "text": "5"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>${{dy} \\over {dx}} = {{ax - by + a} \\over {bx + cy + a}}$</p>\n<p>$= bx\\,dy + cy\\,dy + a\\,dy = ax\\,dx - by\\,dx + a\\,dx$</p>\n<p>$= cy\\,dy + a\\,dy - ax\\,dx - a\\,dx + b(x\\,dy + y\\,dx) = 0$</p>\n<p>$= c\\int {y\\,dy + a\\int {x\\,dx - a\\int {dx + b\\int {d(xy) = 0} } } }$</p>\n<p>$= {{c{y^2}} \\over 2} + ay - {{a{x^2}} \\over 2} - ax + bxy = k$</p>\n<p>$= a{x^2} - c{y^2} + 2ax - 2ay - 2bxy = k$</p>\n<p>Above equation is circle</p>\n<p>$\\Rightarrow$ a = $-$ c and b = 0</p>\n<p>$a{x^2} + a{y^2} + 2ax - 2ay = k$</p>\n<p>$\\Rightarrow {x^2} + {y^2} + 2x - 2y = \\lambda \\,\\,\\,\\,\\,\\,\\,\\left[ {\\lambda  = {k \\over a}} \\right]$</p>\n<p>Passes through (2, 5)</p>\n<p>$4 + 25 + 4 - 10 = \\lambda  \\Rightarrow \\lambda  = 23$</p>\n<p>Circle $\\equiv {x^2} + {y^2} + 2x - 2y - 23 = 0$</p>\n<p>Centre ($-$1, 1) $r = \\sqrt {{{( - 1)}^2} + {1^2} + 23}  = 5$</p>\n<p>Shortest distance of $(11,6) = \\sqrt {{{12}^2} + {5^2}}  - 5$</p>\n<p>$= 13 - 5$</p>\n<p>$= 8$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l57od20u": {
+  "id": "1l57od20u",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-27th-june-morning-shift",
+  "paperTitle": "JEE Main 2022 (Online) 27th June Morning Shift",
+  "year": 2022,
+  "date": "2022-06-27T03:30:00.000Z",
+  "shift": "1",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Differential Equations",
+  "chapterId": "differential-equations",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Solution of Differential Equations by Method of Separation Variables and Homogeneous",
+  "topicId": "solution-of-differential-equations-by-method-of-separation-variables-and-homogeneous",
+  "concept": "Solution of Differential Equations by Method of Separation Variables and Homogeneous",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>If ${{dy} \\over {dx}} + {{{2^{x - y}}({2^y} - 1)} \\over {{2^x} - 1}} = 0$, x, y > 0, y(1) = 1, then y(2) is equal to :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$2 + {\\log _2}3$"
+   },
+   {
+    "id": "B",
+    "text": "$2 + {\\log _3}2$"
+   },
+   {
+    "id": "C",
+    "text": "$2 - {\\log _3}2$"
+   },
+   {
+    "id": "D",
+    "text": "$2 - {\\log _2}3$"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>${{dy} \\over {dx}} + {{{2^{x-y}}({2^y} - 1)} \\over {{2^x} - 1}}=0$, x, y > 0, y(1) = 1</p>\n<p>${{dy} \\over {dx}} =  - {{{2^x}({2^y} - 1)} \\over {{2^y}({2^x} - 1)}}$</p>\n<p>$\\int {{{{2^y}} \\over {{2^y} - 1}}dy =  - \\int {{{{2^x}} \\over {{2^x} - 1}}dx} }$</p>\n<p>$= {{{{\\log }_e}({2^y} - 1)} \\over {{{\\log }_e}2}} =  - {{{{\\log }_e}({2^x} - 1)} \\over {{{\\log }_e}2}} + {{{{\\log }_e}c} \\over {{{\\log }_e}2}}$</p>\n<p>$= |({2^y} - 1)({2^x} - 1)| = c$</p>\n<p>$\\because$ $y(1) = 1$</p>\n<p>$\\therefore$ $c = 1$</p>\n<p>$= |({2^y} - 1)({2^x} - 1)| = 1$</p>\n<p>For $x = 2$</p>\n<p>$|({2^y} - 1)3| = 1$</p>\n<p>${2^y} - 1 = {1 \\over 3} \\Rightarrow 2y = {4 \\over 3}$</p>\n<p>Taking log to base 2.</p>\n<p>$\\therefore$ $y = 2 - {\\log _2}3$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l57okaze": {
+  "id": "1l57okaze",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-27th-june-morning-shift",
+  "paperTitle": "JEE Main 2022 (Online) 27th June Morning Shift",
+  "year": 2022,
+  "date": "2022-06-27T03:30:00.000Z",
+  "shift": "1",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Vector Algebra",
+  "chapterId": "vector-algebra",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Vector or Cross Product of Two Vectors and Its Applications",
+  "topicId": "vector-or-cross-product-of-two-vectors-and-its-applications",
+  "concept": "Vector or Cross Product of Two Vectors and Its Applications",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $\\overrightarrow a  = \\widehat i + \\widehat j - \\widehat k$ and $\\overrightarrow c  = 2\\widehat i - 3\\widehat j + 2\\widehat k$. Then the number of vectors $\\overrightarrow b$ such that $\\overrightarrow b  \\times \\overrightarrow c  = \\overrightarrow a$ and $|\\overrightarrow b | \\in$ {1, 2, ........, 10} is :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "0"
+   },
+   {
+    "id": "B",
+    "text": "1"
+   },
+   {
+    "id": "C",
+    "text": "2"
+   },
+   {
+    "id": "D",
+    "text": "3"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$\\overrightarrow a  = \\widehat i + \\widehat j - \\widehat k$</p>\n<p>$\\overrightarrow c  = 2\\widehat i - 3\\widehat j + 2\\widehat k$</p>\n<p>Now, $\\overrightarrow b  \\times \\overrightarrow c  = \\overrightarrow a$</p>\n<p>$\\overrightarrow c \\,.\\,(\\overrightarrow b  \\times \\overrightarrow c ) = \\overrightarrow c \\,.\\,\\overrightarrow a$</p>\n<p>$\\overrightarrow c \\,.\\,\\overrightarrow a  = 0$</p>\n<p>$\\Rightarrow (\\widehat i + \\widehat j - \\widehat k)(2\\widehat i - 3\\widehat j + 2\\widehat k) = 0$</p>\n<p>$= 2 - 3 - 2 = 0$</p>\n<p>$\\Rightarrow  - 3 = 0$ (Not possible)</p>\n<p>$\\Rightarrow$ No possible value of $\\overrightarrow b$ is possible.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l57oi7dz": {
+  "id": "1l57oi7dz",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-27th-june-morning-shift",
+  "paperTitle": "JEE Main 2022 (Online) 27th June Morning Shift",
+  "year": 2022,
+  "date": "2022-06-27T03:30:00.000Z",
+  "shift": "1",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Ellipse",
+  "chapterId": "ellipse",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Question Based on Basic Definition and Parametric Representation",
+  "topicId": "question-based-on-basic-definition-and-parametric-representation",
+  "concept": "Question Based on Basic Definition and Parametric Representation",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let the eccentricity of an ellipse ${{{x^2}} \\over {{a^2}}} + {{{y^2}} \\over {{b^2}}} = 1$, $a > b$, be ${1 \\over 4}$. If this ellipse passes through the point $\\left( { - 4\\sqrt {{2 \\over 5}} ,3} \\right)$, then ${a^2} + {b^2}$ is equal to :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "29"
+   },
+   {
+    "id": "B",
+    "text": "31"
+   },
+   {
+    "id": "C",
+    "text": "32"
+   },
+   {
+    "id": "D",
+    "text": "34"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>${{{x^2}} \\over {{a^2}}} + {{{y^2}} \\over {{b^2}}} = 1$</p>\n<p>$\\Rightarrow {{{{\\left( { - 4\\sqrt {{2 \\over 5}} } \\right)}^2}} \\over {{a^2}}} + {{32} \\over {{b^2}}} = 1$</p>\n<p>$\\Rightarrow {{32} \\over {5{a^2}}} + {9 \\over {{b^2}}} = 1$ ..... (i)</p>\n<p>${a^2}(1 - {e^2}) = {b^2}$</p>\n<p>${a^2}\\left( {1 - {1 \\over {16}}} \\right) = {b^2}$</p>\n<p>$15{a^2} = 16{b^2} \\Rightarrow {a^2} = {{16{b^2}} \\over {15}}$</p>\n<p>From (i)</p>\n<p>${6 \\over {{b^2}}} + {9 \\over {{b^2}}} = 1 \\Rightarrow {b^2} = 15$ & ${a^2} = 16$</p>\n<p>${a^2} + {b^2} = 15 + 16 = 31$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l57p6r2o": {
+  "id": "1l57p6r2o",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-27th-june-morning-shift",
+  "paperTitle": "JEE Main 2022 (Online) 27th June Morning Shift",
+  "year": 2022,
+  "date": "2022-06-27T03:30:00.000Z",
+  "shift": "1",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Circle",
+  "chapterId": "circle",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Basic Theorems of a Circle",
+  "topicId": "basic-theorems-of-a-circle",
+  "concept": "Basic Theorems of a Circle",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>A rectangle R with end points of one of its sides as (1, 2) and (3, 6) is inscribed in a circle. If the equation of a diameter of the circle is 2x $-$ y + 4 = 0, then the area of R is ____________.</p>",
+  "options": [],
+  "correct": [],
+  "answer": "16",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 16
+  },
+  "solution": "<p><img src=\"img/c1b1fed50866c2622194.webp\"></p>\n<p>As slope of line joining (1, 2) and (3, 6) is 2 given diameter is parallel to side</p>\n<p>$\\therefore$ $a = \\sqrt {{{(3 - 1)}^2} + {{(6 - 2)}^2}}  = \\sqrt {20}$</p>\n<p>and $b/2 = {4 \\over {\\sqrt 5 }} \\Rightarrow b = {8 \\over {\\sqrt 5 }}$</p>\n<p>Area $= ab = 2\\sqrt 5 \\,.\\,{8 \\over {\\sqrt 5 }} = 16$.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l57oc7k9": {
+  "id": "1l57oc7k9",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-27th-june-morning-shift",
+  "paperTitle": "JEE Main 2022 (Online) 27th June Morning Shift",
+  "year": 2022,
+  "date": "2022-06-27T03:30:00.000Z",
+  "shift": "1",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Definite Integration",
+  "chapterId": "definite-integration",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Properties of Definite Integration",
+  "topicId": "properties-of-definite-integration",
+  "concept": "Properties of Definite Integration",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>The value of the integral <br/><br/>$\\int\\limits_{ - 2}^2 {{{|{x^3} + x|} \\over {({e^{x|x|}} + 1)}}dx}$ is equal to :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$5e^{2}$"
+   },
+   {
+    "id": "B",
+    "text": "$3e^{-2}$"
+   },
+   {
+    "id": "C",
+    "text": "4"
+   },
+   {
+    "id": "D",
+    "text": "6"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$I = \\int\\limits_{ - 2}^2 {{{|{x^3} + x|} \\over {{e^{x|x|}} + 1}}dx}$ ..... (i)</p>\n<p>$I = \\int\\limits_{ - 2}^2 {{{|{x^3} + x|} \\over {{e^{ - x|x|}} + 1}}dx}$ ..... (ii)</p>\n<p>$2I = \\int\\limits_{ - 2}^2 {|{x^3} + x|dx}$</p>\n<p>$2I =2 \\int\\limits_0^2 {({x^3} + x)dx}$</p>\n<p>$I = \\int\\limits_0^2 {({x^3} + x)dx}$</p>\n<p>$= \\left. {{{{x^4}} \\over 4} + {{{x^2}} \\over 2}} \\right]_0^2$</p>\n<p>$= \\left( {{{16} \\over 4} + {4 \\over 2}} \\right) - 0$</p>\n<p>$= 4 + 2 = 6$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l57o4z2c": {
+  "id": "1l57o4z2c",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-27th-june-morning-shift",
+  "paperTitle": "JEE Main 2022 (Online) 27th June Morning Shift",
+  "year": 2022,
+  "date": "2022-06-27T03:30:00.000Z",
+  "shift": "1",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Quadratic Equation and Inequalities",
+  "chapterId": "quadratic-equation-and-inequalities",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Nature of Roots",
+  "topicId": "nature-of-roots",
+  "concept": "Nature of Roots",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>The number of distinct real roots of $x^{4}$ $-$ 4x + 1 = 0 is :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "4"
+   },
+   {
+    "id": "B",
+    "text": "2"
+   },
+   {
+    "id": "C",
+    "text": "1"
+   },
+   {
+    "id": "D",
+    "text": "0"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$f(x) = {x^4} - 4x + 1 = 0$</p>\n<p>$f'(x) = 4{x^3} - 4$</p>\n<p>$= 4(x - 1)({x^2} + 1 + x)$</p>\n<p> <img src=\"img/4730ac61b37376358692.webp\"> </p>\n<p>$\\Rightarrow$ Two solution</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l57oztwx": {
+  "id": "1l57oztwx",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-27th-june-morning-shift",
+  "paperTitle": "JEE Main 2022 (Online) 27th June Morning Shift",
+  "year": 2022,
+  "date": "2022-06-27T03:30:00.000Z",
+  "shift": "1",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Quadratic Equation and Inequalities",
+  "chapterId": "quadratic-equation-and-inequalities",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Algebraic Equations of Higher Degree",
+  "topicId": "algebraic-equations-of-higher-degree",
+  "concept": "Algebraic Equations of Higher Degree",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>If the sum of all the roots of the equation <br/><br/>${e^{2x}} - 11{e^x} - 45{e^{ - x}} + {{81} \\over 2} = 0$ is ${\\log _e}p$, then p is equal to ____________.</p>",
+  "options": [],
+  "correct": [],
+  "answer": "45",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 45
+  },
+  "solution": "Given that\n<br/><br/>$e^{2 x}-11 e^x-45 e^{-x}+\\frac{81}{2}=0$\n<br/><br/>$\\Rightarrow  2 e^{3 x}-22 e^{2 x}-90+81 e^x=0$\n<br/><br/>$\\Rightarrow  2\\left(e^x\\right)^3-22\\left(e^x\\right)^2+81 e^x-90=0$\n<br/><br/>Let $ e^x=y$\n<br/><br/>$\\Rightarrow 2 y^3-22 y^2+81 y-90=0$\n<br/><br/>Product of roots $\\left(y_1, y_2, y_3\\right)$\n<br/><br/>$y_1 \\cdot y_2 \\cdot y_3=\\frac{-(-90)}{2}=45$\n<br/><br/>Let $x_1, x_2$, and $x_3$ be roots of given equation\n<br/><br/>$\\Rightarrow e^{x_1} \\cdot e^{x_2} \\cdot e^{x_3}  = 45$\n<br/><br/>$\\Rightarrow e^{x_1+x_2+x_3}  =45$\n<br/><br/>$\\Rightarrow x_1+x_2+x_3  =\\log _e 45=\\log _e p$\n<br/><br/>$\\Rightarrow p  = 45$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l57p3c3w": {
+  "id": "1l57p3c3w",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-27th-june-morning-shift",
+  "paperTitle": "JEE Main 2022 (Online) 27th June Morning Shift",
+  "year": 2022,
+  "date": "2022-06-27T03:30:00.000Z",
+  "shift": "1",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Area Under The Curves",
+  "chapterId": "area-under-the-curves",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Area Bounded Between The Curves",
+  "topicId": "area-bounded-between-the-curves",
+  "concept": "Area Bounded Between The Curves",
+  "type": "integer",
+  "difficulty": "hard",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "Let</p>\n<p>${A_1} = \\left\\{ {(x,y):|x| \\le {y^2},|x| + 2y \\le 8} \\right\\}$ and</p>\n<p>${A_2} = \\left\\{ {(x,y):|x| + |y| \\le k} \\right\\}$. If 27 (Area $A_{1}$) = 5 (Area $A_{2}$), then k is equal to :",
+  "options": [],
+  "correct": [],
+  "answer": "6",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 6
+  },
+  "solution": "<p><img src=\"img/c20e44895993414c7c0c.webp\"></p>\n<p>Required area (above x-axis)</p>\n<p>${A_1} = 2\\int\\limits_0^4 {\\left( {{{8 - x} \\over 2} - \\sqrt x } \\right)dx}$</p>\n<p>$= 2\\left( {16 - {{16} \\over 4} - {8 \\over {3/2}}} \\right) = {{40} \\over 3}$</p>\n<p>and ${A_2} = 4\\left( {{1 \\over 2}\\,.\\,{k^2}} \\right) = 2{k^2}$</p>\n<p><img src=\"img/2570ea4fb49cd6294340.webp\"></p>\n<p>$\\therefore$ $27\\,.\\,{{40} \\over 3} = 5\\,.\\,(2{k^2})$</p>\n<p>$\\Rightarrow$ k = 6</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l57o3waq": {
+  "id": "1l57o3waq",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-27th-june-morning-shift",
+  "paperTitle": "JEE Main 2022 (Online) 27th June Morning Shift",
+  "year": 2022,
+  "date": "2022-06-27T03:30:00.000Z",
+  "shift": "1",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Limits, Continuity and Differentiability",
+  "chapterId": "limits-continuity-and-differentiability",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Limits of Algebric Function",
+  "topicId": "limits-of-algebric-function",
+  "concept": "Limits of Algebric Function",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let a be an integer such that $\\mathop {\\lim }\\limits_{x \\to 7} {{18 - [1 - x]} \\over {[x - 3a]}}$ exists, where [t] is greatest integer $\\le$ t. Then a is equal to :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$-$6"
+   },
+   {
+    "id": "B",
+    "text": "$-$2"
+   },
+   {
+    "id": "C",
+    "text": "2"
+   },
+   {
+    "id": "D",
+    "text": "6"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$\\mathop {\\lim }\\limits_{x \\to 7} {{18 - [1 - x]} \\over {[x - 3a]}}$ exist & $a \\in I$.</p>\n<p>$= \\mathop {\\lim }\\limits_{x \\to 7} {{17 - [ - x]} \\over {[x] - 3a}}$ exist</p>\n<p>$ RHL = \\mathop {\\lim }\\limits_{x \\to {7^ + }} {{17 - [ - x]} \\over {[x] - 3a}} = {{25} \\over {7 - 3a}}$ $\\left[ {a \\ne {7 \\over 3}} \\right]$</p>\n<p>$ LHL = \\mathop {\\lim }\\limits_{x \\to {7^ - }} {{17 - [ - x]} \\over {[x] - 3a}} = {{24} \\over {6 - 3a}}$ $\\left[ {a \\ne 2} \\right]$</p>\n<p>For limit to exist</p>\n<p>$ LHL = RHL$</p>\n<p>${{25} \\over {7 - 3a}} = {{24} \\over {6 - 3a}}$</p>\n<p>$\\Rightarrow {{25} \\over {7 - 3a}} = {8 \\over {2 - a}}$</p>\n<p>$\\therefore$ $a =  - 6$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l57oq18q": {
+  "id": "1l57oq18q",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-27th-june-morning-shift",
+  "paperTitle": "JEE Main 2022 (Online) 27th June Morning Shift",
+  "year": 2022,
+  "date": "2022-06-27T03:30:00.000Z",
+  "shift": "1",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Trigonometric Ratio and Identites",
+  "chapterId": "trigonometric-ratio-and-identites",
+  "chapterGroup": "trigonometry",
+  "unit": "Trigonometry",
+  "topic": "Trigonometric Series",
+  "topicId": "trigonometric-series",
+  "concept": "Trigonometric Series",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>The value of $\\cos \\left( {{{2\\pi } \\over 7}} \\right) + \\cos \\left( {{{4\\pi } \\over 7}} \\right) + \\cos \\left( {{{6\\pi } \\over 7}} \\right)$ is equal to :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$-$1"
+   },
+   {
+    "id": "B",
+    "text": "$-$${1 \\over 2}$"
+   },
+   {
+    "id": "C",
+    "text": "$-$${1 \\over 3}$"
+   },
+   {
+    "id": "D",
+    "text": "$-$${1 \\over 4}$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$\\cos {{2\\pi } \\over 7} + \\cos {{4\\pi } \\over 7} + \\cos {{6\\pi } \\over 7} = {{\\sin 3\\left( {{\\pi  \\over 7}} \\right)} \\over {\\sin {\\pi  \\over 7}}}\\cos {{\\left( {{{2\\pi } \\over 7} + {{6\\pi } \\over 7}} \\right)} \\over 2}$</p>\n<p>$= {{\\sin \\left( {{{3\\pi } \\over 7}} \\right)\\,.\\,\\cos \\left( {{{4\\pi } \\over 7}} \\right)} \\over {\\sin \\left( {{\\pi  \\over 7}} \\right)}}$</p>\n<p>$= {{2\\sin {{4\\pi } \\over 7}\\cos {{4\\pi } \\over 7}} \\over {2\\sin {\\pi  \\over 7}}}$</p>\n<p>$= {{\\sin \\left( {{{8\\pi } \\over 7}} \\right)} \\over {2\\sin {\\pi  \\over 7}}} = {{ - \\sin {\\pi  \\over 7}} \\over {2\\sin {\\pi  \\over 7}}} = {{ - 1} \\over 2}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l57onrrd": {
+  "id": "1l57onrrd",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-27th-june-morning-shift",
+  "paperTitle": "JEE Main 2022 (Online) 27th June Morning Shift",
+  "year": 2022,
+  "date": "2022-06-27T03:30:00.000Z",
+  "shift": "1",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Probability",
+  "chapterId": "probability",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Permutation and Combination Based Problem",
+  "topicId": "permutation-and-combination-based-problem",
+  "concept": "Permutation and Combination Based Problem",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Five numbers ${x_1},{x_2},{x_3},{x_4},{x_5}$ are randomly selected from the numbers 1, 2, 3, ......., 18 and are arranged in the increasing order $({x_1} < {x_2} < {x_3} < {x_4} < {x_5})$. The probability that ${x_2} = 7$ and ${x_4} = 11$ is :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "${1 \\over {136}}$"
+   },
+   {
+    "id": "B",
+    "text": "${1 \\over {72}}$"
+   },
+   {
+    "id": "C",
+    "text": "${1 \\over {68}}$"
+   },
+   {
+    "id": "D",
+    "text": "${1 \\over {34}}$"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "No. of ways to select and arrange $\\mathrm{x}_1, \\mathrm{x}_2, \\mathrm{x}_3, \\mathrm{x}_4, \\mathrm{x}_5$ from $1,2,3$.......18<br/><br/> $\\begin{aligned} & \\mathrm{n}(\\mathrm{s})={ }^{18} \\mathrm{C}_5 \\\\\\\\ & \\begin{array}{lllll} x_1 & \\underset{7}{\\left(x_2\\right)} & x_3 & \\underset{11}{\\left(x_4\\right)} & x_5 \\end{array} \\\\\\\\ & \\mathrm{n}(\\mathrm{E})={ }^6 \\mathrm{C}_1 \\times{ }^3 \\mathrm{C}_1 \\times{ }^7 \\mathrm{C}_1 \\\\\\\\ & P(E)=\\frac{6 \\times 3 \\times 7}{{ }^{18} C_5} \\\\\\\\ & \\frac{1}{17 \\times 4}=\\frac{1}{68} \\\\\\\\ \\end{aligned}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l57op7rj": {
+  "id": "1l57op7rj",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-27th-june-morning-shift",
+  "paperTitle": "JEE Main 2022 (Online) 27th June Morning Shift",
+  "year": 2022,
+  "date": "2022-06-27T03:30:00.000Z",
+  "shift": "1",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Probability",
+  "chapterId": "probability",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Binomial Distribution",
+  "topicId": "binomial-distribution",
+  "concept": "Binomial Distribution",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let X be a random variable having binomial distribution B(7, p). If P(X = 3) = 5P(x = 4), then the sum of the mean and the variance of X is :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "${105 \\over {16}}$"
+   },
+   {
+    "id": "B",
+    "text": "${7\\over {16}}$"
+   },
+   {
+    "id": "C",
+    "text": "${77\\over {36}}$"
+   },
+   {
+    "id": "D",
+    "text": "${49\\over {16}}$"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Given P(X = 3) = 5P(X = 4) and n = 7</p>\n<p>$\\Rightarrow {}^7{C_3}{p^3}{q^4} = 5\\,.\\, \\Rightarrow {}^7{C_4}{p^4}{q^3}$</p>\n<p>$\\Rightarrow q = 5p$ and also $p + q = 1$</p>\n<p>$\\Rightarrow p = {1 \\over 6}$ and $q = {5 \\over 6}$</p>\n<p>Mean $= {7 \\over 6}$ and variance $= {{35} \\over {36}}$</p>\n<p>Mean + Variance $= {7 \\over 6} + {{35} \\over {36}} = {{77} \\over {36}}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l57ovytd": {
+  "id": "1l57ovytd",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-27th-june-morning-shift",
+  "paperTitle": "JEE Main 2022 (Online) 27th June Morning Shift",
+  "year": 2022,
+  "date": "2022-06-27T03:30:00.000Z",
+  "shift": "1",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Functions",
+  "chapterId": "functions",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Functional Equations",
+  "topicId": "functional-equations",
+  "concept": "Functional Equations",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let f : R $\\to$ R be a function defined by $f(x) = {{2{e^{2x}}} \\over {{e^{2x}} + e}}$. Then $f\\left( {{1 \\over {100}}} \\right) + f\\left( {{2 \\over {100}}} \\right) + f\\left( {{3 \\over {100}}} \\right) + \\,\\,\\,.....\\,\\,\\, + \\,\\,\\,f\\left( {{{99} \\over {100}}} \\right)$ is equal to ______________.</p>",
+  "options": [],
+  "correct": [],
+  "answer": "99",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 99
+  },
+  "solution": "<p>Given,</p>\n<p>$f(x) = {{2{e^{2x}}} \\over {{e^{2x}} + e}}$</p>\n<p>$\\therefore$ $f(1 - x) = {{2{e^{2(1 - x)}}} \\over {{e^{2(1 - x)}} + e}}$</p>\n<p>$= {{2\\,.\\,{{{e^2}} \\over {{e^{2x}}}}} \\over {{{{e^2}} \\over {{e^{2x}}}} + e}}$</p>\n<p>$= {{2{e^2}} \\over {{e^2} + {e^{2x}}\\,.\\,e}}$</p>\n<p>$= {{2{e^2}} \\over {e(e + {e^{2x}})}}$</p>\n<p>$= {{2e} \\over {e + {e^{2x}}}}$</p>\n<p>$\\therefore$ $f(x) + f(1 - x) = {{2{e^{2x}}} \\over {{e^{2x}} + e}} + {{2e} \\over {{e^{2x}} + e}}$</p>\n<p>$= {{2({e^{2x}} + e)} \\over {{e^{2x}} + e}}$</p>\n<p>$= 2$ ...... (1)</p>\n<p>Now,</p>\n<p>$f\\left( {{1 \\over {100}}} \\right) + f\\left( {{{99} \\over {100}}} \\right)$</p>\n<p>$= f\\left( {{1 \\over {100}}} \\right) + f\\left( {1 - {1 \\over {100}}} \\right)$</p>\n<p>$= 2$ [as $f(x) + f(1 - x) = 2$]</p>\n<p>Similarly,</p>\n<p>$f\\left( {{2 \\over {100}}} \\right) + f\\left( {1 - {2 \\over {100}}} \\right) = 2$</p>\n<p>$\\vdots$</p>\n<p>$f\\left( {{{49} \\over {100}}} \\right) + f\\left( {1 - {{49} \\over {100}}} \\right) = 2$</p>\n<p>$\\therefore$ Total sum $= 49 \\times 2$</p>\n<p>Remaining term $= f\\left( {{{50} \\over {100}}} \\right) = f\\left( {{1 \\over 2}} \\right)$</p>\n<p>Put $x = {1 \\over 2}$ in equation (1), we get</p>\n<p>$f\\left( {{1 \\over 2}} \\right) + f\\left( {1 - {1 \\over 2}} \\right) = 2$</p>\n<p>$\\Rightarrow 2f\\left( {{1 \\over 2}} \\right) = 2$</p>\n<p>$\\Rightarrow f\\left( {{1 \\over 2}} \\right) = 1$</p>\n<p>$\\therefore$ Sum $= 49 \\times 2 + 1 = 99$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l57o61t8": {
+  "id": "1l57o61t8",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-27th-june-morning-shift",
+  "paperTitle": "JEE Main 2022 (Online) 27th June Morning Shift",
+  "year": 2022,
+  "date": "2022-06-27T03:30:00.000Z",
+  "shift": "1",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Properties of Triangle",
+  "chapterId": "properties-of-triangle",
+  "chapterGroup": "trigonometry",
+  "unit": "Trigonometry",
+  "topic": "Area of Triangle",
+  "topicId": "area-of-triangle",
+  "concept": "Area of Triangle",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>The lengths of the sides of a triangle are 10 + $x^{2}$, 10 + $x^{2}$ and 20 $-$ $2x^{2}$. If for x = k, the area of the triangle is maximum, then $3k^{2}$ is equal to :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "5"
+   },
+   {
+    "id": "B",
+    "text": "8"
+   },
+   {
+    "id": "C",
+    "text": "10"
+   },
+   {
+    "id": "D",
+    "text": "12"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p><img src=\"img/0f6b662e271d7b34e894.webp\"></p>\n<p>$ CD = \\sqrt {{{(10 + {x^2})}^2} - {{(10 - {x^2})}^2}}  = 2\\sqrt {10} |x|$</p>\n<p>Area $= {1 \\over 2} \\times CD \\times AB = {1 \\over 2} \\times 2\\sqrt {10} |x|(20 - 2{x^2})$</p>\n<p>$A = \\sqrt {10} |x|(10 - {x^2})$</p>\n<p>${{dA} \\over {dx}} = \\sqrt {10} {{|x|} \\over x}(10 - {x^2}) + \\sqrt {10} |x|( - 2x) = 0$</p>\n<p>$\\Rightarrow 10 - {x^2} = 2{x^2}$</p>\n<p>$3{x^2} = 10$</p>\n<p>$x = k$</p>\n<p>$3{k^2} = 10$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l57o9ptf": {
+  "id": "1l57o9ptf",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-27th-june-morning-shift",
+  "paperTitle": "JEE Main 2022 (Online) 27th June Morning Shift",
+  "year": 2022,
+  "date": "2022-06-27T03:30:00.000Z",
+  "shift": "1",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Indefinite Integrals",
+  "chapterId": "indefinite-integrals",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Standard Integral",
+  "topicId": "standard-integral",
+  "concept": "Standard Integral",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "If $\\int {{{({x^2} + 1){e^x}} \\over {{{(x + 1)}^2}}}dx = f(x){e^x} + C}$, where C is a constant, then ${{{d^3}f} \\over {d{x^3}}}$ at x = 1 is equal to :",
+  "options": [
+   {
+    "id": "A",
+    "text": "$- {3 \\over 4}$"
+   },
+   {
+    "id": "B",
+    "text": "${3 \\over 4}$"
+   },
+   {
+    "id": "C",
+    "text": "$- {3 \\over 2}$"
+   },
+   {
+    "id": "D",
+    "text": "${3 \\over 2}$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$I = \\int {{{{e^x}({x^2} + 1)} \\over {{{(x + 1)}^2}}}dx = f(x){e^x} + c}$</p>\n<p>$= \\int {{{{e^x}({x^2} - 1 + 1 + 1)} \\over {{{(x + 1)}^2}}}dx}$</p>\n<p>$= \\int {{e^x}\\left[ {{{x - 1} \\over {x + 1}} + {2 \\over {{{(x + 1)}^2}}}} \\right]dx}$</p>\n<p>$= {e^x}\\left( {{{x - 1} \\over {x + 1}}} \\right) + c$</p>\n<p>$\\therefore$ $f(x) = {{x - 1} \\over {x + 1}}$</p>\n<p>$f(x) = 1 - {2 \\over {x + 1}}$</p>\n<p>$f'(x) = 2{\\left( {{1 \\over {x + 1}}} \\right)^2}$</p>\n<p>$f''(x) =  - 4{\\left( {{1 \\over {x + 1}}} \\right)^3}$</p>\n<p>$f'''(x) = {{12} \\over {{{(x + 1)}^4}}}$</p>\n<p>for $x = 1$</p>\n<p>$f'''(1) = {{12} \\over {{2^4}}} = {{12} \\over {16}} = {3 \\over 4}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l57ou1of": {
+  "id": "1l57ou1of",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-27th-june-morning-shift",
+  "paperTitle": "JEE Main 2022 (Online) 27th June Morning Shift",
+  "year": 2022,
+  "date": "2022-06-27T03:30:00.000Z",
+  "shift": "1",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Inverse Trigonometric Functions",
+  "chapterId": "inverse-trigonometric-functions",
+  "chapterGroup": "trigonometry",
+  "unit": "Trigonometry",
+  "topic": "Principal Value of Inverse Trigonometric Functions",
+  "topicId": "principal-value-of-inverse-trigonometric-functions",
+  "concept": "Principal Value of Inverse Trigonometric Functions",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>${\\sin ^1}\\left( {\\sin {{2\\pi } \\over 3}} \\right) + {\\cos ^{ - 1}}\\left( {\\cos {{7\\pi } \\over 6}} \\right) + {\\tan ^{ - 1}}\\left( {\\tan {{3\\pi } \\over 4}} \\right)$ is equal to :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "${{11\\pi } \\over {12}}$"
+   },
+   {
+    "id": "B",
+    "text": "${{17\\pi } \\over {12}}$"
+   },
+   {
+    "id": "C",
+    "text": "${{31\\pi } \\over {12}}$"
+   },
+   {
+    "id": "D",
+    "text": "$-$${{3\\pi } \\over {4}}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>${\\sin ^{ - 1}}\\left( {{{\\sqrt 3 } \\over 2}} \\right) + {\\cos ^{ - 1}}\\left( {{{ - \\sqrt 3 } \\over 2}} \\right) + {\\tan ^{ - 1}}\\left( { - 1} \\right)$</p>\n<p>$= {\\pi  \\over 3} + {{5\\pi } \\over 6} - {\\pi  \\over 4}$</p>\n<p>$= {{4\\pi  + 10\\pi  - 3\\pi } \\over {12}} = {{11\\pi } \\over {12}}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1l57o8xuz": {
+  "id": "1l57o8xuz",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-27th-june-morning-shift",
+  "paperTitle": "JEE Main 2022 (Online) 27th June Morning Shift",
+  "year": 2022,
+  "date": "2022-06-27T03:30:00.000Z",
+  "shift": "1",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Differentiation",
+  "chapterId": "differentiation",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Differentiation of Logarithmic Function",
+  "topicId": "differentiation-of-logarithmic-function",
+  "concept": "Differentiation of Logarithmic Function",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>If ${\\cos ^{ - 1}}\\left( {{y \\over 2}} \\right) = {\\log _e}{\\left( {{x \\over 5}} \\right)^5},\\,|y| < 2$, then :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "${x^2}y'' + xy' - 25y = 0$"
+   },
+   {
+    "id": "B",
+    "text": "${x^2}y'' - xy' - 25y = 0$"
+   },
+   {
+    "id": "C",
+    "text": "${x^2}y'' - xy' + 25y = 0$"
+   },
+   {
+    "id": "D",
+    "text": "${x^2}y'' + xy' + 25y = 0$"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>${\\cos ^{ - 1}}\\left( {{y \\over 2}} \\right) = {\\log _e}{\\left( {{x \\over 5}} \\right)^5}\\,\\,\\,\\,\\,\\,\\,\\,\\,|y| < 2$</p>\n<p>Differentiating on both side</p>\n<p>$- {1 \\over {\\sqrt {1 - {{\\left( {{y \\over 2}} \\right)}^2}} }} \\times {{y'} \\over 2} = {5 \\over {{x \\over 5}}} \\times {1 \\over 5}$</p>\n<p>${{ - xy'} \\over 2} = 5\\sqrt {1 - {{\\left( {{y \\over 2}} \\right)}^2}}$</p>\n<p>Square on both side</p>\n<p>${{{x^2}y{'^2}} \\over 4} = 25\\left( {{{4 - {y^2}} \\over 4}} \\right)$</p>\n<p>Diff on both side</p>\n<p>$2xy{'^2} + 2y'y''{x^2} =  - 25 \\times 2yy'$</p>\n<p>$ xy' + y''{x^2} + 25y = 0$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ }
+}

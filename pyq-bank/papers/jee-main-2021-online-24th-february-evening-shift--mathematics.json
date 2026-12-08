@@ -1,0 +1,1466 @@
+{
+ "ZH8p2PoFt0hgYa1xTs1klrms6yw": {
+  "id": "ZH8p2PoFt0hgYa1xTs1klrms6yw",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2021-online-24th-february-evening-shift",
+  "paperTitle": "JEE Main 2021 (Online) 24th February Evening Shift",
+  "year": 2021,
+  "date": "2021-02-24T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Complex Numbers",
+  "chapterId": "complex-numbers",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "De-Moivre's Theorem",
+  "topicId": "de-moivres-theorem",
+  "concept": "De-Moivre's Theorem",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "Let $i = \\sqrt { - 1}$. If ${{{{\\left( { - 1 + i\\sqrt 3 } \\right)}^{21}}} \\over {{{(1 - i)}^{24}}}} + {{{{\\left( {1 + i\\sqrt 3 } \\right)}^{21}}} \\over {{{(1 + i)}^{24}}}} = k$, and $n = [|k|]$ be the greatest integral part of | k |. Then $\\sum\\limits_{j = 0}^{n + 5} {{{(j + 5)}^2} - \\sum\\limits_{j = 0}^{n + 5} {(j + 5)} }$ is equal to _________.",
+  "options": [],
+  "correct": [],
+  "answer": "310",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 310
+  },
+  "solution": "${(1 + i)^2} = 1 + {i^2} + 2i = 1 - 1 + 2i = 2i$<br><br>${(1 - i)^2} = 1 + {i^2} - 2i = 1 - 1 - 2i =  - 2i$<br><br>We know,<br><br>$- {1 \\over 2} + {{i\\sqrt 3 } \\over 2} = \\omega$<br><br>$\\Rightarrow  - 1 + i\\sqrt 3  = 2\\omega$<br><br>and $- {1 \\over 2} - {{i\\sqrt 3 } \\over 2} = {\\omega ^2}$<br><br>$\\Rightarrow  - 1 - i\\sqrt 3  = 2{\\omega ^2}$<br><br>$\\Rightarrow 1 + i\\sqrt 3  =  - 2{\\omega ^2}$<br><br>Now, $K = {{{{\\left( { - 1 + i\\sqrt 3 } \\right)}^{21}}} \\over {{{\\left( {1 - i} \\right)}^{24}}}} + {{{{\\left( {1 + i\\sqrt 3 } \\right)}^{21}}} \\over {{{\\left( {1 + i} \\right)}^{24}}}}$<br><br>$= {{{{(2\\omega )}^{21}}} \\over {{{\\left( {{{(1 - i)}^2}} \\right)}^{12}}}} + {{{{( - 2\\omega )}^{21}}} \\over {{{\\left( {{{(1 + i)}^2}} \\right)}^{12}}}}$<br><br>$= {{{2^{21}}.{\\omega ^{21}}} \\over {{{( - 2i)}^{12}}}} + {{{{( - 2)}^{21}}{{({\\omega ^2})}^{21}}} \\over {{{(2i)}^{12}}}}$ [as ${\\omega ^3} = 1$, ${i^4} = 1$]<br><br>$= {{{2^{21}}} \\over {{2^{12}}}} - {{{2^{21}}} \\over {{2^{12}}}} = 0$<br><br>$\\therefore$ $n = \\left[ {|K|} \\right] = \\left[ {|0|} \\right] = 0$<br><br>Now $\\sum\\limits_{j = 0}^5 {{{(j + 5)}^2}}  - \\sum\\limits_{j = 0}^5 {(j + 5)}$<br><br>= $\\sum\\limits_{j = 0}^5 {({j^2} + 25 + 10j - j - 5)}$<br><br>= $\\sum\\limits_{j = 0}^5 {({j^2} + 9j + 20)}$<br><br>= $\\sum\\limits_{j = 0}^5 {{j^2}}  + 9\\sum\\limits_{j = 0}^5 {j + 20\\sum\\limits_{j = 0}^5 1 }$<br><br>= ${{5 \\times 6 \\times 11} \\over 6} + 9\\left( {{{5 \\times 6} \\over 2}} \\right) + 20 \\times 6$<br><br>= 55 + 135 + 120<br><br>= 310",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "C38geiuYcGLB2P3ZAY1klrmzqlk": {
+  "id": "C38geiuYcGLB2P3ZAY1klrmzqlk",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2021-online-24th-february-evening-shift",
+  "paperTitle": "JEE Main 2021 (Online) 24th February Evening Shift",
+  "year": 2021,
+  "date": "2021-02-24T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Sequences and Series",
+  "chapterId": "sequences-and-series",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Geometric Progression (G.P)",
+  "topicId": "geometric-progression-g-p",
+  "concept": "Geometric Progression (G.P)",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "The sum of first four terms of a geometric progression (G. P.) is ${{65} \\over {12}}$ and the sum of their respective reciprocals is ${{65} \\over {18}}$. If the product of first three terms of the G.P. is 1, and the third term is $\\alpha$, then 2$\\alpha$ is _________.",
+  "options": [],
+  "correct": [],
+  "answer": "3",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 3
+  },
+  "solution": "Let the terms are $a,ar,a{r^2},a{r^3}$<br><br>$a + ar + a{r^2} + a{r^3} = {{65} \\over {12}}$ ..........(1)<br><br>${1 \\over a} + {1 \\over {ar}} + {1 \\over {a{r^2}}} + {1 \\over {a{r^3}}} = {{65} \\over {18}}$<br><br>${1 \\over a}\\left( {{{{r^3} + {r^2} + r + 1} \\over {{r^3}}}} \\right) = {{65} \\over {18}}$ ...............(2)<br><br>Doing ${{(1)} \\over {(2)}},$\n<br><br>${a^2}{r^3} = {{18} \\over {12}} = {3 \\over 2}$<br><br>Also given, ${a^3}{r^3} = 1 \\Rightarrow a\\left( {{3 \\over 2}} \\right) = 1 \\Rightarrow a = {2 \\over 3}$<br><br>${4 \\over 9}{r^3} = {3 \\over 2} \\Rightarrow {r^3} = {{{3^3}} \\over {{2^3}}} \\Rightarrow r = {3 \\over 2}$<br><br>$\\alpha  = a{r^2} = {2 \\over 3}.{\\left( {{3 \\over 2}} \\right)^2} = {3 \\over 2}$<br><br>$2\\alpha  = 3$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "0xkP9OO8ZCBXcnBDiN1klrlf9sl": {
+  "id": "0xkP9OO8ZCBXcnBDiN1klrlf9sl",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2021-online-24th-february-evening-shift",
+  "paperTitle": "JEE Main 2021 (Online) 24th February Evening Shift",
+  "year": 2021,
+  "date": "2021-02-24T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Binomial Theorem",
+  "chapterId": "binomial-theorem",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Problems Based on Binomial Co-Efficient and Collection of Binomial Co-Efficient",
+  "topicId": "problems-based-on-binomial-co-efficient-and-collection-of-binomial-co-efficient",
+  "concept": "Problems Based on Binomial Co-Efficient and Collection of Binomial Co-Efficient",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "If $n \\ge 2$ is a positive integer, then the sum of the series ${}^{n + 1}{C_2} + 2\\left( {{}^2{C_2} + {}^3{C_2} + {}^4{C_2} + ... + {}^n{C_2}} \\right)$ is :",
+  "options": [
+   {
+    "id": "A",
+    "text": "${{n(2n + 1)(3n + 1)} \\over 6}$"
+   },
+   {
+    "id": "B",
+    "text": "${{n(n + 1)(2n + 1)} \\over 6}$"
+   },
+   {
+    "id": "C",
+    "text": "${{n{{(n + 1)}^2}(n + 2)} \\over {12}}$"
+   },
+   {
+    "id": "D",
+    "text": "${{n(n - 1)(2n + 1)} \\over 6}$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "${}^{n + 1}{C_2} + 2\\left( {{}^2{C_2} + {}^3{C_2} + {}^4{C_2} + ........ + {}^n{C_2}} \\right)$<br><br>${}^{n + 1}{C_2} + 2\\left( {{}^3{C_2} + {}^3{C_2} + {}^4{C_2} + ........ + {}^n{C_2}} \\right)$<br><br>use $\\left\\{ {{}^n{C_{r + 1}} + {}^n{C_r} = {}^{n + 1}{C_r}} \\right\\}$<br><br>$= {}^{n + 1}{C_2} + 2\\left( {{}^4{C_3} + {}^4{C_2} + {}^5{C_3} + ........ + {}^n{C_2}} \\right)$<br><br>$= {}^{n + 1}{C_2} + 2\\left( {{}^5{C_3} + {}^5{C_2} + ........ + {}^n{C_2}} \\right)$<br><br>$\\eqalign{   & .  \\cr    & .  \\cr    & .  \\cr    & .  \\cr    & . \\cr}$<br><br>$= {}^{n + 1}{C_2} + 2\\left( {{}^n{C_3} + {}^n{C_2}} \\right)$<br><br>$= {}^{n + 1}{C_2} + 2.{}^{n + 1}{C_3}$<br><br>$= {{(n + 1)n} \\over 2} + 2.{{(n + 1)(n)(n - 1)} \\over {2.3}}$<br><br>$= {{n(n + 1)(2n + 1)} \\over 6}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "vof8AROKUVRxEr6t151klrmvqnc": {
+  "id": "vof8AROKUVRxEr6t151klrmvqnc",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2021-online-24th-february-evening-shift",
+  "paperTitle": "JEE Main 2021 (Online) 24th February Evening Shift",
+  "year": 2021,
+  "date": "2021-02-24T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Binomial Theorem",
+  "chapterId": "binomial-theorem",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Problems Based on Binomial Co-Efficient and Collection of Binomial Co-Efficient",
+  "topicId": "problems-based-on-binomial-co-efficient-and-collection-of-binomial-co-efficient",
+  "concept": "Problems Based on Binomial Co-Efficient and Collection of Binomial Co-Efficient",
+  "type": "integer",
+  "difficulty": "hard",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "For integers n and r, let $\\left( {\\matrix{    n  \\cr     r  \\cr   } } \\right) = \\left\\{ {\\matrix{    {{}^n{C_r},} & {if\\,n \\ge r \\ge 0}  \\cr     {0,} & {otherwise}  \\cr   } } \\right.$The$ maximum value of k for which the sum\\sum\\limits_{i = 0}^k {\\left( {\\matrix{    {10}  \\cr     i  \\cr   } } \\right)\\left( {\\matrix{    {15}  \\cr     {k - i}  \\cr   } } \\right)}  + \\sum\\limits_{i = 0}^{k + 1} {\\left( {\\matrix{    {12}  \\cr     i  \\cr   } } \\right)\\left( {\\matrix{    {13}  \\cr     {k + 1 - i}  \\cr   } } \\right)}$ exists, is equal to _________.",
+  "options": [],
+  "correct": [],
+  "answer": "12",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 12
+  },
+  "solution": "As k is unbounded so maximum value is not defined.\n<br><br>Question will be <b>BONUS</b>.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "ir2l5yqzikZtHZQSfz1klrlp86w": {
+  "id": "ir2l5yqzikZtHZQSfz1klrlp86w",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2021-online-24th-february-evening-shift",
+  "paperTitle": "JEE Main 2021 (Online) 24th February Evening Shift",
+  "year": 2021,
+  "date": "2021-02-24T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Parabola",
+  "chapterId": "parabola",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Position of Point and Chord Joining of Two Points",
+  "topicId": "position-of-point-and-chord-joining-of-two-points",
+  "concept": "Position of Point and Chord Joining of Two Points",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "If P is a point on the parabola y = $x^{2}$ + 4 which is closest to the straight line y = 4x $-$ 1, then the co-ordinates of P are :",
+  "options": [
+   {
+    "id": "A",
+    "text": "($-$2, 8)"
+   },
+   {
+    "id": "B",
+    "text": "(2, 8)"
+   },
+   {
+    "id": "C",
+    "text": "(1, 5)"
+   },
+   {
+    "id": "D",
+    "text": "(3, 13)"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Given, curve y = $x^{2}$ + 4<br><br>and, line y = 4x $-$ 1<br><br>Here, y = $x^{2}$ + 4<br><br><img src=\"img/abc2cd6278d400591dc4.webp\"><br>$\\therefore$ ${{dy} \\over {dx}} = 2x$ ..... (i)<br><br>and y = 4x $-$ 1<br><br>${{dy} \\over {dx}} = 4$ ..... (ii)<br><br>Let the required point be P($x_{1}$, $y_{1}$).<br><br>$\\therefore$ ${\\left. {{{dy} \\over {dx}}} \\right|_P} = 2{x_1}$ ..... (iii)<br><br>$\\because$ Slopes will be equal.<br><br>$\\therefore$ $2x_{1}$ = 4 [from Eqs. (ii) and (iii)]<br><br>$\\Rightarrow {x_1} = {4 \\over 2} = 2$<br><br>Now, the given point P($x_{1}$, $y_{1}$) lies on curve y = $x^{2}$ + 4,<br><br>$\\therefore$ $y_{1}$ = x$_1^2$ + 4<br><br>$\\Rightarrow$ $y_{1}$ = $2^{2}$ + 4 = 8<br><br>Hence, required coordinate of P = (2, 8)",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "cMNUUY1RfRfxsUTd461klrlwmtk": {
+  "id": "cMNUUY1RfRfxsUTd461klrlwmtk",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2021-online-24th-february-evening-shift",
+  "paperTitle": "JEE Main 2021 (Online) 24th February Evening Shift",
+  "year": 2021,
+  "date": "2021-02-24T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Height and Distance",
+  "chapterId": "height-and-distance",
+  "chapterGroup": "trigonometry",
+  "unit": "Trigonometry",
+  "topic": "Height and Distance",
+  "topicId": "height-and-distance",
+  "concept": "Height and Distance",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "The angle of elevation of a jet plane from a point A on the ground is 60$^\\circ$. After a flight of 20 seconds at the speed of $432\\text{ km/h}$ our, the angle of elevation changes to 30$^\\circ$. If the jet plane is flying at a constant height, then its height is :",
+  "options": [
+   {
+    "id": "A",
+    "text": "$3600\\sqrt 3$ m"
+   },
+   {
+    "id": "B",
+    "text": "$1200\\sqrt 3$ m"
+   },
+   {
+    "id": "C",
+    "text": "$1800\\sqrt 3$ m"
+   },
+   {
+    "id": "D",
+    "text": "$2400\\sqrt 3$ m"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<img src=\"img/498a8bc91f90b796e1a2.webp\">\n<br>$v = 432 \\times {{1000} \\over {60 \\times 60}}$ m/sec = 120 m/sec<br><br>Distance AB = v $\\times$ 20 = 2400 meter<br><br>In $\\Delta $PAC<br><br>$\\tan 60^\\circ  = {h \\over {PC}} \\Rightarrow PC = {h \\over {\\sqrt 3 }}$<br><br>In $\\Delta $PBD<br><br>$\\tan 30^\\circ  = {h \\over {PD}} \\Rightarrow PD = \\sqrt 3 h$<br><br>PD = PC + CD<br><br>$\\sqrt 3 h = {h \\over {\\sqrt 3 }} + 2400 \\Rightarrow {{2h} \\over {\\sqrt 3 }} = 2400$<br><br>$h = 1200\\sqrt 3$ meter ",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "0EINDVkT81wWvriaR41klrkbb9t": {
+  "id": "0EINDVkT81wWvriaR41klrkbb9t",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2021-online-24th-february-evening-shift",
+  "paperTitle": "JEE Main 2021 (Online) 24th February Evening Shift",
+  "year": 2021,
+  "date": "2021-02-24T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Matrices and Determinants",
+  "chapterId": "matrices-and-determinants",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Symmetric and Skew Symmetric Matrices",
+  "topicId": "symmetric-and-skew-symmetric-matrices",
+  "concept": "Symmetric and Skew Symmetric Matrices",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "Let A and B be 3 $\\times$ 3 real matrices such that A is symmetric matrix and B is skew-symmetric matrix. Then the system of linear equations ($A^{2}B^{2}$ $-$ $B^{2}A^{2}$) X = O, where X is a 3 $\\times$ 1 column matrix of unknown variables and O is a 3 $\\times$ 1 null matrix, has :",
+  "options": [
+   {
+    "id": "A",
+    "text": "no solution"
+   },
+   {
+    "id": "B",
+    "text": "exactly two solutions"
+   },
+   {
+    "id": "C",
+    "text": "infinitely many solutions"
+   },
+   {
+    "id": "D",
+    "text": "a unique solution"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "$A^{T}$ = A, $B^{T}$ = $-$B<br><br>Let $A^{2}B^{2}$ $-$ $B^{2}A^{2}$ = P<br><br>$P^{T}$ = ($A^{2}B^{2}$ $-$ $B^{2}A^{2}$)^{T} = ($A^{2}B^{2}$)^{T} $-$ ($B^{2}A^{2}$)^{T}<br><br>= ($B^{2}$)^{T} ($A^{2}$)^{T} $-$ ($A^{2}$)^{T} ($B^{2}$)^{T}<br><br>= $B^{2}A^{2}$ $-$ $A^{2}B^{2}$<br><br>$\\Rightarrow$ P is skew-symmetric matrix<br><br>$\\left[ {\\matrix{    0 & a & b  \\cr     { - a} & 0 & c  \\cr     { - b} & { - c} & 0  \\cr   } } \\right]\\left[ {\\matrix{    x  \\cr     y  \\cr     z  \\cr   } } \\right] = \\left[ {\\matrix{    0  \\cr     0  \\cr     0  \\cr   } } \\right]$<br><br>$\\therefore$ ay + bz = 0 ..... (1)<br><br>$-$ax + cz = 0 .... (2)<br><br>$-$bx $-$cy = 0 ..... (3)<br><br>From equation 1, 2, 3<br><br>$\\Delta$ = 0 & $\\Delta$_{1} = $\\Delta$_{2} = $\\Delta$_{3} = 0<br><br>$\\therefore$ equation have infinite number of solution",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "BaRKThiud28DgJukO31klrkt5yt": {
+  "id": "BaRKThiud28DgJukO31klrkt5yt",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2021-online-24th-february-evening-shift",
+  "paperTitle": "JEE Main 2021 (Online) 24th February Evening Shift",
+  "year": 2021,
+  "date": "2021-02-24T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Matrices and Determinants",
+  "chapterId": "matrices-and-determinants",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Solutions of System of Linear Equations in Two or Three Variables using Determinants and Matrices",
+  "topicId": "solutions-of-system-of-linear-equations-in-two-or-three-variables-using-determinants-and-matrices",
+  "concept": "Solutions of System of Linear Equations in Two or Three Variables using Determinants and Matrices",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "For the system of linear equations:<br><br>$x - 2y = 1,x - y + kz =  - 2,ky + 4z = 6,k \\in R$,<br><br>consider the following statements :<br><br>(A) The system has unique solution if $k \\ne 2,k \\ne  - 2$.<br><br>(B) The system has unique solution if k = $-$2<br><br>(C) The system has unique solution if k = 2<br><br>(D) The system has no solution if k = 2<br><br>(E) The system has infinite number of solutions if k $\\ne$ $-$2.<br><br>Which of the following statements are correct?",
+  "options": [
+   {
+    "id": "A",
+    "text": "(B) and (E) only"
+   },
+   {
+    "id": "B",
+    "text": "(C) and (D) only"
+   },
+   {
+    "id": "C",
+    "text": "(A) and (E) only"
+   },
+   {
+    "id": "D",
+    "text": "(A) and (D) only"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "$x - 2y + 0.z = 1$<br><br>$x - y + kz =  - 2$<br><br>$0.x + ky + 4z = 6$<br><br>$\\Delta  = \\left| {\\matrix{    1 & { - 2} & 0  \\cr     1 & { - 1} & k  \\cr     0 & k & 4  \\cr   } } \\right| = 4 - {k^2}$<br><br>For unique solution $4 - {k^2} \\ne 0$<br><br>$\\Rightarrow$ k $\\ne$ $\\pm$ 2<br><br><b>For k = 2 :</b><br><br>$x - 2y + 0.z = 1$<br><br>$x - y + 2z =  - 2$<br><br>$0.x + 2y + 4z = 6$<br><br>$\\Delta x = \\left| {\\matrix{    1 & { - 2} & 0  \\cr     2 & { - 1} & 2  \\cr     6 & 2 & 4  \\cr   } } \\right| = ( - 8) + 2[ - 20]$<br><br>$\\Delta x =  - 48 \\ne 0$<br><br>For k = 2, $\\Delta x \\ne 0$<br><br>$\\therefore$ For K = 2; The system has no solution.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": [
+   "multi_statements"
+  ]
+ },
+ "cy8c71WuyhUNtGF5jA1klrkomrx": {
+  "id": "cy8c71WuyhUNtGF5jA1klrkomrx",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2021-online-24th-february-evening-shift",
+  "paperTitle": "JEE Main 2021 (Online) 24th February Evening Shift",
+  "year": 2021,
+  "date": "2021-02-24T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "3D Geometry",
+  "chapterId": "3d-geometry",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Lines in Space",
+  "topicId": "lines-in-space",
+  "concept": "Lines in Space",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "Let a, b$\\in $R. If the mirror image of the point P(a, 6, 9) with respect to the line <br/><br/>${{x - 3} \\over 7} = {{y - 2} \\over 5} = {{z - 1} \\over { - 9}}$ is (20, b, $-$a$-$9), then | a + b |, is equal to :",
+  "options": [
+   {
+    "id": "A",
+    "text": "88"
+   },
+   {
+    "id": "B",
+    "text": "90"
+   },
+   {
+    "id": "C",
+    "text": "86"
+   },
+   {
+    "id": "D",
+    "text": "84"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Given, P(a, 6, 9)<br/><br/>Equation of line ${{x - 3} \\over 7} = {{y - 2} \\over 5} = {{z - 1} \\over { - 9}}$<br/><br/>Image of point P with respect to line is point Q(20, b, $-$a $-$9)<br/><br/>Mid-point of P and Q = $\\left( {{{a + 20} \\over 2},{{6 + b} \\over 2},{{ - a} \\over 2}} \\right)$<br/><br/>This point lies on line<br/><br/>$\\therefore$ ${{{{a + 20} \\over 2} - 3} \\over 7} = {{{{6 + b} \\over 2} - 2} \\over 5} = {{{{ - a} \\over 2} - 1} \\over { - 9}}$<br/><br/>$\\Rightarrow {{a + 14} \\over {14}} = {{b + 2} \\over {10}} = {{a + 2} \\over {18}}$<br/><br/>$\\Rightarrow {{a + 14} \\over {14}} = {{a + 2} \\over {18}}$ and ${{b + 2} \\over {10}} = {{a + 2} \\over {18}}$<br/><br/>Solving, we get a = $-$ 56, b = $-$ 32<br/><br/>$\\therefore$ $\\left| {a + b} \\right| = \\left| { - 56 - 32} \\right| = 88$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "Jp12LbScNdtH0VokX81klrmjwqw": {
+  "id": "Jp12LbScNdtH0VokX81klrmjwqw",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2021-online-24th-february-evening-shift",
+  "paperTitle": "JEE Main 2021 (Online) 24th February Evening Shift",
+  "year": 2021,
+  "date": "2021-02-24T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "3D Geometry",
+  "chapterId": "3d-geometry",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Lines in Space",
+  "topicId": "lines-in-space",
+  "concept": "Lines in Space",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "Let $\\lambda$ be an integer. If the shortest distance between the lines <br/><br/>x $-$ $\\lambda$ = 2y $-$ 1 = $-$2z and x = y + 2$\\lambda$ = z $-$ $\\lambda$ is ${{\\sqrt 7 } \\over {2\\sqrt 2 }}$, then the value of | $\\lambda$ | is _________.",
+  "options": [],
+  "correct": [],
+  "answer": "1",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 1
+  },
+  "solution": "${{x - \\lambda } \\over 1} = {{y - {1 \\over 2}} \\over {{1 \\over 2}}} = {z \\over { - {1 \\over 2}}}$<br><br>${{x - \\lambda } \\over 2} = {{y - {1 \\over 2}} \\over 1} = {2 \\over { - 1}}$ ....... (1)<br><br>Point on line = $\\left( {\\lambda ,{1 \\over 2},0} \\right)$<br><br>${x \\over 1} = {{y + 2\\lambda } \\over 1} = {{z - \\lambda } \\over 1}$ ....... (2)<br><br>Point on line = $(0, - 2\\lambda ,\\lambda )$<br><br>Distance between skew lines $= {{\\left[ {{{\\overrightarrow a }_2} - {{\\overrightarrow a }_1}{{\\overrightarrow b }_1}{{\\overrightarrow b }_2}} \\right]} \\over {\\left| {{{\\overrightarrow b }_1} \\times {{\\overrightarrow b }_2}} \\right|}}$<br><br>$\\left| {\\matrix{    \\lambda  & {{1 \\over 2} + 2\\lambda } & { - \\lambda }  \\cr     2 & 1 & { - 1}  \\cr     1 & 1 & 1  \\cr   } } \\right|$<br><br>$\\overline {\\left| {\\matrix{    {\\widehat i} & {\\widehat j} & {\\widehat k}  \\cr     2 & 1 & { - 1}  \\cr     1 & 1 & 1  \\cr   } } \\right|}$<br><br>$= {{\\left| { - 5\\lambda  - {3 \\over 2}} \\right|} \\over {\\sqrt {14} }} = {{\\sqrt 7 } \\over {2\\sqrt 2 }}$<br><br>$= |10\\lambda  + 3| = 7 \\Rightarrow \\lambda  =  - 1$<br><br>$\\Rightarrow |\\lambda | = 1$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "wENOHw7UshvkPbCF2x1klrlu7yu": {
+  "id": "wENOHw7UshvkPbCF2x1klrlu7yu",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2021-online-24th-february-evening-shift",
+  "paperTitle": "JEE Main 2021 (Online) 24th February Evening Shift",
+  "year": 2021,
+  "date": "2021-02-24T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "3D Geometry",
+  "chapterId": "3d-geometry",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Lines and Plane",
+  "topicId": "lines-and-plane",
+  "concept": "Lines and Plane",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "The vector equation of the plane passing through the intersection<br/><br/> of the planes $\\overrightarrow r .\\left( {\\widehat i + \\widehat j + \\widehat k} \\right) = 1$ and $\\overrightarrow r .\\left( {\\widehat i - 2\\widehat j} \\right) =  - 2$, and the point (1, 0, 2) is :",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\overrightarrow r .\\left( {\\widehat i + 7\\widehat j + 3\\widehat k} \\right) = {7 \\over 3}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\overrightarrow r .\\left( {\\widehat i + 7\\widehat j + 3\\widehat k} \\right) = 7$"
+   },
+   {
+    "id": "C",
+    "text": "$\\overrightarrow r .\\left( {3\\widehat i + 7\\widehat j + 3\\widehat k} \\right) = 7$"
+   },
+   {
+    "id": "D",
+    "text": "$\\overrightarrow r .\\left( {\\widehat i - 7\\widehat j + 3\\widehat k} \\right) = {7 \\over 3}$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Given, point (1, 0, 2)<br/><br/>Equation of plane = <br/><br/>$\\overrightarrow r\\,.\\,(\\widehat i + \\widehat j + \\widehat k) = 1$ and $\\overrightarrow r\\,.\\,(\\widehat i - 2\\widehat j) =  - 2$<br/><br/>Equation of plane passing through the intersection of given planes is<br/><br/>$[\\overrightarrow r\\,.\\,(\\widehat i + \\widehat j + \\widehat k) - 1] + \\lambda [\\overrightarrow r\\,.\\,(\\widehat i - 2\\widehat j) + 2] = 0$<br/><br/>$\\because$ This plane passes through point (1, 0, 2) i.e., <br/><br/>vector $(\\widehat i + 2\\widehat k)$<br/><br/>$\\therefore$ $[(\\widehat i + 2\\widehat k)\\,.\\,(\\widehat i + \\widehat j + \\widehat k) - 1] + \\lambda [(\\widehat i + 2\\widehat k)\\,.\\,(\\widehat i - 2\\widehat j) + 2] = 0$<br/><br/>$\\Rightarrow (3 - 1) + \\lambda (1 + 2) = 0$<br/><br/>$\\Rightarrow 2 + \\lambda  \\times 3 = 0$<br/><br/>$\\Rightarrow \\lambda  =  - 2/3$<br/><br/>Hence, equation of required plane is<br/><br/>$[\\overrightarrow r\\,.\\,(\\widehat i + \\widehat j + \\widehat k) - 1] + \\left( {{{ - 2} \\over 3}} \\right)[\\overrightarrow r\\,.\\,(\\widehat i - 2\\widehat j) + 2] = 0$<br/><br/>$\\Rightarrow$  $3[\\overrightarrow r\\,.\\,(\\widehat i + \\widehat j + \\widehat k) - 1] - 2[\\overrightarrow r\\,.\\,(\\widehat i - 2\\widehat j) + 2] = 0$<br/><br/>$\\Rightarrow$  $\\overrightarrow r\\,.\\,(\\widehat i + 7\\widehat j + 3\\widehat k) = 7$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "Y4dstDxJfkHb7DfLzh1klrl963n": {
+  "id": "Y4dstDxJfkHb7DfLzh1klrl963n",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2021-online-24th-february-evening-shift",
+  "paperTitle": "JEE Main 2021 (Online) 24th February Evening Shift",
+  "year": 2021,
+  "date": "2021-02-24T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Mathematical Reasoning",
+  "chapterId": "mathematical-reasoning",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Logical Connectives",
+  "topicId": "logical-connectives",
+  "concept": "Logical Connectives",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "For the statements p and q, consider the following compound statements :<br><br>(a) $( \\sim q \\wedge (p \\to q)) \\to  \\sim p$<br><br>(b) $((p \\vee q) \\wedge  \\sim p) \\to q$<br><br>Then which of the following statements is correct?",
+  "options": [
+   {
+    "id": "A",
+    "text": "(b) is a tautology but not (a)."
+   },
+   {
+    "id": "B",
+    "text": "(a) and (b) both are not tautologies."
+   },
+   {
+    "id": "C",
+    "text": "(a) and (b) both are tautologies."
+   },
+   {
+    "id": "D",
+    "text": "(a) is a tautology but not (b)."
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<img src=\"img/ac24cb490d47b4a510a7.webp\">\n<br>(b) is tautologies<br><br>$\\therefore$ a & b are both tautologies.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": [
+   "multi_statements"
+  ]
+ },
+ "ganiqHSEGa3zsqkGqV1klrl43pu": {
+  "id": "ganiqHSEGa3zsqkGqV1klrl43pu",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2021-online-24th-february-evening-shift",
+  "paperTitle": "JEE Main 2021 (Online) 24th February Evening Shift",
+  "year": 2021,
+  "date": "2021-02-24T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Mathematical Reasoning",
+  "chapterId": "mathematical-reasoning",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Logical Connectives",
+  "topicId": "logical-connectives",
+  "concept": "Logical Connectives",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "The negation of the statement <br><br>$\\sim p \\wedge (p \\vee q)$ is :",
+  "options": [
+   {
+    "id": "A",
+    "text": "$p \\vee  \\sim q$"
+   },
+   {
+    "id": "B",
+    "text": "$\\sim p \\vee q$"
+   },
+   {
+    "id": "C",
+    "text": "$\\sim p \\wedge q$"
+   },
+   {
+    "id": "D",
+    "text": "$p \\wedge  \\sim q$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<img src=\"img/97d779a820e5cdaf37a8.webp\">\n<br>$\\therefore$ $\\sim$ p $\\wedge$ (p $\\vee$ q) $\\equiv$ p $\\vee$ $\\sim$ q",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "xFuZjzUptaNFdoUgdM1klrmy2in": {
+  "id": "xFuZjzUptaNFdoUgdM1klrmy2in",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2021-online-24th-february-evening-shift",
+  "paperTitle": "JEE Main 2021 (Online) 24th February Evening Shift",
+  "year": 2021,
+  "date": "2021-02-24T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Permutations and Combinations",
+  "chapterId": "permutations-and-combinations",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Conditional Combinations",
+  "topicId": "conditional-combinations",
+  "concept": "Conditional Combinations",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "The students $S_{1}$, $S_{2}$, ....., $S_{10}$ are to be divided into 3 groups A, B and C such that each group has at least one student and the group C has at most 3 students. Then the total number of possibilities of forming such groups is ___________.",
+  "options": [],
+  "correct": [],
+  "answer": "31650",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 31650
+  },
+  "solution": "If group C has one student then number of groups\n<br><br>= ^{10}$C_{1}$ [$2^{9}$  – 2] = 5100\n<br><br>If group C has two students then number of groups\n<br><br>= ^{10}$C_{2}$ [$2^{8}$  – 2] = 11430\n<br><br>If group C has three students then number of groups\n<br><br>= ^{10}$C_{3}$  × [$2^{7}$  – 2] = 15120\n<br><br>So total groups = 31650",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "Fh1ueAAgvs7uHquWTM1klrk5zd2": {
+  "id": "Fh1ueAAgvs7uHquWTM1klrk5zd2",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2021-online-24th-february-evening-shift",
+  "paperTitle": "JEE Main 2021 (Online) 24th February Evening Shift",
+  "year": 2021,
+  "date": "2021-02-24T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Differential Equations",
+  "chapterId": "differential-equations",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Formation of Differential Equations",
+  "topicId": "formation-of-differential-equations",
+  "concept": "Formation of Differential Equations",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "If a curve y = f(x) passes through the point (1, 2) and satisfies $x {{dy} \\over {dx}} + y = b{x^4}$, then for what value of b, $\\int\\limits_1^2 {f(x)dx = {{62} \\over 5}}$?",
+  "options": [
+   {
+    "id": "A",
+    "text": "${{31} \\over 5}$"
+   },
+   {
+    "id": "B",
+    "text": "10"
+   },
+   {
+    "id": "C",
+    "text": "5"
+   },
+   {
+    "id": "D",
+    "text": "${{62} \\over 5}$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "${{dy} \\over {dx}} + {y \\over x} = b{x^3}$, $I.F. = {e^{\\int {{{dx} \\over x}} }} = x$<br><br>$\\therefore$ $yx = \\int {b{x^4}dx}  = {{b{x^5}} \\over 5} + C$<br><br>Passes through (1, 2), we get<br><br>$2 = {b \\over 5} + C$ ........ (i)<br><br>Also, $\\int\\limits_1^2 {\\left( {{{b{x^4}} \\over 5} + {c \\over x}} \\right)dx = {{62} \\over 5}}$<br><br>$\\Rightarrow {b \\over {25}} \\times 32 + C\\ln 2 - {b \\over {25}} = {{62} \\over 5} \\Rightarrow C = 0$ & $b = 10$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "0m8EX9yisbE45d5O431klrmflld": {
+  "id": "0m8EX9yisbE45d5O431klrmflld",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2021-online-24th-february-evening-shift",
+  "paperTitle": "JEE Main 2021 (Online) 24th February Evening Shift",
+  "year": 2021,
+  "date": "2021-02-24T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Circle",
+  "chapterId": "circle",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Basic Theorems of a Circle",
+  "topicId": "basic-theorems-of-a-circle",
+  "concept": "Basic Theorems of a Circle",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "Let a point P be such that its distance from the point (5, 0) is thrice the distance of P from the point ($-$5, 0). If the locus of the point P is a circle of radius $r$, then $4r^{2}$ is equal to ________",
+  "options": [],
+  "correct": [],
+  "answer": "56",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 56
+  },
+  "solution": "Let P(h, k)<br><br>Given<br><br>PA = 3PB<br><br>$PA^{2}$ = $9PB^{2}$<br><br>$\\Rightarrow$ (h $-$ 5)^{2} + $k^{2}$ = 9[(h + 5)^{2} + $k^{2}$]<br><br>$\\Rightarrow$ $8h^{2}$ + $8k^{2}$ + 100h + 200 = 0<br><br>$\\therefore$ Locus<br><br>${x^2} + {y^2} + \\left( {{{25} \\over 2}} \\right)x + 25 = 0$<br><br>$\\therefore$ $c \\equiv \\left( {{{ - 25} \\over 4},0} \\right)$<br><br>$\\therefore$ ${r^2} = {\\left( {{{ - 25} \\over 4}} \\right)^2} - 25$<br><br>$= {{625} \\over {16}} - 25$<br><br>$= {{225} \\over {16}}$<br><br>$\\therefore$ $4{r^2} = 4 \\times {{225} \\over {16}} = {{225} \\over 4} = 56.25$<br><br>After Round of $4r^{2}$ = 56",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "uakaYk4qa6deBC0hCU1klrmo3je": {
+  "id": "uakaYk4qa6deBC0hCU1klrmo3je",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2021-online-24th-february-evening-shift",
+  "paperTitle": "JEE Main 2021 (Online) 24th February Evening Shift",
+  "year": 2021,
+  "date": "2021-02-24T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Circle",
+  "chapterId": "circle",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Tangent and Normal",
+  "topicId": "tangent-and-normal",
+  "concept": "Tangent and Normal",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "If the area of the triangle formed by the positive x-axis, the normal and the tangent to the circle (x $-$ 2)^{2} + (y $-$ 3)^{2} = 25 at the point (5, 7) is A, then 24A is equal to _________.",
+  "options": [],
+  "correct": [],
+  "answer": "1225",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 1225
+  },
+  "solution": "This question is bonus if we consider poistive x axis.If we consider only x axis for this question then it is right question.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "oryA5enuTQBkUls5XD1klrkw9n0": {
+  "id": "oryA5enuTQBkUls5XD1klrkw9n0",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2021-online-24th-february-evening-shift",
+  "paperTitle": "JEE Main 2021 (Online) 24th February Evening Shift",
+  "year": 2021,
+  "date": "2021-02-24T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Definite Integration",
+  "chapterId": "definite-integration",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Properties of Definite Integration",
+  "topicId": "properties-of-definite-integration",
+  "concept": "Properties of Definite Integration",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "Let f(x) be a differentiable function defined on [0, 2] such that f'(x) = f'(2 $-$ x) for all x$\\in$ (0, 2), f(0) = 1 and f(2) = $e^{2}$. Then the value of $\\int\\limits_0^2 {f(x)} dx$ is :",
+  "options": [
+   {
+    "id": "A",
+    "text": "1 + $e^{2}$"
+   },
+   {
+    "id": "B",
+    "text": "2(1 + $e^{2}$)"
+   },
+   {
+    "id": "C",
+    "text": "1 $-$ $e^{2}$"
+   },
+   {
+    "id": "D",
+    "text": "2(1 $-$ $e^{2}$)"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "f'(x) = f'(2 $-$ x)<br><br>On integrating both side f(x) = $-$f(2 $-$ x) + c<br><br>put x = 0<br><br>f(0) + f(2) = c $\\Rightarrow$ c = 1 + $e^{2}$<br><br>$\\Rightarrow$ f(x) + f(2 $-$ x) = 1 + $e^{2}$ ..... (i)<br><br>$I = \\int\\limits_0^2 {f(x)dx}  = \\int\\limits_0^1 {\\{ f(x) + f(2 - x)\\} dx = (1 + {e^2})}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "fLZLj1ECpiOuil3cac1klrkgs1n": {
+  "id": "fLZLj1ECpiOuil3cac1klrkgs1n",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2021-online-24th-february-evening-shift",
+  "paperTitle": "JEE Main 2021 (Online) 24th February Evening Shift",
+  "year": 2021,
+  "date": "2021-02-24T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Definite Integration",
+  "chapterId": "definite-integration",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Properties of Definite Integration",
+  "topicId": "properties-of-definite-integration",
+  "concept": "Properties of Definite Integration",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "The value of the integral, $\\int\\limits_1^3 {[{x^2} - 2x - 2]dx}$, where [x] denotes the greatest integer less than or equal to x, is :",
+  "options": [
+   {
+    "id": "A",
+    "text": "$-$ 5"
+   },
+   {
+    "id": "B",
+    "text": "$- \\sqrt 2  - \\sqrt 3  + 1$"
+   },
+   {
+    "id": "C",
+    "text": "$-$ 4"
+   },
+   {
+    "id": "D",
+    "text": "$- \\sqrt 2  - \\sqrt 3  - 1$"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "$I = \\int\\limits_1^3 { - 3dx + \\int\\limits_1^3 {\\left[ {{{(x - 1)}^2}} \\right]dx} }$<br><br>Put x $-$ 1 = t ; dx = dt<br><br>$I = ( - 6) + \\int\\limits_0^2 {\\left[ {{t^2}} \\right]} dt$<br><br>$I =  - 6 + \\int\\limits_0^1 {0dt}  + \\int\\limits_1^{\\sqrt 2 } {1dt}  + \\int\\limits_{\\sqrt 2 }^{\\sqrt 3 } {2dt}  + \\int\\limits_{\\sqrt 3 }^2 {3dt}$<br><br>$I =  - 6 + \\left( {\\sqrt 2  - 1} \\right) + 2\\sqrt 3  - 2\\sqrt 2  + 6 - 3\\sqrt 3$<br><br>$I =  - 1 - \\sqrt 2  - \\sqrt 3$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "sP3TYDhkd2SEqbv1Om1klrli04i": {
+  "id": "sP3TYDhkd2SEqbv1Om1klrli04i",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2021-online-24th-february-evening-shift",
+  "paperTitle": "JEE Main 2021 (Online) 24th February Evening Shift",
+  "year": 2021,
+  "date": "2021-02-24T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Definite Integration",
+  "chapterId": "definite-integration",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Properties of Definite Integration",
+  "topicId": "properties-of-definite-integration",
+  "concept": "Properties of Definite Integration",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "Let f be a twice differentiable function defined on R such that f(0) = 1, f'(0) = 2 and f'(x) $\\ne$ 0 for all x $\\in$ R. If $\\left| {\\matrix{    {f(x)} & {f'(x)}  \\cr     {f'(x)} & {f''(x)}  \\cr   } } \\right|$ = 0, for all x$\\in $R, then the value of f(1) lies in the interval :",
+  "options": [
+   {
+    "id": "A",
+    "text": "(0, 3)"
+   },
+   {
+    "id": "B",
+    "text": "(9, 12)"
+   },
+   {
+    "id": "C",
+    "text": "(3, 6)"
+   },
+   {
+    "id": "D",
+    "text": "(6, 9)"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "$\\left| {\\matrix{    {f(x)} & {f'(x)}  \\cr     {f'(x)} & {f''(x)}  \\cr   } } \\right| = 0$<br><br>$\\Rightarrow f(x).f''(x) - {\\left( {f'(x)} \\right)^2} = 0$<br><br>Dividing by ${\\left( {f(x)} \\right)^2}$, we get<br><br>$\\Rightarrow {{f(x).f''(x) - {{\\left( {f'(x)} \\right)}^2}} \\over {{{\\left( {f(x)} \\right)}^2}}} = 0$<br><br>$\\Rightarrow {d \\over {dx}}\\left( {{{f'(x)} \\over {f(x)}}} \\right) = 0$<br><br>Integrating both side, <br><br>${{f'(x)} \\over {f(x)}} = c$ (constant)<br><br>At, $x = 0$, ${{f'(0)} \\over {f(0)}} = c$<br><br>$\\Rightarrow {2 \\over 1} = c$<br><br>$\\Rightarrow c = 2$<br><br>$\\therefore$ ${{f'(x)} \\over {f(x)}} = 2$<br><br>$\\Rightarrow \\int {{{f'(x)} \\over {f(x)}}} dx = 2\\int {dx}$<br><br>$\\Rightarrow \\ln |f(x)|\\, = 2x + c'$<br><br>at x = 0,<br><br>$ ln|f(0)|\\, = 0 + c'$<br><br>$\\Rightarrow 0 = 0 + c'$<br><br>$\\Rightarrow c' = 0$<br><br>$\\therefore$ $n|f(x)| = 2x$<br><br>$\\Rightarrow f(x) = {e^{2x}}$<br><br>$f(1) = {e^2} = {(2.71)^2} = 7.34$<br><br>So it lie between (6, 9).",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "YmhKJLqLfmHUC0KJZD1klrmwr0o": {
+  "id": "YmhKJLqLfmHUC0KJZD1klrmwr0o",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2021-online-24th-february-evening-shift",
+  "paperTitle": "JEE Main 2021 (Online) 24th February Evening Shift",
+  "year": 2021,
+  "date": "2021-02-24T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Quadratic Equation and Inequalities",
+  "chapterId": "quadratic-equation-and-inequalities",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Modulus Function",
+  "topicId": "modulus-function",
+  "concept": "Modulus Function",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "The number of the real roots of the equation ${(x + 1)^2} + |x - 5| = {{27} \\over 4}$ is ________.",
+  "options": [],
+  "correct": [],
+  "answer": "2",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 2
+  },
+  "solution": "When $x > 5$<br><br>${(x + 1)^2} + (x - 5) = {{27} \\over 4}$<br><br>$\\Rightarrow {x^2} + 3x - 4 = {{27} \\over 4}$<br><br>$\\Rightarrow {x^2} + 3x - {{43} \\over 4} = 0$<br><br>$\\Rightarrow 4{x^2} + 12x - 43 = 0$<br><br>$x = {{ - 12 \\pm \\sqrt {144 + 688} } \\over 8}$<br><br>$x = {{ - 12 \\pm \\sqrt {832} } \\over 8} = {{ - 12 \\pm 28.8} \\over 8}$<br><br>$= {{ - 3 + 7.2} \\over 2}$<br><br>$= {{ - 3 + 7.2} \\over 2},{{ - 3 - 7.2} \\over 2}$ \n<br><br>= 2.1, -5.1 [ both are rejected as x should be > 5 ]\n\n<br><br>(Therefore no solution)<br><br>For $x \\le 5$<br><br>${(x + 1)^2} - (x - 5) = {{27} \\over 4}$<br><br>${x^2} + x + 6 - {{27} \\over 4} = 0$<br><br>$4{x^2} + 4x - 3 = 0$<br><br>$x = {{ - 4 \\pm \\sqrt {16 + 48} } \\over 8}$<br><br>$x = {{ - 4 \\pm 8} \\over 8} \\Rightarrow x =  - {{12} \\over 8},{4 \\over 8}$<br><br>$\\therefore$ So, the equation have two real roots.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "yPCA6PkvYr7HYrsAwf1klrmdwhc": {
+  "id": "yPCA6PkvYr7HYrsAwf1klrmdwhc",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2021-online-24th-february-evening-shift",
+  "paperTitle": "JEE Main 2021 (Online) 24th February Evening Shift",
+  "year": 2021,
+  "date": "2021-02-24T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Area Under The Curves",
+  "chapterId": "area-under-the-curves",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Area Bounded Between The Curves",
+  "topicId": "area-bounded-between-the-curves",
+  "concept": "Area Bounded Between The Curves",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "The area of the region : $R = \\{ (x,y):5{x^2} \\le y \\le 2{x^2} + 9\\}$ is :",
+  "options": [
+   {
+    "id": "A",
+    "text": "$6\\sqrt 3$ square units"
+   },
+   {
+    "id": "B",
+    "text": "$12\\sqrt 3$ square units"
+   },
+   {
+    "id": "C",
+    "text": "$11\\sqrt 3$ square units"
+   },
+   {
+    "id": "D",
+    "text": "$9\\sqrt 3$ square units"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<img src=\"img/8fccb2816298e152ba4f.webp\">\n\n<br>Required area<br><br>$= 2\\int\\limits_0^{\\sqrt 3 } {\\left( {2{x^2} + 9 - 5{x^2}} \\right)} dx$<br><br>$= 2\\int\\limits_0^{\\sqrt 3 } {\\left( {9 - 3{x^2}} \\right)dx}$<br><br>$= 2|\\,9x - {x^3}\\,|_0^{\\sqrt 3 } = 12\\sqrt 3$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "7ShyNpbxVy15rDBXBC1klrmgial": {
+  "id": "7ShyNpbxVy15rDBXBC1klrmgial",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2021-online-24th-february-evening-shift",
+  "paperTitle": "JEE Main 2021 (Online) 24th February Evening Shift",
+  "year": 2021,
+  "date": "2021-02-24T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Statistics",
+  "chapterId": "statistics",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Calculation of Standard Deviation, Variance and Mean Deviation of Grouped and Ungrouped Data",
+  "topicId": "calculation-of-standard-deviation-variance-and-mean-deviation-of-grouped-and-ungrouped-data",
+  "concept": "Calculation of Standard Deviation, Variance and Mean Deviation of Grouped and Ungrouped Data",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "If the variance of 10 natural numbers 1, 1, 1, ....., 1, k is less than 10, then the maximum possible value of k is ________.",
+  "options": [],
+  "correct": [],
+  "answer": "11",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 11
+  },
+  "solution": "${\\sigma ^2} = {{\\sum {{x^2}} } \\over n} - {\\left( {{{\\sum x } \\over n}} \\right)^2}$<br><br>${\\sigma ^2} = {{(9 + {k^2})} \\over {10}} - {\\left( {{{9 + k} \\over {10}}} \\right)^2} < 10$<br><br>$(90 + {k^2})10 - (81 + {k^2} + 8k) < 1000$<br><br>$90 + 10{k^2} - {k^2} - 18k - 81 < 1000$<br><br>$9{k^2} - 18k + 9 < 1000$<br><br>${(k - 1)^2} < {{1000} \\over 9} \\Rightarrow k - 1 < {{10\\sqrt {10} } \\over 3}$<br><br>$k < {{10\\sqrt {10} } \\over 3} + 1$\n<br><br>k $\\le$ 11\n<br><br>Maximum integral value of k = 11.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "blzO06JKs65FBoRsOx1klrlnsa6": {
+  "id": "blzO06JKs65FBoRsOx1klrlnsa6",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2021-online-24th-february-evening-shift",
+  "paperTitle": "JEE Main 2021 (Online) 24th February Evening Shift",
+  "year": 2021,
+  "date": "2021-02-24T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Application of Derivatives",
+  "chapterId": "application-of-derivatives",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Monotonicity",
+  "topicId": "monotonicity",
+  "concept": "Monotonicity",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "Let $f:R \\to R$ be defined as<br><br>$f(x) = \\left\\{ {\\matrix{    { - 55x,} & {if\\,x <  - 5}  \\cr     {2{x^3} - 3{x^2} - 120x,} & {if\\, - 5 \\le x \\le 4}  \\cr     {2{x^3} - 3{x^2} - 36x - 336,} & {if\\,x > 4,}  \\cr   } } \\right.$<br><br>Let A = {x $\\in$ R : f is increasing}. Then A is equal to :",
+  "options": [
+   {
+    "id": "A",
+    "text": "$( - 5,\\infty )$"
+   },
+   {
+    "id": "B",
+    "text": "$( - \\infty , - 5) \\cup (4,\\infty )$"
+   },
+   {
+    "id": "C",
+    "text": "$( - 5, - 4) \\cup (4,\\infty )$"
+   },
+   {
+    "id": "D",
+    "text": "$( - \\infty , - 5) \\cup ( - 4,\\infty )$"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "$f(x) = \\left\\{ {\\matrix{    { - 55x,} & {if\\,x <  - 5}  \\cr     {2{x^3} - 3{x^2} - 120x,} & {if\\, - 5 \\le x \\le 4}  \\cr     {2{x^3} - 3{x^2} - 36x - 336,} & {if\\,x > 4,}  \\cr   } } \\right.$\n<br><br>Now, $f'(x) = \\left\\{ {\\matrix{    { - 55} & ; & {x <  - 5}  \\cr     {6({x^2} - x - 20)} & ; & { - 5 < x < 4}  \\cr     {6({x^2} - x - 6)} & ; & {x > 4}  \\cr   } } \\right.$<br><br>$f'(x) = \\left\\{ {\\matrix{    { - 55} & ; & {x <  - 5}  \\cr     {6(x - 5)(x + 4)} & ; & { - 5 < x < 4}  \\cr     {6(x - 3)(x + 2)} & ; & {x > 4}  \\cr   } } \\right.$<br><br>Hence, f(x) is monotonically increasing in interval $( - 5, - 4) \\cup (4,\\infty )$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "WIZrag7XacI8iKDxjV1klrk8szp": {
+  "id": "WIZrag7XacI8iKDxjV1klrk8szp",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2021-online-24th-february-evening-shift",
+  "paperTitle": "JEE Main 2021 (Online) 24th February Evening Shift",
+  "year": 2021,
+  "date": "2021-02-24T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Application of Derivatives",
+  "chapterId": "application-of-derivatives",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Tangent and Normal",
+  "topicId": "tangent-and-normal",
+  "concept": "Tangent and Normal",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "For which of the following curves, the line $x + \\sqrt 3 y = 2\\sqrt 3$ is the tangent at the point $\\left( {{{3\\sqrt 3 } \\over 2},{1 \\over 2}} \\right)$?",
+  "options": [
+   {
+    "id": "A",
+    "text": "$2{x^2} - 18{y^2} = 9$"
+   },
+   {
+    "id": "B",
+    "text": "${y^2} = {1 \\over {6\\sqrt 3 }}x$"
+   },
+   {
+    "id": "C",
+    "text": "${x^2} + 9{y^2} = 9$"
+   },
+   {
+    "id": "D",
+    "text": "${x^2} + {y^2} = 7$"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Tangent to ${x^2} + 9{y^2} = 9$ at \n<br><br>point $\\left( {{{3\\sqrt 3 } \\over 2},{1 \\over 2}} \\right)$ is $x\\left( {{{3\\sqrt 3 } \\over 2}} \\right) + 9y\\left( {{1 \\over 2}} \\right) = 9$<br><br>$3\\sqrt 3 x + 9y = 18 \\Rightarrow x + \\sqrt 3 y = 2\\sqrt 3$<br><br>$\\Rightarrow$ option (1) is true.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "F7Rio2iCpsDwUvu6La1klrmblum": {
+  "id": "F7Rio2iCpsDwUvu6La1klrmblum",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2021-online-24th-february-evening-shift",
+  "paperTitle": "JEE Main 2021 (Online) 24th February Evening Shift",
+  "year": 2021,
+  "date": "2021-02-24T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Application of Derivatives",
+  "chapterId": "application-of-derivatives",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Tangent and Normal",
+  "topicId": "tangent-and-normal",
+  "concept": "Tangent and Normal",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "If the curve y = $ax^{2}$ + bx + c, x$\\in $R, passes through the point (1, 2) and the tangent line to this curve at origin is y = x, then the possible values of a, b, c are :",
+  "options": [
+   {
+    "id": "A",
+    "text": "a = $-$ 1, b = 1, c = 1"
+   },
+   {
+    "id": "B",
+    "text": "a = 1, b = 1, c = 0"
+   },
+   {
+    "id": "C",
+    "text": "a = ${1 \\over 2}$, b = ${1 \\over 2}$, c = 1"
+   },
+   {
+    "id": "D",
+    "text": "a = 1, b = 0, c = 1"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Given curve y = $ax^{2}$ + bx + c, x$\\in $R\n<br><br>This curve passes through the point (1, 2)\n<br><br>$\\therefore$ $2 = a + b + c$ ..... (i)\n<br><br>Given, slope of tangent at origin is 1\n<br><br>$\\therefore$ ${{dy} \\over {dx}} = 2ax + b \\Rightarrow {\\left. {{{dy} \\over {dx}}} \\right|_{(0,0)}} = 1$<br><br>$\\Rightarrow b = 1 \\Rightarrow a + c = 1$<br><br>(0, 0) lie on curve<br><br>$\\therefore$ c = 0, a = 1",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "JvSQmAt1Odx2wCs08v1klrlyrob": {
+  "id": "JvSQmAt1Odx2wCs08v1klrlyrob",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2021-online-24th-february-evening-shift",
+  "paperTitle": "JEE Main 2021 (Online) 24th February Evening Shift",
+  "year": 2021,
+  "date": "2021-02-24T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Probability",
+  "chapterId": "probability",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Permutation and Combination Based Problem",
+  "topicId": "permutation-and-combination-based-problem",
+  "concept": "Permutation and Combination Based Problem",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "The probability that two randomly selected subsets of the set {1, 2, 3, 4, 5} have exactly two elements in their intersection, is :",
+  "options": [
+   {
+    "id": "A",
+    "text": "${{135} \\over {{2^9}}}$"
+   },
+   {
+    "id": "B",
+    "text": "${{65} \\over {{2^8}}}$"
+   },
+   {
+    "id": "C",
+    "text": "${{65} \\over {{2^7}}}$"
+   },
+   {
+    "id": "D",
+    "text": "${{35} \\over {{2^7}}}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Given, set P = {1, 2, 3, 4, 5}<br/><br/>Let the two subsets be A and B<br/><br/>Then, n (A $\\cap$ B) = 2 (as given in question)\n<br/><br/>We can choose two elements from set P in ^{5}$C_{2}$ ways.\n<br/><br/>After choosing two common elements for set A and B, each of remaining three elements from set P have three choice (1) It can go to set A (2) It can go to set B (3) It don't go to any sets it stays at set P.\n<br/><br/>$\\therefore$ Total ways for the three elements = 3 $\\times$ 3 $\\times$ 3 = $3^{3}$\n<br/><br/>$\\therefore$ Required probability = ${{{}^5{C_2} \\times {3^3}} \\over {\\left( {{2^5}} \\right)\\left( {{2^5}} \\right)}}$ = ${{{}^5{C_2} \\times {3^3}} \\over {{4^5}}} = {{10 \\times 27} \\over {{2^{10}}}} = {{135} \\over {{2^9}}}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "k8qq4kBTBPpAjRvtRg1klrmmoe0": {
+  "id": "k8qq4kBTBPpAjRvtRg1klrmmoe0",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2021-online-24th-february-evening-shift",
+  "paperTitle": "JEE Main 2021 (Online) 24th February Evening Shift",
+  "year": 2021,
+  "date": "2021-02-24T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Functions",
+  "chapterId": "functions",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Functional Equations",
+  "topicId": "functional-equations",
+  "concept": "Functional Equations",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "If a + $\\alpha$ = 1, b + $\\beta$ = 2 and $af(x) + \\alpha f\\left( {{1 \\over x}} \\right) = bx + {\\beta  \\over x},x \\ne 0$, then the value of the expression ${{f(x) + f\\left( {{1 \\over x}} \\right)} \\over {x + {1 \\over x}}}$ is __________.",
+  "options": [],
+  "correct": [],
+  "answer": "2",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 2
+  },
+  "solution": "$af(x) + \\alpha f\\left( {{1 \\over x}} \\right) = bx + {\\beta  \\over x}$ ........(i)<br><br>Replace $x$ with ${1 \\over x}$<br><br>$ af\\left( {{1 \\over x}} \\right) + af(x) = {b \\over x} + \\beta x$ ..... (ii)<br><br>(i) + (ii)<br><br>$(a + \\alpha )\\left[ {f(x) + f\\left( {{1 \\over x}} \\right)} \\right] = \\left( {x + {1 \\over x}} \\right)(b + \\beta )$<br><br>${{f(x) + f\\left( {{1 \\over x}} \\right)} \\over {x + {1 \\over x}}} = {{\\beta  + b} \\over {a + \\alpha }} = {2 \\over 1} = 2$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "2Pi5cD2rl2m48jUoBJ1klrkm8wt": {
+  "id": "2Pi5cD2rl2m48jUoBJ1klrkm8wt",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2021-online-24th-february-evening-shift",
+  "paperTitle": "JEE Main 2021 (Online) 24th February Evening Shift",
+  "year": 2021,
+  "date": "2021-02-24T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Properties of Triangle",
+  "chapterId": "properties-of-triangle",
+  "chapterGroup": "trigonometry",
+  "unit": "Trigonometry",
+  "topic": "Mediun and Angle Bisector",
+  "topicId": "mediun-and-angle-bisector",
+  "concept": "Mediun and Angle Bisector",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "Let a, b, c be in arithmetic progression. Let the centroid of the triangle with vertices (a, c), (2, b) and (a, b) be $\\left( {{{10} \\over 3},{7 \\over 3}} \\right)$. If $\\alpha$, $\\beta$ are the roots of the equation $a{x^2} + bx + 1 = 0$, then the value of ${\\alpha ^2} + {\\beta ^2} - \\alpha \\beta$ is :",
+  "options": [
+   {
+    "id": "A",
+    "text": "${{69} \\over {256}}$"
+   },
+   {
+    "id": "B",
+    "text": "${{71} \\over {256}}$"
+   },
+   {
+    "id": "C",
+    "text": "$- {{71} \\over {256}}$"
+   },
+   {
+    "id": "D",
+    "text": "$- {{69} \\over {256}}$"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "2b = a + c<br><br>${{2a + 2} \\over 3} = {{10} \\over 3}$ and ${{2b + c} \\over 3} = {7 \\over 3}$<br><br>a = 4, <br><br>$\\left\\{ \\matrix{   2b + c = 7 \\hfill \\cr    2b - c = 4 \\hfill \\cr}  \\right\\}$, solving<br><br>$b = {{11} \\over 4}$<br><br>$c = {3 \\over 2}$<br><br>$\\therefore $Quadratic$ Equation is4{x^2} + {{11} \\over 4}x + 1 = 0$<br><br>$\\therefore$ The value of \n<br><br>${\\alpha ^2} + {\\beta ^2} - \\alpha \\beta$\n<br><br>= ${\\alpha ^2} + {\\beta ^2} + 2\\alpha \\beta - 3\\alpha \\beta$\n<br><br>= ${(\\alpha  + \\beta )^2} - 3\\alpha \\beta$\n<br><br>$= {{121} \\over {256}} - {3 \\over 4} =  - {{71} \\over {256}}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "KKoj2g0io0AWLE2BYi1klrm0vh5": {
+  "id": "KKoj2g0io0AWLE2BYi1klrm0vh5",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2021-online-24th-february-evening-shift",
+  "paperTitle": "JEE Main 2021 (Online) 24th February Evening Shift",
+  "year": 2021,
+  "date": "2021-02-24T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Inverse Trigonometric Functions",
+  "chapterId": "inverse-trigonometric-functions",
+  "chapterGroup": "trigonometry",
+  "unit": "Trigonometry",
+  "topic": "Properties of Inverse Trigonometric Functions",
+  "topicId": "properties-of-inverse-trigonometric-functions",
+  "concept": "Properties of Inverse Trigonometric Functions",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "A possible value of $\\tan \\left( {{1 \\over 4}{{\\sin }^{ - 1}}{{\\sqrt {63} } \\over 8}} \\right)$ is :",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\sqrt 7  - 1$"
+   },
+   {
+    "id": "B",
+    "text": "${1 \\over {\\sqrt 7 }}$"
+   },
+   {
+    "id": "C",
+    "text": "$2\\sqrt 2  - 1$"
+   },
+   {
+    "id": "D",
+    "text": "${1 \\over {2\\sqrt 2 }}$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "$\\tan \\left( {{1 \\over 4}{{\\sin }^{ - 1}}{{\\sqrt {63} } \\over 8}} \\right)$<br><br>${\\sin ^{ - 1}}\\left( {{{\\sqrt {63} } \\over 8}} \\right) = \\theta$ $\\sin \\theta  = {{\\sqrt {63} } \\over 8}$<br><br><img src=\"img/a45243f342eb81fad411.webp\"><br><br>$\\cos \\theta  = {1 \\over 8}$<br><br>$2{\\cos ^2}{\\theta  \\over 2} - 1 = {1 \\over 8}$<br><br>${\\cos ^2}{\\theta  \\over 2} = {9 \\over {16}}$<br><br>$\\cos {\\theta  \\over 2} = {3 \\over 4}$<br><br>${{1 - {{\\tan }^2}{\\theta  \\over 4}} \\over {1 + {{\\tan }^2}{\\theta  \\over 4}}} = {3 \\over 4}$<br><br>$\\tan {\\theta  \\over 4} = {1 \\over {\\sqrt 7 }}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "lycct1zc": {
+  "id": "lycct1zc",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2001",
+  "paperTitle": "IIT-JEE 2001",
+  "year": 2001,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Rotational Motion",
+  "chapterId": "rotational-motion",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Moment of Inertia",
+  "topicId": "moment-of-inertia",
+  "concept": "Moment of Inertia",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 2.0,
+  "negMarks": 0.5,
+  "content": "<p>One quarter section is cut from a uniform circular disc of radius $R$. This section has a mass $M$. It is made to rotate about a line perpendicular to its plane and passing through the centre of the original disc. Its moment of inertia about the axis of rotation is</p>\n\n<img src=\"img/39e603b06feeaf14ebdb.webp\">",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>$\\dfrac{1}{2} MR^2$</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>$\\dfrac{1}{4} MR^2$</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>$\\dfrac{1}{8} MR^2$</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>$\\sqrt{2} MR^2$</p>"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<img src=\"img/a860da507f4a43a78d79.webp\">\n\n<p>To determine the moment of inertia of a quarter section of a uniform circular disc of radius $R$ and mass $M$ about an axis perpendicular to its plane and passing through the center of the original disc, we start with the moment of inertia of the full disc.</p>\n\n<p>The moment of inertia of a full uniform circular disc about an axis perpendicular to its plane and passing through its center is given by:</p>\n\n<p>$I_{\\text{full}} = \\frac{1}{2} M_{\\text{full}} R^2$</p>\n\n<p>Since the original disc is uniformly distributed, the mass of the full disc $M_{\\text{full}}$ can be split evenly into four equal parts, and mass $M$ corresponds to the quarter section. Hence, we have:</p>\n\n<p>$M = \\frac{M_{\\text{full}}}{4}$</p>\n\n<p>We also know that the moment of inertia of a quarter section of the disc about the same axis would be one-fourth of that of the entire disc because the mass and area are uniformly distributed. Therefore, the moment of inertia of the quarter section $I_{\\text{quarter}}$ is:</p>\n\n<p>$I_{\\text{quarter}} = \\frac{1}{4} I_{\\text{full}}$</p>\n\n<p>Substituting $I_{\\text{full}}$ from above:</p>\n\n<p>$I_{\\text{quarter}} = \\frac{1}{4} \\left( \\frac{1}{2} M_{\\text{full}} R^2 \\right)$</p>\n\n<p>Now, replacing $M_{\\text{full}}$ with $4M$ (since $M = \\frac{M_{\\text{full}}}{4}$), we get:</p>\n\n<p>$I_{\\text{quarter}} = \\frac{1}{4} \\left( \\frac{1}{2} (4M) R^2 \\right)$</p>\n\n<p>This simplifies to:</p>\n\n<p>$I_{\\text{quarter}} = \\frac{1}{4} \\left( 2 M R^2 \\right)$</p>\n\n<p>$I_{\\text{quarter}} = \\frac{1}{2} M R^2$</p>\n\n<p>Therefore, the moment of inertia of the quarter section of the disc about the given axis is:</p>\n\n<p>$\\boxed{ \\frac{1}{2} MR^2 }$</p>\n\n<p>So, the correct answer is Option A: $\\frac{1}{2} MR^2$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ }
+}

@@ -1,0 +1,1002 @@
+{
+ "mnrqi2lu": {
+  "id": "mnrqi2lu",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-2nd-april-evening-shift",
+  "paperTitle": "JEE Main 2026 (Online) 2nd April Evening Shift",
+  "year": 2026,
+  "date": "2026-04-02T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Units & Measurements",
+  "chapterId": "units-and-measurements",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Dimensions of Physical Quantities",
+  "topicId": "dimensions-of-physical-quantities",
+  "concept": "Dimensions of Physical Quantities",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Dimensions of universal gravitational constant ($G$) in terms of Planck's constant ($h$), distance ($L$), mass ($M$) and time ($T$) are _______.</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>$[h T L M^{-2}]$</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>$[h T^{-1} L M^{-2}]$</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>$[h T L^2 M^{-2}]$</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>$[h^{-1} T^{-1} L M^{-2}]$</p>"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>To find the dimensions of the universal gravitational constant G in terms of Planck's constant h , length $L$ , mass $M$ , and time $T$ , we must first determine the base dimensions of both G and h in the standard MLT system.</p>\n<p>According to Newton's law of universal gravitation, the force $F$ between two masses $\\mathrm{m}_1$ and $\\mathrm{m}_2$ separated by a distance $r$ is given by:</p>\n<p>$\\mathrm{F}=\\frac{\\mathrm{Gm}_1 \\mathrm{~m}_2}{\\mathrm{r}^2}$</p>\n<p>$\\Rightarrow \\mathrm{G}=\\frac{\\mathrm{Fr}^2}{\\mathrm{~m}_1 \\mathrm{~m}_2}$</p>\n<p>Substituting the dimensions $\\left[M L T^{-2}\\right]$ for force, $[L]$ for distance $(r)$, and mass( $m$ ) as $[M]$ :</p>\n<p>$[\\mathrm{G}]=\\frac{\\left[\\mathrm{MLT}^{-2}\\right]\\left[\\mathrm{L}^2\\right]}{[\\mathrm{M}][\\mathrm{M}]}=\\left[\\mathrm{M}^{-1} \\mathrm{~L}^3 \\mathrm{~T}^{-2}\\right]$</p>\n<p>Planck's constant relates the energy $E$ of a photon to its frequency $v$ via the equation:</p>\n<p>$\\mathrm{E}=\\mathrm{h} \\nu$</p>\n<p>Since frequency $v$ has dimensions of inverse time [ $\\mathrm{T}^{-1}$ ], and energy $E$ (work done) has dimensions $\\left[\\mathrm{ML}^2 \\mathrm{~T}^{-2}\\right]$, we have:</p>\n<p>$[\\mathrm{h}]=\\frac{[\\mathrm{E}]}{[\\mathrm{v}]}=\\frac{\\left[\\mathrm{ML}^2 \\mathrm{~T}^{-2}\\right]}{\\left[\\mathrm{T}^{-1}\\right]}=\\left[\\mathrm{ML}^2 \\mathrm{~T}^{-1}\\right]$</p>\n<p>Let assume the relationship is of the form $\\mathrm{G}=\\mathrm{h}^{\\mathrm{a}} \\mathrm{L}^{\\mathrm{b}} \\mathrm{M}^{\\mathrm{c}} \\mathrm{T}^{\\mathrm{d}}$. Comparing the dimensions:</p>\n<p>$\\left[\\mathrm{M}^{-1} \\mathrm{~L}^3 \\mathrm{~T}^{-2}\\right]=\\left[\\mathrm{ML}^2 \\mathrm{~T}^{-1}\\right]^{\\mathrm{a}}[\\mathrm{~L}]^{\\mathrm{b}}[\\mathrm{M}]^{\\mathrm{c}}[\\mathrm{~T}]^{\\mathrm{d}}$</p>\n<p>$\\left[\\mathrm{M}^{-1} \\mathrm{~L}^3 \\mathrm{~T}^{-2}\\right]=\\left[\\mathrm{M}^{\\mathrm{a}+\\mathrm{c}} \\mathrm{~L}^{2 \\mathrm{a}+\\mathrm{b}} \\mathrm{~T}^{-\\mathrm{a}+\\mathrm{d}}\\right]$</p>\n<p>By equating the exponents of $\\mathrm{M}, \\mathrm{L}$, and T from both sides, we get a system of equations:</p>\n<p>For $\\mathrm{M}: \\mathrm{a}+\\mathrm{c}=-1 \\ldots$ (i)</p>\n<p>For $\\mathrm{L}: 2 \\mathrm{a}+\\mathrm{b}=3 \\ldots$ (ii)</p>\n<p>For $\\mathrm{T}:-\\mathrm{a}+\\mathrm{d}=-2 \\ldots$ (iii)</p>\n<p>Looking at the provided options, we see that h is with a power of $1, \\mathrm{a}=1$</p>\n<p>Let's $\\mathrm{a}=1$ :</p>\n<p>From eq (i): $1+\\mathrm{c}=-1 \\Rightarrow \\mathrm{c}=-2$</p>\n<p>From eq (ii): $2(1)+b=3 \\Rightarrow b=1$</p>\n<p>From eq (iii): $-1+\\mathrm{d}=-2 \\Rightarrow \\mathrm{~d}=-1$</p>\n<p>Substituting these values, we get $G \\propto h^1 L^1 M^{-2} T^{-1}$. This corresponds to the dimensional formula $\\left[\\mathrm{hT}^{-1} \\mathrm{LM}^{-2}\\right]$. </p>\n<p>Hence, the correct option is (B).</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mnrqtn1n": {
+  "id": "mnrqtn1n",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-2nd-april-evening-shift",
+  "paperTitle": "JEE Main 2026 (Online) 2nd April Evening Shift",
+  "year": 2026,
+  "date": "2026-04-02T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Units & Measurements",
+  "chapterId": "units-and-measurements",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Screw Gauge",
+  "topicId": "screw-gauge",
+  "concept": "Screw Gauge",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>In a screw gauge the zero of main scale reference line coincides with the fifth division of the circular scale when two studs are in contact. There are 100 divisions in circular scale and pitch of screw gauge is 0.1 mm. When diameter of a sphere is measured, the reading of main scale is 5 mm and $50^{th}$ division of circular scale coincides with the reference line of main scale. The diameter of sphere is ______ mm.</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>5.045</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>5.055</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>5.450</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>5.550</p>"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>The least count is the smallest distance the screw moves when the circular scale is rotated by one division. It is defined as:</p>\n<p>$\\text { Least Count }=\\frac{\\text { Pitch }}{\\text { Number of divisions on circular scale }}$</p>\n<p>The pitch is linear distance moved in one complete rotation. The pitch of screw gauge is given as 0.1 mm and there are 100 divisions:</p>\n<p>So, the least count is $\\mathrm{LC}=\\frac{0.1 \\mathrm{~mm}}{100}=0.001 \\mathrm{~mm}$</p>\n<p>When the studs are in contact, the 5th division of the circular scale coincides with the reference line. Since the zero of the circular scale has passed the reference line, the error is positive.</p>\n<p>Zero Error $=+($ Coinciding division $\\times$ LC $)$</p>\n<p>$\\Rightarrow$ Zero Error $=+(5 \\times 0.001 \\mathrm{~mm})=+0.005 \\mathrm{~mm}$</p>\n<p>The total observed reading is the sum of the Main Scale Reading (MSR) and the Circular Scale Reading (CSR).</p>\n<p>$\\mathrm{MSR}=5 \\mathrm{~mm}$</p>\n<p>CSR $=$ Coinciding circular division × LC $=50 \\times 0.001 \\mathrm{~mm}=0.05 \\mathrm{~mm}$</p>\n<p>So, observed reading $=5 \\mathrm{~mm}+0.05 \\mathrm{~mm}=5.05 \\mathrm{~mm}$</p>\n<p>The true diameter is obtained by subtracting the zero error from the observed reading:</p>\n<p>So, the true diameter $=$ Observed Reading - Zero Error</p>\n<p>True Diameter $=5.05 \\mathrm{~mm}-0.005 \\mathrm{~mm}=5.045 \\mathrm{~mm}$</p>\n<p>Therefore, the correct option is (A).</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mnrrmnr3": {
+  "id": "mnrrmnr3",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-2nd-april-evening-shift",
+  "paperTitle": "JEE Main 2026 (Online) 2nd April Evening Shift",
+  "year": 2026,
+  "date": "2026-04-02T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Rotational Motion",
+  "chapterId": "rotational-motion",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Moment of Inertia",
+  "topicId": "moment-of-inertia",
+  "concept": "Moment of Inertia",
+  "type": "integer",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Moment of inertia about an axis <i>AB</i> for a rod of mass 40 kg and length 3 m is same as that of a solid sphere of mass of  $10\\text{ kg}$ and radius $R$ about an axis parallel to <i>AB</i> axis with separation of 3 m as shown in figure below. The value of $R$ is given as $\\sqrt{\\frac{\\alpha}{2}}$. The value of $\\alpha$ is ________.</p>\n<img src=\"img/b26efc97b54baa2123de.webp\">",
+  "options": [],
+  "correct": [],
+  "answer": "15",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 15
+  },
+  "solution": "<p>For the rod:</p>\n<p>The axis $AB$ passes through the end of the rod. The moment of inertia of a uniform rod of mass $M$ and length $L$ about an axis passing through one of its ends is given by:</p>\n<p>$ I_{\\text{rod}} = \\frac{1}{3}ML^2 $</p>\n<p>The mass of rod is $M = 40\\ \\text{kg}$ and $L = 3\\ \\text{m}$:</p>\n<p>$ I_{\\text{rod}} = \\frac{1}{3} \\times 40 \\times (3)^2 = \\frac{1}{3} \\times 40 \\times 9 = 120\\ \\text{kg} \\cdot \\text{m}^2 $</p>\n<p>For the sphere:</p>\n<p>The axis for the sphere is parallel to $AB$ at a distance $d = 3\\ \\text{m}$ from its centre.</p>\n<p>According to the parallel axis theorem, the moment of inertia $I$ about any axis is:</p>\n<p>$ I = I_{\\text{cm}} + Md^2 $</p>\n<p>For a solid sphere, the moment of inertia about its centre of mass is $I_{\\text{cm}} = \\frac{2}{5}mR^2$.</p>\n<p>The mass of sphere is $m = 10\\ \\text{kg}$ and $d = 3\\ \\text{m}$:</p>\n<p>Putting the values,</p>\n<p>$ I_{\\text{sphere}} = \\left( \\frac{2}{5} \\times 10 \\times R^2 \\right) + (10 \\times 3^2) $</p>\n<p>$ I_{\\text{sphere}} = 4R^2 + 90 $</p>\n<p>It is given that, $I_{\\text{rod}} = I_{\\text{sphere}}$.</p>\n<p>$ 120 = 4R^2 + 90 $</p>\n<p>$ 4R^2 = 120 - 90 $</p>\n<p>$ 4R^2 = 30 $</p>\n\n<p>$R^2 = \\frac{30}{4} = \\frac{15}{2}$</p>\n<p>$R = \\sqrt{\\frac{15}{2}} = \\sqrt{\\frac{\\alpha}{2}} \\Rightarrow \\alpha = 15$</p>\n<p>Therefore, the value of $\\alpha$ is 15. Thus, the correct answer is $\\textbf{15}.$ </p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mnrr196d": {
+  "id": "mnrr196d",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-2nd-april-evening-shift",
+  "paperTitle": "JEE Main 2026 (Online) 2nd April Evening Shift",
+  "year": 2026,
+  "date": "2026-04-02T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Electromagnetic Waves",
+  "chapterId": "electromagnetic-waves",
+  "chapterGroup": "electricity",
+  "unit": "Electricity",
+  "topic": "Displacement Current and Properties of EM Waves",
+  "topicId": "displacement-current-and-properties-of-em-waves",
+  "concept": "Displacement Current and Properties of EM Waves",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>An electromagnetic wave travels in free space along the <i>x</i>-direction. At a particular point in space and time, $\\vec{B} = 2 \\times 10^{-7} \\hat{j}$ T is associated with this wave. The value of corresponding electric field $\\vec{E}$ at this point is _______ V/m.</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>$60 \\; \\hat{k}$</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>$-60 \\; \\hat{k}$</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>$30 \\; \\hat{k}$</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>$-600 \\; \\hat{k}$</p>"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Given:</p>\n<ul>\n<li><p>Wave travels along $+x$-direction</p></li>\n<li><p>Magnetic field is  </p>\n<p>$\\vec{B} = 2 \\times 10^{-7}\\,\\hat{j}\\ \\text{T}$</p></li>\n</ul>\n<p>We know that for an electromagnetic wave,</p>\n<p>$\\vec{E} \\times \\vec{B}$</p>\n<p>gives the direction of propagation.</p>\n<p>Since the wave is moving along $+\\hat{i}$ and $\\vec{B}$ is along $+\\hat{j}$, we need $\\vec{E}$ such that</p>\n<p>$\\vec{E} \\times \\hat{j} = \\hat{i}$</p>\n<p>Now,</p>\n<p>$(-\\hat{k}) \\times \\hat{j} = \\hat{i}$</p>\n<p>So, $\\vec{E}$ must be along $-\\hat{k}$.</p>\n<p>Now use the relation in free space:</p>\n<p>$E = cB$</p>\n<p>where</p>\n<p>$c = 3 \\times 10^8\\ \\text{m/s}$</p>\n<p>So,</p>\n<p>$E = 3 \\times 10^8 \\times 2 \\times 10^{-7}$</p>\n<p>$E = 6 \\times 10^1 = 60\\ \\text{V/m}$</p>\n<p>Therefore,</p>\n<p>$\\vec{E} = -60\\,\\hat{k}\\ \\text{V/m}$</p>\n<p>So, the correct answer is:</p>\n<p>$\\boxed{-60\\,\\hat{k}\\ \\text{V/m}}$</p>\n<p>Option B</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mnrrh22a": {
+  "id": "mnrrh22a",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-2nd-april-evening-shift",
+  "paperTitle": "JEE Main 2026 (Online) 2nd April Evening Shift",
+  "year": 2026,
+  "date": "2026-04-02T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Heat and Thermodynamics",
+  "chapterId": "heat-and-thermodynamics",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Zeroth and First Law of Thermodynamics",
+  "topicId": "zeroth-and-first-law-of-thermodynamics",
+  "concept": "Zeroth and First Law of Thermodynamics",
+  "type": "integer",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>5 moles of unknown gas is heated at constant volume from $10^\\circ$C to $20^\\circ$C. The molar specific heat of this gas at constant pressure $c_p = 8$ cal/mol.°C and $R = 8.36$ J/mol.°C. The change in the internal energy of the gas is __________ calorie.</p>",
+  "options": [],
+  "correct": [],
+  "answer": "300",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 300
+  },
+  "solution": "<p>Using Mayer’s relation for an ideal gas, the relationship between molar specific heat at constant pressure $(C_p)$ and constant volume $(C_v)$ is given by:</p>\n<p>$C_p - C_v = R$</p>\n<p>The gas constant $R$ in is in terms of joules, we need to convert it to $\\frac{\\text{cal}}{\\text{mol} \\cdot ^\\circ C}$.</p>\n<p>We know that $1\\text{ cal} \\approx 4.18\\text{J}$.</p>\n<p>$R = \\frac{8.36\\text{J/mol} \\cdot ^\\circ C}{4.18\\text{J/cal}} = \\frac{2\\text{cal}}{\\text{mol} \\cdot ^\\circ C}$</p>\n<p>Now, substituting the values into Mayer's relation:</p>\n<p>$8 - C_v = 2$</p>\n<p>$C_v = \\frac{6\\text{cal}}{\\text{mol} \\cdot ^\\circ C}$</p>\n<p>The change in internal energy for $n$ moles of gas when its temperature changes by $\\Delta T$ is:</p>\n<p>$\\Delta U = n \\, C_v \\, \\Delta T$</p>\n<p>The amount of gas is $n = 5$ moles</p>\n<p>The change in temperature is</p>\n<p>$\\Delta T = T_{\\text{final}} - T_{\\text{initial}} = 20^\\circ C - 10^\\circ C = 10^\\circ C$</p>\n<p>Putting the values,</p>\n<p>$\\Delta U = 5 \\times 6 \\times 10$</p>\n<p>$\\Delta U = 300 \\text{ calories}$</p>\n<p>Therefore, the change in internal energy of the gas is 300 Calories. Thus, the correct answer is 300.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mnrqxet1": {
+  "id": "mnrqxet1",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-2nd-april-evening-shift",
+  "paperTitle": "JEE Main 2026 (Online) 2nd April Evening Shift",
+  "year": 2026,
+  "date": "2026-04-02T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Heat and Thermodynamics",
+  "chapterId": "heat-and-thermodynamics",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Kinetic Theory of Gases and Gas Laws",
+  "topicId": "kinetic-theory-of-gases-and-gas-laws",
+  "concept": "Kinetic Theory of Gases and Gas Laws",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>A mixture of carbon dioxide and oxygen has volume 8310 $cm^{3}$, temperature 300 K, pressure 100 kPa and mass 13.2 g. The number of moles of carbon dioxide and oxygen gases in the mixture respectively are ______.</p><p>(Assume both carbon dioxide and oxygen gases behave like ideal gases) [R = 8.31 J/mol K]</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>0.15 and 0.18</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>0.25 and 0.08</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>0.21 and 0.12</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>0.13 and 0.20</p>"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Using the ideal gas equation $\\mathrm{PV}=\\mathrm{nRT}$</p>\n<p>The pressure of gas is given as $\\mathrm{P}=100 \\mathrm{kPa}=10^5 \\mathrm{~Pa}$.</p>\n<p>The volume of gas is $\\mathrm{V}=8310 \\mathrm{~cm}^3=8310 \\times 10^{-6} \\mathrm{~m}^3=8.31 \\times 10^{-3} \\mathrm{~m}^3$</p>\n<p>The temperature of gas is $\\mathrm{T}=300 \\mathrm{~K}$</p>\n<p>The universal gas constant is $\\mathrm{R}=8.31 \\mathrm{~J} / \\mathrm{mol} . \\mathrm{K}$</p>\n<p>So, the number of moles of gas is,</p>\n<p>$\\mathrm{n}_{\\text {total }}=\\frac{\\mathrm{PV}}{\\mathrm{RT}}=\\frac{10^5 \\times 8.31 \\times 10^{-3}}{8.31 \\times 300}$</p>\n<p>$\\Rightarrow$ $\\mathrm{n}_{\\text {total }}=\\frac{831}{2493}=\\frac{1}{3} \\approx 0.333 \\mathrm{moles}$</p>\n<p>Let $\\mathrm{n}_1$ be the moles of $\\mathrm{CO}_2$ and $\\mathrm{n}_2$ be the moles of $\\mathrm{O}_2, \\mathrm{n}_1+\\mathrm{n}_2=0.333$ .......(i) </p>\n<p>Molar mass of $\\mathrm{CO}_2$ is $\\mathrm{M}_1=12+(2 \\times 16)=44 \\mathrm{~g} / \\mathrm{mol}$</p>\n<p>Molar mass of $\\mathrm{O}_2$ is $\\mathrm{M}_2=2 \\times 16=32 \\mathrm{~g} / \\mathrm{mol}$</p>\n<p>As the total mass of the mixture is 13.2 g :</p>\n<p>$\\mathrm{n}_1 \\mathrm{M}_1+\\mathrm{n}_2 \\mathrm{M}_2=13.2$</p>\n<p>$44 n_1+32 n_2=13.2 \\ldots ......(ii)$</p>\n<p>From equation (i), $\\mathrm{n}_2=0.333-\\mathrm{n}_1$.</p>\n<p>Substituting this into (ii) :</p>\n<p>$44 \\mathrm{n}_1+32\\left(0.333-\\mathrm{n}_1\\right)=13.2$</p>\n<p>$\\Rightarrow$ $44 n_1+10.66-32 n_1=13.2$</p>\n<p>$\\Rightarrow$ $12 n_1=2.54$</p>\n<p>$\\Rightarrow$ $\\mathrm{n}_1 \\approx 0.21 \\text { moles }$</p>\n<p>So, $\\mathrm{n}_2=0.333-0.21=0.12$ moles</p>\n<p>Therefore, the number of moles of carbon dioxide and oxygen gases in the mixture respectively are $0.21,0.12$. </p>\n<p>Hence, the correct option is (C).</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mnrrf247": {
+  "id": "mnrrf247",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-2nd-april-evening-shift",
+  "paperTitle": "JEE Main 2026 (Online) 2nd April Evening Shift",
+  "year": 2026,
+  "date": "2026-04-02T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Wave Optics",
+  "chapterId": "wave-optics",
+  "chapterGroup": "optics",
+  "unit": "Optics",
+  "topic": "Huygens Principle and Interference of Light",
+  "topicId": "huygens-principle-and-interference-of-light",
+  "concept": "Huygens Principle and Interference of Light",
+  "type": "integer",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>In a Young's double slit experiment, the intensity at some point on the screen is found to be $\\frac{3}{4}$ times of the maximum of the interference pattern. The path difference between the interfering waves at this point is $\\frac{\\lambda}{x}$ where $\\lambda$ is wavelength of the incident light. The value of $x$ is _______.</p>",
+  "options": [],
+  "correct": [],
+  "answer": "6",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 6
+  },
+  "solution": "<p>The resultant intensity $I$ at a point where two waves of equal intensity $I_0$ interfere is given by:</p>\n<p>$I = I_{\\text{max}} \\cos^2 \\left( \\frac{\\phi}{2} \\right)$</p>\n<p>Where $I_{\\text{max}}$ is the maximum intensity $(4I_0)$ and $\\phi$ is the phase difference between the waves.</p>\n<p>The intensity at some point on screen is given as $I = \\frac{3}{4} I_{\\text{max}}$:</p>\n<p>$\\frac{3}{4} I_{\\text{max}} = I_{\\text{max}} \\cos^2 \\left( \\frac{\\phi}{2} \\right)$</p>\n<p>$\\cos^2 \\left( \\frac{\\phi}{2} \\right) = \\frac{3}{4}$</p>\n<p>$\\cos \\left( \\frac{\\phi}{2} \\right) = \\frac{\\sqrt{3}}{2}$</p>\n<p>$\\frac{\\phi}{2} = \\frac{\\pi}{6}$</p>\n<p>$\\phi = \\frac{\\pi}{3}$</p>\n<p>The phase difference $\\phi$ is related to the path difference $\\Delta p$ by the formula:</p>\n<p>$\\phi = \\frac{2\\pi}{\\lambda} \\Delta p$</p>\n<p>Substituting the value of $\\phi$:</p>\n<p>$\\frac{\\pi}{3} = \\frac{2\\pi}{\\lambda} \\Delta p$</p>\n<p>$\\Delta p = \\frac{\\pi}{3} \\times \\frac{\\lambda}{2\\pi}$</p>\n<p>$\\Delta p = \\frac{\\lambda}{6} = \\frac{\\lambda}{x} \\implies x = 6$</p>\n<p>Therefore, the value of $x$ is 6. So, the correct answer is 6.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mnrr2p7s": {
+  "id": "mnrr2p7s",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-2nd-april-evening-shift",
+  "paperTitle": "JEE Main 2026 (Online) 2nd April Evening Shift",
+  "year": 2026,
+  "date": "2026-04-02T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Current Electricity",
+  "chapterId": "current-electricity",
+  "chapterGroup": "electricity",
+  "unit": "Electricity",
+  "topic": "Combination of Resistances",
+  "topicId": "combination-of-resistances",
+  "concept": "Combination of Resistances",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Two resistors of 200 $\\Omega$ and 400 $\\Omega$ are connected in series with a battery of 100 V. A bulb rated at 200 V, 100 W is connected across the 400 $\\Omega$ resistance. The potential drop across the bulb is ________ V.</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>25</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>50</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>66.6</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>100</p>"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>The bulb is rated at power $\\mathrm{P}=100 \\mathrm{~W}$ and the voltage rating is $\\mathrm{V}_{\\text {rated }}=200 \\mathrm{~V}$.</p>\n<p>Using the power formula $\\mathrm{P}=\\frac{\\mathrm{V}^2}{\\mathrm{R}}$, the resistance of the bulb is,</p>\n<p>$\\mathrm{R}_{\\mathrm{b}}=\\frac{\\mathrm{V}_{\\mathrm{rated}}^2}{\\mathrm{P}}$</p>\n<p>$\\Rightarrow$ $\\mathrm{R}_{\\mathrm{b}}=\\frac{(200)^2}{100}=\\frac{40000}{100}=400 \\Omega$</p>\n<p><img src=\"img/55e0c8e58d4a04459dc5.webp\"></p>\n<p>The bulb $(400 \\Omega)$ is connected in parallel with the $400 \\Omega$ resistor. The equivalent resistance $\\left(\\mathrm{R}_{\\mathrm{p}}\\right)$ of two equal resistances in parallel is :</p>\n<p>$\\frac{1}{R_p}=\\frac{1}{400}+\\frac{1}{400}=\\frac{2}{400}$</p>\n<p>$\\Rightarrow$ $\\mathrm{R}_{\\mathrm{p}}=200 \\Omega$</p>\n<p>This parallel combination is in series with the $200 \\Omega$ resistor.</p>\n<p>$\\mathrm{R}_{\\text {total }}=200+\\mathrm{R}_{\\mathrm{p}}=200+200=400 \\Omega$</p>\n<p>So, the total current in the circuit is $\\mathrm{i}=\\frac{\\mathrm{V}}{\\mathrm{R}_{\\text {total }}}=\\frac{100}{400}=\\frac{1}{4} \\mathrm{~A}$</p>\n<p>As the bulb is in parallel with $400 \\Omega$ resistance, so the voltage drop across the bulb is same as across the parallel combination;</p>\n<p>$\\mathrm{V}_{\\mathrm{bulb}}=\\mathrm{iR}_{\\mathrm{p}}=\\frac{1}{4} \\times 200 \\mathrm{~V}=50 \\mathrm{~V}$</p>\n<p>Therefore, the potential drop across the bulb is 50 V. </p>\n<p>Hence, the correct option is (B).</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mnrqo3lf": {
+  "id": "mnrqo3lf",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-2nd-april-evening-shift",
+  "paperTitle": "JEE Main 2026 (Online) 2nd April Evening Shift",
+  "year": 2026,
+  "date": "2026-04-02T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Magnetic Effect of Current",
+  "chapterId": "magnetic-effect-of-current",
+  "chapterGroup": "electricity",
+  "unit": "Electricity",
+  "topic": "Motion of Charged Particle Inside Magnetic Field",
+  "topicId": "motion-of-charged-particle-inside-magnetic-field",
+  "concept": "Motion of Charged Particle Inside Magnetic Field",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>A particle having charge $10^{-9}$ C moving in $x$-$y$ plane in fields of $0.4 \\hat{j}$ N/C and $4 \\times 10^{-3} \\hat{k}$ T experiences a force of $(4 \\hat{i} + 2 \\hat{j}) \\times 10^{-10}$ N. The velocity of the particle at that instant is _________ m/s.</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>$50 \\hat{i} + 100 \\hat{j}$</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>$100 \\hat{i} + 50 \\hat{j}$</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>$-50 \\hat{i} + 100 \\hat{j}$</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>$50 \\hat{i} - 100 \\hat{j}$</p>"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>The total force on the charged particle is found by adding the electric force and the magnetic force:</p>\n<p>$\\overrightarrow{\\mathrm{F}} = q\\overrightarrow{\\mathrm{E}} + q(\\overrightarrow{\\mathrm{v}} \\times \\overrightarrow{\\mathrm{B}})$</p>\n<p>Here, the charge on the particle is $ q = 10^{-9} \\, \\mathrm{C} $.</p>\n<p>The force acting on it is $ \\overrightarrow{\\mathrm{F}} = (4\\hat{i} + 2\\hat{j}) \\times 10^{-10} \\, \\mathrm{N} $.</p>\n<p>The electric field is $ \\vec{E} = 0.4\\hat{j} \\, \\mathrm{N/C} $.</p>\n<p>The magnetic field is $ \\vec{B} = 4 \\times 10^{-3}\\hat{k} \\, \\mathrm{T} $.</p>\n<p>Since the particle is moving in the $ x $-$ y $ plane, let its velocity be $ \\overrightarrow{v} = v_x\\hat{i} + v_y\\hat{j} $.</p>\n<p>Now, calculate the cross product:</p>\n<p>$\\vec{v} \\times \\vec{B} = (v_x\\hat{i} + v_y\\hat{j}) \\times (4 \\times 10^{-3}\\hat{k})$</p>\n<p>Using the rules $ \\hat{i} \\times \\hat{k} = -\\hat{j} $ and $ \\hat{j} \\times \\hat{k} = \\hat{i} $:</p>\n<p>$\\vec{v} \\times \\vec{B} = 4 \\times 10^{-3}v_y\\hat{i} - 4 \\times 10^{-3}v_x\\hat{j}$</p>\n<p>Substitute in the main force equation after dividing both sides by $ q $:</p>\n<p>$\\frac{(4\\hat{i} + 2\\hat{j}) \\times 10^{-10}}{10^{-9}} = 0.4\\hat{j} + [(4 \\times 10^{-3}v_y)\\hat{i} - (4 \\times 10^{-3}v_x)\\hat{j}]$</p>\n<p>This simplifies to:</p>\n<p>$0.4\\hat{i} + 0.2\\hat{j} = (4 \\times 10^{-3}v_y)\\hat{i} - (4 \\times 10^{-3}v_x + 0.4)\\hat{j}$</p>\n<p><b>Comparing components along $\\hat{i}$:</b></p>\n<p>$0.4 = 4 \\times 10^{-3}v_y$</p>\n<p>$v_y = \\frac{0.4}{4 \\times 10^{-3}} = 100 \\, \\mathrm{m/s}$</p>\n<p><b>Comparing components along $\\hat{j}$:</b></p>\n<p>$0.2 = 0.4 - 4 \\times 10^{-3}v_x$</p>\n<p>$4 \\times 10^{-3}v_x = 0.2$</p>\n<p>$v_x = 50 \\, \\mathrm{m/s}$</p>\n<p>Hence, the velocity of the particle is:</p>\n<p>$\\vec{v} = 50\\hat{i} + 100\\hat{j} \\, \\mathrm{m/s}$</p>\n<p>Therefore, the correct answer is (A).</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mnrr7pl6": {
+  "id": "mnrr7pl6",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-2nd-april-evening-shift",
+  "paperTitle": "JEE Main 2026 (Online) 2nd April Evening Shift",
+  "year": 2026,
+  "date": "2026-04-02T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Geometrical Optics",
+  "chapterId": "geometrical-optics",
+  "chapterGroup": "optics",
+  "unit": "Optics",
+  "topic": "Refraction, TIR and Prism",
+  "topicId": "refraction-tir-and-prism",
+  "concept": "Refraction, TIR and Prism",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>One side of an equilateral prism is painted by a transparent material of refractive index $n_2$. The refractive index of prism is $1.6$. The minimum value of $n_2$ required for total internal reflection from painted face is ________.</p><img src=\"img/6250a5ccc1da8b3be70f.webp\">",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>$\\dfrac{3\\sqrt{3}}{1.6}$</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>$\\sqrt{3}$</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>$\\dfrac{3.2}{\\sqrt{3}}$</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>$\\dfrac{4\\sqrt{3}}{5}$</p>"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>An equilateral prism has interior angles of $\\mathrm{A}=60^{\\circ}$.</p>\n<p>The light ray enters the first face at a normal incidence (perpendicularly).</p>\n<p>Angle of incidence at the first face $\\mathrm{i}_1=0^{\\circ}$.</p>\n<p>By Snell's Law $\\mathrm{n}_1 \\sin \\mathrm{i}_1=\\mathrm{n}_2 \\sin \\mathrm{r}_1$, the angle of refraction $\\mathrm{r}_1=0^{\\circ}$.</p>\n<p><img src=\"img/f1172c0ab99f54afa317.webp\"></p>\n<p>In a prism, the relation between the apex angle $A$ and the internal angles is $A=r_1+r_2$.</p>\n<p>$60^{\\circ}=0^{\\circ}+\\mathrm{i}_2 \\Rightarrow \\mathrm{i}_2=60^{\\circ}$</p>\n<p>The light ray strikes the painted face at an angle of $60^{\\circ}$ relative to the normal.</p>\n<p>For TIR to occur at the interface between the prism ( $\\mathrm{n}_{\\text {prism }}=1.6$ ) and the paint ( $\\mathrm{n}_2$ ), the angle of incidence $\\mathrm{i}_2$ must be greater than or equal to the critical angle $\\theta_{\\mathrm{c}}$.</p>\n<p>$\\sin i_2 \\geq \\sin \\theta_c$</p>\n<p>The critical angle is defined by $\\sin \\theta_{\\mathrm{c}}=\\frac{\\mathrm{n}_{\\text {rarer }}}{\\mathrm{n}_{\\text {denser }}}=\\frac{\\mathrm{n}_2}{\\mathrm{n}_{\\text {prism }}}$</p>\n<p>$\\sin 60^{\\circ} \\geq \\frac{n_2}{1.6}$</p>\n<p>Substituting the value of $\\sin 60^{\\circ}=\\frac{\\sqrt{3}}{2}$ :</p>\n<p>$\\frac{\\sqrt{3}}{2} \\geq \\frac{\\mathrm{n}_2}{1.6}$</p>\n<p>$\\Rightarrow$ $\\mathrm{n}_2 \\leq \\frac{1.6 \\times \\sqrt{3}}{2}$</p>\n<p>$\\Rightarrow$ $\\mathrm{n}_2 \\leq 0.8 \\sqrt{3}$</p>\n<p>$\\Rightarrow$ $\\mathrm{n}_2 \\leq \\frac{4 \\sqrt{3}}{5}$</p>\n<p>The maximum value $\\mathrm{n}_2$ can take to ensure TIR is $\\frac{4 \\sqrt{3}}{5}$. </p>\n<p>Hence, the correct option is (D).</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mnrripqb": {
+  "id": "mnrripqb",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-2nd-april-evening-shift",
+  "paperTitle": "JEE Main 2026 (Online) 2nd April Evening Shift",
+  "year": 2026,
+  "date": "2026-04-02T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Geometrical Optics",
+  "chapterId": "geometrical-optics",
+  "chapterGroup": "optics",
+  "unit": "Optics",
+  "topic": "Lenses",
+  "topicId": "lenses",
+  "concept": "Lenses",
+  "type": "integer",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>If sunlight is focused on a paper using convex lens, it starts burning the paper in shortest time when the lens is kept at 30 cm above the paper. If the radius of curvature of the lens is 60 cm then the refractive index of the lens material is $\\frac{\\alpha}{10}$. The value of $\\alpha$ is ________.</p>",
+  "options": [],
+  "correct": [],
+  "answer": "20",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 20
+  },
+  "solution": "<p>Since the source (sun) is at infinity, sunlight consists of parallel rays. A convex lens converges parallel rays at its principal focus. Therefore, if the paper burns at a distance of  $30\\text{ cm}$ , this distance represents the focal length of the lens.</p>\n<p>$f = 30 \\text{ cm}$</p>\n<p>For a thin lens with radii of curvature $R_1$ and $R_2$, the focal length and refractive index $\\mu$ are related by Lens makers formula:</p>\n<p>$\\frac{1}{f} = (\\mu - 1) \\left(\\frac{1}{R_1} - \\frac{1}{R_2}\\right)$</p>\n<p>Assuming the lens is a equi-convex, then $R_1 = +R$ and $R_2 = -R$.</p>\n<p>$\\frac{1}{f} = (\\mu - 1) \\left(\\frac{1}{R} - \\frac{1}{-R}\\right) = (\\mu - 1) \\left(\\frac{2}{R}\\right)$</p>\n<p>$\\mu - 1 = \\frac{R}{2f}$</p>\n<p>The radius of curvature is given as $R = 60 \\text{ cm}$ and $f = 30 \\text{ cm}$:</p>\n<p>$\\mu - 1 = \\frac{60}{2 \\times 30} = \\frac{60}{60} = 1$</p>\n<p>$\\mu = 1 + 1 = 2$</p>\n<p>$\\Rightarrow 2 = \\frac{\\alpha}{10}$</p>\n<p>$\\Rightarrow \\alpha = 20$</p>\n<p>Therefore, the value of $\\alpha$ is 20. Thus, the final answer is 20.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mnrqye2z": {
+  "id": "mnrqye2z",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-2nd-april-evening-shift",
+  "paperTitle": "JEE Main 2026 (Online) 2nd April Evening Shift",
+  "year": 2026,
+  "date": "2026-04-02T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Properties of Matter",
+  "chapterId": "properties-of-matter",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Fluid Flow, Bernoulli's Principle and Viscosity",
+  "topicId": "fluid-flow-bernoullis-principle-and-viscosity",
+  "concept": "Fluid Flow, Bernoulli's Principle and Viscosity",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>If an air bubble of diameter 2 mm rises steadily through a liquid of density 2000 kg/$m^{3}$ at a rate of 0.5 cm/s, then the coefficient of viscosity of liquid is ______ Poise. (Take g = 10 m/$s^{2}$)</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>0.88</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>8.8</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>88.8</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>0.088</p>"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>When the bubble rises steadily, the net force is zero. The forces involved are :</p>\n<p><img src=\"img/b9478dac6db9ac7aef1c.webp\"></p>\n<p>Buoyant force $\\left(\\mathrm{F}_{\\mathrm{B}}\\right)$ acting upwards: $\\mathrm{F}_{\\mathrm{B}}=\\mathrm{V} \\sigma \\mathrm{g}$, where $\\sigma$ is liquid density and V is the volume of the bubble.</p>\n<p>Weight ( $\\mathrm{F}_{\\mathrm{g}}$ ) acting downwards: $\\mathrm{W}=\\mathrm{V} \\rho \\mathrm{g}$, where $\\rho$ is air density.</p>\n<p>Viscous drag $\\left(\\mathrm{F}_{\\mathrm{v}}\\right)$ acting downwards (opposing motion) : \n\n<br><br>$\\mathrm{F}_{\\mathrm{v}}=6 \\pi \\eta \\mathrm{rv}$, where $\\eta$ is the viscosity of liquid, r is the radius of body and v is the speed.</p>\n<p>As the bubble is rising steadily, so the net force acting on it should be zero.</p>\n<p>Equating the forces :</p>\n<p>$\\mathrm{F}_{\\mathrm{B}}=\\mathrm{W}+\\mathrm{F}_{\\mathrm{v}}$</p>\n<p>$\\Rightarrow$ $V \\sigma \\mathrm{~g}=V \\rho \\mathrm{~g}+6 \\pi \\eta \\mathrm{rv}$</p>\n<p>Since the density of air ( $\\rho$ ) is much smaller than the density of the liquid ( $\\sigma=2000 \\mathrm{~kg} / \\mathrm{m}^3$ ), we can neglect W :</p>\n<p>$\\frac{4}{3} \\pi r^3 \\sigma g=6 \\pi \\eta r v$</p>\n<p>$\\Rightarrow$ $\\eta=\\frac{2 r^2 \\sigma g}{9 v}$</p>\n<p>The radius of bubble is $\\mathrm{r}=\\frac{2 \\mathrm{~mm}}{2}=1 \\mathrm{~mm}=10^{-3} \\mathrm{~m}$</p>\n<p>The density of liquid is $\\sigma=2000 \\mathrm{~kg} / \\mathrm{m}^3$</p>\n<p>The constant speed of rise of bubble is $\\mathrm{v}=0.5 \\mathrm{~cm} / \\mathrm{s}=0.005 \\mathrm{~m} / \\mathrm{s}=5 \\times 10^{-3} \\mathrm{~m} / \\mathrm{s}$</p>\n<p>And the acceleration due to gravity is $\\mathrm{g}=10 \\mathrm{~m} / \\mathrm{s}^2$</p>\n<p>Putting the values,</p>\n<p>$\\eta=\\frac{2 \\times\\left(10^{-3}\\right)^2 \\times 2000 \\times 10}{9 \\times 5 \\times 10^{-3}}$</p>\n<p>$\\Rightarrow$ $\\eta=\\frac{2 \\times 10^{-6} \\times 2 \\times 10^4}{45 \\times 10^{-3}}=\\frac{4 \\times 10^{-2}}{45 \\times 10^{-3}}$</p>\n<p>$\\Rightarrow$ $\\eta=\\frac{40}{45} \\approx 0.888 \\mathrm{~Pa} \\cdot \\mathrm{~s}$</p>\n<p>As Pa.s is the SI unit of viscosity and the required value is in CGS unit, Poise;</p>\n<p>$1 \\mathrm{~Pa} \\cdot \\mathrm{~s}=10 \\text { Poise } \\Rightarrow \\eta=0.888 \\times 10=8.88 \\text { Poise }$</p>\n<p>Therefore, the correct option is (B).</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mnrqw3xm": {
+  "id": "mnrqw3xm",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-2nd-april-evening-shift",
+  "paperTitle": "JEE Main 2026 (Online) 2nd April Evening Shift",
+  "year": 2026,
+  "date": "2026-04-02T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Properties of Matter",
+  "chapterId": "properties-of-matter",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Surface Tension, Excess Pressure and Capillarity",
+  "topicId": "surface-tension-excess-pressure-and-capillarity",
+  "concept": "Surface Tension, Excess Pressure and Capillarity",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>The surface tension of a soap bubble is 0.03 N/m. The work done in increasing the diameter of bubble from 2 cm to 6 cm is $\\alpha \\pi \\times 10^{-4}$ J. The value of $\\alpha$ is _________. (Take $\\pi = 3.14$)</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>0.86</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>0.64</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>1.92</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>7.68</p>"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Work done in increasing the size of a soap bubble is stored as surface energy.</p>\n<p>A soap bubble has two free surfaces (the inner and the outer air-liquid interfaces). The work done W is given by :</p>\n<p>$\\mathrm{W}=\\mathrm{T} \\times(2 \\times \\Delta \\mathrm{A})$</p>\n<p>Where T is surface tension and $\\Delta \\mathrm{A}$ is the change in area of one surface</p>\n<p>$\\Delta A=\\left(4 \\pi R_2^2-4 \\pi R_1^2\\right)$</p>\n<p>Putting the expression in work done,</p>\n<p>$\\mathrm{W}=2 \\mathrm{~T} \\times 4 \\pi\\left(\\mathrm{R}_2^2-\\mathrm{R}_1^2\\right)=8 \\pi \\mathrm{~T}\\left(\\mathrm{R}_2^2-\\mathrm{R}_1^2\\right)$</p>\n<p>The surface tension of soap bubble is $\\mathrm{T}=0.03 \\mathrm{~N} / \\mathrm{m}$</p>\n<p>The initial diameter is $\\mathrm{D}_1=2 \\mathrm{~cm} \\Rightarrow \\mathrm{R}_1=1 \\mathrm{~cm}=1 \\times 10^{-2} \\mathrm{~m}$</p>\n<p>The final diameter is $\\mathrm{D}_2=6 \\mathrm{~cm} \\Rightarrow \\mathrm{R}_2=3 \\mathrm{~cm}=3 \\times 10^{-2} \\mathrm{~m}$</p>\n<p>Substitute the values into the expression for work done :</p>\n<p>$\\mathrm{W}=8 \\pi(0.03)\\left[\\left(3 \\times 10^{-2}\\right)^2-\\left(1 \\times 10^{-2}\\right)^2\\right]$</p>\n<p>$\\Rightarrow$ $\\mathrm{W}=0.24 \\pi\\left[9 \\times 10^{-4}-1 \\times 10^{-4}\\right]$</p>\n<p>$\\Rightarrow$ $\\mathrm{W}=0.24 \\pi\\left[8 \\times 10^{-4}\\right]$</p>\n<p>$\\Rightarrow$ $\\mathrm{W}=1.92 \\pi \\times 10^{-4} \\mathrm{~J}=\\alpha \\pi \\times 10^{-4} \\mathrm{~J}$</p>\n<p>$\\Rightarrow \\alpha=1.92$</p>\n<p>Therefore, the value of $\\alpha$ is 1.92 . </p>\n<p>Hence, the correct option is (C).</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mnrr9to7": {
+  "id": "mnrr9to7",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-2nd-april-evening-shift",
+  "paperTitle": "JEE Main 2026 (Online) 2nd April Evening Shift",
+  "year": 2026,
+  "date": "2026-04-02T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Alternating Current",
+  "chapterId": "alternating-current",
+  "chapterGroup": "electricity",
+  "unit": "Electricity",
+  "topic": "AC Circuits and Power in AC Circuits",
+  "topicId": "ac-circuits-and-power-in-ac-circuits",
+  "concept": "AC Circuits and Power in AC Circuits",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>The figure given below shows an <i>LCR</i> series circuit with two switches $S_{1}$ and $S_{2}$. When switch $S_{1}$ is closed keeping $S_{2}$ open, the phase difference (φ) between the current and source voltage is $30^\\circ$ and phase difference is $60^\\circ$ when $S_{2}$ is closed keeping $S_{1}$ open. The value of ($3L_{1}$ − $L_{2}$) is ______ H.</p><img src=\"img/33ccbb8d0e4302a8fd0c.webp\">",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>$\\dfrac{9}{2}$</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>$\\dfrac{2}{9}$</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>$\\dfrac{1}{3}$</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>3</p>"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>In an LCR circuit the phase difference $\\phi$ is given by the formula :</p>\n<p>$\\tan \\phi=\\frac{\\left|\\mathrm{X}_{\\mathrm{L}}-\\mathrm{X}_{\\mathrm{C}}\\right|}{\\mathrm{R}}$</p>\n<p><b>Case 1 :</b> $\\mathrm{S}_1$ closed, $\\mathrm{S}_2$ open</p>\n<p><img src=\"img/8def16de0234a51b056f.webp\"></p>\n<p>In this case the inductor $\\mathrm{L}_2$ is short-circuited. The active components are $\\mathrm{R}, \\mathrm{C}$, and $\\mathrm{L}_1$.</p>\n<p>$\\tan 30^{\\circ}=\\frac{\\mathrm{X}_{\\mathrm{L} 1}-\\mathrm{X}_{\\mathrm{C}}}{\\mathrm{R}}$</p>\n<p>$\\Rightarrow$ $\\frac{1}{\\sqrt{3}}=\\frac{\\omega \\mathrm{L}_1-\\frac{1}{\\omega \\mathrm{C}}}{\\mathrm{R}}$</p>\n<p>$\\Rightarrow$ $\\mathrm{R}=\\sqrt{3}\\left(\\omega \\mathrm{~L}_1-\\frac{1}{\\omega \\mathrm{C}}\\right) ......(ii)$</p>\n<p><b>Case 2 :</b> $S_2$ closed, $S_1$ open</p>\n<p><img src=\"img/bedb9e5ceede0be3cb62.webp\"></p>\n<p>Here, the inductor $L_1$ is short-circuited. The active components are $R, C$, and $L_2$.</p>\n<p>$\\tan 60^{\\circ}=\\frac{X_{L 2}-X_C}{R}$</p>\n<p>$\\Rightarrow$ $\\sqrt{3}=\\frac{\\omega \\mathrm{L}_2-\\frac{1}{\\omega \\mathrm{C}}}{\\mathrm{R}}$</p>\n<p>$\\Rightarrow$ $\\mathrm{R}=\\frac{1}{\\sqrt{3}}\\left(\\omega \\mathrm{~L}_2-\\frac{1}{\\omega \\mathrm{C}}\\right) .......(ii)$</p>\n<p>Equating both expressions for R :</p>\n<p>$\\sqrt{3}\\left(\\omega \\mathrm{~L}_1-\\frac{1}{\\omega \\mathrm{C}}\\right)=\\frac{1}{\\sqrt{3}}\\left(\\omega \\mathrm{~L}_2-\\frac{1}{\\omega \\mathrm{C}}\\right)$</p>\n<p>$\\Rightarrow$ $3 \\omega L_1-\\frac{3}{\\omega C}=\\omega L_2-\\frac{1}{\\omega C}$</p>\n<p>$\\Rightarrow$ $3 \\omega L_1-\\omega L_2=\\frac{2}{\\omega C}$</p>\n<p>$\\Rightarrow$ $\\omega\\left(3 \\mathrm{~L}_1-\\mathrm{L}_2\\right)=\\frac{2}{\\omega \\mathrm{C}}$</p>\n<p>$\\Rightarrow$ $3 L_1-L_2=\\frac{2}{\\omega^2 C}$</p>\n<p>Substituting $\\omega=300$ and $\\mathrm{C}=100 \\times 10^{-6} \\mathrm{~F}$ :</p>\n<p>$3 \\mathrm{~L}_1-\\mathrm{L}_2=\\frac{2}{(300)^2 \\times 100 \\times 10^{-6}}$</p>\n<p>$\\Rightarrow$ $3 \\mathrm{~L}_1-\\mathrm{L}_2=\\frac{2}{90000 \\times 10^{-4}}=\\frac{2}{9}$</p>\n<p>Therefore, the value of $3 L_1-L_2$ is $\\frac{2}{9}$. </p>\n<p>Hence, the correct option is (B).</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mnrrg2j9": {
+  "id": "mnrrg2j9",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-2nd-april-evening-shift",
+  "paperTitle": "JEE Main 2026 (Online) 2nd April Evening Shift",
+  "year": 2026,
+  "date": "2026-04-02T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Atoms and Nuclei",
+  "chapterId": "atoms-and-nuclei",
+  "chapterGroup": "modern-physics",
+  "unit": "Modern Physics",
+  "topic": "Bohr's Model and Hydrogen Spectrum",
+  "topicId": "bohrs-model-and-hydrogen-spectrum",
+  "concept": "Bohr's Model and Hydrogen Spectrum",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Using Bohr’s model, calculate the ratio of the magnetic fields generated due to the motion of the electrons in the $2^{nd}$ and $4^{th}$ orbits of hydrogen atom ________.</p>",
+  "options": [],
+  "correct": [],
+  "answer": "32",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 32
+  },
+  "solution": "<p>An electron moving in a circular orbit of radius $r$ with speed $v$ constitutes an electric current i.</p>\n<img src=\"img/50167c2df6bc5854c1a1.webp\">\n\n<p>The current is given by the charge per unit time:</p>\n<p>$ i = \\frac{e}{T} = \\frac{e}{(2\\pi r / v)} = \\frac{ev}{2\\pi r} $</p>\n<p>The magnetic field $B$ at the centre of a circular current loop is:</p>\n<p>$ B = \\frac{\\mu_0 i}{2r} = \\frac{\\mu_0 ev}{4\\pi r^2} $</p>\n<p>In Bohr's model for a hydrogen atom:</p>\n<p>The velocity of the electron $v \\propto \\frac{1}{n}$</p>\n<p>The radius of the orbit $r \\propto n^2$</p>\n<p>Substituting these proportionalities into the magnetic field formula:</p>\n<p>$ B \\propto \\frac{v}{r^2} \\propto \\frac{\\left(\\frac{1}{n}\\right)}{(n^2)^2} $</p>\n<p>$ B \\propto \\frac{1}{n^5} $</p>\n<p>We need the ratio of the magnetic field in the 2$\\textsuperscript{nd}$ orbit ($B_2$) to the 4th orbit ($B_4$):</p>\n<p>$ \\frac{B_2}{B_4} = \\left(\\frac{n_4}{n_2}\\right)^5 $</p>\n<p>Putting the value of principle quantum numbers $n_2 = 2$ and $n_4 = 4$:</p>\n<p>$ \\frac{B_2}{B_4} = \\left(\\frac{4}{2}\\right)^5 $</p>\n<p>$ \\frac{B_2}{B_4} = (2)^5 = 32 $</p>\n<p>Therefore, the ratio of the magnetic fields is 32:1. Thus, the correct answer is 32.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mnrqpck1": {
+  "id": "mnrqpck1",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-2nd-april-evening-shift",
+  "paperTitle": "JEE Main 2026 (Online) 2nd April Evening Shift",
+  "year": 2026,
+  "date": "2026-04-02T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Semiconductor",
+  "chapterId": "semiconductor",
+  "chapterGroup": "modern-physics",
+  "unit": "Modern Physics",
+  "topic": "Digital Circuits",
+  "topicId": "digital-circuits",
+  "concept": "Digital Circuits",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>If X and Y are the inputs, the given circuit works as _________.</p><img src=\"img/9fd563bd9f53752fd146.webp\">",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>OR gate</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>AND gate</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>NAND gate</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>NOR gate</p>"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p><img src=\"img/d869cae40d67e258cda3.webp\"></p>\n<p>All four gates in the circuit are NAND gates.</p>\n<p>For the output $\\mathrm{Z}_1$ and $\\mathrm{Z}_2$ :</p>\n<p>The inputs to these NAND gates are shorted together. When both inputs of a NAND gate are the same, it acts as a NOT gate.</p>\n<p>$\\mathrm{Z}_1=\\overline{\\mathrm{X} \\cdot \\mathrm{X}}=\\overline{\\mathrm{X}}$</p>\n<p></p><table>   <tbody><tr>     <th>X</th>     <th>X</th>     <th>X · X</th>     <th>$Z_{1}$ = <span style=\"text-decoration: overline;\">X · X</span></th>   </tr>   <tr>     <td>0</td>     <td>0</td>     <td>0</td>     <td>1</td>   </tr>   <tr>     <td>0</td>     <td>0</td>     <td>0</td>     <td>1</td>   </tr>   <tr>     <td>1</td>     <td>1</td>     <td>1</td>     <td>0</td>   </tr>   <tr>     <td>1</td>     <td>1</td>     <td>1</td>     <td>0</td>   </tr>\n\n</tbody></table><p></p>\n<p>$\\mathrm{Z}_2=\\overline{\\mathrm{Y} \\cdot \\mathrm{Y}}=\\overline{\\mathrm{Y}}$</p>\n<table>   <tbody><tr>     <th>Y</th>     <th>Y</th>     <th>Y · Y</th>     <th>$Z_{2}$ = <span style=\"text-decoration: overline;\">Y · Y</span></th>   </tr>   <tr>     <td>0</td>     <td>0</td>     <td>0</td>     <td>1</td>   </tr>   <tr>     <td>1</td>     <td>1</td>     <td>1</td>     <td>0</td>   </tr>   <tr>     <td>0</td>     <td>0</td>     <td>0</td>     <td>1</td>   </tr>   <tr>     <td>1</td>     <td>1</td>     <td>1</td>     <td>0</td>   </tr>\n\n</tbody></table>\n<p>For the output $\\mathrm{Z}_3$ :</p>\n<p>This NAND gate takes the outputs $\\mathrm{Z}_1$ and $\\mathrm{Z}_2$ as its inputs.</p>\n<p>$\\mathrm{Z}_3=\\overline{\\mathrm{Z}_1 \\cdot \\mathrm{Z}_2}=\\overline{\\overline{\\mathrm{X}} \\cdot \\overline{\\mathrm{Y}}}$</p>\n<table>   <tbody><tr>     <th>$Z_{1}$</th>     <th>$Z_{2}$</th>     <th>$Z_{1}$ · $Z_{2}$</th>     <th>$Z_{3}$ = <span style=\"text-decoration: overline;\">$Z_{1}$ · $Z_{2}$</span></th>   </tr>   <tr>     <td>1</td>     <td>1</td>     <td>1</td>     <td>0</td>   </tr>   <tr>     <td>1</td>     <td>0</td>     <td>0</td>     <td>1</td>   </tr>   <tr>     <td>0</td>     <td>1</td>     <td>0</td>     <td>1</td>   </tr>   <tr>     <td>0</td>     <td>0</td>     <td>0</td>     <td>1</td>   </tr>\n\n</tbody></table>\n<p>Using De Morgan's Theorem $\\overline{\\mathrm{A} \\cdot \\mathrm{B}}=\\overline{\\mathrm{A}}+\\overline{\\mathrm{B}}$ :</p>\n<p>$\\mathrm{Z}_3=\\overline{\\overline{\\mathrm{X}}}+\\overline{\\overline{\\mathrm{Y}}}=\\mathrm{X}+\\mathrm{Y}$</p>\n<p>So, the gate 3 behaves as an OR gate.</p>\n<p>For the final output $\\mathrm{Z}_4$ :</p>\n<p>The final gate is again a NAND gate with shorted inputs, acting as another NOT gate. It inverts the output $\\mathrm{Z}_3$</p>\n<table>   <tbody><tr>     <th>$Z_{3}$</th>     <th>$Z_{3}$</th>     <th>$Z_{3}$ · $Z_{3}$</th>     <th>$Z_{4}$ = <span style=\"text-decoration: overline;\">$Z_{3}$ · $Z_{3}$</span></th>   </tr>   <tr>     <td>0</td>     <td>0</td>     <td>0</td>     <td>1</td>   </tr>   <tr>     <td>1</td>     <td>1</td>     <td>1</td>     <td>0</td>   </tr>   <tr>     <td>1</td>     <td>1</td>     <td>1</td>     <td>0</td>   </tr>   <tr>     <td>1</td>     <td>1</td>     <td>1</td>     <td>0</td>   </tr>\n\n</tbody></table>\n<p>So, output $=\\overline{\\mathrm{Z}_3}=\\overline{\\mathrm{X}+\\mathrm{Y}}$</p>\n<p>The final expression $\\overline{X+Y}$ corresponds to the truth table of a NOR gate.</p>\n<table>   <tbody><tr>     <th>X</th>     <th>Y</th>     <th>$Z_{4}$ (Output)</th>   </tr>   <tr>     <td>0</td>     <td>0</td>     <td>1</td>   </tr>   <tr>     <td>0</td>     <td>1</td>     <td>0</td>   </tr>   <tr>     <td>1</td>     <td>0</td>     <td>0</td>   </tr>   <tr>     <td>1</td>     <td>1</td>     <td>0</td>   </tr>\n\n</tbody></table>\n<p>Therefore, the given circuit works as a NOR gate. </p>\n<p>Hence, the correct option is (D).</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mnrr3qcm": {
+  "id": "mnrr3qcm",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-2nd-april-evening-shift",
+  "paperTitle": "JEE Main 2026 (Online) 2nd April Evening Shift",
+  "year": 2026,
+  "date": "2026-04-02T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Electrostatics",
+  "chapterId": "electrostatics",
+  "chapterGroup": "electricity",
+  "unit": "Electricity",
+  "topic": "Electric Potential Energy and Electric Potential",
+  "topicId": "electric-potential-energy-and-electric-potential",
+  "concept": "Electric Potential Energy and Electric Potential",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Two metal plates <b>(A, B)</b> are kept horizontally with separation of <b>$ \\left( \\frac{12}{\\pi} \\right) $ cm</b>, with plate A on the top.</p>\n<p>An atomizer jet sprays oil (density <b>1.5 g/$cm^{3}$</b>) droplets of radius <b>1 mm</b> horizontally. All oil droplets carry a charge <b>5 nC</b>. The potentials <b>$V_{A}$</b> and <b>$V_{B}$</b> are required on plates A and B respectively in order to ensure the droplets do not descend. The values of <b>$V_{A}$</b> and <b>$V_{B}$</b> are ______.</p>\n<p>(Neglect the air resistance to the droplets and take <b>g = 10 m/$s^{2}$</b>)</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>100 V and 580 V</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>580 V and 100 V</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>60 V and 400 V</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>0 V and -200 V</p>"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>The mass of a spherical droplet is $\\mathrm{m}=\\mathrm{V} \\times \\rho$, where V is the volume and $\\rho$ is the density.</p>\n<p>The radius of droplet is $\\mathrm{r}=1 \\mathrm{~mm}=10^{-3} \\mathrm{~m}=0.1 \\mathrm{~cm}$ and the density is $\\rho=1.5 \\mathrm{~g} / \\mathrm{cm}^3=1500 \\mathrm{~kg} / \\mathrm{m}^3$</p>\n<p>So, the mass of spherical droplet is $\\mathrm{m}=\\frac{4}{3} \\pi \\mathrm{r}^3 \\rho=\\frac{4}{3} \\pi\\left(10^{-3}\\right)^3(1500)$</p>\n<p>$\\mathrm{m}=\\frac{4}{3} \\pi\\left(10^{-9}\\right)(1500)=2 \\pi \\times 10^{-6} \\mathrm{~kg}$</p>\n<p><img src=\"img/b7f4a1a34fea51995b0f.webp\"></p>\n<p>So, the gravitational force acting on it is vertically downward,</p>\n<p>$\\mathrm{F}_{\\mathrm{g}}=\\mathrm{mg}=\\left(2 \\pi \\times 10^{-6}\\right) \\times 10=2 \\pi \\times 10^{-5} \\mathrm{~N}$</p>\n<p>The upward force is due to electric force $\\mathrm{F}_{\\mathrm{e}}=\\mathrm{qE}$.</p>\n<p>For the droplet to be at rest, the net force acting on it should be zero.</p>\n<p>$\\mathrm{F}_{\\mathrm{e}}=\\mathrm{F}_{\\mathrm{g}}$</p>\n<p>$\\Rightarrow$ $\\mathrm{qE}=\\mathrm{mg} \\Rightarrow \\mathrm{E}=\\frac{\\mathrm{mg}}{\\mathrm{q}}$</p>\n<p>Given charge on the droplet as $\\mathrm{q}=5 \\mathrm{nC}=5 \\times 10^{-9} \\mathrm{C}$ :</p>\n<p>$\\mathrm{E}=\\frac{2 \\pi \\times 10^{-5}}{5 \\times 10^{-9}}=\\frac{2 \\pi}{5} \\times 10^4=0.4 \\pi \\times 10^4=4000 \\pi \\mathrm{~V} / \\mathrm{m}$</p>\n<p>The electric field between plates with separation $\\mathrm{d}=12 \\pi \\mathrm{~cm}=0.12 \\pi \\mathrm{~m}$ is :</p>\n<p>$\\Delta V=E \\times d=(4000 \\pi) \\times(0.12 \\pi)$</p>\n<p>$\\Rightarrow$ $\\Delta \\mathrm{V}=4000 \\times 0.12=480 \\mathrm{~V}$</p>\n<p>Since the charge is positive ( 5 nC ) and the force must be upward, the electric field must point upward. This means the bottom plate (B) must be at a higher potential than the top plate (A).</p>\n<p>$V_B-V_A=480 \\mathrm{~V}$</p>\n<p>So, if $\\mathrm{V}_{\\mathrm{B}}=580 \\mathrm{~V}$ and $\\mathrm{V}_{\\mathrm{A}}=100 \\mathrm{~V}$ then the potential difference between the plates will be 480 V and the direction of electric field will be upward.</p>\n<p>For, $\\mathrm{V}_{\\mathrm{B}}=100$ and $\\mathrm{V}_{\\mathrm{A}}=580 \\mathrm{~V}$ the potential difference between the plates is still 480 V but the direction of electric field will be downward, which doesn't satisfy the condition.</p>\n<p>Therefore, the correct option (A).</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mnrrb7o9": {
+  "id": "mnrrb7o9",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-2nd-april-evening-shift",
+  "paperTitle": "JEE Main 2026 (Online) 2nd April Evening Shift",
+  "year": 2026,
+  "date": "2026-04-02T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Electromagnetic Induction",
+  "chapterId": "electromagnetic-induction",
+  "chapterGroup": "electricity",
+  "unit": "Electricity",
+  "topic": "Inductance (Self and Mutual)",
+  "topicId": "inductance-self-and-mutual",
+  "concept": "Inductance (Self and Mutual)",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>A circular current loop of radius $R$ is placed inside square loop of side length $L$ ($L \\gg R$) such that they are co-planar and their centers coincide. The permeability of free space is $\\mu_0$. The mutual inductance between circular loop and square loop is ______.</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>$2\\sqrt{2}\\dfrac{\\mu_0 L^2}{R}$</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>$\\sqrt{2}\\dfrac{\\mu_0 L^2}{R}$</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>$\\sqrt{2}\\dfrac{\\mu_0 R^2}{L}$</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>$2\\sqrt{2}\\dfrac{\\mu_0 R^2}{L}$</p>"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Mutual inductance M is defined by the flux $\\Phi$ linked with one loop due to a current I in the other: $\\Phi=\\mathrm{MI}$.</p>\n<p>It is easier to calculate the magnetic field produced by the larger square loop at the centre where the small circular loop is located.</p>\n<p>A square loop consists of four wires of length $L$.</p>\n<p>The distance from the centre to each wire is $r=\\frac{L}{2}$.</p>\n<p><img src=\"img/a979a98a4bda2b71f878.webp\"></p>\n<p>The magnetic field at the centre due to one wire of length $L$ is :</p>\n<p>$\\mathrm{B}_{\\text {wire }}=\\frac{\\mu_0 \\mathrm{I}}{4 \\pi \\mathrm{r}}\\left(\\sin \\theta_1+\\sin \\theta_2\\right)$</p>\n\n<p>For a square centre, $\\theta_1 = \\theta_2 = 45^\\circ$ and $r = \\frac{L}{2}$.</p>\n<p>$B_{\\text{wire}} = \\frac{\\mu_0 I}{4\\pi (L/2)}\\left(\\frac{1}{\\sqrt{2}} + \\frac{1}{\\sqrt{2}}\\right) = \\frac{\\mu_0 I}{2\\pi \\left(\\frac{\\sqrt{2}}{2}\\right)} = \\frac{\\mu_0 I}{\\sqrt{2}\\pi L}$</p>\n<p>Total field at the centre due to four such wires:</p>\n<p>$B_{\\text{total}} = 4 \\times \\frac{\\mu_0 I}{\\sqrt{2}\\pi L} = \\frac{2\\sqrt{2}\\mu_0 I}{\\pi L}$</p>\n<p>Since $L \\gg R$, the magnetic field $B_{\\text{total}}$ can be considered uniform over the area of the circular loop ($A = \\pi R^2$).</p>\n<p>$\\Phi = B_{\\text{total}} \\times A$</p>\n<p>$\\Phi = \\left(\\frac{2\\sqrt{2}\\mu_0 I}{\\pi L}\\right) \\times (\\pi R^2) = \\frac{2\\sqrt{2}\\mu_0 R^2 I}{L}$</p>\n<p>Using $\\Phi = \\text{MI}$:</p>\n<p>$\\text{MI} = \\frac{2\\sqrt{2}\\mu_0 R^2 I}{L}$</p>\n<p>$M = \\frac{2\\sqrt{2}\\mu_0 R^2}{L}$</p>\n<p>Therefore, the mutual inductance between circular loop and square loop is $\\frac{2\\sqrt{2}\\mu_0 R^2}{L}$. Thus, the correct option is (D)</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mnrqsm8g": {
+  "id": "mnrqsm8g",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-2nd-april-evening-shift",
+  "paperTitle": "JEE Main 2026 (Online) 2nd April Evening Shift",
+  "year": 2026,
+  "date": "2026-04-02T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Gravitation",
+  "chapterId": "gravitation",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Escape Speed and Motion of Satellites",
+  "topicId": "escape-speed-and-motion-of-satellites",
+  "concept": "Escape Speed and Motion of Satellites",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>If a body of mass 1 kg falls on the earth from infinity, it attains velocity (<i>v</i>) and kinetic energy (<i>k</i>) on reaching the surface of earth. The values of <i>v</i> and <i>k</i> respectively are __________.</p>\n<p>(Take radius of earth to be 6400 km and <i>g</i> = 9.8 m/$s^{2}$)</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>11.2 km/s; $6.27 \\times 10^7$ J</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>11.2 km/s; $12.54 \\times 10^7$ J</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>8.8 km/s; $6.27 \\times 10^7$ J</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>8.8 km/s; $12.54 \\times 10^7$ J</p>"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Let M be the mass of the Earth, R be its radius, and m be the mass of the body ( 1 kg ).</p>\n<p>At infinity ( $\\mathrm{r}=\\infty$ ) the potential energy ( $\\mathrm{U}_{\\infty}$ ) is 0 , and since it falls (starts from rest), the kinetic energy ( $\\mathrm{K}_{\\infty}$ ) is 0 .</p>\n<p>Hence, total energy at infinity (initial) is $\\mathrm{E}_1=\\mathrm{K}_1+\\mathrm{U}_1=0$.</p>\n<p>At Earth's surface $(\\mathrm{r}=\\mathrm{R})$ the potential energy is $\\mathrm{U}=-\\frac{\\mathrm{GMm}}{\\mathrm{R}}$ and the kinetic energy is $\\mathrm{K}=\\frac{1}{2} \\mathrm{mv}^2$.</p>\n<p>Hence, total energy at Earth surface (final) is $\\mathrm{E}_2=\\frac{1}{2} \\mathrm{mv}^2-\\frac{\\mathrm{GMm}}{\\mathrm{R}}$.</p>\n<p>By conservation of energy ( $\\mathrm{E}_1=\\mathrm{E}_2$ ) :</p>\n<p>$0=\\frac{1}{2} \\mathrm{mv}^2-\\frac{\\mathrm{GMm}}{\\mathrm{R}} \\Rightarrow \\frac{1}{2} \\mathrm{mv}^2=\\frac{\\mathrm{GMm}}{\\mathrm{R}}$</p>\n<p>$\\Rightarrow$ $v=\\sqrt{\\frac{2 G M}{R}}$</p>\n<p>We know that acceleration due to gravity is $\\mathrm{g}=\\frac{\\mathrm{GM}}{\\mathrm{R}^2}$, so $\\mathrm{GM}=\\mathrm{gR}^2$.</p>\n<p>Substituting into the expression for speed,</p>\n<p>$v=\\sqrt{\\frac{2\\left(g R^2\\right)}{R}}=\\sqrt{2 g R}$</p>\n<p>The acceleration due to gravity at Earth's surface is $\\mathrm{g}=9.8 \\mathrm{~m} / \\mathrm{s}^2$ and the radius of Earth is $\\mathrm{R}=6400 \\mathrm{~km}= 6.4 \\times 10^6 \\mathrm{~m}$.</p>\n<p>Putting the values,</p>\n<p>$v=\\sqrt{2 \\times 9.8 \\times 6.4 \\times 10^6}=\\sqrt{125.44 \\times 10^6}$</p>\n<p>$\\Rightarrow$ $\\mathrm{v}=11.2 \\times 10^3 \\mathrm{~m} / \\mathrm{s}=11.2 \\mathrm{~km} / \\mathrm{s}$</p>\n<p>The kinetic energy $k$ at the surface is given by :</p>\n<p>$\\mathrm{k}=\\frac{1}{2} \\mathrm{mv}^2$</p>\n<p>Substituting $\\mathrm{m}=1 \\mathrm{~kg}$ and $\\mathrm{v}=11.2 \\times 10^3 \\mathrm{~m} / \\mathrm{s}$ :</p>\n<p>$\\mathrm{k}=\\frac{1}{2} \\times 1 \\times\\left(11.2 \\times 10^3\\right)^2$</p>\n<p>$\\Rightarrow$ $\\mathrm{k}=0.5 \\times 125.44 \\times 10^6$</p>\n<p>$\\Rightarrow$ $\\mathrm{k}=62.72 \\times 10^6 \\mathrm{~J}=6.27 \\times 10^7 \\mathrm{~J}$</p>\n<p>Hence, at the surface of Earth, the values of v and k respectively are $11.2 \\mathrm{~km} / \\mathrm{s}, 6.27 \\times 10^7 \\mathrm{~J}$. </p>\n<p>Hence, the correct option is (A).</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mnrre9kr": {
+  "id": "mnrre9kr",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-2nd-april-evening-shift",
+  "paperTitle": "JEE Main 2026 (Online) 2nd April Evening Shift",
+  "year": 2026,
+  "date": "2026-04-02T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Simple Harmonic Motion",
+  "chapterId": "simple-harmonic-motion",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Simple Harmonic Motion",
+  "topicId": "simple-harmonic-motion",
+  "concept": "Simple Harmonic Motion",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>The equation of motion of a particle is given by $x = a \\sin(50t + \\pi/3)$ cm. The particle will come to rest at time $t_1$ and it will have zero acceleration at time $t_2$. The $t_1$ and $t_2$ respectively are ________.</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>$\\frac{\\pi}{300} \\text{ s},\\ \\frac{\\pi}{75} \\text{ s}$</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>$\\frac{\\pi}{75} \\text{ s},\\ \\frac{\\pi}{300} \\text{ s}$</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>$\\frac{\\pi}{300} \\text{ s},\\ \\frac{\\pi}{25} \\text{ s}$</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>$\\frac{\\pi}{50} \\text{ s},\\ \\frac{\\pi}{100} \\text{ s}$</p>"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>The velocity $v$ is the first derivative of displacement $x$ with respect to time $t$.</p>\n<p>$ v = \\frac{dx}{dt} = \\frac{d}{dt} \\left[ a \\sin \\left( 50t + \\frac{\\pi}{3} \\right) \\right] $</p>\n<p>$ v = 50a \\cos \\left( 50t + \\frac{\\pi}{3} \\right) $</p>\n<p>The particle comes to rest when $v = 0$.</p>\n<p>$ 50a \\cos \\left( 50t_1 + \\frac{\\pi}{3} \\right) = 0 \\Rightarrow \\cos \\left( 50t_1 + \\frac{\\pi}{3} \\right) = 0 $</p>\n<p>The first positive time occurs when the phase is $\\frac{\\pi}{2}$:</p>\n<p>$ 50t_1 + \\frac{\\pi}{3} = \\frac{\\pi}{2} $</p>\n<p>$ 50t_1 = \\frac{\\pi}{2} - \\frac{\\pi}{3} = \\frac{\\pi}{6} $</p>\n<p>$ t_1 = \\frac{\\pi}{300} \\ s $</p>\n<p>The acceleration $a$ is the derivative of velocity $v$.</p>\n<p>$ a = \\frac{dv}{dt} = \\frac{d}{dt} \\left[ 50a \\cos \\left( 50t + \\frac{\\pi}{3} \\right) \\right] $</p>\n<p>$ a = -2500a \\sin \\left( 50t + \\frac{\\pi}{3} \\right) $</p>\n<p>Acceleration is zero when $\\sin \\left( 50t_2 + \\frac{\\pi}{3} \\right) = 0$.</p>\n<p>The first positive time (other than the initial state if it is zero) occurs when the phase is $\\pi$:</p>\n<p>$ 50t_2 + \\frac{\\pi}{3} = \\pi $</p>\n<p>$ 50t_2 = \\pi - \\frac{\\pi}{3} = \\frac{2\\pi}{3} $</p>\n<p>$ t_2 = \\frac{2\\pi}{150} = \\frac{\\pi}{75} \\ s $</p>\n<p>Therefore, the particle will come to rest time $\\frac{\\pi}{300} \\mathrm{~s}$ and it will have zero acceleration at time $\\mathrm{t}_2 \\frac{\\pi}{75} \\mathrm{~s}$. Thus, the correct option is (A).</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ }
+}

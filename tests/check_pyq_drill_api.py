@@ -1,7 +1,7 @@
 """Round 3 check: PYQ drill API over the REAL routes and the jail's real DB.
 
 Starts the real webapp subprocess (data_dir -> repo data/, so index.db is the
-rebuilt 19,100-question bank) and exercises /api/pyq/meta, /api/pyq/drill
+rebuilt 19,216-question SpidR bank) and exercises /api/pyq/meta, /api/pyq/drill
 (GET + POST), /api/pyq/question/<qid>, plus the two-question-paste
 regression on /api/answer and /api/chat::
 
@@ -80,30 +80,31 @@ def main():
             # --- meta: true tag counts ---
             code, m = req("GET", "/api/pyq/meta")
             assert code == 200, (code, m)
-            assert m["total"] == 19100, m["total"]
-            assert m["chapters"]["Electrostatics"] == 370, m["chapters"].get("Electrostatics")
-            assert m["breakdowns"]["chapter"]["Electrostatics"] == 370
-            assert set(m["types"]) == {"mcq", "mcqm", "integer", "numerical"}, m["types"]
-            assert m["rawBreakdowns"]["type"] == {"integer": 3958, "mcq": 13652,
-                                                  "mcqm": 759, "numerical": 731}, m["rawBreakdowns"]["type"]
-            assert m["scoredTotal"] + m["unscoredTotal"] == 19100
+            assert m["total"] == 19216, m["total"]
+            assert m["chapters"]["Electrostatics"] == 293, m["chapters"].get("Electrostatics")
+            assert m["breakdowns"]["chapter"]["Electrostatics"] == 293
+            assert set(m["types"]) == {"mcq", "integer", "numerical"}, m["types"]
+            assert m["rawBreakdowns"]["type"] == {"integer": 3858, "mcq": 15336,
+                                                  "numerical": 22}, m["rawBreakdowns"]["type"]
+            assert m["scoredTotal"] == 18383 and m["unscoredTotal"] == 833
+            assert m["scoredTotal"] + m["unscoredTotal"] == 19216
             for key in ("exam", "subject", "chapter", "topic", "year", "type", "difficulty"):
                 assert m["breakdowns"][key], key
-            ok.append(f"meta: total={m['total']} Electrostatics=370 types={m['types']} "
+            ok.append(f"meta: total={m['total']} Electrostatics=293 types={m['types']} "
                       f"rawTypes={m['rawBreakdowns']['type']} unscored={m['unscoredTotal']}")
 
             # --- chapter drill: complete, ordered, tag-exact ---
             code, d = req("GET", "/api/pyq/drill?mode=chapter&chapter=Electrostatics")
             assert code == 200, (code, d)
-            assert d["total"] == 370 and len(d["qids"]) == 370 and len(d["questions"]) == 370, d["total"]
-            assert len(set(d["qids"])) == 370
+            assert d["total"] == 293 and len(d["qids"]) == 293 and len(d["questions"]) == 293, d["total"]
+            assert len(set(d["qids"])) == 293
             assert all(q["chapter"] == "Electrostatics" for q in d["questions"])
             assert not any(q["chapter"] == "Electromagnetic Waves" for q in d["questions"])
             keys = [(q["year"], q["paper"] or 0, q["paperKey"], q["number"]) for q in d["questions"]]
             assert keys == sorted(keys), "chapter drill not in year/paper/number order"
             code, d2 = req("POST", "/api/pyq/drill", {"mode": "chapter", "chapter": "Electrostatics"})
             assert code == 200 and d2["qids"] == d["qids"], "POST/GET or repeat order differs"
-            ok.append("chapter drill: Electrostatics 370 qids, stable order, 0 off-chapter (GET == POST)")
+            ok.append("chapter drill: Electrostatics 293 qids, stable order, 0 off-chapter (GET == POST)")
 
             # --- Mixed default ---
             code, mx = req("GET", "/api/pyq/drill")
@@ -121,29 +122,29 @@ def main():
                       f"Main+Advanced, medium-first")
 
             # --- gap record handling ---
-            code, g = req("GET", "/api/pyq/drill?mode=exam&exam=jee-main&years=2002")
-            assert code == 200 and "PVj9lnQsnNNTeGT1" not in g["qids"], "gap record leaked into scored set"
-            code, g2 = req("POST", "/api/pyq/drill", {"mode": "exam", "exam": "jee-main",
-                                                       "years": [2002], "includeGapRecords": True})
-            assert code == 200 and "PVj9lnQsnNNTeGT1" in g2["qids"]
-            rec = next(q for q in g2["questions"] if q["qid"] == "PVj9lnQsnNNTeGT1")
-            assert rec["unscored"] is True and rec["gapFlags"] == ["no_correct_option"], rec
+            code, g = req("GET", "/api/pyq/drill?mode=exam&exam=jee-advanced&years=1978")
+            assert code == 200 and "EkSUDJUk8rGHtxFo" not in g["qids"], "gap record leaked into scored set"
+            code, g2 = req("POST", "/api/pyq/drill", {"mode": "exam", "exam": "jee-advanced",
+                                                       "years": [1978], "includeGapRecords": True})
+            assert code == 200 and "EkSUDJUk8rGHtxFo" in g2["qids"]
+            rec = next(q for q in g2["questions"] if q["qid"] == "EkSUDJUk8rGHtxFo")
+            assert rec["unscored"] is True and rec["gapFlags"] == ["no_option_text", "no_correct_option"], rec
             ok.append(f"gap record: excluded by default ({g['total']}), included unscored on request ({g2['total']})")
 
             # --- free-text key record: never in a scored queue, unscored on request ---
             code, t1 = req("GET", "/api/pyq/drill?mode=chapter&chapter=Some+Basic+Concepts+of+Chemistry")
-            assert code == 200 and "EkSUDJUk8rGHtxFo" not in t1["qids"], "text-key record leaked into scored set"
+            assert code == 200 and "l7emb598" not in t1["qids"], "text-key record leaked into scored set"
             code, t2 = req("POST", "/api/pyq/drill", {"mode": "chapter",
                            "chapter": "Some Basic Concepts of Chemistry", "includeGapRecords": True})
-            assert code == 200 and "EkSUDJUk8rGHtxFo" in t2["qids"]
-            trec = next(q for q in t2["questions"] if q["qid"] == "EkSUDJUk8rGHtxFo")
+            assert code == 200 and "l7emb598" in t2["qids"]
+            trec = next(q for q in t2["questions"] if q["qid"] == "l7emb598")
             assert trec["unscored"] is True, trec
-            code, tq = req("GET", "/api/pyq/question/EkSUDJUk8rGHtxFo")
+            code, tq = req("GET", "/api/pyq/question/l7emb598")
             assert code == 200 and tq["unscored"] is True, tq.get("unscored")
-            ok.append("text-key record EkSUDJUk8rGHtxFo: excluded from scored drill, unscored on request and in payload")
+            ok.append("text-key record l7emb598: excluded from scored drill, unscored on request and in payload")
 
-            # --- question payload: 1lsg5x0jc (worked solution, stem HTML intact) ---
-            code, q = req("GET", "/api/pyq/question/1lsg5x0jc")
+            # --- question payload: m6w9o8s1 (worked solution, stem HTML intact) ---
+            code, q = req("GET", "/api/pyq/question/m6w9o8s1")
             assert code == 200, (code, q)
             for f in ("qid", "exam", "sourceExam", "paperKey", "paperTitle", "year", "date", "shift",
                       "session", "paper", "number", "subject", "chapter", "chapterId", "topic",
@@ -153,34 +154,34 @@ def main():
                 assert f in q, f"missing contract field {f}"
             assert q["solutionHtml"].strip() and q["solutionText"].strip(), "no worked solution"
             assert "<" in q["stemHtml"], "stem HTML was flattened"
-            assert q["correct"] == ["C"] and q["type"] == "mcq"
+            assert q["correct"] == ["B"] and q["type"] == "mcq"
             assert q["marking"]["full"] == q["marks"] and q["marking"]["sources"]["full"] == "record.marks"
             assert len(q["imageUrls"]) == len(q["imageRefs"])
-            ok.append(f"1lsg5x0jc: solutionHtml {len(q['solutionHtml'])} B, solutionText "
-                      f"{len(q['solutionText'])} B, stem HTML intact, imageRefs={q['imageRefs']} (bank has none)")
+            ok.append(f"m6w9o8s1: solutionHtml {len(q['solutionHtml'])} B, solutionText "
+                      f"{len(q['solutionText'])} B, stem HTML intact, imageRefs={q['imageRefs']}")
 
             # --- resolved image URL on the frozen base (record that has refs) ---
-            code, qi = req("GET", "/api/pyq/question/Sa699MMYOWdePUZx")
-            assert code == 200 and qi["imageRefs"] == ["img/d66d534634252cc0.webp"], qi.get("imageRefs")
-            assert qi["imageUrls"] == [FROZEN_BASE + "/img/d66d534634252cc0.webp"], qi["imageUrls"]
-            ok.append(f"image refs: Sa699MMYOWdePUZx -> {qi['imageUrls'][0]}")
+            code, qi = req("GET", "/api/pyq/question/kehmuOXmvgF5gUxE")
+            assert code == 200 and qi["imageRefs"] == ["img/85a7a368a26abce8c49d.webp"], qi.get("imageRefs")
+            assert qi["imageUrls"] == [FROZEN_BASE + "/img/85a7a368a26abce8c49d.webp"], qi["imageUrls"]
+            ok.append(f"image refs: kehmuOXmvgF5gUxE -> {qi['imageUrls'][0]}")
 
             # --- BONUS anchor ---
             code, b = req("GET", "/api/pyq/question/m6srn3o2")
             assert code == 200 and b["answer"] == "BONUS" and b["unscored"] is True, b.get("answer")
             ok.append("m6srn3o2: answer BONUS, unscored")
 
-            # --- marking from record, all four types resolve ---
-            code, u = req("GET", "/api/pyq/question/u1axB4G55zMhvXeU")
+            # --- marking from record, every bank type resolves ---
+            code, u = req("GET", "/api/pyq/question/m6w9o8s1")
             assert code == 200 and u["marking"]["full"] == 4 and u["marking"]["negative"] == -1, u["marking"]
-            for t in ("mcq", "mcqm", "integer", "numerical"):
+            for t in ("mcq", "integer", "numerical"):
                 code, td_ = req("POST", "/api/pyq/drill", {"mode": "exam", "type": t})
                 assert code == 200 and td_["total"] > 0, t
                 code, one = req("GET", "/api/pyq/question/" + urllib.parse.quote(td_["qids"][0]))
                 assert code == 200 and one["type"] == t and "answerSpec" in one and "correct" in one, t
             code, nf = req("GET", "/api/pyq/question/does-not-exist")
             assert code == 404, code
-            ok.append("marking: u1axB4G55zMhvXeU +4/-1 from record; mcq/mcqm/integer/numerical payloads resolve; unknown qid 404")
+            ok.append("marking: m6w9o8s1 +4/-1 from record; mcq/integer/numerical payloads resolve; unknown qid 404")
 
             # --- two-question paste regression (Q.8 must not be cut) ---
             assert len(PASTE) > 2000 and PASTE.index("Q.8") > 2000

@@ -1,0 +1,954 @@
+{
+ "tMQr5DXOAGHPa4Oy": {
+  "id": "tMQr5DXOAGHPa4Oy",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2015-paper-2-offline",
+  "paperTitle": "JEE Advanced 2015 Paper 2 Offline",
+  "year": 2015,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Probability",
+  "chapterId": "probability",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Conditional Probability and Multiplication Theorem",
+  "topicId": "conditional-probability-and-multiplication-theorem",
+  "concept": "Conditional Probability and Multiplication Theorem",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 8.0,
+  "negMarks": 4.0,
+  "content": "Let ${n_1}$ and ${n_2}$ be the number of red and black balls, respectively, in box ${\\rm I}$.  Let ${n_3}$ and ${n_4}$ be the number of red and black balls, respectively, in box ${\\rm I}{\\rm I}.$\n<p>A ball is drawn at random from box ${\\rm I}$ and transferred to box ${\\rm I}$${\\rm I}.$  If the probability of drawing a red ball from box ${\\rm I},$  after this transfer, is ${1 \\over 3},$ then the correct option(s) with the possible values of ${n_1}$ and ${n_2}$ is(are) </p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "${n_1} = 4$ and ${n_2} = 6$"
+   },
+   {
+    "id": "B",
+    "text": "${n_1} = 2$ and ${n_2} = 3$"
+   },
+   {
+    "id": "C",
+    "text": "${n_1} = 10$ and ${n_2} = 20$"
+   },
+   {
+    "id": "D",
+    "text": "${n_1} = 3$ and ${n_2} = 6$"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p><img src=\"img/7d169f7619bbca189a7b.webp\"></p>\n<p>$\\therefore$ P (drawing red ball from $B_{1}$) = ${1 \\over 3}$</p>\n<p>$\\Rightarrow \\left( {{{{n_1} - 1} \\over {{n_1} + {n_2} - 1}}} \\right)\\left( {{{{n_1}} \\over {{n_1} + {n_2}}}} \\right) + \\left( {{{{n_2}} \\over {{n_1} + {n_2}}}} \\right)\\left( {{{{n_1}} \\over {{n_1} + {n_2} - 1}}} \\right) = {1 \\over 3}$</p>\n<p>$\\Rightarrow {{n_1^2 + {n_1}{n_2} - {n_1}} \\over {({n_1} + {n_2})({n_1} + {n_2} - 1)}} = {1 \\over 3}$</p>\n<p>Clearly, options (c) and (d) satisfy.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "KOKclZLVPZm2qjVP": {
+  "id": "KOKclZLVPZm2qjVP",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2015-paper-2-offline",
+  "paperTitle": "JEE Advanced 2015 Paper 2 Offline",
+  "year": 2015,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Probability",
+  "chapterId": "probability",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Bayes Theorem",
+  "topicId": "bayes-theorem",
+  "concept": "Bayes Theorem",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 8.0,
+  "negMarks": 4.0,
+  "content": "Let ${n_1}$ and ${n_2}$ be the number of red and black balls, respectively, in box ${\\rm I}$.  Let ${n_3}$ and ${n_4}$ be the number of red and black balls, respectively, in box ${\\rm I}{\\rm I}.$\n<p>One of the two boxes, box ${\\rm I}$ and box  ${\\rm I}{\\rm I},$ was selected at random and a ball was drawn randomly out of this box. The ball was found to be red. If the probability that this red ball was drawn from box ${\\rm I}{\\rm I}$ is ${1 \\over 3},$ then the correct option(s) with the possible values of ${n_1}$ ${n_2},$ ${n_3}$ and ${n_4}$ is (are)</p> ",
+  "options": [
+   {
+    "id": "A",
+    "text": "${n_1} = 3,{n_2} = 3,{n_3} = 5,{n_4} = 15$ "
+   },
+   {
+    "id": "B",
+    "text": "${n_1} = 3,{n_2} = 6,{n_3} = 10,{n_4} = 50$"
+   },
+   {
+    "id": "C",
+    "text": "${n_1} = 8,{n_2} = 6,{n_3} = 5,{n_4} = 20$"
+   },
+   {
+    "id": "D",
+    "text": "${n_1} = 6,{n_2} = 12,{n_3} = 5,{n_4} = 20$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Box I : red balls $\\to$ $n_{1}$</p>\n<p>black balls $\\to$ $n_{2}$</p>\n<p>Box II : red balls $\\to$ $n_{3}$</p>\n<p>black balls $\\to$ $n_{4}$</p>\n<p>$P(R) = {1 \\over 2}.{{{n_1}} \\over {{n_1} + {n_2}}} + {1 \\over 2}.{{{n_3}} \\over {{n_3} + {n_4}}}$</p>\n<p>P(Box II / R) $= {{{1 \\over 2}.{{{n_3}} \\over {{n_3} + {n_4}}}} \\over {{1 \\over 2}.{{{n_1}} \\over {{n_1} + {n_2}}} + {1 \\over 2}.{{{n_3}} \\over {{n_3} + {n_4}}}}}$</p>\n<p>$= {1 \\over {1 + \\left( {{{{{{n_1}} \\over {{n_1} + {n_2}}}} \\over {{{{n_3}} \\over {{n_3} + {n_4}}}}}} \\right)}} = {1 \\over 3}$</p>\n<p>Thus, ${{{n_1}} \\over {{n_1} + {n_2}}} = 2{{{n_3}} \\over {{n_3} + {n_4}}}$</p>\n<p>i.e. $2\\left( {1 + {{{n_2}} \\over {{n_1}}}} \\right) = 1 + {{{n_4}} \\over {{n_3}}}$ i.e. ${{{n_4}} \\over {{n_3}}} - 2{{{n_2}} \\over {{n_1}}} = 1$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mnYZGGAtTteZdix2": {
+  "id": "mnYZGGAtTteZdix2",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2015-paper-2-offline",
+  "paperTitle": "JEE Advanced 2015 Paper 2 Offline",
+  "year": 2015,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Quadratic Equation and Inequalities",
+  "chapterId": "quadratic-equation-and-inequalities",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Nature of Roots",
+  "topicId": "nature-of-roots",
+  "concept": "Nature of Roots",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 8.0,
+  "negMarks": 4.0,
+  "content": "Let $S$ be the set of all non-zero real numbers $\\alpha$ such that the quadratic equation $\\alpha {x^2} - x + \\alpha  = 0$ has two distinct real roots ${x_1}$ and ${x_2}$ satisfying the inequality $\\left| {{x_1} - {x_2}} \\right| < 1.$ Which of the following intervals is (are) $a$ subset(s) os $S$? ",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\left( { - {1 \\over 2} - {1 \\over {\\sqrt 5 }}} \\right)$ "
+   },
+   {
+    "id": "B",
+    "text": "$\\left( { - {1 \\over {\\sqrt 5 }},0} \\right)$ "
+   },
+   {
+    "id": "C",
+    "text": "$\\left( {0,{1 \\over {\\sqrt 5 }}} \\right)$ "
+   },
+   {
+    "id": "D",
+    "text": "$\\left( {{1 \\over {\\sqrt 5 }},{1 \\over 2}} \\right)$ "
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Given, $x_{1}$ and $x_{2}$ are roots of</p>\n<p>$\\alpha {x^2} - x + \\alpha  = 0$</p>\n<p>$\\therefore$ ${x_1} + {x_2} = {1 \\over \\alpha }$ and ${x_1}{x_2} = 1$</p>\n<p>Also, $\\left| {{x_1} - {x_2}} \\right| < 1$</p>\n<p>$\\Rightarrow {\\left| {{x_1} - {x_2}} \\right|^2} < 1 \\Rightarrow {({x_1} - {x_2})^2} < 1$</p>\n<p>or, ${({x_1} + {x_2})^2} - 4{x_1}{x_2} < 1$</p>\n<p>$\\Rightarrow {1 \\over {{\\alpha ^2}}} - 4 < 1$ or ${1 \\over {{\\alpha ^2}}} < 5$</p>\n<p>$\\Rightarrow 5{\\alpha ^2} - 1 > 0$</p>\n<p>or, $(\\sqrt 5 \\alpha  - 1)(\\sqrt 5 \\alpha  + 1) > 0$</p>\n\n<p>$\\therefore$ $\\alpha  \\in \\left( { - \\infty , - {1 \\over {\\sqrt 5 }}} \\right) \\cup \\left( {{1 \\over {\\sqrt 5 }},\\infty } \\right)$ .....(i)</p>\n<p>Also, $D > 0$</p>\n<p>$\\Rightarrow 1 - 4{\\alpha ^2} > 0$ or $\\alpha  \\in \\left( { - {1 \\over 2},{1 \\over 2}} \\right)$ ...... (ii)</p>\n<p>$\\alpha  \\in \\left( { - {1 \\over 2},{{ - 1} \\over {\\sqrt 5 }}} \\right) \\cup \\left( {{1 \\over {\\sqrt 5 }},{1 \\over 2}} \\right)$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1WYsp7a0JzmuGvci": {
+  "id": "1WYsp7a0JzmuGvci",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2015-paper-2-offline",
+  "paperTitle": "JEE Advanced 2015 Paper 2 Offline",
+  "year": 2015,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Complex Numbers",
+  "chapterId": "complex-numbers",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "De-Moivre's Theorem",
+  "topicId": "de-moivres-theorem",
+  "concept": "De-Moivre's Theorem",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "For any integer k, let ${a_k} = \\cos \\left( {{{k\\pi } \\over 7}} \\right) + i\\,\\,\\sin \\left( {{{k\\pi } \\over 7}} \\right)$, where $i = \\sqrt { - 1} \\,$. The value of the expression  ${{\\sum\\limits_{k = 1}^{12} {\\left| {{\\alpha _{k + 1}} - {a_k}} \\right|} } \\over {\\sum\\limits_{k = 1}^3 {\\left| {{\\alpha _{4k - 1}} - {\\alpha _{4k - 2}}} \\right|} }}$ is",
+  "options": [],
+  "correct": [],
+  "answer": "4",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 4
+  },
+  "solution": "<p>Given, ${a_k} = \\cos \\left( {{{k\\pi } \\over 7}} \\right) + i\\sin \\left( {{{k\\pi } \\over 7}} \\right) = {e^{{{k\\pi } \\over 7}i}}$</p>\n<p>We have to find ${{\\sum\\limits_{k = 1}^{12} {\\left| {{a_{k + 1}} - {a_k}} \\right|} } \\over {\\sum\\limits_{k = 1}^3 {\\left| {{a_{4k - 1}} - {a_{4k - 2}}} \\right|} }}$</p>\n<p>${a_{k + 1}} = \\cos \\left( {{{k + 1} \\over 7}} \\right)\\pi  + i\\sin \\left( {{{k + 1} \\over 7}} \\right)\\pi  = {e^{i\\left( {{{k + 1} \\over 7}} \\right)\\pi }}$</p>\n<p>$\\therefore$ ${a_{k + 1}} - {a_k} = {e^{\\left( {{{k + 1} \\over 7}} \\right)\\pi i}} - {e^{{{k\\pi } \\over 7}i}}$</p>\n<p>$= {e^{{{k\\pi } \\over 7}i}}\\,.\\,\\,{e^{{\\pi  \\over 7}i}} - {e^{{{k\\pi } \\over 7}i}}$</p>\n<p>$= {e^{{{k\\pi } \\over 7}i}}\\left( {{e^{{\\pi  \\over 7}i}} - 1} \\right)$</p>\n<p>$\\therefore$ $\\left| {{a_{k + 1}} - {a_k}} \\right| = \\left| {{e^{{{k\\pi } \\over 7}i}}\\left( {{e^{{\\pi  \\over 7}i}} - 1} \\right)} \\right|$</p>\n<p>$= \\left| {{e^{{{k\\pi } \\over 7}i}}} \\right|\\left| {{e^{{\\pi  \\over 7}i}} - 1} \\right|$</p>\n<p>$= \\left| {{e^{{\\pi  \\over 7}i}} - 1} \\right|$</p>\n<p>If $z = {e^{i\\theta }} = \\cos \\theta  + i\\sin \\theta$</p>\n<p>then $\\left| z \\right| = \\sqrt {{{\\cos }^2}\\theta  + {{\\sin }^2}\\theta }  = 1$</p>\n<p>that is why $\\left| {{e^{{{k\\pi } \\over 7}i}}} \\right| = 1$</p>\n<p>Now, ${a_{4k - 1}} = {e^{\\left( {{{4k - 1} \\over 7}} \\right)\\pi i}}$</p>\n<p>${a_{4k - 2}} = {e^{\\left( {{{4k - 2} \\over 7}} \\right)\\pi i}}$</p>\n<p>${a_{4k - 1}} - {a_{4k - 2}} = {e^{\\left( {{{4k - 1} \\over 7}} \\right)\\pi i}} - {e^{\\left( {{{4k - 2} \\over 7}} \\right)\\pi i}}$</p>\n<p>$= {e^{{{4k\\pi } \\over 7}i}}\\,.\\,{e^{ - {\\pi  \\over 7}i}} - {e^{{{4k\\pi } \\over 7}}}\\,.\\,{e^{ - {{2\\pi } \\over 7}i}}$</p>\n<p>$= {e^{{{4k\\pi } \\over 7}i}}\\left( {{e^{ - {\\pi  \\over 7}i}} - {e^{ - {{2\\pi } \\over 7}i}}} \\right)$</p>\n<p>$\\therefore$ $\\left| {{a_{4k - 1}} - {a_{4k - 2}}} \\right| = \\left| {{e^{{{4k\\pi } \\over 7}i}}} \\right|\\left| {{e^{ - {\\pi  \\over 7}i}} - {e^{ - {{2\\pi } \\over 7}i}}} \\right|$</p>\n<p>$= \\left| {{e^{ - {\\pi  \\over 7}i}} - {e^{ - {{2\\pi } \\over 7}i}}} \\right|$</p>\n<p>Now, ${{\\sum\\limits_{k = 1}^{12} {\\left| {{a_{k + 1}} - {a_k}} \\right|} } \\over {\\sum\\limits_{k = 1}^3 {\\left| {{a_{4k - 1}} - {a_{4k - 2}}} \\right|} }}$</p>\n<p>$= {{12\\left| {{e^{{\\pi  \\over 7}i}} - 1} \\right|} \\over {3\\left| {{e^{ - {\\pi  \\over 7}i}} - {e^{ - {{2\\pi } \\over 7}i}}} \\right|}}$</p>\n<p>$= 4\\,.\\,{{\\left| {{e^{{\\pi  \\over 7}i}} - 1} \\right|} \\over {\\left| {\\left( {{e^{ - {\\pi  \\over 7}i}}1 - {e^{ - {\\pi  \\over 7}i}}} \\right)} \\right|}}$</p>\n<p>$= 4\\,.\\,{{\\left| {{e^{{\\pi  \\over 7}i}} - 1} \\right|} \\over {\\left| {1 - {e^{ - {\\pi  \\over 7}i}}} \\right|}}$</p>\n<p>$= 4\\,.\\,{{\\left| {{e^{{\\pi  \\over 7}i}}\\left( {1 - {e^{ - {\\pi  \\over 7}i}}} \\right)} \\right|} \\over {\\left| {1 - {e^{ - {\\pi  \\over 7}i}}} \\right|}}$</p>\n<p>$= 4\\,.\\,\\left| {{e^{{\\pi  \\over 7}i}}} \\right|$</p>\n<p>= 4 as $\\left| {{e^{{\\pi  \\over 7}i}}} \\right| = 1$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "40599ufl0x81zwx": {
+  "id": "40599ufl0x81zwx",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2015-paper-2-offline",
+  "paperTitle": "JEE Advanced 2015 Paper 2 Offline",
+  "year": 2015,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Limits, Continuity and Differentiability",
+  "chapterId": "limits-continuity-and-differentiability",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Limits of Exponential Functions",
+  "topicId": "limits-of-exponential-functions",
+  "concept": "Limits of Exponential Functions",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "Let m and n be two positive integers greater than 1. If $\\mathop {\\lim }\\limits_{\\alpha  \\to 0} \\left( {{{{e^{\\cos \\left( {{\\alpha ^n}} \\right)}} - e} \\over {{\\alpha ^m}}}} \\right) =  - \\left( {{e \\over 2}} \\right)$ then the value of ${m \\over n}$ is _________.",
+  "options": [],
+  "correct": [],
+  "answer": "2",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 2
+  },
+  "solution": "<p>Given, $\\mathop {\\lim }\\limits_{\\alpha  \\to 0} \\left[ {{{{e^{\\cos ({\\alpha ^n})}} - e} \\over {{\\alpha ^m}}}} \\right] =  - {e \\over 2}$</p>\n<p>$\\Rightarrow \\mathop {\\lim }\\limits_{\\alpha  \\to 0} {{e\\{ {e^{\\cos ({\\alpha ^n}) - 1}} - 1\\} } \\over {\\cos ({\\alpha ^n}) - 1}}.{{\\cos ({\\alpha ^n}) - 1} \\over {{\\alpha ^m}}} = {{ - e} \\over 2}$</p>\n<p>$\\Rightarrow \\mathop {\\lim }\\limits_{\\alpha  \\to 0} e\\left\\{ {{{{e^{\\cos ({\\alpha ^n}) - 1}} - 1} \\over {\\cos ({\\alpha ^n}) - 1}}} \\right\\}.\\mathop {\\lim }\\limits_{\\alpha  \\to 0} {{ - 2{{\\sin }^2}{{{\\alpha ^n}} \\over 2}} \\over {{\\alpha ^m}}} =  - e/2$</p>\n<p>$\\Rightarrow e \\times 1 \\times ( - 2)\\mathop {\\lim }\\limits_{\\alpha  \\to 0} {{{{\\sin }^2}\\left( {{{{\\alpha ^n}} \\over 2}} \\right)} \\over {{{{\\alpha ^{2n}}} \\over 4}}}.{{{\\alpha ^{2n}}} \\over {4{\\alpha ^m}}} = {{ - e} \\over 2}$</p>\n<p>$\\Rightarrow e \\times 1 \\times  - 2 \\times 1 \\times \\mathop {\\lim }\\limits_{\\alpha  \\to 0} {{{\\alpha ^{2n - m}}} \\over 4} = {{ - e} \\over 2}$</p>\n<p>For this to be exists,</p>\n<p>$2n - m = 0 \\Rightarrow {m \\over n} = 2$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "JiaxZU8td6CMK7la": {
+  "id": "JiaxZU8td6CMK7la",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2015-paper-2-offline",
+  "paperTitle": "JEE Advanced 2015 Paper 2 Offline",
+  "year": 2015,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Parabola",
+  "chapterId": "parabola",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Tangent to Parabola",
+  "topicId": "tangent-to-parabola",
+  "concept": "Tangent to Parabola",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "Suppose that the foci of the ellipse ${{{x^2}} \\over 9} + {{{y^2}} \\over 5} = 1$ are $\\left( {{f_1},0} \\right)$ and $\\left( {{f_2},0} \\right)$ where ${{f_1} > 0}$ and ${{f_2} < 0}$. Let ${P_1}$ and ${P_2}$ be two parabolas with a common vertex at $(0,0)$ and with foci at $\\left( {{f_1},0} \\right)$ and $\\left( 2{{f_2},0} \\right)$, respectively. Let ${T_1}$ be a tangent to ${P_1}$ which passes through $\\left( 2{{f_2},0} \\right)$ and ${T_2}$ be a tangent to ${P_2}$ which passes through $\\left( {{f_1},0} \\right)$. If ${m_1}$ is the slope of ${T_1}$ and ${m_2}$ is the slope of ${T_2}$, then the value of $\\left( {{1 \\over {m_1^2}} + m_2^2} \\right)$ is ",
+  "options": [],
+  "correct": [],
+  "answer": "4",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 4
+  },
+  "solution": "<p>${e^2} = 1 - {{{b^2}} \\over {{a^2}}} = 1 - {5 \\over 9} = {4 \\over 9}$</p>\n<p>The foci are ($\\pm$ ae, 0) i.e. (2, 0) and ($-$2, 0).</p>\n<p>The parabola $P_{1}$ is ${y^2} = 8x$ and $P_{2}$ is ${y^2} =  - 16x$</p>\n<p>As tangent with slope $m_{1}$ to $P_{1}$ passes through ($-$4, 0), we have</p>\n<p>$y = {m_1}x + {2 \\over {{m_1}}}$ giving $0 =  - 4{m_1} + {2 \\over {{m_1}}}$</p>\n<p>i.e. $4m_1^2 = 2 \\Rightarrow m_1^2 = {1 \\over 2}$</p>\n<p>Again for tangent with slope $m_{2}$ to $P_{2}$ passing through (2, 0), we have</p>\n<p>$y = {m_2}x - {4 \\over {{m_2}}} \\Rightarrow 0 = 2{m_2} - {4 \\over {{m_2}}}$</p>\n<p>$\\Rightarrow 2m_2^2 = 4$ $\\therefore$ $m_2^2 = 2$</p>\n<p>Thus, ${1 \\over {m_1^2}} + m_2^2 = 2 + 2 = 4$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "Ia5K7XolN9WuoZS8": {
+  "id": "Ia5K7XolN9WuoZS8",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2015-paper-2-offline",
+  "paperTitle": "JEE Advanced 2015 Paper 2 Offline",
+  "year": 2015,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Sequences and Series",
+  "chapterId": "sequences-and-series",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Arithmetic Progression (A.P)",
+  "topicId": "arithmetic-progression-a-p",
+  "concept": "Arithmetic Progression (A.P)",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "Suppose that all the terms of an arithmetic progression (A.P) are natural numbers. If the ratio of the sum of the first seven terms to the sum of the first eleven terms is 6 : 11 and the seventh term lies in between 130 and 140, then the common difference of this A.P. is ",
+  "options": [],
+  "correct": [],
+  "answer": "9",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 9
+  },
+  "solution": "<p>${{{S_7}} \\over {{S_{11}}}} = {6 \\over {11}}$ ...... (1)</p>\n<p>$130 \\le {t_7} \\le 140$ ........ (2)</p>\n<p>$\\Rightarrow {{{7 \\over 2}[2a + 6d]} \\over {{{11} \\over 2}[2a + 10d]}} = {6 \\over {11}}$</p>\n<p>$\\Rightarrow {{a + 3d} \\over {a + 5d}} = {6 \\over 7}$ ....... (3)</p>\n<p>$\\Rightarrow {{{t_4}} \\over {{4_6}}} = {6 \\over 7}$</p>\n<p>Let ${t_4} = 6k$, ${t_6} = 7k$;</p>\n<p>$2d = k \\Rightarrow d = k/2$ and $a + 3d = 6k$</p>\n<p>$\\Rightarrow a = 6k - 3k/2 = 9k/2$</p>\n<p>Hence, $130 \\le {t_7} \\le 140$.</p>\n<p>$\\Rightarrow 130 \\le {{9k} \\over 2} + 3k \\le 140$</p>\n<p>$\\Rightarrow 130 \\le {{15k} \\over 2} \\le 140$</p>\n<p>$\\Rightarrow {{52} \\over 3} \\le k \\in {{56} \\over 3}$</p>\n<p>Since, $k \\in N \\Rightarrow k = 18$.</p>\n<p>$\\Rightarrow d = {k \\over 2} = {{18} \\over 2} = 9$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "y50ooQvJOnElKHaV": {
+  "id": "y50ooQvJOnElKHaV",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2015-paper-2-offline",
+  "paperTitle": "JEE Advanced 2015 Paper 2 Offline",
+  "year": 2015,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Sequences and Series",
+  "chapterId": "sequences-and-series",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Summation of Series",
+  "topicId": "summation-of-series",
+  "concept": "Summation of Series",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "The coefficient of ${x^9}$ in the expansion of (1 + x) (1 + ${x^2)}$ (1 + ${x^3}$) ....$(1 + {x^{100}})$ is ",
+  "options": [],
+  "correct": [],
+  "answer": "8",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 8
+  },
+  "solution": "<p>Given expression is</p>\n<p>$E = (1 + x)(1 + {x^2})(1 + {x^3})......(1 + {x^{100}})$</p>\n<p>Coefficient of $x^{9}$ in E</p>\n<p>= coefficient of $x^{9}$ in $(1 + x)(1 + {x^2})(1 + {x^3})......(1 + {x^9})$</p>\n<p>$\\Rightarrow$ Terms containing $x^{9}$</p>\n<p>$= (1\\,.\\,{x^9} + {x^1}\\,.\\,{x^8} + {x^2}\\,.\\,{x^7} + {x^3}\\,.\\,{x^6} + {x^4}\\,.\\,{x^5} + {x^1}\\,.\\,{x^2}\\,.\\,{x^6} + {x^1}\\,.\\,{x^3}\\,.\\,{x^5} + {x^2}\\,.\\,{x^3}\\,.\\,{x^4})$</p>\n<p>$\\Rightarrow$ Term containing $x^{9}$ is $8x^{9}$ in E $\\Rightarrow$ Coefficient of $x^{9}$ = 8.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "lJL1obEGeQ5Zqmmm": {
+  "id": "lJL1obEGeQ5Zqmmm",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2015-paper-2-offline",
+  "paperTitle": "JEE Advanced 2015 Paper 2 Offline",
+  "year": 2015,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Definite Integration",
+  "chapterId": "definite-integration",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Properties of Definite Integration",
+  "topicId": "properties-of-definite-integration",
+  "concept": "Properties of Definite Integration",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 8.0,
+  "negMarks": 4.0,
+  "content": "Let $f\\left( x \\right) = 7{\\tan ^8}x + 7{\\tan ^6}x - 3{\\tan ^4}x - 3{\\tan ^2}x$ for all $x \\in \\left( { - {\\pi  \\over 2},{\\pi  \\over 2}} \\right).$ \n<br>Then the correct expression(s) is (are) ",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\int\\limits_0^{\\pi /4} {xf\\left( x \\right)dx = {1 \\over {12}}}$ "
+   },
+   {
+    "id": "B",
+    "text": "$\\int\\limits_0^{\\pi /4} {f\\left( x \\right)dx = 0}$ "
+   },
+   {
+    "id": "C",
+    "text": "$\\int\\limits_0^{\\pi /4} {xf\\left( x \\right)dx = {1 \\over {6}}}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\int\\limits_0^{\\pi /4} {f\\left( x \\right)dx = 1}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$f(x) = 7{\\tan ^8}x + 7{\\tan ^6}x - 3{\\tan ^4}x - 3{\\tan ^2}x\\,\\forall x \\in \\left( {{{ - \\pi } \\over 2},{\\pi  \\over 2}} \\right)$</p>\n<p>$= 7{\\tan ^6}x\\,.\\,{\\sec ^2}x - 3{\\tan ^2}x\\,.\\,{\\sec ^2}x$</p>\n<p>$= (7{\\tan ^6}x - 3{\\tan ^2}x)\\,.\\,{\\sec ^2}x$</p>\n<p>$\\Rightarrow \\int\\limits_0^{\\pi /4} {f(x)dx = \\int\\limits_0^{\\pi /4} {(7{{\\tan }^6}x - 3{{\\tan }^2}x){{\\sec }^2}dx = \\int\\limits_0^1 {(7 + 603{t^2})dt = [{t^7} - {t^3}]_0^1 = 0} } }$</p>\n<p>Also, $I = \\int\\limits_0^{\\pi /4} {xf(x)dx}$</p>\n<p>$= \\left| {x\\,.\\,\\int {(7{{\\tan }^6}x - 3{{\\tan }^2}x){{\\sec }^2}xdx} } \\right|_0^{\\pi /4} - \\int\\limits_0^{\\pi /4} {1\\,.\\,\\int {(7{{\\tan }^6}x - 3{{\\tan }^2}x){{\\sec }^2}x\\,dx} }$</p>\n<p>$= \\left| {x\\,.\\,({{\\tan }^7}x - {{\\tan }^3}x} \\right|_0^{\\pi /4} - \\int\\limits_0^{\\pi /4} {({{\\tan }^7}x - {{\\tan }^3}x)dx}$</p>\n<p>$= 0 - \\int\\limits_0^{\\pi /4} {{{\\tan }^3}x({{\\tan }^4}x - 1)dx}$</p>\n<p>$=  - \\int\\limits_0^{\\pi /4} {{{\\tan }^3}x({{\\tan }^2}x - 1)({{\\sec }^2}x)dx}$</p>\n<p>$=  - \\int\\limits_0^1 {({t^5} - {t^3})dt}$</p>\n<p>$=  - \\left[ {{{{t^6}} \\over 6} - {{{t^4}} \\over 4}} \\right]_0^1 = \\left[ {{1 \\over 4} - {1 \\over 6}} \\right] = {1 \\over {12}}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "bCgTCslTBCnZ2x5h": {
+  "id": "bCgTCslTBCnZ2x5h",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2015-paper-2-offline",
+  "paperTitle": "JEE Advanced 2015 Paper 2 Offline",
+  "year": 2015,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Definite Integration",
+  "chapterId": "definite-integration",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Properties of Definite Integration",
+  "topicId": "properties-of-definite-integration",
+  "concept": "Properties of Definite Integration",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "If $\\alpha  = \\int\\limits_0^1 {\\left( {{e^{9x + 3{{\\tan }^{ - 1}}x}}} \\right)\\left( {{{12 + 9{x^2}} \\over {1 + {x^2}}}} \\right)} dx$ where ${\\tan ^{ - 1}}x$ takes only principal values,  then the value of $\\left( {{{\\log }_e}\\left| {1 + \\alpha } \\right| - {{3\\pi } \\over 4}} \\right)$ is ",
+  "options": [],
+  "correct": [],
+  "answer": "9",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 9
+  },
+  "solution": "<p>$\\alpha  = \\int\\limits_0^1 {{e^{(9x + 3{{\\tan }^{ - 1}}x)}}\\left( {{{12 + 9{x^2}} \\over {1 + {x^2}}}} \\right)dx}$</p>\n<p>Set $9x + 3{\\tan ^{ - 1}}x = t$</p>\n<p>so that ${{dt} \\over {dx}} = 9 + {3 \\over {1 + {x^2}}} = {{12 + 9{x^2}} \\over {1 + {x^2}}}$</p>\n<p>We have, $\\alpha  = \\int\\limits_0^{9 + {{3\\pi } \\over 4}} {{e^t}dt = {e^{9 + {{3\\pi } \\over 4}}} - 1}$</p>\n<p>$\\therefore$ $\\ln \\left| {\\alpha  + 1} \\right| = 9 + {{3\\pi } \\over 4}$</p>\n<p>Thus $\\ln \\left| {\\alpha  + 1} \\right| - {{3\\pi } \\over 4} = 9$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "91VzjPDiWJaZOhlI": {
+  "id": "91VzjPDiWJaZOhlI",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2015-paper-2-offline",
+  "paperTitle": "JEE Advanced 2015 Paper 2 Offline",
+  "year": 2015,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Definite Integration",
+  "chapterId": "definite-integration",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Newton-Lebnitz Rule of Differentiation",
+  "topicId": "newton-lebnitz-rule-of-differentiation",
+  "concept": "Newton-Lebnitz Rule of Differentiation",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 8.0,
+  "negMarks": 4.0,
+  "content": "Let $f'\\left( x \\right) = {{192{x^3}} \\over {2 + {{\\sin }^4}\\,\\pi x}}$ for all $x \\in R\\,\\,$ with $f\\left( {{1 \\over 2}} \\right) = 0$.\n<br>If $m \\le \\int\\limits_{1/2}^1 {f\\left( x \\right)dx \\le M,}$ then the possible values of $m$ and $M$ are ",
+  "options": [
+   {
+    "id": "A",
+    "text": "$m=13,$  $M=24$"
+   },
+   {
+    "id": "B",
+    "text": "$\\,m = {1 \\over 4},M = {1 \\over 2}$ "
+   },
+   {
+    "id": "C",
+    "text": "$m=-11,$ $M=0$"
+   },
+   {
+    "id": "D",
+    "text": "$m=1,$ $M=12$"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>We have, $f'(x) = {{192{x^3}} \\over {2 + {{\\sin }^4}\\pi x}}$</p>\n<p>Given, $f\\left( {{1 \\over 2}} \\right) = 0$ and $m \\le \\int\\limits_{1/2}^1 {f(x)dx \\le m}$</p>\n<p>$\\therefore$ f(x) is increasing in $\\left( {{1 \\over 2},1} \\right)$.</p>\n<p>$\\therefore$ $f'{(x)_{\\max }} = {{192} \\over {24}} = 96$</p>\n<p>$\\Rightarrow 96 = {{f(1) - f(1/2)} \\over {1/2}} \\Rightarrow f(1) = 96 \\times {1 \\over 2} = 48$</p>\n<p>$M = {1 \\over 2} \\times {1 \\over 2} \\times 48 = 12$</p>\n<p>$f'{(x)_{\\min .}} = {{\\left( {{{192} \\over 8}} \\right)} \\over 3} = {{192} \\over {24}}$</p>\n<p>$\\Rightarrow {{192} \\over {24}} = {{f(1) - 0} \\over {(1/2)}} \\Rightarrow f(1) = {{192} \\over {24}} \\times {1 \\over 2}$</p>\n<p>$\\therefore$ $m = {1 \\over 2} \\times {1 \\over 2} \\times {{192} \\over {24}} \\times {1 \\over 2} = 1$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "tniFzBnrrYPjAfta": {
+  "id": "tniFzBnrrYPjAfta",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2015-paper-2-offline",
+  "paperTitle": "JEE Advanced 2015 Paper 2 Offline",
+  "year": 2015,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Vector Algebra",
+  "chapterId": "vector-algebra",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Algebra and Modulus of Vectors",
+  "topicId": "algebra-and-modulus-of-vectors",
+  "concept": "Algebra and Modulus of Vectors",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "Suppose that $\\overrightarrow p ,\\overrightarrow q$ and $\\overrightarrow r$ are three non-coplanar vectors in ${R^3}$. Let the components of a vector $\\overrightarrow s$ along $\\overrightarrow p ,$ $\\overrightarrow q$ and $\\overrightarrow r$ be $4, 3$ and $5,$ respectively. If the components of this vector $\\overrightarrow s$ along $\\left( { - \\overrightarrow p  + \\overrightarrow q  + \\overrightarrow r } \\right),\\left( {\\overrightarrow p  - \\overrightarrow q  + \\overrightarrow r } \\right)$ and $\\left( { - \\overrightarrow p  - \\overrightarrow q  + \\overrightarrow r } \\right)$ are $x, y$ and $z,$ respectively, then the value of $2x+y+z$ is ",
+  "options": [],
+  "correct": [],
+  "answer": "9",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 9
+  },
+  "solution": "<p>Here, $\\overrightarrow s  = 4\\overrightarrow p  + 3\\overrightarrow q  + 5\\overrightarrow r$ ....... (i)</p>\n<p>and $\\overrightarrow s  = ( - \\overrightarrow p  + \\overrightarrow q  + \\overrightarrow r )x + (\\overrightarrow p  - \\overrightarrow q  + \\overrightarrow r )y + ( - \\overrightarrow p  - \\overrightarrow q  + \\overrightarrow r )z$ ...... (ii)</p>\n<p>$\\therefore$ $4\\overrightarrow p  + 3\\overrightarrow q  + 5\\overrightarrow r  = \\overrightarrow p ( - x + y - z) + \\overrightarrow q (x - y - z) + \\overrightarrow r (x + y + z)$</p>\n<p>On comparing both sides, we get</p>\n<p>$- x + y - z = 4$, $x - y - z = 3$ and $x + y + z = 5$</p>\n<p>On solving above equations, we get</p>\n<p>$x = 4$, $y = {9 \\over 2}$, $z = {{ - 7} \\over 2}$</p>\n<p>$\\therefore$ $2x + y + z = 8 + {9 \\over 2} - {7 \\over 2} = 9$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "P0pPS8gq0utqU7AN": {
+  "id": "P0pPS8gq0utqU7AN",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2015-paper-2-offline",
+  "paperTitle": "JEE Advanced 2015 Paper 2 Offline",
+  "year": 2015,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Inverse Trigonometric Functions",
+  "chapterId": "inverse-trigonometric-functions",
+  "chapterGroup": "trigonometry",
+  "unit": "Trigonometry",
+  "topic": "Principal Value of Inverse Trigonometric Functions",
+  "topicId": "principal-value-of-inverse-trigonometric-functions",
+  "concept": "Principal Value of Inverse Trigonometric Functions",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 8.0,
+  "negMarks": 4.0,
+  "content": "If $\\alpha$ $= 3{\\sin ^{ - 1}}\\left( {{6 \\over {11}}} \\right)$ and $\\beta  = 3{\\cos ^{ - 1}}\\left( {{4 \\over 9}} \\right),$ where the inverse trigonimetric functions take only the principal values, then the correct options(s) is (are) ",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\cos \\beta  > 0$ "
+   },
+   {
+    "id": "B",
+    "text": "$\\sin \\beta  < 0$ "
+   },
+   {
+    "id": "C",
+    "text": "$\\cos \\left( {\\alpha  + \\beta } \\right) > 0$ "
+   },
+   {
+    "id": "D",
+    "text": "$\\cos \\alpha  < 0$ "
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Here, $\\alpha  = 3{\\sin ^{ - 1}}\\left( {{6 \\over {11}}} \\right)$</p>\n<p>and $\\beta  = 3{\\cos ^{ - 1}}\\left( {{4 \\over 9}} \\right)$ as ${6 \\over {11}} > {1 \\over 2}$</p>\n<p>$\\Rightarrow {\\sin ^{ - 1}}\\left( {{6 \\over {11}}} \\right) > {\\sin ^{ - 1}}\\left( {{1 \\over 2}} \\right) = {\\pi  \\over 6}$</p>\n<p>$\\therefore$ $\\alpha  = 3{\\sin ^{ - 1}}\\left( {{6 \\over {11}}} \\right) > {\\pi  \\over 2} \\Rightarrow \\cos \\alpha  < 0$</p>\n<p>Now, $\\beta  = 3{\\cos ^{ - 1}}\\left( {{4 \\over 9}} \\right)$</p>\n<p>As ${4 \\over 9} < {1 \\over 2} \\Rightarrow {\\cos ^{ - 1}}\\left( {{4 \\over 9}} \\right) > {\\cos ^{ - 1}}\\left( {{1 \\over 2}} \\right) = {\\pi  \\over 3}$</p>\n<p>$\\therefore$ $\\beta  = 3{\\cos ^{ - 1}}\\left( {{4 \\over 9}} \\right) > \\pi$</p>\n<p>$\\therefore$ $\\cos \\beta  < 0$ and $\\sin \\beta  < 0$</p>\n<p>Now, $\\alpha  + \\beta$ is slightly greater than ${{3\\pi } \\over 2}$.</p>\n<p>$\\therefore$ $\\cos (\\alpha  + \\beta ) > 0$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mrnrnm6UrMvqeV57": {
+  "id": "mrnrnm6UrMvqeV57",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2015-paper-2-offline",
+  "paperTitle": "JEE Advanced 2015 Paper 2 Offline",
+  "year": 2015,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Differentiation",
+  "chapterId": "differentiation",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Methods of Differentiation",
+  "topicId": "methods-of-differentiation",
+  "concept": "Methods of Differentiation",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 8.0,
+  "negMarks": 4.0,
+  "content": "Let $F:R \\to R$ be a thrice differentiable function. Suppose that \n<br>$F\\left( 1 \\right) = 0,F\\left( 3 \\right) =  - 4$ and $F'\\left( x \\right) < 0$ for all $x \\in \\left( {{1 \\over 2},3} \\right).$ Let $f\\left( x \\right) = xF\\left( x \\right)$ for all $x \\in R.$\n<p>The correct statement(s) is (are)</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$f'\\left( 1 \\right) < 0$ "
+   },
+   {
+    "id": "B",
+    "text": "$f\\left( 2 \\right) < 0$ "
+   },
+   {
+    "id": "C",
+    "text": "$f'\\left( x \\right) \\ne 0$ for any $x \\in \\left( {1,3} \\right)$ "
+   },
+   {
+    "id": "D",
+    "text": "$f'\\left( x \\right) = 0$ for some $x \\in \\left( {1,3} \\right)$ "
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Given,</p>\n<p>F(1) = 0, F(3) = 4</p>\n<p>F'(x) < 0 for all x $\\in$(1, 3)</p>\n<p>and f(x) = xF(x)</p>\n<p>Now, f'(x) = F(x) + xF'(x)</p>\n<p>$\\Rightarrow$ f'(1) = F(1) + 1 . F'(1)</p>\n<p>$\\Rightarrow$ f'(1) = 0 + F'(1) ....... (1)</p>\n<p>As F'(x) < 0 for all x $\\in$ (1, 3)</p>\n<p>$\\therefore$ F'(1) < 0</p>\n<p>From (1), we get</p>\n<p>f'(1) = F'(1) < 0</p>\n<p>From Lagrange theorem</p>\n<p>$F'(2) = {{F(3) - F(1)} \\over {3 - 1}}$</p>\n<p>$= {{ - 4 - 0} \\over 2}$</p>\n<p>= $-$2</p>\n<p>As f(x) = xF(x)</p>\n<p>$\\therefore$ f(3) = 3 . F(3) = 3 . ($-$4) = $-$12</p>\n<p>and f(1) = 1 . F(1) = 0</p>\n<p>$\\therefore$ $f'(2) = {{f(3) - f(1)} \\over {3 - 1}}$</p>\n<p>$= {{ - 12} \\over 2} =  - 6$</p>\n<p>As, f'(x) = F(x) + x . F'(x)</p>\n<p>$\\therefore$ f'(2) = F(2) + 2 . F'(2)</p>\n<p>$\\Rightarrow  - 6 = {{f(2)} \\over 2} + 2.\\,( - 2)$</p>\n<p>$\\Rightarrow {{f(2)} \\over 2} =  - 2$</p>\n<p>$\\Rightarrow$ f(2) = $-$4</p>\n<p>$\\therefore$ f(2) < 0</p>\n<p>$f'(x) = {{f(3) - f(1)} \\over {3 - 1}}$ when x $\\in$ (1, 3)</p>\n<p>f(3) = $-$12</p>\n<p>and f(1) = 0</p>\n<p>$\\therefore$ $f'(x) = {{ - 12} \\over 2} =  - 6$</p>\n<p>$\\therefore$ f'(x) $\\ne$ 0 for any x $\\in$(1, 3)</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "KA55ecmZcXrO6Z0d": {
+  "id": "KA55ecmZcXrO6Z0d",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2015-paper-2-offline",
+  "paperTitle": "JEE Advanced 2015 Paper 2 Offline",
+  "year": 2015,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Ellipse",
+  "chapterId": "ellipse",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Tangent to Ellipse",
+  "topicId": "tangent-to-ellipse",
+  "concept": "Tangent to Ellipse",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 8.0,
+  "negMarks": 4.0,
+  "content": "Let ${E_1}$ and ${E_2}$ be two ellipses whose centres are at the origin. The major axes of ${E_1}$ and ${E_2}$ lie along the $x$-axis and the $y$-axis, respectively.  Let $S$ be the circle ${x^2} + {\\left( {y - 1} \\right)^2} = 2$. The straight line $x+y=3$ touches the curves $S$, ${E_1}$ and ${E_2}$ at $P, Q$ and $R$ respectively. Suppose that $PQ = PR = {{2\\sqrt 2 } \\over 3}$. If ${e_1}$ and ${e_2}$ are the eccentricities of ${E_1}$ and ${E_2}$, respectively, then the correct expression(s) is (are) ",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\mathop e\\nolimits_1^2  + \\mathop e\\nolimits_2^2  = {{43} \\over {40}}$ "
+   },
+   {
+    "id": "B",
+    "text": "${e_1}{e_2} = {{\\sqrt 7 } \\over {2\\sqrt {10} }}$ "
+   },
+   {
+    "id": "C",
+    "text": "$\\left| {\\mathop e\\nolimits_1^2  + \\mathop e\\nolimits_2^2 } \\right| = {5 \\over 8}$ "
+   },
+   {
+    "id": "D",
+    "text": "${e_1}{e_2} = {{\\sqrt 3 } \\over 4}$ "
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Here, ${E_1}:{{{x^2}} \\over {{a^2}}} + {{{y^2}} \\over {{b^2}}} = 1,\\,(a > b)$</p>\n<p><img src=\"img/156fbdc1041a0d4e8af8.webp\"></p>\n<p>${E_2}:{{{x^2}} \\over {{c^2}}} + {{{y^2}} \\over {{d^2}}} = 1,\\,(c < d)$</p>\n<p>and $S:{x^2} + {(y - 1)^2} = 2$</p>\n<p>as tangent to $E_{1}$, $E_{2}$ and S is $x + y = 3$.</p>\n<p>Let the point of contact of tangent be $({x_1},{y_1})$ to S.</p>\n<p>$\\therefore$ $x\\,.\\,{x_1} + y\\,.\\,{y_1} - (y + {y_1}) + 1 = 2$</p>\n<p>or $x{x_1} + y{y_1} - y = (1 + {y_1})$, same as $x + y = 3$.</p>\n<p>$\\Rightarrow {{{x_1}} \\over 1} = {{{y_1} - 1} \\over 1} = {{1 + {y_1}} \\over 3}$</p>\n<p>i.e. ${x_1} = 1$ and ${y_1} = 2$</p>\n<p>$\\therefore$ $P = (1,2)$</p>\n<p>Since, $PR = PQ = {{2\\sqrt 2 } \\over 3}$. Thus, by parametric form,</p>\n<p>${{x - 1} \\over { - 1/\\sqrt 2 }} = {{y - 2} \\over {1/\\sqrt 2 }} =  \\pm {{2\\sqrt 2 } \\over 3}$</p>\n<p>$\\Rightarrow \\left( {x = {5 \\over 3},y = {4 \\over 3}} \\right)$</p>\n<p>and $\\left( {x = {1 \\over 3},y = {8 \\over 3}} \\right)$</p>\n<p>$\\therefore$ $Q = \\left( {{5 \\over 3},{4 \\over 3}} \\right)$ and $R = \\left( {{1 \\over 3},{8 \\over 3}} \\right)$</p>\n<p>Now, equation of tangent at Q on ellipse $E_{1}$ is</p>\n<p>${{x\\,.\\,5} \\over {{a^2}\\,.\\,3}} + {{y\\,.\\,4} \\over {{b^2}\\,.\\,3}} = 1$</p>\n<p>On comparing with $x + y = 3$, we get</p>\n<p>${a^2} = 5$ and ${b^2} = 4$</p>\n<p>$\\therefore$ $e_1^2 = 1 - {{{b^2}} \\over {{a^2}}} = 1 - {4 \\over 5} = {1 \\over 5}$ ..... (i)</p>\n<p>Also, equation of tangent at R on ellipse $E_{2}$ is</p>\n<p>${{x\\,.\\,1} \\over {{a^2}\\,.\\,3}} + {{y\\,.\\,8} \\over {{b^2}\\,.\\,3}} = 1$</p>\n<p>On comparing with $x + y = 3$, we get</p>\n<p>${a^2} = 1,\\,{b^2} = 8$</p>\n<p>$\\therefore$ $e_2^2 = 1 - {{{a^2}} \\over {{b^2}}} = 1 - {1 \\over 8} = {7 \\over 8}$ ...... (ii)</p>\n<p>Now, $e_1^2\\,.\\,e_2^2 = {7 \\over {40}} \\Rightarrow {e_1}{e_2} = {{\\sqrt 7 } \\over {2\\sqrt {10} }}$</p>\n<p>and $e_1^2 + e_2^2 = {1 \\over 5} + {7 \\over 8} = {{43} \\over {40}}$</p>\n<p>Also, $\\left| {e_1^2 - e_2^2} \\right| = \\left| {{1 \\over 5} - {7 \\over 8}} \\right| = {{27} \\over {40}}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "7TOdiikCnroqLmoc": {
+  "id": "7TOdiikCnroqLmoc",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2015-paper-2-offline",
+  "paperTitle": "JEE Advanced 2015 Paper 2 Offline",
+  "year": 2015,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Application of Derivatives",
+  "chapterId": "application-of-derivatives",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Mean Value Theorem",
+  "topicId": "mean-value-theorem",
+  "concept": "Mean Value Theorem",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 8.0,
+  "negMarks": 4.0,
+  "content": "Let $f, g :$ $\\left[ { - 1,2} \\right] \\to R$ be continuous functions which are twice differentiable on the interval $(-1, 2)$. Let the values of f and g at the points $-1, 0$ and $2$ be as given in the following table:\n<div style=\"overflow-x: auto; text-align: center\"><style type=\"text/css\"> .tg  {border-collapse:collapse;border-spacing:0;margin: 0 auto;} .tg td{font-family:Arial, sans-serif;font-size:14px;padding:10px 5px;border-style:solid;border-width:1px;overflow:hidden;word-break:normal;border-color:black;} .tg th{font-family:Arial, sans-serif;font-size:14px;font-weight:normal;padding:10px 5px;border-style:solid;border-width:1px;overflow:hidden;word-break:normal;border-color:black;} .tg .tg-s6z2{text-align:center} .tg .tg-baqh{text-align:center;vertical-align:top} .tg .tg-s268{text-align:left}\n</style>\n<table class=\"tg\">   <tbody><tr>     <th class=\"tg-s268\"></th>     <th class=\"tg-s6z2\"><span style=\"font-weight:bold\">X = -1</span></th>     <th class=\"tg-baqh\"><span style=\"font-weight:700\">X = 0</span></th>     <th class=\"tg-s6z2\"><span style=\"font-weight:700\">X = 2</span></th>   </tr>   <tr>     <td class=\"tg-s6z2\">f(x)</td>     <td class=\"tg-s6z2\">3</td>     <td class=\"tg-baqh\">6</td>     <td class=\"tg-s6z2\">0</td>   </tr>   <tr>     <td class=\"tg-baqh\">g(x)</td>     <td class=\"tg-baqh\">0</td>     <td class=\"tg-baqh\">1</td>     <td class=\"tg-baqh\">-1</td>   </tr>\n</tbody></table>\n</div>\n<p>In each of the intervals $(-1, 0)$ and $(0, 2)$ the function $(f-3g)''$ never vanishes. Then the correct statement(s) is (are) </p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$f'\\left( x \\right) - 3g'\\left( x \\right) = 0$ has exactly three solutions in $\\left( { - 1,0} \\right) \\cup \\left( {0,2} \\right)$ "
+   },
+   {
+    "id": "B",
+    "text": "$f'\\left( x \\right) - 3g'\\left( x \\right) = 0$ has exactly  one solution in $(-1, 0)$"
+   },
+   {
+    "id": "C",
+    "text": "$f'\\left( x \\right) - 3g'\\left( x \\right) = 0$ has exactly  one solution in $(0, 2)$ "
+   },
+   {
+    "id": "D",
+    "text": "$f'\\left( x \\right) - 3g'\\left( x \\right) = 0$ has exactly two solutions in $(-1, 0)$ and exactly two solutions in $(0, 2)$"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Let $F(x) = f(x) - 3g(x)$</p>\n<p>$\\therefore$ $F( - 1) = 3$, $F(0) = 3$ and $F(2) = 3$</p>\n<p>So, $F'(x)$ will vanish at least twice in</p>\n<p>$( - 1,0) \\cup (0,2)$.</p>\n<p>$\\because$ $F''(x) > 0$ or $< 0$, $\\forall x \\in ( - 1,0) \\cup (0,2)$</p>\n<p>Hence, $f'(x) - 3g'(x) = 0$ has exactly one solution in $( - 1,0)$ and one solution in $(0,2)$.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "LIVbyG5oGPKMD6Rr": {
+  "id": "LIVbyG5oGPKMD6Rr",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2015-paper-2-offline",
+  "paperTitle": "JEE Advanced 2015 Paper 2 Offline",
+  "year": 2015,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Application of Integration",
+  "chapterId": "application-of-integration",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Area Bounded Between The Curves",
+  "topicId": "area-bounded-between-the-curves",
+  "concept": "Area Bounded Between The Curves",
+  "type": "integer",
+  "difficulty": "hard",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "Let $f:R \\to R$ be a continuous odd function, which vanishes exactly at one point and $f\\left( 1 \\right) = {1 \\over {2.}}$ Suppose that $F\\left( x \\right) = \\int\\limits_{ - 1}^x {f\\left( t \\right)dt}$ for all $x \\in \\,\\,\\left[ { - 1,2} \\right]$ and $G(x)=$ $\\int\\limits_{ - 1}^x {t\\left| {f\\left( {f\\left( t \\right)} \\right)} \\right|} dt$ for all $x \\in \\,\\,\\left[ { - 1,2} \\right].$ If $\\mathop {\\lim }\\limits_{x \\to 1} {{F\\left( x \\right)} \\over {G\\left( x \\right)}} = {1 \\over {14}},$ then the value of $f\\left( {{1 \\over 2}} \\right)$ is ",
+  "options": [],
+  "correct": [],
+  "answer": "7",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 7
+  },
+  "solution": "<p>Here, $\\mathop {\\lim }\\limits_{x \\to 1} {{F(x)} \\over {G(x)}} = {1 \\over {14}}$</p>\n<p>$\\Rightarrow \\mathop {\\lim }\\limits_{x \\to 1} {{F'(x)} \\over {G'(x)}} = {1 \\over {14}}$ [using L' Hospital's rule] ....... (i)</p>\n<p>As $F(x) = \\int_{ - 1}^x {f(t)dt}$</p>\n<p>$\\Rightarrow F'(x) = f(x)$ ...... (ii)</p>\n<p>and $G(x) = \\int_{ - 1}^x {t|f\\{ f(t)\\} |dt}$</p>\n<p>$\\Rightarrow G'(x) = x|f\\{ f(x)\\} |$ ...... (iii)</p>\n<p>$\\therefore$ $\\mathop {\\lim }\\limits_{x \\to 1} {{F(x)} \\over {G(x)}} = \\mathop {\\lim }\\limits_{x \\to 1} {{F'(x)} \\over {G'(x)}} = \\mathop {\\lim }\\limits_{x \\to 1} {{f(x)} \\over {x|f\\{ f(x)\\} |}}$</p>\n<p>$= {{f(1)} \\over {1|f\\{ f(1)\\} |}} = {{1/2} \\over {|f(1/2)|}}$ ....... (iv)</p>\n<p>Given, $\\mathop {\\lim }\\limits_{x \\to 1} {{F(x)} \\over {G(x)}} = {1 \\over {14}}$</p>\n<p>$\\therefore$ ${{{1 \\over 2}} \\over {\\left| {f\\left( {{1 \\over 2}} \\right)} \\right|}} = {1 \\over {14}} \\Rightarrow \\left| {f\\left( {{1 \\over 2}} \\right)} \\right| = 7$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "xyULdbjHjqIvzwMJ": {
+  "id": "xyULdbjHjqIvzwMJ",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2015-paper-2-offline",
+  "paperTitle": "JEE Advanced 2015 Paper 2 Offline",
+  "year": 2015,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Hyperbola",
+  "chapterId": "hyperbola",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Common Tangent",
+  "topicId": "common-tangent",
+  "concept": "Common Tangent",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 8.0,
+  "negMarks": 4.0,
+  "content": "Consider the hyperbola $H:{x^2} - {y^2} = 1$ and a circle $S$ with center $N\\left( {{x_2},0} \\right)$. Suppose that $H$ and $S$ touch each other at a point $P\\left( {{x_1},{y_1}} \\right)$ with ${{x_1} > 1}$ and ${{y_1} > 0}$. The common tangent to $H$ and $S$ at $P$ intersects the $x$-axis at point $M$. If $(l, m)$ is the centroid of the triangle $PMN$, then the correct expressions(s) is(are)",
+  "options": [
+   {
+    "id": "A",
+    "text": "${{dl} \\over {d{x_1}}} = 1 - {1 \\over {3x_1^2}}$ for ${x_1} > 1$ "
+   },
+   {
+    "id": "B",
+    "text": "${{dm} \\over {d{x_1}}} = {{{x_1}} \\over {3\\left( {\\sqrt {x_1^2 - 1} } \\right)}}$ for ${x_1} > 1$  "
+   },
+   {
+    "id": "C",
+    "text": "${{dl} \\over {d{x_1}}} = 1 + {1 \\over {3x_1^2}}$ for ${x_1} > 1$  "
+   },
+   {
+    "id": "D",
+    "text": "${{dm} \\over {d{y_1}}} = {1 \\over 3}$ for ${y_1} > 0$ "
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p><img src=\"img/72f9c284d37cde64cd18.webp\"></p>\n<p>Equation of family of circles touching hyperbola at ($x_{1}$, $y_{1}$) is</p>\n<p>(x $-$ $x_{1}$)^{2} + (y $-$ $y_{1}$)^{2} + $\\lambda$($xx_{1}$ $-$ $yy_{1}$ $-$ 1) =0</p>\n<p>Now, its centre is ($x_{2}$, 0).</p>\n<p>$\\therefore$ $\\left[ {{{ - (\\lambda {x_1} - 2{x_1})} \\over 2},{{ - ( - 2{y_1} - \\lambda {y_1})} \\over 2}} \\right] = ({x_2},0)$</p>\n<p>$\\Rightarrow 2{y_1} + \\lambda {y_1} = 0 \\Rightarrow \\lambda  =  - 2$</p>\n<p>and $2{x_1} - \\lambda x = 2{x_2} \\Rightarrow {x_2} = 2{x_1}$</p>\n<p>$\\therefore$ $P({x_1},\\sqrt {x_1^2 - 1} )$</p>\n<p>and $N({x_2},0) = (2{x_1},0)$</p>\n<p>As tangent intersect X-axis at $M\\left( {{1 \\over x},0} \\right)$.</p>\n<p>Centroid of $\\Delta PWN = (l,m)$</p>\n<p>$\\Rightarrow \\left( {{{3{x_1} + {1 \\over {{x_1}}}} \\over 3},{{{y_1} + 0 + 0} \\over 3}} \\right) = (l,m)$</p>\n<p>$\\Rightarrow l = {{3{x_1} + {1 \\over {{x_1}}}} \\over 3}$</p>\n<p>On differentiating w.r.t. $x_{1}$, we get</p>\n<p>${{dl} \\over {d{x_1}}} = {{3 - {1 \\over {x_1^2}}} \\over 3}$</p>\n<p>$\\Rightarrow {{dl} \\over {d{x_1}}} = 1 - {1 \\over {3x_2^1}}$, for $x_{1}$ > 1</p>\n<p>and $m = {{\\sqrt {x_1^2 - 1} } \\over 3}$</p>\n<p>On differentiating w.r.t. $x_{1}$, we get</p>\n<p>${{dm} \\over {d{x_1}}} = {{2{x_1}} \\over {2 \\times 3\\sqrt {x_1^2 - 1} }} = {{{x_1}} \\over {3\\sqrt {x_1^2 - 1} }}$, for $x_{1}$ > 1</p>\n<p>Also, $m = {{{y_1}} \\over 3}$</p>\n<p>On differentiating w.r.t. $y_{1}$, we get</p>\n<p>${{dm} \\over {d{y_1}}} = {1 \\over 3}$, for $y_{1}$ > 0</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "cLzfL9rDRAggJu3U": {
+  "id": "cLzfL9rDRAggJu3U",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2015-paper-2-offline",
+  "paperTitle": "JEE Advanced 2015 Paper 2 Offline",
+  "year": 2015,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Definite Integration",
+  "chapterId": "definite-integration",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Properties of Definite Integration",
+  "topicId": "properties-of-definite-integration",
+  "concept": "Properties of Definite Integration",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 8.0,
+  "negMarks": 4.0,
+  "content": "The option(s) with the values of a and $L$ that satisfy the following equation is (are)  ${{\\int\\limits_0^{4\\pi } {{e^t}\\left( {{{\\sin }^6}at + {{\\cos }^4}at} \\right)dt} } \\over {\\int\\limits_0^\\pi  {{e^t}\\left( {{{\\sin }^6}at + {{\\cos }^4}at} \\right)dt} }} = L?$",
+  "options": [
+   {
+    "id": "A",
+    "text": "$a = 2,L = {{{e^{4\\pi }} - 1} \\over {{e^\\pi } - 1}}$ "
+   },
+   {
+    "id": "B",
+    "text": "$a = 2,L = {{{e^{4\\pi }} + 1} \\over {{e^\\pi } + 1}}$ "
+   },
+   {
+    "id": "C",
+    "text": "$a = 4,L = {{{e^{4\\pi }} - 1} \\over {{e^\\pi } - 1}}$ "
+   },
+   {
+    "id": "D",
+    "text": "$a = 4,L = {{{e^{4\\pi }} + 1} \\over {{e^\\pi } + 1}}$ "
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Let ${I_1} = \\int_0^{4\\pi } {{e^t}({{\\sin }^6}at + {{\\cos }^6}at)dt}$</p>\n<p>$= \\int_0^\\pi  {{e^t}({{\\sin }^6}at + {{\\cos }^6}at)dt + \\int_\\pi ^{2\\pi } {{e^t}({{\\sin }^6}at + {{\\cos }^6}at)dt + \\int_{2\\pi }^{3\\pi } {{e^t}({{\\sin }^6}at + {{\\cos }^6}at)dt + \\int_{3\\pi }^{4\\pi } {{e^t}({{\\sin }^6}at + {{\\cos }^6}at)dt} } } }$</p>\n<p>$\\therefore$ ${I_1} = {I_2} + {I_3} + {I_4} + {I_5}$ ...... (i)</p>\n<p>Now, ${I_3} = \\int_\\pi ^{2\\pi } {{e^t}({{\\sin }^6}at + {{\\cos }^6}at)dt}$</p>\n<p>Put $t = \\pi  + t \\Rightarrow dt = dt$</p>\n<p>$\\therefore$ ${I_3} = \\int_0^\\pi  {{e^{\\pi  + t}}.\\,({{\\sin }^6}at + {{\\cos }^6}at)dt}$</p>\n<p>$= {e^t}\\,.\\,{I_2}$ ..... (ii)</p>\n<p>Now, ${I_4} = \\int_{2\\pi }^{3\\pi } {{e^t}({{\\sin }^6}at + {{\\cos }^6}at)dt}$</p>\n<p>Put $t = 2\\pi  + t \\Rightarrow dt = dt$</p>\n<p>$\\therefore$ ${I_4} = \\int_0^\\pi  {{e^{t + 2\\pi }}({{\\sin }^6}at + {{\\cos }^6}at)dt}$</p>\n<p>$= {e^{2\\pi }}.{I_2}$ ...... (iii)</p>\n<p>and ${I_5} = \\int_{3\\pi }^{4\\pi } {{e^t}({{\\sin }^6}at + {{\\cos }^6}at)dt}$</p>\n<p>Put $t = 3\\pi  + t$</p>\n<p>$\\therefore$ ${I_5} = \\int_0^\\pi  {{e^{3\\pi  + t}}({{\\sin }^6}at + {{\\cos }^6}at)dt}$</p>\n<p>$= {e^{3\\pi }}.\\,{I_2}$ ...... (iv)</p>\n<p>From Eqs. (i), (ii), (iii) and (iv), we get</p>\n<p>${I_1} = {I_2} + {e^\\pi }.\\,{I_2} + {e^{2\\pi }}.\\,{I_2} + {e^{3\\pi }}.\\,{I_2}$</p>\n<p>$= (1 + {e^\\pi } + {e^{2\\pi }} + {e^{3\\pi }}){I_2}$</p>\n<p>$\\therefore$ $L = {{\\int_0^{4\\pi } {{e^t}({{\\sin }^6}at + {{\\cos }^6}at)dt} } \\over {\\int_0^\\pi  {{e^t}({{\\sin }^6}at + {{\\cos }^6}at)dt} }}$</p>\n<p>$= (1 + {e^\\pi } + {e^{2\\pi }} + {e^{3\\pi }})$</p>\n<p>$= {{1.\\,({e^{4\\pi }} - 1)} \\over {{e^\\pi } - 1}}$ for $a \\in R$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "5dqLVJm6mJiogZs1": {
+  "id": "5dqLVJm6mJiogZs1",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2015-paper-2-offline",
+  "paperTitle": "JEE Advanced 2015 Paper 2 Offline",
+  "year": 2015,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Application of Integration",
+  "chapterId": "application-of-integration",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Area Bounded Between The Curves",
+  "topicId": "area-bounded-between-the-curves",
+  "concept": "Area Bounded Between The Curves",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 8.0,
+  "negMarks": 4.0,
+  "content": "Let $F:R \\to R$ be a thrice differentiable function. Suppose that \n<br>$F\\left( 1 \\right) = 0,F\\left( 3 \\right) =  - 4$ and $F\\left( x \\right) < 0$ for all $x \\in \\left( {{1 \\over 2},3} \\right).$ Let $f\\left( x \\right) = xF\\left( x \\right)$ for all $x \\in R.$\n<p>If $\\int_1^3 {{x^2}F'\\left( x \\right)dx =  - 12}$ and $\\int_1^3 {{x^3}F''\\left( x \\right)dx = 40,}$ then the correct expression(s) is (are)</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$9f'\\left( 3 \\right) + f'\\left( 1 \\right) - 32 = 0$ "
+   },
+   {
+    "id": "B",
+    "text": "$\\int_1^3 {f\\left( x \\right)dx = 12}$ "
+   },
+   {
+    "id": "C",
+    "text": "$9f'\\left( 3 \\right) - f'\\left( 1 \\right) + 32 = 0$"
+   },
+   {
+    "id": "D",
+    "text": "$\\int_1^3 {f\\left( x \\right)dx = -12}$"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Given, $\\int_1^3 {{x^2}F'(x)dx =  - 12}$</p>\n<p>$\\Rightarrow [{x^2}F(x)]_1^3 - \\int_1^3 {2x\\,.\\,F(x)dx =  - 12}$</p>\n<p>$\\Rightarrow 9F(3) - F(1) - 2\\int_1^3 {f(x)dx =  - 12}$</p>  [$\\because$ $xF(x) = f(x)$ given]</p>\n<p>$\\Rightarrow  - 36 - 0 - 2\\int_1^3 {f(x)dx =  - 12}$</p>\n<p>$\\therefore$ $\\int_1^3 {f(x)dx =  - 12}$</p>\n<p>and $\\int_1^3 {{x^3}F''(x)dx = 40}$</p>\n<p>$\\Rightarrow [{x^3}F'(x)]_1^3 - \\int_1^3 {3{x^2}F'(x)dx = 40}$</p>\n<p>$\\Rightarrow [{x^2}(xF'(x)]_1^3 - 3 \\times ( - 12) = 40$</p>\n<p>$\\Rightarrow \\{ {x^2}\\,.\\,[f'(x) - F(x)]\\} _1^3 = 4$</p>\n<p>$\\Rightarrow 9[f'(3) - F(3)] - [f'(1) - F(1)] = 4$</p>\n<p>$\\Rightarrow 9[f'(3) + 4] - [f'(1) - 0] = 4$</p>\n<p>$\\Rightarrow 9f'(3) - f'(1) =  - 32$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ }
+}

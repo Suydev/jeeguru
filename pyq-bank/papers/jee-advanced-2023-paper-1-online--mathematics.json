@@ -1,0 +1,824 @@
+{
+ "liinz89y": {
+  "id": "liinz89y",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2023-paper-1-online",
+  "paperTitle": "JEE Advanced 2023 Paper 1 Online",
+  "year": 2023,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Probability",
+  "chapterId": "probability",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Permutation and Combination Based Problem",
+  "topicId": "permutation-and-combination-based-problem",
+  "concept": "Permutation and Combination Based Problem",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let $X=\\left\\{(x, y) \\in \\mathbb{Z} \\times \\mathbb{Z}: \\frac{x^2}{8}+\\frac{y^2}{20}<1\\right.$ and $\\left.y^2<5 x\\right\\}$. Three distinct points $P, Q$ and $R$ are randomly chosen from $X$. Then the probability that $P, Q$ and $R$ form a triangle whose area is a positive integer, is :",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{71}{220}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{73}{220}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{79}{220}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{83}{220}$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "$\\frac{x^2}{8}+\\frac{y^2}{20}<1 \\text { and } y^2<5 x$\n\n<br><br>Let $ \\frac{x^2}{8}+\\frac{y^2}{20}=1$ ........(1)\n<br><br>and $y^2=5 x$ .........(2)\n<br><br>On solving (1) and (2), we get\n<br><br>$\\begin{aligned} & \\frac{x^2}{8}+\\frac{5 x}{20}=1 \\\\\\\\ & \\frac{x^2}{8}+\\frac{x}{4}=1 \\end{aligned}$\n<br><br>$\\begin{aligned}  x^2+2 x  =8 \\\\\\\\ \\Rightarrow  x^2+2 x-8  =0 \\\\ \\\\\\Rightarrow  (x+4)(x-2)  =0 \\\\\\\\ \\Rightarrow  x  =-4, 2 \\\\\\\\ \\Rightarrow x  =2(-4 \\text { is not possible }) \\\\\\\\ \\Rightarrow y^2  =10 \\\\\\\\ \\Rightarrow  y  = \\pm \\sqrt{10}\\end{aligned}$\n<br><br><img src=\"img/e6d05a46ce7dd961a701.webp\">\n<br>$\\begin{aligned} X=\\{(1,1),(1,0),(1,-1),(1,2),(1,-2),(2,1),(2-1), \\\\ (2,3),(2,3),(2,-3),(2,-2),(2,2),(2,0)\\}\\end{aligned}$\n<br><br>Let $S$ be the sample space and $E$ be the event $n(S)={ }^{12} C_3$\n<br><br>For E :\n<br><br>Selecting 3 points in which 2 points are either or $\\mathrm{x}=1$ and $ \\mathrm{x}=2$ but distance between them is even.\n<br><br>Triangles with base 2 :\n<br><br>$=3 \\times 7+5 \\times 5=46$\n\n<br><br>Triangles with base 4 :\n<br><br>$=1 \\times 7+3 \\times 5=22$\n\n<br><br>Triangles with base 6 :\n<br><br>$=1 \\times 5=5$\n<br><br>$P(E)=\\frac{46+22+5}{{ }^{12} C_3}=\\frac{73}{220}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "liio6ji6": {
+  "id": "liio6ji6",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2023-paper-1-online",
+  "paperTitle": "JEE Advanced 2023 Paper 1 Online",
+  "year": 2023,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Complex Numbers",
+  "chapterId": "complex-numbers",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Algebra of Complex Numbers",
+  "topicId": "algebra-of-complex-numbers",
+  "concept": "Algebra of Complex Numbers",
+  "type": "integer",
+  "difficulty": "hard",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "Let $A=\\left\\{\\frac{1967+1686 i \\sin \\theta}{7-3 i \\cos \\theta}: \\theta \\in \\mathbb{R}\\right\\}$. If $A$ contains exactly one positive integer $n$, then the value of $n$ is",
+  "options": [],
+  "correct": [],
+  "answer": "281",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 281
+  },
+  "solution": "$\\begin{aligned} & A=\\frac{1967+1686 i \\sin \\theta}{7-3 i \\cos \\theta} \\\\\\\\ & =\\frac{281(7+6 i \\sin \\theta)}{7-3 i \\cos \\theta} \\times \\frac{7+3 i \\cos \\theta}{7+3 i \\cos \\theta} \\\\\\\\ & =\\frac{281(49-18 \\sin \\theta \\cos \\theta+i(21 \\cos \\theta+42 \\sin \\theta))}{49+9 \\cos ^2 \\theta} \\end{aligned}$\n<br/><br/>For positive integer\n<br/><br/>$\\begin{aligned} & \\operatorname{Im}(A)=0 \\\\\\\\ & 21 \\cos \\theta+42 \\sin \\theta=0 \\\\\\\\ & \\tan \\theta=\\frac{-1}{2} ; \\sin 2 \\theta=\\frac{-4}{5}, \\cos ^2 \\theta=\\frac{4}{5} \\end{aligned}$\n<br/><br/>$\\begin{aligned} & \\operatorname{Re}(\\mathrm{A})=\\frac{281(49-9 \\sin 2 \\theta)}{49+9 \\cos ^2 \\theta} \\\\\\\\ & =\\frac{281\\left(49-9 \\times \\frac{-4}{5}\\right)}{49+9 \\times \\frac{4}{5}}=281(+ \\text { ve integer }) \\end{aligned}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "liip37im": {
+  "id": "liip37im",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2023-paper-1-online",
+  "paperTitle": "JEE Advanced 2023 Paper 1 Online",
+  "year": 2023,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Complex Numbers",
+  "chapterId": "complex-numbers",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Modulus of Complex Numbers",
+  "topicId": "modulus-of-complex-numbers",
+  "concept": "Modulus of Complex Numbers",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let $z$ be a complex number satisfying $|z|^3+2 z^2+4 \\bar{z}-8=0$, where $\\bar{z}$ denotes the complex conjugate of $z$. Let the imaginary part of $z$ be nonzero.<br/><br/> Match each entry in <b>List-I</b> to the correct entries in <b>List-II</b>.<br/><br/>\n<style type=\"text/css\"> .tg  {border-collapse:collapse;border-spacing:0;width:100%} .tg td{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;   overflow:hidden;padding:10px 5px;word-break:normal;} .tg th{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;   font-weight:normal;overflow:hidden;padding:10px 5px;word-break:normal;} .tg .tg-1wig{font-weight:bold;text-align:left;vertical-align:top} .tg .tg-0lax{text-align:left;vertical-align:top}\n</style>\n<table class=\"tg\">\n<thead>   <tr>     <th class=\"tg-1wig\">List - I</th>     <th class=\"tg-1wig\">List - II</th>   </tr>\n</thead>\n<tbody>   <tr>     <td class=\"tg-0lax\">(P) $|z|^2$ is equal to</td>     <td class=\"tg-0lax\">(1) 12</td>   </tr>   <tr>     <td class=\"tg-0lax\">(Q) $|z-\\bar{z}|^2$ is equal to</td>     <td class=\"tg-0lax\">(2) 4</td>   </tr>   <tr>     <td class=\"tg-0lax\">(R) $|z|^2+|z+\\bar{z}|^2$ is equal to</td>     <td class=\"tg-0lax\">(3) 8</td>   </tr>   <tr>     <td class=\"tg-0lax\">(S) $|z+1|^2$ is equal to</td>     <td class=\"tg-0lax\">(4) 10</td>   </tr>   <tr>     <td class=\"tg-0lax\"></td>     <td class=\"tg-0lax\">(5) 7</td>   </tr>\n</tbody>\n</table><br/> The correct option is:",
+  "options": [
+   {
+    "id": "A",
+    "text": "$(P) \\rightarrow(1) \\quad(Q) \\rightarrow(3) \\quad(R) \\rightarrow(5) \\quad(S) \\rightarrow(4)$"
+   },
+   {
+    "id": "B",
+    "text": "$(P) \\rightarrow(2) \\quad(Q) \\rightarrow(1) \\quad(R) \\rightarrow(3) \\quad(S) \\rightarrow(5)$"
+   },
+   {
+    "id": "C",
+    "text": "$(P) \\rightarrow(2) \\quad(Q) \\rightarrow(4) \\quad(R) \\rightarrow(5) \\quad(S) \\rightarrow(1)$"
+   },
+   {
+    "id": "D",
+    "text": "$(P) \\rightarrow(2) \\quad(Q) \\rightarrow(3) \\quad(R) \\rightarrow(5) \\quad(S) \\rightarrow(4)$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "$\\because|z|^3+2 z^2+4 \\bar{z}-8=0$ .........(1)\n<br/><br/>Take conjugate both sides\n<br/><br/>$\\Rightarrow|\\mathrm{z}|^3+2 \\overline{\\mathrm{z}}^2+4 \\mathrm{z}-8=0$ ........(2)\n<br/><br/>$\\begin{aligned} & \\text { By }(1)-(2) \\\\\\\\ & \\Rightarrow 2\\left(\\mathrm{z}^2-\\bar{z}^2\\right)+4(\\bar{z}-\\mathrm{z})=0 \\\\\\\\ & \\Rightarrow \\mathrm{z}+\\overline{\\mathrm{z}}=2 \\\\\\\\ & \\Rightarrow|\\mathrm{z}+\\overline{\\mathrm{z}}|=2 \\end{aligned}$\n<br/><br/>Let $z=x+i y$\n<br/><br/>$\\therefore \\mathrm{x}=1 \\quad \\therefore \\mathrm{z}=1+\\mathrm{iy}$\n<br/><br/>Put in (1)\n<br/><br/>$\\begin{aligned} & \\Rightarrow\\left(1+y^2\\right)^{3 / 2}+2\\left(1-y^2+2 i y\\right)+4(1-i y)-8=0 \\\\\\\\ & \\Rightarrow\\left(1+y^2\\right)^{3 / 2}=2\\left(1+y^2\\right) \\\\\\\\ & \\Rightarrow \\sqrt{1+y^2}=2=|z| \\end{aligned}$\n<br/><br/>Also $\\mathrm{y}= \\pm \\sqrt{3}$\n<br/><br/>$\\begin{aligned} & \\therefore \\mathrm{z}=1 \\pm \\mathrm{i} \\sqrt{3} \\\\\\\\ & \\Rightarrow \\mathrm{z}-\\overline{\\mathrm{z}}= \\pm 2 \\mathrm{i} \\sqrt{3} \\\\\\\\ & \\Rightarrow|\\mathrm{z}-\\overline{\\mathrm{z}}|=2 \\sqrt{3} \\\\\\\\ & \\Rightarrow|\\mathrm{z}-\\overline{\\mathrm{z}}|^2=12 \\\\\\\\ & \\text { Now } \\mathrm{z}+1=2+\\mathrm{i} \\sqrt{3} \\\\\\\\ & |\\mathrm{z}+1|^2=4+3=7 \\\\\\\\ & \\therefore \\mathrm{P} \\rightarrow 2 ; \\mathrm{Q} \\rightarrow 1 ; \\mathrm{R} \\rightarrow 3 ; \\mathrm{S} \\rightarrow 5 \\\\\\\\ & \\therefore \\text { Option }[\\mathrm{B}] \\text { is correct. } \\end{aligned}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "liioywtl": {
+  "id": "liioywtl",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2023-paper-1-online",
+  "paperTitle": "JEE Advanced 2023 Paper 1 Online",
+  "year": 2023,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "3D Geometry",
+  "chapterId": "3d-geometry",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Lines and Plane",
+  "topicId": "lines-and-plane",
+  "concept": "Lines and Plane",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let $\\ell_1$ and $\\ell_2$ be the lines $\\vec{r}_1=\\lambda(\\hat{i}+\\hat{j}+\\hat{k})$ and $\\vec{r}_2=(\\hat{j}-\\hat{k})+\\mu(\\hat{i}+\\hat{k})$, respectively. Let $X$ be the set of all the planes $H$ that contain the line $\\ell_1$. For a plane $H$, let $d(H)$ denote the smallest possible distance between the points of $\\ell_2$ and $H$. Let $H_0$ be a plane in $X$ for which $d\\left(H_0\\right)$ is the maximum value of $d(H)$ as $H$ varies over all planes in $X$.<br/><br/> Match each entry in <b>List-I</b> to the correct entries in <b>List-II</b>.<br/><br/>\n<style type=\"text/css\"> .tg  {border-collapse:collapse;border-spacing:0;width:100%} .tg td{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;   overflow:hidden;padding:10px 5px;word-break:normal;} .tg th{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;   font-weight:normal;overflow:hidden;padding:10px 5px;word-break:normal;} .tg .tg-1wig{font-weight:bold;text-align:left;vertical-align:top} .tg .tg-0lax{text-align:left;vertical-align:top}\n</style>\n<table class=\"tg\">\n<thead>   <tr>     <th class=\"tg-1wig\">List - I</th>     <th class=\"tg-1wig\">List - II</th>   </tr>\n</thead>\n<tbody>   <tr>     <td class=\"tg-0lax\">(P) The value of $d\\left(H_0\\right)$ is</td>     <td class=\"tg-0lax\">(1) $\\sqrt{3}$</td>   </tr>   <tr>     <td class=\"tg-0lax\">(Q) The distance of the point $(0,1,2)$ from $H_0$ is</td>     <td class=\"tg-0lax\">(2) $\\frac{1}{\\sqrt{3}}$</td>   </tr>   <tr>     <td class=\"tg-0lax\">(R) The distance of origin from $H_0$ is</td>     <td class=\"tg-0lax\">(3) 0</td>   </tr>   <tr>     <td class=\"tg-0lax\">(S) The distance of origin from the point of intersection of planes $y=z, x=1$ and $H_0$ is</td>     <td class=\"tg-0lax\">(4) $\\sqrt{2}$</td>   </tr>   <tr>     <td class=\"tg-0lax\"></td>     <td class=\"tg-0lax\">(5) $\\frac{1}{\\sqrt{2}}$</td>   </tr>\n</tbody>\n</table><br/> The correct option is: ",
+  "options": [
+   {
+    "id": "A",
+    "text": "$(P) \\rightarrow(2) \\quad(Q) \\rightarrow(4) \\quad(R) \\rightarrow(5) \\quad(S) \\rightarrow(1)$"
+   },
+   {
+    "id": "B",
+    "text": "$(P) \\rightarrow(5) \\quad(Q) \\rightarrow(4) \\quad(R) \\rightarrow(3) \\quad(S) \\rightarrow(1)$"
+   },
+   {
+    "id": "C",
+    "text": "$(P) \\rightarrow(2) \\quad(Q) \\rightarrow(1) \\quad(R) \\rightarrow(3) \\quad(S) \\rightarrow(2)$"
+   },
+   {
+    "id": "D",
+    "text": "$(P) \\rightarrow(5) \\quad(Q) \\rightarrow(1) \\quad(R) \\rightarrow(4) \\quad(S) \\rightarrow(2)$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "$\\begin{aligned} & l_1:  \\vec{r}=\\lambda(\\hat{i}+\\hat{j}+\\hat{k}) \\\\\\\\ & l_2: \\vec{r}=\\hat{j}-\\hat{k}+\\mu(\\hat{i}+\\hat{k}) \\\\ & \\end{aligned}$\n<br>For plane\n<br><br>$d(H)=$ Smallest possible distance between the points of $l_2$ and Plane.\n<br><br>$d\\left(H_0\\right)=$ Maximum value of $d(H)$\n<br><br>For $d\\left(H_0\\right)$\n<br><br><img src=\"img/80f98d7a2bab3f114364.webp\">\n<br><br>$l_2$ is Parallel to plane containing $l_1$\n<br><br>Equation of plane\n<br><br>$a(x)+b y+c z=0$\n<br><br>$\\because$ It contain $\\mathrm{l}_1$\n<br><br>$\\therefore \\mathrm{a}+\\mathrm{b}+\\mathrm{c}=0$ ..........(1)\n\n<br><br>For largest possible distance between plane (1) and $\\mathrm{l}_2$ the line $\\mathrm{l}_2$ must be parallel to plane (1)\n<br><br>$\\therefore \\mathrm{a}+\\mathrm{c}=0$ .........(2)\n<br><br>By (1) and (2) $a=-c, b=0$\n<br><br>$\\therefore$ Equation of plane $x-z=0$\n<br><br>(P) $ d\\left(H_0\\right)=P M=\\left|\\frac{0-(-1)}{\\sqrt{1+1}}\\right|=\\frac{1}{\\sqrt{2}}$\n<br><br>(Q) Distance from $(0,1,2)$\n<br><br>$=\\left|\\frac{0-2}{\\sqrt{2}}\\right|=\\sqrt{2}$\n<br><br>(R) Distance from origin $(0,0,0)$\n<br><br>$=\\left|\\frac{0}{\\sqrt{2}}\\right|=0$\n<br><br>(S) Point of Intersection,\n<br><br>$x-z=0$\n<br><br>and\n<br><br>$\\begin{aligned} & x=1, y=z \\\\\\\\ & \\therefore x=1=z=y \\end{aligned}$\n<br><br>$\\therefore$ Point of intersection $(1,1,1)$ Distance from origin\n<br><br>$=\\sqrt{1^2+1^2+1^2}=\\sqrt{3}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "liinqxk5": {
+  "id": "liinqxk5",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2023-paper-1-online",
+  "paperTitle": "JEE Advanced 2023 Paper 1 Online",
+  "year": 2023,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Functions",
+  "chapterId": "functions",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Classification of Functions",
+  "topicId": "classification-of-functions",
+  "concept": "Classification of Functions",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let $S=(0,1) \\cup(1,2) \\cup(3,4)$ and $T=\\{0,1,2,3\\}$. Then which of the following statements is(are) true?",
+  "options": [
+   {
+    "id": "A",
+    "text": "There are infinitely many functions from $S$ to $T$"
+   },
+   {
+    "id": "B",
+    "text": "There are infinitely many strictly increasing functions from $S$ to $T$"
+   },
+   {
+    "id": "C",
+    "text": "The number of continuous functions from $S$ to $T$ is at most 120"
+   },
+   {
+    "id": "D",
+    "text": "Every continuous function from $S$ to $T$ is differentiable"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "$S=(0,1) \\cup(1,2) \\cup(3,4) \\text { and } T=\\{0,1,2,3\\} \\text {. }$\n\n<br/><br/>Let domain and co-domain of a function $y=f(x)$ are $S$ and $T$ respectively.\n<br/><br/>(A) There are infinitely many elements in domain and four elements in co-domain.\n<br/><br/>$\\Rightarrow$ There are infinitely many functions from $S$ to $T$.\n<br/><br/>$\\Rightarrow$ Option $(A)$ is correct\n<br/><br/>(B) If number of elements in domain is greater than number of elements in co-domain, then number of strictly increasing function is zero.\n<br/><br/>$\\Rightarrow$ Option (B) is incorrect\n<br/><br/>(C) Maximum number of continuous functions = $4 \\times 4 \\times 4=64$\n<br/><br/>(Every subset $(0,1),(1,2),(3,4)$ has four choices)\n<br/><br/>$\\because 64 < 120 \\Rightarrow$ option (C) is correct.\n<br/><br/>(D) For every point at which $f(x)$ is continuous, $f(x)=0$\n<br/><br/>$\\Rightarrow$ Every continuous function from $S$ to $T$ is differentiable.\n<br/><br/>Option (D) is correct.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "liintl29": {
+  "id": "liintl29",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2023-paper-1-online",
+  "paperTitle": "JEE Advanced 2023 Paper 1 Online",
+  "year": 2023,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Functions",
+  "chapterId": "functions",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Functional Equations",
+  "topicId": "functional-equations",
+  "concept": "Functional Equations",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let $f:[0,1] \\rightarrow[0,1]$ be the function defined by $f(x)=\\frac{x^3}{3}-x^2+\\frac{5}{9} x+\\frac{17}{36}$. Consider the square region $S=[0,1] \\times[0,1]$. Let $G=\\{(x, y) \\in S: y>f(x)\\}$ be called the green region and $R=\\{(x, y) \\in S: y < f(x)\\}$ be called the red region. Let $L_h=\\{(x, h) \\in S: x \\in[0,1]\\}$ be the horizontal line drawn at a height $h \\in[0,1]$. Then which of the following statements is(are) true?",
+  "options": [
+   {
+    "id": "A",
+    "text": "There exists an $h \\in\\left[\\frac{1}{4}, \\frac{2}{3}\\right]$ such that the area of the green region above the line $L_h$ equals the area of the green region below the line $L_h$"
+   },
+   {
+    "id": "B",
+    "text": "There exists an $h \\in\\left[\\frac{1}{4}, \\frac{2}{3}\\right]$ such that the area of the red region above the line $L_h$ equals the area of the red region below the line $L_h$"
+   },
+   {
+    "id": "C",
+    "text": "There exists an $h \\in\\left[\\frac{1}{4}, \\frac{2}{3}\\right]$ such that the area of the green region above the line $L_h$ equals the area of the red region below the line $L_h$"
+   },
+   {
+    "id": "D",
+    "text": "There exists an $h \\in\\left[\\frac{1}{4}, \\frac{2}{3}\\right]$ such that the area of the red region above the line $L_h$ equals the area of the green region below the line $L_k$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "$\\begin{aligned} \\text { Given } f:[0,1] & \\rightarrow[0,1] \\\\\\\\ f(x) & =\\frac{x^3}{3}-x^2+\\frac{5}{9} x+\\frac{17}{36} \\\\\\\\ f^{\\prime}(x) & =\\frac{3 x^2}{3}-2 x+\\frac{5}{9}\\end{aligned}$\n<br><br>$\\begin{aligned} & \\quad f^{\\prime}(x)=0 \\\\\\\\ & 9 x^2-18 x+5=0 \\\\\\\\ & \\Rightarrow 9 x^2-15 x-3 x+5=0 \\\\\\\\ & \\Rightarrow 3 x(3 x-5)-1(3 x-5)=0 \\\\\\\\ & \\Rightarrow(3 x-5)(3 x-1)=0 \\\\\\\\ & \\Rightarrow x=\\frac{1}{3} \\text { or } \\frac{5}{3} \\\\\\\\ & f^{\\prime \\prime}(x)=2 x-2 \\\\\\\\ & f^{\\prime \\prime}\\left(\\frac{1}{3}\\right)=\\frac{2}{3}-2<0 \\text { point of maxima }\\end{aligned}$\n<br><br><img src=\"img/c77573354685f074ef05.webp\">\n<br>$\\begin{aligned} \\text { Area }_{\\text {red }} & =\\int_0^1 f(x) d x \\\\\\\\ & =\\left[\\frac{x^4}{12}-\\frac{x^3}{3}+\\frac{5 x^2}{18}+\\frac{17 x}{36}\\right]_0^1 \\\\\\\\ & =\\frac{1}{12}-\\frac{1}{3}+\\frac{5}{18}+\\frac{17}{36} \\\\\\\\ & =\\frac{3-12+10+17}{36} \\\\\\\\ & =\\frac{18}{36}=\\frac{1}{2}=0.5 \\\\\\\\ \\therefore (\\text { Area })_{\\text {green }} & =1-\\frac{1}{2}=0.5\\end{aligned}$\n<br><br>(A) $1-h=h-\\frac{1}{2} \\Rightarrow h=\\frac{3}{4}, \\frac{3}{4}>\\frac{2}{3}$ option (A) is incorrect\n<br><br>(B) $h=\\frac{1}{2}-h \\Rightarrow h=\\frac{1}{4} \\Rightarrow$ option (B) is correct.\n<br><br>(C) $\\int\\limits_0^1 f(x) d x=\\frac{1}{2}, \\int\\limits_0^1 \\frac{1}{2} d x=\\frac{1}{2} \\Rightarrow \\int\\limits_0^1\\left(f(x)-\\frac{1}{2}\\right) d x=0$\n<br><br>$\\Rightarrow h=\\frac{1}{2} \\Rightarrow$ option (C) is correct.\n<br><br>(D) $\\because$ Option (C) is correct $\\Rightarrow$ option (D) is also correct.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "liio06lw": {
+  "id": "liio06lw",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2023-paper-1-online",
+  "paperTitle": "JEE Advanced 2023 Paper 1 Online",
+  "year": 2023,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Parabola",
+  "chapterId": "parabola",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Normal to Parabola",
+  "topicId": "normal-to-parabola",
+  "concept": "Normal to Parabola",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let $P$ be a point on the parabola $y^2=4 a x$, where $a>0$. The normal to the parabola at $P$ meets the $x$-axis at a point $Q$. The area of the triangle $P F Q$, where $F$ is the focus of the parabola, is 120 . If the slope $m$ of the normal and $a$ are both positive integers, then the pair $(a, m)$ is",
+  "options": [
+   {
+    "id": "A",
+    "text": "$(2,3)$"
+   },
+   {
+    "id": "B",
+    "text": "$(1,3)$"
+   },
+   {
+    "id": "C",
+    "text": "$(2,4)$"
+   },
+   {
+    "id": "D",
+    "text": "$(3,4)$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<img src=\"img/5ef86098134622b75068.webp\">\n<br><br>$y^2=4 a x$\n\n<br><br>Equation of normal\n<br><br>$y=m x-2 a m-a m^3$\n\n<br><br>Point of contact\n<br><br>$P\\left(a m^2,-2 a m\\right)$\n<br><br>and Point $Q\\left(2 a+a m^2, 0\\right)$\n<br><br>Area of \n<br><br>$\\begin{aligned} \\triangle P F Q & =\\frac{1}{2} \\times\\left|a+a m^2\\right||-2 a m| \\\\\\\\ 120 & =a^2\\left(1+m^2\\right) m \\\\\\\\ a & =2, m=3\\end{aligned}$\n<br><br>Satisfies the equation $(1)$, hence $(2,3)$ will be the correct answer.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "liio632r": {
+  "id": "liio632r",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2023-paper-1-online",
+  "paperTitle": "JEE Advanced 2023 Paper 1 Online",
+  "year": 2023,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Sequences and Series",
+  "chapterId": "sequences-and-series",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Summation of Series",
+  "topicId": "summation-of-series",
+  "concept": "Summation of Series",
+  "type": "integer",
+  "difficulty": "hard",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "Let $7 \\overbrace{5 \\cdots 5}^r 7$ denote the $(r+2)$ digit number where the first and the last digits are 7 and the remaining $r$ digits are 5 . Consider the sum $S=77+757+7557+\\cdots+7 \\overbrace{5 \\cdots 5}^{98}7$. If $S=\\frac{7 \\overbrace{5 \\cdots 5}^{99}7+m}{n}$, where $m$ and $n$ are natural numbers less than 3000 , then the value of $m+n$ is",
+  "options": [],
+  "correct": [],
+  "answer": "1219",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 1219
+  },
+  "solution": "$S=77+757+7557+\\cdots+ 7\\overbrace{5 \\cdots 5}^{98}7$\n<br/><br/>$\\begin{aligned} & =7\\left(10+10^2+\\ldots+10^{99}\\right)+50(1+11+\\ldots+\\overbrace{111 \\ldots 1}^{98})+7 \\times 99 \\\\\\\\ & =70\\left(\\frac{10^{99}-1}{9}\\right)+\\frac{50}{9}\\left[(10-1)+\\left(10^2-1\\right)+\\ldots+\\left(10^{98}-1\\right)\\right]+7 \\times 99 \\end{aligned}$\n<br/><br/>$\\begin{aligned} & =70\\left(\\frac{10^{99}-1}{9}\\right)+\\frac{50}{9}\\left[10\\left(\\frac{10^{98}-1}{9}\\right)-98\\right]+7 \\times 99 \\\\\\\\ & =\\frac{7 \\times 10^{100}}{9}-\\frac{70}{9}+\\frac{50}{9}\\left[\\frac{10^{99}-1-9}{9}-98\\right]+7 \\times 99 \\end{aligned}$\n<br/><br/>$\\begin{aligned} & =\\frac{7 \\times 10^{100}}{9}-\\frac{70}{9}+\\frac{50}{9}[\\overbrace{111 \\ldots 1}^{99}-99]+7 \\times 99 \\\\\\\\ & =\\frac{7 \\times 10^{100}-70+\\overbrace{555 \\ldots 50}^{99}}{9}-550+693 \\end{aligned}$\n<br/><br/>$\\begin{aligned} & =\\frac{7 \\overbrace{555 \\ldots 5}^{99}-70+143 \\times 9}{9} \\\\\\\\ & =\\frac{7 \\overbrace{55 \\ldots 5}^{99}+1210}{9} \\end{aligned}$\n<br/><br/>$\\therefore$ $m+n=1219$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "liiolj1f": {
+  "id": "liiolj1f",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2023-paper-1-online",
+  "paperTitle": "JEE Advanced 2023 Paper 1 Online",
+  "year": 2023,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Matrices and Determinants",
+  "chapterId": "matrices-and-determinants",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Solutions of System of Linear Equations in Two or Three Variables using Determinants and Matrices",
+  "topicId": "solutions-of-system-of-linear-equations-in-two-or-three-variables-using-determinants-and-matrices",
+  "concept": "Solutions of System of Linear Equations in Two or Three Variables using Determinants and Matrices",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let $\\alpha, \\beta$ and $\\gamma$ be real numbers. Consider the following system of linear equations<br/><br/> $\\begin{aligned} & x+2 y+z=7 \\\\\\\\ & x+\\alpha z=11 \\\\\\\\ & 2 x-3 y+\\beta z=\\gamma \\end{aligned}$<br/><br/> Match each entry in <b>List-I</b> to the correct entries in <b>List-II</b>.<br/><br/>\n<style type=\"text/css\"> .tg  {border-collapse:collapse;border-spacing:0;width:100%} .tg td{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;   overflow:hidden;padding:10px 5px;word-break:normal;} .tg th{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;   font-weight:normal;overflow:hidden;padding:10px 5px;word-break:normal;} .tg .tg-1wig{font-weight:bold;text-align:left;vertical-align:top} .tg .tg-0lax{text-align:left;vertical-align:top}\n</style>\n<table class=\"tg\">\n<thead>   <tr>     <th class=\"tg-1wig\">List - I</th>     <th class=\"tg-1wig\">List - II</th>   </tr>\n</thead>\n<tbody>   <tr>     <td class=\"tg-0lax\">(P) If $\\beta=\\frac{1}{2}(7 \\alpha-3)$ and $\\gamma=28$, then the system has</td>     <td class=\"tg-0lax\">(1) a unique solution</td>   </tr>   <tr>     <td class=\"tg-0lax\">(Q) If $\\beta=\\frac{1}{2}(7 \\alpha-3)$ and $\\gamma \\neq 28$, then the system has</td>     <td class=\"tg-0lax\">(2) no solution </td>   </tr>   <tr>     <td class=\"tg-0lax\">(R) If $\\beta \\neq \\frac{1}{2}(7 \\alpha-3)$ where $\\alpha=1$ and $\\gamma \\neq 28$, then the system has</td>     <td class=\"tg-0lax\">(3) infinitely many solutions </td>   </tr>   <tr>     <td class=\"tg-0lax\">(S) If $\\beta \\neq \\frac{1}{2}(7 \\alpha-3)$ where $\\alpha=1$ and $\\gamma=28$, then the system has</td>     <td class=\"tg-0lax\">(4) $x=11, y=-2$ and $z=0$ as a solution </td>   </tr>   <tr>     <td class=\"tg-0lax\"></td>     <td class=\"tg-0lax\">(5) $x=-15, y=4$ and $z=0$ as a solution</td>   </tr>\n</tbody>\n</table><br/> The correct option is:",
+  "options": [
+   {
+    "id": "A",
+    "text": "$(P) \\rightarrow(3) ~~ (Q) \\rightarrow(2) ~~(R) \\rightarrow(1)~~ (S) \\rightarrow(4)$"
+   },
+   {
+    "id": "B",
+    "text": "$(P) \\rightarrow(3) ~~(Q) \\rightarrow(2) ~~(R) \\rightarrow(5)~~ (S) \\rightarrow(4)$"
+   },
+   {
+    "id": "C",
+    "text": "$(P) \\rightarrow(2)~~  (Q) \\rightarrow(1) ~~ (R) \\rightarrow(4) ~~ (S) \\rightarrow(5)$"
+   },
+   {
+    "id": "D",
+    "text": "$(P) \\rightarrow(2) ~~ (Q) \\rightarrow(1) ~~  (R) \\rightarrow(1) ~~ (S) \\rightarrow(3)$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Given \n<br/><br/>$\\begin{gathered}x+2 y+z=7 \\\\\\\\ x+\\alpha z=11 \\\\\\\\ 2 x-3 y+\\beta z=\\gamma\\end{gathered}$\n<br/><br/>Using Cramer's rule\n<br/><br/>$\\begin{aligned} \\Delta & =\\left|\\begin{array}{ccc} 1 & 2 & 1 \\\\ 1 & 0 & \\alpha \\\\ 2 & -3 & \\beta \\end{array}\\right| \\\\\\\\ & =1(3 \\alpha)-2(\\beta-2 \\alpha)+1(-3) \\\\\\\\ & =3 \\alpha-2 \\beta+4 \\alpha-3 \\\\\\\\ & =7 \\alpha-2 \\beta-3 \\end{aligned}$\n<br/><br/>$\\begin{aligned} \\Delta_x & =\\left|\\begin{array}{ccc}7 & 2 & 1 \\\\ 11 & 0 & \\alpha \\\\ \\gamma & -3 & \\beta\\end{array}\\right| \\\\\\\\ & =7(3 \\alpha)-2(11 \\beta-\\gamma \\alpha)+1(-33) \\\\\\\\ & =21 \\alpha-22 \\beta+22 \\gamma-33\\end{aligned}$\n<br/><br/>$\\begin{aligned} \\Delta_y & =\\left|\\begin{array}{ccc}1 & 7 & 1 \\\\ 1 & 11 & \\alpha \\\\ 2 & \\gamma & \\beta\\end{array}\\right| \\\\\\\\ & =1(11 \\beta-\\alpha \\gamma)-7(\\beta-2 \\alpha)+1(\\gamma-22) \\\\\\\\ & =11 \\beta-\\alpha \\gamma-7 \\beta+14 \\alpha+\\gamma-22 \\\\\\\\ & =14 \\alpha+4 \\beta+\\gamma-\\alpha \\gamma-22\\end{aligned}$\n<br/><br/>$\\begin{aligned} \\Delta_z & =\\left|\\begin{array}{ccc}1 & 2 & 7 \\\\ 1 & 0 & 11 \\\\ 2 & -3 & \\gamma\\end{array}\\right| \\\\\\\\ & =1(33)-2(\\gamma-22)+7(-3) \\\\\\\\ & =33-2 \\gamma+44-21 \\\\\\\\ & =-2 \\gamma+56\\end{aligned}$\n<br/><br/>For unique solution $\\Delta \\neq 0$\n<br/><br/>For infinite solution\n<br/><br/>$\\Delta=\\Delta x=\\Delta y=\\Delta z=0$\n\n<br/><br/>For no solution $\\Delta=0$ and atleast one in $\\Delta x, \\Delta y, \\Delta z$ is non zero.\n<br/><br/>$\\Delta=0$\n<br/><br/>$\\Rightarrow \\beta=\\frac{1}{2}(7 \\alpha-3)$\n<br/><br/>(P) $ \\beta=\\frac{1}{2}(7 \\alpha-3)$ and $\\gamma=28$\n<br/><br/>then $ \\Delta=0, \\Delta x=\\Delta y=\\Delta z=0$\n<br/><br/>$\\therefore$ Infinite solution\n<br/><br/>(Q) $ \\beta=\\frac{1}{2}(7 \\alpha-3)$ and $\\gamma \\neq 28$\n<br/><br/>$\\therefore \\Delta=0$ and $\\Delta_2 \\neq 0$\n<br/><br/>$\\Rightarrow$ No solution.\n<br/><br/>$\\begin{aligned} & \\text { (R) } \\beta \\neq \\frac{1}{2}(7 \\alpha-3), \\alpha=1, \\gamma \\neq 28 \\\\\\\\ & \\Rightarrow \\Delta \\neq 0=\\text { unique solution } \\\\\\\\ & \\begin{aligned} & \\text { (S) } \\beta \\neq \\frac{1}{2}(7 \\alpha-3), \\alpha=1, \\gamma=28 \\\\\\\\ & \\therefore \\Delta \\neq 0, \\Delta=4-2 \\beta \\\\\\\\ & \\Delta x=44-22 \\beta \\\\\\\\ & \\Delta y=4 \\beta-8 \\\\\\\\ & \\Delta z=0 \\end{aligned} \\end{aligned}$\n<br/><br/>$\\therefore x=11, y=-2, z=0$ is the solution.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "liinwwjq": {
+  "id": "liinwwjq",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2023-paper-1-online",
+  "paperTitle": "JEE Advanced 2023 Paper 1 Online",
+  "year": 2023,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Definite Integration",
+  "chapterId": "definite-integration",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Properties of Definite Integration",
+  "topicId": "properties-of-definite-integration",
+  "concept": "Properties of Definite Integration",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let $f:(0,1) \\rightarrow \\mathbb{R}$ be the function defined as $f(x)=\\sqrt{n}$ if $x \\in\\left[\\frac{1}{n+1}, \\frac{1}{n}\\right)$ where $n \\in \\mathbb{N}$. Let $g:(0,1) \\rightarrow \\mathbb{R}$ be a function such that $\\int\\limits_{x^2}^x \\sqrt{\\frac{1-t}{t}} d t < g(x) < 2 \\sqrt{x}$ for all $x \\in(0,1)$.  Then $\\lim\\limits_{x \\rightarrow 0} f(x) g(x)$ ",
+  "options": [
+   {
+    "id": "A",
+    "text": " does NOT exist"
+   },
+   {
+    "id": "B",
+    "text": " is equal to 1"
+   },
+   {
+    "id": "C",
+    "text": "is equal to 2"
+   },
+   {
+    "id": "D",
+    "text": "is equal to 3"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "$\\begin{aligned} & f:(0,1) \\rightarrow R, \\\\\\\\ & f(x)=\\sqrt{n}, x \\in\\left[\\frac{1}{n+1}, \\frac{1}{n}\\right), n \\in N\\end{aligned}$\n<br/><br/>$g:(0,1) \\rightarrow R$ where\n<br/><br/>$\\int_{x^2}^x \\sqrt{\\frac{1-t}{t}} d t < g(x) < 2 \\sqrt{x}, x \\in(0,1)$\n<br/><br/>Now (According to the question)\n<br/><br/>$\\begin{aligned} & \\lim _{x \\rightarrow \\infty} f(x) \\cdot g(x) \\\\\\\\ & \\Rightarrow \\text { Put } x=\\frac{1}{n} \\\\\\\\ & \\lim _{n \\rightarrow \\infty} f\\left(\\frac{1}{n}\\right) g\\left(\\frac{1}{n}\\right) \\end{aligned}$\n<br/><br/>$\\begin{aligned} \\lim _{n \\rightarrow \\infty} \\sqrt{n-1} \\int_{\\frac{1}{n^2}}^{\\frac{1}{n}} \\sqrt{\\frac{1-t}{t} d t} \\leq \\lim _{n \\rightarrow \\infty} & f\\left(\\frac{1}{n}\\right) g\\left(\\frac{1}{n}\\right)  \\leq \\lim _{n \\rightarrow \\infty} \\sqrt{n}-1 \\frac{2}{\\sqrt{n}}\\end{aligned}$\n<br/><br/>$\\Rightarrow \\lim\\limits_{n \\rightarrow \\infty} \\frac{\\int_{\\frac{1}{n^2}}^{\\frac{1}{n}} \\sqrt{\\frac{1-t}{t}} d t}{\\frac{1}{\\sqrt{n-1}}} \\leq \\lim\\limits_{n \\rightarrow \\infty} f\\left(\\frac{1}{n}\\right) g\\left(\\frac{1}{n}\\right) \\leq 2$\n<br/><br/>$\\begin{gathered}\\Rightarrow \\frac{\\lim\\limits_{n \\rightarrow \\infty} \\frac{-1}{n^2} \\sqrt{n-1}+\\frac{2}{n^3} \\sqrt{n^2-1}}{\\frac{1}{2(n-1)^{\\frac{3}{2}}}} \\leq \\lim _{n \\rightarrow \\infty} f\\left(\\frac{1}{n}\\right) g\\left(\\frac{1}{n}\\right) \\leq 2\\end{gathered}$\n<br/><br/>$\\begin{aligned} & \\therefore \\lim _{n \\rightarrow \\infty} \\frac{2(n-1)^2}{n^2}-\\frac{4(n-1)^{\\frac{3}{2}} \\sqrt{n^2-1}}{n^3}=2 \\\\\\\\ & \\therefore \\lim _{n \\rightarrow \\infty} f\\left(\\frac{1}{n}\\right) g\\left(\\frac{1}{n}\\right)=2 \\text { (Using Sandwich Theorem) }\\end{aligned}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "liio87eq": {
+  "id": "liio87eq",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2023-paper-1-online",
+  "paperTitle": "JEE Advanced 2023 Paper 1 Online",
+  "year": 2023,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Mathematical Induction and Binomial Theorem",
+  "chapterId": "mathematical-induction-and-binomial-theorem",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Problems Based on Binomial Co-Efficient and Collection of Binomial Co-Efficient",
+  "topicId": "problems-based-on-binomial-co-efficient-and-collection-of-binomial-co-efficient",
+  "concept": "Problems Based on Binomial Co-Efficient and Collection of Binomial Co-Efficient",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "Let $a$ and $b$ be two nonzero real numbers. If the coefficient of $x^5$ in the expansion of $\\left(a x^2+\\frac{70}{27 b x}\\right)^4$ is equal to the coefficient of $x^{-5}$ in the expansion of $\\left(a x-\\frac{1}{b x^2}\\right)^7$, then the value of $2 b$ is :",
+  "options": [],
+  "correct": [],
+  "answer": "3",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 3
+  },
+  "solution": "$\\begin{aligned} & \\mathrm{T}_{\\mathrm{r}+1}={ }^4 \\mathrm{C}_{\\mathrm{r}}\\left(\\mathrm{a} \\cdot \\mathrm{x}^2\\right)^{4-\\mathrm{r}} \\cdot\\left(\\frac{70}{27 \\mathrm{bx}}\\right)^{\\mathrm{r}} \\\\\\\\ & ={ }^4 \\mathrm{C}_{\\mathrm{r}} \\cdot \\mathrm{a}^{4-\\mathrm{r}} \\cdot \\frac{70^{\\mathrm{r}}}{(27 b)^{\\mathrm{r}}} \\cdot x^{8-3 \\mathrm{r}} \\end{aligned}$\n<br/><br/>$\\begin{aligned} & \\text { here } 8-3 r=5 \\\\\\\\ & 8-5=3 r \\Rightarrow r=1 \\\\\\\\ & \\therefore \\text { coeff. }=4 \\cdot a^3 \\cdot \\frac{70}{27 b} \\end{aligned}$\n<br/><br/>$\\begin{aligned} & \\mathrm{T}_{\\mathrm{r}+1}={ }^7 \\mathrm{C}_{\\mathrm{r}}(\\mathrm{ax})^{7-\\mathrm{r}}\\left(\\frac{-1}{\\mathrm{bx}^2}\\right)^{\\mathrm{r}} \\\\\\\\ & ={ }^7 \\mathrm{C}_{\\mathrm{r}} \\cdot a^{7-\\mathrm{r}}\\left(\\frac{-1}{\\mathrm{~b}}\\right)^{\\mathrm{r}} \\cdot \\mathrm{x}^{7-3 \\mathrm{r}} \\\\\\\\ & 7-3 \\mathrm{r}=-5 \\Rightarrow 12=3 \\mathrm{r} \\Rightarrow \\mathrm{r}=4 \\end{aligned}$\n<br/><br/>$\\begin{aligned} & \\text { now } \\frac{35 \\mathrm{a}^3}{\\mathrm{~b}^4}=\\frac{280 \\mathrm{a}^3}{27 \\mathrm{~b}} \\\\\\\\ & \\mathrm{~b}^3=\\frac{35 \\times 27}{280}=\\mathrm{b}=\\frac{3}{2} \\Rightarrow 2 \\mathrm{~b}=3 \\end{aligned}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "liio7lda": {
+  "id": "liio7lda",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2023-paper-1-online",
+  "paperTitle": "JEE Advanced 2023 Paper 1 Online",
+  "year": 2023,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Vector Algebra",
+  "chapterId": "vector-algebra",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Scalar and Vector Triple Product",
+  "topicId": "scalar-and-vector-triple-product",
+  "concept": "Scalar and Vector Triple Product",
+  "type": "integer",
+  "difficulty": "hard",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "Let $P$ be the plane $\\sqrt{3} x+2 y+3 z=16$ and let $S=\\left\\{\\alpha \\hat{i}+\\beta \\hat{j}+\\gamma \\hat{k}: \\alpha^2+\\beta^2+\\gamma^2=1\\right.$ and the distance of $(\\alpha, \\beta, \\gamma)$ from the plane $P$ is $\\left.\\frac{7}{2}\\right\\}$. Let $\\vec{u}, \\vec{v}$ and $\\vec{w}$ be three distinct vectors in $S$ such that $|\\vec{u}-\\vec{v}|=|\\vec{v}-\\vec{w}|=|\\vec{w}-\\vec{u}|$. Let $V$ be the volume of the parallelepiped determined by vectors $\\vec{u}, \\vec{v}$ and $\\vec{w}$. Then the value of $\\frac{80}{\\sqrt{3}} V$ is :",
+  "options": [],
+  "correct": [],
+  "answer": "45",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 45
+  },
+  "solution": "$\\begin{aligned} & P: \\sqrt{3} x+2 y+3 z=16 \\\\\\\\ & \\qquad S=\\left\\{\\alpha \\hat{\\imath}+\\beta \\hat{j}+\\gamma \\hat{k}: \\alpha^2+\\beta^2+\\gamma^2=1,\\right.  \\left.\\quad d_p=\\frac{7}{2}\\right\\} \\\\\\\\ & \\because|\\vec{u}-\\vec{v}|=|\\vec{v}-\\vec{w}|=|\\vec{w}-\\vec{u}| .............. (1)\\end{aligned}$\n<br><br>$\\vec{u}, \\vec{v}, \\vec{w}$ are elements of set $S$ and in set $S$ magnitude of vector is 1\n<br><br>$\\therefore \\vec{u}, \\vec{v}, \\vec{w}$ are unit vectors and by equation (1) we can system $\\vec{u}, \\vec{v}, \\vec{w}$ are equally inclined and vertices of equilateral triangle also lying on a circle which is intersection of sphere $|\\vec{r}|=1$\n<br><br>Distance from origin to $P$,\n<br><br>$d=\\frac{|-16|}{\\sqrt{3+4+9}}=\\frac{16}{4}=4$\n<br><br>$\\therefore$ Plane containing $\\hat{u}, \\hat{v}, \\hat{w}$ are at a distance <br><br>$4-\\frac{7}{2}=\\frac{1}{2}$ from origin and Parallel to $\\sqrt{3 x}+2 y+3 z$ $=16$.\n<br><br>$\\therefore$ Equation of the plane is\n<br><br>$\\begin{array}{rlrl}  & \\sqrt{3 x}+2 y+3 z & =\\gamma \\\\\\\\ & \\therefore  \\frac{1}{2} =\\left|\\frac{\\gamma}{4}\\right| \\\\\\\\ & \\Rightarrow \\gamma = \\pm 2 \\\\\\\\ & \\sqrt{3 x}+2 y+3 z  =2 \\end{array}$\n<br><br>Equation of sphere $x^2+y^2+z^2=1$\n<br><br>$\\therefore$ Radius or circle\n<br><br><img src=\"img/1486754df6adaebb9182.webp\">\n<br><br>$\\begin{aligned} r & =\\sqrt{1-\\frac{1}{4}}=\\frac{\\sqrt{3}}{2} \\\\\\\\ \\text { then } \\quad \\frac{a}{2} & =\\frac{\\sqrt{3}}{2} \\cos 30^{\\circ} \\\\\\\\ a & =\\sqrt{3} \\times \\frac{\\sqrt{3}}{2}=\\frac{3}{2}\\end{aligned}$\n<br><br><img src=\"img/713676249bf23748c609.webp\">\n<br><br>$\\therefore$ Area or triangle\n<br><br>$=\\frac{\\sqrt{3}}{2} a^2=\\frac{\\sqrt{3}}{2} \\times \\frac{9}{4}=\\frac{9 \\sqrt{3}}{16}$\n<br><br>$\\therefore$ Volume of Parallelepiped\n<br><br>$\\begin{aligned} & =2 \\times \\frac{1}{2} \\times \\frac{9 \\sqrt{3}}{16} \\\\\\\\ V & =\\frac{9 \\sqrt{3}}{16} \\end{aligned}$\n<br><br>$\\therefore$ Volume of Parallelepiped\n<br><br>$\\begin{aligned} = & 2 \\times \\frac{1}{2} \\times \\frac{9 \\sqrt{3}}{16} \\\\\\\\ V & =\\frac{9 \\sqrt{3}}{16} \\end{aligned}$\n<br><br>$\\therefore  \\frac{80 \\mathrm{~V}}{\\sqrt{3}}=\\frac{80}{\\sqrt{3}} \\times \\frac{9 \\sqrt{3}}{16}=45$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "liio1fc3": {
+  "id": "liio1fc3",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2023-paper-1-online",
+  "paperTitle": "JEE Advanced 2023 Paper 1 Online",
+  "year": 2023,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Inverse Trigonometric Functions",
+  "chapterId": "inverse-trigonometric-functions",
+  "chapterGroup": "trigonometry",
+  "unit": "Trigonometry",
+  "topic": "Properties of Inverse Trigonometric Functions",
+  "topicId": "properties-of-inverse-trigonometric-functions",
+  "concept": "Properties of Inverse Trigonometric Functions",
+  "type": "integer",
+  "difficulty": "hard",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "Let $\\tan ^{-1}(x) \\in\\left(-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right)$, for $x \\in \\mathbb{R}$. Then the number of real solutions of the equation $\\sqrt{1+\\cos (2 x)}=\\sqrt{2} \\tan ^{-1}(\\tan x)$ in the set $\\left(-\\frac{3 \\pi}{2},-\\frac{\\pi}{2}\\right) \\cup\\left(-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right) \\cup\\left(\\frac{\\pi}{2}, \\frac{3 \\pi}{2}\\right)$ is equal to :",
+  "options": [],
+  "correct": [],
+  "answer": "3",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 3
+  },
+  "solution": "$\\sqrt{1+\\cos 2 x}=\\sqrt{2} \\tan ^{-1}(\\tan x)$\n<br><br>$\\begin{aligned} & \\Rightarrow \\sqrt{2 \\cos ^2 x}=\\sqrt{2} \\tan ^{-1} \\tan x \\\\\\\\ & \\Rightarrow \\sqrt{2}|\\cos x|=\\sqrt{2} \\tan ^{-1} \\tan x \\\\\\\\ & \\Rightarrow |\\cos x|=\\tan ^{-1} \\tan x\\end{aligned}$\n<br><br><img src=\"img/0cd09b39efdb0b7bc6ac.webp\">\n<br><br>Number of solution $=3$.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "liins5l0": {
+  "id": "liins5l0",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2023-paper-1-online",
+  "paperTitle": "JEE Advanced 2023 Paper 1 Online",
+  "year": 2023,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Ellipse",
+  "chapterId": "ellipse",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Common Tangent",
+  "topicId": "common-tangent",
+  "concept": "Common Tangent",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let $T_1$ and $T_2$ be two distinct common tangents to the ellipse $E: \\frac{x^2}{6}+\\frac{y^2}{3}=1$ and the parabola $P: y^2=12 x$. Suppose that the tangent $T_1$ touches $P$ and $E$ at the points $A_1$ and $A_2$, respectively and the tangent $T_2$ touches $P$ and $E$ at the points $A_4$ and $A_3$, respectively. Then which of the following statements is(are) true?",
+  "options": [
+   {
+    "id": "A",
+    "text": "The area of the quadrilateral $A_1 A_2 A_3 A_4$ is 35 square units"
+   },
+   {
+    "id": "B",
+    "text": "The area of the quadrilateral $A_1 A_2 A_3 A_4$ is 36 square units"
+   },
+   {
+    "id": "C",
+    "text": "The tangents $T_1$ and $T_2$ meet the $x$-axis at the point $(-3,0)$"
+   },
+   {
+    "id": "D",
+    "text": "The tangents $T_1$ and $T_2$ meet the $x$-axis at the point $(-6,0)$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "$\\begin{aligned} & E: \\frac{x^2}{6}+\\frac{y^2}{3}=1 \\text {, Tangent : } y=m_1 x \\pm \\sqrt{6 m_1^2+3} \\\\\\\\ & P: y^2=12 x, \\text { Tangent: } y=m_2 x+\\frac{3}{m_2} \\end{aligned}$\n\n<br><br>For common tangent\n<br><br>$\\begin{aligned} & m=m_1=m_2, \\pm \\sqrt{6 m_1^2+3}=\\frac{3}{m_2} \\\\\\\\ & \\Rightarrow m= \\pm 1 \\end{aligned}$\n<br><br>$\\Rightarrow$ Equation of common tangents $y=x+3$ and $y=-x-3$ point of contact for parabola is $\\left(\\frac{a}{m^2}, \\frac{2 a}{m}\\right)$\n<br><br>$\\Rightarrow A_1 \\equiv(3,6), \\quad A_4(3-6)$\n\n<br><br>Let $A_2\\left(x_1, y_1\\right) \\Rightarrow$ tangent to $E$ is $\\frac{x x_1}{6}+\\frac{y y_1}{3}=1$\n<br><br>$A_3$ is mirror image of $A_2$ in $x$-axis $\\Rightarrow A_3(-2,-1)$\n<br><br><img src=\"img/6c280a1decfa72625269.webp\">\n<br>Intersection point of $T_1=0$ and $T_2=0$ is $(-3,0)$\n<br><br>Area of quadrilateral $A_1 A_2 A_3 A_4=\\frac{1}{2}(12+2) \\times 5=35$ square units",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "liio2n1o": {
+  "id": "liio2n1o",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2023-paper-1-online",
+  "paperTitle": "JEE Advanced 2023 Paper 1 Online",
+  "year": 2023,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Application of Integration",
+  "chapterId": "application-of-integration",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Area Bounded Between The Curves",
+  "topicId": "area-bounded-between-the-curves",
+  "concept": "Area Bounded Between The Curves",
+  "type": "integer",
+  "difficulty": "hard",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "Let $n \\geq 2$ be a natural number and $f:[0,1] \\rightarrow \\mathbb{R}$ be the function defined by<br/><br/> $f(x)= \\begin{cases}n(1-2 n x) & \\text { if } 0 \\leq x \\leq \\frac{1}{2 n} \\\\\\\\ 2 n(2 n x-1) & \\text { if } \\frac{1}{2 n} \\leq x \\leq \\frac{3}{4 n} \\\\\\\\ 4 n(1-n x) & \\text { if } \\frac{3}{4 n} \\leq x \\leq \\frac{1}{n} \\\\\\\\ \\frac{n}{n-1}(n x-1) & \\text { if } \\frac{1}{n} \\leq x \\leq 1\\end{cases}$<br/><br/> If $n$ is such that the area of the region bounded by the curves $x=0, x=1, y=0$ and $y=f(x)$ is 4 , then the maximum value of the function $f$ is :",
+  "options": [],
+  "correct": [],
+  "answer": "8",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 8
+  },
+  "solution": "$f(x)$ is decreasing in $\\left[0, \\frac{1}{2 n}\\right]$ \n<br><br>increasing in $\\left[\\frac{1}{2 n}, \\frac{3}{4 n}\\right]$ \n<br><br>decreasing in $\\left[\\frac{3}{4 n}, \\frac{1}{n}\\right]$ \n<br><br>increasing in $\\left[\\frac{1}{n}, 1\\right]$\n<br><br><img src=\"img/054174f0bdc19fab7851.webp\">\n<br><br>$\\begin{aligned} \\text { Area } & =\\frac{1}{2} \\times \\frac{1}{2 n} \\times n+\\frac{1}{2} \\times \\frac{1}{2 n} \\times n+\\frac{1}{2} \\times\\left(1-\\frac{1}{n}\\right) \\times n \\\\\\\\ 4 & =\\frac{1}{4}+\\frac{1}{4}+\\frac{n-1}{2} \\\\\\\\ 4 & =\\frac{1}{2}+\\frac{n-1}{2} \\\\\\\\ 4 & =\\frac{n}{2} \\\\\\\\ n & =8\\end{aligned}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "liiotjh9": {
+  "id": "liiotjh9",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2023-paper-1-online",
+  "paperTitle": "JEE Advanced 2023 Paper 1 Online",
+  "year": 2023,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Statistics",
+  "chapterId": "statistics",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Calculation of Standard Deviation, Variance and Mean Deviation of Grouped and Ungrouped Data",
+  "topicId": "calculation-of-standard-deviation-variance-and-mean-deviation-of-grouped-and-ungrouped-data",
+  "concept": "Calculation of Standard Deviation, Variance and Mean Deviation of Grouped and Ungrouped Data",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Consider the given data with frequency distribution<br/><br/> $\\begin{array}{ccccccc} x_i & 3 & 8 & 11 & 10 & 5 & 4 \\\\ f_i & 5 & 2 & 3 & 2 & 4 & 4 \\end{array}$<br/><br/> Match each entry in <b>List-I</b> to the correct entries in <b>List-II</b>.<br/><br/>\n<style type=\"text/css\"> .tg  {border-collapse:collapse;border-spacing:0;width:100%} .tg td{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;   overflow:hidden;padding:10px 5px;word-break:normal;} .tg th{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;   font-weight:normal;overflow:hidden;padding:10px 5px;word-break:normal;} .tg .tg-1wig{font-weight:bold;text-align:left;vertical-align:top} .tg .tg-0lax{text-align:left;vertical-align:top}\n</style>\n<table class=\"tg\">\n<thead>   <tr>     <th class=\"tg-1wig\">List - I</th>     <th class=\"tg-1wig\">List - II</th>   </tr>\n</thead>\n<tbody>   <tr>     <td class=\"tg-0lax\">(P) The mean of the above data is</td>     <td class=\"tg-0lax\">(1) 2.5</td>   </tr>   <tr>     <td class=\"tg-0lax\">(Q) The median of the above data is</td>     <td class=\"tg-0lax\">(2) 5</td>   </tr>   <tr>     <td class=\"tg-0lax\">(R) The mean deviation about the mean of the above data is</td>     <td class=\"tg-0lax\">(3) 6</td>   </tr>   <tr>     <td class=\"tg-0lax\">(S) The mean deviation about the median of the above data is</td>     <td class=\"tg-0lax\">(4) 2.7</td>   </tr>   <tr>     <td class=\"tg-0lax\"></td>     <td class=\"tg-0lax\">(5) 2.4</td>   </tr>\n</tbody>\n</table><br/> The correct option is: ",
+  "options": [
+   {
+    "id": "A",
+    "text": "$(P) \\rightarrow(3) ~~ (Q) \\rightarrow(2) ~~ (R) \\rightarrow(4) ~~ (S) \\rightarrow(5)$"
+   },
+   {
+    "id": "B",
+    "text": "$(P) \\rightarrow(3) ~~ (Q) \\rightarrow(2) ~~ (R) \\rightarrow(1) ~~ (S) \\rightarrow(5)$"
+   },
+   {
+    "id": "C",
+    "text": "$(P) \\rightarrow(2) ~~ (Q) \\rightarrow(3) ~~ (R) \\rightarrow(4) ~~ (S) \\rightarrow(1) $"
+   },
+   {
+    "id": "D",
+    "text": "$(P) \\rightarrow(3) ~~ (Q) \\rightarrow(3) ~~ (R) \\rightarrow(5) ~~ (S) \\rightarrow(5)$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "$\\begin{array}{|c|c|c|c|c|} \\hline x_1 & f_i & f_i x_i & f_i\\left|x_i-\\bar{x}\\right| & f_i\\left|x_i-N\\right| \\\\ \\hline 3 & 5 & 15 & 15 & 10 \\\\ \\hline 4 & 4 & 16 & 8 & 4 \\\\ \\hline 5 & 4 & 20 & 4 & 0 \\\\ \\hline 8 & 2 & 16 & 4 & 6 \\\\ \\hline 10 & 2 & 20 & 8 & 10 \\\\ \\hline 11 & 3 & 33 & 15 & 18 \\\\ \\hline & \\Sigma f_i=20 & \\Sigma f_i x_i=120 & \\text { sum }=54 & \\text { sum }=48 \\\\ \\hline \\end{array}$\n<br/><br/>(P) $\\quad$ Mean $=\\frac{\\Sigma f_i x_i}{\\Sigma f_i}=\\frac{120}{20}=6$\n<br/><br/>(Q)\n<br/><br/>$\\begin{aligned} \\text { Median } & =\\frac{\\left(10^{\\text {th }}+11^{\\text {th }}\\right) \\text { observation }}{2} \\\\\\\\ & =\\frac{5+5}{2}=5 \\end{aligned}$ \n<br/><br/>(both observation are same)\n<br/><br/>(R) Mean deviation\n<br/><br/>$\\begin{aligned} & =\\frac{\\Sigma f_i\\left|x_i-\\bar{x}\\right|}{\\Sigma f_i}=\\frac{54}{20} \\\\\\\\ & =2.7 \\end{aligned}$\n<br/><br/>(S) Mean deviation about median\n<br/><br/>$\\begin{aligned} & =\\frac{\\Sigma f_i\\left|x_i-\\mathrm{M}\\right|}{\\Sigma f_i}=\\frac{48}{20} \\\\\\\\ & =2.4 \\end{aligned}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "liiny6q0": {
+  "id": "liiny6q0",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2023-paper-1-online",
+  "paperTitle": "JEE Advanced 2023 Paper 1 Online",
+  "year": 2023,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Application of Derivatives",
+  "chapterId": "application-of-derivatives",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Maxima and Minima",
+  "topicId": "maxima-and-minima",
+  "concept": "Maxima and Minima",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let $Q$ be the cube with the set of vertices $\\left\\{\\left(x_1, x_2, x_3\\right) \\in \\mathbb{R}^3: x_1, x_2, x_3 \\in\\{0,1\\}\\right\\}$. Let $F$ be the set of all twelve lines containing the diagonals of the six faces of the cube $Q$. Let $S$ be the set of all four lines containing the main diagonals of the cube $Q$; for instance, the line passing through the vertices $(0,0,0)$ and $(1,1,1)$ is in $S$. For lines $\\ell_1$ and $\\ell_2$, let $d\\left(\\ell_1, \\ell_2\\right)$ denote the shortest distance between them. Then the maximum value of $d\\left(\\ell_1, \\ell_2\\right)$, as $\\ell_1$ varies over $F$ and $\\ell_2$ varies over $S$, is :",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{1}{\\sqrt{6}}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{1}{\\sqrt{8}}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{1}{\\sqrt{3}}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{1}{\\sqrt{12}}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<img src=\"img/783c05ad5c7d95999396.webp\">\n<br><br>$\\mathrm{DR}^{\\prime} \\mathrm{S}$ of $\\mathrm{OG}=1,1,1$\n<br><br>DR'S of AF $=-1,1,1$\n<br><br>DR'S of CE = 1, 1, -1\n<br><br>$\\mathrm{DR}^{\\prime} \\mathrm{S}$ of $\\mathrm{BD}=1,-1,1$\n<br><br>Equation of $\\mathrm{OG} \\Rightarrow \\frac{\\mathrm{x}}{1}=\\frac{\\mathrm{y}}{1}=\\frac{\\mathrm{z}}{1}$\n<br><br> Equation of $\\mathrm{AB} \\Rightarrow \\frac{\\mathrm{x}-1}{1}=\\frac{\\mathrm{y}}{-1}=\\frac{\\mathrm{z}}{0}$\n<br><br>Normal to both the line's\n<br><br>$=\\left|\\begin{array}{ccc} \\hat{i} & \\hat{j} & \\hat{k} \\\\ 1 & 1 & 1 \\\\ 1 & -1 & 0 \\end{array}\\right|=\\hat{i}+\\hat{j}-2 \\hat{k}$\n<br><br>$\\overrightarrow{\\mathrm{OA}}=\\hat{\\mathrm{i}}$\n<br><br>S.D. $=\\frac{|\\hat{\\mathrm{i}} \\cdot(\\hat{\\mathrm{i}}+\\hat{\\mathrm{j}}-2 \\hat{\\mathrm{k}})|}{|\\hat{\\mathrm{i}}+\\hat{\\mathrm{j}}-2 \\hat{\\mathrm{k}}|}=\\frac{1}{\\sqrt{6}}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ }
+}

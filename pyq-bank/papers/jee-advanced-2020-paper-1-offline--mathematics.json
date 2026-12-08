@@ -1,0 +1,878 @@
+{
+ "3dEkhzvbOI57wduygy1kjznlpwz": {
+  "id": "3dEkhzvbOI57wduygy1kjznlpwz",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2020-paper-1-offline",
+  "paperTitle": "JEE Advanced 2020 Paper 1 Offline",
+  "year": 2020,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Probability",
+  "chapterId": "probability",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Binomial Distribution",
+  "topicId": "binomial-distribution",
+  "concept": "Binomial Distribution",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let $C_{1}$ and $C_{2}$ be two biased coins such that the probabilities of getting head in a single toss are ${{2 \\over 3}}$ and ${{1 \\over 3}}$, respectively. Suppose $\\alpha$ is the number of heads that appear when $C_{1}$ is tossed twice, independently, and suppose $\\beta$ is the number of heads that appear when $C_{2}$ is tossed twice, independently. Then the probability that the roots of the quadratic polynomial $x^{2}$ $-$ ax + $\\beta$ are real and equal, is",
+  "options": [
+   {
+    "id": "A",
+    "text": "${{40} \\over {81}}$"
+   },
+   {
+    "id": "B",
+    "text": "${{20} \\over {81}}$"
+   },
+   {
+    "id": "C",
+    "text": "${{1} \\over {2}}$"
+   },
+   {
+    "id": "D",
+    "text": "${{1} \\over {4}}$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "It is given that $\\alpha$ is the number of heads that appear when $C_{1}$ is tossed twice, the probability distribution of random variable $\\alpha$ is<br><br> <img src=\"img/e1687c5bde24668d78fb.webp\"> <br><br>Similarly, it is given that $\\beta$ is the number of heads that appear when $C_{2}$ is tossed twice, so probability distribution of random variable $\\beta$ is<br><br> <img src=\"img/ec80a3c0399e7ac95200.webp\"> <br><br>Now, as the roots of quadratic polynomial $x^{2}$ $-$ $\\alpha $x + $\\beta$ are real and equal, so D = $\\alpha$^{2} $-$ 4$\\beta$ = 0 and it is possible if ($\\alpha$, $\\beta$) = (0, 0) or (2, 1)<br><br>$\\therefore$ Required probability<br><br>= ${\\left( {{1 \\over 3}} \\right)^2}{\\left( {{2 \\over 3}} \\right)^2} + {\\left( {{2 \\over 3}} \\right)^2}\\left( {{4 \\over 9}} \\right)$<br><br>= ${{4 \\over {81}}}$ + ${{16 \\over {81}}}$ = ${{20 \\over {81}}}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "M6npm52SDLXp2Sga461kjzkr2gj": {
+  "id": "M6npm52SDLXp2Sga461kjzkr2gj",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2020-paper-1-offline",
+  "paperTitle": "JEE Advanced 2020 Paper 1 Offline",
+  "year": 2020,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Quadratic Equation and Inequalities",
+  "chapterId": "quadratic-equation-and-inequalities",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Relation Between Roots and Coefficients",
+  "topicId": "relation-between-roots-and-coefficients",
+  "concept": "Relation Between Roots and Coefficients",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Suppose a, b denote the distinct real roots of the quadratic polynomial $x^{2}$ + 20x $-$ 2020 and suppose c, d denote the distinct complex roots of the quadratic polynomial $x^{2}$ $-$ 20x + 2020. Then the value of <br><br>ac(a $-$ c) + ad(a $-$ d) + bc(b $-$ c) + bd(b $-$ d) is",
+  "options": [
+   {
+    "id": "A",
+    "text": "0"
+   },
+   {
+    "id": "B",
+    "text": "8000"
+   },
+   {
+    "id": "C",
+    "text": "8080"
+   },
+   {
+    "id": "D",
+    "text": "16000"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Given quadratic polynomials, $x^{2}$ + 20x $-$ 2020 and $x^{2}$ $-$ 20x + 2020 having a, b distinct real and c, d  distinct complex roots respectively.<br><br>So, a + b = $-$20, ab = $-$2020<br><br>and $c + d = 20$, cd = 2020<br><br>Now, ac(a $-$c) + ad(a $-$ d) + bc(b $-$c) + bd(b $-$ d)<br><br>= $a^{2}$(c + d) $-$ a($c^{2}$ + $d^{2}$) + $b^{2}$(c + d) $-$ b($c^{2}$ + $d^{2}$)<br><br>= (c + d) ($a^{2}$ + $b^{2}$) $-$ ($c^{2}$ + $d^{2}$) (a + b)<br><br>= (c + d)[(a + b)^{2} $-$ 2ab] $-$ (a + b)[(c + d)^{2} $-$ 2cd]<br><br>= 20[(20)^{2} + 4040] + 20[(20)^{2} $-$ 4040]<br><br>= 2 $\\times$ 20 $\\times$ (20)^{2} = 40 $\\times$ 400 = 16000",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "9QulPscHMunCHr8mNL1kjzriuxq": {
+  "id": "9QulPscHMunCHr8mNL1kjzriuxq",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2020-paper-1-offline",
+  "paperTitle": "JEE Advanced 2020 Paper 1 Offline",
+  "year": 2020,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Complex Numbers",
+  "chapterId": "complex-numbers",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Modulus of Complex Numbers",
+  "topicId": "modulus-of-complex-numbers",
+  "concept": "Modulus of Complex Numbers",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let S be the set of all complex numbers z <br>satisfying |$z^{2}$ + z + 1| = 1. Then which of the following statements is/are TRUE?",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\left| {z + {1 \\over 2}} \\right|$ $\\le$ ${{1 \\over 2}}$ for all z$\\in $S"
+   },
+   {
+    "id": "B",
+    "text": "|z| $\\le$ 2 for all z$\\in $S"
+   },
+   {
+    "id": "C",
+    "text": "$\\left| {z + {1 \\over 2}} \\right|\\, \\ge {1 \\over 2}$ for all z$\\in $S"
+   },
+   {
+    "id": "D",
+    "text": "The set S has exactly four elements"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "It is given that the complex number satisfying<br><br>$|{z^2} + z + 1| = 1 \\Rightarrow \\left| {{{\\left( {z + {1 \\over 2}} \\right)}^2} + {3 \\over 4}} \\right| = 1$<br><br>$\\because$ $|{z_1} - {z_2}|\\, \\ge \\,||{z_1}| - |{z_2}||$<br><br>$\\therefore$ $\\left| {{{\\left( {z + {1 \\over 2}} \\right)}^2} - \\left( { - {3 \\over 4}} \\right)} \\right|\\, \\ge \\,\\left| {{{\\left| {z + {1 \\over 2}} \\right|}^2} - \\left| { - {3 \\over 4}} \\right|} \\right|$<br><br>$\\Rightarrow \\left| {{{\\left| {z + {1 \\over 2}} \\right|}^2} - {3 \\over 4}} \\right|\\, \\le \\,1$<br><br>$\\Rightarrow  - 1 \\le \\,{\\left| {z + {1 \\over 2}} \\right|^2} - {3 \\over 4}\\, \\le \\,1$<br><br>$\\Rightarrow  - {1 \\over 4}\\, \\le \\,{\\left| {z + {1 \\over 2}} \\right|^2}\\, \\le \\,{7 \\over 4}$ <br><br>$\\Rightarrow 0 \\le \\,{\\left| {z + {1 \\over 2}} \\right|^2}\\, \\le \\,{7 \\over 4}$ {$\\because$ |z| $\\ge$ 0}<br><br>$\\Rightarrow 0 \\le \\,{\\left| {z + {1 \\over 2}} \\right|^2}\\, \\le \\,{{\\sqrt 7 } \\over 2}$ ....(i)<br><br>$\\because$ $\\Rightarrow \\,\\left| {z + {1 \\over 2}} \\right|\\, \\le \\,{{\\sqrt 7 } \\over 2}$<br><br>$\\because$ $|{z_1} + {z_2}|\\, \\ge \\,||{z_1}| - |{z_2}||$<br><br>$\\therefore$ $\\left| {z + {1 \\over 2}} \\right|\\, \\ge \\,\\left| {|z| - {1 \\over 2}} \\right|$<br><br>$\\Rightarrow \\left| {|z| - {1 \\over 2}} \\right|\\, \\le \\,\\left| {z + {1 \\over 2}} \\right| \\le \\,{{\\sqrt 7 } \\over 2}$<br><br>$\\Rightarrow  - {{\\sqrt 7 } \\over 2}\\, \\le \\,|z| - {1 \\over 2} \\le {{\\sqrt 7 } \\over 2}$<br><br>$\\Rightarrow {{1 - \\sqrt 7 } \\over 2} \\le \\,|z|\\, \\le {{\\sqrt 7  + 1} \\over 2}$<br><br>$\\Rightarrow |z|\\, \\le \\,{{1 + \\sqrt 7 } \\over 2}$, $\\therefore$ |z| $\\le$ 2<br><br>$\\because$ $\\left| {{{\\left( {z + {1 \\over 2}} \\right)}^2} + {3 \\over 4}} \\right|\\, \\le \\,\\left| {{{\\left| {z + {1 \\over 2}} \\right|}^2} + {3 \\over 4}} \\right|$<br><br>$\\Rightarrow 1 \\le \\left| {{{\\left| {z + {1 \\over 2}} \\right|}^2} + {3 \\over 4}} \\right| \\Rightarrow {\\left| {z + {1 \\over 2}} \\right|^2} + {3 \\over 4} \\ge 1$<br><br>$\\Rightarrow {\\left| {z + {1 \\over 2}} \\right|^2} \\ge {1 \\over 4} \\Rightarrow \\left| {z + {1 \\over 2}} \\right|\\, \\ge {1 \\over 2}$ ....(ii)<br><br>from Eqs. (i) and (ii), we get<br><br>${1 \\over 2} \\le \\left| {z + {1 \\over 2}} \\right|\\, \\le {{\\sqrt 7 } \\over 2}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "TbtFBns1GQZ7Zjnx1m1kjzsyhf8": {
+  "id": "TbtFBns1GQZ7Zjnx1m1kjzsyhf8",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2020-paper-1-offline",
+  "paperTitle": "JEE Advanced 2020 Paper 1 Offline",
+  "year": 2020,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "3D Geometry",
+  "chapterId": "3d-geometry",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Lines and Plane",
+  "topicId": "lines-and-plane",
+  "concept": "Lines and Plane",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let $L_{1}$ and $L_{2}$ be the following straight lines.<br><br>${L_1}:{{x - 1} \\over 1} = {y \\over { - 1}} = {{z - 1} \\over 3}$ and ${L_2}:{{x - 1} \\over { - 3}} = {y \\over { - 1}} = {{z - 1} \\over 1}$.<br><br>Suppose the straight line <br><br>$L:{{x - \\alpha } \\over l} = {{y - 1} \\over m} = {{z - \\gamma } \\over { - 2}}$<br><br>lies in the plane containing $L_{1}$ and $L_{2}$ and passes through the point of intersection of $L_{1}$ and $L_{2}$. If the line L bisects the acute angle between the lines $L_{1}$ and $L_{2}$, then which of the following statements is/are TRUE?",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\alpha$ $-$ $\\gamma$ = 3"
+   },
+   {
+    "id": "B",
+    "text": "$l + m = 2$"
+   },
+   {
+    "id": "C",
+    "text": "$\\alpha$ $-$ $\\gamma$ = 1"
+   },
+   {
+    "id": "D",
+    "text": "$l + m = 0$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Equation of given straight lines<br><br>${L_1}:{{x - 1} \\over 1} = {y \\over { - 1}} = {{z - 1} \\over 3}$<br><br>and ${L_2}:{{x - 1} \\over { - 3}} = {y \\over { - 1}} = {{z - 1} \\over 1}$<br><br>having vector form respectively, are<br><br>and $\\eqalign{   & r = (\\widehat i + \\widehat k) + \\lambda (\\widehat i - \\widehat j + 3\\widehat k)  \\cr    & r = (\\widehat i + \\widehat k) + v( - 3\\widehat i - \\widehat j + \\widehat k) \\cr}$<br><br>$\\because$ $(\\widehat i - \\widehat j + 3\\widehat k)\\,.\\,( - 3\\widehat i - \\widehat j + \\widehat k)$<br><br>= $-$3 + 1 + 3 = 1 is positive,<br><br>$\\therefore$ Angle between supporting line vectors of lines $L_{1}$ and $L_{2}$ is acute, and point of intersection of given lines $L_{1}$ and $L_{2}$ is (1, 0, 1)<br><br>Now, vector along the acute angle bisector of vectors $(\\widehat i - \\widehat j + 3\\widehat k)$ and $( - 3\\widehat i - \\widehat j + \\widehat k)$ is $(\\widehat i - \\widehat j + 2\\widehat k)$ or $(\\widehat i + \\widehat j - 2\\widehat k)$<br><br>It is given that line <br><br>$L:{{x - \\alpha } \\over l} = {{y - 1} \\over m} = {{z - \\gamma } \\over { - 2}}$ is the bisector of the acute angle between the lines $L_{1}$ and $L_{2}$, so<br><br>l = 1 and m = 1<br><br>and ${{I - \\alpha } \\over 1} = {{0 - 1} \\over 1} = {{1 - \\gamma } \\over { - 2}}$<br><br>$\\Rightarrow \\alpha  = 2,\\,\\gamma  =  - 1$<br><br>$\\therefore$ $\\alpha  - \\gamma  = 3,\\,l + m = 2$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "HfDKVzSEUhJURn97TG1kjzptva4": {
+  "id": "HfDKVzSEUhJURn97TG1kjzptva4",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2020-paper-1-offline",
+  "paperTitle": "JEE Advanced 2020 Paper 1 Offline",
+  "year": 2020,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Limits, Continuity and Differentiability",
+  "chapterId": "limits-continuity-and-differentiability",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Differentiability",
+  "topicId": "differentiability",
+  "concept": "Differentiability",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let the function f : R $\\to$ R be defined by f(x) = $x^{3}$ $-$ $x^{2}$ + (x $-$ 1)sin x and let g : R $\\to$ R be an arbitrary function. Let fg : R $\\to$ R be the product function defined by (fg)(x) = f(x)g(x). Then which of the following statements is/are TRUE?",
+  "options": [
+   {
+    "id": "A",
+    "text": "If g is continuous at x = 1, then fg is differentiable at x = 1"
+   },
+   {
+    "id": "B",
+    "text": "If f g is differentiable at x = 1, then g is continuous at x = 1"
+   },
+   {
+    "id": "C",
+    "text": "If g is differentiable at x = 1, then fg is differentiable at x = 1"
+   },
+   {
+    "id": "D",
+    "text": "If f g is differentiable at x = 1, then g is differentiable at x = 1"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Given functions f : R $\\to$ R be defined <br><br>by f(x) = $x^{3}$ $-$ $x^{2}$ + (x + 1) sin x and g : R $\\to$ R be an arbitrary function.<br><br>Now, let g is continuous at x = 1, then<br><br>$\\mathop {\\lim }\\limits_{x \\to {1^ - }} {{(fg)(x) - (fg)(1)} \\over {x - 1}}$<br><br>$= \\mathop {\\lim }\\limits_{h \\to 0} {{(fg)(1 - h) - (fg)(1)} \\over {1 - h - 1}}$<br><br>$\\because$ $(fg)(x) = f(x)\\,.\\,g(x)$ (given)<br><br>$= \\mathop {\\lim }\\limits_{h \\to 0} {{f(1 - h)\\,.\\,g(1 - h) - f(1)\\,.\\,g(1)} \\over { - h}}$<br><br>$= \\mathop {\\lim }\\limits_{h \\to 0} {{f(1 - h)\\,.\\,g(1)} \\over { - h}}$<br><br>{$\\because$ f(1) = 0 and g is continuous at x = 1, so g(1 $-$ h) = g(1)}<br><br>$= g(1)\\mathop {\\lim }\\limits_{h \\to 0} {{{{(1 - h)}^2}( - h) + ( - h)\\sin (1 - h)} \\over { - h}}$<br><br>$= (1 + \\sin 1)g(1)$<br><br>Similarly, $\\mathop {\\lim }\\limits_{x \\to {1^ + }} {{(fg)(x) - (fg)(1)} \\over {x - 1}}$<br><br>$= \\mathop {\\lim }\\limits_{h \\to 0} {{f(1 - h)\\,.\\,g(1)} \\over h}$<br><br>$= g(1)\\mathop {\\lim }\\limits_{h \\to 0} {{{{(1 + h)}^2}(h) + h\\sin (1 + h)} \\over h}$<br><br>$= (1 + \\sin 1)g(1)$<br><br>$\\because$ RHD and LHD of function fg at x = 1 is finitely exists and equal, so fg is differentiable at x = 1<br><br>Now, let (fg)(x) is differentiable at x = 1, so<br><br>$\\mathop {\\lim }\\limits_{x \\to {1^ - }} {{(fg)(x) - (fg)(1)} \\over {x - 1}} = \\mathop {\\lim }\\limits_{x \\to {1^ + }} {{(fg)(x) - (fg)(1)} \\over {x - 1}}$<br><br>$\\Rightarrow \\mathop {\\lim }\\limits_{x \\to {1^ - }} {{f(x)g(x) - f(1)g(1)} \\over {x - 1}} = \\mathop {\\lim }\\limits_{x \\to {1^ + }} {{f(x)g(x) - f(1)g(1)} \\over {x - 1}}$<br><br>$\\Rightarrow$ $\\mathop {\\lim }\\limits_{x \\to {1^ - }} {{f(x)g(x)} \\over {x - 1}} = \\mathop {\\lim }\\limits_{x \\to {1^ + }} {{f(x)g(x)} \\over {x - 1}}$ {$\\because$ f(1) = 0}<br><br>$\\Rightarrow$ $\\mathop {\\lim }\\limits_{h \\to 0} {{f(1 - h)\\,g(1 - h)} \\over { - h}} = \\mathop {\\lim }\\limits_{h \\to 0} {{f(1 + h)\\,g(1 + h)} \\over h}$<br><br>$\\Rightarrow$ $\\mathop {\\lim }\\limits_{h \\to 0} {{[{{(1 - h)}^2}( - h) + ( - h)\\sin (1 + h)]g(1 + h)} \\over { - h}}$<br><br>= $\\mathop {\\lim }\\limits_{h \\to 0} {{[{{(1 + h)}^2}(h) + (h)\\sin (1 + h)]g(1 + h)} \\over h}$<br><br>$\\mathop {\\lim }\\limits_{h \\to 0} \\,[{(1 - h)^2} + \\sin (1 - h)]g(1 - h)$\n<br><br>$= \\mathop {\\lim }\\limits_{h \\to 0} \\,[{(1 + h)^2} + \\sin (1 + h)]g(1 + h)$<br><br>It does not mean that g(x) is continuous or differentiable at x = 1.<br><br>But if g is differentiable at x = 1, then it must be continuous at x = 1 and so fg is differentiable at x = 1.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "CL9Pv9IzhcNbvyZCmE1kjzy3mni": {
+  "id": "CL9Pv9IzhcNbvyZCmE1kjzy3mni",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2020-paper-1-offline",
+  "paperTitle": "JEE Advanced 2020 Paper 1 Offline",
+  "year": 2020,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Limits, Continuity and Differentiability",
+  "chapterId": "limits-continuity-and-differentiability",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Limits of Exponential Functions",
+  "topicId": "limits-of-exponential-functions",
+  "concept": "Limits of Exponential Functions",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "let e denote the base of the natural logarithm. The value of the real number a for which the right hand limit<br><br>$\\mathop {\\lim }\\limits_{x \\to {0^ + }} {{{{(1 - x)}^{1/x}} - {e^{ - 1}}} \\over {{x^a}}}$<br><br>is equal to a non-zero real number, is .............",
+  "options": [],
+  "correct": [],
+  "answer": "1",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 1
+  },
+  "solution": "The right hand limit<br><br>$\\mathop {\\lim }\\limits_{x \\to {0^ + }} {{{{(1 - x)}^{1/x}} - {e^{ - 1}}} \\over {{x^a}}}$<br><br>$= \\mathop {\\lim }\\limits_{x \\to {0^ + }} {{{e^{\\left\\{ {{1 \\over x}{{\\log }_e}(1 - x)} \\right\\}}} - {e^{ - 1}}} \\over {{x^a}}}$<br><br>$= \\mathop {\\lim }\\limits_{x \\to {0^ + }} {{{e^{{1 \\over x}\\left( { - x - {{{x^2}} \\over 2} - {{{x^3}} \\over 3} - ...} \\right)}} - {e^{ - 1}}} \\over {{x^a}}}$<br><br>$= \\mathop {\\lim }\\limits_{x \\to {0^ + }} {{{e^{ - 1}}.{e^{\\left( { - {x \\over 2} - {{{x^2}} \\over 3} - {{{x^3}} \\over 4} - ....} \\right)}} - {e^{ - 1}}} \\over {{x^a}}}$<br><br>$= {e^{ - 1}}\\mathop {\\lim }\\limits_{x \\to {0^ + }} {{{e^{  \\left( {-{x \\over 2} - {{{x^2}} \\over 3} - {{{x^3}} \\over 4} - ....} \\right)}} - 1} \\over {{x^a}}}$\n<br><br>$= {e^{ - 1}}\\mathop {\\lim }\\limits_{x \\to {0^ + }} {{{e^{\\left( { - {x \\over 2} - {{{x^2}} \\over 3} - {{{x^3}} \\over 4} - ...} \\right)}} - 1} \\over {^{\\left( { - {x \\over 2} - {{{x^2}} \\over 3} - {{{x^3}} \\over 4} - ...} \\right)}}} \\times {{\\left( { - {x \\over 2} - {{{x^2}} \\over 3} - {{{x^3}} \\over 4} - ...} \\right)} \\over {{x^a}}}$\n<br><br>$= {e^{ - 1}}\\mathop {\\lim }\\limits_{x \\to {0^ + }} {{\\left( { - {x \\over 2} - {{{x^2}} \\over 3} - {{{x^3}} \\over 4} - ...} \\right)} \\over {{x^a}}}$\n<br><br>$= {e^{ - 1}}\\mathop {\\lim }\\limits_{x \\to {0^ + }} \\left( { - {1 \\over 2}{x^{1 - a}} - {1 \\over 3}{x^{2 - a}} - ...} \\right)$\n<br><br>The above limit will be non-zero, if a = 1. And at a = 1, the value of the limit is <br><br>$= {e^{ - 1}}\\left( { - {1 \\over 2}} \\right) =  - {1 \\over {2e}}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "IC1bsRjfGDnA9PO79p1kjzl6k58": {
+  "id": "IC1bsRjfGDnA9PO79p1kjzl6k58",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2020-paper-1-offline",
+  "paperTitle": "JEE Advanced 2020 Paper 1 Offline",
+  "year": 2020,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Functions",
+  "chapterId": "functions",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Classification of Functions",
+  "topicId": "classification-of-functions",
+  "concept": "Classification of Functions",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "If the function f : R $\\to$ R is defined by f(x) = |x| (x $-$ sin x), then which of the following statements is TRUE?",
+  "options": [
+   {
+    "id": "A",
+    "text": "f is one-one, but NOT onto"
+   },
+   {
+    "id": "B",
+    "text": "f is onto, but NOT one-one"
+   },
+   {
+    "id": "C",
+    "text": "f is BOTH one-one and onto"
+   },
+   {
+    "id": "D",
+    "text": "f is NEITHER one-one NOR onto"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "The given function f : R $\\to$ R is<br><br>$f(x) = |x|(x - \\sin x)$ .....(i)<br><br>$\\because$ The function 'f' is a odd and continuous function and as $\\mathop {\\lim }\\limits_{x \\to \\infty } f(x) = \\infty$ and $\\mathop {\\lim }\\limits_{x \\to \\infty } f(x) =  - \\infty$, so range is R, therefore, 'f' is a onto function.<br><br>$\\because$ $f(x) = \\left[ \\matrix{   x(x - \\sin x),\\,x \\ge \\,0 \\hfill \\cr     - x(x - \\sin x),\\,x\\, < \\,0 \\hfill \\cr}  \\right.$<br><br>$\\therefore$ $f'(x) = \\left[ \\matrix{   2x - \\sin x - x\\cos x,\\,x > \\,0 \\hfill \\cr     - 2x + \\sin x + x\\cos x,\\,x\\, < \\,0 \\hfill \\cr}  \\right.$<br><br>$\\left[ \\matrix{   (x - \\sin x) + x(1 - \\cos x),\\,x > \\,0 \\hfill \\cr    ( - x + \\sin x) - x(1 - \\cos x),\\,x\\, < \\,0 \\hfill \\cr}  \\right.$<br><br>$\\because$ for x > 0, x $-$ sin x > 0 and x(1 $-$ cos x) > 0<br><br>$\\therefore$ $f'(x) > 0\\forall x \\in (0,\\infty )$<br><br>$\\Rightarrow$ f is strictly increasing function. $\\forall x \\in (0,\\infty )$.<br><br>Similarly, for x < 0, $-$x + sin x > 0 and ($-$ x) (1 $-$ cos x) > 0, therefore, $f'(x) > 0\\forall x \\in ( - \\infty ,0)$<br><br>$\\Rightarrow$ f is strictly increasing function, $\\forall x \\in$(0, $\\infty$)<br><br>Therefore 'f' is a strictly increasing function for x$\\in $R and it implies that f is one-one function.",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "ppQGcnezfmhpR75Kf71kjzwwqkc": {
+  "id": "ppQGcnezfmhpR75Kf71kjzwwqkc",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2020-paper-1-offline",
+  "paperTitle": "JEE Advanced 2020 Paper 1 Offline",
+  "year": 2020,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Functions",
+  "chapterId": "functions",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Periodic Functions",
+  "topicId": "periodic-functions",
+  "concept": "Periodic Functions",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "Let f : [0, 2] $\\to$ R be the function defined by<br><br>$f(x) = (3 - \\sin (2\\pi x))\\sin \\left( {\\pi x - {\\pi  \\over 4}} \\right) - \\sin \\left( {3\\pi x + {\\pi  \\over 4}} \\right)$<br><br>If $\\alpha ,\\,\\beta  \\in [0,2]$ are such that $\\{ x \\in [0,2]:f(x) \\ge 0\\}  = [\\alpha ,\\beta ]$, then the value of $\\beta  - \\alpha$ is ..........",
+  "options": [],
+  "correct": [],
+  "answer": "1",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 1
+  },
+  "solution": "The given function f : [0, 2] $\\to$ R defined by<br><br>$f(x) = (3 - \\sin (2\\pi x))\\sin \\left( {\\pi x - {\\pi  \\over 4}} \\right) - \\sin \\left( {3\\pi x + {\\pi  \\over 4}} \\right)$<br><br>$= (3 - \\sin (2\\pi x))\\left[ {{{\\sin \\pi x} \\over {\\sqrt 2 }} - {{\\cos \\pi x} \\over {\\sqrt 2 }}} \\right] - \\left\\{ {{{\\sin 3\\pi x} \\over {\\sqrt 2 }} + {{\\cos (3\\pi x)} \\over {\\sqrt 2 }}} \\right\\}$<br><br>$= (3 - \\sin (2\\pi x)){{[\\sin (\\pi x) - \\cos (\\pi x)} \\over {\\sqrt 2 }} - {1 \\over {\\sqrt 2 }}[3\\sin (\\pi x) - 4{\\sin ^3}(\\pi x) + 4{\\cos ^3}(\\pi x) - 3\\cos (\\pi x)]$<br><br>$= {{\\sin (\\pi x) - \\cos (\\pi x)} \\over {\\sqrt 2 }}[3 - \\sin (2\\pi x) - 3 + 4\\{ {\\sin ^2}(\\pi x) + {\\cos ^2}(\\pi x) + \\sin (\\pi x)\\cos (\\pi x)\\} ]$<br><br>$= {{\\sin (\\pi x) - \\cos (\\pi x)} \\over {\\sqrt 2 }}[4 + \\sin (2\\pi x)]$<br><br>As, $f(x) \\ge 0\\forall  \\in [\\alpha ,\\beta ]$, where $\\alpha ,\\beta  \\in [0,2]$, so<br><br>$\\sin (\\pi x) - \\cos (\\pi x) \\ge 0$<br><br>as $4 + \\sin (2\\pi x) > 0\\,\\forall x \\in R$.<br><br>$\\Rightarrow \\pi x \\in \\left[ {{\\pi  \\over 4},{{5\\pi } \\over 4}} \\right] \\Rightarrow x \\in \\left[ {{1 \\over 4},{5 \\over 4}} \\right]$<br><br>$\\therefore$ $\\alpha  = {1 \\over 4}$ and $\\beta  = {5 \\over 4}$<br><br>Therefore the value of $(\\beta  - \\alpha ) = 1$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "y60yF50ujcqbj141JW1kjzxlzyc": {
+  "id": "y60yF50ujcqbj141JW1kjzxlzyc",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2020-paper-1-offline",
+  "paperTitle": "JEE Advanced 2020 Paper 1 Offline",
+  "year": 2020,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Functions",
+  "chapterId": "functions",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Functional Equations",
+  "topicId": "functional-equations",
+  "concept": "Functional Equations",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "For a polynomial g(x) with real coefficients, let $m_{g}$ denote the number of distinct real roots of g(x). Suppose S is the set of polynomials with real coefficients defined by <br><br>$S = \\{ {({x^2} - 1)^2}({a_0} + {a_1}x + {a_2}{x^2} + {a_3}{x^3}):{a_0},{a_1},{a_2},{a_3} \\in R\\}$;<br><br>For a polynomial f, let f' and f'' denote its first and second order derivatives, respectively. Then the minimum possible value of ($m_{f'}$ + $m_{f''}$), where f $\\in$ S, is ..............",
+  "options": [],
+  "correct": [],
+  "answer": "5",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 5
+  },
+  "solution": "Given set S of polynomials with real coefficients <br><br>$S = \\{ {({x^2} - 1)^2}({a_0} + {a_1}x + {a_2}{x^2} + {a_3}{x^3}):{a_0},{a_1},{a_2},{a_3} \\in R\\}$<br><br>and for a polynomial $f \\in S$, Let<br><br>$f(x) = {({x^2} - 1)^2}({a_0} + {a_1}x + {a_2}{x^2} + {a_3}{x^3})$ <br><br>it have $-$1 and 1 as repeated roots twice, so graph of f(x) touches the X-axis at x = $-$1 and x = 1, so f'(x) having at least three roots x = $-$1, 1 and $\\alpha$. Where $\\alpha$$\\in$($-$1, 1) and f''(x) having at least two roots in interval ($-$1, 1)<br><br>So, $m_{f'}$ = 3 and $m_{f''}$ = 2<br><br>$\\therefore$ Minimum possible value of ($m_{f'}$ + $m_{f''}$) = 5",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "IMgfV9uOBspyUow6aQ1kjzn0xvy": {
+  "id": "IMgfV9uOBspyUow6aQ1kjzn0xvy",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2020-paper-1-offline",
+  "paperTitle": "JEE Advanced 2020 Paper 1 Offline",
+  "year": 2020,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Parabola",
+  "chapterId": "parabola",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Tangent to Parabola",
+  "topicId": "tangent-to-parabola",
+  "concept": "Tangent to Parabola",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let a, b and $\\lambda$ be positive real numbers. Suppose P is an end point of the latus return of the <br>parabola $y^{2}$ = 4$\\lambda_x$, and suppose the ellipse ${{{x^2}} \\over {{a^2}}} + {{{y^2}} \\over {{b^2}}} = 1$ passes through the point P. If the tangents to the parabola and the ellipse at the point P are perpendicular to each other, then the eccentricity of the ellipse is",
+  "options": [
+   {
+    "id": "A",
+    "text": "${1 \\over {\\sqrt 2 }}$"
+   },
+   {
+    "id": "B",
+    "text": "${{1 \\over 2}}$"
+   },
+   {
+    "id": "C",
+    "text": "${{1 \\over 3}}$"
+   },
+   {
+    "id": "D",
+    "text": "${{2 \\over 5}}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Equation of given parabola is<br><br>$y^{2}$ = 4$\\lambda_x$ ....(i)<br><br>So the end point of the latus rectum of the parabola (i), P($\\lambda$, 2$\\lambda$) and the given ellipse ${{{x^2}} \\over {{a^2}}} + {{{y^2}} \\over {{b^2}}} = 1$, passes through point P($\\lambda$, 2$\\lambda$).<br><br>On differentiating the equation of parabola, w.r.t. 'x', we get<br><br>${{dy} \\over {dx}} = {{2\\lambda } \\over y}$<br><br>$\\therefore$ Slope of tangent to the parabola at point P is $m_{1}$ = 1<br><br>Similarly, on differentiating the equation of given ellipse, ${{{x^2}} \\over {{a^2}}} + {{{y^2}} \\over {{b^2}}} = 1$, w.r.t.x, we get ${{2x} \\over {{a^2}}} + {{2y} \\over {{b^2}}}{{dy} \\over {dx}} = 0 \\Rightarrow {{dy} \\over {dx}} =  - {{{b^2}x} \\over {{a^2}y}}$<br><br>$\\therefore$ Slope of tangent to the ellipse at point P is ${m_2} =  - {{{b^2}} \\over {2{a^2}}}$<br><br>$\\because$ It is given that the tangents are perpendicular to each other. So, ${m_1}{m_2} =  - 1$<br><br>$\\Rightarrow (1)\\left( { - {{{b^2}} \\over {2{a^2}}}} \\right) =  - 1$<br><br>$\\Rightarrow {{{b^2}} \\over {{a^2}}} = 2 \\Rightarrow b = \\sqrt 2 a$<br><br>$\\therefore$ Eccentricity of ellipse ${{{x^2}} \\over {{a^2}}} + {{{y^2}} \\over {{b^2}}} = 1$ will be<br><br>$e = \\sqrt {1 - {{{a^2}} \\over {{b^2}}}}  = \\sqrt {1 - {1 \\over 2}}  = {1 \\over {\\sqrt 2 }}$ {$\\because$ b > a}",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "2ObN26ylViwOaeHA1f1kjzwakqd": {
+  "id": "2ObN26ylViwOaeHA1f1kjzwakqd",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2020-paper-1-offline",
+  "paperTitle": "JEE Advanced 2020 Paper 1 Offline",
+  "year": 2020,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Sequences and Series",
+  "chapterId": "sequences-and-series",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Summation of Series",
+  "topicId": "summation-of-series",
+  "concept": "Summation of Series",
+  "type": "integer",
+  "difficulty": "hard",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "Let $a_{1}$, $a_{2}$, $a_{3}$, .... be a sequence of positive integers in arithmetic progression with common difference 2. Also, let $b_{1}$, $b_{2}$, $b_{3}$, .... be a sequence of positive integers in geometric progression with common ratio 2. If $a_{1}$ = $b_{1}$ = c, then the number of all possible values of c, for which the equality 2($a_{1}$ + $a_{2}$ + ... + $a_{n}$) = $b_{1}$ + $b_{2}$ + ... + $b_{n}$ holds for some positive integer n, is ...........",
+  "options": [],
+  "correct": [],
+  "answer": "1",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 1
+  },
+  "solution": "Given arithmetic progression of positive integers terms $a_{1}$, $a_{2}$, $a_{3}$, ..... having common difference '2' and geometric progression of positive integers <br>terms $b_{1}$, $b_{2}$, $b_{3}$, .... having common ratio '2' with $a_{1}$ = $b_{1}$ = c, such that <br>2($a_{1}$ + $a_{2}$ + $a_{3}$ + ... + $a_{n}$) = $b_{1}$ + $b_{2}$ + $b_{3}$ + ... + $b_{n}$<br><br>$\\Rightarrow 2 \\times {n \\over 2}[2C + (n - 1)2] = C\\left( {{{{2^n} - 1} \\over {2 - 1}}} \\right)$<br><br>$\\Rightarrow 2nC + 2{n^2} - 2n = {2^n}.C - C$<br><br>$\\Rightarrow C[{2^n} - 2n - 1] = 2{n^2} - 2n$<br><br>$\\because$ $C \\in N \\Rightarrow 2{n^2} - 2n \\ge {2^n} - 2n - 1$<br><br>$\\Rightarrow 2{n^2} + 1 \\ge {2^n} \\Rightarrow n \\le 6$<br><br>and, also C > 0 $\\Rightarrow$ n > 2<br><br>$\\therefore$ The possible values of n are 3, 4, 5, 6<br><br>So, at $n = 3,\\,C = {{(2 \\times 9) - 6} \\over {8 - 6 - 1}} = 12$<br><br>at, $n = 4,\\,C = {{32 - 8} \\over {16 - 8 - 1}} = {{24} \\over 9} = {8 \\over 3} \\notin N$<br><br>at, $n = 5,\\,C = {{50 - 10} \\over {32 - 10 - 1}} = {{40} \\over {21}} \\notin N$<br><br>and at, $n = 6,\\,C = {{72 - 12} \\over {64 - 12 - 1}} = {{60} \\over {51}} \\notin N$<br><br>$\\therefore$ The required value of C = 12 for n = 3<br/><br/>so number of possible value of C is 1",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "PEhEYzSzi1ay2Ra2Fw1kjzvqvqc": {
+  "id": "PEhEYzSzi1ay2Ra2Fw1kjzvqvqc",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2020-paper-1-offline",
+  "paperTitle": "JEE Advanced 2020 Paper 1 Offline",
+  "year": 2020,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Sequences and Series",
+  "chapterId": "sequences-and-series",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "AM, GM and HM",
+  "topicId": "am-gm-and-hm",
+  "concept": "AM, GM and HM",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "Let m be the minimum possible value of ${\\log _3}({3^{{y_1}}} + {3^{{y_2}}} + {3^{{y_3}}})$, where ${y_1},{y_2},{y_3}$ are real numbers for which ${{y_1} + {y_2} + {y_3}}$ = 9. Let M be the maximum possible value of $({\\log _3}{x_1} + {\\log _3}{x_2} + {\\log _3}{x_3})$, where ${x_1},{x_2},{x_3}$ are positive real numbers for which ${{x_1} + {x_2} + {x_3}}$ = 9. Then the value of ${\\log _2}({m^3}) + {\\log _3}({M^2})$ is ...........",
+  "options": [],
+  "correct": [],
+  "answer": "8",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 8
+  },
+  "solution": "For real numbers $y_{1}$, $y_{2}$, $y_{3}$, the quantities ${{3^{{y_1}}}}$, ${{3^{{y_2}}}}$ and ${{3^{{y_3}}}}$ are positive real numbers, so according to the AM-GM inequality, we have<br><br>${{{3^{{y_1}}} + {3^{{y_2}}} + {3^{{y_3}}}} \\over 3} \\ge {({3^{{y_1}}}\\,.\\,{3^{{y_2}}}\\,.\\,{3^{{y_3}}})^{{1 \\over 3}}}$<br><br>$\\Rightarrow {3^{{y_1}}} + {3^{{y_2}}} + {3^{{y_3}}} \\ge 3{({3^{{y_1}}}\\,.\\,{3^{{y_2}}}\\,.\\,{3^{{y_3}}})^{{1 \\over 3}}}$<br><br>On applying logarithm with base '3', we get <br><br>${\\log _3}({3^{{y_1}}} + {3^{{y_2}}} + {3^{{y_3}}}) \\ge \\left[ {1 + {1 \\over 3}({y_1} + {y_2} + {y_3}} \\right.)]$<br><br>= 1 + 3<br><br>= 4<br><br>{$\\because$ ${{y_1} + {y_2} + {y_3}}$ = 9}<br><br>$\\therefore$ m = 4<br><br>Now, for positive real numbers $x_{1}$, $x_{2}$ and $x_{3}$ according to AM-GM inequality, we have<br><br>${{{x_1} + {x_2} + {x_3}} \\over 3} \\ge {({x_1}{x_2}{x_3})^{{1 \\over 3}}}$<br><br>On applying logarithm with base '3', we get<br><br>${\\log _3}\\left( {{{{x_1} + {x_2} + {x_3}} \\over 3}} \\right) \\ge {1 \\over 3}$$({\\log _3}{x_1} + {\\log _3}{x_2} + {\\log _3}{x_3})$<br><br>$\\Rightarrow$ $1 \\ge {1 \\over 3}\\left( {{{\\log }_3}{x_1} + {{\\log }_3}{x_2} + {{\\log }_3}{x_3}} \\right)$<br><br>{$\\because$ $x_{1}$ + $x_{2}$ + $x_{3}$ = 9}<br><br>$\\therefore$ M = 3<br><br>Now, ${\\log _2}({m^3}) + {\\log _3}({M^2})$<br><br>$= 3lo{g_2}(4) + 2lo{g_2}(3)$ = 6 + 2 = 8",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "7mDiT4fPxqK8QdBiAR1kjzx8sae": {
+  "id": "7mDiT4fPxqK8QdBiAR1kjzx8sae",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2020-paper-1-offline",
+  "paperTitle": "JEE Advanced 2020 Paper 1 Offline",
+  "year": 2020,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Properties of Triangle",
+  "chapterId": "properties-of-triangle",
+  "chapterGroup": "trigonometry",
+  "unit": "Trigonometry",
+  "topic": "Projection Rule",
+  "topicId": "projection-rule",
+  "concept": "Projection Rule",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "In a triangle PQR, let a = QR, b = RP, and c = PQ. If |a| = 3, |b| = 4 <br><br>and ${{a\\,.(\\,c - \\,b)} \\over {c\\,.\\,(a - \\,b)}} = {{|a|} \\over {|a| + |b|}}$, then the value of |a $\\times$ b|^{2} is ......",
+  "options": [],
+  "correct": [],
+  "answer": "108",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 108
+  },
+  "solution": "It is given that, in a $\\Delta $PQR<br><br>PQ = c, QR = a and RP = b, so a + b + c = 0<br><br>$\\therefore$ |a|^{2} + a . b + a . c = 0 ....(i)<br><br>and a . b + |b|^{2} + c . b = 0 ....(ii)<br><br>and, also given that |a| = 3, |b| = 4<br><br>and ${{a\\,.\\,c - a\\,.\\,b} \\over {c\\,.\\,a - c\\,.\\,b}} = {{|a|} \\over {|a| + |b|}} = {3 \\over 7}$<br><br>$\\Rightarrow 7[(a\\,.\\,c) - (a\\,.\\,b)] = 3[(c\\,.\\,a) - (c\\,.\\,b)]$<br><br>from Eqs. (i) and (ii), on putting the values of a . c and c . b, we get,<br><br>$\\Rightarrow 7[ - 9 - (a\\,.\\,b) - (a\\,.\\,b)] = 3[ - 9 - (a\\,.\\,b) + 16 + (a\\,.\\,b)]$<br><br>$\\Rightarrow 7[ - 9 - 2(a\\,.\\,b)] = 3 \\times 7$<br><br>$\\Rightarrow a\\,.\\,b =  - 6$<br><br>$\\because$ $|a \\times b{|^2} = {(|a||b|)^2} - {(a\\,.\\,b)^2}$<br><br>= $144 - 36 = 108$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "RVghef5e40Iins91AL1kjzsey3l": {
+  "id": "RVghef5e40Iins91AL1kjzsey3l",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2020-paper-1-offline",
+  "paperTitle": "JEE Advanced 2020 Paper 1 Offline",
+  "year": 2020,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Properties of Triangle",
+  "chapterId": "properties-of-triangle",
+  "chapterGroup": "trigonometry",
+  "unit": "Trigonometry",
+  "topic": "Half Angle Formulae",
+  "topicId": "half-angle-formulae",
+  "concept": "Half Angle Formulae",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let x, y and z be positive real numbers. Suppose x, y and z are the lengths of the sides of a triangle opposite to its angles X, Y, and Z, respectively. If<br><br>$\\tan {X \\over 2} + \\tan {Z \\over 2} = {{2y} \\over {x + y + z}}$, then which of the following statements is/are TRUE?",
+  "options": [
+   {
+    "id": "A",
+    "text": "2Y = X + Z"
+   },
+   {
+    "id": "B",
+    "text": "Y = X + Z"
+   },
+   {
+    "id": "C",
+    "text": "$\\tan {X \\over 2}$ = ${x \\over {y + z}}$"
+   },
+   {
+    "id": "D",
+    "text": "$x^{2}$ + $z^{2}$ $-$ $y^{2}$ = xz"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "For a $\\Delta $XYZ, it is given that<br><br>$\\tan {X \\over 2} + \\tan {Z \\over 2} = {{2y} \\over {x + y + z}}$<br><br>$\\Rightarrow {\\Delta  \\over {s(s - x)}} + {\\Delta  \\over {s(s - z)}} = {y \\over s}$<br><br>$\\Rightarrow \\Delta {{(s - z + s - x)} \\over {(s - x)(s - z)}} = y$<br><br>$\\Rightarrow \\Delta  = (s - x)(s - z)$<br><br>$\\Rightarrow s(s - x)(s - y)(s - z) = {(s - x)^2}{(s - z)^2}$<br><br>$\\Rightarrow {s^2} - sy = {s^2} - (x + z)s + xz$<br><br>$\\Rightarrow s(x + z - y) = xz$<br><br>$\\Rightarrow {(x + z)^2} - {y^2} = 2xz$<br><br>$\\Rightarrow {x^2} + {z^2} = {y^2} \\Rightarrow y = {\\pi  \\over 2}$<br><br>$\\because$ $X + Y + Z = \\pi  \\Rightarrow X + Z = {\\pi  \\over 2} = Y$<br><br>$\\Rightarrow X + Z = Y$<br><br>$\\because$ $\\tan {X \\over 2} = \\sqrt {{{1 - \\cos x} \\over {1 + \\cos x}}}  = \\sqrt {{{1 - {z \\over y}} \\over {1 + {z \\over y}}}}$<br><br> <img src=\"img/d0cbfe18061e6ab39e66.webp\"> <br><br>$= \\sqrt {{{y - z} \\over {y + z}}}  = {{\\sqrt {{y^2} - {z^2}} } \\over {y + z}}$<br><br>$\\tan {X \\over 2} = {x \\over {y + z}}$ {$\\because$ $x^{2}$ + $z^{2}$ = $y^{2}$}",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "PgZgJe7pWzpAQNhRk51kjzq7f1e": {
+  "id": "PgZgJe7pWzpAQNhRk51kjzq7f1e",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2020-paper-1-offline",
+  "paperTitle": "JEE Advanced 2020 Paper 1 Offline",
+  "year": 2020,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Matrices and Determinants",
+  "chapterId": "matrices-and-determinants",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Adjoint of a Matrix",
+  "topicId": "adjoint-of-a-matrix",
+  "concept": "Adjoint of a Matrix",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let M be a 3 $\\times$ 3 invertible matrix with real entries and let I denote the 3 $\\times$ 3 identity matrix. If $M^{-1}$ = adj(adj M), then which of the following statements is/are ALWAYS TRUE?",
+  "options": [
+   {
+    "id": "A",
+    "text": "M = I"
+   },
+   {
+    "id": "B",
+    "text": "det M = 1"
+   },
+   {
+    "id": "C",
+    "text": "$M^{2}$ = I"
+   },
+   {
+    "id": "D",
+    "text": "(adj M)^{2} = I"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "It is given that matrix M be a 3 $\\times$ 3 invertible matrix, such that<br><br>$M^{-1}$ = adj(adj M) $\\Rightarrow$ $M^{-1}$ = |M| M<br><br>($\\because$ for a matrix A of order 'n' adj(adjA) = |A|^{n-2} A}<br><br>$\\Rightarrow$ $M^{-1}$ M = |M|$M^{2}$ $\\Rightarrow$ $M^{2}$|M| = I .....(i)<br><br>$\\because$ det($M^{2}$ |M|) = det(I) = 1<br><br>$\\Rightarrow$ |M|^{3}|M|^{2} = 1 $\\Rightarrow$ |M| = 1 .....(ii)<br><br>from Eqs. (i) and (ii), we get<br><br>$M^{2}$ = I<br><br>As, adj M = |M|$M^{-1}$ = M<br><br>$\\Rightarrow$ (adj M)^{2} = $M^{2}$ (adj M)^{2} = I",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "Y0iuY58t7G6OolzVex1kjzmm9ia": {
+  "id": "Y0iuY58t7G6OolzVex1kjzmm9ia",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2020-paper-1-offline",
+  "paperTitle": "JEE Advanced 2020 Paper 1 Offline",
+  "year": 2020,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Application of Integration",
+  "chapterId": "application-of-integration",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Area Bounded Between The Curves",
+  "topicId": "area-bounded-between-the-curves",
+  "concept": "Area Bounded Between The Curves",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let the functions f : R $\\to$ R and g : R $\\to$ R be defined by<br><br>f(x) = $e^{x - 1}$ $-$ $e^{-|x - 1|}$<br><br>and g(x) = ${1 \\over 2}$($e^{x - 1}$ + $e^{1 - x}$).<br><br>The the area of the region in the first quadrant bounded by the curves y = f(x), y = g(x) and x = 0 is",
+  "options": [
+   {
+    "id": "A",
+    "text": "$(2 - \\sqrt 3 ) + {1 \\over 2}(e - {e^{ - 1}})$"
+   },
+   {
+    "id": "B",
+    "text": "$(2 + \\sqrt 3 ) + {1 \\over 2}(e - {e^{ - 1}})$"
+   },
+   {
+    "id": "C",
+    "text": "$(2 - \\sqrt 3 ) + {1 \\over 2}(e + {e^{ - 1}})$"
+   },
+   {
+    "id": "D",
+    "text": "$(2 + \\sqrt 3 ) + {1 \\over 2}(e + {e^{ - 1}})$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "The given functions f : R $\\to$ R and g : R $\\to$ R be defined by<br><br>$f(x) = {e^{x - 1}} - {e^{ - |x - 1|}}$<br><br>$= \\left| \\matrix{   {e^{x - 1}} - {e^{1 - x}},\\,x\\, \\ge \\,1 \\hfill \\cr    0,\\,x < 1 \\hfill \\cr}  \\right.$<br><br>and $g(x) = {1 \\over 2}({e^{x - 1}} + {e^{1 - x}})$<br><br>For point of intersection of curves f(x) and g(x) put f(x) = g(x)<br><br>for $x\\, \\ge \\,1,\\,{e^{x - 1}} - {e^{1 - x}} = {1 \\over 2}({e^{x - 1}} + {e^{1 - x}})$<br><br>$\\Rightarrow {e^{x - 1}} = 3{e^{1 - x}} \\Rightarrow {e^{2x}} = 3{e^2}$<br><br>$\\Rightarrow x = {1 \\over 2}\\log _e^3 + 1$<br><br>So, required area is<br><br>$\\int_0^{1/2\\log _e^3 + 1} {(g(x) - f(x))dx}$<br><br>$= \\int_0^{1/2\\log _e^3 + 1} {g(x)dx - \\int_1^{1/2\\log _e^3 + 1} {f(x)dx} }$<br><br>$= {1 \\over 2}\\int_0^{1/2\\log _e^3 + 1} {({e^{x - 1}} + {e^{1 - x}})dx - } \\int_1^{1/2\\log _e^3 + 1} {({e^{x - 1}} - {e^{1 - x}})dx}$<br><br> <img src=\"img/0a5978e5e9027bb92ff5.webp\"> <br><br>$= {1 \\over 2}[{e^{x - 1}} - {e^{1 - x}}]_0^{{1 \\over 2}\\log _e^3 + 1} - [{e^{x - 1}} + {e^{1 - x}}]_1^{{1 \\over 2}\\log _e^3 + 1}$<br><br>$= {1 \\over 2}\\left[ {\\sqrt 3  - {1 \\over {\\sqrt 3 }} - {e^{ - 1}} + e} \\right] - \\left[ {\\sqrt 3  + {1 \\over {\\sqrt 3 }} - 1 - 1} \\right]$<br><br>$= {1 \\over {\\sqrt 3 }} + {1 \\over 2}(e - {e^{ - 1}}) - {4 \\over {\\sqrt 3 }} + 2$<br><br>$= (2 - \\sqrt 3 ) + {1 \\over 2}(e - {e^{ - 1}})$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "OwgsqjgE8W5iKmGzw41kjztp7ly": {
+  "id": "OwgsqjgE8W5iKmGzw41kjztp7ly",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2020-paper-1-offline",
+  "paperTitle": "JEE Advanced 2020 Paper 1 Offline",
+  "year": 2020,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Definite Integration",
+  "chapterId": "definite-integration",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Properties of Definite Integration",
+  "topicId": "properties-of-definite-integration",
+  "concept": "Properties of Definite Integration",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Which of the following inequalities is/are TRUE?",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\int_0^1 {x\\cos xdx\\, \\ge \\,{3 \\over 8}}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\int_0^1 {x\\sin xdx\\, \\ge \\,{3 \\over {10}}}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\int_0^1 {{x^2}\\cos xdx\\, \\ge \\,{1 \\over 2}}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\int_0^1 {{x^2}\\sin xdx\\, \\ge \\,{2 \\over 9}}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "$\\because$ $\\cos x = 1 - {{{x^2}} \\over {2!}} + {{{x^4}} \\over {4!}} - {{{x^6}} \\over {6!}} + ...$<br><br>and $\\sin x = x - {{{x^3}} \\over {3!}} + {{{x^5}} \\over {5!}} - {{{x^7}} \\over {7!}} + ....$<br><br>$\\therefore$ $\\int_0^1 {x\\cos xdx}  \\ge \\int_0^1 {\\left( {x - {{{x^3}} \\over {2!}}} \\right)} \\,dx$<br><br>$= \\left[ {{{{x^2}} \\over 2} - {{{x^4}} \\over 8}} \\right]_0^1 = {1 \\over 2} - {1 \\over 8} = {3 \\over 8}$<br><br>$\\Rightarrow \\int_0^1 {x\\cos xdx\\, \\ge \\,{3 \\over 8}}$<br><br>and, $\\int_0^1 {x\\sin dx \\ge \\int_0^1 {\\left( {{x^2} - {{{x^4}} \\over 6}} \\right)} \\,dx}$<br><br>$\\left[ {{{{x^3}} \\over 3} - {{{x^5}} \\over {30}}} \\right]_0^1 = {1 \\over 3} - {1 \\over {30}} = {9 \\over {30}} = {3 \\over {10}}$<br><br>$\\Rightarrow \\int_0^1 {x\\sin xdx\\, \\ge \\,{3 \\over {10}}}$<br><br>and, $\\int_0^1 {{x^2}\\cos xdx\\, \\ge \\,\\int_0^1 {\\left( {{x^3} - {{{x^5}} \\over 2}} \\right)\\,dx} }$<br><br>$= \\left[ {{{{x^4}} \\over 4} - {{{x^6}} \\over {12}}} \\right]_0^1 = {1 \\over 4} - {1 \\over {12}} = {2 \\over {12}} = {1 \\over 6}$<br><br>$\\therefore$ $\\int_0^1 {{x^2}\\cos xdx\\, \\ge \\,{1 \\over 6}}$<br><br>and, $\\int_0^1 {{x^2}\\sin xdx\\, \\ge \\int_0^1 {\\left( {{x^3} - {{{x^5}} \\over 6}} \\right)\\,dx} }$<br><br>$= \\left[ {{{{x^4}} \\over 4} - {{{x^6}} \\over {36}}} \\right]_0^1 = {1 \\over 4} - {1 \\over {36}} = {8 \\over {36}} = {2 \\over 9}$<br><br>$\\therefore$ $\\int_0^1 {{x^2}\\sin xdx\\, \\ge \\,{2 \\over 9}}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1H1sZhYuamCweVPWQl1kjzolgxm": {
+  "id": "1H1sZhYuamCweVPWQl1kjzolgxm",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2020-paper-1-offline",
+  "paperTitle": "JEE Advanced 2020 Paper 1 Offline",
+  "year": 2020,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Application of Derivatives",
+  "chapterId": "application-of-derivatives",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Maxima and Minima",
+  "topicId": "maxima-and-minima",
+  "concept": "Maxima and Minima",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Consider the rectangles lying the region <br><br>$\\left\\{ {(x,y) \\in R \\times R:0\\, \\le \\,x\\, \\le \\,{\\pi  \\over 2}} \\right.$ and $\\left. {0\\, \\le \\,y\\, \\le \\,2\\sin (2x)} \\right\\}$<br><br>and having one side on the X-axis. The area of the rectangle which has the maximum perimeter among all such rectangles, is",
+  "options": [
+   {
+    "id": "A",
+    "text": "${{3\\pi  \\over 2}}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\pi$"
+   },
+   {
+    "id": "C",
+    "text": "${\\pi  \\over {2\\sqrt 3 }}$"
+   },
+   {
+    "id": "D",
+    "text": "${{\\pi \\sqrt 3 } \\over 2}$"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Given region is<br><br>$\\{ (x,y) \\in R \\times R:0\\, \\le \\,x\\, \\le \\,{\\pi  \\over 2}$<br><br>and $0\\, \\le \\,y\\, \\le \\,2\\sin (2x)$<br><br>On drawing the diagram,<br><br>Let the side PS on the X-axis, such that P(x, 0), and Q(x, 2sin(2x)), so length of the sides $PS = QR = 2\\left( {{\\pi  \\over 4} - x} \\right)$ and PQ = RS = 2sin 2x.<br><br> <img src=\"img/3110f9f625463e762e0f.webp\"> <br><br>$\\therefore$ Perimeter of the rectangle<br><br>$y = 4\\left[ {{\\pi  \\over 4} - x + \\sin 2x} \\right]$<br><br>For maximum, ${{dy} \\over {dx}} = 0$<br><br>$\\Rightarrow  - 1 + 2\\cos 2x = 0\\, \\Rightarrow \\,\\cos 2x = {1 \\over 2}$<br><br>$\\Rightarrow 2x = {\\pi  \\over 3}\\, \\Rightarrow \\,x = {\\pi  \\over 6}\\left\\{ {x \\in \\left[ {0,\\,{\\pi  \\over 2}} \\right]} \\right\\}$<br><br>and ${\\left. {{{{d^2}y} \\over {d{x^2}}}} \\right|_{x = {\\pi  \\over 6}}} = {\\left. { - 4\\sin 2x} \\right|_{x = {\\pi  \\over 6}}}\\, < \\,0$<br><br>$\\therefore$ At $x = {\\pi  \\over 6}$, the rectangle PQRS have maximum perimeter.<br><br>So length of sides<br><br>$ PS = QR = 2\\left( {{\\pi  \\over 4} - {\\pi  \\over 6}} \\right) = {\\pi  \\over 6}$<br><br>and $PQ = RS = 2\\sin \\left( {{\\pi  \\over 3}} \\right) = \\sqrt 3$<br><br>$\\therefore$ Required area = ${\\pi  \\over 6} \\times \\sqrt 3  = {\\pi  \\over {2\\sqrt 3 }}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ }
+}

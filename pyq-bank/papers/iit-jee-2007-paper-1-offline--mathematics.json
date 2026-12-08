@@ -1,0 +1,920 @@
+{
+ "1lg0m79tq": {
+  "id": "1lg0m79tq",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2007-paper-1-offline",
+  "paperTitle": "IIT-JEE 2007 Paper 1 Offline",
+  "year": 2007,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Probability",
+  "chapterId": "probability",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Bayes Theorem",
+  "topicId": "bayes-theorem",
+  "concept": "Bayes Theorem",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>Let H$_1$, H$_2$, ..., H$_n$ be mutually exclusive and exhaustive events with P(H$_i$) > 0, i = 1, 2, ..., n. Let E be any other event with 0 < P(E) < 1.</p>\n<p>Statement 1 : P(H$_i$ | E) > P(E | H$_i$). P(H$_i$) for $i=1,2,...,n$.</p>\n<p>Statement 2 : $\\sum\\limits_{i = 1}^n {P({H_i}) = 1}$.</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "Statement 1 is True, Statement 2 is True, Statement 2 is a CORRECT explanation for Statement 1"
+   },
+   {
+    "id": "B",
+    "text": "Statement 1 is True, Statement 2 is True, Statement 2 is NOT a CORRECT explanation for Statement 1"
+   },
+   {
+    "id": "C",
+    "text": "Statement 1 is True, Statement 2 is False"
+   },
+   {
+    "id": "D",
+    "text": "Statement 1 is False, Statement 2 is True"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Statement 1 : If P(H$_i$ $\\cap$ E) = O for some, then</p>\n<p>$P\\left( {{{{H_i}} \\over E}} \\right) = P\\left( {{E \\over {{H_i}}}} \\right) = 0$</p>\n<p>If P(H$_i$ $\\cap$ E) $\\ne o~\\forall i=1,2,3.......,n$ then</p>\n<p>$P\\left( {{{{H_i}} \\over E}} \\right) = {{P({H_i} \\cap E)} \\over {P({H_i})}} \\times {{P({H_i})} \\over {P(E)}}$</p>\n<p>$= {{P\\left( {{E \\over {{H_i}}}} \\right) \\times P({H_i})} \\over {P(E)}}$</p>\n<p>$> P\\left( {{E \\over {{H_i}}}} \\right) \\times P({H_i})$</p>\n<p>Hence, statement 1 may not always be true.</p>\n<p>Statement 2 : Clearly, we can write as</p>\n<p>H$_1$ $\\cup$ H$_2$ $\\cup$ H$_1$ $\\cup$ ------------------ $\\cup$ H$_n$ = S</p>\n<p>$\\Rightarrow$ P(H$_1$) + P(H$_2$) + ---------------- + P(H$_n$) = 1</p>\n<p>Hence, statement 2 is true.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lg0hxzrb": {
+  "id": "1lg0hxzrb",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2007-paper-1-offline",
+  "paperTitle": "IIT-JEE 2007 Paper 1 Offline",
+  "year": 2007,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Quadratic Equation and Inequalities",
+  "chapterId": "quadratic-equation-and-inequalities",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Relation Between Roots and Coefficients",
+  "topicId": "relation-between-roots-and-coefficients",
+  "concept": "Relation Between Roots and Coefficients",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $\\alpha,\\beta$ be the roots of the equation $x^2-px+r=0$ and $\\frac{\\alpha}{2},2\\beta$ be the roots of the equation $x^2-qx+r=0$. Then the value of r is</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{2}{9}(p-q)(2q-p)$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{2}{9}(q-p)(2p-q)$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{2}{9}(q-2p)(2q-p)$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{2}{9}(2p-q)(2q-p)$"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Since $\\alpha,\\beta$ are the roots of</p>\n<p>${x^2} - px + r = 0$</p>\n<p>$\\therefore$ $\\alpha  + \\beta  = p$ and $\\alpha \\beta  = r$</p>\n<p>We know that</p>\n<p>${\\alpha  \\over 2}$ and 2$\\beta$ are the roots of the equation ${x^2} - qx + r = 0$</p>\n<p>$\\therefore$ ${\\alpha  \\over 2} + 2\\beta  = q$ and ${\\alpha  \\over 2} \\times 2\\beta  = r$</p>\n<p>Solving $\\alpha  + \\beta  = p$ and ${\\alpha  \\over 2} + 2\\beta  = q$</p>\n<p>We get $\\alpha  = {2 \\over 3}(2p - q)$ and $\\beta  = {1 \\over 3}(2q - p)$</p>\n<p>$\\alpha \\beta  = r$</p>\n<p>$r = {2 \\over 9}(2p - q)(2q - p)$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lg0n0awh": {
+  "id": "1lg0n0awh",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2007-paper-1-offline",
+  "paperTitle": "IIT-JEE 2007 Paper 1 Offline",
+  "year": 2007,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Circle",
+  "chapterId": "circle",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Director Circle",
+  "topicId": "director-circle",
+  "concept": "Director Circle",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>Tangents are drawn from the point (17, 7) to the circle $x^2+y^2=169$.</p>\n<p><b>Statement 1 :</b> The tangents are mutually perpendicular.</p>\n<p><b>Statement 2 :</b> The locus of the points from which mutually perpendicular tangents can be drawn to the given circle is $x^2+y^2=338$</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "Statement 1 is True, Statement 2 is True, Statement 2 is a CORRECT explanation for Statement 1"
+   },
+   {
+    "id": "B",
+    "text": "Statement 1 is True, Statement 2 is True, Statement 2 is NOT a CORRECT explanation for Statement 1"
+   },
+   {
+    "id": "C",
+    "text": "Statement 1 is True, Statement 2 is False"
+   },
+   {
+    "id": "D",
+    "text": "Statement 1 is False, Statement 2 is True"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Locus of the points of intersections of perpendicular tangents to the circles</p>\n<p>${x^2} + {y^2} = {a^2}$</p>\n<p>${x^2} + {y^2} = 2{a^2}$</p>\n<p>$\\therefore$ director circle of ${x^2} + {y^2} = 169$ is the circle of ${x^2} + {y^2} = (169)(2) = 338$</p>\n<p><img src=\"img/b05a98f81eb081c02070.webp\"></p>\n<p>The point (17, 7) lies of on the circle ${x^2} + {y^2} = 338$. Thus, the tangent drawn from (17, 7) to the circle ${x^2} + {y^2} = 169$ are perpendicular.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lg0qb6gl": {
+  "id": "1lg0qb6gl",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2007-paper-1-offline",
+  "paperTitle": "IIT-JEE 2007 Paper 1 Offline",
+  "year": 2007,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Limits, Continuity and Differentiability",
+  "chapterId": "limits-continuity-and-differentiability",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Differentiability",
+  "topicId": "differentiability",
+  "concept": "Differentiability",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>In the following [x] denotes the greatest integer less than or equal to x.</p>\n<p>Match the functions in Column I with the properties Column II.</p>\n<p><style type=\"text/css\"> .tg  {border-collapse:collapse;border-spacing:0;} .tg td{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;   overflow:hidden;padding:10px 5px;word-break:normal;} .tg th{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;   font-weight:normal;overflow:hidden;padding:10px 5px;word-break:normal;} .tg .tg-c3ow{border-color:inherit;text-align:center;vertical-align:top} .tg .tg-7btt{border-color:inherit;font-weight:bold;text-align:center;vertical-align:top} .tg .tg-0pky{border-color:inherit;text-align:left;vertical-align:top}\n</style>\n<table class=\"tg\" style=\"undefined;table-layout: fixed; width: 477px\">\n<colgroup>\n<col style=\"width: 48px\">\n<col style=\"width: 197px\">\n<col style=\"width: 53px\">\n<col style=\"width: 179px\">\n</colgroup>\n<thead>   <tr>     <th class=\"tg-7btt\"></th>     <th class=\"tg-7btt\">Column I</th>     <th class=\"tg-7btt\"></th>     <th class=\"tg-7btt\">Column II</th>   </tr>\n</thead>\n<tbody>   <tr>     <td class=\"tg-c3ow\">(A)</td>     <td class=\"tg-0pky\">$x|x|$</td>     <td class=\"tg-c3ow\">(P)</td>     <td class=\"tg-0pky\">continuous in ($-1,1$).</td>   </tr>   <tr>     <td class=\"tg-c3ow\">(B)</td>     <td class=\"tg-0pky\">$\\sqrt{|x|}$</td>     <td class=\"tg-c3ow\">(Q)</td>     <td class=\"tg-0pky\">differentiable in ($-1,1$)</td>   </tr>   <tr>     <td class=\"tg-c3ow\">(C)</td>     <td class=\"tg-0pky\">$x+[x]$</td>     <td class=\"tg-c3ow\">(R)</td>     <td class=\"tg-0pky\">strictly increasing in ($-1,1$)</td>   </tr>   <tr>     <td class=\"tg-c3ow\">(D)</td>     <td class=\"tg-0pky\">$|x-1|+|x+1|$</td>     <td class=\"tg-c3ow\">(S)</td>     <td class=\"tg-0pky\">not differentiable at least at one point in ($-1,1$)</td>   </tr>\n</tbody>\n</table></p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "A - (p), (q), (r), B - (p), (s), C - (r), (s), D - (p), (q)"
+   },
+   {
+    "id": "B",
+    "text": "A - (p), (q), B - (p), (s), C - (r), (s), D - (p)"
+   },
+   {
+    "id": "C",
+    "text": "A - (p), (q), (r), B - (p), C - (r), D - (p), (q)"
+   },
+   {
+    "id": "D",
+    "text": "A - (p), (r), B - (p), (s), C - (r), D - (p), (q)"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>(A) $y = x|x| = \\left\\{ {\\matrix{    { - {x^2}} & {if\\,x < 0}  \\cr     {{x^2}} & {if\\,x \\ge 0}  \\cr   } } \\right.$</p>\n<p><img src=\"img/38342df2bfdeb78808b3.webp\"></p>\n<p>From graph $y=x|x|$ is (continuous in ($-1,1$) (p) differentiable in ($-1,1$) (q) Strictly increasing in ($-1,1$) (r)</p>\n<p>(B) $y = \\sqrt {|x|}$</p>\n<p>$= \\left\\{ {\\matrix{    {\\sqrt { - x} } & {if\\,x < 0}  \\cr     {\\sqrt x } & {if\\,x \\ge 0}  \\cr   } } \\right.$</p>\n<p>${y^2} =  - x,x < 0$ {where y can take only +ve values}</p>\n<p>and ${y^2} = x,x \\ge 0$</p>\n<p>$\\therefore$ Graph is as follows:</p>\n<p><img src=\"img/9b7cfb3df974e4f4e11b.webp\"></p>\n<p>From graph $y = \\sqrt {|x|}$ is continuous in ($-1,1$) (P) not differentiable at x = 0 (s)</p>\n<p>(C) Note this step</p>\n<p>$y = x + [x] = \\left\\{ {\\matrix{    {x - 1,} & { - 1 \\le x < 0}  \\cr     {x,} & {0 \\le x < 1}  \\cr     {x + 1,} & {x + 1}  \\cr   } } \\right.$</p>\n<p>$\\therefore$ Graph of $y = x + [x]$ is</p>\n<p><img src=\"img/3f1cec75ada4aa6b6b81.webp\"></p>\n<p>From graph, $y = x + [x]$ is neither continuous, nor differentiable at x = 0 and hence in ($-1,1$) (s).</p>\n<p>(D) $= |x - 1| + |x + 1|$</p>\n<p>$= \\left\\{ {\\matrix{    { - 2x} & {x <  - 1}  \\cr     2 & { - 1 \\le x < 1}  \\cr     {2x} & {x \\ge 1}  \\cr   } } \\right.$</p>\n<p>Graph is as follows:</p>\n<p><img src=\"img/1d37c8b6f4c09b47cbb5.webp\"></p>\n<p>From graph, $y=f(x)$ is continuous (p) differentiable (q) in ($-1,1$) but not strictly increasing in ($-1,1$).</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lg0oso0d": {
+  "id": "1lg0oso0d",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2007-paper-1-offline",
+  "paperTitle": "IIT-JEE 2007 Paper 1 Offline",
+  "year": 2007,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Parabola",
+  "chapterId": "parabola",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Tangent to Parabola",
+  "topicId": "tangent-to-parabola",
+  "concept": "Tangent to Parabola",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>The ratio of the areas of the triangles PQS and PQR is</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "1 : $\\sqrt2$"
+   },
+   {
+    "id": "B",
+    "text": "1 : 2"
+   },
+   {
+    "id": "C",
+    "text": "1 : 4"
+   },
+   {
+    "id": "D",
+    "text": "1 : 8"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>We first obtain the coordinate of P & Q.</p>\n<p>Towards this end we solve</p>\n<p>${x^2} + {y^2} = 9$ ..... (i)</p>\n<p>${y^2} = 8x$ ...... (ii)</p>\n<p><img src=\"img/b26f89f203424365b33d.webp\"></p>\n<p>from (i) and (ii), we get</p>\n<p>${x^2} + 8x - 9 = 0$</p>\n<p>$(x + 9)(x - 1) = 0 \\Rightarrow x = 1$ [$\\therefore$ $x + 9 > 0$]</p>\n<p>${y^2} = 8 \\Rightarrow y = \\, \\pm 2\\sqrt 2$</p>\n<p>Thus, coordinates of P are $(1,2\\sqrt 2 )$ and Q are $(1, - 2\\sqrt 2 )$ equation of tangents to the circle at P and Q respectively.</p>\n<p>$x + 2\\sqrt 2 y = 9$</p>\n<p>$x - 2\\sqrt 2 y = 9$</p>\n<p>On solving these we get coordinates of R as (9, 0)</p>\n<p>Equations of tangents to parabola at P and Q are</p>\n<p>$2\\sqrt 2 y = 4(x + 1)$</p>\n<p>$- 2\\sqrt 2 y = 4(x + 1)$</p>\n<p>These lines intersect each other at S($-1,0$)</p>\n<p>Let $\\Delta_1$ = area of $\\Delta $PQS = $\\frac{1}{2}$ (PQ)(ST)</p>\n<p>$=\\frac{1}{2}(2)(4\\sqrt2)$</p>\n<p>$=4\\sqrt2$</p>\n<p>And $\\Delta_2$ = area of $\\Delta $PQR = $\\frac{1}{2}$(PQ)(TR)</p>\n<p>$=\\frac{1}{2}(4\\sqrt2)8$</p>\n<p>$=16\\sqrt2$</p>\n<p>$\\Delta_1:\\Delta_2=4\\sqrt2:16\\sqrt2$</p>\n<p>= 1 : 4</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lg0p5uxz": {
+  "id": "1lg0p5uxz",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2007-paper-1-offline",
+  "paperTitle": "IIT-JEE 2007 Paper 1 Offline",
+  "year": 2007,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Parabola",
+  "chapterId": "parabola",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Tangent to Parabola",
+  "topicId": "tangent-to-parabola",
+  "concept": "Tangent to Parabola",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>The radius of the incircle of the triangle PQR is</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "4 units"
+   },
+   {
+    "id": "B",
+    "text": "3 units"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{8}{3}$ units"
+   },
+   {
+    "id": "D",
+    "text": "2 units"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>We have</p>\n<p>PR = RQ = 6$\\sqrt2$</p>\n<p>PQ = 4$\\sqrt2$</p>\n<p>$\\Delta_2$ = area of $\\Delta $PQR</p>\n<p>= 16$\\sqrt2$</p>\n<p>$r = {{{\\Delta _2}} \\over s}$</p>\n<p>$= {{16\\sqrt 2 } \\over {{1 \\over 2}(6\\sqrt 2  + 6\\sqrt 2  + 4\\sqrt 2 )}} = 2$ units</p>\n<p>Radius of incircle of $\\Delta $PQR = 2 units</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lg0oyhge": {
+  "id": "1lg0oyhge",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2007-paper-1-offline",
+  "paperTitle": "IIT-JEE 2007 Paper 1 Offline",
+  "year": 2007,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Parabola",
+  "chapterId": "parabola",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Tangent to Parabola",
+  "topicId": "tangent-to-parabola",
+  "concept": "Tangent to Parabola",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>The radius of the circumcircle of the triangle PRS is</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "5 units"
+   },
+   {
+    "id": "B",
+    "text": "3$\\sqrt3$ units"
+   },
+   {
+    "id": "C",
+    "text": "3$\\sqrt2$ units"
+   },
+   {
+    "id": "D",
+    "text": "2$\\sqrt3$ units"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Equation of perpendicular bisector of SR is x = 4</p>\n<p>Midpoint of PR is (5, $\\sqrt2$) ..... (i)</p>\n<p>Slope of PR is ${{0 - 2\\sqrt 2 } \\over {9 - 1}} = {{ - \\sqrt 2 } \\over 4}$</p>\n<p>$\\therefore$ Equation of perpendicular bisector of PR is</p>\n<p>$y - \\sqrt 2  = {4 \\over {\\sqrt 2 }}(x - 5)$ ...... (ii)</p>\n<p>Solving equation (i) and (ii) we get</p>\n<p>$x = 4,y =  - \\sqrt 2$</p>\n<p>Circumcentre is (4, $-\\sqrt2$)</p>\n<p>Radius of circumcircle is = 3$\\sqrt3$ units</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lg0o9vj2": {
+  "id": "1lg0o9vj2",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2007-paper-1-offline",
+  "paperTitle": "IIT-JEE 2007 Paper 1 Offline",
+  "year": 2007,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Sequences and Series",
+  "chapterId": "sequences-and-series",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Arithmetic Progression (A.P)",
+  "topicId": "arithmetic-progression-a-p",
+  "concept": "Arithmetic Progression (A.P)",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>T$_r$ is always</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "an odd number"
+   },
+   {
+    "id": "B",
+    "text": "an even number"
+   },
+   {
+    "id": "C",
+    "text": "a prime number"
+   },
+   {
+    "id": "D",
+    "text": "a composite number"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>We have,</p>\n<p>${v_r} = {1 \\over 2}(2{r^3} - {r^2} + r)$</p>\n<p>${v_{r + 1}} = {1 \\over 2}[2{(r + 1)^3} - {(r + 1)^2} + (r + 1)]$</p>\n<p>Now,</p>\n<p>${T_r} = {v_{r + 1}} - {v_r} - 2$</p>\n<p>$= [{(r + 1)^3} - {r^3}] - {1 \\over 2}[{(r + 1)^2} - {r^2}] + {1 \\over 2}(1) - 2$</p>\n<p>$= 3{r^2} + 2r - 1$</p>\n<p>$= (r + 1)(3r - 1)$</p>\n<p>Which is a composite number</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lg0ogr92": {
+  "id": "1lg0ogr92",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2007-paper-1-offline",
+  "paperTitle": "IIT-JEE 2007 Paper 1 Offline",
+  "year": 2007,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Sequences and Series",
+  "chapterId": "sequences-and-series",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Arithmetic Progression (A.P)",
+  "topicId": "arithmetic-progression-a-p",
+  "concept": "Arithmetic Progression (A.P)",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>Which one of the following is a correct statement?</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "Q$_1$, Q$_2$, Q$_3$, ... are in A.P. with common difference 5"
+   },
+   {
+    "id": "B",
+    "text": "Q$_1$, Q$_2$, Q$_3$, ... are in A.P. with common difference 6"
+   },
+   {
+    "id": "C",
+    "text": "Q$_1$, Q$_2$, Q$_3$, ... are in A.P. with common difference 11"
+   },
+   {
+    "id": "D",
+    "text": "Q$_1$ = Q$_2$ = Q$_3$, ..."
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>We have</p>\n<p>${T_r} = 3{r^2} + 2r - 1$</p>\n<p>${T_{r + 1}} = 3{(r + 1)^2} + 2(r + 1) - 1$</p>\n<p>Now,</p>\n<p>${Q_r} = {T_{r + 1}} - {T_r} = 3[{(r + 1)^2} - {r^2}] + 2(1)$</p>\n<p>$= 6r + 5$</p>\n<p>${Q_{r + 1}} = 6(r + 1) + 5$</p>\n<p>${Q_{r + 1}} - {Q_r} = 6 =$ constant</p>\n<p>Therefore, Q$_1$, Q$_2$ and Q$_3$ ..... are in A.P. with common difference 6.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lg0o35ca": {
+  "id": "1lg0o35ca",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2007-paper-1-offline",
+  "paperTitle": "IIT-JEE 2007 Paper 1 Offline",
+  "year": 2007,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Sequences and Series",
+  "chapterId": "sequences-and-series",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Summation of Series",
+  "topicId": "summation-of-series",
+  "concept": "Summation of Series",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>The sum V$_1$ + V$_2$ + ... + V$_n$ is</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "${1 \\over {12}}n(n + 1)(3{n^2} - n + 1)$"
+   },
+   {
+    "id": "B",
+    "text": "${1 \\over {12}}n(n + 1)(3{n^2} + n + 2)$"
+   },
+   {
+    "id": "C",
+    "text": "${1 \\over 2}n(2{n^2} - n + 1)$"
+   },
+   {
+    "id": "D",
+    "text": "${1 \\over 3}(2{n^3} - 2n + 3)$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$\\sum\\limits_{r = 1}^n {{v_r} = \\sum\\limits_{r = 1}^n {\\left( {{r \\over 2}(2r + (r - 1)(2r - 1))} \\right)} }$</p>\n<p>$= \\sum\\limits_{r = 1}^n {\\left( {{r^3} - {{{r^2}} \\over 2} + {r \\over 2}} \\right)}$</p>\n<p>$= \\sum {{n^3} - {1 \\over 2}\\sum {{n^2} + {1 \\over 2}\\sum n } }$</p>\n<p>$= {{{n^2}{{(n + 1)}^2}} \\over 4} - {{n(n + 1)(2n + 1)} \\over {12}} + {{n(n + 1)} \\over {2 \\times 2}}$</p>\n<p>$= {{n(n + 1)} \\over 4}\\left[ {n(n + 1) - {{(2n + 1)} \\over 3} + 1} \\right]$</p>\n<p>$= {{n(n + 1)[3{n^2} + n + 2]} \\over {12}}$</p>\n<p>$= {1 \\over {12}}n(n + 1)[3{n^2} + n + 2]$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lg0qli6v": {
+  "id": "1lg0qli6v",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2007-paper-1-offline",
+  "paperTitle": "IIT-JEE 2007 Paper 1 Offline",
+  "year": 2007,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Definite Integration",
+  "chapterId": "definite-integration",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Properties of Definite Integration",
+  "topicId": "properties-of-definite-integration",
+  "concept": "Properties of Definite Integration",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>Match the integrals in Column I with the values in Column II.</p>\n<p><style type=\"text/css\"> .tg  {border-collapse:collapse;border-spacing:0;} .tg td{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;   overflow:hidden;padding:10px 5px;word-break:normal;} .tg th{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;   font-weight:normal;overflow:hidden;padding:10px 5px;word-break:normal;} .tg .tg-c3ow{border-color:inherit;text-align:center;vertical-align:top} .tg .tg-7btt{border-color:inherit;font-weight:bold;text-align:center;vertical-align:top} .tg .tg-0pky{border-color:inherit;text-align:left;vertical-align:top}\n</style>\n<table class=\"tg\" style=\"undefined;table-layout: fixed; width: 477px\">\n<colgroup>\n<col style=\"width: 48px\">\n<col style=\"width: 197px\">\n<col style=\"width: 53px\">\n<col style=\"width: 179px\">\n</colgroup>\n<thead>   <tr>     <th class=\"tg-7btt\"></th>     <th class=\"tg-7btt\">Column I</th>     <th class=\"tg-7btt\"></th>     <th class=\"tg-7btt\">Column II</th>   </tr>\n</thead>\n<tbody>   <tr>     <td class=\"tg-c3ow\">(A)</td>     <td class=\"tg-0pky\">$\\int\\limits_{ - 1}^1 {{{dx} \\over {1 + {x^2}}}}$</td>     <td class=\"tg-c3ow\">(P)</td>     <td class=\"tg-0pky\">${1 \\over 2}\\log \\left( {{2 \\over 3}} \\right)$</td>   </tr>   <tr>     <td class=\"tg-c3ow\">(B)</td>     <td class=\"tg-0pky\">$\\int\\limits_0^1 {{{dx} \\over {\\sqrt {1 + {x^2}} }}}$</td>     <td class=\"tg-c3ow\">(Q)</td>     <td class=\"tg-0pky\">$2\\log \\left( {{2 \\over 3}} \\right)$</td>   </tr>   <tr>     <td class=\"tg-c3ow\">(C)</td>     <td class=\"tg-0pky\">$\\int\\limits_2^3 {{{dx} \\over {1 + {x^2}}}}$</td>     <td class=\"tg-c3ow\">(R)</td>     <td class=\"tg-0pky\">${\\pi  \\over 3}$</td>   </tr>   <tr>     <td class=\"tg-c3ow\">(D)</td>     <td class=\"tg-0pky\">$\\int\\limits_1^2 {{{dx} \\over {x\\sqrt {{x^2} - 1} }}}$</td>     <td class=\"tg-c3ow\">(S)</td>     <td class=\"tg-0pky\">${\\pi  \\over 2}$</td>   </tr>\n</tbody>\n</table></p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "A - s, B - s, C - r, D - p"
+   },
+   {
+    "id": "B",
+    "text": "A - s, B - q, C - p, D - r"
+   },
+   {
+    "id": "C",
+    "text": "A - s, B - s, C - p, D - r"
+   },
+   {
+    "id": "D",
+    "text": "A - s, B - q, C - s, D - r"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>(A) $\\int\\limits_{ - 1}^1 {{{dx} \\over {1 + {x^2}}} = {{\\tan }^{ - 1}}x]_{ - 1}^1}$</p>\n<p>$= {\\tan ^{ - 1}}(1) - {\\tan ^{ - 1}}( - 1)$</p>\n<p>$= {\\pi  \\over 4} - \\left( { - {\\pi  \\over 4}} \\right)$</p>\n<p>$= {{2\\pi } \\over 4} = {\\pi  \\over 2}$</p>\n<p>(B) $\\int\\limits_0^1 {{{dx} \\over {\\sqrt {1 - {x^2}} }} = {{\\sin }^{ - 1}}x]_0^1}$</p>\n<p>$= {\\sin ^{ - 1}}(1) - {\\sin ^{ - 1}}(0)$</p>\n<p>$= {\\pi  \\over 2} - 0$</p>\n<p>$= {\\pi  \\over 2}$</p>\n<p>(C) $\\int\\limits_2^3 {{{dx} \\over {1 - {x^2}}} = {1 \\over 2}\\log \\left| {{{1 + x} \\over {1 - x}}} \\right|}$</p>\n<p>$= \\left[ {\\log \\left| {{{1 + 3} \\over {1 - 3}}} \\right| - \\log {{1 + 2} \\over {1 - 2}}} \\right]$</p>\n<p>$= {1 \\over 2}\\log \\left( {{2 \\over 3}} \\right)$</p>\n<p>(D) $\\int\\limits_1^2 {{{dx} \\over {x\\sqrt {{x^2} - 1} }}[{{\\sec }^{ - 1}}x]_1^2}$</p>\n<p>$= {\\sec ^{ - 1}}2 - {\\sec ^{ - 1}}1$</p>\n<p>$= {\\pi  \\over 3} - 0$</p>\n<p>$= {\\pi  \\over 3}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lg0ilz49": {
+  "id": "1lg0ilz49",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2007-paper-1-offline",
+  "paperTitle": "IIT-JEE 2007 Paper 1 Offline",
+  "year": 2007,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Definite Integration",
+  "chapterId": "definite-integration",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Newton-Lebnitz Rule of Differentiation",
+  "topicId": "newton-lebnitz-rule-of-differentiation",
+  "concept": "Newton-Lebnitz Rule of Differentiation",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>$\\mathop {\\lim }\\limits_{x \\to {\\pi  \\over 4}} {{\\int\\limits_2^{{{\\sec }^2}x} {f(t)\\,dt} } \\over {{x^2} - {{{\\pi ^2}} \\over {16}}}}$ equal</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "${8 \\over \\pi }f(2)$"
+   },
+   {
+    "id": "B",
+    "text": "${2 \\over \\pi }f(2)$"
+   },
+   {
+    "id": "C",
+    "text": "${2 \\over \\pi }f\\left( {{1 \\over 2}} \\right)$"
+   },
+   {
+    "id": "D",
+    "text": "$4f(2)$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$\\mathop {\\lim }\\limits_{x \\to {\\pi  \\over 4}} {{\\int\\limits_2^{{{\\sec }^2}x} {f(t)\\,dt} } \\over {{x^2} - {{{\\pi ^2}} \\over {16}}}}$ (${0 \\over 0}$ form)</p>\n<p>$= \\mathop {\\lim }\\limits_{x \\to {\\pi  \\over 4}} {{f({{\\sec }^2}x)2\\sec x\\sec x\\tan x} \\over {2x}}$</p>\n<p>(Applying L' Hospital Rule)</p>\n<p>$= {{2f(2)} \\over {{\\pi  \\over 4}}} = {{8f(2)} \\over \\pi }$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lg0nc2pn": {
+  "id": "1lg0nc2pn",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2007-paper-1-offline",
+  "paperTitle": "IIT-JEE 2007 Paper 1 Offline",
+  "year": 2007,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Vector Algebra",
+  "chapterId": "vector-algebra",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Vector or Cross Product of Two Vectors and Its Applications",
+  "topicId": "vector-or-cross-product-of-two-vectors-and-its-applications",
+  "concept": "Vector or Cross Product of Two Vectors and Its Applications",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>Let the vector $\\overrightarrow {PQ} ,\\overrightarrow {QR} ,\\overrightarrow {RS} ,\\overrightarrow {ST} ,\\overrightarrow {TU}$ and $\\overrightarrow {UP}$, represent the sides of a regular hexagon.</p>\n<p><b>Statement 1 :</b> $\\overrightarrow {PQ}  \\times \\left( {\\overrightarrow {RS}  + \\overrightarrow {ST} } \\right) \\ne \\overrightarrow 0$</p>\n<p><b>Statement 2 :</b> $\\overrightarrow {PQ}  \\times \\overrightarrow {RS}  = \\overrightarrow 0$ and $\\overrightarrow {PQ}  \\times \\overrightarrow {ST}  \\ne \\overrightarrow 0$</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "Statement 1 is True, Statement 2 is True, Statement 2 is a CORRECT explanation for Statement 1"
+   },
+   {
+    "id": "B",
+    "text": "Statement 1 is True, Statement 2 is True, Statement 2 is NOT a CORRECT explanation for Statement 1"
+   },
+   {
+    "id": "C",
+    "text": "Statement 1 is True, Statement 2 is False"
+   },
+   {
+    "id": "D",
+    "text": "Statement 1 is False, Statement 2 is True"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Statement 1 : $\\overrightarrow {PQ}  \\times (\\overrightarrow {RS}  + \\overrightarrow {ST} ) \\ne 0$ since $\\overrightarrow {PQ}$ is not parallel to $\\overrightarrow {RT}$,</p>\n<p>We get,</p>\n<p>$\\overrightarrow {PQ}  \\times \\overrightarrow {RT}$</p>\n<p>That is statement 1 is true.</p>\n<p><img src=\"img/abe9cdf8641908ab0e8e.webp\"></p>\n<p>$\\overrightarrow {PQ}  \\times \\overrightarrow {RT}  \\ne 0$</p>\n<p>Statement 2 : $\\overrightarrow {PQ}  \\times \\overrightarrow {RS}  \\ne \\overrightarrow 0$ and $\\overrightarrow {PQ}  \\times \\overrightarrow {ST}  \\ne \\overrightarrow 0$ since $\\overrightarrow {PQ}$ is not parallel to $\\overrightarrow {RS}$.</p>\n<p>Statement 2 is false.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lg0j7z38": {
+  "id": "1lg0j7z38",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2007-paper-1-offline",
+  "paperTitle": "IIT-JEE 2007 Paper 1 Offline",
+  "year": 2007,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Vector Algebra",
+  "chapterId": "vector-algebra",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Scalar and Vector Triple Product",
+  "topicId": "scalar-and-vector-triple-product",
+  "concept": "Scalar and Vector Triple Product",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>The number of distinct real values of $\\lambda$, for which the vectors $- {\\lambda ^2}\\widehat i + \\widehat j + \\widehat k,\\widehat i - {\\lambda ^2}\\widehat j + \\widehat k$ and $\\widehat i + \\widehat j - {\\lambda ^2}\\widehat k$ are coplanar, is :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "zero"
+   },
+   {
+    "id": "B",
+    "text": "one"
+   },
+   {
+    "id": "C",
+    "text": "two"
+   },
+   {
+    "id": "D",
+    "text": "three"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>We know that for coplanar of vector</p>\n<p>$\\left| {\\matrix{    { - {\\lambda ^2}} & 1 & 1  \\cr     1 & { - {\\lambda ^2}} & 1  \\cr     1 & 1 & { - {\\lambda ^2}}  \\cr   } } \\right| = 0$</p>\n<p>${R_1} \\to {R_1} + {R_2} + {R_3}$</p>\n<p>$\\left| {\\matrix{    {2 - {\\lambda ^2}} & {2 - {\\lambda ^2}} & {2 - {\\lambda ^2}}  \\cr     1 & { - {\\lambda ^2}} & 1  \\cr     1 & 1 & { - {\\lambda ^2}}  \\cr   } } \\right| = 0$</p>\n<p>$(2 - {\\lambda ^2})\\left| {\\matrix{    1 & 1 & 1  \\cr     1 & { - {\\lambda ^2}} & 1  \\cr     1 & 1 & { - {\\lambda ^2}}  \\cr   } } \\right| = 0$</p>\n<p>$(2 - {\\lambda ^2})\\left| {\\matrix{    1 & 1 & 1  \\cr     0 & { - (1 + {\\lambda ^2})} & 0  \\cr     0 & 0 & { - (1 + {\\lambda ^2})}  \\cr   } } \\right| = 0$</p>\n<p>$({R_1} - {R_1},{R_3} - {R_1})$</p>\n<p>$\\Rightarrow (2 - {\\lambda ^2}){(1 + {\\lambda ^2})^2} = 0$</p>\n<p>$\\lambda  = \\, \\pm \\sqrt 2$</p>\n<p>$\\therefore$ Two real solutions.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lg0k2bap": {
+  "id": "1lg0k2bap",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2007-paper-1-offline",
+  "paperTitle": "IIT-JEE 2007 Paper 1 Offline",
+  "year": 2007,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Trigonometric Functions & Equations",
+  "chapterId": "trigonometric-functions-and-equations",
+  "chapterGroup": "trigonometry",
+  "unit": "Trigonometry",
+  "topic": "Solving Trigonometric Equations",
+  "topicId": "solving-trigonometric-equations",
+  "concept": "Solving Trigonometric Equations",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>The number of solutions of the pair of equations</p>\n<p>$2{\\sin ^2}\\theta  - \\cos 2\\theta  = 0$</p>\n<p>$2{\\cos ^2}\\theta  - 3\\sin \\theta  = 0$</p>\n<p>in the interval $[0,2\\pi]$ is</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "zero"
+   },
+   {
+    "id": "B",
+    "text": "one"
+   },
+   {
+    "id": "C",
+    "text": "two"
+   },
+   {
+    "id": "D",
+    "text": "four"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Given,</p>\n<p>$2{\\sin ^2}\\theta  - \\cos 2\\theta  = 0$ and</p>\n<p>$2{\\cos ^2}\\theta  - 3\\sin \\theta  = 0$</p>\n<p>$2{\\sin ^2}\\theta  - \\cos 2\\theta  = 0$ ..... (i)</p>\n<p>$2{\\sin ^2}\\theta  - (1 - 2{\\sin ^2}\\theta ) = 0$</p>\n<p>$4{\\sin ^2}\\theta  - 1 = 0$</p>\n<p>$4{\\sin ^2}\\theta  = 1$</p>\n<p>${\\sin ^2}\\theta  = {1 \\over 4}$</p>\n<p>$\\sin \\theta  = \\sqrt {{1 \\over 4}}  \\Rightarrow \\sin \\theta  =  \\pm {1 \\over 2}$</p>\n<p>And, $2{\\cos ^2}\\theta  - 3\\sin \\theta  = 0$ ..... (ii)</p>\n<p>$2(1 - {\\sin ^2}\\theta ) - 3\\sin \\theta  = 0$</p>\n<p>$2 - 2{\\sin ^2}\\theta  - 3\\sin \\theta  = 0$</p>\n<p>$2{\\sin ^2}\\theta  + 3\\sin \\theta  - 2 = 0$</p>\n<p>$\\sin \\theta  = {{ - 3 \\pm \\sqrt {{3^2} - 4 \\times 2 \\times ( - 2)} } \\over {2 \\times 2}}$</p>\n<p>$\\sin \\theta  = {{ - 3 \\pm \\sqrt {9 + 16} } \\over 4}$ (using quadratic formula)</p>\n<p>$\\sin \\theta  = {{ - 3 \\pm 5} \\over 4}$ or $\\sin \\theta  = {{ - 3 + 5} \\over 4},{{ - 3 - 5} \\over 4}$</p>\n<p>$\\sin \\theta  = {1 \\over 2}$ or $\\sin \\theta  =  - 2$ ($- 1 \\le \\sin \\theta  \\le 1$)</p>\n<p>$\\therefore$ $\\sin \\theta  = {1 \\over 2}$</p>\n<p>So, the solution of the pair of equation is</p>\n<p>$\\sin \\theta  = {1 \\over 2}$</p>\n<p>$\\sin \\theta  = \\sin {\\pi  \\over 6}$</p>\n<p>$\\sin \\theta  = \\sin \\left( {\\pi  - {\\pi  \\over 6}} \\right)$ [$\\because$ $\\sin (\\pi  - x) = \\sin x$]</p>\n<p>$\\theta  = {\\pi  \\over 6}$ or ${{5\\pi } \\over 6}$</p>\n<p>$\\theta  = {\\pi  \\over 6},{{5\\pi } \\over 6},\\theta  \\in [0,2\\pi ]$</p>\n<p>So, the number of solutions are 2.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lg0iynkz": {
+  "id": "1lg0iynkz",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2007-paper-1-offline",
+  "paperTitle": "IIT-JEE 2007 Paper 1 Offline",
+  "year": 2007,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Hyperbola",
+  "chapterId": "hyperbola",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Question Based on Basic Definition and Parametric Representation",
+  "topicId": "question-based-on-basic-definition-and-parametric-representation",
+  "concept": "Question Based on Basic Definition and Parametric Representation",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>A hyperbola, having the transverse axis of the length $2\\sin \\theta$, is confocal with the ellipse $3{x^2} + 4{y^2} = 12$. Then its equation is</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "${x^2}\\cos e{c^2}\\theta  - {y^2}{\\sec ^2}\\theta  = 1$"
+   },
+   {
+    "id": "B",
+    "text": "${x^2}{\\sec ^2}\\theta  - {y^2}\\cos e{c^2}\\theta  = 1$"
+   },
+   {
+    "id": "C",
+    "text": "${x^2}{\\sin ^2}\\theta  - {y^2}{\\cos ^2}\\theta  = 1$"
+   },
+   {
+    "id": "D",
+    "text": "${x^2}{\\cos ^2}\\theta  - {y^2}{\\sin ^2}\\theta  = 1$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>The length of transverse axis $= 2\\sin \\theta  = 2a$</p>\n<p>$a = \\sin \\theta$</p>\n<p>also for ellipse $3{x^2} + 4{y^2} = 12$</p>\n<p>or ${{{x^2}} \\over 4} + {{{y^2}} \\over 3} = 1$</p>\n<p>${a^2} = 4,{b^3} = 3$</p>\n<p>$e = \\sqrt {1 - {{{b^2}} \\over {{a^2}}}}$</p>\n<p>$\\therefore$ $e = \\sqrt {1 - {3 \\over 4}}  = {1 \\over 2}$</p>\n<p>$\\therefore$ Focus of ellipse $= \\left( {2 \\times {1 \\over 2},0} \\right) \\Rightarrow (1,0)$</p>\n<p>As hyperbola is confocal with ellipse, focus of hyperbola is = (1, 0)</p>\n<p>$ ae = 1 \\Rightarrow \\sin \\theta  \\times e = 1$</p>\n<p>$e = \\cos ec\\theta$</p>\n<p>$\\therefore$ ${b^2} = {a^2}({e^2} - 1)$</p>\n<p>${\\sin ^2}\\theta (\\cos e{c^2}\\theta  - 1) = {\\cos ^2}\\theta$</p>\n<p>$\\therefore$ equation of hyperbola is</p>\n<p>${{{x^2}} \\over {{{\\sin }^2}\\theta }} - {{{y^2}} \\over {{{\\cos }^2}\\theta }} = 1$</p>\n<p>${x^2}\\cos e{c^2}\\theta  - {y^2}{\\sec ^2}\\theta  = 1$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "1lg0i5zr5": {
+  "id": "1lg0i5zr5",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-2007-paper-1-offline",
+  "paperTitle": "IIT-JEE 2007 Paper 1 Offline",
+  "year": 2007,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Application of Derivatives",
+  "chapterId": "application-of-derivatives",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Rate of Change of Quantity",
+  "topicId": "rate-of-change-of-quantity",
+  "concept": "Rate of Change of Quantity",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $f(x)$ be differentiable on the interval (0, $\\infty$) such that $f(1)=1$, and $\\mathop {\\lim }\\limits_{t \\to x} {{{t^2}f(x) - {x^2}f(t)} \\over {t - x}} = 1$ for each $x > 0$. Then $f(x)$ is</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "${1 \\over {3x}} + {{2{x^2}} \\over 3}$"
+   },
+   {
+    "id": "B",
+    "text": "$- {1 \\over {3x}} + {{4{x^2}} \\over 3}$"
+   },
+   {
+    "id": "C",
+    "text": "$- {1 \\over x} + {2 \\over {{x^2}}}$"
+   },
+   {
+    "id": "D",
+    "text": "${1 \\over x}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>We have,</p>\n<p>$\\mathop {\\lim }\\limits_{t \\to x} {{{t^2}f(x) - {x^2}f(t)} \\over {t - x}} = 1$</p>\n<p>$\\Rightarrow \\mathop {\\lim }\\limits_{t \\to x} {{2tf(x) - {x^2}f'(t)} \\over {1 - 0}} = 1$</p>\n<p>$\\Rightarrow 2xf(x) - {x^2}f'(x) = 1$</p>\n<p>$\\Rightarrow {{{x^2}f'(x) - 2xf(x)} \\over {{x^4}}} = {{ - 1} \\over {{x^4}}}$</p>\n<p>$\\Rightarrow {d \\over {dx}}\\left( {{{f(x)} \\over {{x^2}}}} \\right) = {{ - 1} \\over {{x^4}}}$ ...... (i)</p>\n<p>On integrating both sides of this equation, we get</p>\n<p>${{f(x)} \\over {{x^2}}} = {1 \\over {3{x^3}}} + c$</p>\n<p>Now, since</p>\n<p>$f(1) = 1 \\Rightarrow c = {2 \\over 3}$</p>\n<p>We get</p>\n<p>$f(x) = {1 \\over {3x}} + {2 \\over 3}{x^2}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ }
+}

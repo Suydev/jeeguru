@@ -1,0 +1,831 @@
+{
+ "mp9vay2a": {
+  "id": "mp9vay2a",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2026-paper-2-online",
+  "paperTitle": "JEE Advanced 2026 Paper 2 Online",
+  "year": 2026,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Probability",
+  "chapterId": "probability",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Probability Distribution of a Random Variable",
+  "topicId": "probability-distribution-of-a-random-variable",
+  "concept": "Probability Distribution of a Random Variable",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "<p>A bookshelf contains 6 distinct books of Mathematics and 5 distinct books of Physics. From these 11 books, 6 books are chosen at random. Let $X$ be the absolute value of the difference between the number of Mathematics books chosen and the number of Physics books chosen. If $\\alpha$ is the mean of the random variable $X$, then the value of $77 \\alpha$ is $\\_\\_\\_\\_$ .</p>",
+  "options": [],
+  "correct": [],
+  "answer": "99TO101",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 99,
+   "unit": "TO101"
+  },
+  "solution": "<p>Let the number of Mathematics books chosen be $a$ and the number of Physics books chosen be $b$.</p>\n<p>Since a total of 6 books are selected, we have:</p>\n<p>$a + b = 6$</p>\n<p>The random variable is defined as the absolute difference between these two numbers:</p>\n<p>$X = |a - b|$</p>\n<p><b>Case 1:</b> $X = 6$   This happens if all 6 books are Mathematics books and none are Physics books, or vice versa. But since only 6 Maths and 5 Physics books exist, only $a=6$, $b=0$ is possible.</p>\n<p>$P(X = 6) = \\frac{^6C_6 \\times ^5C_0}{^{11}C_6} = \\frac{1}{^{11}C_6}$</p>\n<p><b>Case 2:</b> $X = 4$   This happens if $(a,b) = (5,1)$ or $(a,b) = (1,5)$.</p>\n<p>$P(X = 4) = \\frac{^6C_5 \\times ^5C_1 + ^6C_1 \\times ^5C_5}{^{11}C_6} = \\frac{36}{^{11}C_6}$</p>\n<p><b>Case 3:</b> $X = 2$   This happens if $(a,b) = (4,2)$ or $(a,b) = (2,4)$.</p>\n<p>$P(X = 2) = \\frac{^6C_4 \\times ^5C_2 + ^6C_2 \\times ^5C_4}{^{11}C_6} = \\frac{225}{^{11}C_6}$</p>\n<p><b>Case 4:</b> $X = 0$   This happens if $(a,b) = (3,3)$.</p>\n<p>$P(X = 0) = \\frac{^6C_3 \\times ^5C_3}{^{11}C_6} = \\frac{200}{^{11}C_6}$</p>\n<p><b>Mean of the random variable $X$:</b></p>\n<p>$\\alpha = \\sum X \\cdot P(X)$</p>\n<p>Substituting the values:</p>\n<p>$\\alpha = \\frac{6(1) + 4(36) + 2(225) + 0(200)}{^{11}C_6}$</p>\n<p>$\\alpha = \\frac{100}{77}$</p>\n<p>Hence,</p>\n<p>$77\\alpha = 100$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mp9uzovh": {
+  "id": "mp9uzovh",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2026-paper-2-online",
+  "paperTitle": "JEE Advanced 2026 Paper 2 Online",
+  "year": 2026,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Quadratic Equation and Inequalities",
+  "chapterId": "quadratic-equation-and-inequalities",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Relation Between Roots and Coefficients",
+  "topicId": "relation-between-roots-and-coefficients",
+  "concept": "Relation Between Roots and Coefficients",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>Let <i>a, b, c</i> be positive integers in arithmetic progression such that the equation</p><p><b>$ ax^2 + bx + c = 0$</b></p><p>has only integer solutions.</p><p>Then which of the following statements is (are) TRUE?</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p><i>c - b</i> is an integer multiple of <i>a</i></p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>Both the roots of the equation $ax^2 + bx + c = 0$ are odd integers</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>If $c = 15$, then $ab = 8$</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>If $b = 8$, then $x = 3$ is a root of the equation $ax^2 + bx + c = 0$</p>"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Let the roots of the quadratic equation be $ \\alpha $ and $ \\beta $.</p>\n<p>From the relation between coefficients and roots, we know that:</p>\n<p>$\\alpha + \\beta = \\frac{-b}{a} = k_1 \\quad \\Rightarrow \\quad b = -a k_1 \\, \\text{where} \\, k_1 \\in \\mathbb{Z}$</p>\n<p>Also,</p>\n<p>$\\alpha \\beta = \\frac{c}{a} = k_2 \\quad \\Rightarrow \\quad c = a k_2 \\, \\text{where} \\, k_2 \\in \\mathbb{Z}$</p>\n<p>Since $ a, b, c $ are in arithmetic progression, we have:</p>\n<p>$c - b = b - a$</p>\n<p>Substituting the values of $ b $ and $ c $ from above:</p>\n<p>$a k_2 + a k_1 = 2a k_1 + a \\Rightarrow k_2 = -2k_1 - 1$</p>\n<p>Now, the quadratic equation becomes:</p>\n<p>$x^2 - k_1 x + k_2 = 0$</p>\n<p>Substituting the value of $ k_2 $:</p>\n<p>$x^2 - k_1 x - 2k_1 - 1 = 0$</p>\n<p>Since $ \\alpha \\beta = k_2 $ is odd, both roots $ \\alpha $ and $ \\beta $ must be odd integers.</p>\n<p>Let us test some possible integer values. For example, if $ c = 15 $, the pairs of integer roots could be $ (-1, -15) $ or $ (-3, -5) $.</p>\n<p>If the roots are $ -1 $ and $ -15 $, then:\n\n<br>Sum of roots $ = -16 \\Rightarrow b = 16, \\; a = 17 $\n\n<br>The quadratic becomes $ 17x^2 + 16x + 15 = 0 $.</p>\n<p>This does not satisfy the condition because its roots are not the expected $ -1 $ and $ -15 $.</p>\n<p>Now, if the roots are $ -3 $ and $ -5 $, then:\n\n<br>Sum of roots $ = -8, \\; \\text{Product} = 15 $\n\n<br>Hence, the quadratic is $ x^2 + 8x + 15 = 0 $.</p>\n<p>This equation fits our condition with integer roots.</p>\n<p>For the equation $ x^2 - k_1 x - 2k_1 - 1 = 0 $, substitute $ x = 3 $:</p>\n<p>$9 - 3k_1 - 2k_1 - 1 = 0 \\Rightarrow 8 - 5k_1 = 0 \\Rightarrow k_1 = \\frac{5}{8}$</p>\n<p>Since $ k_1 $ must be an integer, this is not possible. Hence, 3 cannot be a root of the quadratic equation.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mp9v6822": {
+  "id": "mp9v6822",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2026-paper-2-online",
+  "paperTitle": "JEE Advanced 2026 Paper 2 Online",
+  "year": 2026,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Complex Numbers",
+  "chapterId": "complex-numbers",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Applications of Complex Numbers in Coordinate Geometry",
+  "topicId": "applications-of-complex-numbers-in-coordinate-geometry",
+  "concept": "Applications of Complex Numbers in Coordinate Geometry",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $\\mathbb{R}$ denote the set of all real numbers and let $i=\\sqrt{-1}$. Consider the matrices</p>\n<p>$S=\\left[\\begin{array}{rr} 0 & -1 \\\\ 1 & 0 \\end{array}\\right] \\quad \\text { and } \\quad T=\\left[\\begin{array}{ll} 1 & 1 \\\\ 0 & 1 \\end{array}\\right] .$</p>\n<p>Let $a, b, c, d$ be real numbers such that</p>\n<p>$S T=\\left[\\begin{array}{ll} a & b \\\\ c & d \\end{array}\\right]$</p>\n<p>Let</p>\n<p>$H=\\{x+i y: \\quad x, y \\in \\mathbb{R} \\text { and } y>0\\} .$</p>\n<p>Then which of the following statements is (are) TRUE ?</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>$\\dfrac{b + i a}{d + i c} = i$</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>If $\\omega = \\dfrac{-1 + i \\sqrt{3}}{2}$, then $\\dfrac{a \\omega + b}{c \\omega + d} = \\omega$</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>If $m$ is an integer greater than $2$ such that $(ST)^2 = (ST)^m$, then $m$ is an integer multiple of $8$</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>If $z \\in H$, then $\\dfrac{az + b}{cz + d} \\in H$</p>"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>First, multiply matrices $S$ and $T$:</p>\n<p>$S T = \\begin{bmatrix} 0 & -1 \\\\ 1 & 0 \\end{bmatrix} \\begin{bmatrix} 1 & 1 \\\\ 0 & 1 \\end{bmatrix} = \\begin{bmatrix} 0 & -1 \\\\ 1 & 1 \\end{bmatrix} = \\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}$</p>\n<p>So, $a = 0$, $b = -1$, $c = 1$, and $d = 1$.</p>\n<p><b>(A)</b></p>\n<p>We calculate:</p>\n<p>$\\frac{b + ia}{d + ic} = \\frac{-1}{1 + i} \\times \\frac{1 - i}{1 - i} = \\frac{-1 + i}{2}$</p>\n<p>The result is a complex number, but this does not satisfy the given condition, so this statement is <b>incorrect</b>.</p>\n<p><b>(B)</b></p>\n<p>Now check the transformation using $\\omega$:</p>\n<p>$\\frac{a\\omega + b}{c\\omega + d} = \\frac{-1}{\\omega + 1} = \\frac{-1}{-\\omega^2} = \\omega$</p>\n<p>This equality holds true, so this statement is <b>correct</b>.</p>\n<p><b>(C)</b></p>\n<p>Compute higher powers of $ST$:</p>\n<p>$(ST)^2 = \\begin{bmatrix} 0 & -1 \\\\ 1 & 1 \\end{bmatrix} \\begin{bmatrix} 0 & -1 \\\\ 1 & 1 \\end{bmatrix} = \\begin{bmatrix} -1 & -1 \\\\ 1 & 0 \\end{bmatrix}$</p>\n<p>$(ST)^3 = \\begin{bmatrix} -1 & -1 \\\\ 1 & 0 \\end{bmatrix} \\begin{bmatrix} 0 & -1 \\\\ 1 & 1 \\end{bmatrix} = \\begin{bmatrix} -1 & 0 \\\\ 0 & -1 \\end{bmatrix} = -I$</p>\n<p>Thus, $(ST)^6 = I$. Therefore, if $(ST)^2 = (ST)^M$, then $M = 6\\lambda + 2$, where $\\lambda$ is an integer. Since the statement does not correctly represent this, it is <b>incorrect</b>.</p>\n<p><b>(D)</b></p>\n<p>For $z = x + iy$, we have:</p>\n<p>$\\frac{az + b}{cz + d} = \\frac{-1}{z + 1}$</p>\n<p>Substitute $z = x + iy$:</p>\n<p>$\\frac{-1}{x + iy + 1} = \\frac{-1}{(x + 1) + iy} \\times \\frac{(x + 1) - iy}{(x + 1) - iy} = \\frac{-(x + 1) + iy}{(x + 1)^2 + y^2}$</p>\n<p>The imaginary part is $\\frac{y}{(x + 1)^2 + y^2}$, which is positive since $y > 0$. This means the image of every $z \\in H$ stays in $H$. Hence, this statement is <b>correct</b>.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mp9v1rf1": {
+  "id": "mp9v1rf1",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2026-paper-2-online",
+  "paperTitle": "JEE Advanced 2026 Paper 2 Online",
+  "year": 2026,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "3D Geometry",
+  "chapterId": "3d-geometry",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Lines in Space",
+  "topicId": "lines-in-space",
+  "concept": "Lines in Space",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>Let <i>L</i> be the straight line joining the points <b>P</b>(1, 2, –1) and <b>Q</b>(2, 3, 1). Let <b>S</b> be the foot of the perpendicular drawn from the point <b>R</b>(4, –1, 5) to the line <i>L</i>. Another line passing through <b>R</b> intersects <i>L</i> at a point <b>T</b> such that the point <b>S</b> divides the line segment <b>PT</b> internally in the ratio $|PS| : |ST| = 1 : 2$, where $|PS|$ and $|ST|$ are the lengths of the line segments <b>PS</b> and <b>ST</b>, respectively.</p><p>Then which of the following statements is (are) TRUE?</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>The orthocentre of the triangle <b>PRT</b> is $\\left(\\frac{23}{5}, -4, \\frac{31}{5}\\right)$</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>The orthocentre of the triangle <b>PRT</b> is (4, 3, 5)</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>The area of the triangle <b>PRT</b> is $6\\sqrt{5}$</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>The area of the triangle <b>PRT</b> is $18\\sqrt{5}$</p>"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Equation of the line joining points $ P(1, 2, -1) $ and $ Q(2, 3, 1) $ is</p>\n<p>$\\frac{x - 1}{1} = \\frac{y - 2}{1} = \\frac{z + 1}{2} = \\lambda$</p>\n<p><img src=\"img/2026df5df6a781a0331c.webp\"></p>\n<p>Let the equation of line $ L $ be as above. The point $ S $ is the foot of the perpendicular from $ R(4, -1, 5) $ to line $ L $.</p>\n<p>The direction ratio of line $ L $ is $ (1, 1, 2) $.</p>\n<p>We use the condition for perpendicularity, which says the dot product of direction ratios of the line and of the line joining $ R $ and $ S $ is zero.</p>\n<p>So,</p>\n<p>$(\\lambda - 3)(1) + (\\lambda + 3)(1) + (2\\lambda - 6)(2) = 0$</p>\n<p>Simplifying,</p>\n<p>$\\lambda - 3 + \\lambda + 3 + 4\\lambda - 12 = 0$</p>\n<p>$6\\lambda - 12 = 0 \\Rightarrow \\lambda = 2$</p>\n<p>Therefore, coordinates of point $ S $ are $ S(3, 4, 3) $.</p>\n<p><img src=\"img/781d87999d57c15774b4.webp\"></p>\n<p>Now, the point $ S $ divides the line segment $ PT $ internally in the ratio $ 1:2 $.</p>\n<p>Using the section formula,</p>\n<p>$\\frac{a + 2}{3} = 3, \\quad \\frac{b + 4}{3} = 4, \\quad \\frac{c - 2}{3} = 3$</p>\n<p>Hence,</p>\n<p>$a = 7, \\ b = 8, \\ c = 11$</p>\n<p>Therefore, $ T(7, 8, 11) $.</p>\n<p><img src=\"img/f6cd1df70061294ac52a.webp\"></p>\n<p>Now, the area of triangle $ PRT $ is given by</p>\n<p>$\\text{Area} = \\frac{1}{2} (PT)(RS)$</p>\n<p>Substituting given values,</p>\n<p>$\\text{Area} = \\frac{1}{2} \\times 6\\sqrt{6} \\times \\sqrt{30} = 18\\sqrt{5}$</p>\n<p>Therefore, Option (D) is correct.</p>\n<p><img src=\"img/4abc3bf9087ddbe2a16a.webp\"></p>\n<p>The equation of line $ RS $ is</p>\n<p>$\\frac{x - 4}{1} = \\frac{y + 1}{-5} = \\frac{z - 5}{2}$</p>\n<p>Let point $ H $ lie on line $ RS $.</p>\n<p>The direction ratios of $ PH $ are</p>\n<p>$\\left( \\frac{23}{5} - 1, -4 - 2, \\frac{31}{5} + 1 \\right) = \\left( \\frac{18}{5}, -6, \\frac{36}{5} \\right)$</p>\n<p>The direction ratios of $ RT $ are $ (-3, -9, -6) $.</p>\n<p>The dot product of $ \\overrightarrow{PH} $ and $ \\overrightarrow{RT} $ is</p>\n<p>$\\overrightarrow{PH} \\cdot \\overrightarrow{RT} = -3\\left(\\frac{18}{5}\\right) - 9(-6) - 6\\left(\\frac{36}{5}\\right)$</p>\n<p>$= \\frac{-54}{5} + 54 - \\frac{216}{5} = 0$</p>\n<p>Since the dot product is zero, the two lines are perpendicular. Hence, point $ H $ is the orthocentre of triangle $ PRT $.</p>\n<p>Therefore, Option (A) is correct.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mp9vit4k": {
+  "id": "mp9vit4k",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2026-paper-2-online",
+  "paperTitle": "JEE Advanced 2026 Paper 2 Online",
+  "year": 2026,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Limits, Continuity and Differentiability",
+  "chapterId": "limits-continuity-and-differentiability",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Continuity",
+  "topicId": "continuity",
+  "concept": "Continuity",
+  "type": "integer",
+  "difficulty": "hard",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "<p>For a real number $\\alpha$, let $[\\alpha]$ denote the greatest integer less than or equal to $\\alpha$. For a finite set $S$, let $|S|$ denote the number of elements in the set $S$.</p>\n<p>Consider the functions $f:(-3,3) \\rightarrow(-\\infty, \\infty)$ and $g:(-3,3) \\rightarrow(-\\infty, \\infty)$ defined by</p>\n<p>$f(x)=\\left[x^3\\right] \\log _e\\left(1+\\sin ^2(\\pi(x-[x]))\\right)$</p>\n<p>and</p>\n<p>$g(x)=x^3 \\sin ^2\\left(\\pi \\log _e(1+x-[x])\\right) .$</p>\n<p>Let</p>\n<p>$A=\\{x \\in(-3,3): f \\text { is discontinuous at } x\\}$</p>\n<p>and</p>\n<p>$B=\\{x \\in(-3,3): g \\text { is discontinuous at } x\\} .$</p>\n<p>Then the value of $|A|+2|B|-|A \\cap B|$ is $\\_\\_\\_\\_$ .</p>",
+  "options": [],
+  "correct": [],
+  "answer": "56",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 56
+  },
+  "solution": "<p>We are given:</p>\n<p>$f(x) = [x^3] \\log \\left(1 + \\sin^2(\\pi(x - [x]))\\right)$</p>\n<p>and</p>\n<p>$g(x) = x^3 \\sin^2\\left(\\pi \\log_e(1 + x - [x])\\right) ,$</p>\n<p>for $x \\in (-3,3)$.</p>\n<p><b>Simplify the expressions</b></p>\n<p>Since $(x - [x])$ represents the fractional part of $x$, we can replace it by $\\{x\\}$. Then, because $\\sin(\\pi(x - [x])) = \\sin(\\pi x)$, we have</p>\n<p>$f(x) = [x^3] \\log(1 + \\sin^2 \\pi x).$</p>\n<p>Here, $[x^3]$ is the greatest integer less than or equal to $x^3$, and the fraction part repeats every integer shift in $x$. So $f(x)$ behaves differently in each interval between consecutive integers.</p>\n<p><b>Determine where $f(x)$ is discontinuous</b></p>\n<p>The expression $\\log(1 + \\sin^2 \\pi x)$ is always continuous and periodic. The only chance of discontinuity comes from $[x^3]$ because it jumps whenever $x^3$ crosses an integer.</p>\n<p>Since $x \\in (-3,3)$, $x^3$ takes values from $-27$ to $27$. The integers in this range are from $-26$ to $26$, a total of $53$ integers. Whenever $x^3$ equals one of these integers, $[x^3]$ changes value.</p>\n<p>At points where $x^3$ is an integer, $f(x)$ is likely discontinuous, except possibly where $\\log(1 + \\sin^2 \\pi x) = 0$. That happens when $\\sin \\pi x = 0$, i.e., when $x$ is an integer.</p>\n<p>Therefore, $f(x)$ is continuous at $x = -2, -1, 0, 1, 2$ but discontinuous where $x^3$ is an integer and $x$ is not an integer. So, out of 53 points, 5 are continuous, giving:</p>\n<p>$|A| = 53 - 5 = 48.$</p>\n<p><b>Determine where $g(x)$ is discontinuous</b></p>\n<p>We have</p>\n<p>$g(x) = x^3 \\sin^2\\left(\\pi \\log(1 + \\{x\\})\\right).$</p>\n<p>Here $\\{x\\} = x - [x]$, which is continuous everywhere except at integers. The function $\\log(1 + \\{x\\})$ is defined for $\\{x\\} \\in [0,1)$, so it is continuous within all open intervals between integers.</p>\n<p>At integer values of $x$, $\\{x\\}$ jumps from $1^-$ to $0$, leading to discontinuities. So $g(x)$ is discontinuous only at integer points within $(-3,3)$, i.e., $x = -2, -1, 0, 1, 2$.</p>\n<p>However, checking $x=0$, we find $g(0) = 0$, and the limit from both sides is also $0$, making it continuous at $x=0$. Hence, discontinuities are at $x = \\pm 1, \\pm 2$.</p>\n<p>Thus, $|B| = 4$.</p>\n<p><b>Intersection of discontinuities</b></p>\n<p>Since $f(x)$ is continuous at $x = \\pm 1, \\pm 2$, none of these belong to both $A$ and $B$.</p>\n<p>Hence, $|A \\cap B| = 0.$</p>\n<p><b>Final computation</b></p>\n<p>$|A| + 2|B| - |A \\cap B| = 48 + 8 - 0 = 56.$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mp9v8vns": {
+  "id": "mp9v8vns",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2026-paper-2-online",
+  "paperTitle": "JEE Advanced 2026 Paper 2 Online",
+  "year": 2026,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Functions",
+  "chapterId": "functions",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Composite Functions",
+  "topicId": "composite-functions",
+  "concept": "Composite Functions",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "<p>Let $\\mathbb{N}$ denote the set of all positive integers. Consider the sets</p>\n<p>$A=\\{1,2,3,4,5\\} \\text { and } B=\\{1,2,3,4,5,6,7\\} .$</p>\n<p>Let $S$ be the set of all functions $f: A \\rightarrow B$ such that $f(2) \\neq 2$ and $f(4) \\neq 4$. Consider the set $T=\\left\\{f \\in S:\\right.$ there exists a function $g: B \\rightarrow \\mathbb{N}$ such that $g(f(x))=2^x$ for all $\\left.x \\in A\\right\\}$.</p>\n<p>Then the number of elements in the set $T$ is $\\_\\_\\_\\_$ .</p>",
+  "options": [],
+  "correct": [],
+  "answer": "1860",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 1860
+  },
+  "solution": "<p>From the condition $ g(f(x)) = 2^x $ for all $ x \\in A $, we can see that if two different values of $ x $ had the same $ f(x) $, then $ g $ would have to assign the same value to two different powers of 2. This is not possible because each $ 2^x $ is unique. </p>\n<p>Therefore, $ f $ must be a <b>one-one (injective)</b> function from $ A $ to $ B $.</p>\n<p>To find the total number of one-one functions from a set of 5 elements ($ A $) to a set of 7 elements ($ B $), we first choose any 5 elements from 7 and then arrange them. Hence,</p>\n<p>$\\text{Total one-one functions} = {}^7C_5 \\times 5! = 21 \\times 120 = 2520$</p>\n<p>Now we subtract the functions that do not satisfy the given conditions: $ f(2) \\neq 2 $ and $ f(4) \\neq 4 $.</p>\n<p>Functions where $ f(2)=2 $: choose images for remaining 4 elements of $ A $ from the remaining 6 elements of $ B $, and arrange them.</p>\n<p>${}^6C_4 \\times 4! = 15 \\times 24 = 360$</p>\n<p>Similarly, functions where $ f(4)=4 $ are also $ 360 $ in number.</p>\n<p>Functions where both $ f(2)=2 $ and $ f(4)=4 $: we choose images for the remaining 3 elements from the remaining 5 elements of $ B $, and arrange them.</p>\n<p>${}^5C_3 \\times 3! = 10 \\times 6 = 60$</p>\n<p>By the principle of inclusion and exclusion:</p>\n<p>$\\text{Required number of functions} = 2520 - (360 + 360) + 60 = 1860$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mp9urojl": {
+  "id": "mp9urojl",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2026-paper-2-online",
+  "paperTitle": "JEE Advanced 2026 Paper 2 Online",
+  "year": 2026,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Differential Equations",
+  "chapterId": "differential-equations",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Solution of Differential Equations by Method of Separation Variables and Homogeneous",
+  "topicId": "solution-of-differential-equations-by-method-of-separation-variables-and-homogeneous",
+  "concept": "Solution of Differential Equations by Method of Separation Variables and Homogeneous",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>Let <b>$y : (-\\infty, \\infty) \\to (0, \\infty)$</b> be the solution of the differential equation</p>\n<p>$\\frac{dy}{dx} = \\frac{e^{5x} y^3 + y^3}{e^x + e^x y^4},$</p>\n<p>satisfying $y(0) = \\frac{1}{\\sqrt{2}}$. Then the value of $y(\\log_e 2)$ is</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>$\\sqrt{\\frac{5 + \\sqrt{35}}{2}}$</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>$\\sqrt{\\frac{7 + \\sqrt{53}}{2}}$</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>$\\frac{7 + \\sqrt{53}}{2}$</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>$\\frac{5 + \\sqrt{35}}{2}$</p>"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$I=\\int\\limits_{0}^{2} \\frac{1}{3+3^x}\\,dx \\quad \\ldots\\ (1)$</p>\n<p>$I=\\int\\limits_{0}^{2} \\frac{1}{3+3^{2-x}}\\,dx \\quad \\ldots\\ (2)$</p>\n<p>Adding (1) and (2)</p>\n<p>$2I=\\int\\limits_{0}^{2} \\left(\\frac{1}{3+3^x}+\\frac{3^x}{3(3+3^x)}\\right)dx$</p>\n<p>$2I=\\int\\limits_{0}^{2} \\left(\\frac{3+3^x}{3(3+3^x)}\\right)dx$</p>\n<p>$2I=\\int\\limits_{0}^{2} \\frac{1}{3}\\,dx$</p>\n<p>$2I=\\frac{1}{3}[x]_{0}^{2}$</p>\n<p>$2I=\\frac{2}{3}$</p>\n<p>$\\Rightarrow I=\\frac{1}{3}$</p>\n<p>$\\Rightarrow \\text{Option (B) is correct.}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mp9v3kcq": {
+  "id": "mp9v3kcq",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2026-paper-2-online",
+  "paperTitle": "JEE Advanced 2026 Paper 2 Online",
+  "year": 2026,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Differential Equations",
+  "chapterId": "differential-equations",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Linear Differential Equations",
+  "topicId": "linear-differential-equations",
+  "concept": "Linear Differential Equations",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $y = f(x)$ be the real valued function defined on the interval $(0, \\infty)$, satisfying $y(1) = 0$ and the differential equation</p><p>$x \\frac{dy}{dx} = y - x^3.$</p><p>Then which of the following statements is (are) TRUE?</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>The function $f$ has a local minimum at $x = \\frac{1}{\\sqrt{3}}$</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>The function $f$ has a local maximum at $x = \\frac{1}{\\sqrt{3}}$</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>The function $f$ is increasing in the interval $(1, 2)$</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>If $g(x) = 4x^3 - 5x^2 + \\frac{3}{2}x$ for $x > 0$, then the number of elements in the set $\\{x \\in (0, \\infty) : f(x) = g(x) \\}$<br>is $2$</p>"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>We start with the differential equation:</p>\n<p>$x \\, dy - y \\, dx = -x^3 \\, dx$</p>\n<p>Divide both sides by $ x^2 $ to simplify:</p>\n<p>$\\frac{x \\, dy - y \\, dx}{x^2} = -x \\, dx$</p>\n<p>The left side can be written as the derivative of a quotient:</p>\n<p>$d\\left( \\frac{y}{x} \\right) = -x \\, dx$</p>\n<p>Now, integrate both sides:</p>\n<p>$\\frac{y}{x} = -\\frac{x^2}{2} + c$</p>\n<p>Multiply by $ x $ to find $ y $:</p>\n<p>$y = -\\frac{x^3}{2} + c x$</p>\n<p>We are given $ y(1) = 0 $. Substitute $ x = 1 $ and $ y = 0 $:</p>\n<p>$0 = -\\frac{1}{2} + c \\Rightarrow c = \\frac{1}{2}$</p>\n<p>Hence, the function becomes:</p>\n<p>$y = -\\frac{x^3}{2} + \\frac{x}{2}$</p>\n<p>Differentiate $ y $ with respect to $ x $:</p>\n<p>$\\frac{dy}{dx} = -\\frac{3x^2}{2} + \\frac{1}{2}$</p>\n<p>We can factorize this as:</p>\n<p>$\\frac{dy}{dx} = -\\frac{3}{2}\\left( x - \\frac{1}{\\sqrt{3}} \\right)\\left( x + \\frac{1}{\\sqrt{3}} \\right)$</p>\n<p><img src=\"img/1fa43e4f73af5f01f27d.webp\"></p>\n<p>At $ x = \\frac{1}{\\sqrt{3}} $, the derivative changes from positive to negative, so there is a local maximum.</p>\n<p>At $ x = -\\frac{1}{\\sqrt{3}} $, the derivative changes from negative to positive, so there is a local minimum.</p>\n<p>For $ g(x) = f(x) $:</p>\n<p>$4x^3 - 5x^2 + \\frac{3}{2}x = -\\frac{x^3}{2} + \\frac{x}{2}$</p>\n<p>Multiply through to remove fractions and simplify:</p>\n<p>$9x^3 - 10x^2 + 2x = 0$</p>\n<p>Take $ x $ common:</p>\n<p>$x(9x^2 - 10x + 2) = 0$</p>\n<p>So, $ x = 0 $ or $ 9x^2 - 10x + 2 = 0 $.</p>\n<p>Using the quadratic formula:</p>\n<p>$x = \\frac{5 \\pm \\sqrt{7}}{9}$</p>\n<p>Both these solutions are positive.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mp9upr94": {
+  "id": "mp9upr94",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2026-paper-2-online",
+  "paperTitle": "JEE Advanced 2026 Paper 2 Online",
+  "year": 2026,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Parabola",
+  "chapterId": "parabola",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Tangent to Parabola",
+  "topicId": "tangent-to-parabola",
+  "concept": "Tangent to Parabola",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>Let <i>T</i> be the tangent to the parabola $y^2 = 16x$ at the point $(64, 32)$. Let <i>L</i> be the tangent to the same parabola at another point $(x_1, y_1)$ on the parabola. If <i>L</i> and <i>T</i> are perpendicular to each other, then the distance between the point $(x_1, y_1)$ and the focus of the parabola, is :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>$ \\frac{15}{4} $</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>4</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>$ \\frac{17}{4} $</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>5</p>"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>For the parabola</p>\n<p>$y^2 = 16x$</p>\n<p>we compare it with the standard form</p>\n<p>$y^2 = 4ax$</p>\n<p>So,</p>\n<p>$4a = 16 \\implies a = 4$</p>\n<p>Hence the focus is</p>\n<p>$(a,0) = (4,0)$</p>\n<p>Now we find the tangent $T$ at the point $(64,32)$.</p>\n<p>Since the point lies on the parabola,</p>\n<p>$32^2 = 16 \\cdot 64$</p>\n<p>so it is correct.</p>\n<p>For the parabola $y^2 = 4ax$, the equation of tangent at point $(x_1,y_1)$ is</p>\n<p>$yy_1 = 2a(x+x_1)$</p>\n<p>At $(64,32)$, we get</p>\n<p>$y \\cdot 32 = 2\\cdot 4(x+64)$</p>\n<p>$32y = 8x + 512$</p>\n<p>$x - 4y + 64 = 0$</p>\n<p>Now slope of this tangent $T$ is</p>\n<p>$x - 4y + 64 = 0 \\implies y = \\frac{1}{4}x + 16$</p>\n<p>So slope of $T$ is</p>\n<p>$m_T = \\frac14$</p>\n<p>Since $L$ is perpendicular to $T$, its slope must be</p>\n<p>$m_L = -4$</p>\n<p>Now let $(x_1,y_1)$ be another point on the parabola where tangent $L$ is drawn.</p>\n<p>For parabola $y^2 = 4ax$, slope of tangent at point $(x_1,y_1)$ is</p>\n<p>$\\frac{2a}{y_1}$</p>\n<p>because tangent equation is</p>\n<p>$yy_1 = 2a(x+x_1)$</p>\n<p>and rewriting,</p>\n<p>$y = \\frac{2a}{y_1}x + \\frac{2ax_1}{y_1}$</p>\n<p>So here,</p>\n<p>$m_L = \\frac{2a}{y_1} = \\frac{8}{y_1}$</p>\n<p>Given that $m_L = -4$, we get</p>\n<p>$\\frac{8}{y_1} = -4$</p>\n<p>$y_1 = -2$</p>\n<p>Since $(x_1,y_1)$ lies on the parabola,</p>\n<p>$y_1^2 = 16x_1$</p>\n<p>$(-2)^2 = 16x_1$</p>\n<p>$4 = 16x_1$</p>\n<p>$x_1 = \\frac14$</p>\n<p>So the point is</p>\n<p>$\\left(\\frac14,-2\\right)$</p>\n<p>Now distance from this point to the focus $(4,0)$ is</p>\n<p>$\\sqrt{\\left(4-\\frac14\\right)^2 + (0+2)^2}$</p>\n<p>$= \\sqrt{\\left(\\frac{15}{4}\\right)^2 + 4}$</p>\n<p>$= \\sqrt{\\frac{225}{16} + \\frac{64}{16}}$</p>\n<p>$= \\sqrt{\\frac{289}{16}}$</p>\n<p>$= \\frac{17}{4}$</p>\n<p>Therefore, the required distance is</p>\n<p>$\\boxed{\\frac{17}{4}}$</p>\n<p>So, the correct option is:</p>\n<p>$\\boxed{\\text{Option C}}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mp9utche": {
+  "id": "mp9utche",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2026-paper-2-online",
+  "paperTitle": "JEE Advanced 2026 Paper 2 Online",
+  "year": 2026,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Definite Integration",
+  "chapterId": "definite-integration",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Properties of Definite Integration",
+  "topicId": "properties-of-definite-integration",
+  "concept": "Properties of Definite Integration",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p><b>The value of the definite integral</b></p><p>$\\int\\limits_{0}^{2} \\frac{1}{3^x + 3} dx$</p><p>is</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>$ \\frac{1}{2} $</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>$ \\frac{1}{3} $</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>$ \\frac{\\log_e 3}{3} $</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>$ \\frac{\\log_e 3}{2} $</p>"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Let</p>\n<p>$I=\\int_{0}^{2}\\frac{1}{3^x+3}\\,dx$</p>\n<p>We will simplify the integrand first.</p>\n<p>Since</p>\n<p>$3^x+3=3(3^{x-1}+1),$</p>\n<p>this form is not immediately very helpful. So let us use the substitution</p>\n<p>$3^x=t$</p>\n<p>Then,</p>\n<p>$t=3^x \\quad \\Rightarrow \\quad \\frac{dt}{dx}=3^x\\ln 3=t\\ln 3$</p>\n<p>So,</p>\n<p>$ dx=\\frac{dt}{t\\ln 3}$</p>\n<p>Now change the limits:</p>\n<ul>\n<li><p>When $x=0$, $t=3^0=1$</p></li>\n<li><p>When $x=2$, $t=3^2=9$</p></li>\n</ul>\n<p>Thus,</p>\n<p>$I=\\int_{1}^{9}\\frac{1}{t+3}\\cdot \\frac{1}{t\\ln 3}\\,dt$</p>\n<p>$I=\\frac{1}{\\ln 3}\\int_{1}^{9}\\frac{1}{t(t+3)}\\,dt$</p>\n<p>Now use partial fractions:</p>\n<p>$\\frac{1}{t(t+3)}=\\frac{A}{t}+\\frac{B}{t+3}$</p>\n<p>So,</p>\n<p>$1=A(t+3)+Bt$</p>\n<p>$1=(A+B)t+3A$</p>\n<p>Comparing coefficients:</p>\n<p>$A+B=0,\\qquad 3A=1$</p>\n<p>Hence,</p>\n<p>$A=\\frac{1}{3},\\qquad B=-\\frac{1}{3}$</p>\n<p>Therefore,</p>\n<p>$\\frac{1}{t(t+3)}=\\frac{1}{3}\\left(\\frac{1}{t}-\\frac{1}{t+3}\\right)$</p>\n<p>So,</p>\n<p>$I=\\frac{1}{3\\ln 3}\\int_{1}^{9}\\left(\\frac{1}{t}-\\frac{1}{t+3}\\right)\\,dt$</p>\n<p>Now integrate:</p>\n<p>$I=\\frac{1}{3\\ln 3}\\left[\\ln t-\\ln(t+3)\\right]_{1}^{9}$</p>\n<p>$I=\\frac{1}{3\\ln 3}\\left[\\ln\\frac{t}{t+3}\\right]_{1}^{9}$</p>\n<p>Substitute the limits:</p>\n<p>$I=\\frac{1}{3\\ln 3}\\left(\\ln\\frac{9}{12}-\\ln\\frac{1}{4}\\right)$</p>\n<p>$I=\\frac{1}{3\\ln 3}\\left(\\ln\\frac{3}{4}-\\ln\\frac{1}{4}\\right)$</p>\n<p>$I=\\frac{1}{3\\ln 3}\\ln 3$</p>\n<p>$I=\\frac{1}{3}$</p>\n<p>So, the value of the definite integral is</p>\n<p>$\\boxed{\\frac{1}{3}}$</p>\n<p>Hence, the correct option is:</p>\n<p>$\\boxed{\\text{Option B}}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mp9ukw4a": {
+  "id": "mp9ukw4a",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2026-paper-2-online",
+  "paperTitle": "JEE Advanced 2026 Paper 2 Online",
+  "year": 2026,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Vector Algebra",
+  "chapterId": "vector-algebra",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Vector or Cross Product of Two Vectors and Its Applications",
+  "topicId": "vector-or-cross-product-of-two-vectors-and-its-applications",
+  "concept": "Vector or Cross Product of Two Vectors and Its Applications",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>Let <b>$ \\vec{a}, \\vec{b} $</b> be two vectors, and let <b>P, Q</b> and <b>R</b> be the points with position vectors <b>$ \\vec{a}, \\vec{b} $</b> and <b>$ \\vec{a} + \\vec{b} $</b>, respectively, with respect to the origin <b>O</b>. If <b>$ |\\vec{a} + \\vec{b}| = \\sqrt{21} $</b>, <b>$ |\\vec{a} - \\vec{b}| = 3 $</b>, and <b>$ \\vec{a} $</b> and <b>$ (\\vec{a} - \\vec{b}) $</b> are perpendicular to each other, then the area of the triangle <b>OPR</b> is :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>$ \\sqrt{3} $</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>$ \\frac{\\sqrt{3}}{2} $</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>$ \\frac{3\\sqrt{3}}{2} $</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>$ \\frac{3}{2} $</p>"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Let us find the area of triangle $OPR$ step by step.</p>\n<p>Given:</p>\n<ul>\n<li><p>Position vector of $P$ is $\\vec{a}$</p></li>\n<li><p>Position vector of $Q$ is $\\vec{b}$</p></li>\n<li><p>Position vector of $R$ is $\\vec{a}+\\vec{b}$</p></li>\n</ul>\n<p>So, for triangle $OPR$, the two side vectors from $O$ are:</p>\n<p>$\\overrightarrow{OP}=\\vec{a}, \\qquad \\overrightarrow{OR}=\\vec{a}+\\vec{b}$</p>\n<p>Hence, area of triangle $OPR$ is</p>\n<p>$\\frac{1}{2}\\left|\\vec{a}\\times(\\vec{a}+\\vec{b})\\right|$</p>\n<p>Now,</p>\n<p>$\\vec{a}\\times(\\vec{a}+\\vec{b})=\\vec{a}\\times\\vec{a}+\\vec{a}\\times\\vec{b}=\\vec{a}\\times\\vec{b}$</p>\n<p>since $\\vec{a}\\times\\vec{a}=0$.</p>\n<p>Therefore,</p>\n<p>$\\text{Area of } \\triangle OPR=\\frac{1}{2}|\\vec{a}\\times\\vec{b}|$</p>\n<p>So we only need to find $|\\vec{a}\\times\\vec{b}|$.</p>\n\n<p>We are given:</p>\n<p>$|\\vec{a}+\\vec{b}|=\\sqrt{21}$</p>\n<p>Squaring both sides,</p>\n<p>$|\\vec{a}+\\vec{b}|^2=21$</p>\n<p>So,</p>\n<p>$|\\vec{a}|^2+|\\vec{b}|^2+2\\vec{a}\\cdot\\vec{b}=21 \\qquad (1)$</p>\n<p>Also,</p>\n<p>$|\\vec{a}-\\vec{b}|=3$</p>\n<p>Squaring,</p>\n<p>$|\\vec{a}-\\vec{b}|^2=9$</p>\n<p>Thus,</p>\n<p>$|\\vec{a}|^2+|\\vec{b}|^2-2\\vec{a}\\cdot\\vec{b}=9 \\qquad (2)$</p>\n<p>Now subtract $(2)$ from $(1)$:</p>\n<p>$4\\vec{a}\\cdot\\vec{b}=12$</p>\n<p>So,</p>\n<p>$\\vec{a}\\cdot\\vec{b}=3$</p>\n\n<p>Now use the condition that $\\vec{a}$ is perpendicular to $(\\vec{a}-\\vec{b})$.</p>\n<p>Therefore,</p>\n<p>$\\vec{a}\\cdot(\\vec{a}-\\vec{b})=0$</p>\n<p>$|\\vec{a}|^2-\\vec{a}\\cdot\\vec{b}=0$</p>\n<p>Since $\\vec{a}\\cdot\\vec{b}=3$, we get</p>\n<p>$|\\vec{a}|^2=3$</p>\n<p>So,</p>\n<p>$|\\vec{a}|=\\sqrt{3}$</p>\n<p>Now use equation $(2)$:</p>\n<p>$|\\vec{a}|^2+|\\vec{b}|^2-2\\vec{a}\\cdot\\vec{b}=9$</p>\n<p>Substitute $|\\vec{a}|^2=3$ and $\\vec{a}\\cdot\\vec{b}=3$:</p>\n<p>$3+|\\vec{b}|^2-6=9$</p>\n<p>$|\\vec{b}|^2=12$</p>\n\n<p>Now use the identity</p>\n<p>$|\\vec{a}\\times\\vec{b}|^2=|\\vec{a}|^2|\\vec{b}|^2-(\\vec{a}\\cdot\\vec{b})^2$</p>\n<p>Substitute the values:</p>\n<p>$|\\vec{a}\\times\\vec{b}|^2=(3)(12)-3^2=36-9=27$</p>\n<p>Therefore,</p>\n<p>$|\\vec{a}\\times\\vec{b}|=\\sqrt{27}=3\\sqrt{3}$</p>\n<p>Hence area of triangle $OPR$ is</p>\n<p>$\\frac{1}{2}|\\vec{a}\\times\\vec{b}|=\\frac{1}{2}(3\\sqrt{3})$</p>\n<p>$\\boxed{\\frac{3\\sqrt{3}}{2}}$</p>\n<p>So, the correct option is:</p>\n<p>$\\boxed{\\text{Option C}}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mp9vwqu2": {
+  "id": "mp9vwqu2",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2026-paper-2-online",
+  "paperTitle": "JEE Advanced 2026 Paper 2 Online",
+  "year": 2026,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Application of Integration",
+  "chapterId": "application-of-integration",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Area Bounded Between The Curves",
+  "topicId": "area-bounded-between-the-curves",
+  "concept": "Area Bounded Between The Curves",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "<p>Consider the ellipses given by</p>\n<p>$x^2+4 y^2=1 \\quad \\text { and } \\quad 4 x^2+y^2=1 .$</p>\n<p>If $\\alpha$ is the area of the common region that lies inside both the given ellipses, then the value of $\\cot \\alpha$ is $\\_\\_\\_\\_$ .</p>",
+  "options": [],
+  "correct": [],
+  "answer": "0.74TO0.76",
+  "answerSpec": {
+   "kind": "text",
+   "text": "0.74TO0.76"
+  },
+  "solution": "<p><img src=\"img/5d9adbe018f469b0e0e2.webp\"></p>\n<p>$A=\\int_0^{\\frac{1}{\\sqrt{5}}}\\left(\\frac{\\sqrt{1-x^2}}{2}-x\\right) d x$</p>\n<p>Total required area</p>\n<p>$\\begin{aligned} & \\alpha=8 \\mathrm{~A}=8\\left[\\int_0^{\\frac{1}{\\sqrt{5}}}\\left(\\frac{\\sqrt{1-\\mathrm{x}^2}}{2}-\\mathrm{x}\\right) \\mathrm{dx}\\right] \\\\ & \\alpha=8\\left[\\frac{\\mathrm{x}}{4} \\sqrt{1-\\mathrm{x}^2}+\\frac{1}{4} \\sin ^{-1} \\mathrm{x}-\\frac{\\mathrm{x}^2}{2}\\right]_0^{\\frac{1}{\\sqrt{5}}} \\\\ & \\alpha=8\\left[\\frac{1}{4 \\sqrt{5}} \\sqrt{\\frac{4}{5}}+\\frac{1}{4} \\sin ^{-1} \\frac{1}{\\sqrt{5}}-\\frac{1}{10}\\right] \\end{aligned}$</p>\n<p>$\\begin{aligned} & \\alpha=2 \\sin ^{-1} \\frac{1}{\\sqrt{5}} \\\\ & \\cot \\alpha=\\cot \\left(2 \\sin ^{-1} \\frac{1}{\\sqrt{5}}\\right) \\\\ & =\\cot \\left(2 \\tan ^{-1} \\frac{1}{2}\\right) \\\\ & =\\cot \\left(\\tan ^{-1}\\left(\\frac{2 \\times \\frac{1}{2}}{1-\\frac{1}{4}}\\right)\\right) \\\\ & =\\cot \\left(\\tan ^{-1}\\left(\\frac{4}{3}\\right)\\right) \\\\ & \\cot \\alpha=\\frac{3}{4}=0.75\\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mp9vqt4j": {
+  "id": "mp9vqt4j",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2026-paper-2-online",
+  "paperTitle": "JEE Advanced 2026 Paper 2 Online",
+  "year": 2026,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Ellipse",
+  "chapterId": "ellipse",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Tangent to Ellipse",
+  "topicId": "tangent-to-ellipse",
+  "concept": "Tangent to Ellipse",
+  "type": "integer",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "<p>Consider the ellipses given by</p>\n<p>$x^2+4 y^2=1 \\quad \\text { and } \\quad 4 x^2+y^2=1$</p>\n<p>Let $P$ be the point in the first quadrant where the given ellipses intersect. If $\\theta$ is the acute angle between the tangents to the given ellipses at the point $P$, then the value of $4 \\tan \\theta$ is $\\_\\_\\_\\_$ .</p>",
+  "options": [],
+  "correct": [],
+  "answer": "7.4TO7.6",
+  "answerSpec": {
+   "kind": "text",
+   "text": "7.4TO7.6"
+  },
+  "solution": "<p><img src=\"img/6d045a05e0cf7a0caf45.webp\"></p>\n<p>$E_1: x^2+4 y^2=1, E_2: 4 x^2+y^2=1$</p>\n<p>Intersection point in $1^{\\text {st }}$ quadrant is $P\\left(\\frac{1}{\\sqrt{5}}, \\frac{1}{\\sqrt{5}}\\right)$ tangent to $E_1$ at point $P$ is $x \\cdot \\frac{1}{\\sqrt{5}}+4 y \\cdot \\frac{1}{\\sqrt{5}}=1$</p>\n<p>$\\Rightarrow \\quad x+4 y=\\sqrt{5}, m_1=-\\frac{1}{4}$</p>\n<p>Tangent to $E_2$ at point $P$ is $4 x \\cdot \\frac{1}{\\sqrt{5}}+y \\cdot \\frac{1}{\\sqrt{5}}=1$</p>\n<p>$\\begin{aligned} & \\Rightarrow \\quad 4 x+y=\\sqrt{5}, m_2=-4 \\\\ & \\Rightarrow \\quad \\tan \\theta=\\left|\\frac{m_1-m_2}{1+m_1 m_2}\\right|=\\left|\\frac{-\\frac{1}{4}+4}{1+\\frac{1}{4} \\times 4}\\right|=\\frac{15}{8} \\\\ & \\Rightarrow \\quad 4 \\tan \\theta=\\frac{15}{2}=07.50 \\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mp9vdcpj": {
+  "id": "mp9vdcpj",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2026-paper-2-online",
+  "paperTitle": "JEE Advanced 2026 Paper 2 Online",
+  "year": 2026,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Statistics",
+  "chapterId": "statistics",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Calculation of Standard Deviation, Variance and Mean Deviation of Grouped and Ungrouped Data",
+  "topicId": "calculation-of-standard-deviation-variance-and-mean-deviation-of-grouped-and-ungrouped-data",
+  "concept": "Calculation of Standard Deviation, Variance and Mean Deviation of Grouped and Ungrouped Data",
+  "type": "integer",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "Consider a data consisting of 10 observations $x_1, x_2, \\ldots, x_{10}$, whose mean is 5 and variance is 7 . If the mean and the variance of the first 8 observations $x_1, x_2, \\ldots, x_8$ are 4 and 3.5 , respectively, and $x_9 < x_{10}$, then the value of $3 x_9+2 x_{10}$ is $\\_\\_\\_\\_$ .",
+  "options": [],
+  "correct": [],
+  "answer": "44",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 44
+  },
+  "solution": "<p>We know the mean of 10 observations is 5. So, the total sum of the 10 observations is:</p>\n<p>$\\frac{x_1+x_2+x_3+\\ldots+x_8+x_9+x_{10}}{10}=5$</p>\n<p>Multiplying both sides by 10 gives:</p>\n<p>$x_1+x_2+x_3+\\ldots+x_8+x_9+x_{10}=50$</p>\n<p>The mean of the first 8 observations is 4, so their total sum is:</p>\n<p>$\\frac{x_1+x_2+\\ldots+x_8}{8}=4$</p>\n<p>Therefore,</p>\n<p>$x_1+x_2+\\ldots+x_8=32$</p>\n<p>Subtracting, we get:</p>\n<p>$x_9+x_{10}=50-32=18$</p>\n<p>Next, we use the formula for variance of the 10 observations:</p>\n<p>$\\text{Variance} = \\frac{\\sum\\limits_{i=1}^{10} x_i^2}{10} - (\\text{mean})^2$</p>\n<p>Substitute the given values to find the total of squares:</p>\n<p>$\\frac{\\sum\\limits_{i=1}^{10} x_i^2}{10} - 25 = 7$</p>\n<p>$\\sum\\limits_{i=1}^{10} x_i^2 = 320$</p>\n<p>Similarly, for the first 8 observations:</p>\n<p>$\\frac{\\sum\\limits_{i=1}^{8} x_i^2}{8} - 16 = 3.5$</p>\n<p>$\\sum\\limits_{i=1}^{8} x_i^2 = 156$</p>\n<p>Now, subtract the two results:</p>\n<p>$x_9^2 + x_{10}^2 = 320 - 156 = 164$</p>\n<p>We already know:</p>\n<p>$x_9 + x_{10} = 18$</p>\n<p>Expanding $ (x_9 + x_{10})^2 $, we get:</p>\n<p>$x_9^2 + x_{10}^2 + 2x_9x_{10} = 324$</p>\n<p>Substitute $x_9^2 + x_{10}^2 = 164$:</p>\n<p>$164 + 2x_9x_{10} = 324$</p>\n<p>$x_9x_{10} = 80$</p>\n<p>Now, we have two equations:</p>\n<p>$x_9 + x_{10} = 18$</p>\n<p>$x_9x_{10} = 80$</p>\n<p>Solving the quadratic $t^2 - 18t + 80 = 0$, we get $t = 8$ and $10$.  \n\nGiven $x_9 < x_{10}$, so $x_9 = 8$ and $x_{10} = 10$.</p>\n<p>Finally,</p>\n<p>$3x_9 + 2x_{10} = 3(8) + 2(10) = 44$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mp9vl8f4": {
+  "id": "mp9vl8f4",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2026-paper-2-online",
+  "paperTitle": "JEE Advanced 2026 Paper 2 Online",
+  "year": 2026,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Trigonometric Functions & Equations",
+  "chapterId": "trigonometric-functions-and-equations",
+  "chapterGroup": "trigonometry",
+  "unit": "Trigonometry",
+  "topic": "Solving Trigonometric Equations",
+  "topicId": "solving-trigonometric-equations",
+  "concept": "Solving Trigonometric Equations",
+  "type": "integer",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "<p>Consider the curve $C_1$ given by</p>\n<p>$y=e^{-x} \\quad \\text { for } x \\in[0,10 \\pi],$</p>\n<p>and the curve $C_2$ given by</p>\n<p>$y=e^{-x}(\\sin x+\\cos x) \\quad \\text { for } x \\in[0,10 \\pi] .$</p>\n<p>Let $n$ be the total number of points of intersection of the curves $C_1$ and $C_2$.</p>\n<p>Suppose that $\\alpha_1, \\alpha_2, \\ldots, \\alpha_n \\in[0,10 \\pi]$ are the $x$-coordinates of the points of intersection of the curves $C_1$ and $C_2$ such that</p>\n<p>$\\alpha_1<\\alpha_2<\\cdots<\\alpha_n .$</p>\n<p>The value of $n$ is $\\_\\_\\_\\_$ .</p>",
+  "options": [],
+  "correct": [],
+  "answer": "11",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 11
+  },
+  "solution": "<p>We are given two curves:</p>\n<p>For curve $ C_1 $, $ y = e^{-x} $.</p>\n<p>For curve $ C_2 $, $ y = e^{-x} (\\sin x + \\cos x) $.</p>\n\n<p>At intersection points, both have the same $ y $-values. So, we set them equal:</p>\n<p>$e^{-x} = e^{-x} (\\sin x + \\cos x)$</p>\n\n<p>We can divide both sides by $ e^{-x} $ since $ e^{-x} \\neq 0 $. This gives:</p>\n<p>$\\sin x + \\cos x = 1$</p>\n\n<p>We know that $ \\sin x + \\cos x = \\sqrt{2} \\cos\\left(x - \\frac{\\pi}{4}\\right) $.</p>\n<p>Substitute this into the equation:</p>\n<p>$\\sqrt{2} \\cos\\left(x - \\frac{\\pi}{4}\\right) = 1$</p>\n\n\n<p>$\\Rightarrow$ $\\cos\\left(x - \\frac{\\pi}{4}\\right) = \\frac{1}{\\sqrt{2}}$</p>\n\n<p>The general solution of $ \\cos\\theta = \\frac{1}{\\sqrt{2}} $ is:</p>\n<p>$\\theta = 2n\\pi \\pm \\frac{\\pi}{4}, \\quad n \\in \\mathbb{Z}$</p>\n<p>So,</p>\n<p>$x - \\frac{\\pi}{4} = 2n\\pi \\pm \\frac{\\pi}{4}$</p>\n\n<p>From the “+” sign: $ x = 2n\\pi + \\frac{\\pi}{2} $.</p>\n<p>From the “–” sign: $ x = 2n\\pi $.</p>\n<p><b>Find all solutions in the interval [0, 10π].</b></p>\n<p>For $ x = 2n\\pi $: $ n = 0, 1, 2, 3, 4, 5 \\Rightarrow x = 0, 2\\pi, 4\\pi, 6\\pi, 8\\pi, 10\\pi $.</p>\n<p>For $ x = 2n\\pi + \\frac{\\pi}{2} $: $ n = 0, 1, 2, 3, 4 \\Rightarrow x = \\frac{\\pi}{2}, \\frac{5\\pi}{2}, \\frac{9\\pi}{2}, \\frac{13\\pi}{2}, \\frac{17\\pi}{2} $.</p>\n<p><b>List all distinct intersection points.</b></p>\n<p>$x \\in \\left\\{ 0, \\frac{\\pi}{2}, 2\\pi, \\frac{5\\pi}{2}, 4\\pi, \\frac{9\\pi}{2}, 6\\pi, \\frac{13\\pi}{2}, 8\\pi, \\frac{17\\pi}{2}, 10\\pi \\right\\}$</p>\n<p><b>Therefore, the total number of intersection points is 11.</b></p>\n<p>Hence, $ n = 11 $.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mp9vnr77": {
+  "id": "mp9vnr77",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2026-paper-2-online",
+  "paperTitle": "JEE Advanced 2026 Paper 2 Online",
+  "year": 2026,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Application of Integration",
+  "chapterId": "application-of-integration",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Area Bounded Between The Curves",
+  "topicId": "area-bounded-between-the-curves",
+  "concept": "Area Bounded Between The Curves",
+  "type": "integer",
+  "difficulty": "hard",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "<p>Consider the curve $C_1$ given by</p>\n<p>$y=e^{-x} \\quad \\text { for } x \\in[0,10 \\pi],$</p>\n<p>and the curve $C_2$ given by</p>\n<p>$y=e^{-x}(\\sin x+\\cos x) \\quad \\text { for } x \\in[0,10 \\pi] .$</p>\n<p>Let $n$ be the total number of points of intersection of the curves $C_1$ and $C_2$.</p>\n<p>Suppose that $\\alpha_1, \\alpha_2, \\ldots, \\alpha_n \\in[0,10 \\pi]$ are the $x$-coordinates of the points of intersection of the curves $C_1$ and $C_2$ such that</p>\n<p>$\\alpha_1<\\alpha_2<\\cdots<\\alpha_n .$</p>\n<p>Let $\\beta$ be the area of the region enclosed between the curves $C_1, C_2$, and the lines $x=\\alpha_1$ and $x=\\alpha_4$. Then the value of</p>\n<p>$-\\frac{1}{\\pi} \\log _e\\left(\\beta-2 e^{-\\frac{\\pi}{2}}\\right)$</p>\n<p>is $\\_\\_\\_\\_$ .</p>",
+  "options": [],
+  "correct": [],
+  "answer": "2.4TO2.6",
+  "answerSpec": {
+   "kind": "text",
+   "text": "2.4TO2.6"
+  },
+  "solution": "<p>$\\alpha_1=0 \\& \\alpha_4=\\frac{5 \\pi}{2}$</p>\n<p><img src=\"img/aa19cae1f845796e3b67.webp\"></p>\n<p>$\\begin{aligned} & \\beta=\\int_0^{\\frac{5 \\pi}{2}}\\left|\\left(e^{-x}(\\sin x+\\cos x)-e^{-x}\\right)\\right| d x \\\\ & \\beta=\\int_0^{\\frac{\\pi}{2}}\\left(e^{-x}(\\sin x+\\cos x)-e^{-x}\\right) d x+\\int_{\\frac{\\pi}{2}}^{2 \\pi}\\left(e^{-x}-e^{-x}(\\sin x+\\cos x)\\right) d x+\\int_{2 \\pi}^{\\frac{5 \\pi}{2}}\\left(e^{-x}(\\sin x+\\cos x)-e^{-x}\\right) d x \\\\ & \\beta=2 e^{\\frac{-\\pi}{2}}+e^{\\frac{-5 \\pi}{2}} \\\\ & \\text { so } \\frac{-1}{\\pi} \\log \\left(\\beta-2 e^{\\frac{-\\pi}{2}}\\right)=\\frac{5}{2}=2.50\\end{aligned}$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mp9uxnyy": {
+  "id": "mp9uxnyy",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2026-paper-2-online",
+  "paperTitle": "JEE Advanced 2026 Paper 2 Online",
+  "year": 2026,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Differentiation",
+  "chapterId": "differentiation",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Successive Differentiation",
+  "topicId": "successive-differentiation",
+  "concept": "Successive Differentiation",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $\\mathbb{R}$ denote the set of all real numbers. Consider the polynomial function $f: \\mathbb{R} \\rightarrow \\mathbb{R}$ defined by</p>\n<p>$f(x)=\\frac{d^{10}}{d x^{10}}\\left(\\left(x^2-1\\right)^{10}\\right), \\quad \\text { for all } x \\in \\mathbb{R}$</p>\n<p>Here $\\frac{d^{10}}{d x^{10}}\\left(\\left(x^2-1\\right)^{10}\\right)$ is the $10^{\\text {th }}$ order derivative of the function $\\left(x^2-1\\right)^{10}$.</p>\n<p>Then which of the following statements is (are) TRUE ?</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>The coefficient of $x^8$ in the polynomial $f(x)$ is $(-10)\\left( \\frac{18!}{8!} \\right)$</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>The value of $f(1) + f(-1)$ is equal to $10! \\cdot 2^{11}$</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>The degree of the polynomial $f(x)$ is $10$</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>The constant term of the polynomial $f(x)$ is $- \\left( \\frac{10!}{5!} \\right)$</p>"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Let us first expand the given function:</p>\n<p>$g(x) = (x^2 - 1)^{10}$</p>\n<p>Using the binomial theorem, we get:</p>\n<p>$g(x) = {^{10}C_0}x^{20} - {^{10}C_1}x^{18} + {^{10}C_2}x^{16} - \\cdots + (-1)^{10}{^{10}C_{10}}$</p>\n<p>Now, the function is defined as:</p>\n<p>$f(x) = \\frac{d^{10}}{dx^{10}} \\left( (x^2 - 1)^{10} \\right)$</p>\n<p>This means we need to take the 10th derivative of each term of $ g(x) $. When we differentiate $ x^{20}, x^{18}, \\ldots $ ten times, their powers will reduce by 10 at each differentiation step. Hence:</p>\n<p>$f(x) = {^{10}C_0} (20 \\cdot 19 \\cdot \\ldots \\cdot 11)x^{10} - {^{10}C_1}(18 \\cdot 17 \\cdot \\ldots \\cdot 9)x^8 + {^{10}C_2}(16 \\cdot 15 \\cdot \\ldots \\cdot 7)x^6 - \\cdots - {^{10}C_5}(10 \\cdot 9 \\cdot 8 \\cdots 1)$</p>\n<p><b>(A)</b> The coefficient of $ x^8 $ is obtained from the second term:</p>\n<p>$\\text{Coefficient of } x^8 = (-1)^{1} {^{10}C_1} \\frac{18!}{8!} = (-10)\\left( \\frac{18!}{8!} \\right)$</p>\n<p><b>(B)</b> Since $ g(x) = (x^2 - 1)^{10} $ is an even function, its even-order derivatives (like the 10th derivative) are also even. Therefore,</p>\n<p>$f(1) = f(-1)$</p>\n<p>The sum can be written as:</p>\n<p>$\\begin{aligned}  f(1) + f(-1) &= 2\\left[ \\frac{20!}{10!} - {^{10}C_1}\\frac{18!}{8!} + {^{10}C_2}\\frac{16!}{6!} - {^{10}C_3}\\frac{14!}{4!} + {^{10}C_4}\\frac{12!}{2!} - {^{10}C_5}(10!) \\right] \\\\ &= 2 \\times 10! \\left[ {^{10}C_0}{^{20}C_{10}} - {^{10}C_1}{^{18}C_{10}} + {^{10}C_2}{^{16}C_{10}} - {^{10}C_3}{^{14}C_{10}} + {^{10}C_4}{^{12}C_{10}} - {^{10}C_5}{^{10}C_{10}} \\right] \\end{aligned}$</p>\n<p>This expression equals twice the coefficient of $ x^{10} $ in $ ((1 + x)^2 - 1)^{10} $. Hence:</p>\n<p>$f(1) + f(-1) = 10! \\times 2^{11}$</p>\n<p><b>(C)</b> After differentiating $ (x^2 - 1)^{10} $ ten times, the highest power of $ x $ left is $ x^{10} $. Therefore,</p>\n<p>$\\text{Degree of } f(x) = 10$</p>\n<p><b>(D)</b> The constant term comes from the last term where the power of $ x $ becomes zero after the 10th derivative, which is:</p>\n<p>$\\text{Constant term} = \\frac{ - (10!)^2 }{ 5! \\times 5! }$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ },
+ "mp9vfok0": {
+  "id": "mp9vfok0",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2026-paper-2-online",
+  "paperTitle": "JEE Advanced 2026 Paper 2 Online",
+  "year": 2026,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Hyperbola",
+  "chapterId": "hyperbola",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Question Based on Basic Definition and Parametric Representation",
+  "topicId": "question-based-on-basic-definition-and-parametric-representation",
+  "concept": "Question Based on Basic Definition and Parametric Representation",
+  "type": "integer",
+  "difficulty": "hard",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "<p>Consider the ellipse $E$ given by $\\frac{x^2}{18}+\\frac{y^2}{12}=1$. Let $H$ be the hyperbola whose eccentricity is the reciprocal of the eccentricity of $E$ and whose foci are the same as that of $E$. Let $P$ and $Q$ be the points of intersection of $H$ and the parabola $\\sqrt{5} y=x^2$ in the first quadrant. Let $d$ be the distance between $P$ and $Q$.</p>\n<p>If $a$ and $b$ are the integers such that $d^2=a+b \\sqrt{5}$, then the value of $a-b$ is $\\_\\_\\_\\_$ .</p>",
+  "options": [],
+  "correct": [],
+  "answer": "18",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 18
+  },
+  "solution": "<p>The given ellipse is</p>\n<p>$\\frac{x^2}{18}+\\frac{y^2}{12}=1$</p>\n<p><b>Step 1: Find the eccentricity and foci of the ellipse</b></p>\n<p>The eccentricity of an ellipse is given by $ e_E = \\sqrt{1 - \\frac{b^2}{a^2}} $.</p>\n<p>Here, $ a^2 = 18 $ and $ b^2 = 12 $.</p>\n<p>So,</p>\n<p>$e_E = \\sqrt{1 - \\frac{12}{18}} = \\frac{1}{\\sqrt{3}}$</p>\n<p>The distance of the foci from the origin is $ a e_E = \\sqrt{18} \\times \\frac{1}{\\sqrt{3}} = \\sqrt{6} $.</p>\n<p>Therefore, the foci are at $ (\\pm \\sqrt{6}, 0) $.</p>\n<p><b>Step 2: Find the equation of the hyperbola</b></p>\n<p>The eccentricity of the hyperbola is given as the reciprocal of that of the ellipse:</p>\n<p>$e_H = \\frac{1}{e_E} = \\sqrt{3}$</p>\n<p>Let the equation of the hyperbola be</p>\n<p>$\\frac{x^2}{A^2} - \\frac{y^2}{B^2} = 1$</p>\n<p>Its foci are at $ (\\pm A e_H, 0) $. Since the foci are the same as for the ellipse,</p>\n<p>$A e_H = \\sqrt{6}$</p>\n<p>Substitute $ e_H = \\sqrt{3} $:</p>\n<p>$A = \\sqrt{2} \\Rightarrow A^2 = 2$</p>\n<p>We know for a hyperbola, $ e_H^2 = 1 + \\frac{B^2}{A^2} $.</p>\n<p>So,</p>\n<p>$(\\sqrt{3})^2 = 1 + \\frac{B^2}{2}$</p>\n<p>$3 = 1 + \\frac{B^2}{2} \\Rightarrow B^2 = 4$</p>\n<p>Thus, the equation of the hyperbola is</p>\n<p>$\\frac{x^2}{2} - \\frac{y^2}{4} = 1$</p>\n<p><b>Step 3: Find the points of intersection with the parabola</b></p>\n<p>The parabola is given by $ \\sqrt{5} y = x^2 $, or $ y = \\frac{x^2}{\\sqrt{5}} $.</p>\n<p>Substitute $ x^2 = \\sqrt{5} y $ into the hyperbola equation:</p>\n<p>$\\frac{\\sqrt{5} y}{2} - \\frac{y^2}{4} = 1$</p>\n<p>Multiply by 4 to remove the denominators:</p>\n<p>$2\\sqrt{5} y - y^2 = 4$</p>\n<p>Rewriting,</p>\n<p>$y^2 - 2\\sqrt{5} y + 4 = 0$</p>\n<p>Solving the quadratic,</p>\n<p>$y = \\frac{2\\sqrt{5} \\pm \\sqrt{(2\\sqrt{5})^2 - 16}}{2} = \\sqrt{5} \\pm 1$</p>\n<p>So the intersection points have $ y_1 = \\sqrt{5} + 1 $ and $ y_2 = \\sqrt{5} - 1 $.</p>\n<p>For these values,</p>\n<p>$x_1^2 = \\sqrt{5} (\\sqrt{5} + 1) = 5 + \\sqrt{5}$</p>\n<p>$x_2^2 = \\sqrt{5} (\\sqrt{5} - 1) = 5 - \\sqrt{5}$</p>\n<p><b>Step 4: Find the distance between the points</b></p>\n<p>The distance between $ P(x_1, y_1) $ and $ Q(x_2, y_2) $ is</p>\n<p>$d^2 = (x_1 - x_2)^2 + (y_1 - y_2)^2$</p>\n<p>Now, $ (y_1 - y_2)^2 = [(\\sqrt{5} + 1) - (\\sqrt{5} - 1)]^2 = 4 $.</p>\n<p>Also,</p>\n<p>$(x_1 - x_2)^2 = x_1^2 + x_2^2 - 2x_1 x_2$</p>\n<p>Calculate $ x_1^2 + x_2^2 = (5 + \\sqrt{5}) + (5 - \\sqrt{5}) = 10. $</p>\n<p>Also, $ x_1 x_2 = \\sqrt{(5 + \\sqrt{5})(5 - \\sqrt{5})} = \\sqrt{20} = 2\\sqrt{5}. $</p>\n<p>Hence,</p>\n<p>$(x_1 - x_2)^2 = 10 - 2(2\\sqrt{5}) = 10 - 4\\sqrt{5}$</p>\n<p>Therefore,</p>\n<p>$d^2 = (x_1 - x_2)^2 + (y_1 - y_2)^2 = (10 - 4\\sqrt{5}) + 4 = 14 - 4\\sqrt{5}$</p>\n<p>We have $ d^2 = a + b\\sqrt{5} $ with $ a = 14 $ and $ b = -4 $.</p>\n<p>Therefore, $ a - b = 14 - (-4) = 18. $</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": []
+ }
+}
