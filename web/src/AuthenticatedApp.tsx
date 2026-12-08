@@ -20,11 +20,7 @@ import { useAuthSnapshot } from '@/lib/auth'
 import { pushLocalChats, syncOnSignIn } from '@/lib/cloudBridge'
 import { ThemeMeta } from '@/components/shell/ThemeMeta'
 import { prepareAnswer } from '@/lib/answerPipeline'
-import {
-  chatToPdf,
-  downloadPdf,
-  pdfFileName,
-} from '@/components/shell/chatPdf'
+import type { ChatPrintJob } from '@/components/shell/ChatPrintView'
 import type { ExchangeData } from '@/lib/exchange'
 import type { PageViewerTarget } from '@/components/shell/PageViewer'
 import { syncAccountDeck, useDeckDue } from '@/lib/deckStore'
@@ -43,6 +39,11 @@ import type { OrbState } from 'thinking-orbs'
 const PageViewer = lazyWithReload(async () => {
   const m = await import('@/components/shell/PageViewer')
   return { default: m.PageViewer }
+})
+
+const ChatPrintView = lazyWithReload(async () => {
+  const m = await import('@/components/shell/ChatPrintView')
+  return { default: m.ChatPrintView }
 })
 
 const PanelsMount = lazyWithReload(async () => {
@@ -195,6 +196,7 @@ function Shell() {
   const [deckOpen, setDeckOpen] = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [sourcesOpen, setSourcesOpen] = useState(false)
+  const [printJob, setPrintJob] = useState<ChatPrintJob | null>(null)
   const [pageViewer, setPageViewer] = useState<{
     exchangeId: number
     target: PageViewerTarget
@@ -644,7 +646,10 @@ function Shell() {
   }
 
   // Addendum 3 — the chat as a PDF file on the device, read from the store
-  // so a chat that is not open downloads without being opened first.
+  // so a chat that is not open downloads without being opened first. The
+  // PDF is printed from ChatPrintView's re-render of the chat (the old
+  // hand-rolled writer printed raw LaTeX and '?' for maths symbols); the
+  // view opens the print dialog itself and unmounts when it closes.
   const downloadChat = (id: string) => {
     const chat = id === store.activeId ? null : readChat(id)
     const list = chat?.exchanges ?? persistableExchanges(exchanges)
@@ -653,15 +658,11 @@ function Shell() {
       toast('Nothing to download in this chat yet')
       return
     }
-    try {
-      downloadPdf(
-        chatToPdf(title, list, chat?.updatedAt ?? Date.now()),
-        pdfFileName(title),
-      )
-      toast('Chat saved as PDF')
-    } catch {
-      toast('Could not build the PDF on this device')
-    }
+    setPrintJob({
+      title,
+      exchanges: list,
+      savedAt: chat?.updatedAt ?? Date.now(),
+    })
   }
 
   const openSourcesFor = useCallback(
@@ -1013,6 +1014,12 @@ function Shell() {
           onPageOpened={onViewerPageOpened}
         />
       </Suspense>
+
+      {printJob && (
+        <Suspense fallback={null}>
+          <ChatPrintView job={printJob} onDone={() => setPrintJob(null)} />
+        </Suspense>
+      )}
 
       <Toaster
         position="bottom-center"

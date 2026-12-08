@@ -614,3 +614,74 @@
     transition: none;
   }
 }
+
+/* ————— chat PDF export (Past Chats → Download as PDF) —————
+   ChatPrintView re-renders the chat with the app's own components into a
+   print-only root at body level; the browser's Save as PDF is the file.
+   These rules run only while an export is in flight (body.chat-printing):
+   everything else on the page is hidden, the theme canvas paints every
+   printed page, colours print exactly as on screen, and page breaks never
+   fall inside a display equation, table, figure, code block or card. */
+.chat-print-root {
+  display: none;
+}
+
+@media print {
+  body.chat-printing {
+    background: var(--bg-0);
+  }
+  body.chat-printing > *:not(.chat-print-root) {
+    display: none !important;
+  }
+  body.chat-printing .chat-print-root {
+    display: block;
+    background: var(--bg-0);
+    color: var(--text-1);
+  }
+  .chat-print-root *,
+  .chat-print-root *::before,
+  .chat-print-root *::after {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .chat-print-root .katex-display,
+  .chat-print-root figure,
+  .chat-print-root table,
+  .chat-print-root pre,
+  .chat-print-root blockquote,
+  .chat-print-root .chat-print-keep {
+    break-inside: avoid;
+  }
+  .chat-print-root h1,
+  .chat-print-root h2,
+  .chat-print-root h3,
+  .chat-print-root h4 {
+    break-after: avoid;
+  }
+  .chat-print-root h1,
+  .chat-print-root h2 {
+    break-inside: avoid;
+  }
+  .chat-print-root .chat-print-heading {
+    break-after: avoid;
+    break-inside: avoid;
+  }
+  .chat-print-root li,
+  .chat-print-root tr {
+    break-inside: avoid;
+  }
+  .chat-print-root img {
+    max-width: 100%;
+  }
+}
+
+@page {
+  size: A4;
+  margin: 15mm 13mm 17mm;
+  @bottom-center {
+    content: 'jeerag · page ' counter(page) ' of ' counter(pages);
+    font-family: 'Inter Variable', 'Inter', sans-serif;
+    font-size: 8.5pt;
+    color: #7d8590;
+  }
+}
