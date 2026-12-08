@@ -1,0 +1,2095 @@
+{
+ "about": "Language data shared by the player (js/lesson-core.js, js/lesson5.js), the validator and the voice tools (tools/). Nothing language-specific lives in code: a new word, phrase, label or symbol name goes here. Spoken phrases are voiced by tools/gen_voice.py like any lesson line. ADR 0028.",
+ "pauses": {
+  "_note": "How long the teacher leaves it quiet so a student can take a line in (owner, 2026-11-17: 'one line after the other fast, no gap to grasp'). All in ms of the lesson's clock (a faster speed shortens them with everything else). The numbers are the TOTAL silence wanted at that place, counted from where his voice stops: what is already quiet there (the clip's own silence, 160 ms the player keeps after every line) is subtracted, so a clip that already pauses long is not stretched. STARTING VALUES from ordinary classroom speech (sentences ~0.6-0.9 s apart, ideas ~1.2-2 s); the clips' own pause between sentences measured 0.47 s on average on Q76, a line ended on ~0.4 s plus whatever the camera move before the next row took (Q76 English, measured 2026-11-17), to be tuned by ear with the owner. 'on': false turns every pause off. afterInk: the quiet that follows the last stroke a line drew, wrote or pointed with: the next line never starts over moving ink, and the voice waits for the pen (the later of this and the line's own pause counts). A lesson can change any of them in its sidecar: behaviour.pauses. Read by js/lesson5.js (P.beat, P.restPlan) through js/lesson-core.js (pauseSpec, pauseKind, pauseWant, pauseExtra).",
+  "on": true,
+  "sentence": 0,
+  "line": 800,
+  "step": 1100,
+  "idea": 1400,
+  "ask": 1300,
+  "reply": 500,
+  "afterInk": 400,
+  "perSecond": 40,
+  "maxMore": 200,
+  "_sentence_off": "2026-11-20, owner: 'remove this feature for now'. The 550 ms quiet between two sentences INSIDE one clip stopped the audio mid-clip (audio.pause/play) about every 10-13 s: where no real pause was found in the mp3 it stopped inside speech for ~550 ms (heard as network lag), and it stopped 40 ms before the word's end, cutting its tail (heard as a stutter): docs/research/2026-11-20-voice-lag-in-clip.md. 0 = no in-clip stop at 1x. The pauses BETWEEN clips (line, step, idea, ask, reply, afterInk) stay. Back to 550 only with the fix (stop inside the clip's own silence, never before a word ends, never where no pause is found)."
+ },
+ "numbers": {
+  "_note": "How numbers are said (both languages say numbers in English). Used for captions, matching, the voice pre-pass and the lexicon's {numbers} placeholder.",
+  "ones": [
+   "zero",
+   "one",
+   "two",
+   "three",
+   "four",
+   "five",
+   "six",
+   "seven",
+   "eight",
+   "nine",
+   "ten",
+   "eleven",
+   "twelve",
+   "thirteen",
+   "fourteen",
+   "fifteen",
+   "sixteen",
+   "seventeen",
+   "eighteen",
+   "nineteen"
+  ],
+  "tens": [
+   "",
+   "",
+   "twenty",
+   "thirty",
+   "forty",
+   "fifty",
+   "sixty",
+   "seventy",
+   "eighty",
+   "ninety"
+  ],
+  "hundred": "hundred",
+  "thousand": "thousand",
+  "million": "million",
+  "point": "point",
+  "fractions": [
+   "half"
+  ],
+  "ordinals": [
+   "st",
+   "nd",
+   "rd",
+   "th"
+  ],
+  "lakh": "lakh",
+  "crore": "crore",
+  "by": [
+   "by",
+   "upon",
+   "over",
+   "बटा"
+  ],
+  "hindi": {
+   "_note": "Hindi number words. 1 to 100 can't be generated (they are irregular), so they are a table; everything above is built from it by tools/language.py (दो सौ, पाँच लाख). Lessons say numbers in English in both languages (tools/prompts/language-hi.md); the validator warns on a Hindi number above everyday_up_to, and the maths checker reads them all back.",
+   "words": [
+    "एक",
+    "दो",
+    "तीन",
+    "चार",
+    "पाँच पांच",
+    "छह छः",
+    "सात",
+    "आठ",
+    "नौ",
+    "दस",
+    "ग्यारह",
+    "बारह",
+    "तेरह",
+    "चौदह",
+    "पंद्रह पन्द्रह",
+    "सोलह",
+    "सत्रह",
+    "अठारह",
+    "उन्नीस",
+    "बीस",
+    "इक्कीस",
+    "बाईस",
+    "तेईस",
+    "चौबीस",
+    "पच्चीस",
+    "छब्बीस",
+    "सत्ताईस",
+    "अट्ठाईस",
+    "उनतीस",
+    "तीस",
+    "इकतीस",
+    "बत्तीस",
+    "तैंतीस",
+    "चौंतीस",
+    "पैंतीस",
+    "छत्तीस",
+    "सैंतीस",
+    "अड़तीस",
+    "उनतालीस",
+    "चालीस",
+    "इकतालीस",
+    "बयालीस",
+    "तैंतालीस",
+    "चौवालीस",
+    "पैंतालीस",
+    "छियालीस",
+    "सैंतालीस",
+    "अड़तालीस",
+    "उनचास",
+    "पचास",
+    "इक्यावन",
+    "बावन",
+    "तिरपन",
+    "चौवन",
+    "पचपन",
+    "छप्पन",
+    "सत्तावन",
+    "अट्ठावन",
+    "उनसठ",
+    "साठ",
+    "इकसठ",
+    "बासठ",
+    "तिरसठ",
+    "चौंसठ",
+    "पैंसठ",
+    "छियासठ",
+    "सड़सठ",
+    "अड़सठ",
+    "उनहत्तर",
+    "सत्तर",
+    "इकहत्तर",
+    "बहत्तर",
+    "तिहत्तर",
+    "चौहत्तर",
+    "पचहत्तर",
+    "छिहत्तर",
+    "सतहत्तर",
+    "अठहत्तर",
+    "उन्यासी",
+    "अस्सी",
+    "इक्यासी",
+    "बयासी",
+    "तिरासी",
+    "चौरासी",
+    "पचासी",
+    "छियासी",
+    "सत्तासी",
+    "अट्ठासी",
+    "नवासी",
+    "नब्बे",
+    "इक्यानवे",
+    "बानवे",
+    "तिरानवे",
+    "चौरानवे",
+    "पचानवे",
+    "छियानवे",
+    "सत्तानवे",
+    "अट्ठानवे",
+    "निन्यानवे",
+    "सौ"
+   ],
+   "big": {
+    "सौ": 100,
+    "हज़ार": 1000,
+    "हजार": 1000,
+    "लाख": 100000,
+    "करोड़": 10000000,
+    "करोड": 10000000
+   },
+   "fractions": {
+    "आधा": 0.5,
+    "आधी": 0.5,
+    "डेढ़": 1.5,
+    "ढाई": 2.5,
+    "अढ़ाई": 2.5
+   },
+   "everyday_up_to": 4
+  }
+ },
+ "maths_said": {
+  "_note": "How written maths is said (speakText): TeX commands, symbols, powers. Greek: 1 = said as its own name.",
+  "greek": {
+   "alpha": 1,
+   "beta": 1,
+   "gamma": 1,
+   "delta": 1,
+   "epsilon": 1,
+   "varepsilon": "epsilon",
+   "theta": 1,
+   "vartheta": "theta",
+   "lambda": 1,
+   "mu": 1,
+   "nu": 1,
+   "pi": 1,
+   "rho": 1,
+   "sigma": 1,
+   "tau": 1,
+   "phi": 1,
+   "varphi": "phi",
+   "omega": 1,
+   "eta": 1,
+   "kappa": 1,
+   "xi": 1,
+   "chi": 1,
+   "psi": 1,
+   "zeta": 1,
+   "Delta": "delta",
+   "Omega": "omega",
+   "Sigma": "sigma",
+   "Phi": "phi",
+   "Lambda": "lambda",
+   "Gamma": "gamma",
+   "Theta": "theta",
+   "Pi": "pi",
+   "Psi": "psi"
+  },
+  "commands": {
+   "times": [
+    "into"
+   ],
+   "cdot": [
+    "into"
+   ],
+   "div": [
+    "by"
+   ],
+   "pm": [
+    "plus",
+    "minus"
+   ],
+   "mp": [
+    "minus",
+    "plus"
+   ],
+   "le": [
+    "less",
+    "equal"
+   ],
+   "leq": [
+    "less",
+    "equal"
+   ],
+   "ge": [
+    "greater",
+    "equal"
+   ],
+   "geq": [
+    "greater",
+    "equal"
+   ],
+   "ne": [
+    "not",
+    "equal"
+   ],
+   "neq": [
+    "not",
+    "equal"
+   ],
+   "approx": [
+    "approximately"
+   ],
+   "propto": [
+    "proportional"
+   ],
+   "infty": [
+    "infinity"
+   ],
+   "circ": [
+    "degree"
+   ],
+   "degree": [
+    "degree"
+   ],
+   "sin": [
+    "sin"
+   ],
+   "cos": [
+    "cos"
+   ],
+   "tan": [
+    "tan"
+   ],
+   "cot": [
+    "cot"
+   ],
+   "sec": [
+    "sec"
+   ],
+   "csc": [
+    "cosec"
+   ],
+   "log": [
+    "log"
+   ],
+   "ln": [
+    "log"
+   ],
+   "lim": [
+    "limit"
+   ],
+   "exp": [
+    "exponential"
+   ],
+   "sum": [
+    "sum"
+   ],
+   "int": [
+    "integral"
+   ],
+   "partial": [
+    "partial"
+   ],
+   "nabla": [
+    "del"
+   ],
+   "angle": [
+    "angle"
+   ],
+   "triangle": [
+    "triangle"
+   ],
+   "perp": [
+    "perpendicular"
+   ],
+   "parallel": [
+    "parallel"
+   ],
+   "therefore": [
+    "so"
+   ],
+   "because": [
+    "because"
+   ],
+   "in": [
+    "in"
+   ],
+   "cdots": [],
+   "ldots": [],
+   "dots": []
+  },
+  "symbols": {
+   "=": [
+    "equal"
+   ],
+   "+": [
+    "plus"
+   ],
+   "-": [
+    "minus"
+   ],
+   "−": [
+    "minus"
+   ],
+   "×": [
+    "into"
+   ],
+   "·": [
+    "into"
+   ],
+   "/": [
+    "by"
+   ],
+   "÷": [
+    "by"
+   ],
+   "<": [
+    "less"
+   ],
+   ">": [
+    "greater"
+   ],
+   "≤": [
+    "less",
+    "equal"
+   ],
+   "≥": [
+    "greater",
+    "equal"
+   ],
+   "≠": [
+    "not",
+    "equal"
+   ],
+   "%": [
+    "percent"
+   ],
+   "√": [
+    "root"
+   ],
+   "∞": [
+    "infinity"
+   ],
+   "°": [
+    "degree"
+   ],
+   "π": [
+    "pi"
+   ],
+   "θ": [
+    "theta"
+   ],
+   "Δ": [
+    "delta"
+   ],
+   "λ": [
+    "lambda"
+   ],
+   "μ": [
+    "mu"
+   ],
+   "ω": [
+    "omega"
+   ],
+   "α": [
+    "alpha"
+   ],
+   "β": [
+    "beta"
+   ],
+   "∝": [
+    "proportional"
+   ]
+  },
+  "words": {
+   "by": "by",
+   "root": "root",
+   "square": "square",
+   "cube": "cube",
+   "power": "power",
+   "degree": "degree",
+   "plus": "plus",
+   "minus": "minus"
+  },
+  "written": {
+   "theta": "θ",
+   "alpha": "α",
+   "beta": "β",
+   "gamma": "γ",
+   "delta": "δ",
+   "lambda": "λ",
+   "mu": "μ",
+   "omega": "ω",
+   "phi": "φ",
+   "epsilon": "ε",
+   "rho": "ρ",
+   "sigma": "σ",
+   "tau": "τ"
+  },
+  "spoken_ops": [
+   "root",
+   "square",
+   "cube",
+   "half",
+   "plus",
+   "minus",
+   "into",
+   "equal",
+   "equals",
+   "by",
+   "upon",
+   "over",
+   "point"
+  ],
+  "_notes_note": "For a notes page (LessonCore.noteText): `written` turns a spoken Greek name into its letter; `spoken_ops` are the words that mark a sentence as read-out maths, which the board and caption already say better."
+ },
+ "formulas": {
+  "_note": "Spelled formulas in `say` ('B r plus', 'C H three') shown joined in captions (Br⁺, CH₃).",
+  "elements": [
+   "H",
+   "He",
+   "Li",
+   "Be",
+   "B",
+   "C",
+   "N",
+   "O",
+   "F",
+   "Ne",
+   "Na",
+   "Mg",
+   "Al",
+   "Si",
+   "P",
+   "S",
+   "Cl",
+   "Ar",
+   "K",
+   "Ca",
+   "Sc",
+   "Ti",
+   "V",
+   "Cr",
+   "Mn",
+   "Fe",
+   "Co",
+   "Ni",
+   "Cu",
+   "Zn",
+   "Ga",
+   "Ge",
+   "As",
+   "Se",
+   "Br",
+   "Kr",
+   "Rb",
+   "Sr",
+   "Y",
+   "Zr",
+   "Nb",
+   "Mo",
+   "Tc",
+   "Ru",
+   "Rh",
+   "Pd",
+   "Ag",
+   "Cd",
+   "In",
+   "Sn",
+   "Sb",
+   "Te",
+   "I",
+   "Xe",
+   "Cs",
+   "Ba",
+   "La",
+   "Ce",
+   "Pr",
+   "Nd",
+   "Pm",
+   "Sm",
+   "Eu",
+   "Gd",
+   "Tb",
+   "Dy",
+   "Ho",
+   "Er",
+   "Tm",
+   "Yb",
+   "Lu",
+   "Hf",
+   "Ta",
+   "W",
+   "Re",
+   "Os",
+   "Ir",
+   "Pt",
+   "Au",
+   "Hg",
+   "Tl",
+   "Pb",
+   "Bi",
+   "Po",
+   "At",
+   "Rn",
+   "Fr",
+   "Ra",
+   "Ac",
+   "Th",
+   "Pa",
+   "U",
+   "Np",
+   "Pu",
+   "Am",
+   "Cm",
+   "Bk",
+   "Cf",
+   "Es",
+   "Fm",
+   "Md",
+   "No",
+   "Lr",
+   "Rf",
+   "Db",
+   "Sg",
+   "Bh",
+   "Hs",
+   "Mt",
+   "Ds",
+   "Rg",
+   "Cn",
+   "Nh",
+   "Fl",
+   "Mc",
+   "Lv",
+   "Ts",
+   "Og"
+  ],
+  "subscripts": {
+   "two": "₂",
+   "three": "₃",
+   "four": "₄",
+   "five": "₅",
+   "six": "₆"
+  },
+  "charges": {
+   "plus": "⁺",
+   "minus": "⁻"
+  },
+  "charge_counts": [
+   "two",
+   "three",
+   "four"
+  ]
+ },
+ "matching": {
+  "_note": "How spoken words are matched to board pieces and help labels (timing, pointing, help placement).",
+  "same": {
+   "equals": "equal",
+   "बराबर": "equal",
+   "times": "into",
+   "multiplied": "into",
+   "upon": "by",
+   "over": "by",
+   "divided": "by",
+   "under": "root",
+   "squared": "square",
+   "शून्य": "zero",
+   "ka": "",
+   "का": ""
+  },
+  "operators": [
+   "equal",
+   "by",
+   "into",
+   "plus",
+   "minus",
+   "root",
+   "square",
+   "cube",
+   "power",
+   "point",
+   "less",
+   "greater",
+   "not"
+  ],
+  "filler": [
+   "the",
+   "a",
+   "an",
+   "of",
+   "to",
+   "is",
+   "are",
+   "so",
+   "and",
+   "at",
+   "in",
+   "on",
+   "it",
+   "its",
+   "for",
+   "with",
+   "from",
+   "this",
+   "that",
+   "then",
+   "now",
+   "we",
+   "you",
+   "by",
+   "be",
+   "as",
+   "or",
+   "if",
+   "no",
+   "do",
+   "has",
+   "have",
+   "was",
+   "were"
+  ],
+  "stop": [
+   "what",
+   "why",
+   "how",
+   "does",
+   "do",
+   "is",
+   "are",
+   "was",
+   "a",
+   "an",
+   "the",
+   "of",
+   "to",
+   "in",
+   "on",
+   "at",
+   "it",
+   "its",
+   "and",
+   "or",
+   "from",
+   "with",
+   "for",
+   "make",
+   "makes",
+   "this",
+   "that",
+   "than",
+   "not",
+   "no",
+   "क्या",
+   "क्यों",
+   "कैसे",
+   "होता",
+   "होती",
+   "होते",
+   "है",
+   "हैं",
+   "को",
+   "से",
+   "के",
+   "की",
+   "का",
+   "में",
+   "पे",
+   "पर",
+   "नहीं",
+   "ये",
+   "वो",
+   "और",
+   "तो",
+   "बनती",
+   "बनता"
+  ],
+  "_letters": "How a maths letter is said in a Hinglish line (the voice reads ए for a): the question's own letters are found in his words by these (js/lesson-core.js readAlong: the underline on the question follows the words he says; owner 2026-11-12). The same list as tools/rules/validator.json devanagari_letters.",
+  "letters": {
+   "ए": "a",
+   "बी": "b",
+   "डी": "d",
+   "एफ़": "f",
+   "एफ": "f",
+   "एच": "h",
+   "जे": "j",
+   "एल": "l",
+   "एम": "m",
+   "एन": "n",
+   "क्यू": "q",
+   "एस": "s",
+   "टी": "t",
+   "वी": "v",
+   "डब्ल्यू": "w",
+   "एक्स": "x",
+   "वाई": "y",
+   "ज़ेड": "z"
+  },
+  "_read_weak": "Words of a question that say little on their own: he says them in any sentence, so hearing one alone is not reading the question (readAlong). With matching.filler and matching.stop.",
+  "read_weak": [
+   "about",
+   "their",
+   "these",
+   "those",
+   "there",
+   "which",
+   "where",
+   "when",
+   "then",
+   "into",
+   "onto",
+   "each",
+   "one",
+   "some",
+   "given",
+   "below",
+   "above",
+   "following",
+   "shown",
+   "figure",
+   "value",
+   "values",
+   "find",
+   "question"
+  ],
+  "_word_letters": "One-letter words that are also ordinary English words (the article a, the pronoun I): said, they name a picture's or a table's label only where the next word is one a name is followed by (`name_next`: is, and, equals, a Hinglish postposition…) or nothing follows in the sentence (\"angle A.\", \"side a,\"). \"That's what I like\", \"a block\", \"A force acts\" name nothing; \"where I is the current\", \"A and B\", \"A पर\" do. js/lesson-core.js plainLetter; the player's automatic laser (P.autoPoints) and its picture rule (P.picUse) ask it. Playerfix 2026-11-18 (catalogue §5 item 2: the table cell I ringed for the pronoun, the article a read as label A).",
+  "word_letters": {
+   "letters": [
+    "a",
+    "i"
+   ],
+   "name_next": [
+    "is",
+    "are",
+    "has",
+    "and",
+    "or",
+    "equals",
+    "equal",
+    "plus",
+    "minus",
+    "times",
+    "into",
+    "by",
+    "over",
+    "upon",
+    "to",
+    "at",
+    "on",
+    "in",
+    "from",
+    "with",
+    "becomes",
+    "gives",
+    "moves",
+    "lies",
+    "acts",
+    "makes",
+    "means",
+    "stands",
+    "का",
+    "की",
+    "के",
+    "को",
+    "से",
+    "पर",
+    "पे",
+    "में",
+    "है",
+    "हैं",
+    "था",
+    "थी",
+    "और",
+    "या",
+    "तो",
+    "वाला",
+    "वाली",
+    "वाले",
+    "ही",
+    "भी",
+    "बराबर"
+   ]
+  }
+ },
+ "phrases": {
+  "_note": "Lines the player itself speaks (voiced once by tools/gen_voice.py --only reactions, shared by every lesson). Never put a spoken line in code. (unseen had an opening line here until 2026-11-17: a student who never opened the question now hears no opening at all, owner's word; the player ignores any `unseen` case a lesson holds). partly: the same swap for a student who marked a right option of a several-correct question but the lesson has no case for what they marked (ADR 0064 item 3; captions only until it is voiced).",
+  "back": {
+   "hi": "चलो, वापस अपनी line पे।",
+   "en": "Okay, back to our line."
+  },
+  "again": {
+   "hi": "चलो, यहाँ से एक बार फिर देखते हैं।",
+   "en": "Let's go through this again from here."
+  },
+  "partly": {
+   "hi": "तुम्हारा एक option सही है। चलो, बाकी भी साथ में देखते हैं।",
+   "en": "Part of your answer is right. Let us see the rest of it together."
+  }
+ },
+ "opening": {
+  "_note": "noteAt: words in the opening line where the sticky note with the student's answer is written (a sidecar's behaviour.noteAt overrides). no: words a reply may open with, so the player doesn't add its own 'no' before it. yes: words a right-answer line may open with; the player says its own reaction instead (ADR 0031). closing: how a wrong-answer reason may end; the player says its own varied retry line instead, just before asking again (ADR 0031).",
+  "noteAt": [
+   "mark",
+   "marked",
+   "छोड़",
+   "left"
+  ],
+  "no": [
+   "नहीं",
+   "ना",
+   "no",
+   "not",
+   "nope",
+   "wrong",
+   "गलत"
+  ],
+  "yes": [
+   "हाँ",
+   "हां",
+   "haan",
+   "yes",
+   "yeah",
+   "yep",
+   "exactly",
+   "correct",
+   "right",
+   "बिल्कुल",
+   "सही",
+   "perfect",
+   "शाबाश",
+   "बढ़िया"
+  ],
+  "closing": [
+   "think again",
+   "count again",
+   "try again",
+   "फिर से सोचो",
+   "फिर से गिनो",
+   "फिर से try करो"
+  ],
+  "closing_joiners": [
+   "so",
+   "तो"
+  ]
+ },
+ "board": {
+  "optionWord": "option",
+  "_note": "What the player writes on the board itself (English: the board is English in both languages). {x} = filled in.",
+  "skipped": "You skipped this one",
+  "unseen": "You didn't open this one",
+  "spotOn": "Spot on ✓",
+  "markedLabel": "You marked",
+  "enteredLabel": "You entered",
+  "answerLabel": "Your answer",
+  "correctLabel": "Correct",
+  "simpler": "Stuck here? A simpler way",
+  "keyPoints": "Key points",
+  "wayShortcut": "Alternate Solution",
+  "wayEliminate": "Cross out the options",
+  "wayDifferent": "Another way"
+ },
+ "note_roles": {
+  "_note": "How a kept note says what it is by its first word (ADR 0053, js/lesson-core.js noteRole; colours: guides/board-colors.json). A note that begins with one of these words is that role wherever it stands; a given row that goes on to a find word after a stop (\"Given: δ = 30°. Find μ.\") is written as two rows. Case is ignored; the word must end there (Finding is not Find).",
+  "given": [
+   "Given"
+  ],
+  "find": [
+   "Find",
+   "To find",
+   "To count",
+   "To prove",
+   "To show",
+   "Required"
+  ]
+ },
+ "card": {
+  "_note": "The launch card (lesson5.js hookNow). `did` + `next` = its description, by what the student did (LessonCore.attemptState: unseen, skipped, correct, a wrong option = marked, wrong = a wrong value or only part of several right options); English in both languages (ADR 0039; owner's words, 2026-11-12). {letter} = the option(s) they marked, joined with `and`. `correct` + a way that is quicker (shortcut, eliminate) = correctQuick, + only a different way = correctOther, + none = correct. The thumbnail carries no brand label (owner, 2026-11-16) and an unseen question has no \"did\" line; `play` = the thumbnail's play button, for a screen reader. No length/asks line (card 3, 2026-11-12: removed at the owner's word).",
+  "product": "Interactive Solution",
+  "aboutTitle": "Stuck on a question?",
+  "infoLabel": "What is an Interactive Solution?",
+  "correct": "Correct",
+  "about": "Watch it being solved step by step, with a teacher explaining the logic in Hinglish or English.\nAnswer questions as you go, and revisit any step whenever you need more clarity.",
+  "did": {
+   "unseen": "",
+   "skipped": "You left this one.",
+   "correct": "You got this right.",
+   "marked": "You marked {letter}.",
+   "partly": "You marked {letter}, only part of the answer.",
+   "value": "Your answer wasn't it."
+  },
+  "next": {
+   "unseen": "Let's solve it together, step by step.",
+   "skipped": "Let's go through it together, step by step.",
+   "correct": "Here is a clean way to do it.",
+   "correctQuick": "Here is a clean way to do it, and a quicker one.",
+   "correctOther": "Here is a clean way to do it, and another way to see it.",
+   "wrong": "Let's see where it slips and how to get it right.",
+   "partly": "Let's see what else is right, and why."
+  },
+  "and": " and ",
+  "play": "Play the solution",
+  "none": "The Interactive Solution for this question isn't ready yet.",
+  "noneSub": "Its written solution is in the Quizrr Solution tab."
+ },
+ "next": {
+  "_note": "The end card's \"Next\" (2026-11-12, product critique idea 13, owner-approved): the next question of this test worth a look, from the student's own attempt. RULE (LessonCore.nextOrder): a question is offered when its LessonCore.attemptState is in `offer` (`wrong` = any wrong answer: a wrong option, part of several right ones, a wrong value); the first such question AFTER this one in the test's order, else (none after) the first such question before it; one without an Interactive Solution is passed over (the button always opens something real); none at all (everything right) = no Next. `why` = the reason, keyed by LessonCore.nextReason: {letter} = the option letter(s) they marked (joined with card.and), {value} = the value they entered. English in both languages (ADR 0039). Never a statistic. `label` = the small word in front, `question` = the question's number in its test, `open` = the button's verb, `aria` = what a screen reader hears for the whole row.",
+  "offer": [
+   "wrong",
+   "skipped",
+   "unseen"
+  ],
+  "label": "Next",
+  "question": "Question {n}",
+  "why": {
+   "unseen": "you didn't open it",
+   "skipped": "you skipped it",
+   "marked": "you marked {letter}",
+   "partly": "you marked {letter}, only part of the answer",
+   "value": "you entered {value}",
+   "wrong": "your answer wasn't it"
+  },
+  "open": "Open",
+  "aria": "Open Question {n}: {why}",
+  "similarNone": "No other question from this chapter has an Interactive Solution yet."
+ },
+ "status": {
+  "_note": "Messages shown in the caption line while the board loads or when something fails.",
+  "loading": "Getting the board ready…",
+  "slow": "This is taking longer than usual. Your connection may be slow.",
+  "noBoard": "Could not load the board. Check your connection and try again.",
+  "noPlayer": "Could not load the solution. Check your connection and try again.",
+  "retry": "Try again",
+  "readInstead": "Meanwhile, you can read the solution",
+  "failed": "Something went wrong: {error}",
+  "stopped": "Something went wrong on the board. Try this step again."
+ },
+ "reactions": {
+  "_note": "What he says the moment a student answers (ADR 0031). Chosen by what this student just did; never the one they heard last, across lessons. Each is voiced once and shared by every lesson. Write them the way an Indian teacher says them in class: short, mostly flat, few exclamation marks, no polished or motivational lines. hi is never gendered (no गए/गई: we don't know the student), and none claims what we can't know (no 'almost': a wrong pick may not be close). right.last: every other option was already ruled out, so no praise. A hi line always has Hindi in it: the voice reads an all-English line in the wrong accent. 'en' is also the caption under a Hinglish line.",
+  "right": {
+   "first": [
+    {
+     "hi": "शाबाश!",
+     "en": "Very good."
+    },
+    {
+     "hi": "बहुत अच्छा।",
+     "en": "Good."
+    },
+    {
+     "hi": "हाँ, सही है।",
+     "en": "Yes, correct."
+    },
+    {
+     "hi": "बिल्कुल सही।",
+     "en": "Absolutely right."
+    },
+    {
+     "hi": "एकदम सही।",
+     "en": "Exactly."
+    },
+    {
+     "hi": "हाँ, बिल्कुल।",
+     "en": "Yes, absolutely."
+    },
+    {
+     "hi": "सही।",
+     "en": "Correct."
+    },
+    {
+     "hi": "बढ़िया।",
+     "en": "Nice."
+    },
+    {
+     "hi": "अरे वाह!",
+     "en": "Very nice."
+    },
+    {
+     "hi": "हाँ, यही।",
+     "en": "Yes, that's it."
+    },
+    {
+     "hi": "सही पकड़ा।",
+     "en": "Good, you got it."
+    },
+    {
+     "hi": "Perfect.",
+     "en": "Perfect.",
+     "off": [
+      "hi"
+     ]
+    }
+   ],
+   "quick": [
+    {
+     "hi": "अरे वाह, तुरंत बता दिया।",
+     "en": "Oh, that was quick. Good."
+    },
+    {
+     "hi": "बड़ी जल्दी पकड़ लिया। बढ़िया।",
+     "en": "You got that fast. Very good."
+    },
+    {
+     "hi": "फटाफट! और सही भी।",
+     "en": "Fast, and correct too.",
+     "off": [
+      "hi"
+     ]
+    }
+   ],
+   "thought": [
+    {
+     "hi": "हाँ, सोच के बताया, और सही है।",
+     "en": "You thought it through, and it's correct."
+    },
+    {
+     "hi": "बिल्कुल सही। ऐसे ही सोचना है।",
+     "en": "Correct. This is how you have to think."
+    },
+    {
+     "hi": "हाँ, time लिया, पर सही निकाला।",
+     "en": "Took some time, but you got it right."
+    }
+   ],
+   "streak": [
+    {
+     "hi": "बहुत बढ़िया। ऐसे ही चलते रहो।",
+     "en": "Very good. Keep going like this."
+    },
+    {
+     "hi": "ये हुई ना बात।",
+     "en": "That's what I like to see."
+    },
+    {
+     "hi": "शाबाश, एक और सही।",
+     "en": "Another one correct. Very good."
+    },
+    {
+     "hi": "आज तो बढ़िया चल रहा है।",
+     "en": "It's going really well today.",
+     "off": [
+      "hi"
+     ]
+    }
+   ],
+   "recovered": [
+    {
+     "hi": "हाँ, अब सही है।",
+     "en": "Yes, now it's correct."
+    },
+    {
+     "hi": "हाँ, अब आया।",
+     "en": "There, now you've got it."
+    },
+    {
+     "hi": "हाँ, यही था।",
+     "en": "Yes, this was it."
+    },
+    {
+     "hi": "देखा, हो गया।",
+     "en": "See, you got it."
+    },
+    {
+     "hi": "अब ठीक है। शाबाश।",
+     "en": "That's better. Very good."
+    }
+   ],
+   "last": [
+    {
+     "hi": "अब सिर्फ़ यही option बचा है।",
+     "en": "Only this option is left."
+    },
+    {
+     "hi": "बस यही एक option बचता है।",
+     "en": "That leaves just this one."
+    },
+    {
+     "hi": "अब सिर्फ़ यही एक बचता है।",
+     "en": "Just this one remains."
+    }
+   ]
+  },
+  "wrong": {
+   "first": [
+    {
+     "hi": "नहीं, ये सही नहीं है।",
+     "en": "No, this isn't correct."
+    },
+    {
+     "hi": "नहीं, ये नहीं।",
+     "en": "Not this one."
+    },
+    {
+     "hi": "ना ना, ये नहीं।",
+     "en": "No, no, not this."
+    },
+    {
+     "hi": "हम्म, नहीं।",
+     "en": "Hmm, no."
+    },
+    {
+     "hi": "ये नहीं है।",
+     "en": "It's not this."
+    },
+    {
+     "hi": "एक मिनट, ये नहीं है।",
+     "en": "One minute, that's not it."
+    },
+    {
+     "hi": "नहीं, यहाँ ये नहीं आएगा।",
+     "en": "No, this won't come here."
+    },
+    {
+     "hi": "ना, ये नहीं।",
+     "en": "No, not this one."
+    }
+   ],
+   "again": [
+    {
+     "hi": "ये भी नहीं। कोई बात नहीं।",
+     "en": "Not this one either. It's okay."
+    },
+    {
+     "hi": "नहीं, ये भी नहीं है।",
+     "en": "No, this also isn't it."
+    },
+    {
+     "hi": "ये भी नहीं। घबराओ मत।",
+     "en": "Not this either. Don't worry."
+    }
+   ],
+   "gentle": [
+    {
+     "hi": "कोई बात नहीं, ये नहीं है।",
+     "en": "It's okay, it's not this one."
+    },
+    {
+     "hi": "कोई नहीं, ये वाला नहीं।",
+     "en": "No problem, not this one."
+    },
+    {
+     "hi": "ठीक है, ये नहीं।",
+     "en": "All right, not this one."
+    }
+   ],
+   "retry": [
+    {
+     "hi": "एक बार और देखो।",
+     "en": "Look at it once more."
+    },
+    {
+     "hi": "अब फिर से देखो।",
+     "en": "Now look again."
+    },
+    {
+     "hi": "दोबारा सोचो।",
+     "en": "Think again."
+    },
+    {
+     "hi": "ज़रा फिर से सोचो।",
+     "en": "Think it over once more."
+    },
+    {
+     "hi": "फिर से try करो।",
+     "en": "Try once more."
+    },
+    {
+     "hi": "चलो, एक बार और।",
+     "en": "Come on, once more."
+    },
+    {
+     "hi": "अब बताओ।",
+     "en": "Now tell me."
+    }
+   ]
+  }
+ },
+ "openings": {
+  "_note": "R30 (owner approved 2026-11-17): the lead-in he says right after a lesson's own opening line ('You marked D, about one point one five.' / 'You left this one.'), for a branch case the writer marked `lead: \"shared\"`. Voiced once with the reactions (tools/gen_voice.py --only reactions), shared by every lesson; the player picks one this student has not heard recently, across lessons (LessonCore.pickOpening, kept on the device like the reactions, ADR 0031). Hinglish and English are SEPARATE lists, written on their own, never translations of each other; a Hinglish line's `caption` is its plain English subtitle (what he says, ADR 0039). Every line must: fit after ANY lesson's own part (any subject, any answer type: no 'this value', 'this formula', 'the diagram'); sound like an Indian JEE classroom; be simple spoken words; flow from the sentence before it (a wrong-answer line never opens with a bare 'No'/'नहीं' after he has just said what they marked); never gendered in Hindi; never claim what we can't know (no 'almost', 'close', 'careless'); short; no motivational lines. `partly` stands alone (no own part before it: it replaces the opening line). `unseen` is EMPTY on purpose (owner, 2026-11-17): a student who never opened the question hears no opening line and no lead-in, and the player picks none whatever is listed here (LessonCore.pickOpening returns null for it). Cases: right (correct), right_quick / right_slow (correct, the student's time against the question's own timeAllotted, js/data.js, the same pace rule as the card: LessonCore.paceKind), wrong, skipped, unseen (never opened in the test), partly (part of a several-correct answer). `only: \"faster_way\"`: said only when the question's data has a quicker way (an `otherWays` entry with `quick: true`). `off: true` takes a line out without deleting it.",
+  "right": {
+   "hi": [
+    {
+     "say": "Very good, सही है। चलो, एक बार ठीक से देख लेते हैं।",
+     "caption": "Very good, it is right. Let us see it once properly."
+    },
+    {
+     "say": "बिल्कुल सही। फिर भी एक बार पूरा solution देख लो।",
+     "caption": "Absolutely right. Still, see the full solution once."
+    },
+    {
+     "say": "सही है। अब देखो इसमें concept क्या लगा।",
+     "caption": "It is right. Now see which concept was used here."
+    },
+    {
+     "say": "हाँ, ये सही है। चलो, step by step एक बार confirm कर लेते हैं।",
+     "caption": "Yes, this is right. Let us confirm it once, step by step."
+    },
+    {
+     "say": "बढ़िया। अब पूरा तरीका भी साथ में देख लेते हैं।",
+     "caption": "Good. Now let us see the full method together."
+    }
+   ],
+   "en": [
+    {
+     "say": "Very good, correct. Let us see it once properly."
+    },
+    {
+     "say": "Correct answer. Still, see the full solution once."
+    },
+    {
+     "say": "Right. Now see which concept is used here."
+    },
+    {
+     "say": "Yes, this is correct. Let us check it once, step by step."
+    },
+    {
+     "say": "Good. Let us go through the method together."
+    }
+   ]
+  },
+  "right_quick": {
+   "hi": [
+    {
+     "say": "बहुत बढ़िया, जल्दी भी किया और सही भी। चलो, देखते हैं।",
+     "caption": "Very good, quick and right too. Let us see."
+    },
+    {
+     "say": "Very good, फटाफट हो गया। एक बार तरीका भी देख लेते हैं।",
+     "caption": "Very good, that was quick. Let us see the method once."
+    }
+   ],
+   "en": [
+    {
+     "say": "Very good, correct and quick also. Let us see it once."
+    },
+    {
+     "say": "Good, you did it fast. See the method once."
+    }
+   ]
+  },
+  "right_slow": {
+   "hi": [
+    {
+     "say": "सही है, बस time थोड़ा ज़्यादा लगा। देखते हैं कहाँ time बच सकता है।",
+     "caption": "It is right, it just took a little more time. Let us see where time can be saved."
+    },
+    {
+     "say": "Answer सही है। अब इसे कम time में करना सीखते हैं।",
+     "caption": "The answer is right. Now let us learn to do it in less time.",
+     "only": "faster_way"
+    }
+   ],
+   "en": [
+    {
+     "say": "Correct, but it took some time. Let us see where we can save time."
+    },
+    {
+     "say": "Correct answer. Now we will learn to do it faster.",
+     "only": "faster_way"
+    }
+   ]
+  },
+  "wrong": {
+   "hi": [
+    {
+     "say": "पर answer ये नहीं है। चलो, देखते हैं गड़बड़ कहाँ हुई।",
+     "caption": "But this is not the answer. Let us see where it went wrong."
+    },
+    {
+     "say": "सही answer इससे अलग है। कोई बात नहीं, साथ में करते हैं।",
+     "caption": "The right answer is different. No problem, let us do it together."
+    },
+    {
+     "say": "पर ये answer नहीं बनता। चलो, शुरू से समझते हैं।",
+     "caption": "But this answer does not come out. Let us understand it from the start."
+    }
+   ],
+   "en": [
+    {
+     "say": "But that is not the answer. Let us see where it went wrong."
+    },
+    {
+     "say": "The correct answer is different. No problem, we will do it together."
+    },
+    {
+     "say": "But the answer is something else. Let us start from the beginning."
+    }
+   ]
+  },
+  "skipped": {
+   "hi": [
+    {
+     "say": "कोई बात नहीं, अभी साथ में करते हैं।",
+     "caption": "No problem, let us do it together now."
+    },
+    {
+     "say": "चलो, देखते हैं शुरू कहाँ से करना है।",
+     "caption": "Let us see where to start."
+    },
+    {
+     "say": "ठीक है, पहले question ध्यान से पढ़ते हैं।",
+     "caption": "Okay, first let us read the question carefully."
+    }
+   ],
+   "en": [
+    {
+     "say": "No problem. We will do it together now."
+    },
+    {
+     "say": "Let us see where to start in this one."
+    },
+    {
+     "say": "Okay, first we will read the question carefully."
+    }
+   ]
+  },
+  "unseen": {
+   "hi": [],
+   "en": []
+  },
+  "partly": {
+   "hi": [
+    {
+     "say": "एक हिस्सा सही है। बाकी जो छूटा, वो देखते हैं।",
+     "caption": "One part is right. Let us see what was left out."
+    },
+    {
+     "say": "पूरा answer नहीं बना। चलो, साथ में पूरा करते हैं।",
+     "caption": "The full answer did not come. Let us complete it together."
+    }
+   ],
+   "en": [
+    {
+     "say": "Part of your answer is correct. Let us see what was missed."
+    },
+    {
+     "say": "Some options are still missing. Let us complete it together."
+    }
+   ]
+  }
+ },
+ "ways": {
+  "_note": "The solution tabs and every other way (ADR 0032, lesson5.js routes). {label} is the way's own label from the lesson; {k}, {n} are step numbers. Screen words, English like the rest of the player's controls.",
+  "tabsLabel": "Ways to solve this question",
+  "full": "Standard Solution",
+  "steps": "{n} steps",
+  "step1": "1 step",
+  "stepOf": "Step {k} of {n}",
+  "done": "Watched",
+  "subFull": "The full solution shows every step, and you answer at the key ones.",
+  "subShortcut": "Same answer, fewer steps: good to know for the exam.",
+  "subEliminate": "Cross out wrong options without solving it all: good to know for the exam.",
+  "jump": "Or go straight to",
+  "moreN": "+{n} more",
+  "resume": "Resume: {label}",
+  "show": "Show me {label}",
+  "more": "1 more way: {label}",
+  "that": "That was {label}.",
+  "watchFull": "Watch the full solution",
+  "backFull": "Back to the full solution",
+  "backAt": "Back at step {k} of {n}",
+  "busy": "Finish this explanation first, or tap “Back to the solution”",
+  "subDifferent": "A different method, same answer: see which one clicks for you.",
+  "progress": "Steps of this solution",
+  "_alt_note": "Owner 2026-11-22 (ADR 0077): the main solution is Standard Solution, every other way Alternate Solution (numbered when there are several: altN), its own label shown only as its second line or tooltip. No screen line claims a way is quicker or has fewer steps, so subFull, subShortcut, subEliminate and subDifferent are no longer shown anywhere (kept here for the archive). choose*: the chooser before a fresh start (lesson5.js P.chooser), only when the lesson has an alternate.",
+  "alt": "Alternate Solution",
+  "altN": "Alternate Solution {n}",
+  "chooseTitle": "Which solution do you want to watch?",
+  "chooseAria": "Choose a solution",
+  "chooseAll": "Use for all lessons"
+ },
+ "menu": {
+  "_note": "The line menu's own entries (lesson5.js openMenu). English in both languages (ADR 0039).",
+  "stepAgain": "Say this step again",
+  "lineAgain": "Say this line again",
+  "fromHere": "Explain again from here",
+  "carryOn": "Carry on",
+  "simpler": "A simpler way",
+  "sameStepHint": "Same step, from its first word",
+  "sameStep": "Explain this step again",
+  "prevHint": "The line before this one",
+  "prev": "Go back one step"
+ },
+ "player": {
+  "_note": "The player's own controls, labels and messages (js/lesson5.js T('player', key)). English in both languages (ADR 0039).",
+  "product": "Quizrr Interactive Solution",
+  "start": "Start Interactive Solution",
+  "watchAgain": "Watch again",
+  "resumeAt": "Resume · step {k} of {n}",
+  "right": "Right",
+  "wrong": "Wrong",
+  "skipped": "Skipped",
+  "unseen": "Not opened",
+  "close": "Close",
+  "closeTitle": "Close (Esc)",
+  "follow": "Follow the teacher",
+  "answerOnBoard": "Answer on the board",
+  "coachLabel": "How to answer on the board",
+  "notesPage": "Notes page",
+  "notesPageShort": "Notes",
+  "notesPageSub": "Every step on one page to revise from",
+  "notesShelf": "Your notes from this lesson",
+  "notesShelfSub": "Every step on paper, to revise and save",
+  "notesShelfAria": "Notes pages of this lesson",
+  "notesPages1": "1 page",
+  "notesPagesN": "{n} pages",
+  "notesOpen": "Open notes",
+  "notesOpenAria": "Open your notes from this lesson, {n} pages",
+  "chipAsk": "Didn't get this?",
+  "chip": "Simpler way",
+  "look": "Look at the question",
+  "detour": "Explaining this step more simply",
+  "detourBack": "Back to the solution",
+  "detourShort": "Explaining a step",
+  "detourBackShort": "Back",
+  "capTag": "Explaining a step",
+  "noVoice": "Voice not recorded yet",
+  "noVoiceShort": "No voice yet",
+  "langShort": {
+   "hi": "HIN",
+   "en": "ENG"
+  },
+  "stuck": "Stuck on a step?",
+  "stuckSub": "A simpler explanation, then back to the same line",
+  "stuckSubEnd": "A simpler explanation on the board, then back here.",
+  "stuckStep": "Step {k}",
+  "play": "Start",
+  "pause": "Pause",
+  "resume": "Resume",
+  "replay": "Replay",
+  "yourTurn": "Your turn",
+  "raise": "Didn't get it?",
+  "raiseTitle": "Stuck? He explains the step again, or more simply",
+  "restart": "Start over",
+  "settings": "Settings",
+  "language": "Language",
+  "barLabel": "Lesson controls",
+  "speed": "Speed",
+  "question": "Question",
+  "showFull": "Show full",
+  "fold": "Fold",
+  "marked": "Marked",
+  "busyDetour": "Explaining a step · tap “Back to the solution” to skip it",
+  "locked": "Board is locked while the teacher explains · tap a written line to go back to it",
+  "early": "He has only just started · tap any line later to go back to it",
+  "hint": "Hint",
+  "hintAgain": "Hear the hint again",
+  "tapHint": "Tap your answer on the board",
+  "spotLabel": "Answer {key}: {label}",
+  "tapSpots": "Tap one of the circled spots, or a button below",
+  "coachNew": "New",
+  "coachTitle": "Answer right on the board",
+  "coachText": "Tap a circled spot. The buttons below work too.",
+  "coachOk": "Got it",
+  "stateDetour": "Explaining a step more simply · then back to the same line",
+  "stateDetourShort": "Explaining a step more simply",
+  "stateIntro": "How this works · skip any time",
+  "stateIntroShort": "How this works",
+  "skipIntro": "Skip intro",
+  "skipReading": "Skip reading",
+  "confGot": "Got it",
+  "confMostly": "Mostly",
+  "confUnsure": "Still unsure",
+  "confTitle": "How sure are you now?",
+  "confSub": "Be honest. It decides what you get next.",
+  "stepsAgain": "Show me the steps again",
+  "onceMore": "Watch it once more",
+  "unsureTitle": "Which step lost you?",
+  "unsureSub": "Pick it and he explains it again, more simply if you want.",
+  "similar": "Try a similar question",
+  "gotEnd": "Nice. That one is yours now.",
+  "mostlyEnd": "Good. Replay any line by tapping it.",
+  "gotNext": "Nice. Lock it in:",
+  "mostlyNext": "Good. One more push:",
+  "stepsLabel": "Lesson steps",
+  "stepsValue": "{title}, {time} of {total}",
+  "stepsOf": " / {total}",
+  "stepsClock": "{m}:{s}",
+  "goingTo": "Going to {title}…"
+ },
+ "notes": {
+  "_note": "What the notes page writes beside the board (owner-approved 2026-11-11, from the student review): one short reason per written step, never the spoken narration. A lesson's own `note` on a write/ask item wins (written by the writer, checked by validate5); a lesson without one gets a reason derived from its caption by js/lesson-core.js stepNote, with these words. English only (captions are English in both languages). opener: words a caption opens with that only move the talk along, taken off the front again and again ('Now look: so …'); one ending in ',' or ':' is taken off only with it ('First, …', never 'First order'). narration: a sentence holding one of these only says what he is doing ('Let us draw it', 'This is the figure'), so it is dropped, unless it also holds a word of reason_strong. answer_lead / answer_tail: the answer named again ('The answer is option D', '…: option D'), which the board already boxes. reason: words that make a sentence a reason (picked before one that has none); reason_strong: those that keep a narration sentence. glue: words that are no part of a reason by themselves (with the number words and maths_said spoken_ops). min_own: how many words of its own (not glue, not on the board's line) a sentence needs to be more than the line read out. max_words: the most words a reason has ($…$ counts as one); a longer one is cut at a clause, else left out. origin: words of a mistake line that name where the student's answer came from; an old lesson's mistake line without them (or a test `wrongOrigins` entry for that option) has no proven cause and is never shown as a trap.",
+  "opener": [
+   "look at the question:",
+   "look at the picture:",
+   "look at the figure:",
+   "look at the graph:",
+   "look at the board:",
+   "now look:",
+   "look:",
+   "see:",
+   "now,",
+   "now",
+   "so,",
+   "so",
+   "and",
+   "here,",
+   "here",
+   "next,",
+   "then,",
+   "first,",
+   "okay,",
+   "ok,",
+   "yes,",
+   "right,",
+   "well,",
+   "remember:"
+  ],
+  "narration": [
+   "let us",
+   "let's",
+   "we will",
+   "we'll",
+   "this is the figure",
+   "this is the picture",
+   "this is the prism",
+   "look at",
+   "see how",
+   "watch the",
+   "i will",
+   "i'll",
+   "we want",
+   "we need",
+   "we can now"
+  ],
+  "answer_lead": [
+   "the answer is",
+   "so the answer is",
+   "answer is",
+   "that is option",
+   "which is option"
+  ],
+  "answer_tail": "option",
+  "reason": [
+   "because",
+   "since",
+   "so",
+   "as",
+   "means",
+   "therefore",
+   "hence",
+   "thus",
+   "only",
+   "must",
+   "not",
+   "never",
+   "always",
+   "cannot",
+   "can't",
+   "doesn't",
+   "when",
+   "if",
+   "unless",
+   "given",
+   "same",
+   "constant",
+   "conserved",
+   "cancels",
+   "both",
+   "each"
+  ],
+  "purpose": [
+   "so we can",
+   "so that we can",
+   "so that we",
+   "ताकि"
+  ],
+  "_purpose_note": "A purpose clause says what he is about to do, not why something holds: its words are taken out before `reason` words are looked for (js/lesson-core.js hasReason), so its 'so' is no reason. Parity checkpoint 2026-11-17: 'Let us redraw the figure here, so we can follow the way up' (Q78) was counted a reason dropped. Measured: 0 of 720 published lesson items change their notes (stepNote, explainNote, fullNote, explainSteps); 'so we' alone was too wide ('so we get a^3/12' is a result) and is not in the list. [] = the old reading.",
+  "reason_strong": [
+   "because",
+   "since",
+   "means",
+   "therefore",
+   "hence"
+  ],
+  "glue": [
+   "the",
+   "is",
+   "are",
+   "was",
+   "were",
+   "of",
+   "and",
+   "to",
+   "in",
+   "on",
+   "at",
+   "for",
+   "with",
+   "by",
+   "it",
+   "its",
+   "this",
+   "that",
+   "these",
+   "those",
+   "we",
+   "get",
+   "gets",
+   "gives",
+   "give",
+   "now",
+   "so",
+   "then",
+   "here",
+   "there",
+   "be",
+   "as",
+   "from",
+   "which",
+   "what",
+   "where",
+   "has",
+   "have",
+   "had",
+   "our",
+   "you",
+   "your",
+   "his",
+   "put",
+   "putting",
+   "write",
+   "writing",
+   "take",
+   "taking",
+   "value",
+   "values",
+   "line",
+   "side",
+   "sides",
+   "also",
+   "just",
+   "out",
+   "back",
+   "comes",
+   "come",
+   "into",
+   "than",
+   "one",
+   "two",
+   "three",
+   "four",
+   "five",
+   "six",
+   "seven",
+   "eight",
+   "nine",
+   "ten"
+  ],
+  "min_own": 2,
+  "max_words": 12,
+  "origin": [
+   "came from",
+   "comes from",
+   "the slip was",
+   "the only slip"
+  ],
+  "explain": {
+   "_note": "The notes page's default view, his FULL explanation under each step, written as notes (owner, 2026-11-11: keep every sentence that explains, drop the spoken filler). A lesson's own `explain` on a write/ask item wins; a lesson without one gets its caption rewritten by js/lesson-core.js explainNote with these words, and the validator judges a writer's `explain` with the same table (a sentence this table would rewrite or drop is filler). opener: words a sentence opens with that only move the talk along, taken off ('Now', 'Okay', 'Here,'); 'So', 'Then', 'And', 'First' are kept, they carry the order of the reasoning. rules: the first whose `re` (case-insensitive, on the sentence without its closing full stop, after the opener is off) matches decides: `to` is the new sentence ($1… = the groups of `re`; \"\" drops the sentence as filler; `cap` puts a capital on its first word). Order matters. trim: phrases that only point at the screen, cut out of a kept sentence. A sentence is also dropped when it only names the answer again (the board boxes it), only says what he is about to do (notes.narration at its start, unless it gives a reason), or only reads the board's line out (no word of its own, no reason word, every word and number already on that line). Never dropped: any other sentence, however short. min_ratio: a writer's `explain` must keep at least this share of the words and of the reason sentences of what the caption explains.",
+   "opener": [
+    "now look:",
+    "look:",
+    "see:",
+    "now,",
+    "now",
+    "okay,",
+    "ok,",
+    "okay",
+    "alright,",
+    "well,",
+    "right,",
+    "yes,",
+    "here,"
+   ],
+   "rules": [
+    {
+     "re": "^(?:now )?(?:look|see|watch) (?:at )?(?:the |this )?(?:question|problem|figure|picture|diagram|graph|board|table|options?|screen)$",
+     "to": ""
+    },
+    {
+     "re": "^(?:now )?(?:look|see|watch|listen)$",
+     "to": ""
+    },
+    {
+     "re": "^(?:(?:so )?(?:this|that|it) is |so )?(?:the answer is )?option [a-h]$",
+     "to": ""
+    },
+    {
+     "re": "^look at the (?:question|problem)\\s*[:,]\\s*we (?:have|need|want) to (?:find|calculate|get|work out|determine|compute|evaluate|obtain)(?: out)? (.+)$",
+     "to": "To find: $1"
+    },
+    {
+     "re": "^look at the (?:question|problem)\\s*[:,]\\s*we (?:need|want) (?!to )(.+)$",
+     "to": "To find: $1"
+    },
+    {
+     "re": "^look at the (?:question|problem)\\s*[:,]\\s*(?:this|here) is (?:the )?(figure|picture|diagram|graph|table)$",
+     "to": "$1:",
+     "cap": true
+    },
+    {
+     "re": "^look at the (?:question|problem)\\s*[:,]\\s*(?:(?:now|here|then),?\\s+)?(.+)$",
+     "to": "Given: $1"
+    },
+    {
+     "re": "^we (?:have|need|want) to (?:show|prove)(?: that)? (.+)$",
+     "to": "To show: $1"
+    },
+    {
+     "re": "^we (?:have|need|want) to (?:find|calculate|get|work out|determine|compute|evaluate|obtain)(?: out)? (.+)$",
+     "to": "To find: $1"
+    },
+    {
+     "re": "^(?:we are|we were|we['’]re) (?:asked|told) to (?:find|calculate|get|work out|determine|compute)(?: out)? (.+)$",
+     "to": "To find: $1"
+    },
+    {
+     "re": "^we (?:need|want|have) to (.+)$",
+     "to": "Need to $1"
+    },
+    {
+     "re": "^we (?:need|want) (.+)$",
+     "to": "Need: $1"
+    },
+    {
+     "re": "^we (?:fill|fill in|use) the (law|formula|equation|relation|expression)$",
+     "to": "Put the values in the $1"
+    },
+    {
+     "re": "^for (.+?) we (use|take|put|get|write) (.+)$",
+     "to": "For $1, $2 $3"
+    },
+    {
+     "re": "^let(?:['’]s| us| me) (copy|write|note|list|put|take|draw|find|get|check|name|call)(?: down)? (.+?)(?: on the board| here)?,\\s*((?:because|since|as) .+)$",
+     "to": "$1 $2, $3",
+     "cap": true
+    },
+    {
+     "re": "^let(?:['’]s| us) (?:write|put|note|name|call) (?:this|it|them|these) (?:in )?(?:a )?(?:short(?: form)?|brief)?,?\\s*(?:with|using|by) (?:a )?(?:small|short|simple|one) names? for each\\s*[:,]\\s*(.+)$",
+     "to": "Short names: $1"
+    },
+    {
+     "re": "^let(?:['’]s| us) (?:copy|write|note|list|jot|put|take|record)(?: down)?(?: all)?(?: these(?! (?:in|with|as|on|by|using|and)\\b)| the(?! (?:in|with|as|on|by|using|and)\\b)| our(?! (?:in|with|as|on|by|using|and)\\b)| this(?! (?:in|with|as|on|by|using|and)\\b)| those(?! (?:in|with|as|on|by|using|and)\\b)| both(?! (?:in|with|as|on|by|using|and)\\b)| all(?! (?:in|with|as|on|by|using|and)\\b))? (?!(?:it|this|that|them|these|those)(?: |$))(.+?)(?: on the board| here| down| first| again)?(?:,? so that we can (?:use|see|read|work with|refer to) (?:them|it|this|these))?$",
+     "to": "$1:",
+     "cap": true
+    },
+    {
+     "re": "^look at (?:the |this |these )?(?=.*\\b(?!(?:and|the|for|its|are|but|not|both|with)\\b)[a-z]{3,}\\b)(\\S+(?: \\S+){0,4})$",
+     "to": "$1:",
+     "cap": true
+    },
+    {
+     "re": "^look at (?:the |this |point |these )?(\\S{1,3})$",
+     "to": "At $1:"
+    },
+    {
+     "re": "^look at (?:the |this |these )?(\\S+(?: \\S+){1,4})$",
+     "to": "Take $1:"
+    },
+    {
+     "re": "^let(?:['’]s| us| me) \\S+(?: \\S+){0,3}$",
+     "to": ""
+    },
+    {
+     "re": "^notice,? (?:that )?(.+)$",
+     "to": "Note: $1"
+    },
+    {
+     "re": "^we(?:['’]ll| will| shall) (?:have|need) (.+)$",
+     "to": "Need: $1"
+    },
+    {
+     "re": "^we(?:['’]ll| will| shall) (find|calculate|check|solve|use|take|start with|do|try|test|work out|get|write|put)(?: (.+))?$",
+     "to": "$1 $2",
+     "cap": true
+    }
+   ],
+   "trim": [
+    "\\s+on the board\\b",
+    ",?\\s+so that we can (?:use|see|read) (?:them|it|this|these)\\b",
+    "^as you can see,?\\s+",
+    ",?\\s+as you can see\\b"
+   ],
+   "min_ratio": 0.6
+  }
+ },
+ "notes_formula": {
+  "_note": "How the notes page writes the typed maths of his words (js/lesson-core.js rawMaths), the way the board does. elements / placeholders: the symbols a chemical formula is built from (a token of only these, with a digit after a symbol or a bracket, is a formula: H2O2, M(OH)2, CH3); a lone symbol with a digit is a formula only when it is one of `diatomic` (O2, Cl2; never C1, a position). sub / sup: the digits as small figures. combinatorics: '6C2' and '4P3' as ⁶C₂, ⁴P₃. functions: names that are never a variable, so log_e is typeset as \\log_{e}.",
+  "elements": [
+   "H",
+   "He",
+   "Li",
+   "Be",
+   "B",
+   "C",
+   "N",
+   "O",
+   "F",
+   "Ne",
+   "Na",
+   "Mg",
+   "Al",
+   "Si",
+   "P",
+   "S",
+   "Cl",
+   "Ar",
+   "K",
+   "Ca",
+   "Sc",
+   "Ti",
+   "V",
+   "Cr",
+   "Mn",
+   "Fe",
+   "Co",
+   "Ni",
+   "Cu",
+   "Zn",
+   "Ga",
+   "Ge",
+   "As",
+   "Se",
+   "Br",
+   "Kr",
+   "Rb",
+   "Sr",
+   "Ag",
+   "Cd",
+   "Sn",
+   "Sb",
+   "I",
+   "Xe",
+   "Cs",
+   "Ba",
+   "Au",
+   "Hg",
+   "Pb",
+   "Bi",
+   "U"
+  ],
+  "placeholders": [
+   "M"
+  ],
+  "diatomic": [
+   "H",
+   "N",
+   "O",
+   "F",
+   "Cl",
+   "Br"
+  ],
+  "sub": "₀₁₂₃₄₅₆₇₈₉",
+  "sup": "⁰¹²³⁴⁵⁶⁷⁸⁹",
+  "combinatorics": "CP",
+  "functions": [
+   "log",
+   "ln",
+   "sin",
+   "cos",
+   "tan",
+   "cot",
+   "sec",
+   "cosec",
+   "exp",
+   "lim",
+   "max",
+   "min"
+  ]
+ },
+ "notebook": {
+  "_note": "QIS Notes' own labels (js/notebook.js; the feature is called QIS Notes everywhere, never \"My notebook\": owner 2026-11-22, Quizrr has its own My Notebooks). English in both languages (ADR 0039). The notes page drawn on canvas takes its words from guides/notes-styles.json.",
+  "title": "QIS Notes",
+  "sub": "Notes you save from interactive solutions, written out on the board. Revise them here.",
+  "close": "Close",
+  "all": "All",
+  "page1": "{n} page",
+  "pages": "{n} pages",
+  "way1": "+{n} way",
+  "ways": "+{n} ways",
+  "untitled": "Quizrr Interactive Solution",
+  "other": "Other",
+  "back": "All pages",
+  "backFresh": "Back to lesson",
+  "solutions": "Solutions",
+  "save": "Save to QIS Notes",
+  "update": "Update this page in QIS Notes",
+  "saved": "Saved to QIS Notes",
+  "share": "Share",
+  "download": "Download",
+  "watch": "Watch the lesson again",
+  "remove": "Remove from QIS Notes",
+  "whatsapp": "Send on WhatsApp",
+  "whatsappSub": "text + link",
+  "downloadSub": "{kind}, to attach anywhere",
+  "copy": "Copy link",
+  "copied": "Copied",
+  "shareText": "My Quizrr Interactive Solution notes for this {subject} question. Try it on Quizrr: {link}",
+  "subjectDefault": "JEE",
+  "pageAlt": "Notes page {n}: {title}",
+  "modeLabel": "Words with the working",
+  "modeFull": "Full explanation",
+  "modeShort": "Short notes",
+  "modeFullTab": "Full",
+  "modeShortTab": "Short",
+  "dlFull": "PDF: full explanation",
+  "dlShort": "PDF: short notes",
+  "viewQuestion": "View the question",
+  "viewQuestionAria": "View the question on its page",
+  "fileShort": "short notes",
+  "saveFull": "Could not save: this device has no room left. Free some space and try again.",
+  "saveFailed": "Could not save on this device. A private window can't keep pages: open Quizrr in a normal window to keep notes."
+ },
+ "sentence": {
+  "_about": "Where a spoken line ends a sentence (the player: pauses, the pen's holds, what a hand move waits for; ADR 0076). A word ending in . ? ! or the danda ends one, except an abbreviation listed here (compared lower-case, without its closing quotes or brackets): 'conc. H N O three' is one sentence. Only abbreviations a lesson really says mid-line belong here; never a word that is also an ordinary last word (no, min, al).",
+  "abbreviations": ["conc.", "i.e."]
+ },
+ "nowrap": {
+  "_note": "Never wrap between a number and its unit (Q82 'mol/' ... '1' then 'L' on the next row; critic 10, 2026-11-12). A word that is a number followed by a word that is a unit stays together on every surface that wraps words: the board's rows (P.wrapAt), his rough notes, the notes page, the caption rows (js/lesson-core.js glueUnits). `unit` is anchored and matches a bare unit symbol (SI base and the common derived ones, with an SI prefix, powers and a `/` or `·` compound), a degree sign or a percent; it never matches an ordinary English word.",
+  "number": "^[-−+]?\\d+(?:[.,]\\d+)?(?:[eE][-+]?\\d+)?$",
+  "unit": "^(?:°[CFK]?|%|(?:[pnµμmcdk]|M|G|T)?(?:m|g|s|L|l|A|K|J|N|W|V|C|F|H|T|Pa|Hz|mol|cal|eV|Ω|atm|bar|M|u|min|h|hr|rad|deg|amu)(?:[²³^]-?\\d)?(?:[/·.\\-](?:[pnµμmcdk])?(?:m|g|s|L|l|A|K|J|N|W|V|C|F|H|T|Pa|Hz|mol|cal|eV|atm|bar|M|min|h|hr)(?:[²³^]-?\\d)?)*)[.,;:]?$"
+ },
+ "feedback": {
+  "_note": "End-of-lesson feedback (ADR 0058, js/feedback.js): a 'Rate this lesson' button on the end card opens a modal. English in both languages (ADR 0039). Plain words, no promises.",
+  "entry": "Rate this lesson",
+  "entryShort": "Rate",
+  "entryRated": "Rated",
+  "entryRatedShort": "Rated",
+  "entryRatedAria": "Rated {n} of 5. Change your rating",
+  "title": "How was this lesson?",
+  "lead": "A minute here helps us improve.",
+  "close": "Close",
+  "starsAria": "Rate this lesson, 1 to 5 stars",
+  "starAria": "{n} of 5",
+  "starWords": [
+   "Not good",
+   "Could be better",
+   "Okay",
+   "Good",
+   "Very good"
+  ],
+  "noteLabel": "Your feedback",
+  "notePlaceholder": "What worked for you? What was confusing? (optional)",
+  "thanks": "Thank you!",
+  "submit": "Submit",
+  "cancel": "Cancel",
+  "thanksSub": "Your feedback helps us make this lesson clearer for the next student.",
+  "done": "Done",
+  "_close_note": "Owner 2026-11-22 (ADR 0077): the same sheet opens once per play when the student closes the lesson after it started (closeTitle, skip). moment*: the in-lesson flag (the footer icon and the line menu) and its sheet; the reasons' own words are in guides/feedback.json moment.reasons.",
+  "closeTitle": "Before you go, how was this lesson?",
+  "skip": "Skip",
+  "momentEntry": "Feedback on this step",
+  "momentShort": "Feedback",
+  "momentNudge": "Something unclear here? Tell us",
+  "momentTip": "Something off here? Tell us",
+  "momentTitle": "What do you feel about this part?",
+  "momentLead": "Pick what fits. The lesson waits for you.",
+  "momentChipsAria": "What you feel about this part",
+  "momentNote": "Anything to add? (optional)",
+  "momentSend": "Send",
+  "momentThanks": "Thanks, noted."
+ },
+ "checkin": {
+  "_note": "The check-in (owner 2026-11-20): after a stretch of working with no tap, at a step boundary, the lesson asks on the board whether the student has understood so far (P.checkin in js/lesson5.js; when and how often: cfg.checkin* in its DEFAULTS, the stretch from tools/rules/ask-rhythm.json). Everything ON SCREEN is English in both languages (ADR 0039): title .. auto. `lines` is what he SAYS, per language, voiced once and shared by every lesson like the reactions (tools/gen_voice.py --only reactions; LessonCore.checkinLines), picked at random and never the one heard last (LessonCore.pickCheckin); a line not voiced yet plays caption-only. 'en' is also the caption under a Hinglish line. It is about understanding, never 'hear'/'सुनना' (owner 2026-11-20). The auto-continue (no answer) says nothing.",
+  "title": "Clear so far?",
+  "yes": "Yes, go on",
+  "unclear": "Something isn't clear",
+  "hint": "Tap the line you didn't understand",
+  "explain": "Explain from here",
+  "cancel": "Cancel",
+  "never": "Never mind, go on",
+  "stuck": "Stuck on this step?",
+  "auto": "Going on in {s} s",
+  "aria": "Check-in",
+  "lineAria": "Step: {title}",
+  "lines": {
+   "ask": [
+    {
+     "hi": "अब तक सब समझ आया?",
+     "en": "Clear so far?"
+    },
+    {
+     "hi": "यहाँ तक सब ठीक से समझ आया?",
+     "en": "Did everything make sense up to here?"
+    },
+    {
+     "hi": "एक second रुकते हैं। अब तक का सब समझ आया?",
+     "en": "Let's pause for a second. Did you understand everything so far?"
+    }
+   ],
+   "choose": [
+    {
+     "hi": "कोई बात नहीं। जो line समझ नहीं आई, उस पर tap करो।",
+     "en": "No problem. Tap the line that wasn't clear."
+    },
+    {
+     "hi": "जहाँ से समझ नहीं आया, वो line tap करो।",
+     "en": "Tap the line where it stopped making sense."
+    }
+   ],
+   "explain": [
+    {
+     "hi": "ठीक है, यहाँ से फिर से समझाता हूँ।",
+     "hi_female": "ठीक है, यहाँ से फिर से समझाती हूँ।",
+     "en": "Okay, let me explain it again from here."
+    },
+    {
+     "hi": "चलो, ये part फिर से समझते हैं।",
+     "en": "Let's go through this part again."
+    }
+   ],
+   "yes": [
+    {
+     "hi": "बढ़िया, आगे चलते हैं।",
+     "en": "Good, let's go on."
+    },
+    {
+     "hi": "ठीक है, आगे बढ़ते हैं।",
+     "en": "Okay, let's move on."
+    }
+   ]
+  }
+ },
+ "phone": {
+  "_note": "A phone with the laptop's layout scaled to fit (owner 2026-11-20; js/lesson5.js P.toggleFull, P.showTurn). English in both languages (ADR 0039).",
+  "full": "Full screen",
+  "exitFull": "Exit full screen",
+  "turn": "Turn your phone sideways for a bigger view",
+  "dismiss": "Dismiss"
+ }
+}

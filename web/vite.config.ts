@@ -47,6 +47,10 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
+        // Runtime-fetched only: MathJax components (/vendor) and the QIS
+        // player's guides/fonts (/qis) load on demand when a walk opens;
+        // precaching them would tax every first view for a rare surface.
+        globIgnores: ['vendor/**', 'qis/**'],
         navigateFallback: '/index.html',
       },
     }),

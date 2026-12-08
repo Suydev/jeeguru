@@ -30,6 +30,11 @@ const DrillFixturePage = lazy(async () => {
   return { default: m.default }
 })
 
+const QisFixturePage = lazy(async () => {
+  const m = await import('@/components/qis/QisFixturePage')
+  return { default: m.QisFixturePage }
+})
+
 // TRACK-8 pages are route-level: lazy so the shell chunk does not carry
 // the landing/auth UI for signed-in app use.
 const LandingPage = lazy(async () => {
@@ -124,6 +129,12 @@ export default function App() {
       return (
         <Suspense fallback={null}>
           <WalkFixturePage />
+        </Suspense>
+      )
+    case 'qis-fixture':
+      return (
+        <Suspense fallback={null}>
+          <QisFixturePage />
         </Suspense>
       )
     case 'drill-fixture':

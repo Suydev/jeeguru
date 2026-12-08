@@ -151,7 +151,7 @@ export default function PyqDrillScreen({ chapter, onExit, onWalk }: Props) {
   const go = (next: number) => { setIndex(Math.max(0, Math.min(total - 1, next))); setPaletteOpen(false) }
   const save = async () => {
     if (!question) return
-    try { await saveFromPyq({ stem: question.stemText, solution: question.solutionText, topic: [question.exam, question.year, question.chapter].filter(Boolean).join(' · ') || null }); toast.success('Saved to Doubt Deck') }
+    try { await saveFromPyq({ stem: question.stemText, solution: question.solutionText, topic: question.topic }); toast.success('Saved to Doubt Deck') }
     catch { toast.error('Could not save to Doubt Deck') }
   }
   const palette = useMemo(() => queue?.qids.map((id, position) => ({ id, position, state: position === index ? 'current' : checked[id]?.result.status === 'unscored' ? 'unscored' : checked[id]?.result.isCorrect ? 'correct' : checked[id] ? 'wrong' : 'unanswered' })) ?? [], [queue, index, checked])

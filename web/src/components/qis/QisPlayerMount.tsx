@@ -1,0 +1,138 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+
+import type { InteractiveSolutionWalkData } from '@/components/solution/types'
+import { JEERAG_QIS_LESSON_KEY, QIS_PLAYER_VERSION, toQisBundle, toQisQuestion, type QisClips } from './lessonAdapter'
+
+interface QisRuntime {
+  destroy(): void
+}
+
+interface QisMessage {
+  qis?: number
+  type?: string
+  height?: number
+  on?: boolean
+  request?: boolean
+  code?: string
+  detail?: string
+  key?: string
+}
+
+export function QisPlayerMount({
+  walk,
+  clips,
+  className,
+  onBackToAnswer,
+}: {
+  walk: InteractiveSolutionWalkData
+  clips?: QisClips
+  className?: string
+  onBackToAnswer?: () => void
+}) {
+  const frameRef = useRef<HTMLDivElement>(null)
+  const rootRef = useRef<HTMLDivElement>(null)
+  const [height, setHeight] = useState(240)
+  const [fullscreen, setFullscreen] = useState(false)
+  const fullRef = useRef(false)
+  const backRef = useRef(onBackToAnswer)
+  backRef.current = onBackToAnswer
+  const [error, setError] = useState<string | null>(null)
+  const bundle = useMemo(() => toQisBundle(walk, clips), [walk, clips])
+  const question = useMemo(() => toQisQuestion(walk), [walk])
+
+  useEffect(() => {
+    const frame = frameRef.current
+    const root = rootRef.current
+    if (!frame || !root) return
+
+    let runtime: QisRuntime | null = null
+    let dead = false
+    const channel = new MessageChannel()
+    const place = () => ({
+      qis: 1,
+      type: 'place',
+      left: 0,
+      top: 0,
+      width: frame.clientWidth || window.innerWidth,
+      scale: 1,
+      mode: fullRef.current ? 'window' as const : 'inline' as const,
+    })
+    const init = () => ({
+      qis: 1,
+      type: 'init',
+      question,
+      test: [question],
+      available: [JEERAG_QIS_LESSON_KEY],
+      user: { id: 'jeerag-local-student', tourDone: true },
+      context: { packId: 'jeerag', testId: walk.walkId, exam: 'JEE' },
+      bundle,
+      content: {},
+      theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light',
+      place: { left: 0, top: 0, width: frame.clientWidth || window.innerWidth, scale: 1, mode: 'inline' },
+      caps: ['closeFeedback', 'momentFeedback', 'layoutMode'],
+      entry: 'walk',
+    })
+
+    channel.port1.onmessage = (event: MessageEvent<QisMessage>) => {
+      const message = event.data
+      if (!message || message.qis !== 1) return
+      if (message.type === 'ready') channel.port1.postMessage(init())
+      if (message.type === 'size' && Number.isFinite(message.height)) {
+        setHeight(Math.max(180, Math.min(Number(message.height), window.innerHeight - 24)))
+      }
+      if (message.type === 'fullscreen') {
+        const next = message.request ?? message.on ?? false
+        fullRef.current = next
+        setFullscreen(next)
+        channel.port1.postMessage({ qis: 1, type: 'fullscreenState', on: next, supported: true })
+        if (!next && message.request === false) backRef.current?.()
+      }
+      if (message.type === 'needBundle') channel.port1.postMessage({ qis: 1, type: 'bundle', bundle })
+      if (message.type === 'feedback' && message.key) {
+        channel.port1.postMessage({ qis: 1, type: 'feedbackSaved', key: message.key })
+      }
+      if (message.type === 'error') setError(`${message.code ?? 'player'}: ${message.detail ?? 'The guided player stopped.'}`)
+    }
+    channel.port1.start()
+
+    const resize = () => channel.port1.postMessage(place())
+    const visibility = () => channel.port1.postMessage({ qis: 1, type: document.hidden ? 'pause' : 'resume' })
+    window.addEventListener('resize', resize)
+    document.addEventListener('visibilitychange', visibility)
+
+    void (import('../../vendor/qis/runtime.js') as Promise<{ createRuntime: typeof import('../../vendor/qis/runtime').createRuntime }>)
+      .then(({ createRuntime }) => {
+        if (dead) return
+        runtime = createRuntime({ frame, root, version: QIS_PLAYER_VERSION, port: channel.port2, onEvent: () => undefined })
+      })
+      .catch((reason: unknown) => setError(reason instanceof Error ? reason.message : 'The guided player could not start.'))
+
+    return () => {
+      dead = true
+      window.removeEventListener('resize', resize)
+      document.removeEventListener('visibilitychange', visibility)
+      channel.port1.onmessage = null
+      channel.port1.close()
+      runtime?.destroy()
+    }
+  }, [bundle, question, walk.walkId])
+
+  if (error) return <section className="rounded-xl border border-border bg-panel p-4" role="alert" data-qis-error>
+    <p className="font-serif text-body">The guided walk could not open.</p>
+    <p className="mt-1 text-ui text-ink-2">{error}</p>
+  </section>
+
+  return <section
+    className={`${fullscreen ? 'fixed inset-0 z-50 bg-background' : ''} ${className ?? ''}`}
+    style={{ containerType: 'size', containerName: 'qis-vp', overflow: 'clip', willChange: 'transform' }}
+    data-qis-player
+  >
+    <div
+      ref={frameRef}
+      className="qis-frame relative w-full"
+      style={{ minHeight: fullscreen ? '100dvh' : height, height: fullscreen ? '100dvh' : height }}
+    >
+      <div id="guided-root" ref={rootRef} />
+    </div>
+  </section>
+}

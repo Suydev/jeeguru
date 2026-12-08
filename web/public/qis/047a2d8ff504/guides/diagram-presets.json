@@ -1,0 +1,1016 @@
+{
+ "about": "Ready diagram parts every lesson can place with {\"type\": \"use\", \"name\": <name>, \"at\": [x, y], \"scale\": 1, \"rotate\": 0, \"args\": {...}} inside a sidecar `draws` part (ADR 0014). Coordinates are local to the part (its anchor is noted per part); \"{label}\"-style texts are filled from `args`, falling back to `defaults`. Same item vocabulary as `draws` (js/lesson5.js, P.diagramItem). Add a part here once two lessons need it; a one-off drawing stays in its own sidecar. An item may carry \"part\": \"<name>\" (lift: person, machine, cabin) so a scene can refer to that part (\"lift.person\") for forces and labels. A preset may list `points`: named spots a scene can refer to (`r.a`). `parts` below is the catalogue (ADR 0033): {span, ports, items | sketch, params, letter, alias, licence, source, approved: {by, at, hash}}. Migrated parts have no `approved` and count as allowed; any other part needs an approval whose hash matches it (tools/parts.py). Circuits read their symbols here; an object or sketch uses one by name.",
+ "presets": {
+  "lift": {
+   "anchor": "top-left of the cabin's rope; cabin 260 x 400, with a person on a weighing machine",
+   "items": [
+    {
+     "type": "line",
+     "from": [
+      190,
+      -10
+     ],
+     "to": [
+      190,
+      60
+     ]
+    },
+    {
+     "type": "rect",
+     "x": 60,
+     "y": 60,
+     "w": 260,
+     "h": 400,
+     "part": "cabin"
+    },
+    {
+     "type": "rect",
+     "x": 125,
+     "y": 402,
+     "w": 130,
+     "h": 26,
+     "tone": "muted",
+     "part": "machine"
+    },
+    {
+     "type": "figure",
+     "at": [
+      190,
+      400
+     ],
+     "h": 208,
+     "part": "person"
+    },
+    {
+     "type": "text",
+     "t": "machine",
+     "at": [
+      132,
+      456
+     ],
+     "tone": "muted",
+     "size": 24
+    }
+   ]
+  },
+  "incline": {
+   "anchor": "the bottom-left corner (where the angle is); 300 wide, 160 high, rising to the right",
+   "defaults": {
+    "angle": "θ"
+   },
+   "items": [
+    {
+     "type": "path",
+     "d": "M0 160 L300 160 L300 0 Z"
+    },
+    {
+     "type": "path",
+     "d": "M62 160 Q62 146 55 132",
+     "tone": "muted",
+     "size": 3.4
+    },
+    {
+     "type": "text",
+     "t": "{angle}",
+     "at": [
+      72,
+      152
+     ],
+     "tone": "muted",
+     "size": 26
+    }
+   ]
+  },
+  "block": {
+   "anchor": "the block's top-left corner; 80 x 50",
+   "defaults": {
+    "label": "m"
+   },
+   "items": [
+    {
+     "type": "rect",
+     "x": 0,
+     "y": 0,
+     "w": 80,
+     "h": 50
+    },
+    {
+     "type": "text",
+     "t": "{label}",
+     "at": [
+      28,
+      34
+     ],
+     "size": 28
+    }
+   ]
+  },
+  "pulley": {
+   "anchor": "the pulley's centre; radius 30, hung from a ceiling 70 above",
+   "items": [
+    {
+     "type": "line",
+     "from": [
+      -50,
+      -70
+     ],
+     "to": [
+      50,
+      -70
+     ]
+    },
+    {
+     "type": "line",
+     "from": [
+      0,
+      -70
+     ],
+     "to": [
+      0,
+      0
+     ]
+    },
+    {
+     "type": "circle",
+     "c": [
+      0,
+      0
+     ],
+     "r": 30
+    },
+    {
+     "type": "circle",
+     "c": [
+      0,
+      0
+     ],
+     "r": 4
+    }
+   ]
+  },
+  "spring": {
+   "anchor": "the left end; 160 long, along +x",
+   "items": [
+    {
+     "type": "path",
+     "d": "M0 0 L20 0 L30 -14 L50 14 L70 -14 L90 14 L110 -14 L130 14 L140 0 L160 0"
+    }
+   ],
+   "points": {
+    "a": [
+     0,
+     0
+    ],
+    "b": [
+     160,
+     0
+    ]
+   }
+  },
+  "ground": {
+   "anchor": "the middle of the surface; 200 wide, hatched below",
+   "items": [
+    {
+     "type": "line",
+     "from": [
+      -100,
+      0
+     ],
+     "to": [
+      100,
+      0
+     ]
+    },
+    {
+     "type": "path",
+     "d": "M-90 0 L-104 16 M-60 0 L-74 16 M-30 0 L-44 16 M0 0 L-14 16 M30 0 L16 16 M60 0 L46 16 M90 0 L76 16",
+     "tone": "muted",
+     "size": 3.2
+    }
+   ]
+  },
+  "resistor": {
+   "anchor": "the left lead; 110 long, along +x",
+   "defaults": {
+    "label": "R"
+   },
+   "items": [
+    {
+     "type": "path",
+     "d": "M0 0 L20 0 L27 -12 L41 12 L55 -12 L69 12 L83 -12 L90 0 L110 0"
+    },
+    {
+     "type": "text",
+     "t": "{label}",
+     "at": [
+      44,
+      -22
+     ],
+     "size": 26
+    }
+   ],
+   "points": {
+    "a": [
+     0,
+     0
+    ],
+    "b": [
+     110,
+     0
+    ]
+   }
+  },
+  "battery": {
+   "anchor": "the long (+) plate's centre; leads 40 each side",
+   "defaults": {
+    "label": "E"
+   },
+   "items": [
+    {
+     "type": "line",
+     "from": [
+      -40,
+      0
+     ],
+     "to": [
+      0,
+      0
+     ]
+    },
+    {
+     "type": "line",
+     "from": [
+      0,
+      -24
+     ],
+     "to": [
+      0,
+      24
+     ]
+    },
+    {
+     "type": "line",
+     "from": [
+      14,
+      -12
+     ],
+     "to": [
+      14,
+      12
+     ]
+    },
+    {
+     "type": "line",
+     "from": [
+      14,
+      0
+     ],
+     "to": [
+      54,
+      0
+     ]
+    },
+    {
+     "type": "text",
+     "t": "{label}",
+     "at": [
+      -4,
+      -34
+     ],
+     "size": 26
+    }
+   ],
+   "points": {
+    "a": [
+     -40,
+     0
+    ],
+    "b": [
+     54,
+     0
+    ]
+   }
+  },
+  "capacitor": {
+   "anchor": "the first plate's centre; leads 40 each side",
+   "defaults": {
+    "label": "C"
+   },
+   "items": [
+    {
+     "type": "line",
+     "from": [
+      -40,
+      0
+     ],
+     "to": [
+      0,
+      0
+     ]
+    },
+    {
+     "type": "line",
+     "from": [
+      0,
+      -24
+     ],
+     "to": [
+      0,
+      24
+     ]
+    },
+    {
+     "type": "line",
+     "from": [
+      14,
+      -24
+     ],
+     "to": [
+      14,
+      24
+     ]
+    },
+    {
+     "type": "line",
+     "from": [
+      14,
+      0
+     ],
+     "to": [
+      54,
+      0
+     ]
+    },
+    {
+     "type": "text",
+     "t": "{label}",
+     "at": [
+      -2,
+      -34
+     ],
+     "size": 26
+    }
+   ],
+   "points": {
+    "a": [
+     -40,
+     0
+    ],
+    "b": [
+     54,
+     0
+    ]
+   }
+  },
+  "lens-convex": {
+   "anchor": "the optical centre; 180 tall, with the principal axis",
+   "items": [
+    {
+     "type": "line",
+     "from": [
+      -220,
+      0
+     ],
+     "to": [
+      220,
+      0
+     ],
+     "dashed": true,
+     "tone": "muted"
+    },
+    {
+     "type": "path",
+     "d": "M0 -90 Q36 0 0 90 Q-36 0 0 -90 Z"
+    }
+   ],
+   "points": {
+    "centre": [
+     0,
+     0
+    ],
+    "top": [
+     0,
+     -90
+    ],
+    "bottom": [
+     0,
+     90
+    ]
+   }
+  },
+  "mirror-concave": {
+   "anchor": "the pole; 180 tall, facing left, with the principal axis",
+   "items": [
+    {
+     "type": "line",
+     "from": [
+      -260,
+      0
+     ],
+     "to": [
+      0,
+      0
+     ],
+     "dashed": true,
+     "tone": "muted"
+    },
+    {
+     "type": "path",
+     "d": "M14 -90 Q-14 0 14 90"
+    },
+    {
+     "type": "path",
+     "d": "M14 -80 L28 -92 M16 -50 L30 -62 M18 -20 L32 -32 M18 10 L32 -2 M16 40 L30 28 M14 70 L28 58",
+     "tone": "muted",
+     "size": 3
+    }
+   ],
+   "points": {
+    "pole": [
+     0,
+     0
+    ],
+    "top": [
+     14,
+     -90
+    ],
+    "bottom": [
+     14,
+     90
+    ]
+   }
+  },
+  "car": {
+   "anchor": "the left end of the body's bottom edge; body 200 x 50, cabin on top, two wheels resting on y = 70",
+   "items": [
+    {
+     "type": "path",
+     "d": "M0 50 L0 20 L40 20 L65 -10 L135 -10 L160 20 L200 20 L200 50 Z",
+     "part": "body"
+    },
+    {
+     "type": "circle",
+     "c": [
+      45,
+      50
+     ],
+     "r": 20,
+     "part": "wheel-back"
+    },
+    {
+     "type": "circle",
+     "c": [
+      155,
+      50
+     ],
+     "r": 20,
+     "part": "wheel-front"
+    }
+   ],
+   "points": {
+    "back": [
+     0,
+     35
+    ],
+    "front": [
+     200,
+     35
+    ]
+   }
+  }
+ },
+ "parts": {
+  "resistor": {
+   "span": 100,
+   "ports": {
+    "a": [
+     0,
+     0
+    ],
+    "b": [
+     100,
+     0
+    ]
+   },
+   "items": [
+    {
+     "type": "path",
+     "d": "M0 0 L26 0 L33 -12 L47 12 L61 -12 L74 12 L88 -12 L95 0 L100 0"
+    }
+   ],
+   "licence": "own",
+   "source": "migrated"
+  },
+  "battery": {
+   "span": 100,
+   "ports": {
+    "a": [
+     0,
+     0
+    ],
+    "b": [
+     100,
+     0
+    ]
+   },
+   "items": [
+    {
+     "type": "line",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      42,
+      0
+     ]
+    },
+    {
+     "type": "line",
+     "from": [
+      42,
+      -24
+     ],
+     "to": [
+      42,
+      24
+     ]
+    },
+    {
+     "type": "line",
+     "from": [
+      56,
+      -12
+     ],
+     "to": [
+      56,
+      12
+     ]
+    },
+    {
+     "type": "line",
+     "from": [
+      56,
+      0
+     ],
+     "to": [
+      100,
+      0
+     ]
+    }
+   ],
+   "licence": "own",
+   "source": "migrated"
+  },
+  "capacitor": {
+   "span": 100,
+   "ports": {
+    "a": [
+     0,
+     0
+    ],
+    "b": [
+     100,
+     0
+    ]
+   },
+   "items": [
+    {
+     "type": "line",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      43,
+      0
+     ]
+    },
+    {
+     "type": "line",
+     "from": [
+      43,
+      -22
+     ],
+     "to": [
+      43,
+      22
+     ]
+    },
+    {
+     "type": "line",
+     "from": [
+      57,
+      -22
+     ],
+     "to": [
+      57,
+      22
+     ]
+    },
+    {
+     "type": "line",
+     "from": [
+      57,
+      0
+     ],
+     "to": [
+      100,
+      0
+     ]
+    }
+   ],
+   "licence": "own",
+   "source": "migrated"
+  },
+  "inductor": {
+   "span": 100,
+   "ports": {
+    "a": [
+     0,
+     0
+    ],
+    "b": [
+     100,
+     0
+    ]
+   },
+   "items": [
+    {
+     "type": "path",
+     "d": "M0 0 L20 0 Q25 -18 35 0 Q40 -18 50 0 Q55 -18 65 0 Q70 -18 80 0 L100 0"
+    }
+   ],
+   "licence": "own",
+   "source": "migrated"
+  },
+  "bulb": {
+   "span": 100,
+   "ports": {
+    "a": [
+     0,
+     0
+    ],
+    "b": [
+     100,
+     0
+    ]
+   },
+   "items": [
+    {
+     "type": "line",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      32,
+      0
+     ]
+    },
+    {
+     "type": "circle",
+     "c": [
+      50,
+      0
+     ],
+     "r": 18
+    },
+    {
+     "type": "line",
+     "from": [
+      37,
+      -13
+     ],
+     "to": [
+      63,
+      13
+     ]
+    },
+    {
+     "type": "line",
+     "from": [
+      37,
+      13
+     ],
+     "to": [
+      63,
+      -13
+     ]
+    },
+    {
+     "type": "line",
+     "from": [
+      68,
+      0
+     ],
+     "to": [
+      100,
+      0
+     ]
+    }
+   ],
+   "licence": "own",
+   "source": "migrated"
+  },
+  "switch": {
+   "span": 100,
+   "ports": {
+    "a": [
+     0,
+     0
+    ],
+    "b": [
+     100,
+     0
+    ]
+   },
+   "items": [
+    {
+     "type": "line",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      30,
+      0
+     ]
+    },
+    {
+     "type": "circle",
+     "c": [
+      32,
+      0
+     ],
+     "r": 3
+    },
+    {
+     "type": "line",
+     "from": [
+      32,
+      0
+     ],
+     "to": [
+      66,
+      -18
+     ]
+    },
+    {
+     "type": "circle",
+     "c": [
+      70,
+      0
+     ],
+     "r": 3
+    },
+    {
+     "type": "line",
+     "from": [
+      70,
+      0
+     ],
+     "to": [
+      100,
+      0
+     ]
+    }
+   ],
+   "licence": "own",
+   "source": "migrated"
+  },
+  "ammeter": {
+   "span": 100,
+   "ports": {
+    "a": [
+     0,
+     0
+    ],
+    "b": [
+     100,
+     0
+    ]
+   },
+   "items": [
+    {
+     "type": "line",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      32,
+      0
+     ]
+    },
+    {
+     "type": "circle",
+     "c": [
+      50,
+      0
+     ],
+     "r": 18
+    },
+    {
+     "type": "text",
+     "t": "A",
+     "at": [
+      42,
+      9
+     ],
+     "size": 24,
+     "role": "symbol"
+    },
+    {
+     "type": "line",
+     "from": [
+      68,
+      0
+     ],
+     "to": [
+      100,
+      0
+     ]
+    }
+   ],
+   "letter": "A",
+   "licence": "own",
+   "source": "migrated"
+  },
+  "voltmeter": {
+   "span": 100,
+   "ports": {
+    "a": [
+     0,
+     0
+    ],
+    "b": [
+     100,
+     0
+    ]
+   },
+   "items": [
+    {
+     "type": "line",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      32,
+      0
+     ]
+    },
+    {
+     "type": "circle",
+     "c": [
+      50,
+      0
+     ],
+     "r": 18
+    },
+    {
+     "type": "text",
+     "t": "V",
+     "at": [
+      42,
+      9
+     ],
+     "size": 24,
+     "role": "symbol"
+    },
+    {
+     "type": "line",
+     "from": [
+      68,
+      0
+     ],
+     "to": [
+      100,
+      0
+     ]
+    }
+   ],
+   "letter": "V",
+   "licence": "own",
+   "source": "migrated"
+  },
+  "galvanometer": {
+   "span": 100,
+   "ports": {
+    "a": [
+     0,
+     0
+    ],
+    "b": [
+     100,
+     0
+    ]
+   },
+   "items": [
+    {
+     "type": "line",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      32,
+      0
+     ]
+    },
+    {
+     "type": "circle",
+     "c": [
+      50,
+      0
+     ],
+     "r": 18
+    },
+    {
+     "type": "text",
+     "t": "G",
+     "at": [
+      42,
+      9
+     ],
+     "size": 24,
+     "role": "symbol"
+    },
+    {
+     "type": "line",
+     "from": [
+      68,
+      0
+     ],
+     "to": [
+      100,
+      0
+     ]
+    }
+   ],
+   "letter": "G",
+   "licence": "own",
+   "source": "migrated"
+  },
+  "diode": {
+   "span": 100,
+   "ports": {
+    "a": [
+     0,
+     0
+    ],
+    "b": [
+     100,
+     0
+    ]
+   },
+   "items": [
+    {
+     "type": "line",
+     "from": [
+      0,
+      0
+     ],
+     "to": [
+      36,
+      0
+     ]
+    },
+    {
+     "type": "path",
+     "d": "M36 -16 L36 16 L62 0 Z"
+    },
+    {
+     "type": "line",
+     "from": [
+      62,
+      -16
+     ],
+     "to": [
+      62,
+      16
+     ]
+    },
+    {
+     "type": "line",
+     "from": [
+      62,
+      0
+     ],
+     "to": [
+      100,
+      0
+     ]
+    }
+   ],
+   "licence": "own",
+   "source": "migrated"
+  },
+  "cell": {
+   "alias": "battery",
+   "licence": "own",
+   "source": "migrated"
+  }
+ }
+}

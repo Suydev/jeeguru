@@ -1,7 +1,7 @@
 import { InteractiveSolutionWalk } from './InteractiveSolutionWalk'
 import type { InteractiveSolutionWalkData } from './types'
 
-const WALK_FIXTURE: InteractiveSolutionWalkData = {
+export const WALK_FIXTURE: InteractiveSolutionWalkData = {
   schemaVersion: 2,
   walkId: 'qis-check-walk',
   question: 'A 2 kg block is pulled on a rough horizontal surface. Which force balances its weight?',

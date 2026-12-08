@@ -1,7 +1,7 @@
 import type { AuthStatus } from '@/lib/auth'
 
 export type RouteClass = 'public' | 'auth-only' | 'app'
-export type RouteId = 'walk-fixture' | 'drill-fixture' | 'fixture' | 'login' | 'signup' | 'app'
+export type RouteId = 'walk-fixture' | 'qis-fixture' | 'drill-fixture' | 'fixture' | 'login' | 'signup' | 'app'
 
 type RouteMatch =
   | { hash: string }
@@ -22,6 +22,7 @@ export interface RouteDefinition {
  */
 export const ROUTE_TABLE: readonly RouteDefinition[] = [
   { id: 'walk-fixture', class: 'public', match: { hash: '#/fixture/walk' } },
+  { id: 'qis-fixture', class: 'public', match: { hash: '#/fixture/qis' } },
   { id: 'drill-fixture', class: 'public', match: { hash: '#/fixture/drill-functions' } },
   { id: 'fixture', class: 'public', match: { hashPrefix: '#/fixture/' } },
   { id: 'login', class: 'auth-only', match: { pathname: '/login' } },

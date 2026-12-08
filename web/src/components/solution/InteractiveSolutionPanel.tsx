@@ -4,7 +4,7 @@ import { ThinkingOrb } from 'thinking-orbs'
 
 import { Button } from '@/components/ui/button'
 import type { WalkRequest } from '@/lib/walkApi'
-import { InteractiveSolutionWalk } from './InteractiveSolutionWalk'
+import { QisPlayerMount } from '@/components/qis/QisPlayerMount'
 import { useInteractiveWalk } from './useInteractiveWalk'
 import type {
   InteractiveSolutionWalkData,
@@ -69,12 +69,9 @@ export function InteractiveSolutionPanel({
 
   if (status !== 'ready' || !walk) return null
 
-  return <InteractiveSolutionWalk
-    walk={walk}
-    onOpenNotes={onOpenNotes}
-    onBackToAnswer={onBackToAnswer}
-    onRetryGeneration={walk.incomplete ? retry : undefined}
-    renderStuckBranch={renderStuckBranch}
-    className={className}
-  />
+  // The extracted QIS player renders the walk (web/src/vendor/qis). The previous
+  // jeerag player (InteractiveSolutionWalk) stays in the tree, unused here.
+  void onOpenNotes
+  void renderStuckBranch
+  return <QisPlayerMount walk={walk} className={className} onBackToAnswer={onBackToAnswer} />
 }

@@ -1,0 +1,233 @@
+{
+ "_note": "The board's colours by what a thing IS (ADR 0053). A lesson never names a colour: a kept note gets its role from where it stands and how it begins (js/lesson-core.js noteRole), the player colours it from this file. `roles`: each role's colour on the dark board (`board`, also the phone), the light board (`light`, the page's light theme) and the notes paper (`paper`, the fallback when a notes style has no colour of its own); `same`: a role that shares another's colour because it means the same thing; `tone`: the board's old colour name that now means this role (lessons written before roles keep working: a `tone` on a kept note or a diagram part resolves through it); `cue`: the mark that goes with the colour wherever it is used, so it never carries the meaning alone (red and green are one colour to 1 in 12 boys). `positions`: the role of a kept note by where the sidecar puts it, when its first word doesn't say (words: guides/language.json note_roles). `limits`: what every palette is held to. `candidates`: the palettes that were compared; `chosen` is the one the board uses. The picture hues (blue, purple, teal, pink) are the diagram engine's, for telling a picture's parts apart; they are not roles and stay in css/lesson5.css.",
+ "chosen": "cyan-find",
+ "roles": {
+  "working": {
+   "what": "the solution's own lines",
+   "tone": "ink",
+   "board": "#eef0f6",
+   "light": "#20243a",
+   "paper": "#1f2937",
+   "neutral": true
+  },
+  "given": {
+   "what": "what the question gives (his Given rows, the question's words on the notes page)",
+   "board": "#6aa3ff",
+   "light": "#1565d8",
+   "paper": "#176ee8",
+   "cue": "the word Given"
+  },
+  "find": {
+   "what": "what the question asks (his Find row): a colour of its own, cyan; the answer's green comes only when it is answered",
+   "board": "#4fdcf0",
+   "light": "#0e7490",
+   "paper": "#0e7490",
+   "cue": "the word Find"
+  },
+  "reason": {
+   "what": "his because: a kept row under a line (a reason, a step he works aloud, a rule with its conditions, a check), and a picture's helper lines",
+   "tone": "muted",
+   "board": "#a4abbd",
+   "light": "#4b5563",
+   "paper": "#4b5563",
+   "neutral": true,
+   "cue": "the ∵ mark and its indent"
+  },
+  "answer": {
+   "what": "the answer: boxed and ticked, the right option",
+   "tone": "good",
+   "board": "#6fdc9c",
+   "light": "#15793f",
+   "paper": "#15803d",
+   "cue": "a box and a tick"
+  },
+  "mistake": {
+   "what": "what went wrong: the student's wrong pick, a crossed-out step",
+   "tone": "bad",
+   "board": "#ff8a92",
+   "light": "#d0303f",
+   "paper": "#b91c1c",
+   "cue": "a cross"
+  },
+  "hand": {
+   "what": "his hand: rings and rough work that fade, arrows and helper lines, a stroke he keeps, a help mark, a highlight (the laser pointer is its own role, `laser`)",
+   "tone": "accent",
+   "board": "#ffc24d",
+   "light": "#a85d00",
+   "paper": "#a16207",
+   "highlight": {
+    "board": "rgba(255, 194, 77, 0.26)",
+    "light": "rgba(168, 93, 0, 0.16)"
+   }
+  },
+  "laser": {
+   "what": "the laser pointer: its glowing dot and the line or ring the dot itself draws, on the board and over the question; it fades, it never reaches the notes page (no paper colour). Red: the owner's decision, 2026-11-12 (ADR 0053 amendment 'the laser is red again').",
+   "board": "#ff3048",
+   "light": "#e0102a",
+   "core": {
+    "board": "#ffdcdf",
+    "light": "#ff9aa3"
+   },
+   "pointer": true,
+   "cue": "a glow with a hot core, a moving dot, and it fades by itself"
+  }
+ },
+ "legacyDefault": "blue",
+ "positions": {
+  "points": "given",
+  "lines": "reason",
+  "mistakes": "reason",
+  "sides": "reason"
+ },
+ "backgrounds": {
+  "board": "#15181f",
+  "light": "#fbfbfe",
+  "paper": "#ffffff"
+ },
+ "limits": {
+  "contrast": {
+   "board": 7,
+   "light": 4.5,
+   "paper": 4.5
+  },
+  "distance": 0.1,
+  "distanceCvd": 0.08,
+  "distinctCvd": [
+   "given",
+   "find",
+   "reason"
+  ],
+  "hueGap": 30,
+  "maxHues": 5,
+  "maxColours": 7,
+  "_why": "contrast: the floors for the diagram tones (handwriting at 0.55x is thin; light ink on a dark board looks thinner still). distance: OKLab distance (about 0.02 is just noticeable; thin strokes look less coloured than a patch, so 5 of those). distanceCvd / lightnessCvd (owner, 2026-11-12): for the roles a student must tell apart (`distinctCvd`) under protanopia and deuteranopia (Machado 2009, full strength) the pair must differ by hue (OKLab distance >= distanceCvd) OR by lightness (CIE L* difference >= lightnessCvd), so Given and Find may be a pale blue and a deeper violet; under tritanopia (about 1 in 10,000) a pair that fails both is held by the word every row begins with (`cue`), and both roles must have one. ownColour: a role listed here has a hue of its own, never `same` as another (Find is not the answer's green). hueGap: two coloured roles closer in hue than this read as the same colour name. maxHues: coloured roles on one board (blue, violet, green, red and his pointer's amber; the owner will not accept more). maxColours: with the two neutrals. The picture hues (blue, purple, teal, pink) are not roles; a picture's purple is Find's family, and is counted as one hue with it (checked in --live). brandDistance (owner, 2026-11-12): every role stays at least this far (OKLab) from Quizrr's brand purple (`reference.brand`), which the notes page uses for its titles, headings and footer, so a heading never reads as a Given or a Find.",
+  "lightnessCvd": 15,
+  "ownColour": [
+   "find"
+  ],
+  "brandDistance": 0.12,
+  "laser": {
+   "hue": [
+    10,
+    40
+   ],
+   "chroma": 0.18,
+   "fromMistake": 0.1,
+   "hueGapHand": 30,
+   "_why": "the laser (owner, 2026-11-12: 'red laser was good only') is red: its glow's OKLCH hue within `hue` and at least `chroma` saturated, on every surface it is drawn on (board, light; never paper). A saturated red cannot reach the dark board's 7:1 (#ff3048 is 4.88; the most saturated red at 7:1 is a salmon #ff7a7a, 0.04 from the mistake's #ff8a92), so it is drawn as a light is: a red glow round a hot core, and the line is readable by the brighter of the two (core on the dark board, the red itself on the light one) against the surface's floor (`contrast`). Apart from the mistake's red: the core at least `fromMistake` OKLab from the mistake on each surface, and on the dark board the glow too; on the light board the red is the mistake's family (0.04) and the hot core plus the glow and the motion tell them apart (cue). Apart from his hand's amber: `hueGapHand` degrees. The laser is not counted in maxHues/maxColours: it is light that comes and goes, never ink a student reads beside the roles."
+  }
+ },
+ "candidates": [
+  {
+   "id": "cyan-find",
+   "name": "Find in cyan",
+   "why": "The one hue left that is far from everything: 54 to 88 degrees from the brand indigo, 51 from Given's blue, 53 from the answer's green, 128 from his amber, 168 from the mistake's red. Given stays Quizrr's blue (a touch more periwinkle on the board, `#6aa3ff`, so the two blues are 0.16 OKLab apart, 14 to 15 L*), the hand stays amber, the mistake and answer do not move. Under every colour-blind filter Given and Find are apart by hue (0.13 to 0.16 OKLab on the board)."
+  },
+  {
+   "id": "orange-find",
+   "name": "Find in orange, pointer in cyan",
+   "why": "Orange is the furthest hue from blue, but on paper it sits 21 degrees from the mistake's red (0.08 OKLab apart: a correction and a question look alike), so the pointer would have to leave amber and the mistake move to crimson; crimson on the board is below 7:1 and the cyan pointer is the diagram's teal.",
+   "roles": {
+    "find": {
+     "board": "#ff9d4d",
+     "light": "#c2410c",
+     "paper": "#c2410c"
+    },
+    "mistake": {
+     "board": "#ff6f93",
+     "light": "#c01048",
+     "paper": "#be123c"
+    },
+    "hand": {
+     "board": "#5fe6f2",
+     "light": "#0e7490",
+     "paper": "#0e7490",
+     "highlight": {
+      "board": "rgba(95, 230, 242, 0.22)",
+      "light": "rgba(14, 116, 144, 0.14)"
+     }
+    }
+   }
+  },
+  {
+   "id": "pink-find",
+   "name": "Find in rose pink",
+   "why": "Far from the brand indigo and from Given, but it is 24 degrees and 0.07 to 0.08 OKLab from the mistake's red on every surface: a question and a correction would look alike.",
+   "roles": {
+    "find": {
+     "board": "#ff7ab8",
+     "light": "#c0206b",
+     "paper": "#be185d"
+    }
+   }
+  },
+  {
+   "id": "lavender-find",
+   "name": "Find in lavender (the first answer of 2026-11-12)",
+   "why": "Quizrr's indigo family, set apart from a paler Given by lightness: passed every colour-blind measure, then the notes page took the brand indigo for its headings and lavender sat 0.02 to 0.10 from it, a heading read as a Find.",
+   "roles": {
+    "given": {
+     "board": "#9bd3ff",
+     "light": "#1f66e0",
+     "paper": "#2563eb"
+    },
+    "find": {
+     "board": "#b490ff",
+     "light": "#5b2bb5",
+     "paper": "#4c1d95"
+    }
+   }
+  },
+  {
+   "id": "green-find",
+   "name": "Find shares the answer's green (the morning's choice)",
+   "why": "Find and the answer were one green: refused by the owner, a meaning has to have its own colour.",
+   "roles": {
+    "find": {
+     "board": null,
+     "light": null,
+     "paper": null,
+     "same": "answer",
+     "cue": "the word Find"
+    }
+   }
+  },
+  {
+   "id": "before",
+   "name": "Before (2026-11-11)",
+   "why": "What the board did: every kept row blue (given, find and reasons alike), his hand in laser red, the mistake's red.",
+   "roles": {
+    "find": {
+     "board": "#5fb0ff",
+     "light": "#1565d8",
+     "paper": "#1d4ed8"
+    },
+    "reason": {
+     "board": "#5fb0ff",
+     "light": "#1565d8",
+     "paper": "#4b5563"
+    },
+    "hand": {
+     "board": "#ff3048",
+     "light": "#ff3048",
+     "paper": "#c2410c"
+    },
+    "answer": {
+     "light": "#1a8a4c"
+    },
+    "given": {
+     "board": "#5fb0ff",
+     "light": "#1565d8",
+     "paper": "#1d4ed8"
+    }
+   }
+  }
+ ],
+ "reference": {
+  "brand": {
+   "what": "Quizrr's indigo: the notes page's titles, section headings and footer (css/notebook.css --f-ui, the page's title colour), and Quizrr's dark-theme accent (css/quizrr.css --q3-base-indigo). Not a role: no mark on the board may be near it. The light board has none: its titles are not purple.",
+   "board": "#9d63ff",
+   "paper": "#4338ca"
+  }
+ }
+}
