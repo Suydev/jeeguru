@@ -135,6 +135,22 @@ test('text spec unscored unless machine-safe', () => {
   const safe = { ...num, answerSpec: { kind: 'text', value: 'BCD', machineSafe: true } }
   assert.equal(scoreAttempt(safe, { kind: 'numeric', value: ' bcd ' }, marking).status, 'correct')
 })
+test('unsafe text result carries the key for self-check display', () => {
+  const q = { ...num, answerSpec: { kind: 'text', text: '1.35 M, 1.52 m' } }
+  const r = scoreAttempt(q, { kind: 'numeric', value: '1.35' }, marking)
+  assert.equal(r.status, 'unscored'); assert.equal(r.score, null)
+  assert.deepEqual(r.correct, { kind: 'text', text: '1.35 M, 1.52 m' })
+})
+test('Main mcqm has no partial tiers: short pick is wrong at record negative', () => {
+  // All 44 bank jee-main mcqm records carry marks 4 / neg 1 and marking.json
+  // defines no jee-main mcqm rule: all-or-nothing, never "partial" at 0.
+  const q = { ...base, exam: 'jee-main', year: 2002, type: 'mcqm', marks: 4, negMarks: 1, correct: ['B', 'C'] } as QuestionPayload
+  const short = scoreAttempt(q, { kind: 'options', value: ['B'] }, marking)
+  assert.equal(short.status, 'wrong'); assert.equal(short.score, -1); assert.equal(short.isPartial, false)
+  assert.equal(scoreAttempt(q, { kind: 'options', value: ['B', 'C'] }, marking).status, 'correct')
+  assert.equal(scoreAttempt(q, { kind: 'options', value: ['B', 'C'] }, marking).score, 4)
+  assert.equal(scoreAttempt(q, { kind: 'options', value: ['B', 'D'] }, marking).score, -1)
+})
 
 /* ---------- addendum types (option-keyed, scored only when correct exists) ---------- */
 test('real statement-based mcq (Main 2013 ntDZ2U0Brhjp26Vh) scores by picked option', () => {

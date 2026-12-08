@@ -80,15 +80,27 @@ def _bool(value: Any, default: bool = False) -> bool:
     return str(value).strip().casefold() in {"1", "true", "yes", "on"}
 
 
+def _spec_is_unscored(spec: Mapping[str, Any]) -> bool:
+    """A spec the scorer cannot honestly mark: BONUS, or a free-text key
+    that is not machine-safe (the client scorer returns unscored for it)."""
+    if str(spec.get("kind") or "").casefold() == "bonus":
+        return True
+    if str(spec.get("text") or "").strip().casefold() == "bonus":
+        return True
+    if str(spec.get("kind") or "").casefold() == "text":
+        safe = spec.get("machineSafe", spec.get("machine_safe",
+                                               spec.get("safe", False)))
+        return not _bool(safe)
+    return False
+
+
 def _is_unscored(row: Mapping[str, Any]) -> bool:
     """Gap and official BONUS records are browseable but not scored drills."""
     if _loads(row.get("gap_flags"), []):
         return True
     if str(row.get("answer_text") or "").strip().casefold() == "bonus":
         return True
-    spec = _loads(row.get("answer_spec_json"), {})
-    return (str(spec.get("kind") or "").casefold() == "bonus" or
-            str(spec.get("text") or "").strip().casefold() == "bonus")
+    return _spec_is_unscored(_loads(row.get("answer_spec_json"), {}))
 
 
 def _count(rows: list[Mapping[str, Any]], field: str) -> dict[str, int]:
@@ -360,6 +372,6 @@ def get_question(qid: str, db_path: Path | str | None = None) -> dict[str, Any] 
     payload["imageUrls"] = urls
     payload["resolvedImages"] = [{"ref": ref, "url": url} for ref, url in zip(refs, urls)]
     payload["marking"] = _marking_from_payload(payload)
-    payload["unscored"] = bool(payload.get("gapFlags")) or str(payload.get("answer") or "").casefold() == "bonus" or str(spec.get("text") or "").casefold() == "bonus"
+    payload["unscored"] = bool(payload.get("gapFlags")) or str(payload.get("answer") or "").casefold() == "bonus" or _spec_is_unscored(spec)
     payload.setdefault("solutionText", pyq_bank.html_to_text(payload.get("solutionHtml") or ""))
     return payload

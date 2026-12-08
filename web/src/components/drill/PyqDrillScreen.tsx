@@ -39,7 +39,7 @@ function correctText(result: ScorerResult): string {
   if (!correct) return 'Not available'
   const value = 'value' in correct ? correct.value : undefined
   const values = 'values' in correct ? correct.values : undefined
-  const shown = value ?? values
+  const shown = value ?? values ?? ('text' in correct ? (correct as { text?: unknown }).text : undefined)
   if (Array.isArray(shown)) return shown.join(', ')
   return shown == null ? 'See worked solution' : String(shown)
 }
@@ -154,7 +154,7 @@ export default function PyqDrillScreen({ chapter, onExit, onWalk }: Props) {
     try { await saveFromPyq({ stem: question.stemText, solution: question.solutionText, topic: question.topic }); toast.success('Saved to Doubt Deck') }
     catch { toast.error('Could not save to Doubt Deck') }
   }
-  const palette = useMemo(() => queue?.qids.map((id, position) => ({ id, position, state: position === index ? 'current' : checked[id]?.result.isCorrect ? 'correct' : checked[id] ? 'wrong' : 'unanswered' })) ?? [], [queue, index, checked])
+  const palette = useMemo(() => queue?.qids.map((id, position) => ({ id, position, state: position === index ? 'current' : checked[id]?.result.status === 'unscored' ? 'unscored' : checked[id]?.result.isCorrect ? 'correct' : checked[id] ? 'wrong' : 'unanswered' })) ?? [], [queue, index, checked])
 
   return <section className="fixed inset-0 z-50 flex min-h-dvh flex-col overflow-hidden bg-background text-foreground" data-pyq-drill-screen data-chapter-id={chapter.id}>
     <header className="flex min-h-14 flex-none items-center gap-2 border-b border-border bg-panel px-2 sm:px-4">
@@ -167,7 +167,7 @@ export default function PyqDrillScreen({ chapter, onExit, onWalk }: Props) {
     <div className="relative flex min-h-0 flex-1">
       {paletteOpen && <aside className="absolute inset-x-0 top-0 z-20 max-h-[55dvh] overflow-y-auto border-b border-border bg-panel p-3 shadow-lg sm:inset-y-0 sm:right-0 sm:left-auto sm:w-80 sm:max-h-none sm:border-b-0 sm:border-l" aria-label="Question palette">
         <div className="mb-3 flex items-center justify-between"><h2 className="text-ui font-semibold">All {nf.format(total)} questions</h2><Button variant="ghost" size="icon-lg" onClick={() => setPaletteOpen(false)}><X /></Button></div>
-        <div className="grid grid-cols-6 gap-2">{palette.map((item) => <button key={item.id} type="button" onClick={() => go(item.position)} aria-label={`Question ${item.position + 1}, ${item.state}`} className={cn('min-h-11 rounded-lg border text-meta font-semibold tabular-nums', item.state === 'current' && 'border-highlight bg-highlight text-on-highlight', item.state === 'correct' && 'border-success/40 bg-success/10 text-success', item.state === 'wrong' && 'border-error/40 bg-error/10 text-error', item.state === 'unanswered' && 'border-border bg-raised text-ink-2')}>{item.position + 1}</button>)}</div>
+        <div className="grid grid-cols-6 gap-2">{palette.map((item) => <button key={item.id} type="button" onClick={() => go(item.position)} aria-label={`Question ${item.position + 1}, ${item.state}`} className={cn('min-h-11 rounded-lg border text-meta font-semibold tabular-nums', item.state === 'current' && 'border-highlight bg-highlight text-on-highlight', item.state === 'correct' && 'border-success/40 bg-success/10 text-success', item.state === 'wrong' && 'border-error/40 bg-error/10 text-error', (item.state === 'unanswered' || item.state === 'unscored') && 'border-border bg-raised text-ink-2')}>{item.position + 1}</button>)}</div>
       </aside>}
 
       <main className="min-h-0 flex-1 overflow-y-auto">
@@ -196,7 +196,7 @@ export default function PyqDrillScreen({ chapter, onExit, onWalk }: Props) {
               <div className="grid grid-cols-2 gap-px bg-border sm:grid-cols-4">
                 {[['Your answer', answerText(currentChecked.picked)], ['Correct answer', correctText(currentChecked.result)], ['Marks', `${currentChecked.result.score ?? '—'} / ${currentChecked.result.maxScore ?? '—'}`], ['Time taken', clock(currentChecked.timeSpentMs)]].map(([label, value]) => <div key={label} className="bg-panel p-3"><p className="text-meta text-ink-3">{label}</p><p className="mt-1 text-ui font-semibold">{value}</p></div>)}
               </div>
-              {showSolution && <div className="p-4 sm:p-6"><p className={cn('mb-4 inline-flex items-center gap-2 rounded-full px-3 py-1 text-meta font-semibold', currentChecked.result.isCorrect ? 'bg-success/10 text-success' : 'bg-error/10 text-error')}><Check className="size-4" />{currentChecked.result.status === 'partial' ? 'Partially correct' : currentChecked.result.isCorrect ? 'Correct' : 'Incorrect'}</p><h2 className="mb-3 text-ui font-semibold">Worked solution</h2><QuestionText text={question.solutionHtml || question.solutionText || 'A worked solution is not available for this record.'} /></div>}
+              {showSolution && <div className="p-4 sm:p-6"><p className={cn('mb-4 inline-flex items-center gap-2 rounded-full px-3 py-1 text-meta font-semibold', currentChecked.result.status === 'unscored' ? 'bg-raised text-ink-2' : currentChecked.result.isCorrect ? 'bg-success/10 text-success' : 'bg-error/10 text-error')}>{currentChecked.result.status !== 'unscored' && <Check className="size-4" />}{currentChecked.result.status === 'unscored' ? 'Self-check' : currentChecked.result.status === 'partial' ? 'Partially correct' : currentChecked.result.isCorrect ? 'Correct' : 'Incorrect'}</p><h2 className="mb-3 text-ui font-semibold">Worked solution</h2><QuestionText text={question.solutionHtml || question.solutionText || 'A worked solution is not available for this record.'} /></div>}
             </section>}
             {currentChecked && !currentChecked.result.isCorrect && <MissedConceptBlock qid={question.qid} stem={question.stemText} topic={question.topic} outcome="wrong" />}
           </>}

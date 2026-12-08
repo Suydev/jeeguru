@@ -130,6 +130,18 @@ def main():
             assert rec["unscored"] is True and rec["gapFlags"] == ["no_correct_option"], rec
             ok.append(f"gap record: excluded by default ({g['total']}), included unscored on request ({g2['total']})")
 
+            # --- free-text key record: never in a scored queue, unscored on request ---
+            code, t1 = req("GET", "/api/pyq/drill?mode=chapter&chapter=Some+Basic+Concepts+of+Chemistry")
+            assert code == 200 and "EkSUDJUk8rGHtxFo" not in t1["qids"], "text-key record leaked into scored set"
+            code, t2 = req("POST", "/api/pyq/drill", {"mode": "chapter",
+                           "chapter": "Some Basic Concepts of Chemistry", "includeGapRecords": True})
+            assert code == 200 and "EkSUDJUk8rGHtxFo" in t2["qids"]
+            trec = next(q for q in t2["questions"] if q["qid"] == "EkSUDJUk8rGHtxFo")
+            assert trec["unscored"] is True, trec
+            code, tq = req("GET", "/api/pyq/question/EkSUDJUk8rGHtxFo")
+            assert code == 200 and tq["unscored"] is True, tq.get("unscored")
+            ok.append("text-key record EkSUDJUk8rGHtxFo: excluded from scored drill, unscored on request and in payload")
+
             # --- question payload: 1lsg5x0jc (worked solution, stem HTML intact) ---
             code, q = req("GET", "/api/pyq/question/1lsg5x0jc")
             assert code == 200, (code, q)

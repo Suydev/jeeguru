@@ -304,7 +304,15 @@ export function scoreAttempt(
     if (sameSet(selected, correct)) {
       return makeResult('correct', marking.full.value, marking.full.value, correctAnswer, marking)
     }
-    return makeResult('partial', partialScore(marking, selected.length), marking.full.value, correctAnswer, marking)
+    // Partial credit exists only where the resolved scheme defines tiers
+    // for it (Advanced [3,2,1] tiered, or per-correct). A scheme with no
+    // partial tiers (JEE Main: all-or-nothing at the record's full/negative)
+    // scores a short pick as a wrong answer, never "partial" at 0.
+    const partial = partialScore(marking, selected.length)
+    if (partial > 0) {
+      return makeResult('partial', partial, marking.full.value, correctAnswer, marking)
+    }
+    return makeResult('wrong', marking.negative.value, marking.full.value, correctAnswer, marking)
   }
 
   if (TYPED_TYPES.has(type)) {
@@ -314,7 +322,9 @@ export function scoreAttempt(
     const raw = picked?.kind === 'numeric' ? picked.value.trim() : ''
     if (!raw) return makeResult('skipped', 0, marking.full.value, correct, marking)
     const ok = specMatches(correct, raw)
-    if (ok === null) return unscored('unsafeTextSpec')
+    // Not machine-checkable: unscored, but carry the key so the review can
+    // show the expected answer for an honest self-check.
+    if (ok === null) return { ...unscored('unsafeTextSpec'), correct }
     return makeResult(ok ? 'correct' : 'wrong', ok ? marking.full.value : marking.negative.value, marking.full.value, correct, marking)
   }
 
