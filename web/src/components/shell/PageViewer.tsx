@@ -406,14 +406,18 @@ function ViewerBody({
       vision: false,
       message: '',
     })
+    let sawDone = false
+    let gotText = false
     try {
       for await (const ev of streamExplainPage(target.file, page, ctrl.signal)) {
         if (ctrl.signal.aborted) return
         if (ev.type === 'status') {
           setExplain((s) => ({ ...s, stage: ev.message }))
         } else if (ev.type === 'delta') {
+          gotText = true
           setExplain((s) => ({ ...s, text: s.text + ev.t }))
         } else if (ev.type === 'done') {
+          sawDone = true
           setExplain((s) =>
             s.state === 'running'
               ? {
@@ -429,16 +433,30 @@ function ViewerBody({
           setExplain((s) => ({ ...s, state: 'error', message: ev.message }))
         }
       }
-      setExplain((s) => (s.state === 'running' ? { ...s, state: 'done' } : s))
+      // A stream that ends with no done event and no text (the lane or
+      // the connection died quietly) is a failure with a retry, never
+      // a panel that silently empties.
+      setExplain((s) => {
+        if (s.state !== 'running') return s
+        if (!sawDone && !gotText) {
+          return {
+            ...s,
+            state: 'error',
+            message:
+              "The teacher can't be reached right now — please try again in a moment.",
+          }
+        }
+        return { ...s, state: 'done' }
+      })
     } catch (e) {
       if (ctrl.signal.aborted) return
       setExplain((s) => ({
         ...s,
         state: 'error',
         message:
-          e instanceof Error && e.message
-            ? e.message
-            : 'Could not reach the teacher.',
+          e instanceof TypeError || !(e instanceof Error) || !e.message
+            ? "The teacher can't be reached right now — please try again in a moment."
+            : e.message,
       }))
     }
   }, [target.file, page])

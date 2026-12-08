@@ -2027,7 +2027,9 @@ class Handler(BaseHTTPRequestHandler):
                                     "tool only if the page still cannot be "
                                     "explained without it.")})
             progress("writing", "Writing the explanation")
+            produced = 0
             if direct and len(direct) > 200:
+                produced = len(direct)
                 for line in direct.split("\n"):
                     send("delta", {"t": line + "\n"})
             else:
@@ -2047,9 +2049,20 @@ class Handler(BaseHTTPRequestHandler):
                         line, buf = buf.split("\n", 1)
                         if agent_teacher.TOOL_RE.match(line.strip()):
                             continue
+                        produced += len(line) + 1
                         send("delta", {"t": line + "\n"})
                 if buf.strip() and not agent_teacher.TOOL_RE.match(buf.strip()):
+                    produced += len(buf)
                     send("delta", {"t": buf})
+            if produced == 0:
+                # A lane that answers with an empty completion must read
+                # as an honest failure with a retry, never a silent
+                # empty panel.
+                send("error", {"message": "The teacher couldn't write the "
+                                          "explanation this time — please "
+                                          "try again in a moment."})
+                send("done", {})
+                return
             send("done", {"pages": sorted(consulted), "vision": saw_image,
                           "looked": looked, "diagrams": len(diagrams)})
         except SystemExit:
