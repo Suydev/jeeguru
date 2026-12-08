@@ -86,6 +86,16 @@ class HeaderTests(unittest.TestCase):
                     "llm_system_prompt"):
             self.assertIn(key, webapp._HOSTED_CONFIG_FORBIDDEN)
 
+    def test_config_post_response_scrubs_secrets(self):
+        # The POST /api/config response previously echoed the saved
+        # config verbatim — lane key included. It must pop the secret
+        # values and report presence only, like GET does.
+        import inspect
+        src = inspect.getsource(webapp.Handler.do_POST)
+        self.assertIn('resp.pop("llm_api_key"', src)
+        self.assertIn('resp.pop("llm_keys"', src)
+        self.assertIn('resp.pop("concept_cards_github_token"', src)
+
 
 if __name__ == "__main__":
     unittest.main()

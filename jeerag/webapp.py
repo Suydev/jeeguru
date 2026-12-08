@@ -1493,7 +1493,20 @@ class Handler(BaseHTTPRequestHandler):
                     reset_manager()  # drop the cached manager so new settings bind
                 except Exception:
                     pass
-            self._json({"ok": True, **config.save(updates)})
+            resp = {"ok": True, **config.save(updates)}
+            # The saved config carries secret values (the lane key, the
+            # concept-cards token); a response never echoes them — the
+            # same rule GET /api/config already follows. Presence only.
+            keys = resp.pop("llm_keys", []) or []
+            if isinstance(keys, str):
+                keys = keys.replace("\n", ",").split(",")
+            resp["llm_keys_set"] = len([k for k in keys if str(k).strip()])
+            resp["llm_api_key_set"] = bool(
+                str(resp.pop("llm_api_key", "") or "").strip()
+                or resp["llm_keys_set"])
+            resp["concept_cards_github_token_set"] = bool(
+                str(resp.pop("concept_cards_github_token", "") or "").strip())
+            self._json(resp)
         elif u.path == "/api/cards":
             if not self._session_gate():
                 return
