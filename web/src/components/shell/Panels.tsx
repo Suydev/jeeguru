@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { useTheme } from 'next-themes'
 import {
   BarChart3,
+  BookMarked,
   FileText,
   Image as ImageIcon,
   Layers,
@@ -105,6 +106,7 @@ export function CommandPalette({
   onOpenDeck,
   onOpenStats,
   onOpenSettings,
+  onOpenConceptSheet,
   onOpenPyqPractice,
   starters = [],
   onAskFromPalette,
@@ -117,6 +119,7 @@ export function CommandPalette({
   onOpenDeck: () => void
   onOpenStats: () => void
   onOpenSettings: () => void
+  onOpenConceptSheet: () => void
   /** #14 — Past-year questions entry. */
   onOpenPyqPractice?: () => void
   /** #14 — the welcome starters, asked immediately on select (#19). */
@@ -270,6 +273,9 @@ export function CommandPalette({
             </CommandItem>
             <CommandItem onSelect={run(onOpenStats)}>
               <BarChart3 /> Study stats
+            </CommandItem>
+            <CommandItem onSelect={run(onOpenConceptSheet)}>
+              <BookMarked /> Concept sheet
             </CommandItem>
             <CommandItem onSelect={run(onOpenSettings)}>
               <Settings /> Settings

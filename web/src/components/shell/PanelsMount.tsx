@@ -1,4 +1,5 @@
 import DeckPanel from '@/components/deck/DeckPanel'
+import { ConceptSheetDialog } from '@/components/shell/ConceptSheetDialog'
 import {
   CommandPalette,
   PyqPracticeDialog,
@@ -19,6 +20,8 @@ export interface PanelsMountProps {
   pyqPracticeOpen: boolean
   moreLikeThisQueue: MoreLikeThisQueue | null
   onPyqPracticeChange: (open: boolean) => void
+  conceptSheetOpen: boolean
+  onConceptSheetChange: (open: boolean) => void
   onAskPyq: (question: string, walkAfterAnswer: boolean) => void
   onStartDrill: (chapter: import('@/lib/api').PyqChapterMeta) => void
   onPastChatsChange: (open: boolean) => void
@@ -67,6 +70,7 @@ export default function PanelsMount(props: PanelsMountProps) {
         onOpenDeck={() => props.onDeckChange(true)}
         onOpenStats={() => props.onStatsChange(true)}
         onOpenSettings={() => props.onSettingsChange(true)}
+        onOpenConceptSheet={() => props.onConceptSheetChange(true)}
         onOpenPyqPractice={() => props.onPyqPracticeChange(true)}
         starters={props.starters}
         onAskFromPalette={props.onAskFromPalette}
@@ -79,6 +83,11 @@ export default function PanelsMount(props: PanelsMountProps) {
         onOpenChange={props.onPyqPracticeChange}
         onAsk={props.onAskPyq}
         onStartDrill={props.onStartDrill}
+      />
+
+      <ConceptSheetDialog
+        open={props.conceptSheetOpen}
+        onOpenChange={props.onConceptSheetChange}
       />
 
       <PastChatsSheet

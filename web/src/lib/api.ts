@@ -262,6 +262,35 @@ export async function fetchHealth(signal?: AbortSignal): Promise<{
   return res.json()
 }
 
+export interface TopicRow {
+  file: string
+  chapter: string
+  topic: string
+  subject: string
+}
+export interface ConceptSheet {
+  chapter: string
+  covered: boolean
+  given: string
+  find: string
+  sources: { n: number; file: string; page: number; url: string }[]
+  formulas: { tex: string; label: string; source: number }[]
+  symbols: { symbol: string; meaning: string }[]
+  concepts: { text: string; source: number }[]
+  gap: string
+  cached: boolean
+}
+export async function fetchTopics(signal?: AbortSignal): Promise<TopicRow[]> {
+  const res = await fetch('/api/topics?kind=notes', { signal })
+  if (!res.ok) throw new Error('chapters unavailable')
+  return (await res.json()) as TopicRow[]
+}
+export async function fetchConceptSheet(chapter: string, signal?: AbortSignal): Promise<ConceptSheet> {
+  const res = await fetch(`/api/concept-sheet?chapter=${encodeURIComponent(chapter)}`, { signal })
+  if (!res.ok) throw new Error('concept sheet unavailable')
+  return (await res.json()) as ConceptSheet
+}
+
 export interface PyqChapterMeta {
   id: string
   name: string

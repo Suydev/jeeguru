@@ -1163,6 +1163,18 @@ class Handler(BaseHTTPRequestHandler):
             except Exception as e:
                 self._json({"topic": q, "sections": [],
                             "error": f"{type(e).__name__}: {e}"})
+        elif u.path == "/api/concept-sheet":
+            qs = parse_qs(u.query)
+            chapter = qs.get("chapter", qs.get("q", [""]))[0]
+            try:
+                from . import concept_sheet
+                self._json(concept_sheet.build(chapter),
+                           cache_control="private, max-age=300")
+            except Exception as e:
+                self._json({"chapter": chapter, "covered": False,
+                            "sources": [], "formulas": [], "symbols": [],
+                            "concepts": [],
+                            "gap": f"Concept sheet unavailable: {type(e).__name__}: {e}"}, 500)
         elif u.path == "/api/recent":
             from .tracker import recent
             try:

@@ -1,5 +1,6 @@
 import {
   BarChart3,
+  BookMarked,
   BookOpenCheck,
   Layers,
   Moon,
@@ -38,6 +39,7 @@ export interface TopBarProps {
   onOpenPalette: () => void
   onOpenPastChats: () => void
   onOpenPyqPractice: () => void
+  onOpenConceptSheet: () => void
   onOpenDeck: () => void
   deckDue?: number
   onOpenStats: () => void
@@ -97,6 +99,7 @@ export function TopBar({
   onOpenPalette,
   onOpenPastChats,
   onOpenPyqPractice,
+  onOpenConceptSheet,
   onOpenDeck,
   deckDue,
   onOpenStats,
@@ -164,6 +167,16 @@ export function TopBar({
 
       <Button
         variant="ghost"
+        size="sm"
+        onClick={onOpenConceptSheet}
+        className="hidden text-ink-2 lg:inline-flex"
+      >
+        <BookMarked data-icon="inline-start" />
+        Concept sheet
+      </Button>
+
+      <Button
+        variant="ghost"
         size="icon-sm"
         onClick={onOpenPalette}
         aria-label="Search and commands (Ctrl+K)"
@@ -180,6 +193,7 @@ export function TopBar({
           onOpenDeck={onOpenDeck}
           deckDue={deckDue}
           onOpenStats={onOpenStats}
+          onOpenConceptSheet={onOpenConceptSheet}
         />
       </Suspense>
 

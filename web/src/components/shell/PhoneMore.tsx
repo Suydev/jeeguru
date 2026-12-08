@@ -1,4 +1,4 @@
-import { BarChart3, History, Layers, Moon, MoreHorizontal, Sun } from 'lucide-react'
+import { BarChart3, BookMarked, History, Layers, Moon, MoreHorizontal, Sun } from 'lucide-react'
 import { useTheme } from 'next-themes'
 
 import { Button } from '@/components/ui/button'
@@ -14,6 +14,7 @@ export interface PhoneMoreProps {
   onOpenDeck: () => void
   deckDue?: number
   onOpenStats: () => void
+  onOpenConceptSheet: () => void
 }
 
 /**
@@ -27,6 +28,7 @@ export default function PhoneMore({
   onOpenDeck,
   deckDue,
   onOpenStats,
+  onOpenConceptSheet,
 }: PhoneMoreProps) {
   const { theme, setTheme } = useTheme()
   const light = theme === 'light'
@@ -63,6 +65,10 @@ export default function PhoneMore({
         <DropdownMenuItem onClick={onOpenStats}>
           <BarChart3 />
           Study stats
+        </DropdownMenuItem>
+        <DropdownMenuItem onClick={onOpenConceptSheet}>
+          <BookMarked />
+          Concept sheet
         </DropdownMenuItem>
         <DropdownMenuItem onClick={() => setTheme(light ? 'dark' : 'light')}>
           {light ? <Moon /> : <Sun />}

@@ -183,6 +183,7 @@ function Shell() {
   const [paletteQuery, setPaletteQuery] = useState('')
   const [pastChatsOpen, setPastChatsOpen] = useState(false)
   const [pyqPracticeOpen, setPyqPracticeOpen] = useState(false)
+  const [conceptSheetOpen, setConceptSheetOpen] = useState(false)
   const [activeDrillChapter, setActiveDrillChapter] = useState<PyqChapterMeta | null>(null)
   const [moreLikeThisQueue, setMoreLikeThisQueue] =
     useState<MoreLikeThisQueue | null>(null)
@@ -208,6 +209,7 @@ function Shell() {
   const openPalette = opener(setPaletteOpen)
   const openPastChats = opener(setPastChatsOpen)
   const openPyqPractice = opener(setPyqPracticeOpen)
+  const openConceptSheet = opener(setConceptSheetOpen)
   const openStats = opener(setStatsOpen)
   const openDeck = opener(setDeckOpen)
   const openSettings = opener(setSettingsOpen)
@@ -768,6 +770,7 @@ function Shell() {
         onOpenPalette={openPalette}
         onOpenPastChats={openPastChats}
         onOpenPyqPractice={openPyqPractice}
+        onOpenConceptSheet={openConceptSheet}
         onOpenDeck={openDeck}
         deckDue={deckDue}
         onOpenStats={openStats}
@@ -940,6 +943,8 @@ function Shell() {
               setPyqPracticeOpen(open)
               if (!open) setMoreLikeThisQueue(null)
             }}
+            conceptSheetOpen={conceptSheetOpen}
+            onConceptSheetChange={setConceptSheetOpen}
             onAskPyq={(question, walkAfterAnswer) => send(question, { autoWalk: walkAfterAnswer })}
             onStartDrill={(chapter) => setActiveDrillChapter(chapter)}
             onPastChatsChange={setPastChatsOpen}
