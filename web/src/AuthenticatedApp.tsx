@@ -1,6 +1,5 @@
 import {
   Suspense,
-  lazy,
   useCallback,
   useEffect,
   useMemo,
@@ -16,6 +15,7 @@ import { Composer, type Mode, type Scope } from '@/components/shell/Composer'
 import { TopBar } from '@/components/shell/TopBar'
 import { stageDisplay, stageToOrb } from '@/lib/agentStages'
 import { streamChat, type PyqChapterMeta } from '@/lib/api'
+import { lazyWithReload } from '@/lib/lazyWithReload'
 import { useAuthSnapshot } from '@/lib/auth'
 import { pushLocalChats, syncOnSignIn } from '@/lib/cloudBridge'
 import { ThemeMeta } from '@/components/shell/ThemeMeta'
@@ -40,27 +40,27 @@ import {
 import { useChatStore } from '@/lib/useChatStore'
 import type { OrbState } from 'thinking-orbs'
 
-const PageViewer = lazy(async () => {
+const PageViewer = lazyWithReload(async () => {
   const m = await import('@/components/shell/PageViewer')
   return { default: m.PageViewer }
 })
 
-const PanelsMount = lazy(async () => {
+const PanelsMount = lazyWithReload(async () => {
   const m = await import('@/components/shell/PanelsMount')
   return { default: m.default }
 })
 
-const ExchangeView = lazy(async () => {
+const ExchangeView = lazyWithReload(async () => {
   const m = await import('@/components/shell/Exchange')
   return { default: m.ExchangeView }
 })
 
-const InteractiveSolutionPanel = lazy(async () => {
+const InteractiveSolutionPanel = lazyWithReload(async () => {
   const m = await import('@/components/solution')
   return { default: m.InteractiveSolutionPanel }
 })
 
-const PyqDrillScreen = lazy(async () => {
+const PyqDrillScreen = lazyWithReload(async () => {
   const m = await import('@/components/drill/PyqDrillScreen')
   return { default: m.default }
 })

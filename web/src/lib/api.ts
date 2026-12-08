@@ -241,6 +241,115 @@ function parseFrame(frame: string): ChatEvent | null {
   }
 }
 
+export type ExplainEvent =
+  | { type: 'status'; message: string }
+  | { type: 'delta'; t: string }
+  | {
+      type: 'done'
+      pages: number[]
+      vision: boolean
+      looked: boolean
+      diagrams: number
+    }
+  | { type: 'error'; message: string }
+  | { type: 'no_llm'; message: string }
+
+/**
+ * Stream the page explainer for one scanned page. Same contract as
+ * streamChat: transport failure throws, generation failure arrives as
+ * an `error` event, and the `done` payload says which pages the agent
+ * read and whether it actually saw the page image.
+ */
+export async function* streamExplainPage(
+  file: string,
+  page: number,
+  signal: AbortSignal,
+): AsyncGenerator<ExplainEvent> {
+  const res = await fetch('/api/explain-page', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      file,
+      page,
+      provider: loadProviderConfig() ?? undefined,
+    }),
+    signal,
+  })
+  if (!res.ok) {
+    const text = await res.text()
+    let message = ''
+    try {
+      const body = JSON.parse(text) as { error?: unknown }
+      if (typeof body.error === 'string') message = body.error.trim()
+    } catch {
+      message = text.trim()
+    }
+    throw new Error(
+      message ? `${message} (${res.status})` : `explain request failed (${res.status})`,
+    )
+  }
+  if (!res.body) {
+    throw new Error(`explain request failed (${res.status})`)
+  }
+  const reader = res.body.getReader()
+  const decoder = new TextDecoder()
+  let buf = ''
+  for (;;) {
+    const { done, value } = await reader.read()
+    if (done) break
+    buf += decoder.decode(value, { stream: true })
+    let idx
+    while ((idx = buf.indexOf('\n\n')) >= 0) {
+      const frame = buf.slice(0, idx)
+      buf = buf.slice(idx + 2)
+      const ev = parseExplainFrame(frame)
+      if (ev) yield ev
+    }
+  }
+  if (buf.trim()) {
+    const ev = parseExplainFrame(buf)
+    if (ev) yield ev
+  }
+}
+
+function parseExplainFrame(frame: string): ExplainEvent | null {
+  let event = 'message'
+  let data = ''
+  for (const line of frame.split('\n')) {
+    if (line.startsWith('event:')) event = line.slice(6).trim()
+    else if (line.startsWith('data:')) data += line.slice(5).trim()
+  }
+  if (!data) return null
+  let payload: Record<string, unknown>
+  try {
+    payload = JSON.parse(data) as Record<string, unknown>
+  } catch {
+    return null
+  }
+  switch (event) {
+    case 'status':
+      return { type: 'status', message: String(payload.message ?? '') }
+    case 'delta':
+      return { type: 'delta', t: String(payload.t ?? '') }
+    case 'done':
+      return {
+        type: 'done',
+        pages: Array.isArray(payload.pages)
+          ? payload.pages.filter((n): n is number => typeof n === 'number')
+          : [],
+        vision: payload.vision === true,
+        looked: payload.looked === true,
+        diagrams: typeof payload.diagrams === 'number' ? payload.diagrams : 0,
+      }
+    case 'error':
+      return { type: 'error', message: String(payload.message ?? '') }
+    case 'no_llm':
+      return { type: 'no_llm', message: String(payload.message ?? '') }
+    default:
+      return null
+  }
+}
+
 export interface SearchResult {
   passages: Passage[]
   diagrams: DiagramRef[]

@@ -296,7 +296,13 @@ def _repo_candidates(name: str, kind: str | None) -> list[str]:
         out += [f"papers/jee-adv/Books/{enc}", f"papers/jee-adv/{enc}",
                 f"papers/{enc}"]
         return out
-    return [f"notes/{enc}", f"papers/jee-main/{enc}", f"papers/{enc}"]
+    out = [f"notes/{enc}", f"papers/jee-main/{enc}"]
+    m = re.search(r"(20\d{2})", name)
+    if m:
+        out.append(f"papers/jee-adv/{m.group(1)}/{enc}")
+    out += [f"papers/jee-adv/Books/{enc}", f"papers/jee-adv/keys/{enc}",
+            f"papers/jee-adv/{enc}", f"papers/{enc}"]
+    return out
 
 
 def _pdf_cache_evict() -> None:
@@ -1366,6 +1372,8 @@ class Handler(BaseHTTPRequestHandler):
                 self._json({"ok": False, "error": f"{type(e).__name__}: {e}"}, 400)
         elif u.path == "/api/chat":
             self.chat_stream(body)
+        elif u.path == "/api/explain-page":
+            self.explain_page_stream(body)
         elif u.path == "/api/answer":
             self.answer_json(body)
         elif u.path in ("/api/auth/signup", "/api/auth/login",
@@ -1832,6 +1840,211 @@ class Handler(BaseHTTPRequestHandler):
                 # reach the answer area (the client renders its outage state).
                 send("error", {"message": "The teacher can't be reached right "
                                           "now — please try again in a moment."})
+
+    def explain_page_stream(self, body):
+        """POST /api/explain-page — agent explainer for one scanned page.
+
+        The model starts from the page's indexed text and diagram count
+        and decides itself whether it also needs the previous/next page
+        (``open_page``) or a look at the actual page image
+        (``open_page_image``) before teaching — the same TOOL marker
+        protocol and SSE shape as /api/chat. The ``done`` payload is
+        honest about the evidence: which pages were read, and whether
+        the model actually saw the page image (vision) or worked from
+        extracted text only.
+        """
+        file = str(body.get("file", "")).strip()
+        try:
+            page = int(body.get("page", 0))
+        except (TypeError, ValueError):
+            page = 0
+        if not file or page < 1:
+            self._json({"error": "file and page required"}, 400)
+            return
+        cfg = config.load()
+        byo_cfg = None
+        try:
+            from jeerag.llm import byo
+            byo_cfg = byo.parse(body.get("provider") or body.get("providerConfig"))
+        except Exception as e:
+            self._json({"error": f"Provider config error: {e}"}, 400)
+            return
+        if byo_cfg:
+            cfg = {**cfg, "_byo": byo_cfg, "llm_base_url": byo_cfg["base_url"],
+                   "llm_model": byo_cfg["model"], "llm_api_key": "<browser-only>"}
+        # A page explanation is one deliberate tap, not an interactive
+        # chat turn: give the lane longer to produce its first token
+        # than the chat path's 15 s budget, or a slow-but-alive lane
+        # reads as "unreachable" here.
+        cfg = {**cfg, "llm_first_event_timeout": 60}
+        pt = retrieve.page_text(file, page)
+        if not pt:
+            self._json({"error": "This page is not in the index, so there "
+                                  "is no page text to explain from."}, 404)
+            return
+        total_pages = None
+        try:
+            con = retrieve.connect()
+            try:
+                row = con.execute(
+                    "SELECT pages FROM files WHERE file=?", (file,)).fetchone()
+                total_pages = row["pages"] if row else None
+            finally:
+                con.close()
+        except Exception:
+            total_pages = None
+        self.send_response(200)
+        self.send_header("Content-Type", "text/event-stream")
+        self.send_header("Cache-Control", "no-cache")
+        self.end_headers()
+
+        def send(ev, data):
+            try:
+                self.wfile.write(sse(ev, data))
+                self.wfile.flush()
+            except (BrokenPipeError, ConnectionResetError):
+                raise SystemExit
+
+        def progress(stage, message):
+            send("status", {"stage": stage, "message": message})
+
+        if not (cfg.get("llm_base_url") or "").strip():
+            send("no_llm", {"message": "No LLM endpoint configured — set it "
+                                       "in Settings."})
+            send("done", {})
+            return
+
+        from . import agent_teacher, tools as _tools
+
+        diagrams = pt.get("diagrams") or []
+        consulted = [page]
+        looked = False
+        saw_image = False
+        system = (
+            "You are jeerag's page explainer: a JEE teacher reading ONE "
+            "scanned page of the student's own notes with them. You are "
+            "given the page's extracted text. Extraction from handwriting "
+            "is imperfect — trust the structure, and if a formula or a "
+            "diagram is unclear, LOOK at the page image before teaching "
+            "it.\n\n"
+            "Tools — emit on its own line, exactly:\n"
+            'TOOL open_page {"file": "' + file + '", "page": N} — read '
+            "another page's text. Use it when this page starts or ends "
+            "mid-derivation, or clearly continues elsewhere.\n"
+            'TOOL open_page_image {"file": "' + file + '", "page": N} — '
+            "LOOK at the actual page image; a visual reading comes back. "
+            "Use it when a diagram matters or the text is garbled.\n"
+            "At most 3 tool calls in total, then teach.\n\n"
+            "The explanation itself: what this page is about, the core "
+            "idea, the derivation or result step by step, and what an "
+            "examiner would test from it. Concept first, plain words, "
+            "LaTeX $...$ for maths. Never mention tools or extraction. "
+            "If part of the page is genuinely unreadable, say what is "
+            "unclear instead of inventing it."
+        )
+        seed = (
+            f"FILE: {file}\n"
+            f"PAGE: {page}" + (f" of {total_pages}" if total_pages else "") + "\n"
+            f"DIAGRAMS ON THIS PAGE: {len(diagrams)}\n\n"
+            f"EXTRACTED TEXT OF PAGE {page}:\n"
+            + (pt.get("text") or "").strip()[:4500]
+        )
+        messages = [{"role": "system", "content": system},
+                    {"role": "user", "content": seed}]
+        progress("reading", f"Reading page {page}")
+        try:
+            chat = _agent_chat(cfg)
+            tool_calls = 0
+            direct = ""
+            for _round in range(3):
+                reply = chat(messages, temperature=0.0, max_tokens=600)
+                markers = [(n, a) for n, a in
+                           agent_teacher.TOOL_RE.findall(reply or "")
+                           if n in ("open_page", "open_page_image")]
+                if not markers:
+                    direct = (reply or "").strip()
+                    break
+                messages.append({"role": "assistant", "content": reply})
+                for name, args_json in markers:
+                    if tool_calls >= 3:
+                        break
+                    try:
+                        args = json.loads(args_json)
+                        if not isinstance(args, dict):
+                            args = {}
+                    except Exception:
+                        args = {}
+                    args["file"] = file  # the viewer owns the file choice
+                    try:
+                        args["page"] = max(1, min(int(args.get("page") or page), 9999))
+                    except (TypeError, ValueError):
+                        args["page"] = page
+                    tool_calls += 1
+                    if name == "open_page_image":
+                        looked = True
+                        progress("reading", f"Looking at page {args['page']} closely")
+                    else:
+                        progress("reading", f"Reading page {args['page']} too")
+                    res_tool = _tools.execute(
+                        name, args,
+                        timeout_s=30 if name == "open_page_image" else 10)
+                    if not isinstance(res_tool, dict):
+                        res_tool = {"ok": False, "error": "bad tool payload"}
+                    if name == "open_page" and res_tool.get("ok"):
+                        p = res_tool.get("page")
+                        if isinstance(p, int) and p not in consulted:
+                            consulted.append(p)
+                    if name == "open_page_image" and res_tool.get("vision_available"):
+                        saw_image = True
+                        p = args["page"]
+                        if p not in consulted:
+                            consulted.append(p)
+                    payload_s = json.dumps(res_tool, ensure_ascii=False,
+                                           default=str)
+                    messages.append({
+                        "role": "system",
+                        "content": (f"TOOL_RESULT {name}: {payload_s[:3000]}\n"
+                                    "Use this when teaching. Call another "
+                                    "tool only if the page still cannot be "
+                                    "explained without it.")})
+            progress("writing", "Writing the explanation")
+            if direct and len(direct) > 200:
+                for line in direct.split("\n"):
+                    send("delta", {"t": line + "\n"})
+            else:
+                messages.append({
+                    "role": "user",
+                    "content": "Now write the explanation of the page for "
+                               "the student. No more tool calls."})
+                if byo_cfg:
+                    mgr = byo.manager(byo_cfg, cfg)
+                else:
+                    from jeerag.llm.manager import llm_manager
+                    mgr = llm_manager(cfg)
+                buf = ""
+                for chunk in mgr.chat(messages, 0.3, 2600):
+                    buf += chunk
+                    while "\n" in buf:
+                        line, buf = buf.split("\n", 1)
+                        if agent_teacher.TOOL_RE.match(line.strip()):
+                            continue
+                        send("delta", {"t": line + "\n"})
+                if buf.strip() and not agent_teacher.TOOL_RE.match(buf.strip()):
+                    send("delta", {"t": buf})
+            send("done", {"pages": sorted(consulted), "vision": saw_image,
+                          "looked": looked, "diagrams": len(diagrams)})
+        except SystemExit:
+            raise
+        except Exception as e:
+            _metrics_inc("requests_errors")
+            _metrics_inc("llm_requests_errors")
+            if byo_cfg:
+                send("error", {"message": byo.provider_error(e, byo_cfg)})
+            else:
+                send("error", {"message": "The teacher can't be reached "
+                                          "right now — please try again "
+                                          "in a moment."})
+            send("done", {})
 
 
 def serve(port=None):

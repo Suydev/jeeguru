@@ -13,11 +13,14 @@ import {
   FileWarning,
   Maximize2,
   Minimize2,
+  Sparkles,
   ZoomIn,
   ZoomOut,
 } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
+import { SolutionRichText } from '@/components/solution/SolutionRichText'
+import { streamExplainPage } from '@/lib/api'
 import {
   Dialog,
   DialogContent,
@@ -366,6 +369,80 @@ function ViewerBody({
 
   const excerpt = target.excerpt?.trim() ?? ''
 
+  /* ————— Explain this page: the agent explainer over the page store.
+   * The teacher starts from this page's text and may pull neighbouring
+   * pages or look at the page image itself; the panel streams its
+   * stages and the explanation, then says honestly what it read. ————— */
+  const [explainOpen, setExplainOpen] = useState(false)
+  const [explain, setExplain] = useState<{
+    state: 'idle' | 'running' | 'done' | 'error'
+    stage: string
+    text: string
+    pages: number[]
+    vision: boolean
+    message: string
+  }>({ state: 'idle', stage: '', text: '', pages: [], vision: false, message: '' })
+  const explainAbort = useRef<AbortController | null>(null)
+
+  // A new page is a new question: never carry an explanation across.
+  useEffect(() => {
+    explainAbort.current?.abort()
+    setExplainOpen(false)
+    setExplain({ state: 'idle', stage: '', text: '', pages: [], vision: false, message: '' })
+  }, [target.file, page])
+
+  useEffect(() => () => explainAbort.current?.abort(), [])
+
+  const runExplain = useCallback(async () => {
+    explainAbort.current?.abort()
+    const ctrl = new AbortController()
+    explainAbort.current = ctrl
+    setExplainOpen(true)
+    setExplain({
+      state: 'running',
+      stage: `Reading page ${page}…`,
+      text: '',
+      pages: [page],
+      vision: false,
+      message: '',
+    })
+    try {
+      for await (const ev of streamExplainPage(target.file, page, ctrl.signal)) {
+        if (ctrl.signal.aborted) return
+        if (ev.type === 'status') {
+          setExplain((s) => ({ ...s, stage: ev.message }))
+        } else if (ev.type === 'delta') {
+          setExplain((s) => ({ ...s, text: s.text + ev.t }))
+        } else if (ev.type === 'done') {
+          setExplain((s) =>
+            s.state === 'running'
+              ? {
+                  ...s,
+                  state: 'done',
+                  pages: ev.pages.length ? ev.pages : s.pages,
+                  vision: ev.vision,
+                }
+              : s,
+          )
+        } else {
+          // 'error' | 'no_llm'
+          setExplain((s) => ({ ...s, state: 'error', message: ev.message }))
+        }
+      }
+      setExplain((s) => (s.state === 'running' ? { ...s, state: 'done' } : s))
+    } catch (e) {
+      if (ctrl.signal.aborted) return
+      setExplain((s) => ({
+        ...s,
+        state: 'error',
+        message:
+          e instanceof Error && e.message
+            ? e.message
+            : 'Could not reach the teacher.',
+      }))
+    }
+  }, [target.file, page])
+
   return (
     <>
       <DialogHeader className="pr-10">
@@ -432,6 +509,24 @@ function ViewerBody({
           <span className="font-mono text-meta text-ink-3 tabular-nums">
             Page {page}
           </span>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            className="min-h-11"
+            aria-label="Explain this page"
+            disabled={explain.state === 'running'}
+            onClick={() => {
+              if (explainOpen && explain.state !== 'running') {
+                setExplainOpen(false)
+              } else {
+                void runExplain()
+              }
+            }}
+          >
+            <Sparkles data-icon="inline-start" />
+            {explain.state === 'running' ? 'Explaining…' : 'Explain this page'}
+          </Button>
         </div>
 
         {citedPages.length > 1 && (
@@ -456,6 +551,47 @@ function ViewerBody({
                 {n}
               </Button>
             ))}
+          </div>
+        )}
+
+        {explainOpen && (
+          <div
+            data-page-explain=""
+            className="max-h-[36dvh] overflow-y-auto rounded-lg border border-border bg-panel px-3 py-2"
+          >
+            {explain.state === 'running' && (
+              <p role="status" className="text-meta text-ink-3">
+                {explain.stage || 'Reading the page…'}
+              </p>
+            )}
+            {explain.text && (
+              <SolutionRichText text={explain.text} className="text-body" />
+            )}
+            {explain.state === 'error' && (
+              <div className="flex flex-wrap items-center gap-2">
+                <p className="text-ui text-ink-2">
+                  {explain.message || 'The explanation could not be written.'}
+                </p>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  className="min-h-11"
+                  onClick={() => void runExplain()}
+                >
+                  Try again
+                </Button>
+              </div>
+            )}
+            {explain.state === 'done' && (
+              <p className="mt-2 text-meta text-ink-3">
+                {explain.vision
+                  ? 'The teacher looked at the actual page image'
+                  : 'The teacher worked from the page’s extracted text'}
+                {explain.pages.length > 0 &&
+                  ` · Read page${explain.pages.length > 1 ? 's' : ''} ${explain.pages.join(', ')}`}
+              </p>
+            )}
           </div>
         )}
       </div>

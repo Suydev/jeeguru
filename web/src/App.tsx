@@ -12,6 +12,7 @@ import {
   resolveRoute,
 } from '@/lib/routeGuard'
 import { configureAccountDeck } from '@/lib/deckStore'
+import { lazyWithReload } from '@/lib/lazyWithReload'
 import { configureChapterChallengeAccount } from '@/lib/chapterChallenge'
 import { configureDailyChallengeAccount } from '@/lib/dailyChallenge'
 import { configureConceptCards } from '@/lib/conceptCardStore'
@@ -38,7 +39,7 @@ const QisFixturePage = lazy(async () => {
 
 // TRACK-8 pages are route-level: lazy so the shell chunk does not carry
 // the landing/auth UI for signed-in app use.
-const LandingPage = lazy(async () => {
+const LandingPage = lazyWithReload(async () => {
   const m = await import('@/pages/landing')
   return { default: m.LandingPage }
 })
@@ -53,7 +54,7 @@ const SignupPage = lazy(async () => {
   return { default: m.SignupPage }
 })
 
-const AuthenticatedApp = lazy(async () => {
+const AuthenticatedApp = lazyWithReload(async () => {
   const m = await import('./AuthenticatedApp')
   return { default: m.AuthenticatedApp }
 })
