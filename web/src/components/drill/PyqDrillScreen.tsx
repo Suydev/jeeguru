@@ -26,7 +26,10 @@ const MARKING: MarkingTable = {
   } },
 }
 
-interface Props { chapter: PyqChapterMeta; onExit: () => void; onWalk: (question: string) => void }
+/** A standalone attempt session: an explicit set of questions (e.g. the
+ * PYQ cards attached to one answer) opened in this same solver window. */
+export interface AttemptSession { qids: string[]; startIndex?: number; title: string }
+interface Props { chapter?: PyqChapterMeta; session?: AttemptSession; onExit: () => void; onWalk: (question: string) => void }
 interface Checked { picked: PickedAnswer; result: ScorerResult; timeSpentMs: number }
 const nf = new Intl.NumberFormat('en-IN')
 
@@ -71,7 +74,7 @@ function prompt(question: PyqDrillQuestion): string {
   return options ? `${question.stemText}\nOptions: ${options}` : question.stemText
 }
 
-export default function PyqDrillScreen({ chapter, onExit, onWalk }: Props) {
+export default function PyqDrillScreen({ chapter, session, onExit, onWalk }: Props) {
   const [queue, setQueue] = useState<PyqDrillQueue | null>(null)
   const [question, setQuestion] = useState<PyqDrillQuestion | null>(null)
   const [index, setIndex] = useState(0)
@@ -87,16 +90,22 @@ export default function PyqDrillScreen({ chapter, onExit, onWalk }: Props) {
   const [elapsed, setElapsed] = useState(0)
   const enteredAt = useRef(performance.now())
   const reviewRef = useRef<HTMLElement>(null)
-  const sessionId = useRef(`chapter-${chapter.id}-${Date.now()}`)
+  const sessionId = useRef(chapter ? `chapter-${chapter.id}-${Date.now()}` : `attempt-${Date.now()}`)
 
   useEffect(() => {
+    if (session) {
+      setQueue({ mode: 'attempt', total: session.qids.length, available: session.qids.length, qids: session.qids, questions: [] })
+      setIndex(session.startIndex ?? 0)
+      return
+    }
+    if (!chapter) return
     const ctrl = new AbortController()
     void fetchChapterDrill(chapter, ctrl.signal).then((next) => {
       if (next.total !== chapter.count || next.qids.length !== chapter.count) throw new Error(`Count mismatch: mastery says ${chapter.count}, drill serves ${next.qids.length}`)
       setQueue(next)
     }).catch((reason: unknown) => { if (!ctrl.signal.aborted) setError(reason instanceof Error ? reason.message : 'Could not start this drill') })
     return () => ctrl.abort()
-  }, [chapter])
+  }, [chapter, session])
 
   const qid = queue?.qids[index]
   useEffect(() => {
@@ -123,7 +132,7 @@ export default function PyqDrillScreen({ chapter, onExit, onWalk }: Props) {
     return () => window.clearInterval(timer)
   }, [qid, currentChecked])
 
-  const total = queue?.qids.length ?? chapter.count
+  const total = queue?.qids.length ?? chapter?.count ?? session?.qids.length ?? 0
   const select = (option: string) => {
     if (!question || currentChecked) return
     if (question.type === 'mcqm') {
@@ -140,15 +149,39 @@ export default function PyqDrillScreen({ chapter, onExit, onWalk }: Props) {
     window.setTimeout(() => reviewRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' }), 60)
     const record: AttemptRecord = {
       attemptId: `${sessionId.current}-${question.qid}-${Date.now()}`, sessionId: sessionId.current,
-      qid: question.qid, mode: 'chapter', filtersSnapshot: { chapterId: chapter.id, subject: chapter.subject }, picked,
+      qid: question.qid, mode: chapter ? 'chapter' : 'attempt', filtersSnapshot: chapter ? { chapterId: chapter.id, subject: chapter.subject } : { source: 'card' }, picked,
       correctAnswer: result.correct, isCorrect: result.isCorrect, isPartial: result.isPartial, score: result.score, maxScore: result.maxScore,
       timeSpentMs, checkedAt: new Date().toISOString(), questionType: question.type ?? '', exam: question.exam ?? '', year: question.year ?? 0,
-      paperKey: question.paperKey ?? '', subject: question.subject ?? chapter.subject, chapterId: question.chapterId ?? chapter.id,
+      paperKey: question.paperKey ?? '', subject: question.subject ?? chapter?.subject ?? '', chapterId: question.chapterId ?? chapter?.id ?? '',
       topicId: question.topicId ?? '', gapFlags: question.gapFlags ?? [], image_missing: false,
     }
     recordAttempt(record)
   }
   const go = (next: number) => { setIndex(Math.max(0, Math.min(total - 1, next))); setPaletteOpen(false) }
+  // Exam-window shortcuts: A–D pick an option, Enter checks (or moves on
+  // once checked), Esc closes. Keystrokes aimed at a field stay with it.
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      // Esc closes even from a field; the other shortcuts stay out of fields.
+      if (event.key === 'Escape') { onExit(); return }
+      const target = event.target as HTMLElement | null
+      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' || target.isContentEditable)) return
+      if (!question) return
+      if (event.key === 'Enter') {
+        event.preventDefault()
+        if (!currentChecked) { if (picked) check() }
+        else if (index < total - 1) go(index + 1)
+        return
+      }
+      if (currentChecked || !question.options.length) return
+      const key = event.key.toUpperCase()
+      if (!/^[A-Z]$/.test(key)) return
+      const option = question.options.find((o) => o.id.toUpperCase() === key)
+      if (option) { event.preventDefault(); select(option.id) }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  })
   const save = async () => {
     if (!question) return
     try { await saveFromPyq({ stem: question.stemText, solution: question.solutionText, topic: [question.exam, question.year, question.chapter].filter(Boolean).join(' · ') || null }); toast.success('Saved to Doubt Deck') }
@@ -156,11 +189,12 @@ export default function PyqDrillScreen({ chapter, onExit, onWalk }: Props) {
   }
   const palette = useMemo(() => queue?.qids.map((id, position) => ({ id, position, state: position === index ? 'current' : checked[id]?.result.status === 'unscored' ? 'unscored' : checked[id]?.result.isCorrect ? 'correct' : checked[id] ? 'wrong' : 'unanswered' })) ?? [], [queue, index, checked])
 
-  return <section className="fixed inset-0 z-50 flex min-h-dvh flex-col overflow-hidden bg-background text-foreground" data-pyq-drill-screen data-chapter-id={chapter.id}>
+  return <section className="fixed inset-0 z-50 flex min-h-dvh flex-col overflow-hidden bg-background text-foreground" data-pyq-drill-screen data-chapter-id={chapter?.id}>
     <header className="flex min-h-14 flex-none items-center gap-2 border-b border-border bg-panel px-2 sm:px-4">
       <Button variant="ghost" size="icon-lg" className="min-h-11 min-w-11" onClick={onExit} aria-label="Exit drill"><X /></Button>
-      <div className="min-w-0 flex-1"><p className="truncate text-ui font-semibold">{chapter.name}</p><p className="text-meta text-ink-3" data-drill-count>Question {Math.min(index + 1, total)} of {nf.format(total)}</p></div>
-      <span className="inline-flex min-h-11 items-center gap-1.5 px-2 font-mono text-meta text-ink-2 tabular-nums"><Clock3 className="size-4" />{clock(currentChecked?.timeSpentMs ?? elapsed)}</span>
+      <div className="min-w-0 flex-1"><p className="truncate text-ui font-semibold">{chapter?.name ?? session?.title ?? 'PYQ attempt'}</p><p className="text-meta text-ink-3" data-drill-count>Question {Math.min(index + 1, total)} of {nf.format(total)}</p></div>
+      <span className="inline-flex min-h-11 items-center gap-1.5 px-2 font-mono text-meta text-ink-2 tabular-nums"><Clock3 className="size-4" />{clock(currentChecked?.timeSpentMs ?? elapsed)}{currentChecked && <span className="font-sans text-ink-3" data-timer-paused>Paused</span>}</span>
+      <Button variant="ghost" size="icon-lg" className="min-h-11 min-w-11" onClick={() => void save()} disabled={!question} aria-label="Save question to Doubt Deck"><BookmarkPlus /></Button>
       <Button variant="outline" size="lg" className="min-h-11" onClick={() => setPaletteOpen((v) => !v)} aria-expanded={paletteOpen}><Grid3X3 />{Object.keys(checked).length}/{total}</Button>
     </header>
 
@@ -206,7 +240,7 @@ export default function PyqDrillScreen({ chapter, onExit, onWalk }: Props) {
 
     <footer className="absolute inset-x-0 bottom-0 z-10 flex min-h-16 items-center gap-2 border-t border-border bg-panel px-3 pb-[env(safe-area-inset-bottom)] sm:px-6">
       <Button variant="outline" size="lg" className="min-h-11 min-w-11" disabled={index === 0} onClick={() => go(index - 1)}><ChevronLeft />Previous</Button>
-      <div className="flex-1" />
+      <div className="flex flex-1 items-center justify-center"><p className="hidden text-meta text-ink-3 md:block">A–D select · Enter check · Esc close</p></div>
       {!currentChecked ? <Button size="lg" className="min-h-11 px-6" disabled={!picked} onClick={check}>Check answer</Button> : <Button size="lg" className="min-h-11 px-6" disabled={index >= total - 1} onClick={() => go(index + 1)}>Next question<ChevronRight /></Button>}
     </footer>
   </section>

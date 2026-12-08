@@ -27,6 +27,7 @@ export interface PanelsMountProps {
   onConceptSheetChange: (open: boolean) => void
   onAskPyq: (question: string, walkAfterAnswer: boolean) => void
   onStartDrill: (chapter: import('@/lib/api').PyqChapterMeta) => void
+  onAttemptPyq?: (qids: string[], startIndex: number) => void
   onPastChatsChange: (open: boolean) => void
   statsOpen: boolean
   onStatsChange: (open: boolean) => void
@@ -89,6 +90,7 @@ export default function PanelsMount(props: PanelsMountProps) {
         onOpenChange={props.onPyqPracticeChange}
         onAsk={props.onAskPyq}
         onStartDrill={props.onStartDrill}
+        onAttempt={props.onAttemptPyq}
       />
 
       <DailyChallengeDialog

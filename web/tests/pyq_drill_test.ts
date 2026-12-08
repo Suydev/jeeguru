@@ -154,7 +154,7 @@ test('Main mcqm has no partial tiers: short pick is wrong at record negative', (
 
 /* ---------- addendum types (option-keyed, scored only when correct exists) ---------- */
 test('real statement-based mcq (Main 2013 ntDZ2U0Brhjp26Vh) scores by picked option', () => {
-  const paper = JSON.parse(readFileSync(join(ROOT, 'pyq-bank', 'papers', 'jee-main-2013-offline.json'), 'utf8'))
+  const paper = JSON.parse(readFileSync(join(ROOT, 'pyq-bank', 'papers', 'jee-main-2013-offline--mathematics.json'), 'utf8'))
   const rec = paper['ntDZ2U0Brhjp26Vh']
   assert.equal(rec.type, 'mcq')
   const q = { ...base, ...rec, qid: rec.id, gapFlags: [] } as QuestionPayload

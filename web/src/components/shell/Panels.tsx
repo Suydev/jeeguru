@@ -408,12 +408,14 @@ export function PyqPracticeDialog({
   onOpenChange,
   onAsk,
   onStartDrill,
+  onAttempt,
 }: {
   open: boolean
   queue?: MoreLikeThisQueue | null
   onOpenChange: (open: boolean) => void
   onAsk: (question: string, walkAfterAnswer: boolean) => void
   onStartDrill: (chapter: PyqChapterMeta) => void
+  onAttempt?: (qids: string[], startIndex: number) => void
 }) {
   const [query, setQuery] = useState('')
   const [results, setResults] = useState<PyqBankQuestion[]>([])
@@ -558,6 +560,11 @@ export function PyqPracticeDialog({
                     </ul>
                   )}
                   <div className="mt-3 flex flex-wrap gap-2">
+                    {onAttempt && (
+                      <button type="button" data-attempt-question onClick={() => { onOpenChange(false); onAttempt(queue.questions.map((x) => x.qid), index) }} className="h-8 rounded-lg border border-border-interactive px-3 text-ui text-foreground transition-colors duration-state hover:bg-raised">
+                        Attempt question
+                      </button>
+                    )}
                     <button type="button" onClick={() => startQueued(q, true)} className="h-8 rounded-lg bg-highlight px-3 text-ui font-medium text-on-highlight transition-colors duration-state hover:bg-highlight-hover">
                       Walk me through it
                     </button>
@@ -630,7 +637,7 @@ export function PyqPracticeDialog({
           {!searching && !error && query.trim().length >= 2 && results.length === 0 && (
             <p className="text-ui text-ink-3">No PYQs matched this search.</p>
           )}
-          {results.map((q) => {
+          {results.map((q, idx) => {
             const stem = (q.stem_text ?? '').trim()
             const options = Array.isArray(q.options) ? q.options : []
             const askText = options.length
@@ -665,6 +672,16 @@ export function PyqPracticeDialog({
                   </ul>
                 )}
                 <div className="mt-3 flex flex-wrap gap-2">
+                  {onAttempt && (
+                    <button
+                      type="button"
+                      data-attempt-question
+                      onClick={() => { onOpenChange(false); onAttempt(results.map((r) => r.qid), idx) }}
+                      className="h-8 rounded-lg border border-border-interactive px-3 text-ui text-foreground transition-colors duration-state hover:bg-raised"
+                    >
+                      Attempt question
+                    </button>
+                  )}
                   <button
                     type="button"
                     onClick={() => start(askText, true)}

@@ -126,9 +126,11 @@ function PassagesOnly({
 function PyqPracticeCard({
   q,
   onAskPyq,
+  onAttempt,
 }: {
   q: PyqPick
   onAskPyq?: (question: string, walkAfterAnswer: boolean) => void
+  onAttempt?: () => void
 }) {
   const solution = q.solution_text
     ? prepareAnswer(q.solution_text, [])
@@ -181,6 +183,16 @@ function PyqPracticeCard({
         </details>
       )}
       <div className="mt-3 flex flex-wrap gap-2">
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          onClick={onAttempt}
+          disabled={!onAttempt}
+          data-attempt-question
+        >
+          Attempt question
+        </Button>
         <Button
           type="button"
           size="sm"
@@ -237,6 +249,8 @@ export interface ExchangeViewProps {
   onVariantChange: (exchangeId: number, idx: number) => void
   onOpenWalk?: (exchangeId: number) => void
   onAskPyq?: (question: string, walkAfterAnswer: boolean) => void
+  /** Open this answer's PYQ cards in the attempt window, starting at startIndex. */
+  onAttemptPyq?: (qids: string[], startIndex: number) => void
   /** #33 — resume a stopped answer; absent when it cannot apply. */
   onContinue?: (exchangeId: number) => void
 }
@@ -252,6 +266,7 @@ export function ExchangeView({
   onVariantChange,
   onOpenWalk,
   onAskPyq,
+  onAttemptPyq,
   onContinue,
 }: ExchangeViewProps) {
   const headerRef = useRef<HTMLDivElement>(null)
@@ -555,8 +570,17 @@ export function ExchangeView({
                 Practice from your papers
               </p>
               <div className="mt-2 space-y-2">
-                {data.pyqChoice.map((p) => (
-                  <PyqPracticeCard key={p.qid} q={p} onAskPyq={onAskPyq} />
+                {data.pyqChoice.map((p, idx) => (
+                  <PyqPracticeCard
+                    key={p.qid}
+                    q={p}
+                    onAskPyq={onAskPyq}
+                    onAttempt={
+                      onAttemptPyq
+                        ? () => onAttemptPyq(data.pyqChoice.map((pick) => pick.qid), idx)
+                        : undefined
+                    }
+                  />
                 ))}
               </div>
             </div>

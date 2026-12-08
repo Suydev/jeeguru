@@ -186,6 +186,9 @@ function Shell() {
   const [dailyChallengeOpen, setDailyChallengeOpen] = useState(false)
   const [conceptSheetOpen, setConceptSheetOpen] = useState(false)
   const [activeDrillChapter, setActiveDrillChapter] = useState<PyqChapterMeta | null>(null)
+  const [attemptSession, setAttemptSession] = useState<import('@/components/drill/PyqDrillScreen').AttemptSession | null>(null)
+  const openAttempt = (qids: string[], startIndex: number) =>
+    setAttemptSession({ qids, startIndex, title: 'Attempt question' })
   const [moreLikeThisQueue, setMoreLikeThisQueue] =
     useState<MoreLikeThisQueue | null>(null)
   const [statsOpen, setStatsOpen] = useState(false)
@@ -844,6 +847,7 @@ function Shell() {
                   setWalkExchangeId(null)
                   send(question, { autoWalk: walkAfterAnswer })
                 }}
+                onAttemptPyq={openAttempt}
                 onContinue={
                   // #33 — same follow-up the legacy app sent; the partial
                   // answer travels in history. Latest exchange only, so
@@ -871,6 +875,19 @@ function Shell() {
             onExit={() => setActiveDrillChapter(null)}
             onWalk={(question) => {
               setActiveDrillChapter(null)
+              send(question, { autoWalk: true })
+            }}
+          />
+        </Suspense>
+      )}
+
+      {attemptSession && (
+        <Suspense fallback={null}>
+          <PyqDrillScreen
+            session={attemptSession}
+            onExit={() => setAttemptSession(null)}
+            onWalk={(question) => {
+              setAttemptSession(null)
               send(question, { autoWalk: true })
             }}
           />
@@ -947,6 +964,7 @@ function Shell() {
             onConceptSheetChange={setConceptSheetOpen}
             onAskPyq={(question, walkAfterAnswer) => send(question, { autoWalk: walkAfterAnswer })}
             onStartDrill={(chapter) => setActiveDrillChapter(chapter)}
+            onAttemptPyq={openAttempt}
             onPastChatsChange={setPastChatsOpen}
             statsOpen={statsOpen}
             onStatsChange={setStatsOpen}
