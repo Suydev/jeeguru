@@ -419,6 +419,81 @@
   color: var(--wb-ink);
 }
 
+/* Pen nib at the writing edge (walk pen round).
+   Board lines: the pen is a child of .walk-board-row, positioned at
+   left = reveal*100% by an inline style, so it rides the clip-path edge.
+   Gate writes: the answer wipes in and the pen rides its right edge.
+   Reduced motion: no pen at all (calmest option) — the text just appears. */
+/* The SVG tip is drawn top-left; flipping it puts the tip bottom-left on
+   the handwriting baseline with the barrel leaning up and right. */
+.walk-writing-pen {
+  position: absolute;
+  left: 0;
+  top: -0.3em;
+  width: 34px;
+  height: 34px;
+  margin-left: -2px;
+  overflow: visible;
+  pointer-events: none;
+  transform: scaleY(-1);
+  filter: drop-shadow(0 0 9px color-mix(in oklab, currentColor 55%, transparent));
+}
+
+.walk-pen-barrel {
+  fill: var(--wb-accent);
+}
+
+.walk-pen-grip {
+  fill: color-mix(in oklab, var(--wb-accent) 45%, #15181f);
+}
+
+.walk-pen-nib {
+  fill: var(--wb-ink);
+}
+
+.walk-pen-tip {
+  fill: currentColor;
+}
+
+/* The gate answer is written by hand too: clip only the ink so the pen
+   remains visible while its tip travels from the start to the end. */
+.walk-gate-write {
+  position: relative;
+  display: inline-block;
+}
+
+.walk-gate-ink {
+  display: inline-block;
+  animation: walkGateWipe 760ms steps(26, end) both;
+}
+
+.walk-gate-write .walk-writing-pen {
+  left: 0;
+  animation: walkGatePen 860ms linear both;
+}
+
+@keyframes walkGateWipe {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes walkGatePen {
+  0% { left: 0; opacity: 1; }
+  88% { left: 100%; opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .walk-writing-pen {
+    display: none;
+  }
+
+  .walk-gate-ink {
+    animation: none;
+    clip-path: none;
+  }
+}
+
 .walk-gate-blank {
   display: inline-grid;
   place-items: center;

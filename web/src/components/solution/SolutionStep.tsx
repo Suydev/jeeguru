@@ -20,6 +20,18 @@ const ROLE_LABEL: Partial<Record<BoardLine['role'], string>> = {
   'key-point': 'Key point',
 }
 
+export function WritingPen({ progress }: { progress?: number }) {
+  const style = progress === undefined ? undefined : {
+    left: `${Math.max(0, Math.min(1, progress)) * 100}%`,
+  }
+  return <svg className="walk-writing-pen" data-writing-pen aria-hidden="true" width="34" height="34" viewBox="0 0 44 44" style={style}>
+    <path className="walk-pen-barrel" d="M9 4.5 39.5 35 31 43.5.5 13Z" />
+    <path className="walk-pen-grip" d="m4.5 9 30.5 30.5-4 4L.5 13Z" />
+    <path className="walk-pen-nib" d="M.5 13 9 4.5 3.2 1.1Z" />
+    <circle className="walk-pen-tip" cx="2.1" cy="2.1" r="1.55" />
+  </svg>
+}
+
 export function SolutionStep({
   line,
   language,
@@ -66,13 +78,16 @@ export function SolutionStep({
         </p>
       )}
       {line.referBackLineId && <span className="walk-laser" aria-hidden="true" />}
+      <div className="walk-ink-surface relative">
       <div className="flex items-start gap-3" style={{ clipPath: clip }}>
         {isCorrect && <Check className="mt-2 size-7 shrink-0" aria-hidden="true" />}
         {isWrong && <X className="mt-2 size-7 shrink-0" aria-hidden="true" />}
         <div className="min-w-0 flex-1">
           {text && <SolutionRichText text={text} className="walk-board-copy" />}
-          {line.tex && <div style={{ opacity: mathFill }}><SolutionRichText text={`$$${line.tex}$$`} className="walk-board-equation" /></div>}
+          {line.tex && <div style={{ opacity: mathFill }}><SolutionRichText text={`$${line.tex}$`} className="walk-board-equation" /></div>}
         </div>
+      </div>
+      {active && !instant && q < 1 && <WritingPen progress={q} />}
       </div>
     </div>
   )
