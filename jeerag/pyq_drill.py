@@ -31,6 +31,29 @@ _FILTER_COLUMNS = {
 }
 
 
+_DERIVED_LABELS_PATH = Path(__file__).with_name("derived_unique.json")
+_DERIVED_LABELS: dict[str, Any] | None = None
+
+
+def _derived_labels() -> dict[str, Any]:
+    """Derived unique/repeat labels sidecar, loaded once at module level.
+
+    Tolerant of absence: a missing or unreadable file yields an empty map
+    and every caller behaves exactly as before the sidecar existed.
+    """
+    global _DERIVED_LABELS
+    if _DERIVED_LABELS is None:
+        try:
+            raw = json.loads(_DERIVED_LABELS_PATH.read_text(encoding="utf-8"))
+            _DERIVED_LABELS = {
+                str(qid): entry for qid, entry in raw.items()
+                if qid != "_meta" and isinstance(entry, dict)
+            }
+        except (OSError, ValueError):
+            _DERIVED_LABELS = {}
+    return _DERIVED_LABELS
+
+
 def _path(db_path: Path | str | None) -> Path:
     return Path(db_path) if db_path is not None else pyq_bank._database_path()
 
@@ -119,7 +142,7 @@ def get_meta(db_path: Path | str | None = None) -> dict[str, Any]:
     con.row_factory = sqlite3.Row
     try:
         rows = [dict(row) for row in con.execute(
-            "SELECT exam,subject,chapter,chapter_id,topic,year,type,difficulty,"
+            "SELECT qid,exam,subject,chapter,chapter_id,topic,year,type,difficulty,"
             "paper_key,paper_title,date,"
             "gap_flags,answer_text,answer_spec_json FROM questions")]
     finally:
@@ -192,10 +215,16 @@ def get_meta(db_path: Path | str | None = None) -> dict[str, Any]:
         key=lambda p: (-(p["year"] or 0), str(p["date"] or "9999"),
                        str(p["paperTitle"]).casefold()),
     )
+    labels = _derived_labels()
+    derived_unique_total = sum(
+        1 for row in scored
+        if (labels.get(str(row.get("qid") or "")) or {}).get("class") == "derived_unique"
+    )
     return {
         "total": len(rows),
         "scoredTotal": len(scored),
         "unscoredTotal": len(rows) - len(scored),
+        "derivedUniqueTotal": derived_unique_total,
         "breakdowns": breakdowns,
         "papers": papers,
         "rawBreakdowns": raw,
@@ -276,6 +305,9 @@ def _normalise_request(request: Mapping[str, Any], con: sqlite3.Connection) -> d
     facets = _first(merged, "facets")
     if facets is not None:
         out["facets"] = _bool(facets, False)
+    unique_only = _first(merged, "uniqueOnly", "unique_only")
+    if unique_only is not None:
+        out["uniqueOnly"] = _bool(unique_only, False)
     if mode == "mixed":
         out.setdefault("exam", ["jee-main", "jee-advanced"])
         if "years" not in out and "yearRange" not in out:
@@ -371,6 +403,10 @@ def get_drill(request: Mapping[str, Any] | None = None, db_path: Path | str | No
     excluded = {q.casefold() for q in filters.get("excludeQid") or []}
     if excluded:
         tagged = [pair for pair in tagged if str(pair[0]["qid"]).casefold() not in excluded]
+    if filters.get("uniqueOnly"):
+        labels = _derived_labels()
+        tagged = [pair for pair in tagged
+                  if (labels.get(str(pair[0]["qid"])) or {}).get("class") == "derived_unique"]
     if filters.get("order") == "recent":
         tagged.sort(key=lambda pair: (-int(pair[0]["year"] or 0), pair[0]["qid"]))
     available = len(tagged)
@@ -416,5 +452,9 @@ def get_question(qid: str, db_path: Path | str | None = None) -> dict[str, Any] 
     payload["resolvedImages"] = [{"ref": ref, "url": url} for ref, url in zip(refs, urls)]
     payload["marking"] = _marking_from_payload(payload)
     payload["unscored"] = bool(payload.get("gapFlags")) or str(payload.get("answer") or "").casefold() == "bonus" or _spec_is_unscored(spec)
+    derived = _derived_labels().get(str(qid))
+    if derived:
+        payload["derivedClass"] = derived.get("class")
+        payload["clusterSize"] = derived.get("cluster_size")
     payload.setdefault("solutionText", pyq_bank.html_to_text(payload.get("solutionHtml") or ""))
     return payload

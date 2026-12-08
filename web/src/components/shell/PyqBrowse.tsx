@@ -243,6 +243,7 @@ export default function PyqBrowse({
   const [subject, setSubject] = useState<string>('all')
   const [difficulties, setDifficulties] = useState<string[]>([])
   const [types, setTypes] = useState<string[]>([])
+  const [uniqueOnly, setUniqueOnly] = useState(false)
   const [view, setView] = useState<View>({ kind: 'home' })
   const [facets, setFacets] = useState<{ available: number; facets?: Record<string, Record<string, number>> } | null>(null)
   const [queue, setQueue] = useState<{ qids: string[]; questions: PyqDrillRow[]; available: number } | null>(null)
@@ -257,8 +258,9 @@ export default function PyqBrowse({
     if (subject !== 'all') f.subject = [subject]
     if (difficulties.length) f.difficulty = difficulties
     if (types.length) f.type = types
+    if (uniqueOnly) f.uniqueOnly = true
     return f
-  }, [exam, subject, difficulties, types])
+  }, [exam, subject, difficulties, types, uniqueOnly])
 
   const effectiveFilters = useMemo<PyqFilterSet>(() => {
     if (view.kind === 'year') return { ...baseFilters, years: [view.year] }
@@ -444,7 +446,11 @@ export default function PyqBrowse({
               {t.label}
             </Chip>
           ))}
-          {(difficulties.length > 0 || types.length > 0 || exam !== 'all' || subject !== 'all') && (
+          <span className="mx-1 hidden border-l border-border sm:block" aria-hidden />
+          <Chip active={uniqueOnly} onClick={() => setUniqueOnly(!uniqueOnly)} label="Unique PYQs">
+            Unique PYQs
+          </Chip>
+          {(difficulties.length > 0 || types.length > 0 || exam !== 'all' || subject !== 'all' || uniqueOnly) && (
             <button
               type="button"
               onClick={() => {
@@ -452,6 +458,7 @@ export default function PyqBrowse({
                 setTypes([])
                 setExam('all')
                 setSubject('all')
+                setUniqueOnly(false)
               }}
               className="inline-flex h-8 items-center gap-1 rounded-full px-2 text-ui text-ink-3 transition-colors duration-state hover:text-foreground"
             >

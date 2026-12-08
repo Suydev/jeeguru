@@ -688,6 +688,7 @@ export interface PyqFilterSet {
   paperKey?: string
   type?: string[]
   difficulty?: string[]
+  uniqueOnly?: boolean
 }
 
 /**
@@ -710,6 +711,7 @@ export async function fetchDrillQueue(
   if (filters.paperKey) params.set('paperKey', filters.paperKey)
   for (const value of filters.type ?? []) params.append('type', value)
   for (const value of filters.difficulty ?? []) params.append('difficulty', value)
+  if (filters.uniqueOnly) params.set('uniqueOnly', '1')
   if (opts?.facets) params.set('facets', '1')
   if (opts?.limit) params.set('limit', String(opts.limit))
   const res = await fetch(`/api/pyq/drill?${params.toString()}`, {
