@@ -459,6 +459,28 @@ export async function fetchConceptSheet(chapter: string, signal?: AbortSignal): 
   return (await res.json()) as ConceptSheet
 }
 
+export interface ConceptSheetIndexRow {
+  file: string
+  chapterNo: number
+  chapter: string
+  topic: string
+  title: string
+  subject: string
+  thin: boolean
+  covered: boolean
+  counts: { core: number; formulas: number; patterns: number; remember: number }
+  syllabus: { name: string; priorityRank: number | null; priorityTier: string | null; weightageMarks: number | null }[]
+  topIdeas: { idea: string; times: number; years: string }[]
+  bankChapter: string | null
+  bankSubject: string | null
+  searchText: string
+}
+export async function fetchConceptSheetIndex(signal?: AbortSignal): Promise<ConceptSheetIndexRow[]> {
+  const res = await fetch('/api/concept-sheets', { signal })
+  if (!res.ok) throw new Error('concept sheet index unavailable')
+  return (await res.json()) as ConceptSheetIndexRow[]
+}
+
 export interface PyqChapterMeta {
   id: string
   name: string
