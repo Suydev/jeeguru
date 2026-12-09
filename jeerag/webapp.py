@@ -1788,9 +1788,10 @@ class Handler(BaseHTTPRequestHandler):
         elif u.path == "/api/concept-sheet":
             qs = parse_qs(u.query)
             chapter = qs.get("chapter", qs.get("q", [""]))[0]
+            topic = qs.get("topic", [""])[0] or None
             try:
                 from . import concept_sheet
-                self._json(concept_sheet.build(chapter),
+                self._json(concept_sheet.build(chapter, topic),
                            cache_control="private, max-age=300")
             except Exception as e:
                 self._json({"chapter": chapter, "covered": False,

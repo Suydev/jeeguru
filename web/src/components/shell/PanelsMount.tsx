@@ -140,6 +140,7 @@ export default function PanelsMount(props: PanelsMountProps) {
         target={props.conceptSheetTarget}
         onOpenPage={props.onOpenSheetPage}
         onPracticeChapter={props.onPracticeChapter}
+        onAttemptPyq={props.onAttemptPyq}
       />
 
       <PastChatsSheet

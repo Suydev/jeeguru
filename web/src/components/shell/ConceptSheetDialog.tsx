@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { ArrowLeft, ArrowRight, BookMarked, Bookmark, BookmarkCheck, Check, ChevronDown, ExternalLink, Search, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, BookMarked, Bookmark, BookmarkCheck, Check, ChevronDown, ChevronRight, ExternalLink, Search, X } from 'lucide-react'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
 import {
@@ -210,17 +210,39 @@ function conceptSheetPlainText(sheet: ConceptSheet): string {
   return lines.join('\n')
 }
 
+const EXAM_LABELS: Record<string, string> = {
+  'jee-main': 'JEE Main',
+  'jee-advanced': 'JEE Advanced',
+}
+
+function examLabel(exam: string): string {
+  return EXAM_LABELS[exam] ?? exam.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
+}
+
+function typeLabel(type: string): string {
+  return type ? type.charAt(0).toUpperCase() + type.slice(1) : ''
+}
+
 function NoteCard({
   sheet,
   onOpenPage,
   links,
+  onOpenPyq,
 }: {
   sheet: ConceptSheet
   onOpenPage?: (file: string, page: number) => void
   links?: NoteLinks | null
+  /** Topic sheets only: practise the linked PYQs, opened at the tap. */
+  onOpenPyq?: (qids: string[], startIndex: number, title: string) => void
 }) {
   const pageSource = new Map(sheet.sources.map((s) => [s.page, s]))
-  const crumb = [sheet.subject, sheet.topic].filter(Boolean).join(' · ')
+  // A topic sheet leads with its topic; the chapter sits in the crumb.
+  const crumb = sheet.isTopicSheet
+    ? [sheet.subject, sheet.chapter].filter(Boolean).join(' · ')
+    : [sheet.subject, sheet.topic].filter(Boolean).join(' · ')
+  const heading = sheet.isTopicSheet
+    ? sheet.topic || sheet.title || sheet.chapter
+    : sheet.chapter || sheet.title
   const primary = links?.syllabus?.[0]
   // Sections are numbered in the order they render, so a sheet missing
   // one never shows a skipped number. The jump bar names the same
@@ -228,16 +250,19 @@ function NoteCard({
   const hasFormulas = sheet.formulas.length > 0
   const hasPatterns = (sheet.patterns ?? []).length > 0
   const hasRemember = (sheet.remember ?? []).length > 0
+  const hasPyqs = sheet.pyqs !== undefined
   let sec = 0
   const nConcept = ++sec
   const nFormulas = hasFormulas ? ++sec : 0
   const nPatterns = hasPatterns ? ++sec : 0
   const nRemember = hasRemember ? ++sec : 0
+  const nPyqs = hasPyqs ? ++sec : 0
   const jumpTargets = [
     { id: 'cs-sec-concept', label: 'Concept' },
     ...(hasFormulas ? [{ id: 'cs-sec-formulas', label: 'Formulas' }] : []),
     ...(hasPatterns ? [{ id: 'cs-sec-patterns', label: 'Patterns' }] : []),
     ...(hasRemember ? [{ id: 'cs-sec-remember', label: 'Remember' }] : []),
+    ...(hasPyqs && (sheet.pyqs ?? []).length > 0 ? [{ id: 'cs-sec-pyqs', label: 'PYQs' }] : []),
   ]
   const jumpTo = (id: string) => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -272,9 +297,11 @@ function NoteCard({
         </span>
       </div>
       {crumb && <p className="mt-3 text-meta font-sans text-ink-2">{crumb}</p>}
-      <h2 className="mt-1 text-2xl font-bold text-foreground">{sheet.chapter || sheet.title}</h2>
+      <h2 className="mt-1 text-2xl font-bold text-foreground">{heading}</h2>
       {sheet.title && sheet.title !== sheet.chapter && sheet.title !== sheet.topic && (
-        <p className="mt-1 font-serif text-[17px] text-ink-2 italic">{sheet.title}</p>
+        <p className="mt-1 font-serif text-[17px] text-ink-2 italic">
+          <RichText text={sheet.title} />
+        </p>
       )}
 
       <nav
@@ -456,6 +483,48 @@ function NoteCard({
         </section>
       )}
 
+      {hasPyqs && (
+        <section id="cs-sec-pyqs" className="mt-7 scroll-mt-24">
+          <HandHeading n={nPyqs}>Linked PYQs</HandHeading>
+          {(sheet.pyqs ?? []).length === 0 ? (
+            <p className="mt-2.5 font-serif text-[15.5px] leading-snug text-ink-2">
+              No past-paper questions in the bank for this topic yet.
+            </p>
+          ) : (
+            <>
+              <p className="mt-2 text-meta font-sans text-ink-2">
+                {sheet.pyqs!.length} past-paper questions on this topic — tap one to practise it.
+              </p>
+              <ul className="mt-2.5 divide-y divide-border overflow-hidden rounded-xl border border-border-strong">
+                {sheet.pyqs!.map((q, i) => (
+                  <li key={q.qid}>
+                    <button
+                      type="button"
+                      disabled={!onOpenPyq}
+                      onClick={() =>
+                        onOpenPyq?.(
+                          sheet.pyqs!.map((x) => x.qid),
+                          i,
+                          `${sheet.chapter} · ${sheet.topic}`,
+                        )
+                      }
+                      className="flex min-h-11 w-full items-center gap-3 px-3.5 py-2.5 text-left transition-colors duration-state hover:bg-raised disabled:opacity-60"
+                    >
+                      <span className="font-serif text-[15.5px] font-semibold text-foreground">
+                        {examLabel(q.exam)}
+                        {q.year ? ` ${q.year}` : ''}
+                      </span>
+                      <span className="text-meta font-sans text-ink-2">{typeLabel(q.type)}</span>
+                      <ArrowRight className="ml-auto size-4 shrink-0 text-ink-3" />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </section>
+      )}
+
       <footer className="mt-6 border-t border-border pt-3">
         <p className="text-meta font-sans text-ink-2">
           Read from the chapter's own pages — every formula and move traces to a page. Tap a page
@@ -514,6 +583,77 @@ function LegacySheet({ sheet }: { sheet: ConceptSheet }) {
   )
 }
 
+/** A topic-split chapter's landing view: the chapter's own topics, each
+ * with its real counts and its linked-PYQ count. Tapping one opens that
+ * topic's sheet. */
+function ChapterTopics({
+  sheet,
+  onOpenTopic,
+}: {
+  sheet: ConceptSheet
+  onOpenTopic: (name: string) => void
+}) {
+  const crumb = [sheet.subject, sheet.topic].filter(Boolean).join(' · ')
+  return (
+    <article
+      className="min-w-0 rounded-2xl border border-border-strong bg-panel p-5 shadow-overlay sm:p-6"
+      data-testid="concept-topics"
+    >
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="rounded-full border border-border-strong px-2.5 py-1 text-[11px] font-semibold tracking-wide text-ink-2 uppercase">
+          ◎ Concept note
+        </span>
+        {sheet.thin && (
+          <span className="text-[11px] font-sans text-ink-2 italic">mostly worked examples</span>
+        )}
+      </div>
+      {crumb && <p className="mt-3 text-meta font-sans text-ink-2">{crumb}</p>}
+      <h2 className="mt-1 text-2xl font-bold text-foreground">{sheet.chapter || sheet.title}</h2>
+      {sheet.title && sheet.title !== sheet.chapter && sheet.title !== sheet.topic && (
+        <p className="mt-1 font-serif text-[17px] text-ink-2 italic">
+          <RichText text={sheet.title} />
+        </p>
+      )}
+      <p className="mt-4 text-meta font-sans font-semibold tracking-wider text-ink-2 uppercase">
+        Topics in this chapter
+      </p>
+      <ul className="mt-2 divide-y divide-border overflow-hidden rounded-xl border border-border-strong">
+        {(sheet.topics ?? []).map((t) => (
+          <li key={t.name}>
+            <button
+              type="button"
+              onClick={() => onOpenTopic(t.name)}
+              className="flex w-full items-start gap-3 p-3.5 text-left transition-colors duration-state hover:bg-raised"
+            >
+              <span className="min-w-0 flex-1">
+                <span className="block text-ui font-medium text-foreground">{t.name}</span>
+                {t.title && t.title !== t.name && (
+                  <span className="mt-0.5 block font-serif text-[15px] text-ink-2 italic">
+                    <RichText text={t.title} />
+                  </span>
+                )}
+                <span className="mt-1 block text-meta text-ink-3">
+                  {t.counts.formulas} formulas · {t.counts.patterns} patterns ·{' '}
+                  {t.counts.remember} traps
+                  {t.pyqCount > 0 ? ` · ${t.pyqCount} PYQs` : ''}
+                </span>
+              </span>
+              <ChevronRight className="mt-1 size-4 shrink-0 text-ink-3" />
+            </button>
+          </li>
+        ))}
+      </ul>
+      <footer className="mt-6 border-t border-border pt-3">
+        <p className="text-meta font-sans text-ink-2">
+          Each topic's sheet is read from this chapter's own pages — every formula and move
+          traces to a page.
+        </p>
+        {sheet.gap && <p className="mt-1.5 text-meta font-sans text-ink-2 italic">{sheet.gap}</p>}
+      </footer>
+    </article>
+  )
+}
+
 /** Where the dialog should land when opened from another surface. */
 export interface ConceptSheetTarget {
   /** Open this notes file's sheet directly (command palette). */
@@ -536,6 +676,9 @@ export interface ConceptSheetDialogProps {
   onOpenPage?: (file: string, page: number) => void
   /** Start the chapter drill for a note's bank chapter. */
   onPracticeChapter?: (bankChapter: string, bankSubject: string) => void
+  /** Practise a topic sheet's linked PYQs: the topic's question queue,
+   * opened at the tapped question (the drill's attempt session). */
+  onAttemptPyq?: (qids: string[], startIndex: number, title?: string) => void
 }
 
 /** Library group order: the corpus's main subject first, then the
@@ -560,6 +703,7 @@ export function ConceptSheetDialog({
   onChapterRequestConsumed,
   onOpenPage,
   onPracticeChapter,
+  onAttemptPyq,
 }: ConceptSheetDialogProps) {
   const [index, setIndex] = useState<ConceptSheetIndexRow[] | null>(null)
   const [indexError, setIndexError] = useState('')
@@ -568,6 +712,11 @@ export function ConceptSheetDialog({
   const [bankFilter, setBankFilter] = useState<string | null>(null)
   const [sheet, setSheet] = useState<ConceptSheet | null>(null)
   const [sheetFile, setSheetFile] = useState<string | null>(null)
+  // Topic-split chapters: the open topic's own sheet payload (the
+  // chapter payload in `sheet` stays loaded behind it, so going back to
+  // the topic list costs no refetch).
+  const [topicSheet, setTopicSheet] = useState<ConceptSheet | null>(null)
+  const [topicBusy, setTopicBusy] = useState(false)
   const [savedList, setSavedList] = useState<SavedConceptSheet[]>([])
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -616,6 +765,8 @@ export function ConceptSheetDialog({
 
   const openRow = async (row: ConceptSheetIndexRow) => {
     setError('')
+    setTopicSheet(null)
+    setTopicBusy(false)
     const saved = savedByFile.get(row.file) ?? readSavedConceptSheet(row.file)
     if (saved?.sheet) {
       setSheet(saved.sheet)
@@ -638,8 +789,38 @@ export function ConceptSheetDialog({
   const openEntry = (entry: SavedConceptSheet) => {
     if (!entry.sheet) return
     setError('')
+    setTopicSheet(null)
+    setTopicBusy(false)
     setSheet(entry.sheet)
     setSheetFile(entryFile(entry))
+  }
+
+  const openTopic = async (name: string) => {
+    if (!sheetFile) return
+    setError('')
+    setTopicBusy(true)
+    try {
+      const payload = await fetchConceptSheet(sheetFile, name)
+      if (payload.covered) setTopicSheet(payload)
+      else setError(payload.gap || 'That topic sheet could not be opened.')
+    } catch {
+      setError('That topic sheet could not be opened.')
+    } finally {
+      setTopicBusy(false)
+    }
+  }
+
+  const backToTopics = () => {
+    setTopicSheet(null)
+    setTopicBusy(false)
+    setError('')
+  }
+
+  // A linked-PYQ tap: close the sheets dialog, then hand the topic's
+  // queue to the attempt session (the same machinery as every drill).
+  const openPyq = (qids: string[], startIndex: number, title: string) => {
+    onOpenChange(false)
+    onAttemptPyq?.(qids, startIndex, title)
   }
 
   // Consume an open-target once per distinct object: another surface
@@ -700,6 +881,8 @@ export function ConceptSheetDialog({
   const backToLibrary = () => {
     setSheet(null)
     setSheetFile(null)
+    setTopicSheet(null)
+    setTopicBusy(false)
     setError('')
   }
 
@@ -777,15 +960,20 @@ export function ConceptSheetDialog({
       gap: false,
     }))
     entries.sort((a, b) => orderOf(a.subject) - orderOf(b.subject))
-    // Chemistry honesty: the notes library holds no Chemistry notes, so
-    // no sheet can be grounded in them. Show the empty group in place
-    // (unfiltered library only) instead of leaving the absence to a
-    // footer line at the bottom of a long scroll.
-    if (!query.trim() && !bankFilter && index && !groups.has('Chemistry')) {
-      const gapEntry = { subject: 'Chemistry', rows: [] as ConceptSheetIndexRow[], gap: true }
-      const at = entries.findIndex((e) => orderOf(e.subject) > orderOf('Chemistry'))
-      if (at < 0) entries.push(gapEntry)
-      else entries.splice(at, 0, gapEntry)
+    // Honest empty groups: the notes library holds no Chemistry notes
+    // yet, and its only "Mathematics" files are the maths toolkit inside
+    // the Physics course (shelved under Physics) — so both subjects show
+    // an empty group in place (unfiltered library only) instead of the
+    // absence being left to a footer line at the bottom of a long
+    // scroll. Real sheets for both arrive with the new notes pack.
+    if (!query.trim() && !bankFilter && index) {
+      for (const missing of ['Chemistry', 'Mathematics']) {
+        if (groups.has(missing)) continue
+        const gapEntry = { subject: missing, rows: [] as ConceptSheetIndexRow[], gap: true }
+        const at = entries.findIndex((e) => orderOf(e.subject) > orderOf(missing))
+        if (at < 0) entries.push(gapEntry)
+        else entries.splice(at, 0, gapEntry)
+      }
     }
     return entries
   }, [visibleRows, highYieldFirst, query, bankFilter, index])
@@ -796,6 +984,16 @@ export function ConceptSheetDialog({
   const nextRow =
     rowIndex >= 0 && index && rowIndex < index.length - 1 ? index[rowIndex + 1] : null
   const isSaved = sheetFile ? savedByFile.has(sheetFile) : false
+  const topicSummaries = sheet?.topics ?? []
+  const topicIndex = topicSheet
+    ? topicSummaries.findIndex((t) => t.name === topicSheet.topic)
+    : -1
+  const prevTopic = topicIndex > 0 ? topicSummaries[topicIndex - 1] : null
+  const nextTopic =
+    topicIndex >= 0 && topicIndex < topicSummaries.length - 1
+      ? topicSummaries[topicIndex + 1]
+      : null
+  const inTopics = !topicSheet && topicSummaries.length > 0
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -815,13 +1013,13 @@ export function ConceptSheetDialog({
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
-                onClick={backToLibrary}
+                onClick={topicSheet ? backToTopics : backToLibrary}
                 className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-border-interactive px-3 text-ui text-foreground transition-colors duration-state hover:bg-raised"
               >
-                <ArrowLeft className="size-4" /> All chapters
+                <ArrowLeft className="size-4" /> {topicSheet ? 'Topics' : 'All chapters'}
               </button>
               <span className="flex-1" />
-              {sheet && sheetFile && (
+              {sheet && sheetFile && !topicSheet && !inTopics && (
                 <button
                   type="button"
                   onClick={toggleSave}
@@ -839,7 +1037,7 @@ export function ConceptSheetDialog({
                   )}
                 </button>
               )}
-              {sheet && currentRow && (
+              {sheet && currentRow && !topicSheet && (
                 <NotebookBookmarkButton
                   label="Bookmark"
                   item={{
@@ -873,9 +1071,54 @@ export function ConceptSheetDialog({
                 {sheet.gap}
               </p>
             )}
-            {sheet && sheet.covered && (
+            {topicBusy && <p className="text-ui text-ink-2">Opening…</p>}
+            {topicSheet && sheet && (
               <>
-                {(sheet.core ?? []).length > 0 ? (
+                <NoteCard
+                  sheet={topicSheet}
+                  onOpenPage={onOpenPage}
+                  links={
+                    currentRow
+                      ? { syllabus: currentRow.syllabus, topIdeas: currentRow.topIdeas }
+                      : null
+                  }
+                  onOpenPyq={onAttemptPyq ? openPyq : undefined}
+                />
+                {(prevTopic || nextTopic) && (
+                  <div className="flex items-center gap-2 pt-1">
+                    {prevTopic ? (
+                      <button
+                        type="button"
+                        onClick={() => void openTopic(prevTopic.name)}
+                        className="inline-flex min-h-11 flex-1 items-center gap-1.5 rounded-lg border border-border-interactive px-3 text-ui text-foreground transition-colors duration-state hover:bg-raised"
+                      >
+                        <ArrowLeft className="size-4 shrink-0" />
+                        <span className="truncate">{prevTopic.name}</span>
+                      </button>
+                    ) : (
+                      <span className="flex-1" />
+                    )}
+                    {nextTopic ? (
+                      <button
+                        type="button"
+                        onClick={() => void openTopic(nextTopic.name)}
+                        className="inline-flex min-h-11 flex-1 items-center justify-end gap-1.5 rounded-lg border border-border-interactive px-3 text-ui text-foreground transition-colors duration-state hover:bg-raised"
+                      >
+                        <span className="truncate">{nextTopic.name}</span>
+                        <ArrowRight className="size-4 shrink-0" />
+                      </button>
+                    ) : (
+                      <span className="flex-1" />
+                    )}
+                  </div>
+                )}
+              </>
+            )}
+            {!topicSheet && sheet && sheet.covered && (
+              <>
+                {topicSummaries.length > 0 ? (
+                  <ChapterTopics sheet={sheet} onOpenTopic={(name) => void openTopic(name)} />
+                ) : (sheet.core ?? []).length > 0 ? (
                   <NoteCard
                     sheet={sheet}
                     onOpenPage={onOpenPage}
@@ -1024,7 +1267,7 @@ export function ConceptSheetDialog({
               <div className="rounded-xl border border-border bg-panel p-4">
                 <p className="text-ui text-ink-2">
                   {query.trim()
-                    ? `No concept note matches “${query.trim()}”. The library covers the Physics and Mathematics chapters in your notes.`
+                    ? `No concept note matches “${query.trim()}”. The library covers the Physics chapters in your notes.`
                     : 'No chapters to show.'}
                 </p>
                 {(query.trim() || bankFilter) && (
@@ -1050,9 +1293,9 @@ export function ConceptSheetDialog({
                 {gap ? (
                   <div className="rounded-xl border border-border bg-panel p-4">
                     <p className="text-ui text-ink-2">
-                      No Chemistry sheets yet — sheets are written only from your own notes,
-                      and your notes library has no Chemistry notes, so there is nothing
-                      honest to show here.
+                      {subject === 'Mathematics'
+                        ? 'No Mathematics sheets yet — the maths inside your Physics notes is the toolkit Physics runs on, so those chapters are shelved under Physics above. Full Mathematics chapter sheets arrive with your new notes pack.'
+                        : 'No Chemistry sheets yet — sheets are written only from your own notes, and your notes library has no Chemistry notes, so there is nothing honest to show here.'}
                     </p>
                   </div>
                 ) : (
@@ -1078,7 +1321,9 @@ export function ConceptSheetDialog({
                             )}
                             <span className="mt-1 block text-meta text-ink-3">
                               {row.covered
-                                ? `${row.counts.formulas} formulas · ${row.counts.patterns} patterns · ${row.counts.remember} traps`
+                                ? `${
+                                    row.topicCount > 0 ? `${row.topicCount} topics · ` : ''
+                                  }${row.counts.formulas} formulas · ${row.counts.patterns} patterns · ${row.counts.remember} traps`
                                 : 'Concept note not authored yet'}
                               {row.thin ? ' · mostly worked examples' : ''}
                             </span>
@@ -1109,8 +1354,8 @@ export function ConceptSheetDialog({
 
             {index && (
               <p className="text-meta text-ink-3">
-                Concept notes are read from your own notes library — currently Physics and
-                Mathematics.
+                Concept notes are read from your own notes library — currently Physics.
+                Chemistry and Mathematics sheets arrive with your new notes pack.
               </p>
             )}
           </div>

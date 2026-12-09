@@ -490,6 +490,12 @@ export interface TopicRow {
   topic: string
   subject: string
 }
+export interface ConceptTopicSummary {
+  name: string
+  title: string
+  counts: { core: number; formulas: number; patterns: number; remember: number }
+  pyqCount: number
+}
 export interface ConceptSheet {
   chapter: string
   covered: boolean
@@ -510,14 +516,25 @@ export interface ConceptSheet {
   patterns?: { pattern: string; move: string; page: number | null }[]
   remember?: string[]
   thin?: boolean
+  /** Topic-split chapters: the chapter payload lists its topic sheets;
+   * the reader opens into the topic list instead of one long sheet. */
+  topics?: ConceptTopicSummary[]
+  /** Topic sheet payloads only: the bank questions linked to this topic
+   * (present, possibly empty, on every topic sheet; absent on chapter
+   * sheets). */
+  pyqs?: { qid: string; exam: string; year: number | null; type: string }[]
+  bankTopic?: string | null
+  isTopicSheet?: boolean
+  chapterFile?: string
 }
 export async function fetchTopics(signal?: AbortSignal): Promise<TopicRow[]> {
   const res = await fetch('/api/topics?kind=notes', { signal })
   if (!res.ok) throw new Error('chapters unavailable')
   return (await res.json()) as TopicRow[]
 }
-export async function fetchConceptSheet(chapter: string, signal?: AbortSignal): Promise<ConceptSheet> {
-  const res = await fetch(`/api/concept-sheet?chapter=${encodeURIComponent(chapter)}`, { signal })
+export async function fetchConceptSheet(chapter: string, topic?: string, signal?: AbortSignal): Promise<ConceptSheet> {
+  const q = topic ? `&topic=${encodeURIComponent(topic)}` : ''
+  const res = await fetch(`/api/concept-sheet?chapter=${encodeURIComponent(chapter)}${q}`, { signal })
   if (!res.ok) throw new Error('concept sheet unavailable')
   return (await res.json()) as ConceptSheet
 }
@@ -536,6 +553,10 @@ export interface ConceptSheetIndexRow {
   topIdeas: { idea: string; times: number; years: string }[]
   bankChapter: string | null
   bankSubject: string | null
+  /** Topic-split chapters: how many topic sheets the chapter opens into
+   * (0 = the chapter still reads as one sheet). */
+  topicCount: number
+  topics: ConceptTopicSummary[]
   searchText: string
 }
 export async function fetchConceptSheetIndex(signal?: AbortSignal): Promise<ConceptSheetIndexRow[]> {

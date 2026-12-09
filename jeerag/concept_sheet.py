@@ -18,6 +18,7 @@ from . import retrieve
 
 _DATA: dict[str, dict[str, Any]] | None = None
 _LINKS: dict[str, dict[str, Any]] | None = None
+_TOPICS: dict[str, dict[str, Any]] | None = None
 _INDEX: list[dict[str, Any]] | None = None
 
 
@@ -51,6 +52,62 @@ def _load_links() -> dict[str, dict[str, Any]]:
     return _LINKS
 
 
+def _load_topics() -> dict[str, dict[str, Any]]:
+    """Topic-level sheets (``concept_topics.json``): a chapter's sheet
+    broken into its own topics, each authored from the same notes pages
+    with the same page-traced discipline. Keyed by notes file, exactly
+    like ``concept_notes.json``; a chapter with no entry simply has no
+    topic split yet and keeps its chapter-level sheet."""
+    global _TOPICS
+    if _TOPICS is None:
+        path = Path(__file__).with_name("concept_topics.json")
+        try:
+            raw = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            raw = {}
+        _TOPICS = {str(k): v for k, v in raw.items()
+                   if isinstance(v, dict) and isinstance(v.get("topics"), list)}
+    return _TOPICS
+
+
+def _entry_counts(entry: dict[str, Any]) -> dict[str, int]:
+    return {"core": len(entry.get("core", [])),
+            "formulas": len(entry.get("formulas", [])),
+            "patterns": len(entry.get("patterns", [])),
+            "remember": len(entry.get("remember", []))}
+
+
+def _topic_pyqs(link: dict[str, Any], topic_entry: dict[str, Any]) -> list[dict[str, Any]]:
+    """The bank questions linked to one topic sheet: the chapter's
+    verified bank join (concept_links) plus the topic's bank topic tag.
+    No bank topic, or no bank chapter — no links, honestly empty."""
+    bank_topic = str(topic_entry.get("bankTopic") or "").strip()
+    bank_chapter = str(link.get("bankChapter") or "").strip()
+    bank_subject = str(link.get("bankSubject") or "").strip()
+    if not bank_topic or not bank_chapter or not bank_subject:
+        return []
+    from . import pyq_drill
+    return pyq_drill.list_topic_questions(
+        bank_subject, bank_chapter, bank_topic, retrieve.db_path())
+
+
+def _topic_summaries(file: str, link: dict[str, Any]) -> list[dict[str, Any]] | None:
+    """Topic list for one notes file, or None when the chapter has no
+    topic split. Counts are the topics' real contents; pyqCount is the
+    live bank count for the topic's tag triple."""
+    data = _load_topics().get(file)
+    if not data:
+        return None
+    out = []
+    for entry in data["topics"]:
+        if not isinstance(entry, dict) or not entry.get("name"):
+            continue
+        out.append({"name": entry["name"], "title": entry.get("title", ""),
+                    "counts": _entry_counts(entry),
+                    "pyqCount": len(_topic_pyqs(link, entry))})
+    return out or None
+
+
 def index() -> list[dict[str, Any]]:
     """The concept-sheet library: one row per notes file, in notes order.
 
@@ -81,6 +138,15 @@ def index() -> list[dict[str, Any]]:
                     str(note.get("topic", ""))]
             hay += [str(f.get("label", "")) for f in note.get("formulas", [])]
             hay += [str(p.get("pattern", "")) for p in note.get("patterns", [])]
+        summaries = _topic_summaries(file, link) if note else None
+        if summaries:
+            # The chapter's content now lives in its topic sheets: the
+            # library counts are the topics' real totals, so the card
+            # never quotes numbers the chapter no longer holds.
+            counts = {key: sum(s["counts"][key] for s in summaries)
+                      for key in counts}
+            hay += [s["name"] for s in summaries]
+            hay += [s["title"] for s in summaries]
         hay += [str(link.get("bankChapter", ""))]
         hay += [str(s.get("name", "")) for s in link.get("syllabus", [])]
         try:
@@ -101,6 +167,8 @@ def index() -> list[dict[str, Any]]:
             "topIdeas": link.get("topIdeas", []),
             "bankChapter": link.get("bankChapter"),
             "bankSubject": link.get("bankSubject"),
+            "topicCount": len(summaries) if summaries else 0,
+            "topics": summaries or [],
             "searchText": " ".join(hay).lower(),
         })
     rows.sort(key=lambda r: r["chapterNo"])
@@ -137,7 +205,74 @@ def _gap(chapter: str, reason: str) -> dict:
             "gap": reason, "cached": False}
 
 
-def build(chapter: str) -> dict:
+def _shape_payload(entry: dict[str, Any], file: str, *, chapter: str,
+                   given: str, find: str, subject: str, topic: str,
+                   title: str, thin: bool, gap: str) -> dict:
+    """The NoteCard payload for one authored entry (a whole chapter's
+    note, or one topic's sheet) — identical shaping for both, so a topic
+    sheet renders exactly like the chapter sheets students know."""
+    cited: list[int] = []
+    for group in (entry.get("core", []), entry.get("formulas", []), entry.get("patterns", [])):
+        for item in group:
+            page = item.get("page")
+            if isinstance(page, int) and page not in cited:
+                cited.append(page)
+    cited.sort()
+    sources = [{"n": i + 1, "file": file, "page": p,
+                "url": f"/pdfpage/{quote(file, safe='')}/{p}.png"}
+               for i, p in enumerate(cited)]
+    source_n = {p: i + 1 for i, p in enumerate(cited)}
+    formulas = [{"tex": f["tex"], "label": f.get("label", ""), "source": source_n.get(f.get("page"), 1)}
+                for f in entry.get("formulas", [])]
+    symbols: dict[str, str] = {}
+    for f in entry.get("formulas", []):
+        for k, v in (f.get("symbols") or {}).items():
+            symbols.setdefault(k, v)
+    core = [{"text": c["text"], "marks": c.get("marks", []), "page": c.get("page")}
+            for c in entry.get("core", [])]
+    concepts = [{"text": c["text"], "source": source_n.get(c.get("page"), 1)} for c in entry.get("core", [])]
+    return {"chapter": chapter, "covered": True, "given": given, "find": find,
+            "sources": sources, "formulas": formulas,
+            "symbols": [{"symbol": k, "meaning": v} for k, v in symbols.items()],
+            "concepts": concepts, "core": core,
+            "callout": entry.get("callout"),
+            "patterns": [{"pattern": p["pattern"], "move": p["move"], "page": p.get("page")}
+                         for p in entry.get("patterns", [])],
+            "remember": list(entry.get("remember", [])),
+            "subject": subject, "topic": topic, "title": title,
+            "thin": thin, "gap": gap, "cached": False}
+
+
+def _topic_payload(note: dict[str, Any], file: str, topic_name: str) -> dict:
+    """One topic's sheet for a chapter that has a topic split."""
+    data = _load_topics().get(file) or {}
+    wanted = _norm(topic_name)
+    entry = next((t for t in data.get("topics", [])
+                  if isinstance(t, dict) and _norm(t.get("name", "")) == wanted), None)
+    chapter = str(note.get("chapter", ""))
+    if entry is None:
+        return _gap(chapter, f"These notes do not split {chapter} into a topic "
+                             f"called {topic_name}.")
+    link = _load_links().get(file, {})
+    payload = _shape_payload(
+        entry, file,
+        chapter=chapter,
+        given=f"{note.get('subject', '')} · {chapter}",
+        find=str(entry.get("title", "")),
+        subject=str(note.get("subject", "")),
+        topic=str(entry.get("name", "")),
+        title=str(entry.get("title", "")),
+        thin=bool(note.get("thin")),
+        gap=("This chapter's notes are mostly worked examples; the note keeps only what the pages state plainly."
+             if note.get("thin") else ""))
+    payload["isTopicSheet"] = True
+    payload["chapterFile"] = file
+    payload["bankTopic"] = entry.get("bankTopic")
+    payload["pyqs"] = _topic_pyqs(link, entry)
+    return payload
+
+
+def build(chapter: str, topic: str | None = None) -> dict:
     chapter = str(chapter or "").strip()
     if not chapter:
         return _gap("", "Choose a chapter to open its concept sheet.")
@@ -150,38 +285,20 @@ def build(chapter: str) -> dict:
         return _gap(label, f"The {label} notes are indexed, but their concept note has not been authored yet. "
                            "Nothing was reconstructed without reading the pages.")
     file = str(row.get("file", ""))
-    cited: list[int] = []
-    for group in (note.get("core", []), note.get("formulas", []), note.get("patterns", [])):
-        for item in group:
-            page = item.get("page")
-            if isinstance(page, int) and page not in cited:
-                cited.append(page)
-    cited.sort()
-    sources = [{"n": i + 1, "file": file, "page": p,
-                "url": f"/pdfpage/{quote(file, safe='')}/{p}.png"}
-               for i, p in enumerate(cited)]
-    source_n = {p: i + 1 for i, p in enumerate(cited)}
-    formulas = [{"tex": f["tex"], "label": f.get("label", ""), "source": source_n.get(f.get("page"), 1)}
-                for f in note.get("formulas", [])]
-    symbols: dict[str, str] = {}
-    for f in note.get("formulas", []):
-        for k, v in (f.get("symbols") or {}).items():
-            symbols.setdefault(k, v)
-    core = [{"text": c["text"], "marks": c.get("marks", []), "page": c.get("page")}
-            for c in note.get("core", [])]
-    concepts = [{"text": c["text"], "source": source_n.get(c.get("page"), 1)} for c in note.get("core", [])]
+    if topic:
+        return _topic_payload(note, file, str(topic).strip())
     gap = ("This chapter's notes are mostly worked examples; the note keeps only what the pages state plainly."
            if note.get("thin") else "")
-    return {"chapter": note.get("chapter", label), "covered": True,
-            "given": f"{note.get('subject', '')} · {note.get('chapter', label)}",
-            "find": note.get("title", ""),
-            "sources": sources, "formulas": formulas,
-            "symbols": [{"symbol": k, "meaning": v} for k, v in symbols.items()],
-            "concepts": concepts, "core": core,
-            "callout": note.get("callout"),
-            "patterns": [{"pattern": p["pattern"], "move": p["move"], "page": p.get("page")}
-                         for p in note.get("patterns", [])],
-            "remember": list(note.get("remember", [])),
-            "subject": note.get("subject", ""), "topic": note.get("topic", ""),
-            "title": note.get("title", ""), "thin": bool(note.get("thin")),
-            "gap": gap, "cached": False}
+    payload = _shape_payload(
+        note, file,
+        chapter=note.get("chapter", label),
+        given=f"{note.get('subject', '')} · {note.get('chapter', label)}",
+        find=note.get("title", ""),
+        subject=note.get("subject", ""), topic=note.get("topic", ""),
+        title=note.get("title", ""), thin=bool(note.get("thin")), gap=gap)
+    summaries = _topic_summaries(file, _load_links().get(file, {}))
+    if summaries:
+        # The chapter opens into its topics; the chapter-level fields
+        # stay populated for the surfaces that still read them.
+        payload["topics"] = summaries
+    return payload

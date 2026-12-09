@@ -524,6 +524,31 @@ def get_drill(request: Mapping[str, Any] | None = None, db_path: Path | str | No
     return payload
 
 
+def list_topic_questions(subject: str, chapter: str, topic: str,
+                         db_path: Path | str | None = None) -> list[dict[str, Any]]:
+    """Scored bank questions for one (subject, chapter, topic) tag triple,
+    newest first — the concept sheet's linked-PYQ list. Same scored rule
+    as get_drill (gap records and BONUS rows are not drillable, so they
+    are not linked either). Tag matching is case-insensitive: the bank
+    stores subjects lowercase ('physics') while the sheet links carry
+    display case ('Physics'); the topic itself is the bank's own string."""
+    con = sqlite3.connect(_path(db_path))
+    con.row_factory = sqlite3.Row
+    try:
+        rows = [dict(row) for row in con.execute(
+            "SELECT qid,exam,year,type,gap_flags,answer_text,answer_spec_json "
+            "FROM questions WHERE subject=? COLLATE NOCASE "
+            "AND chapter=? COLLATE NOCASE AND topic=? COLLATE NOCASE",
+            (subject, chapter, topic))]
+    finally:
+        con.close()
+    out = [{"qid": str(row["qid"]), "exam": row["exam"],
+            "year": row["year"], "type": row["type"]}
+           for row in rows if not _is_unscored(row)]
+    out.sort(key=lambda q: (-(q["year"] or 0), q["qid"]))
+    return out
+
+
 def _image_base() -> str:
     cfg = config.load()
     configured = cfg.get("PYQ_IMAGE_BASE_URL") or cfg.get("pyq_image_base_url")
