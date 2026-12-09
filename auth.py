@@ -516,7 +516,10 @@ def reset_password(req: Request):
 
 def change_password(req: Request):
     """POST /api/auth/change-password — logged-in only. The current
-    password is re-checked with Supabase before the new one is set."""
+    password is re-checked with Supabase before the new one is set.
+    Every OTHER session is then signed out (Suyash's decision,
+    2026-12-10), so a change — like a reset — locks out anyone who
+    knew the old password; the session doing the change stays in."""
     current = str(req.json.get("currentPassword") or "")
     new = str(req.json.get("newPassword") or "")
     unconfigured = _auth_configured_or_503()
@@ -546,6 +549,9 @@ def change_password(req: Request):
         except supabase_auth.SupabaseAuthUnavailable:
             return _response(503, {
                 "message": "Accounts are unavailable right now. Try again shortly."})
+        sid = req.cookies.get(SESSION_COOKIE)
+        con.execute("DELETE FROM sessions WHERE account_id = %s AND id <> %s",
+                    (account["id"], sid))
     return _response(200, {"ok": True, "message": "Password changed."})
 
 
