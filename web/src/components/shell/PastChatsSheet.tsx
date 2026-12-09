@@ -86,7 +86,7 @@ export function PastChatsSheet({
         onOpenChange(next)
       }}
     >
-      <SheetContent side="right" className="w-[86vw] sm:max-w-sm">
+      <SheetContent side="right" className="data-[side=right]:w-[86vw] sm:max-w-sm">
         <SheetHeader>
           <SheetTitle>Past chats</SheetTitle>
           <SheetDescription>
