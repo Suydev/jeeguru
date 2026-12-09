@@ -29,6 +29,15 @@ Bootstrap (cold start, before jeerag is imported):
 Diagram PNGs and the source PDFs are not bundled in v1: /diagrams/* and
 /pdfpage/* return jeerag's normal 404s, which the frontend handles
 gracefully (diagram chips open a page viewer with an error toast).
+
+TTS fast path: Vercel routes every request to this one entrypoint, so
+/api/tts.py never becomes its own function here. The split the voice
+study asked for is therefore done at this layer instead: POST /api/tts
+is served by the lightweight handler in api/tts.py (loaded by path —
+it imports only jeerag.speech and the cloud store), and the heavy
+bootstrap below (index copy, full jeerag.webapp import, warm-up search)
+runs lazily on the first NON-TTS request. A fresh instance whose first
+request is a Listen press never pays for the search stack.
 """
 import io
 import json
@@ -120,12 +129,6 @@ def _bootstrap() -> None:
     os.environ["JEERAG_CONFIG"] = str(_CONFIG_PATH)
 
 
-_bootstrap()
-
-from jeerag.webapp import Handler as _JeeragHandler  # noqa: E402
-from jeerag.webapp import SECURITY_HEADERS as _SECURITY_HEADERS  # noqa: E402
-
-
 def _warm_up() -> None:
     """Move one-time search setup off the first real request.
 
@@ -146,15 +149,62 @@ def _warm_up() -> None:
         print(f"jeerag warm-up skipped: {type(e).__name__}: {e}", file=sys.stderr)
 
 
-_warm_up()
+# --- lazy full-app bootstrap -------------------------------------------------
+# Importing jeerag.webapp pulls in the whole search stack, and _bootstrap
+# copies/downloads the ~22 MB index; both used to run at module import,
+# so even a bare Listen press on a fresh instance waited behind them.
+# They now run once, on the first non-TTS request (see the docstring).
+
+_full_ready = False
+_full_lock = threading.Lock()
+_Handler = None
+_SECURITY_HEADERS: list = []
 
 
-class _Handler(_JeeragHandler):
-    """jeerag's request handler with a deployment marker header."""
+def _ensure_full_app() -> None:
+    global _full_ready, _Handler, _SECURITY_HEADERS
+    if _full_ready:
+        return
+    with _full_lock:
+        if _full_ready:
+            return
+        _bootstrap()
+        from jeerag.webapp import Handler as _JeeragHandler
+        from jeerag.webapp import SECURITY_HEADERS
 
-    def end_headers(self):
-        self.send_header("X-Jeerag-Adapter", "wsgi1")
-        super().end_headers()
+        class _H(_JeeragHandler):
+            """jeerag's request handler with a deployment marker header."""
+
+            def end_headers(self):
+                self.send_header("X-Jeerag-Adapter", "wsgi1")
+                super().end_headers()
+
+        _Handler = _H
+        _SECURITY_HEADERS = SECURITY_HEADERS
+        _warm_up()
+        _full_ready = True
+
+
+# --- the TTS fast path ---------------------------------------------------------
+
+_tts_app = None
+_tts_lock = threading.Lock()
+
+
+def _serve_tts(environ, start_response):
+    """POST /api/tts via api/tts.py's lightweight WSGI handler."""
+    global _tts_app
+    if _tts_app is None:
+        with _tts_lock:
+            if _tts_app is None:
+                import importlib.util
+
+                spec = importlib.util.spec_from_file_location(
+                    "jeerag_tts_lite", ROOT / "api" / "tts.py")
+                mod = importlib.util.module_from_spec(spec)
+                spec.loader.exec_module(mod)
+                _tts_app = mod.app
+    return _tts_app(environ, start_response)
 
 
 # ---------------------------------------------------------------------------
@@ -355,6 +405,9 @@ def _stream(conn, rest):
 
 def app(environ, start_response):
     """WSGI entrypoint Vercel loads from app.py."""
+    if environ.get("PATH_INFO") == "/api/tts":
+        return _serve_tts(environ, start_response)
+    _ensure_full_app()
     if environ.get("REQUEST_METHOD", "GET") in ("GET", "HEAD"):
         served = _serve_dist(environ, start_response)
         if served is not None:
