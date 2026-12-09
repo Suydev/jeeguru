@@ -2333,6 +2333,20 @@ class Handler(BaseHTTPRequestHandler):
             cache_key = answer_cache_key(
                 question, body.get("mode") or "auto", body.get("kind") or None)
             hit = _answer_cache_get(cache_key)
+            if hit is not None and walk_account:
+                # The first walk check above had no PYQs yet, so it could
+                # not see a walk that matches only by the PYQ this
+                # question resolves to (walked from a drill, re-asked
+                # here in different words). A matching walk still takes
+                # the live path — the stored answer was written without
+                # the walk's facts. First-turn asks have no history, so
+                # the raw question resolves exactly like retrieval's.
+                walk_context = _walk_context_for(
+                    self, body, question, pyq=_related_pyq(question),
+                    account_id=walk_account)
+                if walk_context:
+                    hit = None
+                    cache_key = None
             if hit is not None:
                 from .tracker import log_query
                 log_query(question, hit["ctx"].get("passages", []), "answer")
@@ -2399,9 +2413,13 @@ class Handler(BaseHTTPRequestHandler):
             # The note stays student-facing: no internal error class names.
             out["generation_failed"] = True
             out["note"] = "answer generation unavailable — passages only"
-        if cache_key and out.get("answer"):
+        if cache_key and not walk_context and out.get("answer"):
             # Cache the answer with the CHOSEN pyq set, so a hit replays
             # the same practice cards the original response carried.
+            # Never cache a walk-aware answer under the plain question
+            # key: the cache is shared across chats (and accounts on a
+            # warm instance), so a later ask without that walk would be
+            # served an answer that talks about a walk it never took.
             cache_ctx = {**res, "pyq": out["pyq"],
                          "pyq_candidates": out.get("pyq_candidates", pyq)}
             _answer_cache_put(cache_key, {"ctx": cache_ctx, "answer": out["answer"]})
@@ -2448,6 +2466,16 @@ class Handler(BaseHTTPRequestHandler):
             cache_key = answer_cache_key(
                 question, body.get("mode") or "auto", body.get("kind") or None)
             cache_hit = _answer_cache_get(cache_key)
+        if cache_hit is not None and walk_account:
+            # Same PYQ-only walk check as /api/answer: the first walk
+            # check had no PYQs yet, so a walk that matches only by the
+            # PYQ this question resolves to must still take the live path.
+            walk_context = _walk_context_for(
+                self, body, question, pyq=_related_pyq(question),
+                account_id=walk_account)
+            if walk_context:
+                cache_hit = None
+                cache_key = None
         # Open SSE before retrieval so the UI can report actual search stages.
         self.send_response(200)
         self.send_header("Content-Type", "text/event-stream")
@@ -2655,7 +2683,7 @@ class Handler(BaseHTTPRequestHandler):
             full = "".join(answer_parts)
             clean, chosen = parse_pyq_choice(full, pyq)
             chosen = _full_pyq_records(chosen)
-            if cache_key and stream_ok and clean.strip():
+            if cache_key and not walk_context and stream_ok and clean.strip():
                 cache_ctx = {**res, "pyq": chosen,
                              "pyq_candidates": pyq}
                 _answer_cache_put(cache_key, {"ctx": cache_ctx, "answer": clean})

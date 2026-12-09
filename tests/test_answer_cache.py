@@ -179,5 +179,130 @@ class RouteTests(unittest.TestCase):
         self.assertEqual(manager.chat.call_count, 1)  # no second generation
 
 
+class WalkCacheTests(unittest.TestCase):
+    """Walk memory beats the answer cache, in both directions.
+
+    A walk that matches only by the PYQ the question resolves to is
+    invisible to the first walk check (it runs before retrieval, with
+    no PYQs yet). The cache must still lose to it on a hit, and a
+    walk-aware answer must never be stored under the plain question
+    key — the cache is shared across chats and accounts on a warm
+    instance, so a later ask without that walk would be served an
+    answer about a walk it never took.
+    """
+
+    def setUp(self):
+        webapp._answer_cache_clear()
+
+    def tearDown(self):
+        webapp._answer_cache_clear()
+
+    def handler(self):
+        h = webapp.Handler.__new__(webapp.Handler)
+        h.json_calls = []
+        h._json = lambda obj, code=200, **kw: h.json_calls.append((obj, code, kw))
+        h.headers_sent = {}
+        h.send_response = Mock()
+        h.send_header = lambda k, v: h.headers_sent.update({k: v})
+        h.end_headers = Mock()
+        h.wfile = io.BytesIO()
+        return h
+
+    def run_patched(self, manager, related_side_effect, walk_state, fn):
+        """Like RouteTests.run_patched, plus walk + account mocks.
+
+        ``related_side_effect`` feeds _related_pyq call by call.
+        ``walk_state`` is {"walk": bool}: when True, a walk check that
+        carries PYQs matches (a walk on the resolved PYQ); a check
+        without PYQs never matches — the wording differs and the chat
+        differs, so only the PYQ ties the walk to this ask.
+        """
+        search = Mock(return_value=dict(RESULT))
+
+        def _walk(handler, body, question, pyq=None, account_id=None):
+            if walk_state.get("walk") and pyq:
+                return "WALK MEMORY: the student walked this PYQ."
+            return ""
+
+        with patch.object(webapp.config, "load", return_value=CFG), \
+             patch.object(webapp.advanced_retrieve, "advanced_search", search), \
+             patch.object(webapp, "_related_pyq",
+                          side_effect=related_side_effect), \
+             patch.object(webapp, "_silent_account_id",
+                          return_value="acct-1"), \
+             patch.object(webapp, "_walk_context_for", side_effect=_walk), \
+             patch("jeerag.tracker.log_query"), \
+             patch("jeerag.llm.manager.llm_manager", return_value=manager):
+            fn(search)
+
+    def test_answer_json_pyq_walk_bypasses_a_cache_hit(self):
+        manager = Mock()
+        manager.chat.side_effect = [iter(["First answer."]),
+                                    iter(["Walk-aware answer."])]
+        body = {"question": "What is limiting friction?",
+                "mode": "auto", "kind": None}
+        h1, h2 = self.handler(), self.handler()
+        walk_state = {"walk": True}
+
+        def go(search):
+            h1.answer_json(dict(body))  # fills the cache, no walk yet
+            h2.answer_json(dict(body))  # walk now matches, via PYQ only
+            self.assertEqual(search.call_count, 2)  # retrieved twice
+
+        # Call 1 retrieval: no PYQ. Call 2 recheck: the walked PYQ.
+        # Call 2 retrieval: no PYQ (the walk check already matched).
+        self.run_patched(manager, [[], [{"qid": "X"}], []], walk_state, go)
+        self.assertEqual(h1.json_calls[0][0]["answer"], "First answer.")
+        obj, _, kw = h2.json_calls[0]
+        self.assertEqual(obj["answer"], "Walk-aware answer.")
+        self.assertNotIn("headers", kw)  # no cache-hit header
+        self.assertEqual(manager.chat.call_count, 2)  # generated twice
+
+    def test_answer_json_walk_aware_answer_is_never_cached(self):
+        manager = Mock()
+        manager.chat.side_effect = [iter(["Walk-aware answer."]),
+                                    iter(["Fresh answer."])]
+        body = {"question": "What is limiting friction?",
+                "mode": "auto", "kind": None}
+        h1, h2 = self.handler(), self.handler()
+        walk_state = {"walk": True}
+        key = webapp.answer_cache_key("What is limiting friction?",
+                                      "auto", None)
+
+        def go(search):
+            h1.answer_json(dict(body))  # walk matches via PYQ
+            self.assertIsNone(webapp._answer_cache_get(key))
+            walk_state["walk"] = False  # the walk is gone for call 2
+            h2.answer_json(dict(body))
+            self.assertEqual(search.call_count, 2)  # retrieved twice
+
+        # Call 1 retrieval resolves the walked PYQ; call 2, none.
+        self.run_patched(manager, [[{"qid": "X"}], []], walk_state, go)
+        self.assertEqual(h1.json_calls[0][0]["answer"], "Walk-aware answer.")
+        self.assertEqual(h2.json_calls[0][0]["answer"], "Fresh answer.")
+        self.assertEqual(manager.chat.call_count, 2)  # generated twice
+
+    def test_chat_stream_pyq_walk_bypasses_a_cache_hit(self):
+        manager = Mock()
+        manager.chat.side_effect = [iter(["First answer."]),
+                                    iter(["Walk-aware answer."])]
+        body = {"question": "What is limiting friction?",
+                "mode": "auto", "kind": None}
+        h1, h2 = self.handler(), self.handler()
+        walk_state = {"walk": True}
+
+        def go(search):
+            h1.chat_stream(dict(body))  # fills the cache, no walk yet
+            h2.chat_stream(dict(body))  # walk now matches, via PYQ only
+            self.assertEqual(search.call_count, 2)  # retrieved twice
+
+        self.run_patched(manager, [[], [{"qid": "X"}], []], walk_state, go)
+        self.assertNotIn("X-Jeerag-Cache", h2.headers_sent)
+        stream = h2.wfile.getvalue().decode()
+        self.assertIn("Walk-aware answer.", stream)
+        self.assertNotIn("First answer.", stream)
+        self.assertEqual(manager.chat.call_count, 2)  # generated twice
+
+
 if __name__ == "__main__":
     unittest.main()
