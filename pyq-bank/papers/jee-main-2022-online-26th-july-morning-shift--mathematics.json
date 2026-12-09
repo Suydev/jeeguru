@@ -1406,5 +1406,61 @@
   "source": "spidr",
   "sourceUrl": "",
   "tags": []
+ },
+ "1l6gizspb": {
+  "id": "1l6gizspb",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-26th-july-morning-shift",
+  "paperTitle": "JEE Main 2022 (Online) 26th July Morning Shift",
+  "year": 2022,
+  "date": "2022-07-26T03:30:00.000Z",
+  "shift": "1",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Trigonometric Equations",
+  "chapterId": "trigonometric-equations",
+  "chapterGroup": "trigonometry",
+  "unit": "Trigonometry",
+  "topic": "Solving Trigonometric Equations",
+  "topicId": "solving-trigonometric-equations",
+  "concept": "Solving Trigonometric Equations",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $S=\\left\\{\\theta \\in[0,2 \\pi]: 8^{2 \\sin ^{2} \\theta}+8^{2 \\cos ^{2} \\theta}=16\\right\\} .$ Then $n(s) + \\sum\\limits_{\\theta  \\in S}^{} {\\left( {\\sec \\left( {{\\pi  \\over 4} + 2\\theta } \\right)\\cos ec\\left( {{\\pi  \\over 4} + 2\\theta } \\right)} \\right)}$ is equal to:</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "0"
+   },
+   {
+    "id": "B",
+    "text": "$-$2"
+   },
+   {
+    "id": "C",
+    "text": "$-$4"
+   },
+   {
+    "id": "D",
+    "text": "12"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$S = \\left\\{ {\\theta  \\in [0,2\\pi ]:{8^{2{{\\sin }^2}\\theta }} + {8^{2{{\\cos }^2}\\theta }} = 16} \\right\\}$</p>\n<p>Now apply AM $\\ge$ GM for ${8^{2{{\\sin }^2}\\theta }},\\,{8^{2{{\\cos }^2}\\theta }}$</p>\n<p>${{{8^{2{{\\sin }^2}\\theta }} + {8^{2{{\\cos }^2}\\theta }}} \\over 2} \\ge {\\left( {{8^{2{{\\sin }^2}\\theta  + 2{{\\cos }^2}\\theta }}} \\right)^{{1 \\over 2}}}$</p>\n<p>$8 \\ge 8$</p>\n<p>$\\Rightarrow {8^{2{{\\sin }^2}\\theta }} = {8^{2{{\\cos }^2}\\theta }}$</p>\n<p>or ${\\sin ^2}\\theta  = {\\cos ^2}\\theta$</p>\n<p>$\\therefore$ $\\theta  = {\\pi  \\over 4},{{3\\pi } \\over 4},{{5\\pi } \\over 4},{{7\\pi } \\over 4}$</p>\n<p>$n(S) + \\sum\\limits_{\\theta  \\in S}^{} {\\sec \\left( {{\\pi  \\over 4} + 2\\theta } \\right)\\cos ec\\left( {{\\pi  \\over 4} + 2\\theta } \\right)}$</p>\n<p>$4 + \\sum\\limits_{\\theta  \\in S}^{} {{2 \\over {2\\sin \\left( {{\\pi  \\over 4} + 2\\theta } \\right)\\cos \\left( {{\\pi  \\over 4} + 2\\theta } \\right)}}}$</p>\n<p>$= 4 + \\sum\\limits_{\\theta  \\in S}^{} {{2 \\over {\\sin \\left( {{\\pi  \\over 2} + 4\\theta } \\right)}} = 4 + 2\\sum\\limits_{\\theta  \\in S}^{} {\\cos ec\\left( {{\\pi  \\over 2} + 4\\theta } \\right)} }$</p>\n<p>$= 4 + 2\\left[ {\\cos ec\\left( {{\\pi  \\over 2} + \\pi } \\right)\\cos ec\\left( {{\\pi  \\over 2} + 3\\pi } \\right) + \\cos ec\\left( {{\\pi  \\over 2} + 5\\pi } \\right) + \\cos ec\\left( {{\\pi  \\over 2} + 7\\pi } \\right)} \\right]$</p>\n<p>$= 4 + 2\\left[ { - \\cos ec{\\pi  \\over 2} - \\cos ec{\\pi  \\over 2} - \\cos ec{\\pi  \\over 2} - \\cos ec{\\pi  \\over 2}} \\right]$</p>\n<p>$= 4 - 2(4)$</p>\n<p>$= 4 - 8$</p>\n<p>$=  - 4$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": [],
+  "fillSource": "spidr-raw-recovery",
+  "fillNote": "excluded by original converter damage/image gate; recovered 2026-12-10"
  }
 }

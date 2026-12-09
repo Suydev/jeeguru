@@ -1352,5 +1352,117 @@
   "source": "spidr",
   "sourceUrl": "",
   "tags": []
+ },
+ "1l5c14prc": {
+  "id": "1l5c14prc",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-24th-june-morning-shift",
+  "paperTitle": "JEE Main 2022 (Online) 24th June Morning Shift",
+  "year": 2022,
+  "date": "2022-06-24T03:30:00.000Z",
+  "shift": "1",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Matrices and Determinants",
+  "chapterId": "matrices-and-determinants",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Properties of Determinants",
+  "topicId": "properties-of-determinants",
+  "concept": "Properties of Determinants",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let S = {$\\sqrt{n}$ : 1 $\\le$ n $\\le$ 50 and n is odd}.</p>\n<p>Let a $\\in$ S and $A = \\left[ {\\matrix{    1 & 0 & a  \\cr     { - 1} & 1 & 0  \\cr     { - a} & 0 & 1  \\cr   } } \\right]$.</p>\n<p>If $\\sum\\limits_{a\\, \\in \\,S}^{} {\\det (adj\\,A) = 100\\lambda }$, then $\\lambda$ is equal to :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "218"
+   },
+   {
+    "id": "B",
+    "text": "221"
+   },
+   {
+    "id": "C",
+    "text": "663"
+   },
+   {
+    "id": "D",
+    "text": "1717"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Given, $A = {\\left[ {\\matrix{    1 & 0 & a  \\cr     { - 1} & 1 & 0  \\cr     { - a} & 0 & 1  \\cr   } } \\right]_{3 \\times 3}}$</p>\n<p>S = {$\\sqrt{n}$ : 1 $\\le$ n $\\le$ 50 and n is odd}</p>\n<p>$\\therefore$ S = $\\left\\{ {1,\\sqrt 3 ,\\sqrt 5 ,\\sqrt 7 ,....,\\sqrt {49} } \\right\\}$</p>\n<p>We know,</p>\n<p>$\\left| {adj\\,A} \\right| = {\\left| A \\right|^{n - 1}}$</p>\n<p>Here, n = order of matrix.</p>\n<p>Here, n = 3</p>\n<p>$\\therefore$ $\\left| {adj\\,A} \\right| = {\\left| A \\right|^{3 - 1}} = {\\left| A \\right|^2}$</p>\n<p>Now, $\\left| A \\right| = \\left| {\\matrix{    1 & 0 & a  \\cr     { - 1} & 1 & 0  \\cr     { - a} & 0 & 1  \\cr   } } \\right|$</p>\n<p>$= 1(1 - 0) - 0 + a(0 - ( - a))$</p>\n<p>$= {a^2} + 1$</p>\n<p>$\\therefore$ $\\left| {adj\\,A} \\right| = {\\left| A \\right|^2} = {({a^2} + 1)^2}$</p>\n<p>Now, $\\sum\\limits_{a\\, \\in \\,S}^{} {\\det (adj\\,A)}$</p>\n<p>$= \\sum\\limits_{a\\, \\in \\,S}^{} {{{({a^2} + 1)}^2}}$</p>\n<p>= ${\\left( {{1^2} + 1} \\right)^2} + {\\left( {{{\\left( {\\sqrt 3 } \\right)}^2} + 1} \\right)^2} + {\\left( {{{\\left( {\\sqrt 5 } \\right)}^2} + 1} \\right)^2} + .... + {\\left( {{{\\left( {\\sqrt {49} } \\right)}^2} + 1} \\right)^2}$</p>\n<p>= ${\\left( {{1^2} + 1} \\right)^2} + {\\left( {3 + 1} \\right)^2} + {\\left( {5 + 1} \\right)^2} + .... + {\\left( {49 + 1} \\right)^2}$</p>\n<p>= ${2^2} + {4^2} + {6^2} + .... + {50^2}$</p>\n<p>= ${2^2}\\left( {{1^2} + {2^2} + {3^2} + .... + {{25}^2}} \\right)$</p>\n<p>= $4.{{25.26.51} \\over 6} = 100.221$</p>\n<p>$\\therefore$ $100K = 100.221$</p>\n<p>$\\Rightarrow K = 221$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": [],
+  "fillSource": "spidr-raw-recovery",
+  "fillNote": "excluded by original converter damage/image gate; recovered 2026-12-10"
+ },
+ "1l5c1x6nz": {
+  "id": "1l5c1x6nz",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-24th-june-morning-shift",
+  "paperTitle": "JEE Main 2022 (Online) 24th June Morning Shift",
+  "year": 2022,
+  "date": "2022-06-24T03:30:00.000Z",
+  "shift": "1",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Trigonometric Equations",
+  "chapterId": "trigonometric-equations",
+  "chapterGroup": "trigonometry",
+  "unit": "Trigonometry",
+  "topic": "Solving Trigonometric Equations",
+  "topicId": "solving-trigonometric-equations",
+  "concept": "Solving Trigonometric Equations",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $S = \\left\\{ {\\theta  \\in [ - \\pi ,\\pi ] - \\left\\{ { \\pm \\,\\,{\\pi  \\over 2}} \\right\\}:\\sin \\theta \\tan \\theta  + \\tan \\theta  = \\sin 2\\theta } \\right\\}$.<br/><br/> If $T = \\sum\\limits_{\\theta \\, \\in \\,S}^{} {\\cos 2\\theta }$, then T + n(S) is equal to :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "7 + $\\sqrt 3$"
+   },
+   {
+    "id": "B",
+    "text": "9"
+   },
+   {
+    "id": "C",
+    "text": "8 + $\\sqrt 3$"
+   },
+   {
+    "id": "D",
+    "text": "10"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "$\\tan \\theta(\\sin \\theta+1)-\\sin 2 \\theta=0$\n<br/><br/> $\\begin{aligned} &\\tan \\theta\\left(\\sin \\theta+1-2 \\cos ^{2} \\theta\\right)=0 \\\\\\\\ &\\Rightarrow \\tan \\theta=0 \\text { or } 2 \\sin ^{2} \\theta+\\sin \\theta-1=0 \\\\\\\\ &\\Rightarrow(2 \\sin \\theta+1)(\\sin \\theta-1)=0 \\\\\\\\ &\\Rightarrow \\sin \\theta=\\frac{-1}{2} \\text { or } 1 \\end{aligned}$\n<br/><br/> But, $\\sin \\theta=1$ not possible\n<br/><br/> $\\theta=0, \\pi,-\\pi,-\\frac{\\pi}{6}, \\frac{-5 \\pi}{6}$\n<br/><br/> $\\mathrm{n}(\\mathrm{S})=5$\n<br/><br/> $T=\\sum \\cos 2 \\theta=\\cos 0^{\\circ}+\\cos 2 \\pi+\\cos (-2 \\pi) +\\cos \\left(-\\frac{5 \\pi}{3}\\right)+\\cos \\left(-\\frac{\\pi}{3}\\right)$<br/><br/>= 4",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": [],
+  "fillSource": "spidr-raw-recovery",
+  "fillNote": "excluded by original converter damage/image gate; recovered 2026-12-10"
  }
 }

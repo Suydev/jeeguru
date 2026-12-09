@@ -1406,5 +1406,61 @@
   "source": "spidr",
   "sourceUrl": "",
   "tags": []
+ },
+ "1ktg05qbp": {
+  "id": "1ktg05qbp",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2021-online-27th-august-evening-shift",
+  "paperTitle": "JEE Main 2021 (Online) 27th August Evening Shift",
+  "year": 2021,
+  "date": "2021-08-27T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Matrices and Determinants",
+  "chapterId": "matrices-and-determinants",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Properties of Determinants",
+  "topicId": "properties-of-determinants",
+  "concept": "Properties of Determinants",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "_{}Let A(a, 0), B(b, 2b + 1) and C(0, b), b $\\ne$ 0, |b| $\\ne$ 1, be points such that the area of triangle ABC is 1 sq. unit, then the sum of all possible values of a is :",
+  "options": [
+   {
+    "id": "A",
+    "text": "${{ - 2b} \\over {b + 1}}$"
+   },
+   {
+    "id": "B",
+    "text": "${{2b} \\over {b + 1}}$"
+   },
+   {
+    "id": "C",
+    "text": "${{2{b^2}} \\over {b + 1}}$"
+   },
+   {
+    "id": "D",
+    "text": "${{ - 2{b^2}} \\over {b + 1}}$"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "$\\left| {{1 \\over 2}\\left| {\\matrix{    a & 0 & 1  \\cr     b & {2b + 1} & 1  \\cr     0 & b & 1  \\cr   } } \\right|} \\right| = 1$<br><br>$\\Rightarrow \\left| {\\matrix{    a & 0 & 1  \\cr     b & {2b + 1} & 1  \\cr     0 & b & 1  \\cr   } } \\right| =  \\pm \\,2$<br><br>$\\Rightarrow a(2b + 1 - b) - 0 + 1({b^2} - 0) =  \\pm \\,2$<br><br>$\\Rightarrow a = {{ \\pm \\,2 - {b^2}} \\over {b + 1}}$<br><br>$\\therefore$ $a = {{2 - {b^2}} \\over {b + 1}}$ and $a = {{ - 2 - {b^2}} \\over {b + 1}}$<br><br>Sum of possible values of 'a' is <br><br>$= {{ - 2{b^2}} \\over {a + 1}}$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": [],
+  "fillSource": "spidr-raw-recovery",
+  "fillNote": "excluded by original converter damage/image gate; recovered 2026-12-10"
  }
 }
