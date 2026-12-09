@@ -606,7 +606,11 @@ function Shell() {
     // swallows its own failures).
     const logFailure = (message: string) => {
       const label = currentModelLabel(loadProviderConfig)
-      recordModelError(label.where, label.model, message)
+      recordModelError(label.where, label.model, message, {
+        chatId: store.activeId || undefined,
+        mode: MODE_API[ex.modeKey],
+        questionLength: ex.question.length,
+      })
     }
     let sawTerminalEvent = false
     // Web requests the agent chose during this ask, if any — set by the

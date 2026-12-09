@@ -2007,6 +2007,16 @@ class Handler(BaseHTTPRequestHandler):
                         self._json(cloud_walk_records.record(account_id, body))
                     except Exception:
                         self._cloud_unavailable()
+        elif u.path == "/api/error-logs":
+            mods = self._cloud_guard()
+            if mods:
+                account_id = self._cloud_account_id(mods)
+                if account_id:
+                    try:
+                        import error_logs as cloud_error_logs
+                        self._json(cloud_error_logs.record(account_id, body))
+                    except Exception:
+                        self._cloud_unavailable()
         elif u.path == "/api/tts":
             self.tts_route(body)
         elif u.path == "/api/solution-walk":

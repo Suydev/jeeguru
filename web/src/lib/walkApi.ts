@@ -337,7 +337,10 @@ export async function fetchWalk(req: WalkRequest, opts: FetchWalkOptions = {}): 
   // student sees one line for both. A caller abort (the student simply
   // navigated away) is not a failure and is not recorded.
   const logFailure = (message: string) => {
-    recordModelError('Walk', currentModelLabel(loadProviderConfig).model, message)
+    recordModelError('Walk', currentModelLabel(loadProviderConfig).model, message, {
+      mode: 'walk',
+      questionLength: req.question.length,
+    })
   }
   const checked = (payload: unknown): InteractiveSolutionWalkData => {
     const walk = parseWalk(payload, req.question)

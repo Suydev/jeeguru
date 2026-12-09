@@ -18,6 +18,14 @@ const proxy = {
 
 // https://vite.dev/config/
 export default defineConfig({
+  // The build stamp the Model errors server copy carries as context
+  // (web/src/lib/errorLog.ts): which build a failure came from. Vercel
+  // sets VERCEL_GIT_COMMIT_SHA during its builds; anywhere else the
+  // stamp is simply "dev".
+  define: {
+    __JEERAG_BUILD__: JSON.stringify(
+      process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? 'dev'),
+  },
   plugins: [
     react(),
     tailwindcss(),
