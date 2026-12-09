@@ -37,7 +37,8 @@ export const api = {
   page: (file, page) => jget(`/api/page?file=${enc(file)}&page=${page}`),
   providers: () => jget('/api/providers'),
   answer: (question, kind = null) => jpost('/api/answer', { question, kind }),
-  /** Linearised speech text (for the speechSynthesis fallback). */
+  /** Linearised speech text (for older clients that split units
+   *  client-side; audio itself always comes from ttsAudio). */
   ttsText: (text) => jpost('/api/tts', { text, mode: 'text' }),
   /** Synthesised MP3 of the answer, maths linearised server-side. */
   ttsAudio: async (text) => {

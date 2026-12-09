@@ -1612,7 +1612,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def tts_route(self, body):
         """POST /api/tts {text, mode} — mode 'text' returns the linearised
-        speech text (for the browser speechSynthesis fallback); mode
+        speech text (for older frontends that split units client-side;
+        the audio itself always comes from this route); mode
         'units' returns the linearised sentence units (the QIS voice
         standard: one unit played at a time); default mode returns MP3
         audio of the same words."""

@@ -197,5 +197,35 @@ class SpeechUnitsTests(unittest.TestCase):
         self.assertEqual(speech_units("   "), [])
 
 
+class ProsodyContractTests(unittest.TestCase):
+    """UNIT_PROSODY values must be synthesisable by the pinned edge-tts:
+    it validates rate as ^[+-]\\d+%$ and pitch as ^[+-]\\d+Hz$ and raises
+    ValueError otherwise. Pitch "+10%" did exactly that — every
+    question/checkin unit 502'd, which is what used to trigger the
+    client's old browser-voice fallback mid-answer. The neutral pitch
+    "+0%" is a sentinel the synth layer never passes through, so it is
+    the one allowed non-Hz value."""
+
+    def test_prosody_values_match_edge_tts_validation(self):
+        import re
+        from jeerag.speech import UNIT_PROSODY
+        for kind, p in UNIT_PROSODY.items():
+            self.assertRegex(p["rate"], r"^[+-]\d+%$", f"{kind} rate")
+            if p["pitch"] != "+0%":
+                self.assertRegex(p["pitch"], r"^[+-]\d+Hz$", f"{kind} pitch")
+
+    def test_spoken_units_carry_valid_prosody(self):
+        from jeerag.speech import spoken_units
+        md = ("## Torque\nTorque is the turning effect of a force. "
+              "It depends on the lever arm. The formula uses sine of the "
+              "angle between them. Samajh aa gaya? The torque is "
+              r"$\tau = rF\sin\theta$ here and it is a vector quantity.")
+        kinds = {u["kind"] for u in spoken_units(md)}
+        self.assertIn("checkin", kinds)
+        for u in spoken_units(md):
+            if u["pitch"] != "+0%":
+                self.assertTrue(u["pitch"].endswith("Hz"), u)
+
+
 if __name__ == "__main__":
     unittest.main()

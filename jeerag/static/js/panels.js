@@ -880,7 +880,6 @@ export function stopListen() {
   if (curAudio) { try { curAudio.pause(); } catch { /* noop */ } curAudio = null; }
   if (curUrl) { URL.revokeObjectURL(curUrl); curUrl = null; }
   if (curBtn) { curBtn.classList.remove('playing', 'busy'); curBtn = null; }
-  try { speechSynthesis.cancel(); } catch { /* noop */ }
 }
 
 export async function toggleListen(btn, text) {
@@ -908,23 +907,12 @@ export async function toggleListen(btn, text) {
     await curAudio.play();
     btn.classList.add('playing');
   } catch {
-    // endpoint unavailable → the browser's own voice, same linearised words
-    try {
-      let entry = ttsMemo.get(key);
-      if (!entry?.spoken) {
-        const { text: spoken } = await api.ttsText(text);
-        entry = { ...(entry || {}), spoken };
-        memoPut(key, entry);
-      }
-      const u = new SpeechSynthesisUtterance(entry.spoken);
-      u.addEventListener('end', stopListen);
-      speechSynthesis.speak(u);
-      btn.classList.add('playing');
-    } catch {
-      toast('Voice is unavailable right now.', { type: 'err' });
-      stopListen();
-      return;
-    }
+    // Endpoint unavailable → say so. Never swap in the browser's own
+    // voice: a different voice at a different speed is worse than an
+    // honest stop (the one-voice rule, same as the React app).
+    toast('Voice is unavailable right now.', { type: 'err' });
+    stopListen();
+    return;
   }
   btn.classList.remove('busy');
   btn.childNodes.forEach((n) => { if (n.nodeType === 3) n.textContent = ' Listen'; });

@@ -36,8 +36,12 @@
  *   600 ms sentence-end slack) — and rests longer (900 ms) after a
  *   check-in, the way a teacher waits for the nod.
  * - Maths is spoken as words on every surface: the server linearises
- *   (jeerag/speech.py) before synthesis, and the browser fallback speaks
- *   the same linearised units — never raw TeX.
+ *   (jeerag/speech.py) before synthesis — never raw TeX.
+ * - One voice, no substitutes: if the server voice cannot produce a
+ *   unit's clip, playback stops and the surface says so ("Couldn't
+ *   read this aloud"). The app never swaps in the browser's built-in
+ *   voice mid-answer — a different voice at a different speed is worse
+ *   than an honest stop.
  * - Follow-along: when a surface passes its rendered container, the block
  *   being spoken is highlighted as the voice reaches it (block-level,
  *   mapped by speakable-length proportion — the answer's equivalent of
@@ -85,7 +89,6 @@ const GAP_BASE_MS = 250
 const GAP_PER_SEC_MS = 30
 const GAP_MAX_MS = 600 // PEN.slack: the walk's sentence-end rest cap
 const CHECKIN_GAP_MS = 900 // after a check-in the teacher waits for the nod
-const CHARS_PER_SEC = 16 // fallbackTiming's estimate (62 ms/char) for the browser voice
 
 function gapAfter(unitSeconds: number): number {
   return Math.min(GAP_MAX_MS, GAP_BASE_MS + GAP_PER_SEC_MS * Math.max(0, unitSeconds))
@@ -543,24 +546,6 @@ function playAudio(blob: Blob, signal: AbortSignal): Promise<number> {
   })
 }
 
-function speakUnitInBrowser(unit: string, signal: AbortSignal): Promise<void> {
-  return new Promise((resolve, reject) => {
-    if (!('speechSynthesis' in window)) {
-      reject(new Error('This browser has no speech voice'))
-      return
-    }
-    const u = new SpeechSynthesisUtterance(unit)
-    u.lang = 'en-IN'
-    u.onend = () => resolve()
-    u.onerror = (e) =>
-      e.error === 'interrupted' || e.error === 'canceled'
-        ? resolve()
-        : reject(new Error('Browser speech failed'))
-    signal.addEventListener('abort', () => window.speechSynthesis.cancel())
-    window.speechSynthesis.speak(u)
-  })
-}
-
 function rest(ms: number, signal: AbortSignal): Promise<void> {
   return new Promise((resolve) => {
     if (signal.aborted || ms <= 0) {
@@ -661,11 +646,7 @@ export async function speakText(
   const follow = opts?.followAlong
     ? startFollowAlong(opts.followAlong, units.map((u) => u.text))
     : null
-  // Flush any orphaned browser utterance from an earlier session (a
-  // surface that unmounted mid-speech) before this session starts.
-  if ('speechSynthesis' in window) window.speechSynthesis.cancel()
   try {
-    let browserVoice = false
     const pending = new Map<number, Promise<Blob>>()
     const fired = await firstFire
     if (fired && fired.key && units[0].key === fired.key) {
@@ -690,21 +671,16 @@ export async function speakText(
       opts?.onUnit?.(i, unit.text)
       follow?.set(i)
       let seconds: number
-      if (browserVoice) {
-        await speakUnitInBrowser(unit.text, sig)
-        seconds = unit.text.length / CHARS_PER_SEC
-      } else {
-        try {
-          const blob = await ensureAudio(i)
-          seconds = await playAudio(blob, sig)
-        } catch {
-          if (sig.aborted) return
-          // MP3 path failed (server cannot synthesise): same words,
-          // browser voice, from this unit on.
-          browserVoice = true
-          await speakUnitInBrowser(unit.text, sig)
-          seconds = unit.text.length / CHARS_PER_SEC
-        }
+      try {
+        const blob = await ensureAudio(i)
+        seconds = await playAudio(blob, sig)
+      } catch {
+        if (sig.aborted) return
+        // The one voice could not produce or play this unit's clip:
+        // stop and let the surface say so. Never swap in the browser's
+        // built-in voice — the student would hear a different voice at
+        // a different speed from this unit on.
+        throw new Error('Voice is unavailable right now')
       }
       if (sig.aborted) return
       if (i < units.length - 1) {
@@ -713,6 +689,5 @@ export async function speakText(
     }
   } finally {
     follow?.stop()
-    if ('speechSynthesis' in window) window.speechSynthesis.cancel()
   }
 }
