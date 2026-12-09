@@ -11,6 +11,22 @@ export const WALK_FIXTURE: InteractiveSolutionWalkData = {
     attemptEcho: 'You marked friction. Let us find where it slips.',
     attempt: { markedAnswer: 'friction', correctAnswer: 'normal reaction', correct: false },
   },
+  reading: {
+    lines: [
+      {
+        id: 'read-given',
+        role: 'given',
+        text: 'A 2 kg block is pulled on a rough horizontal surface.',
+        narration: 'A 2 kilogram block is pulled on a rough horizontal surface.',
+      },
+      {
+        id: 'read-find',
+        role: 'find',
+        text: 'Find which force balances its weight.',
+        narration: 'We need the force that balances its weight.',
+      },
+    ],
+  },
   steps: [
     {
       id: 'forces',
