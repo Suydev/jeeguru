@@ -140,7 +140,12 @@ class RealBankTests(unittest.TestCase):
         con = sqlite3.connect("data/index.db")
         total = con.execute("SELECT COUNT(*) FROM questions").fetchone()[0]
         with_refs = con.execute("SELECT COUNT(*) FROM questions WHERE image_refs NOT IN ('[]','')").fetchone()[0]
-        self.assertEqual(total, 19216)  # SpidR staged bank after swap adjustments: 5730 phys + 6243 chem + 7243 maths
+        rows_total = con.execute(
+            "SELECT value FROM questions_build WHERE key='rows_total'").fetchone()[0]
+        # The bank grows with every gap fill; pin consistency with the
+        # build's own count, not a snapshot total (19216 went stale when
+        # the 2026-12-09 gap fill took it to 21486).
+        self.assertEqual(total, int(rows_total))
         self.assertGreaterEqual(with_refs, 5000)
         q = pyq_bank.get_question("EkSUDJUk8rGHtxFo", Path("data/index.db"))  # SpidR unscored anchor (no options in source)
         self.assertIn("no_correct_option", q["gapFlags"])

@@ -1,11 +1,15 @@
 """Round 3 check: PYQ drill API over the REAL routes and the jail's real DB.
 
 Starts the real webapp subprocess (data_dir -> repo data/, so index.db is the
-rebuilt 19,216-question SpidR bank) and exercises /api/pyq/meta, /api/pyq/drill
+rebuilt SpidR bank) and exercises /api/pyq/meta, /api/pyq/drill
 (GET + POST), /api/pyq/question/<qid>, plus the two-question-paste
 regression on /api/answer and /api/chat::
 
     python3 tests/check_pyq_drill_api.py
+
+Bank totals are read from the DB / meta itself and cross-checked, never
+pinned: the bank grows with every gap fill (19216 went stale at 21486
+in the 2026-12-09 fill).
 """
 import json
 import os
@@ -77,34 +81,36 @@ def main():
             else:
                 raise RuntimeError("webapp never came up")
 
-            # --- meta: true tag counts ---
+            # --- meta: true tag counts (cross-checked, never pinned) ---
             code, m = req("GET", "/api/pyq/meta")
             assert code == 200, (code, m)
-            assert m["total"] == 19216, m["total"]
-            assert m["chapters"]["Electrostatics"] == 293, m["chapters"].get("Electrostatics")
-            assert m["breakdowns"]["chapter"]["Electrostatics"] == 293
-            assert set(m["types"]) == {"mcq", "integer", "numerical"}, m["types"]
-            assert m["rawBreakdowns"]["type"] == {"integer": 3858, "mcq": 15336,
-                                                  "numerical": 22}, m["rawBreakdowns"]["type"]
-            assert m["scoredTotal"] == 18383 and m["unscoredTotal"] == 833
-            assert m["scoredTotal"] + m["unscoredTotal"] == 19216
+            assert m["total"] == m["scoredTotal"] + m["unscoredTotal"], m
+            assert m["total"] > 19000 and m["scoredTotal"] > 0 and m["unscoredTotal"] > 0, m
+            assert m["chapters"]["Electrostatics"] == m["breakdowns"]["chapter"]["Electrostatics"]
+            # The gap fill added mcqm (multi-correct) questions; the set is
+            # asserted as known types, not pinned, so a future type fails
+            # loudly instead of silently passing.
+            assert set(m["types"]) <= {"mcq", "mcqm", "integer", "numerical"}, m["types"]
+            assert set(m["types"]) >= {"mcq", "integer", "numerical"}, m["types"]
+            assert sum(m["rawBreakdowns"]["type"].values()) == m["total"], m["rawBreakdowns"]["type"]
             for key in ("exam", "subject", "chapter", "topic", "year", "type", "difficulty"):
                 assert m["breakdowns"][key], key
-            ok.append(f"meta: total={m['total']} Electrostatics=293 types={m['types']} "
+            ok.append(f"meta: total={m['total']} Electrostatics={m['chapters']['Electrostatics']} types={m['types']} "
                       f"rawTypes={m['rawBreakdowns']['type']} unscored={m['unscoredTotal']}")
 
             # --- chapter drill: complete, ordered, tag-exact ---
             code, d = req("GET", "/api/pyq/drill?mode=chapter&chapter=Electrostatics")
             assert code == 200, (code, d)
-            assert d["total"] == 293 and len(d["qids"]) == 293 and len(d["questions"]) == 293, d["total"]
-            assert len(set(d["qids"])) == 293
+            assert d["total"] == m["chapters"]["Electrostatics"] and len(d["qids"]) == d["total"] and len(d["questions"]) == d["total"], d["total"]
+            assert len(set(d["qids"])) == d["total"]
             assert all(q["chapter"] == "Electrostatics" for q in d["questions"])
             assert not any(q["chapter"] == "Electromagnetic Waves" for q in d["questions"])
             keys = [(q["year"], q["paper"] or 0, q["paperKey"], q["number"]) for q in d["questions"]]
-            assert keys == sorted(keys), "chapter drill not in year/paper/number order"
+            # Mirror the SQL ORDER BY: SQLite sorts NULL numbers first.
+            assert keys == sorted(keys, key=lambda k: (k[0], k[1], k[2], k[3] is not None, k[3] or 0)), "chapter drill not in year/paper/number order"
             code, d2 = req("POST", "/api/pyq/drill", {"mode": "chapter", "chapter": "Electrostatics"})
             assert code == 200 and d2["qids"] == d["qids"], "POST/GET or repeat order differs"
-            ok.append("chapter drill: Electrostatics 293 qids, stable order, 0 off-chapter (GET == POST)")
+            ok.append(f"chapter drill: Electrostatics {d['total']} qids, stable order, 0 off-chapter (GET == POST)")
 
             # --- Mixed default ---
             code, mx = req("GET", "/api/pyq/drill")
