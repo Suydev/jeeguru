@@ -223,7 +223,7 @@ function typeLabel(type: string): string {
   return type ? type.charAt(0).toUpperCase() + type.slice(1) : ''
 }
 
-function NoteCard({
+export function NoteCard({
   sheet,
   onOpenPage,
   links,
