@@ -16,6 +16,7 @@ import {
   Trash2,
   X,
 } from 'lucide-react'
+import { AnimatePresence, motion } from 'motion/react'
 
 import { Button } from '@/components/ui/button'
 import {
@@ -49,6 +50,11 @@ import {
   type QuestionStatus,
 } from '@/lib/notebookViews'
 import { cn } from '@/lib/utils'
+
+/** The app's easing tokens as Motion beziers — the same numbers as
+ *  --ease-out-expo and --ease-sheet in index.css. */
+const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1]
+const EASE_SHEET: [number, number, number, number] = [0.32, 0.72, 0, 1]
 
 const KIND_ICON: Record<NotebookItemKind, typeof HelpCircle> = {
   question: HelpCircle,
@@ -191,9 +197,12 @@ export function NotebookPanel({
   }
 
   return (
-    <section
+    <motion.section
       aria-label="Notebook"
       className="fixed inset-0 z-50 flex flex-col bg-background text-foreground"
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.2, ease: EASE_SHEET }}
     >
       <header className="flex items-center gap-3 border-b border-border px-4 py-3 sm:px-6">
         <NotebookText className="size-6 shrink-0 text-highlight" aria-hidden />
@@ -220,15 +229,30 @@ export function NotebookPanel({
       {/* VIEW-SWAP POINT — the only place the home grid and a chapter
           notebook trade places. The Fable 5.2 opening-animation component
           (jeerag-oneshot-notebook-anim) drops in at this wrapper when it
-          lands; until then the swap uses this simple fade/slide. */}
-      <div
-        key={opened ? opened.key : 'home'}
-        data-notebook-view-swap
-        className={cn(
-          'flex min-h-0 flex-1 flex-col animate-in fade-in-0 duration-150 motion-reduce:animate-none',
-          navDir === 'in' ? 'slide-in-from-right-2' : 'slide-in-from-left-2',
-        )}
-      >
+          lands; the swap itself runs on Motion with the app's easings. */}
+      <AnimatePresence initial={false} mode="wait" custom={navDir}>
+        <motion.div
+          key={opened ? `nb:${opened.key}` : `home:${view}`}
+          data-notebook-view-swap
+          className="flex min-h-0 flex-1 flex-col"
+          custom={navDir}
+          variants={{
+            enter: (dir: string) => ({
+              opacity: 0,
+              x: dir === 'in' ? 16 : -16,
+            }),
+            center: { opacity: 1, x: 0 },
+            exit: (dir: string) => ({
+              opacity: 0,
+              x: dir === 'in' ? -12 : 12,
+              transition: { duration: 0.1, ease: EASE_SHEET },
+            }),
+          }}
+          initial="enter"
+          animate="center"
+          exit="exit"
+          transition={{ duration: 0.18, ease: EASE_OUT_EXPO }}
+        >
         {opened ? (
           <ChapterNotebookView
             notebook={opened}
@@ -251,7 +275,10 @@ export function NotebookPanel({
                   <button
                     type="button"
                     aria-pressed={view === 'mine'}
-                    onClick={() => setView('mine')}
+                    onClick={() => {
+                      setNavDir('back')
+                      setView('mine')
+                    }}
                     className={cn(
                       'min-h-11 cursor-pointer rounded-md px-3.5 text-meta font-medium focus-visible:outline-2 focus-visible:outline-ring',
                       view === 'mine'
@@ -264,7 +291,10 @@ export function NotebookPanel({
                   <button
                     type="button"
                     aria-pressed={view === 'chapters'}
-                    onClick={() => setView('chapters')}
+                    onClick={() => {
+                      setNavDir('in')
+                      setView('chapters')
+                    }}
                     className={cn(
                       'min-h-11 cursor-pointer rounded-md px-3.5 text-meta font-medium focus-visible:outline-2 focus-visible:outline-ring',
                       view === 'chapters'
@@ -347,10 +377,11 @@ export function NotebookPanel({
                   </p>
                 ) : view === 'mine' ? (
                   <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-                    {allNotebooks.map((nb) => (
+                    {allNotebooks.map((nb, i) => (
                       <NotebookCard
                         key={nb.key}
                         notebook={nb}
+                        index={i}
                         showSubject
                         onOpen={() => openNotebook(nb.key)}
                       />
@@ -367,10 +398,11 @@ export function NotebookPanel({
                           </span>
                         </h3>
                         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-                          {g.notebooks.map((nb) => (
+                          {g.notebooks.map((nb, i) => (
                             <NotebookCard
                               key={nb.key}
                               notebook={nb}
+                              index={i}
                               onOpen={() => openNotebook(nb.key)}
                             />
                           ))}
@@ -383,17 +415,20 @@ export function NotebookPanel({
             </div>
           </>
         )}
-      </div>
-    </section>
+        </motion.div>
+      </AnimatePresence>
+    </motion.section>
   )
 }
 
 function NotebookCard({
   notebook,
+  index = 0,
   showSubject = false,
   onOpen,
 }: {
   notebook: ChapterNotebook
+  index?: number
   showSubject?: boolean
   onOpen: () => void
 }) {
@@ -407,9 +442,17 @@ function NotebookCard({
         : 'Saved items'
   const extra = count - questionCount
   return (
-    <button
+    <motion.button
       type="button"
       onClick={onOpen}
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{
+        duration: 0.18,
+        ease: EASE_OUT_EXPO,
+        delay: Math.min(index, 8) * 0.03,
+      }}
+      whileTap={{ scale: 0.98 }}
       className="flex min-h-32 cursor-pointer flex-col rounded-2xl border border-border bg-raised p-4 text-left transition-colors hover:bg-overlay focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
     >
       {showSubject ? (
@@ -429,7 +472,7 @@ function NotebookCard({
           +{extra} {extra === 1 ? 'note & page' : 'notes & pages'}
         </span>
       ) : null}
-    </button>
+    </motion.button>
   )
 }
 
