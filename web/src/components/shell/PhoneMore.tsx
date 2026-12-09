@@ -46,7 +46,7 @@ export default function PhoneMore({
             variant="ghost"
             size="icon-sm"
             aria-label="More"
-            className="relative text-ink-2 md:hidden"
+            className="relative text-ink-2 lg:hidden"
             data-testid="topbar-more"
           />
         }
@@ -81,7 +81,7 @@ export default function PhoneMore({
           Concept sheet
         </DropdownMenuItem>
         {onOpenSettings ? (
-          <DropdownMenuItem onClick={onOpenSettings} className="sm:hidden">
+          <DropdownMenuItem onClick={onOpenSettings} className="lg:hidden">
             <Settings />
             Settings
           </DropdownMenuItem>
