@@ -375,6 +375,50 @@
   }
 }
 
+/* ————— Glass (Apple-style material) —————
+   For elements that FLOAT over content only: the citation capsules under
+   an answer and the page viewer's floating chrome. A translucent surface
+   colour, a real backdrop blur with a saturation lift, a hairline border
+   tinted by the theme's own foreground (a light edge on the dark ladder,
+   a dark edge on paper), and one soft shadow. The rest of the app keeps
+   the solid ladder tokens — glass never spreads into content.
+   The -strong variant carries more of the surface colour: it floats over
+   the bright scanned page, where the regular mix would wash out and its
+   label would drop under contrast. With no backdrop-filter support, or
+   the student's Reduce Transparency setting, both fall back to the solid
+   raised surface — same shape, no glass. */
+.glass-surface,
+.glass-surface-strong {
+  -webkit-backdrop-filter: blur(16px) saturate(1.55);
+  backdrop-filter: blur(16px) saturate(1.55);
+  border: 1px solid color-mix(in oklab, var(--text-1) 13%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.1),
+    0 4px 16px rgb(0 0 0 / 0.14);
+}
+.glass-surface {
+  background: color-mix(in oklab, var(--bg-2) 62%, transparent);
+}
+.glass-surface-strong {
+  background: color-mix(in oklab, var(--bg-2) 82%, transparent);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-surface,
+  .glass-surface-strong {
+    background: var(--bg-2);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass-surface,
+  .glass-surface-strong {
+    background: var(--bg-2);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
 .walk-overlay {
   position: absolute;
   left: 50%;

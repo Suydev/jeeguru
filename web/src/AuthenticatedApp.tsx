@@ -1181,6 +1181,9 @@ function Shell() {
                 onOpenCitation={(id, c) =>
                   openPageFor(id, c.file, c.page)
                 }
+                onOpenPage={(id, file, page, excerpt) =>
+                  openPageFor(id, file, page, excerpt)
+                }
                 onOpenWalk={
                   ex.phase === 'done' &&
                   (ex.variants[ex.variantIdx] ?? '').trim().length > 0

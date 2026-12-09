@@ -103,7 +103,23 @@ export function FixturePage() {
           data={data}
           miniEligible={false}
           onOpenSources={openSources}
-          onOpenCitation={(_id, c) => openSources(_id, c.key)}
+          onOpenCitation={(_id, c) => {
+            const citedPages = citations
+              .filter((x) => x.file === c.file)
+              .map((x) => x.page)
+            setPageTarget({
+              file: c.file,
+              page: c.page,
+              citedPages,
+              nonce: Date.now(),
+            })
+          }}
+          onOpenPage={(_id, file, page, excerpt) => {
+            const citedPages = citations
+              .filter((x) => x.file === file)
+              .map((x) => x.page)
+            setPageTarget({ file, page, excerpt, citedPages, nonce: Date.now() })
+          }}
           onRegenerate={() => undefined}
           onRetry={() => undefined}
           onEdit={() => undefined}

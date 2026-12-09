@@ -14,9 +14,11 @@ import {
   Maximize2,
   Minimize2,
   Sparkles,
+  X,
   ZoomIn,
   ZoomOut,
 } from 'lucide-react'
+import { motion } from 'motion/react'
 
 import { PageBookmarkButton } from '@/components/notebook/PageBookmarkButton'
 import { Button } from '@/components/ui/button'
@@ -25,12 +27,21 @@ import { SolutionRichText } from '@/components/solution/SolutionRichText'
 import { streamExplainPage } from '@/lib/api'
 import {
   Dialog,
+  DialogClose,
   DialogContent,
   DialogDescription,
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog'
 import { cn } from '@/lib/utils'
+
+/** Motion easings — the JS form of the app's CSS motion tokens in
+ *  index.css (--ease-out-expo / --ease-sheet), so the viewer's
+ *  Motion-driven chrome settles on the same curves as the app's
+ *  token-driven CSS. Reduced motion is honoured by the app's
+ *  MotionConfig (reducedMotion="user"). */
+const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1]
+const EASE_SHEET: [number, number, number, number] = [0.32, 0.72, 0, 1]
 
 /**
  * #27 — the full scanned-page viewer. One dialog for the whole shell:
@@ -301,12 +312,17 @@ function ZoomStage({
         />
       </div>
 
-      <div className="absolute right-2 bottom-2 flex gap-1 rounded-lg border border-border bg-panel/90 p-1 shadow-sm">
+      <motion.div
+        initial={{ opacity: 0, scale: 0.92 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.15, ease: EASE_OUT_EXPO }}
+        className="glass-surface-strong absolute top-3 right-3 flex gap-1 rounded-full p-1"
+      >
         <Button
           type="button"
           variant="ghost"
           size="icon"
-          className="size-11"
+          className="size-11 rounded-full"
           aria-label="Zoom out"
           disabled={!zoomed}
           onClick={() => zoomAbout(viewRef.current.s / 1.6, 0, 0)}
@@ -317,7 +333,7 @@ function ZoomStage({
           type="button"
           variant="ghost"
           size="icon"
-          className="size-11"
+          className="size-11 rounded-full"
           aria-label="Zoom in"
           disabled={view.s >= MAX_ZOOM}
           onClick={() => zoomAbout(viewRef.current.s * 1.6, 0, 0)}
@@ -328,14 +344,14 @@ function ZoomStage({
           type="button"
           variant="ghost"
           size="icon"
-          className="size-11"
+          className="size-11 rounded-full"
           aria-label="Fit page"
           disabled={!zoomed}
           onClick={() => setView(FIT)}
         >
           <Maximize2 />
         </Button>
-      </div>
+      </motion.div>
     </div>
   )
 }
@@ -465,8 +481,8 @@ function ViewerBody({
 
   return (
     <>
-      <DialogHeader className="pr-10">
-        <div className="flex min-w-0 items-start gap-2 pr-10">
+      <DialogHeader>
+        <div className="flex min-w-0 items-start gap-2">
           <div className="min-w-0 flex-1">
             <DialogTitle className="truncate">
               {target.file} · p.{page}
@@ -476,22 +492,30 @@ function ViewerBody({
               to move around.
             </DialogDescription>
           </div>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            className="min-h-11 flex-none"
+            aria-label="Explain this page"
+            disabled={explain.state === 'running'}
+            onClick={() => {
+              if (explainOpen && explain.state !== 'running') {
+                setExplainOpen(false)
+              } else {
+                void runExplain()
+              }
+            }}
+          >
+            <Sparkles data-icon="inline-start" />
+            {explain.state === 'running' ? 'Explaining…' : 'Explain this page'}
+          </Button>
           <PageBookmarkButton
             file={target.file}
             page={page}
             excerpt={excerpt}
             className="size-11 flex-none border border-input"
           />
-          <Button
-            type="button"
-            variant="outline"
-            size="icon"
-            className="size-11 flex-none"
-            aria-label={fullscreen ? 'Exit fullscreen' : 'Open fullscreen'}
-            onClick={onToggleFullscreen}
-          >
-            {fullscreen ? <Minimize2 /> : <Expand />}
-          </Button>
         </div>
       </DialogHeader>
 
@@ -509,51 +533,6 @@ function ViewerBody({
             </p>
           </div>
         )}
-
-        <div className="flex flex-wrap items-center gap-2">
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            className="min-h-11"
-            aria-label="Previous page"
-            disabled={page <= 1}
-            onClick={() => setPage((n) => Math.max(1, n - 1))}
-          >
-            <ChevronLeft data-icon="inline-start" /> Previous
-          </Button>
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            className="min-h-11"
-            aria-label="Next page"
-            onClick={() => setPage((n) => n + 1)}
-          >
-            Next <ChevronRight data-icon="inline-end" />
-          </Button>
-          <span className="font-mono text-meta text-ink-3 tabular-nums">
-            Page {page}
-          </span>
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            className="min-h-11"
-            aria-label="Explain this page"
-            disabled={explain.state === 'running'}
-            onClick={() => {
-              if (explainOpen && explain.state !== 'running') {
-                setExplainOpen(false)
-              } else {
-                void runExplain()
-              }
-            }}
-          >
-            <Sparkles data-icon="inline-start" />
-            {explain.state === 'running' ? 'Explaining…' : 'Explain this page'}
-          </Button>
-        </div>
 
         {citedPages.length > 1 && (
           <div
@@ -627,7 +606,7 @@ function ViewerBody({
         )}
       </div>
 
-      <div className="min-h-[38dvh] flex-1 overflow-hidden rounded-lg border border-border bg-white">
+      <div className="relative min-h-[38dvh] flex-1 overflow-hidden rounded-lg border border-border bg-white">
         {status === 'unavailable' ? (
           <div
             role="status"
@@ -653,6 +632,70 @@ function ViewerBody({
             onError={() => setStatus('unavailable')}
           />
         )}
+
+        {/* Floating glass toolbar — the viewer's chrome lives on the
+            glass layer above the page, never in the page's own flow.
+            It settles up into place on the sheet curve; Motion holds
+            the -50% centring (x) so its rise (y) can't fight it. */}
+        <motion.div
+          data-page-toolbar=""
+          initial={{ opacity: 0, x: '-50%', y: 12 }}
+          animate={{ opacity: 1, x: '-50%', y: 0 }}
+          transition={{ duration: 0.24, ease: EASE_SHEET }}
+          className="glass-surface-strong absolute bottom-3 left-1/2 z-10 flex items-center gap-0.5 rounded-full p-1"
+        >
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            className="size-11 rounded-full"
+            aria-label="Previous page"
+            disabled={page <= 1}
+            onClick={() => setPage((n) => Math.max(1, n - 1))}
+          >
+            <ChevronLeft />
+          </Button>
+          <span className="min-w-14 px-1 text-center font-mono text-meta text-foreground tabular-nums">
+            Page {page}
+          </span>
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            className="size-11 rounded-full"
+            aria-label="Next page"
+            onClick={() => setPage((n) => n + 1)}
+          >
+            <ChevronRight />
+          </Button>
+          <span
+            aria-hidden
+            className="mx-0.5 h-6 w-px bg-[color-mix(in_oklab,var(--text-1)_18%,transparent)]"
+          />
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            className="size-11 rounded-full"
+            aria-label={fullscreen ? 'Exit fullscreen' : 'Open fullscreen'}
+            onClick={onToggleFullscreen}
+          >
+            {fullscreen ? <Minimize2 /> : <Expand />}
+          </Button>
+          <DialogClose
+            render={
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                className="size-11 rounded-full"
+                aria-label="Close page viewer"
+              />
+            }
+          >
+            <X />
+          </DialogClose>
+        </motion.div>
       </div>
     </>
   )
@@ -713,6 +756,7 @@ export function PageViewer({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         ref={containerRef}
+        showCloseButton={false}
         data-page-viewer=""
         data-page-fullscreen={fullscreen ? 'true' : 'false'}
         className={cn(

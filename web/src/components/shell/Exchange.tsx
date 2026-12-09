@@ -15,6 +15,7 @@ import { ThinkingOrb } from 'thinking-orbs'
 
 import { Button } from '@/components/ui/button'
 import { MoreLikeThisButton } from '@/components/shell/MoreLikeThisButton'
+import { CitationCapsules } from '@/components/shell/CitationCapsules'
 import { QuestionHeader } from '@/components/shell/QuestionHeader'
 import { QuestionText } from '@/components/question/QuestionText'
 import { AnswerBody } from '@/lib/AnswerMarkdown'
@@ -83,10 +84,14 @@ const GRADE_BADGE: Record<string, { label: string; warn?: boolean }> = {
 function PassagesOnly({
   passages,
   onOpenSources,
+  onOpenPassage,
 }: {
   passages: Passage[]
   /** No key opens the sources panel; a `file|page` key focuses that passage. */
   onOpenSources: (focusKey?: string) => void
+  /** When given, a card opens its scanned page directly in the page
+   *  viewer and the sources-panel link goes away — one surface only. */
+  onOpenPassage?: (p: Passage) => void
 }) {
   if (!passages.length) return null
 
@@ -100,8 +105,16 @@ function PassagesOnly({
           <button
             key={`${p.file}|${p.page}|${p.text.slice(0, 32)}`}
             type="button"
-            onClick={() => onOpenSources(`${p.file}|${p.page}`)}
-            aria-label={`Open ${p.file} page ${p.page} in sources`}
+            onClick={() =>
+              onOpenPassage
+                ? onOpenPassage(p)
+                : onOpenSources(`${p.file}|${p.page}`)
+            }
+            aria-label={
+              onOpenPassage
+                ? `Open ${p.file} page ${p.page}`
+                : `Open ${p.file} page ${p.page} in sources`
+            }
             className="block w-full rounded-lg border border-border bg-panel p-3 text-left transition-colors duration-state outline-none hover:border-border-strong hover:bg-raised focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
           >
             <p className="text-ui font-medium">
@@ -111,14 +124,16 @@ function PassagesOnly({
           </button>
         ))}
       </div>
-      <Button
-        variant="ghost"
-        size="sm"
-        className="mt-2 -ml-2 text-citation"
-        onClick={() => onOpenSources()}
-      >
-        See all passages in sources →
-      </Button>
+      {!onOpenPassage && (
+        <Button
+          variant="ghost"
+          size="sm"
+          className="mt-2 -ml-2 text-citation"
+          onClick={() => onOpenSources()}
+        >
+          See all passages in sources →
+        </Button>
+      )}
     </div>
   )
 }
@@ -253,6 +268,14 @@ export interface ExchangeViewProps {
   onAttemptPyq?: (qids: string[], startIndex: number) => void
   /** #33 — resume a stopped answer; absent when it cannot apply. */
   onContinue?: (exchangeId: number) => void
+  /** Open a passage's scanned page directly in the page viewer. When
+   *  given, passage cards land there instead of the sources panel. */
+  onOpenPage?: (
+    exchangeId: number,
+    file: string,
+    page: number,
+    excerpt?: string,
+  ) => void
 }
 
 export function ExchangeView({
@@ -268,6 +291,7 @@ export function ExchangeView({
   onAskPyq,
   onAttemptPyq,
   onContinue,
+  onOpenPage,
 }: ExchangeViewProps) {
   const headerRef = useRef<HTMLDivElement>(null)
   const [relatedOpen, setRelatedOpen] = useState(false)
@@ -419,44 +443,51 @@ export function ExchangeView({
           <span>{data.statusText}</span>
         </div>
       ) : data.ctx ? (
-        <button
-          type="button"
-          onClick={() => onOpenSources(data.id)}
-          className="mt-3 flex w-full flex-wrap items-center gap-x-3 gap-y-1 text-left text-meta text-ink-2 transition-colors duration-state hover:text-foreground"
-        >
-          <span>
-            {citedCount} passages cited
-            {data.pyqChoice.length > 0 &&
-              ` · ${data.pyqChoice.length} PYQ chosen`}
-          </span>
-
-          {grade && (
-            <span
-              className={cn(
-                'inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-medium',
-                grade.warn
-                  ? 'border-highlight/50 text-highlight'
-                  : 'border-[color:var(--success-solid)] text-[color:var(--success-text)]',
-              )}
-            >
-              {grade.label}
+        <div className="mt-3">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-meta text-ink-2">
+            <span>
+              {citedCount} passages cited
+              {data.pyqChoice.length > 0 &&
+                ` · ${data.pyqChoice.length} PYQ chosen`}
             </span>
-          )}
 
-          {citedCount > 0 && (
-            <span
-              className={
-                openedCount === citedCount
-                  ? 'text-[color:var(--success-text)]'
-                  : undefined
-              }
-            >
-              ✓ {openedCount} of {citedCount} checked
-            </span>
-          )}
+            {grade && (
+              <span
+                className={cn(
+                  'inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-medium',
+                  grade.warn
+                    ? 'border-highlight/50 text-highlight'
+                    : 'border-[color:var(--success-solid)] text-[color:var(--success-text)]',
+                )}
+              >
+                {grade.label}
+              </span>
+            )}
 
-          <span className="text-citation">Sources →</span>
-        </button>
+            {citedCount > 0 && (
+              <span
+                className={
+                  openedCount === citedCount
+                    ? 'text-[color:var(--success-text)]'
+                    : undefined
+                }
+              >
+                ✓ {openedCount} of {citedCount} checked
+              </span>
+            )}
+          </div>
+
+          {/* The sources themselves: one capsule per cited page, diagram
+              or web source — tapping opens it directly. This row is the
+              whole list; there is no second sources surface. */}
+          <CitationCapsules
+            citations={prepared.citations}
+            diagrams={data.ctx.diagrams}
+            web={data.ctx.web}
+            openedKeys={data.openedKeys}
+            onOpenCitation={(c) => onOpenCitation(data.id, c)}
+          />
+        </div>
       ) : null}
 
       {data.webNote && (
@@ -471,6 +502,9 @@ export function ExchangeView({
         <PassagesOnly
           passages={passages}
           onOpenSources={(key) => onOpenSources(data.id, key)}
+          onOpenPassage={
+            onOpenPage ? (p) => onOpenPage(data.id, p.file, p.page) : undefined
+          }
         />
       )}
 
@@ -496,6 +530,11 @@ export function ExchangeView({
           <PassagesOnly
             passages={passages}
             onOpenSources={(key) => onOpenSources(data.id, key)}
+            onOpenPassage={
+              onOpenPage
+                ? (p) => onOpenPage(data.id, p.file, p.page)
+                : undefined
+            }
           />
         </div>
       )}
@@ -517,6 +556,11 @@ export function ExchangeView({
           <PassagesOnly
             passages={passages}
             onOpenSources={(key) => onOpenSources(data.id, key)}
+            onOpenPassage={
+              onOpenPage
+                ? (p) => onOpenPage(data.id, p.file, p.page)
+                : undefined
+            }
           />
         </div>
       )}
