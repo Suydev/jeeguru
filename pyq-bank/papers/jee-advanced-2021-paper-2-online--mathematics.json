@@ -744,7 +744,7 @@
   "marks": 2.0,
   "negMarks": 0.0,
   "difficulty": "medium",
-  "content": "Let f<sub>1</sub> : (0, $\\infty$) $\\to$ R and f<sub>2</sub> : (0, $\\infty$) $\\to$ R be defined by $\\mathit{f}_{1}(\\mathit{x})=∫{}\\,_{0^{\\mathit{x}}}∏{}\\,_{\\mathit{j}=121}(\\mathit{t}- \\mathit{j})^{\\mathit{j}}\\mathit{d}\\mathit{t}$, x &gt; 0 and $\\mathit{f}_{2}(\\mathit{x})=98(\\mathit{x}- 1)^{50}- 600(\\mathit{x}- 1)\\,^{49}+2450,\\mathit{x}>0$, where, for any positive integer n and real numbers a<sub>1</sub>, a<sub>2</sub>, ....., a<sub>n</sub>, $∏{}^{\\mathit{n}_{\\mathit{i}=1}}\\mathit{a}_{\\mathit{i}}$ denotes the product of a<sub>1</sub>, a<sub>2</sub>, ....., a<sub>n</sub>. Let m<sub>i</sub> and n<sub>i</sub>, respectively, denote the number of points of local minima and the number of points of local maxima of function f<sub>i</sub>, i = 1, 2 in the interval (0, $\\infty$).<br><br>The value of $6\\mathit{m}_{2}+4\\mathit{n}\\,_{2}+8\\mathit{m}\\,_{2}\\mathit{n}\\,_{2}$ is ___________.",
+  "content": "Let f<sub>1</sub> : (0, $\\infty$) $\\to$ R and f<sub>2</sub> : (0, $\\infty$) $\\to$ R be defined by $\\mathit{f}_{1}(\\mathit{x})=\u222b{}\\,_{0^{\\mathit{x}}}\u220f{}\\,_{\\mathit{j}=121}(\\mathit{t}- \\mathit{j})^{\\mathit{j}}\\mathit{d}\\mathit{t}$, x &gt; 0 and $\\mathit{f}_{2}(\\mathit{x})=98(\\mathit{x}- 1)^{50}- 600(\\mathit{x}- 1)\\,^{49}+2450,\\mathit{x}>0$, where, for any positive integer n and real numbers a<sub>1</sub>, a<sub>2</sub>, ....., a<sub>n</sub>, $\u220f{}^{\\mathit{n}_{\\mathit{i}=1}}\\mathit{a}_{\\mathit{i}}$ denotes the product of a<sub>1</sub>, a<sub>2</sub>, ....., a<sub>n</sub>. Let m<sub>i</sub> and n<sub>i</sub>, respectively, denote the number of points of local minima and the number of points of local maxima of function f<sub>i</sub>, i = 1, 2 in the interval (0, $\\infty$).<br><br>The value of $6\\mathit{m}_{2}+4\\mathit{n}\\,_{2}+8\\mathit{m}\\,_{2}\\mathit{n}\\,_{2}$ is ___________.",
   "options": [],
   "correct": [],
   "answer": "6.00",
@@ -753,7 +753,7 @@
    "value": 6.0,
    "unit": ""
   },
-  "solution": "$\\mathit{f}_{1}(\\mathit{x})=∫{}^{\\mathit{x}0}(\\mathit{t}- 1)\\,^{1}(\\mathit{t}- 2)\\,^{2}(\\mathit{t}- 3)\\,^{3}(\\mathit{t}- 4)\\,^{4}....(\\mathit{t}- 21)\\,^{21}\\mathit{d}\\mathit{t}$<br><br>$\\Rightarrow \\mathit{f}_{1′}(\\mathit{x})=(\\mathit{x}- 1)(\\mathit{x}- 2)^{2}(\\mathit{x}- 3)\\,^{3}(\\mathit{x}- 4)\\,^{4}....(\\mathit{x}- 21)\\,^{21}$<br><br>Sign Scheme for f<sub>1</sub>'(x)<br><br>From sign scheme of f<sub>1</sub>'(x), we observe that f(x) has local minima at x = 4k + 1, k$\\in$W i.e. f<sub>1</sub>'(x) changes sign from $-$ve to + ve which are x = 1, 5, 9, 13, 17, 21 and f(x) has local maxima at x = 4k + 3, k$\\in$W i.e. f<sub>1</sub>'(x) changes sign from + ve to $-$ ve, which are x = 3, 7, 11, 15, 19.<br><br>So, m<sub>1</sub> = number of local minima points = 6 <br><br>and n<sub>1</sub> = number of local maxima points = 5<br><br>Hence, $2\\mathit{m}_{1}+3\\mathit{n}\\,_{1}+\\mathit{m}\\,_{1}\\mathit{n}\\,_{1}=2\\times 6+3\\times 5+6\\times 5=57$<br><br>Also, $\\mathit{f}_{2}(\\mathit{x})=98(\\mathit{x}- 1)^{50}- 600(\\mathit{x}- 1)\\,^{49}+2450$<br><br>$\\Rightarrow \\mathit{f}_{2′}(\\mathit{x})=98\\times 50(\\mathit{x}- 1)^{49}- 600\\times 49(\\mathit{x}- 1)\\,^{48}$<br><br>$\\Rightarrow \\mathit{f}_{2′}(\\mathit{x})=98\\times 50(\\mathit{x}- 1)^{48}(\\mathit{x}- 1- 6)$<br><br>$\\Rightarrow \\mathit{f}_{2′}(\\mathit{x})=98\\times 50(\\mathit{x}- 1)^{48}(\\mathit{x}- 7)$<br><br> <img src=\"img/7efbc88dab3d1c25.webp\" data-orsrc=\"img/7efbc88dab3d1c25.webp\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0px auto;max-height:40vh\" alt=\"JEE Advanced 2021 Paper 2 Online Mathematics - Application of Integration Question 16 English Explanation\" srcset=\"img/7efbc88dab3d1c25.webp\" sizes=\"(max-width: 767px) 100vw, 720px\" decoding=\"async\"><br>Clearly, m<sub>2</sub> = 1 and n<sub>2</sub> = 0<br><br>So, $6\\mathit{m}_{2}+4\\mathit{n}\\,_{2}+8\\mathit{m}\\,_{2}\\mathit{n}\\,_{2}=6+0+0=6$",
+  "solution": "$\\mathit{f}_{1}(\\mathit{x})=\u222b{}^{\\mathit{x}0}(\\mathit{t}- 1)\\,^{1}(\\mathit{t}- 2)\\,^{2}(\\mathit{t}- 3)\\,^{3}(\\mathit{t}- 4)\\,^{4}....(\\mathit{t}- 21)\\,^{21}\\mathit{d}\\mathit{t}$<br><br>$\\Rightarrow \\mathit{f}_{1\u2032}(\\mathit{x})=(\\mathit{x}- 1)(\\mathit{x}- 2)^{2}(\\mathit{x}- 3)\\,^{3}(\\mathit{x}- 4)\\,^{4}....(\\mathit{x}- 21)\\,^{21}$<br><br>Sign Scheme for f<sub>1</sub>'(x)<br><br>From sign scheme of f<sub>1</sub>'(x), we observe that f(x) has local minima at x = 4k + 1, k$\\in$W i.e. f<sub>1</sub>'(x) changes sign from $-$ve to + ve which are x = 1, 5, 9, 13, 17, 21 and f(x) has local maxima at x = 4k + 3, k$\\in$W i.e. f<sub>1</sub>'(x) changes sign from + ve to $-$ ve, which are x = 3, 7, 11, 15, 19.<br><br>So, m<sub>1</sub> = number of local minima points = 6 <br><br>and n<sub>1</sub> = number of local maxima points = 5<br><br>Hence, $2\\mathit{m}_{1}+3\\mathit{n}\\,_{1}+\\mathit{m}\\,_{1}\\mathit{n}\\,_{1}=2\\times 6+3\\times 5+6\\times 5=57$<br><br>Also, $\\mathit{f}_{2}(\\mathit{x})=98(\\mathit{x}- 1)^{50}- 600(\\mathit{x}- 1)\\,^{49}+2450$<br><br>$\\Rightarrow \\mathit{f}_{2\u2032}(\\mathit{x})=98\\times 50(\\mathit{x}- 1)^{49}- 600\\times 49(\\mathit{x}- 1)\\,^{48}$<br><br>$\\Rightarrow \\mathit{f}_{2\u2032}(\\mathit{x})=98\\times 50(\\mathit{x}- 1)^{48}(\\mathit{x}- 1- 6)$<br><br>$\\Rightarrow \\mathit{f}_{2\u2032}(\\mathit{x})=98\\times 50(\\mathit{x}- 1)^{48}(\\mathit{x}- 7)$<br><br> <img src=\"img/7efbc88dab3d1c25.webp\" data-orsrc=\"img/7efbc88dab3d1c25.webp\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0px auto;max-height:40vh\" alt=\"JEE Advanced 2021 Paper 2 Online Mathematics - Application of Integration Question 16 English Explanation\" srcset=\"img/7efbc88dab3d1c25.webp\" sizes=\"(max-width: 767px) 100vw, 720px\" decoding=\"async\"><br>Clearly, m<sub>2</sub> = 1 and n<sub>2</sub> = 0<br><br>So, $6\\mathit{m}_{2}+4\\mathit{n}\\,_{2}+8\\mathit{m}\\,_{2}\\mathit{n}\\,_{2}=6+0+0=6$",
   "source": "examside",
   "sourceUrl": "https://questions.examside.com/past-years/year-wise/jee/jee-advanced/jee-advanced-2021-paper-2-online/1kuffq7wv",
   "tags": [],
@@ -785,7 +785,7 @@
   "marks": 2.0,
   "negMarks": 0.0,
   "difficulty": "medium",
-  "content": "Let $\\mathit{g}_{\\mathit{i}}:[\\frac{{}^{\\mathit{p}}}{{}_{8}},\\frac{{}^{3\\mathit{p}}}{{}_{8}}]\\to \\mathit{R},\\mathit{i}=1,2$, and $\\mathit{f}:[\\frac{{}^{\\mathit{p}}}{{}_{8}},\\frac{{}^{3\\mathit{p}}}{{}_{8}}]\\to \\mathit{R}$ be functions such that $\\mathit{g}_{1}(\\mathit{x})=1,\\mathit{g}\\,_{2}(\\mathit{x})=|4\\mathit{x}- \\mathit{p}|$ and $\\mathit{f}(\\mathit{x})=\\sin ^{2}\\mathit{x}$, for all $\\mathit{x}\\in [\\frac{{}^{\\mathit{p}}}{{}_{8}},\\frac{{}^{3\\mathit{p}}}{{}_{8}}]$. Define $\\mathit{S}_{\\mathit{i}}=∫{}\\,_{\\frac{{}^{\\mathit{p}}}{{}8}}^{\\frac{{}_{3\\mathit{p}}}{{}8}}\\mathit{f}(\\mathit{x}).\\mathit{g}_{\\mathit{i}}(\\mathit{x})\\mathit{d}\\mathit{x}$, i = 1, 2<br><br>The value of $\\frac{{}^{48\\mathit{S}2}}{{}_{\\mathit{p}2}}$ is ___________.",
+  "content": "Let $\\mathit{g}_{\\mathit{i}}:[\\frac{{}^{\\mathit{p}}}{{}_{8}},\\frac{{}^{3\\mathit{p}}}{{}_{8}}]\\to \\mathit{R},\\mathit{i}=1,2$, and $\\mathit{f}:[\\frac{{}^{\\mathit{p}}}{{}_{8}},\\frac{{}^{3\\mathit{p}}}{{}_{8}}]\\to \\mathit{R}$ be functions such that $\\mathit{g}_{1}(\\mathit{x})=1,\\mathit{g}\\,_{2}(\\mathit{x})=|4\\mathit{x}- \\mathit{p}|$ and $\\mathit{f}(\\mathit{x})=\\sin ^{2}\\mathit{x}$, for all $\\mathit{x}\\in [\\frac{{}^{\\mathit{p}}}{{}_{8}},\\frac{{}^{3\\mathit{p}}}{{}_{8}}]$. Define $\\mathit{S}_{\\mathit{i}}=\u222b{}\\,_{\\frac{{}^{\\mathit{p}}}{{}8}}^{\\frac{{}_{3\\mathit{p}}}{{}8}}\\mathit{f}(\\mathit{x}).\\mathit{g}_{\\mathit{i}}(\\mathit{x})\\mathit{d}\\mathit{x}$, i = 1, 2<br><br>The value of $\\frac{{}^{48\\mathit{S}2}}{{}_{\\mathit{p}2}}$ is ___________.",
   "options": [],
   "correct": [],
   "answer": "1.50",
@@ -794,7 +794,7 @@
    "value": 1.5,
    "unit": ""
   },
-  "solution": "$\\mathit{S}_{2}=∫{}\\,_{\\mathit{p}/8^{3\\mathit{p}/8}}\\sin ^{2}\\mathit{x}|4\\mathit{x}- \\mathit{p}|\\mathit{d}\\mathit{x}$ .... (i)<br><br>$\\mathit{S}_{2}=∫{}^{3\\mathit{p}/8_{\\mathit{p}/8}}\\sin \\,^{2}(\\frac{{}\\,^{3\\mathit{p}}}{{}_{8}}+\\frac{{}^{\\mathit{p}}}{{}_{8}}- \\mathit{x})∣$<br><br> <img src=\"img/090b387022a47029.webp\" data-orsrc=\"img/090b387022a47029.webp\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0px auto;max-height:40vh\" alt=\"JEE Advanced 2021 Paper 2 Online Mathematics - Definite Integration Question 21 English Explanation\" srcset=\"img/090b387022a47029.webp\" sizes=\"(max-width: 767px) 100vw, 720px\" decoding=\"async\"> <br>$[∫{}^{\\mathit{b}_{\\mathit{a}}}\\mathit{f}(\\mathit{x})\\mathit{d}\\mathit{x}=∫{}\\,^{\\mathit{b}_{\\mathit{a}}}\\mathit{f}(\\mathit{a}+\\mathit{b}- \\mathit{x})\\mathit{d}\\mathit{x}]$<br><br>$\\Rightarrow \\mathit{S}_{2}=∫{}^{3\\mathit{p}/8_{\\mathit{p}/8}}\\cos \\,^{2}\\mathit{x}|\\mathit{p}- 4\\mathit{x}|\\mathit{d}\\mathit{x}$ .... (ii)<br><br>Adding Eqs. (i) and (ii), we get<br><br>$2\\mathit{S}_{2}=∫{}^{3\\mathit{p}/8_{\\mathit{p}/8}}|4\\mathit{x}- \\mathit{p}|\\mathit{d}\\mathit{x}$<br><br>From figure,<br><br>$\\mathit{A}_{1}=\\frac{{}^{1}}{{}_{2}}\\times \\frac{{}^{\\mathit{p}}}{{}_{8}}\\times \\frac{{}^{\\mathit{p}}}{{}_{2}}=\\frac{{}^{\\mathit{p}2}}{{}_{32}}=\\mathit{A}\\,_{2}$<br><br>$\\therefore$ $2\\mathit{S}_{2}=2\\mathit{A}\\,_{1}=\\frac{{}^{\\mathit{p}2}}{{}_{16}}\\Rightarrow \\mathit{S}\\,_{2}=\\frac{{}^{\\mathit{p}2}}{{}_{32}}$<br><br>Hence, $\\frac{{}^{48\\mathit{S}2}}{{}_{\\mathit{p}2}}=\\frac{{}^{48}}{{}_{32}}=\\frac{{}^{3}}{{}_{2}}=1.5$",
+  "solution": "$\\mathit{S}_{2}=\u222b{}\\,_{\\mathit{p}/8^{3\\mathit{p}/8}}\\sin ^{2}\\mathit{x}|4\\mathit{x}- \\mathit{p}|\\mathit{d}\\mathit{x}$ .... (i)<br><br>$\\mathit{S}_{2}=\u222b{}^{3\\mathit{p}/8_{\\mathit{p}/8}}\\sin \\,^{2}(\\frac{{}\\,^{3\\mathit{p}}}{{}_{8}}+\\frac{{}^{\\mathit{p}}}{{}_{8}}- \\mathit{x})\u2223$<br><br> <img src=\"img/090b387022a47029.webp\" data-orsrc=\"img/090b387022a47029.webp\" loading=\"lazy\" style=\"max-width:100%;height:auto;display:block;margin:0px auto;max-height:40vh\" alt=\"JEE Advanced 2021 Paper 2 Online Mathematics - Definite Integration Question 21 English Explanation\" srcset=\"img/090b387022a47029.webp\" sizes=\"(max-width: 767px) 100vw, 720px\" decoding=\"async\"> <br>$[\u222b{}^{\\mathit{b}_{\\mathit{a}}}\\mathit{f}(\\mathit{x})\\mathit{d}\\mathit{x}=\u222b{}\\,^{\\mathit{b}_{\\mathit{a}}}\\mathit{f}(\\mathit{a}+\\mathit{b}- \\mathit{x})\\mathit{d}\\mathit{x}]$<br><br>$\\Rightarrow \\mathit{S}_{2}=\u222b{}^{3\\mathit{p}/8_{\\mathit{p}/8}}\\cos \\,^{2}\\mathit{x}|\\mathit{p}- 4\\mathit{x}|\\mathit{d}\\mathit{x}$ .... (ii)<br><br>Adding Eqs. (i) and (ii), we get<br><br>$2\\mathit{S}_{2}=\u222b{}^{3\\mathit{p}/8_{\\mathit{p}/8}}|4\\mathit{x}- \\mathit{p}|\\mathit{d}\\mathit{x}$<br><br>From figure,<br><br>$\\mathit{A}_{1}=\\frac{{}^{1}}{{}_{2}}\\times \\frac{{}^{\\mathit{p}}}{{}_{8}}\\times \\frac{{}^{\\mathit{p}}}{{}_{2}}=\\frac{{}^{\\mathit{p}2}}{{}_{32}}=\\mathit{A}\\,_{2}$<br><br>$\\therefore$ $2\\mathit{S}_{2}=2\\mathit{A}\\,_{1}=\\frac{{}^{\\mathit{p}2}}{{}_{16}}\\Rightarrow \\mathit{S}\\,_{2}=\\frac{{}^{\\mathit{p}2}}{{}_{32}}$<br><br>Hence, $\\frac{{}^{48\\mathit{S}2}}{{}_{\\mathit{p}2}}=\\frac{{}^{48}}{{}_{32}}=\\frac{{}^{3}}{{}_{2}}=1.5$",
   "source": "examside",
   "sourceUrl": "https://questions.examside.com/past-years/year-wise/jee/jee-advanced/jee-advanced-2021-paper-2-online/1kuffsdhr",
   "tags": [],
@@ -803,5 +803,102 @@
   "images": [],
   "fillSource": "old-bank-jee-pyq-studio",
   "fillNote": "paper absent/short in SpidR harvest; filled from old bank on disk (Suyash authorised 2026-12-09)"
+ },
+ "1kufgkies": {
+  "id": "1kufgkies",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2021-paper-2-online",
+  "paperTitle": "JEE Advanced 2021 Paper 2 Online",
+  "year": 2021,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Definite Integration",
+  "chapterId": "definite-integration",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Newton-Lebnitz Rule of Differentiation",
+  "topicId": "newton-lebnitz-rule-of-differentiation",
+  "concept": "Newton-Lebnitz Rule of Differentiation",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Let $\\psi_{1}:[0,\\infty)\\rightarrow R$, $\\psi_{2}:[0,\\infty)\\rightarrow R$, f : [0, $\\infty$) $\\rightarrow$ R and g : [0, $\\infty$) $\\rightarrow$ R be functions such that f(0) = g(0) = 0, <br><br>$\\psi_{1}(x)=e^{-x}+x,x\\ge0$,<br><br>$\\psi_{2}(x)=x^{2}-2x-2e^{-x}+2,x\\ge0$,<br><br>$f(x)=\\int_{-x}^{x}(|t|-t^{2})e^{-t^{2}}dt,x>0$ and <br><br>$g(x)=\\int_{0}^{x^{2}}\\sqrt{te}-^{t}dt,x>0$. Which of the following statements is TRUE?",
+  "options": [
+   {
+    "id": "A",
+    "text": "$f(\\sqrt{\\ln3)}+g(\\sqrt{\\ln3)}=\\frac{1}{3}$"
+   },
+   {
+    "id": "B",
+    "text": "For every x &gt; 1, there exists an $\\alpha$ $\\in$ (1, x) such that $\\psi_{1}(x)=1+\\alpha x$"
+   },
+   {
+    "id": "C",
+    "text": "For every x &gt; 0, there exists a $\\beta$ $\\in$ (0, x) such that $\\psi_{2}(x)=2x(\\psi_{1}(\\beta)-1)$"
+   },
+   {
+    "id": "D",
+    "text": "f is an increasing function on the interval $[0,\\frac{3}{2}]$"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "$\\psi_{1}(x)=e^{-x}+x,x\\ge0$<br><br>$\\psi_{2}(x)=x^{2}-2x-2e^{-x}+2,x\\ge0$<br><br>$f(x)=\\int_{-x}^{x}(|t|-t^{2})e^{-t^{2}}dt,x>0$<br><br>$=2\\int_{0}^{x}(t-t^{2})e^{-t^{2}}dt$ .... (i)<br><br>$g(x)=\\int_{0}^{x^{2}}\\sqrt{t}.e^{-t}dt,x>0$<br><br>Put $t=z^{2}\\Rightarrow dt=2zdz$<br><br>$\\therefore$ $g(x)=\\int_{0}^{x}z.e^{-z^{2}}.2zdz$<br><br>$=2\\int_{0}^{x}z^{2}.e^{-z^{2}}dz=2\\int_{0}^{x}t^{2}.e^{-t^{2}}dt$<br><br>$f^{'}(x)=2(x-x^{2})e^{-x^{2}}=2x(1-x)e^{-x^{2}}$<br><br>$\\therefore$ f is increasing for x$\\in$(0, 1) and f is decreasing for x$\\in$(1, $\\infty$). Hence, option (d) is incorrect.<br><br>Now, $f(x)+g(x)=2\\int_{0}^{x}t.e^{-t^{2}}dt$<br><br>$=[-e^{-t^{2}}]_{0}^{x}=(-e^{-x^{2}})-(-1)=1-e^{-x^{2}}$<br><br>$\\Rightarrow f(x)+g(x)=1-e^{-x^{2}}$<br><br>$\\therefore$ $f(\\sqrt{\\ln3)}+g(\\sqrt{\\ln3)}=1-e^{-(\\sqrt{}\\ln3)^{2}}=1-e^{-\\ln3}=1-\\frac{1}{3}=\\frac{2}{3}$<br><br>Hence, option (a) is incorrect.<br><br>$\\because$ $\\psi_{1}(x)=e^{-x}+x$ .... (iii)<br><br>$\\because$ $\\Rightarrow\\psi_{1}^{'}(x)=1-e^{-x}<1$<br><br>Then, for $\\alpha\\in(1,x),\\psi_{1}(x)=1+\\alpha x$ is not true for $\\alpha$ &gt; 1. So, option (b) is incorrect.<br><br>Now, $\\psi_{2}(x)=x^{2}-2x-2e^{-x}+2$<br><br>$\\Rightarrow\\psi_{2}^{'}(x)=2x-2+2e^{-x}=2(x+e^{-x})-2$<br><br>$=\\psi_{2}^{'}(x)=2\\psi_{1}(x)-2$ [from Eq. (iii)]<br><br>By LMVT,<br><br>$\\psi'2(\\beta)=\\frac{\\psi_{2}(x)-\\psi_{2}(0)}{x-0}$, for $\\beta\\in(0,x)$<br><br>$\\Rightarrow\\frac{\\psi_{2}(x)-0}{x-0}=\\psi_{2}^{'}(\\beta)\\Rightarrow\\psi_{2}(x)=x.\\psi_{2}^{'}(\\beta)=2x(\\psi_{1}(\\beta)-1)$<br><br>Hence, option (c) is correct.",
+  "images": [],
+  "source": "examside",
+  "sourceUrl": "https://questions.examside.com/past-years/jee/question/which-of-the-following-statements-is-true-jee-advanced-mathematics-trigonometric-functions-and-equations-foenxzd5j5qrcklt",
+  "tags": [],
+  "fillSource": "examside-recovery",
+  "marksSource": "propar 2021_P2_Mathematics_Q15: single-correct +3/-1, answer C (option order identical); agrees with ExamSide check_answer"
+ },
+ "1kuffgfsn": {
+  "id": "1kuffgfsn",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2021-paper-2-online",
+  "paperTitle": "JEE Advanced 2021 Paper 2 Online",
+  "year": 2021,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Circle",
+  "chapterId": "circle",
+  "chapterGroup": "coordinate-geometry",
+  "unit": "Coordinate Geometry",
+  "topic": "Family of Circle",
+  "topicId": "family-of-circle",
+  "concept": "Family of Circle",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 2.0,
+  "negMarks": 0.0,
+  "content": "Consider the region R = {(x, y) $\\in$ R $\\times$ R : x $\\ge$ 0 and $y^{2}$ $\\le$ 4 $-$ x}. Let F be the family of all circles that are contained in R and have centers on the x-axis. Let C be the circle that has largest radius among the circles in F. Let ($\\alpha$, $\\beta$) be a point where the circle C meets the curve $y^{2}$ = 4 $-$ x.<br><br>The value of $\\alpha$ is ___________.",
+  "options": [],
+  "correct": [],
+  "answer": "2.00",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 2.0,
+   "unit": ""
+  },
+  "solution": "Given, x $\\ge$ 0, $y^{2}$ $\\le$ 4 $-$ x<br><br>Let equation of circle be<br><br>(x $-$ h)<sup>2</sup> + $y^{2}$ = $h^{2}$ .... (i)<br><br> <img src=\"img/f68d11aba80c98530862.webp\"> <br>Solving Eq. (i) with $y^{2}$ = 4 $-$ x, we get<br><br>$x^{2}$ $-$ 2hx + 4 $-$ x = 0<br><br>$\\Rightarrow$ $x^{2}$ $-$ x(2h + 1) + 4 = 0 .... (ii)<br><br>For touching/tangency, Discriminant (D) = 0<br><br>i.e. (2h + 1)<sup>2</sup> = 16 $\\Rightarrow$ 2h + 1 = $\\pm$ 4<br><br>$\\Rightarrow$ 2h = $\\pm$ 4 $-$ 1<br><br>$\\Rightarrow$ $h=\\frac{3}{2},h=\\frac{-5}{2}$ (Rejected) because part of circle lies outside R. So, $h=\\frac{3}{2}$ = radius of circle (c).<br><br>Putting h = 3/2 in Eq. (ii),<br><br>$x^{2}$ $-$ 4x + 4 = 0 $\\Rightarrow$ (x $-$ 2)<sup>2</sup> = 0 $\\Rightarrow$ x = 2<br><br>So, $\\alpha$ = 2",
+  "images": [],
+  "source": "examside",
+  "sourceUrl": "https://questions.examside.com/past-years/jee/question/consider-the-region-r--x-y-in-r-times-r--x--jee-advanced-mathematics-trigonometric-functions-and-equations-xkxprqkur8mnigi9",
+  "tags": [],
+  "fillSource": "examside-recovery",
+  "marksSource": "propar 2021_P2_Mathematics_Q08: numerical +2/0, official range 1.95-2.05, value 2; agrees with ExamSide check_answer"
  }
 }

@@ -843,5 +843,61 @@
   "source": "spidr",
   "sourceUrl": "",
   "tags": []
+ },
+ "UvEd7Vpce0aXBLQUsT1kjxtcfj6": {
+  "id": "UvEd7Vpce0aXBLQUsT1kjxtcfj6",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2017-paper-1-offline",
+  "paperTitle": "JEE Advanced 2017 Paper 1 Offline",
+  "year": 2017,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Application of Derivatives",
+  "chapterId": "application-of-derivatives",
+  "chapterGroup": "calculus",
+  "unit": "Calculus",
+  "topic": "Monotonicity",
+  "topicId": "monotonicity",
+  "concept": "Monotonicity",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "Answer the following by appropriately matching the information given in the three columns of the following table.<br><br>Let f(x) = x + $log_{e}$ x $-$ x $log_{e}$ x, x$\\in$(0, $\\infty$)<br><br>Column 1 contains information about zeroes of f(x), f'(x) and f\"(x).<br><br>Column 2 contains information about the limiting behaviour of f(x), f'(x) and f\"(x) at infinity.<br><br>Column 3 contains information about increasing/decreasing nature of f(x) and f'(x).<br><br><table style=\"width:100%\"> <thead> <tr> <th></th> <th>Column - 1</th> <th>Column - 2</th> <th>Column - 3</th> </tr> </thead> <tbody> <tr> <td>(I)</td> <td>f(x) = 0 for some $x\\in(1,e^{2})$</td> <td>(i) $x\\lim\\rightarrow_{\\infty}f(x)=0$</td> <td>(P) f is increasing in (0, 1)</td> </tr> <tr> <td>(II)</td> <td>f'(x) = 0 for some $x\\in(1,e)$</td> <td>(ii) $x\\lim\\rightarrow_{\\infty}f(x)=-\\infty$</td> <td>(Q) f is decreasing in (e, $e^{2}$)</td> </tr> <tr> <td>(III)</td> <td>f'(x) = 0 for some $x\\in(0,1)$</td> <td>(iii) $x\\lim\\rightarrow_{\\infty}f^{'}(x)=-\\infty$</td> <td>(R) f' is increasing in (0, 1)</td> </tr> <tr> <td>(IV)</td> <td>f''(x) = 0 for some $x\\in(1,e)$</td> <td>(iv) $x\\lim\\rightarrow_{\\infty}f^{''}(x)=0$</td> <td>(S) f' is decreasing in (e, $e^{2}$)</td> </tr> </tbody> </table> Which of the following options is the only CORRECT combination?",
+  "options": [
+   {
+    "id": "A",
+    "text": "(III) (iii) (R)"
+   },
+   {
+    "id": "B",
+    "text": "(IV) (iv) (S)"
+   },
+   {
+    "id": "C",
+    "text": "(II) (ii) (Q)"
+   },
+   {
+    "id": "D",
+    "text": "(I) (i) (P)"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>For $f(x)=x+\\ln x-x\\ln x$ on $(0,\\infty)$,</p>\n<p>$f^{'}(x)=\\frac{1}{x}-\\ln x,f^{''}(x)=-\\frac{1}{x^{2}}-\\frac{1}{x}<0.$</p>\n<p>Column 1: $f(1)=1>0$ and $f(e^{2})=2-e^{2}<0$, so (I) is true. $f^{'}(1)=1>0$ and $f^{'}(e)=\\frac{1}{e}-1<0$, so (II) is true. On $(0,1)$, $\\frac{1}{x}>0$ and $-\\ln x>0$, so $f^{'}>0$ and (III) is false. $f^{''}<0$ everywhere, so (IV) is false.</p>\n<p>Column 2: $f(x)=x(1-\\ln x)+\\ln x\\rightarrow-\\infty$, so (ii) is true and (i) is false. $f^{'}(x)\\rightarrow-\\infty$, so (iii) is true. $f^{''}(x)\\rightarrow0$, so (iv) is true.</p>\n<p>Column 3: $f^{'}>0$ on $(0,1)$, so (P) is true. $f^{'}$ is decreasing and vanishes at a point of $(1,e)$, so $f^{'}<0$ on $(e,e^{2})$ and (Q) is true. Since $f^{''}<0$, $f^{'}$ is decreasing everywhere: (S) is true and (R) is false.</p>\n<p>Thus (A) fails at (III) and (R), (B) at (IV), and (D) at (i), while (II), (ii) and (Q) are all true.</p>\n<p>Hence, the correct option is (C).</p>",
+  "images": [],
+  "source": "examside",
+  "sourceUrl": "https://questions.examside.com/past-years/jee/question/which-of-the-following-options-is-the-only-correct-combinati-jee-advanced-mathematics-trigonometric-functions-and-equations-q4kiobdsmhuucmin",
+  "tags": [],
+  "fillSource": "examside-recovery",
+  "marksSource": "propar 2017_P1_Mathematics_Q16: single-correct +3/-1, correct combination (II)(ii)(Q); ExamSide check_answer picks the same combination (its option C; option order differs from the paper)"
  }
 }
