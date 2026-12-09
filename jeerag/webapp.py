@@ -267,12 +267,15 @@ def pdf_path_for(name):
 # page image is requested for a file that isn't on local disk, fetch just
 # that one PDF, cache it under the data dir (/tmp on the hosted build, so
 # the cache is per warm instance), and render from the cache thereafter.
-# Failures are negatively cached for a few minutes so a missing file
-# doesn't trigger a download attempt on every page view.
+# Failures are negatively cached for one minute so a missing file
+# doesn't trigger a download attempt on every page view — and no
+# longer, so a brief upstream throttle can't stretch into a long
+# "page unavailable" for students.
 _REPO_RAW = "https://raw.githubusercontent.com/Suydev/jeerag/master"
 _REPO_CDN = "https://cdn.jsdelivr.net/gh/Suydev/jeerag@master"
 _PDF_CACHE_MAX_BYTES = 350 * 1024 * 1024
-_PDF_FETCH_FAIL_TTL = 600  # seconds
+_PDF_FETCH_FAIL_TTL = 60  # seconds
+_PDF_FETCH_RETRY_PAUSE = 2  # seconds before the single retry
 _pdf_fetch_locks: dict[str, threading.Lock] = {}
 _pdf_fetch_locks_guard = threading.Lock()
 _pdf_fetch_failed: dict[str, float] = {}
@@ -348,28 +351,34 @@ def _fetch_repo_pdf(name: str):
         except Exception:
             pass
         import urllib.request
-        for rel in _repo_candidates(name, kind):
-            for base in (_REPO_RAW, _REPO_CDN):
-                tmp = None
-                try:
-                    req = urllib.request.Request(
-                        f"{base}/{rel}",
-                        headers={"User-Agent": "jeerag-page-renderer"})
-                    with urllib.request.urlopen(req, timeout=60) as resp:
-                        head = resp.read(5)
-                        if head != b"%PDF-":
-                            continue
-                        tmp = dest.with_name(dest.name + ".part")
-                        with open(tmp, "wb") as fh:
-                            fh.write(head)
-                            shutil.copyfileobj(resp, fh, 1024 * 256)
-                    tmp.replace(dest)
-                    _pdf_cache_evict()
-                    return dest
-                except Exception:
-                    if tmp is not None:
-                        tmp.unlink(missing_ok=True)
-                    continue
+        # One automatic retry after a short pause: a seconds-long
+        # upstream throttle (fast 404s from a shared connection) must
+        # not be recorded as a failure the student then waits out.
+        for attempt in range(2):
+            if attempt:
+                time.sleep(_PDF_FETCH_RETRY_PAUSE)
+            for rel in _repo_candidates(name, kind):
+                for base in (_REPO_RAW, _REPO_CDN):
+                    tmp = None
+                    try:
+                        req = urllib.request.Request(
+                            f"{base}/{rel}",
+                            headers={"User-Agent": "jeerag-page-renderer"})
+                        with urllib.request.urlopen(req, timeout=60) as resp:
+                            head = resp.read(5)
+                            if head != b"%PDF-":
+                                continue
+                            tmp = dest.with_name(dest.name + ".part")
+                            with open(tmp, "wb") as fh:
+                                fh.write(head)
+                                shutil.copyfileobj(resp, fh, 1024 * 256)
+                        tmp.replace(dest)
+                        _pdf_cache_evict()
+                        return dest
+                    except Exception:
+                        if tmp is not None:
+                            tmp.unlink(missing_ok=True)
+                        continue
         _pdf_fetch_failed[name] = time.time()
         return None
 

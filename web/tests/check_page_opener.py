@@ -85,15 +85,13 @@ def run() -> None:
             page = context.new_page()
             page.route("**/pdfpage/**", lambda route: route.fulfill(status=200, content_type="image/png", body=SCAN))
             page.goto(FIXTURE, wait_until="domcontentloaded", timeout=30000)
-            page.get_by_role("button", name="passages cited").first.wait_for(timeout=15000)
+            capsule = page.get_by_role("button", name=re.compile(r"^Open (?!diagram\b)[^,]+, page 12(?:, checked)?$")).first
+            capsule.wait_for(timeout=15000)
 
-            page.get_by_role("button", name="passages cited").first.click()
-            page.get_by_role("tab", name=re.compile(r"^Cited")).click()
-            cited = page.locator("[data-source-row]").first
-            label = cited.get_attribute("aria-label") or ""
-            cited.click()
+            label = capsule.get_attribute("aria-label") or ""
+            capsule.click()
             page.locator("[data-page-viewer]").wait_for(timeout=10000)
-            check("Cited row opens exact file and page", "page 12" in label and "p.12" in title(page), title(page))
+            check("Page capsule opens exact file and page", "page 12" in label and "p.12" in title(page), title(page))
             check("Scan image loads", page.locator("[data-page-stage]").count() == 1)
             page.screenshot(path=str(SHOTS / "opener-page-12.png"))
 
@@ -141,20 +139,18 @@ def run() -> None:
 
             page.keyboard.press("Escape")
             page.wait_for_timeout(250)
-            page.get_by_role("tab", name=re.compile(r"^Also retrieved")).click()
-            rows = page.locator("[data-source-row]")
-            check("Also retrieved contains opener rows", rows.count() > 0, str(rows.count()))
-            also_label = rows.first.get_attribute("aria-label") or ""
-            rows.first.click()
+            capsule25 = page.get_by_role("button", name=re.compile(r"^Open (?!diagram\b)[^,]+, page 25(?:, checked)?$")).first
+            label25 = capsule25.get_attribute("aria-label") or ""
+            capsule25.click()
             page.locator("[data-page-viewer]").wait_for()
-            expected_page = also_label.rsplit(" page ", 1)[-1]
-            check("Also retrieved row opens exact page", title(page).endswith("p." + expected_page), title(page))
+            expected_page = label25.rsplit(" page ", 1)[-1]
+            check("Second capsule opens its exact page", title(page).endswith("p." + expected_page), title(page))
             page.keyboard.press("Escape")
+            page.wait_for_timeout(250)
 
             page.unroute("**/pdfpage/**")
             page.route("**/pdfpage/**", lambda route: route.fulfill(status=404, body=""))
-            page.get_by_role("tab", name=re.compile(r"^Cited")).click()
-            page.locator("[data-source-row]").first.click()
+            page.get_by_role("button", name=re.compile(r"^Open (?!diagram\b)[^,]+, page 13(?:, checked)?$")).first.click()
             unavailable = page.locator("[data-page-unavailable]")
             unavailable.wait_for(timeout=10000)
             check("404 shows honest unavailable state", "unavailable" in unavailable.inner_text().lower())
@@ -167,6 +163,18 @@ def run() -> None:
                       "shown above" in unavailable_text,
                       unavailable_text[:120].replace("\n", " | "))
             page.screenshot(path=str(SHOTS / "opener-unavailable.png"))
+
+            retry = unavailable.get_by_role("button", name="Try again")
+            check("Unavailable state offers a Try again button", retry.count() == 1 and retry.is_visible())
+            page.unroute("**/pdfpage/**")
+            page.route("**/pdfpage/**", lambda route: route.fulfill(status=200, content_type="image/png", body=SCAN))
+            retry.click()
+            page.locator("[data-page-stage]").wait_for(timeout=10000)
+            page.wait_for_timeout(500)
+            check("Try again re-requests the same page in place",
+                  page.locator("[data-page-unavailable]").count() == 0
+                  and title(page).endswith("p.13"), title(page))
+            page.screenshot(path=str(SHOTS / "opener-retry-recovered.png"))
 
             browser.close()
     finally:

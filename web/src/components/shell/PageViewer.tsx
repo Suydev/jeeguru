@@ -372,6 +372,9 @@ function ViewerBody({
   const [status, setStatus] = useState<'loading' | 'ready' | 'unavailable'>(
     'loading',
   )
+  // Bumped by "Try again" on the unavailable state: remounts the stage
+  // so the same page is requested again in place.
+  const [attempt, setAttempt] = useState(0)
 
   // Showing a page is checking it — fires for the target page on mount and
   // for every page reached with Previous/Next or the strip.
@@ -626,10 +629,22 @@ function ViewerBody({
               jeerag could not render {target.file}, page {page}.
               {excerpt ? ' The cited excerpt is still shown above.' : null}
             </p>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              className="mt-4 min-h-11"
+              onClick={() => {
+                setAttempt((n) => n + 1)
+                setStatus('loading')
+              }}
+            >
+              Try again
+            </Button>
           </div>
         ) : (
           <ZoomStage
-            key={`${target.file}|${page}`}
+            key={`${target.file}|${page}|${attempt}`}
             src={scanUrl(target.file, page)}
             alt={`Scanned page ${page} of ${target.file}`}
             loading={status === 'loading'}
