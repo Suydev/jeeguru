@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import {
   ArrowLeft,
   BookOpen,
@@ -16,9 +16,17 @@ import {
   Trash2,
   X,
 } from 'lucide-react'
-import { AnimatePresence, motion } from 'motion/react'
+import {
+  AnimatePresence,
+  animate,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useTransform,
+} from 'motion/react'
 
 import { Button } from '@/components/ui/button'
+import { Skeleton } from '@/components/ui/skeleton'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -55,6 +63,12 @@ import { cn } from '@/lib/utils'
  *  --ease-out-expo and --ease-sheet in index.css. */
 const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1]
 const EASE_SHEET: [number, number, number, number] = [0.32, 0.72, 0, 1]
+
+/** How long the chapter skeleton holds before the real page cross-fades
+ *  in — the opening beat measured from the Quizrr recording (~1s there;
+ *  jeerag's data is already on the device, so the hold is a touch
+ *  shorter and never gates real loading). */
+const OPEN_SKELETON_MS = 800
 
 const KIND_ICON: Record<NotebookItemKind, typeof HelpCircle> = {
   question: HelpCircle,
@@ -111,6 +125,9 @@ export function NotebookPanel({
   const [query, setQuery] = useState('')
   const [view, setView] = useState<NotebookViewMode>('mine')
   const [openKey, setOpenKey] = useState<string | null>(null)
+  const [openingKey, setOpeningKey] = useState<string | null>(null)
+  const openTimer = useRef<number | null>(null)
+  const reduceMotion = useReducedMotion()
   const [navDir, setNavDir] = useState<'in' | 'back'>('in')
 
   const groups = useMemo(
@@ -133,18 +150,47 @@ export function NotebookPanel({
     [open, items],
   )
 
+  const cancelOpening = () => {
+    if (openTimer.current !== null) {
+      window.clearTimeout(openTimer.current)
+      openTimer.current = null
+    }
+    setOpeningKey(null)
+  }
   const openNotebook = (key: string) => {
     setNavDir('in')
-    setOpenKey(key)
+    if (reduceMotion) {
+      // Reduced motion: instant swap, no skeleton beat.
+      setOpenKey(key)
+      return
+    }
+    // The opening beat: the chapter first arrives as a skeleton of
+    // itself, holds for a moment, then the real page cross-fades in.
+    setOpeningKey(key)
+    if (openTimer.current !== null) window.clearTimeout(openTimer.current)
+    openTimer.current = window.setTimeout(() => {
+      openTimer.current = null
+      setOpeningKey(null)
+      setOpenKey(key)
+    }, OPEN_SKELETON_MS)
   }
   const backToNotebooks = () => {
     setNavDir('back')
+    cancelOpening()
     setOpenKey(null)
   }
   const close = () => {
+    cancelOpening()
     setOpenKey(null)
     onOpenChange(false)
   }
+
+  useEffect(
+    () => () => {
+      if (openTimer.current !== null) window.clearTimeout(openTimer.current)
+    },
+    [],
+  )
 
   useEffect(() => {
     if (!open) return
@@ -152,7 +198,7 @@ export function NotebookPanel({
     document.body.style.overflow = 'hidden'
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return
-      if (openKey) backToNotebooks()
+      if (openKey || openingKey) backToNotebooks()
       else close()
     }
     window.addEventListener('keydown', onKey)
@@ -161,7 +207,7 @@ export function NotebookPanel({
       window.removeEventListener('keydown', onKey)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, openKey])
+  }, [open, openKey, openingKey])
 
   if (!open) return null
 
@@ -227,12 +273,20 @@ export function NotebookPanel({
       </header>
 
       {/* VIEW-SWAP POINT — the only place the home grid and a chapter
-          notebook trade places. The Fable 5.2 opening-animation component
-          (jeerag-oneshot-notebook-anim) drops in at this wrapper when it
-          lands; the swap itself runs on Motion with the app's easings. */}
+          notebook trade places. The opening animation lives here: on a
+          card tap the swap first shows the chapter's skeleton (the
+          Quizrr beat), holds it for OPEN_SKELETON_MS, then cross-fades
+          the real chapter page in; Back reverses the swap. All of it
+          runs on Motion with the app's easings. */}
       <AnimatePresence initial={false} mode="wait" custom={navDir}>
         <motion.div
-          key={opened ? `nb:${opened.key}` : `home:${view}`}
+          key={
+            openingKey
+              ? 'nb-opening'
+              : opened
+                ? `nb:${opened.key}`
+                : `home:${view}`
+          }
           data-notebook-view-swap
           className="flex min-h-0 flex-1 flex-col"
           custom={navDir}
@@ -253,7 +307,9 @@ export function NotebookPanel({
           exit="exit"
           transition={{ duration: 0.18, ease: EASE_OUT_EXPO }}
         >
-        {opened ? (
+        {openingKey ? (
+          <ChapterSkeleton />
+        ) : opened ? (
           <ChapterNotebookView
             notebook={opened}
             status={status}
@@ -792,6 +848,78 @@ function ChapterNotebookView({
   )
 }
 
+/** The chapter page's skeleton — shown for the opening beat when a
+ *  chapter card is tapped. It mirrors ChapterNotebookView's real layout
+ *  (back bar with title + Practice button, stats ring with its legend,
+ *  filter chips, question rows, page pills) so when the real page
+ *  cross-fades in over it, nothing jumps. */
+function ChapterSkeleton() {
+  return (
+    <div className="flex min-h-0 flex-1 flex-col" aria-hidden="true">
+      <div className="flex items-center gap-2 border-b border-border px-4 py-3 sm:px-6">
+        <Skeleton className="size-11 shrink-0 rounded-full" />
+        <div className="min-w-0 flex-1 space-y-2">
+          <Skeleton className="h-4 w-44 max-w-full" />
+          <Skeleton className="h-3 w-28 max-w-full" />
+        </div>
+        <Skeleton className="h-11 w-36 shrink-0 rounded-lg" />
+      </div>
+      <div className="min-h-0 flex-1 overflow-hidden px-4 py-4 sm:px-6">
+        <div className="mx-auto flex w-full max-w-4xl flex-col gap-5">
+          <div className="flex flex-wrap items-center gap-4">
+            <Skeleton className="size-28 shrink-0 rounded-full" />
+            <div className="flex min-w-52 flex-1 flex-col gap-2.5">
+              {[56, 44, 48, 40].map((w, i) => (
+                <div key={i} className="flex items-center gap-2">
+                  <Skeleton className="size-2.5 shrink-0 rounded-full" />
+                  <Skeleton
+                    className="h-3.5"
+                    style={{ width: `${w * 4}px`, maxWidth: '100%' }}
+                  />
+                  <span className="flex-1" />
+                  <Skeleton className="h-3.5 w-12" />
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <Skeleton className="h-10 w-16 rounded-full" />
+            <Skeleton className="h-10 w-40 max-w-full rounded-full" />
+            <Skeleton className="h-10 w-36 max-w-full rounded-full" />
+            <Skeleton className="h-10 w-32 max-w-full rounded-full" />
+            <span className="flex-1" />
+            <Skeleton className="h-11 w-52 max-w-full rounded-lg" />
+          </div>
+          <ul className="flex flex-col gap-3">
+            {[0, 1, 2, 3, 4].map((i) => (
+              <li
+                key={i}
+                className="rounded-xl border border-border bg-raised p-4"
+              >
+                <div className="flex items-center gap-2">
+                  <Skeleton className="h-5 w-9" />
+                  <Skeleton className="h-5 w-24 rounded-full" />
+                  <span className="flex-1" />
+                  <Skeleton className="h-5 w-24 rounded-full" />
+                </div>
+                <Skeleton className="mt-2.5 h-3.5 w-2/3 max-w-full" />
+                <Skeleton className="mt-2 h-3.5 w-1/2 max-w-full" />
+              </li>
+            ))}
+          </ul>
+          <div className="flex flex-wrap items-center justify-center gap-1.5">
+            <Skeleton className="h-11 w-20 rounded-lg" />
+            {[0, 1, 2, 3].map((i) => (
+              <Skeleton key={i} className="size-11 rounded-lg" />
+            ))}
+            <Skeleton className="h-11 w-20 rounded-lg" />
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 function StatsRing({
   stats,
 }: {
@@ -807,30 +935,75 @@ function StatsRing({
   ]
   const r = 52
   const c = 2 * Math.PI * r
+  // The ring DRAWS itself when the chapter page arrives: a mask sweep
+  // reveals the segments clockwise from the top over ~750ms on the
+  // app's ease-out curve. Reduced motion: fully drawn at once.
+  const reduceMotion = useReducedMotion()
+  const maskId = `nb-ring-${useId().replace(/[^a-zA-Z0-9]/g, '')}`
+  // Reduced motion: start already at 1 so the ring's very first paint is
+  // fully drawn — a post-mount set() is not relied on.
+  const drawProgress = useMotionValue(reduceMotion ? 1 : 0)
+  const sweepOffset = useTransform(drawProgress, (p) => c * (1 - p))
+  useEffect(() => {
+    if (reduceMotion) {
+      drawProgress.set(1)
+      return
+    }
+    const controls = animate(drawProgress, 1, {
+      duration: 0.75,
+      ease: EASE_OUT_EXPO,
+      delay: 0.1,
+    })
+    return () => controls.stop()
+  }, [drawProgress, reduceMotion])
   let offset = 0
   return (
     <div className="relative size-28 shrink-0" role="img" aria-label={
       `Attempted correct ${stats.correct} of ${stats.total}, attempted wrong ${stats.wrong}, not attempted ${stats.notAttempted}`
     }>
       <svg viewBox="0 0 120 120" className="size-full -rotate-90">
-        {segments.map((seg, i) => {
-          const dash = seg.fraction * c
-          const el = (
-            <circle
-              key={i}
+        <defs>
+          <mask
+            id={maskId}
+            maskUnits="userSpaceOnUse"
+            maskContentUnits="userSpaceOnUse"
+            x="0"
+            y="0"
+            width="120"
+            height="120"
+          >
+            <motion.circle
               cx="60"
               cy="60"
               r={r}
               fill="none"
-              stroke={seg.colour}
+              stroke="#fff"
               strokeWidth="12"
-              strokeDasharray={`${Math.max(dash - 2, 0)} ${c - Math.max(dash - 2, 0)}`}
-              strokeDashoffset={-offset}
+              strokeDasharray={c}
+              style={{ strokeDashoffset: sweepOffset }}
             />
-          )
-          offset += dash
-          return el
-        })}
+          </mask>
+        </defs>
+        <g mask={`url(#${maskId})`}>
+          {segments.map((seg, i) => {
+            const dash = seg.fraction * c
+            const el = (
+              <circle
+                key={i}
+                cx="60"
+                cy="60"
+                r={r}
+                fill="none"
+                stroke={seg.colour}
+                strokeWidth="12"
+                strokeDasharray={`${Math.max(dash - 2, 0)} ${c - Math.max(dash - 2, 0)}`}
+                strokeDashoffset={-offset}
+              />
+            )
+            offset += dash
+            return el
+          })}
+        </g>
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         <span className="text-display font-semibold leading-none tabular-nums">
