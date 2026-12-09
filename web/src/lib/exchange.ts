@@ -12,6 +12,13 @@ export type ExchangePhase =
 export interface ExchangeData {
   id: number
   question: string
+  /**
+   * Images the student attached to this question (data URLs,
+   * downscaled on the device — lib/imageAttach.ts). Shown in the
+   * thread under the question and stored with the chat exactly like
+   * the question text, so a re-opened chat shows what was asked.
+   */
+  images?: string[]
   /** eyebrow fragments, e.g. 'Adaptive' / 'Notes + PYQ' */
   modeLabel: string
   scopeLabel: string
