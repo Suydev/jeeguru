@@ -95,19 +95,20 @@ def install_shell_routes(page) -> None:
 
 
 def open_study_action(page, name: str) -> None:
-    """Open a top-bar study action by its accessible name.
+    """Open a study action by its accessible name.
 
-    On phone the bar is compressed (M5): Past chats / Doubt Deck / Study
-    stats live behind the 52px 'More' menu instead of on the bar. Use the
-    direct control when it is visible, else go through More. Works at every
-    width, so both desktop and phone call the same helper.
+    Destinations live in the app navigation (2026-12-09): a sidebar on
+    wide screens, a slide-in drawer behind the top bar's menu button on
+    phones. Use the direct control when it is visible, else open the
+    drawer and pick the row there. Works at every width, so both desktop
+    and phone call the same helper.
     """
     direct = page.get_by_role('button', name=name).first
     if direct.is_visible():
         direct.click()
         return
-    page.get_by_test_id('topbar-more').click()
-    page.get_by_role('menuitem', name=name).click()
+    page.get_by_test_id('topbar-menu').click()
+    page.get_by_role('button', name=name).first.click()
 
 
 def exchange(i: int, question: str, text: str, phase: str = "done") -> dict:

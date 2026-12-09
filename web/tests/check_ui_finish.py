@@ -203,11 +203,15 @@ def check_shell(page: Page, vp: str) -> None:
     page.keyboard.press("Escape")
     page.wait_for_timeout(300)
 
-    # Touch path to the PYQ home from the top bar.
-    page.locator("header button:visible").filter(has_text="PYQ Practice").or_(
-        page.locator('header button[aria-label="PYQ Practice"]:visible')).first.click()
+    # Touch path to the PYQ home from the app navigation (sidebar on
+    # desktop, drawer behind the top bar's menu button on phone).
+    pyq_btn = page.get_by_role("button", name="PYQ Practice").first
+    if not pyq_btn.is_visible():
+        page.get_by_test_id("topbar-menu").click()
+        pyq_btn = page.get_by_role("button", name="PYQ Practice").first
+    pyq_btn.click()
     page.get_by_placeholder(PYQ_INPUT).wait_for(timeout=15000)
-    check(f"[{vp}] PYQ home reachable from the top bar (touch)", True)
+    check(f"[{vp}] PYQ home reachable from navigation (touch)", True)
     page.keyboard.press("Escape")
     page.wait_for_timeout(300)
 

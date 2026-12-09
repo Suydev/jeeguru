@@ -23,7 +23,7 @@ const VoiceBeam = lazy(async () => ({
 /*
  * Phone-only overflow for the mode/scope groups (see ComposerAskMenu):
  * lazy so the menu primitive stays out of the entry chunk, the same
- * treatment PhoneMore gets in the top bar.
+ * treatment the shell's nav drawer gets.
  */
 const ComposerAskMenu = lazy(() => import('./ComposerAskMenu'))
 

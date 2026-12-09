@@ -13,6 +13,8 @@ import { toast } from 'sonner'
 import { Toaster } from '@/components/ui/sonner'
 import { Composer, type Mode, type Scope } from '@/components/shell/Composer'
 import { TopBar } from '@/components/shell/TopBar'
+import { AppSidebar } from '@/components/shell/AppSidebar'
+import type { AppNavKey } from '@/components/shell/AppNavItems'
 import { stageDisplay, stageToOrb } from '@/lib/agentStages'
 import { fetchPyqMeta, streamChat, type PyqChapterMeta } from '@/lib/api'
 import type { ConceptSheetTarget } from '@/components/shell/ConceptSheetDialog'
@@ -50,6 +52,11 @@ const ChatPrintView = lazyWithReload(async () => {
 
 const PanelsMount = lazyWithReload(async () => {
   const m = await import('@/components/shell/PanelsMount')
+  return { default: m.default }
+})
+
+const AppNavDrawer = lazyWithReload(async () => {
+  const m = await import('@/components/shell/AppNavDrawer')
   return { default: m.default }
 })
 
@@ -92,6 +99,8 @@ const LAST_CHAT_KEY = 'jeerag:chats:last-active:v1'
  *  (the PWA auto-updates into new deployments) must reopen the walk
  *  instead of silently dropping the request the student was waiting on. */
 const WALK_OPEN_KEY = 'jeerag:walk:open:v1'
+/** Wide-screen sidebar collapsed or not, per device. */
+const SIDEBAR_KEY = 'jeerag:shell:sidebar:v1'
 /** #31 — the half-typed question, per device. */
 const DRAFT_KEY = 'jeerag:composer:draft:v1'
 /** #32 — retrieval mode and source scope, per device. */
@@ -272,6 +281,36 @@ function Shell() {
   const openSettings = opener(setSettingsOpen)
   const deckDue = useDeckDue()
   const notebookCount = useNotebookCount()
+
+  // App navigation (Suyash, 2026-12-09): a sidebar on wide screens, a
+  // slide-in drawer on phones — the top bar carries only the menu button,
+  // the wordmark, fullscreen and the account. The collapse choice is per
+  // device; the drawer mounts lazily on first use so the dialog primitive
+  // stays out of the entry chunk, like every other panel.
+  const [sidebarOpen, setSidebarOpen] = useState(() => {
+    try {
+      return localStorage.getItem(SIDEBAR_KEY) !== 'closed'
+    } catch {
+      return true
+    }
+  })
+  useEffect(() => {
+    try {
+      localStorage.setItem(SIDEBAR_KEY, sidebarOpen ? 'open' : 'closed')
+    } catch {
+      // Storage unavailable: the sidebar still toggles this session.
+    }
+  }, [sidebarOpen])
+  const [drawerOpen, setDrawerOpen] = useState(false)
+  const [navMounted, setNavMounted] = useState(false)
+  const onMenuClick = useCallback(() => {
+    if (window.matchMedia('(min-width: 1024px)').matches) {
+      setSidebarOpen((v) => !v)
+    } else {
+      setNavMounted(true)
+      setDrawerOpen(true)
+    }
+  }, [])
 
   const [draft, setDraft] = useState(() => {
     try {
@@ -852,26 +891,53 @@ function Shell() {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight })
   }
 
+  // The sidebar/drawer marks the destination whose panel is open; with
+  // nothing open the student is on the chat itself.
+  const activeNav: AppNavKey = paletteOpen
+    ? 'search'
+    : pastChatsOpen
+      ? 'past'
+      : pyqPracticeOpen
+        ? 'pyq'
+        : dailyChallengeOpen
+          ? 'daily'
+          : conceptSheetOpen
+            ? 'concepts'
+            : deckOpen
+              ? 'deck'
+              : notebookOpen
+                ? 'notebook'
+                : statsOpen
+                  ? 'stats'
+                  : settingsOpen
+                    ? 'settings'
+                    : 'new'
+  const navProps = {
+    onNewChat: newChat,
+    onOpenPalette: openPalette,
+    onOpenPastChats: openPastChats,
+    onOpenPyqPractice: openPyqPractice,
+    onOpenDailyChallenge: openDailyChallenge,
+    onOpenConceptSheet: openConceptSheet,
+    onOpenDeck: openDeck,
+    deckDue,
+    onOpenNotebook: openNotebook,
+    notebookCount: notebookCount || undefined,
+    onOpenStats: openStats,
+    onOpenSettings: openSettings,
+    active: activeNav,
+  }
+
   return (
     <div
-      className="flex h-dvh flex-col bg-background text-foreground"
+      className="flex h-dvh bg-background text-foreground"
       style={{ '--composer-h': `${composerH}px` } as CSSProperties}
     >
       <ThemeMeta />
-      <TopBar
-        onNewChat={newChat}
-        onOpenPalette={openPalette}
-        onOpenPastChats={openPastChats}
-        onOpenPyqPractice={openPyqPractice}
-        onOpenDailyChallenge={openDailyChallenge}
-        onOpenConceptSheet={openConceptSheet}
-        onOpenDeck={openDeck}
-        deckDue={deckDue}
-        onOpenNotebook={openNotebook}
-        notebookCount={notebookCount || undefined}
-        onOpenStats={openStats}
-        onOpenSettings={openSettings}
-      />
+      {sidebarOpen && <AppSidebar {...navProps} />}
+
+      <div className="flex min-w-0 flex-1 flex-col">
+      <TopBar onMenuClick={onMenuClick} />
 
       <main
         ref={scrollRef}
@@ -1037,6 +1103,17 @@ function Shell() {
           inputRef={composerRef}
         />
       </div>
+      </div>
+
+      {navMounted && (
+        <Suspense fallback={null}>
+          <AppNavDrawer
+            open={drawerOpen}
+            onOpenChange={setDrawerOpen}
+            {...navProps}
+          />
+        </Suspense>
+      )}
 
       {panelsMounted && (
         <Suspense fallback={null}>

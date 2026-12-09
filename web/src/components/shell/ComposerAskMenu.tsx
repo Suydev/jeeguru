@@ -20,11 +20,11 @@ export interface ComposerAskMenuProps {
 /*
  * Phone composer overflow (Suyash, 2026-12-08): the mode and scope toggle
  * groups ate two rows of a phone screen, so below `sm` they live behind one
- * three-dot button — the pattern the top bar already uses (PhoneMore). The
+ * three-dot button — the pattern the shell's menus already use. The
  * trigger still names the current mode, and the panel marks the current
  * mode and scope with a check; picking a row applies it and closes.
  * Lazy-loaded from Composer so the menu primitive stays out of the entry
- * chunk, same as PhoneMore.
+ * chunk, same as the nav drawer.
  */
 
 const MODE_INFO: {

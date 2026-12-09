@@ -49,9 +49,8 @@ for name, rel in surfaces.items():
 
 report("Notebook panel mounted in the shell",
        "NotebookPanel" in src("src/components/shell/PanelsMount.tsx"))
-report("shell entry points (TopBar + phone menu + palette)",
-       "onOpenNotebook" in src("src/components/shell/TopBar.tsx")
-       and "onOpenNotebook" in src("src/components/shell/PhoneMore.tsx")
+report("shell entry points (sidebar/drawer nav + palette)",
+       "onOpenNotebook" in src("src/components/shell/AppNavItems.tsx")
        and "onOpenNotebook" in src("src/components/shell/Panels.tsx"))
 report("chapter-wise grouping + Quizrr sorts in the panel",
        "buildNotebookGroups" in src("src/components/notebook/NotebookPanel.tsx")
