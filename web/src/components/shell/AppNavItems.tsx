@@ -4,7 +4,6 @@ import {
   BookCopy,
   BookOpenCheck,
   CalendarDays,
-  Check,
   History,
   Layers,
   NotebookText,
@@ -16,6 +15,7 @@ import { useTheme } from 'next-themes'
 import type { ComponentType } from 'react'
 
 import { cn } from '@/lib/utils'
+import { SegmentedControl } from '@/components/ui/segmented-control'
 
 export interface AppNavProps {
   onNewChat: () => void
@@ -207,39 +207,16 @@ export function AppNavItems({
           action: onOpenSettings,
         })}
 
-        <div
-          role="group"
+        {/* The shared segmented control (Apple rebuild OS-3): the
+            selection is the kit's travelling glass lens. It drives
+            next-themes directly, so Settings and the shell cannot
+            disagree — the same wiring the hand-built grid had. */}
+        <SegmentedControl
           aria-label="Appearance theme"
-          className="grid grid-cols-3 gap-1 rounded-xl border border-border bg-raised p-1"
-        >
-          {THEME_MODES.map((mode) => {
-            const isSelected = selectedTheme === mode.value
-
-            return (
-              <button
-                key={mode.value}
-                type="button"
-                aria-label={`${mode.label} theme${isSelected ? ', selected' : ''}`}
-                aria-pressed={isSelected}
-                onClick={() => setTheme(mode.value)}
-                className={cn(
-                  'relative flex min-h-11 min-w-0 items-center justify-center rounded-lg px-1.5 text-center text-meta font-medium outline-none transition-[background-color,color,transform,box-shadow] duration-state ease-out focus-visible:ring-2 focus-visible:ring-highlight focus-visible:ring-offset-2 focus-visible:ring-offset-raised active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100',
-                  isSelected
-                    ? 'bg-panel text-foreground ring-1 ring-border-strong'
-                    : 'text-ink-2 hover:bg-panel hover:text-foreground',
-                )}
-              >
-                <span className="truncate">{mode.label}</span>
-                {isSelected ? (
-                  <Check
-                    aria-hidden="true"
-                    className="absolute right-1 top-1 size-3 text-highlight"
-                  />
-                ) : null}
-              </button>
-            )
-          })}
-        </div>
+          options={THEME_MODES}
+          value={selectedTheme}
+          onValueChange={(value) => setTheme(value)}
+        />
       </div>
     </>
   )

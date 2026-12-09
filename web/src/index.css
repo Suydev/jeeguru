@@ -1227,3 +1227,11 @@ html.lg-refract .composer-menu-inner {
     transition: none !important;
   }
 }
+
+/* === Apple rebuild OS-3: shared segmented control (kit GlassTabs) ===
+   The kit's largest segment is 40px tall; jeerag's floor for a tap
+   target is 44px. The lens measures the segment's real box, so
+   growing the segment grows the lens with it. */
+[data-jg-segmented] [role="radio"] {
+  min-height: 44px;
+}
