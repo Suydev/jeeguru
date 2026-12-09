@@ -687,7 +687,13 @@ def search_questions(
             match = _fts_query(query, operator)
             if not match:
                 return []
-            sql = ("SELECT q.*, bm25(questions_fts, 0, 8, 2, 1, 1, 1) score "
+            # FTS5 column weights, in table order (stem, solution, subject,
+            # chapter, topic): the stem is the question itself, so it is the
+            # primary ranking signal; the solution supports it. A weight of
+            # 0 on the stem used to score an exact stem match as 0.0 and
+            # bury it below every solution match (and out of related_pyq's
+            # tail cut entirely).
+            sql = ("SELECT q.*, bm25(questions_fts, 8, 2, 1, 1, 1) score "
                    "FROM questions_fts JOIN questions q ON q.rowid=questions_fts.rowid "
                    "WHERE questions_fts MATCH ?")
             args: list[Any] = [match]
