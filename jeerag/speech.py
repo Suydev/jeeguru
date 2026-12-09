@@ -11,6 +11,17 @@ Rules of thumb (documented decisions):
 - Fenced code blocks are dropped (code is not teachable aloud here).
 - Display and inline maths are linearised by a small recursive parser —
   regexes alone break on nested \\frac/\\sqrt groups.
+- Maths is spoken the way a teacher says it (Suyash's standard,
+  2026-12-09): fractions are "X divided by Y" (\\frac{3g}{2L} -> "3 g
+  divided by 2 L"), common small fractions get their natural names
+  (1/2 -> "one half", 1/4 -> "one fourth"), subscripts are spoken bare
+  after the base (a_{CM} -> "a C M", v_0 -> "v zero" — "zero", never
+  "naught", everywhere, for consistency), derivatives use "by"
+  (dy/dx -> "d y by d x"), and grouping words ("the whole", "the
+  quantity") appear only where a flat reading would mislead.
+- An unknown construct degrades to its readable core: markup is dropped,
+  never read aloud. No backslash command, brace, or raw symbol reaches
+  the voice.
 """
 
 from __future__ import annotations
@@ -53,7 +64,13 @@ _WORDS = {
     "leq": "less than or equal to", "le": "less than or equal to",
     "geq": "greater than or equal to", "ge": "greater than or equal to",
     "neq": "not equal to", "ne": "not equal to",
-    "approx": "approximately", "equiv": "is equivalent to",
+    "approx": "approximately equal to", "equiv": "is equivalent to",
+    "det": "determinant", "forall": "for all", "exists": "there exists",
+    "emptyset": "empty set", "setminus": "set minus",
+    "cong": "congruent to", "sim": "similar to",
+    "simeq": "approximately equal to",
+    "arcsin": "inverse sine", "arccos": "inverse cosine",
+    "arctan": "inverse tangent",
     "propto": "proportional to", "infty": "infinity",
     "rightarrow": "goes to", "to": "goes to", "Rightarrow": "implies",
     "Leftarrow": "is implied by", "Leftrightarrow": "if and only if",
@@ -71,7 +88,114 @@ _WORDS = {
 
 # commands whose argument is spoken as-is (fonts, styles, labels)
 _PASSTHROUGH = {"text", "mathrm", "mathbf", "mathit", "mathbb", "mathcal",
-                "operatorname", "textbf", "textit", "displaystyle"}
+                "operatorname", "textbf", "textit"}
+
+# commands whose argument is spoken with no word added (\tilde{x} -> "x";
+# a brace's label is visual scaffolding, dropped with its script)
+_WRAP_ONLY = {"tilde", "check", "breve", "acute", "grave", "mathring",
+              "underbrace", "overbrace"}
+
+# spoken forms for common units when one appears as a whole \text{...}
+_UNITS_RAW = {
+    "m/s": "metres per second", "m/s^2": "metres per second squared",
+    "m/s2": "metres per second squared", "km/h": "kilometres per hour",
+    "cm/s": "centimetres per second", "rad/s": "radians per second",
+}
+
+# HTML entities that turn up in model answers: decoded to words, never
+# read aloud as code.
+_ENTITIES = {
+    "&lt;": " less than ", "&gt;": " greater than ",
+    "&le;": " less than or equal to ", "&leq;": " less than or equal to ",
+    "&ge;": " greater than or equal to ",
+    "&geq;": " greater than or equal to ",
+    "&ne;": " not equal to ", "&amp;": "&", "&quot;": '"',
+    "&#39;": "'", "&apos;": "'", "&nbsp;": " ",
+    "&minus;": "-", "&times;": " times ",
+    "&asymp;": " approximately equal to ", "&infin;": " infinity ",
+    "&deg;": " degrees ",
+}
+
+
+def _decode_entities(text: str) -> str:
+    for entity, word in _ENTITIES.items():
+        text = text.replace(entity, word)
+    return text
+
+
+# ---------------------------------------------------------------------------
+# Spoken-form helpers (fractions, multiplication words)
+# ---------------------------------------------------------------------------
+
+_FRAC_NUM_WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five",
+                   6: "six", 7: "seven"}
+_FRAC_DEN_WORDS = {2: ("half", "halves"), 3: ("third", "thirds"),
+                   4: ("fourth", "fourths"), 5: ("fifth", "fifths"),
+                   6: ("sixth", "sixths"), 7: ("seventh", "sevenths"),
+                   8: ("eighth", "eighths")}
+
+
+def _natural_fraction(num: str, den: str) -> str:
+    """'one half' / 'two thirds' for the small proper fractions a teacher
+    names instead of dividing; '' when the pair has no natural name."""
+    if not (num.isdigit() and den.isdigit()):
+        return ""
+    n, d = int(num), int(den)
+    if n not in _FRAC_NUM_WORDS or d not in _FRAC_DEN_WORDS or n >= d:
+        return ""
+    singular, plural = _FRAC_DEN_WORDS[d]
+    return f"{_FRAC_NUM_WORDS[n]} {singular if n == 1 else plural}"
+
+
+def _frac_phrase(num: str, den: str) -> str:
+    """Speak one fraction the way a teacher says it: natural name for a
+    small proper fraction, 'by' for a derivative, 'divided by' for the
+    rest — with grouping words where a flat reading would mislead."""
+    if not num or not den:
+        return num or den
+    natural = _natural_fraction(num, den)
+    if natural:
+        return natural
+    num = re.sub(r"^- ", "-", num)
+    den = re.sub(r"^- ", "-", den)
+    # derivatives: dy/dx -> "d y by d x" (also d^2y/dx^2, partials)
+    if (num in ("d", "partial") or num.startswith(("d ", "partial "))) \
+            and den.startswith(("d ", "partial ")):
+        return f"{num} by {den}"
+    num_frac = "divided by" in num
+    den_frac = "divided by" in den
+    if num_frac or den_frac:
+        left = f"{num}, the whole" if num_frac else num
+        right = f"the quantity {den}" if den_frac else den
+        return f"{left} divided by {right}"
+    num_pm = " + " in num or " - " in num
+    den_pm = " + " in den or " - " in den
+    if num_pm:
+        right = f"the quantity {den}" if den_pm else den
+        return f"{num}, the whole divided by {right}"
+    if den_pm:
+        return f"{num} divided by the quantity {den}"
+    return f"{num} divided by {den}"
+
+
+_TRIG_WORDS = {"sine", "cosine", "tangent", "secant", "cosecant",
+               "cotangent"}
+
+
+def _mult_word(name: str, out: list[str], s: str, pos: int) -> str:
+    """\\times / \\cdot between vectors is a cross / dot product; between
+    plain quantities it is multiplication. The parser's only context is
+    the spoken neighbours, so vectors are recognised by their spoken
+    form ('vector F', 'i hat')."""
+    prev = next((p for p in reversed(out) if p.strip()), "")
+    j = pos
+    while j < len(s) and s[j] in " \t\n":
+        j += 1
+    next_vec = s.startswith("\\vec", j) or s.startswith("\\hat", j)
+    prev_vec = "vector " in prev or prev.rstrip().endswith(" hat")
+    if name == "times":
+        return "cross" if (prev_vec or next_vec) else "times"
+    return "dot" if (prev_vec or next_vec) else "times"
 
 
 class _Parser:
@@ -120,7 +244,8 @@ class _Parser:
         raw = self.s[self.i + 1:j]
         self.i = min(j + 1, self.n)
         raw = re.sub(r"\\[a-zA-Z]+", " ", raw).replace("{", " ").replace("}", " ")
-        return _tidy(raw)
+        raw = _tidy(raw)
+        return _UNITS_RAW.get(raw, raw)
 
     def _atom(self, postfix: bool = True) -> str:
         self._skip_space()
@@ -139,7 +264,7 @@ class _Parser:
             word = run if len(run) >= 3 else " ".join(run)
             if postfix:
                 while self.i < self.n and self.s[self.i] in "^_":
-                    word += " " + self._script(self.s[self.i])
+                    word = self._attach(word)
             return word
         if self.s[self.i].isdigit():
             j = self.i
@@ -151,7 +276,7 @@ class _Parser:
             self.i = j
             if postfix:
                 while self.i < self.n and self.s[self.i] in "^_":
-                    num += " " + self._script(self.s[self.i])
+                    num = self._attach(num)
             return num
         ch = self.s[self.i]
         self.i += 1
@@ -174,10 +299,25 @@ class _Parser:
                 out.append(inner)
                 continue
             if ch == "\\":
+                m = re.match(r"\\([a-zA-Z]+)", self.s[self.i:])
+                if m and m.group(1) in ("times", "cdot"):
+                    self.i += len(m.group(1)) + 1
+                    out.append(_mult_word(m.group(1), out, self.s, self.i))
+                    continue
                 out.append(self._command())
                 continue
             if ch in "^_":
-                out.append(self._script(ch))
+                base = ""
+                while out:
+                    base = out.pop()
+                    if base.strip():
+                        break
+                    base = ""
+                out.append(self._attach(base))
+                continue
+            if ch == "/":
+                out.append("divided by")
+                self.i += 1
                 continue
             if ch == "&":
                 # alignment tab: a pause — unless an '=' follows, which
@@ -195,25 +335,49 @@ class _Parser:
             self.i += 1
         return _join(out)
 
-    def _script(self, kind: str) -> str:
+    def _attach(self, base: str) -> str:
+        """Consume one ^ or _ script at the cursor and attach it to the
+        spoken base, returning the spoken whole: x^2 -> 'x squared',
+        a_{CM} -> 'a C M' (subscripts are spoken bare, never 'sub'),
+        v_0 -> 'v zero', x^{-1} -> 'x to the power minus 1',
+        x^{1/2} -> 'square root of x', sin^{-1} -> 'inverse sine',
+        log_{10} -> 'log base 10', 90^\\circ -> '90 degrees'."""
+        kind = self.s[self.i]
         self.i += 1  # consume ^ or _
         body = self._group()
+        if not body:
+            return base
         if kind == "_":
-            return f"sub {body}" if body else ""
+            if base == "log":
+                return f"log base {body}"
+            if body == "0":
+                return f"{base} zero" if base else "zero"
+            if body.startswith("- "):
+                body = "minus " + body[2:]
+            return f"{base} {body}" if base else body
         if body == "2":
-            return "squared"
+            return f"{base} squared" if base else "squared"
         if body == "3":
-            return "cubed"
-        if body in ("\\circ", "circ"):
-            return "degrees"
-        return f"to the power {body}" if body else ""
+            return f"{base} cubed" if base else "cubed"
+        if body == "degrees":  # \circ reaches us already converted
+            return f"{base} degrees" if base else "degrees"
+        if body == "prime":
+            return f"{base} prime" if base else "prime"
+        if body in ("one half", "1 divided by 2"):
+            return f"square root of {base}" if base else "square root"
+        if body.startswith("- "):
+            body = "minus " + body[2:]
+        if base in _TRIG_WORDS and body == "minus 1":
+            return f"inverse {base}"
+        return f"{base} to the power {body}" if base else \
+            f"to the power {body}"
 
     def _postfix(self, ch: str) -> str:
         # a plain atom may be followed by ^ or _ (e.g. x^2, v_{cm})
-        parts = [ch]
+        base = ch
         while self.i < self.n and self.s[self.i] in "^_":
-            parts.append(self._script(self.s[self.i]))
-        return " ".join(p for p in parts if p)
+            base = self._attach(base)
+        return base
 
     # -- commands -------------------------------------------------------------
     def _command(self) -> str:
@@ -240,12 +404,10 @@ class _Parser:
         if name in ("hspace", "vspace"):
             self._group()
             return " "
-        if name in ("frac", "dfrac", "tfrac"):
-            num = self._group()
-            den = self._group()
-            if _simple(num) and _simple(den):
-                return f"{num} over {den}"
-            return f"the fraction {num} over {den}"
+        if name in ("frac", "dfrac", "tfrac", "cfrac"):
+            return _frac_phrase(self._group(), self._group())
+        if name in ("binom", "dbinom", "tbinom"):
+            return f"{self._group()} choose {self._group()}"
         if name == "sqrt":
             # optional [n] root index
             idx = ""
@@ -256,7 +418,29 @@ class _Parser:
                     idx = self.s[self.i + 1:end].strip()
                     self.i = end + 1
             body = self._group()
-            return f"{idx} root of {body}" if idx else f"square root of {body}"
+            if idx:
+                idx = tex_to_speech(idx) if "\\" in idx else idx
+                root = {"2": "square root of", "3": "cube root of",
+                        "4": "fourth root of",
+                        "5": "fifth root of"}.get(idx)
+                return f"{root} {body}" if root else f"{idx} root of {body}"
+            if "divided by" in body:
+                return f"square root of the quantity {body}"
+            return f"square root of {body}"
+        if name == "color":
+            self._group()  # a colour name is never spoken
+            return ""
+        if name == "textcolor":
+            self._group()  # the colour; the text itself follows
+            return self._group()
+        if name in _WRAP_ONLY:
+            inner = self._group()
+            if name in ("underbrace", "overbrace"):
+                self._skip_space()
+                if self._peek() in "^_":
+                    self.i += 1
+                    self._group()  # the brace's label is not spoken
+            return inner
         if name == "boxed":
             return f"the final answer is {self._group()}"
         if name in ("vec",):
@@ -272,7 +456,9 @@ class _Parser:
         if name in _PASSTHROUGH:
             return self._raw_group()
         if name in ("left", "right", "bigl", "bigr", "Bigl", "Bigr", "big",
-                    "Big", "bigg", "Bigg", "limits", "nolimits", "tag"):
+                    "Big", "bigg", "Bigg", "limits", "nolimits", "tag",
+                    "displaystyle", "langle", "rangle", "mid", "vert",
+                    "Vert"):
             if name == "tag":
                 self._group()  # equation numbers are not spoken
             return ""
@@ -281,10 +467,9 @@ class _Parser:
             return ""
         if name in _GREEK:
             base = _GREEK[name]
-            parts = [base]
             while self.i < self.n and self.s[self.i] in "^_":
-                parts.append(self._script(self.s[self.i]))
-            return " ".join(p for p in parts if p)
+                base = self._attach(base)
+            return base
         if name in _WORDS:
             word = _WORDS[name]
             if name in ("int", "oint", "sum", "prod"):
@@ -330,11 +515,6 @@ class _Parser:
         return "the limit"
 
 
-def _simple(s: str) -> bool:
-    return bool(s) and len(s) <= 12 and not any(
-        w in s for w in ("over", "fraction", "power", "root of", "sum", "integral"))
-
-
 def _join(parts: list[str]) -> str:
     text = " ".join(p for p in (p.strip() for p in parts) if p)
     return text
@@ -367,17 +547,28 @@ def _speak_env(env: str, body: str) -> str:
 
 def tex_to_speech(tex: str) -> str:
     """Linearise one TeX fragment (no delimiters) into spoken English."""
-    tex = str(tex or "")
-    # environments first (innermost wins because the regex is non-greedy and
-    # we loop until none remain); spoken rows splice back as plain words,
-    # which the main parser passes through untouched.
+    tex = _decode_entities(str(tex or ""))
+    # |x| is a modulus and \|v\| a magnitude: name them before the parser
+    # can pass the bars through as raw symbols. The words ride in a
+    # \text{...} group so the parser keeps them whole ("of" spliced in
+    # bare would be split into the letters "o f").
+    tex = re.sub(r"\\\|([^|]+)\\\|",
+                 lambda m: r" \text{magnitude of } " + m.group(1) + " ", tex)
+    tex = re.sub(r"(?<!\|)\|([^|\n]{1,60})\|(?!\|)",
+                 lambda m: r" \text{modulus of } " + m.group(1) + " ", tex)
+    # environments first (innermost wins because the regex is non-greedy
+    # and we loop until none remain). The spoken rows splice back inside
+    # a \text{...} group so the main parser keeps them whole — spliced in
+    # bare, its letter-splitting would mangle short spoken words
+    # ("divided by" -> "divided b y", "root of" -> "root o f").
     for _ in range(8):
         m = _ENV_RE.search(tex)
         if not m:
             break
-        tex = tex[:m.start()] + " " + _speak_env(m.group(1), m.group(2)) + " " + tex[m.end():]
+        tex = tex[:m.start()] + r" \text{" + _speak_env(m.group(1), m.group(2)) + "} " + tex[m.end():]
     out = _Parser(tex)._expr()
-    return _tidy(out)
+    # a lone unmatched bar is scaffolding, not speech
+    return _tidy(out.replace("|", " "))
 
 
 # ---------------------------------------------------------------------------
@@ -396,12 +587,75 @@ _UNICODE_WORDS = {
     "μ": " mu ", "µ": " mu ", "θ": " theta ", "π": " pi ", "ω": " omega ",
     "α": " alpha ", "β": " beta ", "γ": " gamma ", "δ": " delta ",
     "λ": " lambda ", "σ": " sigma ", "ρ": " rho ", "φ": " phi ",
+    "τ": " tau ", "ε": " epsilon ", "η": " eta ", "κ": " kappa ",
+    "ξ": " xi ", "ζ": " zeta ", "ν": " nu ", "υ": " upsilon ",
+    "ψ": " psi ", "Θ": " theta ", "Λ": " lambda ", "Π": " pi ",
+    "Σ": " sigma ", "Ψ": " psi ",
     "Δ": " delta ", "Ω": " omega ", "×": " times ", "÷": " divided by ",
     "≤": " less than or equal to ", "≥": " greater than or equal to ",
-    "≠": " not equal to ", "≈": " approximately ", "→": " gives ",
+    "≠": " not equal to ", "≈": " approximately equal to ", "→": " gives ",
     "√": " square root of ", "°": " degrees ", "−": "-", "–": "-",
     "²": " squared ", "³": " cubed ", "∞": " infinity ",
+    "±": " plus or minus ", "·": " times ", "∂": " partial ",
+    "∫": " integral ", "∑": " sum ", "∈": " in ",
+    "∝": " proportional to ", "∴": " therefore ", "∵": " because ",
+    "₀": " zero ", "₁": " one ", "₂": " two ", "₃": " three ",
+    "₄": " four ", "₅": " five ", "₆": " six ", "₇": " seven ",
+    "₈": " eight ", "₉": " nine ",
 }
+
+def _bare_power(m: re.Match) -> str:
+    n = m.group(2)
+    word = {"2": "squared", "3": "cubed"}.get(n)
+    return m.group(1) + (" " + word if word else f" to the power {n}")
+
+
+def _bare_sub(m: re.Match) -> str:
+    token = m.group(2)
+    return f"{m.group(1)} {'zero' if token == '0' else token}"
+
+
+def _bare_scripts(text: str) -> str:
+    """Scripts and symbols written without $...$ delimiters — concept
+    notes store maths this way ("omega ^2", "e^x", "x_0", "a/b",
+    "sqrt(2gh)"). Convert the common shapes to words; any ^ or _ left
+    over is dropped by linearise's final sweep, so the readable core is
+    spoken and the markup never is."""
+    text = re.sub(r"\bsqrt\s*\(", "square root of (", text)
+    text = text.replace(">=", " greater than or equal to ")
+    text = text.replace("<=", " less than or equal to ")
+    text = text.replace("!=", " not equal to ")
+    text = re.sub(r"(\d)\s*/\s*(\d)",
+                  lambda m: _natural_fraction(m.group(1), m.group(2))
+                  or f"{m.group(1)} divided by {m.group(2)}", text)
+    text = re.sub(r"(\d)\s*/\s*([A-Za-z])", r"\1 divided by \2", text)
+    text = re.sub(r"([A-Za-z])\s*/\s*(\d)", r"\1 divided by \2", text)
+    text = re.sub(r"\^\s*degrees\b", " degrees", text)
+    text = re.sub(r"\b(sine|cosine|tangent)\s*\^\s*-\s*1\b",
+                  r"inverse \1", text)
+    text = re.sub(r"([A-Za-z0-9])\s*\^\s*-\s*(\d+)",
+                  lambda m: f"{m.group(1)} to the power minus {m.group(2)}",
+                  text)
+    text = re.sub(r"([A-Za-z0-9])\s*\^\s*(\d+)\s*/\s*(\d+)",
+                  lambda m: f"{m.group(1)} to the power {m.group(2)} "
+                            f"divided by {m.group(3)}", text)
+    text = re.sub(r"([A-Za-z0-9])\s*\^\{(\d+)\}", _bare_power, text)
+    text = re.sub(r"([A-Za-z0-9])\s*\^(\d+)\b", _bare_power, text)
+    text = re.sub(r"([A-Za-z0-9])\s*\^\s*([A-Za-z]+)\b",
+                  lambda m: f"{m.group(1)} to the power {m.group(2)}", text)
+    text = re.sub(r"([A-Za-z0-9])_\{(\w+)\}", _bare_sub, text)
+    text = re.sub(r"([A-Za-z0-9])_(\w+)\b", _bare_sub, text)
+    return text
+
+
+# units written plainly in prose ("5 m/s", "9.8 m/s^2"): spoken in full
+_PROSE_UNITS = [
+    (re.compile(r"(\d)\s*(?:m/s\^2|m/s²)\b"), "metres per second squared"),
+    (re.compile(r"(\d)\s*m/s\b"), "metres per second"),
+    (re.compile(r"(\d)\s*km/h\b"), "kilometres per hour"),
+    (re.compile(r"(\d)\s*rad/s\b"), "radians per second"),
+    (re.compile(r"(\d)\s*cm/s\b"), "centimetres per second"),
+]
 
 
 def _tidy(text: str) -> str:
@@ -415,7 +669,7 @@ def _tidy(text: str) -> str:
 
 def linearise(md: str, max_chars: int = MAX_SPEECH_CHARS) -> str:
     """Full pipeline: answer markdown → speakable plain English."""
-    text = str(md or "")
+    text = _decode_entities(str(md or ""))
     # fenced code: dropped entirely
     text = re.sub(r"```[^\n]*\n.*?```", " ", text, flags=re.S)
     # citations are visual cross-references — dropped (see module docstring)
@@ -424,7 +678,14 @@ def linearise(md: str, max_chars: int = MAX_SPEECH_CHARS) -> str:
     for rx, _disp in _MATH_SPANS:
         text = rx.sub(lambda m: " " + tex_to_speech(m.group(1)) + " ", text)
     # stray TeX outside delimiters (models do this): linearise \-commands
-    text = re.sub(r"\\[a-zA-Z]+(?:\{[^{}]*\})?", lambda m: tex_to_speech(m.group(0)), text)
+    # (up to two argument groups, so a stray \frac{a}{b} survives whole)
+    text = re.sub(r"\\[a-zA-Z]+(?:\{[^{}]*\}){0,2}",
+                  lambda m: " " + tex_to_speech(m.group(0)) + " ", text)
+    # units in prose are spoken in full ("5 m/s" -> "5 metres per second")
+    for rx, words in _PROSE_UNITS:
+        text = rx.sub(lambda m: f"{m.group(1)} {words}", text)
+    # scripts and symbols written without $...$ (concept notes do this)
+    text = _bare_scripts(text)
     # markdown structure
     text = re.sub(r"!\[([^\]]*)\]\([^)]*\)", r"\1", text)          # images → alt
     text = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", text)           # links → text
@@ -446,6 +707,11 @@ def linearise(md: str, max_chars: int = MAX_SPEECH_CHARS) -> str:
         lines.append(line)
     text = "\n".join(lines)
     text = re.sub(r"<[^>]+>", " ", text)                            # any HTML
+    # last-resort safety: no markup character may reach the voice — a
+    # leftover brace, backslash, caret or underscore is dropped, and its
+    # readable core stays.
+    text = text.replace("{", " ").replace("}", " ").replace("\\", " ")
+    text = text.replace("^", " ").replace("_", " ")
     for sym, word in _UNICODE_WORDS.items():
         text = text.replace(sym, word)
     # sentence-friendly line joins

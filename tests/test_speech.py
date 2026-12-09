@@ -16,16 +16,16 @@ from jeerag.speech import linearise, speech_units, tex_to_speech
 class TexToSpeechTests(unittest.TestCase):
     def test_simple_fraction(self):
         self.assertEqual(tex_to_speech(r"\frac{1}{2}mv^2"),
-                         "1 over 2 m v squared")
+                         "one half m v squared")
 
     def test_fraction_of_expressions(self):
         out = tex_to_speech(r"\frac{K_{rot}}{K_{total}} = \frac{1}{3}")
-        self.assertIn("K sub rot over K sub total", out)
-        self.assertIn("1 over 3", out)
+        self.assertIn("K rot divided by K total", out)
+        self.assertIn("one third", out)
 
     def test_dfrac_and_tfrac(self):
-        self.assertEqual(tex_to_speech(r"\dfrac{a}{b}"), "a over b")
-        self.assertEqual(tex_to_speech(r"\tfrac{x}{y}"), "x over y")
+        self.assertEqual(tex_to_speech(r"\dfrac{a}{b}"), "a divided by b")
+        self.assertEqual(tex_to_speech(r"\tfrac{x}{y}"), "x divided by y")
 
     def test_powers(self):
         self.assertEqual(tex_to_speech(r"x^2 + x^3 + x^n"),
@@ -35,15 +35,15 @@ class TexToSpeechTests(unittest.TestCase):
         self.assertEqual(tex_to_speech(r"\sqrt{2}"), "square root of 2")
         self.assertEqual(tex_to_speech(r"\sqrt{x^2 + y^2}"),
                          "square root of x squared + y squared")
-        self.assertEqual(tex_to_speech(r"\sqrt[3]{8}"), "3 root of 8")
+        self.assertEqual(tex_to_speech(r"\sqrt[3]{8}"), "cube root of 8")
 
     def test_boxed_announces_final_answer(self):
         self.assertEqual(tex_to_speech(r"\boxed{\frac{1}{3}}"),
-                         "the final answer is 1 over 3")
+                         "the final answer is one third")
 
     def test_greek_and_operators(self):
         out = tex_to_speech(r"\mu_s \geq \tan\theta \approx 0.5 \pm 0.1")
-        self.assertIn("mu sub s", out)
+        self.assertIn("mu s", out)
         self.assertIn("greater than or equal to", out)
         self.assertIn("tangent theta", out)
         self.assertIn("approximately", out)
@@ -59,12 +59,12 @@ class TexToSpeechTests(unittest.TestCase):
         self.assertIn("the sum from i = 1 to n of", out)
         out = tex_to_speech(r"\lim_{x \to 0} \frac{\sin x}{x} = 1")
         self.assertIn("the limit as x approaches 0 of", out)
-        self.assertIn("sine x over x", out)
+        self.assertIn("sine x divided by x", out)
 
     def test_vector_and_text(self):
         out = tex_to_speech(r"\vec{F} = m\vec{a}, \quad \text{KE} = \frac{1}{2}mv^2")
         self.assertIn("vector F = m vector a", out)
-        self.assertIn("KE = 1 over 2 m v squared", out)
+        self.assertIn("KE = one half m v squared", out)
 
     def test_aligned_rows_become_sentences(self):
         out = tex_to_speech(
@@ -101,8 +101,8 @@ class LineariseTests(unittest.TestCase):
         self.assertNotIn("**", out)
         self.assertNotIn("p.21", out)          # citations dropped
         self.assertNotIn("NOTES.pdf", out)
-        self.assertIn("the final answer is K sub rot over K sub total = 1 over 3", out)
-        self.assertIn("I sub c m = 1 over 2 m R squared", out)
+        self.assertIn("the final answer is K rot divided by K total = one third", out)
+        self.assertIn("I c m = one half m R squared", out)
 
     def test_bracket_delimiters(self):
         out = linearise(r"Energy \(E = mc^2\) and \[ \int_0^1 x^2 dx = \frac{1}{3} \]")
@@ -125,7 +125,7 @@ class LineariseTests(unittest.TestCase):
         out = linearise("Limiting friction is μN, at θ = 30°, ω ≈ 5 rad/s.")
         self.assertIn("mu N", out)
         self.assertIn("theta = 30 degrees", out)
-        self.assertIn("omega approximately 5", out)
+        self.assertIn("omega approximately equal to 5", out)
 
     def test_truncation_at_sentence_boundary(self):
         md = " ".join(f"Sentence number {i} explains rolling." for i in range(200))
@@ -152,7 +152,7 @@ class SpeechUnitsTests(unittest.TestCase):
     def test_maths_inside_units_is_spoken(self):
         units = speech_units(r"Kinetic energy is $\frac{1}{2}mv^2$ here.")
         self.assertEqual(len(units), 1)
-        self.assertIn("1 over 2 m v squared", units[0])
+        self.assertIn("one half m v squared", units[0])
 
     def test_tiny_fragment_merges_forward(self):
         units = speech_units("Yes. The normal reaction balances the weight "
