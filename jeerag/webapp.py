@@ -705,25 +705,43 @@ def _teach_question(question: str, res: dict) -> str:
     return question
 
 
-def _agent_retrieval(question: str, cfg: dict, kind, on_event) -> dict | None:
+def _agent_retrieval(question: str, cfg: dict, kind, on_event,
+                     web_mode: str = "browser") -> dict | None:
     """Agent path: the model plans and fetches its own evidence (TRACK 9).
 
     Returns ``None`` when the agent cannot run or found nothing, so the caller
-    keeps the existing retrieval path unchanged.
+    keeps the existing retrieval path unchanged. A plan that chose web
+    search counts as a result on its own: its ``pending_web`` requests are
+    the point of the turn's first pass, and the caller pauses for the
+    browser to run them (see ``_pending_web_requests``).
     """
     from . import agent_teacher
 
     try:
         res = agent_teacher.run_agent(question, cfg, _agent_chat(cfg),
-                                      on_event=on_event)
+                                      on_event=on_event, web_mode=web_mode)
     except Exception:
         return None
     # PYQ-only evidence is a real result now (a practice ask answered from
     # the bank); discarding it here was one of the dead end's moving parts.
-    if not res or not (res.get("passages") or res.get("web") or res.get("pyq")):
+    if not res or not (res.get("passages") or res.get("web") or res.get("pyq")
+                       or res.get("pending_web")):
         return None
     res["pyq"] = res.get("pyq") or (_related_pyq(question) if kind is None else [])
     return res
+
+
+def _pending_web_requests(res: dict | None, body: dict) -> list:
+    """Browser web requests the agent chose and has not yet received.
+
+    Non-empty only on the first pass of an ask: once the browser answers
+    (``agent_web`` is set on the resumed request — results supplied, or
+    the search honestly unavailable), the choice is fulfilled and the
+    ask must never pause for the web again.
+    """
+    if not res or body.get("agent_web"):
+        return []
+    return list(res.get("pending_web") or [])
 
 
 def _sanitise_web_evidence(raw) -> list:
@@ -802,8 +820,13 @@ def answer_retrieval(question: str, cfg: dict, body: dict, on_progress=None,
     if (mode != "quick" and cfg.get("agent_teacher", True)
             and (((cfg.get("llm_base_url") or "").strip() and _keys(cfg))
                  or cfg.get("_byo"))):
+        # The agent decides whether the web is worth a search; on the
+        # resumed pass (agent_web set) its web steps are already answered
+        # by the browser evidence merged below, so they are not re-asked.
+        web_mode = ("fulfilled" if body.get("agent_web") else "browser")
         agent_res = _agent_retrieval(effective, cfg, kind,
-                                     on_event or (lambda event, data: None))
+                                     on_event or (lambda event, data: None),
+                                     web_mode=web_mode)
         if agent_res:
             agent_res["mode"] = mode
             agent_res["kind"] = kind
@@ -2278,6 +2301,15 @@ class Handler(BaseHTTPRequestHandler):
                            headers={"X-Jeerag-Cache": "hit"})
                 return
         res = answer_retrieval(question, cfg, body)
+        pending_web = _pending_web_requests(res, body)
+        if pending_web:
+            # The agent chose a web search only the caller's browser can
+            # run: hand the requests back unanswered (no teaching yet);
+            # the caller re-posts with web_evidence + agent_web set.
+            self._json({"pending_web": pending_web,
+                        "web_search_request": True,
+                        "question": question, "answer": None})
+            return
         hits, diags, pyq = res["passages"], res["diagrams"], res["pyq"]
         if not walk_context:
             walk_context = _walk_context_for(self, body, question,
@@ -2410,6 +2442,16 @@ class Handler(BaseHTTPRequestHandler):
         except Exception as e:
             send("error", {"message": f"Retrieval unavailable: {e}"})
             send("done", {})
+            return
+        pending_web = _pending_web_requests(res, body)
+        if pending_web:
+            # The agent chose a web search, and only the student's browser
+            # can run it (the providers answer there, not from this
+            # server). Pause BEFORE any teaching streams: the client runs
+            # the requests and re-posts the same ask with the results as
+            # web_evidence + agent_web set, and this exchange continues.
+            send("web_search_request", {"requests": pending_web})
+            send("done", {"web_pending": True})
             return
         hits, diags, pyq = res["passages"], res["diagrams"], res["pyq"]
         if not walk_context:

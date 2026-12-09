@@ -450,24 +450,9 @@ export async function webFetch(
 }
 
 // --- ask wiring ----------------------------------------------------------------
-
-/**
- * Is this a question whose answer lives on the open web rather than in
- * the class notes — exam dates and schedules, "latest" patterns,
- * announcements, current facts? Deliberately narrow: plain concept
- * questions never match (notes-first is preserved), and Physics terms
- * that merely sound temporal ("current electricity") do not match —
- * "current" only counts in phrases like "current year/session".
- */
-export function isWebShapedQuestion(question: string): boolean {
-  const q = ` ${question.toLowerCase()} `
-  if (/\b(latest|most recent|news|announced|announcement|notification)\b/.test(q)) return true
-  if (/\bcurrent (year|session|date|affairs|syllabus|pattern)\b/.test(q)) return true
-  const examFact =
-    /\b(jee|neet|nta|exam|exams|examination|registration|application form|admit card|counselling|counseling|board exam)\b/
-  const timeFact =
-    /\b(date|dates|schedule|timetable|deadline|when|upcoming|postponed|rescheduled|result|results|202\d|next year|this year)\b/
-  if (examFact.test(q) && timeFact.test(q)) return true
-  if (/\bwhen (is|are|will|does)\b/.test(q) && examFact.test(q)) return true
-  return false
-}
+// There is deliberately NO question-shape gate here any more: whether a
+// question deserves a web search is the agent teacher's decision, made
+// while planning the answer (the server returns its chosen requests and
+// the ask wiring in AuthenticatedApp runs them through webSearch /
+// webFetch above). This module only executes searches; it never decides
+// which questions may have one.

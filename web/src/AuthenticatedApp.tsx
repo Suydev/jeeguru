@@ -17,8 +17,14 @@ import { AppSidebar } from '@/components/shell/AppSidebar'
 import type { AppNavKey } from '@/components/shell/AppNavItems'
 import { stageDisplay, stageLabel, stageToOrb } from '@/lib/agentStages'
 import { attachBrief } from '@/lib/chatBrief'
-import { cacheAgeText, isWebShapedQuestion, webSearch } from '@/lib/webSearch'
-import { fetchPyqMeta, loadProviderConfig, streamChat, type PyqChapterMeta } from '@/lib/api'
+import { cacheAgeText, webFetch, webSearch } from '@/lib/webSearch'
+import {
+  fetchPyqMeta,
+  loadProviderConfig,
+  streamChat,
+  type PyqChapterMeta,
+  type WebSearchRequestItem,
+} from '@/lib/api'
 import { currentModelLabel, recordModelError } from '@/lib/errorLog'
 import type { ConceptSheetTarget } from '@/components/shell/ConceptSheetDialog'
 import { lazyWithReload } from '@/lib/lazyWithReload'
@@ -574,46 +580,14 @@ function Shell() {
     const history = briefSend.history
     const ctrl = new AbortController()
     controllers.current.set(id, ctrl)
-    // Browser web search (web-shaped questions only): the browser talks
-    // to the free provider directly — no server middleman — BEFORE the
-    // ask, and sends the results along as evidence. Notes-covered
-    // concept questions never trigger it (notes-first is preserved);
-    // a failed search never blocks the ask, it just leaves an honest
-    // note on the exchange.
+    // Web search is the agent teacher's choice, not a client-side gate:
+    // this browser never pattern-matches the question to decide. If the
+    // agent's plan calls for the web, the server pauses the ask with a
+    // web_search_request event; only then does this browser run the
+    // search (providers answer here, not from the server) and resume
+    // the same exchange with the results as evidence — see runPass.
     const kind = SCOPE_KIND[scopeOf(ex)]
-    let webEvidence: { title: string; url: string; snippet: string }[] | undefined
     patch(id, (e) => ({ ...e, webNote: null }))
-    if (kind !== 'pyq' && isWebShapedQuestion(ex.question)) {
-      patch(id, (e) => ({
-        ...e,
-        statusText: stageLabel('searching', 'web_search'),
-        orbState: stageToOrb('searching'),
-      }))
-      const outcome = await webSearch(ex.question, 5, ctrl.signal).catch(
-        () => null,
-      )
-      if (outcome && outcome.ok && outcome.results.length > 0) {
-        webEvidence = outcome.results.map((r) => ({
-          title: r.title,
-          url: r.url,
-          snippet: r.snippet,
-        }))
-        if (outcome.fromCache) {
-          // Served from the device cache, not a fresh search — the
-          // exchange says so, with the results' age. Never silent.
-          patch(id, (e) => ({
-            ...e,
-            webNote: `Web results saved on this device ${cacheAgeText(outcome.cachedAt)} — not re-searched.`,
-          }))
-        }
-      } else if (!ctrl.signal.aborted) {
-        patch(id, (e) => ({
-          ...e,
-          webNote:
-            'Web search unavailable for this question — answered from the notes only.',
-        }))
-      }
-    }
     let live = ''
     let flushTimer: ReturnType<typeof setTimeout> | null = null
     const flush = () => {
@@ -635,14 +609,24 @@ function Shell() {
       recordModelError(label.where, label.model, message)
     }
     let sawTerminalEvent = false
-    try {
+    // Web requests the agent chose during this ask, if any — set by the
+    // web_search_request event and acted on between the two passes.
+    // (A box, because the assignment happens inside runPass's loop.)
+    const agentWebBox: { requests: WebSearchRequestItem[] | null } = {
+      requests: null,
+    }
+    const runPass = async (extra: {
+      webEvidence?: { title: string; url: string; snippet: string }[]
+      agentWeb?: 'fulfilled' | 'unavailable'
+    }) => {
       for await (const ev of streamChat(
         {
           question: ex.question,
           mode: MODE_API[ex.modeKey],
           kind,
           history,
-          web_evidence: webEvidence,
+          web_evidence: extra.webEvidence,
+          agent_web: extra.agentWeb,
           history_brief: briefSend.history_brief,
           history_pinned: briefSend.history_pinned,
           history_brief_upto: briefSend.history_brief_upto,
@@ -667,6 +651,16 @@ function Shell() {
             if (ev.stage && shown.statusText) patch(id, (e) => ({ ...e, ...shown }))
             break
           }
+          case 'web_search_request':
+            // The agent's plan called for the web. Nothing is final
+            // yet — the requests run in this browser between passes.
+            agentWebBox.requests = ev.requests
+            patch(id, (e) => ({
+              ...e,
+              statusText: stageLabel('searching', 'web_search'),
+              orbState: stageToOrb('searching'),
+            }))
+            break
           case 'context':
             patch(id, (e) => ({
               ...e,
@@ -685,6 +679,10 @@ function Shell() {
             )
             break
           case 'done': {
+            // A web_pending "done" is a pause, not an ending: the
+            // agent asked this browser for a web search, and the ask
+            // resumes after runPass returns. Do not finalise.
+            if (ev.webPending) break
             sawTerminalEvent = true
             if (flushTimer) clearTimeout(flushTimer)
             const finalText = live
@@ -728,6 +726,77 @@ function Shell() {
               liveText: '',
             }))
             break
+        }
+      }
+    }
+    try {
+      await runPass({})
+      const agentWebRequests = agentWebBox.requests
+      if (agentWebRequests && agentWebRequests.length > 0 && !ctrl.signal.aborted) {
+        // The agent chose the web: run its requests HERE, in this
+        // browser — cache first, so repeats are free and say their age —
+        // then resume the same exchange with the results as evidence.
+        // One round trip only: the resumed ask carries agent_web, so
+        // the server treats the choice as answered and never asks twice.
+        patch(id, (e) => ({
+          ...e,
+          statusText: stageLabel('searching', 'web_search'),
+          orbState: stageToOrb('searching'),
+        }))
+        const found: { title: string; url: string; snippet: string }[] = []
+        const seenUrls = new Set<string>()
+        let sawFresh = false
+        let cacheAt: number | undefined
+        for (const reqItem of agentWebRequests.slice(0, 3)) {
+          if (reqItem.tool === 'web_fetch' && reqItem.url) {
+            const fetched = await webFetch(reqItem.url, 4000, ctrl.signal).catch(
+              () => null,
+            )
+            if (fetched && fetched.ok && fetched.text && !seenUrls.has(fetched.url)) {
+              seenUrls.add(fetched.url)
+              found.push({
+                title: fetched.title,
+                url: fetched.url,
+                snippet: fetched.text.slice(0, 2000),
+              })
+              sawFresh = true
+            }
+          } else if (reqItem.query) {
+            const outcome = await webSearch(reqItem.query, 5, ctrl.signal).catch(
+              () => null,
+            )
+            if (outcome && outcome.ok) {
+              if (outcome.fromCache) cacheAt = outcome.cachedAt
+              else sawFresh = true
+              for (const r of outcome.results) {
+                if (seenUrls.has(r.url)) continue
+                seenUrls.add(r.url)
+                found.push({ title: r.title, url: r.url, snippet: r.snippet })
+              }
+            }
+          }
+        }
+        if (ctrl.signal.aborted) {
+          patch(id, (e) => ({ ...e, phase: 'stopped', liveText: '' }))
+        } else if (found.length > 0) {
+          if (!sawFresh && cacheAt !== undefined) {
+            // Every result came from the device cache, not a fresh
+            // search — the exchange says so, with the results' age.
+            patch(id, (e) => ({
+              ...e,
+              webNote: `Web results saved on this device ${cacheAgeText(cacheAt)} — not re-searched.`,
+            }))
+          }
+          await runPass({ webEvidence: found, agentWeb: 'fulfilled' })
+        } else {
+          // The providers honestly failed: the ask still completes,
+          // notes-only, and the exchange carries the honest note.
+          patch(id, (e) => ({
+            ...e,
+            webNote:
+              'Web search unavailable for this question — answered from the notes only.',
+          }))
+          await runPass({ agentWeb: 'unavailable' })
         }
       }
       patch(id, (e) => {

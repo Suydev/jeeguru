@@ -18,6 +18,16 @@ timeout.  The loop is transport-agnostic: it drives the existing ``TOOL <name>
 ``run_agent`` never raises: on any failure it returns ``None`` and the caller
 keeps its existing spoon-fed retrieval path, so the passages fallback when the
 LLM is unreachable behaves exactly as before.
+
+Web tools are the planner's choice, never a gate: no question shape and no
+notes-coverage rule may add or strip a ``web_search`` / ``web_fetch`` step.
+On the ask path they are NOT executed on the server (the free providers
+answer in the student's browser, not from the server's network); instead
+``run_agent`` collects them into ``pending_web`` and the caller pauses the
+ask, lets the browser run them, and resumes with the results as evidence.
+``web_mode="server"`` keeps the old direct execution for offline tests of
+the server-side plumbing, and ``web_mode="fulfilled"`` skips web steps
+whose results the browser has already supplied.
 """
 from __future__ import annotations
 
@@ -66,10 +76,15 @@ PLAN_PROMPT = (
     "find_similar_pyqs FIRST.\n"
     "- open_page {{\"file\": \"...\", \"page\": N}} — read one page in full.\n"
     "- open_page_image {{\"file\": \"...\", \"page\": N}} — LOOK at a page/diagram.\n"
-    "- web_search {{\"query\": \"...\"}} — current facts outside the notes only "
-    "(exam dates, registrations, recent events). Do not use web for physics "
-    "concepts the notes can cover.\n"
-    "- web_fetch {{\"url\": \"...\"}} — read one web result page after web_search.\n\n"
+    "- web_search {{\"query\": \"...\"}} — search the open web (it runs in the "
+    "student's own browser). Use it whenever the web would genuinely add "
+    "something: current facts (exam dates, registrations, recent events), a "
+    "second source, or a cross-check of a claim — including for topics the "
+    "notes cover, when a web check would make the answer surer. The notes "
+    "stay the grounding for theory. A search costs the student a short wait, "
+    "so spend it when it earns its place, not by default.\n"
+    "- web_fetch {{\"url\": \"...\"}} — read one web page (a web_search result, "
+    "or a specific page you need) in the student's browser.\n\n"
     "Reply with ONLY one JSON object:\n"
     '{{"need": "what material this answer needs, one line", '
     '"steps": [{{"tool": "search_notes", "args": {{"query": "..."}}}}]}}\n'
@@ -119,7 +134,8 @@ REPLAN_PROMPT = (
     "In these notes the topic is usually filed under: {synonyms}\n\n"
     "Re-plan ONCE with DIFFERENT terms — a different chapter name, the "
     "underlying concept, or a shorter phrase. Do not repeat a tried query. "
-    "If the question asks for current facts outside the notes, use web_search. "
+    "If what is missing lives outside the notes — a current fact, a second "
+    "source, a cross-check — use web_search. "
     "For a practice/PYQ ask, widen through the bank (topic, then chapter, "
     "then find_similar_pyqs); if the bank still has nothing, end the plan "
     "with make_twin {{}}.\n"
@@ -174,17 +190,23 @@ def _current_fact_question(question: str) -> bool:
     return bool(_CURRENT_FACT_RE.search(question or ""))
 
 
-def _notes_first(plan: dict, question: str) -> dict:
-    """Keep web off the first pass unless the ask is clearly current/outside notes."""
-    if _current_fact_question(question):
-        return plan
-    steps = [s for s in plan.get("steps", [])
-             if s.get("tool") not in ("web_search", "web_fetch")]
-    if not steps:
-        steps = [{"tool": "search_notes", "args": {"query": question[:80]}}]
-    plan = dict(plan)
-    plan["steps"] = steps
-    return plan
+# Web tools: the planner's choice. On the ask path they run in the
+# student's browser (the providers answer there), so run_agent collects
+# them as pending requests instead of executing them server-side.
+WEB_TOOLS = ("web_search", "web_fetch")
+MAX_PENDING_WEB = 3
+
+
+def _pending_entry(name: str, args: dict) -> dict | None:
+    """One browser-executable web request from a planned web step."""
+    if name == "web_search":
+        query = str(args.get("query") or "").strip()
+        return {"tool": "web_search", "query": query[:300]} if query else None
+    if name == "web_fetch":
+        url = str(args.get("url") or "").strip()
+        if url.startswith(("http://", "https://")):
+            return {"tool": "web_fetch", "url": url[:2000]}
+    return None
 
 
 # Practice intent: the ask is FOR past-year questions, not for an
@@ -336,13 +358,23 @@ def _twin_gate(gathered: dict, state: dict) -> dict:
                     "solution in the answer, labelled exactly: " + TWIN_LABEL}
 
 
-def _run_steps(steps, gathered, state, on_event) -> None:
-    """Execute plan steps inside the hard round bound, emitting tool events."""
+def _run_steps(steps, gathered, state, on_event, web_mode="browser") -> None:
+    """Execute plan steps inside the hard round bound, emitting tool events.
+
+    Web steps follow ``web_mode``: "browser" (the ask path) collects them
+    into ``state["pending_web"]`` for the student's browser to run — the
+    tool event still fires, so the UI shows the search stage at the moment
+    of the agent's decision; "fulfilled" skips them (the browser already
+    supplied the results, merged by the caller); "server" executes them
+    here (offline plumbing tests only).
+    """
     for step in steps:
         if state["rounds"] >= MAX_TOOL_ROUNDS:
             return
-        state["rounds"] += 1
         name, args = step["tool"], dict(step["args"])
+        if name in WEB_TOOLS and web_mode == "fulfilled":
+            continue
+        state["rounds"] += 1
         if name in BANK_TOOLS:
             state["bank_tried"] = True
         tool_id = f"a{state['rounds']}"
@@ -350,6 +382,12 @@ def _run_steps(steps, gathered, state, on_event) -> None:
         on_event("tool", {"id": tool_id, "name": name, "args": args,
                           "agent": True, "round": state["rounds"],
                           "stage": TOOL_STAGES.get(name, "searching")})
+        if name in WEB_TOOLS and web_mode == "browser":
+            entry = _pending_entry(name, args)
+            if entry and entry not in state["pending_web"] \
+                    and len(state["pending_web"]) < MAX_PENDING_WEB:
+                state["pending_web"].append(entry)
+            continue
         if name == "make_twin":
             payload = _twin_gate(gathered, state)
         else:
@@ -431,18 +469,22 @@ def _satisfaction(question: str, gathered: dict, cfg: dict, round_no: int,
     return out
 
 
-def run_agent(question: str, cfg: dict, chat, on_event=None) -> dict | None:
+def run_agent(question: str, cfg: dict, chat, on_event=None,
+              web_mode="browser") -> dict | None:
     """Plan, fetch, check, optionally re-plan once; return gathered evidence.
 
     ``chat(messages, temperature, max_tokens) -> str`` is injected so the loop
     is testable without the LLM lane.  Returns ``None`` when the model cannot
     be reached at all, so the caller falls back to the existing path.
+    ``web_mode`` steers planned web steps (see ``_run_steps``); the result's
+    ``pending_web`` lists the browser web requests the planner chose, if any.
     """
     emit = on_event or (lambda event, data: None)
     gathered = {"passages": [], "pyq": [], "diagrams": [], "vision": [],
                 "web": [], "seen": set(), "qids": set(), "web_urls": set(),
                 "twin": False}
-    state = {"rounds": 0, "tried": [], "bank_tried": False}
+    state = {"rounds": 0, "tried": [], "bank_tried": False,
+             "pending_web": []}
 
     try:
         raw = chat([{"role": "user", "content": PLAN_PROMPT.format(
@@ -450,17 +492,22 @@ def run_agent(question: str, cfg: dict, chat, on_event=None) -> dict | None:
     except Exception:
         return None
     plan = _parse_plan(raw or "", MAX_TOOL_ROUNDS) or _fallback_plan(question)
-    plan = _pyq_first(_notes_first(plan, question), question)
+    plan = _pyq_first(plan, question)
     emit("agent_plan", {"need": plan.get("need", ""), "steps": plan["steps"],
                         "source": plan.get("source", "model"),
                         "stage": "deriving",
                         "max_rounds": MAX_TOOL_ROUNDS})
-    _run_steps(plan["steps"], gathered, state, emit)
+    _run_steps(plan["steps"], gathered, state, emit, web_mode)
 
     verdict = _satisfaction(question, gathered, cfg, 1, emit)
     researches = 0
+    # Awaiting the browser's web results ends this pass: the satisfaction
+    # check cannot judge evidence that has not arrived yet, and re-planning
+    # around the gap only burns rounds. The resumed pass re-plans with the
+    # web evidence merged, and its own check runs there.
     while (not verdict["satisfied"] and researches < MAX_RESEARCHES
-           and state["rounds"] < MAX_TOOL_ROUNDS):
+           and state["rounds"] < MAX_TOOL_ROUNDS
+           and not (web_mode == "browser" and state["pending_web"])):
         researches += 1
         try:
             synonyms = expand_terms(question)
@@ -479,7 +526,7 @@ def run_agent(question: str, cfg: dict, chat, on_event=None) -> dict | None:
                              "steps": replan["steps"], "attempt": researches,
                              "stage": "checking",
                              "after_label": verdict["label"]})
-        _run_steps(replan["steps"], gathered, state, emit)
+        _run_steps(replan["steps"], gathered, state, emit, web_mode)
         verdict = _satisfaction(question, gathered, cfg, researches + 1, emit)
 
     passages = gathered["passages"]
@@ -490,6 +537,7 @@ def run_agent(question: str, cfg: dict, chat, on_event=None) -> dict | None:
         "pyq": gathered["pyq"],
         "vision": gathered["vision"],
         "web": gathered["web"],
+        "pending_web": state["pending_web"],
         "twin_authorised": bool(gathered.get("twin")),
         "plan": plan,
         "tool_rounds": state["rounds"],

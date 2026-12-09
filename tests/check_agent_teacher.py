@@ -206,7 +206,8 @@ class _SearxStubHandler(BaseHTTPRequestHandler):
         return
 
 
-def _scripted_agent(question, replies, execute=None, page_passage=None):
+def _scripted_agent(question, replies, execute=None, page_passage=None,
+                    web_mode=None):
     """Drive the real bounded loop with deterministic planning responses."""
     from jeerag import agent_teacher as at
     replies = list(replies)
@@ -225,9 +226,13 @@ def _scripted_agent(question, replies, execute=None, page_passage=None):
     if page_passage is not None:
         at._page_passage = page_passage
     try:
+        kwargs = {}
+        if web_mode is not None:
+            kwargs["web_mode"] = web_mode
         result = at.run_agent(
             question, {"llm_base_url": ""}, chat,
-            on_event=lambda event, data: events.append((event, data)))
+            on_event=lambda event, data: events.append((event, data)),
+            **kwargs)
     finally:
         at.tools.execute = old_execute
         at._page_passage = old_page
@@ -235,9 +240,36 @@ def _scripted_agent(question, replies, execute=None, page_passage=None):
 
 
 def check_case6_web_stub():
-    """Case (vi): configured web search is called and remains labelled WEB."""
+    """Case (vi): web search is the agent's choice, executed by the browser.
+
+    Default (ask-path) mode: the planner's web_search is NOT executed on
+    the server — it comes back as a pending request for the student's
+    browser, with the tool event still fired. The legacy server mode
+    keeps the direct SearXNG plumbing + WEB label verified.
+    """
     from jeerag import webapp
     question = "when is JEE Main 2027 session 1 registration expected?"
+    plan = ['TOOL web_search {"query": "JEE Main 2027 session 1 registration"}']
+
+    executed = []
+
+    def recording_execute(name, args, timeout_s=8):
+        executed.append(name)
+        return {"ok": False, "error": "must not execute web on the server"}
+
+    result, events, _ = _scripted_agent(question, plan,
+                                        execute=recording_execute)
+    tools_called = [d.get("name") for ev, d in events if ev == "tool"]
+    pending = (result or {}).get("pending_web") or []
+    if (tools_called == ["web_search"] and executed == []
+            and pending == [{"tool": "web_search",
+                             "query": "JEE Main 2027 session 1 registration"}]
+            and not (result or {}).get("web")):
+        _ok("case6:agent's web_search pends for the browser, never runs server-side")
+    else:
+        _fail("case6:web pending", {"tools": tools_called,
+                                    "executed": executed, "pending": pending})
+
     server = HTTPServer(("127.0.0.1", 0), _SearxStubHandler)
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     old_provider = os.environ.get("SEARCH_PROVIDER")
@@ -247,9 +279,8 @@ def check_case6_web_stub():
         os.environ["SEARCH_PROVIDER"] = "searxng"
         os.environ["SEARXNG_BASE_URL"] = (
             f"http://127.0.0.1:{server.server_address[1]}")
-        result, events, _ = _scripted_agent(
-            question,
-            ['TOOL web_search {"query": "JEE Main 2027 session 1 registration"}'])
+        result, events, _ = _scripted_agent(question, plan,
+                                            web_mode="server")
     finally:
         server.shutdown()
         server.server_close()
@@ -269,7 +300,7 @@ def check_case6_web_stub():
     if (tools_called == ["web_search"] and web
             and all(w.get("source") == "WEB" for w in web)
             and "[WEB — not from the notes:" in context):
-        _ok("case6:web_search local SearXNG plumbing + WEB label")
+        _ok("case6:web_search local SearXNG plumbing + WEB label (server mode)")
     else:
         _fail("case6:web_search", {"tools": tools_called, "web": web,
                                     "context": context[:180]})
@@ -281,21 +312,40 @@ def check_case6_web_stub():
 
 
 def check_case7_conical_notes_first():
-    """Case (vii): physics notes win even if a plan asks for the web."""
+    """Case (vii): the agent may choose the web even for a notes topic.
+
+    The old rule stripped web_search from plans for notes-covered
+    questions. Now the choice stands: the notes search still runs and
+    finds Circular Motion pp.6-7, the web step is never executed on the
+    server, and it comes back as a pending request for the browser.
+    """
+    from jeerag import agent_teacher as at
     question = "what is the time period of a conical pendulum, please derive the formula?"
+    executed = []
+    real_execute = at.tools.execute
+
+    def recording_execute(name, args, timeout_s=8):
+        executed.append(name)
+        return real_execute(name, args, timeout_s=timeout_s)
+
     result, events, _ = _scripted_agent(
         question,
         ['TOOL web_search {"query": "conical pendulum time period"}\n'
-         'TOOL search_notes {"query": "conical pendulum"}'])
-    tools_called = [d.get("name") for ev, d in events if ev == "tool"]
+         'TOOL search_notes {"query": "conical pendulum"}'],
+        execute=recording_execute)
     pages = {(p.get("file", ""), p.get("page"))
              for p in (result or {}).get("passages", [])}
     circ_pages = {page for file, page in pages if "CIRCULAR MOTION" in file.upper()}
-    if "web_search" not in tools_called and {6, 7}.issubset(circ_pages):
-        _ok("case7:conical stays notes-first and finds Circular Motion pp.6-7")
+    pending = (result or {}).get("pending_web") or []
+    if ("web_search" not in executed and "search_notes" in executed
+            and pending == [{"tool": "web_search",
+                             "query": "conical pendulum time period"}]
+            and {6, 7}.issubset(circ_pages)):
+        _ok("case7:agent's web choice pends, notes still found (Circular Motion pp.6-7)")
     else:
-        _fail("case7:conical notes-first",
-              {"tools": tools_called, "circular_pages": sorted(circ_pages)})
+        _fail("case7:conical agent-choice",
+              {"executed": executed, "pending": pending,
+               "circular_pages": sorted(circ_pages)})
 
 
 def check_stage_progression_offline():

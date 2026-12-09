@@ -131,12 +131,20 @@ export interface PyqPick {
   score?: number | null
 }
 
+/** One web action the agent teacher chose, for the browser to run. */
+export interface WebSearchRequestItem {
+  tool: 'web_search' | 'web_fetch'
+  query?: string
+  url?: string
+}
+
 export type ChatEvent =
   | { type: 'status'; stage: string; message: string }
   | { type: 'agent'; event: string; stage: string; tool?: string }
   | { type: 'context'; ctx: ChatContext }
   | { type: 'delta'; t: string }
-  | { type: 'done'; pyqChoice: PyqPick[] }
+  | { type: 'web_search_request'; requests: WebSearchRequestItem[] }
+  | { type: 'done'; pyqChoice: PyqPick[]; webPending?: boolean }
   | { type: 'error'; message: string }
   | { type: 'no_llm'; message: string }
 
@@ -222,6 +230,14 @@ export interface ChatRequest {
   chat_id?: string
   /** Browser web-search evidence (lib/webSearch.ts), when present. */
   web_evidence?: { title: string; url: string; snippet: string }[]
+  /**
+   * Set on the resumed ask after the agent teacher chose a web search
+   * and this browser ran it: 'fulfilled' carries the results in
+   * `web_evidence`; 'unavailable' means the providers honestly failed
+   * and the ask proceeds notes-only. Either way the server treats the
+   * agent's choice as answered and never asks twice for one question.
+   */
+  agent_web?: 'fulfilled' | 'unavailable'
 }
 
 /**
@@ -310,10 +326,18 @@ function parseFrame(frame: string): ChatEvent | null {
       return { type: 'context', ctx: payload as unknown as ChatContext }
     case 'delta':
       return { type: 'delta', t: String(payload.t ?? '') }
+    case 'web_search_request':
+      return {
+        type: 'web_search_request',
+        requests: Array.isArray(payload.requests)
+          ? (payload.requests as WebSearchRequestItem[])
+          : [],
+      }
     case 'done':
       return {
         type: 'done',
         pyqChoice: (payload.pyq_choice as PyqPick[] | undefined) ?? [],
+        webPending: payload.web_pending === true,
       }
     case 'error':
       return { type: 'error', message: String(payload.message ?? '') }
