@@ -138,6 +138,10 @@ export default function PyqDrillScreen({ chapter, session, onExit, onWalk, onOpe
   const [openGroups, setOpenGroups] = useState<ReadonlySet<string>>(new Set())
   const [error, setError] = useState<string | null>(null)
   const [elapsed, setElapsed] = useState(0)
+  /** Whether the per-question clock is running. Always true unless the
+   *  session opted out of auto-start (Notebook practice setting). */
+  const autoTimer = !session || session.autoStartTimer !== false
+  const [timerLive, setTimerLive] = useState(true)
   const enteredAt = useRef(performance.now())
   const reviewRef = useRef<HTMLElement>(null)
   const paletteRef = useRef<HTMLElement>(null)
@@ -175,21 +179,30 @@ export default function PyqDrillScreen({ chapter, session, onExit, onWalk, onOpe
     const ctrl = new AbortController()
     const prior = checked[qid]
     setQuestion(null); setPicked(prior?.picked ?? null); setShowSolution(Boolean(prior)); setError(null)
-    enteredAt.current = performance.now(); setElapsed(0)
+    enteredAt.current = performance.now(); setElapsed(0); setTimerLive(autoTimer)
     void fetchDrillQuestion(qid, ctrl.signal).then((next) => { loadedIds.current.add(next.qid); setQuestion(next) }).catch((reason: unknown) => { if (!ctrl.signal.aborted) setError(reason instanceof Error ? reason.message : 'Could not load this question') })
     return () => ctrl.abort()
   }, [qid])
 
   const currentChecked = qid ? checked[qid] : undefined
   useEffect(() => {
-    if (!qid || currentChecked) return
+    if (!qid || currentChecked || !timerLive) return
     const timer = window.setInterval(() => setElapsed(performance.now() - enteredAt.current), 1000)
     return () => window.clearInterval(timer)
-  }, [qid, currentChecked])
+  }, [qid, currentChecked, timerLive])
+
+  /** First answer action starts the clock when auto-start is off. */
+  const armTimer = () => {
+    if (!timerLive) {
+      setTimerLive(true)
+      enteredAt.current = performance.now()
+    }
+  }
 
   const total = queue?.qids.length ?? chapter?.count ?? session?.qids.length ?? 0
   const select = (option: string) => {
     if (!question || currentChecked) return
+    armTimer()
     if (question.type === 'mcqm') {
       const before = picked?.kind === 'options' ? picked.value : []
       setPicked({ kind: 'options', value: before.includes(option) ? before.filter((x) => x !== option) : [...before, option] })
@@ -301,7 +314,7 @@ export default function PyqDrillScreen({ chapter, session, onExit, onWalk, onOpe
     <header className="flex min-h-14 flex-none items-center gap-1 border-b border-border bg-panel px-2 sm:gap-2 sm:px-4">
       <Button variant="ghost" size="icon-lg" className="min-h-11 min-w-11" onClick={onExit} aria-label="Exit drill"><X /></Button>
       <div className="min-w-0 flex-1"><p className="truncate text-ui font-semibold">{chapter?.name ?? session?.title ?? 'PYQ attempt'}</p><p className="text-meta text-ink-3" data-drill-count>Question {Math.min(index + 1, total)} of {nf.format(total)}</p></div>
-      <span className="inline-flex min-h-11 items-center gap-1 px-1 font-mono text-meta text-ink-2 tabular-nums sm:gap-1.5 sm:px-2"><Clock3 className="size-4" />{clock(currentChecked?.timeSpentMs ?? elapsed)}{currentChecked && <span className="font-sans text-ink-3" data-timer-paused>Paused</span>}</span>
+      <span className="inline-flex min-h-11 items-center gap-1 px-1 font-mono text-meta text-ink-2 tabular-nums sm:gap-1.5 sm:px-2"><Clock3 className="size-4" />{clock(currentChecked?.timeSpentMs ?? elapsed)}{currentChecked && <span className="font-sans text-ink-3" data-timer-paused>Paused</span>}{!currentChecked && !timerLive && <span className="font-sans text-ink-3">starts on answer</span>}</span>
       {question && <NotebookBookmarkButton item={questionNotebookItem(question)} className="size-11" />}
       <Button variant="ghost" size="icon-lg" className="min-h-11 min-w-11" onClick={() => void save()} disabled={!question} aria-label="Save question to Doubt Deck"><BookmarkPlus /></Button>
       <Button variant="outline" size="lg" className="min-h-11 max-sm:px-2.5" onClick={() => setPaletteOpen((v) => !v)} aria-expanded={paletteOpen}><Grid3X3 /><span className="max-sm:hidden">{Object.keys(checked).length}/{total}</span></Button>
@@ -349,7 +362,7 @@ export default function PyqDrillScreen({ chapter, session, onExit, onWalk, onOpe
               const active = picked && (Array.isArray(picked.value) ? picked.value.includes(option.id) : picked.value === option.id)
               const isKey = Boolean(currentChecked) && correctOptionIds(currentChecked?.result).includes(option.id)
               const isWrongPick = Boolean(currentChecked) && active && !isKey
-              return <button key={option.id} type="button" disabled={Boolean(currentChecked)} onClick={() => select(option.id)} data-option-verdict={isKey ? 'correct' : isWrongPick ? 'wrong' : undefined} className={cn('flex min-h-14 items-start gap-3 rounded-xl border bg-panel p-3 text-left transition-colors disabled:opacity-100', isKey ? 'border-success bg-success/10' : isWrongPick ? 'border-error bg-error/10' : active ? 'border-highlight bg-highlight/8' : 'border-border hover:border-border-interactive')}><span className={cn('flex size-8 shrink-0 items-center justify-center rounded-lg border text-ui font-semibold', active ? 'border-highlight bg-highlight text-on-highlight' : 'border-border bg-raised')}>{option.id}</span><QuestionText text={option.text} className="min-w-0 flex-1 pt-1 text-ui" /></button>})}</div> : <input aria-label="Numeric answer" disabled={Boolean(currentChecked)} value={picked?.kind === 'numeric' ? picked.value : ''} onChange={(event) => setPicked({ kind: 'numeric', value: event.target.value })} inputMode="decimal" placeholder="Enter your answer" className="mt-4 min-h-12 w-full rounded-xl border border-input bg-raised px-4 text-body outline-none focus:border-highlight md:text-ui" />}
+              return <button key={option.id} type="button" disabled={Boolean(currentChecked)} onClick={() => select(option.id)} data-option-verdict={isKey ? 'correct' : isWrongPick ? 'wrong' : undefined} className={cn('flex min-h-14 items-start gap-3 rounded-xl border bg-panel p-3 text-left transition-colors disabled:opacity-100', isKey ? 'border-success bg-success/10' : isWrongPick ? 'border-error bg-error/10' : active ? 'border-highlight bg-highlight/8' : 'border-border hover:border-border-interactive')}><span className={cn('flex size-8 shrink-0 items-center justify-center rounded-lg border text-ui font-semibold', active ? 'border-highlight bg-highlight text-on-highlight' : 'border-border bg-raised')}>{option.id}</span><QuestionText text={option.text} className="min-w-0 flex-1 pt-1 text-ui" /></button>})}</div> : <input aria-label="Numeric answer" disabled={Boolean(currentChecked)} value={picked?.kind === 'numeric' ? picked.value : ''} onChange={(event) => { armTimer(); setPicked({ kind: 'numeric', value: event.target.value }) }} inputMode="decimal" placeholder="Enter your answer" className="mt-4 min-h-12 w-full rounded-xl border border-input bg-raised px-4 text-body outline-none focus:border-highlight md:text-ui" />}
 
             {currentChecked && <section ref={reviewRef} className="mt-6 scroll-mt-4 overflow-hidden rounded-xl border border-border bg-panel" aria-label="Solution review">
               <div className="flex flex-wrap gap-2 border-b border-border bg-raised p-3" data-solution-settings>

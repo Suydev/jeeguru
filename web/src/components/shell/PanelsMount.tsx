@@ -28,7 +28,12 @@ export interface PanelsMountProps {
   onConceptSheetChange: (open: boolean) => void
   onAskPyq: (question: string, walkAfterAnswer: boolean) => void
   onStartDrill: (chapter: import('@/lib/api').PyqChapterMeta) => void
-  onAttemptPyq?: (qids: string[], startIndex: number, title?: string) => void
+  onAttemptPyq?: (
+    qids: string[],
+    startIndex: number,
+    title?: string,
+    options?: { autoStartTimer?: boolean },
+  ) => void
   onPastChatsChange: (open: boolean) => void
   statsOpen: boolean
   onStatsChange: (open: boolean) => void
@@ -158,6 +163,9 @@ export default function PanelsMount(props: PanelsMountProps) {
         open={props.notebookOpen}
         onOpenChange={props.onNotebookChange}
         onOpenQuestion={(qid) => props.onAttemptPyq?.([qid], 0, 'From your Notebook')}
+        onPracticeQuestions={(qids, startIndex, title, autoStartTimer) =>
+          props.onAttemptPyq?.(qids, startIndex, title, { autoStartTimer })
+        }
         onOpenPage={props.onOpenNotebookPage ?? props.onOpenPage}
         onOpenConceptSheet={(chapter) => props.onOpenConceptSheetAt?.(chapter)}
       />

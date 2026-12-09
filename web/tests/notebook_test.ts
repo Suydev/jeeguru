@@ -12,8 +12,9 @@ import {
   setNotebookItemNote,
   toggleBookmark,
 } from '../src/lib/notebookStore.ts'
-import { buildNotebookGroups, chapterNameFromFile, findNotebook, NOTEBOOK_SORTS } from '../src/lib/notebookViews.ts'
+import { buildNotebookGroups, chapterNameFromFile, findNotebook, notebookQuestionStats, NOTEBOOK_SORTS, sortNotebooks, statusByQid } from '../src/lib/notebookViews.ts'
 import type { NotebookItemInput } from '../src/lib/notebookTypes.ts'
+import type { AttemptRecord } from '../src/lib/pyqAttemptStore.ts'
 
 // Node has no DOM storage: a minimal in-memory localStorage lets the
 // account-scoping rules be exercised by exactly the code the browser runs.
@@ -137,11 +138,12 @@ check('chapter notebooks are derived and grouped by subject', () => {
   assert.equal(hit?.items[0]?.sourceKey, 'question:g1')
 })
 
-check('notebook sorts: most items first, newest first, A to Z', () => {
+check('notebook sorts: the six Quizrr sorts, Qs counts first', () => {
   // The fixture items were bookmarked inside one millisecond, so their
   // createdAt stamps tie; give Thermodynamics a plainly later stamp so the
-  // 'newest' order is exercised deterministically instead of by the clock.
-  // (The store caches items in memory, so patch the list, not the envelope.)
+  // 'newest'/'oldest' orders are exercised deterministically instead of by
+  // the clock. (The store caches items in memory, so patch the list, not
+  // the envelope.)
   const items = listNotebookItems().map((i) =>
     i.sourceKey === 'question:g3'
       ? { ...i, createdAt: '2027-01-01T00:00:00.000Z' }
@@ -149,15 +151,25 @@ check('notebook sorts: most items first, newest first, A to Z', () => {
   )
   assert.deepEqual(
     NOTEBOOK_SORTS.map((s) => s.value),
-    ['count-desc', 'newest', 'az'],
+    ['count-desc', 'count-asc', 'newest', 'oldest', 'az', 'za'],
   )
+  assert.deepEqual(
+    NOTEBOOK_SORTS.map((s) => s.label),
+    ['Qs (High to Low)', 'Qs (Low to High)', 'New to Old', 'Old to New', 'A–Z', 'Z–A'],
+  )
+  const flat = (sort: Parameters<typeof buildNotebookGroups>[1]) =>
+    sortNotebooks(buildNotebookGroups(items, sort)[0]!.notebooks, sort)
+      .map((n) => n.chapter)
+  // Electrostatics holds 2 questions, Thermodynamics 1.
+  assert.deepEqual(flat('count-desc'), ['Electrostatics', 'Thermodynamics'])
+  assert.deepEqual(flat('count-asc'), ['Thermodynamics', 'Electrostatics'])
+  assert.deepEqual(flat('newest'), ['Thermodynamics', 'Electrostatics'])
+  assert.deepEqual(flat('oldest'), ['Electrostatics', 'Thermodynamics'])
+  assert.deepEqual(flat('az'), ['Electrostatics', 'Thermodynamics'])
+  assert.deepEqual(flat('za'), ['Thermodynamics', 'Electrostatics'])
   const byCount = buildNotebookGroups(items, 'count-desc')[0]!
   assert.equal(byCount.notebooks[0]?.chapter, 'Electrostatics')
-  assert.equal(byCount.notebooks[0]?.count, 2)
-  const newest = buildNotebookGroups(items, 'newest')[0]!
-  assert.equal(newest.notebooks[0]?.chapter, 'Thermodynamics')
-  const az = buildNotebookGroups(items, 'az')[0]!
-  assert.deepEqual(az.notebooks.map((n) => n.chapter), ['Electrostatics', 'Thermodynamics'])
+  assert.equal(byCount.notebooks[0]?.questionCount, 2)
 })
 
 check('search finds notebooks by chapter and by item text', () => {
@@ -169,6 +181,74 @@ check('search finds notebooks by chapter and by item text', () => {
   assert.ok(byText.length >= 1)
   const none = buildNotebookGroups(items, 'count-desc', 'no-such-thing-xyz')
   assert.equal(none.length, 0)
+  clearNotebook()
+})
+
+const att = (
+  qid: string,
+  patch: Partial<AttemptRecord>,
+  checkedAt = '2026-12-09T11:00:00.000Z',
+): AttemptRecord => ({
+  attemptId: `att-${qid}-${checkedAt}`,
+  sessionId: 'test-session',
+  qid,
+  mode: 'chapter',
+  filtersSnapshot: {},
+  picked: { kind: 'option', value: 'B' },
+  correctAnswer: null,
+  isCorrect: false,
+  isPartial: false,
+  score: null,
+  maxScore: null,
+  timeSpentMs: 30000,
+  checkedAt,
+  questionType: 'mcq',
+  exam: 'jee-main',
+  year: 2024,
+  paperKey: 'p1',
+  subject: 'Physics',
+  chapterId: 'electrostatics',
+  topicId: '',
+  gapFlags: [],
+  image_missing: false,
+  ...patch,
+})
+
+check('attempt standing: latest attempt decides, unscored stays unscored', () => {
+  const status = statusByQid([
+    att('s1', { isCorrect: false, score: -1, maxScore: 4 }, '2026-12-08T11:00:00.000Z'),
+    att('s1', { isCorrect: true, score: 4, maxScore: 4 }, '2026-12-09T11:00:00.000Z'),
+    att('s2', { isCorrect: false, isPartial: true, score: 2, maxScore: 4 }),
+    att('s3', { isCorrect: false, score: -1, maxScore: 4 }),
+    att('s4', { isCorrect: false, score: null, maxScore: null }),
+  ])
+  assert.equal(status.get('s1'), 'correct') // the later attempt wins
+  assert.equal(status.get('s2'), 'partial')
+  assert.equal(status.get('s3'), 'wrong')
+  assert.equal(status.get('s4'), 'unscored') // never folded into wrong
+  assert.equal(status.get('never-tried'), undefined)
+})
+
+check('notebook stats split counts every bucket once', () => {
+  const items = ['s1', 's2', 's3', 's4', 's5'].map((qid) => {
+    const { item } = toggleBookmark(q(qid, 'Electrostatics', 'Physics'))
+    return item
+  })
+  const status = statusByQid([
+    att('s1', { isCorrect: true, score: 4, maxScore: 4 }),
+    att('s2', { isCorrect: false, isPartial: true, score: 2, maxScore: 4 }),
+    att('s3', { isCorrect: false, score: -1, maxScore: 4 }),
+    att('s4', { isCorrect: false, score: null, maxScore: null }),
+  ])
+  const stats = notebookQuestionStats(items, status)
+  assert.deepEqual(stats, {
+    total: 5,
+    correct: 2, // correct + partial share the "got it" bucket
+    wrong: 1,
+    unscored: 1,
+    notAttempted: 1,
+    attempted: 4,
+  })
   clearNotebook()
 })
 

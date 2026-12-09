@@ -102,6 +102,11 @@ function GateApp() {
         open={panelOpen}
         onOpenChange={setPanelOpen}
         onOpenQuestion={(qid) => calls.push(`question:${qid}`)}
+        onPracticeQuestions={(qids, startIndex, title, autoStartTimer) =>
+          calls.push(
+            `practice:${qids.length}:${startIndex}:${autoStartTimer ? 'auto' : 'manual'}:${title}`,
+          )
+        }
         onOpenPage={(file, page) => calls.push(`page:${file}|${page}`)}
         onOpenConceptSheet={(chapter) => calls.push(`concept:${chapter}`)}
       />
