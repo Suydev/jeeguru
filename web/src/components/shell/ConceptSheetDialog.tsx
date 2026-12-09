@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { ArrowLeft, ArrowRight, BookMarked, Bookmark, BookmarkCheck, Check, ChevronDown, ChevronRight, ExternalLink, Search, X } from 'lucide-react'
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { ArrowLeft, ArrowRight, BookMarked, Bookmark, BookmarkCheck, Check, ChevronDown, ChevronRight, Expand, ExternalLink, Minimize2, Search, X } from 'lucide-react'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
 import {
@@ -721,6 +721,117 @@ export function ConceptSheetDialog({
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const consumedTarget = useRef<ConceptSheetTarget | null>(null)
+  // Full-screen reading: the sheet fills the whole screen (the page
+  // viewer's pattern — the real Fullscreen API on the dialog element,
+  // with a viewport-sized fallback where the API is denied, e.g. iOS).
+  const contentRef = useRef<HTMLDivElement | null>(null)
+  const [fullscreen, setFullscreen] = useState(false)
+  const [fallbackFullscreen, setFallbackFullscreen] = useState(false)
+  const savedScrollTop = useRef(0)
+
+  // The browser resets the scroller as the element resizes into (and
+  // out of) full screen — restore the saved position over the next few
+  // frames, until layout has settled and the value sticks.
+  const restoreScroll = useCallback(() => {
+    const el = contentRef.current
+    const top = savedScrollTop.current
+    if (!el || top <= 0) return
+    requestAnimationFrame(() => {
+      el.scrollTop = top
+      window.setTimeout(() => {
+        el.scrollTop = top
+      }, 80)
+      window.setTimeout(() => {
+        el.scrollTop = top
+        savedScrollTop.current = 0
+      }, 200)
+    })
+  }, [])
+
+  useEffect(() => {
+    const onFullscreenChange = () => {
+      const active = document.fullscreenElement === contentRef.current
+      setFullscreen(active || fallbackFullscreen)
+      restoreScroll()
+    }
+    document.addEventListener('fullscreenchange', onFullscreenChange)
+    return () => document.removeEventListener('fullscreenchange', onFullscreenChange)
+  }, [fallbackFullscreen, restoreScroll])
+
+  useEffect(() => {
+    if (!open) {
+      setFallbackFullscreen(false)
+      setFullscreen(false)
+      if (document.fullscreenElement === contentRef.current) {
+        void document.exitFullscreen?.().catch(() => undefined)
+      }
+    }
+  }, [open ])
+
+  // The fallback path has no fullscreenchange event; restore there too.
+  // (The real-API path is covered by the fullscreenchange listener —
+  // this effect skips it while the element is actually full screen.)
+  useEffect(() => {
+    if (!document.fullscreenElement) restoreScroll()
+  }, [fullscreen, restoreScroll])
+
+  // While reading full screen, Escape leaves full screen first — it
+  // never closes the dialog out from under the reader. (Some browsers
+  // deliver the key to the page even in native full screen.)
+  const handleOpenChange = (next: boolean, details?: { reason?: string }) => {
+    if (!next && fullscreen && details?.reason === 'escape-key') {
+      savedScrollTop.current = contentRef.current?.scrollTop ?? 0
+      if (document.fullscreenElement === contentRef.current) {
+        void document.exitFullscreen?.().catch(() => undefined)
+      }
+      setFallbackFullscreen(false)
+      setFullscreen(false)
+      return
+    }
+    onOpenChange(next)
+  }
+
+  // In the fallback (no Fullscreen API), Escape leaves full screen
+  // instead of closing the dialog — the same two-step exit the real
+  // API gives (first Escape exits full screen, the next closes).
+  useEffect(() => {
+    if (!fullscreen || document.fullscreenElement) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      e.preventDefault()
+      e.stopPropagation()
+      setFallbackFullscreen(false)
+      setFullscreen(false)
+    }
+    window.addEventListener('keydown', onKey, true)
+    return () => window.removeEventListener('keydown', onKey, true)
+  }, [fullscreen])
+
+  const toggleFullscreen = useCallback(async () => {
+    const el = contentRef.current
+    if (!el) return
+    savedScrollTop.current = el.scrollTop
+    if (document.fullscreenElement === el) {
+      await document.exitFullscreen?.()
+      setFullscreen(false)
+      return
+    }
+    if (fallbackFullscreen) {
+      setFallbackFullscreen(false)
+      setFullscreen(false)
+      return
+    }
+    try {
+      if (!el.requestFullscreen) throw new Error('Fullscreen API unavailable')
+      await el.requestFullscreen()
+      setFullscreen(true)
+    } catch {
+      // iOS and embedded browsers may deny the API. Keep the same
+      // explicit control and expand the dialog to the viewport instead.
+      setFallbackFullscreen(true)
+      setFullscreen(true)
+    }
+  }, [fallbackFullscreen])
 
   // The library index: fetched once per session (the payload is static
   // data; the server also sends a 5-minute cache header).
@@ -884,6 +995,14 @@ export function ConceptSheetDialog({
     setTopicSheet(null)
     setTopicBusy(false)
     setError('')
+    // Leaving the reader leaves full screen too — the toggle lives in
+    // the reader's toolbar, so the library never sits full-screen
+    // without a visible way back out of it.
+    if (document.fullscreenElement === contentRef.current) {
+      void document.exitFullscreen?.().catch(() => undefined)
+    }
+    setFallbackFullscreen(false)
+    setFullscreen(false)
   }
 
   // A plain reopen lands on the library; a targeted open (another
@@ -996,8 +1115,16 @@ export function ConceptSheetDialog({
   const inTopics = !topicSheet && topicSummaries.length > 0
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="cs-dots max-h-[92dvh] overflow-y-auto border-border-strong bg-overlay shadow-overlay sm:max-w-3xl">
+    <Dialog open={open} onOpenChange={handleOpenChange}>
+      <DialogContent
+        ref={contentRef}
+        data-concept-fullscreen={fullscreen ? 'true' : 'false'}
+        className={`cs-dots max-h-[92dvh] overflow-y-auto border-border-strong bg-overlay shadow-overlay sm:max-w-3xl ${
+          fullscreen
+            ? '!top-0 !left-0 !h-dvh !max-h-dvh !w-screen !max-w-none !translate-x-0 !translate-y-0 !rounded-none'
+            : ''
+        }`}
+      >
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <BookMarked className="size-4 text-highlight" />
@@ -1009,14 +1136,28 @@ export function ConceptSheetDialog({
         </DialogHeader>
 
         {inReader ? (
-          <div className="space-y-3">
-            <div className="flex flex-wrap items-center gap-2">
+          <div className={fullscreen ? 'mx-auto w-full max-w-3xl space-y-3' : 'space-y-3'}>
+            {/* Sticky: the full-screen toggle (and Back) must stay
+                reachable mid-sheet, not only at the very top — the same
+                pattern as the sheet's own section jump nav. Right
+                padding keeps the row clear of the dialog's close X. */}
+            <div className="sticky top-0 z-20 -mx-4 -mt-4 flex flex-wrap items-center gap-2 bg-overlay/95 px-4 pt-4 pr-12 pb-2 backdrop-blur-sm">
               <button
                 type="button"
                 onClick={topicSheet ? backToTopics : backToLibrary}
                 className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-border-interactive px-3 text-ui text-foreground transition-colors duration-state hover:bg-raised"
               >
                 <ArrowLeft className="size-4" /> {topicSheet ? 'Topics' : 'All chapters'}
+              </button>
+              <button
+                type="button"
+                onClick={() => void toggleFullscreen()}
+                aria-label={fullscreen ? 'Exit full screen' : 'Read full screen'}
+                aria-pressed={fullscreen}
+                data-testid="concept-sheet-fullscreen"
+                className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg border border-border-interactive text-foreground transition-colors duration-state hover:bg-raised"
+              >
+                {fullscreen ? <Minimize2 className="size-4" /> : <Expand className="size-4" />}
               </button>
               <span className="flex-1" />
               {sheet && sheetFile && !topicSheet && !inTopics && (
