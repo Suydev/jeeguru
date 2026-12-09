@@ -86,22 +86,34 @@ export class WalkRecorder {
     this.walk = walk
     this.context = context
     this.recordId = newRecordId(walk.walkId)
-    walk.steps.forEach((step, index) => {
-      if (step.gate?.type !== 'your-turn') return
-      const gate = step.gate
-      const askId = `${step.id}-ask`
-      this.gates.set(askId, {
-        askId,
-        step: step.title ?? `Step ${index + 1}`,
-        prompt: gate.prompt,
-        options: gate.options,
-        correctText: gate.options[gate.correctIndex] ?? '',
-        picked: [],
-        results: [],
-        firstTryCorrect: false,
-        hints: 0,
-        answered: false,
+    const register = (steps: InteractiveSolutionWalkData['steps'], prefix: string) => {
+      steps.forEach((step, index) => {
+        if (step.gate?.type !== 'your-turn') return
+        const gate = step.gate
+        // The ask id must match the lesson the player builds
+        // (lessonAdapter buildStepItems): main steps ask `${step.id}-ask`,
+        // the alternate route's steps ask `alt-${step.id}-ask`.
+        const askId = `${prefix}${step.id}-ask`
+        this.gates.set(askId, {
+          askId,
+          step: step.title ?? `Step ${index + 1}`,
+          prompt: gate.prompt,
+          options: gate.options,
+          correctText: gate.options[gate.correctIndex] ?? '',
+          picked: [],
+          results: [],
+          firstTryCorrect: false,
+          hints: 0,
+          answered: false,
+        })
       })
+    }
+    register(walk.steps, '')
+    // The alternate route is a real route: its gates are answered there
+    // and must be remembered like the main walk's — without this, every
+    // gate a student answers on the alternate method is silently dropped.
+    walk.alternateSolutions?.forEach((alt) => {
+      if (alt.steps?.length) register(alt.steps, 'alt-')
     })
   }
 
