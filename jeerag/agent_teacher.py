@@ -396,7 +396,7 @@ def _overlap_floor(question: str, passages: list) -> bool:
     need = min(2, len(q_terms))
     return any(len(q_terms & _terms((h.get("text") or "") + " " +
                                     (h.get("topic") or ""))) >= need
-               for h in passages[:8])
+               for h in passages)
 
 
 def _satisfaction(question: str, gathered: dict, cfg: dict, round_no: int,

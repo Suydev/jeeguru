@@ -533,21 +533,35 @@ def related_pyq(question: str, k: int = 12, limit: int = 3):
                    and row["score"] <= best * 0.35]
     return lexical[:max(1, limit)]
 
-def build_context(hits, max_chars=9000):
-    """Build LLM context from genuine retrieval evidence only."""
+def build_context(hits, max_chars=None):
+    """Build LLM context from genuine retrieval evidence only.
+
+    Passages go in at FULL text (Suyash, 2026-12-09: no reading limits —
+    the teacher's window is big; corpus chunks max out at 2,371 chars).
+    ``max_chars=None`` means no total cap; an explicit value still caps
+    for callers that ask for one.
+    """
     parts = []
     used = 0
     for h in evidence_hits(hits):
-        block = f"[{h['file']} | {h['topic']} | p.{h['page']}]\n{h['text'][:1200]}"
-        if used + len(block) > max_chars:
+        block = f"[{h['file']} | {h['topic']} | p.{h['page']}]\n{h['text']}"
+        if max_chars is not None and used + len(block) > max_chars:
             break
         parts.append(block)
         used += len(block)
     return "\n\n---\n\n".join(parts)
 
 
-def diagrams_for(hits, limit=6):
-    """Find diagrams only for pages supported by genuine retrieval evidence."""
+def diagrams_for(hits, limit=None):
+    """Find diagrams only for pages supported by genuine retrieval evidence.
+
+    ``limit=None`` uses the configured ceiling (``diagram_limit``,
+    default 24 — every diagram on the selected pages, up to the
+    ceiling). An explicit caller limit is honoured but never exceeds
+    the ceiling.
+    """
+    ceiling = int(config.load().get("diagram_limit", 24))
+    limit = ceiling if limit is None else max(0, min(int(limit), ceiling))
     con = connect()
     out = []
     for h in evidence_hits(hits):

@@ -523,7 +523,7 @@ def retrieve_for_question(question: str, cfg: dict | None = None):
     if the advanced path fails. Returns ``(passages, diagrams, method, loops)``.
     """
     cfg = cfg or config.load()
-    top_k = int(cfg.get("top_k", 8))
+    top_k = int(cfg.get("top_k", 48))
     cache_key = _query_cache_key(question, None)
     cached = _query_cache_get(cache_key)
     if cached:
@@ -745,7 +745,7 @@ def answer_retrieval(question: str, cfg: dict, body: dict, on_progress=None,
     # question still drives the teaching prompt via the handlers.
     effective, contextualized = _effective_question(
         question, body.get("history") or [], cfg, mode)
-    top_k = max(1, min(int(cfg.get("top_k", 8)), 12))
+    top_k = max(1, int(cfg.get("top_k", 48)))
     started = time.monotonic()
     from jeerag.llm.config import _keys
     if (mode != "quick" and cfg.get("agent_teacher", True)
@@ -851,15 +851,18 @@ def context_from_passages(question: str, passages: list, vision=None,
     ``vision`` (optional) carries the agent's page readings: a visual reading
     when a vision model answered, or an explicitly labelled OCR fallback.
     """
+    # Passages and page readings go in at FULL text (Suyash, 2026-12-09:
+    # no reading limits — the teacher's window is big, and the old
+    # 1,200-char distillation cut 47% of all corpus chunks mid-thought).
     text = "\n\n---\n\n".join(
         f"[{h['file']} | {h.get('topic', '')} | p.{h['page']}]\n"
-        + advanced_retrieve.distill_passage(h.get("text", ""), question, max_chars=1200)
+        + str(h.get("text", ""))
         for h in passages)
     for read in vision or []:
         label = ("PAGE IMAGE READ BY THE VISION MODEL" if read.get("vision_available")
                  else "PAGE IMAGE NOT SEEN — OCR/diagram metadata only")
         text += (f"\n\n---\n\n[{label}: {read.get('file')} p.{read.get('page')}]\n"
-                 + str(read.get("text", ""))[:1200])
+                 + str(read.get("text", "")))
     for item in web or []:
         text += (f"\n\n---\n\n[WEB — not from the notes: "
                  f"{item.get('title') or item.get('url')} | {item.get('url')}]\n"
@@ -877,8 +880,19 @@ def _related_pyq(question: str) -> list:
 
 def build_messages(question: str, history, cfg: dict, ctx_text: str, diags,
                    pyq=None, evidence=None, notes_covered: bool = True,
-                   twin_authorised: bool = False) -> list[dict]:
-    """System prompt (``llm_system_prompt`` override) + trimmed history + RAG turn.
+                   twin_authorised: bool = False,
+                   web_supplied: bool = False,
+                   history_brief: str = "",
+                   history_pinned=None,
+                   history_chat=None) -> list[dict]:
+    """System prompt (``llm_system_prompt`` override) + history + RAG turn.
+
+    ``history_brief``/``history_pinned`` carry the browser's compaction
+    brief (see jeerag/compaction.py): when a brief is supplied,
+    ``history`` must hold ONLY the turns the brief does not cover.
+    ``history_chat`` is the blocking lane callable the server-side
+    compactor may use when no brief arrives; None disables it (the
+    fitting-recent fallback still applies).
 
     ``pyq`` (optional) is the related past-year question / official answer-key
     chunk list from :func:`retrieve.related_pyq`; it is appended as its own
@@ -930,10 +944,16 @@ def build_messages(question: str, history, cfg: dict, ctx_text: str, diags,
             "question similar to the student's question, with its full "
             "solution, after your teaching. Label it exactly: '" +
             TWIN_LABEL + "' Never present it as a real past-paper question.")
-    for h in (history or [])[-6:]:
-        if h.get("role") in ("user", "assistant"):
-            messages.append({"role": h["role"],
-                             "content": str(h.get("content", ""))[:4000]})
+    # History assembly is compaction's job (jeerag/compaction.py): a
+    # browser brief, when supplied, replaces the turns it covers and is
+    # never re-squeezed here; otherwise the recent window goes verbatim,
+    # and an over-budget history is compacted server-side for this
+    # request only. The stored chat is never touched by any of this.
+    from . import compaction
+    hist_messages, _hist_meta = compaction.assemble_history(
+        history, cfg, brief=history_brief or "",
+        pinned=history_pinned, chat=history_chat)
+    messages.extend(hist_messages)
     diag_note = "\n".join(f"diagram for p.{d['page']} of {d['file']}: {d['url']}"
                           for d in diags)
     user = (f"NOTES EXCERPTS:\n{ctx_text}\n\n"
@@ -1070,6 +1090,7 @@ SECURITY_HEADERS = (
 # see Handler._session_gate.
 _SESSION_POST_ROUTES = frozenset({
     "/api/chat", "/api/answer", "/api/tts", "/api/solution-walk",
+    "/api/chats/brief",
     "/api/pyq/concept-card", "/api/models", "/api/contextualize_index",
     "/api/explain-page", "/api/pyq/concept-card/promote",
 })
@@ -1770,6 +1791,8 @@ class Handler(BaseHTTPRequestHandler):
                     self._json({"ok": True, "id": cid})
             except Exception as e:
                 self._json({"ok": False, "error": f"{type(e).__name__}: {e}"}, 400)
+        elif u.path == "/api/chats/brief":
+            self.chat_brief(body)
         elif u.path == "/api/chat":
             self.chat_stream(body)
         elif u.path == "/api/explain-page":
@@ -1957,6 +1980,61 @@ class Handler(BaseHTTPRequestHandler):
         except Exception as e:
             self._json({"error": f"{type(e).__name__}: {e}"}, 502)
 
+    def chat_brief(self, body):
+        """POST /api/chats/brief — fold older chat turns into a brief.
+
+        The browser owns compaction (see jeerag/compaction.py): at idle
+        time it sends the turns that have aged out of the verbatim tail
+        plus the current brief, and this route makes the ONE small lane
+        call that folds them in. The server keeps no copy — the brief
+        lives on the student's device, and the stored chat is never
+        read or written here. Lane failure is an honest error; the
+        client simply retries at a later idle moment and the chat keeps
+        working uncompacted meanwhile.
+        """
+        turns = body.get("turns")
+        if not isinstance(turns, list) or not turns:
+            self._json({"error": "turns required"}, 400)
+            return
+        clean = []
+        total = 0
+        for t in turns[:200]:
+            if not isinstance(t, dict) or t.get("role") not in ("user", "assistant"):
+                continue
+            content = str(t.get("content", ""))[:20000]
+            total += len(content)
+            clean.append({"role": t["role"], "content": content})
+        if not clean or total > 200000:
+            self._json({"error": "turns empty or too large"}, 400)
+            return
+        cfg = config.load()
+        byo_cfg = None
+        try:
+            from jeerag.llm import byo
+            byo_cfg = byo.parse(body.get("provider") or body.get("providerConfig"))
+        except Exception as e:
+            self._json({"error": f"Provider config error: {e}"}, 400)
+            return
+        if byo_cfg:
+            cfg = {**cfg, "_byo": byo_cfg, "llm_base_url": byo_cfg["base_url"],
+                   "llm_model": byo_cfg["model"], "llm_api_key": "<browser-only>"}
+        if not (cfg.get("llm_base_url") or "").strip():
+            self._json({"error": "no LLM endpoint configured"}, 503)
+            return
+        old_pinned = [str(p) for p in body.get("pinned") or []
+                      if isinstance(p, str) and p.strip()][:40]
+        try:
+            from . import compaction
+            brief, pinned = compaction.fold_brief(
+                str(body.get("brief") or ""), old_pinned, clean,
+                _agent_chat(cfg), cfg)
+        except Exception as e:
+            self._json({"error": f"brief fold failed: {type(e).__name__}"}, 502)
+            return
+        self._json({"brief": brief, "pinned": pinned,
+                    "version": compaction.BRIEF_VERSION,
+                    "turns": len(clean)})
+
     def answer_json(self, body):
         """POST /api/answer — one-shot JSON RAG answer (curl / scripting / agents).
 
@@ -1983,7 +2061,8 @@ class Handler(BaseHTTPRequestHandler):
         # Answer cache: first-turn questions only (history-shaped answers
         # depend on the thread). A hit skips retrieval AND generation.
         cache_key = None
-        if not byo_cfg and not (body.get("history") or []):
+        if not byo_cfg and not (body.get("history") or []) \
+                and not body.get("history_brief"):
             cache_key = answer_cache_key(
                 question, body.get("mode") or "auto", body.get("kind") or None)
             hit = _answer_cache_get(cache_key)
@@ -2014,7 +2093,10 @@ class Handler(BaseHTTPRequestHandler):
                                       body.get("history") or [],
                                       cfg, ctx, diags, pyq=pyq, evidence=res.get("evidence"),
                                       notes_covered=res.get("notes_covered", True),
-                                      twin_authorised=bool(res.get("twin_authorised")))
+                                      twin_authorised=bool(res.get("twin_authorised")),
+                                      history_brief=str(body.get("history_brief") or ""),
+                                      history_pinned=body.get("history_pinned"),
+                                      history_chat=_agent_chat(cfg))
             temp = float(cfg.get("llm_temperature", 0.2))
             mgr = byo.manager(byo_cfg, cfg) if byo_cfg else llm_manager(cfg)
             raw = "".join(
@@ -2072,7 +2154,8 @@ class Handler(BaseHTTPRequestHandler):
         # the stored context + answer, skipping retrieval and generation.
         cache_key = None
         cache_hit = None
-        if not byo_cfg and not history and not body.get("tools"):
+        if not byo_cfg and not history and not body.get("tools") \
+                and not body.get("history_brief"):
             cache_key = answer_cache_key(
                 question, body.get("mode") or "auto", body.get("kind") or None)
             cache_hit = _answer_cache_get(cache_key)
@@ -2132,7 +2215,10 @@ class Handler(BaseHTTPRequestHandler):
                                       history, cfg, ctx, diags,
                                       pyq=pyq, evidence=res.get("evidence"),
                                       notes_covered=res.get("notes_covered", True),
-                                      twin_authorised=bool(res.get("twin_authorised")))
+                                      twin_authorised=bool(res.get("twin_authorised")),
+                                      history_brief=str(body.get("history_brief") or ""),
+                                      history_pinned=body.get("history_pinned"),
+                                      history_chat=_agent_chat(cfg))
 
             # Stream answer via LLM provider (openai, anthropic, opencode2api, ...)
             temp = float(cfg.get("llm_temperature", 0.2))

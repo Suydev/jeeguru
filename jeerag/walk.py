@@ -355,7 +355,7 @@ def walk_for_request(body,cfg=None):
     if isinstance(supplied,list) and supplied:
         passages=[p for p in supplied if isinstance(p,dict) and p.get('file') and p.get('page')]
     else:
-        passages=retrieve.search(question,k=int(cfg.get('top_k',8)),kind=kind)
+        passages=retrieve.search(question,k=int(cfg.get('top_k',48)),kind=kind)
     diagrams=retrieve.diagrams_for(passages)
     if not passages: raise RuntimeError('Your notes have no pages matching this question, so there is nothing to walk through.')
     return generate_walk(question,answer,passages,diagrams,kind=kind,cfg=cfg,attempt=body.get('attempt'),student_context=body.get('studentContext'))

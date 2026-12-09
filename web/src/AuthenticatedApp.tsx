@@ -16,6 +16,7 @@ import { TopBar } from '@/components/shell/TopBar'
 import { AppSidebar } from '@/components/shell/AppSidebar'
 import type { AppNavKey } from '@/components/shell/AppNavItems'
 import { stageDisplay, stageToOrb } from '@/lib/agentStages'
+import { attachBrief } from '@/lib/chatBrief'
 import { fetchPyqMeta, streamChat, type PyqChapterMeta } from '@/lib/api'
 import type { ConceptSheetTarget } from '@/components/shell/ConceptSheetDialog'
 import { lazyWithReload } from '@/lib/lazyWithReload'
@@ -556,12 +557,18 @@ function Shell() {
   ) => {
     const ex = xs.find((x) => x.id === id)
     if (!ex) return
-    const history = xs
+    const fullHistory = xs
       .filter((x) => x.id !== id && x.variants.length > 0)
       .flatMap((x) => [
         { role: 'user' as const, content: x.question },
         { role: 'assistant' as const, content: x.variants[x.variantIdx] ?? '' },
       ])
+    // Browser-owned compaction (lib/chatBrief.ts): attach the on-device
+    // brief of the older turns when one is cached, and send only the
+    // uncovered turns as history. This also schedules the next idle-time
+    // fold in the background — the ask itself never waits on compaction.
+    const briefSend = await attachBrief(store.activeId, fullHistory)
+    const history = briefSend.history
     const ctrl = new AbortController()
     controllers.current.set(id, ctrl)
     let live = ''
@@ -581,6 +588,9 @@ function Shell() {
           mode: MODE_API[ex.modeKey],
           kind: SCOPE_KIND[scopeOf(ex)],
           history,
+          history_brief: briefSend.history_brief,
+          history_pinned: briefSend.history_pinned,
+          history_brief_upto: briefSend.history_brief_upto,
         },
         ctrl.signal,
       )) {

@@ -1243,6 +1243,7 @@ def build_advanced_context(query: str, k: int = 8, kind: str | None = None,
     parts = []
     for h in passages:
         cite = f"[{h['file']} | {h.get('topic', '')} | p.{h['page']}]"
-        parts.append(f"{cite}\n{h.get('text', '')[:1200]}")
+        # Full passage text — no trim (reading limits lifted 2026-12-09).
+        parts.append(f"{cite}\n{h.get('text', '')}")
     context = "\n\n---\n\n".join(parts)
     return context, result["diagrams"]

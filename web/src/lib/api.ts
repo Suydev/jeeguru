@@ -196,6 +196,18 @@ export interface ChatRequest {
   mode: 'quick' | 'auto' | 'deep'
   kind: 'notes' | 'pyq' | null
   history: { role: 'user' | 'assistant'; content: string }[]
+  /**
+   * Browser-owned compaction (lib/chatBrief.ts): when a brief is
+   * attached, `history` holds ONLY the turns the brief does not cover,
+   * and `history_brief_upto` says how many leading turns of the full
+   * chat the brief replaces — the marker that tells the server those
+   * turns are already compacted and must never be squeezed again.
+   */
+  history_brief?: string
+  history_pinned?: string[]
+  history_brief_upto?: number
+  /** Browser web-search evidence (lib/webSearch.ts), when present. */
+  web_evidence?: { title: string; url: string; snippet: string }[]
 }
 
 /**

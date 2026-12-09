@@ -8,7 +8,26 @@ CONFIG_PATH = Path(os.environ.get("JEERAG_CONFIG", ROOT / "config.json"))
 DEFAULTS = {
     "notes_dir": "/storage/emulated/0/JEE/Ambarish notes",
     "data_dir": str(ROOT / "data"),
-    "top_k": 8,
+    # Reading limits (Suyash, 2026-12-09): the teacher model has a big
+    # context window, so retrieval no longer starves it. top_k is the
+    # candidate pool the relevance grading judges; everything judged
+    # relevant reaches the teacher at FULL text (no per-passage trim),
+    # with up to diagram_limit diagrams from the selected pages.
+    # Corpus facts behind the numbers: chunks run 144-2,371 chars
+    # (median ~1,180), so 48 full passages ≈ 56k chars ≈ 16k tokens of
+    # evidence worst case — a small share of the window.
+    "top_k": 48,
+    "diagram_limit": 24,
+    # Chat-history compaction (context side only — the stored chat is
+    # always full text; see jeerag/compaction.py). The teacher receives
+    # a cached brief of the older turns plus the most recent
+    # history_recent_messages messages verbatim. A brief is worth making
+    # once the covered (older) turns reach history_compact_min_chars;
+    # brief + recent together never exceed history_sent_max_chars.
+    "history_recent_messages": 6,
+    "history_compact_min_chars": 2000,
+    "history_brief_max_chars": 2400,
+    "history_sent_max_chars": 30000,
     "port": 8613,
     "llm_base_url": "",
     "llm_model": "",
@@ -74,10 +93,13 @@ def load():
             cfg.update(json.loads(CONFIG_PATH.read_text()))
         except Exception:
             pass
+    int_keys = ("top_k", "port", "diagram_limit", "history_recent_messages",
+                "history_compact_min_chars", "history_brief_max_chars",
+                "history_sent_max_chars")
     for key in cfg:
         env = os.environ.get("JEERAG_" + key.upper())
         if env:
-            cfg[key] = int(env) if key in ("top_k", "port") else env
+            cfg[key] = int(env) if key in int_keys else env
     return cfg
 
 

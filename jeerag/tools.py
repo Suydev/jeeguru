@@ -81,7 +81,10 @@ def _passage(h: dict) -> dict:
 # --- tools ------------------------------------------------------------------
 
 def _t_search_notes(query: str, k: int = 5) -> dict:
-    k = max(1, min(int(k), 6))
+    # Per-call gathering cap (the agent may search several times per
+    # answer; the teach prompt now takes everything gathered at full
+    # text, so a single call may bring back a real chapter's worth).
+    k = max(1, min(int(k), 12))
     try:
         from . import advanced_retrieve
         hits = advanced_retrieve.advanced_search(
