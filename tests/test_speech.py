@@ -119,7 +119,8 @@ class LineariseTests(unittest.TestCase):
         md = "| Quantity | Value |\n|---|---|\n| Mass | $2\\,\\text{kg}$ |\n"
         out = linearise(md)
         self.assertIn("Quantity, Value.", out)
-        self.assertIn("Mass, 2 kg.", out)
+        # units in \text{...} are spoken in full (deep-sweep rule)
+        self.assertIn("Mass, 2 kilograms.", out)
 
     def test_unicode_physics_symbols(self):
         out = linearise("Limiting friction is μN, at θ = 30°, ω ≈ 5 rad/s.")

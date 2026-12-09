@@ -112,6 +112,103 @@ CASES = [
     (r"\omega \approx 5", "omega approximately equal to 5"),
     (r"\Delta x", "delta x"),
     (r"\text{m/s}", "metres per second"),
+    # --- deep bank sweep (2026-12-09): shapes found by running the
+    # converter over all 19,216 PYQ questions; qids are the real bank
+    # questions each shape was taken from -------------------------------
+    # \over is infix in the bank, not \frac syntax
+    (r"{a+b \over c}", "a + b, the whole divided by c"),
+    (r"{3 \over 4}", "three fourths"),
+    (r"{dy \over dx}", "d y by d x"),
+    # qid EU70jCKPetmQwgi9: conditional probability + \over together
+    (r"P({B_G}|G) = {{10} \over {16}} = {5 \over 8}",
+     "P ( B G given G ) = 10 divided by 16 = five eighths"),
+    (r"P(A|B)", "P ( A given B )"),
+    # qid ljadq9q3: set-builder \mid is "such that", not silence
+    (r"\{(x, y) \in W \times W \mid x + y > 0\}",
+     "( x, y ) in W times W such that x + y > 0"),
+    (r"\{x \mid x > 0\}", "x such that x > 0"),
+    # qid ntSo8ltNI3kPao4H: \overrightarrow, braced and bare
+    (r"\overrightarrow{AB}", "vector A B"),
+    (r"\overrightarrow a", "vector a"),
+    # qid SUoKDdZSEYkrRjwJ: \widehat i is a unit vector; \widehat{ABC} an arc
+    (r"\widehat i", "i hat"),
+    (r"\widehat{ABC}", "ABC"),
+    # qid j2lxIWGAe1k1pqXc: the prime in f'(x) must be spoken
+    (r"f'(x) = 4", "f prime ( x ) = 4"),
+    (r"f''(x)", "f double prime ( x )"),
+    (r"A'", "A prime"),
+    # qid 5d6Ld5edVvT7r0SH: factorial inside a fraction
+    (r"\frac{1}{r!}", "1 divided by r factorial"),
+    (r"n!", "n factorial"),
+    # qid Ae3bAf5clPJFkbtA: \Omega after a value is the unit ohm; the
+    # sample space at the head of a span stays omega
+    (r"R = 6\Omega", "R = 6 ohm"),
+    (r"\Omega = \{1, 2, 3\}", "omega = 1, 2, 3"),
+    # qid h4URh3UyijpeHvTH: the equilibrium arrow is a phrase, not a name
+    (r"A \rightleftharpoons B", "A is in equilibrium with B"),
+    # qid mp9u5cn0: vmatrix is a determinant; so is a bar-wrapped matrix
+    (r"\begin{vmatrix} a & b \\ c & d \end{vmatrix}",
+     "determinant with row 1: a, b; row 2: c, d"),
+    (r"\left| \begin{matrix} a & b \\ c & d \end{matrix} \right|",
+     "determinant with row 1: a, b; row 2: c, d"),
+    (r"\begin{matrix} a & b \\ c & d \end{matrix}",
+     "matrix with row 1: a, b; row 2: c, d"),
+    # \sim: distribution, logic negation, similarity, order of magnitude
+    (r"X \sim N(0, 1)", "X is distributed as N ( 0, 1 )"),
+    # qid IKF8zEfPChsloJ2J: \sim p is "not p" in the reasoning chapter
+    (r"\sim \left( {p \leftrightarrow \sim q} \right)",
+     "not ( p if and only if not q )"),
+    (r"\triangle ABC \sim \triangle DEF",
+     "triangle ABC similar to triangle DEF"),
+    (r"t \sim 10^{-3}", "t approximately 10 to the power minus 3"),
+    # qid 9o9lRt7vfpS59rnX: \sum\limits and the prescript {}^nC_r together
+    (r"\sum\limits_{r = 0}^n \frac{1}{{}^nC_r}",
+     "the sum from r = 0 to n of 1 divided by n C r"),
+    (r"{{}^n{C_r}}", "n C r"),
+    # qid kJAXWKzFjLzd8NnZ: bare ln, no backslash in the bank text
+    (r"\ln K_{eq}", "natural log K e q"),
+    (r"ln x", "natural log x"),
+    # units inside \text{} / \mathrm{} are spoken in full
+    (r"\mathrm{~cm}", "centimetres"),
+    (r"5 \text{ cm}", "5 centimetres"),
+    (r"\text{cm}^2", "square centimetres"),
+    (r"\text{cm}^3", "cubic centimetres"),
+    (r"\text{cm}^{-1}", "per centimetre"),
+    (r"\text{g/mol}", "grams per mole"),
+    (r"\text{kg}", "kilograms"),
+    # qid 1lgvv7bnc: \ce formulae read letter by letter with numbers bare
+    (r"\ce{H2SO4}", "H 2 S O 4"),
+    # command names that used to be spoken raw
+    (r"\ldots", "dot dot dot"),
+    (r"a \wedge b", "a and b"),
+    (r"p \vee q", "p or q"),
+    (r"\underline{AB}", "A B"),
+    (r"\boldsymbol{\alpha}", "alpha"),
+    (r"\therefore x = 1", "therefore x = 1"),
+    (r"a \geqslant b", "a greater than or equal to b"),
+    (r"a \gg b", "a much greater than b"),
+    (r"\lfloor x \rfloor", "floor of x"),
+    (r"\gcd(a, b)", "g c d ( a, b )"),
+    (r"a \pmod{n}", "a mod n"),
+    # old-style and stacked constructs
+    (r"\root 3 \of{x}", "cube root of x"),
+    (r"\mathop{\rm lim}_{x \to 0} f(x)", "lim x goes to 0 f ( x )"),
+    (r"\underset{x \to 0}{\lim} f(x)",
+     "the limit as x approaches 0 of f ( x )"),
+    (r"\stackrel{\text{def}}{=}", "="),
+    (r"\eqalign{a &= b \cr c &= d}", "a = b. c = d"),
+    (r"{\buildrel \alpha \over =}", "="),
+    (r"\kern 2pt x", "x"),
+    (r"\phantom{xyz} a", "a"),
+    # qid 1l4aufqso: \hbar is "h bar"; qid lv0vxbzn: A^\top is a transpose
+    (r"L = n\hbar", "L = n h bar"),
+    (r"A^\top", "A transpose"),
+    # qid kGFNoDOimVAYdSaC: a bare arrow keeps its plain name
+    (r"M \leftarrow SCN", "M left arrow SCN"),
+    # qid 1l6nxtp6c: the other equilibrium arrow pair; a subscript typed
+    # inside \mathrm{...} must not leak its underscore
+    (r"2\mathrm{NO} \rightleftarrows 2\mathrm{NO_2}",
+     "2 NO is in equilibrium with 2 NO 2"),
 ]
 
 
@@ -144,6 +241,19 @@ class LineariseMathsTests(unittest.TestCase):
         out = linearise(r"Check $x &lt; 2$ and a &lt; b.")
         self.assertNotIn("&lt;", out)
         self.assertIn("less than", out)
+
+    def test_bank_unicode_and_entities(self):
+        # qid mav07qvi's solution uses &reals;; bank prose also carries
+        # the ƒ function sign, Unicode superscripts and set symbols
+        out = linearise("Let &reals; be the set, ƒ(x) = 2x, "
+                        "A ⇌ B at 10⁻¹⁰ mol, A ∩ B, p ⇒ q, 45º")
+        self.assertNotIn("&reals;", out)
+        self.assertIn("f (x)", out)
+        self.assertIn("is in equilibrium with", out)
+        self.assertIn("10 to the power minus 10", out)
+        self.assertIn("intersection", out)
+        self.assertIn("implies", out)
+        self.assertIn("45 degrees", out)
 
     def test_stray_frac_outside_dollars(self):
         out = linearise(r"Energy is \frac{1}{2}mv^2 always.")

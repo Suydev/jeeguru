@@ -56,6 +56,7 @@ _GREEK = {
     "psi": "psi", "omega": "omega",
     "Delta": "delta", "Gamma": "gamma", "Theta": "theta", "Lambda": "lambda",
     "Sigma": "sigma", "Phi": "phi", "Omega": "omega", "Pi": "pi",
+    "Psi": "psi", "Xi": "xi", "Upsilon": "upsilon",
 }
 
 _WORDS = {
@@ -84,23 +85,95 @@ _WORDS = {
     "csc": "cosecant", "cot": "cotangent", "sinh": "sine h", "cosh": "cosh",
     "tanh": "tanh", "log": "log", "ln": "natural log", "exp": "exponential",
     "min": "minimum", "max": "maximum",
+    # --- bank sweep additions (2026-12-09): commands the PYQ bank uses
+    # that used to be spoken as their own names ("widehat", "pmod", ...)
+    "therefore": "therefore", "because": "because",
+    "rightleftharpoons": "is in equilibrium with",
+    "leftrightharpoons": "is in equilibrium with",
+    "uparrow": "up arrow", "downarrow": "down arrow",
+    "ldots": "dot dot dot", "cdots": "dot dot dot", "vdots": "dot dot dot",
+    "ddots": "dot dot dot", "dots": "dot dot dot",
+    "wedge": "and", "vee": "or",
+    "geqslant": "greater than or equal to",
+    "leqslant": "less than or equal to",
+    "geqq": "greater than or equal to", "leqq": "less than or equal to",
+    "subseteq": "is a subset of or equal to",
+    "supseteq": "is a superset of or equal to",
+    "supset": "is a superset of",
+    "gg": "much greater than", "ll": "much less than",
+    "iff": "if and only if", "leftrightarrow": "if and only if",
+    "longleftrightarrow": "if and only if",
+    "Longleftrightarrow": "if and only if",
+    "longrightarrow": "goes to", "longleftarrow": "is implied by",
+    "Longrightarrow": "implies", "Longleftarrow": "is implied by",
+    "Downarrow": "implies", "Uparrow": "is implied by",
+    "Updownarrow": "if and only if",
+    "oplus": "plus", "otimes": "times", "odot": "dot", "ominus": "minus",
+    "bullet": "dot", "bot": "perpendicular to",
+    "lfloor": "floor of", "rfloor": "", "lceil": "ceiling of", "rceil": "",
+    "gcd": "g c d", "lcm": "l c m", "deg": "degrees",
+    "prime": "prime", "ell": "ell", "arg": "arg", "Pr": "P",
+    "sup": "supremum", "inf": "infimum",
+    "lt": "less than", "gt": "greater than",
+    "iint": "the double integral", "iiint": "the triple integral",
+    "bigcup": "union", "bigcap": "intersection",
+    "varnothing": "empty set", "imath": "i", "jmath": "j",
+    "measuredangle": "angle", "mid": "divides",
+    "hbar": "h bar", "leftarrow": "left arrow",
+    "rightleftarrows": "is in equilibrium with", "top": "transpose",
 }
 
 # commands whose argument is spoken as-is (fonts, styles, labels)
 _PASSTHROUGH = {"text", "mathrm", "mathbf", "mathit", "mathbb", "mathcal",
-                "operatorname", "textbf", "textit"}
+                "operatorname", "textbf", "textit", "textrm", "textsf",
+                "texttt", "mathop", "boldsymbol", "bm", "hbox", "mbox"}
 
 # commands whose argument is spoken with no word added (\tilde{x} -> "x";
 # a brace's label is visual scaffolding, dropped with its script)
 _WRAP_ONLY = {"tilde", "check", "breve", "acute", "grave", "mathring",
-              "underbrace", "overbrace"}
+              "underbrace", "overbrace", "widetilde", "underline",
+              "mathrel", "mathbin", "mathord", "mathinner", "eqalign",
+              "smash"}
+
+# typesetting switches: never spoken, and no argument follows them
+_SILENT = {"rm", "bf", "it", "sf", "tt", "sc", "sl", "cal", "mit", "fam",
+           "textstyle", "scriptstyle", "scriptscriptstyle",
+           "large", "Large", "LARGE", "small", "tiny", "huge", "Huge",
+           "normalsize", "footnotesize", "hfill", "hfil", "vfil", "vss",
+           "lvert", "rvert", "hline"}
+
+# commands that swallow a dimension token and say nothing (\kern 2pt)
+_DIMENSION = {"kern", "mkern", "hskip", "vskip", "mskip", "lower", "raise"}
 
 # spoken forms for common units when one appears as a whole \text{...}
 _UNITS_RAW = {
     "m/s": "metres per second", "m/s^2": "metres per second squared",
     "m/s2": "metres per second squared", "km/h": "kilometres per hour",
     "cm/s": "centimetres per second", "rad/s": "radians per second",
+    "g/mol": "grams per mole", "kg/mol": "kilograms per mole",
+    "mol/L": "moles per litre", "J/mol": "joules per mole",
+    "kJ/mol": "kilojoules per mole",
 }
+
+# unit symbols spoken in full when one stands alone in \text{...} /
+# \mathrm{...}: symbol -> (singular, plural). Only multi-letter units
+# whose meaning never collides with a variable or an element symbol;
+# single letters (m, g, s, N, J ...) stay letters — see the sweep report.
+_UNIT_WORDS = {
+    "cm": ("centimetre", "centimetres"), "mm": ("millimetre", "millimetres"),
+    "km": ("kilometre", "kilometres"), "nm": ("nanometre", "nanometres"),
+    "kg": ("kilogram", "kilograms"), "mg": ("milligram", "milligrams"),
+    "atm": ("atmosphere", "atmospheres"),
+    "eV": ("electron volt", "electron volts"),
+    "Hz": ("hertz", "hertz"), "kHz": ("kilohertz", "kilohertz"),
+    "MHz": ("megahertz", "megahertz"), "GHz": ("gigahertz", "gigahertz"),
+    "mol": ("mole", "moles"), "Pa": ("pascal", "pascals"),
+}
+
+# spoken unit word -> (singular, plural), for script attachment:
+# cm^2 is "square centimetres", cm^-1 is "per centimetre"
+_UNIT_SPOKEN = {plural: pair for pair in _UNIT_WORDS.values()
+                for plural in (pair[1],)}
 
 # HTML entities that turn up in model answers: decoded to words, never
 # read aloud as code.
@@ -113,7 +186,7 @@ _ENTITIES = {
     "&#39;": "'", "&apos;": "'", "&nbsp;": " ",
     "&minus;": "-", "&times;": " times ",
     "&asymp;": " approximately equal to ", "&infin;": " infinity ",
-    "&deg;": " degrees ",
+    "&deg;": " degrees ", "&reals;": " R ",
 }
 
 
@@ -181,6 +254,13 @@ def _frac_phrase(num: str, den: str) -> str:
 _TRIG_WORDS = {"sine", "cosine", "tangent", "secant", "cosecant",
                "cotangent"}
 
+# function names the bank writes bare, without a backslash ($ln K_{eq}$)
+_BARE_FUNCS = {"ln": "natural log", "sin": "sine", "cos": "cosine",
+               "tan": "tangent", "sec": "secant", "csc": "cosecant",
+               "cot": "cotangent", "sinh": "sine h", "cosh": "cosh",
+               "tanh": "tanh", "log": "log", "exp": "exponential",
+               "det": "determinant"}
+
 
 def _mult_word(name: str, out: list[str], s: str, pos: int) -> str:
     """\\times / \\cdot between vectors is a cross / dot product; between
@@ -244,8 +324,14 @@ class _Parser:
         raw = self.s[self.i + 1:j]
         self.i = min(j + 1, self.n)
         raw = re.sub(r"\\[a-zA-Z]+", " ", raw).replace("{", " ").replace("}", " ")
-        raw = _tidy(raw)
-        return _UNITS_RAW.get(raw, raw)
+        raw = _tidy(raw.replace("~", " "))  # ~ is TeX for a space
+        if raw in _UNITS_RAW:
+            return _UNITS_RAW[raw]
+        if raw in _UNIT_WORDS:
+            return _UNIT_WORDS[raw][1]
+        # a script typed inside the group (\mathrm{NO_2}) is a space:
+        # no ^ or _ may reach the voice
+        return _tidy(raw.replace("^", " ").replace("_", " "))
 
     def _atom(self, postfix: bool = True) -> str:
         self._skip_space()
@@ -259,9 +345,14 @@ class _Parser:
                 j += 1
             run = self.s[self.i:j]
             self.i = j
+            # a bare function name written without its backslash ($ln$,
+            # $sin x$ in bank texts) is the function, not variables
+            if run in _BARE_FUNCS:
+                word = _BARE_FUNCS[run]
             # TeX identifiers: 3+ letters are one word (rot, total, rad);
             # 1–2 letters are separate variables (m v, K E, d x, c m).
-            word = run if len(run) >= 3 else " ".join(run)
+            else:
+                word = run if len(run) >= 3 else " ".join(run)
             if postfix:
                 while self.i < self.n and self.s[self.i] in "^_":
                     word = self._attach(word)
@@ -304,6 +395,17 @@ class _Parser:
                     self.i += len(m.group(1)) + 1
                     out.append(_mult_word(m.group(1), out, self.s, self.i))
                     continue
+                if m and m.group(1) == "over":
+                    # \over is infix: everything before it in this group
+                    # is the numerator, everything after the denominator
+                    self.i += len("over") + 1
+                    num = _join(out)
+                    den = self._expr(stop=stop)
+                    return _frac_phrase(num, den)
+                if m and m.group(1) == "sim":
+                    self.i += len("sim") + 1
+                    out.append(self._sim_word(out))
+                    continue
                 out.append(self._command())
                 continue
             if ch in "^_":
@@ -314,6 +416,32 @@ class _Parser:
                         break
                     base = ""
                 out.append(self._attach(base))
+                continue
+            if ch == "'":
+                run = 0
+                while self.i < self.n and self.s[self.i] == "'":
+                    run += 1
+                    self.i += 1
+                word = {1: "prime", 2: "double prime"}.get(
+                    run, "triple prime")
+                base = ""
+                while out:
+                    base = out.pop()
+                    if base.strip():
+                        break
+                    base = ""
+                out.append(f"{base} {word}" if base else word)
+                continue
+            if ch == "!" and not (self.i + 1 < self.n
+                                  and self.s[self.i + 1] == "="):
+                self.i += 1
+                base = ""
+                while out:
+                    base = out.pop()
+                    if base.strip():
+                        break
+                    base = ""
+                out.append(f"{base} factorial" if base else "factorial")
                 continue
             if ch == "/":
                 out.append("divided by")
@@ -335,6 +463,29 @@ class _Parser:
             self.i += 1
         return _join(out)
 
+    def _sim_word(self, out: list[str]) -> str:
+        """\\sim wears four hats in the bank: logic negation (\\sim p is
+        'not p'), a distribution (X \\sim N(0,1) is 'distributed as'), an
+        order of magnitude (t \\sim 10^{-3} is 'approximately'), and plain
+        similarity (congruent-shape chapters). The neighbours decide."""
+        j = self.i
+        while j < self.n and self.s[j] in " \t\n":
+            j += 1
+        rest = self.s[j:j + 24]
+        if rest[:1].isdigit():
+            return "approximately"
+        if re.match(r"[A-Z]\s*(\\left\s*)?\(", rest) or \
+                re.match(r"(Bin|Poisson|Geo)\b", rest):
+            return "is distributed as"
+        prev = next((p for p in reversed(out) if p.strip()), "")
+        prev_word = prev.split()[-1] if prev.split() else ""
+        if (not prev or prev.rstrip().endswith("(")
+                or prev_word in ("and", "or", "not", "implies", "if")) \
+                and (rest.startswith("\\left") or rest.startswith("(")
+                     or re.match(r"[a-zA-Z]", rest)):
+            return "not"
+        return "similar to"
+
     def _attach(self, base: str) -> str:
         """Consume one ^ or _ script at the cursor and attach it to the
         spoken base, returning the spoken whole: x^2 -> 'x squared',
@@ -355,6 +506,18 @@ class _Parser:
             if body.startswith("- "):
                 body = "minus " + body[2:]
             return f"{base} {body}" if base else body
+        if body.startswith("- "):
+            body = "minus " + body[2:]
+        if body == "dot":  # a radical's superscript dot: C^\bullet
+            return f"{base} dot" if base else "dot"
+        if base in _UNIT_SPOKEN and body in ("2", "3", "minus 1"):
+            # cm^2 is "square centimetres", cm^-1 is "per centimetre"
+            singular, plural = _UNIT_SPOKEN[base]
+            if body == "2":
+                return f"square {plural}"
+            if body == "3":
+                return f"cubic {plural}"
+            return f"per {singular}"
         if body == "2":
             return f"{base} squared" if base else "squared"
         if body == "3":
@@ -363,14 +526,18 @@ class _Parser:
             return f"{base} degrees" if base else "degrees"
         if body == "prime":
             return f"{base} prime" if base else "prime"
+        if body == "transpose":  # A^\top is "A transpose", not a power
+            return f"{base} transpose" if base else "transpose"
         if body in ("one half", "1 divided by 2"):
             return f"square root of {base}" if base else "square root"
         if body.startswith("- "):
             body = "minus " + body[2:]
         if base in _TRIG_WORDS and body == "minus 1":
             return f"inverse {base}"
-        return f"{base} to the power {body}" if base else \
-            f"to the power {body}"
+        if not base:
+            # a prescript: {}^n C_r is the binomial "n C r", spoken bare
+            return body
+        return f"{base} to the power {body}"
 
     def _postfix(self, ch: str) -> str:
         # a plain atom may be followed by ^ or _ (e.g. x^2, v_{cm})
@@ -404,6 +571,77 @@ class _Parser:
         if name in ("hspace", "vspace"):
             self._group()
             return " "
+        if name in _SILENT:
+            return ""
+        if name in _DIMENSION:
+            self._skip_dimension()
+            return ""
+        if name == "cline":
+            self._group()  # a table rule's span is not spoken
+            return ""
+        if name == "cr":
+            return ". "  # an old-style row break, like \\
+        if name in ("phantom", "vphantom", "hphantom"):
+            self._group()  # invisible space: its content is not spoken
+            return ""
+        if name == "substack":
+            return self._group()
+        if name == "buildrel":
+            # \buildrel <label> \over <base>: the base is what is spoken
+            self._group()
+            self._skip_space()
+            m2 = re.match(r"\\over(?![a-zA-Z])", self.s[self.i:])
+            if m2:
+                self.i += len(m2.group(0))
+                return self._group()
+            return ""
+        if name == "root":
+            # old-style \root n \of{x}
+            idx = self._group()
+            self._skip_space()
+            m2 = re.match(r"\\of(?![a-zA-Z])", self.s[self.i:])
+            if m2:
+                self.i += len(m2.group(0))
+            body = self._group()
+            root = {"2": "square root of", "3": "cube root of",
+                    "4": "fourth root of",
+                    "5": "fifth root of"}.get(idx)
+            return f"{root} {body}" if root else f"{idx} root of {body}"
+        if name == "of":
+            return ""
+        if name == "pmod":
+            return f"mod {self._group()}"
+        if name in ("bmod", "mod"):
+            return "mod"
+        if name == "not":
+            self._skip_space()
+            if self._peek() == "=":
+                self.i += 1
+                return "not equal to"
+            m2 = re.match(r"\\in(?![a-zA-Z])", self.s[self.i:])
+            if m2:
+                self.i += len(m2.group(0))
+                return "not in"
+            return "not"
+        if name == "ce":
+            return self._chemical()
+        if name in ("xrightarrow", "xleftarrow"):
+            self._skip_space()
+            if self._peek() == "[":  # an optional under-label
+                end = self.s.find("]", self.i)
+                if end > 0:
+                    self.i = end + 1
+            self._group()  # the over-label is scaffolding
+            return "goes to" if name == "xrightarrow" else "comes from"
+        if name in ("overset", "underset", "stackrel"):
+            return self._stacked(name)
+        if name == "widehat":
+            inner = self._group()
+            # \widehat i is a unit vector ("i hat"); \widehat{ABC} is an
+            # arc over letters, spoken bare
+            return f"{inner} hat" if len(inner) == 1 else inner
+        if name in ("overrightarrow", "overleftarrow"):
+            return f"vector {self._group()}"
         if name in ("frac", "dfrac", "tfrac", "cfrac"):
             return _frac_phrase(self._group(), self._group())
         if name in ("binom", "dbinom", "tbinom"):
@@ -454,11 +692,17 @@ class _Parser:
         if name in ("ddot",):
             return f"{self._group()} double dot"
         if name in _PASSTHROUGH:
-            return self._raw_group()
+            start = self.i
+            out = self._raw_group()
+            if not out and "\\" in self.s[start:self.i]:
+                # the group held only commands (\boldsymbol{\alpha}):
+                # re-read it as an expression rather than saying nothing
+                self.i = start
+                return self._group()
+            return out
         if name in ("left", "right", "bigl", "bigr", "Bigl", "Bigr", "big",
                     "Big", "bigg", "Bigg", "limits", "nolimits", "tag",
-                    "displaystyle", "langle", "rangle", "mid", "vert",
-                    "Vert"):
+                    "displaystyle", "langle", "rangle", "vert", "Vert"):
             if name == "tag":
                 self._group()  # equation numbers are not spoken
             return ""
@@ -467,6 +711,12 @@ class _Parser:
             return ""
         if name in _GREEK:
             base = _GREEK[name]
+            if name == "Omega" and re.search(
+                    r"\d", self.s[:self.i - len(name) - 1]):
+                # a value already spoken in this span makes \Omega the
+                # unit: R = 6\Omega is "6 ohm". The sample space \Omega
+                # opens its span, with no value before it.
+                base = "ohm"
             while self.i < self.n and self.s[self.i] in "^_":
                 base = self._attach(base)
             return base
@@ -485,8 +735,13 @@ class _Parser:
         """\\int_{a}^{b} / \\sum_{i=1}^{n}: fold the limits into the phrase."""
         lo = hi = ""
         save = self.i
-        for _ in range(2):
+        for _ in range(4):
             self._skip_space()
+            m = re.match(r"\\(limits|nolimits)(?![a-zA-Z])",
+                         self.s[self.i:])
+            if m:  # \sum\limits_{..}^{..}: the marker carries no speech
+                self.i += len(m.group(0))
+                continue
             if self._peek() == "_":
                 self.i += 1
                 lo = self._group(postfix=False)
@@ -514,6 +769,38 @@ class _Parser:
             return f"the limit as {cond} of"
         return "the limit"
 
+    def _skip_dimension(self):
+        """Swallow a TeX dimension (2pt, -0.5em, 3mu) after \\kern & kin."""
+        self._skip_space()
+        m = re.match(r"[+-]?[\d.]*[a-zA-Z]*", self.s[self.i:])
+        if m:
+            self.i += len(m.group(0))
+
+    def _stacked(self, name: str) -> str:
+        """\\overset / \\underset / \\stackrel: two groups, of which the
+        second is the base that is spoken — except \\underset{..}{\\lim},
+        where the dropped group was the limit's own condition."""
+        top = self._group()
+        start = self.i
+        base = self._group()
+        raw = self.s[start:self.i]
+        if name == "underset" and "\\lim" in raw and top:
+            cond = top.replace("goes to", "approaches")
+            return f"the limit as {cond} of"
+        return base
+
+    def _chemical(self) -> str:
+        """\\ce{H2SO4}: a formula is spoken letter by letter with its
+        numbers bare — 'H 2 S O 4'. Charges and state symbols stay as
+        their readable core."""
+        raw = self._raw_group()
+        raw = raw.replace("->", " gives ")
+        raw = raw.replace("^", " ").replace("_", " ")
+        raw = re.sub(r"([A-Za-z])(\d)", r"\1 \2", raw)
+        raw = re.sub(r"(\d)([A-Za-z])", r"\1 \2", raw)
+        raw = re.sub(r"([A-Z])(?=[A-Z])", r"\1 ", raw)
+        return _tidy(raw)
+
 
 def _join(parts: list[str]) -> str:
     text = " ".join(p for p in (p.strip() for p in parts) if p)
@@ -523,16 +810,21 @@ def _join(parts: list[str]) -> str:
 _ENV_RE = re.compile(r"\\begin\{([a-zA-Z*]+)\}(.*?)\\end\{\1\}", re.S)
 
 
-def _speak_env(env: str, body: str) -> str:
-    rows = [r.strip() for r in body.split("\\\\")]
+def _speak_env(env: str, body: str, determinant: bool = False) -> str:
+    rows = [r.strip() for r in
+            re.split(r"\\\\|\\cr(?![a-zA-Z])", body)]
     if "matrix" in env or env == "array":
+        # \begin{vmatrix} is a determinant, and so is a matrix wrapped
+        # in | ... | bars — never "modulus of matrix"
+        kind = "determinant" if (determinant or "vmatrix" in env) \
+            else "matrix"
         spoken = []
         for r_i, row in enumerate(rows):
             if not row:
                 continue
             cells = [tex_to_speech(c) for c in row.split("&")]
             spoken.append(f"row {r_i + 1}: " + ", ".join(cells))
-        return "matrix with " + "; ".join(spoken)
+        return f"{kind} with " + "; ".join(spoken)
     if env == "cases":
         parts = []
         for row in rows:
@@ -545,6 +837,70 @@ def _speak_env(env: str, body: str) -> str:
     return ". ".join(tex_to_speech(r) for r in rows if r)
 
 
+def _single_bar_meanings(tex: str) -> str:
+    """A lone bar inside P(...) is 'given' (P(A|B)); a lone bar or \\mid
+    inside a { } group is 'such that' ({x | x > 0}). Paired bars are a
+    modulus and are left for the modulus pass below."""
+    # --- P( ... ): the first lone bar or \mid before the close paren
+    pos = 0
+    while True:
+        m = re.search(r"P\s*\(", tex[pos:])
+        if not m:
+            break
+        open_at = pos + m.end() - 1
+        depth, j = 0, open_at
+        while j < len(tex):
+            if tex[j] == "(":
+                depth += 1
+            elif tex[j] == ")":
+                depth -= 1
+                if depth == 0:
+                    break
+            j += 1
+        seg = tex[open_at + 1:j]
+        new = re.sub(r"\\mid(?![a-zA-Z])", r" \text{given} ", seg, count=1)
+        if new == seg and seg.count("|") == 1 and r"\|" not in seg:
+            new = seg.replace("|", r" \text{given} ", 1)
+        if new != seg:
+            tex = tex[:open_at + 1] + new + tex[j:]
+            pos = open_at + 1 + len(new)
+        else:
+            pos = j
+    # --- { ... } groups: exactly one bar token, element-like text before
+    pairs, stack = [], []
+    i = 0
+    while i < len(tex):
+        if tex[i] == "\\" and i + 1 < len(tex) and tex[i + 1] == "{":
+            stack.append(i)
+            i += 2
+            continue
+        if tex[i] == "{":
+            stack.append(i)
+        elif tex[i] == "}" and stack:
+            pairs.append((stack.pop(), i))
+        i += 1
+    edits = []  # (position, length) of bar tokens to replace
+    used = set()
+    for start, end in sorted(pairs, key=lambda p: p[1] - p[0]):
+        content = tex[start + 1:end]
+        bars = [(start + 1 + k, 1) for k, c in enumerate(content)
+                if c == "|"]
+        bars += [(start + 1 + mm.start(), len(mm.group(0)))
+                 for mm in re.finditer(r"\\mid(?![a-zA-Z])", content)]
+        bars = [b for b in bars if b[0] not in used]
+        if len(bars) != 1:
+            continue
+        at, ln = bars[0]
+        element = tex[start + 1:at]
+        if not element.strip() or "=" in element or len(element) > 30:
+            continue
+        edits.append((at, ln))
+        used.add(at)
+    for at, ln in sorted(edits, reverse=True):
+        tex = tex[:at] + r" \text{such that} " + tex[at + ln:]
+    return tex
+
+
 def tex_to_speech(tex: str) -> str:
     """Linearise one TeX fragment (no delimiters) into spoken English."""
     tex = _decode_entities(str(tex or ""))
@@ -554,18 +910,34 @@ def tex_to_speech(tex: str) -> str:
     # bare would be split into the letters "o f").
     tex = re.sub(r"\\\|([^|]+)\\\|",
                  lambda m: r" \text{magnitude of } " + m.group(1) + " ", tex)
-    tex = re.sub(r"(?<!\|)\|([^|\n]{1,60})\|(?!\|)",
-                 lambda m: r" \text{modulus of } " + m.group(1) + " ", tex)
-    # environments first (innermost wins because the regex is non-greedy
-    # and we loop until none remain). The spoken rows splice back inside
-    # a \text{...} group so the main parser keeps them whole — spliced in
+    tex = _single_bar_meanings(tex)
+    # environments (innermost wins because the regex is non-greedy and
+    # we loop until none remain). The spoken rows splice back inside a
+    # \text{...} group so the main parser keeps them whole — spliced in
     # bare, its letter-splitting would mangle short spoken words
     # ("divided by" -> "divided b y", "root of" -> "root o f").
+    # A matrix wrapped in | ... | bars is a determinant: the bars are
+    # consumed here, before the modulus pass can claim them.
     for _ in range(8):
         m = _ENV_RE.search(tex)
         if not m:
             break
-        tex = tex[:m.start()] + r" \text{" + _speak_env(m.group(1), m.group(2)) + "} " + tex[m.end():]
+        pre, post = tex[:m.start()].rstrip(), tex[m.end():].lstrip()
+        det = False
+        if (pre.endswith(r"\left|") or pre.endswith("|")) and \
+                (post.startswith(r"\right|") or post.startswith("|")):
+            det = True
+            pre = pre[:-6] if pre.endswith(r"\left|") else pre[:-1]
+            post = post[7:] if post.startswith(r"\right|") else post[1:]
+            tex = pre + r" \text{" + _speak_env(
+                m.group(1), m.group(2), det) + "} " + post
+        else:
+            tex = tex[:m.start()] + r" \text{" + _speak_env(
+                m.group(1), m.group(2)) + "} " + tex[m.end():]
+    # the modulus pass runs after the environments, so a determinant's
+    # bars are already gone and only true |x| shapes remain
+    tex = re.sub(r"(?<!\|)\|([^|\n]{1,60})\|(?!\|)",
+                 lambda m: r" \text{modulus of } " + m.group(1) + " ", tex)
     out = _Parser(tex)._expr()
     # a lone unmatched bar is scaffolding, not speech
     return _tidy(out.replace("|", " "))
@@ -602,7 +974,29 @@ _UNICODE_WORDS = {
     "₀": " zero ", "₁": " one ", "₂": " two ", "₃": " three ",
     "₄": " four ", "₅": " five ", "₆": " six ", "₇": " seven ",
     "₈": " eight ", "₉": " nine ",
+    "ƒ": " f ", "⇌": " is in equilibrium with ", "∩": " intersection ",
+    "∪": " union ", "⇒": " implies ", "º": " degrees ",
 }
+
+_SUPER_DIGITS = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹", "0123456789")
+
+
+def _unicode_superscripts(text: str) -> str:
+    """Superscript runs typed as Unicode (10⁻¹⁰, x²) in bank prose: spoken
+    as powers, with ²/³ keeping their short names."""
+    def repl(m: re.Match) -> str:
+        base, sign, run = m.group(1), m.group(2), m.group(3)
+        if not sign and run == "²":
+            return f"{base} squared "
+        if not sign and run == "³":
+            return f"{base} cubed "
+        digits = run.translate(_SUPER_DIGITS)
+        return (f"{base} to the power "
+                f"{'minus ' if sign == '⁻' else ''}{digits} ")
+    # the superscript digits are not one Unicode block: ¹²³ live in
+    # Latin-1 (U+00B9/B2/B3), the rest in U+2070–U+2079
+    return re.sub(r"([A-Za-z0-9\)\]])(⁻|⁺)?([⁰¹²³⁴⁵⁶⁷⁸⁹]+)",
+                  repl, text)
 
 def _bare_power(m: re.Match) -> str:
     n = m.group(2)
@@ -712,6 +1106,7 @@ def linearise(md: str, max_chars: int = MAX_SPEECH_CHARS) -> str:
     # readable core stays.
     text = text.replace("{", " ").replace("}", " ").replace("\\", " ")
     text = text.replace("^", " ").replace("_", " ")
+    text = _unicode_superscripts(text)
     for sym, word in _UNICODE_WORDS.items():
         text = text.replace(sym, word)
     # sentence-friendly line joins
