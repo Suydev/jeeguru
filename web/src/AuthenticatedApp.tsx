@@ -741,6 +741,13 @@ function Shell() {
     } catch (error) {
       if (flushTimer) clearTimeout(flushTimer)
       const message = error instanceof Error && error.message ? error.message : UNREACHABLE
+      // Student-facing text: only the server's own HTTP error messages
+      // (streamChat appends the status, e.g. "(413)") are written for
+      // students. A transport failure's raw engine text ("error decoding
+      // response body", "Failed to fetch") is not — the student gets the
+      // friendly line, and the raw text still lands in the error log via
+      // logFailure(message) below.
+      const studentMessage = /\(\d{3}\)$/.test(message) ? message : UNREACHABLE
       if (ctrl.signal.aborted) {
         patch(id, (e) => {
           if (regenerate) return { ...e, regenerating: false, liveText: '' }
@@ -756,13 +763,13 @@ function Shell() {
       } else if (regenerate) {
         logFailure(message)
         patch(id, (e) => ({ ...e, regenerating: false, liveText: '' }))
-        toast("Couldn't write another version", { description: message })
+        toast("Couldn't write another version", { description: studentMessage })
       } else {
         logFailure(message)
         patch(id, (e) => ({
           ...e,
           phase: 'failed',
-          errorMessage: message,
+          errorMessage: studentMessage,
           liveText: '',
         }))
       }
