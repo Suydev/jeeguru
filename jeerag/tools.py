@@ -335,9 +335,12 @@ def _t_open_page(file: str, page: int) -> dict:
             "diagrams": pt["diagrams"]}
 
 
-def _t_open_page_image(file: str, page: int) -> dict:
+def _t_open_page_image(file: str, page: int, cfg: dict | None = None) -> dict:
     from . import config, vision
-    return vision.read_page(str(file), int(page), config.load())
+    # cfg is the caller's request config: a student's own (BYO) model
+    # reads the page on their asks. Without one, the server config —
+    # exactly as before this parameter existed.
+    return vision.read_page(str(file), int(page), cfg or config.load())
 
 
 def _t_solve(question: str) -> dict:
@@ -467,8 +470,13 @@ SPEC = {
 
 # --- execution ---------------------------------------------------------------
 
-def execute(name: str, args: dict | None = None, timeout_s: float = 8.0) -> dict:
-    """Run a tool by name in a thread with a hard timeout; never raises."""
+def execute(name: str, args: dict | None = None, timeout_s: float = 8.0,
+            cfg: dict | None = None) -> dict:
+    """Run a tool by name in a thread with a hard timeout; never raises.
+
+    ``cfg`` (the caller's request config) reaches only the page-image
+    reader: it is what lets a student's own (BYO) model read a page on
+    their asks instead of the server lane's vision model."""
     entry = SPEC.get(name)
     if not entry:
         return {"ok": False, "error": f"unknown tool: {name}",
@@ -478,7 +486,11 @@ def execute(name: str, args: dict | None = None, timeout_s: float = 8.0) -> dict
 
     def _go():
         try:
-            out.append(entry["run"](**args) or {"ok": True})
+            if name == "open_page_image" and cfg is not None:
+                out.append(_t_open_page_image(
+                    args.get("file"), args.get("page"), cfg) or {"ok": True})
+            else:
+                out.append(entry["run"](**args) or {"ok": True})
         except Exception as e:  # noqa: BLE001 — tool boundary must not raise
             out.append({"ok": False, "error": f"{type(e).__name__}: {e}"})
 

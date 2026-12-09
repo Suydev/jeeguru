@@ -8,7 +8,8 @@
  * generation failed this time — never a fake or empty card.
  */
 
-import { TEACHER_UNAVAILABLE, timeoutSignal } from './api.ts'
+import { loadProviderConfig, TEACHER_UNAVAILABLE, timeoutSignal } from './api.ts'
+import { currentModelLabel, recordModelError } from './errorLog.ts'
 
 export interface ConceptCard {
   qid: string
@@ -114,17 +115,35 @@ export async function fetchConceptCard(
   // 180 s so a stalled lane becomes this error state, not an endless
   // "Building your card…" that a phone tab eventually throws away.
   const timeout = timeoutSignal(180_000, signal)
+  // Real-reason log (Settings → Error log), mirroring walkApi: record
+  // what actually failed BEFORE it collapses into the friendly line —
+  // a BYO provider failure now names the student's own provider there,
+  // exactly like their ask and walk failures do. A caller abort (the
+  // student navigated away) is not a failure and is not recorded.
+  const logFailure = (message: string) => {
+    recordModelError('Concept card', currentModelLabel(loadProviderConfig).model, message, {
+      mode: 'concept-card',
+    })
+  }
   let response: Response
   try {
     response = await fetch('/api/pyq/concept-card', {
       method: 'POST',
       signal: timeout.signal,
       headers: { 'content-type': 'application/json', accept: 'application/json' },
-      body: JSON.stringify({ qid }),
+      // The student's own (BYO) model, when one is set in Settings —
+      // the same provider every other generation call carries, so the
+      // card is written by their model, not the server lane.
+      body: JSON.stringify({ qid, provider: loadProviderConfig() ?? undefined }),
     })
-  } catch {
+  } catch (error) {
     // A timeout and a dropped connection are the same event for the
     // student: the teacher did not answer.
+    if (timeout.timedOut()) {
+      logFailure('The concept card request timed out after 180 seconds.')
+    } else if (!signal?.aborted) {
+      logFailure(`Network error while asking for the concept card (${error instanceof Error && error.message ? error.message : 'connection dropped'}).`)
+    }
     throw new ConceptCardFailedError(TEACHER_UNAVAILABLE)
   } finally {
     timeout.done()
@@ -134,18 +153,25 @@ export async function fetchConceptCard(
   }
   if (!response.ok) {
     let message = TEACHER_UNAVAILABLE
+    let rawError = ''
     try {
       const body = (await response.json()) as { error?: unknown }
-      if (str(body.error)) message = politeCardFailure(str(body.error) as string)
+      if (str(body.error)) {
+        rawError = str(body.error) as string
+        message = politeCardFailure(rawError)
+      }
     } catch { /* keep the honest default message */ }
+    logFailure(rawError ? `${rawError} (HTTP ${response.status})` : `Concept card request failed (HTTP ${response.status})`)
     throw new ConceptCardFailedError(message)
   }
   try {
     return parseConceptCard(await response.json(), qid)
   } catch (error) {
     if (error instanceof ConceptCardFailedError) {
+      logFailure(error.message)
       throw new ConceptCardFailedError(politeCardFailure(error.message))
     }
+    logFailure(`The concept card response could not be read (${error instanceof Error && error.message ? error.message : 'invalid response'}).`)
     throw new ConceptCardFailedError(TEACHER_UNAVAILABLE)
   }
 }

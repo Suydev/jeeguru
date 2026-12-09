@@ -370,7 +370,8 @@ def _twin_gate(gathered: dict, state: dict) -> dict:
                     "solution in the answer, labelled exactly: " + TWIN_LABEL}
 
 
-def _run_steps(steps, gathered, state, on_event, web_mode="browser") -> None:
+def _run_steps(steps, gathered, state, on_event, web_mode="browser",
+               cfg=None) -> None:
     """Execute plan steps inside the hard round bound, emitting tool events.
 
     Web steps follow ``web_mode``: "browser" (the ask path) collects them
@@ -404,7 +405,7 @@ def _run_steps(steps, gathered, state, on_event, web_mode="browser") -> None:
             payload = _twin_gate(gathered, state)
         else:
             try:
-                payload = tools.execute(name, args, timeout_s=8)
+                payload = tools.execute(name, args, timeout_s=8, cfg=cfg)
             except Exception as exc:  # tool boundary must not break the lesson
                 payload = {"ok": False, "error": f"{type(exc).__name__}: {exc}"}
         _harvest(name, payload, gathered)
@@ -510,7 +511,7 @@ def run_agent(question: str, cfg: dict, chat, on_event=None,
                         "source": plan.get("source", "model"),
                         "stage": "deriving",
                         "max_rounds": MAX_TOOL_ROUNDS})
-    _run_steps(plan["steps"], gathered, state, emit, web_mode)
+    _run_steps(plan["steps"], gathered, state, emit, web_mode, cfg=cfg)
 
     verdict = _satisfaction(question, gathered, cfg, 1, emit)
     researches = 0
@@ -541,7 +542,7 @@ def run_agent(question: str, cfg: dict, chat, on_event=None,
                              "steps": replan["steps"], "attempt": researches,
                              "stage": "checking",
                              "after_label": verdict["label"]})
-        _run_steps(replan["steps"], gathered, state, emit, web_mode)
+        _run_steps(replan["steps"], gathered, state, emit, web_mode, cfg=cfg)
         verdict = _satisfaction(question, gathered, cfg, researches + 1, emit)
 
     passages = gathered["passages"]

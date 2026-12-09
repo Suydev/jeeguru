@@ -185,6 +185,19 @@ _manager: LLMManager | None = None
 
 def llm_manager(cfg: dict | None = None) -> LLMManager:
     global _manager
+    if cfg is not None and cfg.get("_byo"):
+        # A student's own (BYO) provider rides the request cfg (the ask
+        # routes merge it after byo.parse). Build that student's manager
+        # fresh and NEVER cache it as the shared singleton — the next
+        # request may be another student's, or the server lane's. This
+        # one branch routes every generic call site that receives a
+        # request cfg onto the student's model: advanced retrieval's
+        # sub-calls (query variants, HyDE, CRAG grading/rewrites), the
+        # LLM reranker, the agent teacher's CRAG grader and concept-card
+        # generation previously built a provider from the merged cfg's
+        # placeholder key ("<browser-only>") and silently degraded.
+        from . import byo
+        return byo.manager(cfg["_byo"], cfg)
     if _manager is None or cfg is not None:
         _manager = LLMManager.from_config(cfg)
     return _manager

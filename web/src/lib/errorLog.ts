@@ -33,7 +33,7 @@
  * flow that failed: a logging failure is silent by design.
  */
 
-export type ModelErrorWhere = 'Ask' | 'Walk' | 'Your model'
+export type ModelErrorWhere = 'Ask' | 'Walk' | 'Concept card' | 'Your model'
 
 export interface ModelErrorEntry {
   /** Epoch milliseconds. */

@@ -49,13 +49,27 @@ def _ocr_fallback(file: str, page: int, reason: str) -> dict:
 
 def read_page(file: str, page: int, cfg: dict, dpi: int = 110) -> dict:
     """Render the page and have the vision model read it; honest OCR fallback."""
-    model = (cfg.get("llm_vision_model") or "").strip()
-    if not model:
-        return _ocr_fallback(file, page, "no vision model configured")
-    base = (cfg.get("llm_base_url") or "").rstrip("/")
-    keys = _keys(cfg)
-    if not base or not keys:
-        return _ocr_fallback(file, page, "no gateway configured")
+    byo_cfg = cfg.get("_byo")
+    if byo_cfg:
+        # The student's own model reads the page — never the server
+        # lane's vision model or its key. The reading is one
+        # OpenAI-shaped multimodal call; a BYO provider in another
+        # format cannot take that shape, so those students keep the
+        # honest OCR fallback instead of a doomed request.
+        if byo_cfg.get("format") != "openai-chat":
+            return _ocr_fallback(
+                file, page, "your model's format cannot read page images")
+        model = byo_cfg["model"]
+        base = byo_cfg["base_url"].rstrip("/")
+        keys = [byo_cfg["api_key"]]
+    else:
+        model = (cfg.get("llm_vision_model") or "").strip()
+        if not model:
+            return _ocr_fallback(file, page, "no vision model configured")
+        base = (cfg.get("llm_base_url") or "").rstrip("/")
+        keys = _keys(cfg)
+        if not base or not keys:
+            return _ocr_fallback(file, page, "no gateway configured")
     try:
         from . import webapp
         png = webapp.render_page(file, int(page), dpi=dpi)

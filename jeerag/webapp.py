@@ -2473,6 +2473,21 @@ class Handler(BaseHTTPRequestHandler):
         _metrics_inc("requests_total")
         from . import concept_card
         cfg = config.load()
+        # Same provider resolution as every other generation route: a
+        # student's own (BYO) model in the body wins outright. The card
+        # route missed this merge, so BYO students' cards silently
+        # generated on the server lane — while their asks, on their own
+        # provider, worked.
+        byo_cfg = None
+        try:
+            from jeerag.llm import byo
+            byo_cfg = byo.parse(body.get("provider") or body.get("providerConfig"))
+        except Exception as e:
+            self._json({"error": f"Provider config error: {e}"}, 400)
+            return
+        if byo_cfg:
+            cfg = {**cfg, "_byo": byo_cfg, "llm_base_url": byo_cfg["base_url"],
+                   "llm_model": byo_cfg["model"], "llm_api_key": "<browser-only>"}
         try:
             self._json(concept_card.card_for_request(body, cfg))
         except LookupError as e:
@@ -2908,7 +2923,7 @@ class Handler(BaseHTTPRequestHandler):
                 send("tool", {"id": tool_id, "name": name, "args": args})
                 tt = time.time()
                 try:
-                    res_tool = _tools.execute(name, args, timeout_s=8)
+                    res_tool = _tools.execute(name, args, timeout_s=8, cfg=cfg)
                 except Exception as te:
                     res_tool = {"ok": False, "error": f"{type(te).__name__}: {te}"}
                 if not isinstance(res_tool, dict):
@@ -3166,7 +3181,7 @@ class Handler(BaseHTTPRequestHandler):
                     else:
                         progress("reading", f"Reading page {args['page']} too")
                     res_tool = _tools.execute(
-                        name, args,
+                        name, args, cfg=cfg,
                         timeout_s=30 if name == "open_page_image" else 10)
                     if not isinstance(res_tool, dict):
                         res_tool = {"ok": False, "error": "bad tool payload"}
