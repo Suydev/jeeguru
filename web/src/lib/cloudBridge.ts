@@ -15,6 +15,7 @@
  * working copy, the cloud is its backup and second-device mirror.
  */
 import {
+  deleteChat,
   listChats,
   readChat,
   writeChat,
@@ -144,7 +145,20 @@ export async function syncOnSignIn(): Promise<boolean> {
     }
     const mark = loadWatermark()
     for (const rec of chatPull.records) {
-      if (rec.deletedAt) continue
+      if (rec.deletedAt) {
+        // Deleted on another device: remove this device's copy too —
+        // unless this device holds a newer version (last-writer-wins:
+        // the newer local edit survives and the push below revives
+        // it). The tombstone is already in the cloud, so its watermark
+        // goes: there is nothing left to push for this chat.
+        const local = readChat(rec.id)
+        if (local && ms(rec.updatedAt) > local.updatedAt) {
+          deleteChat(rec.id)
+          changed = true
+        }
+        delete mark[rec.id]
+        continue
+      }
       const updatedAt = ms(rec.updatedAt)
       const local = readChat(rec.id)
       if (local && local.updatedAt >= updatedAt) continue
