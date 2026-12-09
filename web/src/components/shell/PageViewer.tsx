@@ -618,8 +618,8 @@ function ViewerBody({
               This scanned page is unavailable.
             </p>
             <p className="mt-1 max-w-md text-ui text-ink-2">
-              jeerag could not render {target.file}, page {page}. The cited
-              excerpt is still in Sources.
+              jeerag could not render {target.file}, page {page}.
+              {excerpt ? ' The cited excerpt is still shown above.' : null}
             </p>
           </div>
         ) : (

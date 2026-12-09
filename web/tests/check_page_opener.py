@@ -158,6 +158,14 @@ def run() -> None:
             unavailable = page.locator("[data-page-unavailable]")
             unavailable.wait_for(timeout=10000)
             check("404 shows honest unavailable state", "unavailable" in unavailable.inner_text().lower())
+            unavailable_text = unavailable.inner_text()
+            check("Unavailable message drops the dead Sources pointer",
+                  "in sources" not in unavailable_text.lower(),
+                  unavailable_text[:120].replace("\n", " | "))
+            if page.locator("[data-page-excerpt]").count():
+                check("Unavailable message points at the excerpt above",
+                      "shown above" in unavailable_text,
+                      unavailable_text[:120].replace("\n", " | "))
             page.screenshot(path=str(SHOTS / "opener-unavailable.png"))
 
             browser.close()
