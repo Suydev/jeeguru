@@ -2646,7 +2646,12 @@ class Handler(BaseHTTPRequestHandler):
         walk_context = _walk_context_for(self, body, question,
                                          account_id=walk_account)
         cache_key = None
-        if not walk_context and not byo_cfg and not (body.get("history") or []) \
+        # The answer cache is lane-blind (Suyash's parity ruling,
+        # 2026-12-10): a BYO student's first-turn ask reads and writes
+        # the shared cache exactly like a server-lane ask — an answer
+        # their own model generated is served to later students, and a
+        # stored answer is served to them, with the same rules.
+        if not walk_context and not (body.get("history") or []) \
                 and not body.get("history_brief") \
                 and not body.get("web_evidence") and not images:
             cache_key = answer_cache_key(
@@ -2785,6 +2790,7 @@ class Handler(BaseHTTPRequestHandler):
         _metrics_inc("requests_total")
         # Answer cache: first-turn, tool-free questions only. A hit replays
         # the stored context + answer, skipping retrieval and generation.
+        # Lane-blind, exactly as /api/answer (parity ruling, 2026-12-10).
         # Walk memory bypass: same rule as /api/answer — a stored answer
         # was written without the walk's facts, so a matching record
         # always takes the live path.
@@ -2793,7 +2799,7 @@ class Handler(BaseHTTPRequestHandler):
                                          account_id=walk_account)
         cache_key = None
         cache_hit = None
-        if not walk_context and not byo_cfg and not history and not body.get("tools") \
+        if not walk_context and not history and not body.get("tools") \
                 and not body.get("history_brief") \
                 and not body.get("web_evidence") and not images:
             cache_key = answer_cache_key(

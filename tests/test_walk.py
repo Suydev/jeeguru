@@ -391,19 +391,40 @@ class GenerateWalkByoTests(unittest.TestCase):
         # chunked generation: part 1 + part 2, both on the student's model
         self.assertEqual(len(mgr.calls), 2)
 
-    def test_byo_cache_separates_providers(self):
+    def test_byo_walks_share_the_shared_cache(self):
+        """Parity ruling (2026-12-10): a walk generated on a student's
+        own provider enters the shared cache exactly like a server-lane
+        walk — a repeat by the same student, by another provider, and
+        by the server lane itself are all served that same walk with
+        no new generation, and the attempt echo is still personalised
+        per student at serve time."""
         self._forbid_lane()
         mgr = _FakeManager(text=_byo_router)
         self._byo.manager = lambda byo_cfg, base_cfg=None: mgr
         other = dict(BYO_CFG, model='other-model')
+        w1 = walk.generate_walk('unique q byo cache', 'ans', PASSAGES, DIAGRAMS,
+                                cfg={'_byo': dict(BYO_CFG)})
         walk.generate_walk('unique q byo cache', 'ans', PASSAGES, DIAGRAMS,
                            cfg={'_byo': dict(BYO_CFG)})
-        walk.generate_walk('unique q byo cache', 'ans', PASSAGES, DIAGRAMS,
-                           cfg={'_byo': dict(BYO_CFG)})
-        walk.generate_walk('unique q byo cache', 'ans', PASSAGES, DIAGRAMS,
-                           cfg={'_byo': other})
-        # two chunked generations (2 calls each); the repeat was cached
-        self.assertEqual(len(mgr.calls), 4)
+        w_other = walk.generate_walk('unique q byo cache', 'ans',
+                                     PASSAGES, DIAGRAMS,
+                                     cfg={'_byo': other})
+        # ONE chunked generation (2 calls); both repeats were shared hits.
+        self.assertEqual(len(mgr.calls), 2)
+        self.assertEqual([s['id'] for s in w_other['steps']],
+                         [s['id'] for s in w1['steps']])
+        # The server lane serves the same shared walk too: the shared
+        # cache answers before any lane generation is even attempted.
+        w_lane = walk.generate_walk('unique q byo cache', 'ans',
+                                    PASSAGES, DIAGRAMS, cfg={})
+        self.assertEqual([s['id'] for s in w_lane['steps']],
+                         [s['id'] for s in w1['steps']])
+        # The attempt echo is re-applied per student at serve time.
+        w_att = walk.generate_walk('unique q byo cache', 'ans',
+                                   PASSAGES, DIAGRAMS, cfg={'_byo': other},
+                                   attempt={'markedAnswer': 'D'})
+        self.assertIn('You marked D', w_att['opening']['attemptEcho'])
+        self.assertNotIn('attemptEcho', w1['opening'])
 
     def test_byo_failure_names_real_provider_error(self):
         from jeerag.llm.base import LLMProviderError
