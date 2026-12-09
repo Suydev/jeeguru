@@ -17,7 +17,8 @@ import { AppSidebar } from '@/components/shell/AppSidebar'
 import type { AppNavKey } from '@/components/shell/AppNavItems'
 import { stageDisplay, stageToOrb } from '@/lib/agentStages'
 import { attachBrief } from '@/lib/chatBrief'
-import { fetchPyqMeta, streamChat, type PyqChapterMeta } from '@/lib/api'
+import { fetchPyqMeta, loadProviderConfig, streamChat, type PyqChapterMeta } from '@/lib/api'
+import { currentModelLabel, recordModelError } from '@/lib/errorLog'
 import type { ConceptSheetTarget } from '@/components/shell/ConceptSheetDialog'
 import { lazyWithReload } from '@/lib/lazyWithReload'
 import { useAuthSnapshot } from '@/lib/auth'
@@ -581,6 +582,17 @@ function Shell() {
     const queueFlush = () => {
       if (!flushTimer) flushTimer = setTimeout(flush, 50)
     }
+    // Real-reason log (Settings → Model errors): what actually failed
+    // underneath the friendly line the student sees. On the BYO path the
+    // provider's own error text reaches this code; on the default lane
+    // the server may substitute a friendly line first, so the log holds
+    // what reached the browser — recording never throws (errorLog
+    // swallows its own failures).
+    const logFailure = (message: string) => {
+      const label = currentModelLabel(loadProviderConfig)
+      recordModelError(label.where, label.model, message)
+    }
+    let sawTerminalEvent = false
     try {
       for await (const ev of streamChat(
         {
@@ -626,6 +638,7 @@ function Shell() {
             )
             break
           case 'done': {
+            sawTerminalEvent = true
             if (flushTimer) clearTimeout(flushTimer)
             const finalText = live
             patch(id, (e) => ({
@@ -637,10 +650,13 @@ function Shell() {
               variantIdx: e.variants.length,
               pyqChoice: ev.pyqChoice,
             }))
+            if (!finalText.trim()) logFailure('The model returned an empty answer.')
             if (finalText.trim() && autoWalkIds.current.delete(id)) setWalkExchangeId(id)
             break
           }
           case 'error':
+            sawTerminalEvent = true
+            logFailure(ev.message)
             if (flushTimer) clearTimeout(flushTimer)
             if (regenerate) {
               patch(id, (e) => ({ ...e, regenerating: false, liveText: '' }))
@@ -655,6 +671,8 @@ function Shell() {
             }
             break
           case 'no_llm':
+            sawTerminalEvent = true
+            logFailure(ev.message)
             if (flushTimer) clearTimeout(flushTimer)
             patch(id, (e) => ({
               ...e,
@@ -670,6 +688,9 @@ function Shell() {
         if (regenerate) return { ...e, regenerating: false, liveText: '' }
         return { ...e, phase: 'failed', errorMessage: UNREACHABLE, liveText: '' }
       })
+      if (!sawTerminalEvent && !ctrl.signal.aborted) {
+        logFailure('The answer stream ended early — no final answer arrived.')
+      }
     } catch (error) {
       if (flushTimer) clearTimeout(flushTimer)
       const message = error instanceof Error && error.message ? error.message : UNREACHABLE
@@ -686,9 +707,11 @@ function Shell() {
           }
         })
       } else if (regenerate) {
+        logFailure(message)
         patch(id, (e) => ({ ...e, regenerating: false, liveText: '' }))
         toast("Couldn't write another version", { description: message })
       } else {
+        logFailure(message)
         patch(id, (e) => ({
           ...e,
           phase: 'failed',

@@ -11,7 +11,8 @@ import type {
   WalkNotes,
   YourTurnGate,
 } from '@/components/solution/types'
-import { TEACHER_UNAVAILABLE, timeoutSignal, type Passage } from '@/lib/api'
+import { loadProviderConfig, TEACHER_UNAVAILABLE, timeoutSignal, type Passage } from '@/lib/api'
+import { currentModelLabel, recordModelError } from '@/lib/errorLog'
 
 export class WalkUnsupportedError extends Error {
   constructor() {
@@ -269,6 +270,14 @@ export async function fetchWalk(req: WalkRequest, signal?: AbortSignal): Promise
   // 180 s so a stalled lane becomes this error state, not an endless
   // "Building…" that a phone tab eventually throws away silently.
   const timeout = timeoutSignal(180_000, signal)
+  // Real-reason log (Settings → Model errors): record what actually
+  // failed BEFORE it collapses into the friendly line below — the log
+  // can tell a timeout from a dropped connection even though the
+  // student sees one line for both. A caller abort (the student simply
+  // navigated away) is not a failure and is not recorded.
+  const logFailure = (message: string) => {
+    recordModelError('Walk', currentModelLabel(loadProviderConfig).model, message)
+  }
   let response: Response
   try {
     response = await fetch('/api/solution-walk', {
@@ -276,10 +285,15 @@ export async function fetchWalk(req: WalkRequest, signal?: AbortSignal): Promise
       headers: { 'content-type': 'application/json', accept: 'application/json' },
       body: JSON.stringify(req),
     })
-  } catch {
+  } catch (error) {
     // A timeout and a dropped connection are the same event for the
     // student: the teacher did not answer. (A caller abort lands here
     // too; the hook ignores results after unmount either way.)
+    if (timeout.timedOut()) {
+      logFailure('The walk request timed out after 180 seconds.')
+    } else if (!signal?.aborted) {
+      logFailure(`Network error while asking for the walk (${error instanceof Error && error.message ? error.message : 'connection dropped'}).`)
+    }
     throw new WalkFailedError(TEACHER_UNAVAILABLE)
   } finally {
     timeout.done()
@@ -287,17 +301,24 @@ export async function fetchWalk(req: WalkRequest, signal?: AbortSignal): Promise
   if (response.status === 404 || response.status === 501) throw new WalkUnsupportedError()
   if (!response.ok) {
     let message = response.status >= 500 ? TEACHER_UNAVAILABLE : 'The walk request was rejected.'
+    let rawError = ''
     try {
       const body = await response.json() as { error?: unknown }
-      if (str(body.error)) message = politeWalkFailure(str(body.error) as string)
+      if (str(body.error)) {
+        rawError = str(body.error) as string
+        message = politeWalkFailure(rawError)
+      }
     } catch { /* keep the honest status-based message */ }
+    logFailure(rawError ? `${rawError} (HTTP ${response.status})` : `Walk request failed (HTTP ${response.status})`)
     throw new WalkFailedError(message)
   }
   try { return parseWalk(await response.json(), req.question) }
   catch (error) {
     if (error instanceof WalkFailedError) {
+      logFailure(error.message)
       throw new WalkFailedError(politeWalkFailure(error.message))
     }
+    logFailure(`The walk response could not be read (${error instanceof Error && error.message ? error.message : 'invalid response'}).`)
     throw new WalkFailedError(TEACHER_UNAVAILABLE)
   }
 }

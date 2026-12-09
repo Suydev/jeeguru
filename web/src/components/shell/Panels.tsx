@@ -71,6 +71,13 @@ import {
   type FigureHit,
   type TrackerSummary,
 } from '@/components/shell/corpusApi'
+import {
+  clearModelErrors,
+  loadModelErrors,
+  MODEL_ERRORS_CHANGED,
+  recordModelError,
+  type ModelErrorEntry,
+} from '@/lib/errorLog'
 import { getCachedDeck, loadDeck } from '@/lib/deckStore'
 import type { DeckSnapshot } from '@/lib/deckTypes'
 import { useDiagramViewer } from '@/lib/diagramViewer'
@@ -994,7 +1001,13 @@ function ByoModelSection() {
       setModels([])
       setHiddenModels(0)
       setPickerOpen(false)
-      setFetchError(`${error instanceof Error ? error.message : 'Could not fetch models'}. Enter a model ID manually.`)
+      const message = error instanceof Error ? error.message : 'Could not fetch models'
+      // Real-reason log (Settings → Model errors, below): the
+      // provider's own error text, exactly as it arrived.
+      let host = baseUrl.trim()
+      try { host = new URL(host).host } catch { /* keep the raw base URL */ }
+      recordModelError('Your model', `${host} (model list)`, message)
+      setFetchError(`${message}. Enter a model ID manually.`)
     } finally {
       setFetching(false)
     }
@@ -1098,6 +1111,70 @@ function ByoModelSection() {
       <p className="rounded-lg border border-border bg-surface-2 px-3 py-2 text-meta text-ink-2" role="status">
         {active ? <>Active model: <span className="font-medium text-ink-1">{active.model}</span> · {BYO_FORMATS.find((item) => item.value === active.format)?.label}</> : 'Active model: jeerag free model'}
       </p>
+    </section>
+  )
+}
+
+/**
+ * The real reason recent model calls failed — the provider's own error
+ * text and status when there is one, or the plain failure kind (stream
+ * ended, timeout, empty answer) when there isn't. Recorded on this
+ * device only (lib/errorLog), newest first, under the friendly lines
+ * the student sees in the moment. On the jeerag free model the server
+ * may swap the provider's error for a friendly line before it reaches
+ * the app, so entries show what reached this device; errors from the
+ * student's own model arrive exactly as their provider sent them.
+ */
+function ModelErrorsSection() {
+  const [entries, setEntries] = useState<ModelErrorEntry[]>(() => loadModelErrors())
+
+  // The log lives outside React (localStorage); refresh on mount and
+  // whenever a failure is recorded while Settings is open — e.g. a
+  // model fetch failing in the section directly above.
+  useEffect(() => {
+    const refresh = () => setEntries(loadModelErrors())
+    refresh()
+    window.addEventListener(MODEL_ERRORS_CHANGED, refresh)
+    return () => window.removeEventListener(MODEL_ERRORS_CHANGED, refresh)
+  }, [])
+
+  return (
+    <section className="space-y-3" aria-labelledby="model-errors-heading">
+      <div className="flex items-center justify-between gap-3">
+        <h3 id="model-errors-heading" className="text-sm font-medium text-ink-1">Model errors</h3>
+        {entries.length > 0 && (
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            className="min-h-11"
+            onClick={() => { clearModelErrors(); setEntries([]) }}
+          >
+            Clear
+          </Button>
+        )}
+      </div>
+      <p className="text-meta text-ink-3">
+        The real reason a model call failed, recorded on this device only. On the jeerag free model the
+        server may replace the provider's error with a friendly line before it reaches the app, so this
+        log shows what reached this device; errors from your own model arrive exactly as your provider
+        sent them.
+      </p>
+      {entries.length === 0 ? (
+        <p className="text-meta text-ink-3">No errors recorded.</p>
+      ) : (
+        <ul className="space-y-2">
+          {entries.map((entry, i) => (
+            <li key={`${entry.at}-${i}`} className="rounded-lg border border-border bg-panel px-3 py-2">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+                <span className="text-meta font-medium text-ink-1">{entry.where} · {entry.model}</span>
+                <time className="text-meta text-ink-3">{new Date(entry.at).toLocaleString()}</time>
+              </div>
+              <p className="mt-1 break-words font-mono text-meta text-ink-2">{entry.message}</p>
+            </li>
+          ))}
+        </ul>
+      )}
     </section>
   )
 }
@@ -1307,8 +1384,9 @@ export function SettingsDialog({
 
           </TabsContent>
 
-          <TabsContent value="model" className="pt-4">
+          <TabsContent value="model" className="space-y-5 pt-4">
             <ByoModelSection />
+            <ModelErrorsSection />
           </TabsContent>
 
           <TabsContent value="account" className="pt-4">
