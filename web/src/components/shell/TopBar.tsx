@@ -14,6 +14,10 @@ export interface TopBarProps {
  * stuffed bar was "AI slop"): menu button, wordmark, fullscreen, account.
  * Every destination lives in the sidebar / drawer (AppNavItems); nothing
  * else may move in here. No blur, no glass.
+ *
+ * The menu button gets a subtle ease-out press (scale) only — enough to
+ * feel physically connected to the sidebar glide it triggers. Switches off
+ * under reduced motion.
  */
 export function TopBar({ onMenuClick }: TopBarProps) {
   return (
@@ -23,7 +27,7 @@ export function TopBar({ onMenuClick }: TopBarProps) {
         size="icon-sm"
         onClick={onMenuClick}
         aria-label="Navigation menu"
-        className="text-ink-2"
+        className="text-ink-2 transition-transform duration-state ease-out active:scale-90 motion-reduce:transition-none motion-reduce:active:scale-100"
         data-testid="topbar-menu"
       >
         <Menu />
