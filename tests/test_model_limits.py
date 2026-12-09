@@ -102,6 +102,46 @@ class ResolverOrderTests(unittest.TestCase):
         self.assertGreater(cap, 0)
 
 
+class FetchCapTests(unittest.TestCase):
+    """The /models metadata fetch never buffers an unbounded body: a
+    listing past the cap fails the fetch (and the resolver falls back
+    visibly) instead of being read in full."""
+
+    def setUp(self):
+        limits._clear_cache()
+        self.addCleanup(limits._clear_cache)
+
+    def test_oversized_models_body_falls_back_without_buffering_it(self):
+        import json
+        from unittest import mock
+
+        big = json.dumps({"data": [{"id": "m1", "context_length": 128000,
+                                    "max_completion_tokens": 16000}]})
+        big = (big + " " * 2_000_000).encode()
+        asked = {}
+
+        class Resp:
+            def read(self, n=-1):
+                if n is None or n < 0:
+                    asked["n"] = len(big)
+                    return big
+                asked["n"] = max(asked.get("n", 0), n)
+                return big[:n]
+
+        class Ctx:
+            def __enter__(self):
+                return Resp()
+            def __exit__(self, *exc):
+                return False
+
+        with mock.patch.object(limits.urllib.request, "urlopen",
+                               return_value=Ctx()):
+            lim = limits.model_limits(dict(CFG))
+        self.assertEqual(lim["source"], "default")
+        self.assertIn("metadata fetch failed", lim["detail"])
+        self.assertLessEqual(asked["n"], limits.MAX_MODELS_BODY_BYTES + 1)
+
+
 class AdmissionTests(unittest.TestCase):
     def setUp(self):
         self._orig_fetch = limits._fetch_metadata

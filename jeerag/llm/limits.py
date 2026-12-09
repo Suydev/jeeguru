@@ -52,6 +52,8 @@ import threading
 import time
 import urllib.request
 
+from .base import MAX_MODELS_BODY_BYTES, read_capped
+
 log = logging.getLogger("jeerag.llm.limits")
 
 # Rung-3 default when no provider metadata and no override exist.
@@ -137,7 +139,8 @@ def _fetch_metadata(base: str, model: str, key: str):
     if key:
         req.add_header("Authorization", "Bearer " + key)
     with urllib.request.urlopen(req, timeout=_FETCH_TIMEOUT) as resp:
-        body = json.loads(resp.read().decode("utf-8", "replace"))
+        body = json.loads(
+            read_capped(resp, MAX_MODELS_BODY_BYTES).decode("utf-8", "replace"))
     entries = body.get("data") or []
     entry = next((e for e in entries if e.get("id") == model), None)
     if entry is None and len(entries) == 1:

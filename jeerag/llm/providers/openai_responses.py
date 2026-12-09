@@ -19,7 +19,8 @@ from __future__ import annotations
 import json
 from typing import Iterator
 
-from ..base import LLMProvider, LLMProviderError
+from ..base import (LLMProvider, LLMProviderError, MAX_ERROR_BODY_BYTES,
+                    read_capped)
 from .openai_compat import (
     CONNECT_TIMEOUT,
     FIRST_EVENT_TIMEOUT,
@@ -224,7 +225,9 @@ class OpenAIResponsesProvider(LLMProvider):
                 resp, conn, min(self.read_timeout, self.first_event_timeout))
             status = getattr(resp, "status", 200)
             if status != 200:
-                detail = resp.read().decode("utf-8", "replace")[:200]
+                detail = read_capped(
+                    resp, MAX_ERROR_BODY_BYTES).decode(
+                        "utf-8", "replace")[:200]
                 raise LLMProviderError(f"HTTP {status}: {detail}", status)
             first = True
             with resp:

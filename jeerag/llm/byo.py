@@ -22,7 +22,7 @@ import re
 import socket
 from urllib.parse import urlparse
 
-from .base import LLMProviderError
+from .base import LLMProviderError, MAX_MODELS_BODY_BYTES, read_capped
 from .providers import get
 
 FORMATS = ("openai-chat", "openai-responses", "anthropic")
@@ -239,7 +239,9 @@ def fetch_models(raw: dict, opener=None) -> list[str]:
                      headers={**models_headers(cfg["format"], api_key), **extra})
         resp = conn.getresponse()
         status = resp.status
-        data = resp.read().decode("utf-8", "replace")
+        data = read_capped(resp, MAX_MODELS_BODY_BYTES).decode("utf-8", "replace")
+    except LLMProviderError:
+        raise
     except Exception as e:  # noqa: BLE001
         raise LLMProviderError(
             f"could not reach {url}: {type(e).__name__}") from None

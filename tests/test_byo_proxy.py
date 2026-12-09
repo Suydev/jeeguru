@@ -37,18 +37,29 @@ class FakeResp:
     def __init__(self, body, status=200):
         self.status = status
         self._body = json.dumps(body).encode()
-    def read(self):
-        return self._body
+        self._pos = 0  # a real response returns b"" once exhausted
+        self.asked = 0  # most bytes any single read() was asked for
+
+    def read(self, n=-1):
+        if n is None or n < 0:
+            self.asked = max(self.asked, len(self._body) - self._pos)
+            chunk, self._pos = self._body[self._pos:], len(self._body)
+            return chunk
+        self.asked = max(self.asked, n)
+        chunk, self._pos = (self._body[self._pos:self._pos + n],
+                            min(len(self._body), self._pos + n))
+        return chunk
 
 
 class FakeConn:
     def __init__(self, body):
         self.body = body
         self.requests = []
+        self._resp = FakeResp(body)
     def request(self, method, path, headers=None):
         self.requests.append((method, path, dict(headers or {})))
     def getresponse(self):
-        return FakeResp(self.body)
+        return self._resp
     def close(self):
         pass
 
@@ -78,6 +89,21 @@ class BYOModelsProxyTests(BYOBase):
         self.assertEqual(conn.requests[0][0:2], ("GET", "/v1/models"))
         self.assertEqual(conn.requests[0][2]["Authorization"], f"Bearer {KEYVAL}")
         self.assertNotIn(KEYVAL, stream.getvalue())
+
+    def test_oversized_model_list_is_refused_without_buffering_it(self):
+        # A /models body past the cap must fail fast: the server never
+        # buffers a multi-MB listing from a student-controlled URL.
+        big = {"data": [{"id": "x" * 2_000_000}]}
+        conn = FakeConn(big)
+        with self.assertRaises(LLMProviderError) as ctx:
+            byo.fetch_models({
+                "baseUrl": "https://gateway.test/v1",
+                "apiKey": KEYVAL,
+                "format": "openai-chat",
+            }, opener=lambda url, timeout: (conn, "/v1/models", {}))
+        self.assertIn("larger than", str(ctx.exception))
+        self.assertLessEqual(conn.getresponse().asked,
+                             byo.MAX_MODELS_BODY_BYTES + 1)
 
     def test_models_fetch_uses_a_patient_timeout(self):
         # A cold or slow provider must not fail Fetch models: the opener
@@ -165,7 +191,11 @@ class BYOUrlSafetyTests(BYOBase):
     def test_error_body_is_not_quoted_back(self):
         class ErrResp:
             status = 500
-            def read(self):
+            _sent = False
+            def read(self, n=-1):
+                if ErrResp._sent:
+                    return b""
+                ErrResp._sent = True
                 return b"SECRET-MARKER-BODY"
         class ErrConn:
             def request(self, method, path, headers=None):

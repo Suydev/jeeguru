@@ -14,7 +14,8 @@ from http.client import HTTPConnection, HTTPSConnection
 from typing import Iterator
 from urllib.parse import urlparse
 
-from ..base import LLMProvider, LLMProviderError
+from ..base import (LLMProvider, LLMProviderError,
+                    MAX_COMPLETION_BODY_BYTES, read_capped)
 
 
 _DATA_URL_RE = re.compile(r"^data:(image/[\w.+-]+);base64,(.+)$", re.S)
@@ -203,7 +204,8 @@ class AnthropicProvider(LLMProvider):
                 resp.fp.sock.settimeout(self.read_timeout)
             except Exception:
                 pass
-            data = resp.read().decode("utf-8", "replace")
+            data = read_capped(resp, MAX_COMPLETION_BODY_BYTES).decode(
+                "utf-8", "replace")
             return resp.status, data
         finally:
             try:

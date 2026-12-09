@@ -17,7 +17,8 @@ from typing import Iterator
 from urllib.parse import urlparse
 from urllib.request import getproxies, proxy_bypass
 
-from ..base import LLMProvider, LLMProviderError
+from ..base import (LLMProvider, LLMProviderError, MAX_COMPLETION_BODY_BYTES,
+                    read_capped)
 
 
 # ---- timeouts (configurable per-request via manager config) ----------------
@@ -132,7 +133,8 @@ def _post_complete(url: str, headers: dict, payload: dict,
         conn.request("POST", path, body=body, headers=headers)
         resp = conn.getresponse()
         _set_read_timeout(resp, conn, read_timeout)
-        data = resp.read().decode("utf-8", "replace")
+        data = read_capped(resp, MAX_COMPLETION_BODY_BYTES).decode(
+            "utf-8", "replace")
         return resp.status, data
     finally:
         try:

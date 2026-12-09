@@ -25,6 +25,36 @@ class LLMProviderError(RuntimeError):
         self.status = status
 
 
+# Response-size caps: a completion is bounded by the model's own
+# max_tokens, and a /models listing is a few KB of ids — so a body past
+# these sizes can only come from a broken or hostile endpoint (a BYO
+# base URL is student-controlled, so the server must never trust the
+# size of what it answers). Every non-streaming provider read goes
+# through read_capped(), so no call site can buffer an unbounded body.
+MAX_MODELS_BODY_BYTES = 1_048_576
+MAX_COMPLETION_BODY_BYTES = 4_194_304
+MAX_ERROR_BODY_BYTES = 4_096
+
+
+def read_capped(resp, limit: int) -> bytes:
+    """Read at most limit+1 bytes; raise when the body is bigger.
+
+    Reads in a loop (a single read() may return short), but never
+    buffers more than limit+1 bytes: len(data) > limit proves oversize
+    without consuming the rest.
+    """
+    buf = bytearray()
+    while len(buf) <= limit:
+        chunk = resp.read(limit + 1 - len(buf))
+        if not chunk:
+            break
+        buf += chunk
+    if len(buf) > limit:
+        raise LLMProviderError(
+            f"provider returned a response larger than {limit} bytes")
+    return bytes(buf)
+
+
 class LLMProvider:
     """Base class for an LLM provider adapter.
 
