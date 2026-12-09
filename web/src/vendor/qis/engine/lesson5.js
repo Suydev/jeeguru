@@ -1841,6 +1841,7 @@ export default function (rt) {
         }, 20000);
     };
     P.openShelfNotes = function () {
+      return; // Lesson notes removed (owner's order, 2026-12-09): the walk makes no notes artefact for the student.
       var self = this;
       if (this._dc) return; // a help card is explaining: the shelf waits (css dims it)
       if (this._notesBusy) return;
@@ -1856,6 +1857,7 @@ export default function (rt) {
     };
     // The bar's notes button (a phone's notes page): the notes grow out of it
     P.notesFromBar = function (b) {
+      return; // Lesson notes removed (owner's order, 2026-12-09): the walk makes no notes artefact for the student.
       var self = this;
       if (this._notesBusy) return;
       this.notesBusy(true);
@@ -16232,6 +16234,7 @@ export default function (rt) {
     // "Notes page" button appears; it shows the page, and the student saves, shares or downloads it from there. The page
     // shows only the solution: no sticky note with their answer, no help marks (data-nb="skip"), so it can be shared.
     P.offerNotes = function () {
+      return; // Lesson notes removed (owner's order, 2026-12-09): the walk makes no notes artefact for the student.
       if (!rt.Notebook) return;
       // (owner, 2026-11-13: "the section should appear ONLY AFTER the screenshot-like animation … goes to that area") while the board is
       // handed over to the notes, the notes card and the help rows are not seen, their room kept (css `data-handing`); the page's landing
@@ -16278,6 +16281,7 @@ export default function (rt) {
       );
     };
     P.fillShelf = function (handOver) {
+      return; // Lesson notes removed (owner's order, 2026-12-09): the walk makes no notes artefact for the student.
       var NB = rt.Notebook,
         self = this,
         key = this.notesKey(),
@@ -16460,6 +16464,7 @@ export default function (rt) {
     // stand closer than the pill is tall, so the frame's top would have to fall in a blank band 80 board units high (measured on Q76: none).
     // A control is never over ink, and the board keeps its height (memory: board height is sacred), so it went to the room the bar already has.
     P.notesShown = function (on) {
+      return; // Lesson notes removed (owner's order, 2026-12-09): the walk makes no notes artefact for the student.
       this.$('.l5-saved').hidden = !on;
       if (on) this.fillShelf(false);
       else this.handDone();
@@ -16504,6 +16509,7 @@ export default function (rt) {
     // `at` (ADR 0056): {sheet, image, from}: the page to open at and the element the notes grow out of (and go back into). The record the shelf
     // shows is the one opened, already drawn, when it is still this lesson's (P.notesKey); else it is built now, as it always was.
     P.showNotes = function (at) {
+      return; // Lesson notes removed (owner's order, 2026-12-09): the walk makes no notes artefact for the student.
       track('qis_notes_open', { standard: this.anyDone() ? 'no' : 'yes' });
       var NB = rt.Notebook,
         nb = this._nb,

@@ -41,24 +41,3 @@ export const TurnHint = ({ store, player, engine }) => {
     </div>
   );
 };
-
-// The notes page in the bar on a phone. Its `hidden` is the engine's; P.fitNotes picks the words that fit (fit: full, short, icon, none).
-// store: { fit, text }
-export const NotesBarButton = ({ store, player, engine }) => {
-  const { fit, text } = useStore(store);
-  const label = engine.t('player', 'notesPage');
-  return (
-    <button
-      ref={startHidden}
-      className="l5-saved-bar"
-      type="button"
-      title={label}
-      aria-label={label}
-      data-fit={fit}
-      onClick={(event) => player.notesFromBar(event.currentTarget)}
-    >
-      <Icon spec={engine.iconSpec('notebook', 16)} />
-      <span>{text ?? label}</span>
-    </button>
-  );
-};

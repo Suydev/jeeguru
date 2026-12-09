@@ -407,22 +407,17 @@ def main() -> int:
             persisted = step_text(page)
             check("WALK-RELOAD-PERSISTS", persisted == "Step 2 of 3", persisted)
 
-            # Let reduced-motion playback complete; then Notes may reveal the answer.
+            # Let reduced-motion playback complete. The lesson-notes artefact is
+            # removed (owner's order, 2026-12-09): completion offers no notes —
+            # no "Open notes" button and no notes dialog. (T1 stays what it was:
+            # the answer is withheld from the board until the reveal step.)
             page.get_by_role("button", name="Step 3", exact=True).click()
             page.get_by_role("button", name="Yes, go on", exact=True).click()
             page.wait_for_selector("[data-confidence-ending]", timeout=10000)
-            page.get_by_role("button", name="Open notes", exact=True).click()
-            revealed = ANSWER.lower() in page.locator("[data-notes-dialog]").inner_text().lower()
-            # Fold the post-completion reveal half into T1 without adding an unnamed gate.
-            old_name, old_ok, old_detail = RESULTS[-3]
-            if old_name == "T1-ANSWER-WITHHELD":
-                RESULTS[-3] = (old_name, old_ok and revealed, old_detail + f"; present after completion={revealed}")
-            else:
-                # Locate by name if ordering changes later.
-                for i, (name, ok, detail) in enumerate(RESULTS):
-                    if name == "T1-ANSWER-WITHHELD":
-                        RESULTS[i] = (name, ok and revealed, detail + f"; present after completion={revealed}")
-                        break
+            check("WALK-NO-LESSON-NOTES",
+                  page.get_by_role("button", name="Open notes", exact=True).count() == 0
+                  and page.locator("[data-notes-dialog]").count() == 0,
+                  "no Open notes button and no notes dialog at completion")
             # Board-round named checks (additions only; the six checks above are untouched).
             board_checks(browser)
             chips_live(browser, 390, 844)

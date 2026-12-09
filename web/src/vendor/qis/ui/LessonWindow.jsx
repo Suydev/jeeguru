@@ -1,6 +1,6 @@
 import { memo } from 'react';
 import Captions from './Captions';
-import { FullButton, NotesBarButton, TurnHint } from './Bits';
+import { FullButton, TurnHint } from './Bits';
 import CheckIn from './CheckIn';
 import Coach from './Coach';
 import Detour, { HelpChip } from './Detour';
@@ -8,7 +8,6 @@ import { HeadState, HeadTitle, Progress } from './Header';
 import HelpList from './HelpList';
 import Icon from './Icon';
 import LineMenu from './LineMenu';
-import NotesShelf from './NotesShelf';
 import PlayButton from './PlayButton';
 import { startDisabled } from './refs';
 import QuestionCard from './QuestionCard';
@@ -94,10 +93,8 @@ const LessonWindow = memo(({ engine, player, stores }) => {
       </div>
       <aside className="l5-side">
         <QuestionCard store={stores.q} player={player} engine={engine} />
-        {/* the notes, under the question and above "Stuck on a step?", once the lesson is finished (owner, 2026-11-12): a small pile of
-            three sheets, the top one the notes' first page when drawn (a generic written page until then), beside what it is and one call to
-            open it; the whole card is one button (ADR 0056; P.handOver, P.paintShelf) */}
-        <NotesShelf store={stores.shelf} player={player} engine={engine} />
+        {/* No lesson-notes shelf under the question: the walk makes no notes artefact
+            for the student (owner's order, 2026-12-09). */}
         <section className="l5-paths">
           <div className="l5-paths-h">
             <i>{icon('help', 18)}</i>
@@ -155,8 +152,6 @@ const LessonWindow = memo(({ engine, player, stores }) => {
         </div>
         <StepsTime store={stores.steps} />
         <div className="l5-ctls">
-          {/* the notes page on a phone: in the bar's empty room beside the speed, never over the board (P.fitNotes) */}
-          <NotesBarButton store={stores.notesBar} player={player} engine={engine} />
           {/* "Feedback on this step" (ADR 0077): a quiet icon in the bar's own room, never shown by itself (P.flagOn) */}
           <button
             className="l5-flag"

@@ -7,6 +7,10 @@ by check_walk_qis.py; this one drives the extracted QIS player):
     (container-type: size with no explicit height collapses it to 0px,
     so the whole walk was invisible after "Building…".)
   QIS-LESSON-OPENS — the launch card opens the lesson modal.
+  QIS-NO-LESSON-NOTES — the player carries no lesson-notes artefact
+    (no notes shelf under the question, no phone notes-bar button, no
+    notes window): the walk makes no notes for the student
+    (owner's order, 2026-12-09).
   QIS-NO-RESTART-ON-LATE-CLIPS — with the voice service slow, the
     player mounts unvoiced after its 8 s timeout; when the clip
     prefetch later resolves, the lesson must keep playing in place —
@@ -178,6 +182,13 @@ def main() -> int:
             page.wait_for_selector(".l5-modal:not([hidden])", timeout=15000)
             modal_open = page.locator(".l5-modal:not([hidden])").first.is_visible()
             check("QIS-LESSON-OPENS", modal_open, "lesson modal visible after Start")
+
+            notes_gone = (page.locator(".l5-saved").count() == 0
+                          and page.locator(".l5-saved-bar").count() == 0
+                          and page.locator(".nb-modal").count() == 0
+                          and page.get_by_text("Your notes from this lesson").count() == 0)
+            check("QIS-NO-LESSON-NOTES", notes_gone,
+                  "no notes shelf, notes-bar button or notes window in the player")
 
             # Wait out the clip prefetch: it resolves once the /api/tts
             # count stops growing (sections run one after another).

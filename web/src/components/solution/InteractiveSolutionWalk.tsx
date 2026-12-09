@@ -84,7 +84,7 @@ function GateMark({ y, write, blank }: { y: number; write?: BoardGateWrite; blan
   </div>
 }
 
-export function InteractiveSolutionWalk({ walk, onOpenNotes, onBackToAnswer, onRetryGeneration, renderStuckBranch, className }: InteractiveSolutionWalkProps) {
+export function InteractiveSolutionWalk({ walk, onBackToAnswer, onRetryGeneration, renderStuckBranch, className }: InteractiveSolutionWalkProps) {
   const [view, setView] = useState({ width: 800, height: 560 })
   const phone = view.width <= PHONE_BREAKPOINT
   const worldWidth = phone ? PHONE_WORLD_WIDTH : WORLD_WIDTH
@@ -95,7 +95,6 @@ export function InteractiveSolutionWalk({ walk, onOpenNotes, onBackToAnswer, onR
   const [paused, setPaused] = useState(false)
   const [detour, setDetour] = useState<StepData['stuck'] | null>(null)
   const [exitPrompt, setExitPrompt] = useState(false)
-  const [notesOpen, setNotesOpen] = useState(false)
   const [reveal, setReveal] = useState(reduced ? 1 : 0)
   const [gateWrites, setGateWrites] = useState<Record<string, BoardGateWrite>>({})
   const viewportRef = useRef<HTMLDivElement | null>(null)
@@ -259,21 +258,9 @@ export function InteractiveSolutionWalk({ walk, onOpenNotes, onBackToAnswer, onR
       <div className="mt-3 flex flex-wrap gap-2">
         {['Got it', 'Mostly', 'Still unsure'].map((value) => <Button key={value} size="sm"
           variant={progress.confidence === value ? 'default' : 'outline'} onClick={() => progress.setConfidence(value)}>{value}</Button>)}
-        <Button size="sm" variant="outline" onClick={() => setNotesOpen(true)}>Open notes</Button>
       </div>
       {walk.ending.nextQuestion && <p className="mt-3 text-ui text-ink-2">Next: {walk.ending.nextQuestion}</p>}
     </section>}
-    {notesOpen && <div className="fixed inset-0 z-50 grid place-items-center bg-black/55 p-4" role="dialog" aria-modal="true" data-notes-dialog>
-      <section className="max-h-[85vh] w-full max-w-lg overflow-auto rounded-xl border border-border bg-panel p-5">
-        <div className="flex items-start justify-between gap-3"><div><p className="text-meta uppercase tracking-[0.12em] text-ink-3">Your notes from this lesson</p><h2 className="mt-1 font-serif text-title">At a glance</h2></div>
-          <Button variant="ghost" size="sm" aria-label="Close notes" onClick={() => setNotesOpen(false)}><X className="size-4" /></Button></div>
-        {walk.notes.answer && <p className="mt-4 text-body"><span className="text-ink-3">Answer:</span> {walk.notes.answer}</p>}
-        {walk.notes.method && <p className="mt-3 text-ui text-ink-2"><span className="text-ink-3">Method:</span> {walk.notes.method}</p>}
-        {walk.notes.keyFormula && <p className="mt-3 font-serif text-body text-[color:var(--highlight)]">{walk.notes.keyFormula}</p>}
-        {walk.notes.keyPoints.length > 0 && <ul className="mt-4 space-y-2 text-ui text-ink-2">{walk.notes.keyPoints.map((point) => <li key={point}>• {point}</li>)}</ul>}
-        <div className="mt-5 flex justify-end"><Button size="sm" variant="outline" onClick={() => onOpenNotes(walk.notes.evidence)}>Open source pages</Button></div>
-      </section>
-    </div>}
     {exitPrompt && <div className="fixed inset-0 z-50 grid place-items-center bg-black/45 p-4" role="dialog" aria-modal="true" data-exit-rating>
       <section className="w-full max-w-sm rounded-xl border border-border bg-panel p-5"><h2 className="font-serif text-title">Before you go, how was this lesson?</h2>
         <div className="mt-4 flex justify-end gap-2"><Button variant="ghost" onClick={() => { setExitPrompt(false); onBackToAnswer?.() }}>Skip</Button><Button onClick={() => setExitPrompt(false)}>Submit</Button></div></section>
