@@ -28,8 +28,24 @@ function lineSay(line: BoardLine, lang: 'en' | 'hi', fallback: string): string {
   return clean(raw, fallback).slice(0, 360)
 }
 
+/** Board writing is not speech. It must never carry the spoken script's
+ * source citations ("(43 GAUSS LAW NOTES ….pdf, p.8)" — citations belong
+ * in the answer's citation capsules, never written on the board), and it
+ * writes real symbols where the voice spells them out ("mu0" is how the
+ * voice says it; the board writes $\mu_0$). Board text only: the say and
+ * caption text keep the spoken words. This is also the safety net for
+ * walks generated before the generation prompt learned the rule. */
+export function boardText(text: string): string {
+  return text
+    .replace(/\s*\([^()]*\.pdf\b[^()]*\)/gi, '')
+    .replace(/\bmu_?0\b/gi, '$\\mu_0$')
+    .replace(/\bepsilon_?0\b/gi, '$\\epsilon_0$')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
 function lineBoard(line: BoardLine, lang: 'en' | 'hi'): string {
-  const text = lang === 'hi' ? clean(line.textHi ?? line.text) : clean(line.text)
+  const text = boardText(lang === 'hi' ? clean(line.textHi ?? line.text) : clean(line.text))
   if (line.tex && text) return `${text}: $${line.tex}$`
   if (line.tex) return `$${line.tex}$`
   return text
@@ -134,6 +150,57 @@ export function questionClauses(question: string): string[] {
   return clauses.slice(0, 6)
 }
 
+const BANK_FIGURE_BASE = 'https://suydev.github.io/jeerag/'
+
+/** Bank question HTML is content from the question bank, not markup to
+ * trust blindly: style and script blocks go WITH their contents (the
+ * bank's table CSS printed as raw text on student surfaces before),
+ * inline style attributes go (they carry fixed pixel widths — and in
+ * places a literal "undefined;"), and bank figures are pointed at the
+ * published figure host, the same rule QuestionText uses. */
+export function sanitiseQuestionHtml(html: string): string {
+  return html
+    .replace(/<(style|script)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '')
+    .replace(/\sstyle\s*=\s*"[^"]*"/gi, '')
+    .replace(/\sstyle\s*=\s*'[^']*'/gi, '')
+    .replace(/\son\w+\s*=\s*"[^"]*"/gi, '')
+    .replace(/<img\b[^>]*?\bsrc\s*=\s*"(img\/[^"]+)"[^>]*>/gi,
+      (_m, src: string) => `<img src="${BANK_FIGURE_BASE}${src}" alt="">`)
+    .replace(/<img\b(?![^>]*src\s*=\s*"https:)[^>]*>/gi, '')
+    .trim()
+}
+
+/** A question whose content IS a table ("Match List I with List II"):
+ * the plain-text stem keeps only the lead-in line, so the question
+ * panel would show a question with no content. When the bank's HTML
+ * for the question carries a table, the panel's question becomes the
+ * marked lead-in clauses + the table itself (rendered as a table) +
+ * the marked closing clauses, so the reading laser still underlines
+ * the words while they are spoken. */
+export function questionWithTable(html: string): { text: string; clauses: string[] } | null {
+  const tableAt = html.search(/<table[\s>]/i)
+  if (tableAt < 0) return null
+  const tableEnd = html.toLowerCase().indexOf('</table>', tableAt)
+  if (tableEnd < 0) return null
+  // Style/script blocks go with their contents first — the bank puts
+  // its table CSS between the lead-in and the table, and its text is
+  // not question text.
+  const stripTags = (s: string) => clean(
+    s.replace(/<(style|script)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '').replace(/<[^>]+>/g, ' '))
+  const leadClauses = questionClauses(stripTags(html.slice(0, tableAt)))
+  const tailClauses = questionClauses(stripTags(html.slice(tableEnd + '</table>'.length)))
+  const table = sanitiseQuestionHtml(html.slice(tableAt, tableEnd + '</table>'.length))
+  if (!table) return null
+  const marked = (clauses: string[], from: number) =>
+    clauses.map((clause, i) => `[[p${from + i + 1}|${clause}]]`)
+  return {
+    text: [...marked(leadClauses, 0), table, ...marked(tailClauses, leadClauses.length)]
+      .filter(Boolean)
+      .join(' '),
+    clauses: [...leadClauses, ...tailClauses],
+  }
+}
+
 interface LessonSink {
   items: Record<string, unknown>[]
   sides: Record<string, unknown[]>
@@ -175,7 +242,12 @@ function buildStepItems(
               en: clean(step.stuck.title, 'Simpler explanation'),
               hi: clean(step.stuck.titleHi ?? step.stuck.title, 'Simpler explanation'),
             },
-            steps: [{ type: 'say', say: body, caption: body }],
+            // The side step needs a board text of its own: the player
+            // writes `board` on the detour card and speaks `say`. Without
+            // it the card wrote the word "undefined" (the engine now also
+            // falls back to the spoken words, so a missing board can
+            // never print raw again).
+            steps: [{ type: 'say', say: body, caption: body, board: boardText(body) }],
           },
         ]
       }
@@ -199,7 +271,7 @@ function buildStepItems(
         type: 'ask',
         id: `${idPrefix}${stepId}-ask`,
         kind: 'choice',
-        board: prompt,
+        board: boardText(prompt),
         choices: options,
         answer: gate.correctIndex,
         explain: right,
@@ -229,8 +301,13 @@ function makeLesson(walk: InteractiveSolutionWalkData, lang: 'en' | 'hi', clips:
   addSay(walk.opening.attemptEcho ?? walk.opening.intro ?? 'Let us walk through the solution step by step.')
 
   // Reading phase: one point item per question clause; the sidebar laser
-  // underlines the clause while it is spoken (see questionClauses).
-  const clauses = questionClauses(walk.question)
+  // underlines the clause while it is spoken (see questionClauses). A
+  // question whose bank HTML carries a table (a match-the-lists
+  // question) reads its lead-in and closing lines as clauses and shows
+  // the table itself in the panel — the plain-text stem alone would
+  // show the panel a question with no content.
+  const tableQuestion = walk.questionHtml ? questionWithTable(walk.questionHtml) : null
+  const clauses = tableQuestion ? tableQuestion.clauses : questionClauses(walk.question)
   clauses.forEach((clause, i) => {
     note(clause)
     items.push({ type: 'point', target: `p${i + 1}`, mark: 'underline', say: clause, caption: clause })
@@ -263,9 +340,11 @@ function makeLesson(walk: InteractiveSolutionWalkData, lang: 'en' | 'hi', clips:
   note('Here is the right answer.')
   if (walk.notes.keyPoints[0]) note(clean(walk.notes.keyPoints[0]))
 
-  const markedQuestion = clauses.length
-    ? clauses.map((clause, i) => `[[p${i + 1}|${clause}]]`).join(' ')
-    : walk.question
+  const markedQuestion = tableQuestion
+    ? tableQuestion.text
+    : clauses.length
+      ? clauses.map((clause, i) => `[[p${i + 1}|${clause}]]`).join(' ')
+      : walk.question
   const points: Record<string, unknown> = {}
   clauses.forEach((clause, i) => {
     points[`p${i + 1}`] = { at: [clause.split(/\s+/).find((w) => w.length > 2) ?? clause], hands: [] }

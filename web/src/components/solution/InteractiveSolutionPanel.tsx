@@ -151,9 +151,17 @@ export function InteractiveSolutionPanel({
 
   if (status !== 'ready' || !walk) return null
 
+  // The bank's own HTML for the question (when the request carries it)
+  // rides onto the walk here, so the player's question panel can show
+  // the question's table — the generated walk's plain-text question
+  // keeps only a match question's lead-in line.
+  const fullWalk = request?.questionHtml && !walk.questionHtml
+    ? { ...walk, questionHtml: request.questionHtml }
+    : walk
+
   // The extracted QIS player renders the walk (web/src/vendor/qis). The previous
   // jeerag player (InteractiveSolutionWalk) stays in the tree, unused here.
   void onOpenNotes
   void renderStuckBranch
-  return <PlayerWithVoice walk={walk} language={request?.language} className={className} onBackToAnswer={onBackToAnswer} recordContext={recordContext} />
+  return <PlayerWithVoice walk={fullWalk} language={request?.language} className={className} onBackToAnswer={onBackToAnswer} recordContext={recordContext} />
 }

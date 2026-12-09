@@ -43,6 +43,11 @@ export interface WalkRequest {
    *  they power the server's deterministic last-resort choice question. */
   options?: string[]
   correctAnswer?: string
+  /** The bank question's own HTML, when the client knows it: the
+   *  question panel renders its table (a match-the-lists question's
+   *  content lives only in the HTML). Display-only — never sent to
+   *  generation. */
+  questionHtml?: string
 }
 
 const ROLES = new Set<BoardLineRole>([

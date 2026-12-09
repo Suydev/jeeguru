@@ -123,6 +123,12 @@ export interface InteractiveSolutionWalkData {
   schemaVersion: 2
   walkId: string
   question: string
+  /** The bank's own HTML for this question, when the client could
+   * supply it (the question is a bank pick): a match-the-lists
+   * question's table lives only in the HTML — the plain-text question
+   * keeps just its lead-in line. The player renders the table in the
+   * question panel. Client-attached at open time, never generated. */
+  questionHtml?: string
   opening: WalkOpening
   reading?: WalkReading
   steps: SolutionStep[]

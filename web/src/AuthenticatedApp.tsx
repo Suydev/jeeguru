@@ -1012,6 +1012,10 @@ function Shell() {
         language,
         options,
         ...(correctAnswer ? { correctAnswer } : {}),
+        // The bank's own HTML for the question rides along so the
+        // walk's question panel can show its table (a match-the-lists
+        // question's lists live only in the HTML).
+        ...(pick.stem_html ? { questionHtml: pick.stem_html } : {}),
       }
     },
     [walkExchange],

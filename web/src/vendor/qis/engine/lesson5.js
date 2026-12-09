@@ -14974,8 +14974,9 @@ export default function (rt) {
     // Returns the (hidden, not yet drawn) strokes and the y of the next free row.
     P.wrapAt = function (text, x, y, maxX, even) {
       // even: neat lines for a printed page, every line from the same edge and none of the board's wander
+      // a missing text writes nothing: String(undefined) would write the word "undefined" on the board
       var b = this.board,
-        words = String(text).split(/ (?=(?:[^$]*\$[^$]*\$)*[^$]*$)/),
+        words = String(text == null ? '' : text).split(/ (?=(?:[^$]*\$[^$]*\$)*[^$]*$)/),
         cur = '',
         paths = [],
         cx = x,
@@ -15094,7 +15095,17 @@ export default function (rt) {
         yy = y + 92 + lead + LH; // the line it explains, copied into the card when it is too far to share a view
       var rowEnd = x + w - 24;
       steps.forEach(function (st) {
-        var r = self.wrapAt(st.board, x + 40, yy, rowEnd);
+        // A side step writes its board text; a step carrying only speech
+        // writes its spoken words (the same resolution the voice uses),
+        // and a step with neither writes nothing — never "undefined".
+        var text =
+          st.board != null ? st.board : st.say != null ? st.say[lang] || st.say.en : st.caption;
+        if (text == null || !String(text).trim()) {
+          rows.push([]);
+          feet.push(yy - LH + 18);
+          return;
+        }
+        var r = self.wrapAt(text, x + 40, yy, rowEnd);
         rows.push(r.paths);
         yy = r.y;
         feet.push(yy - LH + 18);
