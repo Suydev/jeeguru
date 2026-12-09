@@ -4,7 +4,11 @@ import { ExchangeView } from '@/components/shell/Exchange'
 import { PageViewer, type PageViewerTarget } from '@/components/shell/PageViewer'
 import { SourcesPanel } from '@/components/shell/SourcesPanel'
 import type { ChatContext, PyqPick } from '@/lib/api'
-import { prepareAnswer, type Citation } from '@/lib/answerPipeline'
+import {
+  citationsForPassages,
+  prepareAnswer,
+  type Citation,
+} from '@/lib/answerPipeline'
 import type { ExchangeData } from '@/lib/exchange'
 
 import bernoulliRaw from '../../../tests/fixtures/bernoulli.json?raw'
@@ -37,7 +41,6 @@ export function FixturePage() {
   const failed = slug.endsWith('-fail')
   const fixture = FIXTURES[failed ? slug.slice(0, -5) : slug]
   const [sourcesOpen, setSourcesOpen] = useState(false)
-  const [focusKey, setFocusKey] = useState<string | null>(null)
   const [openedKeys, setOpenedKeys] = useState<string[]>([])
   const [pageTarget, setPageTarget] = useState<PageViewerTarget | null>(null)
 
@@ -75,7 +78,10 @@ export function FixturePage() {
   }, [fixture, failed, openedKeys])
 
   const citations: Citation[] = useMemo(() => {
-    if (!fixture || failed) return []
+    if (!fixture) return []
+    // The failure twin has no answer text: its citations are the
+    // passage pages themselves, exactly what the fallback shows.
+    if (failed) return citationsForPassages(fixture.context.passages)
     return prepareAnswer(fixture.answer, fixture.context.passages).citations
   }, [fixture, failed])
 
@@ -85,11 +91,6 @@ export function FixturePage() {
         Unknown fixture: {slug}
       </div>
     )
-  }
-
-  const openSources = (_id: number, key?: string) => {
-    setFocusKey(key ?? null)
-    setSourcesOpen(true)
   }
 
   return (
@@ -102,7 +103,6 @@ export function FixturePage() {
         <ExchangeView
           data={data}
           miniEligible={false}
-          onOpenSources={openSources}
           onOpenCitation={(_id, c) => {
             const citedPages = citations
               .filter((x) => x.file === c.file)
@@ -113,12 +113,6 @@ export function FixturePage() {
               citedPages,
               nonce: Date.now(),
             })
-          }}
-          onOpenPage={(_id, file, page, excerpt) => {
-            const citedPages = citations
-              .filter((x) => x.file === file)
-              .map((x) => x.page)
-            setPageTarget({ file, page, excerpt, citedPages, nonce: Date.now() })
           }}
           onRegenerate={() => undefined}
           onRetry={() => undefined}
@@ -132,7 +126,7 @@ export function FixturePage() {
         ctx={fixture.context}
         citations={citations}
         openedKeys={openedKeys}
-        focusKey={focusKey}
+        focusKey={null}
         onMarkChecked={(key) =>
           setOpenedKeys((ks) => (ks.includes(key) ? ks : [...ks, key]))
         }

@@ -1,8 +1,20 @@
 """Contract tests for the generated Interactive Solution walk (schema v2).
 
 Covers the honest-rules layer (normalise_walk), citation extraction, request
-validation, generate_walk with a stubbed LLM, and the unchanged 400/501/502
-route mapping. No network and no real LLM are touched.
+validation, generate_walk with a stubbed LLM, and the walk route's error
+contract. No network and no real LLM are touched.
+
+Route error contract — CHANGED by the walk BYO/streaming landing
+(c7bd33c2..00fc1ad5), which replaced the old test_error_mapping_unchanged
+(that test asserted a plain-JSON 400/501/502 mapping and went stale the
+moment the route changed). The route streams now: pre-stream states stay
+plain JSON (400 for a malformed request, 501 when no teacher is
+configured), and generation failures arrive inside the stream as an
+`error` event — this route no longer answers 502. A BYO student's
+failure message is their own provider's real error; a server-lane
+failure keeps the generic student line and carries the real error as
+`detail` for the device error log. RouteStatusContractTests and
+GenerateWalkByoTests assert exactly this behaviour.
 """
 import json
 import sys

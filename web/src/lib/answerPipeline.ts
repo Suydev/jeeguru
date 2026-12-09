@@ -61,6 +61,22 @@ export interface PassageLike {
   text?: string
 }
 
+/** One citation per distinct passage page, in first-appearance order —
+ *  the citation list for a passage set when there is no answer text to
+ *  extract citations from (the generation-failed fallback renders these
+ *  as capsules, exactly like a generated answer's sources). */
+export function citationsForPassages(passages: PassageLike[]): Citation[] {
+  const citations: Citation[] = []
+  const seen = new Set<string>()
+  for (const p of passages) {
+    const key = `${p.file}|${p.page}`
+    if (seen.has(key)) continue
+    seen.add(key)
+    citations.push({ n: citations.length + 1, file: p.file, page: p.page, key })
+  }
+  return citations
+}
+
 /* ————— TeX structural check (ported) ————— */
 
 export function texLooksValid(tex: string): boolean {

@@ -19,10 +19,14 @@ import { CitationCapsules } from '@/components/shell/CitationCapsules'
 import { QuestionHeader } from '@/components/shell/QuestionHeader'
 import { QuestionText } from '@/components/question/QuestionText'
 import { AnswerBody } from '@/lib/AnswerMarkdown'
-import { prepareAnswer, type Citation } from '@/lib/answerPipeline'
+import {
+  citationsForPassages,
+  prepareAnswer,
+  type Citation,
+} from '@/lib/answerPipeline'
 import type { ExchangeData } from '@/lib/exchange'
 import { statusBrief } from '@/lib/statusBrief'
-import type { Passage, PyqPick } from '@/lib/api'
+import type { DiagramRef, Passage, PyqPick } from '@/lib/api'
 import { cn } from '@/lib/utils'
 import { prefetchSpeech, speakText, voiceEnabled, VOICE_EVENT } from '@/lib/tts'
 import {
@@ -82,18 +86,31 @@ const GRADE_BADGE: Record<string, { label: string; warn?: boolean }> = {
   EMPTY: { label: 'No matches', warn: true },
 }
 
+/**
+ * The passages retrieval found, shown when there is no generated
+ * answer to cite them from (generation failed, no teacher configured,
+ * or the answer is still being written). Same shape as a generated
+ * answer's sources: one small capsule per cited page — tapping opens
+ * that exact page in the page viewer. No passage-text dump: the big
+ * cards this replaces also leaked the notes author's name and YouTube
+ * links, which every other surface strips (2026-12-07 rule); capsules
+ * show only the short page label, so there is nothing to leak.
+ */
 function PassagesOnly({
   passages,
-  onOpenSources,
-  onOpenPassage,
+  diagrams,
+  openedKeys,
+  onOpenCitation,
 }: {
   passages: Passage[]
-  /** No key opens the sources panel; a `file|page` key focuses that passage. */
-  onOpenSources: (focusKey?: string) => void
-  /** When given, a card opens its scanned page directly in the page
-   *  viewer and the sources-panel link goes away — one surface only. */
-  onOpenPassage?: (p: Passage) => void
+  diagrams: DiagramRef[]
+  openedKeys: string[]
+  onOpenCitation: (c: Citation) => void
 }) {
+  const citations = useMemo(
+    () => citationsForPassages(passages),
+    [passages],
+  )
   if (!passages.length) return null
 
   return (
@@ -101,40 +118,14 @@ function PassagesOnly({
       <p className="text-meta font-medium tracking-[0.08em] text-ink-2 uppercase">
         Retrieved passages, not a generated answer
       </p>
-      <div className="mt-2 space-y-2">
-        {passages.slice(0, 5).map((p) => (
-          <button
-            key={`${p.file}|${p.page}|${p.text.slice(0, 32)}`}
-            type="button"
-            onClick={() =>
-              onOpenPassage
-                ? onOpenPassage(p)
-                : onOpenSources(`${p.file}|${p.page}`)
-            }
-            aria-label={
-              onOpenPassage
-                ? `Open ${p.file} page ${p.page}`
-                : `Open ${p.file} page ${p.page} in sources`
-            }
-            className="block w-full rounded-lg border border-border bg-panel p-3 text-left transition-colors duration-state outline-none hover:border-border-strong hover:bg-raised focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
-          >
-            <p className="text-ui font-medium">
-              {p.file} · p.{p.page}
-            </p>
-            <p className="mt-1 line-clamp-3 text-ui text-ink-2">{p.text}</p>
-          </button>
-        ))}
+      <div className="mt-2">
+        <CitationCapsules
+          citations={citations}
+          diagrams={diagrams}
+          openedKeys={openedKeys}
+          onOpenCitation={onOpenCitation}
+        />
       </div>
-      {!onOpenPassage && (
-        <Button
-          variant="ghost"
-          size="sm"
-          className="mt-2 -ml-2 text-citation"
-          onClick={() => onOpenSources()}
-        >
-          See all passages in sources →
-        </Button>
-      )}
     </div>
   )
 }
@@ -256,7 +247,6 @@ function PyqPracticeCard({
 export interface ExchangeViewProps {
   data: ExchangeData
   miniEligible: boolean
-  onOpenSources: (exchangeId: number, focusKey?: string) => void
   onOpenCitation: (exchangeId: number, c: Citation) => void
   onRegenerate: (exchangeId: number) => void
   onRetry: (exchangeId: number) => void
@@ -269,14 +259,6 @@ export interface ExchangeViewProps {
   onAttemptPyq?: (qids: string[], startIndex: number) => void
   /** #33 — resume a stopped answer; absent when it cannot apply. */
   onContinue?: (exchangeId: number) => void
-  /** Open a passage's scanned page directly in the page viewer. When
-   *  given, passage cards land there instead of the sources panel. */
-  onOpenPage?: (
-    exchangeId: number,
-    file: string,
-    page: number,
-    excerpt?: string,
-  ) => void
   /** The newest exchange in the thread: its working status is carried by
    *  the floating status pill (shell), so its in-flow status row hides
    *  whenever the pill has a brief for the same real stage. */
@@ -286,7 +268,6 @@ export interface ExchangeViewProps {
 export function ExchangeView({
   data,
   miniEligible,
-  onOpenSources,
   onOpenCitation,
   onRegenerate,
   onRetry,
@@ -296,7 +277,6 @@ export function ExchangeView({
   onAskPyq,
   onAttemptPyq,
   onContinue,
-  onOpenPage,
   isLatest,
 }: ExchangeViewProps) {
   const headerRef = useRef<HTMLDivElement>(null)
@@ -515,10 +495,9 @@ export function ExchangeView({
       {running && data.ctx && !hasAnswer && passages.length > 0 && (
         <PassagesOnly
           passages={passages}
-          onOpenSources={(key) => onOpenSources(data.id, key)}
-          onOpenPassage={
-            onOpenPage ? (p) => onOpenPage(data.id, p.file, p.page) : undefined
-          }
+          diagrams={data.ctx.diagrams}
+          openedKeys={data.openedKeys}
+          onOpenCitation={(c) => onOpenCitation(data.id, c)}
         />
       )}
 
@@ -543,12 +522,9 @@ export function ExchangeView({
           </Button>
           <PassagesOnly
             passages={passages}
-            onOpenSources={(key) => onOpenSources(data.id, key)}
-            onOpenPassage={
-              onOpenPage
-                ? (p) => onOpenPage(data.id, p.file, p.page)
-                : undefined
-            }
+            diagrams={data.ctx?.diagrams ?? []}
+            openedKeys={data.openedKeys}
+            onOpenCitation={(c) => onOpenCitation(data.id, c)}
           />
         </div>
       )}
@@ -569,12 +545,9 @@ export function ExchangeView({
           </Button>
           <PassagesOnly
             passages={passages}
-            onOpenSources={(key) => onOpenSources(data.id, key)}
-            onOpenPassage={
-              onOpenPage
-                ? (p) => onOpenPage(data.id, p.file, p.page)
-                : undefined
-            }
+            diagrams={data.ctx?.diagrams ?? []}
+            openedKeys={data.openedKeys}
+            onOpenCitation={(c) => onOpenCitation(data.id, c)}
           />
         </div>
       )}

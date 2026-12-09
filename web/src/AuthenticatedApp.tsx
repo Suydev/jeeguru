@@ -1249,14 +1249,8 @@ function Shell() {
                 data={ex}
                 miniEligible={i === exchanges.length - 1}
                 isLatest={i === exchanges.length - 1}
-                onOpenSources={(id, focusKey) =>
-                  openSourcesFor(id, focusKey ?? null)
-                }
                 onOpenCitation={(id, c) =>
                   openPageFor(id, c.file, c.page)
-                }
-                onOpenPage={(id, file, page, excerpt) =>
-                  openPageFor(id, file, page, excerpt)
                 }
                 onOpenWalk={
                   ex.phase === 'done' &&
