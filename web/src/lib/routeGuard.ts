@@ -1,7 +1,7 @@
 import type { AuthStatus } from '@/lib/auth'
 
 export type RouteClass = 'public' | 'auth-only' | 'app'
-export type RouteId = 'walk-fixture' | 'qis-fixture' | 'drill-fixture' | 'fixture' | 'login' | 'signup' | 'app'
+export type RouteId = 'walk-fixture' | 'qis-fixture' | 'drill-fixture' | 'fixture' | 'login' | 'signup' | 'forgot-password' | 'reset-password' | 'claim' | 'app'
 
 type RouteMatch =
   | { hash: string }
@@ -27,6 +27,11 @@ export const ROUTE_TABLE: readonly RouteDefinition[] = [
   { id: 'fixture', class: 'public', match: { hashPrefix: '#/fixture/' } },
   { id: 'login', class: 'auth-only', match: { pathname: '/login' } },
   { id: 'signup', class: 'auth-only', match: { pathname: '/signup' } },
+  { id: 'forgot-password', class: 'auth-only', match: { pathname: '/forgot-password' } },
+  { id: 'claim', class: 'auth-only', match: { pathname: '/claim' } },
+  // The reset page must render whoever opens the email link — signed in
+  // or not — so it is public, unlike the other auth pages.
+  { id: 'reset-password', class: 'public', match: { pathname: '/reset-password' } },
   { id: 'app', class: 'app', match: { default: true } },
 ]
 

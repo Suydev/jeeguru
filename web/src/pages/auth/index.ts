@@ -1,2 +1,5 @@
 export { LoginPage, type LoginPageProps } from './LoginPage'
 export { SignupPage, type SignupPageProps } from './SignupPage'
+export { ForgotPasswordPage } from './ForgotPasswordPage'
+export { ResetPasswordPage } from './ResetPasswordPage'
+export { ClaimPage, type ClaimPageProps } from './ClaimPage'

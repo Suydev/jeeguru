@@ -1,6 +1,6 @@
 import { AuthForm } from '@/pages/auth/AuthForm'
 import { AuthLayout } from '@/pages/auth/AuthLayout'
-import { authClient, NO_PASSWORD_RESET_COPY, type AuthResult } from '@/lib/auth'
+import { authClient, type AuthResult } from '@/lib/auth'
 
 export interface SignupPageProps {
   onSignedUp?: (result: AuthResult) => void
@@ -10,7 +10,7 @@ export function SignupPage({ onSignedUp }: SignupPageProps) {
   return (
     <AuthLayout
       title="Create your account"
-      description="Pick a name and a password. Nothing else is asked. Names are unique, and capitals do not count: Asha and asha are the same name."
+      description="Your email and a password — that's all. No verification step: your account works the moment you create it."
       footer={
         <>
           Already have an account?{' '}
@@ -24,8 +24,8 @@ export function SignupPage({ onSignedUp }: SignupPageProps) {
         submitLabel="Create account"
         pendingLabel="Creating account…"
         autoCompletePassword="new-password"
-        notice={NO_PASSWORD_RESET_COPY}
-        onSubmit={(name, password) => authClient.signup(name, password)}
+        notice="Use an email you can open — it's how you get back in if you forget your password."
+        onSubmit={(email, password) => authClient.signup(email, password)}
         onSuccess={onSignedUp}
       />
     </AuthLayout>

@@ -1709,12 +1709,19 @@ class Handler(BaseHTTPRequestHandler):
         elif u.path == "/api/answer":
             self.answer_json(body)
         elif u.path in ("/api/auth/signup", "/api/auth/login",
-                        "/api/auth/logout"):
+                        "/api/auth/logout", "/api/auth/claim",
+                        "/api/auth/forgot-password",
+                        "/api/auth/reset-password",
+                        "/api/auth/change-password"):
             mods = self._cloud_guard()
             if mods:
                 handler = {"/api/auth/signup": mods[0].signup,
                            "/api/auth/login": mods[0].login,
-                           "/api/auth/logout": mods[0].logout}[u.path]
+                           "/api/auth/logout": mods[0].logout,
+                           "/api/auth/claim": mods[0].claim,
+                           "/api/auth/forgot-password": mods[0].forgot_password,
+                           "/api/auth/reset-password": mods[0].reset_password,
+                           "/api/auth/change-password": mods[0].change_password}[u.path]
                 try:
                     self._cloud_send(handler(self._cloud_request(body)))
                 except Exception:

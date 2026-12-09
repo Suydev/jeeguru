@@ -75,6 +75,7 @@ import { useDiagramViewer } from '@/lib/diagramViewer'
 
 import { readableSource } from '@/lib/sourceText'
 import { setVoiceEnabled, voiceEnabled } from '@/lib/tts'
+import { authClient } from '@/lib/auth'
 
 interface NoteHit {
   key: string
@@ -1072,6 +1073,95 @@ function StatCell({ label, value }: { label: string; value: number }) {
   )
 }
 
+function ChangePasswordSection() {
+  const [current, setCurrent] = useState('')
+  const [next, setNext] = useState('')
+  const [confirm, setConfirm] = useState('')
+  const [pending, setPending] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+
+  async function handleChange() {
+    if (!current || !next) {
+      setError('Enter your current password and a new one.')
+      return
+    }
+    if (next.length < 8) {
+      setError('New password must be at least 8 characters.')
+      return
+    }
+    if (next !== confirm) {
+      setError('The new passwords do not match.')
+      return
+    }
+    setPending(true)
+    setError(null)
+    try {
+      const result = await authClient.changePassword(current, next)
+      if (result.ok) {
+        setCurrent('')
+        setNext('')
+        setConfirm('')
+        toast('Password changed')
+      } else {
+        setError(result.message ?? 'Could not change the password.')
+      }
+    } finally {
+      setPending(false)
+    }
+  }
+
+  return (
+    <div className="space-y-3">
+      <div>
+        <Label>Change password</Label>
+        <p className="text-meta text-ink-3">
+          For the email you log in with. You'll stay signed in here.
+        </p>
+      </div>
+      <div className="space-y-2">
+        <Input
+          type="password"
+          value={current}
+          onChange={(e) => setCurrent(e.target.value)}
+          placeholder="Current password"
+          autoComplete="current-password"
+          disabled={pending}
+          className="h-11"
+          aria-label="Current password"
+        />
+        <Input
+          type="password"
+          value={next}
+          onChange={(e) => setNext(e.target.value)}
+          placeholder="New password (8+ characters)"
+          autoComplete="new-password"
+          disabled={pending}
+          className="h-11"
+          aria-label="New password"
+        />
+        <Input
+          type="password"
+          value={confirm}
+          onChange={(e) => setConfirm(e.target.value)}
+          placeholder="Type the new password again"
+          autoComplete="new-password"
+          disabled={pending}
+          className="h-11"
+          aria-label="Confirm new password"
+        />
+      </div>
+      {error ? (
+        <p role="alert" className="text-ui text-error">
+          {error}
+        </p>
+      ) : null}
+      <Button onClick={handleChange} disabled={pending} className="h-11">
+        {pending ? 'Changing…' : 'Change password'}
+      </Button>
+    </div>
+  )
+}
+
 export function SettingsDialog({
   open,
   onOpenChange,
@@ -1104,6 +1194,7 @@ export function SettingsDialog({
             <TabsTrigger value="general">General</TabsTrigger>
             <TabsTrigger value="voice">Voice</TabsTrigger>
             <TabsTrigger value="model">Model</TabsTrigger>
+            <TabsTrigger value="account">Account</TabsTrigger>
           </TabsList>
 
           <TabsContent value="general" className="space-y-5 pt-4">
@@ -1180,6 +1271,10 @@ export function SettingsDialog({
 
           <TabsContent value="model" className="pt-4">
             <ByoModelSection />
+          </TabsContent>
+
+          <TabsContent value="account" className="pt-4">
+            <ChangePasswordSection />
           </TabsContent>
         </Tabs>
       </DialogContent>

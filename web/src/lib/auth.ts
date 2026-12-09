@@ -1,8 +1,5 @@
 import { useSyncExternalStore } from 'react'
 
-export const NO_PASSWORD_RESET_COPY =
-  'There is no password reset. Keep it somewhere safe.'
-
 export interface AccountIdentity {
   id: string
   name: string
@@ -40,7 +37,7 @@ interface SessionResponse {
   message?: string
 }
 
-const GENERIC_AUTH_ERROR = 'Name or password is incorrect.'
+const GENERIC_AUTH_ERROR = 'Email or password is incorrect.'
 const EMPTY: AuthSnapshot = { status: 'loading', session: null, error: null }
 
 function retryAfterSeconds(res: Response): number | undefined {
@@ -68,15 +65,14 @@ function validSession(body: SessionResponse | null): AccountSession | null {
 }
 
 async function postCredentials(
-  path: '/api/auth/signup' | '/api/auth/login',
-  name: string,
-  password: string,
+  path: '/api/auth/signup' | '/api/auth/login' | '/api/auth/claim',
+  payload: Record<string, string>,
 ): Promise<AuthResult> {
   const res = await fetch(path, {
     method: 'POST',
     credentials: 'include',
     headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ name, password }),
+    body: JSON.stringify(payload),
   })
   const body = await readJson<SessionResponse>(res)
   const session = validSession(body)
@@ -89,6 +85,32 @@ async function postCredentials(
     message: locked ? body?.message : body?.message ?? GENERIC_AUTH_ERROR,
     retryAfterSeconds: retryAfterSeconds(res),
     locked,
+  }
+}
+
+export interface SimpleResult {
+  ok: boolean
+  message?: string
+}
+
+async function postSimple(
+  path: string,
+  payload: Record<string, string>,
+): Promise<SimpleResult> {
+  try {
+    const res = await fetch(path, {
+      method: 'POST',
+      credentials: 'include',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(payload),
+    })
+    const body = await readJson<{ ok?: boolean; message?: string }>(res)
+    return {
+      ok: res.ok && body?.ok !== false,
+      message: body?.message,
+    }
+  } catch {
+    return { ok: false, message: 'Could not reach the server. Try again.' }
   }
 }
 
@@ -148,16 +170,51 @@ class BrowserAuthStore {
     }
   }
 
-  async signup(name: string, password: string): Promise<AuthResult> {
-    const result = await postCredentials('/api/auth/signup', name, password)
+  async signup(email: string, password: string): Promise<AuthResult> {
+    const result = await postCredentials('/api/auth/signup', { email, password })
     this.applyResult(result)
     return result
   }
 
-  async login(name: string, password: string): Promise<AuthResult> {
-    const result = await postCredentials('/api/auth/login', name, password)
+  async login(email: string, password: string): Promise<AuthResult> {
+    const result = await postCredentials('/api/auth/login', { email, password })
     this.applyResult(result)
     return result
+  }
+
+  /** One-time setup for accounts created before email login existed. */
+  async claim(
+    name: string,
+    password: string,
+    email: string,
+    newPassword: string,
+  ): Promise<AuthResult> {
+    const result = await postCredentials('/api/auth/claim', {
+      name,
+      password,
+      email,
+      newPassword,
+    })
+    this.applyResult(result)
+    return result
+  }
+
+  async forgotPassword(email: string): Promise<SimpleResult> {
+    return postSimple('/api/auth/forgot-password', { email })
+  }
+
+  async resetPassword(accessToken: string, password: string): Promise<SimpleResult> {
+    return postSimple('/api/auth/reset-password', { accessToken, password })
+  }
+
+  async changePassword(
+    currentPassword: string,
+    newPassword: string,
+  ): Promise<SimpleResult> {
+    return postSimple('/api/auth/change-password', {
+      currentPassword,
+      newPassword,
+    })
   }
 
   async logout(): Promise<void> {

@@ -8,8 +8,8 @@ import type { AuthResult } from '@/lib/auth'
 export interface AuthFormProps {
   submitLabel: string
   pendingLabel: string
-  /** Called with the trimmed name and raw password; resolves to the attempt result. */
-  onSubmit: (name: string, password: string) => Promise<AuthResult>
+  /** Called with the trimmed email and raw password; resolves to the attempt result. */
+  onSubmit: (email: string, password: string) => Promise<AuthResult>
   onSuccess?: (result: AuthResult) => void
   /** Shown under the password field, e.g. the no-reset notice on login. */
   notice?: React.ReactNode
@@ -31,18 +31,18 @@ export function AuthForm({
   notice,
   autoCompletePassword,
 }: AuthFormProps) {
-  const nameId = useId()
+  const emailId = useId()
   const passwordId = useId()
-  const [name, setName] = useState('')
+  const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [pending, setPending] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    const trimmed = name.trim()
+    const trimmed = email.trim()
     if (!trimmed || !password) {
-      setError('Enter a name and a password.')
+      setError('Enter your email and a password.')
       return
     }
     setPending(true)
@@ -64,16 +64,17 @@ export function AuthForm({
   return (
     <form className="flex flex-col gap-4" onSubmit={handleSubmit} noValidate>
       <div className="flex flex-col gap-1.5">
-        <Label htmlFor={nameId}>Name</Label>
+        <Label htmlFor={emailId}>Email</Label>
         <Input
-          id={nameId}
-          name="name"
-          value={name}
-          onChange={(event) => setName(event.target.value)}
-          autoComplete="username"
+          id={emailId}
+          name="email"
+          type="email"
+          value={email}
+          onChange={(event) => setEmail(event.target.value)}
+          autoComplete="email"
           autoCapitalize="none"
           spellCheck={false}
-          maxLength={40}
+          maxLength={254}
           required
           disabled={pending}
           className="h-11"

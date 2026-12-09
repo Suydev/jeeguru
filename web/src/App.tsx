@@ -55,6 +55,21 @@ const SignupPage = lazy(async () => {
   return { default: m.SignupPage }
 })
 
+const ForgotPasswordPage = lazy(async () => {
+  const m = await import('@/pages/auth')
+  return { default: m.ForgotPasswordPage }
+})
+
+const ResetPasswordPage = lazy(async () => {
+  const m = await import('@/pages/auth')
+  return { default: m.ResetPasswordPage }
+})
+
+const ClaimPage = lazy(async () => {
+  const m = await import('@/pages/auth')
+  return { default: m.ClaimPage }
+})
+
 const AuthenticatedApp = lazyWithReload(async () => {
   const m = await import('./AuthenticatedApp')
   return { default: m.AuthenticatedApp }
@@ -164,6 +179,24 @@ export default function App() {
       return (
         <Suspense fallback={null}>
           <SignupPage onSignedUp={() => window.location.assign('/')} />
+        </Suspense>
+      )
+    case 'forgot-password':
+      return (
+        <Suspense fallback={null}>
+          <ForgotPasswordPage />
+        </Suspense>
+      )
+    case 'reset-password':
+      return (
+        <Suspense fallback={null}>
+          <ResetPasswordPage />
+        </Suspense>
+      )
+    case 'claim':
+      return (
+        <Suspense fallback={null}>
+          <ClaimPage onClaimed={() => window.location.assign('/')} />
         </Suspense>
       )
     case 'app':

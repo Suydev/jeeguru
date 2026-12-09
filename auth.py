@@ -1,13 +1,21 @@
-"""Name + password auth for Track-8 accounts.
+"""Accounts auth — Supabase Auth backed (migrated 2026-12-09).
 
-Framework-neutral handlers return ``(status, headers, body)`` where body is
-JSON-serialisable and headers is a dict/list suitable for TRACK-3's webapp
-adapter. Passwords are argon2id PHC strings. Sessions are opaque ids stored
-server-side; the cookie is HttpOnly, Secure, SameSite=Lax. No JWT.
+Passwords live in Supabase Auth (built-in); this module verifies them
+through supabase_auth.py and keeps everything else from the original
+design: opaque session ids in the HttpOnly `jeerag_session` cookie,
+per-(identifier, address) lockouts, and signup throttles. The accounts
+table is the permanent link/profile record — its text id never changes,
+so chats, settings and the Doubt Deck keyed by it are untouched by the
+move. Legacy accounts (created before the move, argon2id hash on file,
+no email) attach an email + new password once through the claim flow;
+after that they log in by email like everyone else.
+
+Framework-neutral handlers return ``(status, headers, body)``.
 """
 from __future__ import annotations
 
 import os
+import re
 import secrets as _secrets
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
@@ -17,20 +25,30 @@ from argon2 import PasswordHasher
 from argon2.exceptions import VerifyMismatchError, VerificationError
 
 import cloud_store
+import supabase_auth
 
 SESSION_COOKIE = "jeerag_session"
 SESSION_DAYS = 30
 MAX_FAILURES = 5
 LOCKOUT_SECONDS = 15 * 60
 MIN_PASSWORD_LEN = 8
-# One address spraying many different names is a different signal from
-# one name being guessed: it gets a much higher ceiling before the
-# address itself is throttled.
+# One address spraying many different identifiers is a different signal
+# from one account being guessed: it gets a much higher ceiling before
+# the address itself is throttled.
 IP_MAX_FAILURES = 50
 # Account creation from one address: generous for a household or a
 # classroom signing up together, far below mass-creation rates.
 SIGNUP_MAX_PER_WINDOW = 20
 SIGNUP_WINDOW_SECONDS = 60 * 60
+# Reset emails from one address: a student needs one, maybe two.
+RECOVER_MAX_PER_WINDOW = 5
+RECOVER_WINDOW_SECONDS = 60 * 60
+
+APP_BASE_URL = os.environ.get("JEERAG_APP_URL",
+                              "https://jeerag.vercel.app").rstrip("/")
+RESET_PAGE_URL = APP_BASE_URL + "/reset-password"
+
+_EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 
 _ph = PasswordHasher(time_cost=2, memory_cost=65536, parallelism=1)
 # Constant-time dummy used when the account does not exist (avoids user enumeration).
@@ -54,6 +72,14 @@ def _make_id(prefix: str) -> str:
 
 def _name_key(name: str) -> str:
     return " ".join(name.strip().split()).lower()
+
+
+def _email_key(email: str) -> str:
+    return email.strip().lower()
+
+
+def _valid_email(email: str) -> bool:
+    return len(email) <= 254 and bool(_EMAIL_RE.match(email))
 
 
 def _response(status: int, body: dict[str, Any],
@@ -82,16 +108,17 @@ def _clear_cookie() -> str:
             "Max-Age=0")
 
 
-def _attempt_keys(name_key: str, ip: str) -> list[str]:
-    # The lockout key is the (name, address) PAIR, never the name alone:
-    # keying by name let anyone who knew a student's name keep that
-    # student locked out forever by re-tripping the lock from their own
-    # address. A pair lock stops guessing from one address exactly as
-    # hard as before, while the owner's own address is unaffected by a
-    # stranger's failures. The bare-address key remains as a spray
-    # brake with a much higher ceiling (see IP_MAX_FAILURES).
+def _attempt_keys(identifier_key: str, ip: str) -> list[str]:
+    # The lockout key is the (identifier, address) PAIR, never the
+    # identifier alone: keying by identifier let anyone who knew a
+    # student's email keep that student locked out forever by
+    # re-tripping the lock from their own address. A pair lock stops
+    # guessing from one address exactly as hard as before, while the
+    # owner's own address is unaffected by a stranger's failures. The
+    # bare-address key remains as a spray brake with a much higher
+    # ceiling (see IP_MAX_FAILURES).
     ip = ip or "0.0.0.0"
-    return [f"pair:{name_key}|{ip}", f"ip:{ip}"]
+    return [f"pair:{identifier_key}|{ip}", f"ip:{ip}"]
 
 
 def _retry_after(row: Optional[dict[str, Any]], limit: int = MAX_FAILURES,
@@ -162,15 +189,92 @@ def _credentials(req: Request) -> tuple[str, str]:
     return name, password
 
 
+def _email_credentials(req: Request) -> tuple[str, str]:
+    email = _email_key(str(req.json.get("email") or ""))
+    password = str(req.json.get("password") or "")
+    return email, password
+
+
+def _display_name_for(con, email: str) -> str:
+    """A friendly default display name from the email's first part,
+    made unique against the accounts table (names stay unique,
+    ignoring capitals — the long-standing rule)."""
+    local = email.split("@", 1)[0]
+    base = " ".join(local.split()).strip() or email
+    if len(base) < 2:
+        base = email
+    base = base[:40]
+    candidate = base
+    n = 2
+    while con.execute("SELECT 1 FROM accounts WHERE name_key = %s",
+                      (_name_key(candidate),)).fetchone():
+        suffix = f" {n}"
+        candidate = base[:40 - len(suffix)] + suffix
+        n += 1
+    return candidate
+
+
+def _insert_account(con, email: str, auth_user_id: str) -> dict[str, Any]:
+    name = _display_name_for(con, email)
+    return con.execute(
+        "INSERT INTO accounts (id, name, name_key, password_hash, email, auth_user_id) "
+        "VALUES (%s, %s, %s, NULL, %s, %s) RETURNING id, name",
+        (_make_id("acc"), name, _name_key(name), email, auth_user_id)).fetchone()
+
+
+def _auth_configured_or_503():
+    if not supabase_auth.configured():
+        return _response(503, {
+            "message": "Accounts are not configured on this server."})
+    return None
+
+
+def _create_or_recover_user(email: str, password: str):
+    """Create the Supabase Auth user for a signup/claim, reconciling
+    the ambiguous cases instead of stranding the student:
+
+    - the create answer can be lost in transit while the user IS
+      created (a retry then hears "already registered");
+    - an earlier attempt by the same student may have died halfway,
+      leaving an Auth user with no jeerag account row.
+
+    Both are resolved by signing in with the very password the student
+    just chose: success proves the Auth user is this student's own
+    account-in-progress, so linking it is safe. Returns
+    (auth_user_id, created_fresh, outcome) with outcome one of
+    "ok" | "taken" | "unavailable". "taken" means the email's Auth
+    account exists with a DIFFERENT password — genuinely not theirs
+    to link."""
+    created_fresh = False
+    try:
+        status, body = supabase_auth.admin_create_user(email, password)
+    except supabase_auth.SupabaseAuthUnavailable:
+        status, body = 0, {}
+    if status in (200, 201) and body.get("id"):
+        return body["id"], True, "ok"
+    try:
+        s_status, s_body = supabase_auth.sign_in(email, password)
+    except supabase_auth.SupabaseAuthUnavailable:
+        s_status, s_body = 0, {}
+    if s_status == 200 and s_body.get("user", {}).get("id"):
+        return s_body["user"]["id"], created_fresh, "ok"
+    if s_status == 400 or supabase_auth.is_already_registered(body):
+        return None, created_fresh, "taken"
+    return None, created_fresh, "unavailable"
+
+
 # --- public handlers (framework-neutral) -----------------------------------
 
 def signup(req: Request):
-    """POST /api/auth/signup — returns (status, headers, body)."""
-    name, password = _credentials(req)
+    """POST /api/auth/signup — email + password only; the account works
+    instantly (no verification step in this phase)."""
+    email, password = _email_credentials(req)
+    unconfigured = _auth_configured_or_503()
+    if unconfigured:
+        return unconfigured
     with cloud_store.connect() as con:
         # Per-address creation throttle (counts every attempt, valid or
-        # not): name-squatting and mass creation need volume; a real
-        # student needs one account.
+        # not): mass creation needs volume; a real student needs one.
         wait = _signup_wait(con, req.ip)
         if wait:
             return _response(429, {
@@ -179,27 +283,52 @@ def signup(req: Request):
                 "retryAfterSeconds": wait},
                 {"Retry-After": str(wait)})
         _bump_attempt(con, _signup_key(req.ip), SIGNUP_WINDOW_SECONDS)
-        if not 2 <= len(name) <= 40:
-            return _response(400, {"message": "Name must be 2 to 40 characters."})
+        if not _valid_email(email):
+            return _response(400, {"message": "Enter a valid email address."})
         if len(password) < MIN_PASSWORD_LEN:
             return _response(400, {
                 "message": f"Password must be at least {MIN_PASSWORD_LEN} characters."})
-        row = con.execute(
-            "INSERT INTO accounts (id, name, name_key, password_hash) "
-            "VALUES (%s, %s, %s, %s) ON CONFLICT (name_key) DO NOTHING "
-            "RETURNING id, name",
-            (_make_id("acc"), name, _name_key(name), _ph.hash(password))).fetchone()
-        if row is None:
+        existing = con.execute(
+            "SELECT id, name, auth_user_id FROM accounts "
+            "WHERE lower(email) = %s", (email,)).fetchone()
+        if existing:
             return _response(409, {
-                "message": "That name is taken. Names are unique, ignoring capitals."})
+                "message": "An account with this email already exists. "
+                           "Log in instead."})
+        auth_user_id, created_fresh, outcome = \
+            _create_or_recover_user(email, password)
+        if outcome == "taken":
+            return _response(409, {
+                "message": "An account with this email already exists. "
+                           "Log in instead."})
+        if outcome != "ok" or not auth_user_id:
+            return _response(503, {
+                "message": "Accounts are unavailable right now. Try again shortly."})
+        linked = con.execute(
+            "SELECT id, name FROM accounts WHERE auth_user_id = %s",
+            (auth_user_id,)).fetchone()
+        if linked:
+            # A previous attempt of this same signup completed the
+            # link already — just sign the student in.
+            return _new_session(con, linked)
+        try:
+            row = _insert_account(con, email, auth_user_id)
+        except Exception:
+            if created_fresh:
+                # Never leave an Auth user with no jeerag account behind.
+                supabase_auth.admin_delete_user(auth_user_id)
+            raise
         return _new_session(con, row)
 
 
 def login(req: Request):
-    """POST /api/auth/login — returns (status, headers, body)."""
-    name, password = _credentials(req)
-    keys = _attempt_keys(_name_key(name), req.ip)
-    generic = {"message": "Name or password is incorrect."}
+    """POST /api/auth/login — email + password, checked by Supabase Auth."""
+    email, password = _email_credentials(req)
+    keys = _attempt_keys(email, req.ip)
+    generic = {"message": "Email or password is incorrect."}
+    unconfigured = _auth_configured_or_503()
+    if unconfigured:
+        return unconfigured
     with cloud_store.connect() as con:
         lock = _locked(con, keys)
         if lock:
@@ -209,18 +338,215 @@ def login(req: Request):
                 "retryAfterSeconds": wait},
                 {"Retry-After": str(wait)})
         account = con.execute(
-            "SELECT id, name, password_hash FROM accounts WHERE name_key = %s",
-            (_name_key(name),)).fetchone()
+            "SELECT id, name, auth_user_id FROM accounts "
+            "WHERE lower(email) = %s", (email,)).fetchone()
+        if account is None or not account["auth_user_id"]:
+            # Unknown email — or a legacy account that has not been
+            # claimed yet. Either way the answer is the same shape and
+            # cost as a wrong password, so nothing leaks about which
+            # emails hold accounts.
+            try:
+                supabase_auth.sign_in(email, password)
+            except supabase_auth.SupabaseAuthUnavailable:
+                pass
+            _record_failure(con, keys)
+            return _response(401, generic)
         try:
-            _ph.verify(account["password_hash"] if account else _DUMMY_HASH, password)
-            ok = account is not None
+            status, _body = supabase_auth.sign_in(email, password)
+        except supabase_auth.SupabaseAuthUnavailable:
+            return _response(503, {
+                "message": "Accounts are unavailable right now. Try again shortly."})
+        if status != 200:
+            _record_failure(con, keys)
+            return _response(401, generic)
+        con.execute("DELETE FROM login_attempts WHERE key = %s", (keys[0],))
+        return _new_session(con, account)
+
+
+def claim(req: Request):
+    """POST /api/auth/claim — the one-time step for accounts created
+    before the move: name + OLD password proves ownership, then the
+    student attaches an email + a NEW password. The account id never
+    changes, so every chat, setting and deck entry loads unchanged."""
+    name, old_password = _credentials(req)
+    email = _email_key(str(req.json.get("email") or ""))
+    new_password = str(req.json.get("newPassword") or "")
+    keys = _attempt_keys(_name_key(name), req.ip)
+    generic = {"message": "Name or password is incorrect."}
+    unconfigured = _auth_configured_or_503()
+    if unconfigured:
+        return unconfigured
+    with cloud_store.connect() as con:
+        lock = _locked(con, keys)
+        if lock:
+            status, wait = lock
+            return _response(status, {
+                "message": "Too many wrong attempts. Try again later.",
+                "retryAfterSeconds": wait},
+                {"Retry-After": str(wait)})
+        account = con.execute(
+            "SELECT id, name, password_hash, auth_user_id FROM accounts "
+            "WHERE name_key = %s", (_name_key(name),)).fetchone()
+        if account is not None and account["auth_user_id"]:
+            return _response(409, {
+                "message": "This account already has an email login. "
+                           "Log in with your email instead."})
+        try:
+            _ph.verify(account["password_hash"] if account
+                       and account["password_hash"] else _DUMMY_HASH,
+                       old_password)
+            ok = account is not None and bool(account["password_hash"])
         except (VerifyMismatchError, VerificationError):
             ok = False
         if not ok:
             _record_failure(con, keys)
             return _response(401, generic)
+        if not _valid_email(email):
+            return _response(400, {"message": "Enter a valid email address."})
+        if len(new_password) < MIN_PASSWORD_LEN:
+            return _response(400, {
+                "message": f"New password must be at least {MIN_PASSWORD_LEN} characters."})
+        taken = con.execute(
+            "SELECT id FROM accounts WHERE lower(email) = %s AND id <> %s",
+            (email, account["id"])).fetchone()
+        if taken:
+            return _response(409, {
+                "message": "That email is already used by another account."})
+        auth_user_id, created_fresh, outcome = \
+            _create_or_recover_user(email, new_password)
+        if outcome == "taken":
+            return _response(409, {
+                "message": "That email already has a login. "
+                           "Log in with it, or use a different email here."})
+        if outcome != "ok" or not auth_user_id:
+            return _response(503, {
+                "message": "Accounts are unavailable right now. Try again shortly."})
+        linked = con.execute(
+            "SELECT id FROM accounts WHERE auth_user_id = %s AND id <> %s",
+            (auth_user_id, account["id"])).fetchone()
+        if linked:
+            return _response(409, {
+                "message": "That email is already used by another account."})
+        cur = con.execute(
+            "UPDATE accounts SET email = %s, auth_user_id = %s "
+            "WHERE id = %s AND auth_user_id IS NULL",
+            (email, auth_user_id, account["id"]))
+        if cur.rowcount == 0:
+            # Lost a race with a parallel claim — undo only an Auth
+            # user this call created; a recovered one is the student's
+            # own and stays.
+            if created_fresh:
+                supabase_auth.admin_delete_user(auth_user_id)
+            return _response(409, {
+                "message": "This account already has an email login. "
+                           "Log in with your email instead."})
         con.execute("DELETE FROM login_attempts WHERE key = %s", (keys[0],))
         return _new_session(con, account)
+
+
+def forgot_password(req: Request):
+    """POST /api/auth/forgot-password — emails a Supabase recovery link.
+    The response is identical whether or not the email has an account,
+    so the endpoint cannot be used to probe who studies here."""
+    email = _email_key(str(req.json.get("email") or ""))
+    generic = {"ok": True, "message":
+               "If that email has a jeerag account, a password reset "
+               "link is on its way."}
+    if not _valid_email(email) or not supabase_auth.configured():
+        return _response(200, generic)
+    key = f"recover:{email}|{req.ip or '0.0.0.0'}"
+    with cloud_store.connect() as con:
+        row = con.execute(
+            "SELECT key, failures, window_start FROM login_attempts "
+            "WHERE key = %s", (key,)).fetchone()
+        if _retry_after(row, limit=RECOVER_MAX_PER_WINDOW,
+                        window=RECOVER_WINDOW_SECONDS):
+            return _response(200, generic)
+        account = con.execute(
+            "SELECT id FROM accounts WHERE lower(email) = %s "
+            "AND auth_user_id IS NOT NULL", (email,)).fetchone()
+        if account:
+            try:
+                supabase_auth.recover(email, RESET_PAGE_URL)
+                _bump_attempt(con, key, RECOVER_WINDOW_SECONDS)
+            except supabase_auth.SupabaseAuthUnavailable:
+                pass
+    return _response(200, generic)
+
+
+def reset_password(req: Request):
+    """POST /api/auth/reset-password — the recovery link lands on the
+    app's reset page carrying a short-lived access token; this exchanges
+    it for a new password. All existing sessions are signed out, so a
+    reset also locks out anyone who knew the old password."""
+    token = str(req.json.get("accessToken") or "")
+    password = str(req.json.get("password") or "")
+    unconfigured = _auth_configured_or_503()
+    if unconfigured:
+        return unconfigured
+    if len(password) < MIN_PASSWORD_LEN:
+        return _response(400, {
+            "message": f"Password must be at least {MIN_PASSWORD_LEN} characters."})
+    if not token:
+        return _response(401, {
+            "message": "That reset link is missing its code. Request a new one."})
+    try:
+        status, user = supabase_auth.user_for_token(token)
+        if status != 200 or not user.get("id"):
+            return _response(401, {
+                "message": "That reset link has expired or was already "
+                           "used. Request a new one."})
+        status, _body = supabase_auth.admin_update_password(user["id"], password)
+        if status != 200:
+            return _response(502, {
+                "message": "Could not set the new password. Try again."})
+    except supabase_auth.SupabaseAuthUnavailable:
+        return _response(503, {
+            "message": "Accounts are unavailable right now. Try again shortly."})
+    with cloud_store.connect() as con:
+        account = con.execute(
+            "SELECT id FROM accounts WHERE auth_user_id = %s",
+            (user["id"],)).fetchone()
+        if account:
+            con.execute("DELETE FROM sessions WHERE account_id = %s",
+                        (account["id"],))
+    return _response(200, {"ok": True, "message":
+                           "Your password has been set. Log in with it now."})
+
+
+def change_password(req: Request):
+    """POST /api/auth/change-password — logged-in only. The current
+    password is re-checked with Supabase before the new one is set."""
+    current = str(req.json.get("currentPassword") or "")
+    new = str(req.json.get("newPassword") or "")
+    unconfigured = _auth_configured_or_503()
+    if unconfigured:
+        return unconfigured
+    if len(new) < MIN_PASSWORD_LEN:
+        return _response(400, {
+            "message": f"New password must be at least {MIN_PASSWORD_LEN} characters."})
+    with cloud_store.connect() as con:
+        account = current_account(con, req.cookies)
+        if not account:
+            return _response(401, {"message": "Log in first."})
+        if not account.get("auth_user_id") or not account.get("email"):
+            return _response(409, {
+                "message": "This account still uses its old password. "
+                           "Finish the one-time email setup first."})
+        try:
+            status, _body = supabase_auth.sign_in(account["email"], current)
+            if status != 200:
+                return _response(401, {
+                    "message": "Current password is incorrect."})
+            status, _body = supabase_auth.admin_update_password(
+                account["auth_user_id"], new)
+            if status != 200:
+                return _response(502, {
+                    "message": "Could not change the password. Try again."})
+        except supabase_auth.SupabaseAuthUnavailable:
+            return _response(503, {
+                "message": "Accounts are unavailable right now. Try again shortly."})
+    return _response(200, {"ok": True, "message": "Password changed."})
 
 
 def current_account(con, cookies: Mapping[str, str]) -> Optional[dict[str, Any]]:
@@ -232,7 +558,8 @@ def current_account(con, cookies: Mapping[str, str]) -> Optional[dict[str, Any]]
         "UPDATE sessions s SET last_seen_at = now() "
         "FROM accounts a "
         "WHERE s.id = %s AND s.expires_at > now() AND a.id = s.account_id "
-        "RETURNING a.id, a.name, a.imported_at, s.expires_at", (sid,)).fetchone()
+        "RETURNING a.id, a.name, a.email, a.auth_user_id, a.imported_at, "
+        "s.expires_at", (sid,)).fetchone()
 
 
 def session(req: Request):
