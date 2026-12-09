@@ -1,6 +1,13 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { ArrowLeft, ArrowRight, BookMarked, Bookmark, BookmarkCheck, Check, ExternalLink, Search, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, BookMarked, Bookmark, BookmarkCheck, Check, ChevronDown, ExternalLink, Search, X } from 'lucide-react'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import { Button } from '@/components/ui/button'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
 import { Tex } from '@/lib/math'
 import { ListenButton } from '@/components/voice/ListenButton'
 import {
@@ -177,7 +184,8 @@ interface NoteLinks {
 /** Speakable rendering of a sheet for the Listen button — the same fields
  * the card shows, formulas as $tex$ so the server speaks them as words. */
 function conceptSheetPlainText(sheet: ConceptSheet): string {
-  const lines: string[] = [sheet.title || sheet.chapter]
+  const lines: string[] = [sheet.chapter || sheet.title || '']
+  if (sheet.title && sheet.title !== sheet.chapter) lines.push(sheet.title)
   if (sheet.callout) lines.push('', `${sheet.callout.title}:`, ...sheet.callout.lines)
   for (const c of sheet.core ?? []) lines.push('', c.text)
   if (!sheet.core?.length) for (const c of sheet.concepts ?? []) lines.push('', c.text)
@@ -212,8 +220,31 @@ function NoteCard({
   links?: NoteLinks | null
 }) {
   const pageSource = new Map(sheet.sources.map((s) => [s.page, s]))
-  const crumb = [sheet.subject, sheet.chapter, sheet.topic].filter(Boolean).join(' · ')
+  const crumb = [sheet.subject, sheet.topic].filter(Boolean).join(' · ')
   const primary = links?.syllabus?.[0]
+  // Sections are numbered in the order they render, so a sheet missing
+  // one never shows a skipped number. The jump bar names the same
+  // sections the library card counts (formulas, patterns, traps).
+  const hasFormulas = sheet.formulas.length > 0
+  const hasPatterns = (sheet.patterns ?? []).length > 0
+  const hasRemember = (sheet.remember ?? []).length > 0
+  let sec = 0
+  const nConcept = ++sec
+  const nFormulas = hasFormulas ? ++sec : 0
+  const nPatterns = hasPatterns ? ++sec : 0
+  const nRemember = hasRemember ? ++sec : 0
+  const jumpTargets = [
+    { id: 'cs-sec-concept', label: 'Concept' },
+    ...(hasFormulas ? [{ id: 'cs-sec-formulas', label: 'Formulas' }] : []),
+    ...(hasPatterns ? [{ id: 'cs-sec-patterns', label: 'Patterns' }] : []),
+    ...(hasRemember ? [{ id: 'cs-sec-remember', label: 'Remember' }] : []),
+  ]
+  const jumpTo = (id: string) => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    document
+      .getElementById(id)
+      ?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
+  }
   return (
     <article
       className="min-w-0 rounded-2xl border border-border-strong bg-panel p-5 shadow-overlay sm:p-6"
@@ -241,10 +272,31 @@ function NoteCard({
         </span>
       </div>
       {crumb && <p className="mt-3 text-meta font-sans text-ink-2">{crumb}</p>}
-      <h2 className="mt-1 text-2xl font-bold text-foreground">{sheet.title || sheet.chapter}</h2>
+      <h2 className="mt-1 text-2xl font-bold text-foreground">{sheet.chapter || sheet.title}</h2>
+      {sheet.title && sheet.title !== sheet.chapter && sheet.title !== sheet.topic && (
+        <p className="mt-1 font-serif text-[17px] text-ink-2 italic">{sheet.title}</p>
+      )}
 
-      <section className="mt-5">
-        <HandHeading n={1}>The Concept</HandHeading>
+      <nav
+        aria-label="Sheet sections"
+        className="sticky top-0 z-10 -mx-5 mt-4 border-y border-border bg-panel/95 px-5 py-2 backdrop-blur-sm sm:-mx-6 sm:px-6"
+      >
+        <div className="flex flex-wrap gap-2">
+          {jumpTargets.map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              onClick={() => jumpTo(t.id)}
+              className="inline-flex min-h-11 items-center rounded-full border border-border-interactive px-3.5 text-ui text-foreground transition-colors duration-state hover:bg-raised"
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
+      </nav>
+
+      <section id="cs-sec-concept" className="mt-5 scroll-mt-24">
+        <HandHeading n={nConcept}>The Concept</HandHeading>
         <div className="mt-2 font-serif text-[17px] leading-relaxed text-foreground/95">
           {sheet.callout && (
             <aside className="hidden rounded-xl border border-border-strong bg-raised p-3.5 sm:float-right sm:mb-2 sm:ml-5 sm:block sm:w-60">
@@ -300,21 +352,16 @@ function NoteCard({
         </div>
       </section>
 
-      {sheet.formulas.length > 0 && (
-        <section className="mt-6 clear-both">
-          <p
-            className="text-[22px] leading-none font-semibold text-foreground"
-            style={{ fontFamily: 'var(--font-hand)' }}
-          >
-            Key formulas
-          </p>
-          <div className="mt-2.5 flex flex-wrap items-start gap-2.5">
+      {hasFormulas && (
+        <section id="cs-sec-formulas" className="mt-7 clear-both scroll-mt-24">
+          <HandHeading n={nFormulas}>Formulas</HandHeading>
+          <div className="mt-3 grid items-start gap-2.5 sm:grid-cols-2">
             {sheet.formulas.map((f) => {
               const src = sheet.sources.find((s) => s.n === f.source)
               return (
                 <div
                   key={f.tex}
-                  className="max-w-full overflow-x-auto rounded-xl border-2 border-highlight/45 bg-raised px-4 py-3 text-center"
+                  className="max-w-full min-w-0 overflow-x-auto rounded-xl border-2 border-highlight/45 bg-raised px-4 py-3 text-center"
                 >
                   <SheetTex tex={f.tex} display />
                   <p className="mt-1.5 text-meta font-sans text-ink-2">
@@ -342,18 +389,18 @@ function NoteCard({
         </section>
       )}
 
-      {(sheet.patterns ?? []).length > 0 && (
-        <section className="mt-7">
-          <HandHeading n={2}>How JEE Asks It</HandHeading>
+      {hasPatterns && (
+        <section id="cs-sec-patterns" className="mt-7 scroll-mt-24">
+          <HandHeading n={nPatterns}>How JEE Asks It</HandHeading>
           <div className="mt-2.5 overflow-hidden rounded-xl border border-border-strong">
-            <table className="cs-table w-full table-fixed border-collapse text-left font-serif text-[15.5px] leading-snug">
-              <tbody>
+            <table className="cs-table w-full border-collapse text-left font-serif text-[15.5px] leading-snug max-sm:block sm:table-fixed">
+              <tbody className="max-sm:block">
                 {(sheet.patterns ?? []).map((p, i) => (
-                  <tr key={i} className="border-b border-border last:border-0">
-                    <td className="cs-pat w-[38%] px-3.5 py-2.5 align-top font-semibold [overflow-wrap:anywhere]">
+                  <tr key={i} className="border-b border-border last:border-0 max-sm:block">
+                    <td className="cs-pat px-3.5 py-2.5 align-top font-semibold [overflow-wrap:anywhere] max-sm:block sm:w-[38%]">
                       <RichText text={p.pattern} />
                     </td>
-                    <td className="px-3.5 py-2.5 align-top text-foreground/95 [overflow-wrap:anywhere]">
+                    <td className="px-3.5 py-2.5 align-top text-foreground/95 [overflow-wrap:anywhere] max-sm:block">
                       <RichText text={p.move} />
                       {p.page != null && pageSource.get(p.page) && (
                         <PageChip
@@ -391,9 +438,9 @@ function NoteCard({
         </section>
       )}
 
-      {(sheet.remember ?? []).length > 0 && (
-        <section className="mt-7">
-          <HandHeading n={3}>Remember!</HandHeading>
+      {hasRemember && (
+        <section id="cs-sec-remember" className="mt-7 scroll-mt-24">
+          <HandHeading n={nRemember}>Remember!</HandHeading>
           <div className="mt-2.5 rounded-xl border border-border-strong bg-raised/60 p-4">
             <ul className="space-y-2 font-serif text-[15.5px] leading-snug text-foreground/95">
               {(sheet.remember ?? []).map((r, i) => (
@@ -490,6 +537,10 @@ export interface ConceptSheetDialogProps {
   /** Start the chapter drill for a note's bank chapter. */
   onPracticeChapter?: (bankChapter: string, bankSubject: string) => void
 }
+
+/** Library group order: the corpus's main subject first, then the
+ * honest Chemistry gap, then Mathematics. */
+const SUBJECT_ORDER = ['Physics', 'Chemistry', 'Mathematics']
 
 function tokens(text: string): string[] {
   return text.toLowerCase().split(/[^a-z0-9]+/).filter((t) => t.length > 2)
@@ -711,7 +762,11 @@ export function ConceptSheetDialog({
       list.push(row)
       groups.set(row.subject, list)
     }
-    return [...groups.entries()].map(([subject, rows]) => ({
+    const orderOf = (subject: string) => {
+      const at = SUBJECT_ORDER.indexOf(subject)
+      return at < 0 ? SUBJECT_ORDER.length : at
+    }
+    const entries = [...groups.entries()].map(([subject, rows]) => ({
       subject,
       rows: highYieldFirst
         ? [...rows].sort(
@@ -719,8 +774,21 @@ export function ConceptSheetDialog({
               (a.syllabus[0]?.priorityRank ?? 999) - (b.syllabus[0]?.priorityRank ?? 999),
           )
         : rows,
+      gap: false,
     }))
-  }, [visibleRows, highYieldFirst])
+    entries.sort((a, b) => orderOf(a.subject) - orderOf(b.subject))
+    // Chemistry honesty: the notes library holds no Chemistry notes, so
+    // no sheet can be grounded in them. Show the empty group in place
+    // (unfiltered library only) instead of leaving the absence to a
+    // footer line at the bottom of a long scroll.
+    if (!query.trim() && !bankFilter && index && !groups.has('Chemistry')) {
+      const gapEntry = { subject: 'Chemistry', rows: [] as ConceptSheetIndexRow[], gap: true }
+      const at = entries.findIndex((e) => orderOf(e.subject) > orderOf('Chemistry'))
+      if (at < 0) entries.push(gapEntry)
+      else entries.splice(at, 0, gapEntry)
+    }
+    return entries
+  }, [visibleRows, highYieldFirst, query, bankFilter, index])
 
   const inReader = sheet !== null || busy
   const rowIndex = currentRow ? (index ?? []).findIndex((r) => r.file === currentRow.file) : -1
@@ -865,18 +933,42 @@ export function ConceptSheetDialog({
                   className="h-11 w-full rounded-lg border border-input bg-raised pr-3 pl-9 text-ui text-foreground outline-none transition-colors duration-state placeholder:text-ink-3 focus:border-highlight focus:ring-2 focus:ring-highlight/20"
                 />
               </label>
-              <button
-                type="button"
-                aria-pressed={highYieldFirst}
-                onClick={() => setHighYieldFirst((v) => !v)}
-                className={
-                  highYieldFirst
-                    ? 'inline-flex min-h-11 items-center rounded-full border border-highlight bg-highlight/10 px-3 text-ui text-highlight'
-                    : 'inline-flex min-h-11 items-center rounded-full border border-border-interactive px-3 text-ui text-ink-2 transition-colors duration-state hover:text-foreground'
-                }
-              >
-                High yield first
-              </button>
+              <DropdownMenu>
+                <DropdownMenuTrigger
+                  render={
+                    <Button
+                      type="button"
+                      variant="outline"
+                      aria-label={`Sort concept sheets: ${highYieldFirst ? 'High yield first' : 'Chapter order'}`}
+                      className="h-11 shrink-0 justify-between gap-2 rounded-full bg-raised px-3.5 text-ui font-normal"
+                    />
+                  }
+                >
+                  <span className="whitespace-nowrap">
+                    {highYieldFirst ? 'High yield first' : 'Chapter order'}
+                  </span>
+                  <ChevronDown className="text-ink-2" aria-hidden />
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                  {(
+                    [
+                      { label: 'Chapter order', active: !highYieldFirst, value: false },
+                      { label: 'High yield first', active: highYieldFirst, value: true },
+                    ] as const
+                  ).map((opt) => (
+                    <DropdownMenuItem
+                      key={opt.label}
+                      onClick={() => setHighYieldFirst(opt.value)}
+                      aria-current={opt.active || undefined}
+                    >
+                      <span className={opt.active ? 'min-w-0 flex-1 font-semibold' : 'min-w-0 flex-1'}>
+                        {opt.label}
+                      </span>
+                      {opt.active ? <Check className="text-highlight" aria-hidden /> : null}
+                    </DropdownMenuItem>
+                  ))}
+                </DropdownMenuContent>
+              </DropdownMenu>
             </div>
 
             {bankFilter && (
@@ -950,11 +1042,20 @@ export function ConceptSheetDialog({
               </div>
             )}
 
-            {subjectGroups.map(({ subject, rows }) => (
+            {subjectGroups.map(({ subject, rows, gap }) => (
               <section key={subject} aria-label={subject} className="space-y-1.5">
                 <p className="text-meta font-medium tracking-[0.08em] text-ink-3 uppercase">
                   {subject} · {rows.length}
                 </p>
+                {gap ? (
+                  <div className="rounded-xl border border-border bg-panel p-4">
+                    <p className="text-ui text-ink-2">
+                      No Chemistry sheets yet — sheets are written only from your own notes,
+                      and your notes library has no Chemistry notes, so there is nothing
+                      honest to show here.
+                    </p>
+                  </div>
+                ) : (
                 <ul className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-panel">
                   {rows.map((row) => {
                     const primary = row.syllabus[0]
@@ -967,13 +1068,14 @@ export function ConceptSheetDialog({
                           className="flex w-full items-start gap-3 p-3 text-left transition-colors duration-state hover:bg-raised disabled:opacity-60"
                         >
                           <span className="min-w-0 flex-1">
-                            <span className="block truncate text-ui font-medium text-foreground">
-                              {row.title || row.chapter}
-                            </span>
-                            <span className="mt-0.5 block truncate text-meta text-ink-2">
+                            <span className="block text-ui font-medium text-foreground">
                               {row.chapter}
-                              {row.topic ? ` · ${row.topic}` : ''}
                             </span>
+                            {row.topic && row.topic !== row.chapter && (
+                              <span className="mt-0.5 block text-meta text-ink-2">
+                                {row.topic}
+                              </span>
+                            )}
                             <span className="mt-1 block text-meta text-ink-3">
                               {row.covered
                                 ? `${row.counts.formulas} formulas · ${row.counts.patterns} patterns · ${row.counts.remember} traps`
@@ -1001,6 +1103,7 @@ export function ConceptSheetDialog({
                     )
                   })}
                 </ul>
+                )}
               </section>
             ))}
 
