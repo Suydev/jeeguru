@@ -35,8 +35,27 @@ function lineBoard(line: BoardLine, lang: 'en' | 'hi'): string {
   return text
 }
 
+/** Shorten at a word boundary: a hard slice can cut a word — or a formula —
+ * in half, and the launch card prints whatever it is given verbatim. */
+function shortenTitle(text: string): string {
+  if (text.length <= 90) return text
+  const cut = text.slice(0, 90)
+  const at = cut.lastIndexOf(' ')
+  return `${(at > 40 ? cut.slice(0, at) : cut).trimEnd()}…`
+}
+
 function title(walk: InteractiveSolutionWalkData): string {
-  return clean(walk.notes.method ?? walk.insight ?? walk.opening.intro, 'Guided solution').slice(0, 90)
+  // The launch card's title is a heading, not a sentence: the first step's
+  // own title is written as one. The sentence fallbacks (insight, method,
+  // intro) can carry formula text the card would print raw, so a candidate
+  // with maths in it is skipped for the next one.
+  const stepTitle = clean(walk.steps[0]?.title)
+  if (stepTitle) return shortenTitle(stepTitle)
+  for (const candidate of [walk.insight, walk.notes.method, walk.opening.intro]) {
+    const text = clean(candidate)
+    if (text && !/[=|^$]|\b(?:sqrt|frac)\b/.test(text)) return shortenTitle(text)
+  }
+  return 'Guided solution'
 }
 
 function playerOptions(walk: InteractiveSolutionWalkData): Array<{ id: string; text: string; isCorrect: boolean }> {
@@ -60,7 +79,10 @@ export function toQisQuestion(walk: InteractiveSolutionWalkData): Record<string,
     options: playerOptions(walk),
     correctValue: walk.notes.answer ?? '',
     markedOptions: walk.opening.attempt?.markedAnswer ? [walk.opening.attempt.markedAnswer] : [],
-    status: walk.opening.attempt ? 'answered' : 'skipped',
+    // No attempt means the student asked this question in chat — the
+    // engine's 'unseen' state. 'skipped' would print "You left this one",
+    // which is only true of a test question the student opened and left.
+    status: walk.opening.attempt ? 'answered' : 'notVisited',
     marksScored: walk.opening.attempt?.correct ? 4 : 0,
     timeTaken: 0,
     timeAllotted: 180,

@@ -413,9 +413,14 @@ export function ExchangeView({
           )}
         >
           <div className="mx-auto flex h-10 w-full max-w-[860px] items-center gap-3 px-4 sm:px-6">
-            <p className="min-w-0 flex-1 truncate text-ui font-medium text-ink-2">
-              {data.question}
-            </p>
+            <div className="min-w-0 flex-1 text-ui font-medium text-ink-2">
+              {/* Same renderer as the full question header — printing the
+                  raw text here showed the student unrendered LaTeX. */}
+              <QuestionText
+                text={data.question}
+                className="line-clamp-1 [&_p]:inline"
+              />
+            </div>
             <span className="flex-none text-meta text-ink-3">
               {data.modeLabel}
             </span>
