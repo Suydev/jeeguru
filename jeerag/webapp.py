@@ -1560,6 +1560,17 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header(k, v)
         super().end_headers()
 
+    def _body_length(self):
+        """Content-Length as an int, or None when it is missing/garbage.
+
+        A malformed header used to raise inside do_POST/do_PUT/do_DELETE
+        with no handler around it — the connection just dropped.
+        """
+        try:
+            return max(0, int(self.headers.get("Content-Length") or 0))
+        except (TypeError, ValueError):
+            return None
+
     def _json(self, obj, code=200, headers=None, cache_control=None):
         body = json.dumps(obj, default=str).encode()
         self.send_response(code)
@@ -1951,7 +1962,12 @@ class Handler(BaseHTTPRequestHandler):
             if not self._session_gate():
                 return
             from .tracker import summary
-            self._json(summary(int(parse_qs(u.query).get("days", ["7"])[0])))
+            try:
+                days = int(parse_qs(u.query).get("days", ["7"])[0])
+            except (TypeError, ValueError):
+                self._json({"error": "days must be an integer"}, 400)
+                return
+            self._json(summary(days))
         elif u.path == "/api/health":
             cfg = config.load()
             try:
@@ -2137,7 +2153,10 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         u = urlparse(self.path)
-        n = int(self.headers.get("Content-Length", 0))
+        n = self._body_length()
+        if n is None:
+            self._json({"error": "Content-Length must be an integer"}, 400)
+            return
         try:
             body = json.loads(self.rfile.read(n) or b"{}")
         except Exception:
@@ -2341,7 +2360,10 @@ class Handler(BaseHTTPRequestHandler):
         if not u.path.startswith("/api/sync/"):
             self.send_error(404)
             return
-        n = int(self.headers.get("Content-Length", 0))
+        n = self._body_length()
+        if n is None:
+            self._json({"error": "Content-Length must be an integer"}, 400)
+            return
         try:
             body = json.loads(self.rfile.read(n) or b"{}")
         except Exception:
@@ -2370,7 +2392,10 @@ class Handler(BaseHTTPRequestHandler):
             if not self._session_gate():
                 return
             from . import review
-            n = int(self.headers.get("Content-Length", 0))
+            n = self._body_length()
+            if n is None:
+                self._json({"error": "Content-Length must be an integer"}, 400)
+                return
             try:
                 body = json.loads(self.rfile.read(n) or b"{}") if n else {}
             except Exception:

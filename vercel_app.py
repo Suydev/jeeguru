@@ -345,7 +345,12 @@ def _raw_request(environ) -> bytes:
     lines = [f"{method} {path} HTTP/1.1"]
     host = environ.get("HTTP_HOST") or environ.get("SERVER_NAME", "localhost")
     lines.append(f"Host: {host}")
-    length = int(environ.get("CONTENT_LENGTH") or 0)
+    try:
+        length = int(environ.get("CONTENT_LENGTH") or 0)
+    except (TypeError, ValueError):
+        # A garbage length is a broken request, not a crash: the handler
+        # sees an empty body and answers its own 400.
+        length = 0
     body = environ["wsgi.input"].read(length) if length else b""
     if environ.get("CONTENT_TYPE"):
         lines.append(f"Content-Type: {environ['CONTENT_TYPE']}")

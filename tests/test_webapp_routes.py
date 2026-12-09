@@ -81,6 +81,23 @@ def main():
             assert kinds.get("pyq") == 3, s
             print("stats: PASS")
 
+            # --- malformed inputs answer 400, never drop the connection ---
+            code, t = req("GET", "/api/tracker?days=abc")
+            assert code == 400 and "days must be an integer" in t.get("error", ""), t
+            code, t = req("GET", "/api/tracker?days=7")
+            assert code == 200, t
+            import socket as _socket
+            s = _socket.create_connection(("127.0.0.1", PORT), timeout=10)
+            try:
+                s.sendall(b"POST /api/pyq/drill HTTP/1.1\r\nHost: x\r\n"
+                          b"Content-Type: application/json\r\n"
+                          b"Content-Length: abc\r\n\r\n{}")
+                head = s.recv(4096)
+            finally:
+                s.close()
+            assert head.startswith(b"HTTP/1.0 400") or head.startswith(b"HTTP/1.1 400"), head
+            print("malformed inputs: PASS")
+
             # --- page text (pages table stores 0-based; API is 1-based) ---
             code, pg = req("GET", "/api/page?file=rotation.pdf&page=3")
             assert code == 200 and "inertia" in pg["text"], pg
