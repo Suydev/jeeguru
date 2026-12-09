@@ -486,10 +486,16 @@ def get_drill(request: Mapping[str, Any] | None = None, db_path: Path | str | No
         tagged = [(row, unscored) for row, unscored in tagged if not unscored]
     if filters["mode"] == "mixed":
         rank = {"medium": 0, "easy": 1, "hard": 2, "": 3}
+        # Most bank rows carry no per-paper number (NULL); the gap fill
+        # added the first numbered ones. Compare NULL-ness first so the
+        # sort never pits None against int — unnumbered rows first,
+        # mirroring the SQL ORDER BY in the chapter path.
         tagged.sort(key=lambda pair: (
             rank.get(str(pair[0].get("difficulty") or "").casefold(), 3),
             pair[0]["year"], pair[0].get("paper") or 0,
-            pair[0].get("paper_key") or "", pair[0]["number"], pair[0]["qid"]))
+            pair[0].get("paper_key") or "",
+            pair[0].get("number") is not None,
+            pair[0].get("number") or 0, pair[0]["qid"]))
     excluded = {q.casefold() for q in filters.get("excludeQid") or []}
     if excluded:
         tagged = [pair for pair in tagged if str(pair[0]["qid"]).casefold() not in excluded]
