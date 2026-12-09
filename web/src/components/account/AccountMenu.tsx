@@ -41,7 +41,7 @@ export function AccountMenu({ session, onSignedOut }: AccountMenuProps) {
         }
       >
         <UserRound />
-        <span className="hidden max-w-28 truncate lg:inline">{session.account.name}</span>
+        <span className="hidden max-w-28 truncate xl:inline">{session.account.name}</span>
       </DialogTrigger>
       <DialogContent className="border-border-strong bg-overlay shadow-overlay sm:max-w-sm">
         <DialogHeader>
