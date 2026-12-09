@@ -211,13 +211,11 @@ type View =
 export default function PyqBrowse({
   meta,
   yearsFallback,
-  onStartDrill,
   onAttempt,
   onOpenChapterNote,
 }: {
   meta: PyqMeta | null
   yearsFallback: { year: number; count: number }[]
-  onStartDrill: (chapter: PyqChapterMeta) => void
   onAttempt: (qids: string[], startIndex: number, title?: string) => void
   /** Open the concept notes mapped to a bank chapter, when any exist. */
   onOpenChapterNote?: (chapter: PyqChapterMeta) => void
@@ -376,7 +374,7 @@ export default function PyqBrowse({
   const back = () =>
     setView(view.kind === 'paper' ? { kind: 'year', year: view.paper.year } : { kind: 'home' })
 
-  const matchLine = (label?: string) => (
+  const matchLine = (label?: string, actionLabel = 'Practice these') => (
     <div className="flex flex-wrap items-center gap-2">
       <p className="flex-1 text-ui text-ink-2 max-sm:basis-full" aria-live="polite">
         {matchCount === null
@@ -389,7 +387,7 @@ export default function PyqBrowse({
         onClick={() => void practice(effectiveFilters, view.kind === 'paper' ? view.paper.paperTitle : view.kind === 'set' ? view.title : summaryTitle())}
         className="h-9 rounded-lg bg-highlight px-4 text-ui font-medium text-on-highlight transition-colors duration-state hover:bg-highlight-hover disabled:opacity-50"
       >
-        {practising ? 'Preparing…' : 'Practice these'}
+        {practising ? 'Preparing…' : actionLabel}
       </button>
       {view.kind === 'home' && matchCount !== null && matchCount > 0 && (
         <button
@@ -576,26 +574,18 @@ export default function PyqBrowse({
             view.kind === 'paper' && queue && queue.available !== view.paper.count
               ? `of ${nf.format(view.paper.count)} in this paper`
               : undefined,
+            view.kind === 'set' && view.chapter ? 'Start drill' : undefined,
           )}
-          {view.kind === 'set' && view.chapter && (
+          {view.kind === 'set' && view.chapter && onOpenChapterNote && chapterHasNote(view.chapter) && (
             <div className="flex flex-wrap gap-2">
               <button
                 type="button"
-                onClick={() => onStartDrill(view.chapter!)}
-                className="h-9 rounded-lg border border-border-interactive px-4 text-ui text-foreground transition-colors duration-state hover:bg-raised"
+                onClick={() => onOpenChapterNote(view.chapter!)}
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border-interactive px-4 text-ui text-foreground transition-colors duration-state hover:bg-raised"
               >
-                Open the classic chapter drill
+                <BookMarked className="size-4 text-highlight" />
+                Read the concept note
               </button>
-              {onOpenChapterNote && chapterHasNote(view.chapter) && (
-                <button
-                  type="button"
-                  onClick={() => onOpenChapterNote(view.chapter!)}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border-interactive px-4 text-ui text-foreground transition-colors duration-state hover:bg-raised"
-                >
-                  <BookMarked className="size-4 text-highlight" />
-                  Read the concept note
-                </button>
-              )}
             </div>
           )}
           {view.kind === 'set' && view.filters.topic && (

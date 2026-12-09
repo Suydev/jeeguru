@@ -669,10 +669,6 @@ export function PyqPracticeDialog({
           <PyqBrowse
             meta={meta}
             yearsFallback={years}
-            onStartDrill={(chapter) => {
-              onOpenChange(false)
-              onStartDrill(chapter)
-            }}
             onAttempt={(qids, startIndex, title) => {
               onOpenChange(false)
               onAttempt?.(qids, startIndex, title)

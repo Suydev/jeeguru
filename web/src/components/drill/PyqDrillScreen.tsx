@@ -13,6 +13,7 @@ import { fetchChapterDrill, fetchDrillQuestion, type PyqChapterMeta, type PyqDri
 import { saveFromPyq } from '@/lib/deckStore'
 import { questionNotebookItem } from '@/lib/notebookMeta'
 import { recordAttempt, type AttemptRecord } from '@/lib/pyqAttemptStore'
+import { flushAttemptSync, queueAttemptSync } from '@/lib/pyqAttemptSync'
 import { scoreAttempt, type MarkingTable, type PickedAnswer, type QuestionPayload, type ScorerResult } from '@/lib/pyqScorer'
 import { cn } from '@/lib/utils'
 
@@ -153,6 +154,10 @@ export default function PyqDrillScreen({ chapter, session, onExit, onWalk, onOpe
     return () => ctrl.abort()
   }, [chapter, session])
 
+  // Leaving the drill flushes any attempt the per-check flush could not
+  // send (offline, server hiccup); failed records stay local and retry.
+  useEffect(() => () => { void flushAttemptSync() }, [])
+
   const qid = queue?.qids[index]
   useEffect(() => {
     if (!qid) return
@@ -202,6 +207,7 @@ export default function PyqDrillScreen({ chapter, session, onExit, onWalk, onOpe
       topicId: question.topicId ?? '', gapFlags: question.gapFlags ?? [], image_missing: false,
     }
     recordAttempt(record)
+    queueAttemptSync(record)
   }
   const go = (next: number) => { setIndex(Math.max(0, Math.min(total - 1, next))); setPaletteOpen(false) }
   // Exam-window shortcuts: A–D pick an option, Enter checks (or moves on

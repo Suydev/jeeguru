@@ -13,7 +13,6 @@ import {
 } from '@/lib/routeGuard'
 import { configureAccountDeck } from '@/lib/deckStore'
 import { lazyWithReload } from '@/lib/lazyWithReload'
-import { configureChapterChallengeAccount } from '@/lib/chapterChallenge'
 import { configureDailyChallengeAccount } from '@/lib/dailyChallenge'
 import { configureAccountNotebook } from '@/lib/notebookStore'
 import { configureConceptCards } from '@/lib/conceptCardStore'
@@ -123,7 +122,6 @@ export default function App() {
     configureAccountDeck(accountId)
     configureDailyChallengeAccount(accountId)
     configureAccountNotebook(accountId)
-    configureChapterChallengeAccount(accountId)
     configureConceptCards(accountId)
   }, [accountId])
 

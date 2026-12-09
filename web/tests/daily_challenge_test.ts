@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
-import { DAILY_CHALLENGE_LEGACY_CLAIM_KEY, DAILY_CHALLENGE_LEGACY_KEY, DAILY_DURATION_MS, EXAM_DATE, clearDailyRecords, configureDailyChallengeAccount, dailyChallengeStorageKey, listDailyRecords, saveDailyRecord, type DailyChallengeRecord } from '../src/lib/dailyChallenge.ts'
-import { activityGrid, badgeLedger, sittingClock, streakState, totalXp, xpAward, STREAK_RULE, CATCH_UP_RULE } from '../src/lib/dailyChallengeEngine.ts'
+import * as daily from '../src/lib/dailyChallenge.ts'
+import { DAILY_CHALLENGE_LEGACY_CLAIM_KEY, DAILY_CHALLENGE_LEGACY_KEY, EXAM_DATE, clearDailyRecords, configureDailyChallengeAccount, dailyChallengeStorageKey, listDailyRecords, saveDailyRecord, type DailyChallengeRecord } from '../src/lib/dailyChallenge.ts'
+import * as engine from '../src/lib/dailyChallengeEngine.ts'
+import { activityGrid, badgeLedger, streakState, totalXp, xpAward, STREAK_RULE, CATCH_UP_RULE } from '../src/lib/dailyChallengeEngine.ts'
 
 // Node has no DOM storage: a minimal in-memory localStorage lets the storage
 // scoping rules be exercised by exactly the code the browser runs.
@@ -28,15 +30,25 @@ const rec = (date: string, correct = 10, extra: Partial<DailyChallengeRecord> = 
   xp: xpAward(date, date, correct).xp, elapsedMs: 25 * 60_000, qids: [], ...extra,
 })
 
-check('sitting length is 30:00', () => {
-  assert.equal(DAILY_DURATION_MS, 1_800_000)
-  assert.equal(sittingClock(0, 0).label, '30:00')
-  assert.equal(sittingClock(0, 0).expired, false)
+check('sitting is drill-style: no countdown, no auto-submit machinery', () => {
+  // The 30-minute test clock is gone from both modules: nothing in the
+  // daily challenge can expire a sitting or force a submit.
+  assert.equal('DAILY_DURATION_MS' in daily, false)
+  assert.equal('remainingMs' in daily, false)
+  assert.equal('sittingClock' in engine, false)
 })
-check('clock enforces 30:00 (expires, elapsed capped)', () => {
-  const c = sittingClock(1000, 1000 + 31 * 60_000)
-  assert.equal(c.expired, true); assert.equal(c.remainingMs, 0); assert.equal(c.elapsedMs, DAILY_DURATION_MS); assert.equal(c.label, '00:00')
-  assert.equal(sittingClock(0, 29 * 60_000 + 59_500).expired, false)
+check('a record built from per-question checks round-trips', () => {
+  // Drill-style finish: elapsed is the sum of the per-question times,
+  // and the saved record keeps totals + XP exactly as before.
+  globalThis.localStorage?.clear()
+  configureDailyChallengeAccount('drill-style')
+  const r = rec('2026-12-07', 12, { elapsedMs: 13_500 + 42_000 + 7_250 })
+  saveDailyRecord(r)
+  const back = listDailyRecords()
+  assert.equal(back.length, 1)
+  assert.equal(back[0].elapsedMs, 62_750)
+  assert.equal(back[0].correct, 12)
+  assert.equal(back[0].xp, r.xp)
 })
 check('same-day XP = full', () => {
   const a = xpAward('2026-12-07', '2026-12-07', 20)

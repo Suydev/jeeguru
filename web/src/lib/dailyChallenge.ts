@@ -25,7 +25,6 @@ export const DAILY_CHALLENGE_KEY_PREFIX = 'jeerag:daily-challenge:v2:'
 export const DAILY_CHALLENGE_SIGNED_OUT_SCOPE = 'signed-out'
 export const DAILY_CHALLENGE_VERSION = 1 as const
 export const DAILY_QUESTION_COUNT = 20
-export const DAILY_DURATION_MS = 30 * 60 * 1000
 export const FULL_XP = 100
 export const CATCH_UP_DISCOUNT = 0.5
 export const EXAM_DATE = '2027-05-23'
@@ -207,8 +206,4 @@ export function activityDays(fromDay: string, toDay = EXAM_DATE): string[] {
   const out: string[] = [], end = new Date(`${toDay}T12:00:00`), d = new Date(`${fromDay}T12:00:00`)
   while (d <= end) { out.push(localDay(d)); d.setDate(d.getDate() + 1) }
   return out
-}
-
-export function remainingMs(startedAtMs: number, nowMs: number): number {
-  return Math.max(0, DAILY_DURATION_MS - Math.max(0, nowMs - startedAtMs))
 }

@@ -1737,6 +1737,16 @@ class Handler(BaseHTTPRequestHandler):
                         self.send_error(404)
                     except Exception:
                         self._cloud_unavailable()
+        elif u.path == "/api/pyq/attempts":
+            mods = self._cloud_guard()
+            if mods:
+                account_id = self._cloud_account_id(mods)
+                if account_id:
+                    try:
+                        import attempts as cloud_attempts
+                        self._json(cloud_attempts.record(account_id, body))
+                    except Exception:
+                        self._cloud_unavailable()
         elif u.path == "/api/tts":
             self.tts_route(body)
         elif u.path == "/api/solution-walk":
