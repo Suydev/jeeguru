@@ -128,17 +128,11 @@ export function InteractiveSolutionPanel({
       <ThinkingOrb state="working" size={32} color="var(--highlight)" />
       <p className="text-ui text-ink-2">{stageMessage ?? 'Building the walk from the pages this answer cited…'}</p>
     </div>
-    {/* The cited pages are already known — list them so the wait shows the
-        real notes pages the walk is being built from. */}
-    {request && request.passages.length > 0 && (
-      <div className="mt-3 space-y-1.5" data-walk-building-pages>
-        {request.passages.slice(0, 5).map((p) => (
-          <p key={`${p.file}|${p.page}`} className="text-meta text-ink-3">
-            {p.file} · p.{p.page}
-          </p>
-        ))}
-      </div>
-    )}
+    {/* The wait shows ONLY the friendly stage sentence above. The cited
+        pages ride in the request for the server's use; their raw file
+        names are mechanism, and mechanism never renders on a student
+        screen (Suyash, 2026-12-09: the building view listed them —
+        "Don't show this, it's ugly"). */}
   </Shell>
 
   if (status === 'unsupported') return <Shell onBackToAnswer={onBackToAnswer}>

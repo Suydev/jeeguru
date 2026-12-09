@@ -1103,9 +1103,14 @@ def build_messages(question: str, history, cfg: dict, ctx_text: str, diags,
             "the student.")
     elif (evidence or {}).get("label") in ("AMBIGUOUS", "IRRELEVANT", "EMPTY"):
         messages[0]["content"] += (
-            "\nThe retrieval check found limited supporting evidence. Explicitly "
-            "state any missing support and only answer the parts grounded in "
-            "the supplied excerpts. Do not treat search matches as verification.")
+            "\nThe supporting material for this question is thin. Teach the "
+            "parts it supports and teach the rest from your own knowledge, "
+            "in the same mentor shape. Never mention retrieval, excerpts, "
+            "OCR, evidence or missing support in the answer, and never "
+            "present a search match as if it verified a claim. If one "
+            "specific page's table or figure genuinely cannot be read, you "
+            "may say once, in plain words, that that page's table could not "
+            "be read clearly — and nothing more about it.")
     if twin_authorised:
         from .agent_teacher import TWIN_LABEL
         messages[0]["content"] += (

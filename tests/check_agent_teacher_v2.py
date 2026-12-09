@@ -194,8 +194,10 @@ report("beyond-notes: restrictive evidence note NOT appended",
        "only answer the parts grounded" not in sys_text)
 msgs = webapp.build_messages("Explain torque", [], {}, "", [],
                              evidence={"label": "EMPTY"}, notes_covered=True)
-report("covered path: restrictive note still applies when label is EMPTY",
-       "only answer the parts grounded" in msgs[0]["content"])
+report("covered path: thin-material note teaches on, no mechanism narration",
+       "supporting material for this question is thin" in msgs[0]["content"]
+       and "only answer the parts grounded" not in msgs[0]["content"]
+       and "Never mention retrieval" in msgs[0]["content"])
 msgs = webapp.build_messages("Practice on tunnelling", [], {}, "", [],
                              twin_authorised=True)
 report("twin: teaching prompt carries the exact label",
