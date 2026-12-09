@@ -76,5 +76,15 @@ export function Tex({
       />
     )
   }
-  return <span role="math" dangerouslySetInnerHTML={{ __html: html }} />
+  // Inline maths sits in a shrink-to-fit box capped at the container width:
+  // a formula wider than the line scrolls inside its own box instead of
+  // spilling past the card/page edge, where the student saw it cut off
+  // (the 2026-12-09 screenshot class — pinned by check_question_render.py).
+  return (
+    <span
+      className="tex-inline"
+      role="math"
+      dangerouslySetInnerHTML={{ __html: html }}
+    />
+  )
 }

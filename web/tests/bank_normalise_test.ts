@@ -90,3 +90,27 @@ assert.equal(normaliseBankText('$x_{1}$_{2} and $x^{2}$^{3}'), '$x_{1}$_{2} and 
 assert.equal(normaliseBankText('the set {1, 2} and $x$ done'), 'the set {1, 2} and $x$ done')
 
 console.log('bank_normalise_test: trailing-script assertions passed')
+
+// The 2026-12-09 screenshot question (JEE Main 2026, 23 Jan morning shift,
+// Physics — qid ml8t8nbm): a Match List-I/List-II table whose served stem
+// carries a shredded <style> block as escaped text and <br> tags inside its
+// four maths spans. The normaliser must drop the stylesheet whole, leave
+// every span's TeX intact, and stay idempotent — if any of this regresses,
+// the card shows CSS prose or raw code again.
+const screenshotStem = "<p>$\\text { Match List - I with List - II. }$&lt;style type=\"text/css\"&gt;</p>\n<p>.tg  {border-collapse:collapse;border-spacing:0;}</p>\n<p>.tg td{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;</p>\n<p>overflow:hidden;padding:10px 5px;word-break:normal;}</p>\n<p>.tg th{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;</p>\n<p>font-weight:normal;overflow:hidden;padding:10px 5px;word-break:normal;}</p>\n<p>.tg .tg-baqh{text-align:center;vertical-align:top}</p>\n<p>&lt;/style&gt;</p>\n<table class=\"tg\"><thead>   <tr>     <th class=\"tg-baqh\" colspan=\"2\">List - I<br>Relation</th>     <th class=\"tg-baqh\" colspan=\"2\">List - II<br>Law</th>   </tr></thead>\n\n<tbody>   <tr>     <td class=\"tg-baqh\">A.</td>     <td class=\"tg-baqh\">$<br>\\oint \\vec{E} \\cdot \\overrightarrow{d l}=-\\frac{d}{d t} \\oint \\vec{B} \\cdot \\overrightarrow{d a}<br>$</td>     <td class=\"tg-baqh\">I.</td>     <td class=\"tg-baqh\">Ampere's circuital law</td>   </tr>   <tr>     <td class=\"tg-baqh\">B.</td>     <td class=\"tg-baqh\">$<br>\\oint \\vec{B} \\cdot \\overrightarrow{d l}=\\mu_0\\left(I+\\epsilon_0 \\frac{d \\phi_E}{d t}\\right)<br>$</td>     <td class=\"tg-baqh\">II.</td>     <td class=\"tg-baqh\">Faraday's laws of electromagnetic induction</td>   </tr>   <tr>     <td class=\"tg-baqh\">C.</td>     <td class=\"tg-baqh\">$<br>\\oint \\vec{E} \\cdot \\overrightarrow{d a}=\\frac{1}{\\epsilon_0} \\int_{\\mathrm{v}} \\rho \\mathrm{dv}<br>$</td>     <td class=\"tg-baqh\">III.</td>     <td class=\"tg-baqh\">Ampere - Maxwell law</td>   </tr>   <tr>     <td class=\"tg-baqh\">D.</td>     <td class=\"tg-baqh\">$<br>\\oint \\vec{B} \\cdot \\overrightarrow{d l}=\\mu_0 I<br>$</td>     <td class=\"tg-baqh\">IV.</td>     <td class=\"tg-baqh\">Gauss's law of electrostatics</td>   </tr>\n\n</tbody></table>\n<p>Choose the correct answer from the options given below :</p>"
+const screenshotOnce = normaliseBankText(screenshotStem)
+assert.ok(!screenshotOnce.includes('border-collapse'), 'stylesheet CSS leaked into the stem')
+assert.ok(!screenshotOnce.includes('<style'), 'style tag leaked into the stem')
+assert.ok(!screenshotOnce.includes('&lt;style'), 'escaped style tag leaked into the stem')
+assert.equal((screenshotOnce.match(/\$/g) || []).length, 10, 'the five spans must keep their ten delimiters')
+for (const tex of [
+  '\\oint \\vec{E} \\cdot \\overrightarrow{d l}',
+  '\\oint \\vec{B} \\cdot \\overrightarrow{d l}=\\mu_0\\left(I+\\epsilon_0 \\frac{d \\phi_E}{d t}\\right)',
+  '\\int_{\\mathrm{v}} \\rho \\mathrm{dv}',
+  '\\oint \\vec{B} \\cdot \\overrightarrow{d l}=\\mu_0 I',
+]) {
+  assert.ok(screenshotOnce.includes(tex), `span TeX altered: ${tex}`)
+}
+assert.equal(normaliseBankText(screenshotOnce), screenshotOnce, 'normaliseBankText not idempotent on the screenshot stem')
+
+console.log('bank_normalise_test: screenshot-question assertions passed')

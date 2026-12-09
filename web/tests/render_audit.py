@@ -40,10 +40,25 @@ AUDIT_JS = '''() => Array.from(document.querySelectorAll('[data-audit-segment]')
   const text = (clone.textContent || '').replace(/\\s+/g, ' ').trim();
   const spill = [];
   const box = el.getBoundingClientRect();
+  // A node wider than the segment is CUT OFF only when nothing between it
+  // and the segment can scroll horizontally. Content inside a scroller
+  // whose own box fits (display-maths block, .tex-inline) is fully
+  // reachable by the student, so it is not a spill; content clipped by a
+  // non-scrolling ancestor still is.
+  const containedByScroller = (node) => {
+    let p = node.parentElement;
+    while (p) {
+      const ox = getComputedStyle(p).overflowX;
+      if (ox === 'auto' || ox === 'scroll') return true;
+      if (p === el) break;
+      p = p.parentElement;
+    }
+    return false;
+  };
   for (const node of el.querySelectorAll('*')) {
     if (node.closest('.katex-mathml')) continue;
     const r = node.getBoundingClientRect();
-    if (r.width > 0 && (r.right > box.right + 2 || r.left < box.left - 2)) {
+    if (r.width > 0 && (r.right > box.right + 2 || r.left < box.left - 2) && !containedByScroller(node)) {
       spill.push(String(node.className || node.tagName).slice(0, 60));
       if (spill.length >= 3) break;
     }
