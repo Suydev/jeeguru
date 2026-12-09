@@ -72,6 +72,11 @@ function CountBadge({ count, label }: { count: number; label: string }) {
  * create/search first, study destinations next, Settings and theme in the
  * footer. Shared verbatim by the wide-screen sidebar and the phone drawer
  * so the two can never drift apart.
+ *
+ * Polish: rows ease background/colour AND give a gentle press (scale) so a
+ * tap feels physical; the active row's background eases when selection
+ * moves. All of it is ease-out and switches off under reduced motion
+ * (motion-reduce:*), per the design law.
  */
 export function AppNavItems({
   active,
@@ -122,6 +127,16 @@ export function AppNavItems({
     { key: 'stats', label: 'Study stats', icon: BarChart3, action: onOpenStats },
   ]
 
+  const rowClass = (opts: { isActive: boolean; accent?: boolean }) =>
+    cn(
+      'flex min-h-11 w-full items-center gap-2.5 rounded-lg px-3 text-left text-ui transition-[background-color,color,transform] duration-state ease-out active:scale-[0.985] motion-reduce:transition-none motion-reduce:active:scale-100',
+      opts.isActive
+        ? 'bg-raised font-medium text-foreground'
+        : opts.accent
+          ? 'text-highlight hover:bg-raised hover:text-highlight-hover'
+          : 'text-ink-2 hover:bg-raised hover:text-foreground',
+    )
+
   const renderRow = (row: NavRow) => {
     const Icon = row.icon
     const isActive = active === row.key
@@ -134,14 +149,7 @@ export function AppNavItems({
           row.action()
           onNavigate?.()
         }}
-        className={cn(
-          'flex min-h-11 w-full items-center gap-2.5 rounded-lg px-3 text-left text-ui transition-colors duration-state',
-          isActive
-            ? 'bg-raised font-medium text-foreground'
-            : row.accent
-              ? 'text-highlight hover:bg-raised hover:text-highlight-hover'
-              : 'text-ink-2 hover:bg-raised hover:text-foreground',
-        )}
+        className={rowClass({ isActive, accent: row.accent })}
       >
         <Icon className="size-5 shrink-0" />
         <span className="min-w-0 flex-1 truncate">{row.label}</span>
@@ -175,7 +183,7 @@ export function AppNavItems({
         <button
           type="button"
           onClick={() => setTheme(light ? 'dark' : 'light')}
-          className="flex min-h-11 w-full items-center gap-2.5 rounded-lg px-3 text-left text-ui text-ink-2 transition-colors duration-state hover:bg-raised hover:text-foreground"
+          className="flex min-h-11 w-full items-center gap-2.5 rounded-lg px-3 text-left text-ui text-ink-2 transition-[background-color,color,transform] duration-state ease-out hover:bg-raised hover:text-foreground active:scale-[0.985] motion-reduce:transition-none motion-reduce:active:scale-100"
         >
           {light ? (
             <Moon className="size-5 shrink-0" />
