@@ -421,8 +421,14 @@ export default function PyqDrillScreen({ chapter, session, onExit, onWalk, onOpe
   })
   const save = async () => {
     if (!question) return
-    try { await saveFromPyq({ stem: question.stemText, solution: question.solutionText, topic: [question.exam, question.year, question.chapter].filter(Boolean).join(' · ') || null }); toast.success('Saved to Doubt Deck') }
-    catch { toast.error('Could not save to Doubt Deck') }
+    // saveCard reports failure as a RESULT, not a throw — the toast must
+    // read it, or a failed save still announces "Saved to Doubt Deck".
+    try {
+      const r = await saveFromPyq({ stem: question.stemText, solution: question.solutionText, topic: [question.exam, question.year, question.chapter].filter(Boolean).join(' · ') || null })
+      if (r.status === 'error') toast.error(r.message || 'Could not save to Doubt Deck')
+      else if (r.status === 'saved') toast.success('Saved to Doubt Deck')
+      else toast('Already in your Doubt Deck')
+    } catch { toast.error('Could not save to Doubt Deck') }
   }
   const palette = useMemo(() => queue?.qids.map((id, position) => ({ id, position, state: position === index ? 'current' : checked[id]?.result.status === 'unscored' ? 'unscored' : checked[id]?.result.isCorrect ? 'correct' : checked[id] ? 'wrong' : 'unanswered' })) ?? [], [queue, index, checked])
   const rowByQid = useMemo(() => {
