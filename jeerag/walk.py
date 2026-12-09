@@ -196,15 +196,26 @@ def _pick_diagram(raw,index):
     if caption: out['caption']=caption
     return out
 
-def _clean_lines(raw,sid):
-    out=[]; cited=[]; seen=set()
+def _unique_id(base,seen):
+    """An id the walk has not used yet. The fallback renames by suffix
+    until the name is actually free — renaming to a fixed pattern (the
+    old f'{sid}-l{i+1}') can itself collide with an id the model
+    already used, leaving two steps, lines or gates sharing one id."""
+    cand=base; n=2
+    while cand in seen:
+        cand=f'{base}-{n}'; n+=1
+    seen.add(cand)
+    return cand
+
+def _clean_lines(raw,sid,seen=None):
+    out=[]; cited=[]
+    if seen is None: seen=set()
     for i,x in enumerate(raw[:MAX_LINES] if isinstance(raw,list) else []):
         if not isinstance(x,dict): continue
         text=_s(x.get('text')); tex=_s(x.get('tex'))
         if not text and not tex: continue
-        lid=_s(x.get('id')) or f'{sid}-l{i+1}'
-        if lid in seen: lid=f'{sid}-l{i+1}'
-        seen.add(lid); role=_s(x.get('role'))
+        lid=_unique_id(_s(x.get('id')) or f'{sid}-l{i+1}',seen)
+        role=_s(x.get('role'))
         line={'id':lid,'role':role if role in LINE_ROLES else 'derivation'}
         if text: line['text']=text
         if tex: line['tex']=tex
@@ -216,9 +227,12 @@ def _clean_lines(raw,sid):
             cited.extend((f.strip(),int(p)) for f,p in _CITE_RE.findall(source))
     return out,cited
 
-def _clean_gate(raw,sid):
+def _clean_gate(raw,sid,seen=None):
     if not isinstance(raw,dict) or raw.get('type') not in GATE_TYPES: return None
-    typ=raw['type']; gid=_s(raw.get('id')) or sid+'-gate'; prompt=_s(raw.get('prompt'))
+    typ=raw['type']
+    gid=_s(raw.get('id')) or sid+'-gate'
+    if seen is not None: gid=_unique_id(gid,seen)
+    prompt=_s(raw.get('prompt'))
     if typ=='check-in':
         out={'id':gid,'type':typ,'prompt':prompt or 'Clear so far?'}
         if _s(raw.get('promptHi')): out['promptHi']=_s(raw['promptHi'])
@@ -247,15 +261,15 @@ def _clean_stuck(raw,ids):
         if val: out[field]=val
     return out
 
-def _clean_steps(raw,diagrams):
-    out=[]; cited=[]; seen=set(); index=_diagram_index(diagrams)
+def _clean_steps(raw,diagrams,line_seen=None):
+    out=[]; cited=[]; seen=set(); gate_seen=set(); index=_diagram_index(diagrams)
+    if line_seen is None: line_seen=set()
     for i,x in enumerate(raw[:MAX_STEPS] if isinstance(raw,list) else []):
         if not isinstance(x,dict): continue
-        sid=_s(x.get('id')) or f's{i+1}'
-        if sid in seen: sid=f's{i+1}'
-        lines,refs=_clean_lines(x.get('lines'),sid)
+        sid=_unique_id(_s(x.get('id')) or f's{i+1}',seen)
+        lines,refs=_clean_lines(x.get('lines'),sid,line_seen)
         if not lines: continue
-        seen.add(sid); step={'id':sid,'lines':lines}
+        step={'id':sid,'lines':lines}
         for field in ('title','titleHi'):
             val=_s(x.get(field))
             if val: step[field]=val
@@ -263,7 +277,7 @@ def _clean_steps(raw,diagrams):
         if fig: step['diagram']=fig
         stuck=_clean_stuck(x.get('stuck'),[z['id'] for z in lines])
         if stuck: step['stuck']=stuck
-        gate=_clean_gate(x.get('gate'),sid)
+        gate=_clean_gate(x.get('gate'),sid,gate_seen)
         if gate: step['gate']=gate
         out.append(step); cited.extend(refs)
     # validate referBackLineId against ALL line ids across all steps
@@ -274,14 +288,16 @@ def _clean_steps(raw,diagrams):
                 line.pop('referBackLineId',None)
     return out,cited
 
-def _clean_reading(raw,diagrams):
+def _clean_reading(raw,diagrams,line_seen=None):
     """The reading section: lines the teacher writes while reading the
     question aloud — the given data extracted, the find target, and a
     diagram explanation when a real diagram exists. Cleaned with the
     same honesty rules as step lines (a diagram is only ever a real
-    notes page)."""
+    notes page). Reading lines share the walk's line-id set: the player
+    writes them as ordinary board lines, so an id must not repeat a
+    step line's."""
     if not isinstance(raw,dict): return None
-    lines,cited=_clean_lines(raw.get('lines'),'r')
+    lines,cited=_clean_lines(raw.get('lines'),'r',line_seen)
     if not lines: return None
     out={'lines':lines}
     fig=_pick_diagram(raw.get('diagram'),_diagram_index(diagrams))
@@ -302,7 +318,11 @@ def _evidence(cited,passages):
 
 def normalise_walk(raw,question,passages,diagrams,walk_id,attempt=None):
     data=raw if isinstance(raw,dict) else {}
-    steps,cited=_clean_steps(data.get('steps'),diagrams)
+    # One line-id set for the whole walk: a reading line and a step line
+    # (or two step lines) must never share an id — the player and the
+    # lesson use ids as keys, and a repeat conflates two different lines.
+    line_seen=set()
+    steps,cited=_clean_steps(data.get('steps'),diagrams,line_seen)
     if not steps: raise ValueError('no usable steps')
     evidence=_evidence(cited,passages)
     keypoints=_sl(data.get('keyPoints'),8)
@@ -322,7 +342,7 @@ def normalise_walk(raw,question,passages,diagrams,walk_id,attempt=None):
     walk={'schemaVersion':2,'walkId':walk_id,'question':question,'opening':opening,'steps':steps,
           'keyPoints':keypoints,'insight':insight,'evidence':evidence,'notes':notes,
           'ending':{'confidencePrompt':'How sure are you now?'}}
-    reading=_clean_reading(data.get('reading'),diagrams)
+    reading=_clean_reading(data.get('reading'),diagrams,line_seen)
     if reading: walk['reading']=reading
     if _s(data.get('insightHi')): walk['insightHi']=_s(data['insightHi'])
     if _sl(data.get('keyPointsHi'),8): walk['keyPointsHi']=_sl(data['keyPointsHi'],8)

@@ -155,6 +155,34 @@ class NormaliseWalkTests(unittest.TestCase):
         self.assertNotIn('referBackLineId', s['lines'][0])
         self.assertEqual(s['stuck']['lineId'], 's1-l1')
 
+    def test_duplicate_ids_are_made_unique(self):
+        """A model that repeats an id must not ship two steps, lines or
+        gates under it: the player and the lesson key items by id, and a
+        repeat conflates two different lines (and two different gates in
+        the walk memory). The rename must itself be free — the old fixed
+        fallback could land on an id the model already used."""
+        p = _copy()
+        p['steps'][0]['id'] = 's2'
+        p['steps'][0]['lines'][0]['id'] = 's1-l2'
+        p['steps'][1]['lines'].append({'id': 's1-l2', 'role': 'given',
+                                       'text': 'Same id, other step.'})
+        p['steps'][1]['gate'] = {'id': 'g1', 'type': 'your-turn',
+                                 'prompt': 'Second gate?',
+                                 'options': ['a', 'b'], 'correctIndex': 1}
+        p['reading'] = {'lines': [
+            {'id': 's1-l2', 'role': 'given', 'text': 'Same id, reading.'},
+            {'id': 'r-l2', 'role': 'find', 'text': 'Find it.'}]}
+        w = walk.normalise_walk(p, 'q', PASSAGES, DIAGRAMS, 'w')
+        step_ids = [s['id'] for s in w['steps']]
+        self.assertEqual(len(step_ids), len(set(step_ids)))
+        line_ids = [ln['id'] for s in w['steps'] for ln in s['lines']]
+        line_ids += [ln['id'] for ln in w['reading']['lines']]
+        self.assertEqual(len(line_ids), len(set(line_ids)))
+        gate_ids = [s['gate']['id'] for s in w['steps'] if s.get('gate')]
+        self.assertEqual(len(gate_ids), len(set(gate_ids)))
+        # every line still carries its text — renaming never drops one
+        self.assertEqual(len(line_ids), 6)
+
     def test_evidence_fallback_to_passage_pages(self):
         payload = {'steps': [{'id': 's1', 'lines': [{'role': 'derivation',
                                                      'text': 'No cites here.'}]}]}
