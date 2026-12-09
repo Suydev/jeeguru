@@ -45,20 +45,52 @@ def _as_text(content) -> str:
     return "" if content is None else str(content)
 
 
+def _user_parts(content) -> list[dict]:
+    """User-turn content -> Responses input parts.
+
+    Plain text becomes one ``input_text`` part. Content-part lists (the
+    internal shape the ask path builds when a student attaches images)
+    translate part by part: text stays text, ``image_url`` parts become
+    ``input_image`` parts carrying the same URL (data URLs included).
+    """
+    if isinstance(content, list):
+        parts: list[dict] = []
+        for p in content:
+            if not isinstance(p, dict):
+                continue
+            ptype = p.get("type")
+            if ptype == "text":
+                parts.append({"type": "input_text",
+                              "text": str(p.get("text", ""))})
+            elif ptype == "image_url":
+                url = str((p.get("image_url") or {}).get("url", ""))
+                if url:
+                    parts.append({"type": "input_image", "image_url": url})
+        if parts:
+            return parts
+    return [{"type": "input_text", "text": _as_text(content)}]
+
+
 def to_input_items(messages: list[dict]) -> tuple[str, list[dict]]:
     """Chat messages -> ``(instructions, input items)`` for /responses."""
     instructions: list[str] = []
     items: list[dict] = []
     for m in messages or []:
         role = m.get("role") or "user"
-        text = _as_text(m.get("content"))
         if role == "system":
+            text = _as_text(m.get("content"))
             if text:
                 instructions.append(text)
             continue
-        kind = "output_text" if role == "assistant" else "input_text"
-        items.append({"role": role,
-                      "content": [{"type": kind, "text": text}]})
+        if role == "assistant":
+            # Assistant turns are text-only in this app; any parts are
+            # flattened to their text, as before.
+            items.append({"role": role,
+                          "content": [{"type": "output_text",
+                                       "text": _as_text(m.get("content"))}]})
+        else:
+            items.append({"role": role,
+                          "content": _user_parts(m.get("content"))})
     return "\n\n".join(instructions).strip(), items
 
 
