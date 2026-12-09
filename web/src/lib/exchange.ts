@@ -33,6 +33,13 @@ export interface ExchangeData {
   pyqChoice: PyqPick[]
   /** student-facing failure words — never an internal error name */
   errorMessage: string | null
+  /**
+   * Honest web-search note on the exchange: either that the search
+   * could not run (provider down / rate-limited / offline) and the
+   * ask proceeded notes-only, or that the web results came from the
+   * device cache — with their age — rather than a fresh search.
+   */
+  webNote?: string | null
   /** citation keys ("file|page") the student has checked — the OMR bubbles */
   openedKeys: string[]
   /**

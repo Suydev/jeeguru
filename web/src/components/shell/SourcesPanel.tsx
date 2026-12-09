@@ -156,6 +156,8 @@ function PanelBody({
     )
   }
 
+  const web = ctx.web ?? []
+
   const citedKeys = new Set(citations.map((c) => c.key))
   const gradeByKey = new Map<string, string>(
     (ctx.evidence?.grades ?? [])
@@ -250,6 +252,9 @@ function PanelBody({
           <TabsTrigger value="diagrams">
             Diagrams ({diagrams.length})
           </TabsTrigger>
+          {web.length > 0 && (
+            <TabsTrigger value="web">Web ({web.length})</TabsTrigger>
+          )}
           <TabsTrigger value="details">Retrieval details</TabsTrigger>
         </TabsList>
 
@@ -332,6 +337,41 @@ function PanelBody({
             </>
           )}
         </TabsContent>
+
+        {web.length > 0 && (
+          <TabsContent value="web" className="space-y-3 pt-4">
+            {web.map((item, i) => (
+              <div
+                key={`${item.url}|${i}`}
+                className="rounded-lg border border-border bg-panel p-3"
+              >
+                <p className="font-mono text-meta text-citation">
+                  WEB — not from the notes
+                </p>
+                <a
+                  href={item.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-1 block text-ui font-medium break-words underline-offset-2 hover:underline"
+                >
+                  {item.title || item.url}
+                </a>
+                <p className="mt-0.5 font-mono text-meta break-all text-ink-3">
+                  {item.url}
+                </p>
+                {item.text && (
+                  <p className="mt-1 text-ui text-ink-2">
+                    {excerpt(item.text, 600)}
+                  </p>
+                )}
+              </div>
+            ))}
+            <p className="pt-1 text-meta text-ink-3">
+              Found on the open web for this answer — checked against the
+              notes, never dressed up as one of them.
+            </p>
+          </TabsContent>
+        )}
 
         <TabsContent value="details" className="pt-4">
           <div className="space-y-1 font-mono text-meta text-ink-2">

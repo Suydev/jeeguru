@@ -78,9 +78,19 @@ export interface Evidence {
   grades?: EvidenceGrade[]
 }
 
+/** One web evidence item as merged server-side (agent- or browser-gathered). */
+export interface WebSourceItem {
+  title: string
+  url: string
+  text: string
+  source?: string
+}
+
 export interface ChatContext {
   passages: Passage[]
   diagrams: DiagramRef[]
+  /** web evidence used for this answer, labelled WEB in the prompt */
+  web?: WebSourceItem[]
   /** retrieval's candidate PYQs — the LLM's chosen set arrives in `done` */
   pyq: PyqPick[]
   evidence: Evidence
