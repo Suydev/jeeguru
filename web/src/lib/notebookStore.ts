@@ -247,18 +247,35 @@ export function setNotebookItemNote(id: string, note: string): void {
  * envelope, and a write in one tab never re-renders the buttons already
  * mounted in another — the same question could read "Bookmarked" in one
  * tab and unsaved in the next until a reload (Suyash keeps several
- * jeerag tabs open; this is the desync he reported). The browser fires a
- * `storage` event in every OTHER tab when one tab writes, so on a write
- * to the current scope's key: drop this tab's cache AND its memory
- * fallback (an emptied envelope must not be resurrected from memory),
- * then emit — every mounted surface re-reads the one stored envelope.
- * Exported so tests can drive it with a synthetic event.
+ * jeerag tabs open; this is the desync he reported). Two wake-ups, one
+ * shared refresh:
+ *  - the browser fires a `storage` event in every OTHER tab when one
+ *    tab writes the envelope;
+ *  - a tab that becomes visible / focused re-reads too, so the surface
+ *    is already correct at the moment the student looks at it, even on
+ *    a browser that delivers the event late.
+ * The refresh drops this tab's cache AND its memory fallback (an
+ * emptied envelope must not be resurrected from memory) — but only when
+ * the stored envelope is readable or the key is gone entirely; an
+ * unreadable value keeps the local copies rather than wiping them.
+ * The event handler is exported so tests can drive it directly.
  */
-export function handleNotebookStorageEvent(e: { key: string | null }): void {
-  if (e.key !== null && e.key !== scopeKey()) return
+export function refreshNotebookFromStorage(): void {
+  let raw: string | null = null
+  try {
+    raw = storage()?.getItem(scopeKey()) ?? null
+  } catch {
+    raw = null
+  }
+  if (raw !== null && parseEnvelope(raw) === null) return
   cachedItems = undefined
   memory.delete(accountScope)
   emit()
+}
+
+export function handleNotebookStorageEvent(e: { key: string | null }): void {
+  if (e.key !== null && e.key !== scopeKey()) return
+  refreshNotebookFromStorage()
 }
 
 if (
@@ -266,6 +283,12 @@ if (
   typeof window.addEventListener === 'function'
 ) {
   window.addEventListener('storage', handleNotebookStorageEvent)
+  window.addEventListener('focus', refreshNotebookFromStorage)
+  if (typeof document !== 'undefined') {
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) refreshNotebookFromStorage()
+    })
+  }
 }
 
 /** Clears the CURRENT account's notebook only; other accounts are untouched. */

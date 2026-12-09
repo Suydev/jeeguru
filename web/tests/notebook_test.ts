@@ -166,6 +166,16 @@ check('storage events for other keys and scopes are ignored', () => {
   clearNotebook()
 })
 
+check('an unreadable stored envelope never wipes the local copy', () => {
+  toggleBookmark(q('xt3'))
+  // A corrupt write lands in storage (not through the store): the
+  // refresh must keep this tab's good copy instead of emptying it.
+  localStorage.setItem(notebookStorageKey(), '{not an envelope')
+  handleNotebookStorageEvent({ key: notebookStorageKey() })
+  assert.equal(isBookmarked('question:xt3'), true)
+  clearNotebook()
+})
+
 check('chapter notebooks are derived and grouped by subject', () => {
   toggleBookmark(q('g1', 'Electrostatics', 'Physics'))
   toggleBookmark(q('g2', 'Electrostatics', 'Physics'))
