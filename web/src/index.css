@@ -383,12 +383,16 @@
    notices them.
    The material has three layers, like Apple's: a translucent surface
    colour from the app's own tokens; light BENDING at the rim (the SVG
-   displacement filter #jeerag-liquid-glass in index.html warps the
-   backdrop near the edge the way a real glass edge bends light, while
-   the middle stays calm); and a specular edge — a bright hairline along
-   the top where the light catches, a soft inner shade at the bottom.
-   The displacement map is a still picture and the filter never changes,
-   so the effect costs one small backdrop pass, not per-frame work.
+   displacement filters in index.html warp the backdrop near the edge
+   the way a real glass edge bends light, while the middle stays calm);
+   and a specular edge — a bright hairline along the top where the
+   light catches, a soft inner shade at the bottom. The displacement
+   maps are baked from the signed-distance field of the pill shape
+   itself (the approach of the MIT-licensed hyalite, shuding and
+   rdev liquid-glass recreations), one for the standard pill and one
+   for the viewer's wider bar, so the bend follows each element's own
+   rim. The maps are still pictures and the filters never change, so
+   the effect costs one small backdrop pass, not per-frame work.
    Browsers that cannot do an SVG-filter backdrop keep the flat blur
    glass (the first declaration stands). The -strong variant carries
    more of the surface colour: it floats over the bright scanned page,
@@ -415,6 +419,14 @@
   .glass-surface-strong {
     -webkit-backdrop-filter: url("#jeerag-liquid-glass") blur(2px) saturate(1.5);
     backdrop-filter: url("#jeerag-liquid-glass") blur(2px) saturate(1.5);
+  }
+
+  /* The page viewer's wider floating bars carry this modifier: their
+     lens map is baked for the bar's own proportions, so the rim bend
+     stays even instead of stretching the pill map sideways. */
+  .glass-shape-lg {
+    -webkit-backdrop-filter: url("#jeerag-liquid-glass-lg") blur(2px) saturate(1.5);
+    backdrop-filter: url("#jeerag-liquid-glass-lg") blur(2px) saturate(1.5);
   }
 }
 

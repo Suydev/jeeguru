@@ -317,7 +317,7 @@ function ZoomStage({
         initial={{ opacity: 0, scale: 0.92 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.15, ease: EASE_OUT_EXPO }}
-        className="glass-surface-strong absolute top-3 right-3 flex gap-1 rounded-full p-1"
+        className="glass-surface-strong glass-shape-lg absolute top-3 right-3 flex gap-1 rounded-full p-1"
       >
         <Button
           type="button"
@@ -647,7 +647,7 @@ function ViewerBody({
           initial={{ opacity: 0, x: '-50%', y: 12 }}
           animate={{ opacity: 1, x: '-50%', y: 0 }}
           transition={{ duration: 0.24, ease: EASE_SHEET }}
-          className="glass-surface-strong absolute bottom-3 left-1/2 z-10 flex items-center gap-0.5 rounded-full p-1"
+          className="glass-surface-strong glass-shape-lg absolute bottom-3 left-1/2 z-10 flex items-center gap-0.5 rounded-full p-1"
         >
           <Button
             type="button"
