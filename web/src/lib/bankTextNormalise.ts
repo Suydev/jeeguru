@@ -684,6 +684,28 @@ export function normaliseBankText(text: string): string {
 }
 
 /**
+ * Plain-text sibling of the stylesheet rule in normaliseBankText, for
+ * EXCERPTS: card previews and other short plain-text slices of a stem
+ * (Notebook rows, Doubt Deck saves). The server's stem_text no longer carries
+ * code blocks (jeerag/pyq_bank.py strips them at ingest), but excerpts saved
+ * earlier — and any excerpt cut from a longer text — can still hold one, and
+ * an excerpt's 280/300-char cap usually cuts the block BEFORE its closing
+ * tag, so an unclosed opener is removed through the end of the text. Closed
+ * blocks go first (raw and entity-escaped forms), then any trailing opener.
+ * Only <style>/<script> are touched; every other character is preserved.
+ */
+export function stripBankCodeBlocks(text: string): string {
+  if (!text) return text
+  return text
+    .replace(/<(style|script)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '')
+    .replace(/&lt;(style|script)\b[^&]*?&gt;[\s\S]*?&lt;\/\1\s*&gt;/gi, '')
+    // Any opener still standing is unclosed (its block was cut by the
+    // excerpt cap, possibly mid-tag): remove it through the end.
+    .replace(/<(style|script)\b[\s\S]*$/i, '')
+    .replace(/&lt;(style|script)\b[\s\S]*$/i, '')
+}
+
+/**
  * Post-HTML step: convert remaining balanced inline dollar spans to parenthesis
  * delimiters. Run AFTER HTML tag stripping so it does not interfere with the
  * sup/sub regex in htmlToMarkdownText. The bracket delimiter closes next to a

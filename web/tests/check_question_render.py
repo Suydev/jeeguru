@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
 """Question-rendering gate — the pin for the recurring raw/cut-off maths bug.
 
-Three layers, cheapest first:
+Layers, cheapest first:
 1. bank_normalise_test.ts — the stored-text repair rules, including the
    2026-12-09 screenshot question's served stem (shredded <style> block,
    <br> inside maths spans).
 2. question_render_test.ts — the same records through span extraction:
    every formula lifts out valid, no raw TeX signature left in prose.
-3. render_audit.py in a real browser over the pinned battery's own paper
+3. bank_excerpt_test.ts + pyq_text_extract_test.py — the EXCERPT path
+   (2026-12-10 Notebook raw-CSS bug): stem_text extraction and the client
+   excerpt cleaner must never let a <style>/<script> block's contents
+   through as prose, while the match table survives.
+4. render_audit.py in a real browser over the pinned battery's own paper
    files: no raw LaTeX visible, no horizontal cut-off at 390px, no
    missing-content flag. (rendered_empty is excused only for segments
    whose source is an image — the audit reads text, an image-only option
@@ -46,9 +50,11 @@ BATTERY = [
     "ml8t8kps",  # brace leak + maths options (Limits)
     "mnswhxjz",  # brace leak (Hyperbola)
     "ml7qknyw",  # image-only options (Electrochemistry plots)
+    "jaoe38c1lsf1p9jn",  # <style> + table (EMI match) — CSS printed on Notebook cards, 2026-12-10
 ]
 
-NODE_TESTS = ["bank_normalise_test.ts", "question_render_test.ts"]
+NODE_TESTS = ["bank_normalise_test.ts", "question_render_test.ts", "bank_excerpt_test.ts"]
+PYTHON_TESTS = ["pyq_text_extract_test.py"]
 
 
 def run_node_tests() -> bool:
@@ -57,6 +63,20 @@ def run_node_tests() -> bool:
         proc = subprocess.run(
             ["node", "--no-warnings", str(WEB / "tests" / name)],
             cwd=str(ROOT), capture_output=True, text=True, timeout=180,
+        )
+        sys.stdout.write(proc.stdout)
+        sys.stdout.write(proc.stderr)
+        print(f"{name}:", "PASS" if proc.returncode == 0 else "FAIL")
+        ok = ok and proc.returncode == 0
+    return ok
+
+
+def run_python_tests() -> bool:
+    ok = True
+    for name in PYTHON_TESTS:
+        proc = subprocess.run(
+            [sys.executable, str(WEB / "tests" / name)],
+            cwd=str(ROOT), capture_output=True, text=True, timeout=600,
         )
         sys.stdout.write(proc.stdout)
         sys.stdout.write(proc.stderr)
@@ -158,6 +178,7 @@ def run_browser_gate() -> bool:
 
 def main() -> int:
     ok = run_node_tests()
+    ok = run_python_tests() and ok
     ok = run_browser_gate() and ok
     print("CHECK:", "PASS" if ok else "FAIL")
     return 0 if ok else 1

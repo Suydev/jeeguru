@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react'
 
+import { stripBankCodeBlocks } from './bankTextNormalise.ts'
 import type { NotebookItem, NotebookItemInput } from '@/lib/notebookTypes'
 
 /**
@@ -107,11 +108,23 @@ function parseEnvelope(raw: string | null): Envelope | null {
   if (!raw) return null
   try {
     const value = JSON.parse(raw) as Envelope
-    return value?.version === NOTEBOOK_VERSION &&
-      Array.isArray(value.items) &&
-      value.items.every(validItem)
-      ? value
-      : null
+    if (
+      value?.version !== NOTEBOOK_VERSION ||
+      !Array.isArray(value.items) ||
+      !value.items.every(validItem)
+    ) {
+      return null
+    }
+    // Heal previews saved before the stem_text code-block fix (2026-12-10):
+    // a stored preview can still carry a <style> block's CSS as prose. The
+    // cleaned value is what every later write persists, so this runs once.
+    return {
+      ...value,
+      items: value.items.map((item) => ({
+        ...item,
+        preview: stripBankCodeBlocks(item.preview),
+      })),
+    }
   } catch {
     return null
   }

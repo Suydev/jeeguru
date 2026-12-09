@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 
 import { fetchTopics, type PyqDrillRow, type TopicRow } from '@/lib/api'
+import { stripBankCodeBlocks } from '@/lib/bankTextNormalise'
 import type { NotebookItemInput } from '@/lib/notebookTypes'
 import { chapterNameFromFile } from '@/lib/notebookViews'
 
@@ -79,7 +80,7 @@ export function questionNotebookItem(
     subject: q.subject || 'PYQ',
     chapter: q.chapter || q.topic || 'Previous-year questions',
     title: identity || q.chapter || 'Previous-year question',
-    preview: (q.stemText ?? '').slice(0, 280),
+    preview: stripBankCodeBlocks(q.stemText ?? '').slice(0, 280),
     qid: q.qid,
   }
 }

@@ -26,6 +26,14 @@ DEFAULT_BANK_DIR = ROOT / "pyq-bank"
 _IMG_RE = re.compile(r"<img\b[^>]*>", re.I | re.S)
 _BREAK_RE = re.compile(r"<(?:br\s*/?|/p|/div|/li)>\s*", re.I)
 _TAG_RE = re.compile(r"<[^>]+>", re.S)
+# <script>/<style> blocks are code, never question content — remove them WITH
+# their contents wherever HTML is sanitised or turned into text. Two forms
+# exist in the pipeline: the raw block in bank source (TableGenerator match
+# tables carry one), and the entity-escaped block the display sanitizer used
+# to emit as inert text (&lt;style&gt;…&lt;/style&gt;), whose CSS body then
+# survived naive tag-stripping as visible prose in stem_text.
+_CODE_BLOCK_RE = re.compile(r"<(script|style)\b[^>]*>.*?</\1\s*>", re.S | re.I)
+_CODE_BLOCK_ESCAPED_RE = re.compile(r"&lt;(script|style)\b.*?&gt;.*?&lt;/\1\s*&gt;", re.S | re.I)
 _SPACE_RE = re.compile(r"[ \t\f\v]+")
 _TOKEN_RE = re.compile(r"[a-z0-9]+", re.I)
 # Canonical bank diagram ref is img/<id>.webp (Round 0 contract §5). ~150 source
@@ -138,9 +146,12 @@ def sanitize_display_html(value: str | None, location: str = "") -> tuple[str, l
     """Keep the bank's display HTML subset and canonical image refs only."""
     parser = _DisplaySanitizer()
     try:
+        # Drop <script>/<style> blocks whole first: their contents are code,
+        # and the stray-"<" escape below would otherwise turn the block into
+        # inert *visible* text that leaks into excerpts and the full render.
         # Escape every "<" that does not open/close an allowed tag. Bank maths such as
         # "0<A,B,C<\\frac" otherwise reads as an unterminated tag and HTMLParser drops it.
-        parser.feed(_STRAY_LT_RE.sub("&lt;", value or ""))
+        parser.feed(_STRAY_LT_RE.sub("&lt;", _CODE_BLOCK_RE.sub("", value or "")))
         parser.close()
     except Exception:
         # HTMLParser is forgiving, but in the worst case preserve text only.
@@ -247,6 +258,10 @@ def drill_payload(row: sqlite3.Row | dict[str, Any]) -> dict[str, Any]:
 def html_to_text(value: str | None) -> str:
     """Turn the bank's small HTML subset into readable text, preserving LaTeX."""
     value = value or ""
+    # Code blocks out first, contents included — a tag-strip alone leaves the
+    # CSS/JS body behind as prose (the Notebook raw-CSS bug, 2026-12-10).
+    value = _CODE_BLOCK_RE.sub("", value)
+    value = _CODE_BLOCK_ESCAPED_RE.sub("", value)
     value = _BREAK_RE.sub("\n", value)
     value = _TAG_RE.sub("", value)
     value = html.unescape(value).replace("\xa0", " ")

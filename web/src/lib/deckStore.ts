@@ -9,6 +9,7 @@ import type {
   SaveCardInput,
   SaveResult,
 } from '@/lib/deckTypes'
+import { stripBankCodeBlocks } from '@/lib/bankTextNormalise'
 import {
   pullCollection,
   pushCollection,
@@ -525,7 +526,7 @@ export interface PyqSaveInput {
 /** Legacy PYQ payload: 300-char stem, fallback sentence without a solution. */
 export function pyqPayload(input: PyqSaveInput): SaveCardInput {
   return {
-    question: input.stem.slice(0, PYQ_STEM_CAP),
+    question: stripBankCodeBlocks(input.stem).slice(0, PYQ_STEM_CAP),
     answer: input.solution?.trim() ? input.solution : PYQ_NO_SOLUTION,
     file: input.file ?? null,
     page: input.page ?? null,
