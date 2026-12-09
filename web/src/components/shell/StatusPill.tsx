@@ -1,83 +1,101 @@
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 
 /**
- * Floating glass status pill. While the teacher works, this small capsule
- * floats above the composer carrying the jeerag mark and a 3–4 word brief
- * of the current real stage (see lib/statusBrief — briefs come only from
- * real backend stage events, never timers).
+ * Glass status pill, docked in its own reserved band. While the teacher
+ * works, this small capsule sits in a band of real layout space between
+ * the thread and the composer (the band opens and closes with the pill),
+ * carrying the jeerag mark and a 3–4 word brief of the current real stage
+ * (see lib/statusBrief — briefs come only from real backend stage events,
+ * never timers).
+ *
+ * The band is in normal flow, so thread content can never pass beneath
+ * the pill: the answer's last line stays fully readable while the stages
+ * tick over — the pill used to float over the thread's bottom edge and
+ * could cover the very line the student was waiting for.
  *
  * The glass is the app's shared Liquid Glass material
  * (.glass-surface-strong in index.css): a tinted surface colour from
- * jeerag's tokens plus real edge refraction, so thread content scrolling
- * behind it bends through the pill's rim while the solid text-1 label on
- * top stays readable over any background — text, diagrams, either
- * theme. It is non-interactive: pointer-events-none, so it never takes
- * a tap meant for the thread.
+ * jeerag's tokens plus real edge refraction, with the solid text-1 label
+ * on top staying readable in either theme. It is non-interactive:
+ * pointer-events-none, so it never takes a tap meant for the thread.
  */
 export function StatusPill({ brief }: { brief: string | null }) {
   const reduce = useReducedMotion() === true
   return (
     <div
       aria-live="polite"
-      className="pointer-events-none relative z-40 h-0 flex-none"
+      className="pointer-events-none relative z-40 flex-none"
     >
-      <AnimatePresence>
+      <AnimatePresence initial={false}>
         {brief && (
           <motion.div
-            key="status-pill"
-            role="status"
-            data-testid="status-pill"
-            layout={!reduce}
-            initial={
-              reduce
-                ? { opacity: 0, x: '-50%' }
-                : { opacity: 0, x: '-50%', y: 6, scale: 0.97 }
-            }
-            animate={
-              reduce
-                ? { opacity: 1, x: '-50%' }
-                : { opacity: 1, x: '-50%', y: 0, scale: 1 }
-            }
-            exit={
-              reduce
-                ? { opacity: 0, x: '-50%' }
-                : { opacity: 0, x: '-50%', y: 4, scale: 0.98 }
-            }
+            key="status-pill-band"
+            initial={{ height: 0 }}
+            animate={{ height: 48 }}
+            exit={{ height: 0 }}
             transition={{
-              duration: reduce ? 0.12 : 0.2,
+              duration: reduce ? 0.12 : 0.22,
               // Motion easing mirroring the app's --ease-out-expo token
               // (cubic-bezier(0.16, 1, 0.3, 1)) — the same settle curve
-              // the dialogs use, so the pill moves like the rest of the app.
+              // the dialogs use, so the band moves like the rest of the app.
               ease: [0.16, 1, 0.3, 1],
             }}
-            className="glass-surface-strong absolute bottom-3 left-1/2 flex h-9 max-w-[calc(100vw-2rem)] items-center gap-2 rounded-[999px] px-3.5 whitespace-nowrap"
+            className="overflow-hidden"
           >
-            <span
-              aria-hidden
-              className="size-1.5 flex-none rounded-[999px] bg-highlight"
-            />
-            <span className="flex-none text-ui font-semibold tracking-tight text-foreground">
-              jeerag
-            </span>
-            <span aria-hidden className="h-3.5 w-px flex-none bg-border-strong" />
-            <span className="block min-w-0 overflow-hidden">
-              <AnimatePresence mode="popLayout" initial={false}>
-                <motion.span
-                  key={brief}
-                  initial={reduce ? { opacity: 0 } : { opacity: 0, y: 5 }}
-                  animate={reduce ? { opacity: 1 } : { opacity: 1, y: 0 }}
-                  exit={reduce ? { opacity: 0 } : { opacity: 0, y: -5 }}
-                  transition={{
-                    duration: reduce ? 0.1 : 0.16,
-                    // Same --ease-out-expo curve as the pill itself.
-                    ease: [0.16, 1, 0.3, 1],
-                  }}
-                  className="flex items-center"
-                >
-                  <span className="truncate text-ui text-ink-2">{brief}</span>
-                </motion.span>
-              </AnimatePresence>
-            </span>
+            <div className="flex h-12 items-center justify-center">
+              <motion.div
+                role="status"
+                data-testid="status-pill"
+                layout={!reduce}
+                initial={
+                  reduce ? { opacity: 0 } : { opacity: 0, y: 6, scale: 0.97 }
+                }
+                animate={
+                  reduce ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }
+                }
+                exit={
+                  reduce ? { opacity: 0 } : { opacity: 0, y: 4, scale: 0.98 }
+                }
+                transition={{
+                  duration: reduce ? 0.12 : 0.2,
+                  // Same --ease-out-expo curve as the band itself.
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                className="glass-surface-strong flex h-9 max-w-[calc(100vw-2rem)] items-center gap-2 rounded-[999px] px-3.5 whitespace-nowrap"
+              >
+                <span
+                  aria-hidden
+                  className="size-1.5 flex-none rounded-[999px] bg-highlight"
+                />
+                <span className="flex-none text-ui font-semibold tracking-tight text-foreground">
+                  jeerag
+                </span>
+                <span
+                  aria-hidden
+                  className="h-3.5 w-px flex-none bg-border-strong"
+                />
+                <span className="block min-w-0 overflow-hidden">
+                  <AnimatePresence mode="popLayout" initial={false}>
+                    <motion.span
+                      key={brief}
+                      initial={reduce ? { opacity: 0 } : { opacity: 0, y: 5 }}
+                      animate={reduce ? { opacity: 1 } : { opacity: 1, y: 0 }}
+                      exit={reduce ? { opacity: 0 } : { opacity: 0, y: -5 }}
+                      transition={{
+                        duration: reduce ? 0.1 : 0.16,
+                        // Same --ease-out-expo curve as the pill itself.
+                        ease: [0.16, 1, 0.3, 1],
+                      }}
+                      className="flex items-center"
+                    >
+                      <span className="truncate text-ui text-ink-2">
+                        {brief}
+                      </span>
+                    </motion.span>
+                  </AnimatePresence>
+                </span>
+              </motion.div>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
