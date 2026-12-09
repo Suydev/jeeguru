@@ -12,7 +12,7 @@ import {
   setNotebookItemNote,
   toggleBookmark,
 } from '../src/lib/notebookStore.ts'
-import { buildNotebookGroups, chapterNameFromFile, findNotebook } from '../src/lib/notebookViews.ts'
+import { buildNotebookGroups, chapterNameFromFile, findNotebook, NOTEBOOK_SORTS } from '../src/lib/notebookViews.ts'
 import type { NotebookItemInput } from '../src/lib/notebookTypes.ts'
 
 // Node has no DOM storage: a minimal in-memory localStorage lets the
@@ -137,14 +137,27 @@ check('chapter notebooks are derived and grouped by subject', () => {
   assert.equal(hit?.items[0]?.sourceKey, 'question:g1')
 })
 
-check('sorts match Quizrr\u2019s notebook sorts', () => {
-  const items = listNotebookItems()
+check('notebook sorts: most items first, newest first, A to Z', () => {
+  // The fixture items were bookmarked inside one millisecond, so their
+  // createdAt stamps tie; give Thermodynamics a plainly later stamp so the
+  // 'newest' order is exercised deterministically instead of by the clock.
+  // (The store caches items in memory, so patch the list, not the envelope.)
+  const items = listNotebookItems().map((i) =>
+    i.sourceKey === 'question:g3'
+      ? { ...i, createdAt: '2027-01-01T00:00:00.000Z' }
+      : i,
+  )
+  assert.deepEqual(
+    NOTEBOOK_SORTS.map((s) => s.value),
+    ['count-desc', 'newest', 'az'],
+  )
+  const byCount = buildNotebookGroups(items, 'count-desc')[0]!
+  assert.equal(byCount.notebooks[0]?.chapter, 'Electrostatics')
+  assert.equal(byCount.notebooks[0]?.count, 2)
+  const newest = buildNotebookGroups(items, 'newest')[0]!
+  assert.equal(newest.notebooks[0]?.chapter, 'Thermodynamics')
   const az = buildNotebookGroups(items, 'az')[0]!
   assert.deepEqual(az.notebooks.map((n) => n.chapter), ['Electrostatics', 'Thermodynamics'])
-  const za = buildNotebookGroups(items, 'za')[0]!
-  assert.deepEqual(za.notebooks.map((n) => n.chapter), ['Thermodynamics', 'Electrostatics'])
-  const asc = buildNotebookGroups(items, 'count-asc')[0]!
-  assert.equal(asc.notebooks[0]?.count, 1)
 })
 
 check('search finds notebooks by chapter and by item text', () => {

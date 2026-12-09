@@ -3,6 +3,8 @@ import {
   ArrowLeft,
   BookOpen,
   Bookmark,
+  Check,
+  ChevronDown,
   ChevronRight,
   FileText,
   HelpCircle,
@@ -14,6 +16,12 @@ import {
 } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
 import {
   Sheet,
   SheetContent,
@@ -81,6 +89,8 @@ export function NotebookPanel({
     [items, sort, query],
   )
   const opened = openKey ? findNotebook(groups, openKey) : null
+  const currentSort =
+    NOTEBOOK_SORTS.find((s) => s.value === sort) ?? NOTEBOOK_SORTS[0]!
 
   const openItem = (item: NotebookItem) => {
     setOpenKey(null)
@@ -137,33 +147,62 @@ export function NotebookPanel({
           />
         ) : (
           <>
-            <div className="flex items-center gap-2 border-b border-border px-5 py-3">
-              <label className="relative min-w-0 flex-1">
-                <Search
-                  className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-ink-2"
-                  aria-hidden
-                />
-                <input
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search Notebook"
-                  aria-label="Search Notebook"
-                  className="h-10 w-full rounded-lg border border-input bg-raised pl-9 pr-3 text-ui outline-none placeholder:text-ink-2 focus-visible:ring-2 focus-visible:ring-ring"
-                />
-              </label>
-              <select
-                value={sort}
-                onChange={(e) => setSort(e.target.value as NotebookSort)}
-                aria-label="Sort notebooks"
-                className="h-10 w-36 shrink-0 rounded-lg border border-input bg-raised px-2 text-meta outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                {NOTEBOOK_SORTS.map((s) => (
-                  <option key={s.value} value={s.value}>
-                    {s.label}
-                  </option>
-                ))}
-              </select>
-            </div>
+            {items.length > 0 ? (
+              <div className="flex items-center gap-2 border-b border-border px-5 py-3">
+                <label className="relative min-w-0 flex-1">
+                  <Search
+                    className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-ink-2"
+                    aria-hidden
+                  />
+                  <input
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                    placeholder="Search Notebook"
+                    aria-label="Search Notebook"
+                    className="h-10 w-full rounded-lg border border-input bg-raised pl-9 pr-3 text-ui outline-none placeholder:text-ink-2 focus-visible:ring-2 focus-visible:ring-ring"
+                  />
+                </label>
+                <DropdownMenu>
+                  <DropdownMenuTrigger
+                    render={
+                      <Button
+                        type="button"
+                        variant="outline"
+                        aria-label={`Sort notebooks: ${currentSort.label}`}
+                        className="h-10 w-36 shrink-0 justify-between bg-raised px-3 text-meta font-normal"
+                      />
+                    }
+                  >
+                    <span className="truncate">{currentSort.label}</span>
+                    <ChevronDown className="text-ink-2" aria-hidden />
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end">
+                    {NOTEBOOK_SORTS.map((s) => {
+                      const active = s.value === sort
+                      return (
+                        <DropdownMenuItem
+                          key={s.value}
+                          onClick={() => setSort(s.value)}
+                          aria-current={active || undefined}
+                        >
+                          <span
+                            className={cn(
+                              'min-w-0 flex-1 truncate',
+                              active && 'font-semibold',
+                            )}
+                          >
+                            {s.label}
+                          </span>
+                          {active ? (
+                            <Check className="text-highlight" aria-hidden />
+                          ) : null}
+                        </DropdownMenuItem>
+                      )
+                    })}
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              </div>
+            ) : null}
 
             <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4">
               {items.length === 0 ? (
