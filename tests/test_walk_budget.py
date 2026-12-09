@@ -41,7 +41,9 @@ class GenerateBudgetTests(unittest.TestCase):
         self.assertEqual(len(w['steps']), 4)
         self.assertEqual(len(calls), 3)
         self.assertLess(calls[1][0], calls[0][0])
-        self.assertEqual((calls[0][1], calls[1][1], calls[2][1]), (1800, 1800, 4096))
+        self.assertEqual((calls[0][1], calls[1][1], calls[2][1]),
+                         (walk.WALK_CHUNK1_TOKENS, walk.WALK_CHUNK1_TOKENS,
+                          walk.WALK_CHUNK2_TOKENS))
         for _, _, cfg in calls:
             self.assertEqual(cfg['llm_retries'], 0)
             self.assertTrue(cfg['llm_no_complete_fallback'])

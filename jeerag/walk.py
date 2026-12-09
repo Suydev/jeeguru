@@ -342,13 +342,24 @@ def normalise_walk(raw,question,passages,diagrams,walk_id,attempt=None):
     if alts: walk['alternateSolutions']=alts[:3]
     return walk
 
+# Generation budgets, sized for reasoning-heavy models: a chunk capped
+# at 1800 tokens came back EMPTY on meta/muse-ember-1.1:free (the budget
+# was spent on hidden reasoning before any walk JSON existed). The
+# evidenced working scale from the OpenRouter proofs is chunk1 8000 /
+# chunk2 12000 / full 16384. Config keys still override every value. A
+# cap is a ceiling, not a target — a model that finishes early stops.
+WALK_FULL_TOKENS = 16384
+WALK_RETRY_TOKENS = 8000
+WALK_CHUNK1_TOKENS = 8000
+WALK_CHUNK2_TOKENS = 12000
+
 def _walk_tokens(cfg):
-    try: return int(cfg.get('llm_walk_max_tokens') or cfg.get('llm_max_tokens') or 6144)
-    except (TypeError,ValueError): return 6144
+    try: return int(cfg.get('llm_walk_max_tokens') or cfg.get('llm_max_tokens') or WALK_FULL_TOKENS)
+    except (TypeError,ValueError): return WALK_FULL_TOKENS
 
 def _retry_walk_tokens(cfg):
-    try: return int(cfg.get('llm_walk_retry_max_tokens') or min(_walk_tokens(cfg),4096))
-    except (TypeError,ValueError): return 4096
+    try: return int(cfg.get('llm_walk_retry_max_tokens') or min(_walk_tokens(cfg),WALK_RETRY_TOKENS))
+    except (TypeError,ValueError): return WALK_RETRY_TOKENS
 
 def _walk_llm_cfg(cfg):
     """Bounded provider budget for the walk path only (B); the answer path never sees these keys.
@@ -534,8 +545,8 @@ def _generate_chunked(llm,question,answer,passages,diagrams,cfg,walk_id,attempt,
     own plan. A failed chunk retries alone on the diet plan instead of
     re-running a whole-lesson generation — unless the total walk budget
     is already spent (the P4 rule binds inside the strategy too)."""
-    cap1=_chunk_tokens(cfg,'llm_walk_chunk1_tokens',1800)
-    cap2=_chunk_tokens(cfg,'llm_walk_chunk2_tokens',4096)
+    cap1=_chunk_tokens(cfg,'llm_walk_chunk1_tokens',WALK_CHUNK1_TOKENS)
+    cap2=_chunk_tokens(cfg,'llm_walk_chunk2_tokens',WALK_CHUNK2_TOKENS)
     part1=None; steps1=[]; last=None
     for plan_no,plan in enumerate(WALK_PLANS):
         if plan_no and deadline is not None and _clock()>=deadline: break

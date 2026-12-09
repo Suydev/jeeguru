@@ -234,7 +234,7 @@ class P4WalkDeadlineTests(unittest.TestCase):
             str(raised.exception), "The walk could not be generated this time.")
         # One chunk-1 attempt at the chunk cap; the spent budget
         # suppresses its diet retry and every later strategy (P4).
-        self.assertEqual(calls, [1800])
+        self.assertEqual(calls, [walk.WALK_CHUNK1_TOKENS])
 
     def test_reduced_retry_runs_when_budget_remains(self):
         now = [200.0]
@@ -257,7 +257,9 @@ class P4WalkDeadlineTests(unittest.TestCase):
         # remains and succeeds, part 2 completes the walk (the stub
         # answers both parts with the same two-step payload).
         self.assertEqual(len(result["steps"]), 4)
-        self.assertEqual(calls, [1800, 1800, 4096])
+        self.assertEqual(calls, [walk.WALK_CHUNK1_TOKENS,
+                                 walk.WALK_CHUNK1_TOKENS,
+                                 walk.WALK_CHUNK2_TOKENS])
 
 
 if __name__ == "__main__":

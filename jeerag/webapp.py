@@ -544,6 +544,17 @@ def retrieve_for_question(question: str, cfg: dict | None = None):
         return hits, retrieve.diagrams_for(hits), "basic_bm25", 1
 
 
+# Output budget for the agent path's small calls (the planner's chat
+# callable default and the follow-up rewrite below). Sized for
+# reasoning-heavy models: a small cap is consumed entirely by hidden
+# reasoning and the call returns EMPTY — at 400/220 the agent silently
+# died on meta/muse-ember-1.1:free (the planner raised, the caller
+# caught it, every ask fell back with no error anywhere). 8000 is the
+# evidenced working scale. A cap is a ceiling, not a target — a model
+# that finishes early simply stops.
+_AGENT_MAX_TOKENS = 8000
+
+
 def _agent_chat(cfg: dict):
     """Blocking chat callable for the agent loop (plan / re-plan turns)."""
     if cfg.get("_byo"):
@@ -553,7 +564,7 @@ def _agent_chat(cfg: dict):
         from jeerag.llm.manager import llm_manager
         mgr = llm_manager(cfg)
 
-    def chat(messages, temperature=0.0, max_tokens=400):
+    def chat(messages, temperature=0.0, max_tokens=_AGENT_MAX_TOKENS):
         return "".join(mgr.chat(messages, temperature, max_tokens)).strip()
 
     return chat
@@ -664,7 +675,7 @@ def _effective_question(question: str, history, cfg: dict,
                 "content": _FOLLOWUP_REWRITE_PROMPT.format(
                     prev_q=prev_q[:500], prev_a=prev_a[:1200],
                     question=question[:500]),
-            }], 0.0, 220)
+            }], 0.0, _AGENT_MAX_TOKENS)
             rewritten = (raw or "").strip().strip('"').split("\n")[0].strip()
             if rewritten and len(rewritten) <= 700:
                 if rewritten.lower() == question.strip().lower():

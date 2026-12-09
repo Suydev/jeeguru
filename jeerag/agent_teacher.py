@@ -38,6 +38,15 @@ from . import advanced_retrieve, retrieve, tools
 
 MAX_TOOL_ROUNDS = 3
 MAX_RESEARCHES = 2
+# Output budget for the plan / re-plan calls. These calls must return a
+# complete JSON plan; on reasoning-heavy models a small cap is spent
+# entirely on hidden reasoning and the call returns EMPTY — which used to
+# kill the agent silently (run_agent caught it and the ask fell back to
+# the plain path, no error anywhere). 8000 is the evidenced scale: the
+# same planner call that failed at 400 returned a clean plan at 8000 on
+# meta/muse-ember-1.1:free. A cap is a ceiling, not a target — a model
+# that finishes early simply stops.
+PLAN_MAX_TOKENS = 8000
 AGENT_TOOLS = ("search_notes", "search_pyq_bank", "find_similar_pyqs",
                "make_practice_set", "make_twin",
                "open_page", "open_page_image",
@@ -488,7 +497,7 @@ def run_agent(question: str, cfg: dict, chat, on_event=None,
 
     try:
         raw = chat([{"role": "user", "content": PLAN_PROMPT.format(
-            question=question[:500], max_steps=MAX_TOOL_ROUNDS)}], 0.0, 400)
+            question=question[:500], max_steps=MAX_TOOL_ROUNDS)}], 0.0, PLAN_MAX_TOKENS)
     except Exception:
         return None
     plan = _parse_plan(raw or "", MAX_TOOL_ROUNDS) or _fallback_plan(question)
@@ -515,7 +524,7 @@ def run_agent(question: str, cfg: dict, chat, on_event=None,
                 question=question[:500], tried="; ".join(state["tried"])[:400],
                 label=verdict["label"],
                 synonyms=", ".join(synonyms) or "(no close chapter match)",
-                max_steps=MAX_TOOL_ROUNDS - state["rounds"])}], 0.3, 400)
+                max_steps=MAX_TOOL_ROUNDS - state["rounds"])}], 0.3, PLAN_MAX_TOKENS)
         except Exception:
             break
         replan = _parse_plan(raw or "", MAX_TOOL_ROUNDS - state["rounds"])
