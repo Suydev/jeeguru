@@ -89,10 +89,12 @@ def _passage(h: dict) -> dict:
 # --- tools ------------------------------------------------------------------
 
 def _t_search_notes(query: str, k: int = 5) -> dict:
-    # Per-call gathering cap (the agent may search several times per
-    # answer; the teach prompt now takes everything gathered at full
-    # text, so a single call may bring back a real chapter's worth).
-    k = max(1, min(int(k), 12))
+    # Per-call gathering bound (the agent may search several times per
+    # answer; the teach prompt takes everything gathered at full text,
+    # so a single call may bring back a real chapter's worth). The
+    # gathered set still passes the model-derived admission gate in
+    # webapp.answer_retrieval (200-passage ceiling, window budget).
+    k = max(1, min(int(k), 48))
     try:
         from . import advanced_retrieve
         hits = advanced_retrieve.advanced_search(

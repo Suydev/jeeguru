@@ -220,7 +220,7 @@ class P4WalkDeadlineTests(unittest.TestCase):
         walk._clock = lambda: now[0]
 
         def slow_failure(messages, cfg=None, max_tokens=None):
-            calls.append(max_tokens)
+            calls.append((messages, max_tokens))
             now[0] += 11.0
             raise RuntimeError("provider timeout")
 
@@ -232,9 +232,12 @@ class P4WalkDeadlineTests(unittest.TestCase):
             )
         self.assertEqual(
             str(raised.exception), "The walk could not be generated this time.")
-        # One chunk-1 attempt at the chunk cap; the spent budget
-        # suppresses its diet retry and every later strategy (P4).
-        self.assertEqual(calls, [walk.WALK_CHUNK1_TOKENS])
+        # One chunk-1 attempt at the derived chunk budget; the spent
+        # budget suppresses its diet retry and every later strategy (P4).
+        self.assertEqual(
+            [c for _, c in calls],
+            [walk.walk_chunk1_tokens({"llm_walk_total_budget": 10},
+                                     calls[0][0])])
 
     def test_reduced_retry_runs_when_budget_remains(self):
         now = [200.0]
@@ -242,7 +245,7 @@ class P4WalkDeadlineTests(unittest.TestCase):
         walk._clock = lambda: now[0]
 
         def fail_then_succeed(messages, cfg=None, max_tokens=None):
-            calls.append(max_tokens)
+            calls.append((messages, max_tokens))
             if len(calls) == 1:
                 now[0] += 9.0
                 raise RuntimeError("provider timeout")
@@ -257,9 +260,12 @@ class P4WalkDeadlineTests(unittest.TestCase):
         # remains and succeeds, part 2 completes the walk (the stub
         # answers both parts with the same two-step payload).
         self.assertEqual(len(result["steps"]), 4)
-        self.assertEqual(calls, [walk.WALK_CHUNK1_TOKENS,
-                                 walk.WALK_CHUNK1_TOKENS,
-                                 walk.WALK_CHUNK2_TOKENS])
+        cfg = {"llm_walk_total_budget": 10}
+        self.assertEqual(
+            [c for _, c in calls],
+            [walk.walk_chunk1_tokens(cfg, calls[0][0]),
+             walk.walk_chunk1_tokens(cfg, calls[1][0]),
+             walk.walk_chunk2_tokens(cfg, calls[2][0])])
 
 
 if __name__ == "__main__":

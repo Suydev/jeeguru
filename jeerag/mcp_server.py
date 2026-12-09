@@ -273,10 +273,10 @@ def t_rag_answer(question: str, k: int = 8):
         messages = [{"role": "system", "content": sys_prompt},
                     {"role": "user", "content":
                      f"NOTES EXCERPTS:\n{ctx}\n\nQUESTION: {question}"}]
-        mt = cfg.get("llm_max_tokens")
+        from .llm import limits
+        mt = limits.output_cap(cfg, messages)
         out["answer"] = "".join(llm_manager(cfg).chat(
-            messages, float(cfg.get("llm_temperature", 0.2)),
-            int(mt) if mt else None)).strip()
+            messages, float(cfg.get("llm_temperature", 0.2)), mt)).strip()
     except Exception as e:
         # Retrieval succeeded — degrade to passages-only (like the
         # no-LLM case above) instead of surfacing a raw provider error.

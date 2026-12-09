@@ -59,7 +59,11 @@ class LLMProvider:
         self,
         messages: list[dict],
         temperature: float = 0.1,
-        max_tokens: int = 8192,
+        max_tokens: int | None = None,
     ) -> str:
-        """Non-streaming completion (default drains stream_chat)."""
+        """Non-streaming completion (default drains stream_chat).
+
+        ``max_tokens=None`` sends no cap: the provider's own maximum
+        applies (budgets are derived per call site, jeerag.llm.limits).
+        """
         return "".join(self.stream_chat(messages, temperature, max_tokens)).strip()

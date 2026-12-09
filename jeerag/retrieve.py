@@ -556,11 +556,13 @@ def diagrams_for(hits, limit=None):
     """Find diagrams only for pages supported by genuine retrieval evidence.
 
     ``limit=None`` uses the configured ceiling (``diagram_limit``,
-    default 24 — every diagram on the selected pages, up to the
-    ceiling). An explicit caller limit is honoured but never exceeds
-    the ceiling.
+    default 300 — Suyash's reading ceiling; every diagram on the
+    selected pages, up to the ceiling). An explicit caller limit is
+    honoured but never exceeds the ceiling. The admitted set is
+    further bounded by the active model's input budget in
+    jeerag.llm.limits.admit_evidence on the ask/walk paths.
     """
-    ceiling = int(config.load().get("diagram_limit", 24))
+    ceiling = int(config.load().get("diagram_limit", 300))
     limit = ceiling if limit is None else max(0, min(int(limit), ceiling))
     con = connect()
     out = []

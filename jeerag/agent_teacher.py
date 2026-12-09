@@ -39,14 +39,17 @@ from . import advanced_retrieve, retrieve, tools
 MAX_TOOL_ROUNDS = 3
 MAX_RESEARCHES = 2
 # Output budget for the plan / re-plan calls. These calls must return a
-# complete JSON plan; on reasoning-heavy models a small cap is spent
-# entirely on hidden reasoning and the call returns EMPTY — which used to
-# kill the agent silently (run_agent caught it and the ask fell back to
-# the plain path, no error anywhere). 8000 is the evidenced scale: the
-# same planner call that failed at 400 returned a clean plan at 8000 on
-# meta/muse-ember-1.1:free. A cap is a ceiling, not a target — a model
-# that finishes early simply stops.
-PLAN_MAX_TOKENS = 8000
+# complete JSON plan; on reasoning-heavy models a small fixed cap is
+# spent entirely on hidden reasoning and the call returns EMPTY — which
+# used to kill the agent silently (run_agent caught it and the ask fell
+# back to the plain path, no error anywhere). There is no fixed number
+# any more: the budget derives from the ACTIVE model's own limits via
+# jeerag.llm.limits (its stated maximum output, or the window minus
+# this call's input). A cap is a ceiling, not a target — a model that
+# finishes early simply stops.
+def plan_max_tokens(cfg, messages=None):
+    from .llm import limits
+    return limits.output_cap(cfg, messages)
 AGENT_TOOLS = ("search_notes", "search_pyq_bank", "find_similar_pyqs",
                "make_practice_set", "make_twin",
                "open_page", "open_page_image",
@@ -495,9 +498,10 @@ def run_agent(question: str, cfg: dict, chat, on_event=None,
     state = {"rounds": 0, "tried": [], "bank_tried": False,
              "pending_web": []}
 
+    plan_messages = [{"role": "user", "content": PLAN_PROMPT.format(
+        question=question[:500], max_steps=MAX_TOOL_ROUNDS)}]
     try:
-        raw = chat([{"role": "user", "content": PLAN_PROMPT.format(
-            question=question[:500], max_steps=MAX_TOOL_ROUNDS)}], 0.0, PLAN_MAX_TOKENS)
+        raw = chat(plan_messages, 0.0, plan_max_tokens(cfg, plan_messages))
     except Exception:
         return None
     plan = _parse_plan(raw or "", MAX_TOOL_ROUNDS) or _fallback_plan(question)
@@ -520,11 +524,13 @@ def run_agent(question: str, cfg: dict, chat, on_event=None,
         researches += 1
         try:
             synonyms = expand_terms(question)
-            raw = chat([{"role": "user", "content": REPLAN_PROMPT.format(
+            replan_messages = [{"role": "user", "content": REPLAN_PROMPT.format(
                 question=question[:500], tried="; ".join(state["tried"])[:400],
                 label=verdict["label"],
                 synonyms=", ".join(synonyms) or "(no close chapter match)",
-                max_steps=MAX_TOOL_ROUNDS - state["rounds"])}], 0.3, PLAN_MAX_TOKENS)
+                max_steps=MAX_TOOL_ROUNDS - state["rounds"])}]
+            raw = chat(replan_messages, 0.3,
+                       plan_max_tokens(cfg, replan_messages))
         except Exception:
             break
         replan = _parse_plan(raw or "", MAX_TOOL_ROUNDS - state["rounds"])

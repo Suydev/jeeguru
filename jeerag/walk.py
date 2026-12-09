@@ -362,24 +362,40 @@ def normalise_walk(raw,question,passages,diagrams,walk_id,attempt=None):
     if alts: walk['alternateSolutions']=alts[:3]
     return walk
 
-# Generation budgets, sized for reasoning-heavy models: a chunk capped
-# at 1800 tokens came back EMPTY on meta/muse-ember-1.1:free (the budget
-# was spent on hidden reasoning before any walk JSON existed). The
-# evidenced working scale from the OpenRouter proofs is chunk1 8000 /
-# chunk2 12000 / full 16384. Config keys still override every value. A
-# cap is a ceiling, not a target — a model that finishes early stops.
-WALK_FULL_TOKENS = 16384
-WALK_RETRY_TOKENS = 8000
-WALK_CHUNK1_TOKENS = 8000
-WALK_CHUNK2_TOKENS = 12000
+# Generation budgets derive from the ACTIVE model's own limits
+# (jeerag.llm.limits): a chunk capped at a fixed 1800 tokens came back
+# EMPTY on meta/muse-ember-1.1:free (the budget was spent on hidden
+# reasoning before any walk JSON existed), and the fixed 8000/12000/
+# 16384 scale that replaced it was still OUR number, not the model's.
+# Now every walk call — chunked, full, diet retry — takes the model's
+# own maximum output (or the window minus the call's input). A cap is
+# a ceiling, not a target — a model that finishes early stops.
+def walk_full_tokens(cfg, messages=None):
+    from .llm import limits
+    return limits.output_cap(cfg, messages)
+
+
+def walk_retry_tokens(cfg, messages=None):
+    from .llm import limits
+    return limits.output_cap(cfg, messages)
+
+
+def walk_chunk1_tokens(cfg, messages=None):
+    from .llm import limits
+    return limits.output_cap(cfg, messages)
+
+
+def walk_chunk2_tokens(cfg, messages=None):
+    from .llm import limits
+    return limits.output_cap(cfg, messages)
+
 
 def _walk_tokens(cfg):
-    try: return int(cfg.get('llm_walk_max_tokens') or cfg.get('llm_max_tokens') or WALK_FULL_TOKENS)
-    except (TypeError,ValueError): return WALK_FULL_TOKENS
+    return walk_full_tokens(cfg)
+
 
 def _retry_walk_tokens(cfg):
-    try: return int(cfg.get('llm_walk_retry_max_tokens') or min(_walk_tokens(cfg),WALK_RETRY_TOKENS))
-    except (TypeError,ValueError): return WALK_RETRY_TOKENS
+    return walk_retry_tokens(cfg)
 
 def _walk_llm_cfg(cfg):
     """Bounded provider budget for the walk path only (B); the answer path never sees these keys.
@@ -554,19 +570,13 @@ def _walk_attempt(llm,question,answer,passages,diagrams,cfg,walk_id,attempt,stud
     if parsed is None: raise _Unreadable('unreadable walk output')
     return _finish_walk(parsed,question,passages,diagrams,walk_id,attempt)
 
-def _chunk_tokens(cfg,key,default):
-    try: return int(cfg.get(key) or default)
-    except (TypeError,ValueError): return default
-
 def _generate_chunked(llm,question,answer,passages,diagrams,cfg,walk_id,attempt,student_context,complaint,on_stage,deadline=None):
     """Two-call generation (walk study §3a): part 1 is the board-ready
     chunk — opening, reading section, first steps with their gates —
-    capped small so the board can start; part 2 continues from part 1's
-    own plan. A failed chunk retries alone on the diet plan instead of
+    so the board can start; part 2 continues from part 1's own plan.
+    A failed chunk retries alone on the diet plan instead of
     re-running a whole-lesson generation — unless the total walk budget
     is already spent (the P4 rule binds inside the strategy too)."""
-    cap1=_chunk_tokens(cfg,'llm_walk_chunk1_tokens',WALK_CHUNK1_TOKENS)
-    cap2=_chunk_tokens(cfg,'llm_walk_chunk2_tokens',WALK_CHUNK2_TOKENS)
     part1=None; steps1=[]; last=None
     for plan_no,plan in enumerate(WALK_PLANS):
         if plan_no and deadline is not None and _clock()>=deadline: break
@@ -574,7 +584,7 @@ def _generate_chunked(llm,question,answer,passages,diagrams,cfg,walk_id,attempt,
             messages=build_walk_messages(question,answer,passages,diagrams,cfg,attempt,student_context,
                                          passage_limit=plan[0],passage_chars=plan[1],answer_chars=plan[2],
                                          system_prompt=WALK_CHUNK1_PROMPT,complaint=complaint)
-            parsed=_loads(_walk_complete(llm,messages,cfg,cap1))
+            parsed=_loads(_walk_complete(llm,messages,cfg,walk_chunk1_tokens(cfg,messages)))
             if parsed is None: raise _Unreadable('unreadable walk output')
             steps1,_=_clean_steps(parsed.get('steps'),diagrams)
             if not steps1: raise _TooFewSteps('part 1 produced no steps')
@@ -592,7 +602,7 @@ def _generate_chunked(llm,question,answer,passages,diagrams,cfg,walk_id,attempt,
             messages=build_chunk2_messages(question,answer,passages,diagrams,cfg,steps1,plan_titles,
                                            passage_limit=plan[0],passage_chars=plan[1],answer_chars=plan[2],
                                            complaint=complaint)
-            parsed=_loads(_walk_complete(llm,messages,cfg,cap2))
+            parsed=_loads(_walk_complete(llm,messages,cfg,walk_chunk2_tokens(cfg,messages)))
             if parsed is None: raise _Unreadable('unreadable walk output')
             steps2,_=_clean_steps(parsed.get('steps'),diagrams)
             if not steps2: raise _TooFewSteps('part 2 produced no steps')
@@ -725,13 +735,20 @@ def walk_for_request(body,cfg=None,on_stage=None):
     if on_stage: on_stage('seeing','Seeing your question…')
     kind={'notes':'notes','notes-pyq':None}.get(body.get('scope'),None)
     supplied=body.get('passages')
+    diagrams=None
     if isinstance(supplied,list) and supplied:
         if on_stage: on_stage('checking','Checking the pages this answer cited…')
         passages=[p for p in supplied if isinstance(p,dict) and p.get('file') and p.get('page')]
     else:
         if on_stage: on_stage('reading','Reading the notes pages…')
-        passages=retrieve.search(question,k=int(cfg.get('top_k',48)),kind=kind)
-    diagrams=retrieve.diagrams_for(passages)
+        passages=retrieve.search(question,k=int(cfg.get('top_k',200)),kind=kind)
+        # Retrieved evidence passes the same model-derived admission
+        # gate as the ask path (ceilings 200/300, window budget).
+        from .llm import limits as _limits
+        passages, diagrams, _adm = _limits.admit_evidence(
+            passages, retrieve.diagrams_for(passages), cfg)
+    if diagrams is None:
+        diagrams=retrieve.diagrams_for(passages)
     if not passages: raise RuntimeError('Your notes have no pages matching this question, so there is nothing to walk through.')
     # The question's real options (the bank's, supplied by the client)
     # power the deterministic last-resort gate; when the client did not

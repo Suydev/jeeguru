@@ -533,7 +533,7 @@ def retrieve_for_question(question: str, cfg: dict | None = None):
     if the advanced path fails. Returns ``(passages, diagrams, method, loops)``.
     """
     cfg = cfg or config.load()
-    top_k = int(cfg.get("top_k", 48))
+    top_k = int(cfg.get("top_k", 200))
     cache_key = _query_cache_key(question, None)
     cached = _query_cache_get(cache_key)
     if cached:
@@ -555,14 +555,16 @@ def retrieve_for_question(question: str, cfg: dict | None = None):
 
 
 # Output budget for the agent path's small calls (the planner's chat
-# callable default and the follow-up rewrite below). Sized for
-# reasoning-heavy models: a small cap is consumed entirely by hidden
-# reasoning and the call returns EMPTY — at 400/220 the agent silently
-# died on meta/muse-ember-1.1:free (the planner raised, the caller
-# caught it, every ask fell back with no error anywhere). 8000 is the
-# evidenced working scale. A cap is a ceiling, not a target — a model
-# that finishes early simply stops.
-_AGENT_MAX_TOKENS = 8000
+# callable default and the follow-up rewrite below). It DERIVES from
+# the active model's own limits (jeerag.llm.limits): a fixed cap is
+# consumed entirely by hidden reasoning on reasoning-heavy models and
+# the call returns EMPTY — at 400/220 the agent silently died on
+# meta/muse-ember-1.1:free (the planner raised, the caller caught it,
+# every ask fell back with no error anywhere). A cap is a ceiling, not
+# a target — a model that finishes early simply stops.
+def _agent_max_tokens(cfg: dict, messages=None):
+    from jeerag.llm import limits
+    return limits.output_cap(cfg, messages)
 
 
 def _agent_chat(cfg: dict):
@@ -574,7 +576,9 @@ def _agent_chat(cfg: dict):
         from jeerag.llm.manager import llm_manager
         mgr = llm_manager(cfg)
 
-    def chat(messages, temperature=0.0, max_tokens=_AGENT_MAX_TOKENS):
+    def chat(messages, temperature=0.0, max_tokens=None):
+        if max_tokens is None:
+            max_tokens = _agent_max_tokens(cfg, messages)
         return "".join(mgr.chat(messages, temperature, max_tokens)).strip()
 
     return chat
@@ -685,7 +689,7 @@ def _effective_question(question: str, history, cfg: dict,
                 "content": _FOLLOWUP_REWRITE_PROMPT.format(
                     prev_q=prev_q[:500], prev_a=prev_a[:1200],
                     question=question[:500]),
-            }], 0.0, _AGENT_MAX_TOKENS)
+            }], 0.0)
             rewritten = (raw or "").strip().strip('"').split("\n")[0].strip()
             if rewritten and len(rewritten) <= 700:
                 if rewritten.lower() == question.strip().lower():
@@ -835,7 +839,7 @@ def answer_retrieval(question: str, cfg: dict, body: dict, on_progress=None,
     # question still drives the teaching prompt via the handlers.
     effective, contextualized = _effective_question(
         question, body.get("history") or [], cfg, mode)
-    top_k = max(1, int(cfg.get("top_k", 48)))
+    top_k = max(1, int(cfg.get("top_k", 200)))
     started = time.monotonic()
     from jeerag.llm.config import _keys
     if (mode != "quick" and cfg.get("agent_teacher", True)
@@ -864,6 +868,9 @@ def answer_retrieval(question: str, cfg: dict, body: dict, on_progress=None,
             ]
             agent_res["suppressed_below_relevance_floor"] = (
                 len(before) - len(agent_res["passages"]))
+            (agent_res["passages"], agent_res["diagrams"],
+             agent_res["admission"]) = _admit(
+                 agent_res["passages"], agent_res["diagrams"], cfg)
             coverage = retrieve.no_coverage_verdict(
                 effective, agent_res["passages"], cfg)
             agent_res["coverage"] = coverage
@@ -907,6 +914,9 @@ def answer_retrieval(question: str, cfg: dict, body: dict, on_progress=None,
     ]
     result["suppressed_below_relevance_floor"] = (
         len(before_floor) - len(result["passages"]))
+    (result["passages"], result["diagrams"],
+     result["admission"]) = _admit(
+         result["passages"], result["diagrams"], cfg)
     coverage = retrieve.no_coverage_verdict(effective, result.get("passages", []), cfg)
     crag_label = (result.get("evidence") or {}).get("label")
     not_covered = crag_label == "IRRELEVANT" or coverage["not_covered"]
@@ -1289,13 +1299,23 @@ def _full_pyq_records(chosen: list) -> list:
         out.append(full or c)
     return out
 
-def _max_tokens(cfg: dict):
-    """``llm_max_tokens`` from config as int | None."""
-    mt = cfg.get("llm_max_tokens")
-    try:
-        return int(mt) if mt else None
-    except (TypeError, ValueError):
-        return None
+def _max_tokens(cfg: dict, messages=None):
+    """Teach-call output budget: the ACTIVE model's own maximum output,
+    derived by jeerag.llm.limits (provider metadata → override → stated
+    default). config.json's ``llm_max_tokens`` (the stale 512 that
+    silently starved reasoning models) is deliberately NOT read here
+    any more."""
+    from jeerag.llm import limits
+    return limits.output_cap(cfg, messages)
+
+
+def _admit(passages, diagrams, cfg):
+    """Model-derived evidence admission (jeerag.llm.limits): Suyash's
+    ceilings — 200 passages, 300 diagrams — admitted in rank order
+    until the active model's own input budget fills. The admission
+    record rides the result so the numbers are visible, never silent."""
+    from jeerag.llm import limits
+    return limits.admit_evidence(passages, diagrams, cfg)
 
 
 # Round 3: pasted multi-question input must survive end-to-end. The old
@@ -2608,7 +2628,7 @@ class Handler(BaseHTTPRequestHandler):
             temp = float(cfg.get("llm_temperature", 0.2))
             mgr = byo.manager(byo_cfg, cfg) if byo_cfg else llm_manager(cfg)
             raw = "".join(
-                mgr.chat(messages, temp, _max_tokens(cfg))).strip()
+                mgr.chat(messages, temp, _max_tokens(cfg, messages))).strip()
             clean, chosen = parse_pyq_choice(raw, pyq)
             clean = enforce_generated_practice(
                 clean, bool(res.get("twin_authorised")))
@@ -2843,7 +2863,7 @@ class Handler(BaseHTTPRequestHandler):
                 saw_marker = False
                 had_output = False
                 try:
-                    for delta in mgr.chat(messages, temp, _max_tokens(cfg)):
+                    for delta in mgr.chat(messages, temp, _max_tokens(cfg, messages)):
                         had_output = True
                         buf += delta
                         while "\n" in buf:
@@ -3044,7 +3064,7 @@ class Handler(BaseHTTPRequestHandler):
             tool_calls = 0
             direct = ""
             for _round in range(3):
-                reply = chat(messages, temperature=0.0, max_tokens=600)
+                reply = chat(messages, temperature=0.0)
                 markers = [(n, a) for n, a in
                            agent_teacher.TOOL_RE.findall(reply or "")
                            if n in ("open_page", "open_page_image")]

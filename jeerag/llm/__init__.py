@@ -68,8 +68,15 @@ def stream_chat(messages, cfg=None, temperature=0.2, max_tokens=None):
     return mgr.stream_chat(messages, temperature=temperature, max_tokens=max_tokens)
 
 
-def complete(messages, cfg=None, temperature=0.1, max_tokens=8192):
+def complete(messages, cfg=None, temperature=0.1, max_tokens=None):
+    """One-shot completion. ``max_tokens=None`` derives the budget from
+    the active model's own limits (jeerag.llm.limits) — there is no
+    fixed default cap any more."""
     mgr = llm_manager(cfg)
+    if max_tokens is None:
+        from .. import config as _config
+        from . import limits
+        max_tokens = limits.output_cap(cfg or _config.load(), messages)
     return mgr.complete(messages, temperature=temperature, max_tokens=max_tokens)
 
 

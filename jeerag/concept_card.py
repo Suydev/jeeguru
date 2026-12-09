@@ -108,10 +108,10 @@ def cache_put(key, value):
 
 
 def _card_tokens(cfg):
-    try:
-        return int(cfg.get("llm_card_max_tokens") or 2048)
-    except (TypeError, ValueError):
-        return 2048
+    """Card-generation budget, derived from the active model's own
+    limits (jeerag.llm.limits) — no fixed cap of ours."""
+    from .llm import limits
+    return limits.output_cap(cfg)
 
 
 def _card_llm_cfg(cfg):

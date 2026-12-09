@@ -83,7 +83,12 @@ class LLMManager:
                     "key": key,
                     "temperature": float(cfg.get("llm_temperature", 0.2)),
                     "top_p": cfg.get("llm_top_p"),
-                    "max_tokens": cfg.get("llm_max_tokens"),
+                    # No provider-level default cap: every call site
+                    # derives its budget from the model's own limits
+                    # (jeerag.llm.limits); a call that passes None
+                    # omits max_tokens and the provider's own maximum
+                    # applies.
+                    "max_tokens": None,
                     "timeout": int(cfg.get("llm_timeout", 120)),
                     "connect_timeout": int(
                         cfg.get("llm_connect_timeout", 10)
@@ -165,7 +170,7 @@ class LLMManager:
         self,
         messages: list[dict],
         temperature: float | None = None,
-        max_tokens: int = 8192,
+        max_tokens: int | None = None,
     ) -> str:
         return "".join(self.chat(messages, temperature, max_tokens)).strip()
 

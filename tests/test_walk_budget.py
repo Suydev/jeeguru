@@ -33,17 +33,22 @@ class GenerateBudgetTests(unittest.TestCase):
         # a failed chunk never re-runs a whole-lesson generation.
         calls = []
         def fake(messages, cfg=None, max_tokens=None):
-            calls.append((len(messages[1]['content']), max_tokens, cfg))
+            calls.append((messages, max_tokens, cfg))
             if len(calls) == 1: raise RuntimeError('provider timeout')
             return json.dumps(TWO)
         llm.complete = fake
-        w = walk.generate_walk('budget q retry', 'ans', PASSAGES, [], cfg={'llm_max_tokens': 6144})
+        # The stale llm_max_tokens rides along in cfg on purpose: the
+        # walk budgets must DERIVE from the model's limits and ignore it.
+        gen_cfg = {'llm_max_tokens': 6144}
+        w = walk.generate_walk('budget q retry', 'ans', PASSAGES, [], cfg=gen_cfg)
         self.assertEqual(len(w['steps']), 4)
         self.assertEqual(len(calls), 3)
-        self.assertLess(calls[1][0], calls[0][0])
+        self.assertLess(len(calls[1][0][1]['content']),
+                        len(calls[0][0][1]['content']))
         self.assertEqual((calls[0][1], calls[1][1], calls[2][1]),
-                         (walk.WALK_CHUNK1_TOKENS, walk.WALK_CHUNK1_TOKENS,
-                          walk.WALK_CHUNK2_TOKENS))
+                         (walk.walk_chunk1_tokens(gen_cfg, calls[0][0]),
+                          walk.walk_chunk1_tokens(gen_cfg, calls[1][0]),
+                          walk.walk_chunk2_tokens(gen_cfg, calls[2][0])))
         for _, _, cfg in calls:
             self.assertEqual(cfg['llm_retries'], 0)
             self.assertTrue(cfg['llm_no_complete_fallback'])

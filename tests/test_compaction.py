@@ -1,8 +1,10 @@
 """Compaction (context-side only) + lifted reading caps.
 
 Pins Suyash's 2026-12-09 orders:
-- The teacher's reading caps are lifted: config top_k 48, passages at
-  FULL text, diagrams up to the configured ceiling (24, not 6).
+- The teacher's reading caps are lifted: config top_k 200, passages at
+  FULL text, diagrams up to the configured ceiling (300, not 6) —
+  admitted until the active model's input budget fills
+  (jeerag.llm.limits).
 - Compaction changes only what is SENT to the model. The stored chat
   is never touched: assemble_history must not mutate the history it is
   given, and the brief is a derived cache (browser-owned on device;
@@ -162,9 +164,12 @@ class BuildMessagesIntegrationTests(unittest.TestCase):
 
 class LiftedCapsTests(unittest.TestCase):
     def test_config_defaults(self):
+        # Suyash's ceilings (2026-12-09): 200 passages, 300 diagrams —
+        # admitted until the active model's input budget fills
+        # (jeerag.llm.limits), never beyond its window.
         d = config.DEFAULTS
-        self.assertEqual(d["top_k"], 48)
-        self.assertEqual(d["diagram_limit"], 24)
+        self.assertEqual(d["top_k"], 200)
+        self.assertEqual(d["diagram_limit"], 300)
 
     def test_passage_reaches_context_at_full_text(self):
         marker = "MARKER_AT_2000"
@@ -205,7 +210,10 @@ class LiftedCapsTests(unittest.TestCase):
                                             fake_connect):
                 diags = retrieve.diagrams_for(hits)
             self.assertGreater(len(diags), 6)   # the old cap
-            self.assertEqual(len(diags), 24)    # the new ceiling
+            # The ceiling is now 300 (Suyash, 2026-12-09), so all 30
+            # fixture diagrams come through — the ceiling no longer
+            # binds below it.
+            self.assertEqual(len(diags), 30)
 
 
 if __name__ == "__main__":

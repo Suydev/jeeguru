@@ -8,16 +8,18 @@ CONFIG_PATH = Path(os.environ.get("JEERAG_CONFIG", ROOT / "config.json"))
 DEFAULTS = {
     "notes_dir": "/storage/emulated/0/JEE/Ambarish notes",
     "data_dir": str(ROOT / "data"),
-    # Reading limits (Suyash, 2026-12-09): the teacher model has a big
-    # context window, so retrieval no longer starves it. top_k is the
-    # candidate pool the relevance grading judges; everything judged
-    # relevant reaches the teacher at FULL text (no per-passage trim),
-    # with up to diagram_limit diagrams from the selected pages.
-    # Corpus facts behind the numbers: chunks run 144-2,371 chars
-    # (median ~1,180), so 48 full passages ≈ 56k chars ≈ 16k tokens of
-    # evidence worst case — a small share of the window.
-    "top_k": 48,
-    "diagram_limit": 24,
+    # Reading ceilings (Suyash, 2026-12-09): "keep 200 paragraphs and
+    # 300 diagrams at a time" — top_k is the candidate pool the
+    # relevance grading judges, diagram_limit the diagram ceiling.
+    # These are CEILINGS, not quotas: jeerag/llm/limits.py admits
+    # evidence in rank order only until the ACTIVE model's own input
+    # budget (its context window minus reserved output and a safety
+    # margin) fills, so a small-window model admits fewer and nothing
+    # ever overflows. Passages reach the teacher at FULL text (no
+    # per-passage trim). Corpus facts: chunks run 144-2,371 chars
+    # (median ~1,180), so 200 full passages ≈ 130k tokens worst case.
+    "top_k": 200,
+    "diagram_limit": 300,
     # Chat-history compaction (context side only — the stored chat is
     # always full text; see jeerag/compaction.py). The teacher receives
     # a cached brief of the older turns plus the most recent
@@ -33,9 +35,14 @@ DEFAULTS = {
     "llm_model": "",
     "llm_api_key": "",
     "llm_keys": [],
-    # Reasoning models spend output tokens thinking before any content;
-    # a small cap (the old 512) can be exhausted with zero answer text.
-    "llm_max_tokens": 8192,
+    # NO llm_max_tokens default any more: every token budget derives
+    # from the active model's own limits (jeerag/llm/limits.py —
+    # provider metadata → these overrides → a stated default). The
+    # tracked config.json carried 512, which reasoning models spent
+    # entirely on hidden thinking, returning zero answer text. These
+    # two keys only fill fields the provider's metadata does not state.
+    "llm_context_tokens": "",
+    "llm_max_output_tokens": "",
     "llm_vision_model": "",
     # Shared Revise Concept cards live on the concept-cards branch of the
     # repo (concept_card_store.py). The GitHub token is server-side only,
@@ -95,7 +102,8 @@ def load():
             pass
     int_keys = ("top_k", "port", "diagram_limit", "history_recent_messages",
                 "history_compact_min_chars", "history_brief_max_chars",
-                "history_sent_max_chars")
+                "history_sent_max_chars", "llm_context_tokens",
+                "llm_max_output_tokens")
     for key in cfg:
         env = os.environ.get("JEERAG_" + key.upper())
         if env:

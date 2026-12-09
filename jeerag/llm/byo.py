@@ -138,7 +138,9 @@ def manager(cfg: dict, base_cfg: dict | None = None):
         "model": cfg["model"],
         "key": cfg["api_key"],
         "temperature": float(base_cfg.get("llm_temperature", 0.2)),
-        "max_tokens": base_cfg.get("llm_max_tokens"),
+        # No provider-level default cap: call sites derive the budget
+        # from the student's model's own limits (jeerag.llm.limits).
+        "max_tokens": None,
         "connect_timeout": int(base_cfg.get("llm_connect_timeout", 10)),
         "read_timeout": int(base_cfg.get("llm_read_timeout", 60)),
         "first_event_timeout": int(base_cfg.get("llm_first_event_timeout", 15)),

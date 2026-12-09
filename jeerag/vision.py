@@ -65,8 +65,14 @@ def read_page(file: str, page: int, cfg: dict, dpi: int = 110) -> dict:
         return _ocr_fallback(file, page, "page image could not be rendered")
 
     data_url = "data:image/png;base64," + base64.b64encode(png).decode()
+    # The reading budget derives from the VISION model's own limits
+    # (jeerag.llm.limits) — the old fixed 400 could be spent entirely
+    # on a reasoning vision model's hidden thinking, returning no read.
+    from .llm import limits as _limits
+    _vcfg = dict(cfg)
+    _vcfg["llm_model"] = model
     payload = {"model": model, "stream": False, "temperature": 0,
-               "max_tokens": int(cfg.get("llm_vision_max_tokens", 400)),
+               "max_tokens": _limits.output_cap(_vcfg),
                "messages": [{"role": "user", "content": [
                    {"type": "text", "text": PROMPT},
                    {"type": "image_url", "image_url": {"url": data_url}}]}]}

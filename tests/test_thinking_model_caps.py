@@ -1,19 +1,25 @@
-"""Thinking-model token caps — regression gate for the silent agent death.
+"""Model-derived token budgets — regression gate for the silent agent death.
 
 A reasoning-heavy model spends part of its output budget on hidden
-reasoning BEFORE any visible text exists. With the old caps (planner
-400, re-plan 400, follow-up rewrite 220, walk chunks 1800/4096) the
-budget was gone before a single plan/walk character was produced: the
-provider returned nothing, the manager raised "no provider produced
-output", the agent loop caught it quietly, and every ask silently
-dropped to the plain fallback path — no error anywhere. Proven live on
-meta/muse-ember-1.1:free (planner at 400 -> the exact failure; the same
-call at 8000 -> a clean plan in seconds).
+reasoning BEFORE any visible text exists. With fixed small caps
+(planner 400, re-plan 400, follow-up rewrite 220, walk chunks
+1800/4096 — and config.json's llm_max_tokens 512 on the teach path)
+the budget was gone before a single plan/walk character was produced:
+the provider returned nothing, the manager raised "no provider
+produced output", the agent loop caught it quietly, and every ask
+silently dropped to the plain fallback path — no error anywhere.
+Proven live on meta/muse-ember-1.1:free (planner at 400 -> the exact
+failure; the same call at 8000 -> a clean plan in seconds).
 
-The stubs below behave like that model: any call whose cap fits inside
-the hidden-reasoning budget produces NO output (the manager's raise is
-mirrored); a generous cap answers normally. The real code paths must
-survive the stub, and must be seen passing the generous caps.
+The fix is derivation, not a bigger fixed number (Suyash, 2026-12-09:
+"no cap on tokens — as per the context window it's treated"): every
+budget now comes from jeerag.llm.limits — the ACTIVE model's own
+maximum output, or its window minus the call's input. The stubs below
+behave like that reasoning model: any call whose cap fits inside the
+hidden-reasoning budget produces NO output (the manager's raise is
+mirrored); a derived budget answers normally. The real code paths must
+survive the stub, and the caps they pass must be seen to be the
+derived values.
 """
 import inspect
 import json
@@ -23,7 +29,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from jeerag import advanced_retrieve, agent_teacher, llm, tools, walk, webapp  # noqa: E402
+from jeerag import advanced_retrieve, agent_teacher, llm, walk, webapp  # noqa: E402
+from jeerag.llm import limits  # noqa: E402
 
 # Hidden reasoning the stub burns before it can emit anything.
 REASONING_BUDGET = 2000
@@ -70,9 +77,9 @@ class PlannerCapTests(unittest.TestCase):
                         self._orig_crag)
 
     def _run(self, chat):
-        orig = tools.execute
+        orig = agent_teacher.tools.execute
         orig_diagrams = agent_teacher.retrieve.diagrams_for
-        tools.execute = _notes_hit
+        agent_teacher.tools.execute = _notes_hit
         # No index DB in the test tree; diagram lookup is not what is
         # under test here.
         agent_teacher.retrieve.diagrams_for = lambda passages: []
@@ -84,14 +91,14 @@ class PlannerCapTests(unittest.TestCase):
                 on_event=lambda ev, data: events.append((ev, data)))
             return res, events
         finally:
-            tools.execute = orig
+            agent_teacher.tools.execute = orig
             agent_teacher.retrieve.diagrams_for = orig_diagrams
 
     def test_planner_survives_a_thinking_model(self):
-        caps = []
+        calls = []
 
         def thinking_chat(messages, temperature=0.0, max_tokens=None):
-            caps.append(max_tokens)
+            calls.append((messages, max_tokens))
             if (max_tokens or 0) <= REASONING_BUDGET:
                 # What the provider/manager pair did on the real lane:
                 # reasoning ate the budget, no output was produced.
@@ -100,7 +107,11 @@ class PlannerCapTests(unittest.TestCase):
 
         res, events = self._run(thinking_chat)
         self.assertIsNotNone(res, "agent died silently on a thinking model")
-        self.assertEqual(caps[0], agent_teacher.PLAN_MAX_TOKENS)
+        # The cap the planner passed is the DERIVED budget for its own
+        # messages — not a fixed constant.
+        self.assertEqual(calls[0][1],
+                         agent_teacher.plan_max_tokens({}, calls[0][0]))
+        self.assertGreater(calls[0][1], REASONING_BUDGET)
         plan_events = [d for ev, d in events if ev == "agent_plan"]
         self.assertTrue(plan_events)
         self.assertEqual(plan_events[0].get("source"), "model")
@@ -119,12 +130,14 @@ class PlannerCapTests(unittest.TestCase):
 
 class RewriteCapTests(unittest.TestCase):
     def test_followup_rewrite_survives_a_thinking_model(self):
-        caps = []
+        calls = []
         orig = webapp._agent_chat
 
         def fake_agent_chat(cfg):
             def chat(messages, temperature=0.0, max_tokens=None):
-                caps.append(max_tokens)
+                if max_tokens is None:
+                    max_tokens = webapp._agent_max_tokens(cfg, messages)
+                calls.append((messages, max_tokens))
                 if (max_tokens or 0) <= REASONING_BUDGET:
                     return ""  # reasoning ate the budget: no rewrite
                 return "Explain torque for a disc in more depth"
@@ -143,7 +156,11 @@ class RewriteCapTests(unittest.TestCase):
             webapp._agent_chat = orig
         self.assertTrue(contextualized)
         self.assertEqual(effective, "Explain torque for a disc in more depth")
-        self.assertEqual(caps, [webapp._AGENT_MAX_TOKENS])
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(calls[0][1],
+                         webapp._agent_max_tokens({"_byo": {"model": "stub"}},
+                                                  calls[0][0]))
+        self.assertGreater(calls[0][1], REASONING_BUDGET)
 
 
 class WalkCapTests(unittest.TestCase):
@@ -156,10 +173,10 @@ class WalkCapTests(unittest.TestCase):
         llm.configured, llm.complete = self._c, self._k
 
     def test_chunked_walk_survives_a_thinking_model(self):
-        caps = []
+        calls = []
 
         def thinking_complete(messages, cfg=None, max_tokens=None):
-            caps.append(max_tokens)
+            calls.append((messages, max_tokens))
             if (max_tokens or 0) <= REASONING_BUDGET:
                 return ""  # reasoning ate the budget: no walk JSON
             return WALK_JSON
@@ -169,25 +186,55 @@ class WalkCapTests(unittest.TestCase):
                                cfg={})
         self.assertEqual(len(w['steps']), 4)
         # The chunked strategy carried it (not a later fallback), and
-        # every generation cap on the path clears the reasoning budget.
-        self.assertEqual(caps[0], walk.WALK_CHUNK1_TOKENS)
-        self.assertTrue(all((c or 0) > REASONING_BUDGET for c in caps), caps)
+        # every generation cap on the path is the derived budget for
+        # its own messages, clearing the reasoning budget.
+        self.assertEqual(calls[0][1],
+                         walk.walk_chunk1_tokens({}, calls[0][0]))
+        self.assertTrue(all((c or 0) > REASONING_BUDGET for _, c in calls),
+                        calls)
 
 
-class CapValueTests(unittest.TestCase):
-    def test_caps_sit_at_the_evidenced_scale(self):
-        self.assertEqual(agent_teacher.PLAN_MAX_TOKENS, 8000)
-        self.assertEqual(webapp._AGENT_MAX_TOKENS, 8000)
-        self.assertEqual(walk.WALK_CHUNK1_TOKENS, 8000)
-        self.assertEqual(walk.WALK_CHUNK2_TOKENS, 12000)
-        self.assertEqual(walk.WALK_FULL_TOKENS, 16384)
-        self.assertEqual(walk.WALK_RETRY_TOKENS, 8000)
+class DerivationTests(unittest.TestCase):
+    """The budgets ARE the model's own limits, on every path."""
 
-    def test_agent_chat_default_is_the_generous_cap(self):
+    STUB_CFG = {"llm_base_url": "http://stub.invalid/v1",
+                "llm_model": "stub-model", "llm_api_key": "x"}
+
+    def setUp(self):
+        self._orig_fetch = limits._fetch_metadata
+        limits._fetch_metadata = lambda base, model, key: (
+            1_048_576, 524_288, "stub metadata")
+        limits._clear_cache()
+        self.addCleanup(self._restore)
+
+    def _restore(self):
+        limits._fetch_metadata = self._orig_fetch
+        limits._clear_cache()
+
+    def test_every_path_derives_the_models_maximum_output(self):
+        cfg = dict(self.STUB_CFG)
+        self.assertEqual(agent_teacher.plan_max_tokens(cfg), 524_288)
+        self.assertEqual(webapp._agent_max_tokens(cfg), 524_288)
+        self.assertEqual(webapp._max_tokens(cfg), 524_288)
+        self.assertEqual(walk.walk_chunk1_tokens(cfg), 524_288)
+        self.assertEqual(walk.walk_chunk2_tokens(cfg), 524_288)
+        self.assertEqual(walk.walk_full_tokens(cfg), 524_288)
+        self.assertEqual(walk.walk_retry_tokens(cfg), 524_288)
+
+    def test_the_stale_512_no_longer_starves_the_teach_path(self):
+        # The poisoned config value rides along in cfg and is ignored:
+        # the derived teach budget clears the reasoning budget by far.
+        cfg = {"llm_max_tokens": 512}
+        self.assertGreater(webapp._max_tokens(cfg), REASONING_BUDGET)
+        self.assertGreater(webapp._agent_max_tokens(cfg), REASONING_BUDGET)
+        self.assertGreater(walk.walk_full_tokens(cfg), REASONING_BUDGET)
+
+    def test_agent_chat_default_derives(self):
         # The injected callable's own default is what any caller that
-        # does not pass a cap rides on; it must be the generous value.
+        # does not pass a cap rides on; it must derive, not sit fixed.
         src = inspect.getsource(webapp._agent_chat)
-        self.assertIn("max_tokens=_AGENT_MAX_TOKENS", src)
+        self.assertIn("max_tokens=None", src)
+        self.assertIn("_agent_max_tokens(cfg, messages)", src)
 
 
 if __name__ == "__main__":
