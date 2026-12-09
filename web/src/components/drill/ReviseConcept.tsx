@@ -202,7 +202,10 @@ function ConceptCardModal({
   const needRevision = async () => {
     setBusy('revision')
     try {
-      setConceptCardState(card.qid, 'need-revision')
+      // The state moves only once the card is actually filed: setting
+      // it first left a failed save stuck as "In revision" — button
+      // disabled, badge claiming the card was in the Doubt Deck —
+      // with nothing filed and no way to retry.
       const result = await saveCard({
         question: `Revise concept: ${card.title} — ${stem}`,
         answer: conceptCardPlainText(card),

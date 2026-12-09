@@ -713,6 +713,15 @@ export function ConceptSheetDialog({
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const consumedTarget = useRef<ConceptSheetTarget | null>(null)
+  // Load sequence guards: only the latest chapter/topic load may apply
+  // its result. Without them a slow reply overwrites whatever the
+  // student tapped last — the dialog showed the wrong chapter's sheet
+  // under the wrong file, and a late reply re-opened the reader after
+  // the student had gone back to the library. Going back (or opening a
+  // saved sheet) abandons the in-flight load, so those paths bump the
+  // counters and clear the loading flags themselves.
+  const sheetSeq = useRef(0)
+  const topicSeq = useRef(0)
   // Full-screen reading: the sheet fills the whole screen (the page
   // viewer's pattern — the real Fullscreen API on the dialog element,
   // with a viewport-sized fallback where the API is denied, e.g. iOS).
@@ -867,6 +876,8 @@ export function ConceptSheetDialog({
   )
 
   const openRow = async (row: ConceptSheetIndexRow) => {
+    const seq = ++sheetSeq.current
+    topicSeq.current++
     setError('')
     setTopicSheet(null)
     setTopicBusy(false)
@@ -874,46 +885,57 @@ export function ConceptSheetDialog({
     if (saved?.sheet) {
       setSheet(saved.sheet)
       setSheetFile(row.file)
+      setBusy(false)
       return
     }
     setBusy(true)
     setSheet(null)
     setSheetFile(row.file)
     try {
-      setSheet(await fetchConceptSheet(row.file))
+      const payload = await fetchConceptSheet(row.file)
+      if (seq !== sheetSeq.current) return
+      setSheet(payload)
     } catch {
+      if (seq !== sheetSeq.current) return
       setError('The concept sheet could not be opened.')
       setSheetFile(null)
     } finally {
-      setBusy(false)
+      if (seq === sheetSeq.current) setBusy(false)
     }
   }
 
   const openEntry = (entry: SavedConceptSheet) => {
     if (!entry.sheet) return
+    sheetSeq.current++
+    topicSeq.current++
     setError('')
     setTopicSheet(null)
     setTopicBusy(false)
+    setBusy(false)
     setSheet(entry.sheet)
     setSheetFile(entryFile(entry))
   }
 
   const openTopic = async (name: string) => {
     if (!sheetFile) return
+    const seq = ++topicSeq.current
     setError('')
     setTopicBusy(true)
     try {
       const payload = await fetchConceptSheet(sheetFile, name)
+      if (seq !== topicSeq.current) return
       if (payload.covered) setTopicSheet(payload)
       else setError(payload.gap || 'That topic sheet could not be opened.')
     } catch {
+      if (seq !== topicSeq.current) return
       setError('That topic sheet could not be opened.')
     } finally {
-      setTopicBusy(false)
+      if (seq === topicSeq.current) setTopicBusy(false)
     }
   }
 
   const backToTopics = () => {
+    topicSeq.current++
     setTopicSheet(null)
     setTopicBusy(false)
     setError('')
@@ -982,10 +1004,15 @@ export function ConceptSheetDialog({
   }, [open, chapterRequest, index])
 
   const backToLibrary = () => {
+    // Abandon any in-flight load: without the bump, its late reply
+    // would re-open the reader over the library just returned to.
+    sheetSeq.current++
+    topicSeq.current++
     setSheet(null)
     setSheetFile(null)
     setTopicSheet(null)
     setTopicBusy(false)
+    setBusy(false)
     setError('')
     // Leaving the reader leaves full screen too — the toggle lives in
     // the reader's toolbar, so the library never sits full-screen
@@ -1110,6 +1137,13 @@ export function ConceptSheetDialog({
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent
         ref={contentRef}
+        // No shared close X: it is absolutely positioned inside this
+        // scrolling popup, so it scrolls away with the sheet and a
+        // scrolled reader has no visible way out (touch has no Escape).
+        // The close lives in the sticky bars instead — the reader
+        // toolbar and the library search row — which never scroll away.
+        // (PageViewer does the same for its scrolled viewer.)
+        showCloseButton={false}
         data-concept-fullscreen={fullscreen ? 'true' : 'false'}
         className={`cs-dots max-h-[92dvh] overflow-y-auto border-border-strong bg-overlay shadow-overlay sm:max-w-3xl ${
           fullscreen
@@ -1131,9 +1165,11 @@ export function ConceptSheetDialog({
           <div className={fullscreen ? 'mx-auto w-full max-w-3xl space-y-3' : 'space-y-3'}>
             {/* Sticky: the full-screen toggle (and Back) must stay
                 reachable mid-sheet, not only at the very top — the same
-                pattern as the sheet's own section jump nav. Right
-                padding keeps the row clear of the dialog's close X. */}
-            <div className="sticky top-0 z-20 -mx-4 -mt-4 flex flex-wrap items-center gap-2 bg-overlay/95 px-4 pt-4 pr-12 pb-2 backdrop-blur-sm">
+                pattern as the sheet's own section jump nav. The close
+                button lives here too: the dialog's own X scrolls away
+                with the sheet, so this sticky row is the one close
+                control that is always visible, in every view. */}
+            <div className="sticky top-0 z-20 -mx-4 -mt-4 flex flex-wrap items-center gap-2 bg-overlay/95 px-4 pt-4 pb-2 backdrop-blur-sm">
               <button
                 type="button"
                 onClick={topicSheet ? backToTopics : backToLibrary}
@@ -1195,6 +1231,15 @@ export function ConceptSheetDialog({
                   Practice {currentRow.bankChapter}
                 </button>
               )}
+              <button
+                type="button"
+                onClick={() => onOpenChange(false)}
+                aria-label="Close concept sheet"
+                data-testid="concept-sheet-close"
+                className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg border border-border-interactive text-foreground transition-colors duration-state hover:bg-raised"
+              >
+                <X className="size-4" />
+              </button>
             </div>
 
             {error && <p className="text-ui text-error">{error}</p>}
@@ -1297,7 +1342,10 @@ export function ConceptSheetDialog({
           </div>
         ) : (
           <div className="space-y-4" data-testid="concept-library">
-            <div className="flex flex-wrap items-center gap-2">
+            {/* Sticky like the reader toolbar, for the same reason: the
+                library is a long scroll, and this row carries the one
+                close control that must never scroll away. */}
+            <div className="sticky top-0 z-20 -mx-4 -mt-4 flex flex-wrap items-center gap-2 bg-overlay/95 px-4 pt-4 pb-2 backdrop-blur-sm">
               <label className="relative min-w-0 flex-1 basis-56">
                 <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-3" />
                 <input
@@ -1345,6 +1393,15 @@ export function ConceptSheetDialog({
                   ))}
                 </DropdownMenuContent>
               </DropdownMenu>
+              <button
+                type="button"
+                onClick={() => onOpenChange(false)}
+                aria-label="Close concept sheet"
+                data-testid="concept-sheet-close"
+                className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg border border-border-interactive text-foreground transition-colors duration-state hover:bg-raised"
+              >
+                <X className="size-4" />
+              </button>
             </div>
 
             {bankFilter && (
