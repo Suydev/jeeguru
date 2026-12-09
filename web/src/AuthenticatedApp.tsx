@@ -1345,7 +1345,7 @@ function Shell() {
             type="button"
             onClick={scrollToLatest}
             data-testid="scroll-to-latest"
-            className="absolute bottom-3 left-1/2 inline-flex min-h-11 -translate-x-1/2 items-center gap-2 rounded-full border border-border-strong bg-raised px-4 text-ui font-medium text-foreground transition-colors duration-state hover:bg-panel"
+            className="glass-surface absolute bottom-3 left-1/2 inline-flex min-h-11 -translate-x-1/2 items-center gap-2 rounded-full px-4 text-ui font-medium text-foreground"
           >
             <ArrowDown aria-hidden className="size-4" />
             Jump to latest
