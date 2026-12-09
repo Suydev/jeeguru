@@ -6401,7 +6401,7 @@
     ],
     "remember": [
      "In an accelerated vessel, pressure is equal at equal depths from the tilted free surface — not at equal depths from a horizontal line.",
-     "The extra buoyant force $\rho V \u000bec{a}$ points along the vessel's acceleration, not opposite to it; opposite is the pseudo-force on the body itself."
+     "The extra buoyant force $\\rho V \\vec{a}$ points along the vessel's acceleration, not opposite to it; opposite is the pseudo-force on the body itself."
     ]
    }
   ]
@@ -6916,7 +6916,7 @@
     ],
     "remember": [
      "Never put $x = 1$ into the polytropic formula — isothermal flow needs the logarithmic form, integrated from basics.",
-     "For gases, keep all three relations in play: $\rho A v$ constant, the process law $P/\rho^x$ constant, and Euler's equation; dropping one leaves the problem underdetermined."
+     "For gases, keep all three relations in play: $\\rho A v$ constant, the process law $P/\\rho^x$ constant, and Euler's equation; dropping one leaves the problem underdetermined."
     ]
    }
   ]
@@ -7981,10 +7981,10 @@
       "page": 4
      },
      {
-      "text": "Splitting a drop always costs energy: volume conservation fixes the small radius first — one drop of radius $R$ split into $n$ equal droplets gives $r = R/n^{1/3}$ — and the total area grows, so $\\Delta U = T \\times (\\text{final area} - \\text{initial area}) > 0$; in the notes' worked example, a drop split into $1000$ droplets gains surface energy $36\\pi T R^2$-style area factor times $T$. Merging droplets runs the same bookkeeping backwards and releases energy.",
+      "text": "Splitting a drop always costs energy: volume conservation fixes the small radius first — one drop of radius $R$ split into $n$ equal droplets gives $$r = R/n^{1/3}$$ — and the total area grows, so $\\Delta U = T \\times (\\text{final area} - \\text{initial area}) > 0$; in the notes' worked example, a drop split into $1000$ droplets gains surface energy $36\\pi T R^2$-style area factor times $T$. Merging droplets runs the same bookkeeping backwards and releases energy.",
       "marks": [
        "volume conservation",
-       "$r = R/n^{1/3}$",
+       "$$r = R/n^{1/3}$$",
        "releases energy"
       ],
       "page": 5
@@ -8003,7 +8003,7 @@
     "patterns": [
      {
       "pattern": "A drop is broken into n equal droplets (or droplets merge): find the change in surface energy",
-      "move": "Conserve volume first to get the small radius, r = R/n^{1/3}, then ΔU = T × (total final area − initial area); splitting always costs energy, merging releases it",
+      "move": "Conserve volume first to get the small radius, $r = R/n^{1/3}$, then ΔU = T × (total final area − initial area); splitting always costs energy, merging releases it",
       "page": 5
      }
     ],
@@ -8405,7 +8405,7 @@
     "name": "The SHM Equation and Its Solution",
     "patterns": [
      {
-      "move": "Write the DE, read off \\omega and x_0, then fix A and \\phi from x(0) and v(0) = 0 by squaring and adding the position and velocity/\\omega equations; here A comes out equal to x_0 and x = x_0[1 − cos(\\omega t)].",
+      "move": "Write the DE, read off $\\omega$ and $x_0$, then fix A and $\\phi$ from x(0) and v(0) = 0 by squaring and adding the position and velocity/$\\omega$ equations; here A comes out equal to x_0 and $x = x_0[1 - \\cos(\\omega t)]$.",
       "page": 3,
       "pattern": "Released from rest at a stated position (e.g. spring at natural length); position at a general time asked"
      }
@@ -8471,7 +8471,7 @@
     ],
     "formulas": [
      {
-      "label": "Resultant amplitude when two phasors (same \\omega) are added",
+      "label": "Resultant amplitude when two phasors (same $\\omega$) are added",
       "page": 8,
       "symbols": {
        "\\Delta\\phi": "phase difference between the two SHMs"
@@ -8482,9 +8482,9 @@
     "name": "Phasor Representation and Addition of SHMs",
     "patterns": [
      {
-      "move": "Draw both phasors; the separation (or relative speed) is the projection of the line joining the phasor tips, whose length never changes. It is maximum when that line is parallel to the axis; the time is the angle it must still rotate through, divided by \\omega.",
+      "move": "Draw both phasors; the separation (or relative speed) is the projection of the line joining the phasor tips, whose length never changes. It is maximum when that line is parallel to the axis; the time is the angle it must still rotate through, divided by $\\omega$.",
       "page": 5,
-      "pattern": "Two SHMs of the same \\omega: maximum separation, meeting time, or maximum relative speed"
+      "pattern": "Two SHMs of the same $\\omega$: maximum separation, meeting time, or maximum relative speed"
      }
     ],
     "remember": [
@@ -8530,7 +8530,7 @@
     ],
     "formulas": [
      {
-      "label": "Speed at displacement x; maximum v = \\omega A at the mean position",
+      "label": "Speed at displacement x; maximum $v = \\omega A$ at the mean position",
       "page": 9,
       "symbols": {},
       "tex": "v = \\omega\\sqrt{A^2 - (x - x_0)^2}"
@@ -8628,12 +8628,12 @@
     "name": "Force Method: Springs, Constraints and Coupled Blocks",
     "patterns": [
      {
-      "move": "Force method with the constraint written into every quantity: if the spring stretches x the block moves 2x, so its velocity and acceleration are 2ẋ and 2ẍ too; the equation then falls into SHM form with the constraint factor inside \\omega.",
+      "move": "Force method with the constraint written into every quantity: if the spring stretches x the block moves 2x, so its velocity and acceleration are 2ẋ and 2ẍ too; the equation then falls into SHM form with the constraint factor inside $\\omega$.",
       "page": 12,
       "pattern": "A constrained machine — pulley, string, rod on two springs — period asked"
      },
      {
-      "move": "Work in the CM frame, where the CM stays at rest: displacements and amplitudes split in the inverse ratio of the masses (m_1A_1 = m_2A_2, A_1 + A_2 = A), \\omega = √(k/\\mu), and zero initial velocity in this frame means the start is an extreme, non-zero means a mean position — read the phasor from that.",
+      "move": "Work in the CM frame, where the CM stays at rest: displacements and amplitudes split in the inverse ratio of the masses $(m_1A_1 = m_2A_2, A_1 + A_2 = A)$, $\\omega = \\sqrt{k/\\mu}$, and zero initial velocity in this frame means the start is an extreme, non-zero means a mean position — read the phasor from that.",
       "page": 19,
       "pattern": "Two free blocks joined by a spring, one pushed or a steady force applied"
      }
@@ -8716,7 +8716,7 @@
      }
     ],
     "remember": [
-     "In angular oscillations \\omega is the phasor's angular velocity, not d\\phi/dt of the body — the body's angular velocity varies with time, \\omega does not.",
+     "In angular oscillations $\\omega$ is the phasor's angular velocity, not $d\\phi/dt$ of the body — the body's angular velocity varies with time, $\\omega$ does not.",
      "Physical-pendulum and potential-well period formulas hold for small amplitudes only; the pivot giving the minimum period sits at a distance equal to the radius of gyration about the CM."
     ],
     "title": "Angular SHM: torque in, period out"
@@ -8821,9 +8821,9 @@
     "name": "Superposition of Perpendicular SHMs and Lissajous Figures",
     "patterns": [
      {
-      "move": "Eliminate t: the path is an ellipse in general; check the phase difference first — \\phi = 0 or \\pi collapses it to a straight line, \\phi = \\pi/2 gives the axis-aligned ellipse x²/A² + y²/B² = 1.",
+      "move": "Eliminate t: the path is an ellipse in general; check the phase difference first — $\\phi = 0$ or $\\pi$ collapses it to a straight line, $\\phi = \\pi/2$ gives the axis-aligned ellipse x²/A² + y²/B² = 1.",
       "page": 37,
-      "pattern": "x and y coordinates both given as SHMs of the same \\omega; the path of the particle is asked"
+      "pattern": "x and y coordinates both given as SHMs of the same $\\omega$; the path of the particle is asked"
      }
     ],
     "remember": [
@@ -21490,7 +21490,7 @@
       "tex": "I = \\frac{V}{\\rho}\\cdot\\frac{C}{\\varepsilon_0 k}"
      },
      {
-      "label": "time constant of a leaky capacitor of any shape, resistivity \\rho and dielectric constant k",
+      "label": "time constant of a leaky capacitor of any shape, resistivity $\\rho$ and dielectric constant k",
       "page": 16,
       "symbols": {
        "\\rho": "resistivity of the medium",
@@ -22866,7 +22866,7 @@
     ],
     "remember": [
      "U = −mB cos θ: parallel is the minimum-energy state, antiparallel the maximum — the sign flips most work-done answers.",
-     "Axial = 2 × equatorial holds only for r >> l; at comparable distances use the full (r² − l²)² and (r² + l²)^{3/2} forms."
+     "Axial = 2 × equatorial holds only for r >> l; at comparable distances use the full (r² − l²)² and $(r² + l²)^{3/2}$ forms."
     ]
    },
    {

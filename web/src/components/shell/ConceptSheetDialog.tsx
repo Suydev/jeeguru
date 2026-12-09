@@ -9,6 +9,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { Tex } from '@/lib/math'
+import { sheetSegments } from '@/lib/sheetText'
 import { ListenButton } from '@/components/voice/ListenButton'
 import {
   fetchConceptSheet,
@@ -81,54 +82,39 @@ function SheetTex({ tex, display }: { tex: string; display?: boolean }) {
   )
 }
 
-/** Typeset the $...$ segments of a string; everything else stays text. */
-function texParts(text: string, keyPrefix: string): ReactNode[] {
-  return text.split(/(\$[^$]+\$)/g).map((part, i) =>
-    part.startsWith('$') && part.endsWith('$') && part.length > 2 ? (
-      <SheetTex key={`${keyPrefix}-${i}`} tex={part.slice(1, -1)} />
-    ) : (
-      <span key={`${keyPrefix}-${i}`}>{part}</span>
-    ),
-  )
-}
-
 /**
  * Concept-note prose: serif text with $...$ maths typeset inline and the
  * author's key phrases highlighter-marked, the way the printed notes feel.
- * Marks are matched on the raw string first, so a mark may span a maths
- * segment without breaking either rendering.
+ * The decomposition lives in lib/sheetText: a mark that touches a maths
+ * span grows to cover the whole span, so a chunk boundary can never cut
+ * a formula in half and leave its raw TeX on screen.
  */
 function RichText({ text, marks = [] }: { text: string; marks?: string[] }) {
-  const chunks: { text: string; marked: boolean }[] = []
-  let rest = text
-  const usable = marks.filter((m) => m && text.includes(m))
-  while (rest) {
-    let at = -1
-    let hit = ''
-    for (const m of usable) {
-      const i = rest.indexOf(m)
-      if (i >= 0 && (at < 0 || i < at)) {
-        at = i
-        hit = m
-      }
-    }
-    if (at < 0) {
-      chunks.push({ text: rest, marked: false })
-      break
-    }
-    if (at > 0) chunks.push({ text: rest.slice(0, at), marked: false })
-    chunks.push({ text: hit, marked: true })
-    rest = rest.slice(at + hit.length)
+  const segments = sheetSegments(text, marks)
+  // Group consecutive segments by marked-ness so a highlight is one <mark>.
+  const groups: { marked: boolean; segs: typeof segments }[] = []
+  for (const s of segments) {
+    const last = groups[groups.length - 1]
+    if (last && last.marked === s.marked) last.segs.push(s)
+    else groups.push({ marked: s.marked, segs: [s] })
   }
+  const renderSegs = (segs: typeof segments, prefix: string) =>
+    segs.map((s, i) =>
+      s.math ? (
+        <SheetTex key={`${prefix}-${i}`} tex={s.text} />
+      ) : (
+        <span key={`${prefix}-${i}`}>{s.text}</span>
+      ),
+    )
   return (
     <>
-      {chunks.map((c, i) =>
-        c.marked ? (
+      {groups.map((g, i) =>
+        g.marked ? (
           <mark key={i} className="cs-mark">
-            {texParts(c.text, `m${i}`)}
+            {renderSegs(g.segs, `m${i}`)}
           </mark>
         ) : (
-          <span key={i}>{texParts(c.text, `t${i}`)}</span>
+          <span key={i}>{renderSegs(g.segs, `t${i}`)}</span>
         ),
       )}
     </>
@@ -331,7 +317,7 @@ export function NoteCard({
                 className="text-[21px] leading-none font-semibold text-highlight"
                 style={{ fontFamily: 'var(--font-hand)' }}
               >
-                {sheet.callout.title}
+                <RichText text={sheet.callout.title} />
               </p>
               <div className="mt-2 space-y-1.5 text-[15px] leading-snug">
                 {sheet.callout.lines.map((line, i) => (
@@ -362,7 +348,7 @@ export function NoteCard({
                       className="text-[21px] leading-none font-semibold text-highlight"
                       style={{ fontFamily: 'var(--font-hand)' }}
                     >
-                      {sheet.callout.title}
+                      <RichText text={sheet.callout.title} />
                     </p>
                     <div className="mt-2 space-y-1.5 text-[15px] leading-snug">
                       {sheet.callout.lines.map((line, j) => (
@@ -392,7 +378,7 @@ export function NoteCard({
                 >
                   <SheetTex tex={f.tex} display />
                   <p className="mt-1.5 text-meta font-sans text-ink-2">
-                    {f.label}
+                    <RichText text={f.label} />
                     {src && (
                       <PageChip file={src.file} page={src.page} url={src.url} onOpenPage={onOpenPage} />
                     )}
@@ -408,7 +394,9 @@ export function NoteCard({
                   <dt className="min-w-12 shrink-0">
                     <SheetTex tex={s.symbol} />
                   </dt>
-                  <dd className="font-serif text-ink-2">{s.meaning}</dd>
+                  <dd className="font-serif text-ink-2">
+                    <RichText text={s.meaning} />
+                  </dd>
                 </div>
               ))}
             </dl>
@@ -563,7 +551,9 @@ function LegacySheet({ sheet }: { sheet: ConceptSheet }) {
             {sheet.formulas.map((f) => (
               <div key={f.tex} className="rounded-xl border-2 border-highlight/45 bg-raised p-4 text-center">
                 <SheetTex tex={f.tex} display />
-                <p className="mt-2 text-meta text-ink-2">{f.label}</p>
+                <p className="mt-2 text-meta text-ink-2">
+                  <RichText text={f.label} />
+                </p>
               </div>
             ))}
           </div>
@@ -574,7 +564,9 @@ function LegacySheet({ sheet }: { sheet: ConceptSheet }) {
           <h3 className="font-serif text-lg font-semibold">Concepts in the notes</h3>
           <ul className="mt-2 list-disc space-y-2 pl-5 text-ui text-ink-2">
             {sheet.concepts.map((c, i) => (
-              <li key={i}>{c.text}</li>
+              <li key={i}>
+                <RichText text={c.text} />
+              </li>
             ))}
           </ul>
         </section>

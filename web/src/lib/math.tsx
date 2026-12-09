@@ -1,6 +1,8 @@
 import { useMemo } from 'react'
 import katex from 'katex'
 
+import { repairTex } from '@/lib/texRepair'
+
 // KaTeX's CSS (and its fonts) code-split together with this module, so the
 // shell chunk stays maths-free until the first answer renders.
 import 'katex/dist/katex.min.css'
@@ -24,29 +26,12 @@ const BANK_MACROS: Record<string, string> = {
   // Plain TeX alignment: \matrix{a & b \cr c & d} → LaTeX matrix rows.
   '\\matrix': '\\begin{matrix}#1\\end{matrix}',
   '\\cr': '\\\\',
-  // \buildrel <over> \over <base>: a symbol set above a relation (reaction arrows).
-  '\\buildrel': '\\overset{#1}{#3}',
-  // \root n \of x: plain TeX's n-th root.
-  '\\root': '\\sqrt[#1]{#3}',
   // Plain TeX glue inside stored array rows; no effect on a typeset formula.
   '\\hfill': '',
-}
-
-/**
- * The bank's HTML-to-TeX conversion dropped the space after a command name, so
- * a Greek letter absorbs the identifier that follows it (\alphax, \lambdat).
- * KaTeX sees one unknown command and prints the source. Split a known command
- * from the trailing letters; the rendered maths is the same otherwise.
- */
-const GREEK = [
-  'alpha', 'beta', 'gamma', 'delta', 'epsilon', 'zeta', 'eta', 'theta',
-  'iota', 'kappa', 'lambda', 'mu', 'nu', 'xi', 'pi', 'rho', 'sigma', 'tau',
-  'upsilon', 'phi', 'chi', 'psi', 'omega',
-]
-const FUSED_COMMAND = new RegExp(`\\\\(${GREEK.join('|')})(?=[A-Za-z])`, 'g')
-
-function splitFusedCommands(tex: string): string {
-  return tex.replace(FUSED_COMMAND, '\\$1 ')
+  // NOTE: no \buildrel or \root macros — repairTex rewrites both
+  // constructs (\overset, \sqrt[n]{...}) before KaTeX runs; the macro
+  // forms crashed KaTeX's macro expander on the bank's common shapes
+  // (~300 + 15 spans in the 2026-12-10 sweep).
 }
 
 export function Tex({
@@ -58,7 +43,7 @@ export function Tex({
 }) {
   const html = useMemo(
     () =>
-      katex.renderToString(splitFusedCommands(tex), {
+      katex.renderToString(repairTex(tex, display), {
         displayMode: display,
         throwOnError: false,
         minRuleThickness: 0.06,

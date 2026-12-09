@@ -730,6 +730,217 @@ export function rewriteDollarSpans(text: string): string {
     )
 }
 
+/* ————— readable plain text for excerpts —————
+ *
+ * A card preview is plain text: it cannot typeset. Fed the raw stem_text it
+ * printed the TeX source itself ($O_{2}$, $\Delta H$ = -393 J) — in the
+ * 2026-12-10 sweep, 16,397 of 21,484 questions carried raw TeX in their
+ * first 280 chars. texToReadableText turns one span's TeX into the readable
+ * form a student can scan (O₂, ΔH, a/b, √x): rule-based like the walk
+ * player's own reader, and a backslash can never survive it — a command it
+ * does not know reads as its own name.
+ */
+
+const READABLE_SYMBOLS: Record<string, string> = {
+  alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', epsilon: 'ε',
+  varepsilon: 'ε', zeta: 'ζ', eta: 'η', theta: 'θ', vartheta: 'ϑ',
+  iota: 'ι', kappa: 'κ', lambda: 'λ', mu: 'μ', nu: 'ν', xi: 'ξ', pi: 'π',
+  rho: 'ρ', sigma: 'σ', tau: 'τ', upsilon: 'υ', phi: 'φ', varphi: 'φ',
+  chi: 'χ', psi: 'ψ', omega: 'ω',
+  Gamma: 'Γ', Delta: 'Δ', Theta: 'Θ', Lambda: 'Λ', Xi: 'Ξ', Pi: 'Π',
+  Sigma: 'Σ', Phi: 'Φ', Psi: 'Ψ', Omega: 'Ω',
+  times: '×', cdot: '·', div: '÷', pm: '±', mp: '∓', le: '≤', ge: '≥',
+  ne: '≠', neq: '≠', approx: '≈', equiv: '≡', propto: '∝', infty: '∞',
+  to: '→', rightarrow: '→', leftarrow: '←', Rightarrow: '⇒',
+  Leftarrow: '⇐', leftrightarrow: '↔', leftrightharpoons: '⇌',
+  longrightarrow: '→', in: '∈', notin: '∉', subset: '⊂', subseteq: '⊆',
+  supset: '⊃', cup: '∪', cap: '∩', int: '∫', sum: '∑', prod: '∏',
+  partial: '∂', nabla: '∇', perp: '⊥', parallel: '∥', angle: '∠',
+  circ: '°', degree: '°', ell: 'l', sim: '∼', simeq: '≃', cong: '≅',
+  gg: '≫', ll: '≪', oplus: '⊕', otimes: '⊗', odot: '⊙', wedge: '∧',
+  vee: '∨', neg: '¬', exists: '∃', forall: '∀', emptyset: '∅',
+  because: '∵', therefore: '∴', gt: '>', lt: '<',
+}
+
+const SUPERSCRIPT: Record<string, string> = {
+  '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶',
+  '7': '⁷', '8': '⁸', '9': '⁹', '+': '⁺', '-': '⁻', '=': '⁼', '(': '⁽',
+  ')': '⁾', n: 'ⁿ', i: 'ⁱ',
+}
+const SUBSCRIPT: Record<string, string> = {
+  '0': '₀', '1': '₁', '2': '₂', '3': '₃', '4': '₄', '5': '₅', '6': '₆',
+  '7': '₇', '8': '₈', '9': '₉', '+': '₊', '-': '₋', '=': '₌', '(': '₍',
+  ')': '₎', a: 'ₐ', e: 'ₑ', o: 'ₒ', x: 'ₓ',
+}
+
+function scriptText2(inner: string, table: Record<string, string>, kind: '^' | '_'): string {
+  const plain = texToReadableText(inner)
+  if (plain && [...plain].every((c) => table[c])) {
+    return [...plain].map((c) => table[c]).join('')
+  }
+  return `${kind}(${plain})`
+}
+
+/** One TeX span (no delimiters) as readable plain text. */
+export function texToReadableText(tex: string): string {
+  let out = ''
+  let i = 0
+  const group = (at: number) => readGroup(tex, at)
+  while (i < tex.length) {
+    const ch = tex[i]
+    if (ch === '{') {
+      const g = group(i)
+      if (g) { out += texToReadableText(g.inner); i = g.end; continue }
+      i++; continue
+    }
+    if (ch === '}') { i++; continue }
+    if (ch === '^' || ch === '_') {
+      const table = ch === '^' ? SUPERSCRIPT : SUBSCRIPT
+      if (tex[i + 1] === '{') {
+        const g = group(i + 1)
+        if (g) { out += scriptText2(g.inner, table, ch); i = g.end; continue }
+      }
+      const c = tex[i + 1] || ''
+      out += table[c] ?? `${ch}${c}`
+      i += 2
+      continue
+    }
+    if (ch === '\\') {
+      const m = tex.slice(i).match(/^\\([A-Za-z]+)/)
+      if (!m) {
+        // spacing commands: \, \; \: \ (space) — one space; \! vanishes
+        if (tex[i + 1] === '!') { i += 2; continue }
+        out += ' '
+        i += 2
+        continue
+      }
+      const cmd = m[1]
+      i += m[0].length
+      if (cmd === 'frac' || cmd === 'dfrac' || cmd === 'tfrac') {
+        const a = group(i); const b = a ? group(a.end) : null
+        if (a && b) {
+          const num = texToReadableText(a.inner)
+          const den = texToReadableText(b.inner)
+          const wrap = (s: string) => (/[\s+\-−=]/.test(s) ? `(${s})` : s)
+          out += `${wrap(num)}/${wrap(den)}`
+          i = b.end
+          continue
+        }
+        out += cmd
+        continue
+      }
+      if (cmd === 'sqrt') {
+        let root = ''
+        if (tex[i] === '[') {
+          const close = tex.indexOf(']', i)
+          if (close > i) { root = tex.slice(i + 1, close); i = close + 1 }
+        }
+        const g = group(i)
+        if (g) {
+          const inner = texToReadableText(g.inner)
+          out += `${root ? root + '√' : '√'}${/[\s+\-−=]/.test(inner) ? `(${inner})` : inner}`
+          i = g.end
+          continue
+        }
+        out += '√'
+        continue
+      }
+      if (['mathrm', 'text', 'mathbf', 'mathit', 'mathbb', 'mathcal',
+        'operatorname', 'textbf', 'textit', 'texttt', 'boldsymbol',
+        'boxed', 'vec', 'hat', 'bar', 'dot', 'ddot', 'tilde', 'overline',
+        'underline', 'mathop'].includes(cmd)) {
+        const g = group(i)
+        if (g) { out += texToReadableText(g.inner); i = g.end; continue }
+        continue
+      }
+      if (cmd === 'overset' || cmd === 'underset') {
+        const a = group(i); const b = a ? group(a.end) : null
+        if (a && b) { out += texToReadableText(b.inner); i = b.end; continue }
+        continue
+      }
+      if (cmd === 'left' || cmd === 'right' || cmd === 'displaystyle' ||
+        cmd === 'limits' || cmd === 'quad' || cmd === 'qquad') {
+        if (cmd === 'quad') out += ' '
+        if (cmd === 'qquad') out += '  '
+        continue
+      }
+      if (cmd === 'begin' || cmd === 'end') {
+        const g = group(i)
+        if (g) { i = g.end; continue }
+        continue
+      }
+      out += READABLE_SYMBOLS[cmd] ?? cmd
+      continue
+    }
+    out += ch === '~' ? ' ' : ch
+    i++
+  }
+  return out.replace(/\s+/g, ' ').trim()
+}
+
+/** A stem as plain readable text: every $...$ / \(...\) span read out. A
+ *  trailing unclosed span (an older excerpt the cap cut in half) is read
+ *  out too, so a stored preview heals instead of printing its raw tail. */
+export function stemToReadableText(text: string): string {
+  let out = text
+    .replace(/\$([^$]+)\$/g, (_m, tex: string) => ` ${texToReadableText(tex)} `)
+    .replace(/\\\(([\s\S]+?)\\\)/g, (_m, tex: string) => ` ${texToReadableText(tex)} `)
+  const lone = out.lastIndexOf('$')
+  if (lone >= 0) {
+    out = out.slice(0, lone) + ' ' + texToReadableText(out.slice(lone + 1))
+  }
+  return out
+    .replace(/\\[A-Za-z]+/g, (m) => READABLE_SYMBOLS[m.slice(1)] ?? m.slice(1))
+    .replace(/[$\\]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+/**
+ * The plain-text excerpt for card previews (Notebook rows): code blocks
+ * stripped, maths read out in plain words, then capped. Conversion runs
+ * BEFORE the cap, so the slice can never cut a formula in half.
+ */
+export function plainExcerpt(text: string, cap: number): string {
+  return stemToReadableText(stripBankCodeBlocks(text)).slice(0, cap)
+}
+
+/**
+ * The excerpt for surfaces that DO typeset (Doubt Deck cards): TeX stays,
+ * but the cap never lands inside a maths span — a cut span would print its
+ * raw source in the deck, so the excerpt backs off to the span's start.
+ */
+export function richExcerpt(text: string, cap: number): string {
+  const clean = stripBankCodeBlocks(text)
+  if (clean.length <= cap) return clean
+  let cut = cap
+  // Count unescaped $ before the cut: an odd count means the cut is inside
+  // an inline span; back off to that span's opening $.
+  const before = clean.slice(0, cut)
+  const dollars = (before.match(/(?<!\\)\$/g) || []).length
+  if (dollars % 2 === 1) cut = before.lastIndexOf('$')
+  const parenOpen = clean.lastIndexOf('\\(', cut)
+  if (parenOpen >= 0 && clean.indexOf('\\)', parenOpen) >= cut) cut = parenOpen
+  return clean.slice(0, cut).trimEnd()
+}
+
+/**
+ * Heal a stored excerpt whose cap cut a maths span in half (Doubt Deck
+ * cards saved before richExcerpt): the dangling partial span is dropped,
+ * so the card typesets what remains instead of printing raw TeX.
+ */
+export function closeCutSpans(text: string): string {
+  if (!text) return text
+  let out = text
+  const dollars = (out.match(/(?<!\\)\$/g) || []).length
+  if (dollars % 2 === 1) out = out.slice(0, out.lastIndexOf('$')).trimEnd()
+  const parenOpen = out.lastIndexOf('\\(')
+  if (parenOpen >= 0 && out.indexOf('\\)', parenOpen) < 0) {
+    out = out.slice(0, parenOpen).trimEnd()
+  }
+  return out
+}
+
 /** Decode entities left in prose after safe HTML tags are removed. */
 export function decodeBankProseEntities(text: string): string {
   return text

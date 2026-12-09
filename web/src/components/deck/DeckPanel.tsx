@@ -23,6 +23,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { DiagramFigure } from '@/components/shell/DiagramFigure'
 import { AnswerBody } from '@/lib/AnswerMarkdown'
 import { prepareAnswer } from '@/lib/answerPipeline'
+import { closeCutSpans } from '@/lib/bankTextNormalise'
 import {
   DiagramViewerProvider,
   useHasDiagramViewer,
@@ -140,7 +141,7 @@ function RichText({ text, card }: { text: string; card?: DeckCard }) {
         : [],
     [card?.file, card?.page, card?.topic],
   )
-  const prepared = useMemo(() => prepareAnswer(text, passages), [text, passages])
+  const prepared = useMemo(() => prepareAnswer(closeCutSpans(text), passages), [text, passages])
   const openedKeys = useMemo(() => new Set<string>(), [])
   return (
     <AnswerBody

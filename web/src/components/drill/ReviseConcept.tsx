@@ -15,7 +15,7 @@ import {
   type ConceptCard,
 } from '@/lib/conceptCardApi'
 import { TEACHER_UNAVAILABLE } from '@/lib/api'
-import { stripBankCodeBlocks } from '@/lib/bankTextNormalise'
+import { plainExcerpt } from '@/lib/bankTextNormalise'
 import {
   cardGenerationInterrupted,
   clearCardGenerationPending,
@@ -162,7 +162,7 @@ export function MissedConceptBlock({ qid, stem, topic, chapter, subject, outcome
             title: stored
               ? `Missed concept: ${stored.card.title}`
               : `Missed concept · ${topic || chapter || 'this question'}`,
-            preview: stripBankCodeBlocks(stem).slice(0, 280),
+            preview: plainExcerpt(stem, 280),
             qid,
           }}
         />

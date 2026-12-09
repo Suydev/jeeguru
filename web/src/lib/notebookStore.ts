@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react'
 
-import { stripBankCodeBlocks } from './bankTextNormalise.ts'
+import { stemToReadableText, stripBankCodeBlocks } from './bankTextNormalise.ts'
 import type { NotebookItem, NotebookItemInput } from '@/lib/notebookTypes'
 
 /**
@@ -115,14 +115,16 @@ function parseEnvelope(raw: string | null): Envelope | null {
     ) {
       return null
     }
-    // Heal previews saved before the stem_text code-block fix (2026-12-10):
-    // a stored preview can still carry a <style> block's CSS as prose. The
-    // cleaned value is what every later write persists, so this runs once.
+    // Heal previews saved before the stem_text fixes (2026-12-10): a stored
+    // preview can still carry a <style> block's CSS as prose, or the raw
+    // TeX of its maths ($O_{2}$, $\Delta H$) from before previews learned
+    // to read maths out in plain words. The cleaned value is what every
+    // later write persists, so this runs once.
     return {
       ...value,
       items: value.items.map((item) => ({
         ...item,
-        preview: stripBankCodeBlocks(item.preview),
+        preview: stemToReadableText(stripBankCodeBlocks(item.preview)),
       })),
     }
   } catch {

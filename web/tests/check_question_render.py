@@ -16,6 +16,10 @@ Layers, cheapest first:
    missing-content flag. (rendered_empty is excused only for segments
    whose source is an image — the audit reads text, an image-only option
    has none; the image itself is served from the data site.)
+5. sheet_render_test.ts — the OTHER surfaces (2026-12-10 app-wide sweep):
+   concept sheets (the Heat calorie segment + its marks pinned, the full
+   stored sheet corpus scanned), the shared span repair for the bank's
+   KaTeX-crashing shapes, and the Notebook/Doubt Deck excerpt helpers.
 
 Run: python3 web/tests/check_question_render.py
 The browser layer needs the Playwright venv render_audit.py re-execs into
@@ -53,7 +57,7 @@ BATTERY = [
     "jaoe38c1lsf1p9jn",  # <style> + table (EMI match) — CSS printed on Notebook cards, 2026-12-10
 ]
 
-NODE_TESTS = ["bank_normalise_test.ts", "question_render_test.ts", "bank_excerpt_test.ts"]
+NODE_TESTS = ["bank_normalise_test.ts", "question_render_test.ts", "bank_excerpt_test.ts", "sheet_render_test.ts"]
 PYTHON_TESTS = ["pyq_text_extract_test.py"]
 
 
