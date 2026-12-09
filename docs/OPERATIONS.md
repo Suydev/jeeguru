@@ -94,3 +94,12 @@ curl -s -o /dev/null -w "%{http_code}\n" localhost:8613/diagrams/diagrams/11_FRI
 | build crash | `np.frombuffer(shape=)` invalid | `.reshape()` |
 | shell killed ×2, false RUNNING ×1 | pkill/pgrep -f self-match | PID kills, script files |
 | pip 20-min stall | network | kill, retry with timeouts |
+
+## Setup record
+
+The full setup (database migrations, Supabase Auth config, Vercel
+project settings and env-var inventory, scheduled jobs, rebuild
+checklist) is recorded as code in `docs/SETUP.md` in this repo, with a
+machine-readable copy at `docs/setup-snapshot.json`. Secret values are
+never written there — only names, targets, types and where a fresh
+value comes from.

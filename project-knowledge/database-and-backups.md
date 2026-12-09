@@ -145,3 +145,15 @@ only by connection string. Every step was actually executed:
 scheduled export reproduce a working system. Losing the Supabase project
 entirely would lose at most one backup interval (≤ 24 h) of user data —
 and nothing structural.
+
+## Setup as code (added 2026-12-10)
+
+Suyash's rule now covers the whole setup, not just the tables: the
+Auth config, the Vercel projects' settings and environment-variable
+inventory, and the scheduled jobs are all captured in
+[`docs/SETUP.md`](../docs/SETUP.md) (machine-readable copy:
+`docs/setup-snapshot.json`), read live from the running systems.
+Known wrinkle recorded there: migrations 0006 and both 0007 files are
+applied (their tables exist) but have no rows in the
+`_jeerag_migrations` tracker — a rebuild applies every file in order
+regardless.
