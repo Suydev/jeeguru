@@ -361,7 +361,7 @@ function PanelBody({
                 </p>
                 {item.text && (
                   <p className="mt-1 text-ui text-ink-2">
-                    {excerpt(item.text, 600)}
+                    {excerpt(stripExtractionDebris(item.text), 600)}
                   </p>
                 )}
               </div>

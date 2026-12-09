@@ -119,4 +119,63 @@ assert.ok(
   viewerExcerpt,
 )
 
+// 5) The citation pill's hover preview: hovering a numbered pill in a
+//    generated answer shows the first 200 characters of the cited
+//    passage. That excerpt came straight from the raw passage text, so
+//    the author's name and the channel links printed inside the answer
+//    body — a surface the earlier fixes missed. The pill's excerpt is
+//    now derived through the shared strip (excerptFor in
+//    AnswerMarkdown), so the preview shows the same cleaned text as
+//    every other surface.
+const answerMarkdown = readFileSync(
+  new URL('../src/lib/AnswerMarkdown.tsx', import.meta.url),
+  'utf8',
+)
+assert.ok(
+  answerMarkdown.includes("from '@/lib/sourceText'") &&
+    answerMarkdown.includes('stripExtractionDebris'),
+  'AnswerMarkdown must use the shared strip helper',
+)
+const excerptForStart = answerMarkdown.indexOf('const excerptFor')
+assert.ok(excerptForStart >= 0, 'excerptFor not found in AnswerMarkdown')
+const excerptForBody = answerMarkdown.slice(
+  excerptForStart,
+  excerptForStart + 400,
+)
+assert.ok(
+  excerptForBody.includes('stripExtractionDebris(text)'),
+  'excerptFor must strip the passage text the preview is derived from',
+)
+// The pill renders excerpt.slice(0, 200) of that derived value — the
+// composition the student actually sees, debris-free, content intact.
+const pillPreview = stripExtractionDebris(rawPassage).slice(0, 200)
+assert.ok(!/ambarish/i.test(pillPreview), pillPreview)
+assert.ok(!/youtube/i.test(pillPreview), pillPreview)
+assert.ok(
+  pillPreview.includes('friction force acts opposite to motion'),
+  pillPreview,
+)
+
+// 6) The Sources panel's Web tab: web results show a 600-character
+//    excerpt of the result text, and that text was rendered raw — a
+//    web result pointing at the author's channel would print the name
+//    and links the rule removes everywhere else. The web excerpt now
+//    goes through the same shared strip as the panel's passage rows
+//    (which already strip before excerpting).
+const sourcesPanel = readFileSync(
+  new URL('../src/components/shell/SourcesPanel.tsx', import.meta.url),
+  'utf8',
+)
+assert.ok(
+  sourcesPanel.includes('excerpt(stripExtractionDebris(item.text), 600)'),
+  'SourcesPanel web tab must strip the result text before excerpting',
+)
+assert.ok(
+  !sourcesPanel.includes('excerpt(item.text, 600)'),
+  'SourcesPanel web tab must not render the raw result text',
+)
+const webExcerpt = stripExtractionDebris(rawPassage)
+assert.ok(!/ambarish/i.test(webExcerpt), webExcerpt)
+assert.ok(!/youtube/i.test(webExcerpt), webExcerpt)
+
 console.log('source_text_test: ok')
