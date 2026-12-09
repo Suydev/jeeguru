@@ -126,10 +126,9 @@ export default function (rt) {
       this.tickers = [];
       this.stopped = false;
       var self = this,
-        last = performance.now();
-      function frame(now) {
-        if (self.stopped) return; // a clock nobody uses any more (a help card's) asks for no more frames
-        requestAnimationFrame(frame);
+        last = performance.now(),
+        rafOut = false;
+      function step(now) {
         // at most a quarter second per frame: after a stall (a background tab stops animation frames) the clock goes on
         // from where it was instead of jumping ahead and finishing every drawing at once
         if (!self.paused) self.t += Math.min(now - last, 250) * self.speed;
@@ -143,7 +142,26 @@ export default function (rt) {
           }
         }
       }
+      function frame(now) {
+        rafOut = false;
+        if (self.stopped) return; // a clock nobody uses any more (a help card's) asks for no more frames
+        rafOut = true;
+        requestAnimationFrame(frame);
+        step(now);
+      }
+      rafOut = true;
       requestAnimationFrame(frame);
+      // The stall watchdog: while animation frames are stopped (the tab in the background), a timer steps
+      // the clock through the same quarter-second increments, so the lesson's waits and pen keep real time
+      // with the voice — a media element, which plays on — instead of standing still until the student
+      // returns (Suyash's rule, 2026-12-09: leaving the tab must not stop the walk). It steps only when
+      // frames have actually stalled, and the outstanding-frame flag above means it never piles up
+      // animation frames behind the browser's back.
+      var dog = setInterval(function () {
+        if (self.stopped) return clearInterval(dog);
+        var now = performance.now();
+        while (now - last > 400 && !self.stopped) step(Math.min(last + 250, now));
+      }, 250);
     }
     // off the clock; one already off is left alone (splice(-1) took the last ticker off instead, someone else's wait)
     Clock.prototype.off = function (tick) {
@@ -1559,7 +1577,9 @@ export default function (rt) {
       this._glide = token;
       ms = reduceMotion ? 0 : ms == null ? 700 : ms;
       return new Promise(function (resolve) {
+        var timer = 0;
         function step(now) {
+          clearTimeout(timer);
           if (self._glide !== token) return resolve();
           var ck = self.clock;
           el += Math.max(0, now - last) * (ck && !ck.paused && ck.speed > 0 ? ck.speed : 1);
@@ -1571,13 +1591,24 @@ export default function (rt) {
             w: from.w + (to.w - from.w) * p,
             h: from.h + (to.h - from.h) * p,
           });
-          if (p < 1) requestAnimationFrame(step);
-          else {
+          if (p < 1) {
+            requestAnimationFrame(step);
+            // Frames stop while the tab is in the background, but the lesson goes on (its voice is a
+            // media element): if no frame comes, a timer steps the glide by the wall clock instead, so
+            // whatever waits for the camera (P.settle, Board.moving) is never left waiting on a hidden
+            // tab. While frames flow, each step clears the timer before it can fire — nothing changes.
+            timer = setTimeout(function () {
+              step(performance.now());
+            }, 120);
+          } else {
             if (self._glide === token) self._glide = null;
             resolve();
           } // settled: Board.moving() false
         }
         requestAnimationFrame(step);
+        timer = setTimeout(function () {
+          step(performance.now());
+        }, 120);
       });
     };
     Board.prototype.stopGlide = function () {

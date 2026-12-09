@@ -452,9 +452,9 @@ export default function (rt) {
       clearInterval(sampleTimer);
     });
 
-    rt.on(document, 'visibilitychange', function () {
-      if (document.hidden) A.closed('Tab Closed');
-    });
+    // A hidden tab is NOT a closed lesson (Suyash's rule, 2026-12-09): the walk plays on while the
+    // student is in another tab or app, so the session must not be closed — or its summary sent —
+    // when the tab merely hides. A real pagehide (the page itself going away) still closes it.
     rt.on(window, 'pagehide', function () {
       A.closed('Tab Closed');
     });

@@ -1460,9 +1460,14 @@ export default function (rt) {
         if (self.layoutNow() === 'scaled') self.showTurn();
       }); // js/qis-host.js: the page's place.mode
       this.ui.dataset.flagUsed = store(FLAG_USED) ? '1' : '';
-      // Another tab or app: the browser stops the board's clock (animation frames) but not the audio, so the voice ran on
-      // alone, the lesson then stood still, and the clock jumped when the student came back. Now leaving pauses it like
-      // the Pause button, and coming back resumes from the same word, unless the student had paused it themselves.
+      // Another tab or app (Suyash's rule, 2026-12-09): leaving must NOT stop the walk. The browser stops the board's
+      // clock (animation frames) but not the audio, and the lesson's voice time is read from the audio element's own
+      // clock (P.beat's now()), while the board clock keeps real time through a stall (board.js, the Clock's stall
+      // watchdog) — so the lesson goes on with the voice while the student is away, and on return the board is
+      // already where the voice is. An earlier rule paused the lesson on leaving: the student came back to a walk
+      // that had stopped, and the silenced tab was the kind a phone browser freezes or throws away (the page then
+      // reloads and the walk is gone). So visibility changes no longer touch playback at all; _autoPaused stays
+      // in the code (the pause nudge reads it) and is simply never set by a tab switch any more.
       this._online = function () {
         var w = self._warm;
         if (w) {
@@ -1471,18 +1476,8 @@ export default function (rt) {
         }
       };
       this._vis = function () {
-        if (self.modal.hidden) return;
-        var going = self._dc ? !self._dc.paused : self.mode === 'talking';
-        if (document.hidden || (GD && GD.hidden())) {
-          if (going) {
-            self._autoPaused = true;
-            self.toggle();
-          }
-        } // GD.hidden: the Quizrr page hid the QIS tab
-        else if (self._autoPaused) {
-          self._autoPaused = false;
-          if (!self.held() && (self._dc ? self._dc.paused : self.mode === 'paused')) self.toggle();
-        } // a sheet the student opened keeps it paused (P.hold)
+        // Deliberately nothing: the tab hiding or showing never pauses or resumes the lesson (the rule above).
+        // The handler stays registered (P.open/P.close add and remove it) so the wiring around it is unchanged.
       };
       // Full screen on every small screen, touch or not (owner 2026-11-22): css shows the button in the column layout and while full screen is
       // on (so it can always be left), never on a laptop's own layout. Where a page element can't go full screen (an iPhone) the laptop's layout

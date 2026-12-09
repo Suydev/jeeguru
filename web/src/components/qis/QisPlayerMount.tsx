@@ -55,6 +55,23 @@ export function QisPlayerMount({
     }
   }
   const recorder = recorderRef.current.recorder
+  // While a walk is mounted, the page holds a media session: the
+  // walk's voice is media playback, and naming the session is what
+  // puts it on the phone's media controls — and keeps the tab
+  // treated as a playing-media tab (the kind browsers do not freeze
+  // or throw away) while the student is in another app.
+  useEffect(() => {
+    if (!('mediaSession' in navigator)) return
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: walk.question,
+        artist: 'jeerag — guided walk',
+      })
+    } catch { /* a browser without media sessions: the walk still plays */ }
+    return () => {
+      try { navigator.mediaSession.metadata = null } catch { /* no-op */ }
+    }
+  }, [walk.walkId, walk.question])
   // The student's language pick inside the player (the start chooser
   // or the in-walk toggle) is remembered on this device, so the NEXT
   // walk is generated in that language from the start. The player
@@ -156,9 +173,14 @@ export function QisPlayerMount({
     channel.port1.start()
 
     const resize = () => channel.port1.postMessage(place())
-    const visibility = () => channel.port1.postMessage({ qis: 1, type: document.hidden ? 'pause' : 'resume' })
     window.addEventListener('resize', resize)
-    document.addEventListener('visibilitychange', visibility)
+    // No visibility forwarding: the tab hiding used to be relayed to
+    // the player as 'pause' (and showing it again as 'resume'), which
+    // stopped the walk whenever the student switched tab or app
+    // (Suyash's report, 2026-12-09). The walk now plays on in the
+    // background — the player's voice is a media element and its
+    // board follows the voice's own clock — so there is nothing to
+    // relay: leaving and returning are not playback events.
 
     void (import('../../vendor/qis/runtime.js') as Promise<{ createRuntime: typeof import('../../vendor/qis/runtime').createRuntime }>)
       .then(({ createRuntime }) => {
@@ -180,7 +202,6 @@ export function QisPlayerMount({
       dead = true
       window.clearTimeout(watchdog)
       window.removeEventListener('resize', resize)
-      document.removeEventListener('visibilitychange', visibility)
       channel.port1.onmessage = null
       channel.port1.close()
       runtime?.destroy()
