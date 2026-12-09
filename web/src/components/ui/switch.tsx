@@ -51,7 +51,7 @@ function Switch({
     <span
       ref={wrapRef}
       data-slot="switch"
-      className={cn("inline-flex min-h-11 items-center", className)}
+      className={cn("relative inline-flex min-h-11 items-center", className)}
       onClick={(e) => {
         if (e.target !== e.currentTarget) return
         const el = wrapRef.current?.querySelector<HTMLElement>('[role="switch"]')
@@ -66,6 +66,28 @@ function Switch({
         onChange={(next) => onCheckedChange?.(next)}
         disabled={disabled}
       />
+      {/* OFF-state finish (Suyash, 2026-12-10): the kit's dark OFF
+          track sits too close to jeerag's dark panels, so the wide
+          white knob read as a lone white pill — not a switch. His
+          design: a WHITE capsule for the OFF track, the knob white
+          on it but clearly separated (a whisper-grey gradient, a
+          hairline and a soft shadow do the separating). The overlays
+          paint exactly over the kit's track/knob geometry, fade in
+          as the kit knob settles home, and step aside while the
+          switch is pressed or dragged so the kit's own lens shows.
+          ON is untouched: the kit's green, no overlays. */}
+      {!checked && (
+        <>
+          <span
+            aria-hidden
+            className={cn("jg-switch-off-capsule", disabled && "opacity-40")}
+          />
+          <span
+            aria-hidden
+            className={cn("jg-switch-off-knob", disabled && "opacity-40")}
+          />
+        </>
+      )}
     </span>
   )
 }
