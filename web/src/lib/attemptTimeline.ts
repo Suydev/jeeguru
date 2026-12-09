@@ -27,6 +27,25 @@ function finiteScore(attempt: AttemptRecord): number {
   return attempt.score ?? 0
 }
 
+/** Scored the way drillStats scores: an attempt with a real score and a
+ * real max score. Unscored attempts (no key, bonus, unsafe text) carry
+ * no marks and must not count for or against accuracy in either view. */
+function isScored(attempt: AttemptRecord): boolean {
+  return Number.isFinite(attempt.score) && Number.isFinite(attempt.maxScore)
+}
+
+/** Accuracy on the same rule as drillStats: a partial-credit answer
+ * counts as correct (it earned marks), unscored attempts are excluded.
+ * The timeline used to count partials and unscored attempts as wrong,
+ * so the same work showed a different "Accuracy" here than in Drill
+ * stats. */
+function accuracyOf(records: readonly AttemptRecord[]): number {
+  const scored = records.filter(isScored)
+  if (!scored.length) return 0
+  const good = scored.filter((r) => r.isCorrect || r.isPartial).length
+  return (good / scored.length) * 100
+}
+
 /** Storage is milliseconds; the timeline boundary exposes whole seconds. */
 export function millisecondsToSeconds(milliseconds: number): number {
   return milliseconds / 1000
@@ -49,14 +68,13 @@ export function buildAttemptTimeline(attempts: readonly AttemptRecord[]): Attemp
 
   const sittings = [...grouped.entries()].map(([sessionId, records]): AttemptSitting => {
     const ordered = [...records].sort((a, b) => Date.parse(a.checkedAt) - Date.parse(b.checkedAt))
-    const correct = records.filter((record) => record.isCorrect).length
     return {
       sessionId,
       date: ordered.at(-1)?.checkedAt ?? '',
       mode: records[0]?.mode ?? '',
       questions: records.length,
       marks: records.reduce((sum, record) => sum + finiteScore(record), 0),
-      accuracy: records.length ? (correct / records.length) * 100 : 0,
+      accuracy: accuracyOf(records),
       seconds: records.reduce((sum, record) => sum + millisecondsToSeconds(record.timeSpentMs), 0),
     }
   }).sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
@@ -64,9 +82,7 @@ export function buildAttemptTimeline(attempts: readonly AttemptRecord[]): Attemp
   const lastFive = sittings.slice(0, 5)
   const lastFiveRecords = new Set(lastFive.map((sitting) => sitting.sessionId))
   const lastFiveAttempts = attempts.filter((attempt) => lastFiveRecords.has(attempt.sessionId))
-  const lastFiveAccuracy = lastFiveAttempts.length
-    ? (lastFiveAttempts.filter((attempt) => attempt.isCorrect).length / lastFiveAttempts.length) * 100
-    : 0
+  const lastFiveAccuracy = accuracyOf(lastFiveAttempts)
   const best = sittings.reduce<AttemptSitting | null>(
     (winner, sitting) => winner === null || sitting.marks > winner.marks ? sitting : winner,
     null,

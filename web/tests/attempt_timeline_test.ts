@@ -43,6 +43,18 @@ assert.equal(timeline.headlines.best?.marks, 4)
 assert.equal(timeline.headlines.scorePerMinute, 13 / 7)
 assert.equal(timeline.sittings.find((s) => s.sessionId === 's1')?.seconds, 120)
 
+// Accuracy uses the drill-stats rule: partial credit counts as correct
+// (it earned marks) and unscored attempts are excluded. A sitting with
+// one partial and one unscored attempt is 100%, not 0%.
+const mixed = [
+  attempt({ attemptId: 'p1', sessionId: 'sp', qid: 'qp', checkedAt: '2026-12-07T10:00:00Z', score: 2, maxScore: 4, isCorrect: false, isPartial: true, questionType: 'mcqm', picked: { kind: 'options', value: ['B', 'C'] }, correctAnswer: { kind: 'options', value: ['B', 'C', 'D'] } }),
+  attempt({ attemptId: 'p2', sessionId: 'sp', qid: 'qu', checkedAt: '2026-12-07T10:01:00Z', score: null, maxScore: null, isCorrect: false, isPartial: false, questionType: 'mcq' }),
+]
+const mixedTimeline = buildAttemptTimeline(mixed)
+assert.equal(mixedTimeline.sittings[0]?.accuracy, 100)
+assert.equal(mixedTimeline.headlines.lastFiveAccuracy, 100)
+console.log('PASS  timeline accuracy matches drill stats (partial counts, unscored excluded)')
+
 const csv = attemptsToCsv(seeded)
 const rows = csv.trim().split('\n')
 assert.equal(rows.length, seeded.length + 1)
