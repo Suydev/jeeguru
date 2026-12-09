@@ -4,17 +4,32 @@
  *
  * - One voice: the server's Edge neural voice (config `tts_voice`,
  *   en-IN-NeerjaNeural). /api/tts is the only synthesis route; the walk's
- *   fixture clips were generated through it too.
- * - One unit at a time: speech is split into sentence units (server-side
- *   jeerag.speech.speech_units — one sentence per unit, 360-char cap, the
- *   walk adapter's say-line discipline in lessonAdapter.ts) and played
- *   unit by unit, never as one whole-answer blob.
+ *   fixture clips were generated through it too. The route is served by
+ *   its own lightweight function (api/tts.py — no search stack, no
+ *   per-request database trip), so a press no longer pays the monolith's
+ *   cold start.
+ * - A spoken script, not prose read aloud: the server's scriptifier
+ *   (jeerag.speech.spoken_units) turns the text into what a teacher
+ *   SAYS — a framing line opens a long answer, headings become spoken
+ *   signposts, a check-in closes each section, and every unit carries a
+ *   kind whose prosody (rate/pitch) shapes its delivery: a check-in
+ *   lifts like a question, a signpost runs slower.
+ * - First sound fast: on press, the first unit's audio is fired
+ *   immediately from a local split (the framing line, or the first
+ *   sentence — the splitter never cuts inside a formula) while the
+ *   server's units are still being fetched; the clip is used only if
+ *   its cache key matches the server unit's key exactly. The remaining
+ *   units' audio is then fetched in parallel, not one by one.
+ * - Clips are cached on the device: an IndexedDB store ('jeerag-audio',
+ *   ~50 MB, least-recently-used eviction) keyed by the server's own
+ *   unit key (voice + prosody + text), so a repeat press — or a sentence
+ *   shared across answers — starts instantly. The cache is cleared on
+ *   logout: answer audio derives from the student's own chats.
  * - Teacher pacing: between units the voice rests, the way the walk's
  *   player rests between lines (lesson-core.js pauseWant: a base pause
- *   plus a per-second-of-speech share, capped). The cap is the PEN
- *   contract's sentence-end slack, 600 ms (PEN.slack). Quizrr's own pause
- *   table (guides/language.json) is not vendored into jeerag, so the base
- *   and per-second values below are jeerag's filling of that shape.
+ *   plus a per-second-of-speech share, capped at the PEN contract's
+ *   600 ms sentence-end slack) — and rests longer (900 ms) after a
+ *   check-in, the way a teacher waits for the nod.
  * - Maths is spoken as words on every surface: the server linearises
  *   (jeerag/speech.py) before synthesis, and the browser fallback speaks
  *   the same linearised units — never raw TeX.
@@ -64,10 +79,28 @@ export function useVoiceEnabled(): boolean {
 const GAP_BASE_MS = 250
 const GAP_PER_SEC_MS = 30
 const GAP_MAX_MS = 600 // PEN.slack: the walk's sentence-end rest cap
+const CHECKIN_GAP_MS = 900 // after a check-in the teacher waits for the nod
 const CHARS_PER_SEC = 16 // fallbackTiming's estimate (62 ms/char) for the browser voice
 
 function gapAfter(unitSeconds: number): number {
   return Math.min(GAP_MAX_MS, GAP_BASE_MS + GAP_PER_SEC_MS * Math.max(0, unitSeconds))
+}
+
+// --- units -------------------------------------------------------------------
+
+export interface SpeechUnit {
+  text: string
+  /** frame | signpost | body | question | checkin (older servers: body) */
+  kind: string
+  keyTerms: string[]
+  rate: string
+  pitch: string
+  /** The server's cache key for this unit's clip; null from older servers. */
+  key: string | null
+}
+
+function plainUnit(text: string): SpeechUnit {
+  return { text, kind: 'body', keyTerms: [], rate: '+0%', pitch: '+0%', key: null }
 }
 
 // --- unit splitting (client mirror of jeerag.speech.speech_units) ----------
@@ -126,9 +159,122 @@ export function splitSpeechUnits(spoken: string): string[] {
   return units
 }
 
+// --- the on-device clip cache (IndexedDB 'jeerag-audio') ---------------------
+// Derived content, not student records — its own database, NOT the
+// student-data store; cleared on logout all the same (clips derive from
+// the student's own chats).
+
+const AUDIO_DB_NAME = 'jeerag-audio'
+const AUDIO_STORE = 'clips'
+const AUDIO_CACHE_MAX_BYTES = 50 * 1024 * 1024
+
+interface ClipRecord {
+  key: string
+  blob: Blob
+  size: number
+  lastUsed: number
+}
+
+let audioDbPromise: Promise<IDBDatabase | null> | null = null
+
+function openAudioDb(): Promise<IDBDatabase | null> {
+  if (audioDbPromise) return audioDbPromise
+  audioDbPromise = new Promise((resolve) => {
+    try {
+      const req = indexedDB.open(AUDIO_DB_NAME, 1)
+      req.onupgradeneeded = () => {
+        req.result.createObjectStore(AUDIO_STORE, { keyPath: 'key' })
+      }
+      req.onsuccess = () => resolve(req.result)
+      req.onerror = () => resolve(null)
+    } catch {
+      resolve(null)
+    }
+  })
+  return audioDbPromise
+}
+
+async function idbGetClip(key: string): Promise<Blob | null> {
+  const db = await openAudioDb()
+  if (!db) return null
+  return new Promise((resolve) => {
+    try {
+      const tx = db.transaction(AUDIO_STORE, 'readwrite')
+      const store = tx.objectStore(AUDIO_STORE)
+      const get = store.get(key)
+      get.onsuccess = () => {
+        const rec = get.result as ClipRecord | undefined
+        if (rec) {
+          rec.lastUsed = Date.now()
+          store.put(rec)
+          resolve(rec.blob)
+        } else {
+          resolve(null)
+        }
+      }
+      get.onerror = () => resolve(null)
+    } catch {
+      resolve(null)
+    }
+  })
+}
+
+async function idbPutClip(key: string, blob: Blob): Promise<void> {
+  const db = await openAudioDb()
+  if (!db) return
+  await new Promise<void>((resolve) => {
+    try {
+      const tx = db.transaction(AUDIO_STORE, 'readwrite')
+      const store = tx.objectStore(AUDIO_STORE)
+      store.put({ key, blob, size: blob.size, lastUsed: Date.now() } satisfies ClipRecord)
+      tx.oncomplete = () => resolve()
+      tx.onerror = () => resolve()
+    } catch {
+      resolve()
+    }
+  })
+  // LRU eviction: drop least-recently-used clips until under the cap.
+  await new Promise<void>((resolve) => {
+    try {
+      const tx = db.transaction(AUDIO_STORE, 'readwrite')
+      const store = tx.objectStore(AUDIO_STORE)
+      const all = store.getAll()
+      all.onsuccess = () => {
+        const recs = (all.result as ClipRecord[]).sort((a, b) => a.lastUsed - b.lastUsed)
+        let total = recs.reduce((sum, r) => sum + r.size, 0)
+        for (const rec of recs) {
+          if (total <= AUDIO_CACHE_MAX_BYTES) break
+          store.delete(rec.key)
+          total -= rec.size
+        }
+        resolve()
+      }
+      all.onerror = () => resolve()
+    } catch {
+      resolve()
+    }
+  })
+}
+
+/** Drop every cached clip (logout: clips derive from the student's chats). */
+export async function clearAudioCache(): Promise<void> {
+  const db = await openAudioDb()
+  if (!db) return
+  await new Promise<void>((resolve) => {
+    try {
+      const tx = db.transaction(AUDIO_STORE, 'readwrite')
+      tx.objectStore(AUDIO_STORE).clear()
+      tx.oncomplete = () => resolve()
+      tx.onerror = () => resolve()
+    } catch {
+      resolve()
+    }
+  })
+}
+
 // --- server round-trips ------------------------------------------------------
 
-async function fetchUnits(text: string, signal: AbortSignal): Promise<string[]> {
+async function fetchUnits(text: string, signal: AbortSignal): Promise<SpeechUnit[]> {
   const res = await fetch('/api/tts', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -136,8 +282,31 @@ async function fetchUnits(text: string, signal: AbortSignal): Promise<string[]> 
     signal,
   })
   if (res.ok) {
-    const data = (await res.json().catch(() => ({}))) as { units?: string[] }
-    if (Array.isArray(data.units) && data.units.length) return data.units
+    const data = (await res.json().catch(() => ({}))) as {
+      units?: unknown[]
+      texts?: string[]
+    }
+    const rawUnits = Array.isArray(data.units) && data.units.length
+      ? data.units
+      : Array.isArray(data.texts) && data.texts.length
+        ? data.texts
+        : null
+    if (rawUnits) {
+      return rawUnits
+        .map((u): SpeechUnit => {
+          if (typeof u === 'string') return plainUnit(u)
+          const o = (u ?? {}) as Record<string, unknown>
+          return {
+            text: String(o.text ?? ''),
+            kind: String(o.kind ?? 'body'),
+            keyTerms: Array.isArray(o.key_terms) ? (o.key_terms as string[]) : [],
+            rate: String(o.rate ?? '+0%'),
+            pitch: String(o.pitch ?? '+0%'),
+            key: typeof o.key === 'string' ? o.key : null,
+          }
+        })
+        .filter((u) => u.text)
+    }
   }
   if (res.status === 400) {
     const body = (await res.json().catch(() => ({}))) as { error?: string }
@@ -153,20 +322,136 @@ async function fetchUnits(text: string, signal: AbortSignal): Promise<string[]> 
   if (!alt.ok) throw new Error('Voice is unavailable right now')
   const data = (await alt.json()) as { ok?: boolean; text?: string }
   if (!data.ok || !data.text) throw new Error('Voice is unavailable right now')
-  return splitSpeechUnits(data.text)
+  return splitSpeechUnits(data.text).map(plainUnit)
 }
 
-async function fetchUnitAudio(unit: string, signal: AbortSignal): Promise<Blob> {
+interface FetchedAudio {
+  blob: Blob
+  /** The serving route's key for the clip it actually synthesised. */
+  key: string | null
+}
+
+async function fetchAudioForText(
+  text: string,
+  kind: string,
+  signal: AbortSignal,
+): Promise<FetchedAudio> {
   const res = await fetch('/api/tts', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ text: unit }),
+    body: JSON.stringify({ text, kind }),
     signal,
   })
   if (res.ok && (res.headers.get('content-type') ?? '').includes('audio')) {
-    return res.blob()
+    const blob = await res.blob()
+    const key = res.headers.get('x-tts-key')
+    if (key) void idbPutClip(key, blob)
+    return { blob, key }
   }
   throw new Error('MP3 unavailable on this server')
+}
+
+async function getUnitAudio(unit: SpeechUnit, signal: AbortSignal): Promise<Blob> {
+  if (unit.key) {
+    const hit = await idbGetClip(unit.key)
+    if (hit) return hit
+  }
+  const { blob, key } = await fetchAudioForText(unit.text, unit.kind, signal)
+  // A route that announces no key (older deployment): file the clip under
+  // the unit's own key when it has one — best effort, same words.
+  if (!key && unit.key) void idbPutClip(unit.key, blob)
+  return blob
+}
+
+// --- the fast first unit (L3) --------------------------------------------------
+// The scriptifier's framing line, mirrored from jeerag/speech.py: a long
+// answer's first unit is always this exact line, so its audio can be
+// fired the moment Listen is pressed — before the units call returns.
+const FRAME_TEXT = 'Chalo, isko step by step samajhte hain.'
+// The server adds the frame when the script reaches 4 units; a long text
+// is the reliable client-side proxy for that.
+const FRAME_MIN_CHARS = 600
+
+/** First sentence of the raw text, never cutting inside a $…$ formula. */
+function firstSentenceChunk(text: string): string | null {
+  let i = 0
+  const n = text.length
+  while (i < n) {
+    if (text.startsWith('$$', i)) {
+      const end = text.indexOf('$$', i + 2)
+      if (end < 0) return null
+      i = end + 2
+      continue
+    }
+    if (text[i] === '$') {
+      const end = text.indexOf('$', i + 1)
+      if (end < 0) return null
+      i = end + 1
+      continue
+    }
+    if (text.startsWith('\\[', i)) {
+      const end = text.indexOf('\\]', i + 2)
+      if (end < 0) return null
+      i = end + 2
+      continue
+    }
+    if (text.startsWith('\\(', i)) {
+      const end = text.indexOf('\\)', i + 2)
+      if (end < 0) return null
+      i = end + 2
+      continue
+    }
+    const ch = text[i]
+    if (ch === '.' || ch === '!' || ch === '?') {
+      const next = text[i + 1]
+      if (next === undefined || /\s/.test(next)) {
+        const chunk = text.slice(0, i + 1).trim()
+        return chunk.length >= 2 ? chunk : null
+      }
+    }
+    if (i > MAX_UNIT_CHARS) break
+    i += 1
+  }
+  const slice = text.slice(0, MAX_UNIT_CHARS)
+  const cut = slice.lastIndexOf(' ')
+  if (cut < MAX_UNIT_CHARS / 2) return null
+  const chunk = slice.slice(0, cut).trim()
+  return chunk.length >= 2 ? chunk : null
+}
+
+function firstLocalFire(text: string): { raw: string; kind: string } | null {
+  const t = text.trim()
+  if (!t) return null
+  if (t.length >= FRAME_MIN_CHARS) return { raw: FRAME_TEXT, kind: 'frame' }
+  const chunk = firstSentenceChunk(t)
+  return chunk ? { raw: chunk, kind: 'body' } : null
+}
+
+// --- prefetch (L5) -------------------------------------------------------------
+
+const prefetchedTexts = new Set<string>()
+
+/**
+ * Warm the first unit of a Listen text in the background: fetch its
+ * spoken script and file unit 1's clip in the device cache, so the
+ * eventual press starts instantly. Fire-and-forget; failures are silent
+ * (a press simply does the work itself).
+ */
+export function prefetchSpeech(text: string): void {
+  const t = (text ?? '').trim()
+  if (!t || !voiceEnabled()) return
+  if (prefetchedTexts.has(t)) return
+  if (prefetchedTexts.size > 64) prefetchedTexts.clear()
+  prefetchedTexts.add(t)
+  void (async () => {
+    try {
+      const ctrl = new AbortController()
+      const units = await fetchUnits(t, ctrl.signal)
+      if (units.length) await getUnitAudio(units[0], ctrl.signal)
+    } catch {
+      /* warm-up only */
+    }
+  })()
 }
 
 // --- playback ------------------------------------------------------------------
@@ -300,53 +585,70 @@ export async function speakText(
 ): Promise<void> {
   if (!text.trim()) throw new Error('Nothing to read yet')
   const sig = signal ?? new AbortController().signal
+  // L3: fire the first unit's audio NOW, in parallel with the units call
+  // — the press no longer waits for a full serial round-trip before any
+  // sound exists. The fired clip joins the session only if the key the
+  // server stamps on it matches unit 1's announced key exactly; a local
+  // split that diverges from the server's is simply filed in the cache
+  // under its own key and unit 1 is fetched properly.
+  const local = firstLocalFire(text)
+  const firstFire: Promise<FetchedAudio | null> = local
+    ? fetchAudioForText(local.raw, local.kind, sig).catch(() => null)
+    : Promise.resolve(null)
   const units = await fetchUnits(text, sig)
   if (!units.length) throw new Error('Nothing speakable in this answer')
-  const follow = opts?.followAlong ? startFollowAlong(opts.followAlong, units) : null
+  const follow = opts?.followAlong
+    ? startFollowAlong(opts.followAlong, units.map((u) => u.text))
+    : null
   // Flush any orphaned browser utterance from an earlier session (a
   // surface that unmounted mid-speech) before this session starts.
   if ('speechSynthesis' in window) window.speechSynthesis.cancel()
   try {
     let browserVoice = false
-    let nextAudio: Promise<Blob> | null = fetchUnitAudio(units[0], sig).catch((e: unknown) => {
-      browserVoice = true
-      throw e
-    })
-    // The catch above flips the session to the browser voice; swallow the
-    // rejection here and let the loop below handle unit 0 in-browser.
-    nextAudio?.catch(() => undefined)
+    const pending = new Map<number, Promise<Blob>>()
+    const fired = await firstFire
+    if (fired && fired.key && units[0].key === fired.key) {
+      pending.set(0, Promise.resolve(fired.blob))
+    }
+    const ensureAudio = (i: number): Promise<Blob> => {
+      let p = pending.get(i)
+      if (!p) {
+        p = getUnitAudio(units[i], sig)
+        pending.set(i, p)
+      }
+      return p
+    }
+    // Every remaining unit's audio in parallel (L3): synthesis overlaps
+    // playback instead of trailing one unit behind it.
+    for (let i = 1; i < units.length; i++) {
+      void ensureAudio(i).catch(() => undefined)
+    }
     for (let i = 0; i < units.length; i++) {
       if (sig.aborted) return
       const unit = units[i]
-      opts?.onUnit?.(i, unit)
+      opts?.onUnit?.(i, unit.text)
       follow?.set(i)
       let seconds: number
       if (browserVoice) {
-        await speakUnitInBrowser(unit, sig)
-        seconds = unit.length / CHARS_PER_SEC
+        await speakUnitInBrowser(unit.text, sig)
+        seconds = unit.text.length / CHARS_PER_SEC
       } else {
         try {
-          const blob = await (nextAudio as Promise<Blob>)
-          nextAudio =
-            i + 1 < units.length
-              ? fetchUnitAudio(units[i + 1], sig).catch((e: unknown) => {
-                  browserVoice = true
-                  throw e
-                })
-              : null
-          nextAudio?.catch(() => undefined)
+          const blob = await ensureAudio(i)
           seconds = await playAudio(blob, sig)
         } catch {
           if (sig.aborted) return
           // MP3 path failed (server cannot synthesise): same words,
           // browser voice, from this unit on.
           browserVoice = true
-          await speakUnitInBrowser(unit, sig)
-          seconds = unit.length / CHARS_PER_SEC
+          await speakUnitInBrowser(unit.text, sig)
+          seconds = unit.text.length / CHARS_PER_SEC
         }
       }
       if (sig.aborted) return
-      if (i < units.length - 1) await rest(gapAfter(seconds), sig)
+      if (i < units.length - 1) {
+        await rest(unit.kind === 'checkin' ? CHECKIN_GAP_MS : gapAfter(seconds), sig)
+      }
     }
   } finally {
     follow?.stop()

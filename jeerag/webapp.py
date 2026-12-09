@@ -439,7 +439,8 @@ def _tts_chunks(spoken: str) -> list[str]:
     return chunks
 
 
-async def _tts_synth(spoken: str, voice: str) -> bytes:
+async def _tts_synth(spoken: str, voice: str, rate: str = "+0%",
+                     pitch: str = "+0%") -> bytes:
     import edge_tts
     kwargs = {}
     proxy = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
@@ -450,6 +451,13 @@ async def _tts_synth(spoken: str, voice: str) -> bytes:
                 kwargs["proxy"] = proxy
         except Exception:
             pass
+    # Per-unit tone shaping (speech.UNIT_PROSODY): edge-tts escapes any
+    # SSML in the text, so rate/pitch per Communicate call is the only
+    # shaping this route has — a check-in's questioning lift lives here.
+    if rate != "+0%":
+        kwargs["rate"] = rate
+    if pitch != "+0%":
+        kwargs["pitch"] = pitch
     async def _one(chunk: str) -> bytes:
         comm = edge_tts.Communicate(chunk, voice, **kwargs)
         buf = bytearray()
@@ -470,8 +478,13 @@ async def _tts_synth(spoken: str, voice: str) -> bytes:
     return out
 
 
-def tts_audio(spoken: str, voice: str) -> bytes:
-    key = hashlib.sha256(f"{voice}\x00{spoken}".encode()).hexdigest()
+def tts_audio(spoken: str, voice: str, rate: str = "+0%",
+              pitch: str = "+0%") -> bytes:
+    # One key for a unit's audio everywhere (speech.unit_key): this
+    # cache, the /tmp file cache and the browser's IndexedDB cache all
+    # recognise the same clip. Prosody is part of the key — a check-in
+    # lifted +10% is a different clip from the same words read flat.
+    key = speech.unit_key(voice, rate, pitch, spoken)
     with _tts_lock:
         hit = _tts_cache.get(key)
         if hit:
@@ -486,7 +499,7 @@ def tts_audio(spoken: str, voice: str) -> bytes:
             return data
     except Exception:
         pass
-    data = asyncio.run(_tts_synth(spoken, voice))
+    data = asyncio.run(_tts_synth(spoken, voice, rate, pitch))
     with _tts_lock:
         _tts_cache[key] = data
         while len(_tts_cache) > _TTS_CACHE_MAX:
@@ -1055,10 +1068,15 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
-    def _audio(self, data: bytes):
+    def _audio(self, data: bytes, key: str | None = None):
         self.send_response(200)
         self.send_header("Content-Type", "audio/mpeg")
         self.send_header("Cache-Control", "private, max-age=86400")
+        if key:
+            # The clip's unit_key: the browser files the bytes under
+            # exactly this key in its IndexedDB audio cache, and can
+            # prove a fast-fired first chunk is a server unit's audio.
+            self.send_header("X-Tts-Key", key)
         self.send_header("Content-Length", str(len(data)))
         self.end_headers()
         self.wfile.write(data)
@@ -1211,16 +1229,32 @@ class Handler(BaseHTTPRequestHandler):
             self._json({"ok": True, "text": spoken, "voice": voice})
             return
         if str(body.get("mode", "")).lower() == "units":
-            # The QIS voice standard: one sentence per spoken unit, so a
-            # Listen surface plays (and follows along) unit by unit instead
-            # of one whole-answer blob. Audio for a unit is the default
-            # mode with the unit as text — linearise is idempotent on its
-            # own output, so the words are identical either way.
-            self._json({"ok": True, "voice": voice,
-                        "units": speech.speech_units(raw)})
+            # The spoken script (speech.spoken_units): not prose read
+            # aloud but what the teacher says — framing line, spoken
+            # signposts at headings, a check-in per section, key terms
+            # kept as markers, and a kind per unit carrying its prosody.
+            # Audio for a unit is the default mode with the unit's text
+            # and kind — linearise is idempotent on its own output, so
+            # the words are identical either way. "texts" rides along for
+            # older cached frontends that expect plain string units.
+            units = []
+            for u in speech.spoken_units(raw):
+                u = dict(u)
+                u["key"] = speech.unit_key(voice, u["rate"], u["pitch"],
+                                           u["text"])
+                units.append(u)
+            self._json({"ok": True, "voice": voice, "units": units,
+                        "texts": [u["text"] for u in units]})
             return
+        # Per-unit tone shaping: the unit's kind picks its prosody from
+        # the one table (speech.UNIT_PROSODY); explicit rate/pitch from
+        # the client is never trusted — kinds only.
+        prosody = speech.UNIT_PROSODY.get(str(body.get("kind", "")), {})
+        rate = prosody.get("rate", "+0%")
+        pitch = prosody.get("pitch", "+0%")
         try:
-            self._audio(tts_audio(spoken, voice))
+            self._audio(tts_audio(spoken, voice, rate, pitch),
+                        key=speech.unit_key(voice, rate, pitch, spoken))
         except Exception as e:
             self._json({"ok": False,
                         "error": f"TTS unavailable ({type(e).__name__}: {e})"}, 502)

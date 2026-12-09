@@ -3,7 +3,7 @@ import { Square, Volume2 } from 'lucide-react'
 import { toast } from 'sonner'
 
 import { Button } from '@/components/ui/button'
-import { speakText, useVoiceEnabled } from '@/lib/tts'
+import { prefetchSpeech, speakText, useVoiceEnabled } from '@/lib/tts'
 
 /**
  * The shared Listen button: every small speaking surface (concept card,
@@ -25,8 +25,32 @@ export function ListenButton({
   const voiceOn = useVoiceEnabled()
   const [listening, setListening] = useState(false)
   const ctrl = useRef<AbortController | null>(null)
+  const wrapRef = useRef<HTMLSpanElement | null>(null)
 
   useEffect(() => () => ctrl.current?.abort(), [])
+
+  // Prefetch on visible (voice study L5): a Listen button on screen for a
+  // static text (sheet, card, solution) warms its first spoken unit in
+  // the background once the page settles, so the press starts instantly.
+  useEffect(() => {
+    const el = wrapRef.current
+    if (!el || !voiceOn) return
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return
+        io.disconnect()
+        try {
+          const value = typeof text === 'function' ? text() : text
+          if (value.trim()) prefetchSpeech(value)
+        } catch {
+          /* a text that cannot resolve yet warms nothing */
+        }
+      },
+      { threshold: 0.25 },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [text, voiceOn])
 
   if (!voiceOn) return null
 
@@ -59,22 +83,24 @@ export function ListenButton({
   }
 
   return (
-    <Button
-      variant="ghost"
-      size="sm"
-      className={listening ? `text-highlight ${className ?? ''}` : `text-ink-2 ${className ?? ''}`}
-      aria-pressed={listening}
-      onClick={() => void toggle()}
-    >
-      {listening ? (
-        <>
-          <Square data-icon="inline-start" /> Stop
-        </>
-      ) : (
-        <>
-          <Volume2 data-icon="inline-start" /> {label}
-        </>
-      )}
-    </Button>
+    <span ref={wrapRef} className="inline-flex">
+      <Button
+        variant="ghost"
+        size="sm"
+        className={listening ? `text-highlight ${className ?? ''}` : `text-ink-2 ${className ?? ''}`}
+        aria-pressed={listening}
+        onClick={() => void toggle()}
+      >
+        {listening ? (
+          <>
+            <Square data-icon="inline-start" /> Stop
+          </>
+        ) : (
+          <>
+            <Volume2 data-icon="inline-start" /> {label}
+          </>
+        )}
+      </Button>
+    </span>
   )
 }

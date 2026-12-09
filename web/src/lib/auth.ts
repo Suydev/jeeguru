@@ -1,5 +1,7 @@
 import { useSyncExternalStore } from 'react'
 
+import { clearAudioCache } from './tts'
+
 export interface AccountIdentity {
   id: string
   name: string
@@ -222,6 +224,9 @@ class BrowserAuthStore {
       method: 'POST',
       credentials: 'include',
     }).catch(() => undefined)
+    // Cached Listen clips derive from this account's own chats — they
+    // leave with the account (the 'jeerag-audio' store in lib/tts).
+    void clearAudioCache()
     this.set({ status: 'signed-out', session: null, error: null })
   }
 

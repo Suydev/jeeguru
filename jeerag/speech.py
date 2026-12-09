@@ -17,7 +17,8 @@ from __future__ import annotations
 
 import re
 
-__all__ = ["linearise", "tex_to_speech", "speech_units", "MAX_SPEECH_CHARS"]
+__all__ = ["linearise", "tex_to_speech", "speech_units", "spoken_units",
+           "unit_key", "UNIT_PROSODY", "MAX_SPEECH_CHARS"]
 
 MAX_SPEECH_CHARS = 4000
 
@@ -510,3 +511,187 @@ def speech_units(text: str, max_chars: int = MAX_SPEECH_CHARS) -> list[str]:
     for s in merged:
         units.extend(_split_long(s))
     return units
+
+
+# ---------------------------------------------------------------------------
+# Spoken scripts (Listen quality Q1) + per-unit tone shaping (Q2)
+# ---------------------------------------------------------------------------
+# speech_units() above linearises prose and splits it into sentences — the
+# voice then reads a textbook aloud. spoken_units() instead builds the
+# SPOKEN SCRIPT a teacher would say, deterministically (no model call, no
+# added latency at press time), mirroring the walk's design where every
+# line has its own narration:
+#
+# - a framing line opens a long answer ("Chalo, isko step by step
+#   samajhte hain.") — the empathy/orientation beat Quizrr's explainer
+#   starts with before any maths;
+# - markdown headings become spoken signposts ("Ab dekhte hain — …");
+# - a check-in closes each section ("Samajh aa gaya? Aage badhte hain.")
+#   and one closes the whole answer;
+# - bold key terms are KEPT as markers (key_terms on the unit) instead of
+#   being stripped by linearise() the way they are today;
+# - every unit carries a kind, and the kind carries the per-unit prosody
+#   (rate/pitch) the synthesis layer applies — on the free Edge route
+#   per-unit prosody is the only shaping that exists (edge-tts escapes
+#   any SSML in the text), so a check-in's questioning lift is pitch
+#   +10% / rate −5% on that unit, and signposts run slightly slower.
+#
+# Short texts (a drill solution, a one-line card) get no frame and no
+# check-ins — a teacher doesn't open a two-line answer with a ceremony.
+
+FRAME_TEXT = "Chalo, isko step by step samajhte hain."
+CHECKIN_TEXT = "Samajh aa gaya? Aage badhte hain."
+CLOSING_TEXT = "Samajh aa gaya? Ye tha iska pura idea."
+_SIGNPOST_PREFIX = "Ab dekhte hain — "
+_SCRIPT_MIN_UNITS = 4  # frame + check-ins only at/above this many units
+
+# kind -> edge-tts prosody for that unit (Q2). Frame stays neutral: the
+# browser's fast-first-unit path fires it with default prosody before the
+# server units arrive, and the two must produce the same cache key.
+UNIT_PROSODY = {
+    "frame": {"rate": "+0%", "pitch": "+0%"},
+    "signpost": {"rate": "-8%", "pitch": "+0%"},
+    "body": {"rate": "+0%", "pitch": "+0%"},
+    "question": {"rate": "-5%", "pitch": "+10%"},
+    "checkin": {"rate": "-5%", "pitch": "+10%"},
+}
+
+_BOLD_MARK = ("\x01", "\x02")  # survive linearise(); never reach synthesis
+
+
+def unit_key(voice: str, rate: str, pitch: str, text: str) -> str:
+    """The one cache key for a unit's audio — server memory/file caches,
+    the browser's IndexedDB cache and the units payload all use this, so
+    a clip synthesised anywhere is recognised everywhere."""
+    import hashlib
+    return hashlib.sha256(
+        f"{voice}\x00{rate}\x00{pitch}\x00{text}".encode()).hexdigest()
+
+
+def _protect_bold(text: str) -> str:
+    """**term** / __term__ -> marked term, so linearise() cannot strip
+    the emphasis signal the way it strips the markdown markers."""
+    text = re.sub(r"\*\*(.+?)\*\*", _BOLD_MARK[0] + r"\1" + _BOLD_MARK[1],
+                  text, flags=re.S)
+    text = re.sub(r"__(.+?)__", _BOLD_MARK[0] + r"\1" + _BOLD_MARK[1],
+                  text, flags=re.S)
+    return text
+
+
+def _unmark(spoken: str) -> tuple[str, list[str]]:
+    """Strip bold markers from linearised text, returning the clean text
+    and the key terms that were marked, in order."""
+    terms = re.findall(
+        re.escape(_BOLD_MARK[0]) + r"(.*?)" + re.escape(_BOLD_MARK[1]),
+        spoken)
+    clean = spoken.replace(_BOLD_MARK[0], "").replace(_BOLD_MARK[1], "")
+    return _tidy(clean), [t.strip() for t in terms if t.strip()]
+
+
+def _sentence_units(spoken: str) -> list[str]:
+    """Sentence split + scrap merge + long-sentence split (the same
+    discipline speech_units applies to a whole text, per section here)."""
+    if not spoken:
+        return []
+    sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", spoken)
+                 if s.strip()]
+    merged: list[str] = []
+    for s in sentences:
+        if merged and len(merged[-1]) < MIN_UNIT_CHARS:
+            merged[-1] = f"{merged[-1]} {s}"
+        else:
+            merged.append(s)
+    if len(merged) > 1 and len(merged[-1]) < MIN_UNIT_CHARS:
+        merged[-2] = f"{merged[-2]} {merged[-1]}"
+        merged.pop()
+    units: list[str] = []
+    for s in merged:
+        units.extend(_split_long(s))
+    return units
+
+
+_HEADING_RE = re.compile(r"^\s{0,3}#{1,6}\s+(.+?)\s*$")
+# a bare label line ("Formulas:", "How JEE asks it:") — the shape the
+# concept-sheet Listen text is assembled in; spoken as a signpost, not
+# glued onto the neighbouring sentence.
+_LABEL_LINE_RE = re.compile(r"^\s*([A-Za-z][A-Za-z /&'-]{1,40}):\s*$")
+# a standalone bold lead-in line, in its bold-protected form (spoken_units
+# protects ** before sectioning, so the markers are what a bold line
+# looks like by the time _sections sees it)
+_BOLD_LINE_RE = re.compile(
+    r"^\s*" + re.escape(_BOLD_MARK[0]) + r"(.+?)" + re.escape(_BOLD_MARK[1])
+    + r"\s*:?[.]?\s*$")
+
+
+def _sections(md: str) -> list[tuple[str, str]]:
+    """Split markdown into (heading, body) sections. A heading line or a
+    standalone bold lead-in line opens a section; text before the first
+    heading is the untitled opening section."""
+    sections: list[tuple[str, list[str]]] = []
+    heading = ""
+    body: list[str] = []
+    for line in str(md or "").split("\n"):
+        m = _HEADING_RE.match(line)
+        bold = None if m else _BOLD_LINE_RE.match(line)
+        label = None if (m or bold) else _LABEL_LINE_RE.match(line)
+        if m or (bold and len(bold.group(1)) <= 80) or label:
+            sections.append((heading, body))
+            heading = (m.group(1) if m else
+                       bold.group(1) if bold else label.group(1))
+            body = []
+        else:
+            body.append(line)
+    sections.append((heading, body))
+    return [(h, "\n".join(b)) for h, b in sections if h or "\n".join(b).strip()]
+
+
+def spoken_units(md: str, max_chars: int = MAX_SPEECH_CHARS) -> list[dict]:
+    """Build the spoken script for a Listen text: a list of units, each
+    {text, kind, key_terms, rate, pitch} with kind one of frame /
+    signpost / body / question / checkin. Deterministic; no I/O."""
+    script: list[dict] = []
+
+    def add(text: str, kind: str, key_terms: list[str] | None = None):
+        prosody = UNIT_PROSODY[kind]
+        script.append({"text": text, "kind": kind,
+                       "key_terms": key_terms or [],
+                       "rate": prosody["rate"], "pitch": prosody["pitch"]})
+
+    content: list[dict] = []  # signposts + body/question units, in order
+    for heading, body_md in _sections(_protect_bold(md)):
+        if heading:
+            h_text, h_terms = _unmark(linearise(heading))
+            if h_text:
+                h_text = h_text.rstrip(".!?") + "."
+                content.append({"text": _SIGNPOST_PREFIX + h_text,
+                                "kind": "signpost", "key_terms": h_terms})
+        body_text, body_terms = _unmark(linearise(body_md))
+        for sent in _sentence_units(body_text):
+            # key terms were unmarked section-wide above; re-attach the
+            # ones that land in this sentence.
+            terms = [t for t in body_terms if t and t in sent]
+            kind = "question" if sent.rstrip().endswith("?") else "body"
+            content.append({"text": sent, "kind": kind, "key_terms": terms})
+
+    # keep the whole script inside the spoken-length budget
+    total, kept = 0, []
+    for unit in content:
+        total += len(unit["text"])
+        if total > max_chars and kept:
+            break
+        kept.append(unit)
+    content = kept
+
+    long_form = len(content) >= _SCRIPT_MIN_UNITS
+    seen_signpost = False
+    if long_form:
+        add(FRAME_TEXT, "frame")
+    for unit in content:
+        if unit["kind"] == "signpost":
+            if long_form and seen_signpost:
+                add(CHECKIN_TEXT, "checkin")
+            seen_signpost = True
+        add(unit["text"], unit["kind"], unit["key_terms"])
+    if long_form:
+        add(CLOSING_TEXT, "checkin")
+    return script

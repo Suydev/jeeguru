@@ -22,7 +22,7 @@ import { prepareAnswer, type Citation } from '@/lib/answerPipeline'
 import type { ExchangeData } from '@/lib/exchange'
 import type { Passage, PyqPick } from '@/lib/api'
 import { cn } from '@/lib/utils'
-import { speakText, voiceEnabled, VOICE_EVENT } from '@/lib/tts'
+import { prefetchSpeech, speakText, voiceEnabled, VOICE_EVENT } from '@/lib/tts'
 import {
   answerInputFromExchange,
   answerPayload,
@@ -347,6 +347,16 @@ export function ExchangeView({
       }),
     [currentText, passages, data.phase],
   )
+
+  // Voice prefetch (L5): the moment an answer finishes rendering, warm
+  // its first spoken unit in the background — a Listen press that follows
+  // starts from the device cache instead of the network.
+  useEffect(() => {
+    if (data.phase === 'done' && voiceOn) {
+      const t = data.variants[data.variantIdx] ?? ''
+      if (t.trim()) prefetchSpeech(t)
+    }
+  }, [data.phase, data.variantIdx, data.variants, voiceOn])
 
   const citedCount = prepared.citations.length
   const openedCount = prepared.citations.filter((c) =>
