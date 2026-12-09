@@ -10,8 +10,15 @@ import { listAttempts, type AttemptRecord } from './pyqAttemptStore'
  * the server answers 200; the insert there is idempotent on attemptId,
  * so re-sending after a lost response stores nothing twice. A failed
  * flush changes nothing locally — the record simply rides the next one.
+ *
+ * The server stores at most 500 records per call, so a long offline
+ * stretch is sent in 500-record chunks: sending everything in one call
+ * used to mark the whole backlog synced while the server kept only the
+ * first 500, silently losing the rest forever.
  */
 const SYNCED_KEY = 'jeerag:pyq-drill:synced:v1'
+/** Matches the server's MAX_RECORDS per POST (attempts.py). */
+const FLUSH_CHUNK = 500
 
 let flushing: Promise<void> | null = null
 
@@ -41,15 +48,20 @@ export async function flushAttemptSync(): Promise<void> {
       const synced = readSynced()
       const pending: AttemptRecord[] = listAttempts().filter((a) => !synced.has(a.attemptId))
       if (!pending.length) return
-      const res = await fetch('/api/pyq/attempts', {
-        method: 'POST',
-        credentials: 'include',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ records: pending }),
-      })
-      if (!res.ok) return
-      for (const attempt of pending) synced.add(attempt.attemptId)
-      writeSynced(synced)
+      for (let i = 0; i < pending.length; i += FLUSH_CHUNK) {
+        const chunk = pending.slice(i, i + FLUSH_CHUNK)
+        const res = await fetch('/api/pyq/attempts', {
+          method: 'POST',
+          credentials: 'include',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ records: chunk }),
+        })
+        if (!res.ok) return
+        for (const attempt of chunk) synced.add(attempt.attemptId)
+        // Persist after every chunk: if a later chunk fails, the ones
+        // already stored stay marked and are not sent again.
+        writeSynced(synced)
+      }
     } catch {
       // Offline or server down: the local record stays and retries later.
     }
