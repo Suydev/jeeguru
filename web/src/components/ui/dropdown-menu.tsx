@@ -1,19 +1,92 @@
 import * as React from "react"
-import { Menu as MenuPrimitive } from "@base-ui/react/menu"
+import {
+  GlassDropdownMenu,
+  GlassDropdownMenuContent,
+  GlassDropdownMenuItem,
+  GlassDropdownMenuSeparator,
+  GlassDropdownMenuTrigger,
+} from "../liquid-glass/glass-dropdown-menu"
 import { cn } from "cn"
 
 /**
- * Dropdown menu on Base UI's Menu, themed to the jeerag token ladder.
- * Same shape as the shadcn component so surfaces compose it directly.
+ * Dropdown menu (Apple rebuild OS-1): the vendored kit's
+ * GlassDropdownMenu under jeerag's long-standing component names, so
+ * every call site keeps its shape. The menu is real liquid glass: it
+ * swells out of its control on a neck that thins and snaps (the kit's
+ * stretch opening), its rows arrive one after another, and the
+ * control's label returns letter by letter on close.
+ *
+ * API translation, Base UI shape → kit/UI SDK shape:
+ * - Trigger's `render` element becomes the kit's own glass button
+ *   carrying the element's content and meaningful props (see the
+ *   Trigger below for the measured reasons: asChild gets no glass
+ *   at all, and a foreign anchor host never finishes closing).
+ * - Item's `onClick` becomes the SDK item's `onSelect` (pointer and
+ *   keyboard selection both run it, then the menu closes).
+ * - Item's `variant="destructive"` becomes the kit's `destructive`.
+ * Jeerag finishes: rows are at least 44px tall (the kit's are 40px)
+ * via the scoped rule in index.css ("Apple rebuild OS-1"); content
+ * defaults to jeerag's align=end / 6px offset.
  */
 
-function DropdownMenu({ ...props }: MenuPrimitive.Root.Props) {
-  return <MenuPrimitive.Root data-slot="dropdown-menu" {...props} />
+function DropdownMenu({
+  ...props
+}: React.ComponentProps<typeof GlassDropdownMenu>) {
+  return <GlassDropdownMenu {...props} />
 }
 
-function DropdownMenuTrigger({ ...props }: MenuPrimitive.Trigger.Props) {
+function DropdownMenuTrigger({
+  render,
+  children,
+  className,
+  ...props
+}: {
+  render?: React.ReactElement<{ className?: string }>
+  children?: React.ReactNode
+  className?: string
+} & Omit<
+    React.ComponentProps<typeof GlassDropdownMenuTrigger>,
+    "children" | "className"
+  >) {
+  if (render) {
+    // The trigger is the kit's own glass button — never an asChild
+    // clone of jeerag's Button. Measured in the rig: the kit's glass
+    // menu only exists when the opening control is the kit's anchor
+    // (its own canvas host). asChild serves the plain SDK panel (no
+    // glass, wrong text colour), and an anchor canvas injected into
+    // a foreign button paints the glass but the menu then never
+    // finishes closing. So the render element contributes its
+    // content and its meaningful props (label, title, test id,
+    // sizing/colour classes) to the kit's button; Button-only props
+    // (variant, size) are dropped — the kit button is the look now:
+    // a real Liquid Glass pill the menu swells out of.
+    const rp = render.props as {
+      className?: string
+      children?: React.ReactNode
+      "aria-label"?: string
+      title?: string
+      "data-testid"?: string
+      disabled?: boolean
+      id?: string
+    }
+    return (
+      <GlassDropdownMenuTrigger
+        className={cn(rp.className, className)}
+        aria-label={rp["aria-label"]}
+        title={rp.title}
+        data-testid={rp["data-testid"]}
+        disabled={rp.disabled}
+        id={rp.id}
+        {...props}
+      >
+        {children ?? rp.children}
+      </GlassDropdownMenuTrigger>
+    )
+  }
   return (
-    <MenuPrimitive.Trigger data-slot="dropdown-menu-trigger" {...props} />
+    <GlassDropdownMenuTrigger className={className} {...props}>
+      {children}
+    </GlassDropdownMenuTrigger>
   )
 }
 
@@ -23,52 +96,41 @@ function DropdownMenuContent({
   align = "end",
   side = "bottom",
   ...props
-}: MenuPrimitive.Popup.Props & {
-  sideOffset?: number
-  align?: "start" | "center" | "end"
-  side?: "top" | "bottom" | "left" | "right"
-}) {
+}: React.ComponentProps<typeof GlassDropdownMenuContent>) {
   return (
-    <MenuPrimitive.Portal>
-      <MenuPrimitive.Positioner
-        className="z-50 outline-hidden"
-        sideOffset={sideOffset}
-        align={align}
-        side={side}
-      >
-        <MenuPrimitive.Popup
-          data-slot="dropdown-menu-content"
-          className={cn(
-            "min-w-44 origin-[var(--transform-origin)] rounded-lg border border-border-strong bg-popover p-1 text-popover-foreground shadow-lg outline-hidden",
-            "transition-[scale,opacity] duration-100 ease-out data-ending-style:scale-[0.98] data-ending-style:opacity-0 data-starting-style:scale-[0.98] data-starting-style:opacity-0",
-            "motion-reduce:transition-none",
-            className
-          )}
-          {...props}
-        />
-      </MenuPrimitive.Positioner>
-    </MenuPrimitive.Portal>
+    <GlassDropdownMenuContent
+      data-slot="dropdown-menu-content"
+      data-jg-menu-content=""
+      className={className}
+      sideOffset={sideOffset}
+      align={align}
+      side={side}
+      {...props}
+    />
   )
 }
 
 function DropdownMenuItem({
   className,
   variant = "default",
+  onClick,
   ...props
-}: MenuPrimitive.Item.Props & { variant?: "default" | "destructive" }) {
+}: {
+  className?: string
+  variant?: "default" | "destructive"
+  onClick?: () => void
+  "aria-current"?: React.AriaAttributes["aria-current"]
+} & Omit<
+    React.ComponentProps<typeof GlassDropdownMenuItem>,
+    "className" | "onSelect" | "aria-current"
+  >) {
   return (
-    <MenuPrimitive.Item
+    <GlassDropdownMenuItem
       data-slot="dropdown-menu-item"
-      data-variant={variant}
-      className={cn(
-        // 44px rows: on the phone these are touch targets, not dense desktop rows.
-        "flex min-h-11 cursor-default items-center gap-2 rounded-md px-3 text-ui outline-hidden select-none",
-        "data-highlighted:bg-raised",
-        "data-disabled:pointer-events-none data-disabled:text-ink-3",
-        variant === "destructive" && "text-destructive data-highlighted:text-destructive",
-        "[&_svg]:size-4 [&_svg]:shrink-0",
-        className
-      )}
+      data-jg-menu-item=""
+      destructive={variant === "destructive" || undefined}
+      onSelect={onClick}
+      className={cn("text-ui", className)}
       {...props}
     />
   )
@@ -77,11 +139,11 @@ function DropdownMenuItem({
 function DropdownMenuSeparator({
   className,
   ...props
-}: React.ComponentProps<typeof MenuPrimitive.Separator>) {
+}: React.ComponentProps<typeof GlassDropdownMenuSeparator>) {
   return (
-    <MenuPrimitive.Separator
+    <GlassDropdownMenuSeparator
       data-slot="dropdown-menu-separator"
-      className={cn("my-1 h-px bg-border", className)}
+      className={className}
       {...props}
     />
   )

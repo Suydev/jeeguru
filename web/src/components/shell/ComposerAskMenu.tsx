@@ -1,6 +1,5 @@
 // web/src/components/shell/ComposerAskMenu.tsx
 import { Check, MoreHorizontal } from 'lucide-react'
-import { motion, useReducedMotion } from 'motion/react'
 import { useState } from 'react'
 
 import { Button } from '@/components/ui/button'
@@ -28,17 +27,15 @@ export interface ComposerAskMenuProps {
  * stays quiet — the dots plus the current mode's short name, no pill — so
  * the selection is glanceable without opening anything.
  *
- * The panel pops FROM the button: Base UI gives the content a
- * --transform-origin matching the trigger's anchor, and the Motion child
- * inside scales/fades from that origin on the app's expo-out curve
- * (Apple: a menu opens from the exact control that was tapped, keeping
- * their spatial relationship). Under Reduce Motion it simply appears.
+ * The panel grows FROM the button: the dropdown primitive is the
+ * kit's liquid-glass menu (Apple rebuild OS-1), which swells out of
+ * the ••• control on a neck that thins and snaps, keeping their
+ * spatial relationship; the rows arrive one after another. Under
+ * Reduce Motion the kit freezes its springs and it simply appears.
  *
- * Material: the panel is BIGGER glass than the bar's capsules, so per
- * Apple's size rule it uses the thicker recipe — .glass-surface-strong
- * with the wide-bar lens map and a deeper shadow (.composer-menu-glass in
- * index.css). It is never stacked on the bar's own glass: it floats clear
- * of it, above the thread.
+ * Material: the panel is the kit's glass (the thicker popup recipe),
+ * floating clear of the bar — never glass stacked on glass; the rows
+ * inside use fills and tint, not another material.
  *
  * Lazy-loaded from Composer so the dropdown primitive stays out of the
  * entry chunk, same as the nav drawer.
@@ -146,7 +143,6 @@ export default function ComposerAskMenu({
   onScopeChange,
 }: ComposerAskMenuProps) {
   const current = MODE_INFO.find((m) => m.value === mode) ?? MODE_INFO[1]
-  const reduceMotion = useReducedMotion()
   const [open, setOpen] = useState(false)
 
   return (
@@ -173,29 +169,13 @@ export default function ComposerAskMenu({
         align="start"
         side="top"
         sideOffset={10}
-        // The panel is the thicker material; the inner Motion child does
-        // the pop so the primitive keeps owning focus, typeahead and the
-        // Escape/outside-press behaviour.
-        className="composer-menu-glass w-[19rem] max-w-[calc(100vw-24px)] border-0 bg-transparent p-0 shadow-none"
+        // Apple rebuild OS-1: the panel is the kit's liquid glass now —
+        // it swells out of the ••• button on the kit's stretch opening
+        // and the rows arrive one after another, so the old v3 glass
+        // classes and the inner Motion pop are gone. The primitive
+        // still owns focus, typeahead and Escape/outside-press.
+        className="w-[19rem] max-w-[calc(100vw-24px)] max-h-[min(70vh,34rem)] overflow-y-auto overscroll-contain"
       >
-        <motion.div
-          initial={
-            reduceMotion
-              ? { opacity: 1, scale: 1 }
-              : { opacity: 0, scale: 0.94, y: 6 }
-          }
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{
-            duration: reduceMotion ? 0 : 0.18,
-            // The app's --ease-out-expo settle, the same curve the status
-            // pill and the dialogs use.
-            ease: [0.16, 1, 0.3, 1],
-          }}
-          // Base UI publishes the trigger's anchor as --transform-origin:
-          // the pop therefore grows out of the ••• button itself.
-          style={{ transformOrigin: 'var(--transform-origin, bottom left)' }}
-          className="composer-menu-inner max-h-[min(70vh,34rem)] overflow-y-auto overscroll-contain p-1.5"
-        >
           <GroupLabel>Answer mode</GroupLabel>
           {MODE_INFO.map((m) => (
             <Row
@@ -217,7 +197,6 @@ export default function ComposerAskMenu({
               onPick={() => onScopeChange(s.value)}
             />
           ))}
-        </motion.div>
       </DropdownMenuContent>
     </DropdownMenu>
   )
