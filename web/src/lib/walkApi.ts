@@ -9,6 +9,7 @@ import type {
   StuckDetour,
   WalkAttempt,
   WalkNotes,
+  WalkReading,
   YourTurnGate,
 } from '@/components/solution/types'
 import { loadProviderConfig, TEACHER_UNAVAILABLE, timeoutSignal, type Passage } from '@/lib/api'
@@ -35,6 +36,13 @@ export interface WalkRequest {
   scope: 'notes' | 'notes-pyq'
   attempt?: WalkAttempt
   studentContext?: { nextQuestion?: string }
+  /** Generation language: 'hi' asks for the bilingual (Hinglish) walk;
+   *  anything else generates English-first. */
+  language?: 'en' | 'hi'
+  /** The bank question's real options, when the client knows them —
+   *  they power the server's deterministic last-resort choice question. */
+  options?: string[]
+  correctAnswer?: string
 }
 
 const ROLES = new Set<BoardLineRole>([
@@ -185,6 +193,19 @@ function parseEvidence(v: unknown): SolutionEvidenceChip[] {
   return out
 }
 
+function parseReading(v: unknown): WalkReading | undefined {
+  const r = record(v)
+  if (!r || !Array.isArray(r.lines)) return undefined
+  const lines = r.lines
+    .map((line, i) => parseLine(line, `r-l${i + 1}`))
+    .filter((line): line is BoardLine => Boolean(line))
+  if (!lines.length) return undefined
+  const reading: WalkReading = { lines }
+  const diagram = parseDiagram(r.diagram)
+  if (diagram) reading.diagram = diagram
+  return reading
+}
+
 function parseNotes(v: unknown, evidence: SolutionEvidenceChip[], keyPoints: string[]): WalkNotes {
   const r = record(v)
   return {
@@ -225,6 +246,7 @@ export function parseWalk(payload: unknown, fallbackQuestion: string): Interacti
       } : undefined,
     },
     steps,
+    reading: parseReading(r.reading),
     keyPoints,
     keyPointsHi: strings(r.keyPointsHi ?? r.key_points_hi, 8),
     insight: str(r.insight) ?? '',
@@ -243,7 +265,13 @@ export function parseWalk(payload: unknown, fallbackQuestion: string): Interacti
   const alternateRaw = Array.isArray(r.alternateSolutions) ? r.alternateSolutions : []
   const alternateSolutions = alternateRaw.flatMap((value, index) => {
     const item = record(value); const label = str(item?.label)
-    return label ? [{ id: str(item?.id) ?? `alternate-${index + 1}`, label }] : []
+    if (!label) return []
+    const alt: { id: string; label: string; steps?: SolutionStep[] } = {
+      id: str(item?.id) ?? `alternate-${index + 1}`, label,
+    }
+    const altSteps = parseSteps(item?.steps)
+    if (altSteps.length) alt.steps = altSteps
+    return [alt]
   }).slice(0, 3)
   if (alternateSolutions.length) walk.alternateSolutions = alternateSolutions
   return walk
@@ -265,7 +293,40 @@ function politeWalkFailure(message: string): string {
   return GENERIC_WALK_FAILURES.has(message) ? TEACHER_UNAVAILABLE : message
 }
 
-export async function fetchWalk(req: WalkRequest, signal?: AbortSignal): Promise<InteractiveSolutionWalkData> {
+/** Backstop mirror of the server's guarantee (jeerag/walk.py): a walk
+ *  that reaches the student always carries enough your-turn choice
+ *  questions (at least ⌈steps÷3⌉, never fewer than 2, one inside the
+ *  first three steps) and a reading section that writes the givens and
+ *  the find target. The server enforces this before sending; if a walk
+ *  ever arrives without it (an older deployment, a stale cache), the
+ *  honest move is the same failure the server would have raised — never
+ *  a silently gateless walk. Applied to freshly fetched walks only:
+ *  walks stored by older versions keep opening as they were. */
+export function assertWalkGuarantee(walk: InteractiveSolutionWalkData): void {
+  const fail = () => {
+    throw new WalkFailedError('No usable steps were generated for this question.')
+  }
+  const gateAt = walk.steps.map(
+    (step) => (step.gate?.type === 'your-turn' ? 1 : 0) as number,
+  )
+  const gates = gateAt.reduce((a, b) => a + b, 0)
+  const needed = Math.max(2, Math.ceil(walk.steps.length / 3))
+  if (gates < needed) fail()
+  const firstGate = gateAt.findIndex((g) => g === 1)
+  if (firstGate < 0 || firstGate > 2) fail()
+  const roles = new Set((walk.reading?.lines ?? []).map((line) => line.role))
+  if (!roles.has('given') || !roles.has('find')) fail()
+}
+
+export interface FetchWalkOptions {
+  signal?: AbortSignal
+  /** Live generation-stage sentences while the walk is built
+   *  ("Seeing your question…", "Planning the solution…", …). */
+  onStatus?: (message: string) => void
+}
+
+export async function fetchWalk(req: WalkRequest, opts: FetchWalkOptions = {}): Promise<InteractiveSolutionWalkData> {
+  const signal = opts.signal
   // The server budgets a walk generation at ~150 s; cap the wait at
   // 180 s so a stalled lane becomes this error state, not an endless
   // "Building…" that a phone tab eventually throws away silently.
@@ -278,11 +339,16 @@ export async function fetchWalk(req: WalkRequest, signal?: AbortSignal): Promise
   const logFailure = (message: string) => {
     recordModelError('Walk', currentModelLabel(loadProviderConfig).model, message)
   }
+  const checked = (payload: unknown): InteractiveSolutionWalkData => {
+    const walk = parseWalk(payload, req.question)
+    assertWalkGuarantee(walk)
+    return walk
+  }
   let response: Response
   try {
     response = await fetch('/api/solution-walk', {
       method: 'POST', signal: timeout.signal,
-      headers: { 'content-type': 'application/json', accept: 'application/json' },
+      headers: { 'content-type': 'application/json', accept: 'text/event-stream, application/json' },
       // Same provider resolution as the ask path (streamChat in lib/api):
       // the student's own model config rides along, so the walk generates
       // on the provider that just answered — not only the server lane.
@@ -298,11 +364,13 @@ export async function fetchWalk(req: WalkRequest, signal?: AbortSignal): Promise
       logFailure(`Network error while asking for the walk (${error instanceof Error && error.message ? error.message : 'connection dropped'}).`)
     }
     throw new WalkFailedError(TEACHER_UNAVAILABLE)
-  } finally {
-    timeout.done()
   }
-  if (response.status === 404 || response.status === 501) throw new WalkUnsupportedError()
+  if (response.status === 404 || response.status === 501) {
+    timeout.done()
+    throw new WalkUnsupportedError()
+  }
   if (!response.ok) {
+    timeout.done()
     let message = response.status >= 500 ? TEACHER_UNAVAILABLE : 'The walk request was rejected.'
     let rawError = ''
     let rawDetail = ''
@@ -321,13 +389,84 @@ export async function fetchWalk(req: WalkRequest, signal?: AbortSignal): Promise
       : `Walk request failed (HTTP ${response.status})`)
     throw new WalkFailedError(message)
   }
-  try { return parseWalk(await response.json(), req.question) }
-  catch (error) {
-    if (error instanceof WalkFailedError) {
-      logFailure(error.message)
-      throw new WalkFailedError(politeWalkFailure(error.message))
+  const isStream = (response.headers.get('content-type') ?? '').includes('text/event-stream')
+  if (!isStream || !response.body) {
+    try {
+      const walk = checked(await response.json())
+      timeout.done()
+      return walk
+    } catch (error) {
+      timeout.done()
+      if (error instanceof WalkFailedError) {
+        logFailure(error.message)
+        throw new WalkFailedError(politeWalkFailure(error.message))
+      }
+      logFailure(`The walk response could not be read (${error instanceof Error && error.message ? error.message : 'invalid response'}).`)
+      throw new WalkFailedError(TEACHER_UNAVAILABLE)
     }
-    logFailure(`The walk response could not be read (${error instanceof Error && error.message ? error.message : 'invalid response'}).`)
+  }
+  // SSE: status events carry the real generation stages; the walk (or
+  // the honest failure) arrives as its own event before `done`.
+  let result: InteractiveSolutionWalkData | undefined
+  let streamError: { message: string; detail?: string } | undefined
+  try {
+    const reader = response.body.getReader()
+    const decoder = new TextDecoder()
+    let buffer = ''
+    const handleBlock = (block: string) => {
+      let event = 'message'
+      const dataLines: string[] = []
+      for (const line of block.split('\n')) {
+        if (line.startsWith('event:')) event = line.slice(6).trim()
+        else if (line.startsWith('data:')) dataLines.push(line.slice(5).trim())
+      }
+      if (!dataLines.length) return
+      let data: Record<string, unknown>
+      try { data = JSON.parse(dataLines.join('\n')) as Record<string, unknown> } catch { return }
+      if (event === 'status') {
+        const message = str(data.message)
+        if (message) opts.onStatus?.(message)
+      } else if (event === 'walk') {
+        try { result = checked(data) } catch (error) {
+          streamError = {
+            message: error instanceof Error ? error.message : 'The walk came back in a form jeerag could not read.',
+          }
+        }
+      } else if (event === 'error') {
+        streamError = {
+          message: str(data.message) ?? 'The walk could not be generated this time.',
+          detail: str(data.detail),
+        }
+      }
+    }
+    for (;;) {
+      const { done, value } = await reader.read()
+      if (done) break
+      buffer += decoder.decode(value, { stream: true }).replace(/\r\n/g, '\n')
+      let cut = buffer.indexOf('\n\n')
+      while (cut >= 0) {
+        handleBlock(buffer.slice(0, cut))
+        buffer = buffer.slice(cut + 2)
+        cut = buffer.indexOf('\n\n')
+      }
+    }
+    if (buffer.trim()) handleBlock(buffer)
+  } catch (error) {
+    timeout.done()
+    if (timeout.timedOut()) {
+      logFailure('The walk request timed out after 180 seconds.')
+    } else if (!signal?.aborted) {
+      logFailure(`The walk stream dropped (${error instanceof Error && error.message ? error.message : 'connection dropped'}).`)
+    }
     throw new WalkFailedError(TEACHER_UNAVAILABLE)
   }
+  timeout.done()
+  if (result) return result
+  if (streamError) {
+    logFailure(streamError.detail && streamError.detail !== streamError.message
+      ? streamError.detail : streamError.message)
+    throw new WalkFailedError(politeWalkFailure(streamError.message))
+  }
+  logFailure('The walk stream ended without a walk.')
+  throw new WalkFailedError(TEACHER_UNAVAILABLE)
 }

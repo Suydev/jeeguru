@@ -878,15 +878,43 @@ function Shell() {
     [exchanges, walkExchangeId],
   )
   const walkRequest = useMemo(
-    () =>
-      walkExchange
-        ? {
-            question: walkExchange.question,
-            answer: walkExchange.variants[walkExchange.variantIdx] ?? '',
-            passages: walkExchange.ctx?.passages ?? [],
-            scope: walkExchange.scopeKey,
-          }
-        : null,
+    () => {
+      if (!walkExchange) return null
+      const base = {
+        question: walkExchange.question,
+        answer: walkExchange.variants[walkExchange.variantIdx] ?? '',
+        passages: walkExchange.ctx?.passages ?? [],
+        scope: walkExchange.scopeKey,
+      }
+      // The language the student last picked inside a walk (or English
+      // by default): the next walk is generated in it from the start.
+      let language: 'en' | 'hi' = 'en'
+      try {
+        if (localStorage.getItem('jeerag.walkLang') === 'hi') language = 'hi'
+      } catch { /* private mode: English */ }
+      // When the question being walked is one of the bank questions the
+      // teacher picked for this exchange, its real options ride along —
+      // they power the walk's last-resort choice question, built from
+      // the bank's own options, never invented ones.
+      const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
+      const q = norm(walkExchange.question)
+      const pick = walkExchange.pyqChoice.find((p) => {
+        const stem = norm(p.stem_text ?? '')
+        return Boolean(stem) && (stem === q
+          || (stem.length > 40 && (q.includes(stem) || stem.includes(q))))
+      })
+      const options = pick?.options?.map((o) => o.text).filter(Boolean) ?? []
+      if (!pick || options.length < 2) return { ...base, language }
+      const correctIds = new Set((pick.correct ?? []).map(String))
+      const correctAnswer = pick.answer_text
+        ?? pick.options?.find((o) => correctIds.has(String(o.id)))?.text
+      return {
+        ...base,
+        language,
+        options,
+        ...(correctAnswer ? { correctAnswer } : {}),
+      }
+    },
     [walkExchange],
   )
 

@@ -102,6 +102,16 @@ export interface WalkEnding {
 export interface AlternateSolution {
   id: string
   label: string
+  /** The alternate method's own steps, when the generator produced
+   *  them — only then can the player offer the alternate route. */
+  steps?: SolutionStep[]
+}
+
+export interface WalkReading {
+  /** Lines written on the board while the teacher reads the question:
+   *  the given data extracted, the find target, a diagram note. */
+  lines: BoardLine[]
+  diagram?: SolutionDiagram
 }
 
 export interface WalkIncomplete {
@@ -114,6 +124,7 @@ export interface InteractiveSolutionWalkData {
   walkId: string
   question: string
   opening: WalkOpening
+  reading?: WalkReading
   steps: SolutionStep[]
   keyPoints: string[]
   keyPointsHi?: string[]

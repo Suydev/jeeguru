@@ -9,13 +9,16 @@ import type { InteractiveSolutionWalkData } from './types'
 
 export type WalkState =
   | { status: 'idle'; walk: null; error: null; walkKey: null }
-  | { status: 'building'; walk: null; error: null; walkKey: string }
+  | { status: 'building'; walk: null; error: null; walkKey: string; stageMessage: string }
   | { status: 'ready'; walk: InteractiveSolutionWalkData; error: null; walkKey: string }
   | { status: 'unsupported'; walk: null; error: string; walkKey: string }
   | { status: 'failed'; walk: null; error: string; walkKey: string }
 
 const walkCache = new Map<string, InteractiveSolutionWalkData>()
 const pendingWalks = new Map<string, Promise<InteractiveSolutionWalkData>>()
+/** Latest live stage sentence per in-flight walk key, so a panel that
+ *  remounts mid-build shows the current stage, not the first one. */
+const stageByKey = new Map<string, string>()
 
 /** A short, stable VALUE key for question + answer + scope + attempt. */
 export function walkRequestKey(req: WalkRequest | null): string | null {
@@ -26,6 +29,7 @@ export function walkRequestKey(req: WalkRequest | null): string | null {
     req.scope,
     req.attempt?.markedAnswer ?? '',
     req.attempt?.correctAnswer ?? '',
+    req.language ?? '',
   ])
   // FNV-1a with two seeds. The key is also safe for localStorage names.
   let a = 0x811c9dc5, b = 0x01000193 ^ text.length
@@ -83,16 +87,29 @@ export function useInteractiveWalk({ request, seed, enabled }: {
 
     let active = true
     setState((old) => old.status === 'building' && old.walkKey === requestKey
-      ? old : { status: 'building', walk: null, error: null, walkKey: requestKey })
+      ? old : {
+          status: 'building', walk: null, error: null, walkKey: requestKey,
+          stageMessage: stageByKey.get(requestKey) ?? 'Seeing your question…',
+        })
     let promise = pendingWalks.get(requestKey)
     if (!promise) {
-      promise = fetchWalk(request).then((walk) => {
+      promise = fetchWalk(request, {
+        onStatus: (message) => {
+          stageByKey.set(requestKey, message)
+          if (active) {
+            setState((old) => old.status === 'building' && old.walkKey === requestKey
+              ? { ...old, stageMessage: message } : old)
+          }
+        },
+      }).then((walk) => {
         const value = keyed(walk, requestKey)
         walkCache.set(requestKey, value)
         pendingWalks.delete(requestKey)
+        stageByKey.delete(requestKey)
         return value
       }, (error) => {
         pendingWalks.delete(requestKey)
+        stageByKey.delete(requestKey)
         throw error
       })
       pendingWalks.set(requestKey, promise)

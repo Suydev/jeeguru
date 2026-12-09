@@ -468,6 +468,23 @@ const prefetchedTexts = new Set<string>()
  * eventual press starts instantly. Fire-and-forget; failures are silent
  * (a press simply does the work itself).
  */
+/** One spoken line's clip, for callers that play audio outside the
+ *  speech-unit pipeline (the walk's per-section voice chunks). Goes
+ *  through the same /api/tts spoken-script path as everything else —
+ *  the server scriptifies the text (maths read aloud properly) — and
+ *  the clip is filed in the same on-device cache. Null when the voice
+ *  service cannot produce it; callers fall back to silence. */
+export async function fetchClipForSay(text: string): Promise<Blob | null> {
+  const clean = text.replace(/\s+/g, ' ').trim()
+  if (!clean) return null
+  try {
+    const { blob } = await fetchAudioForText(clean, 'body', new AbortController().signal)
+    return blob
+  } catch {
+    return null
+  }
+}
+
 export function prefetchSpeech(text: string): void {
   const t = (text ?? '').trim()
   if (!t || !voiceEnabled()) return

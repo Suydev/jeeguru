@@ -55,6 +55,33 @@ export function QisPlayerMount({
     }
   }
   const recorder = recorderRef.current.recorder
+  // The student's language pick inside the player (the start chooser
+  // or the in-walk toggle) is remembered on this device, so the NEXT
+  // walk is generated in that language from the start. The player
+  // announces picks on window events (its own analytics channel);
+  // its runtime reports only the structured walk events above.
+  useEffect(() => {
+    const remember = (lang: unknown) => {
+      if (lang === 'en' || lang === 'hi') {
+        try { localStorage.setItem('jeerag.walkLang', lang) } catch { /* private mode */ }
+      }
+    }
+    const onTrack = (event: Event) => {
+      const detail = (event as CustomEvent<{ name?: string; tags?: { lang?: unknown } }>).detail
+      if (detail?.name === 'qis_solution_pick' || detail?.name === 'qis_language') {
+        remember(detail.tags?.lang)
+      }
+    }
+    const onLang = (event: Event) => {
+      remember((event as CustomEvent<unknown>).detail)
+    }
+    window.addEventListener('gs-track', onTrack)
+    window.addEventListener('gs-lang', onLang)
+    return () => {
+      window.removeEventListener('gs-track', onTrack)
+      window.removeEventListener('gs-lang', onLang)
+    }
+  }, [])
   // The player signals 'ready'/'size' once it is actually alive. Until
   // then the mount used to be a silent blank box — the building state
   // "went away" and nothing replaced it. Show an opening line, and if

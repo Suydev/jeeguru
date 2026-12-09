@@ -1,11 +1,14 @@
-import type { ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { ArrowLeft, RotateCcw } from 'lucide-react'
 import { ThinkingOrb } from 'thinking-orbs'
 
 import { Button } from '@/components/ui/button'
 import type { WalkRequest } from '@/lib/walkApi'
 import type { WalkRecordContext } from '@/lib/walkRecord'
+import { voiceEnabled } from '@/lib/tts'
+import { prefetchWalkClips } from '@/lib/walkVoice'
 import { QisPlayerMount } from '@/components/qis/QisPlayerMount'
+import type { QisClips } from '@/components/qis/lessonAdapter'
 import { useInteractiveWalk } from './useInteractiveWalk'
 import type {
   InteractiveSolutionWalkData,
@@ -24,6 +27,63 @@ function Shell({ children, onBackToAnswer }: {
     </Button>}
     {children}
   </section>
+}
+
+/** The player, mounted once the walk's voice chunks are on their way.
+ *  When the voice is on, every section's clips are prefetched in
+ *  parallel before the player starts (bounded: if the voice service is
+ *  slow, the walk opens unvoiced after a few seconds rather than
+ *  keeping the student waiting — lines without clips play caption-only,
+ *  as they always have). Voice off: the player opens at once. */
+function PlayerWithVoice({
+  walk,
+  language,
+  className,
+  onBackToAnswer,
+  recordContext,
+}: {
+  walk: InteractiveSolutionWalkData
+  language?: 'en' | 'hi'
+  className?: string
+  onBackToAnswer?: () => void
+  recordContext?: WalkRecordContext
+}) {
+  const [clips, setClips] = useState<QisClips | undefined>(undefined)
+  const [ready, setReady] = useState(() => !voiceEnabled())
+  useEffect(() => {
+    if (!voiceEnabled()) {
+      setReady(true)
+      return
+    }
+    let live = true
+    const timer = window.setTimeout(() => {
+      if (live) setReady(true)
+    }, 8_000)
+    const langs: Array<'en' | 'hi'> = language === 'hi' ? ['hi', 'en'] : ['en', 'hi']
+    void prefetchWalkClips(walk, langs)
+      .then((map) => {
+        if (live) {
+          setClips(map)
+          setReady(true)
+        }
+      })
+      .catch(() => {
+        if (live) setReady(true)
+      })
+    return () => {
+      live = false
+      window.clearTimeout(timer)
+    }
+  }, [walk, language])
+  if (!ready) {
+    return <Shell onBackToAnswer={onBackToAnswer}>
+      <div className="flex items-center gap-2.5" role="status" data-walk-voice>
+        <ThinkingOrb state="working" size={32} color="var(--highlight)" />
+        <p className="text-ui text-ink-2">Getting your first step ready…</p>
+      </div>
+    </Shell>
+  }
+  return <QisPlayerMount walk={walk} clips={clips} className={className} onBackToAnswer={onBackToAnswer} recordContext={recordContext} />
 }
 
 export function InteractiveSolutionPanel({
@@ -45,16 +105,18 @@ export function InteractiveSolutionPanel({
    *  belongs to, so the teacher can remember it there. */
   recordContext?: WalkRecordContext
 }) {
-  const { status, walk, error, retry } = useInteractiveWalk({
+  const state = useInteractiveWalk({
     request,
     seed,
     enabled: true,
   })
+  const { status, walk, error, retry } = state
+  const stageMessage = state.status === 'building' ? state.stageMessage : undefined
 
   if (status === 'building') return <Shell onBackToAnswer={onBackToAnswer}>
     <div className="flex items-center gap-2.5" role="status" data-walk-building>
       <ThinkingOrb state="working" size={32} color="var(--highlight)" />
-      <p className="text-ui text-ink-2">Building the walk from the pages this answer cited…</p>
+      <p className="text-ui text-ink-2">{stageMessage ?? 'Building the walk from the pages this answer cited…'}</p>
     </div>
     {/* The cited pages are already known — list them so the wait shows the
         real notes pages the walk is being built from. */}
@@ -89,5 +151,5 @@ export function InteractiveSolutionPanel({
   // jeerag player (InteractiveSolutionWalk) stays in the tree, unused here.
   void onOpenNotes
   void renderStuckBranch
-  return <QisPlayerMount walk={walk} className={className} onBackToAnswer={onBackToAnswer} recordContext={recordContext} />
+  return <PlayerWithVoice walk={walk} language={request?.language} className={className} onBackToAnswer={onBackToAnswer} recordContext={recordContext} />
 }

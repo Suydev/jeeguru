@@ -1,4 +1,4 @@
-import type { InteractiveSolutionWalkData, BoardLine } from '@/components/solution/types'
+import type { InteractiveSolutionWalkData, BoardLine, SolutionStep } from '@/components/solution/types'
 
 export const QIS_PLAYER_VERSION = '047a2d8ff504'
 export const JEERAG_QIS_LESSON_KEY = 'jeeragwalk00000000000001'
@@ -64,7 +64,17 @@ export function toQisQuestion(walk: InteractiveSolutionWalkData): Record<string,
     marksScored: walk.opening.attempt?.correct ? 4 : 0,
     timeTaken: 0,
     timeAllotted: 180,
-    figures: [],
+    // The notes figure for this question, when the walk carries one:
+    // the reading phase's diagram first, else the first step's. The
+    // player shows it in the question panel while the teacher reads
+    // and explains it.
+    figures: walk.reading?.diagram?.src || walk.steps.find((step) => step.diagram?.src)?.diagram?.src
+      ? [{
+          src: (walk.reading?.diagram?.src
+            ?? walk.steps.find((step) => step.diagram?.src)?.diagram?.src) as string,
+          spots: {},
+        }]
+      : [],
     n: 1,
     section: 'Walk',
   }
@@ -102,46 +112,37 @@ export function questionClauses(question: string): string[] {
   return clauses.slice(0, 6)
 }
 
-function makeLesson(walk: InteractiveSolutionWalkData, lang: 'en' | 'hi', clips: Record<string, string>) {
-  const items: Record<string, unknown>[] = []
-  const audio: Record<string, string | null> = {}
-  const note = (say: string) => {
-    if (say && !(say in audio)) audio[say] = clips[say] ?? null
-  }
-  const addSay = (raw: string) => {
-    const say = clean(raw).slice(0, 360)
-    if (!say) return
-    note(say)
-    items.push({ type: 'say', say, caption: say })
-  }
+interface LessonSink {
+  items: Record<string, unknown>[]
+  sides: Record<string, unknown[]>
+  note: (say: string) => void
+}
 
-  addSay(walk.opening.attemptEcho ?? walk.opening.intro ?? 'Let us walk through the solution step by step.')
-
-  // Reading phase: one point item per question clause; the sidebar laser
-  // underlines the clause while it is spoken (see questionClauses).
-  const clauses = questionClauses(walk.question)
-  clauses.forEach((clause, i) => {
-    note(clause)
-    items.push({ type: 'point', target: `p${i + 1}`, mark: 'underline', say: clause, caption: clause })
-  })
-  if (clauses.length) items.push({ type: 'pause', ms: 600 })
-
-  const sides: Record<string, unknown[]> = {}
-  walk.steps.slice(0, 14).forEach((step, index) => {
+/** One step's board items: its lines written in order, its stuck detour
+ *  as a side branch, its your-turn gate as a choice question. Shared by
+ *  the main walk and the alternate route so both play identically. */
+function buildStepItems(
+  steps: SolutionStep[],
+  lang: 'en' | 'hi',
+  sink: LessonSink,
+  idPrefix = '',
+) {
+  const { items, sides, note } = sink
+  steps.slice(0, 16).forEach((step, index) => {
     const stepId = step.id || `step-${index + 1}`
     step.lines.forEach((line, lineIndex) => {
       const say = lineSay(line, lang, clean(step.title, `Step ${index + 1}`))
       note(say)
       items.push({
         type: 'write',
-        id: line.id || `${stepId}-line-${lineIndex + 1}`,
+        id: idPrefix + (line.id || `${stepId}-line-${lineIndex + 1}`),
         board: lineBoard(line, lang),
         say,
         caption: say,
       })
     })
     if (step.stuck) {
-      const host = step.stuck.lineId || step.lines[0]?.id || stepId
+      const host = idPrefix + (step.stuck.lineId || step.lines[0]?.id || stepId)
       const body = clean(lang === 'hi' ? (step.stuck.bodyHi ?? step.stuck.body) : step.stuck.body)
       if (body) {
         note(body)
@@ -174,7 +175,7 @@ function makeLesson(walk: InteractiveSolutionWalkData, lang: 'en' | 'hi', clips:
       })
       items.push({
         type: 'ask',
-        id: `${stepId}-ask`,
+        id: `${idPrefix}${stepId}-ask`,
         kind: 'choice',
         board: prompt,
         choices: options,
@@ -188,6 +189,53 @@ function makeLesson(walk: InteractiveSolutionWalkData, lang: 'en' | 'hi', clips:
       })
     }
   })
+}
+
+function makeLesson(walk: InteractiveSolutionWalkData, lang: 'en' | 'hi', clips: Record<string, string>) {
+  const items: Record<string, unknown>[] = []
+  const audio: Record<string, string | null> = {}
+  const note = (say: string) => {
+    if (say && !(say in audio)) audio[say] = clips[say] ?? null
+  }
+  const addSay = (raw: string) => {
+    const say = clean(raw).slice(0, 360)
+    if (!say) return
+    note(say)
+    items.push({ type: 'say', say, caption: say })
+  }
+
+  addSay(walk.opening.attemptEcho ?? walk.opening.intro ?? 'Let us walk through the solution step by step.')
+
+  // Reading phase: one point item per question clause; the sidebar laser
+  // underlines the clause while it is spoken (see questionClauses).
+  const clauses = questionClauses(walk.question)
+  clauses.forEach((clause, i) => {
+    note(clause)
+    items.push({ type: 'point', target: `p${i + 1}`, mark: 'underline', say: clause, caption: clause })
+  })
+  if (clauses.length) items.push({ type: 'pause', ms: 600 })
+
+  // Reading on the board: while the question is being read, the teacher
+  // writes what it gives and what it asks for — the walk's reading
+  // section becomes ordinary board writing before step 1 begins.
+  if (walk.reading?.lines.length) {
+    walk.reading.lines.forEach((line, lineIndex) => {
+      const say = lineSay(line, lang, 'Reading the question')
+      note(say)
+      items.push({
+        type: 'write',
+        id: line.id || `reading-line-${lineIndex + 1}`,
+        board: lineBoard(line, lang),
+        say,
+        caption: say,
+      })
+    })
+    items.push({ type: 'pause', ms: 400 })
+  }
+
+  const sides: Record<string, unknown[]> = {}
+  buildStepItems(walk.steps, lang, { items, sides, note })
+
   addSay(walk.ending.confidencePrompt || 'How sure are you now?')
   note('That does not fit. Look once more.')
   note('Here is the right answer.')
@@ -200,6 +248,21 @@ function makeLesson(walk: InteractiveSolutionWalkData, lang: 'en' | 'hi', clips:
   clauses.forEach((clause, i) => {
     points[`p${i + 1}`] = { at: [clause.split(/\s+/).find((w) => w.length > 2) ?? clause], hands: [] }
   })
+
+  // Alternate route: offered only when the generator produced the
+  // alternate method's own steps. The player reads route names from
+  // the English lesson, so the label (the method's name) rides there.
+  const alternate = walk.alternateSolutions?.find((alt) => alt.steps?.length)
+  let faster: Record<string, unknown> | undefined
+  if (alternate?.steps?.length) {
+    const altItems: Record<string, unknown>[] = []
+    const altSides: Record<string, unknown[]> = {}
+    buildStepItems(alternate.steps, lang, { items: altItems, sides: altSides, note }, 'alt-')
+    Object.assign(sides, altSides)
+    if (altItems.length) {
+      faster = { kind: 'different', label: clean(alternate.label, 'Alternate solution'), items: altItems }
+    }
+  }
 
   return {
     lesson: {
@@ -221,6 +284,7 @@ function makeLesson(walk: InteractiveSolutionWalkData, lang: 'en' | 'hi', clips:
         reveal: { say: 'Here is the right answer.', caption: 'Here is the right answer.' },
       },
       scenes: [{ id: 'main', items }],
+      ...(faster ? { faster } : {}),
       remember: walk.notes.keyPoints[0]
         ? { board: walk.notes.keyPoints[0], say: walk.notes.keyPoints[0], caption: walk.notes.keyPoints[0] }
         : undefined,
@@ -230,6 +294,66 @@ function makeLesson(walk: InteractiveSolutionWalkData, lang: 'en' | 'hi', clips:
     audio,
     sidecar: { points, lines: {}, sides },
   }
+}
+
+/** Every spoken line of the walk in one language, in play order — the
+ *  single source of truth the voice prefetch works from, so the clips
+ *  it fetches are exactly the says the lesson will ask for. */
+export function walkSayTexts(walk: InteractiveSolutionWalkData, lang: 'en' | 'hi'): string[] {
+  return Object.keys(makeLesson(walk, lang, {}).audio)
+}
+
+/** The walk's spoken lines grouped into board sections, in play order:
+ *  the opening, the reading clauses, the reading board lines, then one
+ *  section per step (its lines, its gate's voices, its stuck detour),
+ *  and the ending. Voice chunks are fetched per section, in parallel
+ *  inside the section, so a section's handwriting can be timed to its
+ *  own chunk of speech. Mirrors makeLesson's say production exactly. */
+export function walkSections(
+  walk: InteractiveSolutionWalkData,
+  lang: 'en' | 'hi',
+): Array<{ id: string; says: string[] }> {
+  const sections: Array<{ id: string; says: string[] }> = []
+  const push = (id: string, says: string[]) => {
+    const seen = new Set<string>()
+    const unique = says.filter((say) => {
+      if (!say || seen.has(say)) return false
+      seen.add(say)
+      return true
+    })
+    if (unique.length) sections.push({ id, says: unique })
+  }
+  push('opening', [
+    clean(walk.opening.attemptEcho ?? walk.opening.intro
+      ?? 'Let us walk through the solution step by step.').slice(0, 360),
+  ])
+  push('reading-clauses', questionClauses(walk.question))
+  if (walk.reading?.lines.length) {
+    push('reading-board', walk.reading.lines.map(
+      (line, i) => lineSay(line, lang, 'Reading the question') || `reading-${i + 1}`))
+  }
+  walk.steps.slice(0, 16).forEach((step, index) => {
+    const says: string[] = []
+    step.lines.forEach((line) => {
+      says.push(lineSay(line, lang, clean(step.title, `Step ${index + 1}`)))
+    })
+    if (step.gate?.type === 'your-turn') {
+      const gate = step.gate
+      says.push(clean(lang === 'hi' ? (gate.promptHi ?? gate.prompt) : gate.prompt))
+      says.push(clean(gate.correctExplanation, 'Correct. Let us continue.'))
+      says.push(clean(gate.wrongExplanation, 'That does not fit. Look once more.'))
+      says.push(clean(gate.hint, 'Look once more at the previous line.'))
+    }
+    push(step.id || `step-${index + 1}`, says)
+    if (step.stuck) {
+      const body = clean(lang === 'hi' ? (step.stuck.bodyHi ?? step.stuck.body) : step.stuck.body)
+      if (body) push(`${step.id || `step-${index + 1}`}-stuck`, [body])
+    }
+  })
+  const ending = [clean(walk.ending.confidencePrompt || 'How sure are you now?')]
+  if (walk.notes.keyPoints[0]) ending.push(clean(walk.notes.keyPoints[0]))
+  push('ending', ending)
+  return sections
 }
 
 export function toQisBundle(walk: InteractiveSolutionWalkData, clips: QisClips = {}): QisBundle {
@@ -243,7 +367,13 @@ export function toQisBundle(walk: InteractiveSolutionWalkData, clips: QisClips =
   const clipUrls: Record<string, string> = {}
   for (const lang of ['en', 'hi'] as const) {
     for (const path of Object.values(clips[lang] ?? {})) {
-      clipUrls[path] = `/qis/${QIS_PLAYER_VERSION}/${path}`
+      // A value that is already a playable URL (a prefetched voice
+      // chunk's object URL, an /api path, an https clip) passes
+      // through untouched; a bare asset path is one of the player's
+      // own static files, as before.
+      clipUrls[path] = /^(blob:|https?:|\/api\/)/.test(path)
+        ? path
+        : `/qis/${QIS_PLAYER_VERSION}/${path}`
     }
   }
   return {
