@@ -1546,9 +1546,16 @@ _SESSION_POST_ROUTES = frozenset({
 # Keys a client may never write to the server config on a hosted build:
 # they steer where the teacher lane points and what it says, and the one
 # caller that legitimately sets them is the local settings panel on a
-# local install (where no cloud accounts exist).
+# local install (where no cloud accounts exist). Only the harmless
+# per-student settings (tts_voice, spaced_repeat) and port stay writable
+# on hosted — everything else in the POST allow-list is lane-steering.
 _HOSTED_CONFIG_FORBIDDEN = ("llm_api_key", "llm_keys", "llm_base_url",
-                            "llm_system_prompt")
+                            "llm_system_prompt", "llm_model", "llm_provider",
+                            "llm_providers", "llm_temperature", "llm_top_p",
+                            "llm_max_tokens", "llm_vision_model", "top_k",
+                            "rerank_enabled", "rerank_recall_pool",
+                            "rerank_top_n", "contextual_retrieval",
+                            "fusion_method", "crag_enabled")
 
 
 class Handler(BaseHTTPRequestHandler):

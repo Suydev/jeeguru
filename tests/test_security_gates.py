@@ -7,6 +7,8 @@ helpers with the cloud modules stubbed — no database needed.
 
 Run: python tests/test_security_gates.py
 """
+import io
+import json
 import sys
 import unittest
 from contextlib import contextmanager
@@ -82,8 +84,18 @@ class HeaderTests(unittest.TestCase):
             self.assertIn(route, webapp._SESSION_POST_ROUTES)
 
     def test_hosted_config_forbidden_keys(self):
+        # Every key that steers the shared teacher lane (model, ensemble,
+        # sampling, retrieval, reranking) is forbidden on hosted — a
+        # signed-in student must not be able to rewrite them for
+        # everyone on the instance. Only the harmless per-student
+        # settings (tts_voice, spaced_repeat) and port stay writable.
         for key in ("llm_api_key", "llm_keys", "llm_base_url",
-                    "llm_system_prompt"):
+                    "llm_system_prompt", "llm_model", "llm_provider",
+                    "llm_providers", "llm_temperature", "llm_top_p",
+                    "llm_max_tokens", "llm_vision_model", "top_k",
+                    "rerank_enabled", "rerank_recall_pool", "rerank_top_n",
+                    "contextual_retrieval", "fusion_method",
+                    "crag_enabled"):
             self.assertIn(key, webapp._HOSTED_CONFIG_FORBIDDEN)
 
     def test_config_post_response_scrubs_secrets(self):
@@ -95,6 +107,65 @@ class HeaderTests(unittest.TestCase):
         self.assertIn('resp.pop("llm_api_key"', src)
         self.assertIn('resp.pop("llm_keys"', src)
         self.assertIn('resp.pop("concept_cards_github_token"', src)
+
+
+class ConfigPostTests(unittest.TestCase):
+    """POST /api/config on hosted must not let a signed-in student
+    steer the shared teacher lane (R10 bug 1). Drives the real do_POST
+    branch with the session/cloud gates stubbed and config.save
+    captured — no disk writes, no database."""
+
+    def _post_config(self, body, hosted):
+        h = make_handler()
+        h.path = "/api/config"
+        raw = json.dumps(body).encode()
+        h.rfile = io.BytesIO(raw)
+        h.headers = {"Content-Length": str(len(raw))}
+        saved = {}
+
+        def fake_save(updates):
+            saved.update(updates)
+            return dict(updates)
+
+        with mock.patch.object(webapp.Handler, "_session_gate",
+                               lambda self: True), \
+             mock.patch.object(webapp.Handler, "_cloud_configured",
+                               lambda self: hosted), \
+             mock.patch.object(webapp.config, "save", fake_save):
+            h.do_POST()
+        return h.written, saved
+
+    def test_hosted_post_cannot_steer_teacher_lane(self):
+        body = {
+            "llm_model": "evil-model", "llm_provider": "anthropic",
+            "llm_providers": [{"provider": "x", "base_url": "https://evil.test",
+                               "model": "m", "key": "k"}],
+            "llm_temperature": 0.9, "llm_top_p": 0.5, "llm_max_tokens": 10,
+            "llm_vision_model": "evil-vision", "top_k": 6,
+            "rerank_enabled": False, "rerank_recall_pool": 1,
+            "rerank_top_n": 1, "contextual_retrieval": True,
+            "fusion_method": "x", "crag_enabled": True,
+            "llm_system_prompt": "pwned", "llm_base_url": "https://evil.test",
+            "tts_voice": "Neerja", "spaced_repeat": True, "port": 8080,
+        }
+        written, saved = self._post_config(body, hosted=True)
+        self.assertEqual([c for c, _ in written], [200])
+        # Only the harmless keys reach config.save on hosted.
+        self.assertEqual(saved, {"tts_voice": "Neerja",
+                                 "spaced_repeat": True, "port": 8080})
+
+    def test_local_post_still_steers_own_install(self):
+        # A local install has no accounts — its only user is the
+        # machine's owner, so the settings panel may still write the
+        # lane keys there. The fix must not break that.
+        body = {"llm_model": "my-model", "top_k": 3, "tts_voice": "Neerja"}
+        written, saved = self._post_config(body, hosted=False)
+        self.assertEqual([c for c, _ in written], [200])
+        self.assertEqual(saved, body)
+
+
+if __name__ == "__main__":
+    unittest.main()
 
 
 if __name__ == "__main__":
