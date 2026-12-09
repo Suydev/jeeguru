@@ -1985,6 +1985,21 @@ class Handler(BaseHTTPRequestHandler):
         _metrics_inc("requests_total")
         from . import walk as walk_mod
         cfg = config.load()
+        # Same provider resolution as every other generation route: a
+        # student's own (BYO) model in the body wins outright. The walk
+        # missed this merge, so BYO students' walks silently generated on
+        # the server lane and refused whenever that lane was down — while
+        # their asks, on their own provider, worked.
+        byo_cfg = None
+        try:
+            from jeerag.llm import byo
+            byo_cfg = byo.parse(body.get("provider") or body.get("providerConfig"))
+        except Exception as e:
+            self._json({"error": f"Provider config error: {e}"}, 400)
+            return
+        if byo_cfg:
+            cfg = {**cfg, "_byo": byo_cfg, "llm_base_url": byo_cfg["base_url"],
+                   "llm_model": byo_cfg["model"], "llm_api_key": "<browser-only>"}
         try:
             self._json(walk_mod.walk_for_request(body, cfg))
         except ValueError as e:
@@ -2000,7 +2015,14 @@ class Handler(BaseHTTPRequestHandler):
                     {"error": "No teacher is configured, so step-by-step "
                               "walks cannot be generated."}, 501)
             else:
-                self._json({"error": msg}, 502)
+                out = {"error": msg}
+                # The real provider error, when generation preserved it:
+                # the client records it in the device error log; the
+                # student-facing line above stays as it is.
+                detail = getattr(e, "detail", None)
+                if detail and detail != msg:
+                    out["detail"] = detail
+                self._json(out, 502)
 
     def concept_card_route(self, body):
         """POST /api/pyq/concept-card — AI Revise Concept card for one PYQ.

@@ -144,6 +144,11 @@ def manager(cfg: dict, base_cfg: dict | None = None):
         "first_event_timeout": int(base_cfg.get("llm_first_event_timeout", 15)),
         # One provider, one key: a failure reaches the user, not a retry loop.
         "llm_retries": 0,
+        # Only the walk path sets this in its bounded cfg (one streaming
+        # attempt, never a second non-streaming POST inside the budget);
+        # ask-path cfgs never carry it, so their fallback is unchanged.
+        "llm_no_complete_fallback": bool(
+            base_cfg.get("llm_no_complete_fallback")),
         "byo_paths": True,
     })
     return LLMManager([provider])

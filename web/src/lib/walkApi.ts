@@ -283,7 +283,10 @@ export async function fetchWalk(req: WalkRequest, signal?: AbortSignal): Promise
     response = await fetch('/api/solution-walk', {
       method: 'POST', signal: timeout.signal,
       headers: { 'content-type': 'application/json', accept: 'application/json' },
-      body: JSON.stringify(req),
+      // Same provider resolution as the ask path (streamChat in lib/api):
+      // the student's own model config rides along, so the walk generates
+      // on the provider that just answered — not only the server lane.
+      body: JSON.stringify({ ...req, provider: loadProviderConfig() ?? undefined }),
     })
   } catch (error) {
     // A timeout and a dropped connection are the same event for the
@@ -302,14 +305,20 @@ export async function fetchWalk(req: WalkRequest, signal?: AbortSignal): Promise
   if (!response.ok) {
     let message = response.status >= 500 ? TEACHER_UNAVAILABLE : 'The walk request was rejected.'
     let rawError = ''
+    let rawDetail = ''
     try {
-      const body = await response.json() as { error?: unknown }
+      const body = await response.json() as { error?: unknown; detail?: unknown }
       if (str(body.error)) {
         rawError = str(body.error) as string
         message = politeWalkFailure(rawError)
       }
+      // The server's real provider error, when generation preserved it:
+      // it belongs in the log (Settings → Model errors), never on screen.
+      if (str(body.detail)) rawDetail = str(body.detail) as string
     } catch { /* keep the honest status-based message */ }
-    logFailure(rawError ? `${rawError} (HTTP ${response.status})` : `Walk request failed (HTTP ${response.status})`)
+    logFailure(rawDetail ? `${rawDetail} (HTTP ${response.status})`
+      : rawError ? `${rawError} (HTTP ${response.status})`
+      : `Walk request failed (HTTP ${response.status})`)
     throw new WalkFailedError(message)
   }
   try { return parseWalk(await response.json(), req.question) }

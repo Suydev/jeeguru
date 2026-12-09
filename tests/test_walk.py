@@ -244,6 +244,106 @@ class GenerateWalkStubbedTests(unittest.TestCase):
         self.assertEqual(len(calls), 2)
 
 
+BYO_CFG = {'base_url': 'https://provider.example/v1', 'api_key': 'sk-test-key',
+           'format': 'openai-chat', 'model': 'student-model'}
+
+
+class _FakeManager:
+    def __init__(self, text=None, exc=None):
+        self.text = text
+        self.exc = exc
+        self.calls = []
+
+    def complete(self, messages, temperature=None, max_tokens=None):
+        self.calls.append((messages, max_tokens))
+        if self.exc:
+            raise self.exc
+        return self.text
+
+
+class GenerateWalkByoTests(unittest.TestCase):
+    """The walk resolves its provider exactly like the ask path: a BYO
+    config in cfg['_byo'] generates on the student's own provider, needs
+    no server lane, and its failures name the real provider problem."""
+
+    def setUp(self):
+        from jeerag.llm import byo
+        self._byo = byo
+        self._manager = byo.manager
+        self._configured = llm.configured
+        self._complete = llm.complete
+        self.addCleanup(self._restore)
+
+    def _restore(self):
+        self._byo.manager = self._manager
+        llm.configured = self._configured
+        llm.complete = self._complete
+
+    def _forbid_lane(self):
+        llm.configured = lambda cfg=None: False
+
+        def _boom(messages, cfg=None, max_tokens=None):
+            raise AssertionError('server lane must not be called for BYO')
+        llm.complete = _boom
+
+    def test_byo_generates_without_server_lane(self):
+        self._forbid_lane()
+        mgr = _FakeManager(text=json.dumps(PAYLOAD))
+        seen = {}
+
+        def fake_manager(byo_cfg, base_cfg=None):
+            seen['byo'] = byo_cfg
+            seen['base'] = base_cfg
+            return mgr
+        self._byo.manager = fake_manager
+        w = walk.generate_walk('unique q byo lane', 'ans', PASSAGES, DIAGRAMS,
+                               cfg={'_byo': dict(BYO_CFG)})
+        self.assertEqual([s['id'] for s in w['steps']], ['s1', 's2'])
+        self.assertEqual(seen['byo']['model'], 'student-model')
+        # the walk's own budgets ride along as the manager's base config
+        self.assertEqual(seen['base']['llm_read_timeout'], 85)
+        self.assertEqual(len(mgr.calls), 1)
+
+    def test_byo_cache_separates_providers(self):
+        self._forbid_lane()
+        mgr = _FakeManager(text=json.dumps(PAYLOAD))
+        self._byo.manager = lambda byo_cfg, base_cfg=None: mgr
+        other = dict(BYO_CFG, model='other-model')
+        walk.generate_walk('unique q byo cache', 'ans', PASSAGES, DIAGRAMS,
+                           cfg={'_byo': dict(BYO_CFG)})
+        walk.generate_walk('unique q byo cache', 'ans', PASSAGES, DIAGRAMS,
+                           cfg={'_byo': dict(BYO_CFG)})
+        walk.generate_walk('unique q byo cache', 'ans', PASSAGES, DIAGRAMS,
+                           cfg={'_byo': other})
+        self.assertEqual(len(mgr.calls), 2)
+
+    def test_byo_failure_names_real_provider_error(self):
+        from jeerag.llm.base import LLMProviderError
+        self._forbid_lane()
+        mgr = _FakeManager(exc=LLMProviderError('HTTP 429: too many requests'))
+        self._byo.manager = lambda byo_cfg, base_cfg=None: mgr
+        with self.assertRaises(RuntimeError) as cm:
+            walk.generate_walk('unique q byo fail', 'ans', PASSAGES, DIAGRAMS,
+                               cfg={'_byo': dict(BYO_CFG)})
+        msg = str(cm.exception)
+        self.assertIn('Your model', msg)
+        self.assertIn('429', msg)
+        self.assertNotIn('sk-test-key', msg)
+
+    def test_lane_failure_keeps_generic_line_but_carries_detail(self):
+        llm.configured = lambda cfg=None: True
+
+        def _down(messages, cfg=None, max_tokens=None):
+            raise RuntimeError('ConnectionRefused: [Errno 111] refused')
+        llm.complete = _down
+        with self.assertRaises(RuntimeError) as cm:
+            walk.generate_walk('unique q lane fail', 'ans', PASSAGES, DIAGRAMS,
+                               cfg={})
+        self.assertEqual(str(cm.exception),
+                         'The walk could not be generated this time.')
+        self.assertIn('ConnectionRefused', cm.exception.detail)
+
+
 class RouteStatusContractTests(unittest.TestCase):
     """400 invalid input, 501 no LLM, 502 generation failure stay as they are."""
 
@@ -261,6 +361,13 @@ class RouteStatusContractTests(unittest.TestCase):
         self.assertRegex(body, r'except ValueError[\s\S]{0,200}400')
         self.assertRegex(body, r'no_llm[\s\S]{0,400}501')
         self.assertIn('502', body)
+
+    def test_route_resolves_byo_like_the_ask_routes(self):
+        src = self._route_source()
+        start = src.index('def solution_walk_route')
+        body = src[start:start + 2500]
+        self.assertIn('byo.parse', body)
+        self.assertIn('"_byo": byo_cfg', body)
 
 
 if __name__ == '__main__':
