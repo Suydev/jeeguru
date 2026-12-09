@@ -1167,6 +1167,66 @@ def parse_pyq_choice(answer: str, candidates: list):
     return clean, chosen
 
 
+# A generated-practice block announces itself with a label line: a short
+# line naming the practice as generated, or tying it to "not (from) a past
+# paper". Both shapes are how the authorised twin block is introduced —
+# and how the one observed leak introduced itself.
+_GENERATED_PRACTICE_LABEL_RE = re.compile(
+    r"^[^\n]*(?:\bgenerated\b[^\n]*\bpractice\b"
+    r"|\bpractice\b[^\n]*\bgenerated\b"
+    r"|\bpractice\b[^\n]*\bnot\s+(?:from\s+)?(?:an?\s+)?past\s+papers?\b"
+    r"|\bnot\s+(?:from\s+)?(?:an?\s+)?past\s+papers?\b[^\n]*\bpractice\b"
+    r")[^\n]*$",
+    re.I | re.M)
+_LABEL_LINE_MAX = 160
+
+
+def enforce_generated_practice(answer: str, twin_authorised: bool) -> str:
+    """Keep generated practice inside the twin gate's one rule.
+
+    A generated practice question may reach a student only when the twin
+    gate authorised it (bank searched, genuinely empty), and the block
+    must carry TWIN_LABEL exactly. The teaching model can still
+    freelance: the OpenRouter proofs run (jeerag-agent-v2 REPORT,
+    Test 4) caught it inventing practice questions outside the gate
+    under an off-spec label ("Labelled generated practice for JEE
+    style — these are not past papers."). Enforcement mirrors the gate:
+
+    - not authorised: the generated block — its label line through the
+      end of the answer, since generated practice is appended after the
+      teaching — is stripped;
+    - authorised: an off-spec label line is replaced by the exact
+      label; an already-exact label passes through untouched.
+
+    Detection is anchored on the label line, the way these blocks
+    announce themselves in the authorised design and in the leak. A
+    generated block with no label-like line at all is not detectable by
+    a text rule and passes; that limit is accepted and recorded.
+    """
+    if not answer:
+        return answer
+    from .agent_teacher import TWIN_LABEL
+    if twin_authorised and TWIN_LABEL in answer:
+        return answer
+    m = None
+    for cand in _GENERATED_PRACTICE_LABEL_RE.finditer(answer):
+        if len(cand.group(0)) <= _LABEL_LINE_MAX:
+            m = cand
+            break
+    if m is None:
+        if twin_authorised:
+            return answer
+        # The exact label with no gate behind it is still a leak: the
+        # right words, but the block was never authorised to exist.
+        idx = answer.find(TWIN_LABEL)
+        if idx < 0:
+            return answer
+        return answer[:answer.rfind("\n", 0, idx) + 1].rstrip()
+    if twin_authorised:
+        return answer[:m.start()] + TWIN_LABEL + answer[m.end():]
+    return answer[:m.start()].rstrip()
+
+
 def _full_pyq_records(chosen: list) -> list:
     """Swap chosen candidates for their full bank records before display.
 
@@ -2398,6 +2458,8 @@ class Handler(BaseHTTPRequestHandler):
             raw = "".join(
                 mgr.chat(messages, temp, _max_tokens(cfg))).strip()
             clean, chosen = parse_pyq_choice(raw, pyq)
+            clean = enforce_generated_practice(
+                clean, bool(res.get("twin_authorised")))
             chosen = _full_pyq_records(chosen)
             out["answer"] = clean
             out["pyq_candidates"] = pyq
@@ -2680,6 +2742,8 @@ class Handler(BaseHTTPRequestHandler):
                 send("delta", {"t": "(tool results could not be turned into an answer by the model)\n"})
 
             clean, chosen = parse_pyq_choice(full, pyq)
+            clean = enforce_generated_practice(
+                clean, bool(res.get("twin_authorised")))
             chosen = _full_pyq_records(chosen)
             if cache_key and not walk_context and stream_ok and clean.strip():
                 cache_ctx = {**res, "pyq": chosen,
