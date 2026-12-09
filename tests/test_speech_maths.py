@@ -209,6 +209,47 @@ CASES = [
     # inside \mathrm{...} must not leak its underscore
     (r"2\mathrm{NO} \rightleftarrows 2\mathrm{NO_2}",
      "2 NO is in equilibrium with 2 NO 2"),
+    # --- deep sweep round 2 (2026-12-09): units & symbols mined from
+    # the whole bank; every case is a real bank fragment, qid noted ---
+    # the micro prefix: \mu + unit after a number is the unit, not "mu"
+    (r"100\,\mu m", "100 micrometres"),  # qid IxkapcQL8kDuPGeo options
+    (r"8\mu F", "8 microfarads"),  # qid YEww4HpdQL4O8otA options
+    (r"20\mu F", "20 microfarads"),  # qid rpgwLXJELrUGEJXZwl1klff7dmn
+    # ...but \mu in a product stays mu: the lone letter after the m
+    # blocks the unit reading, and \mathrm{mg} is a mass, not a microgram
+    (r"\mu m g", "mu m g"),  # qid mguoq6xg
+    (r"\mu\mathrm{mg}", "mu milligrams"),  # qid jaoe38c1lsf1fzjr
+    # prefixed ohms merge with their number
+    (r"25k\Omega", "25 kilo-ohm"),  # qid rpgwLXJELrUGEJXZwl1klff7dmn
+    (r"2\,M\Omega", "2 megaohm"),  # qid 1l4au8htg
+    # a degree sign typed with the letter o; a standard-state o is
+    # "naught", not a power
+    (r"20^{o}", "20 degrees"),  # qid 5uJrBAVb3j7ItlHp
+    (r"109^{o}", "109 degrees"),  # qid jyb6oiwKNBOHn555
+    (r"E_{cell}^o", "E cell naught"),  # qid SoHEmoxCiUyAtlFp
+    # ordinal superscripts are ordinals, not powers
+    (r"2^{nd}", "second"),  # qid ymXe0k7U7wjsSKup
+    (r"1^{st}", "first"),  # qid 98FjQESVhnjwpe5h
+    (r"5^{th}", "fifth"),  # qid YfCCyH3qbhXF71wz
+    # kelvin: a bare K or \text{K} right after a number; $K_4[...]$ in
+    # the linearise tests below proves the potassium guard
+    (r"80K", "80 kelvin"),  # qid XRCRiBlsQV1VCE8s options
+    (r"298\text{ K}", "298 kelvin"),  # qid 8OwiznjlE0layfsp
+    # bare unit runs inside a span
+    (r"3.4eV", "3.4 electron volts"),  # qid aeFwtWYlFHKpp345
+    # 100 sec is seconds; \sec\theta stays the secant (linearise tests)
+    (r"100 sec", "100 seconds"),  # qid C9HGa3gABDwNQm4vob1qpqahkk8fhkhtw
+    # composite and slash units kept whole
+    (r"\text{mol/kg}", "moles per kilogram"),  # qid BL85nHH2XCRS12iX
+    (r"\mathrm{m}/\mathrm{s}^2", "metres per second squared"),  # mguoq6xg
+    # a TeX ~ is a space, never a spoken symbol
+    (r"\pm~3", "plus or minus 3"),  # qid 1lgf8cnzt options
+    # Unicode pasted inside a span: × and the unit letters after it
+    (r"3 × 10^8 m/s", "3 times 10 to the power 8 m divided by s"),
+    # qid 1lgvrnazv
+    (r"\text{Å}", "angstroms"),  # qid PxrdrrjHeoGbS4Jy
+    # the bank's own garble of \lambda t in decay answers
+    (r"e^{-\lambdat}", "e to the power minus lambda t"),  # 9udS0dofmfXrIqDe
 ]
 
 
@@ -262,6 +303,92 @@ class LineariseMathsTests(unittest.TestCase):
         self.assertNotIn("\\", out)
         self.assertNotIn("{", out)
         self.assertNotIn("^", out)
+
+    def test_round2_bank_prose(self):
+        """Deep sweep round 2: whole sentences as the bank writes them
+        (qid in each comment); every expected phrase must be heard."""
+        cases = [
+            # qid mp9wxf6z — the µm Suyash caught, in its own stem
+            ("The value of d (in µm) is :",
+             ["in micrometres"]),
+            # qid gDSmo8PyxmKNSadLL8y7B — Unicode μm inside $...$
+            ("has a diameter of d = 20 μm.",
+             ["20 micrometres"]),
+            # qid m6rko5o0 — 1 µF is one microfarad, 1 µm one micrometre
+            ("capacitance 1 µF is charged. The distance between "
+             "plates is 1 µm.",
+             ["1 microfarad", "1 micrometre"]),
+            # qid m9e4qab0 — microcoulombs in plain prose
+            ("two electric charges of 2 µC magnitude each, with "
+             "separation distance 0.5 µm",
+             ["2 microcoulombs", "0.5 micrometres"]),
+            # qid 5uJrBAVb3j7ItlHp — $^{o}$C and mm Hg together
+            (r"The vapour pressure of water at $20^{o}$C is 17.5 mm Hg.",
+             ["20 degrees Celsius", "17.5 millimetres of mercury"]),
+            # qid ssn7tyGt7YEUBPqG — atm in prose, both sides of "="
+            (r"boils at $80^{o}$C and 1 atm pressure, the amount is "
+             r"(1 atm = 760 mm Hg)",
+             ["80 degrees Celsius", "1 atmosphere",
+              "760 millimetres of mercury"]),
+            # qid ymXe0k7U7wjsSKup — prose eV and the $2^{nd}$ state
+            (r"energy of an electron in ground state is -13.6 eV, "
+             r"then that in the $2^{nd}$ excited state is",
+             ["-13.6 electron volts", "second excited state"]),
+            # qid cIb7tW44TFvHbqdR — a ratio chain is "is to"
+            ("atoms are present in 9 : 1 : 3.5 by weight",
+             ["9 is to 1 is to 3.5"]),
+            # qid 1l59rggfy — clock times keep their colon
+            ("at 06:00 am when the temperature is 27 degrees",
+             ["06:00 am"]),
+            # qid scr2lDOm0WB6sdIf — mL in prose; the 0.1 M stays M
+            ("was passed in 100 mL of 0.1 M sulphuric acid",
+             ["100 millilitres", "0.1 M"]),
+            # qid soNl2agtv6JUeFDS — a bare % is "percent"
+            ("reaction with 50% sodium hydroxide solution",
+             ["50 percent sodium hydroxide"]),
+            # qid GjqY94gBeyZFKgR8 / P6xO9hto9apIDYTTsa3rsa0w2w9jxayoap3
+            ("A man saves ₹ 200 in each of the first three months",
+             ["rupees 200"]),
+            ("He wins Rs. 15 for throwing a doublet",
+             ["rupees 15"]),
+            # qid k1eF2Ps0qO9LFyR9 — ppm and ppb in full
+            ("was found to be 1000 ppb, 40 ppb, 100 ppm and 0.2 ppm",
+             ["1000 parts per billion", "100 parts per million"]),
+            # qid 0b1VEhxv1KQTfukGKZBi0 — Unicode squared unit
+            ("The area of one square is 5.29 cm².",
+             ["5.29 square centimetres"]),
+            # qid 29zPo9XaMdIFlyBJ — prose kelvin and atmosphere
+            ("hydrogen gas at 273 K and 1 atm pressure",
+             ["273 kelvin", "1 atmosphere"]),
+            # qid QIZvwTiW2R9ZxNa5 — J/K and 298 K in prose
+            ("160.2 J/K respectively at 298 K and 1 bar",
+             ["joules per kelvin", "298 kelvin"]),
+            # qid jaoe38c1lse6vfvg — kWh after a number phrase
+            ("energy liberated is n times 10 to the power 7 kWh",
+             ["kilowatt hours"]),
+            # qid u1axB4G55zMhvXeU — °C typed inside \text{...}
+            (r"$T_{He} = 200K \quad (\text{-73°C + 273})$",
+             ["200 kelvin", "-73 degrees Celsius"]),
+            # qid 44MzeCC1nuPxzqf3q5jgy2xukf15pezu — µ split from its F
+            # by a span edge still lands as microfarads
+            (r"C = 10$\mu$ F, S = 2 J/°C",
+             ["10 microfarads", "joules per degree Celsius"]),
+            # qid mp9w1y8u — a number before Ω is ohms, before V volts
+            ("internal resistance 1 Ω. The battery of e.m.f. 2 V",
+             ["1 ohm", "2 volts"]),
+        ]
+        for md, phrases in cases:
+            out = linearise(md)
+            with self.subTest(md=md[:40]):
+                for phrase in phrases:
+                    self.assertIn(phrase, out)
+        # the potassium guard: $K_4[Fe(CN)_6]$ never says kelvin
+        out = linearise(r"The compound $K_4[Fe(CN)_6]$ is a salt")
+        self.assertNotIn("kelvin", out)
+        # the secant keeps its name when it is really the function
+        out = linearise(r"$\sec\theta = 2$ and the time is $100 sec$.")
+        self.assertIn("secant theta", out)
+        self.assertIn("100 seconds", out)
 
     def test_full_answers_have_no_markup_left(self):
         answers = [
