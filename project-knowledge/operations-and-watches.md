@@ -7,7 +7,6 @@ changed; speak only on the event it exists for.** All times IST.
 | Watch | Clock | Speaks when |
 |---|---|---|
 | Teacher-lane watch | Hourly | A lane qualifies and the swap is proven (or a proven swap fails live) |
-| Question-bank download watch | Every 2 hours | The source answers normally and the queue resumes; or the saved session dies |
 | Database backup | Daily ~07:27 | Only on failure |
 | Vercel usage check | Daily ~10:49 | A usage metric crosses 50% / 75% / 90%, jumps sharply, or reads fail twice running |
 | Supabase usage check | Daily ~10:45 | Same threshold rules, for the iso-clean project |
@@ -69,40 +68,7 @@ Lane keys live in protected files under `~/workspace/agent-harness/`
 
 ---
 
-## 2. Question-bank download watch (every 2 hours)
-
-**Job:** `spidr-wall-watch`, under the jeerag goal, anchored 2026-12-09
-00:02 IST. The download queue it guards is
-`~/workspace/spidr-pyq-import/work/run_all.sh` (drives `download_all.py`;
-the Unique PYQs bank is first in the queue; everything already fetched is
-saved under `~/workspace/spidr-pyq-import/`).
-
-**Each run:**
-
-1. If a download is already running, end silently.
-2. Otherwise make **one** gentle probe — a single chapter-meta request
-   for the Unique PYQs bank's Physics chapter, using the saved session.
-3. **Probe answers 428** (the source's automated-access check is still
-   up): record one line in the daily memory and end, no message.
-4. **Probe answers 200** (normal service resumed): launch the queue
-   detached, wait a few minutes, and confirm from the download logs that
-   questions are actually landing. Then message the main chat: service
-   resumed, queue running at its gentle pace, Unique PYQs first, with the
-   first verified counts.
-5. **Probe answers 401** (the saved session has expired): message the
-   main chat that the session is dead and the queue waits on a fresh
-   normal sign-in. The watch never attempts a login itself.
-6. If a later run finds the queue **complete** (a clean finish in the
-   download state file and no process running): message the completion
-   summary with per-bank counts, and note the watch can be removed.
-
-**Status:** every probe so far has answered 428, including a manual probe
-at 09:22 on 2026-12-09 — so the watch has stayed silent and the queue has
-not resumed.
-
----
-
-## 3. Daily database backup (~07:27)
+## 2. Daily database backup (~07:27)
 
 **Job:** `jeerag-cloud-db-backup`, daily at 07:27. Target: jeerag's cloud
 user database (Supabase project `rpxceoxjsvfvfrgntten` — users, chats,
@@ -128,7 +94,7 @@ printed — the exporter resolves its own access.
 
 ---
 
-## 4. Daily Vercel usage check (~10:49)
+## 3. Daily Vercel usage check (~10:49)
 
 **Job:** `vercel-usage-watch`, daily at 10:49, under its own goal
 (`goal_88aa9c8f73b5`). Read-only.
@@ -163,7 +129,7 @@ setting and never buys anything.
 
 ---
 
-## 5. Daily Supabase usage check (~10:45)
+## 4. Daily Supabase usage check (~10:45)
 
 **Job:** `supabase-usage-watch`, daily at 10:45, under its own goal
 (`goal_80de46820cf8`). Reads only — SELECT statements and size functions;
@@ -201,9 +167,7 @@ Every watch above follows the same contract:
 2. **Silent is the default** — a run with nothing to report sends no
    message at all.
 3. **Act only on a proven trigger** — the lane watch swaps only after a
-   double probe pass *and* a live answer; the download watch launches
-   the queue only after a normal probe answer *and* a log check that
-   questions are landing; the usage watches alert only on a first
+   double probe pass *and* a live answer; the usage watches alert only on a first
    crossing, a sharp jump, or repeated read failure.
 4. **Reversible where it acts** — the one watch that changes production
    (the lane watch) keeps the previous configuration as its revert path

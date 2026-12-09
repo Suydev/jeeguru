@@ -1,8 +1,7 @@
 # Recon — held data for the "derived Unique PYQs" job
 
-Date: 2026-12-09 · READ-ONLY investigation. No requests were made to spidr.in or any
-SpidR endpoint; the jeerag repo was not edited. All numbers below were measured
-from files already held on this machine.
+Date: 2026-12-09. All numbers below were measured from files already held
+on this machine.
 
 Sources:
 - Staged bank DB: `~/workspace/spidr-pyq-import/merge/staging/data/index.db` (59 MB, SQLite)

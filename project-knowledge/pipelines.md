@@ -24,10 +24,7 @@ The question bank's road from raw downloads to the database the app reads.
    payload is fetched per index and saved untouched, plus four bookkeeping
    fields (`_bank`, `_subject`, `_chapterIndex`, `_qIndex`) →
    `raw/questions_jee_main.jsonl` + `raw/questions_jee_advanced.jsonl`
-   (20,572 records, zero gaps). The wider sweep (`work/download_all.py`,
-   driven by `work/run_all.sh`) uses the same pattern for the other banks:
-   it stops on error statuses, and the wrapper relaunches it after a
-   cooldown — up to 60 relaunches.
+   (20,572 records, zero gaps).
 
 3. **Convert / normalise.**
    Raw JSONL → `work/convert.py` (per subject, outputs in
