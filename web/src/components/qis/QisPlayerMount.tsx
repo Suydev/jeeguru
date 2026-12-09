@@ -205,7 +205,16 @@ export function QisPlayerMount({
 
   return <section
     className={`${fullscreen ? 'fixed inset-0 z-50 bg-background' : ''} ${className ?? ''}`}
-    style={{ containerType: 'size', containerName: 'qis-vp', overflow: 'clip', willChange: 'transform' }}
+    style={{
+      containerType: 'size', containerName: 'qis-vp', overflow: 'clip', willChange: 'transform',
+      // The section needs an explicit height: container-type: size makes
+      // its height independent of its contents, so without one it
+      // collapses to 0px and the whole player is invisible (the frame
+      // inside is 180px+ but clipped by the 0px section). The height
+      // state is the player's own reported height, already used by the
+      // frame below, so the section always matches it.
+      height: fullscreen ? '100dvh' : height,
+    }}
     data-qis-player
   >
     <div
