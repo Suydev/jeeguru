@@ -15,7 +15,9 @@ from typing import Iterator
 from urllib.parse import urlparse
 
 from ..base import (LLMProvider, LLMProviderError,
-                    MAX_COMPLETION_BODY_BYTES, read_capped)
+                    MAX_COMPLETION_BODY_BYTES, MAX_ERROR_BODY_BYTES,
+                    read_capped)
+from .openai_compat import _set_read_timeout
 
 
 _DATA_URL_RE = re.compile(r"^data:(image/[\w.+-]+);base64,(.+)$", re.S)
@@ -244,12 +246,15 @@ class AnthropicProvider(LLMProvider):
         try:
             conn.request("POST", path, body=body, headers=headers)
             resp = conn.getresponse()
-            try:
-                resp.fp.sock.settimeout(self.read_timeout)
-            except Exception:
-                pass
-
-            first_event_time = None
+            _set_read_timeout(
+                resp, conn, min(self.read_timeout, self.first_event_timeout))
+            status = getattr(resp, "status", 200)
+            if status != 200:
+                detail = read_capped(
+                    resp, MAX_ERROR_BODY_BYTES).decode(
+                        "utf-8", "replace")[:200]
+                raise LLMProviderError(f"HTTP {status}: {detail}", status)
+            first = True
             yielded_any = False
             with resp:
                 for raw in resp:
@@ -259,8 +264,15 @@ class AnthropicProvider(LLMProvider):
                     if not line.startswith("data:"):
                         continue
                     data = line[5:].strip()
-                    if first_event_time is None:
-                        first_event_time = time.time()
+                    if first:
+                        # First event arrived: the wait is over — from
+                        # here each read gets the full read_timeout,
+                        # like the sibling providers. (The old code
+                        # kept a wall clock from the first event and
+                        # killed any stream lasting longer than
+                        # first_event_timeout, even while events flowed.)
+                        first = False
+                        _set_read_timeout(resp, conn, self.read_timeout)
                     if data == "[DONE]":
                         return
                     try:
@@ -280,19 +292,17 @@ class AnthropicProvider(LLMProvider):
                                 yield text
                     elif obj.get("type") == "message_delta":
                         pass  # usage info, no content
-                    if first_event_time is not None:
-                        if time.time() - first_event_time > self.first_event_timeout:
-                            raise LLMProviderError(
-                                f"no SSE data event within {self.first_event_timeout}s "
-                                f"(upstream accepted but streamed nothing)"
-                            )
-                return
         except LLMProviderError:
             raise
         except Exception as e:  # noqa: BLE001
             raise LLMProviderError(
                 f"stream read error: {type(e).__name__}: {e}"
             ) from e
+        finally:
+            try:
+                conn.close()
+            except Exception:  # noqa: BLE001
+                pass
 
         if yielded_any:
             return
