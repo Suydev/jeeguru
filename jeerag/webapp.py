@@ -726,6 +726,57 @@ def _agent_retrieval(question: str, cfg: dict, kind, on_event) -> dict | None:
     return res
 
 
+def _sanitise_web_evidence(raw) -> list:
+    """Browser-supplied web evidence -> the internal WEB shape.
+
+    The browser searched a free provider directly (no server middleman)
+    and sends the results it already fetched; this is the trust
+    boundary, so anything malformed is dropped, never repaired into a
+    fake: http/https URL required, real text required, sizes capped.
+    Output items match the agent teacher's web shape exactly
+    ({title, url, text, source: "WEB"}) so context_from_passages and
+    the Sources panel treat both sources identically."""
+    out = []
+    if not isinstance(raw, list):
+        return out
+    for item in raw[:8]:
+        if not isinstance(item, dict):
+            continue
+        url = str(item.get("url") or "").strip()
+        if not url.startswith(("http://", "https://")):
+            continue
+        text = str(item.get("text") or item.get("snippet") or "").strip()
+        if not text:
+            continue
+        out.append({"title": str(item.get("title") or "").strip()[:300],
+                    "url": url[:2000], "text": text[:4000],
+                    "source": "WEB"})
+    return out
+
+
+def _merge_browser_web(res: dict, body: dict) -> dict:
+    """Merge browser web evidence into a retrieval result (both paths).
+
+    Dedupes by URL against web evidence the agent already gathered.
+    When browser evidence exists, the turn is covered by labelled web
+    context as well as whatever the notes hold, so ``not_covered`` is
+    cleared; ``notes_covered`` stays untouched and honestly reports
+    what the NOTES themselves cover."""
+    web = _sanitise_web_evidence(body.get("web_evidence"))
+    if not web:
+        return res
+    seen = {item.get("url") for item in res.get("web") or []}
+    merged = list(res.get("web") or [])
+    for item in web:
+        if item["url"] not in seen:
+            seen.add(item["url"])
+            merged.append(item)
+    res["web"] = merged
+    if res.get("not_covered"):
+        res["not_covered"] = False
+    return res
+
+
 def answer_retrieval(question: str, cfg: dict, body: dict, on_progress=None,
                      on_event=None) -> dict:
     """One evidence set for the UI AND answer prompt; no second retrieval pass.
@@ -780,7 +831,7 @@ def answer_retrieval(question: str, cfg: dict, body: dict, on_progress=None,
             agent_res["notes_covered"] = not coverage["not_covered"]
             agent_res["elapsed_ms"] = round((time.monotonic() - started) * 1000)
             _metrics_inc("retrieval_latency_ms", agent_res["elapsed_ms"])
-            return agent_res
+            return _merge_browser_web(agent_res, body)
     try:
         result = advanced_retrieve.advanced_search(
             effective, k=top_k, kind=kind, cfg=cfg,
@@ -841,7 +892,7 @@ def answer_retrieval(question: str, cfg: dict, body: dict, on_progress=None,
         result["suppressed_passages"] = suppressed
     result["elapsed_ms"] = round((time.monotonic() - started) * 1000)
     _metrics_inc("retrieval_latency_ms", result["elapsed_ms"])
-    return result
+    return _merge_browser_web(result, body)
 
 
 def context_from_passages(question: str, passages: list, vision=None,
@@ -944,6 +995,17 @@ def build_messages(question: str, history, cfg: dict, ctx_text: str, diags,
             "question similar to the student's question, with its full "
             "solution, after your teaching. Label it exactly: '" +
             TWIN_LABEL + "' Never present it as a real past-paper question.")
+    if web_supplied:
+        # Web blocks ride inside the excerpts, each labelled "WEB — not
+        # from the notes". Steer the teacher to them for current facts
+        # and keep the labelling honest in the answer itself.
+        messages[0]["content"] += (
+            "\n\nWEB EVIDENCE: The excerpts below include pages from the "
+            "open web, each labelled 'WEB — not from the notes'. Use them "
+            "for current facts (dates, announcements, latest patterns) "
+            "and present those facts as web information, never as "
+            "class-notes citations. If the web excerpts do not contain "
+            "the fact asked for, say so plainly instead of guessing it.")
     # History assembly is compaction's job (jeerag/compaction.py): a
     # browser brief, when supplied, replaces the turns it covers and is
     # never re-squeezed here; otherwise the recent window goes verbatim,
@@ -1077,7 +1139,11 @@ SECURITY_HEADERS = (
      "font-src 'self' data: https://fonts.gstatic.com "
      "https://cdn.jsdelivr.net; "
      "media-src 'self' blob: data:; "
-     "connect-src 'self' https://suydev.github.io; "
+     # The browser's own web search talks DIRECTLY to the free providers
+     # (no server middleman), so their origins must be connectable.
+     "connect-src 'self' https://suydev.github.io "
+     "https://search.rhscz.eu https://searx.rhscz.eu "
+     "https://api.duckduckgo.com; "
      "worker-src 'self' blob:; "
      "manifest-src 'self'; "
      "frame-ancestors 'none'; "
@@ -2092,7 +2158,8 @@ class Handler(BaseHTTPRequestHandler):
         # depend on the thread). A hit skips retrieval AND generation.
         cache_key = None
         if not byo_cfg and not (body.get("history") or []) \
-                and not body.get("history_brief"):
+                and not body.get("history_brief") \
+                and not body.get("web_evidence"):
             cache_key = answer_cache_key(
                 question, body.get("mode") or "auto", body.get("kind") or None)
             hit = _answer_cache_get(cache_key)
@@ -2124,6 +2191,7 @@ class Handler(BaseHTTPRequestHandler):
                                       cfg, ctx, diags, pyq=pyq, evidence=res.get("evidence"),
                                       notes_covered=res.get("notes_covered", True),
                                       twin_authorised=bool(res.get("twin_authorised")),
+                                      web_supplied=bool(res.get("web")),
                                       history_brief=str(body.get("history_brief") or ""),
                                       history_pinned=body.get("history_pinned"),
                                       history_chat=_agent_chat(cfg))
@@ -2185,7 +2253,8 @@ class Handler(BaseHTTPRequestHandler):
         cache_key = None
         cache_hit = None
         if not byo_cfg and not history and not body.get("tools") \
-                and not body.get("history_brief"):
+                and not body.get("history_brief") \
+                and not body.get("web_evidence"):
             cache_key = answer_cache_key(
                 question, body.get("mode") or "auto", body.get("kind") or None)
             cache_hit = _answer_cache_get(cache_key)
@@ -2246,6 +2315,7 @@ class Handler(BaseHTTPRequestHandler):
                                       pyq=pyq, evidence=res.get("evidence"),
                                       notes_covered=res.get("notes_covered", True),
                                       twin_authorised=bool(res.get("twin_authorised")),
+                                      web_supplied=bool(res.get("web")),
                                       history_brief=str(body.get("history_brief") or ""),
                                       history_pinned=body.get("history_pinned"),
                                       history_chat=_agent_chat(cfg))

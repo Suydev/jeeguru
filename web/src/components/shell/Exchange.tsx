@@ -459,6 +459,10 @@ export function ExchangeView({
         </button>
       ) : null}
 
+      {data.webNote && (
+        <p className="mt-1.5 text-meta text-ink-3">{data.webNote}</p>
+      )}
+
       {/* While the answer is still being written, the passages retrieval
           already found are real reading material, delivered by the real
           `context` event — show them so the wait is spent reading the
