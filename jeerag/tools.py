@@ -61,6 +61,14 @@ def _cap(obj, limit=MAX_PAYLOAD):
             obj = _cap_str(json.dumps(obj, ensure_ascii=False, default=str), limit)
             break
         n, k = max(lists)
+        if n <= 1:
+            # Every list is already down to one item, so halving cannot
+            # shrink anything further ([:1] is a no-op) — without this
+            # guard the loop spins forever on a payload that is still
+            # over the limit. Fall back to the truncated JSON string,
+            # the same fallback as the no-lists case above.
+            obj = _cap_str(json.dumps(obj, ensure_ascii=False, default=str), limit)
+            break
         obj[k] = obj[k][: max(1, n // 2)]
     return obj
 
