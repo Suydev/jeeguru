@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import * as daily from '../src/lib/dailyChallenge.ts'
-import { DAILY_CHALLENGE_LEGACY_CLAIM_KEY, DAILY_CHALLENGE_LEGACY_KEY, EXAM_DATE, clearDailyRecords, configureDailyChallengeAccount, dailyChallengeStorageKey, listDailyRecords, saveDailyRecord, type DailyChallengeRecord } from '../src/lib/dailyChallenge.ts'
+import { DAILY_CHALLENGE_LEGACY_CLAIM_KEY, DAILY_CHALLENGE_LEGACY_KEY, EXAM_DATE, clearActiveDailySitting, clearDailyRecords, configureDailyChallengeAccount, dailyChallengeStorageKey, getActiveDailySitting, listDailyRecords, saveActiveDailySitting, saveDailyRecord, type DailyActiveSitting, type DailyChallengeRecord } from '../src/lib/dailyChallenge.ts'
 import * as engine from '../src/lib/dailyChallengeEngine.ts'
 import { activityGrid, badgeLedger, streakState, totalXp, xpAward, STREAK_RULE, CATCH_UP_RULE } from '../src/lib/dailyChallengeEngine.ts'
 
@@ -148,6 +148,80 @@ check('a sitting with any checked answer counts; legacy records keep counting', 
   assert.equal(badgeLedger([partial]).find((b) => b.id === 'first-challenge')?.earned, true)
   const legacy = rec('2026-12-09', 0) // no attempted field: pre-fix record
   assert.equal(streakState([legacy], '2026-12-09').current, 1)
+})
+
+const sitting = (over: Partial<DailyActiveSitting> = {}): DailyActiveSitting => ({
+  date: '2026-12-09',
+  qids: Array.from({ length: 20 }, (_, i) => `q${i + 1}`),
+  answers: { q1: 'A' },
+  checked: { q1: { result: { isCorrect: true } as DailyActiveSitting['checked'][string]['result'], timeSpentMs: 5000 } },
+  index: 3,
+  accumulatedMs: { q1: 5000, q4: 1200 },
+  sessionId: 'daily-2026-12-09-123',
+  startedAt: '2026-12-09T10:00:00.000Z',
+  updatedAt: '2026-12-09T10:05:00.000Z',
+  ...over,
+})
+
+check('an unfinished sitting round-trips for the same account', () => {
+  globalThis.localStorage?.clear()
+  configureDailyChallengeAccount('sitting-owner')
+  assert.equal(getActiveDailySitting(), null)
+  saveActiveDailySitting(sitting())
+  const back = getActiveDailySitting()
+  assert.equal(back?.index, 3)
+  assert.equal(back?.sessionId, 'daily-2026-12-09-123')
+  assert.equal(back?.checked.q1.timeSpentMs, 5000)
+  assert.equal(back?.accumulatedMs.q4, 1200)
+  clearActiveDailySitting()
+  assert.equal(getActiveDailySitting(), null)
+})
+
+check('a sitting is invisible to other accounts', () => {
+  globalThis.localStorage?.clear()
+  configureDailyChallengeAccount('sitting-owner')
+  saveActiveDailySitting(sitting())
+  configureDailyChallengeAccount('someone-else')
+  assert.equal(getActiveDailySitting(), null)
+  configureDailyChallengeAccount('sitting-owner')
+  assert.equal(getActiveDailySitting()?.index, 3)
+})
+
+check('an invalid sitting is refused at save time', () => {
+  configureDailyChallengeAccount('sitting-owner')
+  assert.throws(() => saveActiveDailySitting(sitting({ qids: ['only-one'] })), TypeError)
+  assert.throws(() => saveActiveDailySitting(sitting({ index: 99 })), TypeError)
+  assert.throws(() => saveActiveDailySitting(sitting({ sessionId: '' })), TypeError)
+})
+
+check('a corrupt saved sitting is dropped but records survive', () => {
+  globalThis.localStorage?.clear()
+  configureDailyChallengeAccount('sitting-owner')
+  saveDailyRecord(rec('2026-12-08', 11))
+  const key = dailyChallengeStorageKey()
+  const env = JSON.parse(globalThis.localStorage!.getItem(key)!)
+  env.active = { date: 'not-a-date', qids: [] }
+  globalThis.localStorage!.setItem(key, JSON.stringify(env))
+  assert.equal(getActiveDailySitting(), null)
+  assert.equal(listDailyRecords().length, 1)
+  assert.equal(listDailyRecords()[0].correct, 11)
+})
+
+check('a sitting for a day with a finished record is complete, not resumable', () => {
+  globalThis.localStorage?.clear()
+  configureDailyChallengeAccount('sitting-owner')
+  saveActiveDailySitting(sitting())
+  saveDailyRecord(rec('2026-12-09', 14))
+  assert.equal(getActiveDailySitting(), null)
+})
+
+check('clearing records clears the sitting too', () => {
+  globalThis.localStorage?.clear()
+  configureDailyChallengeAccount('sitting-owner')
+  saveActiveDailySitting(sitting())
+  clearDailyRecords()
+  assert.equal(getActiveDailySitting(), null)
+  assert.deepEqual(listDailyRecords(), [])
 })
 
 console.log(fails ? `daily challenge: ${fails} FAILED` : 'daily challenge: all passed')

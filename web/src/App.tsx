@@ -14,6 +14,7 @@ import {
 import { configureAccountDeck } from '@/lib/deckStore'
 import { lazyWithReload } from '@/lib/lazyWithReload'
 import { configureDailyChallengeAccount } from '@/lib/dailyChallenge'
+import { configureDrillStateAccount } from '@/lib/pyqDrillState'
 import { configureAccountNotebook } from '@/lib/notebookStore'
 import { configureConceptCards } from '@/lib/conceptCardStore'
 
@@ -121,6 +122,7 @@ export default function App() {
   useLayoutEffect(() => {
     configureAccountDeck(accountId)
     configureDailyChallengeAccount(accountId)
+    configureDrillStateAccount(accountId)
     configureAccountNotebook(accountId)
     configureConceptCards(accountId)
   }, [accountId])

@@ -19,6 +19,8 @@
  * marker is written — so a single-account student keeps their record and no
  * second account can ever inherit it.
  */
+import type { ScorerResult } from './pyqScorer'
+
 export const DAILY_CHALLENGE_LEGACY_KEY = 'jeerag:daily-challenge:v1'
 export const DAILY_CHALLENGE_LEGACY_CLAIM_KEY = 'jeerag:daily-challenge:v1:claimed-by'
 export const DAILY_CHALLENGE_KEY_PREFIX = 'jeerag:daily-challenge:v2:'
@@ -54,12 +56,43 @@ export function attemptedOf(r: DailyChallengeRecord): number {
     : r.total
 }
 
-interface Envelope { version: 1; records: DailyChallengeRecord[] }
+/** One checked question inside an unfinished sitting: the scorer's
+ * verdict and the settled time, exactly as the dialog rendered them. */
+export interface DailySittingChecked { result: ScorerResult; timeSpentMs: number }
+
+/**
+ * An unfinished daily sitting, saved as the student goes (Suyash's
+ * order, 2026-12-09: a sitting must survive reloads, app updates and
+ * the browser closing — before this, the dialog kept the whole sitting
+ * in component state and any reload destroyed it). One per account,
+ * inside the same envelope as the finished records, so it follows the
+ * same per-account scoping and can never leak across accounts.
+ * `answers` holds the raw per-question text the dialog edits (option
+ * ids, comma-joined for multi-correct, or the numeric text), `checked`
+ * the settled verdicts, `accumulatedMs` the settled per-question times.
+ */
+export interface DailyActiveSitting {
+  date: string
+  qids: string[]
+  answers: Record<string, string>
+  checked: Record<string, DailySittingChecked>
+  index: number
+  accumulatedMs: Record<string, number>
+  sessionId: string
+  startedAt: string
+  updatedAt: string
+}
+
+interface Envelope { version: 1; records: DailyChallengeRecord[]; active?: DailyActiveSitting | null }
 
 /** The account whose records this module reads and writes right now. */
 let accountScope: string = DAILY_CHALLENGE_SIGNED_OUT_SCOPE
 /** Per-scope fallback used when localStorage is unavailable (private mode). */
-const memory = new Map<string, DailyChallengeRecord[]>()
+const memory = new Map<string, Envelope>()
+
+function copySitting(s: DailyActiveSitting): DailyActiveSitting {
+  return JSON.parse(JSON.stringify(s)) as DailyActiveSitting
+}
 
 function scopeKey(scope: string = accountScope): string {
   return `${DAILY_CHALLENGE_KEY_PREFIX}${scope}`
@@ -121,13 +154,39 @@ function validRecord(x: unknown): x is DailyChallengeRecord {
     && Array.isArray(r.qids) && r.qids.every(q => typeof q === 'string')
 }
 
+function isFiniteMap(x: unknown): x is Record<string, number> {
+  return !!x && typeof x === 'object' && !Array.isArray(x)
+    && Object.values(x as Record<string, unknown>).every(v => typeof v === 'number' && Number.isFinite(v) && v >= 0)
+}
+
+function validActiveSitting(x: unknown): x is DailyActiveSitting {
+  if (!x || typeof x !== 'object') return false
+  const s = x as Record<string, unknown>
+  if (typeof s.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(s.date)) return false
+  if (!Array.isArray(s.qids) || s.qids.length !== DAILY_QUESTION_COUNT || !s.qids.every(q => typeof q === 'string')) return false
+  if (!s.answers || typeof s.answers !== 'object' || Array.isArray(s.answers)
+    || !Object.values(s.answers as Record<string, unknown>).every(v => typeof v === 'string')) return false
+  if (!s.checked || typeof s.checked !== 'object' || Array.isArray(s.checked)) return false
+  for (const entry of Object.values(s.checked as Record<string, unknown>)) {
+    if (!entry || typeof entry !== 'object') return false
+    const c = entry as Record<string, unknown>
+    if (!c.result || typeof c.result !== 'object') return false
+    if (typeof c.timeSpentMs !== 'number' || !Number.isFinite(c.timeSpentMs) || c.timeSpentMs < 0) return false
+  }
+  if (typeof s.index !== 'number' || !Number.isInteger(s.index) || s.index < 0 || s.index >= DAILY_QUESTION_COUNT) return false
+  if (!isFiniteMap(s.accumulatedMs)) return false
+  return typeof s.sessionId === 'string' && s.sessionId.length > 0
+    && typeof s.startedAt === 'string' && typeof s.updatedAt === 'string'
+}
+
 function parseEnvelope(raw: string | null): Envelope | null {
   if (!raw) return null
   try {
     const value = JSON.parse(raw) as Envelope
-    return value?.version === 1 && Array.isArray(value.records) && value.records.every(validRecord)
-      ? value
-      : null
+    if (!(value?.version === 1 && Array.isArray(value.records) && value.records.every(validRecord))) return null
+    // A corrupt sitting must never take the finished records down with
+    // it: the sitting is dropped, the records stand.
+    return { version: 1, records: value.records, active: validActiveSitting(value.active) ? value.active : null }
   } catch {
     return null
   }
@@ -156,20 +215,29 @@ function claimLegacyRecords(scope: string): void {
 }
 
 function read(): Envelope {
-  const fallback = { version: 1 as const, records: [...(memory.get(accountScope) ?? [])] }
+  const mem = memory.get(accountScope)
+  const fallback: Envelope = {
+    version: 1,
+    records: [...(mem?.records ?? [])],
+    active: mem?.active ? copySitting(mem.active) : null,
+  }
   const store = storage()
   if (!store) return fallback
   try {
     const raw = store.getItem(scopeKey())
     if (!raw) return fallback
-    return parseEnvelope(raw) ?? { version: 1, records: [] }
+    return parseEnvelope(raw) ?? { version: 1, records: [], active: null }
   } catch {
     return fallback
   }
 }
 
 function write(value: Envelope) {
-  memory.set(accountScope, value.records.map(r => ({ ...r, qids: [...r.qids] })))
+  memory.set(accountScope, {
+    version: 1,
+    records: value.records.map(r => ({ ...r, qids: [...r.qids] })),
+    active: value.active ? copySitting(value.active) : null,
+  })
   try { storage()?.setItem(scopeKey(), JSON.stringify(value)) } catch { /* memory fallback */ }
 }
 
@@ -182,6 +250,35 @@ export function saveDailyRecord(record: DailyChallengeRecord): DailyChallengeRec
   env.records.sort((a, b) => a.date.localeCompare(b.date)); write(env)
   return { ...record, qids: [...record.qids] }
 }
+/** The current account's unfinished sitting, or null. A sitting whose
+ * date already has a finished record is complete by definition — it is
+ * dropped here so a stale sitting can never shadow a finished day. */
+export function getActiveDailySitting(): DailyActiveSitting | null {
+  const env = read()
+  if (!env.active) return null
+  if (env.records.some(r => r.date === env.active!.date)) {
+    env.active = null
+    write(env)
+    return null
+  }
+  return copySitting(env.active)
+}
+
+export function saveActiveDailySitting(sitting: DailyActiveSitting): DailyActiveSitting {
+  if (!validActiveSitting(sitting)) throw new TypeError('Invalid daily active sitting')
+  const env = read()
+  env.active = copySitting(sitting)
+  write(env)
+  return copySitting(sitting)
+}
+
+export function clearActiveDailySitting(): void {
+  const env = read()
+  if (!env.active) return
+  env.active = null
+  write(env)
+}
+
 /** Clears the CURRENT account's records only; other accounts are untouched. */
 export function clearDailyRecords() {
   memory.delete(accountScope)

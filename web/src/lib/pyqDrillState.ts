@@ -1,5 +1,12 @@
+import type { PickedAnswer, ScorerResult } from './pyqScorer'
+
 export const PYQ_DRILL_STATE_STORAGE_KEY = 'jeerag:pyq-drill:state:v1'
 export const PYQ_DRILL_STATE_VERSION = 1 as const
+export const PYQ_DRILL_STATE_SIGNED_OUT_SCOPE = 'signed-out'
+/** Unfinished sittings are kept per account; the store is pruned to the
+ * most recent few so a keen student's saved drills can never crowd out
+ * the browser's storage quota. */
+export const MAX_KEPT_DRILL_SESSIONS = 10
 
 export type TimerStatus = 'running' | 'paused' | 'stopped'
 export type DrillSessionStatus = 'active' | 'completed' | 'abandoned'
@@ -10,6 +17,20 @@ export interface QuestionTimer {
   status: TimerStatus
   startedAt: number | null
   updatedAt: number
+}
+
+/** The resumable heart of a drill sitting (Suyash's order, 2026-12-09:
+ * every sitting saves as the student goes and resumes where it stopped).
+ * `checked` mirrors the drill screen's settled verdicts, `pending` the
+ * picked-but-unchecked answers, `accumulatedMs` the settled per-question
+ * times, `attemptSessionId` the id the attempt records of this sitting
+ * are filed under, so a resumed sitting keeps one identity. */
+export interface DrillProgress {
+  checked: Record<string, { picked: PickedAnswer; result: ScorerResult; timeSpentMs: number }>
+  pending: Record<string, PickedAnswer>
+  accumulatedMs: Record<string, number>
+  skipped: string[]
+  attemptSessionId: string
 }
 
 export interface DrillSessionState {
@@ -24,6 +45,44 @@ export interface DrillSessionState {
   timers: Record<string, QuestionTimer>
   startedAt: string
   lastSeenAt: string
+  progress?: DrillProgress
+}
+
+/** The account whose drill sittings this module reads and writes right
+ * now. Sittings are the student's own property: one account must never
+ * see (or resume) another account's half-finished drill. */
+let accountScope: string = PYQ_DRILL_STATE_SIGNED_OUT_SCOPE
+
+export function configureDrillStateAccount(accountId: string | null): void {
+  accountScope = accountId && accountId.trim() ? accountId.trim() : PYQ_DRILL_STATE_SIGNED_OUT_SCOPE
+}
+
+export function drillStateAccountScope(): string {
+  return accountScope
+}
+
+/** The storage key currently in use — exported so tests can assert scoping. */
+export function drillStateStorageKey(): string {
+  return `${PYQ_DRILL_STATE_STORAGE_KEY}:${accountScope}`
+}
+
+/** Stable sitting identity for a chapter drill: reopening the chapter
+ * finds the same sitting instead of minting a new one every visit. */
+export function chapterSittingId(chapterId: string): string {
+  return `chapter:${chapterId}`
+}
+
+/** Stable sitting identity for an explicit question queue (a paper, a
+ * unique set, a notebook set, answer-card questions): the same queue
+ * under the same title is the same sitting. */
+export function queueSittingId(qids: string[], title: string): string {
+  let h = 0x811c9dc5
+  const text = `${title}|${qids.join(',')}`
+  for (let i = 0; i < text.length; i++) {
+    h ^= text.charCodeAt(i) & 0xff
+    h = Math.imul(h, 0x01000193) >>> 0
+  }
+  return `queue:${(h >>> 0).toString(16)}`
 }
 
 export interface DrillStateEnvelope {
@@ -40,7 +99,9 @@ export interface StartSessionInput {
   nowIso: string
 }
 
-let memoryEnvelope: DrillStateEnvelope = { version: PYQ_DRILL_STATE_VERSION, sessions: {} }
+/** In-memory fallback, keyed by account scope like the stored one, so
+ * scopes can never bleed into each other when storage is unavailable. */
+const memoryEnvelopes = new Map<string, DrillStateEnvelope>()
 
 function emptyEnvelope(): DrillStateEnvelope {
   return { version: PYQ_DRILL_STATE_VERSION, sessions: {} }
@@ -75,6 +136,22 @@ function isTimer(value: unknown): value is QuestionTimer {
   return typeof value.updatedAt === 'number' && Number.isFinite(value.updatedAt)
 }
 
+function isProgress(value: unknown): value is DrillProgress {
+  if (!isObject(value)) return false
+  if (!isObject(value.checked) || !isObject(value.pending) || !isObject(value.accumulatedMs)) return false
+  if (!isStringArray(value.skipped)) return false
+  if (typeof value.attemptSessionId !== 'string' || !value.attemptSessionId) return false
+  for (const entry of Object.values(value.checked)) {
+    if (!isObject(entry)) return false
+    if (!isObject(entry.picked) || !isObject(entry.result)) return false
+    if (typeof entry.timeSpentMs !== 'number' || !Number.isFinite(entry.timeSpentMs) || entry.timeSpentMs < 0) return false
+  }
+  if (!Object.values(value.pending).every(isObject)) return false
+  return Object.values(value.accumulatedMs).every(
+    (v) => typeof v === 'number' && Number.isFinite(v) && v >= 0,
+  )
+}
+
 function isSession(value: unknown): value is DrillSessionState {
   if (!isObject(value)) return false
   if (typeof value.sessionId !== 'string' || typeof value.mode !== 'string') return false
@@ -85,7 +162,9 @@ function isSession(value: unknown): value is DrillSessionState {
   if (!['active', 'completed', 'abandoned'].includes(String(value.status))) return false
   if (typeof value.startedAt !== 'string' || typeof value.lastSeenAt !== 'string') return false
   if (!isObject(value.timers)) return false
-  return Object.values(value.timers).every(isTimer)
+  if (!Object.values(value.timers).every(isTimer)) return false
+  if (value.progress !== undefined && !isProgress(value.progress)) return false
+  return true
 }
 
 function parseEnvelope(raw: string | null): DrillStateEnvelope | null {
@@ -106,20 +185,20 @@ function parseEnvelope(raw: string | null): DrillStateEnvelope | null {
 
 function readEnvelope(): DrillStateEnvelope {
   const target = storage()
-  if (!target) return copy(memoryEnvelope)
+  if (!target) return copy(memoryEnvelopes.get(accountScope) ?? emptyEnvelope())
   try {
-    return parseEnvelope(target.getItem(PYQ_DRILL_STATE_STORAGE_KEY)) ?? emptyEnvelope()
+    return parseEnvelope(target.getItem(drillStateStorageKey())) ?? emptyEnvelope()
   } catch {
-    return copy(memoryEnvelope)
+    return copy(memoryEnvelopes.get(accountScope) ?? emptyEnvelope())
   }
 }
 
 function writeEnvelope(envelope: DrillStateEnvelope): void {
-  memoryEnvelope = copy(envelope)
+  memoryEnvelopes.set(accountScope, copy(envelope))
   const target = storage()
   if (!target) return
   try {
-    target.setItem(PYQ_DRILL_STATE_STORAGE_KEY, JSON.stringify(envelope))
+    target.setItem(drillStateStorageKey(), JSON.stringify(envelope))
   } catch {
     // Quota/security failures keep the in-memory envelope valid.
   }
@@ -161,6 +240,29 @@ export function startSession(input: StartSessionInput): DrillSessionState {
     lastSeenAt: input.nowIso,
   }
   envelope.sessions[input.sessionId] = session
+  // Prune to the most recently touched sittings (the new one always
+  // stays): saved drills must never grow storage without bound.
+  const ids = Object.keys(envelope.sessions)
+  if (ids.length > MAX_KEPT_DRILL_SESSIONS) {
+    const keep = new Set(
+      ids
+        .sort((a, b) => envelope.sessions[b].lastSeenAt.localeCompare(envelope.sessions[a].lastSeenAt))
+        .slice(0, MAX_KEPT_DRILL_SESSIONS),
+    )
+    keep.add(input.sessionId)
+    for (const id of ids) if (!keep.has(id)) delete envelope.sessions[id]
+  }
+  writeEnvelope(envelope)
+  return copy(session)
+}
+
+/** Save (or replace) the resumable progress of an active sitting. */
+export function saveProgress(sessionId: string, progress: DrillProgress, nowIso: string): DrillSessionState {
+  if (!isProgress(progress)) throw new TypeError('Invalid drill progress')
+  const envelope = readEnvelope()
+  const session = requireSession(envelope, sessionId)
+  session.progress = copy(progress)
+  session.lastSeenAt = nowIso
   writeEnvelope(envelope)
   return copy(session)
 }
@@ -255,17 +357,20 @@ export function finishSession(sessionId: string, status: DrillSessionStatus, now
   const envelope = readEnvelope()
   const session = requireSession(envelope, sessionId)
   session.status = status
+  // A finished sitting has nothing left to resume: drop the progress so
+  // reopening the same queue starts fresh and storage stays lean.
+  delete session.progress
   session.lastSeenAt = nowIso
   writeEnvelope(envelope)
   return copy(session)
 }
 
 export function clearDrillState(): void {
-  memoryEnvelope = emptyEnvelope()
+  memoryEnvelopes.delete(accountScope)
   const target = storage()
   if (!target) return
   try {
-    target.removeItem(PYQ_DRILL_STATE_STORAGE_KEY)
+    target.removeItem(drillStateStorageKey())
   } catch {
     // Inaccessible storage is already isolated from this runtime.
   }

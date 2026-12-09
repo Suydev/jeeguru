@@ -6,7 +6,8 @@ import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { fetchDailyChallenge, fetchDrillQuestion, type DailyChallengePayload, type PyqDrillQuestion } from '@/lib/api'
-import { DAILY_QUESTION_COUNT, EXAM_DATE, listDailyRecords, saveDailyRecord, type DailyChallengeRecord } from '@/lib/dailyChallenge'
+import { setUpdateBusy } from '@/lib/appUpdate'
+import { DAILY_QUESTION_COUNT, EXAM_DATE, clearActiveDailySitting, getActiveDailySitting, listDailyRecords, saveActiveDailySitting, saveDailyRecord, type DailyActiveSitting, type DailyChallengeRecord } from '@/lib/dailyChallenge'
 import { CATCH_UP_RULE, GENERATION_RULE, badgeLedger, dailySummary, isoDay, xpAward } from '@/lib/dailyChallengeEngine'
 import { recordAttempt, type AttemptRecord } from '@/lib/pyqAttemptStore'
 import { flushAttemptSync, queueAttemptSync } from '@/lib/pyqAttemptSync'
@@ -121,6 +122,10 @@ export function DailyChallengeDialog({ open, onOpenChange }: { open: boolean; on
   const [resultNote, setResultNote] = useState('')
   const submitting = useRef(false)
   const enteredAt = useRef(0)
+  /** The unfinished sitting found in this account's store, offered on
+   * the home phase. The sitting itself is written by persistNow below. */
+  const [activeSitting, setActiveSitting] = useState<DailyActiveSitting | null>(null)
+  const sittingStartedAt = useRef('')
   /** Settled thinking time per question, in ms — the same revisit bug
    * as the drill screen: the clock used to restart from zero every time
    * the student moved between questions, so a checked answer recorded
@@ -129,7 +134,56 @@ export function DailyChallengeDialog({ open, onOpenChange }: { open: boolean; on
   const prevQid = useRef<string | null>(null)
   const sessionId = useRef('')
 
-  useEffect(() => { if (open) { setRecords(listDailyRecords()); if (phase !== 'sitting') setPhase('home') } }, [open ])
+  useEffect(() => { if (open) { setRecords(listDailyRecords()); setActiveSitting(getActiveDailySitting()); if (phase !== 'sitting') setPhase('home') } }, [open ])
+
+  // While a sitting is on screen the app must never reload itself for
+  // an update (the auto-update guard's other blockers cover answers,
+  // walks and drills — the challenge dialog was missing, and an update
+  // reload mid-sitting is what destroyed a real sitting on 2026-12-09).
+  useEffect(() => {
+    setUpdateBusy('challenge', phase === 'sitting')
+    return () => setUpdateBusy('challenge', false)
+  }, [phase])
+
+  /** Save the sitting exactly as it stands, settling the current
+   * question's live clock into its accumulated time first. Called on
+   * every change and again when the tab hides or the page unloads, so
+   * the saved sitting is never more than a keystroke behind. */
+  const persistNow = useCallback(() => {
+    if (phase !== 'sitting' || !challenge) return
+    const accumulated = { ...accumulatedRef.current }
+    // The live segment belongs to the question it was spent on: right
+    // after a navigation the clock still measures the question just
+    // left (the timer effect settles it a moment later), so settle
+    // that one; otherwise settle the question on screen. The base is
+    // recomputed from accumulatedRef every save, so repeated saves
+    // can never double-count.
+    const cur = questions[index]
+    const prev = prevQid.current
+    const liveQid = prev && prev !== cur?.qid && !checkedMap[prev] ? prev : (!cur || checkedMap[cur.qid] ? null : cur.qid)
+    if (liveQid) {
+      accumulated[liveQid] = (accumulated[liveQid] ?? 0) + Math.max(0, performance.now() - enteredAt.current)
+    }
+    saveActiveDailySitting({
+      date: challenge.date, qids: challenge.qids, answers, checked: checkedMap, index,
+      accumulatedMs: accumulated, sessionId: sessionId.current,
+      startedAt: sittingStartedAt.current || new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    })
+  }, [phase, challenge, questions, index, answers, checkedMap])
+  const persistRef = useRef(persistNow)
+  persistRef.current = persistNow
+  useEffect(() => { persistNow() }, [persistNow])
+  useEffect(() => {
+    const flush = () => persistRef.current()
+    const onVis = () => { if (document.visibilityState === 'hidden') flush() }
+    document.addEventListener('visibilitychange', onVis)
+    window.addEventListener('pagehide', flush)
+    return () => {
+      document.removeEventListener('visibilitychange', onVis)
+      window.removeEventListener('pagehide', flush)
+    }
+  }, [])
   const summary = useMemo(() => dailySummary(records, today), [records, today])
   const q = questions[index]
   const currentChecked = q ? checkedMap[q.qid] : undefined
@@ -172,6 +226,10 @@ export function DailyChallengeDialog({ open, onOpenChange }: { open: boolean; on
     }
     const attemptDay = isoDay(new Date())
     const award = xpAward(challenge.date, attemptDay, correct)
+    // The sitting is finished: its saved state goes with it, so the
+    // home phase can never offer to resume a completed day.
+    clearActiveDailySitting()
+    setActiveSitting(null)
     const record = saveDailyRecord({ date: challenge.date, completedAt: new Date().toISOString(), correct, total: DAILY_QUESTION_COUNT, score, maxScore, xp: award.xp, elapsedMs, qids: challenge.qids, attempted: Object.keys(checkedMap).length })
     void flushAttemptSync()
     setRecords(listDailyRecords())
@@ -191,8 +249,44 @@ export function DailyChallengeDialog({ open, onOpenChange }: { open: boolean; on
       setChallenge(sitting); setQuestions(full); setAnswers({}); setCheckedMap({}); setIndex(0)
       accumulatedRef.current = {}; prevQid.current = null
       sessionId.current = `daily-${sitting.date}-${Date.now()}`
+      sittingStartedAt.current = new Date().toISOString()
       setPhase('sitting')
     } catch (err) { setError(err instanceof Error ? err.message : 'Challenge unavailable.'); setPhase('home') }
+  }
+
+  /** Bring an unfinished sitting back exactly where it stopped: same
+   * questions, same answers and verdicts, same position, same settled
+   * times, same attempt session — so its checks file under the sitting
+   * the student actually started. */
+  const resumeSitting = async () => {
+    const sitting = activeSitting ?? getActiveDailySitting()
+    if (!sitting) return
+    setPhase('loading'); setError(null)
+    try {
+      const full = await Promise.all(sitting.qids.map((qid) => fetchDrillQuestion(qid)))
+      let payload: DailyChallengePayload
+      try {
+        const fetched = await fetchDailyChallenge(sitting.date)
+        payload = fetched.qids.join(',') === sitting.qids.join(',')
+          ? fetched
+          : { ...fetched, qids: sitting.qids, count: DAILY_QUESTION_COUNT }
+      } catch {
+        payload = { date: sitting.date, qids: sitting.qids, count: DAILY_QUESTION_COUNT } as DailyChallengePayload
+      }
+      setChallenge(payload); setQuestions(full)
+      setAnswers(sitting.answers); setCheckedMap(sitting.checked); setIndex(sitting.index)
+      accumulatedRef.current = { ...sitting.accumulatedMs }; prevQid.current = null
+      sessionId.current = sitting.sessionId
+      sittingStartedAt.current = sitting.startedAt
+      submitting.current = false
+      setPhase('sitting')
+    } catch (err) { setError(err instanceof Error ? err.message : 'Could not restore the sitting.'); setPhase('home') }
+  }
+
+  const discardSitting = () => {
+    if (!window.confirm('Throw away this unfinished sitting? The answers you already checked stay in your attempt history.')) return
+    clearActiveDailySitting()
+    setActiveSitting(null)
   }
 
   const check = () => {
@@ -219,7 +313,7 @@ export function DailyChallengeDialog({ open, onOpenChange }: { open: boolean; on
   const answer = q ? answers[q.qid] ?? '' : ''
   const checkedCount = Object.keys(checkedMap).length
 
-  return <Dialog open={open} onOpenChange={(next) => { if (!next && phase === 'sitting' && !window.confirm('Leave this challenge? This sitting will not be saved.')) return; onOpenChange(next) }}>
+  return <Dialog open={open} onOpenChange={onOpenChange}>
     <DialogContent className="max-h-[92dvh] overflow-y-auto sm:max-w-3xl">
       <DialogHeader><DialogTitle className="flex items-center gap-2"><CalendarDays className="size-4 text-highlight" />99 Percentile Challenge</DialogTitle><DialogDescription>20 bank questions, one at a time. Check each answer to see its solution — no clock, no auto-submit.</DialogDescription></DialogHeader>
 
@@ -229,7 +323,11 @@ export function DailyChallengeDialog({ open, onOpenChange }: { open: boolean; on
         <Grid records={records} today={today} />
         <section><h3 className="mb-2 text-ui font-semibold">Badges · {earned.length}/10 earned from your record</h3><div className="grid grid-cols-2 gap-2 sm:grid-cols-5">{summary.badges.map((badge) => <div key={badge.id} title={badge.requirement} className={`rounded-lg border p-2 text-center ${badge.earned ? 'border-highlight/40 bg-highlight/10 text-foreground' : 'border-border bg-panel text-ink-3'}`}>{badge.earned ? <Award className="mx-auto size-4 text-highlight" /> : <LockKeyhole className="mx-auto size-4" />}<span className="mt-1 block text-meta">{badge.name}</span></div>)}</div></section>
         {error && <p role="alert" className="text-ui text-error">{error}</p>}
-        {latest ? <div className="flex items-center gap-3 rounded-lg border border-success-solid/40 bg-success-solid/10 p-3"><Check className="size-5 text-success" /><div><strong className="text-ui">Today complete · +{latest.xp} XP</strong><p className="text-meta text-ink-3">{latest.correct}/20 correct · {latest.score}/{latest.maxScore} marks</p></div></div> : <Button disabled={phase === 'loading'} onClick={() => void start()} className="w-full">{phase === 'loading' ? 'Building today’s sitting…' : 'Start today’s challenge'}</Button>}
+        {activeSitting && <div data-testid="daily-resume-banner" className="flex flex-wrap items-center gap-3 rounded-lg border border-highlight/40 bg-highlight/10 p-3">
+          <div className="min-w-0 flex-1"><strong className="text-ui">Unfinished sitting{activeSitting.date === today ? ' — today’s challenge' : ` — ${formatDay(activeSitting.date)}`}</strong><p className="text-meta text-ink-3">{Object.keys(activeSitting.checked).length}/20 checked · you left at Question {activeSitting.index + 1} of 20 · saved as you go</p></div>
+          <div className="flex gap-2"><Button variant="outline" onClick={discardSitting}>Discard</Button><Button data-testid="daily-resume" disabled={phase === 'loading'} onClick={() => void resumeSitting()}>{phase === 'loading' ? 'Restoring…' : 'Resume'}</Button></div>
+        </div>}
+        {latest ? <div className="flex items-center gap-3 rounded-lg border border-success-solid/40 bg-success-solid/10 p-3"><Check className="size-5 text-success" /><div><strong className="text-ui">Today complete · +{latest.xp} XP</strong><p className="text-meta text-ink-3">{latest.correct}/20 correct · {latest.score}/{latest.maxScore} marks</p></div></div> : !(activeSitting && activeSitting.date === today) && <Button disabled={phase === 'loading'} onClick={() => void start()} className="w-full">{phase === 'loading' ? 'Building today’s sitting…' : 'Start today’s challenge'}</Button>}
       </div>}
 
       {phase === 'sitting' && q && <div className="space-y-4">

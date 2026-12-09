@@ -14,6 +14,7 @@ import { saveFromPyq } from '@/lib/deckStore'
 import { questionNotebookItem } from '@/lib/notebookMeta'
 import { recordAttempt, type AttemptRecord } from '@/lib/pyqAttemptStore'
 import { flushAttemptSync, queueAttemptSync } from '@/lib/pyqAttemptSync'
+import { chapterSittingId, finishSession, getSession, queueSittingId, saveProgress, setCurrentQuestion, startSession, type DrillSessionState } from '@/lib/pyqDrillState'
 import { scoreAttempt, type MarkingTable, type PickedAnswer, type QuestionPayload, type ScorerResult } from '@/lib/pyqScorer'
 import { cn } from '@/lib/utils'
 
@@ -150,6 +151,16 @@ export default function PyqDrillScreen({ chapter, session, onExit, onWalk, onOpe
   const reviewRef = useRef<HTMLElement>(null)
   const paletteRef = useRef<HTMLElement>(null)
   const sessionId = useRef(chapter ? `chapter-${chapter.id}-${Date.now()}` : `attempt-${Date.now()}`)
+  /** Save-and-resume (Suyash's order, 2026-12-09): the sitting lives in
+   * the account-keyed drill store. `decidedRef` stays false while a
+   * resume offer is on screen — nothing is written until the student
+   * chooses, so a saved sitting can never be silently overwritten. */
+  const [resumeOffer, setResumeOffer] = useState<DrillSessionState | null>(null)
+  const sittingIdRef = useRef<string | null>(null)
+  const decidedRef = useRef(false)
+  const completedRef = useRef(false)
+  const begunRef = useRef(false)
+  const pendingRef = useRef<Record<string, PickedAnswer>>({})
 
   useEffect(() => {
     if (session) {
@@ -171,11 +182,145 @@ export default function PyqDrillScreen({ chapter, session, onExit, onWalk, onOpe
   useEffect(() => () => { void flushAttemptSync() }, [])
 
   const qid = queue?.qids[index]
+
+  // Once the queue is known, decide the sitting: an unfinished sitting
+  // for this exact queue becomes a Resume offer (nothing is written
+  // until the student chooses); anything else begins a fresh sitting.
+  useEffect(() => {
+    if (!queue || begunRef.current) return
+    begunRef.current = true
+    const id = chapter ? chapterSittingId(chapter.id) : queueSittingId(queue.qids, session?.title ?? '')
+    const existing = getSession(id)
+    const p = existing?.status === 'active' ? existing.progress : undefined
+    const worthResuming = !!existing && existing.status === 'active' && !!p && (
+      Object.keys(p.checked).length > 0 || Object.keys(p.pending).length > 0 || existing.currentIndex > 0
+    )
+    if (worthResuming) {
+      sittingIdRef.current = id
+      setResumeOffer(existing)
+      return
+    }
+    try {
+      startSession({
+        sessionId: id,
+        mode: chapter ? 'chapter' : 'attempt',
+        filters: chapter ? { chapterId: chapter.id, subject: chapter.subject } : { title: session?.title ?? '' },
+        seed: 0,
+        questionIds: queue.qids,
+        nowIso: new Date().toISOString(),
+      })
+      sittingIdRef.current = id
+      decidedRef.current = true
+    } catch { /* store unavailable: the drill still works, unsaved */ }
+  }, [queue, chapter, session])
+
+  // Picked-but-unchecked answers live in pendingRef, updated ONLY at
+  // the moments a pick is made, checked, or left behind (select, the
+  // numeric input, check, and the navigation effect below) — never by
+  // an effect watching state after the fact: on the resume commit such
+  // an effect ran before the restore, saw "no pick yet" for the resumed
+  // question, and deleted its saved pick before it could be restored.
+
+  /** Settle the on-screen question's live clock into its accumulated
+   * time (the same settle the navigation effect does when leaving). */
+  const settleLive = () => {
+    if (qid && !checked[qid] && timerLive) {
+      accumulatedRef.current[qid] = (accumulatedRef.current[qid] ?? 0) + Math.max(0, performance.now() - enteredAt.current)
+      enteredAt.current = performance.now()
+    }
+  }
+
+  /** Save the sitting exactly as it stands. No-ops until the student
+   * has chosen (fresh or resume) and after the sitting completes. */
+  const persistProgress = () => {
+    const id = sittingIdRef.current
+    if (!id || !decidedRef.current || completedRef.current || !queue) return
+    const nowIso = new Date().toISOString()
+    try {
+      const cur = queue.qids[index]
+      if (cur) setCurrentQuestion(id, cur, nowIso)
+      saveProgress(id, {
+        checked, pending: pendingRef.current,
+        accumulatedMs: { ...accumulatedRef.current },
+        skipped: [...skipped], attemptSessionId: sessionId.current,
+      }, nowIso)
+    } catch { /* store unavailable: keep drilling unsaved */ }
+  }
+  const persistRef = useRef(persistProgress)
+  persistRef.current = persistProgress
+  useEffect(() => { persistProgress() }, [checked, index, skipped, picked, queue]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    const flush = () => { settleLive(); persistRef.current() }
+    const onVis = () => { if (document.visibilityState === 'hidden') flush() }
+    document.addEventListener('visibilitychange', onVis)
+    window.addEventListener('pagehide', flush)
+    return () => {
+      document.removeEventListener('visibilitychange', onVis)
+      window.removeEventListener('pagehide', flush)
+    }
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+
+  // A sitting whose every question is checked is finished: its saved
+  // state is cleared, so reopening this queue starts fresh.
+  useEffect(() => {
+    const id = sittingIdRef.current
+    if (!id || !decidedRef.current || completedRef.current || !queue || queue.qids.length === 0) return
+    if (Object.keys(checked).length < queue.qids.length) return
+    completedRef.current = true
+    try { finishSession(id, 'completed', new Date().toISOString()) } catch { /* already gone */ }
+  }, [checked, queue])
+
+  const applyResume = () => {
+    const s = resumeOffer
+    if (!s?.progress) return
+    const p = s.progress
+    checkedIds.current = new Set(Object.keys(p.checked))
+    setChecked(p.checked)
+    accumulatedRef.current = { ...p.accumulatedMs }
+    pendingRef.current = { ...p.pending }
+    setSkipped(new Set(p.skipped))
+    sessionId.current = p.attemptSessionId
+    prevQid.current = undefined
+    enteredAt.current = performance.now()
+    decidedRef.current = true
+    setIndex(Math.min(s.currentIndex, Math.max(0, (queue?.qids.length ?? 1) - 1)))
+    setResumeOffer(null)
+  }
+
+  const startFresh = () => {
+    const s = resumeOffer
+    if (!s || !queue) return
+    try {
+      startSession({
+        sessionId: s.sessionId,
+        mode: chapter ? 'chapter' : 'attempt',
+        filters: chapter ? { chapterId: chapter.id, subject: chapter.subject } : { title: session?.title ?? '' },
+        seed: 0,
+        questionIds: queue.qids,
+        nowIso: new Date().toISOString(),
+      })
+    } catch { /* store unavailable: the drill still works, unsaved */ }
+    prevQid.current = undefined
+    enteredAt.current = performance.now()
+    decidedRef.current = true
+    setResumeOffer(null)
+  }
+
+  /** Leaving always saves first: the sitting waits for the student. */
+  const exit = () => { settleLive(); persistProgress(); onExit() }
+
   useEffect(() => {
     if (!qid) return
     // Leaving a loaded question unchecked marks it skipped for this session —
     // the Missed Concept offer waits on it when the student comes back.
     const prev = prevQid.current
+    if (prev && prev !== qid && !checkedIds.current.has(prev)) {
+      // Fold the pick being left behind into the saved pending map —
+      // at this moment `picked` still holds that question's pick, the
+      // one place the pairing is certain.
+      if (picked) pendingRef.current = { ...pendingRef.current, [prev]: picked }
+      else if (pendingRef.current[prev]) { const next = { ...pendingRef.current }; delete next[prev]; pendingRef.current = next }
+    }
     if (prev && prev !== qid && loadedIds.current.has(prev) && !checkedIds.current.has(prev)) {
       setSkipped((old) => (old.has(prev) ? old : new Set(old).add(prev)))
       // Settle the clock: the time already spent on the question just
@@ -188,7 +333,7 @@ export default function PyqDrillScreen({ chapter, session, onExit, onWalk, onOpe
     prevQid.current = qid
     const ctrl = new AbortController()
     const prior = checked[qid]
-    setQuestion(null); setPicked(prior?.picked ?? null); setShowSolution(Boolean(prior)); setError(null)
+    setQuestion(null); setPicked(prior?.picked ?? pendingRef.current[qid] ?? null); setShowSolution(Boolean(prior)); setError(null)
     enteredAt.current = performance.now(); setElapsed(accumulatedRef.current[qid] ?? 0); setTimerLive(autoTimer)
     void fetchDrillQuestion(qid, ctrl.signal).then((next) => { loadedIds.current.add(next.qid); setQuestion(next) }).catch((reason: unknown) => { if (!ctrl.signal.aborted) setError(reason instanceof Error ? reason.message : 'Could not load this question') })
     return () => ctrl.abort()
@@ -214,10 +359,16 @@ export default function PyqDrillScreen({ chapter, session, onExit, onWalk, onOpe
   const select = (option: string) => {
     if (!question || currentChecked) return
     armTimer()
+    let next: PickedAnswer
     if (question.type === 'mcqm') {
       const before = picked?.kind === 'options' ? picked.value : []
-      setPicked({ kind: 'options', value: before.includes(option) ? before.filter((x) => x !== option) : [...before, option] })
-    } else setPicked({ kind: 'option', value: option })
+      next = { kind: 'options', value: before.includes(option) ? before.filter((x) => x !== option) : [...before, option] }
+    } else next = { kind: 'option', value: option }
+    setPicked(next)
+    // The pick joins the saved sitting the moment it is made.
+    if (next.kind === 'options' && next.value.length === 0) {
+      const rest = { ...pendingRef.current }; delete rest[question.qid]; pendingRef.current = rest
+    } else pendingRef.current = { ...pendingRef.current, [question.qid]: next }
   }
   const check = () => {
     if (!question || !picked || currentChecked) return
@@ -228,6 +379,7 @@ export default function PyqDrillScreen({ chapter, session, onExit, onWalk, onOpe
     if (picked.kind === 'numeric' && !picked.value.trim()) return
     const result = scoreAttempt(scorable(question), picked, MARKING)
     checkedIds.current.add(question.qid)
+    if (pendingRef.current[question.qid]) { const rest = { ...pendingRef.current }; delete rest[question.qid]; pendingRef.current = rest }
     const timeSpentMs = Math.round((accumulatedRef.current[question.qid] ?? 0) + (timerLive ? Math.max(0, performance.now() - enteredAt.current) : 0))
     setChecked((old) => ({ ...old, [question.qid]: { picked, result, timeSpentMs } })); setShowSolution(true)
     window.setTimeout(() => reviewRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' }), 60)
@@ -248,7 +400,7 @@ export default function PyqDrillScreen({ chapter, session, onExit, onWalk, onOpe
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       // Esc closes even from a field; the other shortcuts stay out of fields.
-      if (event.key === 'Escape') { onExit(); return }
+      if (event.key === 'Escape') { exit(); return }
       const target = event.target as HTMLElement | null
       if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' || target.isContentEditable)) return
       if (!question) return
@@ -328,7 +480,7 @@ export default function PyqDrillScreen({ chapter, session, onExit, onWalk, onOpe
 
   return <section className="fixed inset-0 z-50 flex min-h-dvh flex-col overflow-hidden bg-background text-foreground" data-pyq-drill-screen data-chapter-id={chapter?.id}>
     <header className="flex min-h-14 flex-none items-center gap-1 border-b border-border bg-panel px-2 sm:gap-2 sm:px-4">
-      <Button variant="ghost" size="icon-lg" className="min-h-11 min-w-11" onClick={onExit} aria-label="Exit drill"><X /></Button>
+      <Button variant="ghost" size="icon-lg" className="min-h-11 min-w-11" onClick={exit} aria-label="Exit drill"><X /></Button>
       <div className="min-w-0 flex-1"><p className="truncate text-ui font-semibold">{chapter?.name ?? session?.title ?? 'PYQ attempt'}</p><p className="text-meta text-ink-3" data-drill-count>Question {Math.min(index + 1, total)} of {nf.format(total)}<span className="sm:hidden"> · <span className="font-mono tabular-nums">{clock(currentChecked?.timeSpentMs ?? elapsed)}</span>{currentChecked && <span data-timer-paused> · Paused</span>}{!currentChecked && !timerLive && <> · starts on answer</>}</span></p></div>
       <span className="inline-flex min-h-11 items-center gap-1 px-1 font-mono text-meta text-ink-2 tabular-nums max-sm:hidden sm:gap-1.5 sm:px-2"><Clock3 className="size-4" />{clock(currentChecked?.timeSpentMs ?? elapsed)}{currentChecked && <span className="font-sans text-ink-3" data-timer-paused>Paused</span>}{!currentChecked && !timerLive && <span className="font-sans text-ink-3">starts on answer</span>}</span>
       {question && <NotebookBookmarkButton item={questionNotebookItem(question)} className="size-11" />}
@@ -357,9 +509,14 @@ export default function PyqDrillScreen({ chapter, session, onExit, onWalk, onOpe
       <main className="min-h-0 flex-1 overflow-y-auto">
         <div className="mx-auto flex min-h-full w-full max-w-4xl flex-col justify-center p-4 pb-28 sm:p-6 sm:pb-28">
           {error && <p role="alert" className="rounded-xl border border-error/30 bg-error/8 p-4 text-ui text-error">{error}</p>}
-          {!queue && !error && <p className="py-20 text-center text-ui text-ink-3">Building the complete scored queue…</p>}
-          {queue && !question && !error && <p className="py-20 text-center text-ui text-ink-3">Loading question {index + 1}…</p>}
-          {question && <>
+          {resumeOffer && <div data-testid="drill-resume-offer" className="mx-auto w-full max-w-md rounded-xl border border-highlight/40 bg-highlight/10 p-5 text-center">
+            <h2 className="text-title-3 font-semibold">Unfinished sitting</h2>
+            <p className="mt-2 text-ui text-ink-2">{Object.keys(resumeOffer.progress?.checked ?? {}).length} of {nf.format(total)} checked · you left at Question {resumeOffer.currentIndex + 1} of {nf.format(total)}. Your answers and times are saved.</p>
+            <div className="mt-4 flex justify-center gap-2"><Button variant="outline" onClick={startFresh}>Start fresh</Button><Button data-testid="drill-resume" onClick={applyResume}>Resume where I stopped</Button></div>
+          </div>}
+          {!resumeOffer && !queue && !error && <p className="py-20 text-center text-ui text-ink-3">Building the complete scored queue…</p>}
+          {!resumeOffer && queue && !question && !error && <p className="py-20 text-center text-ui text-ink-3">Loading question {index + 1}…</p>}
+          {!resumeOffer && question && <>
             <div className="mb-4" data-question-identity>
               <p className="text-ui font-medium text-foreground">{session?.uniqueSet ? chapterTopicLine(question) || question.paperTitle : question.paperTitle}</p>
               <p className="mt-0.5 flex flex-wrap gap-x-2 text-meta text-ink-3">
@@ -378,7 +535,7 @@ export default function PyqDrillScreen({ chapter, session, onExit, onWalk, onOpe
               const active = picked && (Array.isArray(picked.value) ? picked.value.includes(option.id) : picked.value === option.id)
               const isKey = Boolean(currentChecked) && correctOptionIds(currentChecked?.result).includes(option.id)
               const isWrongPick = Boolean(currentChecked) && active && !isKey
-              return <button key={option.id} type="button" disabled={Boolean(currentChecked)} onClick={() => select(option.id)} data-option-verdict={isKey ? 'correct' : isWrongPick ? 'wrong' : undefined} className={cn('flex min-h-14 items-start gap-3 rounded-xl border bg-panel p-3 text-left transition-colors disabled:opacity-100', isKey ? 'border-success bg-success/10' : isWrongPick ? 'border-error bg-error/10' : active ? 'border-highlight bg-highlight/8' : 'border-border hover:border-border-interactive')}><span className={cn('flex size-8 shrink-0 items-center justify-center rounded-lg border text-ui font-semibold', active ? 'border-highlight bg-highlight text-on-highlight' : 'border-border bg-raised')}>{option.id}</span><QuestionText text={option.text} className="min-w-0 flex-1 pt-1 text-ui" /></button>})}</div> : <input aria-label="Numeric answer" disabled={Boolean(currentChecked)} value={picked?.kind === 'numeric' ? picked.value : ''} onChange={(event) => { armTimer(); setPicked({ kind: 'numeric', value: event.target.value }) }} inputMode="decimal" placeholder="Enter your answer" className="mt-4 min-h-12 w-full rounded-xl border border-input bg-raised px-4 text-body outline-none focus:border-highlight md:text-ui" />}
+              return <button key={option.id} type="button" disabled={Boolean(currentChecked)} onClick={() => select(option.id)} data-option-verdict={isKey ? 'correct' : isWrongPick ? 'wrong' : undefined} className={cn('flex min-h-14 items-start gap-3 rounded-xl border bg-panel p-3 text-left transition-colors disabled:opacity-100', isKey ? 'border-success bg-success/10' : isWrongPick ? 'border-error bg-error/10' : active ? 'border-highlight bg-highlight/8' : 'border-border hover:border-border-interactive')}><span className={cn('flex size-8 shrink-0 items-center justify-center rounded-lg border text-ui font-semibold', active ? 'border-highlight bg-highlight text-on-highlight' : 'border-border bg-raised')}>{option.id}</span><QuestionText text={option.text} className="min-w-0 flex-1 pt-1 text-ui" /></button>})}</div> : <input aria-label="Numeric answer" disabled={Boolean(currentChecked)} value={picked?.kind === 'numeric' ? picked.value : ''} onChange={(event) => { armTimer(); const next: PickedAnswer = { kind: 'numeric', value: event.target.value }; setPicked(next); if (next.value.trim()) pendingRef.current = { ...pendingRef.current, [question.qid]: next }; else { const rest = { ...pendingRef.current }; delete rest[question.qid]; pendingRef.current = rest } }} inputMode="decimal" placeholder="Enter your answer" className="mt-4 min-h-12 w-full rounded-xl border border-input bg-raised px-4 text-body outline-none focus:border-highlight md:text-ui" />}
 
             {currentChecked && <section ref={reviewRef} className="mt-6 scroll-mt-4 overflow-hidden rounded-xl border border-border bg-panel" aria-label="Solution review">
               <div className="flex flex-wrap gap-2 border-b border-border bg-raised p-3" data-solution-settings>
@@ -399,10 +556,10 @@ export default function PyqDrillScreen({ chapter, session, onExit, onWalk, onOpe
       </main>
     </div>
 
-    <footer className="absolute inset-x-0 bottom-0 z-10 flex min-h-16 items-center gap-2 border-t border-border bg-panel px-3 pb-[env(safe-area-inset-bottom)] sm:px-6">
+    {!resumeOffer && <footer className="absolute inset-x-0 bottom-0 z-10 flex min-h-16 items-center gap-2 border-t border-border bg-panel px-3 pb-[env(safe-area-inset-bottom)] sm:px-6">
       <Button variant="outline" size="lg" className="min-h-11 min-w-11" disabled={index === 0} onClick={() => go(index - 1)}><ChevronLeft />Previous</Button>
       <div className="flex flex-1 items-center justify-center"><p className="hidden text-meta text-ink-3 md:block">A–D select · Enter check · Esc close</p></div>
       {!currentChecked ? <Button size="lg" className="min-h-11 px-6" disabled={!picked || (picked.kind === 'numeric' && !picked.value.trim())} onClick={check}>Check answer</Button> : <Button size="lg" className="min-h-11 px-6" disabled={index >= total - 1} onClick={() => go(index + 1)}>Next question<ChevronRight /></Button>}
-    </footer>
+    </footer>}
   </section>
 }

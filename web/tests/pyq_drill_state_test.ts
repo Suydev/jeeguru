@@ -3,18 +3,24 @@ import assert from 'node:assert/strict'
 import {
   PYQ_DRILL_STATE_STORAGE_KEY,
   addRetry,
+  chapterSittingId,
   clearDrillState,
+  configureDrillStateAccount,
+  drillStateStorageKey,
   elapsedFor,
   finishSession,
   getSession,
   listSessions,
   nextRetry,
   pauseTimer,
+  queueSittingId,
   removeRetry,
+  saveProgress,
   setCurrentQuestion,
   startSession,
   startTimer,
   stopTimer,
+  type DrillProgress,
 } from '../src/lib/pyqDrillState.ts'
 
 let passed = 0
@@ -58,11 +64,14 @@ function freshSession() {
   })
 }
 
-test('session persists in a versioned v1 envelope', () => {
+test('session persists in a versioned v1 envelope under the account-scoped key', () => {
   const session = freshSession()
   assert.equal(session.currentIndex, 0)
   assert.equal(session.status, 'active')
-  const raw = JSON.parse(mem.getItem(PYQ_DRILL_STATE_STORAGE_KEY)!)
+  // Sittings are per-account now (save-and-resume, 2026-12-09): the bare
+  // unscoped key is never written; the scoped key carries the envelope.
+  assert.equal(mem.getItem(PYQ_DRILL_STATE_STORAGE_KEY), null)
+  const raw = JSON.parse(mem.getItem(drillStateStorageKey())!)
   assert.equal(raw.version, 1)
   assert.equal(raw.sessions['session-1'].seed, 184920)
 })
@@ -123,7 +132,7 @@ test('state accessors return defensive copies', () => {
 
 test('corrupt persisted state degrades to an empty envelope', () => {
   freshSession()
-  mem.setItem(PYQ_DRILL_STATE_STORAGE_KEY, '{bad json')
+  mem.setItem(drillStateStorageKey(), '{bad json')
   assert.deepEqual(listSessions(), [])
   const restored = freshSession()
   assert.equal(restored.sessionId, 'session-1')
@@ -133,8 +142,53 @@ test('clear removes only drill state', () => {
   freshSession()
   mem.setItem('jeerag:pyq-drill:v1', '{"version":1,"attempts":[]}')
   clearDrillState()
-  assert.equal(mem.getItem(PYQ_DRILL_STATE_STORAGE_KEY), null)
+  assert.equal(mem.getItem(drillStateStorageKey()), null)
   assert.notEqual(mem.getItem('jeerag:pyq-drill:v1'), null)
+})
+
+const sampleProgress: DrillProgress = {
+  checked: { q1: { picked: { kind: 'option', value: 'A' }, result: { isCorrect: true } as DrillProgress['checked'][string]['result'], timeSpentMs: 4200 } },
+  pending: { q2: { kind: 'numeric', value: '7' } },
+  accumulatedMs: { q1: 4200, q2: 1500 },
+  skipped: ['q3'],
+  attemptSessionId: 'chapter-ch1-123',
+}
+
+test('progress round-trips and finish drops it', () => {
+  freshSession()
+  saveProgress('session-1', sampleProgress, iso1)
+  const back = getSession('session-1')!
+  assert.deepEqual(back.progress, sampleProgress)
+  assert.equal(finishSession('session-1', 'completed', iso2).progress, undefined)
+  assert.equal(getSession('session-1')!.progress, undefined)
+})
+
+test('invalid progress is refused', () => {
+  freshSession()
+  assert.throws(() => saveProgress('session-1', { ...sampleProgress, accumulatedMs: { q1: -5 } }, iso1), TypeError)
+  assert.throws(() => saveProgress('session-1', { ...sampleProgress, attemptSessionId: '' }, iso1), TypeError)
+  assert.equal(getSession('session-1')!.progress, undefined)
+})
+
+test('sittings are isolated per account scope', () => {
+  mem.clear()
+  configureDrillStateAccount('account-a')
+  clearDrillState()
+  startSession({ sessionId: 'a-sitting', mode: 'chapter', filters: {}, seed: 1, questionIds: ['q1'], nowIso: iso0 })
+  saveProgress('a-sitting', sampleProgress, iso1)
+  configureDrillStateAccount('account-b')
+  assert.equal(getSession('a-sitting'), null)
+  assert.deepEqual(listSessions(), [])
+  configureDrillStateAccount('account-a')
+  assert.equal(getSession('a-sitting')!.progress?.attemptSessionId, 'chapter-ch1-123')
+  configureDrillStateAccount(null)
+})
+
+test('sitting ids are stable per chapter and per queue', () => {
+  assert.equal(chapterSittingId('ch-9'), 'chapter:ch-9')
+  assert.equal(queueSittingId(['q1', 'q2'], 'Paper'), queueSittingId(['q1', 'q2'], 'Paper'))
+  assert.notEqual(queueSittingId(['q1', 'q2'], 'Paper'), queueSittingId(['q2', 'q1'], 'Paper'))
+  assert.notEqual(queueSittingId(['q1', 'q2'], 'Paper'), queueSittingId(['q1', 'q2'], 'Other'))
 })
 
 test('throwing storage falls back to memory', () => {
