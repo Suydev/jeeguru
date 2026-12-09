@@ -3,6 +3,7 @@ import { useTheme } from 'next-themes'
 import {
   BarChart3,
   BookMarked,
+  Check,
   FileText,
   Image as ImageIcon,
   Layers,
@@ -48,6 +49,7 @@ import {
   clearProviderConfig,
   fetchConceptSheetIndex,
   fetchProviderModels,
+  isLikelyChatModel,
   fetchPyqMeta,
   loadProviderConfig,
   saveProviderConfig,
@@ -570,7 +572,7 @@ export function PyqPracticeDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[88dvh] overflow-y-auto sm:max-w-2xl">
+      <DialogContent className="max-h-[88dvh] overflow-y-auto sm:max-w-2xl lg:max-w-4xl xl:max-w-5xl">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <BookOpenCheck className="size-4 text-highlight" /> PYQ Practice
@@ -953,9 +955,21 @@ function ByoModelSection() {
   const [format, setFormat] = useState<ProviderFormat>(initial?.format ?? 'openai-chat')
   const [model, setModel] = useState(initial?.model ?? '')
   const [models, setModels] = useState<string[]>([])
+  const [hiddenModels, setHiddenModels] = useState(0)
+  const [pickerOpen, setPickerOpen] = useState(false)
   const [active, setActive] = useState(initial)
   const [fetching, setFetching] = useState(false)
   const [fetchError, setFetchError] = useState<string | null>(null)
+
+  // The field doubles as a search box for the fetched list — except when
+  // its text is exactly a picked model, when the whole list stays visible.
+  const pickerModels = useMemo(() => {
+    const needle = model.trim().toLowerCase()
+    const matches = !needle || models.includes(model.trim())
+      ? models
+      : models.filter((item) => item.toLowerCase().includes(needle))
+    return matches.slice(0, 80)
+  }, [models, model])
 
   const fetchModels = async () => {
     if (!baseUrl.trim() || !apiKey.trim()) {
@@ -966,11 +980,20 @@ function ByoModelSection() {
     setFetchError(null)
     try {
       const list = await fetchProviderModels({ baseUrl: baseUrl.trim(), apiKey, format })
-      setModels(list)
-      if (list.length && !model) setModel(list[0])
+      // Providers list image, video and audio models alongside chat
+      // models; those can never answer a question, so they stay out of
+      // the picker (and out of the automatic first pick).
+      const chatModels = list.filter(isLikelyChatModel)
+      setModels(chatModels)
+      setHiddenModels(list.length - chatModels.length)
+      setPickerOpen(chatModels.length > 0)
+      if (chatModels.length && !model) setModel(chatModels[0])
       if (!list.length) setFetchError('No models returned. Enter a model ID manually.')
+      else if (!chatModels.length) setFetchError('Only image, audio or video models were returned — those cannot chat. Enter a chat model ID manually.')
     } catch (error) {
       setModels([])
+      setHiddenModels(0)
+      setPickerOpen(false)
       setFetchError(`${error instanceof Error ? error.message : 'Could not fetch models'}. Enter a model ID manually.`)
     } finally {
       setFetching(false)
@@ -993,6 +1016,8 @@ function ByoModelSection() {
     setApiKey('')
     setModel('')
     setModels([])
+    setHiddenModels(0)
+    setPickerOpen(false)
     setFetchError(null)
     setActive(null)
     toast('Using jeerag free model')
@@ -1024,6 +1049,8 @@ function ByoModelSection() {
           if (next) {
             setFormat(next)
             setModels([])
+            setHiddenModels(0)
+            setPickerOpen(false)
             setFetchError(null)
           }
         }} variant="outline" size="sm" spacing={0} aria-label="Provider API format">
@@ -1040,11 +1067,26 @@ function ByoModelSection() {
             {fetching ? 'Fetching…' : 'Fetch models'}
           </Button>
         </div>
-        <Input id="byo-model" list="byo-model-list" value={model} onChange={(e) => setModel(e.target.value)} placeholder="Choose or enter a model ID" />
-        <datalist id="byo-model-list">
-          {models.map((item) => <option key={item} value={item} />)}
-        </datalist>
-        {models.length > 0 && <p className="text-meta text-ink-3">{models.length} models found. Choose one above.</p>}
+        <Input id="byo-model" value={model} onChange={(e) => { setModel(e.target.value); setPickerOpen(true) }} onFocus={() => setPickerOpen(true)} placeholder="Choose or enter a model ID" autoComplete="off" />
+        {pickerOpen && pickerModels.length > 0 && (
+          <ul className="max-h-60 overflow-y-auto rounded-lg border border-border bg-panel py-1" role="listbox" aria-label="Models from your provider">
+            {pickerModels.map((item) => (
+              <li key={item}>
+                <button
+                  type="button"
+                  role="option"
+                  aria-selected={item === model}
+                  className={`flex min-h-11 w-full items-center gap-2 px-3 text-left text-ui hover:bg-surface-2 ${item === model ? 'bg-highlight/10 font-medium text-ink-1' : 'text-ink-2'}`}
+                  onClick={() => { setModel(item); setPickerOpen(false) }}
+                >
+                  <span className="min-w-0 flex-1 truncate">{item}</span>
+                  {item === model && <Check className="size-4 shrink-0" aria-hidden />}
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+        {models.length > 0 && <p className="text-meta text-ink-3">{models.length} chat models found. Tap one to use it, or type an exact ID.{hiddenModels > 0 ? ` ${hiddenModels} image, audio and video models are hidden — they cannot answer questions.` : ''}</p>}
         {fetchError && <p role="alert" className="text-meta text-destructive">{fetchError}</p>}
       </div>
 
@@ -1177,7 +1219,7 @@ export function SettingsDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-lg">
+      <DialogContent className="max-h-[92dvh] overflow-y-auto sm:max-w-lg lg:max-w-3xl">
         <DialogHeader>
           <DialogTitle>Settings</DialogTitle>
           <DialogDescription>

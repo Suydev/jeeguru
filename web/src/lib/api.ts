@@ -163,6 +163,19 @@ export function clearProviderConfig(): void {
   localStorage.removeItem(PROVIDER_STORAGE_KEY)
 }
 
+/**
+ * Model IDs that plainly cannot answer chat questions — image, video,
+ * audio, speech and embedding models. Providers list them alongside
+ * chat models; the Settings picker hides them so a student cannot pick
+ * one by mistake and get a silent failure at ask time.
+ */
+const NON_CHAT_MODEL_RE =
+  /(image|imagen|dall-e|diffusion|banana|video|sora|veo|kling|audio|tts|whisper|music|embed)/i
+
+export function isLikelyChatModel(id: string): boolean {
+  return !NON_CHAT_MODEL_RE.test(id)
+}
+
 /** /models via the jeerag proxy (providers block browser CORS). */
 export async function fetchProviderModels(
   v: Pick<ProviderConfig, 'baseUrl' | 'apiKey' | 'format'>,

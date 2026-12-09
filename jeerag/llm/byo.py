@@ -18,6 +18,7 @@ from __future__ import annotations
 import ipaddress
 import json
 import os
+import re
 import socket
 from urllib.parse import urlparse
 
@@ -161,7 +162,20 @@ def provider_error(exc: Exception, cfg: dict) -> str:
         why = "the provider base URL could not be reached"
     else:
         why = "the provider returned an error"
-    return f"Your model ({label(cfg)}) failed: {why}. Details: {msg[:240]}"
+    out = f"Your model ({label(cfg)}) failed: {why}. Details: {msg[:240]}"
+    if _NON_CHAT_RE.search(cfg.get("model") or ""):
+        out += "" if out.endswith(".") else "."
+        out += (" Note: this model ID looks like an image, audio or video "
+                "model — those cannot answer chat questions. Pick a chat "
+                "model in Settings → Model.")
+    return out
+
+
+# Same id patterns the Settings picker hides (web/src/lib/api.ts): a model
+# whose ID names a non-chat modality can only fail at ask time.
+_NON_CHAT_RE = re.compile(
+    r"(image|imagen|dall-e|diffusion|banana|video|sora|veo|kling|audio|"
+    r"tts|whisper|music|embed)", re.IGNORECASE)
 
 
 # --- /models listing --------------------------------------------------------
