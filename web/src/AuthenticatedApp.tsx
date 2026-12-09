@@ -14,6 +14,7 @@ import { Toaster } from '@/components/ui/sonner'
 import { Composer, type Mode, type Scope } from '@/components/shell/Composer'
 import { TopBar } from '@/components/shell/TopBar'
 import { AppSidebar } from '@/components/shell/AppSidebar'
+import { AnimatePresence } from 'motion/react'
 import type { AppNavKey } from '@/components/shell/AppNavItems'
 import { stageDisplay, stageLabel, stageToOrb } from '@/lib/agentStages'
 import { attachBrief } from '@/lib/chatBrief'
@@ -1122,7 +1123,9 @@ function Shell() {
       style={{ '--composer-h': `${composerH}px` } as CSSProperties}
     >
       <ThemeMeta />
-      {sidebarOpen && <AppSidebar {...navProps} />}
+      <AnimatePresence initial={false}>
+        {sidebarOpen && <AppSidebar key="app-sidebar" {...navProps} />}
+      </AnimatePresence>
 
       <div className="flex min-w-0 flex-1 flex-col">
       <TopBar onMenuClick={onMenuClick} />
