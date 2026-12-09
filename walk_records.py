@@ -54,6 +54,10 @@ _UPSERT = (
     "seconds_watched = EXCLUDED.seconds_watched, gates = EXCLUDED.gates, "
     "detours = EXCLUDED.detours, started_at = EXCLUDED.started_at, "
     "ended_at = EXCLUDED.ended_at, updated_at = now() "
+    # The conflict guard is the account, exactly like sync.py's upserts:
+    # a record id is client-chosen, so without it one account could
+    # overwrite another account's walk memory by reusing its id.
+    "WHERE walk_records.account_id = EXCLUDED.account_id "
     "RETURNING id"
 )
 

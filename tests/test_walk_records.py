@@ -226,6 +226,50 @@ class ContextForTests(unittest.TestCase):
         self.assertEqual(out, "")
 
 
+class RecordGuardTests(unittest.TestCase):
+    """The walk_records upsert must never overwrite another account's
+    row: the ON CONFLICT branch is guarded by account_id, exactly like
+    sync.py's upserts. A record id is client-chosen, so without the
+    guard one account could clobber another's walk memory by reusing
+    its id. (Behaviour proof is the staging two-account drive; this
+    pins the guard in the SQL and the caller's account in the params.)"""
+
+    def test_upsert_guards_on_account_id(self):
+        self.assertIn("walk_records.account_id = EXCLUDED.account_id",
+                      walk_records._UPSERT)
+
+    def test_record_passes_the_callers_account_id(self):
+        seen = {}
+
+        class RecCon:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc):
+                return False
+
+            def execute(self, sql, params=None):
+                seen["sql"] = sql
+                seen["params"] = params
+
+                class Cur:
+                    def fetchone(self):
+                        return {"id": "wr-test-1"}
+
+                return Cur()
+
+        orig = walk_records.cloud_store.connect
+        walk_records.cloud_store.connect = lambda: RecCon()
+        try:
+            out = walk_records.record("acct-9", dict(GOOD_RECORD))
+        finally:
+            walk_records.cloud_store.connect = orig
+        self.assertEqual(out, {"ok": True, "stored": 1})
+        self.assertEqual(seen["params"]["account_id"], "acct-9")
+        self.assertIn("walk_records.account_id = EXCLUDED.account_id",
+                      seen["sql"])
+
+
 class BuildMessagesTests(unittest.TestCase):
     def test_walk_block_present_and_history_untouched(self):
         from jeerag import webapp
