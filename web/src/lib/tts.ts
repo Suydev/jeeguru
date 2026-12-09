@@ -23,8 +23,13 @@
  * - Clips are cached on the device: an IndexedDB store ('jeerag-audio',
  *   ~50 MB, least-recently-used eviction) keyed by the server's own
  *   unit key (voice + prosody + text), so a repeat press — or a sentence
- *   shared across answers — starts instantly. The cache is cleared on
- *   logout: answer audio derives from the student's own chats.
+ *   shared across answers — starts instantly. The first stored clip
+ *   asks the browser for persistent storage (the PWA contract), so the
+ *   cache is not casually evicted; prefetch warms it during idle time.
+ *   The cache is cleared on logout: answer audio derives from the
+ *   student's own chats. (The service worker cannot hold these clips —
+ *   the Cache API does not store POST responses — so IndexedDB with
+ *   persisted storage is the PWA machinery for them.)
  * - Teacher pacing: between units the voice rests, the way the walk's
  *   player rests between lines (lesson-core.js pauseWant: a base pause
  *   plus a per-second-of-speech share, capped at the PEN contract's
@@ -175,6 +180,31 @@ interface ClipRecord {
   lastUsed: number
 }
 
+let persistTried = false
+
+/**
+ * Ask the browser to treat this origin's storage as persistent (the PWA
+ * storage contract): without it, IndexedDB is best-effort and the
+ * browser may evict the clip cache under storage pressure; with it,
+ * repeat listens survive like the rest of the installed app's data.
+ * Asked once, the first time a clip is actually stored.
+ */
+function requestPersistentStorage(): void {
+  if (persistTried) return
+  persistTried = true
+  try {
+    const s = navigator.storage
+    if (s && typeof s.persist === 'function' && typeof s.persisted === 'function') {
+      void s
+        .persisted()
+        .then((already) => (already ? undefined : s.persist()))
+        .catch(() => undefined)
+    }
+  } catch {
+    /* storage API unavailable: the cache still works, just evictable */
+  }
+}
+
 let audioDbPromise: Promise<IDBDatabase | null> | null = null
 
 function openAudioDb(): Promise<IDBDatabase | null> {
@@ -220,6 +250,7 @@ async function idbGetClip(key: string): Promise<Blob | null> {
 }
 
 async function idbPutClip(key: string, blob: Blob): Promise<void> {
+  requestPersistentStorage()
   const db = await openAudioDb()
   if (!db) return
   await new Promise<void>((resolve) => {
@@ -443,7 +474,7 @@ export function prefetchSpeech(text: string): void {
   if (prefetchedTexts.has(t)) return
   if (prefetchedTexts.size > 64) prefetchedTexts.clear()
   prefetchedTexts.add(t)
-  void (async () => {
+  const warm = async () => {
     try {
       const ctrl = new AbortController()
       const units = await fetchUnits(t, ctrl.signal)
@@ -451,7 +482,20 @@ export function prefetchSpeech(text: string): void {
     } catch {
       /* warm-up only */
     }
-  })()
+  }
+  // Prefetch is background work: run it when the browser is idle (the
+  // PWA way — never compete with the student's taps and typing), with a
+  // plain timer as the fallback where requestIdleCallback is missing.
+  const ric = (
+    window as unknown as {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => void
+    }
+  ).requestIdleCallback
+  if (typeof ric === 'function') {
+    ric(() => void warm(), { timeout: 3000 })
+  } else {
+    window.setTimeout(() => void warm(), 400)
+  }
 }
 
 // --- playback ------------------------------------------------------------------
