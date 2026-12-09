@@ -3,14 +3,13 @@ import {
   BookMarked,
   BookOpenCheck,
   CalendarDays,
+  Check,
   History,
   Layers,
-  Moon,
   NotebookText,
   Plus,
   Search,
   Settings,
-  Sun,
 } from 'lucide-react'
 import { useTheme } from 'next-themes'
 import type { ComponentType } from 'react'
@@ -44,6 +43,8 @@ export type AppNavKey =
   | 'stats'
   | 'settings'
 
+type ThemeValue = 'dark' | 'light' | 'scenery'
+
 interface NavRow {
   key: AppNavKey
   label: string
@@ -55,11 +56,17 @@ interface NavRow {
   hint?: string
 }
 
+const THEME_MODES: { value: ThemeValue; label: string }[] = [
+  { value: 'dark', label: 'Dark' },
+  { value: 'light', label: 'Light' },
+  { value: 'scenery', label: 'Premium' },
+]
+
 function CountBadge({ count, label }: { count: number; label: string }) {
   return (
     <span
       aria-label={label}
-      className="flex h-5 min-w-5 items-center justify-center rounded-full bg-highlight px-1.5 font-mono text-[10px] font-semibold text-on-highlight tabular-nums"
+      className="flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-highlight px-1.5 font-mono text-[10px] font-semibold text-on-highlight tabular-nums"
     >
       {count}
     </span>
@@ -73,10 +80,9 @@ function CountBadge({ count, label }: { count: number; label: string }) {
  * footer. Shared verbatim by the wide-screen sidebar and the phone drawer
  * so the two can never drift apart.
  *
- * Polish: rows ease background/colour AND give a gentle press (scale) so a
- * tap feels physical; the active row's background eases when selection
- * moves. All of it is ease-out and switches off under reduced motion
- * (motion-reduce:*), per the design law.
+ * Shell polish round: the old binary light/dark footer row is now a compact
+ * three-mode segmented control for Dark / Light / Premium. It still drives
+ * next-themes directly, so Settings and the shell cannot disagree.
  */
 export function AppNavItems({
   active,
@@ -99,9 +105,11 @@ export function AppNavItems({
   onNavigate?: () => void
 }) {
   const { theme, setTheme } = useTheme()
-  /* The drawer toggle flips between dark and the light family; from
-     Premium it goes to dark (Premium itself is picked in Settings). */
-  const dark = theme === 'dark'
+
+  const selectedTheme: ThemeValue =
+    theme === 'light' || theme === 'scenery' || theme === 'dark'
+      ? theme
+      : 'dark'
 
   const rows: NavRow[] = [
     { key: 'new', label: 'New chat', icon: Plus, action: onNewChat, accent: true },
@@ -131,9 +139,9 @@ export function AppNavItems({
 
   const rowClass = (opts: { isActive: boolean; accent?: boolean }) =>
     cn(
-      'flex min-h-11 w-full items-center gap-2.5 rounded-lg px-3 text-left text-ui transition-[background-color,color,transform] duration-state ease-out active:scale-[0.985] motion-reduce:transition-none motion-reduce:active:scale-100',
+      'group flex min-h-11 w-full items-center gap-2.5 rounded-lg px-3 text-left text-ui outline-none transition-[background-color,color,transform,box-shadow] duration-state ease-out focus-visible:ring-2 focus-visible:ring-highlight focus-visible:ring-offset-2 focus-visible:ring-offset-panel active:scale-[0.985] motion-reduce:transition-none motion-reduce:active:scale-100',
       opts.isActive
-        ? 'bg-raised font-medium text-foreground'
+        ? 'bg-raised font-medium text-foreground ring-1 ring-border-strong'
         : opts.accent
           ? 'text-highlight hover:bg-raised hover:text-highlight-hover'
           : 'text-ink-2 hover:bg-raised hover:text-foreground',
@@ -142,6 +150,7 @@ export function AppNavItems({
   const renderRow = (row: NavRow) => {
     const Icon = row.icon
     const isActive = active === row.key
+
     return (
       <button
         key={row.key}
@@ -175,27 +184,48 @@ export function AppNavItems({
       >
         {rows.map(renderRow)}
       </nav>
-      <div className="flex flex-none flex-col gap-0.5 border-t border-border p-2">
+
+      <div className="flex flex-none flex-col gap-2 border-t border-border p-2">
         {renderRow({
           key: 'settings',
           label: 'Settings',
           icon: Settings,
           action: onOpenSettings,
         })}
-        <button
-          type="button"
-          onClick={() => setTheme(dark ? 'light' : 'dark')}
-          className="flex min-h-11 w-full items-center gap-2.5 rounded-lg px-3 text-left text-ui text-ink-2 transition-[background-color,color,transform] duration-state ease-out hover:bg-raised hover:text-foreground active:scale-[0.985] motion-reduce:transition-none motion-reduce:active:scale-100"
+
+        <div
+          role="group"
+          aria-label="Appearance theme"
+          className="grid grid-cols-3 gap-1 rounded-xl border border-border bg-raised p-1"
         >
-          {dark ? (
-            <Sun className="size-5 shrink-0" />
-          ) : (
-            <Moon className="size-5 shrink-0" />
-          )}
-          <span className="min-w-0 flex-1 truncate">
-            {dark ? 'Switch to light theme' : 'Switch to dark theme'}
-          </span>
-        </button>
+          {THEME_MODES.map((mode) => {
+            const isSelected = selectedTheme === mode.value
+
+            return (
+              <button
+                key={mode.value}
+                type="button"
+                aria-label={`${mode.label} theme${isSelected ? ', selected' : ''}`}
+                aria-pressed={isSelected}
+                onClick={() => setTheme(mode.value)}
+                className={cn(
+                  'relative flex min-h-11 min-w-0 items-center justify-center rounded-lg px-1.5 text-center text-meta font-medium outline-none transition-[background-color,color,transform,box-shadow] duration-state ease-out focus-visible:ring-2 focus-visible:ring-highlight focus-visible:ring-offset-2 focus-visible:ring-offset-raised active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100',
+                  isSelected
+                    ? 'bg-panel text-foreground ring-1 ring-border-strong'
+                    : 'text-ink-2 hover:bg-panel hover:text-foreground',
+                )}
+              >
+                <span className="truncate">{mode.label}</span>
+                {isSelected ? (
+                  <Check
+                    aria-hidden="true"
+                    className="absolute right-1 top-1 size-3 text-highlight"
+                  />
+                ) : null}
+              </button>
+            )
+          })}
+        </div>
       </div>
     </>
   )

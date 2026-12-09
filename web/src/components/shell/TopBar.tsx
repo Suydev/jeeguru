@@ -15,19 +15,19 @@ export interface TopBarProps {
  * Every destination lives in the sidebar / drawer (AppNavItems); nothing
  * else may move in here. No blur, no glass.
  *
- * The menu button gets a subtle ease-out press (scale) only — enough to
- * feel physically connected to the sidebar glide it triggers. Switches off
- * under reduced motion.
+ * The menu button gets a restrained physical press, visually tied to the
+ * sidebar glide / phone drawer it triggers. The bar stays solid and quiet:
+ * it is the frame, not a content surface.
  */
 export function TopBar({ onMenuClick }: TopBarProps) {
   return (
-    <header className="flex h-[52px] flex-none items-center gap-1 border-b border-border bg-panel px-2 sm:gap-1.5 sm:px-4 [&_button]:min-h-11 [&_button]:min-w-11">
+    <header className="flex h-[52px] flex-none items-center gap-1 border-b border-border bg-panel px-2 text-foreground sm:gap-1.5 sm:px-4 [&_button]:min-h-11 [&_button]:min-w-11">
       <Button
         variant="ghost"
         size="icon-sm"
         onClick={onMenuClick}
         aria-label="Navigation menu"
-        className="text-ink-2 transition-transform duration-state ease-out active:scale-90 motion-reduce:transition-none motion-reduce:active:scale-100"
+        className="text-ink-2 outline-none transition-[color,transform] duration-state ease-out hover:text-foreground focus-visible:ring-2 focus-visible:ring-highlight focus-visible:ring-offset-2 focus-visible:ring-offset-panel active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100"
         data-testid="topbar-menu"
       >
         <Menu />
