@@ -8,12 +8,55 @@ No hardcoded credentials, models, or URLs — everything from config.
 from __future__ import annotations
 
 import json
+import re
 import time
 from http.client import HTTPConnection, HTTPSConnection
 from typing import Iterator
 from urllib.parse import urlparse
 
 from ..base import LLMProvider, LLMProviderError
+
+
+_DATA_URL_RE = re.compile(r"^data:(image/[\w.+-]+);base64,(.+)$", re.S)
+
+
+def _convert_content(content):
+    """Internal content -> Anthropic content.
+
+    Plain strings pass through untouched. Content-part lists (the
+    internal shape the ask path builds when a student attaches images)
+    translate part by part: text parts stay text; ``image_url`` parts
+    become Anthropic image blocks — base64 source for data URLs, url
+    source for http(s) URLs.
+    """
+    if isinstance(content, str):
+        return content
+    if isinstance(content, list):
+        blocks: list[dict] = []
+        for part in content:
+            if not isinstance(part, dict):
+                continue
+            ptype = part.get("type")
+            if ptype == "text":
+                blocks.append({"type": "text",
+                               "text": str(part.get("text", ""))})
+            elif ptype == "image_url":
+                url = str((part.get("image_url") or {}).get("url", ""))
+                m = _DATA_URL_RE.match(url)
+                if m:
+                    blocks.append({
+                        "type": "image",
+                        "source": {"type": "base64",
+                                   "media_type": m.group(1),
+                                   "data": m.group(2)},
+                    })
+                elif url:
+                    blocks.append({
+                        "type": "image",
+                        "source": {"type": "url", "url": url},
+                    })
+        return blocks
+    return "" if content is None else str(content)
 
 
 def _split_system(messages: list[dict]) -> tuple[str, list[dict]]:
@@ -26,7 +69,7 @@ def _split_system(messages: list[dict]) -> tuple[str, list[dict]]:
             if text:
                 system.append(str(text))
         else:
-            out.append({"role": role, "content": text})
+            out.append({"role": role, "content": _convert_content(text)})
     return "\n\n".join(system).strip(), out
 
 
