@@ -15,6 +15,11 @@ import { Composer, type Mode, type Scope } from '@/components/shell/Composer'
 import { TopBar } from '@/components/shell/TopBar'
 import { AppSidebar } from '@/components/shell/AppSidebar'
 import { StatusPill } from '@/components/shell/StatusPill'
+import {
+  loadPinnedChats,
+  savePinnedChats,
+  togglePinnedChat,
+} from '@/lib/pinnedChats'
 import { statusBrief } from '@/lib/statusBrief'
 import { AnimatePresence } from 'motion/react'
 import type { AppNavKey } from '@/components/shell/AppNavItems'
@@ -412,6 +417,25 @@ function Shell() {
   // (debounced; the bridge watermarks what already went up).
   const authSnapshot = useAuthSnapshot()
   const signedIn = authSnapshot.status === 'signed-in'
+  // Sidebar pins (Suyash, 2026-12-10): a per-account on-device set of
+  // chat ids (lib/pinnedChats), keyed by the signed-in account so two
+  // accounts on one device never see each other's pins. The chats
+  // themselves come from the store above — the same list Past chats
+  // reads, one source of truth.
+  const pinAccountId = authSnapshot.session?.account.id ?? null
+  const [pinnedIds, setPinnedIds] = useState<string[]>(() =>
+    loadPinnedChats(pinAccountId),
+  )
+  useEffect(() => {
+    setPinnedIds(loadPinnedChats(pinAccountId))
+  }, [pinAccountId])
+  const togglePin = (id: string) => {
+    setPinnedIds((prev) => {
+      const next = togglePinnedChat(prev, id)
+      savePinnedChats(pinAccountId, next)
+      return next
+    })
+  }
   const chatSummaries = store.chats
   useEffect(() => {
     if (!signedIn) return
@@ -1234,6 +1258,11 @@ function Shell() {
     notebookCount: notebookCount || undefined,
     onOpenStats: openStats,
     onOpenSettings: openSettings,
+    chats: store.chats,
+    pinnedIds,
+    activeChatId: store.activeId,
+    onOpenChat: restoreChat,
+    onTogglePin: togglePin,
     active: activeNav,
   }
 

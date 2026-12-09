@@ -1,3 +1,9 @@
+// web/src/components/shell/AppNavDrawer.tsx
+import { GlassLayer } from '@/components/liquid-glass/glass-layer'
+import {
+  JG_BLUR,
+  JG_OPTICS_BAR,
+} from '@/components/liquid-glass-jeerag/preset'
 import {
   Sheet,
   SheetContent,
@@ -7,15 +13,20 @@ import {
 import { AppNavItems, type AppNavKey, type AppNavProps } from './AppNavItems'
 
 /**
- * Phone navigation (Suyash, 2026-12-09): the same list as the wide-screen
- * sidebar, as a left slide-in drawer over a scrim (the app's Sheet
- * primitive — Esc, scrim tap and focus handling included). Picking a
- * destination closes it. Lazy-loaded from the shell so the dialog primitive
- * stays out of the entry chunk, like every other panel.
+ * Phone navigation: the same shared list as the wide-screen sidebar, as a
+ * left slide-in drawer over a scrim (Esc, scrim tap, focus handling via
+ * the Sheet primitive). Picking a destination OR a chat closes it via
+ * onNavigate. Lazy-loaded from the shell.
  *
- * The panel slides its full width from the left, without its own fade, so it
- * reads as one physical surface. The shared Sheet primitive still owns focus,
- * Escape and scrim tap behaviour.
+ * Material (Suyash, 2026-12-10): the drawer follows the identical
+ * parent-child architecture as the desktop sidebar — SheetContent carries
+ * sidebar-scene (the per-mode background image); an inner div is the
+ * Liquid Glass host whose engine layer refracts that scene image (not
+ * the page behind the drawer, and not a frosted-blur panel — his
+ * ruling). Geometry (84vw / max-w-320px), scrim and focus behaviour
+ * are unchanged. The safe-area padding moves to the inner div so the
+ * glass covers the full SheetContent area and the content is
+ * correctly inset below the notch.
  */
 export default function AppNavDrawer({
   open,
@@ -30,16 +41,25 @@ export default function AppNavDrawer({
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent
         side="left"
-        className="w-[84vw] max-w-[320px] gap-0 bg-panel p-0 pt-[env(safe-area-inset-top)] data-starting-style:opacity-100 data-ending-style:opacity-100 data-[side=left]:data-starting-style:translate-x-[-100%] data-[side=left]:data-ending-style:translate-x-[-100%] lg:hidden"
+        className="sidebar-scene w-[84vw] max-w-[320px] overflow-hidden p-0 data-starting-style:opacity-100 data-ending-style:opacity-100 data-[side=left]:data-starting-style:translate-x-[-100%] data-[side=left]:data-ending-style:translate-x-[-100%] lg:hidden"
         data-testid="app-nav-drawer"
       >
-        <SheetHeader className="flex h-[52px] flex-none flex-row items-center gap-2.5 border-b border-border px-4 py-0">
-          <img src="/icons/icon.svg" alt="" className="size-7 rounded-md" />
-          <SheetTitle className="text-ui font-semibold tracking-tight">
-            jeerag
-          </SheetTitle>
-        </SheetHeader>
-        <AppNavItems {...nav} onNavigate={() => onOpenChange(false)} />
+        {/* The glass host is an inner child of sidebar-scene so the
+            engine refracts the scene image on the parent — the same
+            parent-child relationship the desktop sidebar uses. */}
+        <div
+          data-glass-host=""
+          className="sidebar-glass flex h-full flex-col pt-[env(safe-area-inset-top)]"
+        >
+          <GlassLayer material="tinted" tint={0.78} blur={JG_BLUR} optics={JG_OPTICS_BAR} />
+          <SheetHeader className="flex h-[52px] flex-none flex-row items-center gap-2.5 border-b border-border px-4 py-0">
+            <img src="/icons/icon.svg" alt="" className="size-7 rounded-md" />
+            <SheetTitle className="select-none text-ui font-semibold tracking-tight">
+              jeerag
+            </SheetTitle>
+          </SheetHeader>
+          <AppNavItems {...nav} onNavigate={() => onOpenChange(false)} />
+        </div>
       </SheetContent>
     </Sheet>
   )

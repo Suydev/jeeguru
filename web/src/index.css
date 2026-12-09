@@ -424,76 +424,6 @@ html.scenery {
   --cs-olive-text: #45400f;
   --cs-mark: rgba(176, 148, 32, 0.3);
 }
-/* The QIS player's host theme (the --q3-* palette). The vendored
-   player (web/src/vendor/qis) is built against a host-supplied palette
-   — surfaces, strokes, neutrals, one accent, semantic colours — and
-   jeerag never supplied it, so every var(--q3-*) resolved to nothing:
-   the question card had no background (the launch card's handwriting
-   showed through it), the player panel had no surface or border, and
-   the board floated on the plain app background. Values follow the
-   player's own board palette (--wb-* / --l5-board in its theme
-   blocks): dark is the frame's default, .light restates them. */
-.qis-frame {
-  --q3-surface-dimmest: #101216;
-  --q3-surface-dimmer: #171a21;
-  --q3-surface-dim: #1d2029;
-  --q3-surface-default: #252a38;
-  --q3-stroke-light: rgba(238, 240, 246, 0.1);
-  --q3-stroke-normal: rgba(238, 240, 246, 0.18);
-  --q3-stroke-dark: rgba(238, 240, 246, 0.3);
-  --q3-neutral-default: #eef0f6;
-  --q3-neutral-light: #a4abbd;
-  --q3-accent-normal: #ffc24d;
-  --q3-accent-light: rgba(255, 194, 77, 0.16);
-  --q3-green-normal: #6fdc9c;
-  --q3-green-light: rgba(111, 220, 156, 0.16);
-  --q3-success-normal: #6fdc9c;
-  --q3-success-light: rgba(111, 220, 156, 0.16);
-  --q3-danger-normal: #ff8a92;
-  --q3-danger-light: rgba(255, 138, 146, 0.16);
-  --q3-orange-normal: #ffb35c;
-  --q3-orange-light: rgba(255, 179, 92, 0.16);
-  --q3-sky-normal: #5fb0ff;
-  --q3-indigo-normal: #8f9bff;
-  --q3-violet-normal: #c08bff;
-  --q3-rose-normal: #ff7ad2;
-}
-.qis-frame.light {
-  --q3-surface-dimmest: #dfe3ee;
-  --q3-surface-dimmer: #e8ebf3;
-  --q3-surface-dim: #eef0f6;
-  --q3-surface-default: #fbfbfe;
-  --q3-stroke-light: rgba(32, 36, 58, 0.1);
-  --q3-stroke-normal: rgba(32, 36, 58, 0.18);
-  --q3-stroke-dark: rgba(32, 36, 58, 0.3);
-  --q3-neutral-default: #20243a;
-  --q3-neutral-light: #4b5563;
-  --q3-accent-normal: #a85d00;
-  --q3-accent-light: rgba(168, 93, 0, 0.14);
-  --q3-green-normal: #15793f;
-  --q3-green-light: rgba(21, 121, 63, 0.12);
-  --q3-success-normal: #15793f;
-  --q3-success-light: rgba(21, 121, 63, 0.12);
-  --q3-danger-normal: #d0303f;
-  --q3-danger-light: rgba(208, 48, 63, 0.12);
-  --q3-orange-normal: #b45309;
-  --q3-orange-light: rgba(180, 83, 9, 0.12);
-  --q3-sky-normal: #1565d8;
-  --q3-indigo-normal: #4f46e5;
-  --q3-violet-normal: #8636dc;
-  --q3-rose-normal: #c31c95;
-}
-/* The board's dot grid: the player themes it away (transparent), which
-   leaves the handwriting floating on a flat fill. A faint dot grid is
-   the whiteboard's own texture — the Quizrr board feel — kept very
-   quiet so the writing stays the loudest thing on the panel. */
-.qis-frame.dark .l5-modal {
-  --l5-dot: rgba(238, 240, 246, 0.055);
-}
-.qis-frame.light .l5-modal {
-  --l5-dot: rgba(32, 36, 58, 0.07);
-}
-
 .cs-dots {
   background-image: radial-gradient(var(--cs-dot) 1px, transparent 1.15px);
   background-size: 14px 14px;
@@ -1231,7 +1161,7 @@ html.lg-refract .glass-shape-bar {
    The kit's menu rows are a fixed 40px tall; jeerag's floor is 44px,
    and two-line rows (the composer menu's mode rows) must grow with
    their content. The kit item carries jeerag's data-slot hook. */
-[data-slot="dropdown-menu-item"] {
+[data-jg-menu-item] {
   height: auto;
   min-height: 44px;
 }
@@ -1301,4 +1231,51 @@ html.lg-refract .glass-shape-bar {
   .jg-switch-off-knob {
     animation: none;
   }
+}
+
+/* === Apple rebuild: sidebar scene (per-mode image behind the glass) ===
+   The scene sits on the OUTER container (aside / SheetContent); the
+   inner column is the Liquid Glass host whose engine layer refracts
+   it. background-position is LEFT top (integrator amendment): a
+   centred image would slide sideways on every frame of the sidebar's
+   width glide. background-color is the placeholder while the asset
+   loads. The panel material itself is the library engine (see
+   AppSidebar/AppNavDrawer) — no CSS panel material lives here, by
+   the owner's ruling that frosted-blur glassmorphism is not Liquid
+   Glass. */
+.sidebar-scene {
+  background-image: url('/assets/sidebar/scene-dark.webp');
+  background-size: cover;
+  background-position: left top;
+  background-repeat: no-repeat;
+  background-color: #030810;
+}
+.light .sidebar-scene {
+  background-image: url('/assets/sidebar/scene-light.webp');
+  background-size: cover;
+  background-position: left top;
+  background-repeat: no-repeat;
+  background-color: var(--bg-0);
+}
+.scenery .sidebar-scene {
+  background-image: url('/assets/sidebar/scene-premium.webp');
+  background-size: cover;
+  background-position: left top;
+  background-repeat: no-repeat;
+  background-color: #0d1535;
+}
+/* Stable gutter: the chats scroller's scrollbar never displaces rows. */
+.sidebar-chats-scroll {
+  scrollbar-gutter: stable;
+}
+/* Premium (scenery) is a LIGHT theme — dark text — but its scene is a
+   dark blue-hour image. The integrator remedy from the design note:
+   the scenery glass host carries the theme's own light surface colour
+   (--bg-1, a warm near-white), so the engine's tint resolves light
+   and the panel reads as light plum-frosted glass over the ridges,
+   keeping every row readable. It doubles as the solid fallback
+   colour if the engine is unavailable. Dark and Light need no such
+   rule: their scenes already match their text. */
+.scenery .sidebar-glass {
+  background-color: var(--bg-1);
 }

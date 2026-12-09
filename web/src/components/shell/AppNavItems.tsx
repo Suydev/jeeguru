@@ -1,12 +1,14 @@
+// web/src/components/shell/AppNavItems.tsx
 import {
   BarChart3,
-  BookMarked,
   BookCopy,
+  BookMarked,
   BookOpenCheck,
   CalendarDays,
   History,
   Layers,
   NotebookText,
+  Pin,
   Plus,
   Search,
   Settings,
@@ -14,8 +16,18 @@ import {
 import { useTheme } from 'next-themes'
 import type { ComponentType } from 'react'
 
-import { cn } from '@/lib/utils'
+import { GlassLayer } from '@/components/liquid-glass/glass-layer'
+import {
+  JG_BLUR,
+  JG_OPTICS_PILL,
+} from '@/components/liquid-glass-jeerag/preset'
 import { SegmentedControl } from '@/components/ui/segmented-control'
+import { cn } from '@/lib/utils'
+
+export interface ChatSummary {
+  id: string
+  title: string
+}
 
 export interface AppNavProps {
   onNewChat: () => void
@@ -32,6 +44,18 @@ export interface AppNavProps {
   notebookCount?: number
   onOpenStats: () => void
   onOpenSettings: () => void
+  /**
+   * Additive chats region (Suyash, 2026-12-10): the student's own chats,
+   * rendered as plain title rows inside the sidebar between the fixed
+   * destinations and the fixed footer. All five props are optional —
+   * when absent, the region shows a single quiet empty-state line.
+   * Most recent first; pinnedIds holds the ids currently pinned.
+   */
+  chats?: ReadonlyArray<ChatSummary>
+  pinnedIds?: ReadonlyArray<string>
+  activeChatId?: string | null
+  onOpenChat?: (id: string) => void
+  onTogglePin?: (id: string) => void
 }
 
 export type AppNavKey =
@@ -66,6 +90,23 @@ const THEME_MODES: { value: ThemeValue; label: string }[] = [
   { value: 'scenery', label: 'Premium' },
 ]
 
+/**
+ * The selected finish (Suyash, 2026-12-10: "Apple style means Liquid
+ * Glass"): the active row is a real Liquid Glass pill — the library
+ * engine's material at the calibrated preset — carrying a film of
+ * the accent at 10% ON the glass, so the row reads as TINTED GLASS.
+ * The accent rail and accent icon keep it identifiable without
+ * colour alone. Rendered as the row's first children; the row
+ * itself is the glass host. Only one nav row and one chat row can
+ * wear it at a time, so the engine cost stays at two small lenses.
+ */
+function SelectedGlass() {
+  // No tint film of its own: the engine reads the host row's own
+  // CSS background (bg-highlight/10) as the glass's surface colour,
+  // which is what makes the material itself read as tinted glass.
+  return <GlassLayer optics={JG_OPTICS_PILL} tint={0.35} blur={JG_BLUR} />
+}
+
 function CountBadge({ count, label }: { count: number; label: string }) {
   return (
     <span
@@ -78,15 +119,28 @@ function CountBadge({ count, label }: { count: number; label: string }) {
 }
 
 /**
- * The one navigation list (Suyash, 2026-12-09): every destination the old
- * stuffed top bar and phone More menu carried, in Quizrr's sidebar order —
- * create/search first, study destinations next, Settings and theme in the
- * footer. Shared verbatim by the wide-screen sidebar and the phone drawer
- * so the two can never drift apart.
+ * The one navigation list, shared verbatim by the desktop sidebar and the
+ * phone drawer. Three zones, stacked:
  *
- * Shell polish round: the old binary light/dark footer row is now a compact
- * three-mode segmented control for Dark / Light / Premium. It still drives
- * next-themes directly, so Settings and the shell cannot disagree.
+ *   1. DESTINATIONS — fixed, never scrolls: create/search pair, one
+ *      hairline, then the study destinations.
+ *   2. CHATS REGION — the only scroller, flex-1 min-h-0, between a pair
+ *      of hard hairlines. "Pinned" (hidden when empty) above "Chats",
+ *      both rendered as plain title rows on the Liquid Glass panel —
+ *      no icons, no cards, no badges. Stable scroll gutter.
+ *   3. FOOTER — fixed: Settings row + three-mode theme segmented control,
+ *      byte-identical in behaviour to the previous send.
+ *
+ * Material (Suyash, 2026-12-10): the sidebar panel is Liquid Glass over
+ * a per-mode scene image. Rows sit PLAIN on that material — no
+ * glass-on-glass. The selected finish (open chat or active nav row) is
+ * the primary-element tint: accent fill + leading rail + accent icon.
+ * aria-current is the semantic cue; the rail is the second visual cue.
+ *
+ * Pin affordance: a pinned chat's button shows at full strength (its state
+ * reads at rest); an unpinned chat's button is faintly visible at rest
+ * (opacity-25) and reaches full strength on hover/focus-within — touch
+ * and keyboard both reach it without hover-only discovery.
  */
 export function AppNavItems({
   active,
@@ -105,9 +159,14 @@ export function AppNavItems({
   notebookCount,
   onOpenStats,
   onOpenSettings,
+  chats,
+  pinnedIds,
+  activeChatId,
+  onOpenChat,
+  onTogglePin,
 }: AppNavProps & {
   active: AppNavKey
-  /** Drawer only: close after a destination is chosen. */
+  /** Drawer only: close after a destination or chat is chosen. */
   onNavigate?: () => void
 }) {
   const { theme, setTheme } = useTheme()
@@ -151,11 +210,20 @@ export function AppNavItems({
     { key: 'stats', label: 'Study stats', icon: BarChart3, action: onOpenStats },
   ]
 
+  const primaryRows = rows.slice(0, 2)
+  const studyRows = rows.slice(2)
+
+  const chatList = chats ?? []
+  const pinnedSet = new Set(pinnedIds ?? [])
+  const pinnedChats = chatList.filter((c) => pinnedSet.has(c.id))
+  const otherChats = chatList.filter((c) => !pinnedSet.has(c.id))
+  const hasAnyChats = chatList.length > 0
+
   const rowClass = (opts: { isActive: boolean; accent?: boolean }) =>
     cn(
-      'group flex min-h-11 w-full items-center gap-2.5 rounded-lg px-3 text-left text-ui outline-none transition-[background-color,color,transform,box-shadow] duration-state ease-out focus-visible:ring-2 focus-visible:ring-highlight focus-visible:ring-offset-2 focus-visible:ring-offset-panel active:scale-[0.985] motion-reduce:transition-none motion-reduce:active:scale-100',
+      'group relative flex min-h-11 w-full items-center gap-2.5 rounded-lg px-3 text-left text-ui outline-none transition-[background-color,color,transform,box-shadow] duration-state ease-out focus-visible:ring-2 focus-visible:ring-highlight focus-visible:ring-offset-2 focus-visible:ring-offset-panel active:scale-[0.985] motion-reduce:transition-none motion-reduce:active:scale-100',
       opts.isActive
-        ? 'bg-raised font-medium text-foreground ring-1 ring-border-strong'
+        ? 'bg-highlight/10 font-medium text-foreground'
         : opts.accent
           ? 'text-highlight hover:bg-raised hover:text-highlight-hover'
           : 'text-ink-2 hover:bg-raised hover:text-foreground',
@@ -165,10 +233,20 @@ export function AppNavItems({
     const Icon = row.icon
     const isActive = active === row.key
 
+    const iconClass = cn(
+      'size-5 shrink-0 transition-colors duration-state ease-out',
+      isActive
+        ? 'text-highlight'
+        : row.accent
+          ? 'text-highlight group-hover:text-highlight-hover'
+          : 'text-ink-3 group-hover:text-foreground',
+    )
+
     return (
       <button
         key={row.key}
         type="button"
+        data-glass-host={isActive ? '' : undefined}
         aria-current={isActive ? 'page' : undefined}
         onClick={() => {
           row.action()
@@ -176,7 +254,14 @@ export function AppNavItems({
         }}
         className={rowClass({ isActive, accent: row.accent })}
       >
-        <Icon className="size-5 shrink-0" />
+        {isActive ? <SelectedGlass /> : null}
+        {isActive ? (
+          <span
+            aria-hidden="true"
+            className="absolute left-0 top-1/2 h-5 w-0.5 -translate-y-1/2 rounded-r-full bg-highlight"
+          />
+        ) : null}
+        <Icon className={iconClass} />
         <span className="min-w-0 flex-1 truncate">{row.label}</span>
         {row.badge ? (
           <CountBadge count={row.badge} label={row.badgeLabel ?? ''} />
@@ -190,16 +275,150 @@ export function AppNavItems({
     )
   }
 
+  const renderChatRow = (chat: ChatSummary, isPinned: boolean) => {
+    const isOpen = activeChatId === chat.id
+
+    return (
+      <div key={chat.id} className="group relative">
+        <button
+          type="button"
+          data-glass-host={isOpen ? '' : undefined}
+          aria-current={isOpen ? 'page' : undefined}
+          onClick={() => {
+            onOpenChat?.(chat.id)
+            onNavigate?.()
+          }}
+          className={cn(
+            'relative flex min-h-11 w-full items-center rounded-lg pl-3 pr-10 text-left text-ui outline-none transition-[background-color,color,transform,box-shadow] duration-state ease-out focus-visible:ring-2 focus-visible:ring-highlight focus-visible:ring-offset-2 focus-visible:ring-offset-panel active:scale-[0.985] motion-reduce:transition-none motion-reduce:active:scale-100',
+            isOpen
+              ? 'bg-highlight/10 font-medium text-foreground'
+              : 'text-ink-2 hover:bg-raised hover:text-foreground',
+          )}
+        >
+          {isOpen ? <SelectedGlass /> : null}
+          {isOpen ? (
+            <span
+              aria-hidden="true"
+              className="absolute left-0 top-1/2 h-5 w-0.5 -translate-y-1/2 rounded-r-full bg-highlight"
+            />
+          ) : null}
+          <span className="min-w-0 flex-1 truncate">{chat.title}</span>
+        </button>
+
+        {onTogglePin ? (
+          <button
+            type="button"
+            aria-label={isPinned ? `Unpin ${chat.title}` : `Pin ${chat.title}`}
+            aria-pressed={isPinned}
+            onClick={() => onTogglePin(chat.id)}
+            className={cn(
+              'absolute right-1 top-1/2 flex size-8 -translate-y-1/2 items-center justify-center rounded-md outline-none transition-opacity duration-state ease-out focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-highlight focus-visible:ring-offset-2 focus-visible:ring-offset-panel motion-reduce:transition-none',
+              isPinned
+                ? 'text-highlight opacity-100 hover:text-highlight-hover'
+                : 'text-ink-3 opacity-25 hover:text-foreground group-hover:opacity-100 group-focus-within:opacity-100',
+            )}
+          >
+            <Pin
+              aria-hidden="true"
+              className={cn('size-3.5', isPinned && 'fill-current')}
+            />
+          </button>
+        ) : null}
+      </div>
+    )
+  }
+
+  const renderChatsRegion = () => {
+    if (!hasAnyChats) {
+      return (
+        <p className="px-3 py-2 text-meta text-ink-3">No chats yet</p>
+      )
+    }
+
+    return (
+      <>
+        {pinnedChats.length > 0 ? (
+          <div className="flex flex-col gap-0.5">
+            <h3
+              id="sidebar-chats-pinned"
+              className="px-3 pb-1 pt-1 text-meta font-semibold text-ink-3"
+            >
+              Pinned
+            </h3>
+            <div
+              role="group"
+              aria-labelledby="sidebar-chats-pinned"
+              className="flex flex-col gap-0.5"
+            >
+              {pinnedChats.map((c) => renderChatRow(c, true))}
+            </div>
+          </div>
+        ) : null}
+
+        {otherChats.length > 0 ? (
+          <div className="flex flex-col gap-0.5">
+            <h3
+              id="sidebar-chats-recent"
+              className={cn(
+                'px-3 pb-1 text-meta font-semibold text-ink-3',
+                pinnedChats.length > 0 ? 'pt-3' : 'pt-1',
+              )}
+            >
+              Chats
+            </h3>
+            <div
+              role="group"
+              aria-labelledby="sidebar-chats-recent"
+              className="flex flex-col gap-0.5"
+            >
+              {otherChats.map((c) => renderChatRow(c, false))}
+            </div>
+          </div>
+        ) : null}
+      </>
+    )
+  }
+
   return (
     <>
       <nav
         aria-label="App"
-        className="flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto p-2"
+        className="flex min-h-0 flex-1 flex-col"
       >
-        {rows.map(renderRow)}
+        {/* Zone 1 — DESTINATIONS. Fixed; never scrolls. */}
+        <div className="flex flex-none flex-col p-2">
+          <div className="flex flex-col gap-0.5">
+            {primaryRows.map(renderRow)}
+          </div>
+          <div aria-hidden="true" className="mx-3 my-1.5 h-px bg-border" />
+          <div className="flex flex-col gap-0.5">
+            {studyRows.map(renderRow)}
+          </div>
+        </div>
+
+        {/* Hard scroll-edge hairline below the destinations. Full-strength
+            at rest and during scroll — the shipped-iOS calibration requires
+            hard separation for a control-dense scrolling region. */}
+        <div aria-hidden="true" className="h-px flex-none bg-border" />
+
+        {/* Zone 2 — CHATS REGION. The only scroller. Stable gutter so
+            the scrollbar never displaces row content. */}
+        <div
+          data-testid="sidebar-chats"
+          className="sidebar-chats-scroll flex min-h-0 flex-1 flex-col overflow-y-auto py-2"
+        >
+          {renderChatsRegion()}
+        </div>
       </nav>
 
-      <div className="flex flex-none flex-col gap-2 border-t border-border p-2">
+      {/* Hard scroll-edge hairline above the footer. Together with the
+          one above, it frames the only scrolling surface in the sidebar. */}
+      <div aria-hidden="true" className="h-px flex-none bg-border" />
+
+      {/* Zone 3 — FOOTER. Fixed. Settings row + three-mode theme control.
+          Values (dark/light/scenery), labels (Dark/Light/Premium), one-tap
+          wiring and next-themes integration are byte-identical to send 2. */}
+      <div className="flex flex-none flex-col gap-2 p-2">
         {renderRow({
           key: 'settings',
           label: 'Settings',
