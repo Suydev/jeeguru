@@ -25,6 +25,7 @@ import { Button } from '@/components/ui/button'
 import { ListenButton } from '@/components/voice/ListenButton'
 import { SolutionRichText } from '@/components/solution/SolutionRichText'
 import { streamExplainPage } from '@/lib/api'
+import { stripExtractionDebris } from '@/lib/sourceText'
 import {
   Dialog,
   DialogClose,
@@ -385,7 +386,11 @@ function ViewerBody({
     return [...set].filter((n) => n > 0).sort((a, b) => a - b)
   }, [target])
 
-  const excerpt = target.excerpt?.trim() ?? ''
+  // The excerpt is raw passage text: strip the extraction debris (the
+  // notes author's name, channel links) like every other surface that
+  // shows page text. This one value feeds both the pinned excerpt box
+  // and the page bookmark, so both stay clean.
+  const excerpt = stripExtractionDebris(target.excerpt ?? '')
 
   /* ————— Explain this page: the agent explainer over the page store.
    * The teacher starts from this page's text and may pull neighbouring

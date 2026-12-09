@@ -87,4 +87,36 @@ assert.ok(
   'the fallback must not keep a second sources surface',
 )
 
+// 4) The page viewer's pinned excerpt: opening a page from a citation
+//    capsule shows the cited passage under the scan ("Look for this on
+//    the page"). That excerpt is the same raw passage text, and the
+//    viewer used to render it unstripped — the author's name and the
+//    channel links printed inside the viewer. The viewer now derives
+//    its one excerpt value through the shared strip; that value feeds
+//    both the excerpt box and the page bookmark.
+const viewer = readFileSync(
+  new URL('../src/components/shell/PageViewer.tsx', import.meta.url),
+  'utf8',
+)
+assert.ok(
+  viewer.includes("from '@/lib/sourceText'") &&
+    viewer.includes('stripExtractionDebris'),
+  'PageViewer must use the shared strip helper',
+)
+assert.ok(
+  viewer.includes('stripExtractionDebris(target.excerpt ??'),
+  'PageViewer must strip the excerpt where it is derived',
+)
+assert.ok(
+  !viewer.includes('target.excerpt?.trim()'),
+  'PageViewer must not keep the raw unstripped excerpt derivation',
+)
+const viewerExcerpt = stripExtractionDebris(rawPassage)
+assert.ok(!/ambarish/i.test(viewerExcerpt), viewerExcerpt)
+assert.ok(!/youtube/i.test(viewerExcerpt), viewerExcerpt)
+assert.ok(
+  viewerExcerpt.includes('friction force acts opposite to motion'),
+  viewerExcerpt,
+)
+
 console.log('source_text_test: ok')
