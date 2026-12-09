@@ -2078,10 +2078,14 @@ class Handler(BaseHTTPRequestHandler):
         """POST /api/solution-walk — Interactive Solution walk for one answer.
 
         Body: {question, answer, passages?, scope?}. The walk is a second
-        pass over the answer's own evidence — see jeerag.walk. Status codes
-        carry the honest states the frontend parses: 400 for a malformed
+        pass over the answer's own evidence — see jeerag.walk. The reply
+        is an SSE stream, like /api/chat: `status` events carry the real
+        generation stage in plain words while the walk is built, then a
+        `walk` event carries the walk, or an `error` event explains the
+        failure. Pre-stream states stay plain JSON: 400 for a malformed
         request, 501 when no teacher is configured (walks unsupported on
-        this server), 502 when generation itself failed.
+        this server). Generation failures arrive inside the stream, so
+        the student always sees the stages that did happen first.
         """
         _metrics_inc("requests_total")
         from . import walk as walk_mod
@@ -2101,29 +2105,55 @@ class Handler(BaseHTTPRequestHandler):
         if byo_cfg:
             cfg = {**cfg, "_byo": byo_cfg, "llm_base_url": byo_cfg["base_url"],
                    "llm_model": byo_cfg["model"], "llm_api_key": "<browser-only>"}
-        try:
-            self._json(walk_mod.walk_for_request(body, cfg))
-        except ValueError as e:
+        # Pre-stream validation, so the honest non-stream states keep
+        # their status codes: a malformed request is a 400 and a server
+        # with no teacher configured is a 501, exactly as before.
+        question = str(body.get("question") or "").strip()
+        answer = str(body.get("answer") or "").strip()
+        if not question or not answer:
             _metrics_inc("requests_errors")
-            self._json({"error": str(e)}, 400)
-        except RuntimeError as e:
-            _metrics_inc("requests_errors")
-            msg = str(e)
-            if msg == "no_llm":
-                # 501: the frontend reads this as "this server does not
-                # generate walks", not as a failure to retry.
+            self._json({"error": "question and answer are required"}, 400)
+            return
+        if not byo_cfg:
+            from . import llm as _llm
+            if not _llm.configured(cfg):
+                _metrics_inc("requests_errors")
                 self._json(
                     {"error": "No teacher is configured, so step-by-step "
                               "walks cannot be generated."}, 501)
-            else:
-                out = {"error": msg}
-                # The real provider error, when generation preserved it:
-                # the client records it in the device error log; the
-                # student-facing line above stays as it is.
-                detail = getattr(e, "detail", None)
-                if detail and detail != msg:
-                    out["detail"] = detail
-                self._json(out, 502)
+                return
+        self.send_response(200)
+        self.send_header("Content-Type", "text/event-stream")
+        self.send_header("Cache-Control", "no-cache")
+        self.end_headers()
+
+        def send(ev, data):
+            try:
+                self.wfile.write(sse(ev, data))
+                self.wfile.flush()
+            except (BrokenPipeError, ConnectionResetError):
+                raise SystemExit
+
+        def progress(stage, message):
+            send("status", {"stage": stage, "message": message})
+
+        try:
+            result = walk_mod.walk_for_request(body, cfg, on_stage=progress)
+            send("walk", result)
+        except ValueError as e:
+            _metrics_inc("requests_errors")
+            send("error", {"message": str(e)})
+        except RuntimeError as e:
+            _metrics_inc("requests_errors")
+            out = {"message": str(e)}
+            # The real provider error, when generation preserved it:
+            # the client records it in the device error log; the
+            # student-facing line above stays as it is.
+            detail = getattr(e, "detail", None)
+            if detail and detail != str(e):
+                out["detail"] = detail
+            send("error", out)
+        send("done", {})
 
     def concept_card_route(self, body):
         """POST /api/pyq/concept-card — AI Revise Concept card for one PYQ.

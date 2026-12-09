@@ -8,8 +8,12 @@ from jeerag import llm, walk  # noqa: E402
 from jeerag.llm.providers.openai_compat import OpenAICompatibleProvider  # noqa: E402
 
 PASSAGES = [{'file': 'N.pdf', 'page': i, 'text': 'x' * 2000} for i in range(1, 11)]
-TWO = {'steps': [{'id': 's1', 'lines': [{'role': 'given', 'text': 'a'}]},
-                 {'id': 's2', 'lines': [{'role': 'derivation', 'text': 'b'}]}]}
+_GATE = {'id': 'g', 'type': 'your-turn', 'prompt': 'Pick one?',
+         'options': ['a', 'b'], 'correctIndex': 0}
+TWO = {'reading': {'lines': [{'id': 'r1', 'role': 'given', 'text': 'given data'},
+                             {'id': 'r2', 'role': 'find', 'text': 'find this'}]},
+       'steps': [{'id': 's1', 'lines': [{'role': 'given', 'text': 'a'}], 'gate': dict(_GATE, id='g1')},
+                 {'id': 's2', 'lines': [{'role': 'derivation', 'text': 'b'}], 'gate': dict(_GATE, id='g2')}]}
 ONE = {'steps': [{'id': 's1', 'lines': [{'role': 'given', 'text': 'a'}]}]}
 
 
@@ -23,6 +27,10 @@ class GenerateBudgetTests(unittest.TestCase):
         llm.configured, llm.complete = self._c, self._k
 
     def test_retry_once_with_reduced_prompt(self):
+        # Chunked generation: part 1's first attempt fails, its own
+        # diet-plan retry (smaller prompt, same chunk cap) succeeds,
+        # then part 2 completes the walk. The retry is per chunk now —
+        # a failed chunk never re-runs a whole-lesson generation.
         calls = []
         def fake(messages, cfg=None, max_tokens=None):
             calls.append((len(messages[1]['content']), max_tokens, cfg))
@@ -30,10 +38,10 @@ class GenerateBudgetTests(unittest.TestCase):
             return json.dumps(TWO)
         llm.complete = fake
         w = walk.generate_walk('budget q retry', 'ans', PASSAGES, [], cfg={'llm_max_tokens': 6144})
-        self.assertEqual(len(w['steps']), 2)
-        self.assertEqual(len(calls), 2)
+        self.assertEqual(len(w['steps']), 4)
+        self.assertEqual(len(calls), 3)
         self.assertLess(calls[1][0], calls[0][0])
-        self.assertEqual((calls[0][1], calls[1][1]), (6144, 4096))
+        self.assertEqual((calls[0][1], calls[1][1], calls[2][1]), (1800, 1800, 4096))
         for _, _, cfg in calls:
             self.assertEqual(cfg['llm_retries'], 0)
             self.assertTrue(cfg['llm_no_complete_fallback'])
@@ -46,7 +54,9 @@ class GenerateBudgetTests(unittest.TestCase):
         with self.assertRaises(RuntimeError) as cm:
             walk.generate_walk('budget q fail', 'ans', PASSAGES, [], cfg={})
         self.assertEqual(str(cm.exception), 'The walk could not be generated this time.')
-        self.assertEqual(len(calls), 2)
+        # chunked tries part 1 on both plans (2 calls), then each
+        # single-call strategy once (2 more) — all inside the budget.
+        self.assertEqual(len(calls), 4)
 
     def test_single_step_is_not_salvaged(self):
         llm.complete = lambda messages, cfg=None, max_tokens=None: json.dumps(ONE)
@@ -75,7 +85,8 @@ class GenerateBudgetTests(unittest.TestCase):
         llm.reset_manager = lambda: resets.append(1)
         llm.complete = lambda messages, cfg=None, max_tokens=None: json.dumps(TWO)
         walk.generate_walk('budget q reset singleton', 'ans', PASSAGES, [], cfg={'llm_max_tokens': 6144})
-        self.assertEqual(resets, [1])
+        # one reset per generation call; chunked generation makes two
+        self.assertEqual(resets, [1, 1])
 
 
 class _H(BaseHTTPRequestHandler):

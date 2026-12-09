@@ -34,9 +34,15 @@ CREATE VIRTUAL TABLE chunks USING fts5(
 """
 PRODUCTION_INDEX = Path(config.load()["data_dir"]) / "index.db"
 TWO_STEPS = {
+    "reading": {"lines": [{"id": "r1", "role": "given", "text": "given data"},
+                          {"id": "r2", "role": "find", "text": "find this"}]},
     "steps": [
-        {"id": "s1", "lines": [{"role": "given", "text": "a"}]},
-        {"id": "s2", "lines": [{"role": "derivation", "text": "b"}]},
+        {"id": "s1", "lines": [{"role": "given", "text": "a"}],
+         "gate": {"id": "g1", "type": "your-turn", "prompt": "Pick one?",
+                  "options": ["a", "b"], "correctIndex": 0}},
+        {"id": "s2", "lines": [{"role": "derivation", "text": "b"}],
+         "gate": {"id": "g2", "type": "your-turn", "prompt": "Pick one?",
+                  "options": ["a", "b"], "correctIndex": 0}},
     ]
 }
 PASSAGES = [{"file": "N.pdf", "page": 1, "text": "evidence"}]
@@ -226,7 +232,9 @@ class P4WalkDeadlineTests(unittest.TestCase):
             )
         self.assertEqual(
             str(raised.exception), "The walk could not be generated this time.")
-        self.assertEqual(calls, [6144])
+        # One chunk-1 attempt at the chunk cap; the spent budget
+        # suppresses its diet retry and every later strategy (P4).
+        self.assertEqual(calls, [1800])
 
     def test_reduced_retry_runs_when_budget_remains(self):
         now = [200.0]
@@ -245,8 +253,11 @@ class P4WalkDeadlineTests(unittest.TestCase):
             "audit deadline remains", "answer", PASSAGES, [],
             cfg={"llm_walk_total_budget": 10},
         )
-        self.assertEqual(len(result["steps"]), 2)
-        self.assertEqual(calls, [6144, 4096])
+        # Chunked: part 1 fails, its diet retry runs while budget
+        # remains and succeeds, part 2 completes the walk (the stub
+        # answers both parts with the same two-step payload).
+        self.assertEqual(len(result["steps"]), 4)
+        self.assertEqual(calls, [1800, 1800, 4096])
 
 
 if __name__ == "__main__":

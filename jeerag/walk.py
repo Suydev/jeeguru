@@ -20,15 +20,30 @@ _cache=collections.OrderedDict()
 _lock=threading.Lock()
 _CITE_RE=re.compile(r'[(]([^()]+[.]pdf)[ ]*,[ ]*p[.][ ]*([0-9]{1,4})[)]',re.I)
 
-WALK_SYSTEM_PROMPT='''Build a live JEE Interactive Solution from only the supplied answer and notes. Return one JSON object, no prose or fences.
-Top level: totalSteps, opening {intro,introHi?}, steps, keyPoints, keyPointsHi?, insight, insightHi?, notes {answer,method,keyFormula,keyPoints}, ending {confidencePrompt,nextQuestion?}, alternateSolutions? [{id,label}].
-Each step: {id,title,titleHi?,lines,diagram?,stuck?,gate?}. Each line: {id,role,text?,textHi?,tex?,narration?,narrationHi?,referBackLineId?}; role is exactly one of given, find, derivation, correct, wrong, key-point. tex is raw TeX without dollar signs or citations; narration is what the teacher says while that line is written.
+_WALK_SHAPE='''Each step: {id,title,titleHi?,lines,diagram?,stuck?,gate?}. Each line: {id,role,text?,textHi?,tex?,narration?,narrationHi?,referBackLineId?}; role is exactly one of given, find, derivation, correct, wrong, key-point. tex is raw TeX without dollar signs or citations; narration is what the teacher says while that line is written.
 The board is continuous: each step appends only its new lines. Cite notes inside line text as (file.pdf, p.N), using only the supplied excerpts.
 diagram may name only a file and page from DIAGRAMS AVAILABLE; omit it rather than guess.
 stuck is {lineId,title,titleHi?,body,bodyHi?}: a detour named for that step, tied to a real line in it, with a shorter simpler explanation from the same evidence.
 gate (at most one per step) is either {id,type:"your-turn",prompt,promptHi?,options,optionsHi?,correctIndex,hint?,hintHi?,wrongExplanation?,wrongExplanationHi?,correctExplanation?,correctExplanationHi?} with 2 to 5 full-row options and a valid 0-based correctIndex (hint is spoken only, never reveal the answer in it), or {id,type:"check-in",prompt,promptHi?} which collects feedback and must not reteach.
+HARD REQUIREMENT — choice questions: the walk MUST contain your-turn gates: at least one inside the first three steps, and at least one per three steps overall, never fewer than two in the whole walk. Check-in gates do not count toward this. A walk that breaks this is rejected and regenerated.
+HARD REQUIREMENT — reading section: before the steps, a reading section that reads the question like a teacher: its lines extract every given value/condition (role given), state what must be found (role find), and, when a diagram is available, one line (role derivation) explaining what the diagram shows.
+alternateSolutions? is [{id,label,steps}] — include ONE alternate only when the supplied answer genuinely supports a second, different method; label names that method (e.g. "Using energy conservation"); steps use the same step shape and are shorter than the main walk. Omit it otherwise.
 If STUDENT ATTEMPT is present, personalise the opening and derive that trap on the board; if it is (none), never claim what the student marked.
 English is required; Roman-script Hinglish fields are optional and omitted rather than weakly translated. The last step boxes the answer (role correct) and ends with key-point lines. Notes must use the same answer and method. Never invent a next question.'''
+
+WALK_SYSTEM_PROMPT='''Build a live JEE Interactive Solution from only the supplied answer and notes. Return one JSON object, no prose or fences.
+Top level: totalSteps, opening {intro,introHi?}, reading {lines,diagram?}, steps, keyPoints, keyPointsHi?, insight, insightHi?, notes {answer,method,keyFormula,keyPoints}, ending {confidencePrompt,nextQuestion?}, alternateSolutions?.
+''' + _WALK_SHAPE
+
+WALK_CHUNK1_PROMPT='''Build PART 1 of a live JEE Interactive Solution from only the supplied answer and notes. Return one JSON object, no prose or fences.
+Top level: opening {intro,introHi?}, reading {lines,diagram?}, steps, plan.
+steps holds ONLY the first 2 steps of the walk (3 at most), complete with their gates and detours; plan is the list of the remaining step titles, in order, so part 2 can continue exactly where this part stops.
+''' + _WALK_SHAPE
+
+WALK_CHUNK2_PROMPT='''Build PART 2 of a live JEE Interactive Solution from only the supplied answer and notes. The opening, the reading section and the first steps are already written on the board (supplied below as ALREADY WRITTEN); continue from the plan without repeating them. Return one JSON object, no prose or fences.
+Top level: steps, keyPoints, keyPointsHi?, insight, insightHi?, notes {answer,method,keyFormula,keyPoints}, ending {confidencePrompt,nextQuestion?}, alternateSolutions?.
+steps holds the REMAINING steps only, continuing the plan, with step ids that do not collide with the ones already written.
+''' + _WALK_SHAPE
 
 def _s(v): return v.strip() if isinstance(v,str) and v.strip() else None
 def _sl(v,n=12): return [x.strip() for x in v if isinstance(x,str) and x.strip()][:n] if isinstance(v,list) else []
@@ -95,24 +110,27 @@ def _page_pair(item):
     try: return (str(item['file']),int(item['page']))
     except (KeyError,TypeError,ValueError): return None
 
-def build_walk_messages(question,answer,passages,diagrams,cfg,attempt=None,student_context=None,
-                        passage_limit=8,passage_chars=800,answer_chars=4500):
-    """Prompt diet (D): top passage_limit passages, passage_chars each, answer_chars of the answer.
-    DIAGRAMS AVAILABLE lists only pages that are actually in the sent passages."""
+def _language_note(cfg):
+    """English-first generation (the walk study's prompt diet): the walk is
+    generated in English unless the student chose Hinglish, in which case
+    the bilingual fields are produced as before. The player falls back to
+    English wherever a Hinglish field is absent, so an English-only walk
+    still plays in both languages — with English words."""
+    if str((cfg or {}).get('walk_language') or 'en')=='hi': return ''
+    return ('\nWrite English only: omit every Hinglish (*Hi) field. The '
+            'student hears the English narration for both language choices.')
+
+def _notes_block(passages,diagrams,passage_limit,passage_chars):
     passages=[p for p in list(passages or [])[:passage_limit] if _page_pair(p)]
     notes='\n\n---\n\n'.join('['+str(p['file'])+' | p.'+str(p['page'])+']\n'+str(p.get('text',''))[:passage_chars] for p in passages)
     allowed={_page_pair(p) for p in passages}
     diagrams=[d for d in (diagrams or []) if _page_pair(d) in allowed]
     figs='\n'.join(str(d['file'])+' p.'+str(d['page']) for d in diagrams) or '(none)'
-    a=_attempt(attempt)
-    context=student_context if isinstance(student_context,dict) else {}
-    nextq=_s(context.get('nextQuestion'))
-    safe={'nextQuestion':nextq[:500]} if nextq else {}
-    user=('QUESTION: '+question+'\n\nANSWER TO TEACH (do not contradict it):\n'+answer[:answer_chars]+
-          '\n\nSTUDENT ATTEMPT: '+(json.dumps(a) if a else '(none)')+
-          '\nSTUDENT CONTEXT: '+(json.dumps(safe) if safe else '(none)')+
-          '\n\nNOTES EXCERPTS:\n'+notes+'\n\nDIAGRAMS AVAILABLE:\n'+figs+'\n\nProduce the walk JSON now.')
-    system=str(cfg.get('llm_walk_prompt') or '').strip() or WALK_SYSTEM_PROMPT
+    return notes,figs
+
+def _system_for(cfg,system_prompt):
+    system=(system_prompt or str(cfg.get('llm_walk_prompt') or '').strip()
+            or WALK_SYSTEM_PROMPT)
     # This step offers the model no tools. An agent-tuned model can still
     # answer a no-tools step with a native tool call (finish_reason=
     # tool_calls, empty content) — the teach step failed exactly that way
@@ -122,7 +140,44 @@ def build_walk_messages(question,answer,passages,diagrams,cfg,attempt=None,stude
     system+=("\n\nIMPORTANT: In this step you have NO tools available. Do not "
              "call any tool. Write the complete walk directly as your reply "
              "text.")
-    return [{'role':'system','content':system},{'role':'user','content':user}]
+    return system+_language_note(cfg)
+
+def build_walk_messages(question,answer,passages,diagrams,cfg,attempt=None,student_context=None,
+                        passage_limit=8,passage_chars=800,answer_chars=4500,
+                        system_prompt=None,complaint=None):
+    """Prompt diet (D): top passage_limit passages, passage_chars each, answer_chars of the answer.
+    DIAGRAMS AVAILABLE lists only pages that are actually in the sent passages."""
+    notes,figs=_notes_block(passages,diagrams,passage_limit,passage_chars)
+    a=_attempt(attempt)
+    context=student_context if isinstance(student_context,dict) else {}
+    nextq=_s(context.get('nextQuestion'))
+    safe={'nextQuestion':nextq[:500]} if nextq else {}
+    user=('QUESTION: '+question+'\n\nANSWER TO TEACH (do not contradict it):\n'+answer[:answer_chars]+
+          '\n\nSTUDENT ATTEMPT: '+(json.dumps(a) if a else '(none)')+
+          '\nSTUDENT CONTEXT: '+(json.dumps(safe) if safe else '(none)')+
+          '\n\nNOTES EXCERPTS:\n'+notes+'\n\nDIAGRAMS AVAILABLE:\n'+figs+'\n\nProduce the walk JSON now.')
+    if complaint: user+='\n\n'+complaint
+    return [{'role':'system','content':_system_for(cfg,system_prompt)},{'role':'user','content':user}]
+
+def build_chunk2_messages(question,answer,passages,diagrams,cfg,written,plan,
+                          passage_limit=8,passage_chars=800,answer_chars=4500,
+                          complaint=None):
+    """Part 2's prompt: the same evidence, plus what part 1 already put on
+    the board (step titles + line ids, compact) and the plan to continue."""
+    notes,figs=_notes_block(passages,diagrams,passage_limit,passage_chars)
+    done=[]
+    for step in written or []:
+        ids=', '.join(line['id'] for line in step.get('lines',[]))
+        done.append(f"- step {step.get('id')}: {step.get('title') or ''} [lines: {ids}]")
+    user=('QUESTION: '+question+'\n\nANSWER TO TEACH (do not contradict it):\n'+answer[:answer_chars]+
+          '\n\nALREADY WRITTEN (do not repeat these steps or reuse their ids):\n'+
+          ('\n'.join(done) or '(nothing)')+
+          '\n\nPLAN (continue with these steps, in order):\n'+
+          ('\n'.join('- '+str(t) for t in (plan or [])) or '(finish the solution)')+
+          '\n\nNOTES EXCERPTS:\n'+notes+'\n\nDIAGRAMS AVAILABLE:\n'+figs+
+          '\n\nProduce the part 2 JSON now.')
+    if complaint: user+='\n\n'+complaint
+    return [{'role':'system','content':_system_for(cfg,WALK_CHUNK2_PROMPT)},{'role':'user','content':user}]
 
 def _diagram_index(items):
     out={}
@@ -219,6 +274,20 @@ def _clean_steps(raw,diagrams):
                 line.pop('referBackLineId',None)
     return out,cited
 
+def _clean_reading(raw,diagrams):
+    """The reading section: lines the teacher writes while reading the
+    question aloud — the given data extracted, the find target, and a
+    diagram explanation when a real diagram exists. Cleaned with the
+    same honesty rules as step lines (a diagram is only ever a real
+    notes page)."""
+    if not isinstance(raw,dict): return None
+    lines,cited=_clean_lines(raw.get('lines'),'r')
+    if not lines: return None
+    out={'lines':lines}
+    fig=_pick_diagram(raw.get('diagram'),_diagram_index(diagrams))
+    if fig: out['diagram']=fig
+    return out
+
 def _evidence(cited,passages):
     real=[]
     for p in passages:
@@ -253,6 +322,8 @@ def normalise_walk(raw,question,passages,diagrams,walk_id,attempt=None):
     walk={'schemaVersion':2,'walkId':walk_id,'question':question,'opening':opening,'steps':steps,
           'keyPoints':keypoints,'insight':insight,'evidence':evidence,'notes':notes,
           'ending':{'confidencePrompt':'How sure are you now?'}}
+    reading=_clean_reading(data.get('reading'),diagrams)
+    if reading: walk['reading']=reading
     if _s(data.get('insightHi')): walk['insightHi']=_s(data['insightHi'])
     if _sl(data.get('keyPointsHi'),8): walk['keyPointsHi']=_sl(data['keyPointsHi'],8)
     ending=data.get('ending') if isinstance(data.get('ending'),dict) else {}
@@ -261,7 +332,13 @@ def normalise_walk(raw,question,passages,diagrams,walk_id,attempt=None):
     alts=[]
     for x in (data.get('alternateSolutions') if isinstance(data.get('alternateSolutions'),list) else []):
         if isinstance(x,dict) and _s(x.get('label')):
-            alts.append({'id':_s(x.get('id')) or f'alt-{len(alts)+1}','label':_s(x['label'])})
+            alt={'id':_s(x.get('id')) or f'alt-{len(alts)+1}','label':_s(x['label'])}
+            # An alternate the player can actually open carries its own
+            # steps (cleaned like the main walk's); a label alone stays a
+            # label — the chooser offers only alternates with steps.
+            alt_steps,_=_clean_steps(x.get('steps'),diagrams)
+            if alt_steps: alt['steps']=alt_steps
+            alts.append(alt)
     if alts: walk['alternateSolutions']=alts[:3]
     return walk
 
@@ -335,14 +412,175 @@ def _walk_complete(llm,messages,cfg,max_tokens):
         reset=getattr(llm,'reset_manager',None)
         if reset: reset()
 
-def _walk_attempt(llm,question,answer,passages,diagrams,cfg,walk_id,attempt,student_context,plan,max_tokens):
+def _required_gates(n_steps):
+    """The gate quota (walk study §3c): at least ceil(steps/3) your-turn
+    gates, never fewer than 2. Check-ins never count."""
+    return max(2,-(-int(n_steps)//3))
+
+def _violations(walk):
+    """Why this walk may not be shown yet, in the model's own complaint
+    language. Empty list = the walk keeps both guarantees: enough
+    your-turn choice questions (one early), and a reading section that
+    writes the givens and the find target on the board."""
+    out=[]
+    steps=walk.get('steps') or []
+    yt=[i for i,s in enumerate(steps) if (s.get('gate') or {}).get('type')=='your-turn']
+    need=_required_gates(len(steps))
+    if len(yt)<need:
+        out.append(f'it has {len(yt)} your-turn choice question(s); at least {need} are required for {len(steps)} steps')
+    if yt and yt[0]>2:
+        out.append('its first your-turn choice question is after step 3; one must be inside the first three steps')
+    roles={line.get('role') for line in (walk.get('reading') or {}).get('lines',[])}
+    if 'given' not in roles or 'find' not in roles:
+        out.append('its reading section does not write both the given data (role given) and the find target (role find) on the board')
+    return out
+
+def _norm_text(text):
+    return re.sub(r'\s+',' ',re.sub(r'[^a-z0-9]+',' ',str(text or '').lower())).strip()
+
+def _fallback_gate(steps,options,correct_text):
+    """One deterministic your-turn gate built from the question's REAL
+    options (the bank's, supplied with the request — never invented):
+    the final check of the walk, hosted by the second step (the first
+    when there is only one). False when the data cannot support it."""
+    opts=[str(o).strip() for o in (options or []) if isinstance(o,str) and o.strip()][:5]
+    if len(opts)<2 or not correct_text: return False
+    target=_norm_text(correct_text)
+    idx=next((i for i,o in enumerate(opts) if _norm_text(o)==target),None)
+    if idx is None:
+        idx=next((i for i,o in enumerate(opts) if target and (target in _norm_text(o) or _norm_text(o) in target)),None)
+    if idx is None: return False
+    host=steps[1] if len(steps)>1 else steps[0]
+    if host.get('gate'): return False
+    host['gate']={'id':host['id']+'-gate','type':'your-turn',
+                  'prompt':'Final check — which of these is the correct answer to this question?',
+                  'options':opts,'correctIndex':idx,
+                  'correctExplanation':'That is the answer the solution reached.',
+                  'wrongExplanation':'That does not match the answer the solution reached. Look at the last step once more.'}
+    return True
+
+def _fallback_reading(walk):
+    """A reading section assembled from the question itself (supplied
+    data, not invention): its clauses become the given lines, its last
+    clause the find line. False when the question cannot support it."""
+    text=re.sub(r'\s+',' ',str(walk.get('question') or '')).strip()
+    clauses=[c.strip() for c in re.findall(r'[^.;?]+[.;?]?',text) if c.strip()]
+    if len(clauses)<2: return False
+    lines=[]
+    for i,clause in enumerate(clauses[:-1][:4]):
+        lines.append({'id':f'r-l{i+1}','role':'given','text':clause[:220],'narration':clause[:220]})
+    lines.append({'id':f'r-l{len(lines)+1}','role':'find','text':clauses[-1][:220],'narration':clauses[-1][:220]})
+    reading={'lines':lines}
+    for step in walk.get('steps') or []:
+        if step.get('diagram'): reading['diagram']=step['diagram']; break
+    walk['reading']=reading
+    return True
+
+def _apply_fallbacks(walk,options,correct_text):
+    """The deterministic last resorts, in order. Returns the walk when
+    the guarantees now hold, else None (the caller fails honestly)."""
+    if not _violations(walk): return walk
+    steps=walk.get('steps') or []
+    _fallback_gate(steps,options,correct_text)
+    roles={line.get('role') for line in (walk.get('reading') or {}).get('lines',[])}
+    if 'given' not in roles or 'find' not in roles: _fallback_reading(walk)
+    return None if _violations(walk) else walk
+
+def _personalise(walk,attempt):
+    """Serve-time attempt echo for a shared walk: the stored walk is
+    attempt-free; the opening echo is recomputed for THIS student."""
+    w=json.loads(json.dumps(walk))
+    safe=_attempt(attempt); echo=_attempt_echo(safe)
+    if echo: w['opening']['attemptEcho']=echo; w['opening']['attempt']=safe
+    else:
+        w['opening'].pop('attemptEcho',None); w['opening'].pop('attempt',None)
+    return w
+
+def _shared_get(key):
+    try:
+        import walk_cache
+        hit=walk_cache.get(key)
+        return hit if isinstance(hit,dict) and hit.get('steps') else None
+    except Exception:
+        return None
+
+def _shared_put(key,walk):
+    try:
+        import walk_cache
+        w=json.loads(json.dumps(walk))
+        w['opening'].pop('attempt',None); w['opening'].pop('attemptEcho',None)
+        walk_cache.put(key,w)
+    except Exception:
+        pass
+
+def _walk_attempt(llm,question,answer,passages,diagrams,cfg,walk_id,attempt,student_context,plan,max_tokens,complaint=None):
     passage_limit,passage_chars,answer_chars=plan
     messages=build_walk_messages(question,answer,passages,diagrams,cfg,attempt,student_context,
-                                 passage_limit=passage_limit,passage_chars=passage_chars,answer_chars=answer_chars)
+                                 passage_limit=passage_limit,passage_chars=passage_chars,answer_chars=answer_chars,
+                                 complaint=complaint)
     raw=_walk_complete(llm,messages,cfg,max_tokens)
     parsed=_loads(raw)
     if parsed is None: raise _Unreadable('unreadable walk output')
     return _finish_walk(parsed,question,passages,diagrams,walk_id,attempt)
+
+def _chunk_tokens(cfg,key,default):
+    try: return int(cfg.get(key) or default)
+    except (TypeError,ValueError): return default
+
+def _generate_chunked(llm,question,answer,passages,diagrams,cfg,walk_id,attempt,student_context,complaint,on_stage,deadline=None):
+    """Two-call generation (walk study §3a): part 1 is the board-ready
+    chunk — opening, reading section, first steps with their gates —
+    capped small so the board can start; part 2 continues from part 1's
+    own plan. A failed chunk retries alone on the diet plan instead of
+    re-running a whole-lesson generation — unless the total walk budget
+    is already spent (the P4 rule binds inside the strategy too)."""
+    cap1=_chunk_tokens(cfg,'llm_walk_chunk1_tokens',1800)
+    cap2=_chunk_tokens(cfg,'llm_walk_chunk2_tokens',4096)
+    part1=None; steps1=[]; last=None
+    for plan_no,plan in enumerate(WALK_PLANS):
+        if plan_no and deadline is not None and _clock()>=deadline: break
+        try:
+            messages=build_walk_messages(question,answer,passages,diagrams,cfg,attempt,student_context,
+                                         passage_limit=plan[0],passage_chars=plan[1],answer_chars=plan[2],
+                                         system_prompt=WALK_CHUNK1_PROMPT,complaint=complaint)
+            parsed=_loads(_walk_complete(llm,messages,cfg,cap1))
+            if parsed is None: raise _Unreadable('unreadable walk output')
+            steps1,_=_clean_steps(parsed.get('steps'),diagrams)
+            if not steps1: raise _TooFewSteps('part 1 produced no steps')
+            part1=parsed; break
+        except Exception as e:
+            last=e
+    if part1 is None: raise last
+    if on_stage: on_stage('writing-question','Writing the question on the board…')
+    plan_titles=_sl(part1.get('plan'),10)
+    part2=None; last=None
+    for plan_no,plan in enumerate(WALK_PLANS):
+        if plan_no and deadline is not None and _clock()>=deadline: break
+        try:
+            if on_stage: on_stage('writing-rest','Writing the rest of the lesson…')
+            messages=build_chunk2_messages(question,answer,passages,diagrams,cfg,steps1,plan_titles,
+                                           passage_limit=plan[0],passage_chars=plan[1],answer_chars=plan[2],
+                                           complaint=complaint)
+            parsed=_loads(_walk_complete(llm,messages,cfg,cap2))
+            if parsed is None: raise _Unreadable('unreadable walk output')
+            steps2,_=_clean_steps(parsed.get('steps'),diagrams)
+            if not steps2: raise _TooFewSteps('part 2 produced no steps')
+            part2=parsed; break
+        except Exception as e:
+            last=e
+    if part2 is None: raise last
+    merged=dict(part2)
+    merged['opening']=part1.get('opening')
+    merged['reading']=part1.get('reading')
+    merged['steps']=(part1.get('steps') or [])+(part2.get('steps') or [])
+    # The promise part 1 made: its own totalSteps when it gave one, else
+    # the steps it wrote plus the plan it announced. Under-delivery is
+    # flagged as truncation by the same rule the single-call path uses.
+    promised=part1.get('totalSteps')
+    if not isinstance(promised,int) or promised<=0:
+        promised=len(steps1)+len(plan_titles)
+    merged['totalSteps']=max(promised,len(merged['steps']))
+    return _finish_walk(merged,question,passages,diagrams,walk_id,attempt)
 
 def _cfg_secrets(cfg):
     out=[]
@@ -372,44 +610,115 @@ def _generation_failure(cfg,last):
     err.detail=detail
     return err
 
-def generate_walk(question,answer,passages,diagrams,kind=None,cfg=None,attempt=None,student_context=None):
+def _store_walk(key,shared_key,walk,lane,attempt):
+    if lane:
+        # Shared caches hold the attempt-free walk; the echo is added
+        # per student at serve time (see _personalise).
+        _shared_put(shared_key,walk)
+        cache_put(shared_key,walk)
+        return _personalise(walk,attempt)
+    cache_put(key,walk)
+    return walk
+
+def generate_walk(question,answer,passages,diagrams,kind=None,cfg=None,attempt=None,student_context=None,
+                  options=None,correct_answer=None,on_stage=None):
     cfg=cfg or config.load()
+    lane=not cfg.get('_byo')
+    shared_key=_key(question,answer,kind,None)
+    if lane:
+        shared=_shared_get(shared_key)
+        if shared: return _personalise(shared,attempt)
+        hit=cache_get(shared_key)
+        if hit: return _personalise(hit,attempt)
     key=_key(question,answer,kind,attempt,_provider_fingerprint(cfg))
-    hit=cache_get(key)
-    if hit: return hit
+    if not lane:
+        hit=cache_get(key)
+        if hit: return hit
     from . import llm
     # A BYO student needs no server lane at all: their own provider is the
     # configuration, exactly as on the ask path.
     if not cfg.get('_byo') and not llm.configured(cfg): raise RuntimeError('no_llm')
+    # Server-lane walks are generated attempt-free so every student can
+    # share them; the attempt echo is re-applied at serve time. A BYO
+    # walk is that student's own generation and keeps its attempt.
+    prompt_attempt=None if lane else attempt
+    if on_stage: on_stage('planning','Planning the solution…')
     errors=[]
     deadline=_clock()+_walk_total_budget(cfg)
-    for i,(plan,max_tokens) in enumerate(zip(WALK_PLANS,(_walk_tokens(cfg),_retry_walk_tokens(cfg)))):
-        # P4: the reduced retry starts only while the total walk budget remains;
-        # once it is spent, fail fast with the honest error below.
-        if i and _clock()>=deadline: break
-        try:
-            walk=_walk_attempt(llm,question,answer,passages,diagrams,cfg,key[:16],attempt,student_context,plan,max_tokens)
-            cache_put(key,walk)
-            return walk
-        except Exception as e:
-            errors.append(e)
+    complaint=None
+    strategies=[('chunked',None,None),
+                ('full',WALK_PLANS[0],_walk_tokens(cfg)),
+                ('diet',WALK_PLANS[1],_retry_walk_tokens(cfg))]
+    for name,plan,max_tokens in strategies:
+        # P4: a later strategy starts only while the total walk budget
+        # remains; once it is spent, fail fast with the honest error.
+        if errors and _clock()>=deadline: break
+        tries=0
+        while tries<2:
+            tries+=1
+            try:
+                if name=='chunked':
+                    walk=_generate_chunked(llm,question,answer,passages,diagrams,cfg,shared_key[:16],
+                                           prompt_attempt,student_context,complaint,on_stage,deadline)
+                else:
+                    walk=_walk_attempt(llm,question,answer,passages,diagrams,cfg,shared_key[:16],
+                                       prompt_attempt,student_context,plan,max_tokens,complaint)
+            except Exception as e:
+                errors.append(e); break
+            violations=_violations(walk)
+            if not violations:
+                return _store_walk(key,shared_key,walk,lane,attempt)
+            if complaint is None and tries==1:
+                # One regeneration with the complaint fed back, on the
+                # same strategy — the guarantee is enforced, not hoped.
+                complaint=('REJECTED — your previous walk broke these rules: '+
+                           '; '.join(violations)+
+                           '. Fix exactly these problems and return the complete walk again.')
+                continue
+            fixed=_apply_fallbacks(walk,options,correct_answer or (walk.get('notes') or {}).get('answer'))
+            if fixed is not None:
+                return _store_walk(key,shared_key,fixed,lane,attempt)
+            errors.append(_TooFewSteps('walk failed the gate/reading guarantee'))
+            break
     last=errors[-1]
     if isinstance(last,_Unreadable): raise RuntimeError('The walk came back in a form jeerag could not read.')
     if isinstance(last,_TooFewSteps): raise RuntimeError('No usable steps were generated for this question.')
     raise _generation_failure(cfg,last)
 
-def walk_for_request(body,cfg=None):
+def walk_for_request(body,cfg=None,on_stage=None):
     """Entry point for the HTTP route. Retrieves only if no passages given."""
-    cfg=cfg or config.load()
+    cfg=dict(cfg or config.load())
     question=str(body.get('question') or '').strip(); answer=str(body.get('answer') or '').strip()
     if not question: raise ValueError('question is required')
     if not answer: raise ValueError('answer is required')
+    if on_stage: on_stage('seeing','Seeing your question…')
     kind={'notes':'notes','notes-pyq':None}.get(body.get('scope'),None)
     supplied=body.get('passages')
     if isinstance(supplied,list) and supplied:
+        if on_stage: on_stage('checking','Checking the pages this answer cited…')
         passages=[p for p in supplied if isinstance(p,dict) and p.get('file') and p.get('page')]
     else:
+        if on_stage: on_stage('reading','Reading the notes pages…')
         passages=retrieve.search(question,k=int(cfg.get('top_k',48)),kind=kind)
     diagrams=retrieve.diagrams_for(passages)
     if not passages: raise RuntimeError('Your notes have no pages matching this question, so there is nothing to walk through.')
-    return generate_walk(question,answer,passages,diagrams,kind=kind,cfg=cfg,attempt=body.get('attempt'),student_context=body.get('studentContext'))
+    # The question's real options (the bank's, supplied by the client)
+    # power the deterministic last-resort gate; when the client did not
+    # supply them, the bank itself is asked for a matching question.
+    options=None; correct_answer=_s(body.get('correctAnswer')) or None
+    raw_options=body.get('options')
+    if isinstance(raw_options,list):
+        options=[str(o) for o in raw_options if isinstance(o,str) and o.strip()][:5] or None
+    if not options:
+        try:
+            related=retrieve.related_pyq(question,cfg=cfg)
+            if related and related.get('options'):
+                options=[str(o) for o in related['options']][:5] or None
+                correct_answer=correct_answer or _s(related.get('correctAnswer')) or None
+        except Exception:
+            options=None
+    language=_s(body.get('language'))
+    if language in ('en','hi'): cfg['walk_language']=language
+    return generate_walk(question,answer,passages,diagrams,kind=kind,cfg=cfg,attempt=body.get('attempt'),
+                         student_context=body.get('studentContext'),
+                         options=options,correct_answer=correct_answer,on_stage=on_stage)

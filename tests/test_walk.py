@@ -57,6 +57,23 @@ def _copy():
     return json.loads(json.dumps(PAYLOAD))
 
 
+def _good():
+    """PAYLOAD plus what the gate/reading guarantee requires: a reading
+    section (given + find lines) and a second your-turn gate."""
+    p = _copy()
+    p['reading'] = {'lines': [
+        {'id': 'r-l1', 'role': 'given',
+         'text': 'A block rests on a plane (NOTES.pdf, p.4).',
+         'narration': 'First, read the question.'},
+        {'id': 'r-l2', 'role': 'find', 'text': 'Find the friction force.',
+         'narration': 'We need the friction.'}]}
+    p['steps'][1]['gate'] = {
+        'id': 'g2', 'type': 'your-turn',
+        'prompt': 'Along the plane, what pulls the block down?',
+        'options': ['mg sin', 'mg cos', 'zero'], 'correctIndex': 0}
+    return p
+
+
 class CiteReTests(unittest.TestCase):
     def test_plain_text_citations_extracted(self):
         text = ('See (11 FRICTION NOTES T25J1-min.pdf, p.4) and then '
@@ -200,11 +217,16 @@ class GenerateWalkStubbedTests(unittest.TestCase):
 
     def test_truncation_flagged(self):
         llm.configured = lambda cfg=None: True
-        p = _copy()
-        p['totalSteps'] = 5
-        llm.complete = lambda messages, cfg=None, max_tokens=None: json.dumps(p)
+
+        def fake(messages, cfg=None, max_tokens=None):
+            if 'PART 1' in messages[0]['content']:
+                return json.dumps(dict(PART1, totalSteps=5))
+            if 'PART 2' in messages[0]['content']:
+                return json.dumps(PART2)
+            return json.dumps(_good())
+        llm.complete = fake
         w = walk.generate_walk('unique q trunc', 'ans', PASSAGES, DIAGRAMS, cfg={})
-        self.assertEqual(len(w['steps']), 2)
+        self.assertEqual(len(w['steps']), 3)
         self.assertTrue(w['truncated'])
         self.assertEqual(w['expectedSteps'], 5)
         self.assertIn('stopped', w['truncatedMessage'])
@@ -218,30 +240,41 @@ class GenerateWalkStubbedTests(unittest.TestCase):
 
     def test_walk_for_request_with_supplied_passages_and_attempt(self):
         llm.configured = lambda cfg=None: True
-        seen = {}
+        seen = []
 
         def fake(messages, cfg=None, max_tokens=None):
-            seen['user'] = messages[1]['content']
-            return json.dumps(PAYLOAD)
+            seen.append(messages[1]['content'])
+            if 'PART 1' in messages[0]['content']:
+                return json.dumps(PART1)
+            if 'PART 2' in messages[0]['content']:
+                return json.dumps(PART2)
+            return json.dumps(_good())
         llm.complete = fake
         w = walk.walk_for_request(
             {'question': 'unique q supplied passages', 'answer': 'a worked answer',
              'passages': PASSAGES, 'attempt': {'markedAnswer': 'C'}}, cfg={})
-        self.assertEqual([s['id'] for s in w['steps']], ['s1', 's2'])
+        self.assertEqual([s['id'] for s in w['steps']], ['s1', 's2', 's3'])
         self.assertEqual(w['question'], 'unique q supplied passages')
+        # The served walk echoes THIS student's attempt…
         self.assertIn('You marked C', w['opening']['attemptEcho'])
-        self.assertIn('"markedAnswer": "C"', seen['user'])
+        # …but a server-lane generation is attempt-free, so the walk can
+        # be shared with every other student (the echo is re-applied at
+        # serve time, never baked into the stored walk).
+        self.assertIn('STUDENT ATTEMPT: (none)', seen[0])
 
-    def test_cache_separates_attempts(self):
+    def test_cache_shares_walk_across_attempts_but_echoes_each(self):
         llm.configured = lambda cfg=None: True
         calls = []
         llm.complete = lambda messages, cfg=None, max_tokens=None: (
-            calls.append(1) or json.dumps(PAYLOAD))
+            calls.append(1) or json.dumps(_good()))
+        w1 = walk.generate_walk('unique q cache', 'ans', PASSAGES, [], cfg={})
         walk.generate_walk('unique q cache', 'ans', PASSAGES, [], cfg={})
-        walk.generate_walk('unique q cache', 'ans', PASSAGES, [], cfg={})
-        walk.generate_walk('unique q cache', 'ans', PASSAGES, [], cfg={},
-                           attempt={'markedAnswer': 'D'})
+        w3 = walk.generate_walk('unique q cache', 'ans', PASSAGES, [], cfg={},
+                                attempt={'markedAnswer': 'D'})
+        # One chunked generation (part 1 + part 2), then cache hits.
         self.assertEqual(len(calls), 2)
+        self.assertNotIn('attemptEcho', w1['opening'])
+        self.assertIn('You marked D', w3['opening']['attemptEcho'])
 
 
 BYO_CFG = {'base_url': 'https://provider.example/v1', 'api_key': 'sk-test-key',
@@ -258,7 +291,20 @@ class _FakeManager:
         self.calls.append((messages, max_tokens))
         if self.exc:
             raise self.exc
+        if callable(self.text):
+            return self.text(messages)
         return self.text
+
+
+def _byo_router(messages):
+    """Chunk-aware stub reply for the BYO manager: part payloads for the
+    two chunk prompts, the full good walk otherwise."""
+    system = messages[0]['content']
+    if 'PART 1' in system:
+        return json.dumps(PART1)
+    if 'PART 2' in system:
+        return json.dumps(PART2)
+    return json.dumps(_good())
 
 
 class GenerateWalkByoTests(unittest.TestCase):
@@ -288,7 +334,7 @@ class GenerateWalkByoTests(unittest.TestCase):
 
     def test_byo_generates_without_server_lane(self):
         self._forbid_lane()
-        mgr = _FakeManager(text=json.dumps(PAYLOAD))
+        mgr = _FakeManager(text=_byo_router)
         seen = {}
 
         def fake_manager(byo_cfg, base_cfg=None):
@@ -298,15 +344,16 @@ class GenerateWalkByoTests(unittest.TestCase):
         self._byo.manager = fake_manager
         w = walk.generate_walk('unique q byo lane', 'ans', PASSAGES, DIAGRAMS,
                                cfg={'_byo': dict(BYO_CFG)})
-        self.assertEqual([s['id'] for s in w['steps']], ['s1', 's2'])
+        self.assertEqual([s['id'] for s in w['steps']], ['s1', 's2', 's3'])
         self.assertEqual(seen['byo']['model'], 'student-model')
         # the walk's own budgets ride along as the manager's base config
         self.assertEqual(seen['base']['llm_read_timeout'], 85)
-        self.assertEqual(len(mgr.calls), 1)
+        # chunked generation: part 1 + part 2, both on the student's model
+        self.assertEqual(len(mgr.calls), 2)
 
     def test_byo_cache_separates_providers(self):
         self._forbid_lane()
-        mgr = _FakeManager(text=json.dumps(PAYLOAD))
+        mgr = _FakeManager(text=_byo_router)
         self._byo.manager = lambda byo_cfg, base_cfg=None: mgr
         other = dict(BYO_CFG, model='other-model')
         walk.generate_walk('unique q byo cache', 'ans', PASSAGES, DIAGRAMS,
@@ -315,7 +362,8 @@ class GenerateWalkByoTests(unittest.TestCase):
                            cfg={'_byo': dict(BYO_CFG)})
         walk.generate_walk('unique q byo cache', 'ans', PASSAGES, DIAGRAMS,
                            cfg={'_byo': other})
-        self.assertEqual(len(mgr.calls), 2)
+        # two chunked generations (2 calls each); the repeat was cached
+        self.assertEqual(len(mgr.calls), 4)
 
     def test_byo_failure_names_real_provider_error(self):
         from jeerag.llm.base import LLMProviderError
@@ -345,7 +393,9 @@ class GenerateWalkByoTests(unittest.TestCase):
 
 
 class RouteStatusContractTests(unittest.TestCase):
-    """400 invalid input, 501 no LLM, 502 generation failure stay as they are."""
+    """The walk route streams (SSE): pre-stream 400/501 stay plain JSON;
+    generation progress arrives as status events and the outcome as a
+    walk or error event inside the stream."""
 
     def _route_source(self):
         for name in ('server.py', 'webapp.py'):
@@ -354,20 +404,220 @@ class RouteStatusContractTests(unittest.TestCase):
                 return path.read_text()
         self.fail('solution-walk route not found')
 
-    def test_error_mapping_unchanged(self):
+    def _route_body(self):
         src = self._route_source()
         start = src.index('def solution_walk_route')
-        body = src[start:start + 2500]
-        self.assertRegex(body, r'except ValueError[\s\S]{0,200}400')
-        self.assertRegex(body, r'no_llm[\s\S]{0,400}501')
-        self.assertIn('502', body)
+        return src[start:start + 6000]
+
+    def test_streaming_contract(self):
+        body = self._route_body()
+        # pre-stream states keep their codes
+        self.assertIn('"question and answer are required"', body)
+        self.assertRegex(body, r'question and answer are required"[^)]*400|400\)')
+        self.assertIn('501', body)
+        # the stream itself: status stages, then walk or error
+        self.assertIn('text/event-stream', body)
+        self.assertIn('on_stage=progress', body)
+        self.assertIn('send("walk"', body)
+        self.assertIn('send("error"', body)
+        self.assertIn('send("status"', body)
+        # the real provider error still rides along for the device log
+        self.assertIn('"detail"', body)
 
     def test_route_resolves_byo_like_the_ask_routes(self):
-        src = self._route_source()
-        start = src.index('def solution_walk_route')
-        body = src[start:start + 2500]
+        body = self._route_body()
         self.assertIn('byo.parse', body)
         self.assertIn('"_byo": byo_cfg', body)
+
+
+PART1 = {
+    'opening': {'intro': 'Let us solve it.'},
+    'reading': {'lines': [
+        {'id': 'r-l1', 'role': 'given', 'text': 'A block rests on a plane.',
+         'narration': 'Read it.'},
+        {'id': 'r-l2', 'role': 'find', 'text': 'Find the friction.',
+         'narration': 'Find the friction.'}]},
+    'steps': [
+        {'id': 's1', 'title': 'Given',
+         'lines': [{'id': 's1-l1', 'role': 'given', 'text': 'Draw the FBD.',
+                    'narration': 'Draw it.'}],
+         'gate': {'id': 'g1', 'type': 'your-turn', 'prompt': 'What balances N?',
+                  'options': ['mg', 'zero'], 'correctIndex': 0}},
+        {'id': 's2', 'title': 'Resolve',
+         'lines': [{'id': 's2-l1', 'role': 'derivation', 'text': 'Resolve.',
+                    'narration': 'Resolve.'}]}],
+    'plan': ['Finish'],
+}
+PART2 = {
+    'steps': [
+        {'id': 's3', 'title': 'Finish',
+         'lines': [{'id': 's3-l1', 'role': 'correct', 'text': 'Done.',
+                    'narration': 'Done.'}],
+         'gate': {'id': 'g3', 'type': 'your-turn', 'prompt': 'Final value?',
+                  'options': ['5', '9'], 'correctIndex': 0}}],
+    'keyPoints': ['Draw the FBD.'],
+    'insight': 'Start from forces.',
+    'notes': {'answer': 'A', 'method': 'Resolve forces',
+              'keyFormula': 'F = ma', 'keyPoints': ['Draw the FBD.']},
+}
+
+
+def _chunked_stub(calls):
+    def fake(messages, cfg=None, max_tokens=None):
+        calls.append(messages[0]['content'])
+        if 'PART 1' in messages[0]['content']:
+            return json.dumps(PART1)
+        if 'PART 2' in messages[0]['content']:
+            return json.dumps(PART2)
+        return json.dumps(_good())
+    return fake
+
+
+class ChunkedGenerationTests(unittest.TestCase):
+    def setUp(self):
+        self._configured = llm.configured
+        self._complete = llm.complete
+        self.addCleanup(self._restore)
+
+    def _restore(self):
+        llm.configured = self._configured
+        llm.complete = self._complete
+
+    def test_two_chunks_stitch_into_one_walk(self):
+        llm.configured = lambda cfg=None: True
+        calls = []
+        llm.complete = _chunked_stub(calls)
+        stages = []
+        w = walk.generate_walk(
+            'unique q chunked', 'ans', PASSAGES, DIAGRAMS, cfg={},
+            on_stage=lambda stage, message: stages.append(stage))
+        self.assertEqual([s['id'] for s in w['steps']], ['s1', 's2', 's3'])
+        self.assertEqual(len(calls), 2)
+        self.assertIn('given', {l['role'] for l in w['reading']['lines']})
+        self.assertEqual(stages[0], 'planning')
+        self.assertIn('writing-question', stages)
+        self.assertIn('writing-rest', stages)
+
+
+class GuaranteeTests(unittest.TestCase):
+    """The gate + reading guarantee: enforced by regeneration with the
+    complaint fed back, then by deterministic construction from real
+    data, then by an honest failure — never by showing a gateless walk."""
+
+    def setUp(self):
+        self._configured = llm.configured
+        self._complete = llm.complete
+        self.addCleanup(self._restore)
+
+    def _restore(self):
+        llm.configured = self._configured
+        llm.complete = self._complete
+
+    def _gateless(self):
+        p = _good()
+        for step in p['steps']:
+            step.pop('gate', None)
+        return p
+
+    def test_complaint_regeneration_fixes_gateless_walk(self):
+        llm.configured = lambda cfg=None: True
+        seen = []
+
+        def fake(messages, cfg=None, max_tokens=None):
+            seen.append(messages[1]['content'])
+            if any('REJECTED' in c for c in seen):
+                return json.dumps(_good())
+            return json.dumps(self._gateless())
+        llm.complete = fake
+        w = walk.generate_walk('unique q complaint', 'ans', PASSAGES, [], cfg={})
+        gates = [s for s in w['steps']
+                 if (s.get('gate') or {}).get('type') == 'your-turn']
+        self.assertGreaterEqual(len(gates), 2)
+        self.assertTrue(any('REJECTED' in c for c in seen))
+
+    def test_deterministic_gate_from_real_options(self):
+        # The model produced ONE gate where two are required, twice
+        # (chunking unavailable in this stub, complaint regeneration
+        # included) — the missing gate is built from the question's
+        # real options, hosted by the second step.
+        llm.configured = lambda cfg=None: True
+        one_gate = _good()
+        one_gate['steps'][1].pop('gate', None)
+
+        def fake(messages, cfg=None, max_tokens=None):
+            if 'PART' in messages[0]['content']:
+                raise RuntimeError('chunking unavailable in this stub')
+            return json.dumps(one_gate)
+        llm.complete = fake
+        w = walk.generate_walk('unique q det gate', 'ans', PASSAGES, [], cfg={},
+                               options=['10 N', '25 N'], correct_answer='25 N')
+        gates = [(s, s['gate']) for s in w['steps'] if s.get('gate')]
+        self.assertEqual(len(gates), 2)
+        built = [g for _, g in gates if g['options'] == ['10 N', '25 N']]
+        self.assertEqual(len(built), 1)
+        self.assertEqual(built[0]['correctIndex'], 1)
+
+    def test_reading_fallback_from_question_clauses(self):
+        llm.configured = lambda cfg=None: True
+        p = _good()
+        p.pop('reading')
+        llm.complete = lambda messages, cfg=None, max_tokens=None: json.dumps(p)
+        w = walk.generate_walk(
+            'A block rests on an incline. Find the friction force on it.',
+            'ans', PASSAGES, [], cfg={})
+        roles = {l['role'] for l in w['reading']['lines']}
+        self.assertIn('given', roles)
+        self.assertIn('find', roles)
+
+    def test_honest_failure_when_nothing_can_supply_gates(self):
+        llm.configured = lambda cfg=None: True
+        llm.complete = lambda messages, cfg=None, max_tokens=None: \
+            json.dumps(self._gateless())
+        with self.assertRaises(RuntimeError) as cm:
+            walk.generate_walk('uniqueq', 'ans', PASSAGES, [], cfg={})
+        self.assertIn('No usable steps', str(cm.exception))
+
+
+class SharedCacheTests(unittest.TestCase):
+    """The persistent shared cache: lane walks only, stored attempt-free,
+    re-personalised per student at serve time."""
+
+    def setUp(self):
+        self._configured = llm.configured
+        self._complete = llm.complete
+        self.store = {}
+        fake = type(sys)('walk_cache')
+        fake.get = lambda key: self.store.get(key)
+        fake.put = lambda key, w: self.store.__setitem__(key, w)
+        self._saved = sys.modules.get('walk_cache')
+        sys.modules['walk_cache'] = fake
+        self.addCleanup(self._restore)
+
+    def _restore(self):
+        llm.configured = self._configured
+        llm.complete = self._complete
+        if self._saved is None:
+            sys.modules.pop('walk_cache', None)
+        else:
+            sys.modules['walk_cache'] = self._saved
+
+    def test_lane_walk_shared_and_repersonalised(self):
+        llm.configured = lambda cfg=None: True
+        calls = []
+        llm.complete = lambda messages, cfg=None, max_tokens=None: (
+            calls.append(1) or json.dumps(_good()))
+        w1 = walk.generate_walk('unique q shared', 'ans', PASSAGES, [], cfg={},
+                                attempt={'markedAnswer': 'B'})
+        self.assertIn('You marked B', w1['opening']['attemptEcho'])
+        self.assertEqual(len(self.store), 1)
+        stored = next(iter(self.store.values()))
+        self.assertNotIn('attemptEcho', stored['opening'])
+        self.assertNotIn('attempt', stored['opening'])
+        calls.clear()
+        w2 = walk.generate_walk('unique q shared', 'ans', PASSAGES, [], cfg={},
+                                attempt={'markedAnswer': 'D'})
+        self.assertEqual(calls, [])
+        self.assertIn('You marked D', w2['opening']['attemptEcho'])
 
 
 if __name__ == '__main__':
