@@ -1166,5 +1166,117 @@
   "source": "spidr",
   "sourceUrl": "",
   "tags": []
+ },
+ "m6t9xuib": {
+  "id": "m6t9xuib",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2025-online-23rd-january-evening-shift",
+  "paperTitle": "JEE Main 2025 (Online) 23rd January Evening Shift",
+  "year": 2025,
+  "date": "2025-01-23T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Units & Measurements",
+  "chapterId": "units-and-measurements",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Errors in Measurements",
+  "topicId": "errors-in-measurements",
+  "concept": "Errors in Measurements",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "The energy of a system is given as $\\mathrm{E}(\\mathrm{t})=\\alpha^3 \\mathrm{e}^{-\\beta t}$, where t is the time and $\\beta=0.3 \\mathrm{~s}^{-1}$. The errors in the measurement of $\\alpha$ and $t$ are $1.2 \\%$ and $1.6 \\%$, respectively. At $t=5 \\mathrm{~s}$, maximum percentage error in the energy is :",
+  "options": [
+   {
+    "id": "A",
+    "text": "$6 \\%$ "
+   },
+   {
+    "id": "B",
+    "text": "$11.6 \\%$ "
+   },
+   {
+    "id": "C",
+    "text": "$4 \\%$ "
+   },
+   {
+    "id": "D",
+    "text": "$8.4 \\%$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>We start with the energy function:</p>\n<p>$ E(t)= \\alpha^3 e^{-\\beta t}, $</p>\n<p>where $\\beta=0.3\\, \\text{s}^{-1}$.</p>\n<h3>Step 1. Take the Logarithm</h3>\n<p>Taking the logarithm of both sides:</p>\n<p>$ \\ln E = 3 \\ln \\alpha - \\beta t. $</p>\n<h3>Step 2. Differentiate to Find the Relative Error</h3>\n<p>Differentiate both sides:</p>\n<p>$ \\frac{dE}{E} = 3\\,\\frac{d\\alpha}{\\alpha} - \\beta\\, dt. $</p>\n<p>For maximum error estimation, we consider the absolute values and sum the contributions:</p>\n<p>$ \\left|\\frac{\\Delta E}{E}\\right| \\approx 3\\,\\left|\\frac{\\Delta \\alpha}{\\alpha}\\right| + \\beta\\, |\\Delta t|. $</p>\n<h3>Step 3. Plug in the Given Errors</h3>\n\n<p><p>The percentage error in $\\alpha$ is $1.2\\%$ (i.e., $\\Delta \\alpha/\\alpha = 0.012$).</p></p>\n<p><p>The percentage error in $t$ is $1.6\\%$, so for $t=5\\,\\text{s}$:</p>\n<p>$   \\Delta t = 0.016 \\times 5 = 0.08\\, \\text{s}.   $</p></p>\n\n<p>Now substitute these values:</p>\n<p>$ \\left|\\frac{\\Delta E}{E}\\right| \\approx 3(0.012) + 0.3(0.08). $</p>\n<p>Calculating each term:</p>\n\n<p><p>$3(0.012) = 0.036$ (or $3.6\\%$),</p></p>\n<p><p>$0.3(0.08) = 0.024$ (or $2.4\\%$).</p></p>\n\n<h3>Step 4. Compute the Total Maximum Percentage Error</h3>\n<p>Add the contributions:</p>\n<p>$ \\left|\\frac{\\Delta E}{E}\\right| \\approx 0.036 + 0.024 = 0.06, $</p>\n<p>which is $6\\%$.</p>\n<p>Thus, the maximum percentage error in the energy at $t = 5\\,\\text{s}$ is:</p>\n<p>$ \\boxed{6\\%} $</p>\n<p><strong>Answer: Option A (6%).</strong></p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": [],
+  "fillSource": "spidr-raw-recovery",
+  "fillNote": "excluded by original converter damage/image gate; stem flag was a false positive (see GAP-AUDIT)"
+ },
+ "m6t9xt4a": {
+  "id": "m6t9xt4a",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2025-online-23rd-january-evening-shift",
+  "paperTitle": "JEE Main 2025 (Online) 23rd January Evening Shift",
+  "year": 2025,
+  "date": "2025-01-23T09:30:00.000Z",
+  "shift": 2,
+  "session": 1,
+  "paper": null,
+  "subject": "physics",
+  "chapter": "Laws of Motion",
+  "chapterId": "laws-of-motion",
+  "chapterGroup": "mechanics",
+  "unit": "Laws of Motion",
+  "topic": "Spring Force",
+  "topicId": "spring-force",
+  "type": "mcq",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "difficulty": "easy",
+  "content": "<p>A massless spring gets elongated by amount $\\mathit{x}_{1}$ under a tension of 5 N . Its elongation is $\\mathit{x}_{2}$ under the tension of 7 N . For the elongation of $(5\\mathit{x}_{1}- 2\\mathit{x}\\,_{2})$, the tension in the spring will be,</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "20 N\n"
+   },
+   {
+    "id": "B",
+    "text": "39 N\n"
+   },
+   {
+    "id": "C",
+    "text": "11 N\n"
+   },
+   {
+    "id": "D",
+    "text": "15 N"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>We can solve this using Hooke's Law, which states:</p>\n<p>$\\mathit{F}=\\mathit{k}\\mathit{x},$</p>\n<p>where:</p>\n<p>• $\\mathit{F}$ is the force (tension),</p>\n<p>• $\\mathit{k}$ is the spring constant, and</p>\n<p>• $\\mathit{x}$ is the extension of the spring.</p>\n<p>Follow these steps:</p>\n\n<p><p>For the first scenario (extension $\\mathit{x}_{1}$ under 5 N):</p>\n<p>$5=\\mathit{k}\\mathit{x}_{1}\\Rightarrow \\mathit{k}=\\frac{{}^{5}}{{}_{\\mathit{x}1}}.$</p></p>\n\n<p><p>For the second scenario (extension $\\mathit{x}_{2}$ under 7 N):</p>\n<p>$7=\\mathit{k}\\mathit{x}_{2}\\Rightarrow \\mathit{k}=\\frac{{}^{7}}{{}_{\\mathit{x}2}}.$</p></p>\n<p><p>Equate the two expressions for $\\mathit{k}$:</p>\n<p>$\\frac{{}^{5}}{{}_{\\mathit{x}1}}=\\frac{{}^{7}}{{}_{\\mathit{x}2}}\\Rightarrow \\frac{{}^{\\mathit{x}1}}{{}_{\\mathit{x}2}}=\\frac{{}^{5}}{{}_{7}}\\Rightarrow \\mathit{x}\\,_{2}=\\frac{{}^{7}}{{}_{5}}\\mathit{x}\\,_{1}.$</p></p>\n<p><p>To find the tension for the extension of $(5\\mathit{x}_{1}- 2\\mathit{x}\\,_{2})$, use Hooke's Law again:</p>\n<p>$\\text{Tension,}\\mathit{F}=\\mathit{k}(5\\mathit{x}_{1}- 2\\mathit{x}\\,_{2}).$</p>\n<p>Substitute $\\mathit{k}=\\frac{{}^{5}}{{}_{\\mathit{x}1}}$:</p>\n<p>$\\mathit{F}=\\frac{{}^{5}}{{}_{\\mathit{x}1}}(5\\mathit{x}\\,_{1}- 2\\mathit{x}\\,_{2}).$</p></p>\n<p><p>Substitute the expression for $\\mathit{x}_{2}$:</p>\n<p>$\\mathit{F}=\\frac{{}^{5}}{{}_{\\mathit{x}1}}(5\\mathit{x}\\,_{1}- 2(\\frac{{}^{7}}{{}_{5}}\\mathit{x}\\,_{1}))=\\frac{{}^{5}}{{}_{\\mathit{x}1}}(5\\mathit{x}\\,_{1}- \\frac{{}^{14}}{{}_{5}}\\mathit{x}\\,_{1}).$</p></p>\n<p><p>Simplify the expression inside the parentheses:</p>\n<p>$5\\mathit{x}_{1}- \\frac{{}^{14}}{{}_{5}}\\mathit{x}\\,_{1}=(\\frac{{}^{25}}{{}_{5}}- \\frac{{}^{14}}{{}_{5}})\\mathit{x}\\,_{1}=\\frac{{}^{11}}{{}_{5}}\\mathit{x}\\,_{1}.$</p></p>\n<p><p>Now substitute back:</p>\n<p>$\\mathit{F}=\\frac{{}^{5}}{{}_{\\mathit{x}1}}\\cdot \\frac{{}^{11}}{{}_{5}}\\mathit{x}\\,_{1}=11\\text{N}.$</p></p>\n\n<p>Thus, the tension in the spring for the extension $(5\\mathit{x}_{1}- 2\\mathit{x}\\,_{2})$ is $11\\text{N}.$ </p>\n<p>The correct option is Option C.</p>",
+  "images": [],
+  "source": "examside",
+  "sourceUrl": "https://questions.examside.com/past-years/year-wise/jee/jee-main/jee-main-2025-online-23rd-january-evening-shift/m6t9xt4a",
+  "tags": [],
+  "number": 54,
+  "concept": null,
+  "fillSource": "old-bank-jee-pyq-studio",
+  "fillNote": "paper absent/short in SpidR harvest; filled from old bank on disk (Suyash authorised 2026-12-09)"
  }
 }

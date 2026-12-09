@@ -1412,5 +1412,63 @@
   "source": "spidr",
   "sourceUrl": "",
   "tags": []
+ },
+ "1l59ltdki": {
+  "id": "1l59ltdki",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2022-online-25th-june-evening-shift",
+  "paperTitle": "JEE Main 2022 (Online) 25th June Evening Shift",
+  "year": 2022,
+  "date": "2022-06-25T09:30:00.000Z",
+  "shift": "2",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Motion in a Plane",
+  "chapterId": "motion-in-a-plane",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Projectile Motion",
+  "topicId": "projectile-motion",
+  "concept": "Projectile Motion",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Given below are two statements. One is labelled as Assertion A and the other is labelled as Reason R.</p>\n<p>Assertion A : Two identical balls A and B thrown with same velocity 'u' at two different angles with horizontal attained the same range R. IF A and B reached the maximum height $h_{1}$ and $h_{2}$ respectively, then $R = 4\\sqrt {{h_1}{h_2}}$</p>\n<p>Reason R : Product of said heights.</p>\n<p>${h_1}{h_2} = \\left( {{{{u^2}{{\\sin }^2}\\theta } \\over {2g}}} \\right)\\,.\\,\\left( {{{{u^2}{{\\cos }^2}\\theta } \\over {2g}}} \\right)$</p>\n<p>Choose the correct answer :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "Both A and R are true and R is the correct explanation of A."
+   },
+   {
+    "id": "B",
+    "text": "Both A and R are true but R is NOT the correct explanation of A."
+   },
+   {
+    "id": "C",
+    "text": "A is true but R is false."
+   },
+   {
+    "id": "D",
+    "text": "A is false but R is true."
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>When two projectiles are thrown with the same initial velocity 'u' but at complementary angles (say, $\\theta$ and $(90^\\circ - \\theta)$) with the horizontal, they attain the same range R. The formula for the range R of a projectile is:</p>\n\n<p>$R = \\frac{u^2 \\sin 2\\theta}{g}$</p>\n\n<p>For complementary angles, $2 \\theta$ and $180^\\circ - 2 \\theta$ (which simplifies to the same value for the sine function), the ranges are equal.</p>\n\n<p>The maximum height $h_1$ for angle $\\theta$ is given by:</p>\n\n<p>$h_1 = \\frac{u^2 \\sin^2 \\theta}{2g}$</p>\n\n<p>And the maximum height $h_2$ for angle $(90^\\circ - \\theta)$ is given by:</p>\n\n<p>$h_2 = \\frac{u^2 \\cos^2 \\theta}{2g}$</p>\n\n<p>Now, multiplying these heights:</p>\n\n<p>$h_1 h_2 = \\left( \\frac{u^2 \\sin^2 \\theta}{2g} \\right) \\cdot \\left( \\frac{u^2 \\cos^2 \\theta}{2g} \\right)$</p>\n\n<p>This simplifies to:</p>\n\n<p>$h_1 h_2 = \\frac{u^4 \\sin^2 \\theta \\cos^2 \\theta}{4g^2}$</p>\n\n<p>Since $\\sin^2 \\theta \\cos^2 \\theta = \\left( \\frac{\\sin 2 \\theta}{2} \\right)^2 = \\frac{1}{4} \\sin^2 2 \\theta$:</p>\n\n<p>$h_1 h_2 = \\frac{u^4 \\sin^2 2 \\theta}{16g^2}$</p>\n\n<p>Using the range formula $ R = \\frac{u^2 \\sin 2 \\theta}{g} $, we get:</p>\n\n<p>$R^2 = \\left( \\frac{u^2 \\sin 2 \\theta}{g} \\right)^2$</p>\n\n<p>Thus, we have:</p>\n\n<p>$4h_1 h_2 = \\frac{u^4 \\sin^2 2 \\theta}{4g^2} = \\frac{R^2}{4}$</p>\n\n<p>This simplifies to:</p>\n\n<p>$R = 4\\sqrt{h_1 h_2}$</p>\n\n<p>Both the assertion and the reason are correct, and the reason correctly explains the assertion.</p>\n\n<p>The correct answer is:</p>\n\n<p><strong>Option A :</strong> Both A and R are true and R is the correct explanation of A.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": [
+   "assertion_reason"
+  ],
+  "fillSource": "spidr-raw-recovery",
+  "fillNote": "excluded by original converter damage/image gate; stem flag was a false positive (see GAP-AUDIT)"
  }
 }

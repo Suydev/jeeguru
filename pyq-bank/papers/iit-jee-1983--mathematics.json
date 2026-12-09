@@ -2385,5 +2385,61 @@
   "source": "spidr",
   "sourceUrl": "",
   "tags": []
+ },
+ "eiacEh78gEHCdWRo": {
+  "id": "eiacEh78gEHCdWRo",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-1983",
+  "paperTitle": "IIT-JEE 1983",
+  "year": 1983,
+  "date": "1983-04-11T09:00:00.000Z",
+  "shift": null,
+  "session": 2,
+  "paper": null,
+  "subject": "mathematics",
+  "chapter": "Application of Derivatives",
+  "chapterId": "application-of-derivatives",
+  "chapterGroup": "calculus",
+  "unit": "Application of Derivatives",
+  "topic": "Tangent and Normal",
+  "topicId": "tangent-and-normal",
+  "type": "mcq",
+  "marks": 1.0,
+  "negMarks": 0.25,
+  "difficulty": "medium",
+  "content": "The normal to the curve $\\mathit{x}=\\mathit{a}(\\cos \\mathit{t}+\\mathit{t}\\sin \\mathit{t})$, $\\mathit{y}=\\mathit{a}(\\sin \\mathit{t}- \\mathit{t}\\cos \\mathit{t})$ at any point ${}^{′}\\mathit{t}\\,^{′}$ is such that ",
+  "options": [
+   {
+    "id": "A",
+    "text": "it makes a constant angle with the $\\mathit{x}$-axis"
+   },
+   {
+    "id": "B",
+    "text": "it passes through the origin "
+   },
+   {
+    "id": "C",
+    "text": "it is at a constant distance from the origin "
+   },
+   {
+    "id": "D",
+    "text": "none of these "
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$\\frac{{}^{\\mathit{d}\\mathit{x}}}{{}_{\\mathit{d}\\mathit{t}}}=\\mathit{a}(- \\sin \\mathit{t}+\\sin \\mathit{t}+\\mathit{t}\\cos \\mathit{t})=\\mathit{a}\\mathit{t}\\cos \\mathit{t},\\frac{{}^{\\mathit{d}\\mathit{y}}}{{}_{\\mathit{d}\\mathit{t}}}=\\mathit{a}(\\cos \\mathit{t}- \\cos \\mathit{t}+\\mathit{t}\\sin \\mathit{t})=\\mathit{a}\\mathit{t}\\sin \\mathit{t}.$</p>\n<p>So the slope of the tangent is $\\frac{{}^{\\mathit{d}\\mathit{y}}}{{}_{\\mathit{d}\\mathit{x}}}=\\tan \\mathit{t}$, and the slope of the normal is $- \\cot \\mathit{t}$. The normal at $\\mathit{t}$ is</p>\n<p>$\\mathit{y}- \\mathit{a}(\\sin \\mathit{t}- \\mathit{t}\\cos \\mathit{t})=- \\frac{{}^{cos\\mathit{t}}}{{}_{sin\\mathit{t}}}{\\mathit{x}- \\mathit{a}(cos\\mathit{t}+\\mathit{t}sin\\mathit{t})}.$</p>\n<p>Multiplying by $\\sin \\mathit{t}$, the terms $\\mathit{a}\\mathit{t}\\sin \\mathit{t}\\cos \\mathit{t}$ cancel and</p>\n<p>$\\mathit{x}\\cos \\mathit{t}+\\mathit{y}\\sin \\mathit{t}=\\mathit{a}(\\sin ^{2}\\mathit{t}+\\cos \\,^{2}\\mathit{t})=\\mathit{a}.$</p>\n<p>The distance of this line from the origin is $\\frac{{}^{|\\mathit{a}|}}{{}_{\\sqrt{c}os2\\mathit{t}+sin2\\frac{}{\\mathit{t}}}}=|\\mathit{a}|$, the same for every $\\mathit{t}$. The inclination of the normal changes with $\\mathit{t}$, and the normal passes through the origin only if $\\mathit{a}=0$, so (A) and (B) are false.</p>\n<p>Hence, option (C) is correct.</p>",
+  "images": [],
+  "source": "examside",
+  "sourceUrl": "https://questions.examside.com/past-years/year-wise/jee/jee-advanced/iit-jee-1983/eiacEh78gEHCdWRo",
+  "tags": [],
+  "number": 59,
+  "concept": null,
+  "fillSource": "old-bank-jee-pyq-studio",
+  "fillNote": "paper absent/short in SpidR harvest; filled from old bank on disk (Suyash authorised 2026-12-09)"
  }
 }

@@ -1410,5 +1410,61 @@
   "source": "spidr",
   "sourceUrl": "",
   "tags": []
+ },
+ "lvc58eba": {
+  "id": "lvc58eba",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-6th-april-morning-shift",
+  "paperTitle": "JEE Main 2024 (Online) 6th April Morning Shift",
+  "year": 2024,
+  "date": "2024-04-06T03:30:00.000Z",
+  "shift": "1",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Units & Measurements",
+  "chapterId": "units-and-measurements",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Errors in Measurements",
+  "topicId": "errors-in-measurements",
+  "concept": "Errors in Measurements",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>To find the spring constant $(k)$ of a spring experimentally, a student commits $2 \\%$ positive error in the measurement of time and $1 \\%$ negative error in measurement of mass. The percentage error in determining value of $k$ is :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "5%"
+   },
+   {
+    "id": "B",
+    "text": "3%"
+   },
+   {
+    "id": "C",
+    "text": "1%"
+   },
+   {
+    "id": "D",
+    "text": "4%"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>To determine the spring constant $k$ of a spring experimentally, we can use the formula derived from Hooke's Law and the period of oscillation for a mass-spring system:</p>\n\n<p>$T = 2 \\pi \\sqrt{\\frac{m}{k}}$</p>\n\n<p>Here, $T$ is the period of oscillation, $m$ is the mass, and $k$ is the spring constant. Rearranging the formula to solve for $k$, we get:</p>\n\n<p>$k = \\frac{4 \\pi^2 m}{T^2}$</p>\n\n<p>To find the error in $k$, we have to consider the errors in both the measurements of $T$ and $m$. Let's denote the percentage errors as follows:</p>\n\n<p>$\\Delta T / T \\cdot 100\\% = 2\\%$ (positive error)</p>\n\n<p>$\\Delta m / m \\cdot 100\\% = -1\\%$ (negative error)</p>\n\n<p>According to the rules of error propagation, the relative error in $k$ can be found by adding the relative errors in the measurements, each multiplied by the respective powers to which they affect $k$. Since $T$ is squared in the denominator and $m$ is linear in the numerator, the calculation is as follows:</p>\n\n<p>$\\frac{\\Delta k}{k} = \\left| -2 \\cdot \\frac{\\Delta T}{T} \\right| + \\left| 1 \\cdot \\frac{\\Delta m}{m} \\right|$</p>\n\n<p>Substituting the percentage errors:</p>\n\n<p>$\\frac{\\Delta k}{k} = \\left| -2 \\cdot 0.02 \\right| + \\left| 1 \\cdot (-0.01) \\right|$</p>\n\n<p>$\\frac{\\Delta k}{k} = 0.04 + 0.01$</p>\n\n<p>$\\frac{\\Delta k}{k} = 0.05$</p>\n\n<p>Thus, the percentage error in determining the value of $k$ is:</p>\n\n<p>$\\frac{\\Delta k}{k} \\cdot 100\\% = 5\\%$</p>\n\n<p>The correct answer is Option A: 5%</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": [],
+  "fillSource": "spidr-raw-recovery",
+  "fillNote": "excluded by original converter damage/image gate; stem flag was a false positive (see GAP-AUDIT)"
  }
 }

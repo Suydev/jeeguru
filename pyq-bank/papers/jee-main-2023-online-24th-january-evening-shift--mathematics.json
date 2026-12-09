@@ -1404,5 +1404,61 @@
   "source": "spidr",
   "sourceUrl": "",
   "tags": []
+ },
+ "1ldwx26gd": {
+  "id": "1ldwx26gd",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2023-online-24th-january-evening-shift",
+  "paperTitle": "JEE Main 2023 (Online) 24th January Evening Shift",
+  "year": 2023,
+  "date": "2023-01-24T09:30:00.000Z",
+  "shift": 2,
+  "session": 1,
+  "paper": null,
+  "subject": "mathematics",
+  "chapter": "Complex Numbers",
+  "chapterId": "complex-numbers",
+  "chapterGroup": "algebra",
+  "unit": "Complex Numbers",
+  "topic": "De Moivres Theorem",
+  "topicId": "de-moivres-theorem",
+  "type": "mcq",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "difficulty": "medium",
+  "content": "<p>The value of $(\\frac{{}^{1+sin\\frac{{}^{2\\mathit{p}}}{{}9}+\\mathit{i}cos\\frac{{}^{2\\mathit{p}}}{{}9}}}{{}_{1+sin\\frac{{}^{2\\mathit{p}}}{{}9}- \\mathit{i}cos\\frac{{}^{2\\mathit{p}}}{{}9}}})^{3}$ is</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$- \\frac{{}^{1}}{{}_{2}}(1- \\mathit{i}\\frac{\\sqrt{\\,}}{3})$"
+   },
+   {
+    "id": "B",
+    "text": "$- \\frac{{}^{1}}{{}_{2}}(\\frac{\\sqrt{\\,}}{3}- \\mathit{i})$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{{}^{1}}{{}_{2}}(1- \\mathit{i}\\frac{\\sqrt{\\,}}{3})$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{{}^{1}}{{}_{2}}(\\frac{\\sqrt{\\,}}{3}+\\mathit{i})$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Since $\\sin 2\\frac{\\mathit{p}}{9}=\\cos 5\\mathit{p}\\frac{1}{8}$ and $\\cos 2\\frac{\\mathit{p}}{9}=\\sin 5\\mathit{p}\\frac{1}{8}$, write $\\mathit{t}=5\\mathit{p}\\frac{1}{8}$. The numerator is</p>\n<p>$1+\\cos \\mathit{t}+\\mathit{i}\\sin \\mathit{t}=2\\cos ^{2}\\frac{\\mathit{t}}{2}+2\\mathit{i}\\sin \\frac{\\mathit{t}}{2}\\cos \\frac{\\mathit{t}}{2}=2\\cos \\frac{\\mathit{t}}{2}\\mathit{e}\\,^{\\mathit{i}\\mathit{t}/2}$</p>\n<p>The denominator $1+\\cos \\mathit{t}- \\mathit{i}\\sin \\mathit{t}$ is its conjugate, $2\\cos \\frac{\\mathit{t}}{2}\\mathit{e}^{- \\mathit{i}\\mathit{t}/2}$, and $\\cos \\frac{\\mathit{t}}{2}\\neq 0$, so the fraction equals</p>\n<p>$\\mathit{e}_{\\mathit{i}\\mathit{t}/2}\\frac{{}^{- \\mathit{i}\\mathit{t}/2}}{\\mathit{e}}=\\mathit{e}\\,^{\\mathit{i}\\mathit{t}}=\\mathit{e}\\,^{\\mathit{i}5\\mathit{p}/18}$</p>\n<p>Cubing,</p>\n<p>$(\\mathit{e}^{\\mathit{i}5\\mathit{p}/18})\\,^{3}=\\mathit{e}\\,^{\\mathit{i}5\\mathit{p}/6}=\\cos 5\\frac{\\mathit{p}}{6}+\\mathit{i}\\sin 5\\frac{\\mathit{p}}{6}=- \\frac{\\frac{\\sqrt{\\,}}{3}}{2}+\\frac{\\mathit{i}}{2}=- \\frac{1}{2}(\\frac{\\sqrt{\\,}}{3}- \\mathit{i})$</p>\n<p>Hence, the correct option is (B).</p>",
+  "images": [],
+  "source": "examside",
+  "sourceUrl": "https://questions.examside.com/past-years/year-wise/jee/jee-main/jee-main-2023-online-24th-january-evening-shift/1ldwx26gd",
+  "tags": [],
+  "number": 34,
+  "concept": null,
+  "fillSource": "old-bank-jee-pyq-studio",
+  "fillNote": "paper absent/short in SpidR harvest; filled from old bank on disk (Suyash authorised 2026-12-09)"
  }
 }

@@ -1170,5 +1170,62 @@
   "source": "spidr",
   "sourceUrl": "",
   "tags": []
+ },
+ "lUmLgljwac7IkgTN": {
+  "id": "lUmLgljwac7IkgTN",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-1993",
+  "paperTitle": "IIT-JEE 1993",
+  "year": 1993,
+  "date": "1993-04-11T09:00:00.000Z",
+  "shift": null,
+  "session": 2,
+  "paper": null,
+  "subject": "mathematics",
+  "chapter": "Sequences and Series",
+  "chapterId": "sequences-and-series",
+  "chapterGroup": "algebra",
+  "unit": "Sequences and Series",
+  "topic": "Summation of Series",
+  "topicId": "summation-of-series",
+  "type": "mcqm",
+  "marks": 2.0,
+  "negMarks": 0.5,
+  "difficulty": "medium",
+  "content": "For $0<\\mathit{𝜙}<\\mathit{p}/2,$ if \n<br>$\\mathit{x}=∑{}_{\\mathit{n}=0\\infty}\\cos ^{2\\mathit{n}}\\mathit{𝜙},\\mathit{y}=∑{}_{\\mathit{n}=0\\infty}\\sin ^{2\\mathit{n}}\\mathit{𝜙},\\mathit{z}=∑{}_{\\mathit{n}=0\\infty}\\cos ^{2\\mathit{n}}\\mathit{𝜙}\\sin \\,^{2\\mathit{n}}\\mathit{𝜙}$ then ",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\mathit{x}\\mathit{y}\\mathit{z}=\\mathit{x}\\mathit{z}+\\mathit{y}$ "
+   },
+   {
+    "id": "B",
+    "text": "$\\mathit{x}\\mathit{y}\\mathit{z}=\\mathit{x}\\mathit{y}+\\mathit{z}$ "
+   },
+   {
+    "id": "C",
+    "text": "$\\mathit{x}\\mathit{y}\\mathit{z}=\\mathit{x}+\\mathit{y}+\\mathit{z}$ "
+   },
+   {
+    "id": "D",
+    "text": "$\\mathit{x}\\mathit{y}\\mathit{z}=\\mathit{y}\\mathit{z}+\\mathit{x}$ "
+   }
+  ],
+  "correct": [
+   "B",
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Given $0<\\mathit{𝜙}<\\mathit{p}/2$, the common ratio for each infinite geometric series lies strictly between $0$ and $1$.</p>\n<p>Evaluating the series for $\\mathit{x}$ and $\\mathit{y}$,</p>\n<p>$\\mathit{x}=∑{}_{\\mathit{n}=0\\infty}\\cos ^{2\\mathit{n}}\\mathit{𝜙}=\\frac{{}\\,^{1}}{{}_{1- cos2\\mathit{𝜙}}}=\\frac{{}^{1}}{{}_{sin2\\mathit{𝜙}}}$</p>\n<p>$\\mathit{y}=∑{}_{\\mathit{n}=0\\infty}\\sin ^{2\\mathit{n}}\\mathit{𝜙}=\\frac{{}\\,^{1}}{{}_{1- sin2\\mathit{𝜙}}}=\\frac{{}^{1}}{{}_{cos2\\mathit{𝜙}}}$</p>\n<p>This gives $\\sin ^{2}\\mathit{𝜙}=\\frac{{}\\,^{1}}{{}_{\\mathit{x}}}$ and $\\cos ^{2}\\mathit{𝜙}=\\frac{{}\\,^{1}}{{}_{\\mathit{y}}}$. Since $\\sin ^{2}\\mathit{𝜙}+\\cos \\,^{2}\\mathit{𝜙}=1$,</p>\n<p>$\\frac{{}^{1}}{{}_{\\mathit{x}}}+\\frac{{}^{1}}{{}_{\\mathit{y}}}=1⟹\\mathit{x}\\mathit{y}=\\mathit{x}+\\mathit{y}$</p>\n<p>Evaluating the series for $\\mathit{z}$,</p>\n<p>$\\mathit{z}=∑{}_{\\mathit{n}=0\\infty}(\\cos ^{2}\\mathit{𝜙}\\sin \\,^{2}\\mathit{𝜙})\\,^{\\mathit{n}}=\\frac{{}\\,^{1}}{{}_{1- cos2\\mathit{𝜙}sin2\\mathit{𝜙}}}=\\frac{{}^{1}}{{}_{1- \\frac{{}1}{{}_{\\mathit{x}\\mathit{y}}}}}=\\frac{{}^{\\mathit{x}\\mathit{y}}}{{}_{\\mathit{x}\\mathit{y}- 1}}$</p>\n<p>On rearranging,</p>\n<p>$\\mathit{z}(\\mathit{x}\\mathit{y}- 1)=\\mathit{x}\\mathit{y}⟹\\mathit{x}\\mathit{y}\\mathit{z}=\\mathit{x}\\mathit{y}+\\mathit{z}$</p>\n<p>Substituting $\\mathit{x}\\mathit{y}=\\mathit{x}+\\mathit{y}$ into this relation gives</p>\n<p>$\\mathit{x}\\mathit{y}\\mathit{z}=\\mathit{x}+\\mathit{y}+\\mathit{z}$</p>\n<p>Hence, the correct options are (B) and (C).</p>",
+  "images": [],
+  "source": "examside",
+  "sourceUrl": "https://questions.examside.com/past-years/year-wise/jee/jee-advanced/iit-jee-1993/lUmLgljwac7IkgTN",
+  "tags": [],
+  "number": 28,
+  "concept": null,
+  "fillSource": "old-bank-jee-pyq-studio",
+  "fillNote": "paper absent/short in SpidR harvest; filled from old bank on disk (Suyash authorised 2026-12-09)"
  }
 }

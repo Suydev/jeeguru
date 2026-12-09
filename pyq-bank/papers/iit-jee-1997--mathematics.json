@@ -866,5 +866,61 @@
   "source": "spidr",
   "sourceUrl": "",
   "tags": []
+ },
+ "Pgpfr7ybNHxinMAm": {
+  "id": "Pgpfr7ybNHxinMAm",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-1997",
+  "paperTitle": "IIT-JEE 1997",
+  "year": 1997,
+  "date": "1997-04-11T09:00:00.000Z",
+  "shift": null,
+  "session": 2,
+  "paper": null,
+  "subject": "mathematics",
+  "chapter": "Definite Integrals",
+  "chapterId": "definite-integration",
+  "chapterGroup": "calculus",
+  "unit": "Definite Integrals",
+  "topic": "Properties of Definite Integration",
+  "topicId": "properties-of-definite-integration",
+  "type": "mcq",
+  "marks": 2.0,
+  "negMarks": 0.5,
+  "difficulty": "medium",
+  "content": "If $\\mathit{g}(\\mathit{x})=∫{}^{\\mathit{x}0}\\cos \\,^{4}\\mathit{t}\\mathit{d}\\mathit{t},$ then $\\mathit{g}(\\mathit{x}+\\mathit{p})$ equals ",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\mathit{g}(\\mathit{x})+\\mathit{g}(\\mathit{p})$ "
+   },
+   {
+    "id": "B",
+    "text": "$\\mathit{g}(\\mathit{x})- \\mathit{g}(\\mathit{p})$"
+   },
+   {
+    "id": "C",
+    "text": "$\\mathit{g}(\\mathit{x})\\mathit{g}(\\mathit{p})$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{{}^{\\mathit{g}(\\mathit{x})}}{{}_{\\mathit{g}(\\mathit{p})}}$ "
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Splitting the interval of integration at $\\mathit{p}$,</p>\n<p>$\\mathit{g}(\\mathit{x}+\\mathit{p})=∫{}^{\\mathit{p}0}\\cos \\,^{4}\\mathit{t}\\mathit{d}\\mathit{t}+∫{}\\,^{\\mathit{x}+\\mathit{p}_{\\mathit{p}}}\\cos \\,^{4}\\mathit{t}\\mathit{d}\\mathit{t}=\\mathit{g}(\\mathit{p})+∫{}\\,^{\\mathit{x}+\\mathit{p}_{\\mathit{p}}}\\cos \\,^{4}\\mathit{t}\\mathit{d}\\mathit{t}.$</p>\n<p>In the second integral put $\\mathit{t}=\\mathit{u}+\\mathit{p}$. Since $\\cos (\\mathit{u}+\\mathit{p})=- \\cos \\mathit{u}$, $\\cos ^{4}(\\mathit{u}+\\mathit{p})=\\cos \\,^{4}\\mathit{u}$, and the limits become $0$ and $\\mathit{x}$:</p>\n<p>$∫{}^{\\mathit{x}+\\mathit{p}_{\\mathit{p}}}\\cos \\,^{4}\\mathit{t}\\mathit{d}\\mathit{t}=∫{}\\,^{\\mathit{x}0}\\cos \\,^{4}\\mathit{u}\\mathit{d}\\mathit{u}=\\mathit{g}(\\mathit{x}).$</p>\n<p>So $\\mathit{g}(\\mathit{x}+\\mathit{p})=\\mathit{g}(\\mathit{x})+\\mathit{g}(\\mathit{p})$.</p>\n<p>Hence, option (A) is correct.</p>",
+  "images": [],
+  "source": "examside",
+  "sourceUrl": "https://questions.examside.com/past-years/year-wise/jee/jee-advanced/iit-jee-1997/Pgpfr7ybNHxinMAm",
+  "tags": [],
+  "number": 30,
+  "concept": null,
+  "fillSource": "old-bank-jee-pyq-studio",
+  "fillNote": "paper absent/short in SpidR harvest; filled from old bank on disk (Suyash authorised 2026-12-09)"
  }
 }

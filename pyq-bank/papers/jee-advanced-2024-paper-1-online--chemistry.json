@@ -728,5 +728,101 @@
   "source": "spidr",
   "sourceUrl": "",
   "tags": []
+ },
+ "lwrc1983": {
+  "id": "lwrc1983",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2024-paper-1-online",
+  "paperTitle": "JEE Advanced 2024 Paper 1 Online",
+  "year": 2024,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "chemistry",
+  "chapter": "Chemical Kinetics and Nuclear Chemistry",
+  "chapterId": "chemical-kinetics-and-nuclear-chemistry",
+  "chapterGroup": "physical-chemistry",
+  "unit": "Physical Chemistry",
+  "topic": "Different Methods to Determine Order of Reaction",
+  "topicId": "different-methods-to-determine-order-of-reaction",
+  "concept": "Different Methods to Determine Order of Reaction",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "<p>Consider the following reaction,</p>\n\n<p>$2 \\mathrm{H}_2(\\mathrm{~g})+2 \\mathrm{NO}(\\mathrm{g}) \\rightarrow \\mathrm{N}_2(\\mathrm{~g})+2 \\mathrm{H}_2 \\mathrm{O}(\\mathrm{g})$</p>\n\n<p>which follows the mechanism given below :</p>\n\n<p>$\\begin{array}{ll} 2 \\mathrm{NO}(\\mathrm{g}) \\stackrel{k_1}{\\underset{k_{-1}}{\\rightleftharpoons}} \\mathrm{N}_2 \\mathrm{O}_2(\\mathrm{~g}) & \\text { (fast equlibrium) } \\\\\\\\ \\mathrm{N}_2 \\mathrm{O}_2(\\mathrm{~g})+\\mathrm{H}_2(\\mathrm{~g}) \\xrightarrow{k_2} \\mathrm{~N}_2 \\mathrm{O}(\\mathrm{g})+\\mathrm{H}_2 \\mathrm{O}(\\mathrm{g}) & \\text { (slow reaction) } \\\\\\\\ \\mathrm{N}_2 \\mathrm{O}(\\mathrm{g})+\\mathrm{H}_2(\\mathrm{~g}) \\xrightarrow{k_3} \\mathrm{~N}_2(\\mathrm{~g})+\\mathrm{H}_2 \\mathrm{O}(\\mathrm{g}) & \\text { (fast reaction) } \\end{array}$</p>\n\n<p>The order of the reaction is __________.</p>",
+  "options": [],
+  "correct": [],
+  "answer": "3",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 3
+  },
+  "solution": "<p>The given reaction is:</p>\n\n<p>$2 \\mathrm{H}_2(\\mathrm{~g}) + 2 \\mathrm{NO}(\\mathrm{g}) \\rightarrow \\mathrm{N}_2(\\mathrm{~g}) + 2 \\mathrm{H}_2 \\mathrm{O}(\\mathrm{g})$</p>\n\n<p>And it follows the mechanism below:</p>\n\n<p>$\\begin{array}{ll}  2 \\mathrm{NO}(\\mathrm{g}) \\stackrel{k_1}{\\underset{k_{-1}}{\\rightleftharpoons}} \\mathrm{N}_2 \\mathrm{O}_2(\\mathrm{~g}) & \\text { (fast equilibrum) } \\\\\\\\  \\mathrm{N}_2 \\mathrm{O}_2(\\mathrm{~g}) + \\mathrm{H}_2(\\mathrm{~g}) \\xrightarrow{k_2} \\mathrm{~N}_2 \\mathrm{O}(\\mathrm{g}) + \\mathrm{H}_2 \\mathrm{O}(\\mathrm{g}) & \\text { (slow reaction) } \\\\\\\\  \\mathrm{N}_2 \\mathrm{O}(\\mathrm{g}) + \\mathrm{H}_2(\\mathrm{~g}) \\xrightarrow{k_3} \\mathrm{~N}_2(\\mathrm{~g}) + \\mathrm{H}_2 \\mathrm{O}(\\mathrm{g}) & \\text { (fast reaction) }  \\end{array}$</p>\n\n<p>To determine the order of the reaction, we need to focus on the slow step, as it is the rate-determining step. The slow step is:</p>\n\n<p>$\\mathrm{N}_2 \\mathrm{O}_2(\\mathrm{~g}) + \\mathrm{H}_2(\\mathrm{~g}) \\xrightarrow{k_2} \\mathrm{~N}_2 \\mathrm{O}(\\mathrm{g}) + \\mathrm{H}_2 \\mathrm{O}(\\mathrm{g})$</p>\n\n<p>The rate law for this step can be written as:</p>\n\n<p>$\\text{Rate} = k_2 [\\mathrm{N}_2\\mathrm{O}_2][\\mathrm{H}_2]$</p>\n\n<p>However, $[\\mathrm{N}_2 \\mathrm{O}_2]$ is an intermediate and its concentration can be expressed in terms of the reactants. From the fast equilibrium step:</p>\n\n<p>$2 \\mathrm{NO}(\\mathrm{g}) \\stackrel{k_1}{\\underset{k_{-1}}{\\rightleftharpoons}} \\mathrm{N}_2 \\mathrm{O}_2(\\mathrm{~g})$</p>\n\n<p>The equilibrium constant for this step can be written as:</p>\n\n<p>$\\frac{\\mathrm{k}_1}{\\mathrm{k}_{-1}}$ = $K = \\frac{[\\mathrm{N}_2 \\mathrm{O}_2]}{[\\mathrm{NO}]^2}$</p>\n\n<p>Hence, the concentration of the intermediate $\\mathrm{N}_2 \\mathrm{O}_2$ can be expressed as:</p>\n\n<p>$[\\mathrm{N}_2 \\mathrm{O}_2] = K[\\mathrm{NO}]^2$</p>\n\n<p>Substituting this into the rate law for the slow step gives:</p>\n\n<p>$\\text{Rate} = k_2 K [\\mathrm{NO}]^2[\\mathrm{H}_2]$</p>\n\n<p>Let's combine $k_2$ and $K$ into a single constant, say $k'$:</p>\n\n<p>$\\text{Rate} = k' [\\mathrm{NO}]^2[\\mathrm{H}_2]$</p>\n\n<p>This implies that the reaction is second-order in $\\mathrm{NO}$ and first-order in $\\mathrm{H}_2$. Therefore, the overall order of the reaction is:</p>\n\n<p>$2 + 1 = 3$</p>\n\n<p>Thus, the order of the reaction is 3.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": [],
+  "fillSource": "spidr-raw-recovery",
+  "fillNote": "excluded by original converter damage/image gate; stem flag was a false positive (see GAP-AUDIT)"
+ },
+ "lwrdk1js": {
+  "id": "lwrdk1js",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2024-paper-1-online",
+  "paperTitle": "JEE Advanced 2024 Paper 1 Online",
+  "year": 2024,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "chemistry",
+  "chapter": "Electrochemistry",
+  "chapterId": "electrochemistry",
+  "chapterGroup": "physical-chemistry",
+  "unit": "Physical Chemistry",
+  "topic": "Conductance and Electrolysis",
+  "topicId": "conductance-and-electrolysis",
+  "concept": "Conductance and Electrolysis",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>In a conductometric titration, small volume of titrant of higher concentration is added stepwise to a larger volume of titrate of much lower concentration, and the conductance is measured after each addition.</p>\n\n<p>The limiting ionic conductivity $\\left(\\Lambda_0\\right)$ values (in $\\mathrm{mS} \\mathrm{m}{ }^2 \\mathrm{~mol}^{-1}$ ) for different ions in aqueous solutions are given below:</p>\n\n<p>$\\begin{array}{|c|c|c|c|c|c|c|c|c|c|} \\hline \\text { Ions } & \\mathrm{Ag}^{+} & \\mathrm{K}^{+} & \\mathrm{Na}^{+} & \\mathrm{H}^{+} & \\mathrm{NO}_3^{-} & \\mathrm{Cl}^{-} & \\mathrm{SO}_4^{2-} & \\mathrm{OH}^{-} & \\mathrm{CH}_3 \\mathrm{COO}^{-} \\\\ \\hline \\Lambda_0 & 6.2 & 7.4 & 5.0 & 35.0 & 7.2 & 7.6 & 16.0 & 19.9 & 4.1 \\\\ \\hline \\end{array}$</p>\n\n<p>For different combinations of titrates and titrants given in <b>List-I</b>, the graphs of 'conductance' versus 'volume of titrant' are given in <b>List-II</b>.</p>\n\n<p>Match each entry in <b>List-I</b> with the appropriate entry in <b>List-II</b> and choose the correct option.</p>     <style>         table {             width: 80%;             border-collapse: collapse;             margin: 20px 0;         }         th {             background-color: blue;             color: white;             border: 1px solid lightgrey;             padding: 10px;         }         td {             border: 1px solid lightgrey;             padding: 10px;             text-align: left;         }     </style>\n\n\n\n<table>     <tbody><tr>         <th>LIST-I</th>         <th>LIST-II</th>     </tr>     <tr>         <td>(P) Titrate: KCl <br> Titrant: AgNO$_3$</td>         <td>             <img src=\"img/d77823442c96798d187a.webp\">         </td>     </tr>     <tr>         <td>(Q) Titrate: AgNO$_3$ <br> Titrant: KCl</td>         <td>            <img src=\"img/05a7a3b85114af6f45ea.webp\">         </td>     </tr>     <tr>         <td>(R) Titrate: NaOH <br> Titrant: HCl</td>         <td>             <img src=\"img/59bff6435361aeeac6f2.webp\">         </td>     </tr>     <tr>         <td>(S) Titrate: NaOH <br> Titrant: CH$_3$COOH</td>         <td>             <img src=\"img/82008028626efd16330c.webp\">         </td>     </tr>     <tr>         <td></td>         <td>            <img src=\"img/fc5411dbd3af6148387f.webp\">         </td>     </tr>\n</tbody></table> ",
+  "options": [
+   {
+    "id": "A",
+    "text": "P-4, Q-3, R-2, S-5"
+   },
+   {
+    "id": "B",
+    "text": "P-2, Q-4, R-3, S-1"
+   },
+   {
+    "id": "C",
+    "text": "P-3, Q-4, R-2, S-5"
+   },
+   {
+    "id": "D",
+    "text": "P-4, Q-3, R-2, S-1"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p><code><b>Option (P) :</b></code></p>\n\n<p>On adding $\\mathrm{AgNO}_3$ solution to $\\mathrm{KCl}$ solution precipitation of $\\mathrm{AgCl}$ will occur due to which $\\mathrm{Cl}^{-}$ already present will be replaced by $\\mathrm{NO}_3^{-}$ ions. So conductance of solution will decrease till equivalence point. After complete precipitation of $\\mathrm{AgCl}$, further added $\\mathrm{AgNO}_3$ will increase the number of ions in resulting solution so conductance will increase.</p>\n\n<p><code><b>Option (Q) :</b></code></p>\n\n<p>On adding $\\mathrm{KCl}$ solution to $\\mathrm{AgNO}_3$ solution precipitation of $\\mathrm{AgCl}$ will occur due to which already present $\\mathrm{Ag}^{+}$ ions will be replaced by $\\mathrm{K}^{+}$ ions in solution. So conductance of solution will increase. After complete precipitation of $\\mathrm{AgCl}$ further added $\\mathrm{KCl}$ will increase the number of ions in resulting solution so conductance will increase further.</p>\n\n<p><code><b>Option (R) :</b></code></p>\n\n<p>On adding $\\mathrm{HCl}$ solution to $\\mathrm{NaOH}$ solution, $\\mathrm{OH}^{-}$ will be replaced by $\\mathrm{Cl}^{-}$ ions so conductance of solution decreases. After complete neutralisation further added $\\mathrm{HCl}$ will increase number of ions in the solution. So conductance will increase futher.</p>\n\n<p><code><b>Option (S) :</b></code></p>\n\n<p>On adding $\\mathrm{CH}_3 \\mathrm{COOH}$ solution to $\\mathrm{NaOH}$ solution $\\mathrm{OH}^{-}$ will be replaced by $\\mathrm{CH}_3 \\mathrm{COO}^{-}$ ions, so conductance of solution decreases. After complete neutralisation further added $\\mathrm{CH}_3 \\mathrm{COOH}$ will remain undissociated because it is a weak acid and there is also common ion effect on acetate ions. So number of ions in solution will remain almost constant therefore conductance of solution will remain constant.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": [],
+  "fillSource": "spidr-raw-recovery",
+  "fillNote": "excluded by original converter damage/image gate; stem flag was a false positive (see GAP-AUDIT)"
  }
 }

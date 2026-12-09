@@ -1510,5 +1510,61 @@
   "source": "spidr",
   "sourceUrl": "",
   "tags": []
+ },
+ "q6wg32x7mKUhAZRYfi7cS": {
+  "id": "q6wg32x7mKUhAZRYfi7cS",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2016-online-9th-april-morning-slot",
+  "paperTitle": "JEE Main 2016 (Online) 9th April Morning Slot",
+  "year": 2016,
+  "date": "2016-04-09T03:30:00.000Z",
+  "shift": 1,
+  "session": 2,
+  "paper": null,
+  "subject": "mathematics",
+  "chapter": "Functions",
+  "chapterId": "functions",
+  "chapterGroup": "calculus",
+  "unit": "Sets, Relations and Functions",
+  "topic": "Composite Functions",
+  "topicId": "composite-functions",
+  "type": "mcq",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "difficulty": "medium",
+  "content": "For x $\\in$ <b>R</b>, x $\\neq$ 0, Let f<sub>0</sub>(x) = $\\frac{{}^{1}}{{}_{1- \\mathit{x}}}$ and \n<br>f<sub>n+1</sub> (x) = f<sub>0</sub>(f<sub>n</sub>(x)),  n = 0, 1, 2, . . . . \n<br><br>Then the value of f<sub>100</sub><sub></sub>(3) + f<sub>1</sub>$(\\frac{{}^{2}}{{}_{3}})$ + f<sub>2</sub>$(\\frac{{}^{3}}{{}_{2}})$ is equal to : ",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{{}^{8}}{{}_{3}}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{{}^{5}}{{}_{3}}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{{}^{4}}{{}_{3}}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{{}^{1}}{{}_{3}}$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "As   f<sub>n+1</sub>(x) = f<sub>0</sub>(f<sub>n</sub>(x))\n<br><br>$\\therefore$   f<sub>1</sub>(x) = f<sub>0+1</sub>(x) = f<sub>0</sub>(f<sub>0</sub>(x)) = $\\frac{{}^{1}}{{}_{1- \\frac{{}1}{{}_{1- \\mathit{x}}}}}$ = $\\frac{{}^{\\mathit{x}- 1}}{{}_{\\mathit{x}}}$\n<br><br>f<sub>2</sub>(x) = f<sub>1+1</sub>(x)  = f<sub>0</sub>(f<sub>1</sub>(x)) =  $\\frac{{}^{1}}{{}_{1- \\frac{{}^{\\mathit{x}- 1}}{{}_{\\mathit{x}}}}}$ = x\n<br><br>f<sub>3</sub>(x) = f<sub>2+1</sub>(x) = f<sub>0</sub>(f<sub>2</sub>(x)) = $\\frac{{}^{1}}{{}_{1- \\mathit{x}}}$\n<br><br>f<sub>4</sub>(x) = f<sub>3+1</sub>(x) = f<sub>0</sub>(f<sub>3</sub>(x)) = $\\frac{{}^{1}}{{}_{1- \\frac{{}1}{{}_{1- \\mathit{x}}}}}$ = $\\frac{{}^{\\mathit{x}- 1}}{{}_{\\mathit{x}}}$\n<br><br>$\\therefore$ f<sub>0</sub>(x) = f<sub>3</sub>(x) = f<sub>6</sub>(x) = . . . . .  = $\\frac{{}^{1}}{{}_{1- \\mathit{x}}}$\n<br><br>f<sub>1</sub>(x) = f<sub>4</sub>(x) = f<sub>7</sub>(x) =  . . . . . .= $\\frac{{}^{\\mathit{x}- 1}}{{}_{\\mathit{x}}}$\n<br><br>f<sub>2</sub>(x) = f<sub>5</sub>(x) = f<sub>8</sub>(x) = . . . . . .  = x\n<br><br>So, f<sub>100</sub>(3) = $\\frac{{}^{3- 1}}{{}_{3}}$ = $\\frac{{}^{2}}{{}_{3}}$\n<br><br>f<sub>1</sub>$(\\frac{{}^{2}}{{}_{3}})$ = $\\frac{{}^{\\frac{{}2}{{}3}- 1}}{{}_{\\frac{{}2}{{}3}}}$ = $-$ $\\frac{{}^{1}}{{}_{2}}$\n<br><br>f<sub>2</sub>$(\\frac{{}^{3}}{{}_{2}})$ = $\\frac{{}^{3}}{{}_{2}}$\n<br><br>$\\therefore$    f<sub>100</sub>(3) + f<sub>1</sub>$(\\frac{{}^{2}}{{}_{3}})$ + f<sub>2</sub>$(\\frac{{}^{3}}{{}_{2}})$\n<br><br>= $\\frac{{}^{2}}{{}_{3}}$ $-$ $\\frac{{}^{1}}{{}_{2}}$ + $\\frac{{}^{3}}{{}_{2}}$\n<br><br>= $\\frac{{}^{5}}{{}_{3}}$",
+  "images": [],
+  "source": "examside",
+  "sourceUrl": "https://questions.examside.com/past-years/year-wise/jee/jee-main/jee-main-2016-online-9th-april-morning-slot/q6wg32x7mKUhAZRYfi7cS",
+  "tags": [],
+  "number": 22,
+  "concept": null,
+  "fillSource": "old-bank-jee-pyq-studio",
+  "fillNote": "paper absent/short in SpidR harvest; filled from old bank on disk (Suyash authorised 2026-12-09)"
  }
 }

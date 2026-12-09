@@ -1355,5 +1355,117 @@
   "source": "spidr",
   "sourceUrl": "",
   "tags": []
+ },
+ "lsan7lov": {
+  "id": "lsan7lov",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-1st-february-evening-shift",
+  "paperTitle": "JEE Main 2024 (Online) 1st February Evening Shift",
+  "year": 2024,
+  "date": "2024-02-01T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Current Electricity",
+  "chapterId": "current-electricity",
+  "chapterGroup": "electricity",
+  "unit": "Electricity",
+  "topic": "Galvanometer, Voltmeter and Ammeter",
+  "topicId": "galvanometer-voltmeter-and-ammeter",
+  "concept": "Galvanometer, Voltmeter and Ammeter",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "In an ammeter, $5 \\%$ of the main current passes through the galvanometer. If resistance of the galvanometer is $\\mathrm{G}$, the resistance of ammeter will be :",
+  "options": [
+   {
+    "id": "A",
+    "text": "$199 \\mathrm{~G}$"
+   },
+   {
+    "id": "B",
+    "text": "$200 \\mathrm{~G}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{G}{20}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{\\mathrm{G}}{199}$"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>When an ammeter is designed, a shunt resistor ($R_s$) is placed in parallel with the galvanometer to ensure that only a small fraction of the total current passes through the galvanometer itself. This is done because the galvanometer is usually a sensitive instrument designed to measure small currents, and passing a large current through it could damage it.</p>\n\n<p>In this scenario, we are told that $5\\%$ of the main current passes through the galvanometer. This means that the remaining $95\\%$ of the current must pass through the shunt. Let's denote the total current as $I$, the current through the galvanometer as $I_g$, and the current through the shunt as $I_s$. Therefore, we have:</p>\n\n<p>$I_g = \\frac{5}{100} I$</p>\n<p>$I_s = I - I_g = I - \\frac{5}{100} I = \\frac{95}{100} I$</p>\n\n<p>Since the galvanometer and shunt are in parallel, the voltage across each must be the same:</p>\n\n<p>$V_g = V_s$</p>\n\n<p>According to Ohm's law, $V = IR$, where $V$ is the voltage, $I$ is the current, and $R$ is the resistance. Hence, for the galvanometer and the shunt:</p>\n\n<p>$I_g G = I_s R_s$</p>\n\n<p>By substituting $I_g$ and $I_s$ from the above proportionality, we get:</p>\n\n<p>$\\left(\\frac{5}{100} I\\right) G = \\left(\\frac{95}{100} I\\right) R_s$</p>\n\n<p>Let's solve for $R_s$:</p>\n\n<p>$R_s = \\frac{5}{95} G$\n</p>\n<p>Further simplifying this:</p>\n\n<p>$R_s = \\frac{G}{19}$\n</p>\n<p>The total resistance of the ammeter $R_a$ can be found using the parallel resistance formula:</p>\n\n<p>$\\frac{1}{R_a} = \\frac{1}{G} + \\frac{1}{R_s}$\n</p>\n<p>Substitute $R_s$ with $\\frac{G}{19}$:</p>\n\n<p>$\\frac{1}{R_a} = \\frac{1}{G} + \\frac{19}{G}$</p>\n<p>$\\frac{1}{R_a} = \\frac{20}{G}$</p>\n\n<p>Thus the resistance of the ammeter $R_a$ is:</p>\n\n<p>$R_a = \\frac{G}{20}$</p>\n\n<p>Hence, the correct answer is Option C: $\\frac{G}{20}$.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": [],
+  "fillSource": "spidr-raw-recovery",
+  "fillNote": "excluded by original converter damage/image gate; stem flag was a false positive (see GAP-AUDIT)"
+ },
+ "lsan61ku": {
+  "id": "lsan61ku",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-1st-february-evening-shift",
+  "paperTitle": "JEE Main 2024 (Online) 1st February Evening Shift",
+  "year": 2024,
+  "date": "2024-02-01T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Electromagnetic Induction",
+  "chapterId": "electromagnetic-induction",
+  "chapterGroup": "electricity",
+  "unit": "Electricity",
+  "topic": "Inductance (Self and Mutual)",
+  "topicId": "inductance-self-and-mutual",
+  "concept": "Inductance (Self and Mutual)",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "A transformer has an efficiency of $80 \\%$ and works at $10 \\mathrm{~V}$ and $4 \\mathrm{~kW}$. If the secondary voltage is $240 \\mathrm{~V}$, then the current in the secondary coil is :",
+  "options": [
+   {
+    "id": "A",
+    "text": "$1.33 \\mathrm{~A}$"
+   },
+   {
+    "id": "B",
+    "text": "$13.33 \\mathrm{~A}$"
+   },
+   {
+    "id": "C",
+    "text": "$1.59 \\mathrm{~A}$"
+   },
+   {
+    "id": "D",
+    "text": "$15.1 \\mathrm{~A}$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>To find the current in the secondary coil of the transformer, we first need to calculate the output power, taking into account the efficiency. The efficiency ($\\eta$) of the transformer is given by the ratio of the output power ($P_{\\text{out}}$) to the input power ($P_{\\text{in}}$) times 100%.</p>\n<p>The given efficiency is $\\eta = 80\\%$ or $\\eta = 0.8$ in decimal form. The input power is also given as $P_{\\text{in}} = 4 \\text{kW}$ or $P_{\\text{in}} = 4000 \\text{W}$.</p>\n<p>Let's calculate $P_{\\text{out}}$ using the efficiency formula:</p>\n<p>$P_{\\text{out}} = \\eta \\times P_{\\text{in}} = 0.8 \\times 4000 \\text{W} = 3200 \\text{W}$</p>\n<p>Now that we have $P_{\\text{out}}$, we can calculate the secondary current ($I_{\\text{secondary}}$) using the formula:</p>\n<p>$P_{\\text{out}} = V_{\\text{secondary}} \\times I_{\\text{secondary}}$</p>\n<p>We are given $V_{\\text{secondary}} = 240 \\text{V}$.</p>\n<p>Isolating $I_{\\text{secondary}}$ gives us:</p>\n<p>$I_{\\text{secondary}} = \\frac{P_{\\text{out}}}{V_{\\text{secondary}}}$</p>\n<p>Substituting the known values:</p>\n<p>$I_{\\text{secondary}} = \\frac{3200 \\text{W}}{240 \\text{V}}$</p>\n<p>$I_{\\text{secondary}} = \\frac{3200}{240}$</p>\n<p>$I_{\\text{secondary}} = 13.33 \\text{A}$</p>\n<p>Therefore, the current in the secondary coil is  $13.33\\text{ A}$ , which corresponds to Option B.</p> ",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": [],
+  "fillSource": "spidr-raw-recovery",
+  "fillNote": "excluded by original converter damage/image gate; stem flag was a false positive (see GAP-AUDIT)"
  }
 }

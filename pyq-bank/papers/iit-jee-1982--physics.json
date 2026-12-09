@@ -89,5 +89,61 @@
   "source": "spidr",
   "sourceUrl": "",
   "tags": []
+ },
+ "eLkbeCcvFAYUUZYN": {
+  "id": "eLkbeCcvFAYUUZYN",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "iit-jee-1982",
+  "paperTitle": "IIT-JEE 1982",
+  "year": 1982,
+  "date": "1982-04-11T09:00:00.000Z",
+  "shift": null,
+  "session": 2,
+  "paper": null,
+  "subject": "physics",
+  "chapter": "Laws of Motion",
+  "chapterId": "laws-of-motion",
+  "chapterGroup": "mechanics",
+  "unit": "Laws of Motion",
+  "topic": "Motion of Connected Bodies",
+  "topicId": "motion-of-connected-bodies",
+  "type": "mcqm",
+  "marks": 3.0,
+  "negMarks": 0.75,
+  "difficulty": "medium",
+  "content": "In the arrangement shown in Fig. the ends P and Q of an unstretchable string move downwards with uniform speed U. Pulleys A and B are fixed.\n<br>Mass M moves upwards with a speed\n<img class=\"question-image\" src=\"img/9addef75ace9b938.svg\" loading=\"lazy\" alt=\"IIT-JEE 1982 Physics - Laws of Motion Question 23 English\">",
+  "options": [
+   {
+    "id": "A",
+    "text": "$2\\mathit{U}\\cos \\mathit{t}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{{}^{\\mathit{U}}}{{}_{cos\\mathit{t}}}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{{}^{2\\mathit{U}}}{{}_{cos\\mathit{t}}}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\mathit{U}\\cos \\mathit{t}$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Consider the part of the string between pulley A and the mass M. Let $\\mathit{l}$ be its length, $\\mathit{y}$ the vertical depth of M below the point where this part leaves the pulley, and $\\mathit{b}$ the horizontal distance of that point from the vertical line through M. As M moves vertically, $\\mathit{b}$ stays constant, and</p>\n<p>$\\mathit{l}^{2}=\\mathit{b}\\,^{2}+\\mathit{y}\\,^{2}.$</p>\n<p>Differentiating with respect to time,</p>\n<p>$2\\mathit{l}\\frac{{}^{\\mathit{d}\\mathit{l}}}{{}_{\\mathit{d}\\mathit{t}}}=2\\mathit{y}\\frac{{}^{\\mathit{d}\\mathit{y}}}{{}_{\\mathit{d}\\mathit{t}}}\\Rightarrow \\frac{{}^{\\mathit{d}\\mathit{l}}}{{}_{\\mathit{d}\\mathit{t}}}=\\frac{{}^{\\mathit{y}}}{{}_{\\mathit{l}}}\\frac{{}^{\\mathit{d}\\mathit{y}}}{{}_{\\mathit{d}\\mathit{t}}}=\\cos \\mathit{t}\\frac{{}^{\\mathit{d}\\mathit{y}}}{{}_{\\mathit{d}\\mathit{t}}},$</p>\n<p>since $\\cos \\mathit{t}=\\frac{{}^{\\mathit{y}}}{{}_{\\mathit{l}}}$, $\\mathit{t}$ being the angle of the string with the vertical.</p>\n<p>The string is inextensible and the end P moves down with speed $\\mathit{U}$, so the part AM shortens at the rate $\\mathit{U}$, i.e. $\\frac{{}^{\\mathit{d}\\mathit{l}}}{{}_{\\mathit{d}\\mathit{t}}}=- \\mathit{U}$. The part BM gives the same relation, since Q also moves down with speed $\\mathit{U}$. Therefore</p>\n<p>$\\frac{{}^{\\mathit{d}\\mathit{y}}}{{}_{\\mathit{d}\\mathit{t}}}=- \\frac{{}^{\\mathit{U}}}{{}_{cos\\mathit{t}}}.$</p>\n<p>The depth $\\mathit{y}$ decreases, so M moves upwards with speed $\\frac{{}^{\\mathit{U}}}{{}_{cos\\mathit{t}}}$. Equivalently, the component of the velocity $\\mathit{v}$ of M along each string must equal the speed $\\mathit{U}$ with which that string is pulled in: $\\mathit{v}\\cos \\mathit{t}=\\mathit{U}$.</p>\n<p>The value $\\mathit{U}\\cos \\mathit{t}$ results from wrongly resolving $\\mathit{U}$ instead of the velocity of M, and the two strings impose the same condition on M, so their effects do not add to give a factor of 2.</p>\n<p>Hence, option (B) is correct.</p>",
+  "source": "examside",
+  "sourceUrl": "https://questions.examside.com/past-years/year-wise/jee/jee-advanced/iit-jee-1982/eLkbeCcvFAYUUZYN",
+  "tags": [],
+  "number": 61,
+  "concept": null,
+  "images": [],
+  "fillSource": "old-bank-jee-pyq-studio",
+  "fillNote": "paper absent/short in SpidR harvest; filled from old bank on disk (Suyash authorised 2026-12-09)"
  }
 }

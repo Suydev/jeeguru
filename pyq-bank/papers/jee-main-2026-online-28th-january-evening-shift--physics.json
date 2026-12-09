@@ -1228,5 +1228,61 @@
   "source": "spidr",
   "sourceUrl": "",
   "tags": []
+ },
+ "ml7xzsiv": {
+  "id": "ml7xzsiv",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-28th-january-evening-shift",
+  "paperTitle": "JEE Main 2026 (Online) 28th January Evening Shift",
+  "year": 2026,
+  "date": "2026-01-28T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Electromagnetic Waves",
+  "chapterId": "electromagnetic-waves",
+  "chapterGroup": "electricity",
+  "unit": "Electricity",
+  "topic": "Displacement Current and Properties of EM Waves",
+  "topicId": "displacement-current-and-properties-of-em-waves",
+  "concept": "Displacement Current and Properties of EM Waves",
+  "type": "mcq",
+  "difficulty": "easy",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>A plane electromagnetic wave is moving in free space with velocity $c = 3 \\times 10^8$ m/s and its electric field is given as $\\vec{E}=54\\sin(kz - \\omega t)\\,\\hat{j}$ V/m, where $\\hat{j}$ is the unit vector along y-axis. The magnetic field vector $\\vec{B}$ of the wave is :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>$-1.8\\times 10^{-7}\\sin(kz - \\omega t)\\,\\hat{i}$ T</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>$+1.8\\times 10^{-7}\\sin(kz - \\omega t)\\,\\hat{i}$ T</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>$1.4\\times 10^{-7}\\sin(kz - \\omega t)\\,\\hat{k}$ T</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>$1.4\\times 10^{-7}\\sin(kz - \\omega t)\\,\\hat{i}$ T</p>"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>In an electromagnetic wave traveling through a vacuum, the amplitudes of the electric field ( $\\mathrm{E}_0$ ) and the magnetic field ( $B_0$ ) are related by the speed of light ( $c$ ):</p>\n<p>$c=\\frac{E_0}{B_0} \\Rightarrow B_0=\\frac{E_0}{c}$</p>\n<p>Given that $\\mathrm{E}_0=54 \\mathrm{~V} / \\mathrm{m}$ and $\\mathrm{c}=3 \\times 10^8 \\mathrm{~m} / \\mathrm{s}$</p>\n<p>$B_0=\\frac{54}{3 \\times 10^8}$</p>\n<p>$\\mathrm{B}_0=1.8 \\times 10^{-7} \\mathrm{~T}$</p>\n<p>In a transverse electromagnetic wave, the electric field (E), magnetic field (B), and the direction of propagation (v) are all mutually perpendicular. The direction follows the right-hand rule:</p>\n<p>$\\widehat{\\mathrm{E}} \\times \\widehat{\\mathrm{B}}=\\widehat{\\mathrm{v}}$</p>\n<p>The variable $z$ in phase expression ( $k z-\\omega t$ ) indicates the wave is moving along the $+z$ direction ( $\\hat{k}$ ).</p>\n<p>The unit vector along direction of electric field ( $\\overrightarrow{\\mathrm{E}}$ ) is given as $\\hat{\\mathrm{j}}$.</p>\n<p>We need a unit vector such that $\\hat{\\mathrm{j}} \\times(\\widehat{\\mathrm{B}})=\\hat{\\mathrm{k}}$.</p>\n<p>We know that $\\hat{\\jmath} \\times \\hat{i}=-\\hat{\\mathrm{k}}$ and $-\\hat{\\jmath} \\times \\hat{i}=\\hat{\\mathrm{k}}$</p>\n<p>Therefore, if $\\widehat{\\mathrm{E}}=\\hat{\\mathrm{j}}$ and $\\widehat{\\mathrm{v}}=\\widehat{\\mathrm{k}}$, then $\\widehat{\\mathrm{B}}$ must be $-\\hat{\\mathrm{i}}$ because $\\hat{\\mathrm{j}} \\times(-\\mathrm{i})=-(\\hat{\\mathrm{j}} \\times \\hat{\\mathrm{i}})=-(-\\widehat{\\mathrm{k}})=\\widehat{\\mathrm{k}}$.</p>\n<p>Combining the magnitude and the direction:</p>\n<p>$\\overrightarrow{\\mathrm{B}}=-1.8 \\times 10^{-7} \\sin (\\mathrm{kz}-\\omega \\mathrm{t}) \\hat{\\mathrm{i}} \\mathrm{~T}$</p>\n<p>Hence, the correct option is (A).</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": [],
+  "fillSource": "spidr-raw-recovery",
+  "fillNote": "excluded by original converter damage/image gate; stem flag was a false positive (see GAP-AUDIT)"
  }
 }

@@ -636,5 +636,173 @@
   "source": "spidr",
   "sourceUrl": "",
   "tags": []
+ },
+ "mp9v8knb": {
+  "id": "mp9v8knb",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2026-paper-1-online",
+  "paperTitle": "JEE Advanced 2026 Paper 1 Online",
+  "year": 2026,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Rotational Motion",
+  "chapterId": "rotational-motion",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Combined Translational and Rotational Motion",
+  "topicId": "combined-translational-and-rotational-motion",
+  "concept": "Combined Translational and Rotational Motion",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>A solid cylinder of radius <i>R</i> rolls without slipping with a center of mass speed <i>v</i>_{0} = $\\sqrt{\\frac{gR}{3}}$ on a horizontal surface with a vertical edge, as shown in the figure. Here, <i>g</i> is the acceleration due to gravity. At the moment when the cylinder loses contact with the surface due to rotation around the corner, the speed of its center of mass is:</p>\n<p><img src=\"img/05aa3079d47a5f2db6d6.webp\"></p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>0</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>$\\sqrt{\\frac{5gR}{7}}$</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>$\\sqrt{\\frac{gR}{15}}$</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>$\\sqrt{\\frac{3gR}{7}}$</p>"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>When the uniform solid cylinder rolls along the horizontal table and strikes the sharp corner edge, its smooth rolling motion changes. The corner point P acts as a temporary pivot.</p>\n<p><img src=\"img/1715b142c0c84eb94f36.webp\"></p>\n<p>The cylinder begins to pivot or rotate purely about this fixed corner point P . As long as it stays in contact with this corner, the centre of mass ( $C$ ) executes circular motion of radius $R$ around $P$.</p>\n<p>The moment of inertia of a uniform solid cylinder of mass $M$ and radius $R$ about its central longitudinal axis is :</p>\n<p>$\\mathrm{I}_{\\mathrm{cm}}=\\frac{1}{2} \\mathrm{MR}^2$</p>\n<p>According to the parallel axis theorem, the moment of inertia about an axis at a distance $\\mathrm{d}=\\mathrm{R}$ from the centre is :</p>\n<p>$\\mathrm{I}_{\\mathrm{p}}=\\mathrm{I}_{\\mathrm{cm}}+\\mathrm{Md}^2=\\frac{1}{2} \\mathrm{MR}^2+\\mathrm{MR}^2=\\frac{3}{2} \\mathrm{MR}^2$</p>\n<p>The centre of mass immediately after the cylinder pivots onto the corner gravity is a non-impulsive force, so its effect over the infinitesimally short duration is negligible.</p>\n<p>The reaction forces at the corner P are impulsive, but they pass directly through P . Therefore, the net torque about the pivot P during the collision is zero, which means angular momentum about P is conserved.</p>\n<p>The cylinder is rolling without slipping with a centre of mass velocity $\\mathrm{v}_0$ and angular velocity $\\omega_0=\\mathrm{v}_0 \\mathrm{R}$.</p>\n<p>The total angular momentum about the level of the corner P which is at a height R below the centre of mass path is:</p>\n<p>$L_{\\text{initial}} = Mv_0R + I_{\\text{cm}}\\omega_0$</p>\n<p>$L_{\\text{initial}} = Mv_0R + \\left(\\frac{1}{2}MR^2\\right)\\left(\\frac{v_0}{R}\\right) = \\frac{3}{2}Mv_0R$</p>\n<p>After impact the cylinder is rotating about the pivot P with a new angular velocity $\\omega_1$. Its angular momentum about P is:</p>\n<p>$L_{\\text{final}} = I_p\\,\\omega_1 = \\frac{3}{2}MR^2\\omega_1$</p>\n<p>Using conservation of angular momentum</p>\n<p>$L_{\\text{initial}} = L_{\\text{final}}$</p>\n<p>$\\frac{3}{2}Mv_0R = \\frac{3}{2}MR^2\\omega_1 \\rightarrow \\omega_1 = \\frac{v_0}{R}$</p>\n<p>As the cylinder tilts forward around the corner, the angle $\\theta$ with the vertical increases from $0$. The centre of mass descends vertically. When the line PC has tilted by an angle $\\theta$.</p>\n<p>Initial height of centre of mass relative to pivot $= R$</p>\n<p>Height of centre of mass at angle $\\theta$ $= R\\cos\\theta$</p>\n<p>Loss in potential energy</p>\n<p>$= Mg(R - R\\cos\\theta) = MgR(1 - \\cos\\theta)$</p>\n<p>By conservation of total mechanical energy between the initial vertical position of PC ($\\theta = 0$, angular speed $\\omega_1$) and a tilted position $\\theta$ (angular speed $\\omega$):</p>\n<p>$\\Delta K = -\\Delta U$</p>\n<p>$\\frac{1}{2}I_p\\omega^2 - \\frac{1}{2}I_p\\omega_1^2 = MgR(1 - \\cos\\theta)$</p>\n<p>Substituting $I_p = \\frac{3}{2}MR^2$ and $\\omega_1 = \\frac{v_0}{R}$:</p>\n<p>$\\frac{1}{2}\\left(\\frac{3}{2}MR^2\\right)\\omega^2 - \\frac{1}{2}\\left(\\frac{3}{2}MR^2\\right)\\left(\\frac{v_0}{R}\\right)^2 = MgR(1 - \\cos\\theta)$</p>\n<p>$\\frac{3}{4}MR^2\\omega^2 - \\frac{3}{4}Mv_0^2 = MgR(1 - \\cos\\theta)$</p>\n<p>Since the linear velocity of the centre of mass at any instant during this circular path is $v = \\omega R$,</p>\n<p>So, $R^2\\omega^2 = v^2$:</p>\n<p>$\\frac{3}{4}Mv^2 = \\frac{3}{4}Mv_0^2 + MgR(1 - \\cos\\theta)$</p>\n<p>$v^2=v_0^2+\\frac{4}{3} \\operatorname{gR}(1-\\cos \\theta) \\ldots (i)$</p>\n<p>The centre of mass travels along a circular arc of radius $R$ around the pivot P .</p>\n<p>For motion along the radial direction pointing toward the centre of rotation P .</p>\n<p>The component of gravity pulling toward the pivot is $\\mathrm{Mg} \\cos \\theta$</p>\n<p>The normal contact force exerted by the corner pulling outward away from the pivot is N</p>\n<p>The net inward centripetal force is $Mg\\\\cos\\theta - N = \\frac{Mv^2}{R}$</p>\n<p>The cylinder loses contact with the corner when the normal contact force drops to zero $N = 0$:</p>\n<p>$ Mg\\cos\\theta = \\frac{Mv^2}{R} \\rightarrow v^2 = gR\\cos\\theta \\ldots \\text{(ii)}$</p>\n<p>So, from energy conservation $v^2 = v_0^2 + \\frac{4}{3}gR - \\frac{4}{3}gR\\cos\\theta \\ldots \\text{(i)}$</p>\n<p>From the radial force equilibrium $\\cos\\theta = \\frac{v^2}{gR} \\rightarrow \\frac{4}{3}gR\\cos\\theta = \\frac{4}{3}v^2 \\ldots \\text{(i)}$</p>\n<p>$v^2 = v_0^2 + \\frac{4}{3}gR - \\frac{4}{3}v^2$</p>\n<p>$v^2 + \\frac{4}{3}v^2 = v_0^2 + \\frac{4}{3}gR$</p>\n<p>$\\frac{7}{3}v^2 = v_0^2 + \\frac{4}{3}gR$</p>\n<p>The initial velocity is $v_0 = \\sqrt{\\frac{gR}{3}}$, $\\rightarrow v_0^2 = \\frac{gR}{3}$.</p>\n<p>$\\frac{7}{3}v^2 = \\frac{gR}{3} + \\frac{4}{3}gR$</p>\n<p>$\\frac{7}{3}v^2 = \\frac{5}{3}gR$</p>\n<p>$7v^2 = 5gR$</p>\n<p>$v^2 = \\frac{5gR}{7}$</p>\n<p>$v = \\sqrt{\\frac{5gR}{7}}$</p>\n<p>Therefore, the correct option is (B).</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": [],
+  "fillSource": "spidr-raw-recovery",
+  "fillNote": "excluded by original converter damage/image gate; stem flag was a false positive (see GAP-AUDIT)"
+ },
+ "mp9vr8ns": {
+  "id": "mp9vr8ns",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2026-paper-1-online",
+  "paperTitle": "JEE Advanced 2026 Paper 1 Online",
+  "year": 2026,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Electromagnetic Waves",
+  "chapterId": "electromagnetic-waves",
+  "chapterGroup": "electricity",
+  "unit": "Electricity",
+  "topic": "Displacement Current and Properties of EM Waves",
+  "topicId": "displacement-current-and-properties-of-em-waves",
+  "concept": "Displacement Current and Properties of EM Waves",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>The electric field associated with an electromagnetic wave travelling in vacuum is given by</p>\n<p>$E_0 \\sin(3y + 4z + \\omega t) \\hat{i}$, where $\\\\omega$ is the angular frequency. All quantities are in SI units. The correct statement(s) about this wave is/are:</p>\n<p>[Given: speed of light in vacuum $c = 3 \\times 10^8\\ \\mathrm{m\\,s^{-1}}$.]</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>The wave is travelling in $-\\frac{1}{5} (3 \\hat{j} + 4 \\hat{k})$ direction.</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>The magnitude of the wave vector is $0.5\\ \\mathrm{m}^{-1}$.</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>The value of $\\omega$ is $1.5 \\times 10^9 \\ \\mathrm{rad}\\ \\mathrm{s}^{-1}$.</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>The magnetic field associated with this wave is given by $\\frac{E_0}{c} \\sin(3y + 4z + \\omega t)(4 \\hat{j} - 3 \\hat{k})$.</p>"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>The standard for a plane electromagnetic wave traveling in a general direction is</p>\n<p>$\\vec{E} = \\vec{E}_0 \\sin(\\vec{k} \\cdot \\vec{r} + \\omega t + \\phi)$</p>\n<p>Here, $\\vec{k} = k_x \\hat{i} + k_y \\hat{j} + k_z \\hat{k}$ is the wave vector, and $\\vec{r} = x\\hat{i} + y\\hat{j} + z\\hat{k}$ is the position vector.</p>\n<p>$\\vec{k} \\cdot \\vec{r} = k_x x + k_y y + k_z z$</p>\n<p>The electric field phase is given as $(3y + 4z + \\omega t)$.</p>\n<p>On comparing with $(\\vec{k} \\cdot \\vec{r} + \\omega t)$, $k_x = 0$, $k_y = 3$, $k_z = 4$</p>\n<p>Therefore, the wave vector is:</p>\n<p>$\\vec{k} = 3\\hat{j} + 4\\hat{k}$</p>\n<p>The unit vector $\\hat{n}$ in the direction of wave propagation:</p>\n<p>$\\hat{n} = -\\frac{\\vec{k}}{|\\vec{k}|} = \\frac{-3\\hat{j} + 4\\hat{k}}{\\sqrt{3^2 + 4^2}} = \\frac{-3\\hat{j} + 4\\hat{k}}{\\sqrt{9 + 16}} = \\frac{-3\\hat{j} + 4\\hat{k}}{5} = -\\frac{1}{5}(3\\hat{j} + 4\\hat{k})$</p>\n<p>Thus, option (A) is correct.</p>\n<p>The magnitude of the wave vector $|\\vec{k}|$ is,</p>\n\n<p>${k} = |\\vec{\\text{k}}| = \\sqrt{k_x^2 + k_y^2 + k_z^2} = \\sqrt{0^2 + 3^2 + 4^2} = \\sqrt{25} = 5\\ \\text{m}^{-1}$</p>\n<p>So, the magnitude of the wave vector is $5\\ \\text{m}^{-1}$. Thus, option (B) is incorrect.</p>\n<p>In a vacuum, the angular frequency $\\omega$, the magnitude of the wave vector $\\text{k}$, and the speed of light $c$ are related by the wave speed equation:</p>\n<p>$c = \\frac{\\omega}{\\text{k}} \\rightarrow \\omega = c \\cdot \\text{k}$</p>\n<p>Given the speed of light $c = 3 \\times 10^8\\ \\text{ms}^{-1}$, and our calculated wave vector magnitude $\\text{k} = 5\\ \\text{m}^{-1}$:</p>\n<p>$\\omega = (3 \\times 10^8) \\times (5) = 15 \\times 10^8\\ \\text{rad}\\ \\text{s}^{-1} = 1.5 \\times 10^9\\ \\text{rad}\\ \\text{s}^{-1}$</p>\n<p>Thus, option (C) is correct.</p>\n<p>For a transverse electromagnetic wave, the electric field vector $\\vec{\\text{E}}$, the magnetic field vector $\\vec{\\text{B}}$, and the propagation unit vector $\\hat{\\text{n}}$ are mutually orthogonal and follow a definitive right-hand rule cross product vector relation:</p>\n<p>$\\vec{\\text{B}} = \\frac{1}{c}\\,(\\hat{\\text{n}} \\times \\vec{\\text{E}})$</p>\n<p>$\\vec{\\text{B}} = \\frac{1}{\\omega}\\,(\\vec{\\text{k}} \\times \\vec{\\text{E}})$</p>\n<p>Here, $\\vec{\\text{k}} = 3\\hat{\\text{j}} + 4\\hat{\\text{k}}$ and $\\vec{\\text{E}} = E_0 \\sin(3y + 4z + \\omega\\ t)\\,\\hat{\\text{i}}$</p>\n<p>$\\vec{\\text{k}} \\times \\vec{\\text{E}} = (3\\hat{\\text{j}} + 4\\hat{\\text{k}}) \\times [E_0 \\sin(3y + 4z + \\omega\\ t)\\,\\hat{\\text{i}}]$</p>\n<p>$\\vec{\\text{k}} \\times \\vec{\\text{E}} = E_0 \\sin(3y + 4z + \\omega\\ t)\\,[3(\\hat{\\text{j}} \\times \\hat{\\text{i}}) + 4(\\hat{\\text{k}} \\times \\hat{\\text{i}})]$</p>\n<p>$\\vec{\\text{k}} \\times \\vec{\\text{E}} = E_0 \\sin(3y + 4z + \\omega\\ t)\\,[3(-\\hat{\\text{k}}) + 4(\\hat{\\text{j}})] = E_0 \\sin(3y + 4z + \\omega\\ t)\\,(4\\hat{\\text{j}} - 3\\hat{\\text{k}})$</p>\n<p>Putting in magnetic field expression,</p>\n<p>$\\vec{\\text{B}} = \\frac{1}{\\omega}\\left[E_0 \\sin(3y + 4z + \\omega\\ t)\\,(4\\hat{\\text{j}} - 3\\hat{\\text{k}})\\right]$</p>\n<p>Since $\\omega = c \\cdot \\text{k}$ and $\\text{k} = 5$:</p>\n<p>$\\vec{\\text{B}} = \\frac{E_0}{5c}\\sin(3y + 4z + \\omega\\ t)\\,(4\\hat{\\text{j}} - 3\\hat{\\text{k}})$</p>\n<p>Thus, option (D) is incorrect.</p>\n<p>Therefore, the correct options are (A) and (C).</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": [],
+  "fillSource": "spidr-raw-recovery",
+  "fillNote": "excluded by original converter damage/image gate; stem flag was a false positive (see GAP-AUDIT)"
+ },
+ "mp9wngvn": {
+  "id": "mp9wngvn",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2026-paper-1-online",
+  "paperTitle": "JEE Advanced 2026 Paper 1 Online",
+  "year": 2026,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 1,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Waves",
+  "chapterId": "waves",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Superposition and Reflection of Waves",
+  "topicId": "superposition-and-reflection-of-waves",
+  "concept": "Superposition and Reflection of Waves",
+  "type": "mcq",
+  "difficulty": "hard",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "<p>List-I shows four configurations made of straight and semi-circular narrow tubes containing air. A sound wave of wavelength $\\lambda = 0.29\\ \\mathrm{m}$ enters these structures at the point $S$ and a sound detector is placed at $D$.</p>\n<p>Between the points $S$ and $D$, the sound travels only through the tubes. List-II contains the possible smallest values of $l$ (refer to the figures) for which the detector $D$ records maximum amplitude. Ignore effects of sharp corners. [Given $\\cos(15^\\circ) = 0.97$]</p>\n<p>Choose the option that best describes the match between the entries in List-I to those in List-II.</p>\n<table style=\"width:100%; border-collapse:collapse; font-family:Arial, sans-serif; border:1px solid #ccc;\">   <thead>     <tr style=\"background-color:#007BFF; color:white;\">       <th style=\"padding:12px; border:1px solid #ccc; text-align:left;\">List-I</th>       <th style=\"padding:12px; border:1px solid #ccc; text-align:left;\">List-II</th>     </tr>   </thead>   <tbody>     <tr>       <td style=\"padding:12px; border:1px solid #ccc; vertical-align:top;\">         <strong>(P)</strong><br><br>\n\n<img src=\"img/8ed3f45d93fbbe7c859d.webp\">       </td>       <td style=\"padding:12px; border:1px solid #ccc; vertical-align:top;\">         (1)  $1.32\\text{ m}$        </td>     </tr>     <tr>       <td style=\"padding:12px; border:1px solid #ccc; vertical-align:top;\">         <strong>(Q)</strong><br><br>        <img src=\"img/966cb53901dcc2e4f9eb.webp\">       </td>       <td style=\"padding:12px; border:1px solid #ccc; vertical-align:top;\">         (2)  $1.19\\text{ m}$        </td>     </tr>     <tr>       <td style=\"padding:12px; border:1px solid #ccc; vertical-align:top;\">         <strong>(R)</strong><br><br>         <img src=\"img/52d9a3c9cc2c41a116f7.webp\">       </td>       <td style=\"padding:12px; border:1px solid #ccc; vertical-align:top;\">         (3)  $0.51\\text{ m}$        </td>     </tr>     <tr>       <td style=\"padding:12px; border:1px solid #ccc; vertical-align:top;\">         <strong>(S)</strong><br><br>         <img src=\"img/75714ac40decf45f63bf.webp\">       </td>       <td style=\"padding:12px; border:1px solid #ccc; vertical-align:top;\">         (4)  $0.29\\text{ m}$           </td>     </tr>\n<tr>       <td style=\"padding:12px; border:1px solid #ccc; vertical-align:top;\">       </td>       <td style=\"padding:12px; border:1px solid #ccc; vertical-align:top;\">            (5)  $0.13\\text{ m}$        </td>     </tr>   </tbody>\n\n</table>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>P→4, Q→3, R→5, S→1</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>P→4, Q→3, R→1, S→5</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>P→3, Q→4, R→1, S→2</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>P→3, Q→4, R→5, S→2</p>"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>When a sound wave enters a split-tube system at point S , it divides into two components that travel along separate geometric paths before interference at the detector $D$.</p>\n<p>The two split waves interfere with each other at D . For the detector to record a maximum amplitude (constructive interference), the path difference $\\Delta \\mathrm{x}$ between the two waves must be an integer multiple of the wavelength $\\lambda$ :</p>\n<p>$\\Delta \\mathrm{x}=\\left|\\mathrm{x}_1-\\mathrm{x}_2\\right|=\\mathrm{n} \\lambda \\text { where } \\mathrm{n}=0,1,2,3, \\ldots$</p>\n<p>The wavelength of the sound wave is given as $\\lambda=0.29 \\mathrm{~m}$</p>\n<p><img src=\"img/ed0c43e9089ffb876880.webp\"></p>\n<p>The sound waves splits symmetrically at $S$ into straight path directly from $S$ to $D$ (Path 1) and semi-circular tracks of radius 0.51 (path 2).</p>\n<p>Path 1 length $\\mathrm{x}_1=1$</p>\n<p>Path 2 length is $\\mathrm{x}_2=\\pi(0.5 \\mathrm{l})=\\frac{\\pi \\mathrm{l}}{2}$</p>\n<p>So, path difference is $\\Delta \\mathrm{x}=\\frac{\\pi \\mathrm{l}}{2}-\\mathrm{l}=\\mathrm{l}\\left(\\frac{\\pi}{2}-1\\right)$</p>\n<p>For maximum intensity,</p>\n<p>$l\\left(\\frac{\\pi}{2}-1\\right)=\\lambda \\Rightarrow l=\\frac{\\lambda}{\\pi / 2-1}$</p>\n<p>Substituting $\\lambda=0.29 \\mathrm{~m}$ and $\\pi \\approx 3.1416$ :</p>\n<p>$\\mathrm{l}=\\frac{0.29}{3.1416 / 2-1} \\approx 0.51 \\mathrm{~m}$</p>\n<p>So, $(\\mathrm{P}) \\rightarrow(3)$</p>\n<p><img src=\"img/0c1bbb50e6ec5a01580f.webp\"></p>\n<p>The sound waves splits symmetrically at $S$ into Path 1 and path 2.</p>\n<p>Path 1 length $\\mathrm{x}_1=0.5 \\mathrm{l}+\\mathrm{l}+0.5 \\mathrm{l}=2 \\mathrm{l}$</p>\n<p>Path 2 length is $\\mathrm{x}_2=\\mathrm{l}$</p>\n<p>So, path difference is $\\Delta \\mathrm{x}=2 \\mathrm{l}-\\mathrm{l}=\\mathrm{l}$</p>\n<p>For maximum intensity,</p>\n<p>$\\begin{gathered} \\mathrm{l}=\\lambda \\\\ \\mathrm{l}=0.29 \\mathrm{~m} \\end{gathered}$</p>\n<p>So, $(\\mathrm{Q}) \\rightarrow(4)$</p>\n<p><img src=\"img/1672c231becb15fc14aa.webp\"></p>\n<p>The sound wave splits at the source S .</p>\n<p>Path 1 consists of a straight vertical section of length 1 and a semi-circular path with diameter $d=l \\sqrt{2}$</p>\n<p>Therefore, the total length of Path 1 is</p>\n<p>$x_1=1+\\frac{\\pi l \\sqrt{2}}{2}=l\\left(1+\\frac{\\pi}{\\sqrt{2}}\\right)$</p>\n<p>Path 2 is a direct straight line from S to D, so the length of Path 2 is $x_2 = l$</p>\n<p>The path difference ($\\Delta x$) between the two waves arriving at detector D is:</p>\n<p>$\\Delta x = x_1 - x_2$</p>\n<p>$\\Delta x = l\\left(1 + \\frac{\\pi}{\\sqrt{2}}\\right) - l$</p>\n<p>$\\Delta x = \\frac{\\pi l}{\\sqrt{2}}$</p>\n<p>For the detector to record a maximum intensity/amplitude,</p>\n<p>$\\Delta x = \\lambda$</p>\n<p>$\\frac{\\pi l}{\\sqrt{2}} = \\lambda$</p>\n<p>$l = \\frac{\\sqrt{2}\\lambda}{\\pi} = \\frac{\\sqrt{2} \\times 0.29}{\\pi} \\approx 0.13$</p>\n<p>So, (R) $\\rightarrow$ (5)</p>\n<p><img src=\"img/d90eef5d8178e81a0786.webp\"></p>\n<p>The sound waves splits into two distinct paths forming a triangle with a base side of length 1 .</p>\n<p>Path 1 is along two segments of a triangle forming angles of $45^{\\circ}$ and $105^{\\circ}$ at the base vertices S and D .</p>\n<p>The third angle of this triangle is :</p>\n<p>$\\theta_{\\text {vertex }}=180^{\\circ}-\\left(45^{\\circ}+105^{\\circ}\\right)=180^{\\circ}-150^{\\circ}=30^{\\circ}$</p>\n<p><img src=\"img/63ed40f52858b3f1950e.webp\"></p>\n<p>By the law of sines :</p>\n<p>$\\frac{l}{\\sin \\left(105^{\\circ}\\right)}=\\frac{a}{\\sin \\left(30^{\\circ}\\right)}=\\frac{b}{\\sin \\left(45^{\\circ}\\right)}$</p>\n<p>$a=\\frac{l \\times \\sin (30)}{\\sin \\left(105^{\\circ}\\right)}=\\frac{l \\times \\frac{1}{2}}{\\cos 15^{\\circ}}=0.517 l$</p>\n<p>$\\mathrm{b}=\\frac{\\mathrm{l} \\times \\sin \\left(45^{\\circ}\\right)}{\\sin \\left(105^{\\circ}\\right)}=\\frac{\\mathrm{l} \\times \\frac{1}{\\sqrt{2}}}{\\cos 15^{\\circ}}=0.732 \\mathrm{l}$</p>\n<p>The total length of Path 1 is the sum of these two sides:</p>\n<p>$x_2=a+b=0.517 l+0.732 l=1.249 l$</p>\n<p>Path 2 is directly along the straight base line from S to D . Thus, the distance is $\\mathrm{x}_2=\\mathrm{l}$ The path difference $\\Delta \\mathrm{x}$ between Path 2 and Path 1 is:</p>\n<p>$\\Delta \\mathrm{x}=\\mathrm{x}_2-\\mathrm{x}_1=1.249 \\mathrm{l}-\\mathrm{l}=0.249 \\mathrm{l}$</p>\n<p>For constructive interference at the detector,</p>\n<p>$0.249 \\mathrm{l}=0.29 \\Rightarrow \\mathrm{l}=\\frac{0.29}{0.249} \\approx 1.16 \\mathrm{~m}$</p>\n<p>So, $(S) \\rightarrow(2)$</p>\n<p>Therefore, the correct match is $\\mathrm{P} \\rightarrow 3, \\mathrm{Q} \\rightarrow 4, \\mathrm{R} \\rightarrow 5, \\mathrm{~S} \\rightarrow 2$. </p>\n<p>Thus, the correct option is (D).</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": [],
+  "fillSource": "spidr-raw-recovery",
+  "fillNote": "excluded by original converter damage/image gate; stem flag was a false positive (see GAP-AUDIT)"
  }
 }

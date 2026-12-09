@@ -1414,5 +1414,61 @@
   "tags": [
    "multi_statements"
   ]
+ },
+ "1lh2ycyh6": {
+  "id": "1lh2ycyh6",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2023-online-6th-april-evening-shift",
+  "paperTitle": "JEE Main 2023 (Online) 6th April Evening Shift",
+  "year": 2023,
+  "date": "2023-04-06T09:30:00.000Z",
+  "shift": 2,
+  "session": 2,
+  "paper": null,
+  "subject": "mathematics",
+  "chapter": "Limits, Continuity and Differentiability",
+  "chapterId": "limits-continuity-and-differentiability",
+  "chapterGroup": "calculus",
+  "unit": "Limits, Continuity and Differentiability",
+  "topic": "Limits of Algebric Function",
+  "topicId": "limits-of-algebric-function",
+  "type": "mcq",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "difficulty": "medium",
+  "content": "<p>$\\lim _{\\mathit{n}\\to \\infty}{(2^{\\frac{{}1}{{}2}}- 2\\,^{\\frac{{}1}{{}3}})(2\\,^{\\frac{{}1}{{}2}}- 2\\,^{\\frac{{}1}{{}5}})\\dots ..(2\\,^{\\frac{{}1}{{}2}}- 2\\,^{\\frac{{}1}{{}_{2\\mathit{n}+1}}})}$ is equal to :</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{\\sqrt{\\,}}{2}$"
+   },
+   {
+    "id": "B",
+    "text": "1"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{{}^{1}}{{}_{\\frac{\\sqrt{\\,}}{2}}}$"
+   },
+   {
+    "id": "D",
+    "text": "0"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Let $\\mathit{L}=\\lim _{\\mathit{n}\\to \\infty}{(2^{\\frac{{}1}{{}2}}- 2\\,^{\\frac{{}1}{{}3}})(2\\,^{\\frac{{}1}{{}2}}- 2\\,^{\\frac{{}1}{{}5}})\\dots (2\\,^{\\frac{{}1}{{}2}}- 2\\,^{\\frac{{}1}{{}_{2\\mathit{n}+1}}})}$ \n<br><br>Here, $(2^{\\frac{{}1}{{}2}}- 2\\,^{\\frac{{}1}{{}3}})\\,^{\\mathit{n}}<(2\\,^{\\frac{{}1}{{}2}}- 2\\,^{\\frac{{}1}{{}3}})(2\\,^{\\frac{{}1}{{}2}}- 2\\,^{\\frac{{}1}{{}5}})$\n$\\dots (2^{\\frac{{}1}{{}2}}- 2\\,^{\\frac{{}1}{{}_{2\\mathit{n}+1}}})<(2\\,^{\\frac{{}1}{{}2}}- 2\\,^{\\frac{{}1}{{}_{2\\mathit{n}+1}}})\\,^{\\mathit{n}}$\n<br><br>$\\Rightarrow \\lim _{\\mathit{n}\\to \\infty}(2^{\\frac{{}1}{{}2}}- 2\\,^{\\frac{{}1}{{}3}})\\,^{\\mathit{n}}<\\mathit{L}<\\lim _{\\mathit{n}\\to \\infty}(2^{\\frac{{}1}{{}2}}- 2\\,^{\\frac{{}1}{{}_{2\\mathit{n}+1}}})\\,^{\\mathit{n}}$\n\n<br><br>Since, $\\lim _{\\mathit{n}\\to \\infty}(2^{\\frac{{}1}{{}2}}- 2\\,^{\\frac{{}1}{{}3}})\\,^{\\mathit{n}}=0$ and $\\lim _{\\mathit{n}\\to \\infty}(2^{\\frac{{}1}{{}2}}- 2\\,^{\\frac{{}1}{{}_{2\\mathit{n}+1}}})\\,^{\\mathit{n}}=0$\n<br><br>$\\therefore \\mathit{L}=0$",
+  "images": [],
+  "source": "examside",
+  "sourceUrl": "https://questions.examside.com/past-years/year-wise/jee/jee-main/jee-main-2023-online-6th-april-evening-shift/1lh2ycyh6",
+  "tags": [],
+  "number": 32,
+  "concept": null,
+  "fillSource": "old-bank-jee-pyq-studio",
+  "fillNote": "paper absent/short in SpidR harvest; filled from old bank on disk (Suyash authorised 2026-12-09)"
  }
 }

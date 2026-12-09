@@ -1446,5 +1446,45 @@
   "tags": [
    "multi_statements"
   ]
+ },
+ "lsbmzp2l": {
+  "id": "lsbmzp2l",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-1st-february-morning-shift",
+  "paperTitle": "JEE Main 2024 (Online) 1st February Morning Shift",
+  "year": 2024,
+  "date": "2024-02-01T03:30:00.000Z",
+  "shift": "1",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "chemistry",
+  "chapter": "Electrochemistry",
+  "chapterId": "electrochemistry",
+  "chapterGroup": "physical-chemistry",
+  "unit": "Physical Chemistry",
+  "topic": "Electrochemical Series, Cell and Their EMF",
+  "topicId": "electrochemical-series-cell-and-their-emf",
+  "concept": "Electrochemical Series, Cell and Their EMF",
+  "type": "integer",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 0.0,
+  "content": "The potential for the given half cell at $298 \\mathrm{~K}$ is (-) __________ $\\times 10^{-2} \\mathrm{~V}$<br/><br/> $\\begin{aligned} & 2 \\mathrm{H}_{(\\mathrm{aq})}^{+}+2 \\mathrm{e}^{-} \\longrightarrow \\mathrm{H}_2(\\mathrm{~g}) \\\\\\\\ & {\\left[\\mathrm{H}^{+}\\right]=1 \\mathrm{M}, \\mathrm{P}_{\\mathrm{H}_2}=2 \\mathrm{~atm}} \\end{aligned}$<br/><br/> (Given : $2.303 \\mathrm{RT} / \\mathrm{F}=0.06 \\mathrm{~V}, \\log 2=0.3$ )",
+  "options": [],
+  "correct": [],
+  "answer": "1",
+  "answerSpec": {
+   "kind": "exact",
+   "value": 1
+  },
+  "solution": "<p>To find the potential of the given half cell at 298 K, we can use the Nernst equation, which in this scenario is simplified due to the standard conditions for the hydrogen ion concentration ($[\\mathrm{H}^{+}] = 1 M$). The half-reaction involved is the reduction of hydrogen ions to hydrogen gas:</p>\n<p>$2 \\mathrm{H}_{(\\mathrm{aq})}^+ + 2 \\mathrm{e}^{-} \\longrightarrow \\mathrm{H}_2 (g)$</p>\n<p>Given:</p>\n<ul>\n<li>Pressure of $\\mathrm{H}_2 = 2 \\text{ atm}$</li>\n<li>Hydrogen ion concentration $[\\mathrm{H}^{+}] = 1 M$</li>\n<li>$2.303 \\frac{\\mathrm{RT}}{\\mathrm{F}} = 0.06 V$ (a constant that simplifies calculation at 298 K)</li>\n<li>$\\log 2 = 0.3$</li>\n</ul>\n<p>The Nernst equation for this reaction under the given conditions becomes:</p>\n<p>$\\mathrm{E} = \\mathrm{E}^{\\circ} - \\frac{0.06}{n} \\log \\frac{\\mathrm{P}_{\\mathrm{H}_2}}{[\\mathrm{H}^{+}]^2}$</p>\n<p>Where $\\mathrm{E}^{\\circ} = 0.00 V$ is the standard electrode potential for the hydrogen half-cell, $n = 2$ is the number of electrons transferred, and the pressure of $\\mathrm{H}_2$ is given as 2 atm. Inserting the values, we get:</p>\n<p>$\\mathrm{E}=0.00 - \\frac{0.06}{2} \\log \\frac{2}{1^{2}} = -\\frac{0.06}{2} \\times 0.3 = -0.03 \\times 0.3 = -0.009 = -0.9 \\times 10^{-2} \\text{V}$</p>\n<p>Therefore, the potential of the given half-cell at 298 K is $-0.9 \\times 10^{-2} \\text{V}$.</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": [],
+  "fillSource": "spidr-raw-recovery",
+  "fillNote": "excluded by original converter damage/image gate; stem flag was a false positive (see GAP-AUDIT)"
  }
 }

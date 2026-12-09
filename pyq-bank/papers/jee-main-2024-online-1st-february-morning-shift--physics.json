@@ -1404,5 +1404,61 @@
   "source": "spidr",
   "sourceUrl": "",
   "tags": []
+ },
+ "lsbl30sw": {
+  "id": "lsbl30sw",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-1st-february-morning-shift",
+  "paperTitle": "JEE Main 2024 (Online) 1st February Morning Shift",
+  "year": 2024,
+  "date": "2024-02-01T03:30:00.000Z",
+  "shift": "1",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Units & Measurements",
+  "chapterId": "units-and-measurements",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Errors in Measurements",
+  "topicId": "errors-in-measurements",
+  "concept": "Errors in Measurements",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "The radius $(\\mathrm{r})$, length $(l)$ and resistance $(\\mathrm{R})$ of a metal wire was measured in the laboratory as<br/><br/> $\\begin{aligned} & \\mathrm{r}=(0.35 \\pm 0.05) ~\\mathrm{cm} \\\\\\\\ & \\mathrm{R}=(100 \\pm 10) ~\\mathrm{ohm} \\\\\\\\ & l=(15 \\pm 0.2)~ \\mathrm{cm} \\end{aligned}$\n<br/><br/> The percentage error in resistivity of the material of the wire is :",
+  "options": [
+   {
+    "id": "A",
+    "text": "$37.3 \\%$"
+   },
+   {
+    "id": "B",
+    "text": "$25.6 \\%$"
+   },
+   {
+    "id": "C",
+    "text": "$35.6 \\%$"
+   },
+   {
+    "id": "D",
+    "text": "$39.9 \\%$"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>To calculate the percentage error in the resistivity of the material of the wire, we need to understand the formula for resistivity. The resistivity $\\rho$ of a wire is given by:</p>\n\n\n\n<p>$\\rho = \\frac{RA}{l}$</p>\n\n\n\n<p>where:</p>\n\n<ul>\n<li>$R$ is the resistance</li><br>\n<li>$A$ is the cross-sectional area of the wire</li><br>\n<li>$l$ is the length of the wire</li>\n</ul>\n<p>The cross-sectional area $A$ of the wire with radius $r$ is:</p>\n\n\n\n<p>$A = \\pi r^2$</p>\n\n\n\n<p>We can plug this into the equation for resistivity to get:</p>\n\n\n\n<p>$\\rho = \\frac{R \\pi r^2}{l}$</p>\n\n\n\n<p>Now, to find the percentage error in resistivity, we need to find the percentage errors in $R$, $r$, and $l$ and then use the following rule for combining errors:</p>\n\n<p>For a given function, $f = f(x,y,z,...)$, where $x, y, z,...$ are the measured quantities with possible errors, the percentage error in $f$, denoted as $(\\delta f)_{\\%}$, can be approximated by adding the relative percentage errors of the input quantities. If $f$ has the form of a product and quotient of the measured quantities as in our case ($\\rho = \\frac{R \\pi r^2}{l}$), the percentage error in $f$ is given by:</p>\n\n\n\n<p>$(\\delta f)_{\\%} = (\\delta x)_{\\%} + (\\delta y)_{\\%} + (\\delta z)_{\\%} + ...$</p>\n\n\n\n<p>Where $(\\delta x)_{\\%}$, $(\\delta y)_{\\%}$, and $(\\delta z)_{\\%}$ are the percentage errors in each measured quantity $x, y, z, ...$ respectively.</p>\n\n<p>For our case:</p>\n\n<ul>\n<li>The percentage error in radius $(\\delta r)_{\\%}$ is given by the error in $r$ divided by the average radius and then multiplied by 100:</li>\n</ul>\n\n\n<p>$(\\delta r)_{\\%} = \\left(\\frac{0.05}{0.35}\\right) \\times 100$</p>\n\n\n\n<ul>\n<li>The percentage error in resistance $(\\delta R)_{\\%}$ is:</li>\n</ul>\n\n\n<p>$(\\delta R)_{\\%} = \\left(\\frac{10}{100}\\right) \\times 100$</p>\n\n\n\n<ul>\n<li>The percentage error in length $(\\delta l)_{\\%}$ is:</li>\n</ul>\n\n\n<p>$(\\delta l)_{\\%} = \\left(\\frac{0.2}{15}\\right) \\times 100$</p>\n\n\n\n<p>Now let's calculate each:</p>\n\n\n\n<p>$(\\delta r)_{\\%} = \\left(\\frac{0.05}{0.35}\\right) \\times 100 \\approx 14.29\\%$</p>\n\n\n\n\n\n<p>$(\\delta R)_{\\%} = \\left(\\frac{10}{100}\\right) \\times 100 = 10\\%$</p>\n\n\n<p>$(\\delta l)_{\\%} = \\left(\\frac{0.2}{15}\\right) \\times 100 \\approx 1.33\\%$</p>\n\n\n\n<p>However, since the area $A$ is proportional to $r^2$, the percentage error in $A$ will be twice the percentage error in $r$. Thus:</p>\n\n\n\n<p>$(\\delta A)_{\\%} = 2 \\times (\\delta r)_{\\%} = 2 \\times 14.29\\% \\approx 28.58\\%$</p>\n\n\n\n<p>Finally, we add the percentage errors to find the percentage error in resistivity:</p>\n\n\n\n<p>$(\\delta \\rho)_{\\%} = (\\delta R)_{\\%} + (\\delta A)_{\\%} + (\\delta l)_{\\%}$</p>\n\n\n\n\n\n<p>$(\\delta \\rho)_{\\%} = 10\\% + 28.58\\% + 1.33\\% \\approx 39.91\\%$</p>\n\n\n\n<p>This calculation gives us a value close to 39.91%, which means the correct option is closest to this value. Thus, the best answer is:</p>\n\n<p>Option D $39.9\\%$</p>",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": [],
+  "fillSource": "spidr-raw-recovery",
+  "fillNote": "excluded by original converter damage/image gate; stem flag was a false positive (see GAP-AUDIT)"
  }
 }

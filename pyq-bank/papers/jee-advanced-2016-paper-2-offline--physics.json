@@ -916,5 +916,61 @@
   "source": "spidr",
   "sourceUrl": "",
   "tags": []
+ },
+ "s26eB2HmuuHIBHMM": {
+  "id": "s26eB2HmuuHIBHMM",
+  "exam": "jee-advanced",
+  "sourceExam": "jee-advanced",
+  "paperKey": "jee-advanced-2016-paper-2-offline",
+  "paperTitle": "JEE Advanced 2016 Paper 2 Offline",
+  "year": 2016,
+  "date": null,
+  "shift": null,
+  "session": null,
+  "paper": 2,
+  "number": null,
+  "subject": "physics",
+  "chapter": "Heat and Thermodynamics",
+  "chapterId": "heat-and-thermodynamics",
+  "chapterGroup": "mechanics",
+  "unit": "Mechanics",
+  "topic": "Thermodynamics Process",
+  "topicId": "thermodynamics-process",
+  "concept": "Thermodynamics Process",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 3.0,
+  "negMarks": 1.0,
+  "content": "A gas is enclosed in a cylinder with a movable frictionless piston. Its initial thermodynamic state at pressure $P$_{i} = $10^{5}$ Pa and volume $V$_{i} = $10^{-3} m^{3}$ changes to a final state at $P_{f}$ = $\\left( {{1 \\over {32}}} \\right) \\times {10^5}\\,Pa$ and $V_{f}$ = 8 $\\times$ $10^{-3} m^{3}$ in an adiabatic quasi-static process, such that $P^{3}V^{5}$ = constant. Consider another thermodynamic process that brings the system from the same initial state to the same final state in two steps: an isobaric expansion at $P_{i}$ followed by an isochoric (isovolumetric) process at volume $V$_{f}. The amount of heat supplied to the system in the two-step process is approximately",
+  "options": [
+   {
+    "id": "A",
+    "text": "112 J"
+   },
+   {
+    "id": "B",
+    "text": "294 J"
+   },
+   {
+    "id": "C",
+    "text": "588 J"
+   },
+   {
+    "id": "D",
+    "text": "813 J"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "In the first process : ${p_i}p_i^\\gamma  = {p_f}V_f^\\gamma$<br><br> <img src=\"img/4df4b39f54e3d4d813f0.webp\"> <br><br>$\\Rightarrow {{{p_i}} \\over {{p_f}}} = {\\left( {{{{V_f}} \\over {{V_i}}}} \\right)^\\gamma } \\Rightarrow 32 = {8^\\gamma }$<br><br>$\\gamma  = {5 \\over 3}$ ... (i)<br><br>For the two step process,<br><br>$W = {p_i}({V_f} - {V_i}) = {10^5}(7 \\times {10^{ - 3}})$<br><br>$W = 7 \\times {10^2}J$<br><br>$\\Delta U = {f \\over 2}({p_f}{V_f} - {p_i}{V_i})$<br><br>$= {1 \\over {\\gamma  - 1}}\\left( {{1 \\over 4} \\times {{10}^2} - {{10}^2}} \\right)$<br><br>$\\Delta U =  - {3 \\over 2}.{3 \\over 4} \\times {10^2} =  - {9 \\over 8} \\times {10^2}J$<br><br>$Q - W = \\Delta U$<br><br>$\\Rightarrow Q = 7 \\times {10^2} - {9 \\over 8} \\times {10^2}$<br><br>$= {{47} \\over 8} \\times {10^2}J = 588J$",
+  "images": [],
+  "source": "spidr",
+  "sourceUrl": "",
+  "tags": [],
+  "fillSource": "spidr-raw-recovery",
+  "fillNote": "excluded by original converter damage/image gate; stem flag was a false positive (see GAP-AUDIT)"
  }
 }

@@ -1214,5 +1214,61 @@
   "source": "spidr",
   "sourceUrl": "",
   "tags": []
+ },
+ "ml7rno4x": {
+  "id": "ml7rno4x",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-21st-january-evening-shift",
+  "paperTitle": "JEE Main 2026 (Online) 21st January Evening Shift",
+  "year": 2026,
+  "date": "2026-01-21T09:30:00.000Z",
+  "shift": 2,
+  "session": 1,
+  "paper": null,
+  "subject": "mathematics",
+  "chapter": "Probability",
+  "chapterId": "probability",
+  "chapterGroup": "algebra",
+  "unit": "Probability",
+  "topic": "Probability Distribution of a Random Variable",
+  "topicId": "probability-distribution-of-a-random-variable",
+  "type": "mcq",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "difficulty": "medium",
+  "content": "<p>A random variable X takes values 0, 1, 2, 3 with probabilities $\\frac{{}^{2\\mathit{a}+1}}{{}_{30}}$, $\\frac{{}^{8\\mathit{a}- 1}}{{}_{30}}$, $\\frac{{}^{4\\mathit{a}+1}}{{}_{30}}$, $\\mathit{b}$ respectively, where $\\mathit{a},\\mathit{b}\\in \\mathbb{R}$. <br><br>Let $\\mathit{m}$ and $\\mathit{s}$ respectively be the mean and standard deviation of $\\mathit{X}$ such that $\\mathit{s}^{2}+\\mathit{m}\\,^{2}=2$.</p><p>Then $\\frac{{}^{\\mathit{a}}}{{}_{\\mathit{b}}}$ is equal to:</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<p>12</p>"
+   },
+   {
+    "id": "B",
+    "text": "<p>60</p>"
+   },
+   {
+    "id": "C",
+    "text": "<p>30</p>"
+   },
+   {
+    "id": "D",
+    "text": "<p>3</p>"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>The probabilities add to 1:</p>\n<p>$\\frac{{}^{(2\\mathit{a}+1)+(8\\mathit{a}- 1)+(4\\mathit{a}+1)}}{{}_{30}}+\\mathit{b}=1\\Rightarrow 14\\mathit{a}+30\\mathit{b}=29\\text{(i)}$</p>\n<p>Since $\\mathit{s}^{2}=\\mathit{E}(\\mathit{X}\\,^{2})- \\mathit{m}\\,^{2}$, the condition $\\mathit{s}^{2}+\\mathit{m}\\,^{2}=2$ means $\\mathit{E}(\\mathit{X}^{2})=2$:</p>\n<p>$1^{2}\\cdot \\frac{{}\\,^{8\\mathit{a}- 1}}{{}_{30}}+2^{2}\\cdot \\frac{{}\\,^{4\\mathit{a}+1}}{{}_{30}}+3^{2}\\cdot \\mathit{b}=2\\Rightarrow 24\\mathit{a}+3+270\\mathit{b}=60\\Rightarrow 8\\mathit{a}+90\\mathit{b}=19\\text{(ii)}$</p>\n<p>Three times (i) gives $42\\mathit{a}+90\\mathit{b}=87$; subtracting (ii) gives $34\\mathit{a}=68$, so $\\mathit{a}=2$, and then $30\\mathit{b}=29- 28$, so $\\mathit{b}=1\\frac{3}{0}$. The probabilities $5\\frac{3}{0},15\\frac{3}{0},9\\frac{3}{0},1\\frac{3}{0}$ are all valid.</p>\n<p>$\\frac{{}^{\\mathit{a}}}{{}_{\\mathit{b}}}=2\\times 30=60$</p>\n<p>Hence, the correct option is (B).</p>",
+  "images": [],
+  "source": "examside",
+  "sourceUrl": "https://questions.examside.com/past-years/year-wise/jee/jee-main/jee-main-2026-online-21st-january-evening-shift/ml7rno4x",
+  "tags": [],
+  "number": 42,
+  "concept": null,
+  "fillSource": "old-bank-jee-pyq-studio",
+  "fillNote": "paper absent/short in SpidR harvest; filled from old bank on disk (Suyash authorised 2026-12-09)"
  }
 }

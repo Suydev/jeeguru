@@ -1564,5 +1564,61 @@
   "source": "spidr",
   "sourceUrl": "",
   "tags": []
+ },
+ "R1Gk6O2WAxXViPUh": {
+  "id": "R1Gk6O2WAxXViPUh",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2015-offline",
+  "paperTitle": "JEE Main 2015 (Offline)",
+  "year": 2015,
+  "date": "2015-04-04T09:30:00.000Z",
+  "shift": null,
+  "session": 2,
+  "paper": null,
+  "subject": "mathematics",
+  "chapter": "Limits, Continuity and Differentiability",
+  "chapterId": "limits-continuity-and-differentiability",
+  "chapterGroup": "calculus",
+  "unit": "Limits, Continuity and Differentiability",
+  "topic": "Limits of Trigonometric Functions",
+  "topicId": "limits-of-trigonometric-functions",
+  "type": "mcq",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "difficulty": "easy",
+  "content": "$\\lim _{\\mathit{x}\\to 0}\\frac{{}^{(1- cos2\\mathit{x})(3+cos\\mathit{x})}}{{}_{\\mathit{x}tan4\\mathit{x}}}$ is equal to",
+  "options": [
+   {
+    "id": "A",
+    "text": "2"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{{}^{1}}{{}_{2}}$"
+   },
+   {
+    "id": "C",
+    "text": "4"
+   },
+   {
+    "id": "D",
+    "text": "3"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "Multiply and divide by $\\mathit{x}$ in the given expression, we get\n<br><br>$\\lim _{\\mathit{x}\\to 0}\\frac{{}^{(1- cos2\\mathit{x})}}{{}_{\\mathit{x}2}}\\frac{{}^{(3+cos\\mathit{x})}}{{}_{1}}.\\frac{{}^{\\mathit{x}}}{{}_{tan4\\mathit{x}}}$\n<br><br>$=\\lim _{\\mathit{x}\\to 0}\\frac{{}^{2sin2\\mathit{x}}}{{}_{\\mathit{x}2}}.\\frac{{}^{3+cos\\mathit{x}}}{{}_{1}}.\\frac{{}^{\\mathit{x}}}{{}_{tan4\\mathit{x}}}$\n<br><br>$=2\\lim _{\\mathit{x}\\to 0}\\frac{{}^{sin2\\mathit{x}}}{{}_{\\mathit{x}2}}.\\lim \\,_{\\mathit{x}\\to 0}3+\\cos \\mathit{x}.\\lim \\,_{\\mathit{x}\\to 0}\\frac{{}^{\\mathit{x}}}{{}_{tan4\\mathit{x}}}$\n<br><br>$=2.4\\frac{{}^{1}}{{}_{4}}\\lim \\,_{\\mathit{x}\\to 0}\\frac{{}^{4\\mathit{x}}}{{}_{tan4\\mathit{x}}}=2.4.\\frac{{}^{1}}{{}_{4}}=2$",
+  "images": [],
+  "source": "examside",
+  "sourceUrl": "https://questions.examside.com/past-years/year-wise/jee/jee-main/jee-main-2015-offline/R1Gk6O2WAxXViPUh",
+  "tags": [],
+  "number": 39,
+  "concept": null,
+  "fillSource": "old-bank-jee-pyq-studio",
+  "fillNote": "paper absent/short in SpidR harvest; filled from old bank on disk (Suyash authorised 2026-12-09)"
  }
 }
