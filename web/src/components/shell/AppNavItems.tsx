@@ -100,7 +100,7 @@ export function AppNavItems({
 }) {
   const { theme, setTheme } = useTheme()
   /* The drawer toggle flips between dark and the light family; from
-     Sakura it goes to dark (Sakura itself is picked in Settings). */
+     Premium it goes to dark (Premium itself is picked in Settings). */
   const dark = theme === 'dark'
 
   const rows: NavRow[] = [

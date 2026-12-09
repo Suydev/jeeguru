@@ -6,6 +6,7 @@ import { MotionConfig } from 'motion/react'
 import './index.css'
 import App from './App.tsx'
 import { initAppUpdate } from '@/lib/appUpdate'
+import { initWallpaper } from '@/lib/wallpaper'
 import { DiagramViewerProvider } from '@/lib/diagramViewer'
 
 /** #38 — the persisted theme key; the same name the shell's toggle reads. */
@@ -28,9 +29,14 @@ if (typeof document !== 'undefined' && document.fonts) {
 // worker from a previous session is picked up too.
 initAppUpdate()
 
+// Premium wallpaper: point the scenic backdrop at the stored choice
+// (and load the student's own photo from IndexedDB, if any) before
+// first paint, so the mode never flashes the wrong photograph.
+initWallpaper()
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    {/* #38 — Dark by default, Light and Sakura opt-in; persisted per
+    {/* #38 — Dark by default, Light and Premium opt-in; persisted per
         device. System preference is not followed on purpose: the
         student chose. */}
     <ThemeProvider

@@ -139,14 +139,26 @@
 }
 
 /*
- * Sakura theme (Suyash, 2026-12-09) — the third appearance mode: the
- * light paper ladder re-tinted rose, over a cherry-blossom photograph
- * of the Kamo River in Kyoto. Photo: "Cherry blossom @ Kyoto" by
- * ::::=UT=:::: (Panoramio), via Wikimedia Commons, CC BY-SA 3.0
+ * Premium theme (Suyash, 2026-12-09; renamed from "Sakura" the same
+ * evening — the theme value stays 'scenery', so devices that saved
+ * the old name land here untouched) — the third appearance mode: the
+ * light paper ladder re-tinted rose, over a wallpaper photograph.
+ * The default wallpaper is a cherry-blossom photograph of the Kamo
+ * River in Kyoto. Photo: "Cherry blossom @ Kyoto" by ::::=UT=:::: (Panoramio), via Wikimedia Commons, CC BY-SA 3.0
  * (https://creativecommons.org/licenses/by-sa/3.0) —
  * https://commons.wikimedia.org/wiki/File:Cherry_blossom_@_Kyoto_-_panoramio_(1).jpg
  * Vendored in web/public (never hotlinked): a desktop crop and a
  * phone-portrait crop, 255 KB together.
+ *
+ * The student can switch the wallpaper in Settings (lib/wallpaper.ts):
+ * three more bundled photographs — "Mount Fuji from Lake Sai" by
+ * Alpsdake (CC BY-SA 4.0), "Tamarack trees and fog in Aitkin County,
+ * Minnesota" by Lorie Shaull (CC BY 4.0), "Davis Mountains View of
+ * Milky Way" by Carl Young (CC BY-SA 4.0), all via Wikimedia Commons
+ * and vendored the same way — or their own photo, which lives only
+ * in this device's IndexedDB and is never uploaded. The choice is
+ * applied through the --wallpaper-desktop / --wallpaper-portrait
+ * variables on <html>; unset, they fall back to the cherry blossom.
  *
  * Layers, back to front: photo (body::before, fixed) → a warm veil
  * (body::after) → the app's own surfaces. The veil is the dimming
@@ -186,7 +198,7 @@
   color-scheme: light;
 }
 
-/* The scenic backdrop: Sakura only. The html fallback colour is the
+/* The scenic backdrop: Premium only. The html fallback colour is the
    veil's base, so overscroll and the moment before the photo arrives
    read as the same warm wash. */
 html.scenery {
@@ -197,7 +209,10 @@ html.scenery {
   position: fixed;
   inset: 0;
   z-index: -2;
-  background: url("/sakura-desktop.webp") center / cover no-repeat;
+  background-image: var(--wallpaper-desktop, url("/sakura-desktop.webp"));
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
   pointer-events: none;
 }
 .scenery body::after {
@@ -213,7 +228,7 @@ html.scenery {
 }
 @media (max-width: 48rem) {
   .scenery body::before {
-    background-image: url("/sakura-portrait.webp");
+    background-image: var(--wallpaper-portrait, url("/sakura-portrait.webp"));
   }
 }
 
@@ -533,8 +548,9 @@ html.scenery {
   }
 }
 
-/* Sakura under Reduce Transparency: the veil turns solid and the photo
-   goes away entirely — the mode never leaves text on the raw photo. */
+/* Premium under Reduce Transparency: the veil turns solid and the
+   photo goes away entirely — the mode never leaves text on the raw
+   photo, whichever wallpaper is chosen. */
 @media (prefers-reduced-transparency: reduce) {
   .scenery body::before {
     display: none;

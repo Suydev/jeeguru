@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTheme } from 'next-themes'
 import {
   BarChart3,
@@ -39,6 +39,14 @@ import { Label } from '@/components/ui/label'
 import { Switch } from '@/components/ui/switch'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+import {
+  BUNDLED_WALLPAPERS,
+  CUSTOM_WALLPAPER_ID,
+  removeCustomWallpaper,
+  saveCustomWallpaper,
+  setWallpaperChoice,
+  useWallpaper,
+} from '@/lib/wallpaper'
 import { QuestionText } from '@/components/question/QuestionText'
 import { AttemptTimeline } from '@/components/drill/AttemptTimeline'
 import PyqDrillStatsSection from '@/components/drill/PyqDrillStatsSection'
@@ -1277,6 +1285,155 @@ function ChangePasswordSection() {
   )
 }
 
+/**
+ * Premium's wallpaper picker (Settings → General, shown only while
+ * Premium is the theme). Bundled photographs plus the student's own
+ * photo; the photo is downscaled and kept in this device's IndexedDB
+ * by lib/wallpaper — never uploaded, and the copy below says so.
+ */
+function WallpaperPicker() {
+  const { choice, customUrl, hasCustom } = useWallpaper()
+  const fileRef = useRef<HTMLInputElement | null>(null)
+  const [busy, setBusy] = useState(false)
+
+  const openPicker = () => fileRef.current?.click()
+
+  const onFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    e.target.value = ''
+    if (!file) return
+    setBusy(true)
+    try {
+      await saveCustomWallpaper(file)
+      toast('Your photo is the wallpaper now — it stays on this device')
+    } catch {
+      toast('That photo could not be used — try a different one')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const onRemove = async () => {
+    setBusy(true)
+    try {
+      await removeCustomWallpaper()
+      toast('Your photo was removed')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const tileClass = (selected: boolean) =>
+    `relative h-14 overflow-hidden rounded-xl border text-left transition-shadow duration-state focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-highlight ${
+      selected
+        ? 'border-highlight ring-2 ring-highlight'
+        : 'border-border hover:border-border-strong'
+    }`
+  const tileLabel =
+    'absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 via-black/25 to-transparent px-2 pb-1 pt-4 text-[11px] font-medium leading-tight text-white'
+  const selectedMark = (
+    <span className="absolute right-1 top-1 flex h-5 w-5 items-center justify-center rounded-full bg-highlight text-on-highlight">
+      <Check className="h-3 w-3" />
+    </span>
+  )
+
+  return (
+    <div className="space-y-3">
+      <div>
+        <Label id="set-wallpaper-label">Wallpaper</Label>
+        <p className="text-meta text-ink-3">
+          The photograph behind Premium&rsquo;s glass. Your wallpaper
+          stays on this device — a photo you add is never uploaded.
+        </p>
+      </div>
+      <div
+        role="radiogroup"
+        aria-labelledby="set-wallpaper-label"
+        className="grid grid-cols-2 gap-2 min-[420px]:grid-cols-3 sm:grid-cols-5"
+      >
+        {BUNDLED_WALLPAPERS.map((w) => {
+          const selected = choice === w.id
+          return (
+            <button
+              key={w.id}
+              type="button"
+              role="radio"
+              aria-checked={selected}
+              data-testid={`wallpaper-${w.id}`}
+              onClick={() => setWallpaperChoice(w.id)}
+              className={tileClass(selected)}
+            >
+              <img
+                src={w.thumb}
+                alt=""
+                className="absolute inset-0 h-full w-full object-cover"
+                loading="lazy"
+              />
+              <span className={tileLabel}>{w.name}</span>
+              {selected ? selectedMark : null}
+            </button>
+          )
+        })}
+        {hasCustom && customUrl ? (
+          <button
+            type="button"
+            role="radio"
+            aria-checked={choice === CUSTOM_WALLPAPER_ID}
+            data-testid="wallpaper-custom"
+            onClick={() =>
+              choice === CUSTOM_WALLPAPER_ID
+                ? openPicker()
+                : setWallpaperChoice(CUSTOM_WALLPAPER_ID)
+            }
+            className={tileClass(choice === CUSTOM_WALLPAPER_ID)}
+          >
+            <img
+              src={customUrl}
+              alt=""
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+            <span className={tileLabel}>Your photo</span>
+            {choice === CUSTOM_WALLPAPER_ID ? selectedMark : null}
+          </button>
+        ) : (
+          <button
+            type="button"
+            data-testid="wallpaper-add"
+            onClick={openPicker}
+            disabled={busy}
+            className="flex h-14 flex-col items-center justify-center gap-0.5 rounded-xl border border-dashed border-border-strong text-ink-2 transition-colors duration-state hover:border-highlight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-highlight disabled:opacity-60"
+          >
+            <ImageIcon className="h-5 w-5" />
+            <span className="text-[11px] font-medium leading-tight">
+              {busy ? 'Adding…' : 'Add yours'}
+            </span>
+          </button>
+        )}
+      </div>
+      <input
+        ref={fileRef}
+        type="file"
+        accept="image/*"
+        className="hidden"
+        onChange={onFile}
+        aria-hidden="true"
+        tabIndex={-1}
+      />
+      {hasCustom ? (
+        <Button
+          type="button"
+          variant="ghost"
+          onClick={onRemove}
+          disabled={busy}
+          className="h-11 px-2 text-ink-2"
+        >
+          Remove your photo
+        </Button>
+      ) : null}
+    </div>
+  )
+}
+
 export function SettingsDialog({
   open,
   onOpenChange,
@@ -1318,8 +1475,8 @@ export function SettingsDialog({
               <div>
                 <Label id="set-theme-label">Theme</Label>
                 <p className="text-meta text-ink-3">
-                  Warm dark, paper light or sakura blossom; remembered on
-                  this device.
+                  Warm dark, paper light, or Premium — living glass over a
+                  wallpaper; remembered on this device.
                 </p>
               </div>
               <ToggleGroup
@@ -1351,10 +1508,12 @@ export function SettingsDialog({
                   value="scenery"
                   className="aria-pressed:bg-highlight aria-pressed:text-on-highlight aria-pressed:font-semibold data-[state=on]:bg-highlight data-[state=on]:text-on-highlight data-[state=on]:font-semibold data-pressed:bg-highlight data-pressed:text-on-highlight"
                 >
-                  Sakura
+                  Premium
                 </ToggleGroupItem>
               </ToggleGroup>
             </div>
+
+            {themeValue === 'scenery' ? <WallpaperPicker /> : null}
 
             <div className="flex items-center justify-between gap-4">
               <div>
