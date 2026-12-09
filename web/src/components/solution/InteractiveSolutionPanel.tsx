@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { ArrowLeft, RotateCcw } from 'lucide-react'
 import { ThinkingOrb } from 'thinking-orbs'
 
@@ -50,6 +50,11 @@ function PlayerWithVoice({
 }) {
   const [clips, setClips] = useState<QisClips | undefined>(undefined)
   const [ready, setReady] = useState(() => !voiceEnabled())
+  // The player mounts the moment ready flips true. A clips object that
+  // arrives after that must never reach it: a new clips object rebuilds
+  // the bundle, the mount effect re-runs, the runtime is destroyed and
+  // recreated, and the student is thrown back to the start of the walk.
+  const mountedRef = useRef(false)
   useEffect(() => {
     if (!voiceEnabled()) {
       setReady(true)
@@ -57,18 +62,23 @@ function PlayerWithVoice({
     }
     let live = true
     const timer = window.setTimeout(() => {
-      if (live) setReady(true)
+      if (live) { mountedRef.current = true; setReady(true) }
     }, 8_000)
     const langs: Array<'en' | 'hi'> = language === 'hi' ? ['hi', 'en'] : ['en', 'hi']
     void prefetchWalkClips(walk, langs)
       .then((map) => {
         if (live) {
-          setClips(map)
+          // Late clips (after the 8 s timeout mounted the player
+          // unvoiced) are dropped, not applied: those lines play
+          // caption-only, the documented fallback, and the walk keeps
+          // the student's place instead of restarting from the top.
+          if (!mountedRef.current) setClips(map)
+          mountedRef.current = true
           setReady(true)
         }
       })
       .catch(() => {
-        if (live) setReady(true)
+        if (live) { mountedRef.current = true; setReady(true) }
       })
     return () => {
       live = false
