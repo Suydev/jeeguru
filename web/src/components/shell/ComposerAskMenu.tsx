@@ -120,7 +120,7 @@ export default function ComposerAskMenu({
             variant="outline"
             size="sm"
             aria-label={`Answer mode: ${current.name}. Change mode and sources`}
-            className="h-9 gap-1.5 sm:hidden"
+            className="h-11 gap-1.5 sm:hidden"
             data-testid="composer-ask-menu"
           />
         }
