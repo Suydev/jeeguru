@@ -56,6 +56,32 @@ def main() -> int:
     print(f"{'PASS' if not hardcoded else 'FAIL'}  MasteryMap.tsx hardcodes no bank count")
     ok = ok and not hardcoded
 
+    # Dual chapter membership: chapter bank counts now sum to MORE than
+    # scoredTotal — a dual-listed scored question counts once in every
+    # chapter it belongs to.  Compute that expectation independently of
+    # pyq_drill's counting code (plain bank rows + the sidecar + the
+    # bank's own scored rule) so the TS gate asserts behaviour.
+    import sqlite3
+
+    extras = pyq_drill._extra_chapters()
+    con = sqlite3.connect(retrieve.db_path())
+    con.row_factory = sqlite3.Row
+    try:
+        all_rows = [dict(r) for r in con.execute(
+            "SELECT qid,chapter_id,gap_flags,answer_text,answer_spec_json "
+            "FROM questions")]
+    finally:
+        con.close()
+    expected_sum = 0
+    for row in all_rows:
+        if pyq_drill._is_unscored(row):
+            continue
+        expected_sum += 1 + sum(
+            1 for extra in extras.get(str(row["qid"]), [])
+            if str(extra).casefold()
+            != str(row.get("chapter_id") or "").casefold())
+    meta["expectedChapterSum"] = expected_sum
+
     with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as handle:
         json.dump(meta, handle)
         meta_path = handle.name

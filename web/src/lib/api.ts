@@ -518,6 +518,9 @@ export interface PyqMeta {
   breakdowns: Record<string, Record<string, number>>
   /** One entry per real exam paper in the bank, newest year first. */
   papers: PyqPaperMeta[]
+  /** Dual chapter membership: qid -> extra chapter ids the question also
+   * belongs to (its home chapter is unchanged). Absent on older servers. */
+  extraChapters?: Record<string, string[]>
 }
 
 export async function fetchPyqMeta(signal?: AbortSignal): Promise<PyqMeta> {
@@ -533,6 +536,7 @@ export async function fetchPyqMeta(signal?: AbortSignal): Promise<PyqMeta> {
     chapters?: Record<string, number>
     breakdowns?: Record<string, Record<string, number>>
     papers?: PyqPaperMeta[]
+    extraChapters?: Record<string, string[]>
   }
   const chapterDetails = Array.isArray(body.chapterDetails)
     ? body.chapterDetails
@@ -548,6 +552,7 @@ export async function fetchPyqMeta(signal?: AbortSignal): Promise<PyqMeta> {
     chapterDetails,
     breakdowns: body.breakdowns ?? {},
     papers: Array.isArray(body.papers) ? body.papers : [],
+    extraChapters: body.extraChapters ?? {},
   }
 }
 

@@ -9,6 +9,8 @@ const meta = JSON.parse(readFileSync(process.argv[2], 'utf8')) as {
   total: number
   scoredTotal: number
   chapterDetails: { id: string; name: string; subject: string; count: number }[]
+  extraChapters?: Record<string, string[]>
+  expectedChapterSum: number
 }
 const chapters = meta.chapterDetails
 let fail = 0
@@ -33,6 +35,19 @@ test('Electrostatics 7/10 is 70%', () => { assert.equal(e.label, '70%'); assert.
 test('Electrostatics uses true meta bank count', () => assert.equal(e.bankCount, electro.count))
 test('Thermodynamics zero attempts is not tried, not 0%', () => { assert.equal(t.accuracy, null); assert.equal(t.label, 'Not tried yet') })
 test('Thermodynamics uses true meta bank count', () => assert.equal(t.bankCount, thermo.count))
-test('bank counts sum to scoredTotal', () => assert.equal(tiles.reduce((sum, tile) => sum + tile.bankCount, 0), meta.scoredTotal))
+test('bank counts sum to scoredTotal plus dual memberships', () => assert.equal(tiles.reduce((sum, tile) => sum + tile.bankCount, 0), meta.expectedChapterSum))
+test('one attempt counts in every chapter its question belongs to', () => {
+  const entry = Object.entries(meta.extraChapters ?? {})[0]
+  assert.ok(entry, 'meta carries dual-chapter membership')
+  const [qid, extraIds] = entry
+  const dualAttempt: DrillAttemptRecord = {
+    ...attempts[0], attemptId: 'dual1', qid, chapterId: 'units-and-measurements',
+  }
+  const groups = aggregateDrillStats([dualAttempt], { extraChapters: meta.extraChapters }).chapters
+  assert.equal(groups.find((g) => g.id === 'units-and-measurements')?.attempted, 1)
+  for (const extraId of extraIds) {
+    assert.equal(groups.find((g) => g.id === extraId)?.attempted, 1, `attempt counted in ${extraId}`)
+  }
+})
 console.log(`EVIDENCE electrostatics=${e.label} bank=${e.bankCount}; thermodynamics=${t.label} bank=${t.bankCount}`)
 if (fail) process.exit(1)

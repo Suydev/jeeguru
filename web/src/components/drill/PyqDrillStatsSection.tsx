@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 
 import DrillStatsView from '@/components/drill/DrillStatsView'
+import { fetchPyqMeta } from '@/lib/api'
 import { aggregateDrillStats } from '@/lib/drillStats'
 import { listAttempts, type AttemptRecord } from '@/lib/pyqAttemptStore'
 
@@ -19,12 +20,27 @@ function formatTime(milliseconds: number): string {
 /** Local PYQ section kept separate so StatsDialog integrations can land serially. */
 export default function PyqDrillStatsSection({ active = true }: { active?: boolean }) {
   const [attempts, setAttempts] = useState(() => listAttempts())
+  const [extraChapters, setExtraChapters] = useState<Record<string, string[]>>({})
 
   useEffect(() => {
     if (active) setAttempts(listAttempts())
   }, [active])
 
-  const stats = useMemo(() => aggregateDrillStats(attempts), [attempts])
+  // Dual chapter membership lives in bank meta; without it the stats
+  // simply fall back to home chapters only.
+  useEffect(() => {
+    if (!active) return
+    const ctrl = new AbortController()
+    void fetchPyqMeta(ctrl.signal)
+      .then((meta) => setExtraChapters(meta.extraChapters ?? {}))
+      .catch(() => { /* home-chapter stats remain correct without meta */ })
+    return () => ctrl.abort()
+  }, [active])
+
+  const stats = useMemo(
+    () => aggregateDrillStats(attempts, { extraChapters }),
+    [attempts, extraChapters],
+  )
   const recent = useMemo(
     () => [...attempts]
       .sort((a, b) => Date.parse(b.checkedAt) - Date.parse(a.checkedAt))

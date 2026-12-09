@@ -28,6 +28,7 @@ function subjectLabel(subject: string): string {
 
 export default function MasteryMap({ onPickChapter, onBack, className }: MasteryMapProps) {
   const [chapters, setChapters] = useState<PyqChapterMeta[]>([])
+  const [extraChapters, setExtraChapters] = useState<Record<string, string[]>>({})
   const [subject, setSubject] = useState<string>('physics')
   const [total, setTotal] = useState(0)
   const [loading, setLoading] = useState(true)
@@ -40,6 +41,7 @@ export default function MasteryMap({ onPickChapter, onBack, className }: Mastery
     void fetchPyqMeta(ctrl.signal)
       .then((meta) => {
         setChapters(meta.chapterDetails)
+        setExtraChapters(meta.extraChapters ?? {})
         setTotal(meta.total)
       })
       .catch((reason: unknown) => {
@@ -54,7 +56,10 @@ export default function MasteryMap({ onPickChapter, onBack, className }: Mastery
     return () => ctrl.abort()
   }, [])
 
-  const stats = useMemo(() => aggregateDrillStats(listAttempts()).chapters, [chapters])
+  const stats = useMemo(
+    () => aggregateDrillStats(listAttempts(), { extraChapters }).chapters,
+    [chapters, extraChapters],
+  )
   const tiles = useMemo(
     () => buildMasteryTiles(chapters, stats).filter((tile) => tile.subject === subject),
     [chapters, stats, subject],

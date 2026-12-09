@@ -36,6 +36,10 @@ export interface DrillStatsNameMaps {
   chapters?: Record<string, string>
   topics?: Record<string, string>
   questionTypes?: Record<string, string>
+  /** Dual chapter membership (qid -> extra chapter ids) from bank meta.
+   * When present, an attempt also counts toward each extra chapter its
+   * question belongs to — attempts are keyed by qid, never by chapter. */
+  extraChapters?: Record<string, readonly string[]>
 }
 
 export interface DrillOverallStats {
@@ -247,6 +251,19 @@ export function aggregateDrillStats(
       chapters.set(attempt.chapterId, chapter)
     }
     scoreAttempt(attempt, chapter)
+
+    // Dual chapter membership: this attempt also counts toward every
+    // extra chapter the question belongs to. It is the same attempt of
+    // the same question (keyed by qid), seen from another chapter.
+    for (const extraId of maps.extraChapters?.[attempt.qid] ?? []) {
+      if (!extraId || extraId === attempt.chapterId) continue
+      let extra = chapters.get(extraId)
+      if (!extra) {
+        extra = blankGroup(extraId, maps.chapters?.[extraId] ?? extraId)
+        chapters.set(extraId, extra)
+      }
+      scoreAttempt(attempt, extra)
+    }
 
     const topicLabel = maps.topics?.[attempt.topicId] ?? attempt.topicId
     const topicKey = `${attempt.chapterId}::${attempt.topicId}`

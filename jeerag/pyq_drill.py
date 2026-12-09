@@ -34,6 +34,10 @@ _FILTER_COLUMNS = {
 _DERIVED_LABELS_PATH = Path(__file__).with_name("derived_unique.json")
 _DERIVED_LABELS: dict[str, Any] | None = None
 
+_EXTRA_CHAPTERS_PATH = Path(__file__).with_name("extra_chapters.json")
+_EXTRA_CHAPTERS: dict[str, list[str]] | None = None
+_EXTRA_CHAPTER_META: dict[str, Any] = {}
+
 
 def _derived_labels() -> dict[str, Any]:
     """Derived unique/repeat labels sidecar, loaded once at module level.
@@ -52,6 +56,45 @@ def _derived_labels() -> dict[str, Any]:
         except (OSError, ValueError):
             _DERIVED_LABELS = {}
     return _DERIVED_LABELS
+
+
+def _extra_chapters() -> dict[str, list[str]]:
+    """Dual-chapter membership sidecar, loaded once at module level.
+
+    Maps qid -> extra chapter ids the question ALSO belongs to (its home
+    chapter tag is never changed).  Generated offline by
+    project-knowledge/code/build_extra_chapters.py.  Tolerant of absence:
+    a missing or unreadable file yields an empty map and every caller
+    behaves exactly as before the sidecar existed.
+    """
+    global _EXTRA_CHAPTERS, _EXTRA_CHAPTER_META
+    if _EXTRA_CHAPTERS is None:
+        try:
+            raw = json.loads(_EXTRA_CHAPTERS_PATH.read_text(encoding="utf-8"))
+            meta = raw.get("_meta") if isinstance(raw, dict) else None
+            _EXTRA_CHAPTER_META = meta if isinstance(meta, dict) else {}
+            _EXTRA_CHAPTERS = {
+                str(qid): [str(chapter) for chapter in entry]
+                for qid, entry in raw.items()
+                if qid != "_meta" and isinstance(entry, list)
+            }
+        except (OSError, ValueError):
+            _EXTRA_CHAPTERS = {}
+    return _EXTRA_CHAPTERS
+
+
+def _extra_chapter_info() -> dict[str, dict[str, str]]:
+    """chapter_id -> {"name", "subject"} declared by the sidecar's _meta,
+    used only when no bank row carries that chapter as a home tag."""
+    _extra_chapters()
+    chapters = _EXTRA_CHAPTER_META.get("chapters") or {}
+    return {
+        str(chapter_id): {
+            "name": str(info.get("name") or chapter_id),
+            "subject": str(info.get("subject") or ""),
+        }
+        for chapter_id, info in chapters.items() if isinstance(info, dict)
+    }
 
 
 def _path(db_path: Path | str | None) -> Path:
@@ -166,6 +209,22 @@ def get_meta(db_path: Path | str | None = None) -> dict[str, Any]:
         "type": _count(scored, "type"),
         "difficulty": _count(scored, "difficulty"),
     }
+    # Dual-chapter membership: a question also counts toward each extra
+    # chapter the sidecar assigns it (its home chapter is untouched, so a
+    # chapter breakdown can sum to more than the scored total — that is
+    # the point of membership in two chapters at once).  Raw breakdowns
+    # above stay home-only.
+    extras_map = _extra_chapters()
+    extra_info = _extra_chapter_info()
+    # chapter_id -> (subject, name) from real bank rows, so an extra
+    # chapter displays with its true name and subject.
+    chapter_directory: dict[str, tuple[str, str]] = {}
+    for row in rows:
+        dir_id = str(row.get("chapter_id") or "").strip()
+        dir_name = str(row.get("chapter") or "").strip()
+        if dir_id and dir_name and dir_id not in chapter_directory:
+            chapter_directory[dir_id] = (
+                str(row.get("subject") or "").strip(), dir_name)
     # A display-ready chapter catalogue keeps the UI on real bank tags.  The
     # legacy `chapters` mapping remains unchanged for existing clients.
     chapter_details: list[dict[str, Any]] = []
@@ -174,11 +233,27 @@ def get_meta(db_path: Path | str | None = None) -> dict[str, Any]:
         chapter = str(row.get("chapter") or "").strip()
         if not chapter:
             continue
+        chapter_id = str(row.get("chapter_id") or "").strip()
         chapter_counts[(
             str(row.get("subject") or "").strip(),
             chapter,
-            str(row.get("chapter_id") or "").strip(),
+            chapter_id,
         )] += 1
+        for extra_id in extras_map.get(str(row.get("qid") or ""), []):
+            extra_id = str(extra_id).strip()
+            if not extra_id or extra_id.casefold() == chapter_id.casefold():
+                continue
+            extra_subject, extra_name = chapter_directory.get(extra_id) or (
+                str(extra_info.get(extra_id, {}).get("subject") or ""),
+                str(extra_info.get(extra_id, {}).get("name") or extra_id),
+            )
+            if not extra_name:
+                continue
+            chapter_counts[(extra_subject, extra_name, extra_id)] += 1
+            breakdowns["chapter"][extra_name] = (
+                breakdowns["chapter"].get(extra_name, 0) + 1)
+    breakdowns["chapter"] = dict(sorted(
+        breakdowns["chapter"].items(), key=lambda item: item[0].casefold()))
     for (subject, chapter, chapter_id), count in sorted(
         chapter_counts.items(), key=lambda item: (item[0][0].casefold(), item[0][1].casefold())
     ):
@@ -225,6 +300,7 @@ def get_meta(db_path: Path | str | None = None) -> dict[str, Any]:
         "scoredTotal": len(scored),
         "unscoredTotal": len(rows) - len(scored),
         "derivedUniqueTotal": derived_unique_total,
+        "extraChapters": extras_map,
         "breakdowns": breakdowns,
         "papers": papers,
         "rawBreakdowns": raw,
@@ -374,6 +450,7 @@ def _light(row: Mapping[str, Any], unscored: bool) -> dict[str, Any]:
         "type": row["type"], "difficulty": row["difficulty"] or None,
         "marks": row["marks"], "negMarks": row["neg_marks"],
         "gapFlags": _loads(row["gap_flags"], []), "unscored": unscored,
+        "extraChapters": _extra_chapters().get(str(row["qid"]), []),
     }
 
 
@@ -383,7 +460,14 @@ def get_drill(request: Mapping[str, Any] | None = None, db_path: Path | str | No
     con.row_factory = sqlite3.Row
     try:
         filters = _normalise_request(request or {}, con)
-        where, params = _where(filters)
+        # Chapter membership is home tag OR sidecar extra chapter, which
+        # SQL cannot express over the bank table: when a chapter filter is
+        # present it is applied in Python over the otherwise-filtered rows.
+        chapter_ids = {str(value).casefold()
+                       for value in filters.get("chapterId") or []}
+        sql_filters = ({key: value for key, value in filters.items()
+                        if key != "chapterId"} if chapter_ids else filters)
+        where, params = _where(sql_filters)
         rows = [dict(row) for row in con.execute(
             "SELECT qid,exam,source_exam,year,date,paper_key,paper_title,shift,session,"
             "paper,number,subject,chapter,chapter_id,topic,topic_id,type,difficulty,"
@@ -391,6 +475,12 @@ def get_drill(request: Mapping[str, Any] | None = None, db_path: Path | str | No
             " ORDER BY year ASC, COALESCE(paper,0) ASC, paper_key ASC, number ASC, qid ASC", params)]
     finally:
         con.close()
+    if chapter_ids:
+        extras_map = _extra_chapters()
+        rows = [row for row in rows
+                if str(row.get("chapter_id") or "").casefold() in chapter_ids
+                or chapter_ids & {str(extra).casefold() for extra
+                                  in extras_map.get(str(row.get("qid") or ""), [])}]
     tagged = [(row, _is_unscored(row)) for row in rows]
     if not filters["includeGapRecords"]:
         tagged = [(row, unscored) for row, unscored in tagged if not unscored]
@@ -456,5 +546,8 @@ def get_question(qid: str, db_path: Path | str | None = None) -> dict[str, Any] 
     if derived:
         payload["derivedClass"] = derived.get("class")
         payload["clusterSize"] = derived.get("cluster_size")
+    extras = _extra_chapters().get(str(qid))
+    if extras:
+        payload["extraChapters"] = extras
     payload.setdefault("solutionText", pyq_bank.html_to_text(payload.get("solutionHtml") or ""))
     return payload
