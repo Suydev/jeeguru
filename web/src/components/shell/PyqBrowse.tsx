@@ -628,6 +628,12 @@ export default function PyqBrowse({
             {!queueLoading && queue && queue.questions.length === 0 && (
               <p className="text-ui text-ink-3">No questions match these filters.</p>
             )}
+            {!queueLoading && queue && queue.questions.length > 0 && (
+              <p className="text-meta text-ink-3" aria-live="polite" data-pyq-showing>
+                Showing {nf.format(Math.min(shown, queue.questions.length))} of{' '}
+                {nf.format(queue.questions.length)} questions
+              </p>
+            )}
             {(queue?.questions ?? []).slice(0, shown).map((row, i) => (
               <QuestionRow
                 key={row.qid}
@@ -639,13 +645,22 @@ export default function PyqBrowse({
               />
             ))}
             {queue && queue.questions.length > shown && (
-              <button
-                type="button"
-                onClick={() => setShown((s) => s + PAGE_SIZE)}
-                className="h-10 w-full rounded-lg border border-border-interactive text-ui text-foreground transition-colors duration-state hover:bg-raised"
-              >
-                Show more ({nf.format(queue.questions.length - shown)} remaining)
-              </button>
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={() => setShown((s) => s + PAGE_SIZE)}
+                  className="h-10 flex-1 rounded-lg border border-border-interactive text-ui text-foreground transition-colors duration-state hover:bg-raised"
+                >
+                  Show more ({nf.format(queue.questions.length - shown)} remaining)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShown(queue.questions.length)}
+                  className="h-10 flex-1 rounded-lg border border-border-interactive text-ui text-foreground transition-colors duration-state hover:bg-raised"
+                >
+                  Show all {nf.format(queue.questions.length)}
+                </button>
+              </div>
             )}
           </div>
         </>
