@@ -225,6 +225,7 @@ function Shell() {
   const [statsOpen, setStatsOpen] = useState(false)
   const [deckOpen, setDeckOpen] = useState(false)
   const [notebookOpen, setNotebookOpen] = useState(false)
+  const [missedOpen, setMissedOpen] = useState(false)
   /** Notebook reopen: the concept-sheet chapter to land on, if any. */
   const [conceptSheetChapter, setConceptSheetChapter] = useState<string | null>(null)
   const [settingsOpen, setSettingsOpen] = useState(false)
@@ -287,6 +288,7 @@ function Shell() {
   const openStats = opener(setStatsOpen)
   const openDeck = opener(setDeckOpen)
   const openNotebook = opener(setNotebookOpen)
+  const openMissed = opener(setMissedOpen)
   const openConceptSheetAt = (chapter: string) => {
     setConceptSheetChapter(chapter)
     setPanelsMounted(true)
@@ -1195,6 +1197,8 @@ function Shell() {
               ? 'deck'
               : notebookOpen
                 ? 'notebook'
+                : missedOpen
+                  ? 'missed'
                 : statsOpen
                   ? 'stats'
                   : settingsOpen
@@ -1210,6 +1214,7 @@ function Shell() {
     onOpenDeck: openDeck,
     deckDue,
     onOpenNotebook: openNotebook,
+    onOpenMissedConcepts: openMissed,
     notebookCount: notebookCount || undefined,
     onOpenStats: openStats,
     onOpenSettings: openSettings,
@@ -1446,6 +1451,8 @@ function Shell() {
             onDeckChange={setDeckOpen}
             notebookOpen={notebookOpen}
             onNotebookChange={setNotebookOpen}
+            missedConceptsOpen={missedOpen}
+            onMissedConceptsChange={setMissedOpen}
             onOpenConceptSheetAt={openConceptSheetAt}
             conceptSheetChapter={conceptSheetChapter}
             onConceptSheetChapterConsumed={() => setConceptSheetChapter(null)}

@@ -16,6 +16,7 @@ import { lazyWithReload } from '@/lib/lazyWithReload'
 import { configureDailyChallengeAccount } from '@/lib/dailyChallenge'
 import { configureDrillStateAccount } from '@/lib/pyqDrillState'
 import { configureAccountNotebook } from '@/lib/notebookStore'
+import { configureMissedCardStates } from '@/lib/missedCardStates'
 import { configureConceptCards } from '@/lib/conceptCardStore'
 
 const FixturePage = lazy(async () => {
@@ -124,6 +125,7 @@ export default function App() {
     configureDailyChallengeAccount(accountId)
     configureDrillStateAccount(accountId)
     configureAccountNotebook(accountId)
+    configureMissedCardStates(accountId)
     configureConceptCards(accountId)
   }, [accountId])
 

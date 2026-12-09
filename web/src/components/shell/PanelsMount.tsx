@@ -1,4 +1,5 @@
 import DeckPanel from '@/components/deck/DeckPanel'
+import { MissedConceptsPanel } from '@/components/missed/MissedConceptsPanel'
 import { DailyChallengeDialog } from '@/components/daily/DailyChallengeDialog'
 import { NotebookPanel } from '@/components/notebook/NotebookPanel'
 import { ConceptSheetDialog, type ConceptSheetTarget } from '@/components/shell/ConceptSheetDialog'
@@ -41,6 +42,8 @@ export interface PanelsMountProps {
   onDeckChange: (open: boolean) => void
   notebookOpen: boolean
   onNotebookChange: (open: boolean) => void
+  missedConceptsOpen: boolean
+  onMissedConceptsChange: (open: boolean) => void
   /** Notebook reopen: open the concept-sheet dialog at this chapter. */
   onOpenConceptSheetAt?: (chapter: string) => void
   /** Notebook reopen: open a saved page/passage without a sources context. */
@@ -169,6 +172,14 @@ export default function PanelsMount(props: PanelsMountProps) {
         }
         onOpenPage={props.onOpenNotebookPage ?? props.onOpenPage}
         onOpenConceptSheet={(chapter) => props.onOpenConceptSheetAt?.(chapter)}
+      />
+
+      <MissedConceptsPanel
+        open={props.missedConceptsOpen}
+        onOpenChange={props.onMissedConceptsChange}
+        onOpenPage={props.onOpenPage}
+        onAttemptPyq={props.onAttemptPyq}
+        onOpenPractice={() => props.onPyqPracticeChange(true)}
       />
 
       <SettingsDialog

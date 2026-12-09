@@ -1,6 +1,7 @@
 import {
   BarChart3,
   BookMarked,
+  BookCopy,
   BookOpenCheck,
   CalendarDays,
   Check,
@@ -23,6 +24,8 @@ export interface AppNavProps {
   onOpenPyqPractice: () => void
   onOpenDailyChallenge: () => void
   onOpenConceptSheet: () => void
+  onOpenMissedConcepts: () => void
+  missedCount?: number
   onOpenDeck: () => void
   deckDue?: number
   onOpenNotebook: () => void
@@ -38,6 +41,7 @@ export type AppNavKey =
   | 'pyq'
   | 'daily'
   | 'concepts'
+  | 'missed'
   | 'deck'
   | 'notebook'
   | 'stats'
@@ -93,6 +97,8 @@ export function AppNavItems({
   onOpenPyqPractice,
   onOpenDailyChallenge,
   onOpenConceptSheet,
+  onOpenMissedConcepts,
+  missedCount,
   onOpenDeck,
   deckDue,
   onOpenNotebook,
@@ -118,6 +124,14 @@ export function AppNavItems({
     { key: 'pyq', label: 'PYQ Practice', icon: BookOpenCheck, action: onOpenPyqPractice },
     { key: 'daily', label: 'Daily Challenge', icon: CalendarDays, action: onOpenDailyChallenge },
     { key: 'concepts', label: 'Concept sheet', icon: BookMarked, action: onOpenConceptSheet },
+    {
+      key: 'missed',
+      label: 'Missed Concepts',
+      icon: BookCopy,
+      action: onOpenMissedConcepts,
+      badge: missedCount || undefined,
+      badgeLabel: missedCount ? `${missedCount} missed concepts` : undefined,
+    },
     {
       key: 'deck',
       label: 'Doubt Deck',
