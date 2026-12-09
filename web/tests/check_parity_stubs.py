@@ -161,21 +161,18 @@ def main() -> int:
                 timeout=15000)
             page.wait_for_timeout(400)
 
-            # #8 + #28 — sources: grade dot + wrong-page mark on the first exchange.
-            page.locator("button", has_text="passages cited").first.click()
-            page.get_by_text("Sources").first.wait_for(timeout=10000)
-            dot = page.locator('[aria-label="Graded a strong match"]')
-            try:
-                dot.first.wait_for(timeout=8000)
-                dot_ok = True
-            except Exception:
-                dot_ok = False
-            check("source-grade-dot", dot_ok, f"dots={dot.count()}")
-            page.get_by_role("button", name="Wrong page").first.click()
-            page.get_by_role("button", name="Marked wrong").first.wait_for(timeout=5000)
-            wrong_store = page.evaluate("localStorage.getItem('jeerag:sources:wrong-pages:v1')")
-            check("wrong-page-marked", bool(wrong_store) and "Mechanics.pdf|12" in wrong_store,
-                  repr(wrong_store))
+            # #8 + #28 — sources on an answer are the citation capsules
+            # since the capsules redesign: the evidence line is plain text
+            # and each cited page is a capsule that opens the page and
+            # marks it checked ("there is no second sources surface" in
+            # the thread). The grade dots and wrong-page marking now live
+            # only in the walk-opened sources panel, not on a plain answer.
+            capsule = page.get_by_role(
+                "button", name="Open Mechanics.pdf, page 12").first
+            capsule.click()
+            page.wait_for_timeout(800)
+            check("source-capsule-marks-checked",
+                  page.get_by_text("1 of 1 checked").count() >= 1)
             page.keyboard.press("Escape")
             page.wait_for_timeout(400)
 
@@ -214,15 +211,25 @@ def main() -> int:
             composer.fill("")
 
             # #23 + #32 — PYQ-only scope exists, persists, and sends kind=pyq.
-            page.locator("button", has_text="PYQ only").first.click()
+            # Since the 2026-12-09 floating-bar redesign the scope lives in
+            # the ••• ask menu at every size: pick it there, reload, and read
+            # the pick back from the reopened menu's aria-current row.
+            page.wait_for_selector('[data-testid="composer-ask-menu"][aria-haspopup]')
+            page.get_by_test_id("composer-ask-menu").click()
+            page.wait_for_selector('[data-slot="dropdown-menu-content"]')
+            page.locator('[data-slot="dropdown-menu-item"]',
+                         has=page.get_by_text("PYQ only", exact=True)).first.click()
             page.wait_for_timeout(400)
             page.reload(wait_until="networkidle")
             composer.wait_for(timeout=15000)
-            pressed = page.evaluate(
-                "(() => { const el = Array.from(document.querySelectorAll('button'))"
-                ".find(b => b.textContent.includes('PYQ only'));"
-                " return el ? (el.getAttribute('aria-pressed') || el.dataset.state || '') : 'missing' })()")
-            check("scope-persists", pressed in ("true", "on", "checked"), f"state={pressed}")
+            page.wait_for_selector('[data-testid="composer-ask-menu"][aria-haspopup]')
+            page.get_by_test_id("composer-ask-menu").click()
+            page.wait_for_selector('[data-slot="dropdown-menu-content"]')
+            pressed = page.locator(
+                '[data-slot="dropdown-menu-item"]',
+                has=page.get_by_text("PYQ only", exact=True)).first.get_attribute("aria-current")
+            check("scope-persists", pressed == "true", f"state={pressed}")
+            page.keyboard.press("Escape")
             before = len(chat_bodies)
             composer.fill("Scope check question")
             page.get_by_role("button", name="Send question").click()
@@ -276,7 +283,7 @@ def main() -> int:
             dialog.wait_for(timeout=10000)
             text = dialog.inner_text()
             check("palette-entries",
-                  "Past-year questions" in text and "Explain why static friction is self-adjusting" in text,
+                  "PYQ Practice" in text and "Explain why static friction is self-adjusting" in text,
                   text[:200].replace("\n", " | "))
             dialog.get_by_placeholder("Search notes, chats, actions\u2026").fill("torque")
             page.get_by_text("Mechanics.pdf \u00b7 p.12").wait_for(timeout=8000)

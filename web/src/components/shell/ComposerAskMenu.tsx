@@ -1,4 +1,7 @@
-import { Check, MoreVertical } from 'lucide-react'
+// web/src/components/shell/ComposerAskMenu.tsx
+import { Check, MoreHorizontal } from 'lucide-react'
+import { motion, useReducedMotion } from 'motion/react'
+import { useState } from 'react'
 
 import { Button } from '@/components/ui/button'
 import {
@@ -8,6 +11,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
+import { cn } from '@/lib/utils'
 import type { Mode, Scope } from './Composer'
 
 export interface ComposerAskMenuProps {
@@ -18,13 +22,26 @@ export interface ComposerAskMenuProps {
 }
 
 /*
- * Phone composer overflow (Suyash, 2026-12-08): the mode and scope toggle
- * groups ate two rows of a phone screen, so below `sm` they live behind one
- * three-dot button — the pattern the shell's menus already use. The
- * trigger still names the current mode, and the panel marks the current
- * mode and scope with a check; picking a row applies it and closes.
- * Lazy-loaded from Composer so the menu primitive stays out of the entry
- * chunk, same as the nav drawer.
+ * The composer's only control surface (Suyash, 2026-12-09): the two pill
+ * toggle groups were deleted at every size, so answer mode AND source
+ * scope both live behind this one ••• button on every screen. The trigger
+ * stays quiet — the dots plus the current mode's short name, no pill — so
+ * the selection is glanceable without opening anything.
+ *
+ * The panel pops FROM the button: Base UI gives the content a
+ * --transform-origin matching the trigger's anchor, and the Motion child
+ * inside scales/fades from that origin on the app's expo-out curve
+ * (Apple: a menu opens from the exact control that was tapped, keeping
+ * their spatial relationship). Under Reduce Motion it simply appears.
+ *
+ * Material: the panel is BIGGER glass than the bar's capsules, so per
+ * Apple's size rule it uses the thicker recipe — .glass-surface-strong
+ * with the wide-bar lens map and a deeper shadow (.composer-menu-glass in
+ * index.css). It is never stacked on the bar's own glass: it floats clear
+ * of it, above the thread.
+ *
+ * Lazy-loaded from Composer so the dropdown primitive stays out of the
+ * entry chunk, same as the nav drawer.
  */
 
 const MODE_INFO: {
@@ -57,7 +74,7 @@ const SCOPE_INFO: { value: Scope; name: string; desc: string }[] = [
   {
     value: 'notes',
     name: 'Notes',
-    desc: "Only Ambarish Sir's notes.",
+    desc: "Only the notes.",
   },
   {
     value: 'notes-pyq',
@@ -73,7 +90,7 @@ const SCOPE_INFO: { value: Scope; name: string; desc: string }[] = [
 
 function GroupLabel({ children }: { children: string }) {
   return (
-    <div className="px-3 pt-2 pb-1 text-meta font-medium text-ink-3">
+    <div className="px-3 pt-2.5 pb-1 text-meta font-medium tracking-[0.08em] text-ink-3 uppercase">
       {children}
     </div>
   )
@@ -91,16 +108,33 @@ function Row({
   onPick: () => void
 }) {
   return (
-    <DropdownMenuItem onClick={onPick} aria-current={current || undefined}>
+    <DropdownMenuItem
+      onClick={onPick}
+      aria-current={current || undefined}
+      // ≥44px tall with room for the description; the selected row carries
+      // a soft highlight tint (a fill ON the material, not a second glass
+      // layer) plus the checkmark, so selection reads without colour alone.
+      className={cn(
+        'min-h-11 items-start gap-3 rounded-lg px-3 py-2.5',
+        current && 'bg-highlight/12',
+      )}
+    >
       <span className="min-w-0 flex-1">
         <span
-          className={`block text-body leading-snug ${current ? 'font-semibold' : ''}`}
+          className={cn(
+            'block text-body leading-snug',
+            current && 'font-semibold',
+          )}
         >
           {name}
         </span>
-        <span className="block text-ui leading-snug text-ink-2">{desc}</span>
+        <span className="mt-0.5 block text-ui leading-snug text-ink-2">
+          {desc}
+        </span>
       </span>
-      {current ? <Check className="text-highlight" /> : null}
+      {current ? (
+        <Check className="mt-0.5 size-4 flex-none text-highlight" aria-hidden />
+      ) : null}
     </DropdownMenuItem>
   )
 }
@@ -112,44 +146,78 @@ export default function ComposerAskMenu({
   onScopeChange,
 }: ComposerAskMenuProps) {
   const current = MODE_INFO.find((m) => m.value === mode) ?? MODE_INFO[1]
+  const reduceMotion = useReducedMotion()
+  const [open, setOpen] = useState(false)
+
   return (
-    <DropdownMenu>
+    <DropdownMenu open={open} onOpenChange={setOpen}>
       <DropdownMenuTrigger
         render={
           <Button
-            variant="outline"
+            variant="ghost"
             size="sm"
-            aria-label={`Answer mode: ${current.name}. Change mode and sources`}
-            className="h-11 gap-1.5 sm:hidden"
+            aria-label={`Answer mode: ${current.name}. Change answer mode and sources`}
+            title="Answer mode and sources"
+            className={cn(
+              'h-9 gap-1.5 rounded-full px-3 text-ink-2 transition-transform duration-[120ms] [transition-timing-function:var(--ease-out-expo)] hover:text-foreground active:scale-[0.97] max-sm:h-11 motion-reduce:transition-none motion-reduce:active:scale-100',
+              open && 'text-foreground',
+            )}
             data-testid="composer-ask-menu"
           />
         }
       >
-        <MoreVertical />
-        {current.short}
+        <MoreHorizontal className="size-4" aria-hidden />
+        <span className="text-ui font-medium">{current.short}</span>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="start" className="w-72 max-w-[calc(100vw-24px)]">
-        <GroupLabel>Answer mode</GroupLabel>
-        {MODE_INFO.map((m) => (
-          <Row
-            key={m.value}
-            name={m.name}
-            desc={m.desc}
-            current={m.value === mode}
-            onPick={() => onModeChange(m.value)}
-          />
-        ))}
-        <DropdownMenuSeparator />
-        <GroupLabel>Search in</GroupLabel>
-        {SCOPE_INFO.map((s) => (
-          <Row
-            key={s.value}
-            name={s.name}
-            desc={s.desc}
-            current={s.value === scope}
-            onPick={() => onScopeChange(s.value)}
-          />
-        ))}
+      <DropdownMenuContent
+        align="start"
+        side="top"
+        sideOffset={10}
+        // The panel is the thicker material; the inner Motion child does
+        // the pop so the primitive keeps owning focus, typeahead and the
+        // Escape/outside-press behaviour.
+        className="composer-menu-glass w-[19rem] max-w-[calc(100vw-24px)] border-0 bg-transparent p-0 shadow-none"
+      >
+        <motion.div
+          initial={
+            reduceMotion
+              ? { opacity: 1, scale: 1 }
+              : { opacity: 0, scale: 0.94, y: 6 }
+          }
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{
+            duration: reduceMotion ? 0 : 0.18,
+            // The app's --ease-out-expo settle, the same curve the status
+            // pill and the dialogs use.
+            ease: [0.16, 1, 0.3, 1],
+          }}
+          // Base UI publishes the trigger's anchor as --transform-origin:
+          // the pop therefore grows out of the ••• button itself.
+          style={{ transformOrigin: 'var(--transform-origin, bottom left)' }}
+          className="composer-menu-inner max-h-[min(70vh,34rem)] overflow-y-auto overscroll-contain p-1.5"
+        >
+          <GroupLabel>Answer mode</GroupLabel>
+          {MODE_INFO.map((m) => (
+            <Row
+              key={m.value}
+              name={m.name}
+              desc={m.desc}
+              current={m.value === mode}
+              onPick={() => onModeChange(m.value)}
+            />
+          ))}
+          <DropdownMenuSeparator className="mx-3 my-1.5 bg-border-strong" />
+          <GroupLabel>Search in</GroupLabel>
+          {SCOPE_INFO.map((s) => (
+            <Row
+              key={s.value}
+              name={s.name}
+              desc={s.desc}
+              current={s.value === scope}
+              onPick={() => onScopeChange(s.value)}
+            />
+          ))}
+        </motion.div>
       </DropdownMenuContent>
     </DropdownMenu>
   )

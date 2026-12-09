@@ -570,7 +570,13 @@ export interface ConceptSheetIndexRow {
 export async function fetchConceptSheetIndex(signal?: AbortSignal): Promise<ConceptSheetIndexRow[]> {
   const res = await fetch('/api/concept-sheets', { signal })
   if (!res.ok) throw new Error('concept sheet index unavailable')
-  return (await res.json()) as ConceptSheetIndexRow[]
+  const body = (await res.json()) as ConceptSheetIndexRow[]
+  // A non-array body (an error page or an empty {} from a degraded
+  // backend) must fail like an unavailable index: the palette stores
+  // the result and calls .filter on it, so handing back a non-array
+  // would crash the whole app on the next keystroke.
+  if (!Array.isArray(body)) throw new Error('concept sheet index unavailable')
+  return body
 }
 
 export interface PyqChapterMeta {

@@ -4,7 +4,7 @@
 Asserts parity-docs/TRACK-1-UI-FINISH.md Gate step 3:
   - no answer action clipped beneath the sticky header;
   - exactly one `Save to Doubt Deck` per answer, at most one per PYQ card;
-  - `Deep research` stays one line (phone: the mode menu trigger label);
+  - the ask-menu trigger label and the `Deep research` row name stay one line;
   - composer reachable without crossing mandatory Related rows;
   - every visible top-bar control: 44px touch target + accessible name;
   - Hint is live or absent (never a dead press);
@@ -32,7 +32,7 @@ from playwright.sync_api import Page, sync_playwright  # noqa: E402
 
 from uif_common import (  # noqa: E402
     BASE, NAME_JS, PALETTE_INPUT, PYQ_INPUT, RESULTS, SHOTS, TOUCH_JS, check,
-    exchange, install_shell_routes, mode_item, scope_item, seed_chat, shot,
+    exchange, install_shell_routes, seed_chat, shot,
     start_servers, stop_servers,
 )
 
@@ -66,48 +66,61 @@ def menu_row(page: Page, name: str):
 
 
 def check_composer(page: Page, vp: str) -> None:
-    if vp == "phone":
-        # 2026-12-08 mode-menu: below sm the mode/scope toggle groups move
-        # into the three-dot ask menu; the trigger names the current mode
-        # and must stay one line, and the panel lists all three modes and
-        # all three scopes with the current ones checked.
-        # The real trigger carries aria-haspopup; the Suspense fallback with
-        # the same testid does not, so wait for the loaded menu first.
-        page.wait_for_selector('[data-testid="composer-ask-menu"][aria-haspopup]')
-        trigger = page.get_by_test_id("composer-ask-menu")
-        check(f"[{vp}] ask-menu trigger visible", trigger.is_visible())
-        # The trigger is a fixed-height button, so count the text node's
-        # own line boxes instead of dividing the button height.
-        lines = trigger.evaluate(
-            """el => { const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-              const t = w.nextNode(); if (!t) return 99;
-              const r = document.createRange(); r.selectNodeContents(t);
-              return r.getClientRects().length; }""")
-        check(f"[{vp}] '{trigger.inner_text()}' stays one line", lines == 1, f"lines={lines}")
-        trigger.click()
-        page.wait_for_selector('[data-slot="dropdown-menu-content"]')
-        rows = page.locator('[data-slot="dropdown-menu-item"]').count()
-        check(f"[{vp}] ask menu lists 3 modes + 3 scopes", rows == 6, f"rows={rows}")
-        cur = page.locator(
-            '[data-slot="dropdown-menu-item"][aria-current="true"]').all_inner_texts()
-        check(f"[{vp}] ask menu checks current mode + scope",
-              any(t.startswith("Adaptive") for t in cur)
-              and any(t.startswith("Notes + PYQ") for t in cur),
-              f"checked={[t[:24] for t in cur]}")
-        page.keyboard.press("Escape")
-        page.wait_for_selector('[data-slot="dropdown-menu-content"]', state="hidden")
-    else:
-        span = mode_item(page, "deep").locator("span:visible").first
-        lines = span.evaluate(
-            "el => { const s = getComputedStyle(el); const lh = parseFloat(s.lineHeight) || parseFloat(s.fontSize) * 1.4; return el.getBoundingClientRect().height / lh; }")
-        check(f"[{vp}] '{span.inner_text()}' stays one line", lines < 1.6, f"lines={lines:.2f}")
+    # 2026-12-09 floating-bar redesign: the mode/scope pill toggle groups
+    # are deleted at EVERY size; both groups live in the three-dot ask menu
+    # on phone and desktop alike. The trigger names the current mode and
+    # must stay one line, and the panel lists all three modes and all
+    # three scopes with the current ones checked.
+    # The real trigger carries aria-haspopup; the Suspense fallback with
+    # the same testid does not, so wait for the loaded menu first.
+    page.wait_for_selector('[data-testid="composer-ask-menu"][aria-haspopup]')
+    trigger = page.get_by_test_id("composer-ask-menu")
+    check(f"[{vp}] ask-menu trigger visible", trigger.is_visible())
+    # The trigger is a fixed-height button, so count the text node's
+    # own line boxes instead of dividing the button height.
+    lines = trigger.evaluate(
+        """el => { const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+          const t = w.nextNode(); if (!t) return 99;
+          const r = document.createRange(); r.selectNodeContents(t);
+          return r.getClientRects().length; }""")
+    check(f"[{vp}] '{trigger.inner_text()}' stays one line", lines == 1, f"lines={lines}")
+    # The pill groups must not exist at any size any more.
+    pills = page.locator('[aria-label="Retrieval depth"], [aria-label="Source scope"]').count()
+    check(f"[{vp}] pill toggle groups deleted", pills == 0, f"pills={pills}")
+    trigger.click()
+    page.wait_for_selector('[data-slot="dropdown-menu-content"]')
+    rows = page.locator('[data-slot="dropdown-menu-item"]').count()
+    check(f"[{vp}] ask menu lists 3 modes + 3 scopes", rows == 6, f"rows={rows}")
+    cur = page.locator(
+        '[data-slot="dropdown-menu-item"][aria-current="true"]').all_inner_texts()
+    check(f"[{vp}] ask menu checks current mode + scope",
+          any(t.startswith("Adaptive") for t in cur)
+          and any(t.startswith("Notes + PYQ") for t in cur),
+          f"checked={[t[:24] for t in cur]}")
+    # 'Deep research' (the longest mode name) stays one line inside its row.
+    deep = menu_row(page, "Deep research")
+    name_span = deep.locator("span:visible").first
+    dlines = name_span.evaluate(
+        """el => { const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+          const t = w.nextNode(); if (!t) return 99;
+          const r = document.createRange(); r.selectNodeContents(t);
+          return r.getClientRects().length; }""")
+    check(f"[{vp}] 'Deep research' row name stays one line", dlines == 1, f"lines={dlines}")
+    page.keyboard.press("Escape")
+    page.wait_for_selector('[data-slot="dropdown-menu-content"]', state="hidden")
     tb = page.get_by_label("Ask a question").bounding_box()
     vh = page.viewport_size["height"]
     check(f"[{vp}] composer inside the viewport",
           tb is not None and tb["y"] >= 0 and tb["y"] + tb["height"] <= vh + 1,
           f"y={tb['y'] if tb else None}")
-    n = page.locator('[aria-label="Source scope"] button').count()
-    check(f"[{vp}] #23 three scopes incl. PYQ only", n == 3, f"n={n}")
+    # #23: all three scopes, incl. PYQ only, are offered (in the menu now).
+    page.get_by_test_id("composer-ask-menu").click()
+    page.wait_for_selector('[data-slot="dropdown-menu-content"]')
+    scope_names = ["Notes", "Notes + PYQ", "PYQ only"]
+    present = all(menu_row(page, s).count() == 1 for s in scope_names)
+    check(f"[{vp}] #23 three scopes incl. PYQ only", present)
+    page.keyboard.press("Escape")
+    page.wait_for_selector('[data-slot="dropdown-menu-content"]', state="hidden")
 
 
 def check_shell(page: Page, vp: str) -> None:
@@ -120,37 +133,28 @@ def check_shell(page: Page, vp: str) -> None:
 
     # #31 / #32 - draft, mode and scope survive reload.
     page.get_by_label("Ask a question").fill("half typed question about friction")
-    if vp == "phone":
-        # Mode-menu: on phone the picks happen inside the three-dot panel.
-        page.wait_for_selector('[data-testid="composer-ask-menu"][aria-haspopup]')
-        page.get_by_test_id("composer-ask-menu").click()
-        page.wait_for_selector('[data-slot="dropdown-menu-content"]')
-        menu_row(page, "Quick").click()
-        page.get_by_test_id("composer-ask-menu").click()
-        page.wait_for_selector('[data-slot="dropdown-menu-content"]')
-        menu_row(page, "PYQ only").click()
-    else:
-        mode_item(page, "quick").click()
-        scope_item(page, "pyq").click()
+    # The picks happen inside the three-dot panel at every size now.
+    page.wait_for_selector('[data-testid="composer-ask-menu"][aria-haspopup]')
+    page.get_by_test_id("composer-ask-menu").click()
+    page.wait_for_selector('[data-slot="dropdown-menu-content"]')
+    menu_row(page, "Quick").click()
+    page.get_by_test_id("composer-ask-menu").click()
+    page.wait_for_selector('[data-slot="dropdown-menu-content"]')
+    menu_row(page, "PYQ only").click()
     page.wait_for_timeout(500)
     page.reload(wait_until="networkidle")
     val = page.get_by_label("Ask a question").input_value()
     check(f"[{vp}] #31 draft survives reload", val == "half typed question about friction", repr(val))
-    if vp == "phone":
-        page.wait_for_selector('[data-testid="composer-ask-menu"][aria-haspopup]')
-        trig = page.get_by_test_id("composer-ask-menu").inner_text()
-        page.get_by_test_id("composer-ask-menu").click()
-        page.wait_for_selector('[data-slot="dropdown-menu-content"]')
-        q = menu_row(page, "Quick").get_attribute("aria-current")
-        p = menu_row(page, "PYQ only").get_attribute("aria-current")
-        check(f"[{vp}] #32 mode + scope survive reload",
-              trig.strip() == "Quick" and q == "true" and p == "true",
-              f"trigger={trig!r} quick={q} pyq={p}")
-        page.keyboard.press("Escape")
-    else:
-        q = mode_item(page, "quick").get_attribute("aria-pressed")
-        p = scope_item(page, "pyq").get_attribute("aria-pressed")
-        check(f"[{vp}] #32 mode + scope survive reload", q == "true" and p == "true", f"quick={q} pyq={p}")
+    page.wait_for_selector('[data-testid="composer-ask-menu"][aria-haspopup]')
+    trig = page.get_by_test_id("composer-ask-menu").inner_text()
+    page.get_by_test_id("composer-ask-menu").click()
+    page.wait_for_selector('[data-slot="dropdown-menu-content"]')
+    q = menu_row(page, "Quick").get_attribute("aria-current")
+    p = menu_row(page, "PYQ only").get_attribute("aria-current")
+    check(f"[{vp}] #32 mode + scope survive reload",
+          trig.strip() == "Quick" and q == "true" and p == "true",
+          f"trigger={trig!r} quick={q} pyq={p}")
+    page.keyboard.press("Escape")
     page.evaluate("() => localStorage.clear()")
     page.reload(wait_until="networkidle")
 
@@ -164,11 +168,14 @@ def check_shell(page: Page, vp: str) -> None:
     page.keyboard.press("Control+k")
     page.get_by_placeholder(PALETTE_INPUT).wait_for(timeout=15000)
     txt = page.locator('[role="dialog"]').first.inner_text()
+    # The palette entry carries the nav destination's current name,
+    # "PYQ Practice" (the sidebar/palette label since the nav redesign);
+    # the older "Past-year questions" wording survives only in comments.
     need = ["New chat", "Past chats", "Doubt Deck", "Study stats", "Settings",
-            "Past-year questions", "theme", "Derive", "Practise"]
+            "PYQ Practice", "theme", "Derive", "Practise"]
     missing = [n for n in need if n not in txt]
     check(f"[{vp}] #14 palette: actions, PYQ home, theme, starters", not missing, f"missing={missing}")
-    page.get_by_role("option", name="Past-year questions").click()
+    page.get_by_role("option", name="PYQ Practice").click()
     page.get_by_placeholder(PYQ_INPUT).wait_for(timeout=15000)
     check(f"[{vp}] PYQ home reachable by keyboard (palette)", True)
 

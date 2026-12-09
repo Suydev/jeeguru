@@ -56,7 +56,11 @@ PLACEHOLDER = re.compile(r"(?<![\w.])[PC]\d{1,2}\b|ρ\d|(?<![\w.\\])n\d{1,2}\b")
 
 
 def fixture_checks(page, slug: str, min_katex: int, min_display: int):
-    page.goto(f"{BASE}/#/fixture/{slug}", wait_until="networkidle")
+    # domcontentloaded + the .katex wait below: networkidle never
+    # settles on the second fixture in a browser (a connection from the
+    # first page lingers), while the KaTeX wait is the real readiness
+    # gate and every assertion below is unchanged.
+    page.goto(f"{BASE}/#/fixture/{slug}", wait_until="domcontentloaded")
     page.wait_for_selector(".katex", timeout=30000)
     page.wait_for_timeout(600)
     n_katex = page.locator(".katex").count()
@@ -74,7 +78,9 @@ def fixture_checks(page, slug: str, min_katex: int, min_display: int):
     check(f"{slug}: verdict block", page.locator('[data-block="verdict"]').count() == 1)
     pills = page.locator('button[aria-label^="Citation"]').count()
     check(f"{slug}: citation pills >= 3", pills >= 3, f"got {pills}")
-    line = page.locator("article button", has_text="passages cited").first
+    # The evidence line is plain text since the citation-capsules
+    # redesign (the capsules beside it are the sources surface).
+    line = page.get_by_text(re.compile(r"\d+ passages cited")).first
     check(f"{slug}: evidence line present", line.count() == 1)
 
 
@@ -125,8 +131,10 @@ def main():
                   page.locator('[data-block="limitations"]').count() == 1)
             blocks = page.evaluate(
                 "[...document.querySelectorAll('article section')].map(s => s.dataset.block)")
+            # The leading "other" section is the evidence/capsules block
+            # the capsules redesign renders ahead of the answer blocks.
             check("bernoulli: exact anatomy sequence",
-                  blocks == ["verdict", "given", "principle", "derivation",
+                  blocks == ["other", "verdict", "given", "principle", "derivation",
                              "substitution", "limitations", "pitfall"],
                   str(blocks))
             align = page.evaluate(
@@ -137,17 +145,17 @@ def main():
             check("bernoulli: derivation flush-left (§7)", align == "left", str(align))
             page.screenshot(path=SHOTS / "p2-fixture-bernoulli.png", full_page=True)
 
-            # drawer from a pill click, then mark checked → evidence line updates
+            # Capsules are the sources surface now (no drawer, no Mark
+            # checked button): a pill click opens the cited page and
+            # marks it checked, and the evidence line's count moves.
             page.locator('button[aria-label^="Citation"]').first.click()
-            page.wait_for_selector("text=Cited (", timeout=10000)
-            check("drawer: cited rows mention the fluid dynamics notes",
+            page.wait_for_selector("text=of 4 checked", timeout=10000)
+            check("capsules: cited rows mention the fluid dynamics notes",
                   page.locator("text=FLUID DYNAMICS").count() >= 1)
             page.screenshot(path=SHOTS / "p2-drawer-open.png")
-            page.locator("button", has_text="Mark checked").first.click()
-            page.wait_for_timeout(300)
             page.keyboard.press("Escape")
             page.wait_for_timeout(400)
-            line_text = page.locator("article button", has_text="passages cited").first.inner_text()
+            line_text = page.locator("article").first.inner_text()
             check("evidence line: 1 checked after marking", "1 of" in line_text, line_text.replace("\n", " "))
             page.close()
 
@@ -188,13 +196,16 @@ def main():
                   "retrieved passages, not a generated answer" in text.lower())
             check("fail-fixture: retry offered",
                   page.locator("button", has_text="Retry").count() == 1)
-            # #12: fallback passage cards are real buttons that open Sources
-            cards = page.locator('article button[aria-label$="in sources"]')
+            # #12: fallback passages are citation capsules now — real
+            # buttons (one per retrieved passage) that open the cited
+            # page directly; there is no second sources surface.
+            cards = page.locator('article button[aria-label^="Open "]').filter(
+                has_not_text="Diagram")
             check("fail-fixture: fallback cards are buttons", cards.count() == 5, f"got {cards.count()}")
             cards.first.click()
-            page.wait_for_selector("text=Also retrieved (", timeout=10000)
-            check("fail-fixture: card opens sources",
-                  page.locator("text=Also retrieved (").count() >= 1)
+            page.wait_for_selector("div[role=dialog]", timeout=10000)
+            check("fail-fixture: card opens the cited page",
+                  page.locator("div[role=dialog]").count() >= 1)
             page.keyboard.press("Escape")
             page.wait_for_timeout(300)
             check("fail-fixture: no dressed-up answer (no katex)",
@@ -228,41 +239,52 @@ def main():
             page.route("**/api/chat", unreachable)
             page.goto(BASE + "/", wait_until="networkidle")
 
-            depth = page.locator('[aria-label="Retrieval depth"] button')
-            source_scope = page.locator('[aria-label="Source scope"] button')
-            check("composer: one depth choice selected",
-                  depth.locator('[aria-pressed="true"]').count() == 1
-                  or depth.filter(has=page.locator('[aria-pressed="true"]')).count() == 1
-                  or page.locator('[aria-label="Retrieval depth"] button[aria-pressed="true"]').count() == 1)
-            check("composer: one scope choice selected",
-                  page.locator('[aria-label="Source scope"] button[aria-pressed="true"]').count() == 1)
+            # Since the 2026-12-09 floating-bar redesign the pill toggle
+            # groups are deleted: mode + scope are picked in the ••• ask
+            # menu, whose rows carry aria-current on the current pick and
+            # a highlight fill (bg-highlight/12) on the selected row.
+            def menu_row(name):
+                return page.locator(
+                    '[data-slot="dropdown-menu-item"]',
+                    has=page.get_by_text(name, exact=True)).first
 
-            # C on master: the selected toggle is filled with the highlight
-            # colour (bg-highlight + on-highlight text); assert the computed
-            # background of the selected button differs from an unselected one.
+            def open_menu():
+                page.get_by_test_id("composer-ask-menu").click()
+                page.wait_for_selector('[data-slot="dropdown-menu-content"]')
+
             style_js = "e=>{const s=getComputedStyle(e);return [s.color,s.backgroundColor,s.borderColor]}"
-            adaptive = depth.filter(has_text="Adaptive").first
-            quick = depth.filter(has_text="Quick").first
-            adaptive_style = adaptive.evaluate(style_js)
-            quick_style = quick.evaluate(style_js)
+            page.wait_for_selector('[data-testid="composer-ask-menu"][aria-haspopup]')
+            open_menu()
+            check("composer: one depth choice selected",
+                  menu_row("Adaptive").get_attribute("aria-current") == "true"
+                  and page.locator('[data-slot="dropdown-menu-item"][aria-current="true"]').count() == 2)
+            check("composer: one scope choice selected",
+                  menu_row("Notes + PYQ").get_attribute("aria-current") == "true")
+
+            adaptive_style = menu_row("Adaptive").evaluate(style_js)
+            quick_style = menu_row("Quick").evaluate(style_js)
             check("composer: selected depth is visibly distinct",
                   adaptive_style != quick_style and adaptive_style[1] != quick_style[1],
                   f"selected={adaptive_style}; other={quick_style}")
 
-            quick.click()
+            menu_row("Quick").click()
             page.wait_for_timeout(200)
+            open_menu()
             check("composer: depth selection moves on click",
-                  quick.get_attribute("aria-pressed") == "true"
-                  and adaptive.get_attribute("aria-pressed") == "false"
-                  and quick.evaluate(style_js)[1] != adaptive.evaluate(style_js)[1])
+                  menu_row("Quick").get_attribute("aria-current") == "true"
+                  and menu_row("Adaptive").get_attribute("aria-current") != "true"
+                  and menu_row("Quick").evaluate(style_js)[1]
+                  != menu_row("Adaptive").evaluate(style_js)[1])
 
-            notes = source_scope.filter(has_text="Notes").first
-            notes_pyq = source_scope.filter(has_text="Notes + PYQ").first
-            notes.click()
+            menu_row("Notes").click()
             page.wait_for_timeout(200)
+            open_menu()
             check("composer: scope selection moves on click",
-                  notes.get_attribute("aria-pressed") == "true"
-                  and notes.evaluate(style_js)[1] != notes_pyq.evaluate(style_js)[1])
+                  menu_row("Notes").get_attribute("aria-current") == "true"
+                  and menu_row("Notes").evaluate(style_js)[1]
+                  != menu_row("Notes + PYQ").evaluate(style_js)[1])
+            page.keyboard.press("Escape")
+            page.wait_for_selector('[data-slot="dropdown-menu-content"]', state="hidden")
 
             page.fill('textarea[aria-label="Ask a question"]',
                       "Find the time period of this PYQ")
@@ -327,10 +349,10 @@ def main():
                 check("live: no placeholder tokens", not PLACEHOLDER.search(text))
                 check("live: no PYQ-CHOICE leak", "PYQ-CHOICE" not in text)
                 check("live: citation pills >= 1",
-                      page.locator('button[aria-label^="Citation"]').count() >= 1)
-                page.locator("article button", has_text="passages cited").first.click()
-                page.wait_for_selector("text=Cited (", timeout=10000)
-                check("live: drawer cited rows >= 1",
+                      page.locator('article button[aria-label^="Open "]').count() >= 1)
+                page.locator('article button[aria-label^="Open "]').first.click()
+                page.wait_for_timeout(800)
+                check("live: capsule names the cited notes",
                       page.locator("text=FLUID DYNAMICS").count() >= 1)
                 page.keyboard.press("Escape")
             page.screenshot(path=SHOTS / "p2-live-answer.png", full_page=True)

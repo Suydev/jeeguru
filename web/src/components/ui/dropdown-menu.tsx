@@ -21,10 +21,12 @@ function DropdownMenuContent({
   className,
   sideOffset = 6,
   align = "end",
+  side = "bottom",
   ...props
 }: MenuPrimitive.Popup.Props & {
   sideOffset?: number
   align?: "start" | "center" | "end"
+  side?: "top" | "bottom" | "left" | "right"
 }) {
   return (
     <MenuPrimitive.Portal>
@@ -32,6 +34,7 @@ function DropdownMenuContent({
         className="z-50 outline-hidden"
         sideOffset={sideOffset}
         align={align}
+        side={side}
       >
         <MenuPrimitive.Popup
           data-slot="dropdown-menu-content"

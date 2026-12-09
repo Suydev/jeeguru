@@ -54,6 +54,14 @@ WALK = {
     "walkId": "server-id-is-replaced-by-value-key",
     "question": "Which force balances the weight?",
     "opening": {"intro": "Build the free-body diagram first."},
+    # The walk guarantee (lib/walkApi assertWalkGuarantee) requires a
+    # reading phase with given + find lines and at least two your-turn
+    # gates with the first inside the opening steps; the fixture carries
+    # both, like a real generated walk.
+    "reading": {"lines": [
+        {"id": "r-given", "role": "given", "text": "A block rests on a rough horizontal surface; its weight acts vertically downward.", "tex": "W=mg"},
+        {"id": "r-find", "role": "find", "text": "Find which force balances the weight."}
+    ]},
     "steps": [
         {"id": "forces", "title": "List the forces", "lines": [
             {"id": "weight", "role": "given", "text": "The weight acts vertically downward.", "tex": "W=mg"}
@@ -62,7 +70,8 @@ WALK = {
         {"id": "resolve", "title": "Resolve vertically", "lines": [
             {"id": "balance-line", "role": "derivation", "text": "There is no vertical acceleration.", "tex": "N-mg=0"},
             {"id": "answer-line", "role": "correct", "text": f"Therefore the {ANSWER.lower()} balances the weight.", "tex": "N=mg"}
-        ]},
+        ], "gate": {"id": "vertical", "type": "your-turn", "prompt": "What is the net vertical force on the block?",
+                     "options": ["mg, downward", "Zero"], "correctIndex": 1}},
         {"id": "key", "title": "Key point", "lines": [
             {"id": "key-line", "role": "key-point", "text": "Resolve forces along perpendicular directions."}
         ]}
@@ -130,6 +139,23 @@ def fresh_app(page, counters: dict[str, int]) -> None:
 
 def enter_guided_walk(page) -> None:
     page.get_by_label("Ask a question").fill("Which force balances the weight?")
+    # The landing hero and the signed-in shell each mount a composer; if
+    # the session resolves between the fill and the click, the shell's
+    # fresh composer starts empty and Teach stays disabled. Wait for the
+    # button to enable, re-typing once if the swap ate the first fill —
+    # the walk itself must still open, nothing here is weakened.
+    for attempt in range(2):
+        try:
+            page.wait_for_function(
+                "() => { const b = document.querySelector('[aria-label=\"Teach me step by step\"]');"
+                " return b && !b.disabled }",
+                timeout=6000,
+            )
+            break
+        except Exception:
+            if attempt == 1:
+                raise
+            page.get_by_label("Ask a question").fill("Which force balances the weight?")
     page.get_by_label("Teach me step by step").click()
     page.wait_for_selector("[data-walk-player]", timeout=15000)
 
@@ -200,23 +226,6 @@ SPOT_GEOMETRY = """() => {
     boxed: style.borderStyle !== 'none' && parseFloat(style.borderWidth || '0') > 0,
   };
 }"""
-
-CHIP_HITTEST = """() => {
-  const chips = [...document.querySelectorAll(
-    '[aria-label="Retrieval depth"] button, [aria-label="Source scope"] button')];
-  return chips.map((el) => {
-    const r = el.getBoundingClientRect();
-    const top = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
-    return {label: el.innerText.trim(), reachable: el === top || el.contains(top)};
-  });
-}"""
-
-CHIP_STATE = """() => {
-  const mode = document.querySelector('[aria-label="Retrieval depth"] button');
-  const scope = document.querySelector('[aria-label="Source scope"] button');
-  return {quick: mode.getAttribute('aria-pressed'), notes: scope.getAttribute('aria-pressed')};
-}"""
-
 
 def board_checks(browser) -> None:
     """BOARD-SPOTLIGHT / BOARD-WIPE / BOARD-GATE-WRITE / BOARD-NEVER-CLEARS."""
@@ -298,40 +307,33 @@ def chips_live(browser, width: int, height: int) -> None:
     enter_guided_walk(page)
     page.wait_for_timeout(1200)
 
-    if width < 640:
-        # Mode-menu (2026-12-08): below sm the toggle chips live in the
-        # composer's three-dot ask menu. The invariant is unchanged — the
-        # mode/scope controls stay reachable and live while the walk is
-        # open — so hit-test the menu trigger, then pick Quick + Notes
-        # through the panel and read the persisted state back.
-        trig = page.get_by_test_id("composer-ask-menu")
-        reachable = trig.evaluate(
-            """el => { const r = el.getBoundingClientRect();
-              const top = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
-              return !!top && (el === top || el.contains(top)); }""")
+    # Mode-menu at EVERY size (2026-12-09 floating-bar redesign): the
+    # pill toggle chips are deleted, so the mode/scope controls live in
+    # the composer's three-dot ask menu on desktop too. The invariant is
+    # unchanged — the mode/scope controls stay reachable and live while
+    # the walk is open — so hit-test the menu trigger, then pick Quick +
+    # Notes through the panel and read the persisted state back.
+    trig = page.get_by_test_id("composer-ask-menu")
+    reachable = trig.evaluate(
+        """el => { const r = el.getBoundingClientRect();
+          const top = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+          return !!top && (el === top || el.contains(top)); }""")
 
-        def pick(name: str) -> None:
-            page.get_by_test_id("composer-ask-menu").click(timeout=5000)
-            page.wait_for_selector('[data-slot="dropdown-menu-content"]')
-            page.locator('[data-slot="dropdown-menu-item"]',
-                         has=page.get_by_text(name, exact=True)).first.click(timeout=5000)
+    def pick(name: str) -> None:
+        page.get_by_test_id("composer-ask-menu").click(timeout=5000)
+        page.wait_for_selector('[data-slot="dropdown-menu-content"]')
+        page.locator('[data-slot="dropdown-menu-item"]',
+                     has=page.get_by_text(name, exact=True)).first.click(timeout=5000)
 
-        pick("Quick")
-        pick("Notes")
-        state = page.evaluate(
-            """() => ({quick: localStorage.getItem('jeerag:composer:mode:v1'),
-                       notes: localStorage.getItem('jeerag:composer:scope:v1'),
-                       trigger: document.querySelector('[data-testid="composer-ask-menu"]')?.textContent?.trim()})""")
-        changed = (state["quick"] == "quick" and state["notes"] == "notes"
-                   and state["trigger"] == "Quick")
-        hits = [{"label": "ask-menu", "reachable": reachable}]
-    else:
-        hits = page.evaluate(CHIP_HITTEST)
-        reachable = all(h["reachable"] for h in hits) and len(hits) == 5
-        page.locator('[aria-label="Retrieval depth"] button').first.click(timeout=5000)
-        page.locator('[aria-label="Source scope"] button').first.click(timeout=5000)
-        state = page.evaluate(CHIP_STATE)
-        changed = state["quick"] == "true" and state["notes"] == "true"
+    pick("Quick")
+    pick("Notes")
+    state = page.evaluate(
+        """() => ({quick: localStorage.getItem('jeerag:composer:mode:v1'),
+                   notes: localStorage.getItem('jeerag:composer:scope:v1'),
+                   trigger: document.querySelector('[data-testid="composer-ask-menu"]')?.textContent?.trim()})""")
+    changed = (state["quick"] == "quick" and state["notes"] == "notes"
+               and state["trigger"] == "Quick")
+    hits = [{"label": "ask-menu", "reachable": reachable}]
 
     page.get_by_role("button", name="Pause", exact=True).click(timeout=5000)
     transport = page.get_by_role("button", name="Resume", exact=True).is_visible()

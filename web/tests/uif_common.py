@@ -147,18 +147,6 @@ def seed_chat(page, exchanges: list[dict]) -> None:
 
 # Base-UI toggle items render no `value` attribute; locate by position,
 # matching the order in Composer.tsx.
-_MODE_IDX = {"quick": 0, "adaptive": 1, "deep": 2}
-_SCOPE_IDX = {"notes": 0, "notes-pyq": 1, "pyq": 2}
-
-
-def mode_item(page, value: str):
-    return page.locator('[aria-label="Retrieval depth"] button').nth(_MODE_IDX[value])
-
-
-def scope_item(page, value: str):
-    return page.locator('[aria-label="Source scope"] button').nth(_SCOPE_IDX[value])
-
-
 def start_servers():
     """Backend + vite preview. Returns (backend, preview) or (None, None)."""
     env = dict(os.environ)

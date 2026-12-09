@@ -603,6 +603,260 @@ html.lg-refract .glass-shape-bar {
   }
 }
 
+/* ============================================================
+   Composer glass + glow (2026-12-09, the floating-bar redesign).
+   Appended after the glass section, before .walk-overlay; it only
+   adds composer-specific rules, nothing above it changes. Two
+   reconciliations onto the strengthened glass (v3) were made at
+   integration: the menu's bending uses the html.lg-refract gate
+   and the composer's #jeerag-liquid-glass-bar map (not the old
+   @supports url() check), and the accessibility kill-switches
+   name the gated selector too, mirroring the glass section.
+   ============================================================ */
+
+/* ————— Composer: the floating bar's violet glow —————
+   Suyash keeps the violet halo, refined: NOT a thick ring. Two
+   things only, both static (one paint, no per-frame work):
+     1. a fine specular rim hugging the glass edge — a 1px inset
+        ring that is brightest at the top, where light would catch
+        a real curved edge;
+     2. a wide, low-opacity falloff beneath the capsule, so the
+        light looks like it is spilling off the material onto the
+        thread rather than outlining it.
+   The wrapper owns the glow (the bar itself clips its own
+   contents), and it sits OUTSIDE the busy border-beam so the gold
+   beam still frames the capsule.
+   Radius matches the bar: rounded-[1.75rem] = 28px. */
+.composer-glow {
+  position: relative;
+  border-radius: 1.75rem;
+  /* The wide falloff. Two stacked shadows: a tight one that reads
+     as the light leaving the rim, and a broad soft one that fades
+     into the canvas. Both are the accent at low alpha — premium,
+     never neon. */
+  box-shadow:
+    0 2px 10px color-mix(in oklab, var(--highlight) 12%, transparent),
+    0 10px 42px -12px color-mix(in oklab, var(--highlight) 22%, transparent);
+  transition:
+    box-shadow var(--duration-panel) var(--ease-out-expo);
+}
+
+/* The fine rim light: an inset hairline on top of the glass edge,
+   stronger along the upper arc. Drawn on a pseudo-element so it
+   never fights the material's own specular inset shadows. */
+.composer-glow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--highlight) 46%, transparent),
+    color-mix(in oklab, var(--highlight) 14%, transparent) 38%,
+    transparent 72%
+  );
+  /* Mask the fill away so only the 1px edge paints. */
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0.85;
+  pointer-events: none;
+  transition: opacity var(--duration-panel) var(--ease-out-expo);
+}
+
+/* Focus-within deepens it a little: the same light, turned up —
+   not a new ring appearing. */
+.composer-glow:focus-within {
+  box-shadow:
+    0 2px 12px color-mix(in oklab, var(--highlight) 18%, transparent),
+    0 14px 54px -12px color-mix(in oklab, var(--highlight) 32%, transparent);
+}
+.composer-glow:focus-within::before {
+  opacity: 1;
+}
+
+/* Drag-over: the rim becomes the "drop it here" signal — the same
+   light at full strength, so nothing new has to appear. */
+.composer-glow.is-dropping {
+  box-shadow:
+    0 2px 14px color-mix(in oklab, var(--highlight) 24%, transparent),
+    0 16px 60px -12px color-mix(in oklab, var(--highlight) 38%, transparent);
+}
+.composer-glow.is-dropping::before {
+  opacity: 1;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--highlight) 70%, transparent),
+    color-mix(in oklab, var(--highlight) 30%, transparent) 55%,
+    color-mix(in oklab, var(--highlight) 14%, transparent)
+  );
+}
+
+/* While the pipeline runs, the gold border-beam owns the rim: the
+   violet rim steps back so the two never read as one muddled
+   outline, and only the wide falloff stays. */
+.composer-glow.is-busy::before {
+  opacity: 0.35;
+}
+
+/* Light and Sakura: the accent is darker there, so the same alphas
+   would read as a grey smudge. The falloff is tightened and the rim
+   lifted, keeping the light legible on paper surfaces. */
+.light .composer-glow,
+.scenery .composer-glow {
+  box-shadow:
+    0 2px 8px color-mix(in oklab, var(--highlight) 10%, transparent),
+    0 10px 34px -14px color-mix(in oklab, var(--highlight) 20%, transparent);
+}
+.light .composer-glow:focus-within,
+.scenery .composer-glow:focus-within {
+  box-shadow:
+    0 2px 10px color-mix(in oklab, var(--highlight) 16%, transparent),
+    0 14px 44px -14px color-mix(in oklab, var(--highlight) 30%, transparent);
+}
+.light .composer-glow::before,
+.scenery .composer-glow::before {
+  background: linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--highlight) 34%, transparent),
+    color-mix(in oklab, var(--highlight) 12%, transparent) 42%,
+    transparent 75%
+  );
+}
+
+/* Reduce Motion: the glow is a still image — no transitions at all.
+   (Apple: effect intensity down, elastic properties off.) */
+@media (prefers-reduced-motion: reduce) {
+  .composer-glow,
+  .composer-glow::before {
+    transition: none;
+  }
+}
+
+/* Increase Contrast: the material steps back and the edge becomes a
+   plain contrasting border, per Apple's accessibility modifier. */
+@media (prefers-contrast: more) {
+  .composer-glow {
+    box-shadow: none;
+  }
+  .composer-glow::before {
+    background: var(--text-1);
+    opacity: 1;
+  }
+}
+
+/* ————— Composer: the ••• menu's thicker material —————
+   Apple's size rule: bigger glass = thicker material. The menu is
+   far larger than the bar's capsules, so it takes the -strong mix,
+   the wide-bar lens map (its proportions are closer to the bar than
+   to a pill) and a deeper, richer shadow than the bar carries.
+   The panel floats clear of the bar — it is never glass stacked on
+   glass; the rows inside use fills and tint, not another material. */
+.composer-menu-glass {
+  border-radius: 1.25rem;
+  /* Deeper than the shared glass shadow: this surface is thicker. */
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.3),
+    inset 0 -1px 0 rgb(255 255 255 / 0.1),
+    inset 0 -16px 22px -16px rgb(0 0 0 / 0.3),
+    0 18px 56px -12px rgb(0 0 0 / 0.42),
+    0 2px 6px rgb(0 0 0 / 0.2);
+}
+
+/* The material itself lives on the inner element so the Motion pop
+   scales the glass with the panel, and the rounded rim stays
+   concentric with the panel's corners. */
+.composer-menu-inner {
+  border-radius: inherit;
+  /* Shared app material: the -strong surface mix + the wide lens
+     map. Written as the same declarations the glass section uses,
+     so a strengthened map set swaps in automatically. */
+  background: color-mix(in oklab, var(--bg-2) 82%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  backdrop-filter: blur(20px) saturate(1.6);
+  border: 1px solid color-mix(in oklab, var(--text-1) 13%, transparent);
+}
+
+/* The bending engages only under <html class="lg-refract"> — the
+   Chromium-only gate the glass section above uses (an @supports
+   url() check cannot be trusted: Safari and Firefox pass it and
+   then render nothing, losing even the blur). The lens map is the
+   composer's wide-bar map, per the size rule in the comment above. */
+html.lg-refract .composer-menu-inner {
+  /* Stronger lensing than the bar's capsules — the size rule. */
+  -webkit-backdrop-filter: url("#jeerag-liquid-glass-bar") blur(3px)
+    saturate(1.6);
+  backdrop-filter: url("#jeerag-liquid-glass-bar") blur(3px) saturate(1.6);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .composer-menu-inner {
+    background: var(--bg-3);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .composer-menu-inner,
+  html.lg-refract .composer-menu-inner {
+    background: var(--bg-3);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+.scenery .composer-menu-inner {
+  background: color-mix(in oklab, var(--bg-1) 92%, transparent);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .scenery .composer-menu-inner {
+    background: #f8e9e2;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .composer-menu-inner,
+  html.lg-refract .composer-menu-inner {
+    background: var(--bg-3);
+    border-color: var(--text-1);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* ————— Composer: the bar's own glass, tuned for a wide surface —————
+   The bar uses the shared .glass-surface + .glass-shape-lg classes;
+   these two rules only soften the field inside it (the textarea must
+   never paint its own box over the material) and keep the capsule's
+   corners concentric with the controls nested in it. */
+[data-testid="composer-box"] textarea {
+  background: transparent;
+}
+
+[data-testid="composer-box"] {
+  /* Concentric nesting: a 44px control inside a 28px-radius capsule
+     wants ~22px of its own radius; the buttons are fully round, which
+     satisfies the rule at every size. This keeps the top attachment
+     row from square-cornering against the rim. */
+  --composer-radius: 1.75rem;
+}
+
+/* Under Reduce Transparency the bar is a solid raised surface (the
+   shared glass fallback already does this) — it must still read as
+   a floating object, so it keeps a plain separating shadow. */
+@media (prefers-reduced-transparency: reduce) {
+  [data-testid="composer-box"] {
+    box-shadow: var(--overlay-shadow);
+  }
+}
+/* ================= end composer block ================= */
+
 .walk-overlay {
   position: absolute;
   left: 50%;
