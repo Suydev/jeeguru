@@ -2609,11 +2609,7 @@ class Handler(BaseHTTPRequestHandler):
                                              "really needed; then give your final answer.")})
 
             tool_rounds = 0
-            idle_rounds = 0
             last_tool_key = None
-            final_turn = False
-            final_done = False
-            delivered = False
             answer_parts = []  # exact delta payloads, for the answer cache
             stream_ok = True   # False if the stream broke mid-answer
             while True:
@@ -2623,15 +2619,19 @@ class Handler(BaseHTTPRequestHandler):
                 try:
                     for delta in mgr.chat(messages, temp, _max_tokens(cfg)):
                         had_output = True
-                        delivered = True
                         buf += delta
                         while "\n" in buf:
                             line, buf = buf.split("\n", 1)
-                            m = tool_re.match(line) if (use_tools and not final_turn) else None
+                            # Markers are matched on every turn, final turn
+                            # included: with the round budget spent the
+                            # execute branch below is closed, so a stray
+                            # marker lands in the suppress branch instead
+                            # of reaching the student as answer text.
+                            m = tool_re.match(line) if use_tools else None
                             if m and tool_rounds < MAX_TOOL_ROUNDS:
                                 key = (m.group(1), m.group(2))
                                 if key == last_tool_key and tool_rounds > 0:
-                                    idle_rounds += 1
+                                    pass  # same tool call twice: ignore it
                                 else:
                                     last_tool_key = key
                                     saw_marker = True
@@ -2642,11 +2642,11 @@ class Handler(BaseHTTPRequestHandler):
                                 answer_parts.append(line + "\n")
                                 send("delta", {"t": line + "\n"})
                     if buf:
-                        m = tool_re.match(buf) if (use_tools and not final_turn) else None
+                        m = tool_re.match(buf) if use_tools else None
                         if m and tool_rounds < MAX_TOOL_ROUNDS:
                             key = (m.group(1), m.group(2))
                             if key == last_tool_key and tool_rounds > 0:
-                                idle_rounds += 1
+                                pass  # same tool call twice: ignore it
                             else:
                                 last_tool_key = key
                                 saw_marker = True
@@ -2665,22 +2665,20 @@ class Handler(BaseHTTPRequestHandler):
                     break
                 if not use_tools:
                     break
-                if saw_marker:
-                    idle_rounds = 0
-                    if tool_rounds >= MAX_TOOL_ROUNDS:
-                        final_turn = True
-                else:
-                    idle_rounds += 1
-                if final_turn and not final_done:
-                    final_done = True
-                    if not saw_marker:
-                        break
-                if idle_rounds >= 2:
+                if not saw_marker:
+                    # A turn with no marker IS the answer: the model has
+                    # stopped calling tools. Calling it again on the same
+                    # messages only re-generates (and re-streams) the same
+                    # answer, so stop here.
                     break
-            if use_tools and tool_rounds > 0 and not delivered:
+            full = "".join(answer_parts)
+            if use_tools and tool_rounds > 0 and not full.strip():
+                # The model spent its tool rounds but produced no answer
+                # text (a marker-only final turn counts: streamed marker
+                # lines are not answer text). Say so plainly instead of
+                # ending the turn on an empty answer.
                 send("delta", {"t": "(tool results could not be turned into an answer by the model)\n"})
 
-            full = "".join(answer_parts)
             clean, chosen = parse_pyq_choice(full, pyq)
             chosen = _full_pyq_records(chosen)
             if cache_key and not walk_context and stream_ok and clean.strip():
