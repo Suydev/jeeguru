@@ -37,6 +37,14 @@ const memoryRegistry = new Map<string, DeckCardId>()
 
 let cachedSnapshot: DeckSnapshot | undefined
 let dueCount: number | undefined
+/** Monotonic sync generation: a slow pull superseded by a newer sync (or
+ *  an account switch) must not overwrite the live snapshot — see
+ *  syncAccountDeck. */
+let syncSeq = 0
+const EMPTY_SNAPSHOT: DeckSnapshot = {
+  due: [],
+  stats: { total: 0, due_today: 0, mature: 0, lapses: 0 },
+}
 const listeners = new Set<() => void>()
 
 /**
@@ -93,8 +101,22 @@ export function configureAccountDeck(accountId: string | null): void {
 /** Pull the complete deck belonging to the current authenticated account. */
 export async function syncAccountDeck(): Promise<DeckSnapshot> {
   if (!cloudAccountId) return loadDeck()
+  const account = cloudAccountId
+  const seq = ++syncSeq
   await importSignedOutDueCardsToAccount()
   const pulled = await pullCollection<CloudDeckRecord>('deck_entries')
+  // A pull that started for an earlier account (or an earlier sync) must
+  // never overwrite the live snapshot: the account switch (or the newer
+  // sync) owns it now. Returning this pull's rows would show one
+  // account's cards — and write its dedupe registry — under another
+  // account. For a switched account the only safe answer is the empty
+  // deck until the new account's own pull lands; for the same account a
+  // superseded pull yields to whatever the cache holds now.
+  if (cloudAccountId !== account || seq !== syncSeq) {
+    return cloudAccountId === account
+      ? (getCachedDeck() ?? EMPTY_SNAPSHOT)
+      : EMPTY_SNAPSHOT
+  }
   const active = pulled.records.filter(
     (record) => !record.deletedAt && record.status !== 'deleted',
   )
