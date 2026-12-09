@@ -26,11 +26,12 @@ import {
   type DiagramSlide,
 } from '@/lib/diagramViewer'
 import {
-  getDueCount,
   gradeCard,
   loadDeck,
   previewInterval,
   removeCard,
+  useDeckDue,
+  useDeckSnapshot,
 } from '@/lib/deckStore'
 import {
   DECK_GRADES,
@@ -531,6 +532,13 @@ function DeckPanelInner({ open, onOpenChange }: DeckPanelProps) {
   const [state, setState] = useState<LoadState>({ tag: 'idle' })
   const [queue, setQueue] = useState<DeckCard[]>([])
   const [idx, setIdx] = useState(0)
+  /** The live deck snapshot: the store is the one source of truth, so a
+   *  card saved while this panel is open reaches the list without a
+   *  close-and-reopen (the panel used to keep a frozen copy from its own
+   *  load and never heard about the save). */
+  const storeSnapshot = useDeckSnapshot()
+  /** The header count, from the same live store as the badge. */
+  const deckDue = useDeckDue()
   const [revealed, setRevealed] = useState(false)
   const [grading, setGrading] = useState(false)
   const [removing, setRemoving] = useState(false)
@@ -570,6 +578,44 @@ function DeckPanelInner({ open, onOpenChange }: DeckPanelProps) {
   useEffect(() => {
     if (open) void load()
   }, [open, load])
+
+  // Keep the open panel in step with the live store: a save (or a grade /
+  // remove from another surface) that lands while the panel is open must
+  // reach the list and the stats, not wait for the next open. The review
+  // position follows the same card by id, so a card arriving mid-review
+  // never moves the card under the student's finger; graded and removed
+  // cards are already out of the store's due list, so they never come back.
+  useEffect(() => {
+    if (!open || state.tag !== 'ready' || !storeSnapshot) return
+    const next = storeSnapshot
+    const prevSnap = state.snapshot
+    const sameQueue =
+      queue.length === next.due.length &&
+      queue.every((c, i) => c.id === next.due[i].id)
+    const sameStats =
+      prevSnap.stats.total === next.stats.total &&
+      prevSnap.stats.due_today === next.stats.due_today &&
+      prevSnap.stats.mature === next.stats.mature &&
+      prevSnap.stats.lapses === next.stats.lapses
+    if (sameQueue && sameStats) return
+    const activeId = queue[idx]?.id
+    setState({ tag: 'ready', snapshot: next })
+    if (!sameQueue) {
+      setQueue(next.due)
+      if (activeId !== undefined) {
+        const at = next.due.findIndex((c) => c.id === activeId)
+        if (at >= 0) setIdx(at)
+        else {
+          setIdx(Math.min(idx, Math.max(0, next.due.length - 1)))
+          setRevealed(false)
+          setConfirmRemove(false)
+        }
+      } else {
+        setIdx(0)
+      }
+      if (next.due.length > 0) setCleared(false)
+    }
+  }, [storeSnapshot, open, state, queue, idx])
 
   useEffect(() => {
     if (!toast) return undefined
@@ -760,9 +806,9 @@ function DeckPanelInner({ open, onOpenChange }: DeckPanelProps) {
         <SheetHeader>
           <SheetTitle>Doubt Deck</SheetTitle>
           <SheetDescription>
-            {getDueCount() == null
+            {deckDue == null
               ? 'Spaced-repetition cards from saved answers and PYQs.'
-              : `${getDueCount()} due today from your saved doubts.`}
+              : `${deckDue} due today from your saved doubts.`}
           </SheetDescription>
         </SheetHeader>
         <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-4 pb-4" data-testid="deck-panel">

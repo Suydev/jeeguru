@@ -42,6 +42,7 @@ except ModuleNotFoundError:
 WEB = Path(__file__).resolve().parent.parent
 ROOT = WEB.parent
 APP = WEB / "src" / "App.tsx"
+SHELL = WEB / "src" / "AuthenticatedApp.tsx"
 STORE = WEB / "src" / "lib" / "deckStore.ts"
 ENTRY = WEB / "tests" / "deck_gate.html"
 BROWSER_PATH = Path("/home/hatch/.cache/ms-playwright")
@@ -69,12 +70,15 @@ def wait_http(url: str, timeout: float = 30) -> None:
 
 def source_contract() -> None:
     app = APP.read_text()
+    shell = SHELL.read_text()
     store = STORE.read_text()
     assert "useLayoutEffect(() => {\n    configureAccountDeck(accountId)" in app, (
         "App must select account deck in a layout effect before child passive effects"
     )
     assert "<AuthenticatedApp accountId={accountId}" in app
-    assert "function AuthenticatedApp({ accountId }" in app
+    # AuthenticatedApp lives in its own file (moved out of App.tsx); the
+    # signature carries its props type, so match up to the closing brace.
+    assert "export function AuthenticatedApp({ accountId }" in shell
     assert "}, [accountId])" in app
     assert "if (cloudAccountId) return saveCardToAccount(payload, key)" in store
     assert "if (cloudAccountId) return syncAccountDeck()" in store
