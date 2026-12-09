@@ -14,6 +14,8 @@ import { Toaster } from '@/components/ui/sonner'
 import { Composer, type Mode, type Scope } from '@/components/shell/Composer'
 import { TopBar } from '@/components/shell/TopBar'
 import { AppSidebar } from '@/components/shell/AppSidebar'
+import { StatusPill } from '@/components/shell/StatusPill'
+import { statusBrief } from '@/lib/statusBrief'
 import { AnimatePresence } from 'motion/react'
 import type { AppNavKey } from '@/components/shell/AppNavItems'
 import { stageDisplay, stageLabel, stageToOrb } from '@/lib/agentStages'
@@ -875,6 +877,21 @@ function Shell() {
     (e) => e.phase === 'running' || e.regenerating,
   )
 
+  // The floating status pill carries the newest running exchange's real
+  // stage as a 3–4 word brief — only while no answer text has streamed
+  // yet; the moment writing starts, the pill leaves and the answer is
+  // the surface. (lib/statusBrief maps real stage events only.)
+  const runningExchange = [...exchanges]
+    .reverse()
+    .find((e) => e.phase === 'running')
+  const pillBrief =
+    runningExchange && runningExchange.liveText.trim().length === 0
+      ? statusBrief(
+          runningExchange.statusText,
+          runningExchange.ctx ? runningExchange.ctx.passages.length : null,
+        )
+      : null
+
   const walkExchange = useMemo(
     () =>
       walkExchangeId === null
@@ -1175,6 +1192,7 @@ function Shell() {
                 key={ex.id}
                 data={ex}
                 miniEligible={i === exchanges.length - 1}
+                isLatest={i === exchanges.length - 1}
                 onOpenSources={(id, focusKey) =>
                   openSourcesFor(id, focusKey ?? null)
                 }
@@ -1278,6 +1296,8 @@ function Shell() {
           </button>
         </div>
       )}
+
+      <StatusPill brief={pillBrief} />
 
       <div ref={composerBoxRef} className="flex-none">
         <Composer

@@ -21,6 +21,7 @@ import { QuestionText } from '@/components/question/QuestionText'
 import { AnswerBody } from '@/lib/AnswerMarkdown'
 import { prepareAnswer, type Citation } from '@/lib/answerPipeline'
 import type { ExchangeData } from '@/lib/exchange'
+import { statusBrief } from '@/lib/statusBrief'
 import type { Passage, PyqPick } from '@/lib/api'
 import { cn } from '@/lib/utils'
 import { prefetchSpeech, speakText, voiceEnabled, VOICE_EVENT } from '@/lib/tts'
@@ -276,6 +277,10 @@ export interface ExchangeViewProps {
     page: number,
     excerpt?: string,
   ) => void
+  /** The newest exchange in the thread: its working status is carried by
+   *  the floating status pill (shell), so its in-flow status row hides
+   *  whenever the pill has a brief for the same real stage. */
+  isLatest?: boolean
 }
 
 export function ExchangeView({
@@ -292,6 +297,7 @@ export function ExchangeView({
   onAttemptPyq,
   onContinue,
   onOpenPage,
+  isLatest,
 }: ExchangeViewProps) {
   const headerRef = useRef<HTMLDivElement>(null)
   const [relatedOpen, setRelatedOpen] = useState(false)
@@ -387,6 +393,14 @@ export function ExchangeView({
     data.openedKeys.includes(c.key),
   ).length
   const grade = data.ctx ? GRADE_BADGE[data.ctx.evidence?.label ?? ''] : undefined
+  // The floating status pill (shell) carries this exchange's working
+  // status while it is the newest and no answer text has streamed yet —
+  // whenever the pill has a brief for the current real stage, the in-flow
+  // orb row below hides so the student never sees the same status twice.
+  const pillCarries =
+    Boolean(isLatest) &&
+    data.liveText.trim().length === 0 &&
+    statusBrief(data.statusText, data.ctx?.passages.length ?? null) !== null
   const running = data.phase === 'running'
   const hasAnswer =
     data.variants.length > 0 || (running && data.liveText.trim().length > 0)
@@ -429,7 +443,7 @@ export function ExchangeView({
         </div>
       )}
 
-      {running ? (
+      {running && !pillCarries ? (
         <div
           className="mt-3 flex h-8 items-center gap-2.5 text-meta text-ink-2"
           role="status"
