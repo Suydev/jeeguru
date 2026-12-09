@@ -1,5 +1,6 @@
 """Localhost web chat UI over the notes RAG. Run: python -m jeerag.webapp"""
 import asyncio
+import base64
 import collections
 import hashlib
 import json
@@ -1027,7 +1028,8 @@ def build_messages(question: str, history, cfg: dict, ctx_text: str, diags,
                    history_brief: str = "",
                    history_pinned=None,
                    history_chat=None,
-                   walk_context: str = "") -> list[dict]:
+                   walk_context: str = "",
+                   images=None) -> list[dict]:
     """System prompt (``llm_system_prompt`` override) + history + RAG turn.
 
     ``history_brief``/``history_pinned`` carry the browser's compaction
@@ -1151,7 +1153,24 @@ def build_messages(question: str, history, cfg: dict, ctx_text: str, diags,
              "token (P4, C0, ρ0 and the like standing where maths belongs) — "
              "always write the real LaTeX, reconstructing clean maths from "
              "the garbled OCR when needed.\n\n")
-    messages.append({"role": "user", "content": user + f"QUESTION: {question}"})
+    text = user + f"QUESTION: {question}"
+    if images:
+        # The student's own attached image(s) ride THIS turn only, as
+        # content parts after the text: the OpenAI-compat adapter passes
+        # them through verbatim, the Anthropic and Responses adapters
+        # translate them. History never carries them — a later turn's
+        # history entry notes that an image was shared (client-side).
+        text += ("\n\nThe student attached image(s) to this question — "
+                 "they are part of the question itself. Read the "
+                 "image(s) first: if an image shows a question, a "
+                 "diagram or working, teach exactly what it shows, "
+                 "using its own values.")
+        parts: list[dict] = [{"type": "text", "text": text}]
+        for url in images:
+            parts.append({"type": "image_url", "image_url": {"url": url}})
+        messages.append({"role": "user", "content": parts})
+    else:
+        messages.append({"role": "user", "content": text})
     return messages
 
 
@@ -1278,6 +1297,105 @@ QUESTION_MAX_CHARS = 20000
 def _too_long_message(question: str) -> str:
     return (f"question too long ({len(question)} characters; limit "
             f"{QUESTION_MAX_CHARS}). Split it into fewer questions per message.")
+
+
+# --- Image attachments on an ask -------------------------------------------
+# The composer lets a student attach a photo/screenshot of a question.
+# The browser downscales before sending; these caps are the server's own
+# guard so a hand-rolled request cannot push arbitrary blobs down the
+# teacher lane. Images ride the teaching turn only (never the history),
+# as OpenAI-style content parts on the final user message; each provider
+# adapter translates them into its own wire shape.
+MAX_ASK_IMAGES = 4
+MAX_IMAGE_BYTES = 900_000          # per image, decoded
+MAX_IMAGE_TOTAL_BYTES = 3_000_000  # per ask, decoded
+_IMAGE_DATA_URL_RE = re.compile(
+    r"^data:image/(?:jpeg|png|webp);base64,([A-Za-z0-9+/=\s]+)$")
+
+# The question the teaching prompt uses when the student sent ONLY an
+# image (a screenshot of a question, no typed words). Retrieval runs on
+# it too — a poor match there just means the beyond-notes path teaches
+# from the image, which is the honest outcome.
+IMAGE_ONLY_QUESTION = (
+    "The student shared an image as their question (no typed text). "
+    "Read the image, state the question it shows, and teach it.")
+
+# Model families that plainly CAN see images, and families that plainly
+# cannot. Vision wins when both could match ("deepseek-vl" is a vision
+# model; "deepseek-v4.1-flash-free" — the current default — is not).
+# Unknown models are attempted: a provider that rejects image input
+# errors out, and that error reaches the student honestly instead of
+# the image being silently dropped.
+_VISION_MODEL_RE = re.compile(
+    r"(?<![a-z])vl|vision|gpt-4o|gpt-5|claude|gemini|grok|pixtral|internvl|"
+    r"glm-4v|llama-4|llama-3\.2|minicpm-v|moondream|cogvlm", re.I)
+_TEXT_ONLY_MODEL_RE = re.compile(
+    r"deepseek|mixtral|llama-3\.[13]\b", re.I)
+
+
+def model_can_see_images(model: str) -> bool:
+    """Best-known vision capability for a model id (see the lists above)."""
+    m = str(model or "")
+    if _VISION_MODEL_RE.search(m):
+        return True
+    if _TEXT_ONLY_MODEL_RE.search(m):
+        return False
+    return True
+
+
+class AskImagesError(ValueError):
+    """Student-facing reason an ask's images cannot be used."""
+
+
+def _clean_ask_images(body, model: str = "") -> list[str]:
+    """Validate the ask's ``images`` field; return data URLs or raise.
+
+    Raises AskImagesError with a student-safe message on any problem —
+    including the text-only-model case, where the honest outcome is a
+    clear line BEFORE generation, never a teacher answering a question
+    it could not see.
+    """
+    raw = body.get("images")
+    if not raw:
+        return []
+    unreadable = ("Those images couldn't be read — a JPG or PNG "
+                  "screenshot works best.")
+    if not isinstance(raw, list):
+        raise AskImagesError(unreadable)
+    if len(raw) > MAX_ASK_IMAGES:
+        raise AskImagesError(
+            f"Up to {MAX_ASK_IMAGES} images per question — remove a "
+            "few and try again.")
+    out: list[str] = []
+    total = 0
+    for item in raw:
+        if not isinstance(item, str):
+            raise AskImagesError(unreadable)
+        item = item.strip()
+        m = _IMAGE_DATA_URL_RE.match(item)
+        if not m:
+            raise AskImagesError(unreadable)
+        try:
+            size = len(base64.b64decode(m.group(1), validate=True))
+        except Exception:
+            raise AskImagesError(unreadable)
+        if size > MAX_IMAGE_BYTES:
+            raise AskImagesError(
+                "One of the images is too large — a plain screenshot "
+                "works best.")
+        total += size
+        if total > MAX_IMAGE_TOTAL_BYTES:
+            raise AskImagesError(
+                "Those images together are too large — try fewer, or "
+                "plainer screenshots.")
+        out.append(item)
+    if out and not model_can_see_images(model):
+        raise AskImagesError(
+            "The model in use can't look at images, so your photo "
+            "wasn't sent to the teacher. Type the question instead — "
+            "or, if you've set your own model in Settings, pick one "
+            "that can see images.")
+    return out
 
 
 # Browser security headers for every response this handler sends (the
@@ -1929,7 +2047,11 @@ class Handler(BaseHTTPRequestHandler):
             # the login wall is on the API too, not just the screens.
             return
         if u.path in ("/api/chat", "/api/answer"):
-            if not str(body.get("question", "")).strip():
+            # An image-only ask (a screenshot of a question, no typed
+            # words) is a real question: the handlers validate the
+            # images themselves and substitute the image-only wording.
+            if not str(body.get("question", "")).strip() \
+                    and not body.get("images"):
                 self._json({"error": "question required"}, 400)
                 return
             if (body.get("mode") or "auto") not in ("quick", "auto", "deep"):
@@ -2372,7 +2494,7 @@ class Handler(BaseHTTPRequestHandler):
         Same retrieval + LLM path as /api/chat, without the SSE stream.
         """
         question = str(body.get("question", ""))
-        if not question.strip():
+        if not question.strip() and not body.get("images"):
             self._json({"error": "question required"}, 400)
             return
         if len(question) > QUESTION_MAX_CHARS:
@@ -2389,6 +2511,13 @@ class Handler(BaseHTTPRequestHandler):
         if byo_cfg:
             cfg = {**cfg, "_byo": byo_cfg, "llm_base_url": byo_cfg["base_url"],
                    "llm_model": byo_cfg["model"], "llm_api_key": "<browser-only>"}
+        try:
+            images = _clean_ask_images(body, cfg.get("llm_model") or "")
+        except AskImagesError as e:
+            self._json({"error": str(e)}, 400)
+            return
+        if images and not question.strip():
+            question = IMAGE_ONLY_QUESTION
         # Answer cache: first-turn questions only (history-shaped answers
         # depend on the thread). A hit skips retrieval AND generation.
         # Walk memory: a first-turn ask can still continue a guided
@@ -2401,7 +2530,7 @@ class Handler(BaseHTTPRequestHandler):
         cache_key = None
         if not walk_context and not byo_cfg and not (body.get("history") or []) \
                 and not body.get("history_brief") \
-                and not body.get("web_evidence"):
+                and not body.get("web_evidence") and not images:
             cache_key = answer_cache_key(
                 question, body.get("mode") or "auto", body.get("kind") or None)
             hit = _answer_cache_get(cache_key)
@@ -2464,6 +2593,7 @@ class Handler(BaseHTTPRequestHandler):
                                       history_brief=str(body.get("history_brief") or ""),
                                       history_pinned=body.get("history_pinned"),
                                       walk_context=walk_context,
+                                      images=images,
                                       history_chat=_agent_chat(cfg))
             temp = float(cfg.get("llm_temperature", 0.2))
             mgr = byo.manager(byo_cfg, cfg) if byo_cfg else llm_manager(cfg)
@@ -2523,6 +2653,17 @@ class Handler(BaseHTTPRequestHandler):
         if byo_cfg:
             cfg = {**cfg, "_byo": byo_cfg, "llm_base_url": byo_cfg["base_url"],
                    "llm_model": byo_cfg["model"], "llm_api_key": "<browser-only>"}
+        # Attached images: validated against the model that will
+        # actually receive them (BYO model when one is set). A refusal
+        # here is a plain JSON 400 — streamChat surfaces its `error`
+        # text to the student and into Settings → Model errors.
+        try:
+            images = _clean_ask_images(body, cfg.get("llm_model") or "")
+        except AskImagesError as e:
+            self._json({"error": str(e)}, 400)
+            return
+        if images and not question.strip():
+            question = IMAGE_ONLY_QUESTION
         _metrics_inc("requests_total")
         # Answer cache: first-turn, tool-free questions only. A hit replays
         # the stored context + answer, skipping retrieval and generation.
@@ -2536,7 +2677,7 @@ class Handler(BaseHTTPRequestHandler):
         cache_hit = None
         if not walk_context and not byo_cfg and not history and not body.get("tools") \
                 and not body.get("history_brief") \
-                and not body.get("web_evidence"):
+                and not body.get("web_evidence") and not images:
             cache_key = answer_cache_key(
                 question, body.get("mode") or "auto", body.get("kind") or None)
             cache_hit = _answer_cache_get(cache_key)
@@ -2625,6 +2766,7 @@ class Handler(BaseHTTPRequestHandler):
                                       history_brief=str(body.get("history_brief") or ""),
                                       history_pinned=body.get("history_pinned"),
                                       walk_context=walk_context,
+                                      images=images,
                                       history_chat=_agent_chat(cfg))
 
             # Stream answer via LLM provider (openai, anthropic, opencode2api, ...)
