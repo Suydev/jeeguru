@@ -37238,9 +37238,9 @@
    "unique": 5036
   },
   "generated_from": [
-   "/home/hatch/workspace/spidr-pyq-import/merge/staging/data/index.db",
-   "/home/hatch/workspace/spidr-pyq-import/raw/meta/*.json",
-   "/home/hatch/workspace/spidr-pyq-import/raw/syllabus_analysis.json"
+   "index.db",
+   "meta/*.json",
+   "syllabus_analysis.json"
   ],
   "meta_join": {
    "isMustDo_in_pool": 1575,
@@ -37250,7 +37250,7 @@
    "rfCount_nonnull_in_all_meta": 0
   },
   "method": "Group by (subject, chapter, topic); within a group, greedy leader clustering of TF-IDF stem vectors (LaTeX stripped, digits dropped, stopwords removed) against running cluster centroids at cosine >= 0.3; one representative per cluster = derived_unique (prefer isMustDo, then most central stem, then earliest year, then smallest qid); all other members = derived_repeat.",
-  "note": "Derived curation — not SpidR UPO data; will be replaced by real UPO labels when available. Classes are machine-derived (derived_unique / derived_repeat); see STUDY provenance in _meta.method.",
+  "note": "Derived curation. Classes are machine-derived (derived_unique / derived_repeat); see STUDY provenance in _meta.method.",
   "pool": {
    "exam": [
     "jee-main",
