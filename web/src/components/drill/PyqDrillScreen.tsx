@@ -313,8 +313,8 @@ export default function PyqDrillScreen({ chapter, session, onExit, onWalk, onOpe
   return <section className="fixed inset-0 z-50 flex min-h-dvh flex-col overflow-hidden bg-background text-foreground" data-pyq-drill-screen data-chapter-id={chapter?.id}>
     <header className="flex min-h-14 flex-none items-center gap-1 border-b border-border bg-panel px-2 sm:gap-2 sm:px-4">
       <Button variant="ghost" size="icon-lg" className="min-h-11 min-w-11" onClick={onExit} aria-label="Exit drill"><X /></Button>
-      <div className="min-w-0 flex-1"><p className="truncate text-ui font-semibold">{chapter?.name ?? session?.title ?? 'PYQ attempt'}</p><p className="text-meta text-ink-3" data-drill-count>Question {Math.min(index + 1, total)} of {nf.format(total)}</p></div>
-      <span className="inline-flex min-h-11 items-center gap-1 px-1 font-mono text-meta text-ink-2 tabular-nums sm:gap-1.5 sm:px-2"><Clock3 className="size-4" />{clock(currentChecked?.timeSpentMs ?? elapsed)}{currentChecked && <span className="font-sans text-ink-3" data-timer-paused>Paused</span>}{!currentChecked && !timerLive && <span className="font-sans text-ink-3">starts on answer</span>}</span>
+      <div className="min-w-0 flex-1"><p className="truncate text-ui font-semibold">{chapter?.name ?? session?.title ?? 'PYQ attempt'}</p><p className="text-meta text-ink-3" data-drill-count>Question {Math.min(index + 1, total)} of {nf.format(total)}<span className="sm:hidden"> · <span className="font-mono tabular-nums">{clock(currentChecked?.timeSpentMs ?? elapsed)}</span>{currentChecked && <span data-timer-paused> · Paused</span>}{!currentChecked && !timerLive && <> · starts on answer</>}</span></p></div>
+      <span className="inline-flex min-h-11 items-center gap-1 px-1 font-mono text-meta text-ink-2 tabular-nums max-sm:hidden sm:gap-1.5 sm:px-2"><Clock3 className="size-4" />{clock(currentChecked?.timeSpentMs ?? elapsed)}{currentChecked && <span className="font-sans text-ink-3" data-timer-paused>Paused</span>}{!currentChecked && !timerLive && <span className="font-sans text-ink-3">starts on answer</span>}</span>
       {question && <NotebookBookmarkButton item={questionNotebookItem(question)} className="size-11" />}
       <Button variant="ghost" size="icon-lg" className="min-h-11 min-w-11" onClick={() => void save()} disabled={!question} aria-label="Save question to Doubt Deck"><BookmarkPlus /></Button>
       <Button variant="outline" size="lg" className="min-h-11 max-sm:px-2.5" onClick={() => setPaletteOpen((v) => !v)} aria-expanded={paletteOpen}><Grid3X3 /><span className="max-sm:hidden">{Object.keys(checked).length}/{total}</span></Button>
@@ -339,7 +339,7 @@ export default function PyqDrillScreen({ chapter, session, onExit, onWalk, onOpe
       </aside>}
 
       <main className="min-h-0 flex-1 overflow-y-auto">
-        <div className="mx-auto w-full max-w-4xl p-4 pb-28 sm:p-6 sm:pb-28">
+        <div className="mx-auto flex min-h-full w-full max-w-4xl flex-col justify-center p-4 pb-28 sm:p-6 sm:pb-28">
           {error && <p role="alert" className="rounded-xl border border-error/30 bg-error/8 p-4 text-ui text-error">{error}</p>}
           {!queue && !error && <p className="py-20 text-center text-ui text-ink-3">Building the complete scored queue…</p>}
           {queue && !question && !error && <p className="py-20 text-center text-ui text-ink-3">Loading question {index + 1}…</p>}
