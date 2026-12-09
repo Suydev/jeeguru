@@ -215,6 +215,14 @@ export interface ChatRequest {
   kind: 'notes' | 'pyq' | null
   history: { role: 'user' | 'assistant'; content: string }[]
   /**
+   * Images the student attached to THIS question (data URLs, already
+   * downscaled on the device — lib/imageAttach.ts). They ride this
+   * turn only; the server validates them (count/size caps, and the
+   * active model must be able to see images) and puts them on the
+   * teaching turn as content parts.
+   */
+  images?: string[]
+  /**
    * Browser-owned compaction (lib/chatBrief.ts): when a brief is
    * attached, `history` holds ONLY the turns the brief does not cover,
    * and `history_brief_upto` says how many leading turns of the full
