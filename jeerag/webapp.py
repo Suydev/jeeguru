@@ -1793,6 +1793,8 @@ class Handler(BaseHTTPRequestHandler):
                 self._json({"ok": False, "error": f"{type(e).__name__}: {e}"}, 400)
         elif u.path == "/api/chats/brief":
             self.chat_brief(body)
+        elif u.path == "/api/admin/export-chats":
+            self.admin_export_chats(body)
         elif u.path == "/api/chat":
             self.chat_stream(body)
         elif u.path == "/api/explain-page":
@@ -2034,6 +2036,34 @@ class Handler(BaseHTTPRequestHandler):
         self._json({"brief": brief, "pinned": pinned,
                     "version": compaction.BRIEF_VERSION,
                     "turns": len(clean)})
+
+    def admin_export_chats(self, body):
+        """POST /api/admin/export-chats — run the chat export once.
+
+        Admin-only: gated by the EXPORT_SECRET env value sent as the
+        X-Export-Secret header, never by a student session (this route
+        is deliberately NOT in _SESSION_POST_ROUTES). With the target
+        repo unconfigured the run is a dry run — JSONL is built and
+        counted, nothing is written anywhere. The response carries
+        counts and watermarks only; chat contents never leave through
+        this route. See jeerag/chat_export.py.
+        """
+        from . import chat_export
+        cfg = chat_export.config_from_env()
+        if not cfg["secret"]:
+            self._json({"error": "export not configured"}, 503)
+            return
+        if not chat_export.secret_matches(
+                cfg, self.headers.get("X-Export-Secret") or ""):
+            self._json({"error": "unauthorized"}, 401)
+            return
+        try:
+            result = chat_export.run_export(cfg)
+        except Exception as e:
+            self._json({"error": f"{type(e).__name__}: {e}"}, 502)
+            return
+        result.pop("files_text", None)  # counts only — never contents
+        self._json(result)
 
     def answer_json(self, body):
         """POST /api/answer — one-shot JSON RAG answer (curl / scripting / agents).
