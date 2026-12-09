@@ -1,9 +1,12 @@
-import { ArrowUp, Image as ImageIcon, MoreVertical, Square } from 'lucide-react'
-import { lazy, Suspense, type ReactNode, type RefObject } from 'react'
+import { ArrowUp, Image as ImageIcon, MoreVertical, Plus, Square, X } from 'lucide-react'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { lazy, Suspense, useRef, useState, type ReactNode, type RefObject } from 'react'
 
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+import { imageFilesFromTransfer } from '@/lib/imageAttach'
+import { cn } from '@/lib/utils'
 
 /*
  * The two composer effects are decorative and never needed for the first
@@ -70,7 +73,7 @@ function AskMenuFallback({ mode }: { mode: Mode }) {
       variant="outline"
       size="sm"
       aria-label={`Answer mode: ${MODE_SHORT[mode]}. Change mode and sources`}
-      className="h-9 gap-1.5 sm:hidden"
+      className="h-11 gap-1.5 sm:hidden"
       data-testid="composer-ask-menu"
     >
       <MoreVertical />
@@ -96,6 +99,11 @@ export interface ComposerProps {
   /** #40 — search corpus figures for the drafted question. */
   onFindFigures?: () => void
   inputRef?: RefObject<HTMLTextAreaElement | null>
+  /** Images staged for this question (data URLs, device-downscaled). */
+  attachments: string[]
+  /** Files picked, dropped or pasted — the parent downscales + stages. */
+  onAddImages: (files: File[]) => void
+  onRemoveAttachment: (index: number) => void
 }
 
 /**
@@ -123,11 +131,83 @@ export function Composer({
   onStop,
   onFindFigures,
   inputRef,
+  attachments,
+  onAddImages,
+  onRemoveAttachment,
 }: ComposerProps) {
-  const canSend = !busy && value.trim().length > 0
+  const canSend =
+    !busy && (value.trim().length > 0 || attachments.length > 0)
+  const fileInputRef = useRef<HTMLInputElement | null>(null)
+  const [dragOver, setDragOver] = useState(false)
+  const reduceMotion = useReducedMotion()
 
   const box = (
-    <div className="rounded-lg border border-input bg-raised transition-colors duration-state focus-within:border-highlight focus-within:ring-2 focus-within:ring-highlight/20">
+    <motion.div
+      layout={!reduceMotion}
+      transition={{
+        layout: { type: 'spring', stiffness: 300, damping: 32 },
+      }}
+      data-testid="composer-box"
+      onDragOver={(e) => {
+        e.preventDefault()
+        setDragOver(true)
+      }}
+      onDragLeave={() => setDragOver(false)}
+      onDrop={(e) => {
+        e.preventDefault()
+        setDragOver(false)
+        const files = imageFilesFromTransfer(e.dataTransfer)
+        if (files.length > 0) onAddImages(files)
+      }}
+      onPaste={(e) => {
+        const files = imageFilesFromTransfer(e.clipboardData)
+        if (files.length > 0) {
+          e.preventDefault()
+          onAddImages(files)
+        }
+      }}
+      className={cn(
+        'rounded-lg border border-input bg-raised focus-within:border-highlight focus-within:ring-2 focus-within:ring-highlight/20',
+        dragOver && 'border-highlight ring-2 ring-highlight/20',
+      )}
+    >
+      {attachments.length > 0 && (
+        <div
+          className="flex flex-wrap gap-2 px-3 pt-3"
+          data-testid="composer-attachments"
+        >
+          <AnimatePresence initial={false}>
+            {attachments.map((src, i) => (
+              <motion.div
+                key={`${src.length}-${src.slice(-24)}`}
+                layout={!reduceMotion}
+                initial={{ opacity: 0, scale: 0.85 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.85 }}
+                transition={{
+                  duration: reduceMotion ? 0 : 0.18,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                className="relative"
+              >
+                <img
+                  src={src}
+                  alt={`Attached image ${i + 1}`}
+                  className="h-16 w-16 rounded-md border border-border object-cover"
+                />
+                <button
+                  type="button"
+                  onClick={() => onRemoveAttachment(i)}
+                  aria-label={`Remove image ${i + 1}`}
+                  className="absolute -top-1.5 -right-1.5 flex size-5 items-center justify-center rounded-full border border-border bg-background text-ink-2 hover:text-foreground"
+                >
+                  <X className="size-3" aria-hidden />
+                </button>
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </div>
+      )}
       <Textarea
         ref={inputRef}
         value={value}
@@ -139,12 +219,37 @@ export function Composer({
           }
         }}
         placeholder="Ask a Physics, Chemistry or Maths question…"
-        rows={2}
+        rows={1}
         aria-label="Ask a question"
-        className="max-h-40 min-h-[52px] resize-none border-0 bg-transparent text-body shadow-none focus-visible:ring-0 md:text-ui"
+        className="max-h-40 min-h-[46px] resize-none border-0 bg-transparent text-body shadow-none focus-visible:ring-0 md:text-ui"
       />
 
-      <div className="flex flex-wrap items-center gap-1.5 px-2 pb-2 sm:gap-2">
+      <div className="flex items-center gap-1 px-2 pb-2 max-sm:flex-nowrap sm:flex-wrap sm:gap-2">
+        <input
+          ref={fileInputRef}
+          type="file"
+          accept="image/*"
+          multiple
+          className="hidden"
+          aria-hidden
+          tabIndex={-1}
+          onChange={(e) => {
+            const files = Array.from(e.target.files ?? [])
+            if (files.length > 0) onAddImages(files)
+            e.target.value = ''
+          }}
+        />
+        <Button
+          onClick={() => fileInputRef.current?.click()}
+          size="icon-lg"
+          variant="ghost"
+          aria-label="Attach an image"
+          title="Attach an image"
+          className="text-ink-2 max-sm:size-11"
+          data-testid="composer-attach"
+        >
+          <Plus />
+        </Button>
         {/* Below sm the two toggle groups move into the three-dot menu —
             together they were wider than a phone screen and wrapped the
             composer to two rows. From sm up they stay visible as before. */}
@@ -212,7 +317,7 @@ export function Composer({
             variant="ghost"
             aria-label="Find figures for this question"
             title="Find figures for this question"
-            className="text-ink-2 max-sm:size-8"
+            className="text-ink-2 max-sm:size-11"
             data-testid="composer-figures"
           >
             <ImageIcon />
@@ -224,7 +329,7 @@ export function Composer({
             onClick={onStop}
             size="sm"
             variant="outline"
-            className="max-sm:h-9"
+            className="max-sm:h-11"
             aria-label="Stop generating"
           >
             <Square data-icon="inline-start" />
@@ -237,16 +342,17 @@ export function Composer({
               disabled={!canSend}
               size="sm"
               variant="outline"
-              className="max-sm:h-9"
+              className="max-sm:h-11"
               aria-label="Teach me step by step"
             >
-              Teach me step by step
+              <span className="max-sm:hidden">Teach me step by step</span>
+              <span className="sm:hidden">Teach me</span>
             </Button>
             <Button
               onClick={() => onSend()}
               disabled={!canSend}
               size="sm"
-              className="max-sm:h-9"
+              className="max-sm:h-11"
               aria-label="Send question"
             >
               <ArrowUp data-icon="inline-start" />
@@ -255,12 +361,12 @@ export function Composer({
           </>
         )}
       </div>
-    </div>
+    </motion.div>
   )
 
   return (
     <div className="flex-none border-t border-border bg-background">
-      <div className="mx-auto w-full max-w-[860px] px-3 pt-3 pb-2 sm:px-6">
+      <div className="mx-auto w-full max-w-[860px] px-3 pt-2 pb-2 sm:px-6 sm:pt-3">
         <Effects busy={busy}>{box}</Effects>
         <p className="mt-2 hidden text-center text-meta text-ink-3 sm:block">
           Enter to send · Shift+Enter for a new line · Ctrl+K for commands —
