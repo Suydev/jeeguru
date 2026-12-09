@@ -170,6 +170,16 @@ test('typed record with non-numeric answer and no spec is unscored, never wrong'
   const q = { ...base, type: 'numerical', marks: 4, negMarks: 0, correct: [], answer: 'Solve it.', answerSpec: null }
   assert.equal(scoreAttempt(q, { kind: 'numeric', value: '3' }, marking).status, 'unscored')
 })
+test('empty numeric answer is skipped at 0, never a wrong attempt', () => {
+  // The scorer distinguishes "skipped" from "wrong"; the drill screen
+  // must not check an empty box, or the skipped check would be stored
+  // as a permanent wrong attempt (isCorrect false, score 0).
+  const q = { ...base, type: 'numerical', marks: 4, negMarks: 0, correct: [], answer: '42', answerSpec: null }
+  const r = scoreAttempt(q, { kind: 'numeric', value: '' }, marking)
+  assert.equal(r.status, 'skipped'); assert.equal(r.score, 0); assert.equal(r.isCorrect, false)
+  const blank = scoreAttempt(q, { kind: 'numeric', value: '   ' }, marking)
+  assert.equal(blank.status, 'skipped')
+})
 test('unknown type is unscored, never wrong', () => {
   const q = { ...base, type: 'essay' }
   assert.equal(scoreAttempt(q, { kind: 'option', value: 'B' }, marking).status, 'unscored')

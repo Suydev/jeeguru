@@ -143,6 +143,10 @@ export default function PyqDrillScreen({ chapter, session, onExit, onWalk, onOpe
   const autoTimer = !session || session.autoStartTimer !== false
   const [timerLive, setTimerLive] = useState(true)
   const enteredAt = useRef(performance.now())
+  /** Settled thinking time per question, in ms. The per-question clock
+   * used to restart from zero on every visit, so a question the student
+   * left and came back to recorded only the last visit's time. */
+  const accumulatedRef = useRef<Record<string, number>>({})
   const reviewRef = useRef<HTMLElement>(null)
   const paletteRef = useRef<HTMLElement>(null)
   const sessionId = useRef(chapter ? `chapter-${chapter.id}-${Date.now()}` : `attempt-${Date.now()}`)
@@ -174,12 +178,18 @@ export default function PyqDrillScreen({ chapter, session, onExit, onWalk, onOpe
     const prev = prevQid.current
     if (prev && prev !== qid && loadedIds.current.has(prev) && !checkedIds.current.has(prev)) {
       setSkipped((old) => (old.has(prev) ? old : new Set(old).add(prev)))
+      // Settle the clock: the time already spent on the question just
+      // left carries over, so coming back resumes it instead of
+      // restarting from zero. Only when its clock was actually running.
+      if (timerLive) {
+        accumulatedRef.current[prev] = (accumulatedRef.current[prev] ?? 0) + Math.max(0, performance.now() - enteredAt.current)
+      }
     }
     prevQid.current = qid
     const ctrl = new AbortController()
     const prior = checked[qid]
     setQuestion(null); setPicked(prior?.picked ?? null); setShowSolution(Boolean(prior)); setError(null)
-    enteredAt.current = performance.now(); setElapsed(0); setTimerLive(autoTimer)
+    enteredAt.current = performance.now(); setElapsed(accumulatedRef.current[qid] ?? 0); setTimerLive(autoTimer)
     void fetchDrillQuestion(qid, ctrl.signal).then((next) => { loadedIds.current.add(next.qid); setQuestion(next) }).catch((reason: unknown) => { if (!ctrl.signal.aborted) setError(reason instanceof Error ? reason.message : 'Could not load this question') })
     return () => ctrl.abort()
   }, [qid])
@@ -187,7 +197,8 @@ export default function PyqDrillScreen({ chapter, session, onExit, onWalk, onOpe
   const currentChecked = qid ? checked[qid] : undefined
   useEffect(() => {
     if (!qid || currentChecked || !timerLive) return
-    const timer = window.setInterval(() => setElapsed(performance.now() - enteredAt.current), 1000)
+    const base = accumulatedRef.current[qid] ?? 0
+    const timer = window.setInterval(() => setElapsed(base + (performance.now() - enteredAt.current)), 1000)
     return () => window.clearInterval(timer)
   }, [qid, currentChecked, timerLive])
 
@@ -210,9 +221,14 @@ export default function PyqDrillScreen({ chapter, session, onExit, onWalk, onOpe
   }
   const check = () => {
     if (!question || !picked || currentChecked) return
+    // An empty numeric box is not an answer: the scorer would call it
+    // "skipped" at 0 marks, but the drill would still store it as a
+    // permanent wrong attempt. The Daily Challenge already refuses an
+    // empty check the same way.
+    if (picked.kind === 'numeric' && !picked.value.trim()) return
     const result = scoreAttempt(scorable(question), picked, MARKING)
     checkedIds.current.add(question.qid)
-    const timeSpentMs = Math.round(performance.now() - enteredAt.current)
+    const timeSpentMs = Math.round((accumulatedRef.current[question.qid] ?? 0) + (timerLive ? Math.max(0, performance.now() - enteredAt.current) : 0))
     setChecked((old) => ({ ...old, [question.qid]: { picked, result, timeSpentMs } })); setShowSolution(true)
     window.setTimeout(() => reviewRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' }), 60)
     const record: AttemptRecord = {
@@ -386,7 +402,7 @@ export default function PyqDrillScreen({ chapter, session, onExit, onWalk, onOpe
     <footer className="absolute inset-x-0 bottom-0 z-10 flex min-h-16 items-center gap-2 border-t border-border bg-panel px-3 pb-[env(safe-area-inset-bottom)] sm:px-6">
       <Button variant="outline" size="lg" className="min-h-11 min-w-11" disabled={index === 0} onClick={() => go(index - 1)}><ChevronLeft />Previous</Button>
       <div className="flex flex-1 items-center justify-center"><p className="hidden text-meta text-ink-3 md:block">A–D select · Enter check · Esc close</p></div>
-      {!currentChecked ? <Button size="lg" className="min-h-11 px-6" disabled={!picked} onClick={check}>Check answer</Button> : <Button size="lg" className="min-h-11 px-6" disabled={index >= total - 1} onClick={() => go(index + 1)}>Next question<ChevronRight /></Button>}
+      {!currentChecked ? <Button size="lg" className="min-h-11 px-6" disabled={!picked || (picked.kind === 'numeric' && !picked.value.trim())} onClick={check}>Check answer</Button> : <Button size="lg" className="min-h-11 px-6" disabled={index >= total - 1} onClick={() => go(index + 1)}>Next question<ChevronRight /></Button>}
     </footer>
   </section>
 }

@@ -111,8 +111,22 @@ export function DailyChallengeDialog({ open, onOpenChange }: { open: boolean; on
   const [index, setIndex] = useState(0)
   const [elapsed, setElapsed] = useState(0)
   const [error, setError] = useState<string | null>(null)
+  /** The sitting just finished, kept in state: the result screen used to
+   * re-find it by today's date, so a sitting that spanned midnight (its
+   * record is dated yesterday) rendered a blank dialog. The XP note
+   * comes from the same award the finish computed — recomputing it here
+   * from the UTC date of completedAt could claim "full XP" for a
+   * sitting that was actually halved as catch-up. */
+  const [resultRecord, setResultRecord] = useState<DailyChallengeRecord | null>(null)
+  const [resultNote, setResultNote] = useState('')
   const submitting = useRef(false)
   const enteredAt = useRef(0)
+  /** Settled thinking time per question, in ms — the same revisit bug
+   * as the drill screen: the clock used to restart from zero every time
+   * the student moved between questions, so a checked answer recorded
+   * only the last visit's time. Reset on every new sitting. */
+  const accumulatedRef = useRef<Record<string, number>>({})
+  const prevQid = useRef<string | null>(null)
   const sessionId = useRef('')
 
   useEffect(() => { if (open) { setRecords(listDailyRecords()); if (phase !== 'sitting') setPhase('home') } }, [open ])
@@ -127,9 +141,17 @@ export function DailyChallengeDialog({ open, onOpenChange }: { open: boolean; on
     if (phase !== 'sitting' || !q) return
     const done = checkedMap[q.qid]
     if (done) { setElapsed(done.timeSpentMs); return }
+    // Leaving an unchecked question settles its clock, so coming back
+    // resumes it instead of restarting from zero.
+    const prev = prevQid.current
+    if (prev && prev !== q.qid && !checkedMap[prev]) {
+      accumulatedRef.current[prev] = (accumulatedRef.current[prev] ?? 0) + Math.max(0, performance.now() - enteredAt.current)
+    }
+    prevQid.current = q.qid
     enteredAt.current = performance.now()
-    setElapsed(0)
-    const timer = window.setInterval(() => setElapsed(performance.now() - enteredAt.current), 250)
+    setElapsed(accumulatedRef.current[q.qid] ?? 0)
+    const base = accumulatedRef.current[q.qid] ?? 0
+    const timer = window.setInterval(() => setElapsed(base + (performance.now() - enteredAt.current)), 250)
     return () => window.clearInterval(timer)
   }, [phase, index, q, checkedMap])
 
@@ -153,6 +175,8 @@ export function DailyChallengeDialog({ open, onOpenChange }: { open: boolean; on
     const record = saveDailyRecord({ date: challenge.date, completedAt: new Date().toISOString(), correct, total: DAILY_QUESTION_COUNT, score, maxScore, xp: award.xp, elapsedMs, qids: challenge.qids, attempted: Object.keys(checkedMap).length })
     void flushAttemptSync()
     setRecords(listDailyRecords())
+    setResultRecord(record)
+    setResultNote(award.note)
     setPhase('result')
     submitting.current = false
     return record
@@ -165,6 +189,7 @@ export function DailyChallengeDialog({ open, onOpenChange }: { open: boolean; on
       if (sitting.count !== DAILY_QUESTION_COUNT) throw new Error('The bank could not supply all 20 questions.')
       const full = await Promise.all(sitting.qids.map((qid) => fetchDrillQuestion(qid)))
       setChallenge(sitting); setQuestions(full); setAnswers({}); setCheckedMap({}); setIndex(0)
+      accumulatedRef.current = {}; prevQid.current = null
       sessionId.current = `daily-${sitting.date}-${Date.now()}`
       setPhase('sitting')
     } catch (err) { setError(err instanceof Error ? err.message : 'Challenge unavailable.'); setPhase('home') }
@@ -175,7 +200,7 @@ export function DailyChallengeDialog({ open, onOpenChange }: { open: boolean; on
     const pick = picked(q, answers[q.qid] ?? '')
     if (!pick) return
     const result = scoreAttempt(scorable(q), pick, MARKING)
-    const timeSpentMs = Math.round(performance.now() - enteredAt.current)
+    const timeSpentMs = Math.round((accumulatedRef.current[q.qid] ?? 0) + Math.max(0, performance.now() - enteredAt.current))
     setCheckedMap((old) => ({ ...old, [q.qid]: { result, timeSpentMs } }))
     const record: AttemptRecord = {
       attemptId: `${sessionId.current}-${q.qid}-${Date.now()}`, sessionId: sessionId.current,
@@ -220,7 +245,7 @@ export function DailyChallengeDialog({ open, onOpenChange }: { open: boolean; on
         <div className="flex justify-between gap-2"><Button variant="outline" disabled={index === 0} onClick={() => setIndex((i) => i - 1)}>Previous</Button><div className="flex gap-2"><Button variant="outline" onClick={finish}>End challenge</Button>{!currentChecked ? <Button disabled={!answer.trim()} onClick={check}>Check answer</Button> : index < 19 ? <Button onClick={() => setIndex((i) => i + 1)}>Next</Button> : <Button onClick={finish}>Finish challenge</Button>}</div></div>
       </div>}
 
-      {phase === 'result' && latest && <div className="space-y-5 text-center"><Award className="mx-auto size-10 text-highlight" /><div><h2 className="font-serif text-2xl font-semibold">{(latest.attempted ?? latest.total) === 0 ? 'Challenge ended' : 'Challenge complete'}</h2><p className="mt-1 text-ui text-ink-2">{latest.correct}/20 correct · {latest.score}/{latest.maxScore} marks</p>{(latest.attempted ?? latest.total) === 0 && <p className="mt-1 text-ui text-ink-2">No answers were checked, so today does not count toward your streak.</p>}<strong data-testid="xp-earned" className="mt-3 block font-mono text-3xl text-highlight">+{latest.xp} XP</strong><p className="text-meta text-ink-3">{xpAward(today, isoDay(latest.completedAt), latest.correct).note}</p></div><div className="grid grid-cols-2 gap-2"><Stat icon={<Award className="size-4" />} value={`${summary.xp}`} label="total XP" /><Stat icon={<Flame className="size-4" />} value={`${summary.streak.current}`} label="day streak" /></div><Grid records={records} today={today} />
+      {phase === 'result' && resultRecord && <div className="space-y-5 text-center"><Award className="mx-auto size-10 text-highlight" /><div><h2 className="font-serif text-2xl font-semibold">{(resultRecord.attempted ?? resultRecord.total) === 0 ? 'Challenge ended' : 'Challenge complete'}</h2><p className="mt-1 text-ui text-ink-2">{resultRecord.correct}/20 correct · {resultRecord.score}/{resultRecord.maxScore} marks</p>{(resultRecord.attempted ?? resultRecord.total) === 0 && <p className="mt-1 text-ui text-ink-2">No answers were checked, so today does not count toward your streak.</p>}<strong data-testid="xp-earned" className="mt-3 block font-mono text-3xl text-highlight">+{resultRecord.xp} XP</strong><p className="text-meta text-ink-3">{resultNote}</p></div><div className="grid grid-cols-2 gap-2"><Stat icon={<Award className="size-4" />} value={`${summary.xp}`} label="total XP" /><Stat icon={<Flame className="size-4" />} value={`${summary.streak.current}`} label="day streak" /></div><Grid records={records} today={today} />
         <section aria-label="Question review" className="space-y-2 text-left">
           <h3 className="text-ui font-semibold">Review — every question, with its solution</h3>
           {questions.map((qq, i) => { const done = checkedMap[qq.qid]; return <div key={qq.qid} className="rounded-lg border border-border bg-panel p-3">
