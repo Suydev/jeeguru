@@ -288,13 +288,13 @@ export default function PyqDrillScreen({ chapter, session, onExit, onWalk, onOpe
   })
 
   return <section className="fixed inset-0 z-50 flex min-h-dvh flex-col overflow-hidden bg-background text-foreground" data-pyq-drill-screen data-chapter-id={chapter?.id}>
-    <header className="flex min-h-14 flex-none items-center gap-2 border-b border-border bg-panel px-2 sm:px-4">
+    <header className="flex min-h-14 flex-none items-center gap-1 border-b border-border bg-panel px-2 sm:gap-2 sm:px-4">
       <Button variant="ghost" size="icon-lg" className="min-h-11 min-w-11" onClick={onExit} aria-label="Exit drill"><X /></Button>
       <div className="min-w-0 flex-1"><p className="truncate text-ui font-semibold">{chapter?.name ?? session?.title ?? 'PYQ attempt'}</p><p className="text-meta text-ink-3" data-drill-count>Question {Math.min(index + 1, total)} of {nf.format(total)}</p></div>
-      <span className="inline-flex min-h-11 items-center gap-1.5 px-2 font-mono text-meta text-ink-2 tabular-nums"><Clock3 className="size-4" />{clock(currentChecked?.timeSpentMs ?? elapsed)}{currentChecked && <span className="font-sans text-ink-3" data-timer-paused>Paused</span>}</span>
+      <span className="inline-flex min-h-11 items-center gap-1 px-1 font-mono text-meta text-ink-2 tabular-nums sm:gap-1.5 sm:px-2"><Clock3 className="size-4" />{clock(currentChecked?.timeSpentMs ?? elapsed)}{currentChecked && <span className="font-sans text-ink-3" data-timer-paused>Paused</span>}</span>
       {question && <NotebookBookmarkButton item={questionNotebookItem(question)} className="size-11" />}
       <Button variant="ghost" size="icon-lg" className="min-h-11 min-w-11" onClick={() => void save()} disabled={!question} aria-label="Save question to Doubt Deck"><BookmarkPlus /></Button>
-      <Button variant="outline" size="lg" className="min-h-11" onClick={() => setPaletteOpen((v) => !v)} aria-expanded={paletteOpen}><Grid3X3 />{Object.keys(checked).length}/{total}</Button>
+      <Button variant="outline" size="lg" className="min-h-11 max-sm:px-2.5" onClick={() => setPaletteOpen((v) => !v)} aria-expanded={paletteOpen}><Grid3X3 /><span className="max-sm:hidden">{Object.keys(checked).length}/{total}</span></Button>
     </header>
 
     <div className="relative flex min-h-0 flex-1">
