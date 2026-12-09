@@ -87,11 +87,15 @@ const EXIT = { duration: 0.15, ease: EASE_SHEET }
 const SWAP_IN = { duration: 0.24, ease: EASE_OUT_EXPO }
 const SWAP_OUT = { duration: 0.13, ease: EASE_SHEET }
 
-/** How long the chapter skeleton holds before the real page materialises —
- *  the opening beat from the Quizrr recording (~1s there; jeerag's data is
- *  already on device, so the hold is a touch shorter and never gates real
- *  loading). Reduced motion skips it entirely. */
-const OPEN_SKELETON_MS = 720
+/** The opening beat, matched to the Quizrr recording (notebook-mistakes
+ *  study, 2026-12-10): their skeleton is a loading state — it replaces the
+ *  shelf at once, pulses (~1.9 s cycle; the shared Skeleton pulse is 2 s),
+ *  and the real page cross-fades in over it the moment it is ready.
+ *  Jeerag's chapter data is already on device, so "ready" resolves at
+ *  once; this constant is only the floor that keeps the skeleton from
+ *  flashing past unreadably, and the swap additionally waits until the
+ *  skeleton has painted a frame. Reduced motion skips it entirely. */
+const OPEN_SKELETON_MS = 600
 
 const KIND_ICON: Record<NotebookItemKind, typeof HelpCircle> = {
   question: HelpCircle,
@@ -174,6 +178,12 @@ export function NotebookPanel({
   const [openKey, setOpenKey] = useState<string | null>(null)
   const [openingKey, setOpeningKey] = useState<string | null>(null)
   const openTimer = useRef<number | null>(null)
+  /** Bumped on every open/cancel so a stale paint-wait can never swap. */
+  const openSeq = useRef(0)
+  const fadeTimer = useRef<number | null>(null)
+  /** True inside an opening swap's cross-fade window (shelf → skeleton →
+   *  chapter). Those swaps fade, as Quizrr's do; every other swap slides. */
+  const [swapFade, setSwapFade] = useState(false)
   const reduceMotion = useReducedMotion() ?? false
   const [navDir, setNavDir] = useState<'in' | 'back'>('in')
 
@@ -189,6 +199,16 @@ export function NotebookPanel({
     [groups, sort],
   )
   const opened = openKey ? findNotebook(groups, openKey) : null
+  const openingNb = openingKey ? findNotebook(groups, openingKey) : null
+  /** The skeleton overlay mirrors the notebook being opened — and, while
+   *  it fades out, the chapter that has just arrived underneath it. */
+  const skeletonNb = openingNb ?? opened
+  const openingPagerPages = skeletonNb
+    ? Math.ceil(
+        skeletonNb.items.filter((i) => i.kind === 'question').length /
+          PAGE_SIZE,
+      )
+    : 0
   const currentSort =
     NOTEBOOK_SORTS.find((s) => s.value === sort) ?? NOTEBOOK_SORTS[0]!
 
@@ -201,10 +221,16 @@ export function NotebookPanel({
   )
 
   const cancelOpening = useCallback(() => {
+    openSeq.current += 1
     if (openTimer.current !== null) {
       window.clearTimeout(openTimer.current)
       openTimer.current = null
     }
+    if (fadeTimer.current !== null) {
+      window.clearTimeout(fadeTimer.current)
+      fadeTimer.current = null
+    }
+    setSwapFade(false)
     setOpeningKey(null)
   }, [])
 
@@ -215,14 +241,36 @@ export function NotebookPanel({
       setOpenKey(key)
       return
     }
-    // The opening beat: the chapter first arrives as a skeleton of itself,
-    // holds for a moment, then the real page materialises in over it.
+    // The opening, the way the recording shows it: the skeleton replaces
+    // the shelf at once, pulses while the chapter gets ready, and the real
+    // page cross-fades in over it. The swap waits for BOTH the minimum
+    // beat and the skeleton having actually painted a frame — gated on
+    // readiness, never on the timer alone.
+    const seq = (openSeq.current += 1)
     setOpeningKey(key)
     if (openTimer.current !== null) window.clearTimeout(openTimer.current)
-    openTimer.current = window.setTimeout(() => {
-      openTimer.current = null
+    let painted = false
+    let rested = false
+    const swap = () => {
+      if (openSeq.current !== seq || !painted || !rested) return
+      setSwapFade(true)
       setOpeningKey(null)
       setOpenKey(key)
+      fadeTimer.current = window.setTimeout(() => {
+        fadeTimer.current = null
+        setSwapFade(false)
+      }, 460)
+    }
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        painted = true
+        swap()
+      })
+    })
+    openTimer.current = window.setTimeout(() => {
+      openTimer.current = null
+      rested = true
+      swap()
     }, OPEN_SKELETON_MS)
   }
 
@@ -241,6 +289,7 @@ export function NotebookPanel({
   useEffect(
     () => () => {
       if (openTimer.current !== null) window.clearTimeout(openTimer.current)
+      if (fadeTimer.current !== null) window.clearTimeout(fadeTimer.current)
     },
     [],
   )
@@ -360,51 +409,46 @@ export function NotebookPanel({
           single scrolling content region, so the glass lenses the cards and
           rows moving beneath it. Home ↔ chapter swap happens inside. */}
       <div className="relative min-h-0 flex-1">
-        <AnimatePresence initial={false} mode="wait" custom={navDir}>
+        <AnimatePresence
+          initial={false}
+          mode="wait"
+          custom={{ dir: navDir, fade: Boolean(openingKey) || swapFade }}
+        >
           <motion.div
-            key={
-              openingKey
-                ? 'nb-opening'
-                : opened
-                  ? `nb:${opened.key}`
-                  : `home:${view}`
-            }
+            key={opened ? `nb:${opened.key}` : `home:${view}`}
             data-notebook-view-swap
             className="absolute inset-0 flex min-h-0 flex-col"
-            custom={navDir}
+            custom={{ dir: navDir, fade: Boolean(openingKey) || swapFade }}
             variants={{
-              enter: (dir: string) =>
-                reduceMotion
+              enter: (c: { dir: string; fade: boolean }) =>
+                reduceMotion || c.fade
                   ? { opacity: 0 }
-                  : { opacity: 0, x: dir === 'in' ? 18 : -18 },
+                  : { opacity: 0, x: c.dir === 'in' ? 18 : -18 },
               center: { opacity: 1, x: 0 },
-              exit: (dir: string) =>
+              exit: (c: { dir: string; fade: boolean }) =>
                 reduceMotion
                   ? { opacity: 0, transition: { duration: 0.08 } }
-                  : {
-                      opacity: 0,
-                      x: dir === 'in' ? -12 : 12,
-                      transition: SWAP_OUT,
-                    },
+                  : c.fade
+                    ? {
+                        opacity: 0,
+                        transition: { duration: 0.18, ease: EASE_SHEET },
+                      }
+                    : {
+                        opacity: 0,
+                        x: c.dir === 'in' ? -12 : 12,
+                        transition: SWAP_OUT,
+                      },
             }}
             initial="enter"
             animate="center"
             exit="exit"
-            transition={SWAP_IN}
+            transition={
+              openingKey || swapFade
+                ? { duration: 0.22, ease: EASE_OUT_EXPO }
+                : SWAP_IN
+            }
           >
-            {openingKey ? (
-              <>
-                <FloatingTopBar reduceMotion={reduceMotion}>
-                  <Skeleton className="size-9 shrink-0 rounded-full" />
-                  <div className="min-w-0 flex-1 space-y-1.5">
-                    <Skeleton className="h-3.5 w-40 max-w-full" />
-                    <Skeleton className="h-2.5 w-24 max-w-full" />
-                  </div>
-                  <Skeleton className="size-9 shrink-0 rounded-full" />
-                </FloatingTopBar>
-                <ChapterSkeleton />
-              </>
-            ) : opened ? (
+            {opened ? (
               <ChapterNotebookView
                 notebook={opened}
                 status={status}
@@ -512,6 +556,43 @@ export function NotebookPanel({
             )}
           </motion.div>
         </AnimatePresence>
+
+        {/* The opening skeleton is a veil, not a view: it fades in over
+            the shelf the instant a card is tapped (the shelf itself never
+            leaves), holds while the chapter gets ready, then lifts —
+            cross-fading away over the arrived chapter, whose own swap
+            happens underneath it. This is the shape of the Quizrr
+            recording: skeleton as a loading state, content materialising
+            through it, never a staged slide. */}
+        {openingKey || swapFade ? (
+          <motion.div
+            aria-hidden="true"
+            data-notebook-opening-veil
+            className="pointer-events-none absolute inset-0 z-20 flex min-h-0 flex-col bg-background"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: openingKey ? 1 : 0 }}
+            transition={{
+              duration: openingKey ? 0.12 : 0.28,
+              ease: EASE_OUT_EXPO,
+            }}
+          >
+            <FloatingTopBar reduceMotion={reduceMotion}>
+              <Skeleton className="size-9 shrink-0 rounded-full" />
+              <div className="min-w-0 flex-1 space-y-1.5">
+                <Skeleton className="h-3.5 w-40 max-w-full" />
+                <Skeleton className="h-2.5 w-24 max-w-full" />
+              </div>
+              <Skeleton className="size-9 shrink-0 rounded-full" />
+            </FloatingTopBar>
+            <ChapterSkeleton
+              pagerPages={
+                openingPagerPages > 1
+                  ? pageWindow(1, openingPagerPages).length
+                  : 0
+              }
+            />
+          </motion.div>
+        ) : null}
       </div>
     </motion.section>
   )
@@ -1123,7 +1204,7 @@ function ChapterNotebookView({
  *  EXACTLY (stats card with ring + legend, filter chips, settings row,
  *  question rows, page pills) so when the real page materialises over it,
  *  nothing jumps. The top bar skeleton is rendered by the caller. */
-function ChapterSkeleton() {
+function ChapterSkeleton({ pagerPages = 0 }: { pagerPages?: number }) {
   return (
     <div
       className="nb-content-scroll min-h-0 flex-1 overflow-hidden px-4 sm:px-6"
@@ -1171,6 +1252,15 @@ function ChapterSkeleton() {
             </li>
           ))}
         </ul>
+        {pagerPages > 0 ? (
+          <div className="flex items-center justify-center gap-1.5">
+            <Skeleton className="h-11 w-20 shrink-0 rounded-xl" />
+            {Array.from({ length: pagerPages }, (_, i) => (
+              <Skeleton key={i} className="size-11 shrink-0 rounded-xl" />
+            ))}
+            <Skeleton className="h-11 w-20 shrink-0 rounded-xl" />
+          </div>
+        ) : null}
       </div>
     </div>
   )
