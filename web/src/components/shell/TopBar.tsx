@@ -96,7 +96,7 @@ export function TopBar({
     <header className="flex h-[52px] flex-none items-center gap-1 border-b border-border bg-panel px-2 sm:gap-1.5 sm:px-4 [&_button]:min-h-11 [&_button]:min-w-11">
       <div className="flex items-center gap-2.5">
         <img src="/icons/icon.svg" alt="" className="size-7 rounded-md" />
-        <span className="text-ui font-semibold tracking-tight">
+        <span className="hidden text-ui font-semibold tracking-tight sm:inline">
           jeerag
         </span>
       </div>
@@ -200,6 +200,7 @@ export function TopBar({
           notebookCount={notebookCount}
           onOpenStats={onOpenStats}
           onOpenConceptSheet={onOpenConceptSheet}
+          onOpenSettings={onOpenSettings}
         />
       </Suspense>
 
@@ -245,12 +246,14 @@ export function TopBar({
 
       <ThemeToggle />
 
+      {/* Below sm the gear folds into the More menu (bar space); from sm up
+          it keeps its own button. */}
       <Button
         variant="ghost"
         size="icon-sm"
         onClick={onOpenSettings}
         aria-label="Settings"
-        className="text-ink-2"
+        className="hidden text-ink-2 sm:inline-flex"
       >
         <Settings />
       </Button>

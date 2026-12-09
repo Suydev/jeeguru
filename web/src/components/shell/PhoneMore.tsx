@@ -1,4 +1,4 @@
-import { BarChart3, BookMarked, History, Layers, Moon, MoreHorizontal, NotebookText, Sun } from 'lucide-react'
+import { BarChart3, BookMarked, History, Layers, Moon, MoreHorizontal, NotebookText, Settings, Sun } from 'lucide-react'
 import { useTheme } from 'next-themes'
 
 import { Button } from '@/components/ui/button'
@@ -17,6 +17,7 @@ export interface PhoneMoreProps {
   notebookCount?: number
   onOpenStats: () => void
   onOpenConceptSheet: () => void
+  onOpenSettings?: () => void
 }
 
 /**
@@ -33,6 +34,7 @@ export default function PhoneMore({
   notebookCount,
   onOpenStats,
   onOpenConceptSheet,
+  onOpenSettings,
 }: PhoneMoreProps) {
   const { theme, setTheme } = useTheme()
   const light = theme === 'light'
@@ -78,6 +80,12 @@ export default function PhoneMore({
           <BookMarked />
           Concept sheet
         </DropdownMenuItem>
+        {onOpenSettings ? (
+          <DropdownMenuItem onClick={onOpenSettings} className="sm:hidden">
+            <Settings />
+            Settings
+          </DropdownMenuItem>
+        ) : null}
         <DropdownMenuItem onClick={() => setTheme(light ? 'dark' : 'light')}>
           {light ? <Moon /> : <Sun />}
           {light ? 'Switch to dark theme' : 'Switch to light theme'}

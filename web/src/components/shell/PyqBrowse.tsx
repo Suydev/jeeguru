@@ -99,13 +99,13 @@ function Chip({
       aria-pressed={active}
       onClick={onClick}
       className={cn(
-        'h-8 flex-none rounded-full border px-3 text-ui transition-colors duration-state',
+        'h-8 max-w-full flex-none rounded-full border px-3 text-ui transition-colors duration-state',
         active
           ? 'border-highlight bg-highlight font-medium text-on-highlight'
           : 'border-border bg-panel text-ink-2 hover:border-border-strong hover:text-foreground',
       )}
     >
-      {children}
+      <span className="block truncate">{children}</span>
     </button>
   )
 }
@@ -378,7 +378,7 @@ export default function PyqBrowse({
 
   const matchLine = (label?: string) => (
     <div className="flex flex-wrap items-center gap-2">
-      <p className="flex-1 text-ui text-ink-2" aria-live="polite">
+      <p className="flex-1 text-ui text-ink-2 max-sm:basis-full" aria-live="polite">
         {matchCount === null
           ? 'Counting questions…'
           : `${nf.format(matchCount)} question${matchCount === 1 ? '' : 's'} match${label ? ` · ${label}` : ''}`}
@@ -602,9 +602,9 @@ export default function PyqBrowse({
             <button
               type="button"
               onClick={() => setView((v) => (v.kind === 'set' ? { ...v, filters: { ...v.filters, topic: undefined } } : v))}
-              className="inline-flex h-8 items-center gap-1 rounded-full border border-highlight bg-highlight/10 px-3 text-ui text-highlight"
+              className="inline-flex h-8 max-w-full items-center gap-1 rounded-full border border-highlight bg-highlight/10 px-3 text-ui text-highlight"
             >
-              Topic: {view.filters.topic} <X className="size-3.5" /> clear
+              <span className="truncate">Topic: {view.filters.topic}</span> <X className="size-3.5 flex-none" /> clear
             </button>
           )}
           {topicChips.length > 0 && (
