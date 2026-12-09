@@ -109,6 +109,12 @@ export interface ComposerProps {
   /** #40 — search corpus figures for the drafted question. */
   onFindFigures?: () => void
   inputRef?: RefObject<HTMLTextAreaElement | null>
+  /**
+   * The latest finished answer found no matching passages. The footer
+   * then drops its grounding claim — the app never claims a grounding
+   * the last answer does not have.
+   */
+  noMatch?: boolean
   /** Images staged for this question (data URLs, device-downscaled). */
   attachments: string[]
   /** Files picked, dropped or pasted — the parent downscales + stages. */
@@ -156,6 +162,7 @@ export function Composer({
   onStop,
   onFindFigures,
   inputRef,
+  noMatch,
   attachments,
   onAddImages,
   onRemoveAttachment,
@@ -381,11 +388,14 @@ export function Composer({
         </div>
         <p className="mt-2 hidden text-center text-meta text-ink-3 sm:block">
           Enter to send · Shift+Enter for a new line · Ctrl+K for commands —
-          grounded in the available sources. Always check the cited
-          scan.
+          {noMatch
+            ? 'the last answer found no matching passages in your notes, so it is not grounded in them.'
+            : 'grounded in the available sources. Always check the cited scan.'}
         </p>
         <p className="mt-2 text-center text-meta text-ink-3 sm:hidden">
-          Grounded in the available sources. Always check the cited scan.
+          {noMatch
+            ? 'No matching passages in your notes for the last answer — it is not grounded in them.'
+            : 'Grounded in the available sources. Always check the cited scan.'}
         </p>
       </div>
     </div>

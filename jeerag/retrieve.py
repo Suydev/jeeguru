@@ -153,6 +153,58 @@ def sanitize_query(q: str, operator: str = "AND") -> str:
     )
 
 
+# LaTeX command names and exam-framing words carry no topic signal. A
+# pasted paper question ("Match List I with List II", $\oint \vec B...$,
+# "Options: (A) A-IV, B-III...") must reduce to the concepts it is about
+# before a notes search can match it; its literal token set is mostly
+# typesetting (oint, varepsilon_o, frac) and option encodings.
+_LATEX_NOISE = frozenset({
+    "oint", "vec", "overrightarrow", "overline", "underline", "frac",
+    "dfrac", "tfrac", "mu", "epsilon", "varepsilon", "phi", "theta",
+    "vartheta", "alpha", "beta", "gamma", "delta", "lambda", "omega",
+    "sigma", "rho", "eta", "zeta", "tau", "chi", "psi", "xi", "nu",
+    "kappa", "infty", "partial", "nabla", "times", "cdot", "ldots",
+    "cdots", "pm", "mp", "leq", "geq", "neq", "approx", "equiv",
+    "propto", "rightarrow", "leftarrow", "leftrightarrow", "text",
+    "mathrm", "mathbf", "mathit", "mathbb", "mathcal", "left", "right",
+    "begin", "end", "quad", "qquad", "displaystyle", "limits", "sum",
+    "int", "prod", "sqrt", "sin", "cos", "tan", "log", "ln", "exp",
+    "min", "max", "det", "deg",
+})
+_FRAMING_TERMS = frozenset({
+    "match", "list", "choose", "correct", "answer", "answers", "option",
+    "options", "given",
+    "below", "following", "statement", "statements", "column", "columns",
+    "respectively", "assertion", "reason", "passage", "based", "mark",
+    "marks",
+})
+_ROMAN_TERMS = frozenset({
+    "i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x",
+})
+_OPTION_CODE_RE = re.compile(r"^[a-d]-(?:i|ii|iii|iv|v)$")
+
+
+def distilled_query(question: str) -> str:
+    """The searchable topic terms inside a formula-heavy pasted question.
+
+    Strips LaTeX commands and subscript tokens (``mu_o``, ``phi_e``),
+    option encodings (A-IV, B-III) and exam framing, keeping the concept
+    words a notes search can match. This is the RETRY query only: it is
+    consulted when the literal question retrieved nothing the relevance
+    floor would grade, so a "no matches" verdict is earned against the
+    distilled terms too — never the primary query.
+    """
+    text = re.sub(r"\\[a-zA-Z]+", " ", question or "")
+    terms = []
+    for term in _query_terms(text):
+        if ("_" in term or term.isdigit() or len(term) < 3
+                or term in _LATEX_NOISE or term in _FRAMING_TERMS
+                or term in _ROMAN_TERMS or _OPTION_CODE_RE.match(term)):
+            continue
+        terms.append(term)
+    return " ".join(terms[:14])
+
+
 def search(question: str, k: int | None = None, kind: str | None = None):
     cfg = config.load()
     k = k or cfg["top_k"]
@@ -331,26 +383,56 @@ def _metadata_terms(hit) -> set[str]:
     return _lexical_terms(f"{hit.get('file', '')} {hit.get('topic', '')}")
 
 
-def _min_term_span(text: str, terms: set[str]) -> int | None:
-    """Smallest token window containing the query terms, or None."""
+def _min_term_span(text: str, terms: set[str],
+                   need: int | None = None) -> int | None:
+    """Smallest token window containing the query terms, or None.
+
+    ``need`` (default: every term) asks instead for the smallest window
+    covering at least that many DISTINCT terms. Topical contact is about
+    a compact cluster of the query's terms occurring together, not about
+    every overlapping term fitting inside one window: on a full page
+    about Maxwell's equations the terms "maxwell", "equations" and
+    "laws" are all present and on-topic yet sit ~40 tokens apart at
+    their closest joint span, so the all-terms window graded the single
+    best page in the corpus as no contact at all.
+    """
     if not terms:
         return None
+    if need is None or need >= len(terms):
+        need = len(terms)
     positions = {term: [] for term in terms}
     tokens = [term.casefold() for term in _TOKEN_RE.findall(text or "")]
     for i, token in enumerate(tokens):
         if token in positions:
             positions[token].append(i)
-    if any(not found for found in positions.values()):
+    if sum(1 for found in positions.values() if found) < need:
         return None
-    first_term = next(iter(terms))
+    if need == len(terms):
+        first_term = next(iter(terms))
+        best = None
+        for pos in positions[first_term]:
+            lo = hi = pos
+            for term_positions in positions.values():
+                nearest = min(term_positions, key=lambda p: abs(p - pos))
+                lo, hi = min(lo, nearest), max(hi, nearest)
+            span = hi - lo + 1
+            best = span if best is None else min(best, span)
+        return best
+    events = sorted(
+        (pos, term) for term, found in positions.items() for pos in found)
+    counts: dict[str, int] = {}
     best = None
-    for pos in positions[first_term]:
-        lo = hi = pos
-        for term_positions in positions.values():
-            nearest = min(term_positions, key=lambda p: abs(p - pos))
-            lo, hi = min(lo, nearest), max(hi, nearest)
-        span = hi - lo + 1
-        best = span if best is None else min(best, span)
+    left = 0
+    for right, (rpos, rterm) in enumerate(events):
+        counts[rterm] = counts.get(rterm, 0) + 1
+        while len(counts) >= need:
+            span = rpos - events[left][0] + 1
+            best = span if best is None else min(best, span)
+            lterm = events[left][1]
+            counts[lterm] -= 1
+            if counts[lterm] == 0:
+                del counts[lterm]
+            left += 1
     return best
 
 
@@ -376,7 +458,12 @@ def _has_topical_contact(hit, query_terms: set[str], overlap_terms: set[str]) ->
             1 for token in _TOKEN_RE.findall(hit.get("text", ""))
             if token.casefold() == term
         ) >= 2
-    span = _min_term_span(hit.get("text", ""), set(overlap_terms))
+    # A compact PAIR of the overlapping terms is the contact signal (the
+    # phrase-anchor search grades its own pairs the same way). Requiring
+    # the whole overlap set inside one window made contact *harder* the
+    # more on-topic vocabulary a page carried.
+    span = _min_term_span(hit.get("text", ""), set(overlap_terms),
+                          need=min(2, len(overlap_terms)))
     return span is not None and span <= 6
 
 

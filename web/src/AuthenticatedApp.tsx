@@ -935,6 +935,18 @@ function Shell() {
   const anyRunning = exchanges.some(
     (e) => e.phase === 'running' || e.regenerating,
   )
+  // Grounding honesty: when the latest finished answer found no
+  // matching passages (the same state its header badges as "No
+  // matches"), the composer footer must not keep claiming the answers
+  // are grounded in the sources.
+  const lastExchange = exchanges[exchanges.length - 1]
+  const lastAnswerNoMatch = Boolean(
+    lastExchange?.ctx &&
+      lastExchange.phase === 'done' &&
+      lastExchange.ctx.passages.length === 0 &&
+      (lastExchange.ctx.evidence?.label === 'EMPTY' ||
+        lastExchange.ctx.evidence?.label === 'IRRELEVANT'),
+  )
 
   // One quiet line after an automatic update swapped the build —
   // shown once, nothing to act on.
@@ -1397,6 +1409,7 @@ function Shell() {
             openPalette()
           }}
           inputRef={composerRef}
+          noMatch={lastAnswerNoMatch}
           attachments={attachments}
           onAddImages={(files) => void addImages(files)}
           onRemoveAttachment={(index) =>

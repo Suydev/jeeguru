@@ -673,6 +673,17 @@ def _effective_question(question: str, history, cfg: dict,
     prev_q, prev_a = _last_exchange(history)
     if not prev_q:
         return question, False
+    # A long message is a self-contained ask — a pasted paper question
+    # or a full problem statement — never a context-dependent fragment,
+    # however many of its words the conversation has already seen. When
+    # a student re-pasted the same Maxwell match question after an
+    # Adaptive answer, the dependence check below saw zero novel terms
+    # and the rewrite collapsed the whole question to its first line
+    # ("Match List I with List II"); planning, retrieval and grading
+    # then ran on that fragment and returned zero passages for a topic
+    # the notes cover directly.
+    if len(question.strip()) >= 240:
+        return question, False
     dependent = _followup_dependent(question, prev_q, prev_a)
     lane_ok = bool(cfg.get("_byo"))
     if not lane_ok:
@@ -694,7 +705,15 @@ def _effective_question(question: str, history, cfg: dict,
             if rewritten and len(rewritten) <= 700:
                 if rewritten.lower() == question.strip().lower():
                     return question, False  # model: new topic, verbatim
-                return rewritten, True
+                # A rewrite that drops most of the message's own content
+                # terms has not resolved a follow-up; it has gutted the
+                # question. Reject it and let the deterministic path
+                # below decide — it never shrinks the student's words.
+                own = _content_terms(question)
+                if own and len(_content_terms(rewritten) & own) < 0.5 * len(own):
+                    pass
+                else:
+                    return rewritten, True
         except Exception:
             pass  # lane hiccup: fall through to the deterministic path
     if dependent:
@@ -820,6 +839,53 @@ def _merge_browser_web(res: dict, body: dict) -> dict:
     return res
 
 
+def _distilled_retry(res: dict, effective: str, cfg: dict, kind) -> dict:
+    """One more retrieval, on distilled topic terms, before "no matches".
+
+    Fires only when the primary path graded the notes as not covering
+    the question AND kept zero passages. A formula-heavy pasted PYQ is
+    mostly typesetting to a keyword index; its distilled terms ("gauss
+    law electricity magnetism faraday ampere maxwell") are what the
+    notes actually contain. The retry is graded by the same floor and
+    the same coverage verdict as the primary search — it can only turn
+    an earned "covered" into evidence, never manufacture one. When it
+    also fails, the original result stands untouched and "no matches"
+    is honest: it was tried against the question AND its topic terms.
+    """
+    if not res.get("not_covered") or res.get("passages"):
+        return res
+    distilled = retrieve.distilled_query(effective)
+    if not distilled or distilled == (effective or "").strip():
+        return res
+    try:
+        hits = retrieve.search(distilled,
+                               k=max(1, int(cfg.get("top_k", 200))),
+                               kind=kind)
+    except Exception:
+        return res
+    kept = retrieve.relevance_floor_hits(distilled, hits, cfg)
+    verdict = retrieve.no_coverage_verdict(distilled, kept, cfg)
+    if verdict["not_covered"] or not kept:
+        return res
+    res = dict(res)
+    passages, diagrams, admission = _admit(
+        kept, retrieve.diagrams_for(kept), cfg)
+    res["passages"] = passages
+    res["diagrams"] = diagrams
+    res["admission"] = admission
+    res["coverage"] = verdict
+    res["not_covered"] = False
+    res["notes_covered"] = True
+    res["distilled_retry"] = distilled
+    res["method"] = (res.get("method") or "") + "+distilled_retry"
+    evidence = dict(res.get("evidence") or {})
+    if evidence.get("label") in ("EMPTY", "IRRELEVANT", "UNASSESSED", None):
+        evidence["pre_retry_label"] = evidence.get("label")
+        evidence["label"] = "RELEVANT"
+    res["evidence"] = evidence
+    return res
+
+
 def answer_retrieval(question: str, cfg: dict, body: dict, on_progress=None,
                      on_event=None) -> dict:
     """One evidence set for the UI AND answer prompt; no second retrieval pass.
@@ -880,6 +946,7 @@ def answer_retrieval(question: str, cfg: dict, body: dict, on_progress=None,
             # notes are silent. ``not_covered`` remains as honest metadata.
             agent_res["not_covered"] = coverage["not_covered"]
             agent_res["notes_covered"] = not coverage["not_covered"]
+            agent_res = _distilled_retry(agent_res, effective, cfg, kind)
             agent_res["elapsed_ms"] = round((time.monotonic() - started) * 1000)
             _metrics_inc("retrieval_latency_ms", agent_res["elapsed_ms"])
             return _merge_browser_web(agent_res, body)
@@ -944,6 +1011,7 @@ def answer_retrieval(question: str, cfg: dict, body: dict, on_progress=None,
             evidence["label"] = "EMPTY"
         result["evidence"] = evidence
         result["suppressed_passages"] = suppressed
+    result = _distilled_retry(result, effective, cfg, kind)
     result["elapsed_ms"] = round((time.monotonic() - started) * 1000)
     _metrics_inc("retrieval_latency_ms", result["elapsed_ms"])
     return _merge_browser_web(result, body)
