@@ -385,6 +385,11 @@ class LineariseMathsTests(unittest.TestCase):
         # the potassium guard: $K_4[Fe(CN)_6]$ never says kelvin
         out = linearise(r"The compound $K_4[Fe(CN)_6]$ is a salt")
         self.assertNotIn("kelvin", out)
+        # a unit split from its number by a span edge still converts
+        # (never-variable units only), while a formula's N keeps its N
+        out = linearise(r"the energy is $-13.6$ eV and $(6-3N)$ stays")
+        self.assertIn("13.6 electron volts", out)
+        self.assertIn("6 - 3 N", out)
         # the secant keeps its name when it is really the function
         out = linearise(r"$\sec\theta = 2$ and the time is $100 sec$.")
         self.assertIn("secant theta", out)

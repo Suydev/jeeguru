@@ -1405,6 +1405,17 @@ _PROSE_DIGIT_UNITS = [
     (re.compile(r"(\d+(?:\.\d+)?)\s*gm\b"), "gram", "grams"),
 ]
 
+# multi-letter units that are never variables: safe to apply even
+# after maths spans are restored, for the split-span shape where the
+# number sat in its own span and the unit waited in prose
+# ("$-13.6$ eV", "$100$ mL")
+_POST_RESTORE_UNITS = [
+    (re.compile(r"(\d+(?:\.\d+)?)\s*kWh\b"),
+     "kilowatt hour", "kilowatt hours"),
+    (re.compile(r"(\d+(?:\.\d+)?)\s*(?:mL|ml)\b"),
+     "millilitre", "millilitres"),
+]
+
 _EV_WORDS = {"eV": ("electron volt", "electron volts"),
              "keV": ("kilo-electron volt", "kilo-electron volts"),
              "MeV": ("mega-electron volt", "mega-electron volts"),
@@ -1519,6 +1530,14 @@ def linearise(md: str, max_chars: int = MAX_SPEECH_CHARS) -> str:
         # prose unit read in full — the prose pass runs once more
         for rx, words in _PROSE_UNITS:
             text = rx.sub(lambda m: f"{m.group(1)} {words}", text)
+        # and the never-variable units follow the number across the
+        # span edge ("$-13.6$ eV"); single letters stay protected
+        text = re.sub(r"(\d+(?:\.\d+)?)\s*(keV|MeV|GeV|eV)\b",
+                      _ev_repl, text)
+        text = re.sub(r"(\d+(?:\.\d+)?)\s*mm\s?Hg\b",
+                      r"\1 millimetres of mercury", text)
+        for rx, singular, plural in _POST_RESTORE_UNITS:
+            text = rx.sub(_digit_unit(singular, plural), text)
     # markdown structure
     text = re.sub(r"!\[([^\]]*)\]\([^)]*\)", r"\1", text)          # images → alt
     text = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", text)           # links → text
