@@ -96,11 +96,15 @@ def contextualize_index(limit: int | None = None,
     """)
     con.commit()
 
-    # Find chunks without context yet
+    # Find chunks without context yet. Contexts are stored per chunk
+    # (chunk_index = the chunk's rowid), so the join must match the chunk,
+    # not just its page — joining on (file, page) alone hid every other
+    # chunk on a page once the first one had a context.
     rows = con.execute("""
         SELECT c.rowid, c.file, c.page, c.text, c.topic, c.subject
         FROM chunks c
         LEFT JOIN contexts x ON x.file=c.file AND x.page=c.page
+            AND x.chunk_index=c.rowid
         WHERE x.context IS NULL
         ORDER BY c.file, c.page
     """).fetchall()
@@ -147,20 +151,32 @@ def search_with_context(question: str, k: int = 8, kind: str | None = None,
         con.close()
         return retrieve.search(question, k=k, kind=kind)
 
-    # First get candidate chunks via plain BM25 (wider pool for re-scoring)
+    # First get candidate chunks via plain BM25 (wider pool for re-scoring):
+    # the strict pass first, then the OR recall pass, exactly like
+    # retrieve.search — a query whose terms are split across chunks must
+    # still produce candidates for the context re-rank. The context join
+    # is per chunk (chunk_index = chunk rowid): joining on (file, page)
+    # alone duplicated every chunk once per context on its page.
     from .retrieve import sanitize_query
-    q = sanitize_query(question)
     kind_clause = " AND f.kind = ?" if kind else ""
     kind_params = ([kind] if kind else [])
-    try:
-        cand_rows = con.execute(
+
+    def _candidates(operator: str):
+        return con.execute(
             f"""SELECT c.rowid, c.text, c.topic, c.subject, c.file, c.page,
-                       c.score, x.context
+                       bm25(chunks) AS score, x.context
                 FROM chunks c JOIN files f ON c.file = f.file
                 LEFT JOIN contexts x ON x.file=c.file AND x.page=c.page
+                    AND x.chunk_index=c.rowid
                 WHERE chunks MATCH ?{kind_clause}
-                ORDER BY c.score LIMIT ?""",
-            (q, *kind_params, max(k * 4, 40))).fetchall()
+                ORDER BY score LIMIT ?""",
+            (sanitize_query(question, operator=operator),
+             *kind_params, max(k * 4, 40))).fetchall()
+
+    try:
+        cand_rows = _candidates("AND")
+        if not cand_rows:
+            cand_rows = _candidates("OR")
     except sqlite3.OperationalError:
         con.close()
         return retrieve.search(question, k=k, kind=kind)
