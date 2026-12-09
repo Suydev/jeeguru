@@ -76,7 +76,7 @@ export function LandingPage() {
             </a>
           </div>
           <p className="text-meta text-ink-3">
-            A name and a password is all it takes. Your chats and Doubt Deck follow you
+            An email and a password is all it takes. Your chats and Doubt Deck follow you
             to any device.
           </p>
         </section>

@@ -259,7 +259,7 @@ class OpenAIResponsesProvider(LLMProvider):
         try:
             obj = json.loads(data)
         except json.JSONDecodeError:
-            yield data.strip()
-            return
+            raise LLMProviderError(
+                f"non-JSON response body: {data.strip()[:200]}")
         for text in texts_from_output(obj):
             yield text

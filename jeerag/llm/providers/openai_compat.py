@@ -317,8 +317,12 @@ class OpenAICompatibleProvider(LLMProvider):
                                     yielded_any = True
                                     yield delta
                         elif data:
-                            yielded_any = True
-                            yield data
+                            # A non-JSON body is a provider fault (e.g. a
+                            # gateway error page), never answer text: raise
+                            # so the student gets the honest error state
+                            # instead of raw fault text as the "answer".
+                            raise LLMProviderError(
+                                f"non-JSON response body: {data[:200]}")
                     if clean_done:
                         return
                     last_err = last_err or LLMProviderError('stream ended without content')
@@ -361,8 +365,8 @@ class OpenAICompatibleProvider(LLMProvider):
                 try:
                     obj = json.loads(data)
                 except json.JSONDecodeError:
-                    yield data.strip()
-                    return
+                    raise LLMProviderError(
+                        f"non-JSON response body: {data.strip()[:200]}")
                 for ch in obj.get("choices") or []:
                     delta = (
                         (ch.get("delta") or {}).get("content")

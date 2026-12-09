@@ -262,8 +262,8 @@ class AnthropicProvider(LLMProvider):
             try:
                 obj = json.loads(data)
             except json.JSONDecodeError:
-                yield data.strip()
-                return
+                raise LLMProviderError(
+                    f"non-JSON response body: {data.strip()[:200]}")
             content = obj.get("content", [])
             if isinstance(content, list):
                 for block in content:

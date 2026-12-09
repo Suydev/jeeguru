@@ -39,6 +39,19 @@ export interface DailyChallengeRecord {
   xp: number
   elapsedMs: number
   qids: string[]
+  /** Questions whose answer was actually checked in this sitting.
+   * Optional: records saved before this field existed keep their old
+   * meaning via attemptedOf(). A sitting with 0 checked answers is not
+   * a completed day — it must not feed the streak, badges or the grid. */
+  attempted?: number
+}
+
+/** Questions the student actually checked in a sitting. Legacy records
+ * have no `attempted` field; they keep counting as full sittings. */
+export function attemptedOf(r: DailyChallengeRecord): number {
+  return typeof r.attempted === 'number' && Number.isFinite(r.attempted)
+    ? r.attempted
+    : r.total
 }
 
 interface Envelope { version: 1; records: DailyChallengeRecord[] }
@@ -104,6 +117,7 @@ function validRecord(x: unknown): x is DailyChallengeRecord {
   const r = x as Record<string, unknown>
   return typeof r.date === 'string' && typeof r.completedAt === 'string'
     && ['correct','total','score','maxScore','xp','elapsedMs'].every(k => typeof r[k] === 'number' && Number.isFinite(r[k]))
+    && (r.attempted === undefined || (typeof r.attempted === 'number' && Number.isFinite(r.attempted)))
     && Array.isArray(r.qids) && r.qids.every(q => typeof q === 'string')
 }
 
@@ -184,7 +198,7 @@ export function streakFor(records: DailyChallengeRecord[], throughDay: string): 
 
 export interface Badge { id: string; name: string; earned: boolean }
 export function badgesFor(records: DailyChallengeRecord[]): Badge[] {
-  const completed = records.filter(r => r.total > 0)
+  const completed = records.filter(r => attemptedOf(r) > 0)
   const bestStreak = completed.reduce((best, r) => Math.max(best, streakFor(completed, r.date)), 0)
   const totalCorrect = completed.reduce((n, r) => n + r.correct, 0)
   const definitions: [string, string, boolean][] = [

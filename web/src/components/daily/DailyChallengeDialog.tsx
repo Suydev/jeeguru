@@ -150,7 +150,7 @@ export function DailyChallengeDialog({ open, onOpenChange }: { open: boolean; on
     }
     const attemptDay = isoDay(new Date())
     const award = xpAward(challenge.date, attemptDay, correct)
-    const record = saveDailyRecord({ date: challenge.date, completedAt: new Date().toISOString(), correct, total: DAILY_QUESTION_COUNT, score, maxScore, xp: award.xp, elapsedMs, qids: challenge.qids })
+    const record = saveDailyRecord({ date: challenge.date, completedAt: new Date().toISOString(), correct, total: DAILY_QUESTION_COUNT, score, maxScore, xp: award.xp, elapsedMs, qids: challenge.qids, attempted: Object.keys(checkedMap).length })
     void flushAttemptSync()
     setRecords(listDailyRecords())
     setPhase('result')
@@ -220,7 +220,7 @@ export function DailyChallengeDialog({ open, onOpenChange }: { open: boolean; on
         <div className="flex justify-between gap-2"><Button variant="outline" disabled={index === 0} onClick={() => setIndex((i) => i - 1)}>Previous</Button><div className="flex gap-2"><Button variant="outline" onClick={finish}>End challenge</Button>{!currentChecked ? <Button disabled={!answer.trim()} onClick={check}>Check answer</Button> : index < 19 ? <Button onClick={() => setIndex((i) => i + 1)}>Next</Button> : <Button onClick={finish}>Finish challenge</Button>}</div></div>
       </div>}
 
-      {phase === 'result' && latest && <div className="space-y-5 text-center"><Award className="mx-auto size-10 text-highlight" /><div><h2 className="font-serif text-2xl font-semibold">Challenge complete</h2><p className="mt-1 text-ui text-ink-2">{latest.correct}/20 correct · {latest.score}/{latest.maxScore} marks</p><strong data-testid="xp-earned" className="mt-3 block font-mono text-3xl text-highlight">+{latest.xp} XP</strong><p className="text-meta text-ink-3">{xpAward(today, isoDay(latest.completedAt), latest.correct).note}</p></div><div className="grid grid-cols-2 gap-2"><Stat icon={<Award className="size-4" />} value={`${summary.xp}`} label="total XP" /><Stat icon={<Flame className="size-4" />} value={`${summary.streak.current}`} label="day streak" /></div><Grid records={records} today={today} />
+      {phase === 'result' && latest && <div className="space-y-5 text-center"><Award className="mx-auto size-10 text-highlight" /><div><h2 className="font-serif text-2xl font-semibold">{(latest.attempted ?? latest.total) === 0 ? 'Challenge ended' : 'Challenge complete'}</h2><p className="mt-1 text-ui text-ink-2">{latest.correct}/20 correct · {latest.score}/{latest.maxScore} marks</p>{(latest.attempted ?? latest.total) === 0 && <p className="mt-1 text-ui text-ink-2">No answers were checked, so today does not count toward your streak.</p>}<strong data-testid="xp-earned" className="mt-3 block font-mono text-3xl text-highlight">+{latest.xp} XP</strong><p className="text-meta text-ink-3">{xpAward(today, isoDay(latest.completedAt), latest.correct).note}</p></div><div className="grid grid-cols-2 gap-2"><Stat icon={<Award className="size-4" />} value={`${summary.xp}`} label="total XP" /><Stat icon={<Flame className="size-4" />} value={`${summary.streak.current}`} label="day streak" /></div><Grid records={records} today={today} />
         <section aria-label="Question review" className="space-y-2 text-left">
           <h3 className="text-ui font-semibold">Review — every question, with its solution</h3>
           {questions.map((qq, i) => { const done = checkedMap[qq.qid]; return <div key={qq.qid} className="rounded-lg border border-border bg-panel p-3">

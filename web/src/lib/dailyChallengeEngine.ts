@@ -17,6 +17,7 @@ import {
   DAILY_QUESTION_COUNT,
   EXAM_DATE,
   FULL_XP,
+  attemptedOf,
   type DailyChallengeRecord,
 } from './dailyChallenge.ts'
 
@@ -107,7 +108,7 @@ export interface StreakState {
  * neither silently breaks a real streak nor silently keeps a dead one.
  */
 export function streakState(records: DailyChallengeRecord[], throughDay: string): StreakState {
-  const days = new Set(records.filter((r) => r.total > 0).map((r) => r.date))
+  const days = new Set(records.filter((r) => attemptedOf(r) > 0).map((r) => r.date))
   const todayDone = days.has(throughDay)
 
   let cursor = todayDone ? throughDay : addDays(throughDay, -1)
@@ -147,7 +148,7 @@ export interface BadgeDefinition {
  * for an unfinished sitting.
  */
 export function badgeLedger(records: DailyChallengeRecord[]): BadgeDefinition[] {
-  const done = records.filter((r) => r.total > 0).slice().sort((a, b) => a.date.localeCompare(b.date))
+  const done = records.filter((r) => attemptedOf(r) > 0).slice().sort((a, b) => a.date.localeCompare(b.date))
 
   const specs: { id: string; name: string; requirement: string; met: (history: DailyChallengeRecord[], latest: DailyChallengeRecord) => boolean }[] = [
     { id: 'first-challenge', name: 'First challenge', requirement: 'Finish one daily challenge', met: (h) => h.length >= 1 },
@@ -198,7 +199,7 @@ export function activityGrid(
   firstDay?: string,
   examDay: string = EXAM_DATE,
 ): ActivityCell[] {
-  const byDate = new Map(records.filter((r) => r.total > 0).map((r) => [r.date, r]))
+  const byDate = new Map(records.filter((r) => attemptedOf(r) > 0).map((r) => [r.date, r]))
   const earliest = records.reduce<string | null>(
     (min, r) => (min === null || r.date < min ? r.date : min),
     null,
@@ -244,7 +245,7 @@ export function dailySummary(
     streak: streakState(records, today),
     xp: totalXp(records),
     badges: badgeLedger(records),
-    completedToday: records.some((r) => r.date === today && r.total > 0),
+    completedToday: records.some((r) => r.date === today && attemptedOf(r) > 0),
     grid: activityGrid(records, today, undefined, examDay),
   }
 }

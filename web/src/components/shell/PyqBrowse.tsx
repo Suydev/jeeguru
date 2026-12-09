@@ -491,7 +491,7 @@ export default function PyqBrowse({
                   >
                     <span className="flex-1 text-body font-semibold">{y.year}</span>
                     <span className="text-meta text-ink-3">
-                      {papersOfYear(y.year).length > 0 && `${papersOfYear(y.year).length} papers · `}
+                      {papersOfYear(y.year).length > 0 && `${papersOfYear(y.year).length} ${papersOfYear(y.year).length === 1 ? 'paper' : 'papers'} · `}
                       {nf.format(y.count)} questions
                     </span>
                     <ChevronRight className="size-4 text-ink-3" />

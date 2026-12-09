@@ -91,8 +91,8 @@ export function PastChatsSheet({
           <SheetTitle>Past chats</SheetTitle>
           <SheetDescription>
             {chats.length === 0
-              ? 'Kept on this device only.'
-              : `${chats.length} ${chats.length === 1 ? 'chat' : 'chats'} on this device.`}
+              ? 'Saved to your account, and kept on this device too.'
+              : `${chats.length} ${chats.length === 1 ? 'chat' : 'chats'} · saved to your account.`}
           </SheetDescription>
         </SheetHeader>
 

@@ -335,7 +335,7 @@ function EmptyState({ cleared, reviewed }: { cleared: boolean; reviewed: number 
       </p>
       {!cleared && (
         <p className="mt-1 text-ui text-ink-2">
-          They return on an SM-2 schedule until they stick.
+          They come back at growing gaps until they stick.
         </p>
       )}
     </div>

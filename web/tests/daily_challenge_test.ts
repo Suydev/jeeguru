@@ -132,5 +132,23 @@ check('legacy global record is claimed once by the first signed-in account', () 
   configureDailyChallengeAccount('second-account')
   assert.deepEqual(listDailyRecords(), [])
 })
+check('a sitting with zero checked answers does not count as a completed day', () => {
+  const empty = rec('2026-12-09', 0, { attempted: 0, xp: 0, elapsedMs: 60_000 })
+  const streak = streakState([empty], '2026-12-09')
+  assert.equal(streak.current, 0)
+  assert.equal(streak.todayDone, false)
+  assert.equal(badgeLedger([empty]).find((b) => b.id === 'first-challenge')?.earned, false)
+  const cell = activityGrid([empty], '2026-12-09').find((c) => c.date === '2026-12-09')
+  assert.equal(cell?.state, 'today')
+})
+
+check('a sitting with any checked answer counts; legacy records keep counting', () => {
+  const partial = rec('2026-12-09', 1, { attempted: 3 })
+  assert.equal(streakState([partial], '2026-12-09').current, 1)
+  assert.equal(badgeLedger([partial]).find((b) => b.id === 'first-challenge')?.earned, true)
+  const legacy = rec('2026-12-09', 0) // no attempted field: pre-fix record
+  assert.equal(streakState([legacy], '2026-12-09').current, 1)
+})
+
 console.log(fails ? `daily challenge: ${fails} FAILED` : 'daily challenge: all passed')
 process.exit(fails ? 1 : 0)

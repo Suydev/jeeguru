@@ -120,7 +120,10 @@ def _find_row(query: str) -> dict | None:
         if q == _norm(row.get("topic", "")) or q == _norm(row.get("chapter", "")) \
                 or (q and all(x in hay for x in q.split())):
             return row
-    aliases = {"electrostatics": "40", "electric field": "40", "ray optics": "60", "optics": "60"}
+    aliases = {"electrostatics": "40", "electric field": "40", "ray optics": "60", "optics": "60",
+               # The notes file itself is named "73 Experimentsal Physics"
+               # (source typo), so the correctly spelled query never matches.
+               "experimental physics": "73"}
     chapter = aliases.get(q)
     return next((r for r in rows if str(r.get("chapter")) == chapter), None)
 

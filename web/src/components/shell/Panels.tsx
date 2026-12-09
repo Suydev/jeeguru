@@ -341,7 +341,7 @@ export function CommandPalette({
             </CommandItem>
             {onOpenPyqPractice && (
               <CommandItem onSelect={run(onOpenPyqPractice)}>
-                <BookOpenCheck /> Past-year questions
+                <BookOpenCheck /> PYQ Practice
               </CommandItem>
             )}
             <CommandItem
@@ -395,13 +395,13 @@ export function CommandPalette({
           <CommandGroup heading={noteGroupLabel}>
             {trimmed.length < 2 && (
               <CommandItem disabled>
-                <Search /> Search real passages from the indexed corpus
+                <Search /> Search inside the notes
               </CommandItem>
             )}
 
             {searching && (
               <CommandItem disabled>
-                <Search /> Searching indexed pages…
+                <Search /> Searching the notes…
               </CommandItem>
             )}
 
