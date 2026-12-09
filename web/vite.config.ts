@@ -30,7 +30,11 @@ export default defineConfig({
     react(),
     tailwindcss(),
     VitePWA({
-      registerType: 'autoUpdate',
+      // 'prompt', not 'autoUpdate': the new shell downloads in the
+      // background and waits — lib/appUpdate applies it only at a safe
+      // moment (never mid-answer / mid-walk / mid-drill), then reloads
+      // once onto the new build.
+      registerType: 'prompt',
       includeAssets: ['icons/icon.svg'],
       manifest: {
         name: 'jeerag — JEE Notes RAG',

@@ -5,6 +5,7 @@ import { MotionConfig } from 'motion/react'
 
 import './index.css'
 import App from './App.tsx'
+import { initAppUpdate } from '@/lib/appUpdate'
 import { DiagramViewerProvider } from '@/lib/diagramViewer'
 
 /** #38 — the persisted theme key; the same name the shell's toggle reads. */
@@ -21,6 +22,11 @@ if (typeof document !== 'undefined' && document.fonts) {
     document.fonts.load('600 1rem "STIX Two Text"'),
   ]).catch(() => {})
 }
+
+// Automatic app updates: watch for new builds and swap onto them at a
+// safe moment (lib/appUpdate). Started before first paint so a waiting
+// worker from a previous session is picked up too.
+initAppUpdate()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

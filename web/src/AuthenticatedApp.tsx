@@ -32,6 +32,7 @@ import { currentModelLabel, recordModelError } from '@/lib/errorLog'
 import { fileToAskImage, MAX_ATTACHMENTS } from '@/lib/imageAttach'
 import type { ConceptSheetTarget } from '@/components/shell/ConceptSheetDialog'
 import { lazyWithReload } from '@/lib/lazyWithReload'
+import { consumeUpdatedNotice, setUpdateBusy } from '@/lib/appUpdate'
 import { useAuthSnapshot } from '@/lib/auth'
 import { pushLocalChats, syncOnSignIn } from '@/lib/cloudBridge'
 import { ThemeMeta } from '@/components/shell/ThemeMeta'
@@ -933,6 +934,12 @@ function Shell() {
     (e) => e.phase === 'running' || e.regenerating,
   )
 
+  // One quiet line after an automatic update swapped the build —
+  // shown once, nothing to act on.
+  useEffect(() => {
+    if (consumeUpdatedNotice()) toast('Updated to the latest version')
+  }, [])
+
   // The floating status pill carries the newest running exchange's real
   // stage as a 3–4 word brief — only while no answer text has streamed
   // yet; the moment writing starts, the pill leaves and the answer is
@@ -995,6 +1002,25 @@ function Shell() {
     },
     [walkExchange],
   )
+
+  // Automatic app updates (lib/appUpdate) must never reload over live
+  // work: an answer streaming, a walk on screen, a drill/challenge
+  // open, or an unsent composer draft (text or images). While any of
+  // these holds, the downloaded update waits for the first idle moment.
+  useEffect(() => {
+    setUpdateBusy('stream', anyRunning)
+    setUpdateBusy('walk', !!walkExchange)
+    setUpdateBusy('drill', !!activeDrillChapter || !!attemptSession)
+    setUpdateBusy('draft', draft.trim().length > 0 || attachments.length > 0)
+    return () => {
+      // Leaving the signed-in shell (sign-out) clears every blocker so
+      // the landing page is never held back by a stale one.
+      setUpdateBusy('stream', false)
+      setUpdateBusy('walk', false)
+      setUpdateBusy('drill', false)
+      setUpdateBusy('draft', false)
+    }
+  }, [anyRunning, walkExchange, activeDrillChapter, attemptSession, draft, attachments])
 
   const newChat = () => {
     stopRunning()
