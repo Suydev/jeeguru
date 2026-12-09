@@ -1,3 +1,5 @@
+import { recordAppError, type AppErrorWhere } from './errorLog'
+
 export type CloudCollection =
   | 'chats'
   | 'exchanges'
@@ -110,10 +112,42 @@ async function readJson<T>(res: Response): Promise<T | null> {
   }
 }
 
+/** The error-log surface for a sync path: the collection names the
+ *  student-facing surface it belongs to (deck entries are the Doubt
+ *  Deck; everything chat-shaped is Chats). */
+function syncSurface(path: string): { where: AppErrorWhere; what: string } {
+  if (path.includes('deck_entries')) return { where: 'Doubt Deck', what: 'Deck sync' }
+  if (path.includes('settings')) return { where: 'Settings', what: 'Settings sync' }
+  return { where: 'Chats', what: 'Chat sync' }
+}
+
+/**
+ * Every cloud sync failure funnels through requestJson, so this is
+ * the one place non-model API failures get recorded (lib/errorLog):
+ * network failures always, HTTP failures except 401/403 — a signed-out
+ * or expired session is a state the callers handle, not an app error,
+ * and logging it would drown the real failures. Recording never
+ * changes what the caller sees: the same error still throws.
+ */
 async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(path, { credentials: 'include', ...init })
+  let res: Response
+  try {
+    res = await fetch(path, { credentials: 'include', ...init })
+  } catch (error) {
+    const { where, what } = syncSurface(path)
+    recordAppError(
+      where,
+      'api',
+      `${what} failed: ${error instanceof Error ? error.message : 'network error'}`,
+    )
+    throw error
+  }
   const body = await readJson<T & JsonError>(res)
   if (!res.ok) {
+    if (res.status !== 401 && res.status !== 403) {
+      const { where, what } = syncSurface(path)
+      recordAppError(where, 'api', `${what} failed (${res.status})`)
+    }
     throw new Error(body?.message ?? 'Cloud sync request failed.')
   }
   if (!body) throw new Error('Cloud sync returned an empty response.')

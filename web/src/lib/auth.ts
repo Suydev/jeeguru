@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react'
 
+import { recordAppError } from './errorLog'
 import { clearAudioCache } from './tts'
 
 export interface AccountIdentity {
@@ -66,16 +67,38 @@ function validSession(body: SessionResponse | null): AccountSession | null {
   }
 }
 
+const AUTH_OP_LABEL: Record<string, string> = {
+  '/api/auth/signup': 'Sign up',
+  '/api/auth/login': 'Sign in',
+  '/api/auth/claim': 'Account claim',
+  '/api/auth/forgot-password': 'Forgot password',
+  '/api/auth/reset-password': 'Password reset',
+  '/api/auth/change-password': 'Change password',
+}
+
 async function postCredentials(
   path: '/api/auth/signup' | '/api/auth/login' | '/api/auth/claim',
   payload: Record<string, string>,
 ): Promise<AuthResult> {
-  const res = await fetch(path, {
-    method: 'POST',
-    credentials: 'include',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify(payload),
-  })
+  // Only transport and server failures are recorded (lib/errorLog):
+  // a 4xx here is the server ANSWERING (wrong password, locked) —
+  // a student state, not an app error. The log line never carries the
+  // email or password, only the operation and what failed.
+  let res: Response
+  try {
+    res = await fetch(path, {
+      method: 'POST',
+      credentials: 'include',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(payload),
+    })
+  } catch (error) {
+    recordAppError('Sign in', 'api', `${AUTH_OP_LABEL[path]} could not reach the server`)
+    throw error
+  }
+  if (res.status >= 500) {
+    recordAppError('Sign in', 'api', `${AUTH_OP_LABEL[path]} failed on the server (${res.status})`)
+  }
   const body = await readJson<SessionResponse>(res)
   const session = validSession(body)
   if (res.ok && session) return { ok: true, session }
@@ -106,12 +129,16 @@ async function postSimple(
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify(payload),
     })
+    if (res.status >= 500) {
+      recordAppError('Sign in', 'api', `${AUTH_OP_LABEL[path] ?? 'Account request'} failed on the server (${res.status})`)
+    }
     const body = await readJson<{ ok?: boolean; message?: string }>(res)
     return {
       ok: res.ok && body?.ok !== false,
       message: body?.message,
     }
   } catch {
+    recordAppError('Sign in', 'api', `${AUTH_OP_LABEL[path] ?? 'Account request'} could not reach the server`)
     return { ok: false, message: 'Could not reach the server. Try again.' }
   }
 }
@@ -145,6 +172,7 @@ class BrowserAuthStore {
         // app runs in local mode and the shell must not gate on a
         // session that cannot exist. Only a 200 {authenticated:false}
         // is a definitive signed-out.
+        recordAppError('Sign in', 'api', `Session check failed (${res.status})`)
         const next: AuthSnapshot = {
           status: 'error',
           session: null,
@@ -160,6 +188,7 @@ class BrowserAuthStore {
       this.set(next)
       return next
     } catch {
+      recordAppError('Sign in', 'api', 'Session check could not reach the server')
       const next: AuthSnapshot = {
         status: 'error',
         session: null,

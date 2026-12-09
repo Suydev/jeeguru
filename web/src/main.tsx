@@ -5,6 +5,8 @@ import { MotionConfig } from 'motion/react'
 
 import './index.css'
 import App from './App.tsx'
+import { AppErrorBoundary } from '@/lib/appErrorBoundary'
+import { installAppErrorCapture } from '@/lib/appErrorCapture'
 import { initAppUpdate } from '@/lib/appUpdate'
 import { initWallpaper } from '@/lib/wallpaper'
 import { DiagramViewerProvider } from '@/lib/diagramViewer'
@@ -28,6 +30,11 @@ if (typeof document !== 'undefined' && document.fonts) {
 // safe moment (lib/appUpdate). Started before first paint so a waiting
 // worker from a previous session is picked up too.
 initAppUpdate()
+
+// Global error capture (lib/appErrorCapture): uncaught errors and
+// unhandled rejections land in the on-device error log from the very
+// first moment, including failures that happen before sign-in.
+installAppErrorCapture()
 
 // Premium wallpaper: point the scenic backdrop at the stored choice
 // (and load the student's own photo from IndexedDB, if any) before
@@ -53,7 +60,12 @@ createRoot(document.getElementById('root')!).render(
             transform/layout animation app-wide (opacity still fades). The
             CSS side is covered by the global kill-switch in index.css. */}
         <MotionConfig reducedMotion="user">
-          <App />
+          {/* The shell's render-error boundary: a throw in the tree is
+              recorded in the error log and shows a reload fallback
+              instead of a blank page (lib/appErrorBoundary). */}
+          <AppErrorBoundary>
+            <App />
+          </AppErrorBoundary>
         </MotionConfig>
       </DiagramViewerProvider>
     </ThemeProvider>

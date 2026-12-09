@@ -1,4 +1,5 @@
-import { listAttempts, type AttemptRecord } from './pyqAttemptStore'
+import { recordAppError } from './errorLog.ts'
+import { listAttempts, type AttemptRecord } from './pyqAttemptStore.ts'
 
 /**
  * Cloud flush for PYQ attempt records.
@@ -56,14 +57,25 @@ export async function flushAttemptSync(): Promise<void> {
           headers: { 'content-type': 'application/json' },
           body: JSON.stringify({ records: chunk }),
         })
-        if (!res.ok) return
+        if (!res.ok) {
+          // Silent locally (the records ride the next flush), but the
+          // failure itself is logged — a sync that never lands is a
+          // bug, and the error log is where it shows up.
+          recordAppError('Drills', 'api', `Attempt sync failed (${res.status})`)
+          return
+        }
         for (const attempt of chunk) synced.add(attempt.attemptId)
         // Persist after every chunk: if a later chunk fails, the ones
         // already stored stay marked and are not sent again.
         writeSynced(synced)
       }
-    } catch {
+    } catch (error) {
       // Offline or server down: the local record stays and retries later.
+      recordAppError(
+        'Drills',
+        'api',
+        `Attempt sync failed: ${error instanceof Error ? error.message : 'network error'}`,
+      )
     }
   })()
   try {

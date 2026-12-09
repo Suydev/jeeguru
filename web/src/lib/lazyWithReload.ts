@@ -5,6 +5,7 @@ import {
   reloadGuardAllows,
   requestReloadForStaleChunk,
 } from './appUpdate'
+import { recordAppError } from './errorLog'
 
 /**
  * Lazy chunks are content-hashed per build, so a tab left open across a
@@ -37,7 +38,17 @@ export function lazyWithReload<Props>(
   return lazy(async () => {
     try {
       return await load()
-    } catch {
+    } catch (error) {
+      // The failure is recorded before the reload path takes over, so
+      // the error log keeps the trace even when the reload succeeds
+      // and the student never sees anything wrong. Repeats fold into
+      // one row (recordAppError), so a build that breaks many chunks
+      // at once still costs one entry.
+      recordAppError(
+        'App update',
+        'chunk',
+        error instanceof Error ? error.message : 'A part of the app failed to load',
+      )
       let last = 0
       try {
         last = Number(sessionStorage.getItem(UPDATE_GUARD_KEY) ?? 0)

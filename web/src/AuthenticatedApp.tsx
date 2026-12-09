@@ -657,7 +657,7 @@ function Shell() {
     const queueFlush = () => {
       if (!flushTimer) flushTimer = setTimeout(flush, 50)
     }
-    // Real-reason log (Settings → Model errors): what actually failed
+    // Real-reason log (Settings → Error log): what actually failed
     // underneath the friendly line the student sees. On the BYO path the
     // provider's own error text reaches this code; on the default lane
     // the server may substitute a friendly line first, so the log holds

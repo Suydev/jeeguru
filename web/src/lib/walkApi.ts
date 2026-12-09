@@ -331,7 +331,7 @@ export async function fetchWalk(req: WalkRequest, opts: FetchWalkOptions = {}): 
   // 180 s so a stalled lane becomes this error state, not an endless
   // "Building…" that a phone tab eventually throws away silently.
   const timeout = timeoutSignal(180_000, signal)
-  // Real-reason log (Settings → Model errors): record what actually
+  // Real-reason log (Settings → Error log): record what actually
   // failed BEFORE it collapses into the friendly line below — the log
   // can tell a timeout from a dropped connection even though the
   // student sees one line for both. A caller abort (the student simply
@@ -384,7 +384,7 @@ export async function fetchWalk(req: WalkRequest, opts: FetchWalkOptions = {}): 
         message = politeWalkFailure(rawError)
       }
       // The server's real provider error, when generation preserved it:
-      // it belongs in the log (Settings → Model errors), never on screen.
+      // it belongs in the log (Settings → Error log), never on screen.
       if (str(body.detail)) rawDetail = str(body.detail) as string
     } catch { /* keep the honest status-based message */ }
     logFailure(rawDetail ? `${rawDetail} (HTTP ${response.status})`

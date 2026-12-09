@@ -1,20 +1,33 @@
 /**
- * On-device log of real model-call failures, shown in Settings → Model.
+ * On-device error log, shown in Settings → Model → Error log.
  *
  * The student-facing error lines stay friendly ("The teacher can't be
- * reached right now…"); this log keeps what actually happened — the
- * provider's own error text and HTTP status when there is one, or the
- * plain failure kind (stream ended early, timeout, empty answer) when
- * there isn't — so the real reason is one tap away instead of lost.
+ * reached right now…"); this log keeps what actually happened. Two
+ * kinds of failure land here:
  *
- * Every recorded error is ALSO queued for upload to the server copy
+ * - Model-call failures (recordModelError): the provider's own error
+ *   text and HTTP status when there is one, or the plain failure kind
+ *   (stream ended early, timeout, empty answer) when there isn't — so
+ *   the real reason is one tap away instead of lost.
+ * - App failures (recordAppError): everything else the app hits —
+ *   render crashes, unhandled rejections, failed sync/API calls on
+ *   non-model surfaces, stale-chunk loads, page images that would not
+ *   load — each with an honest surface label (App, Drills, Doubt Deck,
+ *   Sign in, Chats, Page viewer, App update). Global capture lives in
+ *   lib/appErrorCapture, installed at boot.
+ *
+ * The full history (up to MAX_ENTRIES) lives ON THIS DEVICE. Recorded
+ * errors are ALSO queued for upload to the server copy
  * (POST /api/error-logs, migration 0007), where the failures survive
  * the device and can be reviewed in bulk when hunting the bugs behind
- * them. The upload is fire-and-forget: it flushes when an error is
- * recorded, when the app starts, when the tab hides and when the
- * connection returns; offline it simply stays queued. Nothing about
- * the upload is ever shown to the student, and a failed upload never
- * retries hot and never touches the flow that failed.
+ * them — but the sync stays lean on purpose: batches are capped and
+ * deduped, and an app error uploads at most once per day per device
+ * account no matter how often it repeats (its on-device row keeps the
+ * repeat count instead). The upload is fire-and-forget: it flushes
+ * when an error is recorded, when the app starts, when the tab hides
+ * and when the connection returns; offline it simply stays queued.
+ * Nothing about the upload is ever shown to the student, and a failed
+ * upload never retries hot and never touches the flow that failed.
  *
  * Every function is wrapped so recording can never break or slow the
  * flow that failed: a logging failure is silent by design.
@@ -25,11 +38,20 @@ export type ModelErrorWhere = 'Ask' | 'Walk' | 'Your model'
 export interface ModelErrorEntry {
   /** Epoch milliseconds. */
   at: number
-  where: ModelErrorWhere
-  /** Model + provider label in use, e.g. "deepseek-v4.1-flash-free (opencode2api-peach.vercel.app)" or "jeerag free model". */
+  /** Surface label: a ModelErrorWhere for model failures, an
+   *  AppErrorWhere for app failures. */
+  where: string
+  /** Model + provider label in use, e.g. "deepseek-v4.1-flash-free (opencode2api-peach.vercel.app)" or "jeerag free model". Empty for app failures. */
   model: string
   /** The real error text, as it reached the app. */
   message: string
+  /** Failure kind: the model-failure grouping (provider / transport /
+   *  timeout / empty / stream-ended / fetch-models) or an app kind
+   *  (render / window / rejection / api / chunk / page). */
+  kind?: string
+  /** How many times this exact failure has been recorded (app
+   *  failures fold repeats into one row instead of filling the log). */
+  count?: number
 }
 
 /** Extra context a call site may hand over when it already holds it:
@@ -44,7 +66,7 @@ export interface ModelErrorExtra {
 }
 
 const KEY = 'jeerag:model-errors:v1'
-const MAX_ENTRIES = 10
+const MAX_ENTRIES = 200
 
 /** Fired on window whenever the log changes, so an open Settings
  *  section refreshes itself instead of polling. */
@@ -82,15 +104,80 @@ export function recordModelError(
   extra?: ModelErrorExtra,
 ): void {
   try {
+    const text = (message || 'Unknown error').slice(0, 600)
     const entry: ModelErrorEntry = {
       at: Date.now(),
       where,
       model: model || 'unknown model',
-      message: (message || 'Unknown error').slice(0, 600),
+      message: text,
+      kind: parseModelLabel(where, model || '').kind ?? classifyKind(text),
     }
     localStorage.setItem(KEY, JSON.stringify([entry, ...loadModelErrors()].slice(0, MAX_ENTRIES)))
     notifyChanged()
     enqueueUpload(entry, extra)
+  } catch {
+    /* recording must never break the main flow */
+  }
+}
+
+// --- app failures ------------------------------------------------------------
+//
+// The same store, the same viewer, the same upload endpoint — but a
+// different shape: no model, an honest surface label, and a kind that
+// says HOW it failed. Repeats of the exact same failure fold into the
+// existing row (its count grows, its time refreshes) instead of
+// filling the window with copies: a sync that fails on every answered
+// question while offline is one fact, not fifty rows.
+
+export type AppErrorWhere =
+  | 'App'
+  | 'App update'
+  | 'Drills'
+  | 'Doubt Deck'
+  | 'Sign in'
+  | 'Chats'
+  | 'Settings'
+  | 'Page viewer'
+
+export type AppErrorKind =
+  | 'render'
+  | 'window'
+  | 'rejection'
+  | 'api'
+  | 'chunk'
+  | 'page'
+
+export function recordAppError(
+  where: AppErrorWhere,
+  kind: AppErrorKind,
+  message: string,
+): void {
+  try {
+    const text = (message || 'Unknown error').slice(0, 600)
+    const entries = loadModelErrors()
+    const existing = entries.findIndex(
+      (e) => e.where === where && e.kind === kind && e.message === text,
+    )
+    if (existing >= 0) {
+      const [hit] = entries.splice(existing, 1)
+      hit.at = Date.now()
+      hit.count = (hit.count ?? 1) + 1
+      entries.unshift(hit)
+      localStorage.setItem(KEY, JSON.stringify(entries.slice(0, MAX_ENTRIES)))
+      notifyChanged()
+      return
+    }
+    const entry: ModelErrorEntry = {
+      at: Date.now(),
+      where,
+      model: '',
+      message: text,
+      kind,
+      count: 1,
+    }
+    localStorage.setItem(KEY, JSON.stringify([entry, ...entries].slice(0, MAX_ENTRIES)))
+    notifyChanged()
+    enqueueAppUpload(entry)
   } catch {
     /* recording must never break the main flow */
   }
@@ -138,7 +225,7 @@ export function currentModelLabel(
 const UPLOAD_KEY = 'jeerag:model-error-uploads:v1'
 const MAX_QUEUE = 50
 
-type UploadSurface = 'ask' | 'walk' | 'byo'
+type UploadSurface = 'ask' | 'walk' | 'byo' | 'other'
 
 interface ModelErrorUpload {
   dedupeKey: string
@@ -177,7 +264,7 @@ function newDedupeKey(): string {
  *  "model-id (host)", and for the model-list fetch "host (model
  *  list)". Anything unrecognised is kept whole as the model. */
 function parseModelLabel(
-  where: ModelErrorWhere,
+  where: string,
   label: string,
 ): { model: string; host: string; byo: boolean; kind?: string } {
   if (label === 'jeerag free model') {
@@ -321,6 +408,61 @@ function enqueueUpload(entry: ModelErrorEntry, extra?: ModelErrorExtra): void {
       context,
     }
     saveQueue([...loadQueue(), upload].slice(-MAX_QUEUE))
+    armFlushListeners()
+    void flushUploads()
+  } catch {
+    /* queueing must never break the main flow either */
+  }
+}
+
+/** The server copy of an app failure, kept deliberately leaner than a
+ *  model failure's: the dedupe key is derived from the failure itself
+ *  plus the day, and the server's ON CONFLICT turns that into at most
+ *  one stored row per distinct app error per account per day — the
+ *  daily review still sees every distinct bug (and that it is still
+ *  happening today), while a failure repeating a thousand times costs
+ *  the free tier one row, not a thousand. A repeat whose key is
+ *  already waiting in the queue is not queued twice either. */
+function appDedupeKey(kind: string, message: string): string {
+  const day = new Date().toISOString().slice(0, 10)
+  let hash = 5381
+  const text = `${kind}|${message}`
+  for (let i = 0; i < text.length; i++) {
+    hash = ((hash << 5) + hash + text.charCodeAt(i)) >>> 0
+  }
+  return `app-${day}-${hash.toString(36)}`
+}
+
+function enqueueAppUpload(entry: ModelErrorEntry): void {
+  try {
+    const dedupeKey = appDedupeKey(entry.kind ?? '', entry.message)
+    const queue = loadQueue()
+    if (queue.some((q) => q.dedupeKey === dedupeKey)) return
+    const context: Record<string, unknown> = {
+      build: buildStamp(),
+      kind: entry.kind ?? '',
+      where: entry.where,
+      byo: false,
+    }
+    try {
+      const width = window.innerWidth || 0
+      if (width) {
+        context.width = width
+        context.device = width < 768 ? 'phone' : 'desktop'
+      }
+    } catch { /* no window: device context is simply absent */ }
+    const upload: ModelErrorUpload = {
+      dedupeKey,
+      at: entry.at,
+      surface: 'other',
+      model: '',
+      providerHost: '',
+      mode: '',
+      errorText: entry.message,
+      status: parseStatus(entry.message),
+      context,
+    }
+    saveQueue([...queue, upload].slice(-MAX_QUEUE))
     armFlushListeners()
     void flushUploads()
   } catch {

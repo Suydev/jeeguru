@@ -25,6 +25,7 @@ import { Button } from '@/components/ui/button'
 import { ListenButton } from '@/components/voice/ListenButton'
 import { SolutionRichText } from '@/components/solution/SolutionRichText'
 import { streamExplainPage } from '@/lib/api'
+import { recordAppError } from '@/lib/errorLog'
 import { stripExtractionDebris } from '@/lib/sourceText'
 import {
   Dialog,
@@ -649,7 +650,18 @@ function ViewerBody({
             alt={`Scanned page ${page} of ${target.file}`}
             loading={status === 'loading'}
             onLoad={() => setStatus('ready')}
-            onError={() => setStatus('unavailable')}
+            onError={() => {
+              // The unavailable state is honest on screen; the failure
+              // also lands in the error log (Settings → Error log), so
+              // a page the server cannot render is a findable fact,
+              // not just a dead end the student walked away from.
+              recordAppError(
+                'Page viewer',
+                'page',
+                `Page image failed to load: ${target.file}, page ${page}`,
+              )
+              setStatus('unavailable')
+            }}
           />
         )}
 

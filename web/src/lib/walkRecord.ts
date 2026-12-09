@@ -10,7 +10,7 @@
  * conversation ("at the second gate you picked…").
  *
  * Nothing here renders, toasts, or writes to any log a student can
- * see — the Model errors log included (that log is for model calls;
+ * see — the Error log included (that log is for failures a student hit;
  * this is not one, and its failures are not errors from the student's
  * seat). Every failure is swallowed: a lost record only means the
  * teacher lacks that one memory, never a broken walk.

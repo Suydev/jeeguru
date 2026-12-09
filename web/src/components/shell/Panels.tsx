@@ -4,6 +4,7 @@ import {
   BarChart3,
   BookMarked,
   Check,
+  ChevronDown,
   FileText,
   Image as ImageIcon,
   Layers,
@@ -1010,7 +1011,7 @@ function ByoModelSection() {
       setHiddenModels(0)
       setPickerOpen(false)
       const message = error instanceof Error ? error.message : 'Could not fetch models'
-      // Real-reason log (Settings → Model errors, below): the
+      // Real-reason log (Settings → Error log, below): the
       // provider's own error text, exactly as it arrived.
       let host = baseUrl.trim()
       try { host = new URL(host).host } catch { /* keep the raw base URL */ }
@@ -1124,17 +1125,22 @@ function ByoModelSection() {
 }
 
 /**
- * The real reason recent model calls failed — the provider's own error
- * text and status when there is one, or the plain failure kind (stream
- * ended, timeout, empty answer) when there isn't. Recorded on this
- * device only (lib/errorLog), newest first, under the friendly lines
- * the student sees in the moment. On the jeerag free model the server
- * may swap the provider's error for a friendly line before it reaches
- * the app, so entries show what reached this device; errors from the
- * student's own model arrive exactly as their provider sent them.
+ * The error log: every failure the app recorded on this device, in
+ * one scrollable window — model calls (the provider's own error text
+ * and status when there is one, or the plain failure kind when there
+ * isn't) and the app itself (render crashes, failed syncs, page
+ * images that would not load), each under an honest surface label.
+ * The full history lives on this device (lib/errorLog, newest first,
+ * up to 200); model failures and a once-a-day copy of each app
+ * failure also sync to jeerag so the bugs behind them can be found
+ * and fixed. On the jeerag free model the server may swap the
+ * provider's error for a friendly line before it reaches the app, so
+ * entries show what reached this device; errors from the student's
+ * own model arrive exactly as their provider sent them.
  */
-function ModelErrorsSection() {
+function ErrorLogSection() {
   const [entries, setEntries] = useState<ModelErrorEntry[]>(() => loadModelErrors())
+  const [openKey, setOpenKey] = useState<string | null>(null)
 
   // The log lives outside React (localStorage); refresh on mount and
   // whenever a failure is recorded while Settings is open — e.g. a
@@ -1147,41 +1153,84 @@ function ModelErrorsSection() {
   }, [])
 
   return (
-    <section className="space-y-3" aria-labelledby="model-errors-heading">
+    <section className="space-y-3" aria-labelledby="error-log-heading">
       <div className="flex items-center justify-between gap-3">
-        <h3 id="model-errors-heading" className="text-sm font-medium text-ink-1">Model errors</h3>
+        <h3 id="error-log-heading" className="text-sm font-medium text-ink-1">Error log</h3>
         {entries.length > 0 && (
           <Button
             type="button"
             variant="ghost"
             size="sm"
             className="min-h-11"
-            onClick={() => { clearModelErrors(); setEntries([]) }}
+            onClick={() => { clearModelErrors(); setEntries([]); setOpenKey(null) }}
           >
             Clear
           </Button>
         )}
       </div>
       <p className="text-meta text-ink-3">
-        The real reason a model call failed, recorded on this device only. On the jeerag free model the
-        server may replace the provider's error with a friendly line before it reaches the app, so this
-        log shows what reached this device; errors from your own model arrive exactly as your provider
+        Every error the app hits — model calls and the app itself — recorded on this device,
+        newest first. Tap an entry for the full detail. On the jeerag free model the server may
+        replace the provider's error with a friendly line before it reaches the app, so this log
+        shows what reached this device; errors from your own model arrive exactly as your provider
         sent them.
       </p>
       {entries.length === 0 ? (
         <p className="text-meta text-ink-3">No errors recorded.</p>
       ) : (
-        <ul className="space-y-2">
-          {entries.map((entry, i) => (
-            <li key={`${entry.at}-${i}`} className="rounded-lg border border-border bg-panel px-3 py-2">
-              <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
-                <span className="text-meta font-medium text-ink-1">{entry.where} · {entry.model}</span>
-                <time className="text-meta text-ink-3">{new Date(entry.at).toLocaleString()}</time>
-              </div>
-              <p className="mt-1 break-words font-mono text-meta text-ink-2">{entry.message}</p>
-            </li>
-          ))}
-        </ul>
+        <div
+          className="max-h-80 overflow-y-auto rounded-lg border border-border bg-panel"
+          role="log"
+          aria-label="Recorded errors"
+        >
+          <ul className="divide-y divide-border">
+            {entries.map((entry, i) => {
+              const key = `${entry.at}-${i}`
+              const open = openKey === key
+              const when = new Date(entry.at)
+              return (
+                <li key={key}>
+                  <button
+                    type="button"
+                    className="flex min-h-11 w-full items-center gap-2 px-3 py-2 text-left hover:bg-surface-2"
+                    aria-expanded={open}
+                    onClick={() => setOpenKey(open ? null : key)}
+                  >
+                    <span className="min-w-0 flex-1">
+                      <span className="flex items-baseline justify-between gap-3">
+                        <span className="truncate text-meta font-medium text-ink-1">
+                          {entry.where}
+                          {entry.model ? ` · ${entry.model}` : ''}
+                          {(entry.count ?? 1) > 1 ? ` · ×${entry.count}` : ''}
+                        </span>
+                        <time className="shrink-0 text-meta text-ink-3">
+                          {when.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                        </time>
+                      </span>
+                      <span className="mt-0.5 block truncate font-mono text-meta text-ink-2">
+                        {entry.message}
+                      </span>
+                    </span>
+                    <ChevronDown
+                      className={`size-4 shrink-0 text-ink-3 transition-transform ${open ? 'rotate-180' : ''}`}
+                      aria-hidden
+                    />
+                  </button>
+                  {open && (
+                    <div className="px-3 pb-3">
+                      <p className="break-words font-mono text-meta text-ink-2">{entry.message}</p>
+                      <p className="mt-1 text-meta text-ink-3">
+                        {when.toLocaleString()}
+                        {entry.kind ? ` · ${entry.kind}` : ''}
+                        {(entry.count ?? 1) > 1 ? ` · happened ${entry.count} times` : ''}
+                      </p>
+                    </div>
+                  )}
+                </li>
+              )
+            })}
+          </ul>
+        </div>
       )}
     </section>
   )
@@ -1554,7 +1603,7 @@ export function SettingsDialog({
 
           <TabsContent value="model" className="space-y-5 pt-4">
             <ByoModelSection />
-            <ModelErrorsSection />
+            <ErrorLogSection />
           </TabsContent>
 
           <TabsContent value="account" className="pt-4">
