@@ -29,6 +29,7 @@ import {
   type WebSearchRequestItem,
 } from '@/lib/api'
 import { currentModelLabel, recordModelError } from '@/lib/errorLog'
+import { fileToAskImage, MAX_ATTACHMENTS } from '@/lib/imageAttach'
 import type { ConceptSheetTarget } from '@/components/shell/ConceptSheetDialog'
 import { lazyWithReload } from '@/lib/lazyWithReload'
 import { useAuthSnapshot } from '@/lib/auth'
@@ -345,6 +346,43 @@ function Shell() {
   }, [draft])
   useEffect(() => writeStored(MODE_KEY, mode), [mode])
   useEffect(() => writeStored(SCOPE_KEY, scope), [scope])
+  // Images staged in the composer for the next question (data URLs,
+  // downscaled on this device by lib/imageAttach). Session-only: a
+  // staged-but-unsent image is not part of any chat yet.
+  const [attachments, setAttachments] = useState<string[]>([])
+  const addImages = useCallback(
+    async (files: File[]) => {
+      const picked = files.filter((f) => f.type.startsWith('image/'))
+      if (picked.length === 0) return
+      setAttachments((prev) => {
+        const room = MAX_ATTACHMENTS - prev.length
+        if (room <= 0) {
+          toast(`Up to ${MAX_ATTACHMENTS} images per question`)
+          return prev
+        }
+        if (picked.length > room) {
+          toast(`Only the first ${MAX_ATTACHMENTS} images were kept`)
+        }
+        // Process in the background, then append what succeeded —
+        // staging never blocks typing.
+        void (async () => {
+          const urls: string[] = []
+          for (const f of picked.slice(0, room)) {
+            try {
+              urls.push(await fileToAskImage(f))
+            } catch {
+              toast("That image couldn't be read")
+            }
+          }
+          if (urls.length > 0) {
+            setAttachments((p) => [...p, ...urls].slice(0, MAX_ATTACHMENTS))
+          }
+        })()
+        return prev
+      })
+    },
+    [],
+  )
   const [exchanges, setExchanges] = useState<ExchangeData[]>([])
   const [walkExchangeId, setWalkExchangeId] = useState<number | null>(null)
   // Mirror the open walk so the boot restore below can reopen it after
@@ -518,12 +556,18 @@ function Shell() {
 
   const send = (prompt?: string, options: { autoWalk?: boolean } = {}) => {
     const question = (prompt ?? draft).trim()
-    if (!question) return
+    // Staged images belong to composer sends only — a programmatic
+    // prompt (a starter, a PYQ card) never silently inherits them. An
+    // image with no typed words is a complete question on its own.
+    const images =
+      prompt === undefined && attachments.length > 0 ? attachments : undefined
+    if (!question && !images) return
     const id = nextId.current++
     if (options.autoWalk) autoWalkIds.current.add(id)
     const ex: ScopedExchange = {
       id,
       question,
+      images,
       modeLabel: MODE_LABEL[mode],
       scopeLabel: SCOPE_LABEL[scope],
       modeKey: mode,
@@ -545,6 +589,7 @@ function Shell() {
     }
     setExchanges((xs) => [...xs, ex])
     setDraft('')
+    if (images) setAttachments([])
     // A new question always returns the thread to the latest exchange.
     stuckRef.current = true
     setShowLatestPill(false)
@@ -572,7 +617,17 @@ function Shell() {
     const fullHistory = xs
       .filter((x) => x.id !== id && x.variants.length > 0)
       .flatMap((x) => [
-        { role: 'user' as const, content: x.question },
+        {
+          role: 'user' as const,
+          // Images ride only their own turn's ask; in later turns the
+          // history notes that one was shared, so a follow-up about
+          // "the photo" still has its context.
+          content: x.images?.length
+            ? x.question
+              ? `${x.question}\n(An image was shared with this question.)`
+              : '(The student shared an image as their question.)'
+            : x.question,
+        },
         { role: 'assistant' as const, content: x.variants[x.variantIdx] ?? '' },
       ])
     // Browser-owned compaction (lib/chatBrief.ts): attach the on-device
@@ -629,6 +684,7 @@ function Shell() {
       for await (const ev of streamChat(
         {
           question: ex.question,
+          images: ex.images,
           mode: MODE_API[ex.modeKey],
           kind,
           history,
@@ -1316,6 +1372,11 @@ function Shell() {
             openPalette()
           }}
           inputRef={composerRef}
+          attachments={attachments}
+          onAddImages={(files) => void addImages(files)}
+          onRemoveAttachment={(index) =>
+            setAttachments((prev) => prev.filter((_, j) => j !== index))
+          }
         />
       </div>
       </div>
