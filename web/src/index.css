@@ -484,12 +484,23 @@ html.scenery {
    light catches, a soft inner shade at the bottom. The displacement
    maps are baked from the signed-distance field of the pill shape
    itself (the approach of the MIT-licensed hyalite, shuding and
-   rdev liquid-glass recreations), one for the standard pill and one
-   for the viewer's wider bar, so the bend follows each element's own
-   rim. The maps are still pictures and the filters never change, so
-   the effect costs one small backdrop pass, not per-frame work.
-   Browsers that cannot do an SVG-filter backdrop keep the flat blur
-   glass (the first declaration stands). The -strong variant carries
+   rdev liquid-glass recreations), one for the standard pill, one
+   for the viewer's wider bar and one for the composer's wide bar,
+   so the bend follows each element's own rim. The maps are still
+   pictures and the filters never change, so the effect costs one
+   small backdrop pass, not per-frame work. The maps were strengthened
+   on 2026-12-09 (displacement scale 28 -> 48, composer's bar 52):
+   measured on a stripe test, a background edge at the rim shifts
+   ~26px instead of ~16px, while the middle stays calm — the first
+   maps were too gentle to feel over the app's mostly flat surfaces.
+   The bending filters engage only under <html class="lg-refract">,
+   a class the tiny gate script in index.html adds on Chromium
+   engines — the only engines that actually draw an SVG filter
+   inside backdrop-filter. (A CSS @supports check cannot be trusted
+   here: Safari and Firefox accept the url() syntax, pass the check,
+   and then render nothing, which would cost them even the blur.)
+   Every other engine keeps the flat blur glass (the first
+   declaration stands). The -strong variant carries
    more of the surface colour: it floats over the bright scanned page,
    where the regular mix would wash out and its label would drop under
    contrast. With no backdrop-filter support, or the student's Reduce
@@ -501,28 +512,38 @@ html.scenery {
   backdrop-filter: blur(16px) saturate(1.55);
   border: 1px solid color-mix(in oklab, var(--text-1) 13%, transparent);
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.28),
-    inset 0 -1px 0 rgb(255 255 255 / 0.1),
-    inset 1px 0 0 rgb(255 255 255 / 0.07),
-    inset -1px 0 0 rgb(255 255 255 / 0.07),
+    inset 0 1px 0 rgb(255 255 255 / 0.38),
+    inset 0 -1px 0 rgb(255 255 255 / 0.14),
+    inset 1px 0 0 rgb(255 255 255 / 0.09),
+    inset -1px 0 0 rgb(255 255 255 / 0.09),
     inset 0 -12px 16px -12px rgb(0 0 0 / 0.22),
     0 4px 16px rgb(0 0 0 / 0.14);
 }
 
-@supports (backdrop-filter: url("#jeerag-liquid-glass")) {
-  .glass-surface,
-  .glass-surface-strong {
-    -webkit-backdrop-filter: url("#jeerag-liquid-glass") blur(2px) saturate(1.5);
-    backdrop-filter: url("#jeerag-liquid-glass") blur(2px) saturate(1.5);
-  }
+/* The bending (refraction) rules, Chromium only via the .lg-refract
+   gate described above. Order matters: the shape modifiers come after
+   the surface rules so they win on elements carrying both classes. */
+html.lg-refract .glass-surface,
+html.lg-refract .glass-surface-strong {
+  -webkit-backdrop-filter: url("#jeerag-liquid-glass") blur(2px) saturate(1.5);
+  backdrop-filter: url("#jeerag-liquid-glass") blur(2px) saturate(1.5);
+}
 
-  /* The page viewer's wider floating bars carry this modifier: their
-     lens map is baked for the bar's own proportions, so the rim bend
-     stays even instead of stretching the pill map sideways. */
-  .glass-shape-lg {
-    -webkit-backdrop-filter: url("#jeerag-liquid-glass-lg") blur(2px) saturate(1.5);
-    backdrop-filter: url("#jeerag-liquid-glass-lg") blur(2px) saturate(1.5);
-  }
+/* The page viewer's wider floating bars carry this modifier: their
+   lens map is baked for the bar's own proportions, so the rim bend
+   stays even instead of stretching the pill map sideways. */
+html.lg-refract .glass-shape-lg {
+  -webkit-backdrop-filter: url("#jeerag-liquid-glass-lg") blur(2px) saturate(1.5);
+  backdrop-filter: url("#jeerag-liquid-glass-lg") blur(2px) saturate(1.5);
+}
+
+/* The composer's wide bar (the chat box being redesigned) carries
+   this modifier: its lens map is baked for a wide, taller bar, so
+   answers scrolling underneath bend at its rim. Baked ahead for the
+   composer redesign; nothing wears it yet. */
+html.lg-refract .glass-shape-bar {
+  -webkit-backdrop-filter: url("#jeerag-liquid-glass-bar") blur(2px) saturate(1.5);
+  backdrop-filter: url("#jeerag-liquid-glass-bar") blur(2px) saturate(1.5);
 }
 
 .glass-surface {
@@ -541,7 +562,11 @@ html.scenery {
 
 @media (prefers-reduced-transparency: reduce) {
   .glass-surface,
-  .glass-surface-strong {
+  .glass-surface-strong,
+  html.lg-refract .glass-surface,
+  html.lg-refract .glass-surface-strong,
+  html.lg-refract .glass-shape-lg,
+  html.lg-refract .glass-shape-bar {
     background: var(--bg-2);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
