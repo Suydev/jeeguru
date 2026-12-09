@@ -485,7 +485,7 @@ export function PyqPracticeDialog({
   onOpenChange: (open: boolean) => void
   onAsk: (question: string, walkAfterAnswer: boolean) => void
   onStartDrill: (chapter: PyqChapterMeta) => void
-  onAttempt?: (qids: string[], startIndex: number, title?: string) => void
+  onAttempt?: (qids: string[], startIndex: number, title?: string, opts?: { uniqueSet?: boolean; autoStartTimer?: boolean }) => void
   onOpenChapterNote?: (chapter: PyqChapterMeta) => void
 }) {
   const [query, setQuery] = useState('')
@@ -678,9 +678,9 @@ export function PyqPracticeDialog({
           <PyqBrowse
             meta={meta}
             yearsFallback={years}
-            onAttempt={(qids, startIndex, title) => {
+            onAttempt={(qids, startIndex, title, opts) => {
               onOpenChange(false)
-              onAttempt?.(qids, startIndex, title)
+              onAttempt?.(qids, startIndex, title, opts)
             }}
             onOpenChapterNote={
               onOpenChapterNote

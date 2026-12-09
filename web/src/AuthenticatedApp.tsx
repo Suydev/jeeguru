@@ -213,8 +213,8 @@ function Shell() {
   const [conceptSheetTarget, setConceptSheetTarget] = useState<ConceptSheetTarget | null>(null)
   const [activeDrillChapter, setActiveDrillChapter] = useState<PyqChapterMeta | null>(null)
   const [attemptSession, setAttemptSession] = useState<import('@/components/drill/PyqDrillScreen').AttemptSession | null>(null)
-  const openAttempt = (qids: string[], startIndex: number, title?: string) =>
-    setAttemptSession({ qids, startIndex, title: title ?? 'Attempt question' })
+  const openAttempt = (qids: string[], startIndex: number, title?: string, opts?: { uniqueSet?: boolean; autoStartTimer?: boolean }) =>
+    setAttemptSession({ qids, startIndex, title: title ?? 'Attempt question', uniqueSet: opts?.uniqueSet, autoStartTimer: opts?.autoStartTimer })
   const [moreLikeThisQueue, setMoreLikeThisQueue] =
     useState<MoreLikeThisQueue | null>(null)
   const [statsOpen, setStatsOpen] = useState(false)

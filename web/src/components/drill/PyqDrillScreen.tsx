@@ -33,7 +33,7 @@ const MARKING: MarkingTable = {
 
 /** A standalone attempt session: an explicit set of questions (e.g. the
  * PYQ cards attached to one answer) opened in this same solver window. */
-export interface AttemptSession { qids: string[]; startIndex?: number; title: string }
+export interface AttemptSession { qids: string[]; startIndex?: number; title: string; autoStartTimer?: boolean; uniqueSet?: boolean }
 interface Props { chapter?: PyqChapterMeta; session?: AttemptSession; onExit: () => void; onWalk: (question: string) => void; onOpenChapterNote?: (bankChapter: string, bankSubject: string, topicHint?: string | null) => void }
 interface Checked { picked: PickedAnswer; result: ScorerResult; timeSpentMs: number }
 const nf = new Intl.NumberFormat('en-IN')
@@ -93,6 +93,10 @@ function fmtDate(iso?: string | null): string {
   const d = new Date(iso)
   if (Number.isNaN(d.getTime())) return ''
   return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
+}
+/** The chapter · topic line a unique-PYQ heading carries. */
+function chapterTopicLine(q: { chapter?: string | null; topic?: string | null }): string {
+  return [q.chapter, q.topic && q.topic !== q.chapter ? q.topic : null].filter(Boolean).join(' · ')
 }
 function paletteGroupLabel(row?: PyqDrillRow): string {
   if (!row) return ''
@@ -328,9 +332,11 @@ export default function PyqDrillScreen({ chapter, session, onExit, onWalk, onOpe
           {queue && !question && !error && <p className="py-20 text-center text-ui text-ink-3">Loading question {index + 1}…</p>}
           {question && <>
             <div className="mb-4" data-question-identity>
-              <p className="text-ui font-medium text-foreground">{question.paperTitle}</p>
+              <p className="text-ui font-medium text-foreground">{session?.uniqueSet ? chapterTopicLine(question) || question.paperTitle : question.paperTitle}</p>
               <p className="mt-0.5 flex flex-wrap gap-x-2 text-meta text-ink-3">
-                {[fmtDate(question.date), question.chapter, question.topic,
+                {[...(session?.uniqueSet
+                  ? [question.paperTitle, fmtDate(question.date)]
+                  : [fmtDate(question.date), question.chapter, question.topic]),
                   question.difficulty ? question.difficulty.charAt(0).toUpperCase() + question.difficulty.slice(1) : null,
                   question.type?.toUpperCase(),
                   question.marks != null ? (question.negMarks ? `+${question.marks}/−${Math.abs(question.negMarks)}` : `${question.marks} marks`) : null,

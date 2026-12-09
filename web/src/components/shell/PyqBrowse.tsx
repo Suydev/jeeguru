@@ -114,11 +114,13 @@ function QuestionRow({
   row,
   position,
   showPaper,
+  uniqueHead,
   onAttemptHere,
 }: {
   row: PyqDrillRow
   position: number
   showPaper: boolean
+  uniqueHead?: boolean
   onAttemptHere: () => void
 }) {
   const [open, setOpen] = useState(false)
@@ -136,8 +138,16 @@ function QuestionRow({
     return () => ctrl.abort()
   }, [open, full, row.qid])
 
-  const head = showPaper ? row.paperTitle || row.chapter || '' : row.chapter || ''
-  const sub = identityParts(row).join(' · ')
+  // Unique PYQs: the heading names the chapter · topic the question belongs
+  // to; the paper it came from moves into the small line underneath.
+  const head = uniqueHead
+    ? [row.chapter, row.topic && row.topic !== row.chapter ? row.topic : null].filter(Boolean).join(' · ') || row.paperTitle || ''
+    : showPaper
+      ? row.paperTitle || row.chapter || ''
+      : row.chapter || ''
+  const sub = uniqueHead
+    ? [row.paperTitle, ...identityParts(row).filter((p) => p !== row.chapter && p !== row.topic)].filter(Boolean).join(' · ')
+    : identityParts(row).join(' · ')
   return (
     <div className="rounded-xl border border-border bg-panel" data-pyq-row={row.qid}>
       <button
@@ -216,7 +226,7 @@ export default function PyqBrowse({
 }: {
   meta: PyqMeta | null
   yearsFallback: { year: number; count: number }[]
-  onAttempt: (qids: string[], startIndex: number, title?: string) => void
+  onAttempt: (qids: string[], startIndex: number, title?: string, opts?: { uniqueSet?: boolean; autoStartTimer?: boolean }) => void
   /** Open the concept notes mapped to a bank chapter, when any exist. */
   onOpenChapterNote?: (chapter: PyqChapterMeta) => void
 }) {
@@ -326,7 +336,7 @@ export default function PyqBrowse({
     try {
       const q = await fetchDrillQueue(filters)
       if (seq !== practiceSeq.current) return
-      if (q.qids.length) onAttempt(q.qids, 0, title)
+      if (q.qids.length) onAttempt(q.qids, 0, title, filters.uniqueOnly ? { uniqueSet: true } : undefined)
     } catch {
       // The button simply re-enables; the match count above stays as-is.
     } finally {
@@ -624,7 +634,8 @@ export default function PyqBrowse({
                 row={row}
                 position={i + 1}
                 showPaper={view.kind === 'set'}
-                onAttemptHere={() => queue && onAttempt(queue.qids, i, view.kind === 'paper' ? view.paper.paperTitle : view.title)}
+                uniqueHead={uniqueOnly}
+                onAttemptHere={() => queue && onAttempt(queue.qids, i, view.kind === 'paper' ? view.paper.paperTitle : view.title, uniqueOnly ? { uniqueSet: true } : undefined)}
               />
             ))}
             {queue && queue.questions.length > shown && (
