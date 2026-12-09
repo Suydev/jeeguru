@@ -486,9 +486,15 @@ export function NotebookPanel({
                   </GlassIconButton>
                 </FloatingTopBar>
 
+                {/* Top clearance: the floating bar's bottom edge sits at
+                    78 (12 top offset + 66 tall). Content starts at 88 with
+                    the toolbar so the two bars keep a visible 10px
+                    separation instead of touching (was 76 — the toolbar
+                    overlapped the bar by 2px). The chapter view and its
+                    skeleton mirror the same 88. */}
                 <div
                   className="nb-content-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pb-10 sm:px-5"
-                  style={{ paddingTop: hasToolbar ? 76 : 80 }}
+                  style={{ paddingTop: hasToolbar ? 88 : 80 }}
                 >
                   <div className="mx-auto w-full max-w-6xl">
                     {items.length > 0 ? (
@@ -980,7 +986,7 @@ function ChapterNotebookView({
 
       <div
         className="nb-content-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 sm:px-6"
-        style={{ paddingTop: 84, paddingBottom: showDock ? 104 : 40 }}
+        style={{ paddingTop: 88, paddingBottom: showDock ? 104 : 40 }}
       >
         <div className="mx-auto flex w-full max-w-3xl flex-col gap-5">
           {stats.total > 0 ? (
@@ -1208,7 +1214,7 @@ function ChapterSkeleton({ pagerPages = 0 }: { pagerPages?: number }) {
   return (
     <div
       className="nb-content-scroll min-h-0 flex-1 overflow-hidden px-4 sm:px-6"
-      style={{ paddingTop: 84, paddingBottom: 104 }}
+      style={{ paddingTop: 88, paddingBottom: 104 }}
       aria-hidden="true"
     >
       <div className="mx-auto flex w-full max-w-3xl flex-col gap-5">

@@ -242,6 +242,32 @@ export function setNotebookItemNote(id: string, note: string): void {
   )
 }
 
+/**
+ * Cross-tab sync. Every open tab holds its own in-memory copy of the
+ * envelope, and a write in one tab never re-renders the buttons already
+ * mounted in another — the same question could read "Bookmarked" in one
+ * tab and unsaved in the next until a reload (Suyash keeps several
+ * jeerag tabs open; this is the desync he reported). The browser fires a
+ * `storage` event in every OTHER tab when one tab writes, so on a write
+ * to the current scope's key: drop this tab's cache AND its memory
+ * fallback (an emptied envelope must not be resurrected from memory),
+ * then emit — every mounted surface re-reads the one stored envelope.
+ * Exported so tests can drive it with a synthetic event.
+ */
+export function handleNotebookStorageEvent(e: { key: string | null }): void {
+  if (e.key !== null && e.key !== scopeKey()) return
+  cachedItems = undefined
+  memory.delete(accountScope)
+  emit()
+}
+
+if (
+  typeof window !== 'undefined' &&
+  typeof window.addEventListener === 'function'
+) {
+  window.addEventListener('storage', handleNotebookStorageEvent)
+}
+
 /** Clears the CURRENT account's notebook only; other accounts are untouched. */
 export function clearNotebook() {
   memory.delete(accountScope)

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import {
   clearNotebook,
   configureAccountNotebook,
+  handleNotebookStorageEvent,
   isBookmarked,
   listNotebookItems,
   notebookAccountScope,
@@ -120,6 +121,49 @@ check('remove deletes exactly one item', () => {
   assert.equal(listNotebookItems()[0]?.sourceKey, 'question:r2')
   clearNotebook()
   configureAccountNotebook(null)
+})
+
+check('a bookmark written by another tab is picked up without a reload', () => {
+  // This tab's cache is warm and empty; the other tab's store writes the
+  // envelope directly, then the storage event lands here.
+  assert.equal(isBookmarked('question:xt1'), false)
+  const foreign = {
+    id: 'nb_foreign_1',
+    kind: 'question',
+    sourceKey: 'question:xt1',
+    subject: 'Physics',
+    chapter: 'Electrostatics',
+    title: 'JEE Advanced 2019 · xt1',
+    preview: 'A charge is placed…',
+    note: '',
+    createdAt: '2026-12-10T00:00:00.000Z',
+    qid: 'xt1',
+  }
+  localStorage.setItem(
+    notebookStorageKey(),
+    JSON.stringify({ version: 1, items: [foreign] }),
+  )
+  handleNotebookStorageEvent({ key: notebookStorageKey() })
+  assert.equal(isBookmarked('question:xt1'), true)
+  assert.equal(notebookCount(), 1)
+})
+
+check('another tab emptying the notebook is honoured — no resurrection from memory', () => {
+  localStorage.setItem(
+    notebookStorageKey(),
+    JSON.stringify({ version: 1, items: [] }),
+  )
+  handleNotebookStorageEvent({ key: notebookStorageKey() })
+  assert.equal(notebookCount(), 0)
+  assert.equal(isBookmarked('question:xt1'), false)
+})
+
+check('storage events for other keys and scopes are ignored', () => {
+  toggleBookmark(q('xt2'))
+  handleNotebookStorageEvent({ key: 'jeerag:notebook:v1:someone-else' })
+  handleNotebookStorageEvent({ key: 'unrelated:key' })
+  assert.equal(isBookmarked('question:xt2'), true)
+  clearNotebook()
 })
 
 check('chapter notebooks are derived and grouped by subject', () => {
