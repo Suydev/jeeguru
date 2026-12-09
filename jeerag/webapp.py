@@ -718,7 +718,9 @@ def _agent_retrieval(question: str, cfg: dict, kind, on_event) -> dict | None:
                                       on_event=on_event)
     except Exception:
         return None
-    if not res or not (res.get("passages") or res.get("web")):
+    # PYQ-only evidence is a real result now (a practice ask answered from
+    # the bank); discarding it here was one of the dead end's moving parts.
+    if not res or not (res.get("passages") or res.get("web") or res.get("pyq")):
         return None
     res["pyq"] = res.get("pyq") or (_related_pyq(question) if kind is None else [])
     return res
@@ -770,11 +772,12 @@ def answer_retrieval(question: str, cfg: dict, body: dict, on_progress=None,
             coverage = retrieve.no_coverage_verdict(
                 effective, agent_res["passages"], cfg)
             agent_res["coverage"] = coverage
+            # Coverage is a SIGNAL for the teaching prompt (notes_covered),
+            # never a verdict that ends the turn: the gathered PYQs stay,
+            # and the teaching call always runs — beyond the notes when the
+            # notes are silent. ``not_covered`` remains as honest metadata.
             agent_res["not_covered"] = coverage["not_covered"]
-            if coverage["not_covered"]:
-                agent_res["pyq"] = []
-                agent_res["not_covered_message"] = (
-                    "These notes do not cover this question.")
+            agent_res["notes_covered"] = not coverage["not_covered"]
             agent_res["elapsed_ms"] = round((time.monotonic() - started) * 1000)
             _metrics_inc("retrieval_latency_ms", agent_res["elapsed_ms"])
             return agent_res
@@ -814,13 +817,17 @@ def answer_retrieval(question: str, cfg: dict, body: dict, on_progress=None,
     not_covered = crag_label == "IRRELEVANT" or coverage["not_covered"]
     result["coverage"] = coverage
     result["not_covered"] = not_covered
+    # Coverage is a signal, not a verdict: it reaches the teaching prompt
+    # as notes_covered and the teaching call always runs. The bank is
+    # gathered either way — PYQs are never wiped for a notes miss.
+    result["notes_covered"] = not not_covered
+    result["pyq"] = _related_pyq(effective) if kind is None else []
     if not_covered:
         # Junk search matches are diagnostics, not evidence. Do not expose them
         # to the student or any answer-generation prompt.
         suppressed = len(result.get("passages") or [])
         result["passages"] = []
         result["diagrams"] = []
-        result["pyq"] = []
         evidence = dict(result.get("evidence") or {})
         # A search that found nothing stays EMPTY. Only a result whose rows
         # were suppressed as junk is relabelled, and the grader's own label
@@ -832,9 +839,6 @@ def answer_retrieval(question: str, cfg: dict, body: dict, on_progress=None,
             evidence["label"] = "EMPTY"
         result["evidence"] = evidence
         result["suppressed_passages"] = suppressed
-        result["not_covered_message"] = "These notes do not cover this question."
-    else:
-        result["pyq"] = _related_pyq(effective) if kind is None else []
     result["elapsed_ms"] = round((time.monotonic() - started) * 1000)
     _metrics_inc("retrieval_latency_ms", result["elapsed_ms"])
     return result
@@ -872,12 +876,19 @@ def _related_pyq(question: str) -> list:
 
 
 def build_messages(question: str, history, cfg: dict, ctx_text: str, diags,
-                   pyq=None, evidence=None) -> list[dict]:
+                   pyq=None, evidence=None, notes_covered: bool = True,
+                   twin_authorised: bool = False) -> list[dict]:
     """System prompt (``llm_system_prompt`` override) + trimmed history + RAG turn.
 
     ``pyq`` (optional) is the related past-year question / official answer-key
     chunk list from :func:`retrieve.related_pyq`; it is appended as its own
     section so the model can cite official answers when they exist.
+
+    ``notes_covered`` is the coverage SIGNAL from retrieval: when the notes
+    do not cover the question, the teacher teaches from its own knowledge
+    (saying so once, plainly) instead of the turn ending in a refusal.
+    ``twin_authorised`` (agent path only, bank searched and empty) lets the
+    teacher compose one generated practice question, labelled as generated.
     """
     messages = [{"role": "system",
                  "content": (str(cfg.get("llm_system_prompt") or "").strip()
@@ -891,11 +902,34 @@ def build_messages(question: str, history, cfg: dict, ctx_text: str, diags,
         "\n\nIMPORTANT: In this step you have NO tools available. Do not "
         "call any tool. Write the complete answer directly as your reply "
         "text.")
-    if (evidence or {}).get("label") in ("AMBIGUOUS", "IRRELEVANT", "EMPTY"):
+    if not notes_covered:
+        # The never-dead-end rule: a notes miss changes HOW the teacher
+        # answers (own knowledge, honestly flagged), never WHETHER it
+        # answers. This block replaces the limited-evidence restriction
+        # below — the two would contradict each other.
+        messages[0]["content"] += (
+            "\n\nCOVERAGE: The class notes do not cover this question — no "
+            "supporting passages were found, and that is a gap in the "
+            "notes, not a stopping point. Teach the concept from your own "
+            "knowledge, in the same mentor shape. Say ONCE, in one clear "
+            "line, that this part is beyond the class notes; do not dress "
+            "your own knowledge as a notes citation, and never invent a "
+            "passage, page or PYQ. If past-year questions are supplied "
+            "below, use them. Always finish with a concrete next step for "
+            "the student.")
+    elif (evidence or {}).get("label") in ("AMBIGUOUS", "IRRELEVANT", "EMPTY"):
         messages[0]["content"] += (
             "\nThe retrieval check found limited supporting evidence. Explicitly "
             "state any missing support and only answer the parts grounded in "
             "the supplied excerpts. Do not treat search matches as verification.")
+    if twin_authorised:
+        from .agent_teacher import TWIN_LABEL
+        messages[0]["content"] += (
+            "\n\nGENERATED PRACTICE QUESTION: The PYQ bank was searched and "
+            "has no matching past-paper question. Compose ONE fresh practice "
+            "question similar to the student's question, with its full "
+            "solution, after your teaching. Label it exactly: '" +
+            TWIN_LABEL + "' Never present it as a real past-paper question.")
     for h in (history or [])[-6:]:
         if h.get("role") in ("user", "assistant"):
             messages.append({"role": h["role"],
@@ -1965,10 +1999,9 @@ class Handler(BaseHTTPRequestHandler):
         from .tracker import log_query
         log_query(question, hits, "answer")
         out = {**res, "question": question, "answer": None}
-        if res.get("not_covered"):
-            out["answer"] = res["not_covered_message"]
-            self._json(out)
-            return
+        # No not-covered short-circuit: the teaching call always runs.
+        # res["notes_covered"] steers the prompt (beyond-notes teaching
+        # when the notes are silent); res["not_covered"] is metadata only.
         if not (cfg.get("llm_base_url") or "").strip():
             out["note"] = ("no LLM endpoint configured — passages only; set "
                            "llm_base_url via POST /api/config or config.json")
@@ -1979,7 +2012,9 @@ class Handler(BaseHTTPRequestHandler):
             ctx = context_from_passages(question, hits, res.get("vision"), res.get("web"))
             messages = build_messages(_teach_question(question, res),
                                       body.get("history") or [],
-                                      cfg, ctx, diags, pyq=pyq, evidence=res.get("evidence"))
+                                      cfg, ctx, diags, pyq=pyq, evidence=res.get("evidence"),
+                                      notes_covered=res.get("notes_covered", True),
+                                      twin_authorised=bool(res.get("twin_authorised")))
             temp = float(cfg.get("llm_temperature", 0.2))
             mgr = byo.manager(byo_cfg, cfg) if byo_cfg else llm_manager(cfg)
             raw = "".join(
@@ -2080,10 +2115,9 @@ class Handler(BaseHTTPRequestHandler):
         send("context", res)
         from .tracker import log_query
         log_query(question, hits, "chat")
-        if res.get("not_covered"):
-            send("delta", {"t": res["not_covered_message"]})
-            send("done", {"not_covered": True, "pyq_choice": []})
-            return
+        # No not-covered short-circuit: the teaching call always runs
+        # (see answer_json). The context event above still carries the
+        # honest coverage metadata for the UI's cited-count badge.
         if not (cfg.get("llm_base_url") or "").strip():
             send("no_llm", {"message": "No LLM endpoint configured — showing "
                           "retrieved passages only. Set it in ⚙ Settings."})
@@ -2096,7 +2130,9 @@ class Handler(BaseHTTPRequestHandler):
                 progress("writing", "Writing the answer")
             messages = build_messages(_teach_question(question, res),
                                       history, cfg, ctx, diags,
-                                      pyq=pyq, evidence=res.get("evidence"))
+                                      pyq=pyq, evidence=res.get("evidence"),
+                                      notes_covered=res.get("notes_covered", True),
+                                      twin_authorised=bool(res.get("twin_authorised")))
 
             # Stream answer via LLM provider (openai, anthropic, opencode2api, ...)
             temp = float(cfg.get("llm_temperature", 0.2))

@@ -118,7 +118,33 @@ def _bank_question(q: dict) -> dict:
     )}
 
 
-def _t_search_pyq_bank(query: str = "", k: int = 5, qid: str = "") -> dict:
+def _coerce_year(value) -> int | None:
+    """Bank years are exact-match ints; planners pass strings/lists too."""
+    if isinstance(value, (list, tuple)):
+        value = value[0] if value else None
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def _stored_form(value, *, slug: bool = False) -> str | None:
+    """Normalise a planner-supplied filter to the bank's stored form.
+
+    The bank stores subject/exam/type as lowercase slugs ('physics',
+    'jee-main', 'mcq') while planners naturally emit display forms
+    ('Physics', 'JEE Main'); search_questions matches exactly, so the
+    display form would silently return nothing.
+    """
+    text = str(value or "").strip().lower()
+    if slug:
+        text = text.replace("_", "-").replace(" ", "-")
+    return text or None
+
+
+def _t_search_pyq_bank(query: str = "", k: int = 5, qid: str = "",
+                       chapter: str = "", exam: str = "", subject: str = "",
+                       qtype: str = "", year=None) -> dict:
     from . import pyq_bank
 
     if qid:
@@ -127,8 +153,75 @@ def _t_search_pyq_bank(query: str = "", k: int = 5, qid: str = "") -> dict:
     k = max(1, min(int(k), 8))
     questions = pyq_bank.search_questions(
         str(query), limit=k, db_path=retrieve.db_path(), operator="OR",
+        chapter=str(chapter).strip() or None, exam=_stored_form(exam, slug=True),
+        subject=_stored_form(subject), qtype=_stored_form(qtype),
+        year=_coerce_year(year),
     )
     return {"ok": True, "questions": [_bank_question(q) for q in questions]}
+
+
+def _t_find_similar_pyqs(question: str = "", query: str = "", k: int = 8) -> dict:
+    """Bank questions similar to a question/topic — the similar-PYQ finder.
+
+    ``retrieve.related_pyq`` is the gated matcher (lexical overlap over real
+    stems/solutions); when its gate returns nothing, fall back to a raw
+    bank search on the same text so a wording miss is not a dead end.
+    """
+    from . import pyq_bank
+
+    text = str(question or query or "")
+    if not text.strip():
+        return {"ok": False, "error": "question or query required"}
+    k = max(1, min(int(k), 12))
+    rows = retrieve.related_pyq(text, k=max(k * 2, 12), limit=k)
+    if not rows:
+        rows = pyq_bank.search_questions(
+            text, limit=k, db_path=retrieve.db_path(), operator="OR")
+    return {"ok": True, "questions": [_bank_question(q) for q in rows],
+            "note": (f"{len(rows)} similar past-year question(s) from the bank"
+                     if rows else
+                     "no similar past-year questions found in the bank")}
+
+
+def _t_make_practice_set(qids=None, query: str = "", k: int = 8) -> dict:
+    """Assemble a practice set: exact qids when named, else a bank search.
+
+    The returned questions join the answer's PYQ candidates, so the normal
+    PYQ-CHOICE -> practice-card -> drill flow carries the set to the student.
+    """
+    from . import pyq_bank
+
+    questions: list = []
+    if qids:
+        if isinstance(qids, str):
+            qids = [qids]
+        for qid in list(qids)[:12]:
+            question = pyq_bank.get_question(str(qid),
+                                             db_path=retrieve.db_path())
+            if question:
+                questions.append(question)
+    elif str(query).strip():
+        k = max(1, min(int(k), 12))
+        questions = pyq_bank.search_questions(
+            str(query), limit=k, db_path=retrieve.db_path(), operator="OR")
+    return {"ok": True, "practice_set": True,
+            "qids": [q.get("qid") for q in questions],
+            "questions": [_bank_question(q) for q in questions],
+            "note": (f"practice set of {len(questions)} question(s)"
+                     if questions else
+                     "no questions matched — try find_similar_pyqs or "
+                     "search_pyq_bank with different terms")}
+
+
+def _t_make_twin() -> dict:
+    """Registry placeholder: the real gate lives in the agent loop.
+
+    Only ``agent_teacher`` may authorise a twin, and only after its own
+    bank searches returned nothing; a direct call gets the honest refusal.
+    """
+    return {"ok": False,
+            "error": "make_twin is gated: only the agent planner may use "
+                     "it, after bank searches return no questions"}
 
 
 def _t_web_search(query: str = "", k: int = 5) -> dict:
@@ -278,9 +371,26 @@ SPEC = {
         "run": _t_search_pyqs,
     },
     "search_pyq_bank": {
-        "desc": "Search the structured PYQ bank, or fetch one question by qid. Returns qid, stem, options, answer and solution.",
-        "args_schema": {"query": "str (default empty)", "k": "int <=8 (default 5)", "qid": "str (optional exact fetch)"},
+        "desc": "Search the structured PYQ bank, or fetch one question by qid. Returns qid, stem, options, answer and solution. Optional exact-match filters: chapter, exam, subject, qtype, year.",
+        "args_schema": {"query": "str (default empty)", "k": "int <=8 (default 5)", "qid": "str (optional exact fetch)",
+                        "chapter": "str (optional, bank chapter name)", "exam": "str (optional)",
+                        "subject": "str (optional)", "qtype": "str (optional)", "year": "int (optional, exact match)"},
         "run": _t_search_pyq_bank,
+    },
+    "find_similar_pyqs": {
+        "desc": "Find past-year questions similar to a question or topic (the similar-PYQ finder). Returns real bank questions with qid, exam, year, chapter, topic, stem, options, official answer and solution.",
+        "args_schema": {"question": "str (the question or topic text)", "query": "str (fallback when no question text)", "k": "int <=12 (default 8)"},
+        "run": _t_find_similar_pyqs,
+    },
+    "make_practice_set": {
+        "desc": "Assemble a practice set from bank questions: exact qids when named, otherwise a bank search on query. The set joins the answer's practice cards, ready to drill.",
+        "args_schema": {"qids": "list[str] (optional exact set)", "query": "str (optional search)", "k": "int <=12 (default 8)"},
+        "run": _t_make_practice_set,
+    },
+    "make_twin": {
+        "desc": "Agent-planner gate only: authorises one generated practice question when the bank has none. Direct calls are refused.",
+        "args_schema": {},
+        "run": _t_make_twin,
     },
     "web_search": {
         "desc": "Search the public web (provider from SEARCH_PROVIDER env: searxng|brave|ddg). Honest not-configured/unavailable no-op otherwise.",

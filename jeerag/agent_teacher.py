@@ -2,10 +2,13 @@
 
 The teacher model decides what to fetch instead of being handed a guessed
 passage set: it writes a short plan, calls tools (``search_notes`` /
-``search_pyq_bank`` / ``open_page`` / ``open_page_image``), is graded against
+``search_pyq_bank`` / ``find_similar_pyqs`` / ``make_practice_set`` /
+``make_twin`` / ``open_page`` / ``open_page_image``), is graded against
 the ORIGINAL question (CRAG-style, reusing
 :func:`advanced_retrieve.crag_grade_passages`), and may re-plan ONCE with
-different terms before teaching.
+different terms before teaching.  Gathered PYQs count as evidence, and a
+practice ask is planned bank-first, so "the notes don't cover it" can
+never end the turn: the teaching call always runs.
 
 Bounds are hard: at most ``MAX_TOOL_ROUNDS`` tool rounds, at most
 ``MAX_RESEARCHES`` re-searches, every tool capped by ``tools.execute``'s 8 s
@@ -25,10 +28,19 @@ from . import advanced_retrieve, retrieve, tools
 
 MAX_TOOL_ROUNDS = 3
 MAX_RESEARCHES = 2
-AGENT_TOOLS = ("search_notes", "search_pyq_bank", "open_page", "open_page_image",
+AGENT_TOOLS = ("search_notes", "search_pyq_bank", "find_similar_pyqs",
+               "make_practice_set", "make_twin",
+               "open_page", "open_page_image",
                "web_search", "web_fetch")
+# Tools that interrogate the PYQ bank (the practice side of the corpus).
+BANK_TOOLS = ("search_pyq_bank", "find_similar_pyqs", "make_practice_set")
+# The exact label a generated twin question must carry (never dress a
+# generated question as a real past-paper question).
+TWIN_LABEL = "Generated practice question — not from a past paper."
 # Honest live stage: emitted only while the named plan/tool/check is real.
 TOOL_STAGES = {"search_notes": "searching", "search_pyq_bank": "searching",
+               "find_similar_pyqs": "finding_pyqs",
+               "make_practice_set": "preparing_set", "make_twin": "creating",
                "web_search": "searching",
                "open_page": "reading", "open_page_image": "reading",
                "web_fetch": "reading"}
@@ -41,7 +53,17 @@ PLAN_PROMPT = (
     "- search_notes {{\"query\": \"...\"}} — search the notes. Use the SHORT topic "
     "name (\"conical pendulum\"), not the student's whole sentence; long queries "
     "drift to the wrong chapter.\n"
-    "- search_pyq_bank {{\"query\": \"...\"}} — past-year questions from the official bank.\n"
+    "- search_pyq_bank {{\"query\": \"...\"}} — past-year questions from the official bank. "
+    "Optional exact filters: chapter, exam, subject, qtype, year.\n"
+    "- find_similar_pyqs {{\"question\": \"...\"}} — past-year questions similar to a "
+    "question or topic: the tool for every PYQ / practice / similar-questions ask.\n"
+    "- make_practice_set {{\"qids\": [...]}} or {{\"query\": \"...\"}} — turn bank "
+    "questions into the practice set attached to your answer.\n"
+    "- make_twin {{}} — LAST resort only: after bank searches returned NO questions, "
+    "authorises you to compose ONE fresh practice question (with solution, clearly "
+    "labelled as generated) in the answer. Refused while the bank has matches.\n"
+    "If the student asks for PYQs, practice or similar questions, plan "
+    "find_similar_pyqs FIRST.\n"
     "- open_page {{\"file\": \"...\", \"page\": N}} — read one page in full.\n"
     "- open_page_image {{\"file\": \"...\", \"page\": N}} — LOOK at a page/diagram.\n"
     "- web_search {{\"query\": \"...\"}} — current facts outside the notes only "
@@ -97,7 +119,10 @@ REPLAN_PROMPT = (
     "In these notes the topic is usually filed under: {synonyms}\n\n"
     "Re-plan ONCE with DIFFERENT terms — a different chapter name, the "
     "underlying concept, or a shorter phrase. Do not repeat a tried query. "
-    "If the question asks for current facts outside the notes, use web_search.\n"
+    "If the question asks for current facts outside the notes, use web_search. "
+    "For a practice/PYQ ask, widen through the bank (topic, then chapter, "
+    "then find_similar_pyqs); if the bank still has nothing, end the plan "
+    "with make_twin {{}}.\n"
     "Reply with ONLY one JSON object:\n"
     '{{"need": "...", "steps": [{{"tool": "search_notes", "args": {{"query": "..."}}}}]}}\n'
     "At most {max_steps} steps. No prose, no code fence."
@@ -159,6 +184,40 @@ def _notes_first(plan: dict, question: str) -> dict:
         steps = [{"tool": "search_notes", "args": {"query": question[:80]}}]
     plan = dict(plan)
     plan["steps"] = steps
+    return plan
+
+
+# Practice intent: the ask is FOR past-year questions, not for an
+# explanation the notes should ground. Deliberately narrow — explanation
+# asks that merely mention a paper ("the JEE Main 2022 question on...")
+# are solved-question asks, not practice asks, and stay notes-first.
+_PYQ_INTENT_RE = re.compile(
+    r"\b(pyqs?|past[-\s]year|previous[-\s]year|practice|similar|"
+    r"more questions|questions like|like this|like these|drill)\b", re.I)
+
+
+def _pyq_intent(question: str) -> bool:
+    """True when the student is asking for PYQs / practice, not teaching."""
+    return bool(_PYQ_INTENT_RE.search(question or ""))
+
+
+def _pyq_first(plan: dict, question: str) -> dict:
+    """Bank first for practice asks: a PYQ ask must not die in the notes.
+
+    Guarantees a find_similar_pyqs step exists (inserted with the student's
+    own question when the planner forgot the bank) and moves every bank
+    step ahead of the notes steps, keeping the planner's order otherwise.
+    """
+    if not _pyq_intent(question):
+        return plan
+    steps = list(plan.get("steps", []))
+    if not any(s.get("tool") in BANK_TOOLS for s in steps):
+        steps.insert(0, {"tool": "find_similar_pyqs",
+                         "args": {"question": question[:300]}})
+    bank = [s for s in steps if s.get("tool") in BANK_TOOLS]
+    rest = [s for s in steps if s.get("tool") not in BANK_TOOLS]
+    plan = dict(plan)
+    plan["steps"] = bank + rest
     return plan
 
 
@@ -243,6 +302,8 @@ def _harvest(name: str, payload: dict, gathered: dict) -> None:
         if not replaced:
             gathered["web_urls"].add(url)
             gathered["web"].append(fetched)
+    if payload.get("twin_authorised"):
+        gathered["twin"] = True
     if payload.get("vision_text"):
         gathered["vision"].append({
             "file": payload.get("file"), "page": payload.get("page"),
@@ -253,6 +314,28 @@ def _harvest(name: str, payload: dict, gathered: dict) -> None:
             gathered["diagrams"].append(diagram)
 
 
+def _twin_gate(gathered: dict, state: dict) -> dict:
+    """make_twin is a gate, not a search: it opens only when the bank was
+    genuinely searched and genuinely returned nothing. The payload either
+    authorises ONE generated twin for the teaching turn or explains, in
+    terms the planner can act on, why it stays shut."""
+    if gathered.get("twin"):
+        return {"ok": False,
+                "error": "a twin is already authorised for this answer"}
+    if not state.get("bank_tried"):
+        return {"ok": False,
+                "error": "make_twin is locked until the PYQ bank has been "
+                         "searched",
+                "hint": "call find_similar_pyqs or search_pyq_bank first"}
+    if gathered.get("pyq"):
+        return {"ok": False,
+                "error": "the bank already returned questions — teach with "
+                         "those, not a generated twin"}
+    return {"ok": True, "twin_authorised": True, "label": TWIN_LABEL,
+            "note": "Compose ONE fresh similar question with its full "
+                    "solution in the answer, labelled exactly: " + TWIN_LABEL}
+
+
 def _run_steps(steps, gathered, state, on_event) -> None:
     """Execute plan steps inside the hard round bound, emitting tool events."""
     for step in steps:
@@ -260,15 +343,20 @@ def _run_steps(steps, gathered, state, on_event) -> None:
             return
         state["rounds"] += 1
         name, args = step["tool"], dict(step["args"])
+        if name in BANK_TOOLS:
+            state["bank_tried"] = True
         tool_id = f"a{state['rounds']}"
         state["tried"].append(f"{name}({json.dumps(args, ensure_ascii=False)[:80]})")
         on_event("tool", {"id": tool_id, "name": name, "args": args,
                           "agent": True, "round": state["rounds"],
                           "stage": TOOL_STAGES.get(name, "searching")})
-        try:
-            payload = tools.execute(name, args, timeout_s=8)
-        except Exception as exc:  # tool boundary must not break the lesson
-            payload = {"ok": False, "error": f"{type(exc).__name__}: {exc}"}
+        if name == "make_twin":
+            payload = _twin_gate(gathered, state)
+        else:
+            try:
+                payload = tools.execute(name, args, timeout_s=8)
+            except Exception as exc:  # tool boundary must not break the lesson
+                payload = {"ok": False, "error": f"{type(exc).__name__}: {exc}"}
         _harvest(name, payload, gathered)
         on_event("tool_result", {
             "id": tool_id, "name": name, "agent": True,
@@ -278,7 +366,8 @@ def _run_steps(steps, gathered, state, on_event) -> None:
                         "questions": len(payload.get("questions") or []),
                         "web": len(payload.get("results") or []) +
                                int(bool(name == "web_fetch" and payload.get("text"))),
-                        "vision": bool(payload.get("vision_text"))},
+                        "vision": bool(payload.get("vision_text")),
+                        "twin": bool(payload.get("twin_authorised"))},
             "payload": payload})
 
 
@@ -326,11 +415,16 @@ def _satisfaction(question: str, gathered: dict, cfg: dict, round_no: int,
     label = verdict.get("label")
     floor = label == "UNASSESSED"
     web_relevant = _overlap_floor(question, web) if web else False
+    # Gathered bank questions are evidence in their own right: a practice
+    # ask answered from real PYQs is satisfied even with zero notes
+    # passages — grading it on passages alone was the dead end.
     satisfied = (label == "RELEVANT" or
-                 (floor and (_overlap_floor(question, passages) or web_relevant)))
+                 (floor and (_overlap_floor(question, passages) or web_relevant))
+                 or bool(gathered["pyq"]))
     out = {"label": label, "satisfied": satisfied, "floor": floor,
            "should_rewrite": bool(verdict.get("should_rewrite")) or not satisfied,
            "round": round_no, "passages": len(passages), "web": len(web),
+           "pyq": len(gathered["pyq"]),
            "grades": verdict.get("grades", [])}
     out["stage"] = "checking"
     on_event("agent_satisfaction", out)
@@ -346,8 +440,9 @@ def run_agent(question: str, cfg: dict, chat, on_event=None) -> dict | None:
     """
     emit = on_event or (lambda event, data: None)
     gathered = {"passages": [], "pyq": [], "diagrams": [], "vision": [],
-                "web": [], "seen": set(), "qids": set(), "web_urls": set()}
-    state = {"rounds": 0, "tried": []}
+                "web": [], "seen": set(), "qids": set(), "web_urls": set(),
+                "twin": False}
+    state = {"rounds": 0, "tried": [], "bank_tried": False}
 
     try:
         raw = chat([{"role": "user", "content": PLAN_PROMPT.format(
@@ -355,7 +450,7 @@ def run_agent(question: str, cfg: dict, chat, on_event=None) -> dict | None:
     except Exception:
         return None
     plan = _parse_plan(raw or "", MAX_TOOL_ROUNDS) or _fallback_plan(question)
-    plan = _notes_first(plan, question)
+    plan = _pyq_first(_notes_first(plan, question), question)
     emit("agent_plan", {"need": plan.get("need", ""), "steps": plan["steps"],
                         "source": plan.get("source", "model"),
                         "stage": "deriving",
@@ -379,6 +474,7 @@ def run_agent(question: str, cfg: dict, chat, on_event=None) -> dict | None:
         replan = _parse_plan(raw or "", MAX_TOOL_ROUNDS - state["rounds"])
         if not replan:
             break
+        replan = _pyq_first(replan, question)
         emit("agent_replan", {"need": replan.get("need", ""),
                              "steps": replan["steps"], "attempt": researches,
                              "stage": "checking",
@@ -394,6 +490,7 @@ def run_agent(question: str, cfg: dict, chat, on_event=None) -> dict | None:
         "pyq": gathered["pyq"],
         "vision": gathered["vision"],
         "web": gathered["web"],
+        "twin_authorised": bool(gathered.get("twin")),
         "plan": plan,
         "tool_rounds": state["rounds"],
         "researches": researches,

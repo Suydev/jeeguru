@@ -6,6 +6,7 @@ export function stageToOrb(stage: string): OrbState {
   switch (stage) {
     case 'planning':
     case 'searching':
+    case 'finding_pyqs':
       return 'searching'
     case 'reading':
       return 'connecting'
@@ -16,6 +17,8 @@ export function stageToOrb(stage: string): OrbState {
     case 'retrying':
       return 'solving'
     case 'writing':
+    case 'preparing_set':
+    case 'creating':
       return 'composing'
     default:
       return 'working'
@@ -29,6 +32,12 @@ export function stageLabel(stage: string, toolName?: string): string {
       if (toolName === 'search_pyq_bank') return 'Searching the PYQ bank'
       if (toolName === 'web_search') return 'Searching the web'
       return 'Searching the notes'
+    case 'finding_pyqs':
+      return 'Finding similar PYQs'
+    case 'preparing_set':
+      return 'Preparing your practice set'
+    case 'creating':
+      return 'Creating a practice question'
     case 'reading':
       return 'Reading a page'
     case 'deriving':
