@@ -5,6 +5,9 @@ import { useTheme } from 'next-themes'
 const CANVAS: Record<string, string> = {
   dark: '#131110',
   light: '#f6f1e8',
+  /* Sakura: the veil's base colour — the canvas the browser chrome
+     sees is the warm wash over the photo. */
+  scenery: '#fcf4f0',
 }
 
 /**

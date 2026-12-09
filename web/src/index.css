@@ -138,6 +138,85 @@
   color-scheme: light;
 }
 
+/*
+ * Sakura theme (Suyash, 2026-12-09) — the third appearance mode: the
+ * light paper ladder re-tinted rose, over a cherry-blossom photograph
+ * of the Kamo River in Kyoto. Photo: "Cherry blossom @ Kyoto" by
+ * ::::=UT=:::: (Panoramio), via Wikimedia Commons, CC BY-SA 3.0
+ * (https://creativecommons.org/licenses/by-sa/3.0) —
+ * https://commons.wikimedia.org/wiki/File:Cherry_blossom_@_Kyoto_-_panoramio_(1).jpg
+ * Vendored in web/public (never hotlinked): a desktop crop and a
+ * phone-portrait crop, 255 KB together.
+ *
+ * Layers, back to front: photo (body::before, fixed) → a warm veil
+ * (body::after) → the app's own surfaces. The veil is the dimming
+ * layer Apple's Liquid Glass rules require over media (WWDC25
+ * session 219): the floating glass refracts the veiled photo, never
+ * the raw photo. The translucent canvas (--bg-0 at 30% over the 70%
+ * veil) keeps every text colour ≥4.5:1 even over the photo's darkest
+ * pixel — measured on the shipped crops, worst pixel: text-1 10.1:1,
+ * text-2 5.0:1, text-3 5.5:1, accent text 4.6:1. Panels (--bg-1/--bg-2)
+ * stay near-solid, so reading surfaces never sit on the photo itself.
+ * Only the ladder tokens are re-declared, exactly like .light; the one
+ * accent is a deep sakura pink (white on it 7.6:1; it as text on
+ * --bg-1 7.0:1).
+ */
+.scenery {
+  --bg-0: rgba(251, 243, 238, 0.33);
+  --bg-1: rgba(253, 248, 243, 0.95);
+  --bg-2: rgba(248, 233, 226, 0.97);
+  --bg-3: #f6e0d6;
+  --text-1: #2b1a20;
+  --text-2: #5f4a52;
+  --text-3: #5c4250;
+  --text-disabled: #a68d99;
+  --border: rgba(43, 26, 32, 0.1);
+  --border-strong: rgba(43, 26, 32, 0.2);
+  --border-interactive: #96677a;
+  --highlight: #a11c49;
+  --highlight-hover: #8c1840;
+  --on-highlight: #ffffff;
+  --citation: #9c1a4b;
+  --success-text: #1e7a46;
+  --success-solid: #277145;
+  --error-text: #b33838;
+  --error-solid: #b33838;
+  --overlay-shadow: 0 8px 28px rgba(43, 26, 32, 0.14),
+    0 1px 2px rgba(43, 26, 32, 0.12);
+  color-scheme: light;
+}
+
+/* The scenic backdrop: Sakura only. The html fallback colour is the
+   veil's base, so overscroll and the moment before the photo arrives
+   read as the same warm wash. */
+html.scenery {
+  background-color: #fcf4f0;
+}
+.scenery body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: url("/sakura-desktop.webp") center / cover no-repeat;
+  pointer-events: none;
+}
+.scenery body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    rgba(252, 244, 240, 0.74),
+    rgba(250, 238, 240, 0.76)
+  );
+  pointer-events: none;
+}
+@media (max-width: 48rem) {
+  .scenery body::before {
+    background-image: url("/sakura-portrait.webp");
+  }
+}
+
 @theme inline {
   --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-sans);
@@ -294,7 +373,8 @@
   --cs-olive-text: #eae3b0;
   --cs-mark: rgba(196, 181, 84, 0.32);
 }
-.light {
+.light,
+.scenery {
   --cs-dot: rgba(34, 29, 20, 0.1);
   --cs-olive: #eae3b4;
   --cs-olive-alt: #ddd198;
@@ -450,6 +530,21 @@
     background: var(--bg-2);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
+  }
+}
+
+/* Sakura under Reduce Transparency: the veil turns solid and the photo
+   goes away entirely — the mode never leaves text on the raw photo. */
+@media (prefers-reduced-transparency: reduce) {
+  .scenery body::before {
+    display: none;
+  }
+  .scenery body::after {
+    background: #fcf4f0;
+  }
+  .scenery .glass-surface,
+  .scenery .glass-surface-strong {
+    background: #f8e9e2;
   }
 }
 

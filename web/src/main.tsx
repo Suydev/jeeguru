@@ -30,14 +30,15 @@ initAppUpdate()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    {/* #38 — Dark by default, Light opt-in; persisted per device. System
-        preference is not followed on purpose: the student chose. */}
+    {/* #38 — Dark by default, Light and Sakura opt-in; persisted per
+        device. System preference is not followed on purpose: the
+        student chose. */}
     <ThemeProvider
       attribute="class"
       defaultTheme="dark"
       enableSystem={false}
       storageKey={THEME_STORAGE_KEY}
-      themes={['dark', 'light']}
+      themes={['dark', 'light', 'scenery']}
       disableTransitionOnChange
     >
       {/* Above App so the fixture routes get the viewer too. */}

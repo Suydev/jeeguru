@@ -346,11 +346,11 @@ export function CommandPalette({
             )}
             <CommandItem
               onSelect={run(() =>
-                setTheme(resolvedTheme === 'light' ? 'dark' : 'light'),
+                setTheme(resolvedTheme === 'dark' ? 'light' : 'dark'),
               )}
             >
-              {resolvedTheme === 'light' ? <Moon /> : <Sun />}
-              {resolvedTheme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
+              {resolvedTheme === 'dark' ? <Sun /> : <Moon />}
+              {resolvedTheme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
             </CommandItem>
           </CommandGroup>
 
@@ -1288,7 +1288,8 @@ export function SettingsDialog({
   const [reduceMotion, setReduceMotion] = useState(false)
   // #38 — persisted by next-themes; `theme` is undefined until hydrated.
   const { theme, setTheme } = useTheme()
-  const themeValue = theme === 'light' ? 'light' : 'dark'
+  const themeValue =
+    theme === 'light' ? 'light' : theme === 'scenery' ? 'scenery' : 'dark'
 
   useEffect(() => {
     document.documentElement.toggleAttribute('data-reduce-motion', reduceMotion)
@@ -1317,7 +1318,8 @@ export function SettingsDialog({
               <div>
                 <Label id="set-theme-label">Theme</Label>
                 <p className="text-meta text-ink-3">
-                  Warm dark or paper light; remembered on this device.
+                  Warm dark, paper light or sakura blossom; remembered on
+                  this device.
                 </p>
               </div>
               <ToggleGroup
@@ -1327,7 +1329,8 @@ export function SettingsDialog({
                 value={[themeValue]}
                 onValueChange={(v) => {
                   const next = (v as string[])[0]
-                  if (next === 'dark' || next === 'light') setTheme(next)
+                  if (next === 'dark' || next === 'light' || next === 'scenery')
+                    setTheme(next)
                 }}
                 aria-labelledby="set-theme-label"
                 data-testid="theme-segment"
@@ -1343,6 +1346,12 @@ export function SettingsDialog({
                   className="aria-pressed:bg-highlight aria-pressed:text-on-highlight aria-pressed:font-semibold data-[state=on]:bg-highlight data-[state=on]:text-on-highlight data-[state=on]:font-semibold data-pressed:bg-highlight data-pressed:text-on-highlight"
                 >
                   Light
+                </ToggleGroupItem>
+                <ToggleGroupItem
+                  value="scenery"
+                  className="aria-pressed:bg-highlight aria-pressed:text-on-highlight aria-pressed:font-semibold data-[state=on]:bg-highlight data-[state=on]:text-on-highlight data-[state=on]:font-semibold data-pressed:bg-highlight data-pressed:text-on-highlight"
+                >
+                  Sakura
                 </ToggleGroupItem>
               </ToggleGroup>
             </div>

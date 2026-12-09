@@ -99,7 +99,9 @@ export function AppNavItems({
   onNavigate?: () => void
 }) {
   const { theme, setTheme } = useTheme()
-  const light = theme === 'light'
+  /* The drawer toggle flips between dark and the light family; from
+     Sakura it goes to dark (Sakura itself is picked in Settings). */
+  const dark = theme === 'dark'
 
   const rows: NavRow[] = [
     { key: 'new', label: 'New chat', icon: Plus, action: onNewChat, accent: true },
@@ -182,16 +184,16 @@ export function AppNavItems({
         })}
         <button
           type="button"
-          onClick={() => setTheme(light ? 'dark' : 'light')}
+          onClick={() => setTheme(dark ? 'light' : 'dark')}
           className="flex min-h-11 w-full items-center gap-2.5 rounded-lg px-3 text-left text-ui text-ink-2 transition-[background-color,color,transform] duration-state ease-out hover:bg-raised hover:text-foreground active:scale-[0.985] motion-reduce:transition-none motion-reduce:active:scale-100"
         >
-          {light ? (
-            <Moon className="size-5 shrink-0" />
-          ) : (
+          {dark ? (
             <Sun className="size-5 shrink-0" />
+          ) : (
+            <Moon className="size-5 shrink-0" />
           )}
           <span className="min-w-0 flex-1 truncate">
-            {light ? 'Switch to dark theme' : 'Switch to light theme'}
+            {dark ? 'Switch to light theme' : 'Switch to dark theme'}
           </span>
         </button>
       </div>
