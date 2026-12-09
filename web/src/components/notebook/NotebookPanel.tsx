@@ -1,4 +1,12 @@
-import { useEffect, useId, useMemo, useRef, useState } from 'react'
+// web/src/components/notebook/NotebookPanel.tsx
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 import {
   ArrowLeft,
   BookOpen,
@@ -59,22 +67,58 @@ import {
 } from '@/lib/notebookViews'
 import { cn } from '@/lib/utils'
 
-/** The app's easing tokens as Motion beziers — the same numbers as
- *  --ease-out-expo and --ease-sheet in index.css. */
+/* ————————————————————————————————————————————————————————————————————
+ * Motion language — ONE system for the whole surface.
+ *
+ * The app's two easing tokens, as Motion beziers (identical numbers to
+ * --ease-out-expo and --ease-sheet in index.css). Entrances carry meaning
+ * and settle gently (expo-out); exits are quicker and use the sheet curve.
+ * Nothing here runs per-frame: appearances are one-shot settles, so the
+ * glass stays a single cheap backdrop pass (Suyash's GPU rule).
+ * ———————————————————————————————————————————————————————————————————— */
 const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1]
 const EASE_SHEET: [number, number, number, number] = [0.32, 0.72, 0, 1]
 
-/** How long the chapter skeleton holds before the real page cross-fades
- *  in — the opening beat measured from the Quizrr recording (~1s there;
- *  jeerag's data is already on the device, so the hold is a touch
- *  shorter and never gates real loading). */
-const OPEN_SKELETON_MS = 800
+/** Entrance: fast attack, long gentle settle. */
+const ENTER = { duration: 0.26, ease: EASE_OUT_EXPO }
+/** Exit: shorter than the entrance (Apple's rule: exits faster). */
+const EXIT = { duration: 0.15, ease: EASE_SHEET }
+/** View swap between home ↔ chapter, spatially continuous. */
+const SWAP_IN = { duration: 0.24, ease: EASE_OUT_EXPO }
+const SWAP_OUT = { duration: 0.13, ease: EASE_SHEET }
+
+/** How long the chapter skeleton holds before the real page materialises —
+ *  the opening beat from the Quizrr recording (~1s there; jeerag's data is
+ *  already on device, so the hold is a touch shorter and never gates real
+ *  loading). Reduced motion skips it entirely. */
+const OPEN_SKELETON_MS = 720
 
 const KIND_ICON: Record<NotebookItemKind, typeof HelpCircle> = {
   question: HelpCircle,
   passage: FileText,
   page: BookOpen,
   concept: Lightbulb,
+}
+
+/**
+ * A floating glass bar's "materialise" entrance. Per Apple, glass should
+ * appear by ramping its lensing, not a plain cross-fade. On the web the
+ * honest, cheap proxy is a one-shot settle of the ELEMENT's own filter
+ * (a short blur that resolves) plus a small travel — the static backdrop
+ * refraction underneath never animates, so it stays one backdrop pass.
+ * Reduced motion: appears instantly, fully resolved.
+ */
+function glassAppear(reduceMotion: boolean, from: 'top' | 'bottom') {
+  if (reduceMotion) {
+    return { initial: false as const, animate: { opacity: 1, y: 0 } }
+  }
+  const y = from === 'top' ? -10 : 12
+  return {
+    initial: { opacity: 0, y, filter: 'blur(7px)' },
+    animate: { opacity: 1, y: 0, filter: 'blur(0px)' },
+    exit: { opacity: 0, y: y * 0.5, filter: 'blur(5px)', transition: EXIT },
+    transition: ENTER,
+  }
 }
 
 export interface NotebookPanelProps {
@@ -104,12 +148,15 @@ type NotebookViewMode = 'mine' | 'chapters'
 
 /**
  * The Notebook — everything the student bookmarked, filed automatically
- * into one notebook per chapter (Quizrr's model, jeerag's skin). A
- * full-screen surface with two levels: the notebooks home (a grid of
- * chapter cards — "My Notebooks" flat, or grouped "Chapter-wise") and
- * one chapter notebook: the student's real attempt standing as a ring,
- * filter tabs, paged question rows with their own notes, and practice
- * that runs on the same drill machinery as everything else.
+ * into one notebook per chapter (Quizrr's model, jeerag's skin).
+ *
+ * Material discipline (Apple WWDC25 "Meet Liquid Glass"): glass lives ONLY
+ * on the floating control plane — the title/nav bar at the top and the
+ * Practice dock at the bottom — where it lenses the content scrolling
+ * beneath it. Everything in the content layer (chapter cards, the stats
+ * ring, question rows, the settings row, the pager) sits on solid jeerag
+ * surfaces: never glass, never glass-on-glass. Tint is spent on one place
+ * only — the primary Practice action.
  */
 export function NotebookPanel({
   open,
@@ -127,8 +174,11 @@ export function NotebookPanel({
   const [openKey, setOpenKey] = useState<string | null>(null)
   const [openingKey, setOpeningKey] = useState<string | null>(null)
   const openTimer = useRef<number | null>(null)
-  const reduceMotion = useReducedMotion()
+  const reduceMotion = useReducedMotion() ?? false
   const [navDir, setNavDir] = useState<'in' | 'back'>('in')
+
+  const panelRef = useRef<HTMLElement | null>(null)
+  const openerRef = useRef<HTMLElement | null>(null)
 
   const groups = useMemo(
     () => buildNotebookGroups(items, sort, query),
@@ -150,13 +200,14 @@ export function NotebookPanel({
     [open, items],
   )
 
-  const cancelOpening = () => {
+  const cancelOpening = useCallback(() => {
     if (openTimer.current !== null) {
       window.clearTimeout(openTimer.current)
       openTimer.current = null
     }
     setOpeningKey(null)
-  }
+  }, [])
+
   const openNotebook = (key: string) => {
     setNavDir('in')
     if (reduceMotion) {
@@ -164,8 +215,8 @@ export function NotebookPanel({
       setOpenKey(key)
       return
     }
-    // The opening beat: the chapter first arrives as a skeleton of
-    // itself, holds for a moment, then the real page cross-fades in.
+    // The opening beat: the chapter first arrives as a skeleton of itself,
+    // holds for a moment, then the real page materialises in over it.
     setOpeningKey(key)
     if (openTimer.current !== null) window.clearTimeout(openTimer.current)
     openTimer.current = window.setTimeout(() => {
@@ -174,16 +225,18 @@ export function NotebookPanel({
       setOpenKey(key)
     }, OPEN_SKELETON_MS)
   }
-  const backToNotebooks = () => {
+
+  const backToNotebooks = useCallback(() => {
     setNavDir('back')
     cancelOpening()
     setOpenKey(null)
-  }
-  const close = () => {
+  }, [cancelOpening])
+
+  const close = useCallback(() => {
     cancelOpening()
     setOpenKey(null)
     onOpenChange(false)
-  }
+  }, [cancelOpening, onOpenChange])
 
   useEffect(
     () => () => {
@@ -192,22 +245,66 @@ export function NotebookPanel({
     [],
   )
 
+  // Body scroll lock + Escape (predictable: Escape backs out one level,
+  // then closes) + a lightweight focus trap and focus return to the opener.
   useEffect(() => {
     if (!open) return
+    openerRef.current =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null
+
     const prevOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
+
+    // Move focus into the panel on open.
+    const focusFirst = window.setTimeout(() => {
+      const root = panelRef.current
+      if (!root) return
+      const target =
+        root.querySelector<HTMLElement>('[data-nb-autofocus]') ?? root
+      target.focus({ preventScroll: true })
+    }, 0)
+
     const onKey = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape') return
-      if (openKey || openingKey) backToNotebooks()
-      else close()
+      if (e.key === 'Escape') {
+        e.preventDefault()
+        if (openKey || openingKey) backToNotebooks()
+        else close()
+        return
+      }
+      if (e.key !== 'Tab') return
+      // Trap Tab within the panel while it is open.
+      const root = panelRef.current
+      if (!root) return
+      const focusable = Array.from(
+        root.querySelectorAll<HTMLElement>(
+          'a[href],button:not([disabled]),input:not([disabled]),textarea:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter((el) => el.offsetParent !== null || el === document.activeElement)
+      if (focusable.length === 0) return
+      const first = focusable[0]!
+      const last = focusable[focusable.length - 1]!
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault()
+        last.focus()
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault()
+        first.focus()
+      }
     }
+
     window.addEventListener('keydown', onKey)
     return () => {
+      window.clearTimeout(focusFirst)
       document.body.style.overflow = prevOverflow
       window.removeEventListener('keydown', onKey)
+      // Return focus to whatever opened the panel, if it still exists.
+      const opener = openerRef.current
+      if (opener && document.contains(opener)) opener.focus({ preventScroll: true })
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, openKey, openingKey])
+  }, [open, openKey, openingKey, backToNotebooks, close])
 
   if (!open) return null
 
@@ -242,238 +339,361 @@ export function NotebookPanel({
     }
   }
 
+  const hasToolbar = items.length > 0 && !opened && !openingKey
+
   return (
     <motion.section
+      ref={panelRef}
       aria-label="Notebook"
-      className="fixed inset-0 z-50 flex flex-col bg-background text-foreground"
-      initial={{ opacity: 0, y: 12 }}
+      tabIndex={-1}
+      className="fixed inset-0 z-50 flex flex-col bg-background text-foreground outline-none"
+      initial={reduceMotion ? false : { opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.2, ease: EASE_SHEET }}
+      transition={reduceMotion ? { duration: 0 } : { duration: 0.22, ease: EASE_SHEET }}
+      style={{
+        paddingTop: 'env(safe-area-inset-top)',
+        paddingBottom: 'env(safe-area-inset-bottom)',
+      }}
     >
-      <header className="flex items-center gap-3 border-b border-border px-4 py-3 sm:px-6">
-        <NotebookText className="size-6 shrink-0 text-highlight" aria-hidden />
-        <div className="min-w-0 flex-1">
-          <h2 className="text-title font-semibold leading-tight">Notebook</h2>
-          <p className="truncate text-meta text-ink-2">
-            {items.length > 0
-              ? `${items.length} saved ${items.length === 1 ? 'item' : 'items'}, filed by chapter`
-              : 'Everything you bookmarked, filed by chapter.'}
-          </p>
-        </div>
-        <Button
-          type="button"
-          variant="ghost"
-          size="icon"
-          onClick={close}
-          aria-label="Close Notebook"
-          className="size-11 shrink-0"
-        >
-          <X className="size-5" aria-hidden />
-        </Button>
-      </header>
-
-      {/* VIEW-SWAP POINT — the only place the home grid and a chapter
-          notebook trade places. The opening animation lives here: on a
-          card tap the swap first shows the chapter's skeleton (the
-          Quizrr beat), holds it for OPEN_SKELETON_MS, then cross-fades
-          the real chapter page in; Back reverses the swap. All of it
-          runs on Motion with the app's easings. */}
-      <AnimatePresence initial={false} mode="wait" custom={navDir}>
-        <motion.div
-          key={
-            openingKey
-              ? 'nb-opening'
-              : opened
-                ? `nb:${opened.key}`
-                : `home:${view}`
-          }
-          data-notebook-view-swap
-          className="flex min-h-0 flex-1 flex-col"
-          custom={navDir}
-          variants={{
-            enter: (dir: string) => ({
-              opacity: 0,
-              x: dir === 'in' ? 16 : -16,
-            }),
-            center: { opacity: 1, x: 0 },
-            exit: (dir: string) => ({
-              opacity: 0,
-              x: dir === 'in' ? -12 : 12,
-              transition: { duration: 0.1, ease: EASE_SHEET },
-            }),
-          }}
-          initial="enter"
-          animate="center"
-          exit="exit"
-          transition={{ duration: 0.18, ease: EASE_OUT_EXPO }}
-        >
-        {openingKey ? (
-          <ChapterSkeleton />
-        ) : opened ? (
-          <ChapterNotebookView
-            notebook={opened}
-            status={status}
-            autoStartTimer={prefs.autoStartTimer}
-            onAutoStartTimerChange={setAutoStartTimer}
-            onBack={backToNotebooks}
-            onOpenItem={openItem}
-            onPractice={practice}
-          />
-        ) : (
-          <>
-            {items.length > 0 ? (
-              <div className="flex flex-wrap items-center gap-2 border-b border-border px-4 py-3 sm:px-6">
-                <div
-                  role="group"
-                  aria-label="Notebook view"
-                  className="flex rounded-lg border border-border bg-raised p-0.5"
-                >
-                  <button
-                    type="button"
-                    aria-pressed={view === 'mine'}
-                    onClick={() => {
-                      setNavDir('back')
-                      setView('mine')
-                    }}
-                    className={cn(
-                      'min-h-11 cursor-pointer rounded-md px-3.5 text-meta font-medium focus-visible:outline-2 focus-visible:outline-ring',
-                      view === 'mine'
-                        ? 'bg-highlight text-on-highlight'
-                        : 'text-ink-2 hover:text-foreground',
-                    )}
-                  >
-                    My Notebooks
-                  </button>
-                  <button
-                    type="button"
-                    aria-pressed={view === 'chapters'}
-                    onClick={() => {
-                      setNavDir('in')
-                      setView('chapters')
-                    }}
-                    className={cn(
-                      'min-h-11 cursor-pointer rounded-md px-3.5 text-meta font-medium focus-visible:outline-2 focus-visible:outline-ring',
-                      view === 'chapters'
-                        ? 'bg-highlight text-on-highlight'
-                        : 'text-ink-2 hover:text-foreground',
-                    )}
-                  >
-                    Chapter-wise
-                  </button>
-                </div>
-                <label className="relative min-w-36 flex-1">
-                  <Search
-                    className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-ink-2"
-                    aria-hidden
-                  />
-                  <input
-                    value={query}
-                    onChange={(e) => setQuery(e.target.value)}
-                    placeholder="Search Notebook"
-                    aria-label="Search Notebook"
-                    className="h-11 w-full rounded-lg border border-input bg-raised pl-9 pr-3 text-ui outline-none placeholder:text-ink-2 focus-visible:ring-2 focus-visible:ring-ring"
-                  />
-                </label>
-                <DropdownMenu>
-                  <DropdownMenuTrigger
-                    render={
-                      <Button
-                        type="button"
-                        variant="outline"
-                        aria-label={`Sort notebooks: ${currentSort.label}`}
-                        className="h-11 shrink-0 justify-between bg-raised px-3 text-meta font-normal"
-                      />
-                    }
-                  >
-                    <span className="whitespace-nowrap">{currentSort.label}</span>
-                    <ChevronDown className="text-ink-2" aria-hidden />
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end">
-                    {NOTEBOOK_SORTS.map((s) => {
-                      const active = s.value === sort
-                      return (
-                        <DropdownMenuItem
-                          key={s.value}
-                          onClick={() => setSort(s.value)}
-                          aria-current={active || undefined}
-                        >
-                          <span
-                            className={cn(
-                              'min-w-0 flex-1 truncate',
-                              active && 'font-semibold',
-                            )}
-                          >
-                            {s.label}
-                          </span>
-                          {active ? (
-                            <Check className="text-highlight" aria-hidden />
-                          ) : null}
-                        </DropdownMenuItem>
-                      )
-                    })}
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              </div>
-            ) : null}
-
-            <div className="min-h-0 flex-1 overflow-y-auto px-3 py-4 sm:px-5">
-              <div className="mx-auto w-full max-w-6xl">
-                {items.length === 0 ? (
-                  <div className="flex h-full flex-col items-center justify-center gap-2 py-16 text-center">
-                    <Bookmark className="size-8 text-ink-2" aria-hidden />
-                    <p className="text-ui font-medium">No notebooks yet</p>
-                    <p className="max-w-64 text-meta text-ink-2">
-                      Tap the bookmark on any question, passage, notes page or
-                      concept card — it lands here, filed under its chapter.
+      {/* ONE relative stage. The floating glass plane (top bar, and in a
+          chapter the bottom Practice dock) is absolutely positioned over a
+          single scrolling content region, so the glass lenses the cards and
+          rows moving beneath it. Home ↔ chapter swap happens inside. */}
+      <div className="relative min-h-0 flex-1">
+        <AnimatePresence initial={false} mode="wait" custom={navDir}>
+          <motion.div
+            key={
+              openingKey
+                ? 'nb-opening'
+                : opened
+                  ? `nb:${opened.key}`
+                  : `home:${view}`
+            }
+            data-notebook-view-swap
+            className="absolute inset-0 flex min-h-0 flex-col"
+            custom={navDir}
+            variants={{
+              enter: (dir: string) =>
+                reduceMotion
+                  ? { opacity: 0 }
+                  : { opacity: 0, x: dir === 'in' ? 18 : -18 },
+              center: { opacity: 1, x: 0 },
+              exit: (dir: string) =>
+                reduceMotion
+                  ? { opacity: 0, transition: { duration: 0.08 } }
+                  : {
+                      opacity: 0,
+                      x: dir === 'in' ? -12 : 12,
+                      transition: SWAP_OUT,
+                    },
+            }}
+            initial="enter"
+            animate="center"
+            exit="exit"
+            transition={SWAP_IN}
+          >
+            {openingKey ? (
+              <>
+                <FloatingTopBar reduceMotion={reduceMotion}>
+                  <Skeleton className="size-9 shrink-0 rounded-full" />
+                  <div className="min-w-0 flex-1 space-y-1.5">
+                    <Skeleton className="h-3.5 w-40 max-w-full" />
+                    <Skeleton className="h-2.5 w-24 max-w-full" />
+                  </div>
+                  <Skeleton className="size-9 shrink-0 rounded-full" />
+                </FloatingTopBar>
+                <ChapterSkeleton />
+              </>
+            ) : opened ? (
+              <ChapterNotebookView
+                notebook={opened}
+                status={status}
+                autoStartTimer={prefs.autoStartTimer}
+                onAutoStartTimerChange={setAutoStartTimer}
+                onBack={backToNotebooks}
+                onClose={close}
+                onOpenItem={openItem}
+                onPractice={practice}
+                reduceMotion={reduceMotion}
+              />
+            ) : (
+              <>
+                <FloatingTopBar reduceMotion={reduceMotion}>
+                  <span className="grid size-9 shrink-0 place-items-center rounded-full bg-highlight/12 text-highlight">
+                    <NotebookText className="size-5" aria-hidden />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <h2 className="truncate text-ui font-semibold leading-tight">
+                      Notebook
+                    </h2>
+                    <p className="truncate text-meta text-ink-2">
+                      {items.length > 0
+                        ? `${items.length} saved ${items.length === 1 ? 'item' : 'items'}, filed by chapter`
+                        : 'Everything you bookmarked, filed by chapter.'}
                     </p>
                   </div>
-                ) : groups.length === 0 ? (
-                  <p className="py-8 text-center text-meta text-ink-2">
-                    No notebooks found for “{query}”.
-                  </p>
-                ) : view === 'mine' ? (
-                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-                    {allNotebooks.map((nb, i) => (
-                      <NotebookCard
-                        key={nb.key}
-                        notebook={nb}
-                        index={i}
-                        showSubject
-                        onOpen={() => openNotebook(nb.key)}
+                  <GlassIconButton
+                    data-nb-autofocus
+                    onClick={close}
+                    aria-label="Close Notebook"
+                    reduceMotion={reduceMotion}
+                  >
+                    <X className="size-5" aria-hidden />
+                  </GlassIconButton>
+                </FloatingTopBar>
+
+                <div
+                  className="nb-content-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pb-10 sm:px-5"
+                  style={{ paddingTop: hasToolbar ? 76 : 80 }}
+                >
+                  <div className="mx-auto w-full max-w-6xl">
+                    {items.length > 0 ? (
+                      <HomeToolbar
+                        view={view}
+                        onView={(v) => {
+                          setNavDir(v === 'chapters' ? 'in' : 'back')
+                          setView(v)
+                        }}
+                        query={query}
+                        onQuery={setQuery}
+                        sort={sort}
+                        onSort={setSort}
+                        currentSortLabel={currentSort.label}
                       />
-                    ))}
+                    ) : null}
+
+                    {items.length === 0 ? (
+                      <EmptyState />
+                    ) : groups.length === 0 ? (
+                      <p className="py-10 text-center text-meta text-ink-2">
+                        No notebooks found for “{query}”.
+                      </p>
+                    ) : view === 'mine' ? (
+                      <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+                        {allNotebooks.map((nb, i) => (
+                          <NotebookCard
+                            key={nb.key}
+                            notebook={nb}
+                            index={i}
+                            showSubject
+                            reduceMotion={reduceMotion}
+                            onOpen={() => openNotebook(nb.key)}
+                          />
+                        ))}
+                      </div>
+                    ) : (
+                      <div className="mt-4 flex flex-col gap-6">
+                        {groups.map((g) => (
+                          <section key={g.subject} aria-label={g.subject}>
+                            <h3 className="mb-2 flex items-baseline justify-between text-meta font-semibold uppercase tracking-wide text-ink-2">
+                              <span>{g.subject}</span>
+                              <span className="font-normal normal-case">
+                                {g.count} saved
+                              </span>
+                            </h3>
+                            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+                              {g.notebooks.map((nb, i) => (
+                                <NotebookCard
+                                  key={nb.key}
+                                  notebook={nb}
+                                  index={i}
+                                  reduceMotion={reduceMotion}
+                                  onOpen={() => openNotebook(nb.key)}
+                                />
+                              ))}
+                            </div>
+                          </section>
+                        ))}
+                      </div>
+                    )}
                   </div>
-                ) : (
-                  <div className="flex flex-col gap-6">
-                    {groups.map((g) => (
-                      <section key={g.subject} aria-label={g.subject}>
-                        <h3 className="mb-2 flex items-baseline justify-between text-meta font-semibold uppercase tracking-wide text-ink-2">
-                          <span>{g.subject}</span>
-                          <span className="font-normal normal-case">
-                            {g.count} saved
-                          </span>
-                        </h3>
-                        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-                          {g.notebooks.map((nb, i) => (
-                            <NotebookCard
-                              key={nb.key}
-                              notebook={nb}
-                              index={i}
-                              onOpen={() => openNotebook(nb.key)}
-                            />
-                          ))}
-                        </div>
-                      </section>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </div>
-          </>
-        )}
-        </motion.div>
-      </AnimatePresence>
+                </div>
+              </>
+            )}
+          </motion.div>
+        </AnimatePresence>
+      </div>
     </motion.section>
+  )
+}
+
+/* ————————————————————————————————————————————————————————————————————
+ * Floating glass plane — top bar.
+ *
+ * A single floating control bar on the glass plane. It carries .glass-surface
+ * (Regular variant: adaptive, legible over anything), rounded concentric with
+ * the screen, and materialises by ramping its own filter (glassAppear) rather
+ * than a flat fade. It is the ONLY wide glass in the view; content scrolls
+ * beneath it so the rim bend has something real to lens.
+ * ———————————————————————————————————————————————————————————————————— */
+function FloatingTopBar({
+  children,
+  reduceMotion,
+}: {
+  children: React.ReactNode
+  reduceMotion: boolean
+}) {
+  return (
+    <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex justify-center px-3 pt-3 sm:px-5">
+      <motion.div
+        {...glassAppear(reduceMotion, 'top')}
+        className="glass-surface glass-shape-lg pointer-events-auto flex w-full max-w-4xl items-center gap-3 rounded-[1.25rem] px-3 py-2.5"
+      >
+        {children}
+      </motion.div>
+    </div>
+  )
+}
+
+/**
+ * A control that lives ON the glass plane. It is NOT its own glass layer
+ * (never glass-on-glass): at rest it is a quiet transparent hit area; on
+ * touch it lights from within (a vibrancy fill) and gives a small gel flex.
+ * Reduced motion drops the flex.
+ */
+function GlassIconButton({
+  children,
+  reduceMotion,
+  className,
+  ...rest
+}: {
+  children: React.ReactNode
+  reduceMotion: boolean
+} & React.ButtonHTMLAttributes<HTMLButtonElement>) {
+  return (
+    <motion.button
+      type="button"
+      whileTap={reduceMotion ? undefined : { scale: 0.94 }}
+      transition={{ duration: 0.12, ease: EASE_OUT_EXPO }}
+      className={cn(
+        'grid size-11 shrink-0 cursor-pointer place-items-center rounded-full text-foreground transition-colors hover:bg-[color-mix(in_oklab,var(--text-1)_12%,transparent)] active:bg-[color-mix(in_oklab,var(--text-1)_18%,transparent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+        className,
+      )}
+      {...(rest as React.ComponentProps<typeof motion.button>)}
+    >
+      {children}
+    </motion.button>
+  )
+}
+
+/* ———————————————————————————————————————————————————————————————————— */
+
+function HomeToolbar({
+  view,
+  onView,
+  query,
+  onQuery,
+  sort,
+  onSort,
+  currentSortLabel,
+}: {
+  view: NotebookViewMode
+  onView: (v: NotebookViewMode) => void
+  query: string
+  onQuery: (v: string) => void
+  sort: NotebookSort
+  onSort: (v: NotebookSort) => void
+  currentSortLabel: string
+}) {
+  // Content-layer chrome (solid surfaces, not glass): the view segmented
+  // control, search, and sort. Feedback stays next to its control.
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      <div
+        role="group"
+        aria-label="Notebook view"
+        className="flex rounded-xl border border-border bg-raised p-0.5"
+      >
+        {([
+          { v: 'mine', label: 'My Notebooks' },
+          { v: 'chapters', label: 'Chapter-wise' },
+        ] as const).map(({ v, label }) => (
+          <button
+            key={v}
+            type="button"
+            aria-pressed={view === v}
+            onClick={() => onView(v)}
+            className={cn(
+              'min-h-11 cursor-pointer rounded-lg px-3.5 text-meta font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring',
+              view === v
+                ? 'bg-highlight text-on-highlight'
+                : 'text-ink-2 hover:text-foreground',
+            )}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
+      <label className="relative min-w-40 flex-1">
+        <Search
+          className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-ink-2"
+          aria-hidden
+        />
+        <input
+          value={query}
+          onChange={(e) => onQuery(e.target.value)}
+          placeholder="Search Notebook"
+          aria-label="Search Notebook"
+          className="h-11 w-full rounded-xl border border-input bg-raised pl-9 pr-3 text-ui outline-none transition-shadow placeholder:text-ink-2 focus-visible:ring-2 focus-visible:ring-ring"
+        />
+      </label>
+
+      <DropdownMenu>
+        <DropdownMenuTrigger
+          render={
+            <Button
+              type="button"
+              variant="outline"
+              aria-label={`Sort notebooks: ${currentSortLabel}`}
+              className="h-11 shrink-0 justify-between rounded-xl bg-raised px-3 text-meta font-normal"
+            />
+          }
+        >
+          <span className="whitespace-nowrap">{currentSortLabel}</span>
+          <ChevronDown className="text-ink-2" aria-hidden />
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end">
+          {NOTEBOOK_SORTS.map((s) => {
+            const active = s.value === sort
+            return (
+              <DropdownMenuItem
+                key={s.value}
+                onClick={() => onSort(s.value)}
+                aria-current={active || undefined}
+              >
+                <span
+                  className={cn(
+                    'min-w-0 flex-1 truncate',
+                    active && 'font-semibold',
+                  )}
+                >
+                  {s.label}
+                </span>
+                {active ? (
+                  <Check className="text-highlight" aria-hidden />
+                ) : null}
+              </DropdownMenuItem>
+            )
+          })}
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
+  )
+}
+
+function EmptyState() {
+  return (
+    <div className="flex flex-col items-center justify-center gap-2 py-24 text-center">
+      <span className="grid size-14 place-items-center rounded-2xl border border-border bg-raised">
+        <Bookmark className="size-6 text-ink-2" aria-hidden />
+      </span>
+      <p className="mt-1 text-ui font-medium">No notebooks yet</p>
+      <p className="max-w-64 text-meta leading-relaxed text-ink-2">
+        Tap the bookmark on any question, passage, notes page or concept card —
+        it lands here, filed under its chapter.
+      </p>
+    </div>
   )
 }
 
@@ -481,11 +701,13 @@ function NotebookCard({
   notebook,
   index = 0,
   showSubject = false,
+  reduceMotion,
   onOpen,
 }: {
   notebook: ChapterNotebook
   index?: number
   showSubject?: boolean
+  reduceMotion: boolean
   onOpen: () => void
 }) {
   const { questionCount, count } = notebook
@@ -501,22 +723,26 @@ function NotebookCard({
     <motion.button
       type="button"
       onClick={onOpen}
-      initial={{ opacity: 0, y: 8 }}
+      initial={reduceMotion ? false : { opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{
-        duration: 0.18,
-        ease: EASE_OUT_EXPO,
-        delay: Math.min(index, 8) * 0.03,
-      }}
-      whileTap={{ scale: 0.98 }}
-      className="flex min-h-32 cursor-pointer flex-col rounded-2xl border border-border bg-raised p-4 text-left transition-colors hover:bg-overlay focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+      transition={
+        reduceMotion
+          ? { duration: 0 }
+          : {
+              duration: 0.2,
+              ease: EASE_OUT_EXPO,
+              delay: Math.min(index, 8) * 0.03,
+            }
+      }
+      whileTap={reduceMotion ? undefined : { scale: 0.98 }}
+      className="flex min-h-32 cursor-pointer flex-col rounded-2xl border border-border bg-raised p-4 text-left transition-colors hover:border-border-strong hover:bg-overlay focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
     >
       {showSubject ? (
         <span className="text-meta font-semibold uppercase tracking-wide text-ink-2">
           {notebook.subject}
         </span>
       ) : null}
-      <span className="mt-0.5 text-ui font-semibold leading-snug">
+      <span className="mt-0.5 line-clamp-2 text-ui font-semibold leading-snug">
         {notebook.chapter}
       </span>
       <span className="mt-auto pt-3 text-display font-semibold leading-none text-highlight tabular-nums">
@@ -552,7 +778,7 @@ const STATUS_LABEL: Record<QuestionStatus, string> = {
   correct: 'Correct',
   partial: 'Partially correct',
   wrong: 'Wrong',
-  unscored: 'Attempted',
+  unscored: 'Attempted (unscored)',
   none: 'Not attempted',
 }
 
@@ -560,7 +786,7 @@ const STATUS_CHIP_CLASS: Record<QuestionStatus, string> = {
   correct: 'border-success/40 bg-success/10 text-success',
   partial: 'border-success/40 bg-success/10 text-success',
   wrong: 'border-error/40 bg-error/10 text-error',
-  unscored: 'border-border bg-overlay text-ink-2',
+  unscored: 'border-border-strong bg-overlay text-ink-2',
   none: 'border-border bg-transparent text-ink-2',
 }
 
@@ -570,16 +796,20 @@ function ChapterNotebookView({
   autoStartTimer,
   onAutoStartTimerChange,
   onBack,
+  onClose,
   onOpenItem,
   onPractice,
+  reduceMotion,
 }: {
   notebook: ChapterNotebook
   status: Map<string, QuestionStatus>
   autoStartTimer: boolean
   onAutoStartTimerChange: (value: boolean) => void
   onBack: () => void
+  onClose: () => void
   onOpenItem: (item: NotebookItem) => void
   onPractice: (qids: string[], startIndex: number, title: string) => void
+  reduceMotion: boolean
 }) {
   const [filter, setFilter] = useState<StandingFilter>('all')
   const [page, setPage] = useState(0)
@@ -636,52 +866,48 @@ function ChapterNotebookView({
   ]
 
   const practiceTitle = `${notebook.chapter} — Notebook practice`
+  const showDock = filtered.length > 0
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col">
-      <div className="flex items-center gap-2 border-b border-border px-4 py-3 sm:px-6">
-        <Button
-          type="button"
-          variant="ghost"
-          size="icon"
+    <>
+      <FloatingTopBar reduceMotion={reduceMotion}>
+        <GlassIconButton
+          data-nb-autofocus
           onClick={onBack}
           aria-label="Back to notebooks"
-          className="size-11 shrink-0"
+          reduceMotion={reduceMotion}
         >
           <ArrowLeft className="size-5" aria-hidden />
-        </Button>
+        </GlassIconButton>
         <div className="min-w-0 flex-1">
-          <h3 className="truncate text-ui font-semibold">{notebook.chapter}</h3>
-          <p className="text-meta text-ink-2">
+          <h3 className="truncate text-ui font-semibold leading-tight">
+            {notebook.chapter}
+          </h3>
+          <p className="truncate text-meta text-ink-2">
             {notebook.subject} · {stats.total}{' '}
             {stats.total === 1 ? 'question' : 'questions'}
           </p>
         </div>
-        {filtered.length > 0 ? (
-          <Button
-            type="button"
-            size="lg"
-            className="min-h-11 shrink-0"
-            onClick={() =>
-              onPractice(
-                filtered.map((i) => i.qid!),
-                0,
-                practiceTitle,
-              )
-            }
-          >
-            Practice these {filtered.length}
-          </Button>
-        ) : null}
-      </div>
+        <GlassIconButton
+          onClick={onClose}
+          aria-label="Close Notebook"
+          reduceMotion={reduceMotion}
+        >
+          <X className="size-5" aria-hidden />
+        </GlassIconButton>
+      </FloatingTopBar>
 
-      <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4 sm:px-6">
-        <div className="mx-auto flex w-full max-w-4xl flex-col gap-5">
+      <div
+        className="nb-content-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 sm:px-6"
+        style={{ paddingTop: 84, paddingBottom: showDock ? 104 : 40 }}
+      >
+        <div className="mx-auto flex w-full max-w-3xl flex-col gap-5">
           {stats.total > 0 ? (
             <>
-              <div className="flex flex-wrap items-center gap-4">
-                <StatsRing stats={stats} />
-                <ul className="flex min-w-52 flex-1 flex-col gap-1.5">
+              {/* Stats card — CONTENT, solid surface, never glass. */}
+              <div className="flex flex-wrap items-center gap-5 rounded-2xl border border-border bg-raised p-4 sm:p-5">
+                <StatsRing stats={stats} reduceMotion={reduceMotion} />
+                <ul className="flex min-w-52 flex-1 flex-col gap-2">
                   <LegendRow
                     colour="var(--success-text)"
                     label="Attempted correct"
@@ -703,7 +929,7 @@ function ChapterNotebookView({
                     />
                   ) : null}
                   <LegendRow
-                    colour="var(--border)"
+                    colour="var(--border-strong)"
                     label="Not attempted"
                     count={stats.notAttempted}
                     total={stats.total}
@@ -711,49 +937,52 @@ function ChapterNotebookView({
                 </ul>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2">
-                <div
-                  role="group"
-                  aria-label="Filter questions by your standing"
-                  className="flex flex-wrap gap-1.5"
-                >
-                  {filterTabs.map((t) => (
-                    <button
-                      key={t.value}
-                      type="button"
-                      aria-pressed={filter === t.value}
-                      onClick={() => {
-                        setFilter(t.value)
-                        setPage(0)
-                      }}
-                      className={cn(
-                        'min-h-10 cursor-pointer rounded-full border px-3 text-meta font-medium focus-visible:outline-2 focus-visible:outline-ring',
-                        filter === t.value
-                          ? 'border-highlight bg-highlight/10 text-foreground'
-                          : 'border-border bg-raised text-ink-2 hover:text-foreground',
-                      )}
-                    >
-                      {t.label} ({t.count})
-                    </button>
-                  ))}
-                </div>
-                <span className="flex-1" />
-                <label className="flex min-h-11 cursor-pointer items-center gap-2.5 rounded-lg px-1">
-                  <Switch
-                    checked={autoStartTimer}
-                    onCheckedChange={(v) => onAutoStartTimerChange(Boolean(v))}
-                    aria-label="Auto-start Timer"
-                  />
-                  <span>
-                    <span className="block text-meta font-medium leading-tight">
-                      Auto-start Timer
-                    </span>
-                    <span className="block text-meta leading-tight text-ink-2">
-                      Start timer automatically when opening a question
-                    </span>
-                  </span>
-                </label>
+              {/* Filter chips. */}
+              <div
+                role="group"
+                aria-label="Filter questions by your standing"
+                className="flex flex-wrap gap-1.5"
+              >
+                {filterTabs.map((t) => (
+                  <motion.button
+                    key={t.value}
+                    type="button"
+                    aria-pressed={filter === t.value}
+                    whileTap={reduceMotion ? undefined : { scale: 0.97 }}
+                    onClick={() => {
+                      setFilter(t.value)
+                      setPage(0)
+                    }}
+                    className={cn(
+                      'min-h-10 cursor-pointer rounded-full border px-3.5 text-meta font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring',
+                      filter === t.value
+                        ? 'border-highlight bg-highlight/12 text-foreground'
+                        : 'border-border bg-raised text-ink-2 hover:text-foreground',
+                    )}
+                  >
+                    {t.label} ({t.count})
+                  </motion.button>
+                ))}
               </div>
+
+              {/* Practice Mode Settings — CONTENT row, solid surface. The
+                  Auto-start toggle is the app's SHARED Apple-style switch,
+                  imported from @/components/ui/switch. No custom toggle. */}
+              <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-xl border border-border bg-raised px-3.5 py-2.5">
+                <Switch
+                  checked={autoStartTimer}
+                  onCheckedChange={(v) => onAutoStartTimerChange(Boolean(v))}
+                  aria-label="Auto-start Timer"
+                />
+                <span className="min-w-0 flex-1">
+                  <span className="block text-ui font-medium leading-tight">
+                    Auto-start Timer
+                  </span>
+                  <span className="mt-0.5 block text-meta leading-tight text-ink-2">
+                    Start timer automatically when opening a question
+                  </span>
+                </span>
+              </label>
             </>
           ) : null}
 
@@ -772,6 +1001,7 @@ function ChapterNotebookView({
                       number={(fullIndex.get(item.id) ?? 0) + 1}
                       status={statusOf(item)}
                       chapter={notebook.chapter}
+                      reduceMotion={reduceMotion}
                       onPractice={() =>
                         onPractice(
                           questions.map((i) => i.qid!),
@@ -791,7 +1021,7 @@ function ChapterNotebookView({
                       type="button"
                       variant="outline"
                       size="lg"
-                      className="min-h-11"
+                      className="min-h-11 rounded-xl"
                       disabled={safePage === 0}
                       onClick={() => setPage(safePage - 1)}
                     >
@@ -805,7 +1035,7 @@ function ChapterNotebookView({
                         aria-label={`Page ${p + 1}`}
                         onClick={() => setPage(p)}
                         className={cn(
-                          'min-h-11 min-w-11 cursor-pointer rounded-lg border text-meta font-semibold tabular-nums focus-visible:outline-2 focus-visible:outline-ring',
+                          'min-h-11 min-w-11 cursor-pointer rounded-xl border text-meta font-semibold tabular-nums transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring',
                           p === safePage
                             ? 'border-highlight bg-highlight text-on-highlight'
                             : 'border-border bg-raised text-ink-2 hover:text-foreground',
@@ -818,7 +1048,7 @@ function ChapterNotebookView({
                       type="button"
                       variant="outline"
                       size="lg"
-                      className="min-h-11"
+                      className="min-h-11 rounded-xl"
                       disabled={safePage >= pageCount - 1}
                       onClick={() => setPage(safePage + 1)}
                     >
@@ -837,84 +1067,110 @@ function ChapterNotebookView({
               </h4>
               <ul className="flex flex-col gap-3">
                 {others.map((item) => (
-                  <SavedItemRow key={item.id} item={item} onOpenItem={onOpenItem} />
+                  <SavedItemRow
+                    key={item.id}
+                    item={item}
+                    onOpenItem={onOpenItem}
+                  />
                 ))}
               </ul>
             </section>
           ) : null}
         </div>
       </div>
-    </div>
+
+      {/* Floating Practice dock — the plane's second floating element (not
+          stacked on the top bar, so no glass-on-glass). Wide bar → the
+          -lg lens map. Tint is spent HERE and nowhere else: the primary
+          Practice action is the one tinted control in the surface. */}
+      {showDock ? (
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex justify-center px-3 pb-3 sm:px-5">
+          <motion.div
+            {...glassAppear(reduceMotion, 'bottom')}
+            className="glass-surface-strong glass-shape-lg pointer-events-auto flex w-full max-w-2xl items-center gap-3 rounded-[1.25rem] px-3 py-2.5"
+          >
+            <p className="min-w-0 flex-1 pl-1 text-meta leading-tight text-ink-2">
+              <span className="block font-medium text-foreground">
+                {filter === 'all'
+                  ? 'All bookmarked questions'
+                  : (filterTabs.find((t) => t.value === filter)?.label ??
+                    'Filtered')}
+              </span>
+              {filtered.length} {filtered.length === 1 ? 'question' : 'questions'}{' '}
+              in this set
+            </p>
+            <motion.div whileTap={reduceMotion ? undefined : { scale: 0.98 }}>
+              <Button
+                type="button"
+                size="lg"
+                className="min-h-11 shrink-0 rounded-xl"
+                onClick={() =>
+                  onPractice(filtered.map((i) => i.qid!), 0, practiceTitle)
+                }
+              >
+                Practice these {filtered.length}
+              </Button>
+            </motion.div>
+          </motion.div>
+        </div>
+      ) : null}
+    </>
   )
 }
 
-/** The chapter page's skeleton — shown for the opening beat when a
- *  chapter card is tapped. It mirrors ChapterNotebookView's real layout
- *  (back bar with title + Practice button, stats ring with its legend,
- *  filter chips, question rows, page pills) so when the real page
- *  cross-fades in over it, nothing jumps. */
+/** The chapter page's skeleton — shown for the opening beat when a chapter
+ *  card is tapped. It mirrors ChapterNotebookView's real content layout
+ *  EXACTLY (stats card with ring + legend, filter chips, settings row,
+ *  question rows, page pills) so when the real page materialises over it,
+ *  nothing jumps. The top bar skeleton is rendered by the caller. */
 function ChapterSkeleton() {
   return (
-    <div className="flex min-h-0 flex-1 flex-col" aria-hidden="true">
-      <div className="flex items-center gap-2 border-b border-border px-4 py-3 sm:px-6">
-        <Skeleton className="size-11 shrink-0 rounded-full" />
-        <div className="min-w-0 flex-1 space-y-2">
-          <Skeleton className="h-4 w-44 max-w-full" />
-          <Skeleton className="h-3 w-28 max-w-full" />
-        </div>
-        <Skeleton className="h-11 w-36 shrink-0 rounded-lg" />
-      </div>
-      <div className="min-h-0 flex-1 overflow-hidden px-4 py-4 sm:px-6">
-        <div className="mx-auto flex w-full max-w-4xl flex-col gap-5">
-          <div className="flex flex-wrap items-center gap-4">
-            <Skeleton className="size-28 shrink-0 rounded-full" />
-            <div className="flex min-w-52 flex-1 flex-col gap-2.5">
-              {[56, 44, 48, 40].map((w, i) => (
-                <div key={i} className="flex items-center gap-2">
-                  <Skeleton className="size-2.5 shrink-0 rounded-full" />
-                  <Skeleton
-                    className="h-3.5"
-                    style={{ width: `${w * 4}px`, maxWidth: '100%' }}
-                  />
-                  <span className="flex-1" />
-                  <Skeleton className="h-3.5 w-12" />
-                </div>
-              ))}
-            </div>
-          </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <Skeleton className="h-10 w-16 rounded-full" />
-            <Skeleton className="h-10 w-40 max-w-full rounded-full" />
-            <Skeleton className="h-10 w-36 max-w-full rounded-full" />
-            <Skeleton className="h-10 w-32 max-w-full rounded-full" />
-            <span className="flex-1" />
-            <Skeleton className="h-11 w-52 max-w-full rounded-lg" />
-          </div>
-          <ul className="flex flex-col gap-3">
-            {[0, 1, 2, 3, 4].map((i) => (
-              <li
-                key={i}
-                className="rounded-xl border border-border bg-raised p-4"
-              >
-                <div className="flex items-center gap-2">
-                  <Skeleton className="h-5 w-9" />
-                  <Skeleton className="h-5 w-24 rounded-full" />
-                  <span className="flex-1" />
-                  <Skeleton className="h-5 w-24 rounded-full" />
-                </div>
-                <Skeleton className="mt-2.5 h-3.5 w-2/3 max-w-full" />
-                <Skeleton className="mt-2 h-3.5 w-1/2 max-w-full" />
-              </li>
+    <div
+      className="nb-content-scroll min-h-0 flex-1 overflow-hidden px-4 sm:px-6"
+      style={{ paddingTop: 84, paddingBottom: 104 }}
+      aria-hidden="true"
+    >
+      <div className="mx-auto flex w-full max-w-3xl flex-col gap-5">
+        <div className="flex flex-wrap items-center gap-5 rounded-2xl border border-border bg-raised p-4 sm:p-5">
+          <Skeleton className="size-28 shrink-0 rounded-full" />
+          <div className="flex min-w-52 flex-1 flex-col gap-2.5">
+            {[56, 44, 48, 40].map((w, i) => (
+              <div key={i} className="flex items-center gap-2">
+                <Skeleton className="size-2.5 shrink-0 rounded-full" />
+                <Skeleton
+                  className="h-3.5"
+                  style={{ width: `${w * 4}px`, maxWidth: '100%' }}
+                />
+                <span className="flex-1" />
+                <Skeleton className="h-3.5 w-14" />
+              </div>
             ))}
-          </ul>
-          <div className="flex flex-wrap items-center justify-center gap-1.5">
-            <Skeleton className="h-11 w-20 rounded-lg" />
-            {[0, 1, 2, 3].map((i) => (
-              <Skeleton key={i} className="size-11 rounded-lg" />
-            ))}
-            <Skeleton className="h-11 w-20 rounded-lg" />
           </div>
         </div>
+        <div className="flex flex-wrap items-center gap-1.5">
+          <Skeleton className="h-10 w-16 rounded-full" />
+          <Skeleton className="h-10 w-40 max-w-full rounded-full" />
+          <Skeleton className="h-10 w-36 max-w-full rounded-full" />
+          <Skeleton className="h-10 w-32 max-w-full rounded-full" />
+        </div>
+        <Skeleton className="h-16 w-full rounded-xl" />
+        <ul className="flex flex-col gap-3">
+          {[0, 1, 2, 3, 4].map((i) => (
+            <li
+              key={i}
+              className="rounded-2xl border border-border bg-raised p-4"
+            >
+              <div className="flex items-center gap-2">
+                <Skeleton className="h-5 w-9" />
+                <Skeleton className="h-5 w-24 rounded-full" />
+                <span className="flex-1" />
+                <Skeleton className="h-5 w-24 rounded-full" />
+              </div>
+              <Skeleton className="mt-2.5 h-3.5 w-2/3 max-w-full" />
+              <Skeleton className="mt-2 h-3.5 w-1/2 max-w-full" />
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   )
@@ -922,8 +1178,10 @@ function ChapterSkeleton() {
 
 function StatsRing({
   stats,
+  reduceMotion,
 }: {
   stats: ReturnType<typeof notebookQuestionStats>
+  reduceMotion: boolean
 }) {
   const segments: { fraction: number; colour: string }[] = [
     { fraction: stats.correct / stats.total, colour: 'var(--success-text)' },
@@ -931,17 +1189,14 @@ function StatsRing({
     ...(stats.unscored > 0
       ? [{ fraction: stats.unscored / stats.total, colour: 'var(--ink-3)' }]
       : []),
-    { fraction: stats.notAttempted / stats.total, colour: 'var(--border)' },
+    { fraction: stats.notAttempted / stats.total, colour: 'var(--border-strong)' },
   ]
   const r = 52
   const c = 2 * Math.PI * r
   // The ring DRAWS itself when the chapter page arrives: a mask sweep
-  // reveals the segments clockwise from the top over ~750ms on the
-  // app's ease-out curve. Reduced motion: fully drawn at once.
-  const reduceMotion = useReducedMotion()
+  // reveals the segments clockwise from the top over ~750ms on the app's
+  // ease-out curve. Reduced motion: fully drawn at first paint.
   const maskId = `nb-ring-${useId().replace(/[^a-zA-Z0-9]/g, '')}`
-  // Reduced motion: start already at 1 so the ring's very first paint is
-  // fully drawn — a post-mount set() is not relied on.
   const drawProgress = useMotionValue(reduceMotion ? 1 : 0)
   const sweepOffset = useTransform(drawProgress, (p) => c * (1 - p))
   useEffect(() => {
@@ -958,10 +1213,26 @@ function StatsRing({
   }, [drawProgress, reduceMotion])
   let offset = 0
   return (
-    <div className="relative size-28 shrink-0" role="img" aria-label={
-      `Attempted correct ${stats.correct} of ${stats.total}, attempted wrong ${stats.wrong}, not attempted ${stats.notAttempted}`
-    }>
+    <div
+      className="relative size-28 shrink-0"
+      role="img"
+      aria-label={
+        `Attempted correct ${stats.correct} of ${stats.total}, ` +
+        `attempted wrong ${stats.wrong}, ` +
+        (stats.unscored > 0 ? `attempted unscored ${stats.unscored}, ` : '') +
+        `not attempted ${stats.notAttempted}`
+      }
+    >
       <svg viewBox="0 0 120 120" className="size-full -rotate-90">
+        <circle
+          cx="60"
+          cy="60"
+          r={r}
+          fill="none"
+          stroke="var(--border)"
+          strokeWidth="12"
+          opacity={0.4}
+        />
         <defs>
           <mask
             id={maskId}
@@ -1047,21 +1318,26 @@ function QuestionRow({
   number,
   status,
   chapter,
+  reduceMotion,
   onPractice,
 }: {
   item: NotebookItem
   number: number
   status: QuestionStatus
   chapter: string
+  reduceMotion: boolean
   onPractice: () => void
 }) {
   return (
-    <li className="rounded-xl border border-border bg-raised p-4">
+    <motion.li
+      whileTap={reduceMotion ? undefined : { scale: 0.995 }}
+      className="rounded-2xl border border-border bg-raised p-4 transition-colors hover:border-border-strong"
+    >
       <button
         type="button"
         onClick={onPractice}
         aria-label={`Practise question ${number}: ${item.title}`}
-        className="block w-full cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-ring"
+        className="block w-full cursor-pointer rounded-lg text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       >
         <span className="flex flex-wrap items-center gap-2">
           <span className="text-ui font-semibold tabular-nums">Q{number}</span>
@@ -1088,7 +1364,7 @@ function QuestionRow({
         ) : null}
       </button>
       <ItemActions item={item} />
-    </li>
+    </motion.li>
   )
 }
 
@@ -1101,9 +1377,11 @@ function SavedItemRow({
 }) {
   const Icon = KIND_ICON[item.kind]
   return (
-    <li className="rounded-xl border border-border bg-raised p-4">
+    <li className="rounded-2xl border border-border bg-raised p-4">
       <div className="flex items-start gap-3">
-        <Icon className="mt-0.5 size-5 shrink-0 text-highlight" aria-hidden />
+        <span className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-lg bg-highlight/12 text-highlight">
+          <Icon className="size-5" aria-hidden />
+        </span>
         <div className="min-w-0 flex-1">
           <p className="text-meta font-medium text-ink-2">
             {NOTEBOOK_KIND_LABEL[item.kind]} ·{' '}
@@ -1150,7 +1428,7 @@ function ItemActions({
             autoFocus
             placeholder="Your note on this — a trap, a trick, why you saved it…"
             aria-label="Your note"
-            className="w-full rounded-lg border border-input bg-panel px-3 py-2 text-ui outline-none placeholder:text-ink-2 focus-visible:ring-2 focus-visible:ring-ring"
+            className="w-full rounded-xl border border-input bg-panel px-3 py-2 text-ui outline-none placeholder:text-ink-2 focus-visible:ring-2 focus-visible:ring-ring"
           />
           <div className="mt-2 flex gap-2">
             <Button
@@ -1183,14 +1461,14 @@ function ItemActions({
             setNoteDraft(item.note)
             setEditingNote(true)
           }}
-          className="mt-3 block w-full cursor-pointer rounded-lg bg-overlay px-3 py-2 text-left text-meta leading-relaxed focus-visible:outline-2 focus-visible:outline-ring"
+          className="mt-3 block w-full cursor-pointer rounded-xl bg-overlay px-3 py-2 text-left text-meta leading-relaxed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
           <span className="font-medium text-foreground">Note: </span>
           {item.note}
         </button>
       ) : null}
 
-      <div className="mt-3 flex flex-wrap items-center gap-1.5">
+      <div className="mt-3 flex flex-wrap items-center gap-2">
         {onOpen ? (
           <Button type="button" size="sm" onClick={onOpen}>
             Open
