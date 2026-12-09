@@ -4,6 +4,7 @@ import { ThinkingOrb } from 'thinking-orbs'
 
 import { Button } from '@/components/ui/button'
 import type { WalkRequest } from '@/lib/walkApi'
+import type { WalkRecordContext } from '@/lib/walkRecord'
 import { QisPlayerMount } from '@/components/qis/QisPlayerMount'
 import { useInteractiveWalk } from './useInteractiveWalk'
 import type {
@@ -32,6 +33,7 @@ export function InteractiveSolutionPanel({
   onBackToAnswer,
   renderStuckBranch,
   className,
+  recordContext,
 }: {
   request: WalkRequest | null
   seed?: InteractiveSolutionWalkData
@@ -39,6 +41,9 @@ export function InteractiveSolutionPanel({
   onBackToAnswer?: () => void
   renderStuckBranch?: StuckBranchRenderer
   className?: string
+  /** Passed straight through to the player: which chat this walk
+   *  belongs to, so the teacher can remember it there. */
+  recordContext?: WalkRecordContext
 }) {
   const { status, walk, error, retry } = useInteractiveWalk({
     request,
@@ -84,5 +89,5 @@ export function InteractiveSolutionPanel({
   // jeerag player (InteractiveSolutionWalk) stays in the tree, unused here.
   void onOpenNotes
   void renderStuckBranch
-  return <QisPlayerMount walk={walk} className={className} onBackToAnswer={onBackToAnswer} />
+  return <QisPlayerMount walk={walk} className={className} onBackToAnswer={onBackToAnswer} recordContext={recordContext} />
 }

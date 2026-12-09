@@ -929,13 +929,71 @@ def _related_pyq(question: str) -> list:
         return []
 
 
+_WALK_MEMORY_INTRO = (
+    "GUIDED WALK MEMORY — this student has already worked through a "
+    "guided, step-by-step walk (the interactive solution) connected "
+    "to this conversation. What happened in it:\n")
+
+_WALK_MEMORY_OUTRO = (
+    "\nWeave this in naturally when the student refers to the "
+    "walkthrough or this question ('the problem we solved', 'that "
+    "walk'); do not announce that you are reading notes about them.")
+
+
+def _silent_account_id(handler) -> str | None:
+    """Session -> account id for OPTIONAL context (walk memory).
+
+    Unlike Handler._cloud_account_id this never writes a response:
+    the ask paths call it speculatively, and any failure — no cloud,
+    no session, database down — simply means "no walk memory for
+    this ask". An ask is never blocked or failed by it.
+    """
+    try:
+        import auth as cloud_auth
+        import cloud_store
+        if not cloud_store.configured():
+            return None
+        with cloud_store.connect() as con:
+            account = cloud_auth.current_account(
+                con, handler._cloud_request().cookies)
+        return account["id"] if account else None
+    except Exception:
+        return None
+
+
+def _walk_context_for(handler, body: dict, question: str, pyq=None,
+                      account_id: str | None = None) -> str:
+    """The compact walk-memory block for one ask ("" when none).
+
+    Relevance (walk_records.context_for): the walk belonged to this
+    chat, or it was for the same past-year question — by bank id, or
+    by the question's own words. Any failure returns "" — walk memory
+    is an enhancement, never a dependency of answering.
+    """
+    if account_id is None:
+        account_id = _silent_account_id(handler)
+    if not account_id:
+        return ""
+    try:
+        import walk_records as cloud_walk_records
+        return cloud_walk_records.context_for(
+            account_id,
+            chat_id=str(body.get("chat_id") or "") or None,
+            question=question,
+            qids=[p.get("qid") for p in pyq or []],
+            stems=[p.get("stem_text") for p in pyq or []])
+    except Exception:
+        return ""
+
+
 def build_messages(question: str, history, cfg: dict, ctx_text: str, diags,
                    pyq=None, evidence=None, notes_covered: bool = True,
                    twin_authorised: bool = False,
                    web_supplied: bool = False,
                    history_brief: str = "",
                    history_pinned=None,
-                   history_chat=None) -> list[dict]:
+                   history_chat=None,
+                   walk_context: str = "") -> list[dict]:
     """System prompt (``llm_system_prompt`` override) + history + RAG turn.
 
     ``history_brief``/``history_pinned`` carry the browser's compaction
@@ -944,6 +1002,12 @@ def build_messages(question: str, history, cfg: dict, ctx_text: str, diags,
     ``history_chat`` is the blocking lane callable the server-side
     compactor may use when no brief arrives; None disables it (the
     fitting-recent fallback still applies).
+
+    ``walk_context`` is the walk-memory block (walk_records.py): what
+    happened in the guided walk(s) tied to this chat or question. It
+    is fetched fresh per ask and lives OUTSIDE the history, so
+    compaction can never squeeze it away and the stored chat is never
+    given a copy.
 
     ``pyq`` (optional) is the related past-year question / official answer-key
     chunk list from :func:`retrieve.related_pyq`; it is appended as its own
@@ -1016,6 +1080,10 @@ def build_messages(question: str, history, cfg: dict, ctx_text: str, diags,
         history, cfg, brief=history_brief or "",
         pinned=history_pinned, chat=history_chat)
     messages.extend(hist_messages)
+    if walk_context:
+        messages.append({"role": "system", "content":
+                         _WALK_MEMORY_INTRO + walk_context
+                         + _WALK_MEMORY_OUTRO})
     diag_note = "\n".join(f"diagram for p.{d['page']} of {d['file']}: {d['url']}"
                           for d in diags)
     user = (f"NOTES EXCERPTS:\n{ctx_text}\n\n"
@@ -1906,6 +1974,16 @@ class Handler(BaseHTTPRequestHandler):
                         self._json(cloud_attempts.record(account_id, body))
                     except Exception:
                         self._cloud_unavailable()
+        elif u.path == "/api/walk-records":
+            mods = self._cloud_guard()
+            if mods:
+                account_id = self._cloud_account_id(mods)
+                if account_id:
+                    try:
+                        import walk_records as cloud_walk_records
+                        self._json(cloud_walk_records.record(account_id, body))
+                    except Exception:
+                        self._cloud_unavailable()
         elif u.path == "/api/tts":
             self.tts_route(body)
         elif u.path == "/api/solution-walk":
@@ -2178,8 +2256,15 @@ class Handler(BaseHTTPRequestHandler):
                    "llm_model": byo_cfg["model"], "llm_api_key": "<browser-only>"}
         # Answer cache: first-turn questions only (history-shaped answers
         # depend on the thread). A hit skips retrieval AND generation.
+        # Walk memory: a first-turn ask can still continue a guided
+        # walk (same chat, or the same question walked from a drill).
+        # When a record matches, the answer cache is bypassed — its
+        # stored answers were written without the walk's facts.
+        walk_account = _silent_account_id(self)
+        walk_context = _walk_context_for(self, body, question,
+                                         account_id=walk_account)
         cache_key = None
-        if not byo_cfg and not (body.get("history") or []) \
+        if not walk_context and not byo_cfg and not (body.get("history") or []) \
                 and not body.get("history_brief") \
                 and not body.get("web_evidence"):
             cache_key = answer_cache_key(
@@ -2194,6 +2279,10 @@ class Handler(BaseHTTPRequestHandler):
                 return
         res = answer_retrieval(question, cfg, body)
         hits, diags, pyq = res["passages"], res["diagrams"], res["pyq"]
+        if not walk_context:
+            walk_context = _walk_context_for(self, body, question,
+                                             pyq=pyq,
+                                             account_id=walk_account)
         from .tracker import log_query
         log_query(question, hits, "answer")
         out = {**res, "question": question, "answer": None}
@@ -2216,6 +2305,7 @@ class Handler(BaseHTTPRequestHandler):
                                       web_supplied=bool(res.get("web")),
                                       history_brief=str(body.get("history_brief") or ""),
                                       history_pinned=body.get("history_pinned"),
+                                      walk_context=walk_context,
                                       history_chat=_agent_chat(cfg))
             temp = float(cfg.get("llm_temperature", 0.2))
             mgr = byo.manager(byo_cfg, cfg) if byo_cfg else llm_manager(cfg)
@@ -2272,9 +2362,15 @@ class Handler(BaseHTTPRequestHandler):
         _metrics_inc("requests_total")
         # Answer cache: first-turn, tool-free questions only. A hit replays
         # the stored context + answer, skipping retrieval and generation.
+        # Walk memory bypass: same rule as /api/answer — a stored answer
+        # was written without the walk's facts, so a matching record
+        # always takes the live path.
+        walk_account = _silent_account_id(self)
+        walk_context = _walk_context_for(self, body, question,
+                                         account_id=walk_account)
         cache_key = None
         cache_hit = None
-        if not byo_cfg and not history and not body.get("tools") \
+        if not walk_context and not byo_cfg and not history and not body.get("tools") \
                 and not body.get("history_brief") \
                 and not body.get("web_evidence"):
             cache_key = answer_cache_key(
@@ -2316,6 +2412,10 @@ class Handler(BaseHTTPRequestHandler):
             send("done", {})
             return
         hits, diags, pyq = res["passages"], res["diagrams"], res["pyq"]
+        if not walk_context:
+            walk_context = _walk_context_for(self, body, question,
+                                             pyq=pyq,
+                                             account_id=walk_account)
         send("context", res)
         from .tracker import log_query
         log_query(question, hits, "chat")
@@ -2340,6 +2440,7 @@ class Handler(BaseHTTPRequestHandler):
                                       web_supplied=bool(res.get("web")),
                                       history_brief=str(body.get("history_brief") or ""),
                                       history_pinned=body.get("history_pinned"),
+                                      walk_context=walk_context,
                                       history_chat=_agent_chat(cfg))
 
             # Stream answer via LLM provider (openai, anthropic, opencode2api, ...)

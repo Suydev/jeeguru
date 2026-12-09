@@ -216,6 +216,10 @@ export interface ChatRequest {
   history_brief?: string
   history_pinned?: string[]
   history_brief_upto?: number
+  /** The chat this ask belongs to, so the server can attach anything
+   *  already known about work done in it (e.g. a guided walk taken
+   *  from this chat). Optional: asks outside a chat omit it. */
+  chat_id?: string
   /** Browser web-search evidence (lib/webSearch.ts), when present. */
   web_evidence?: { title: string; url: string; snippet: string }[]
 }

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 
 import type { InteractiveSolutionWalkData } from '@/components/solution/types'
+import { WalkRecorder, type WalkRecordContext } from '@/lib/walkRecord'
 import { JEERAG_QIS_LESSON_KEY, QIS_PLAYER_VERSION, toQisBundle, toQisQuestion, type QisClips } from './lessonAdapter'
 
 interface QisRuntime {
@@ -23,11 +24,17 @@ export function QisPlayerMount({
   clips,
   className,
   onBackToAnswer,
+  recordContext,
 }: {
   walk: InteractiveSolutionWalkData
   clips?: QisClips
   className?: string
   onBackToAnswer?: () => void
+  /** When present, the walk is quietly remembered for the teacher
+   *  (lib/walkRecord.ts): the chat it belongs to, so later follow-ups
+   *  in that chat can build on what happened in the walk. Absent on
+   *  surfaces with nothing to remember for (the public fixture). */
+  recordContext?: WalkRecordContext
 }) {
   const frameRef = useRef<HTMLDivElement>(null)
   const rootRef = useRef<HTMLDivElement>(null)
@@ -37,6 +44,17 @@ export function QisPlayerMount({
   const backRef = useRef(onBackToAnswer)
   backRef.current = onBackToAnswer
   const [error, setError] = useState<string | null>(null)
+  // One recorder per walk, created with the FIRST context it is given
+  // (the chat the walk was launched from — later renders of the same
+  // walk must not move the memory to a different chat).
+  const recorderRef = useRef<{ walkId: string; recorder: WalkRecorder | null } | null>(null)
+  if (!recorderRef.current || recorderRef.current.walkId !== walk.walkId) {
+    recorderRef.current = {
+      walkId: walk.walkId,
+      recorder: recordContext ? new WalkRecorder(walk, recordContext) : null,
+    }
+  }
+  const recorder = recorderRef.current.recorder
   // The player signals 'ready'/'size' once it is actually alive. Until
   // then the mount used to be a silent blank box — the building state
   // "went away" and nothing replaced it. Show an opening line, and if
@@ -118,7 +136,16 @@ export function QisPlayerMount({
     void (import('../../vendor/qis/runtime.js') as Promise<{ createRuntime: typeof import('../../vendor/qis/runtime').createRuntime }>)
       .then(({ createRuntime }) => {
         if (dead) return
-        runtime = createRuntime({ frame, root, version: QIS_PLAYER_VERSION, port: channel.port2, onEvent: () => undefined })
+        runtime = createRuntime({
+          frame, root, version: QIS_PLAYER_VERSION, port: channel.port2,
+          // The player's own analytics events are the walk's memory
+          // source: gate picks, detour opens, the closing summary.
+          onEvent: (...args: unknown[]) => {
+            recorder?.handleEvent(
+              typeof args[0] === 'string' ? args[0] : '',
+              (args[1] ?? {}) as Record<string, unknown>)
+          },
+        })
       })
       .catch((reason: unknown) => setError(reason instanceof Error ? reason.message : 'The guided player could not start.'))
 
@@ -130,8 +157,13 @@ export function QisPlayerMount({
       channel.port1.onmessage = null
       channel.port1.close()
       runtime?.destroy()
+      // Destroying the runtime closes the player, which emits its
+      // closing summary through onEvent above; when no summary came
+      // (the walk was cut short), this sends the partial memory as an
+      // abandoned walk instead. A no-op after a real close.
+      recorder?.flushAbandoned()
     }
-  }, [bundle, question, walk.walkId])
+  }, [bundle, question, walk.walkId, recorder])
 
   if (error) return <section className="rounded-xl border border-border bg-panel p-4" role="alert" data-qis-error>
     <p className="font-serif text-body">The guided walk could not open.</p>

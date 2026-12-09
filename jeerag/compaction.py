@@ -32,6 +32,17 @@ Brief shape (fixed sections, so a dropped fact is visible, not silent):
 The pinned list lives OUTSIDE the brief's prose: it is carried across
 folds by union in code (never re-summarised), so a formula the student
 was taught cannot be slowly squeezed away by repeated folding.
+
+Walk memory (walk_records.py) needs no protection from compaction:
+the records live outside the history entirely — kept server-side and
+woven into each ask fresh — so no fold can ever squeeze them away.
+What the fold DOES have to preserve is the trace a walk leaves in the
+turns themselves: once the teacher has used a walk's facts in an
+answer, that answer is a normal turn and will one day be folded. The
+fold prompt below therefore names walk outcomes explicitly — which
+question was walked, the choices the student got wrong in it, where
+they got stuck — and makes a walk's stuck point eligible for the
+pinned list.
 """
 from __future__ import annotations
 
@@ -50,14 +61,19 @@ _FOLD_PROMPT = """You are compacting a tutoring chat between a JEE student \
 and their teacher. You are NOT answering anything. Fold the NEW TURNS below \
 into the brief, keeping the exact section structure. Be specific and dense: \
 keep chapter/topic names, every formula and result that was established, \
-the student's actual mistakes, and anything that was assigned. Drop \
+the student's actual mistakes, and anything that was assigned. If the \
+turns mention a guided walk (the interactive step-by-step solution), \
+keep which question was walked, the choices the student got wrong in \
+it, and where they got stuck — under "What the student got wrong" or \
+"What was assigned or practised", as fits. Drop \
 greetings, repetition and worked detail that the brief's sections already \
 imply. Write at most {max_chars} characters of brief (not counting the \
 pinned list).
 
 The PINNED list is copied word-for-word: carry every existing pinned item \
 into the new list unchanged, and add a line only when a NEW TURNS turn \
-establishes a formula, result or fact the student must not lose. One fact \
+establishes a formula, result or fact the student must not lose, or a \
+guided-walk stuck point they must not lose. One fact \
 per line, exactly as established (keep symbols and values).
 
 CURRENT BRIEF:

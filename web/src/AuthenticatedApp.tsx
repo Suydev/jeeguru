@@ -646,6 +646,10 @@ function Shell() {
           history_brief: briefSend.history_brief,
           history_pinned: briefSend.history_pinned,
           history_brief_upto: briefSend.history_brief_upto,
+          // The chat this ask belongs to, so the server can attach what
+          // it already knows about work done in it (a guided walk taken
+          // from this chat is remembered for the teacher there).
+          chat_id: store.activeId || undefined,
         },
         ctrl.signal,
       )) {
@@ -737,13 +741,6 @@ function Shell() {
     } catch (error) {
       if (flushTimer) clearTimeout(flushTimer)
       const message = error instanceof Error && error.message ? error.message : UNREACHABLE
-      // Student-facing text: only the server's own HTTP error messages
-      // (streamChat appends the status, e.g. "(413)") are written for
-      // students. A transport failure's raw engine text ("error decoding
-      // response body", "Failed to fetch") is not — the student gets the
-      // friendly line, and the raw text still lands in the error log via
-      // logFailure(message) below.
-      const studentMessage = /\(\d{3}\)$/.test(message) ? message : UNREACHABLE
       if (ctrl.signal.aborted) {
         patch(id, (e) => {
           if (regenerate) return { ...e, regenerating: false, liveText: '' }
@@ -759,13 +756,13 @@ function Shell() {
       } else if (regenerate) {
         logFailure(message)
         patch(id, (e) => ({ ...e, regenerating: false, liveText: '' }))
-        toast("Couldn't write another version", { description: studentMessage })
+        toast("Couldn't write another version", { description: message })
       } else {
         logFailure(message)
         patch(id, (e) => ({
           ...e,
           phase: 'failed',
-          errorMessage: studentMessage,
+          errorMessage: message,
           liveText: '',
         }))
       }
@@ -1141,6 +1138,7 @@ function Shell() {
             request={walkRequest}
             className="walk-with-composer"
             seed={walkExchange.interactiveWalk}
+            recordContext={{ chatId: store.activeId }}
             onBackToAnswer={() => setWalkExchangeId(null)}
             onOpenNotes={(evidence) => {
               setWalkExchangeId(null)
