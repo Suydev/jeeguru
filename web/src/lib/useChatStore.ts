@@ -110,21 +110,28 @@ export function useChatStore(): ChatStore {
 
   const openChat = useCallback(
     (id: string) => {
+      // Flush the chat being left first: its autosave is debounced,
+      // and dropping the pending snapshot would lose its latest
+      // exchanges (startNewChat flushes for the same reason).
+      if (timer.current) {
+        clearTimeout(timer.current)
+        timer.current = null
+      }
+      if (pending.current) {
+        const snapshot = pending.current
+        pending.current = null
+        commit(snapshot, activeId)
+      }
       const chat = readChat(id)
       if (!chat) {
         setChats(listChats())
         return null
       }
-      if (timer.current) {
-        clearTimeout(timer.current)
-        timer.current = null
-      }
-      pending.current = null
       createdAt.current = chat.createdAt
       setActiveId(chat.id)
       return chat
     },
-    [],
+    [activeId, commit],
   )
 
   const deleteChat = useCallback((id: string) => {
