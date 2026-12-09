@@ -214,10 +214,16 @@
   --text-display: 1.875rem; /* 30px */
   --text-display--line-height: 1.15;
 
-  /* motion tokens — state feedback only, never entrances */
+  /* motion tokens — state feedback first; entrances only where they carry
+     meaning (Suyash, 2026-12-09: Apple-style spring language, one system) */
   --duration-state: 120ms;
   --duration-panel: 160ms;
   --duration-dialog: 200ms;
+  /* expo-out: fast attack, long gentle settle — the CSS stand-in for a
+     spring on surfaces Base UI mounts (dialogs, menus) */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  /* the iOS sheet curve, for full-travel slides (drawer, sheets) */
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
 
   --shadow-overlay: var(--overlay-shadow);
 }

@@ -1,6 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { ThemeProvider } from 'next-themes'
+import { MotionConfig } from 'motion/react'
 
 import './index.css'
 import App from './App.tsx'
@@ -35,7 +36,12 @@ createRoot(document.getElementById('root')!).render(
     >
       {/* Above App so the fixture routes get the viewer too. */}
       <DiagramViewerProvider>
-        <App />
+        {/* reducedMotion="user": when the OS asks for calm, Motion drops
+            transform/layout animation app-wide (opacity still fades). The
+            CSS side is covered by the global kill-switch in index.css. */}
+        <MotionConfig reducedMotion="user">
+          <App />
+        </MotionConfig>
       </DiagramViewerProvider>
     </ThemeProvider>
   </StrictMode>,
