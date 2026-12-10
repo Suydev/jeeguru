@@ -121,6 +121,12 @@ _WORDS = {
     "measuredangle": "angle", "mid": "divides",
     "hbar": "h bar", "leftarrow": "left arrow",
     "rightleftarrows": "is in equilibrium with", "top": "transpose",
+    # --- round 2: \implies was read correctly only by luck (the
+    # unknown-command fallback speaks the name); \AA is the angstrom
+    # command; \lambdat is the bank's own garble of \lambda t, identical
+    # in all 20 occurrences, so it is repaired deterministically
+    "implies": "implies", "AA": "angstroms", "angstrom": "angstroms",
+    "lambdat": "lambda t",
 }
 
 # commands whose argument is spoken as-is (fonts, styles, labels)
@@ -153,6 +159,22 @@ _UNITS_RAW = {
     "g/mol": "grams per mole", "kg/mol": "kilograms per mole",
     "mol/L": "moles per litre", "J/mol": "joules per mole",
     "kJ/mol": "kilojoules per mole",
+    # --- deep sweep round 2 (2026-12-09): slash units the bank writes
+    # inside \text{...} that used to reach the voice raw ("N/m", "J/K")
+    "N/m": "newtons per metre", "N/C": "newtons per coulomb",
+    "V/m": "volts per metre", "kV/m": "kilovolts per metre",
+    "V/cm": "volts per centimetre", "A/m": "amperes per metre",
+    "mm Hg": "millimetres of mercury", "mmHg": "millimetres of mercury",
+    "mm/s": "millimetres per second", "km/s": "kilometres per second",
+    "g/L": "grams per litre", "g/mL": "grams per millilitre",
+    "g/ml": "grams per millilitre", "C/mol": "coulombs per mole",
+    "mol/kg": "moles per kilogram", "cal/mol": "calories per mole",
+    "cal/g": "calories per gram", "J/K": "joules per kelvin",
+    "J/s": "joules per second", "J/kg": "joules per kilogram",
+    "km/hr": "kilometres per hour", "m/sec": "metres per second",
+    "km/sec": "kilometres per second",
+    "gm/cc": "grams per cubic centimetre",
+    "g/cc": "grams per cubic centimetre",
 }
 
 # unit symbols spoken in full when one stands alone in \text{...} /
@@ -168,6 +190,14 @@ _UNIT_WORDS = {
     "Hz": ("hertz", "hertz"), "kHz": ("kilohertz", "kilohertz"),
     "MHz": ("megahertz", "megahertz"), "GHz": ("gigahertz", "gigahertz"),
     "mol": ("mole", "moles"), "Pa": ("pascal", "pascals"),
+    # --- round 2: multi-letter units that cannot be variables
+    "kPa": ("kilopascal", "kilopascals"),
+    "kWh": ("kilowatt hour", "kilowatt hours"),
+    "mL": ("millilitre", "millilitres"), "ml": ("millilitre", "millilitres"),
+    "cal": ("calorie", "calories"), "kcal": ("kilocalorie", "kilocalories"),
+    "amu": ("atomic mass unit", "atomic mass units"),
+    "ppm": ("parts per million", "parts per million"),
+    "Å": ("angstrom", "angstroms"),
 }
 
 # spoken unit word -> (singular, plural), for script attachment:
@@ -249,6 +279,98 @@ def _frac_phrase(num: str, den: str) -> str:
     if den_pm:
         return f"{num} divided by the quantity {den}"
     return f"{num} divided by {den}"
+
+
+# ---------------------------------------------------------------------------
+# Round-2 helpers (2026-12-09): ordinals, the micro prefix, bare unit runs
+# ---------------------------------------------------------------------------
+
+_CARDINAL = ["", "one", "two", "three", "four", "five", "six", "seven",
+             "eight", "nine", "ten", "eleven", "twelve", "thirteen",
+             "fourteen", "fifteen", "sixteen", "seventeen", "eighteen",
+             "nineteen"]
+_ORDINAL = ["", "first", "second", "third", "fourth", "fifth", "sixth",
+            "seventh", "eighth", "ninth", "tenth", "eleventh", "twelfth",
+            "thirteenth", "fourteenth", "fifteenth", "sixteenth",
+            "seventeenth", "eighteenth", "nineteenth"]
+_TENS_CARD = {2: "twenty", 3: "thirty", 4: "forty", 5: "fifty",
+              6: "sixty", 7: "seventy", 8: "eighty", 9: "ninety"}
+_TENS_ORD = {2: "twentieth", 3: "thirtieth", 4: "fortieth",
+             5: "fiftieth", 6: "sixtieth", 7: "seventieth",
+             8: "eightieth", 9: "ninetieth"}
+
+
+def _ordinal_word(n: int) -> str:
+    """'second' / 'twenty-fifth' / 'one hundredth' for $2^{nd}$ & kin;
+    '' outside 1..999 (the caller falls back to the digit+suffix)."""
+    if n < 1 or n > 999:
+        return ""
+    if n >= 100:
+        head = f"{_CARDINAL[n // 100]} hundred"
+        rest = n % 100
+        return f"{head}th" if rest == 0 else f"{head} {_ordinal_word(rest)}"
+    if n < 20:
+        return _ORDINAL[n]
+    t, r = divmod(n, 10)
+    return _TENS_ORD[t] if r == 0 else f"{_TENS_CARD[t]}-{_ORDINAL[r]}"
+
+
+# the micro prefix: \mu / µ before one of these unit tokens, with a
+# number in front of the \mu, is the unit (10 \mu F is "10 microfarads").
+# Deliberately absent: N (friction times a normal force, \mu \mathrm{N}_1),
+# g (\mu m g is a product) and J — the corpus shows those as variables.
+_MICRO_UNITS = {
+    "m": "micrometres", "F": "microfarads", "C": "microcoulombs",
+    "A": "microamperes", "V": "microvolts", "s": "microseconds",
+    "L": "microlitres", "l": "microlitres", "T": "microteslas",
+    "H": "microhenries", "W": "microwatts",
+}
+
+# the same rule for the Unicode µ/μ typed directly into bank prose;
+# grams belong here (5 µg is a microgram) but not in the TeX rule,
+# where \mu g is a friction product
+_MICRO_UNICODE_UNITS = {**_MICRO_UNITS, "g": "micrograms",
+                        "mol": "micromoles"}
+_MICRO_UNICODE_RE = re.compile(
+    r"(\d+(?:\.\d+)?)?\s*[µμ]\s*(mol|m|F|C|A|V|s|g|L|l|T|H|W)"
+    r"(?![A-Za-z])")
+
+
+def _micro_word(word: str, number: str | None) -> str:
+    """The micro unit word, singular when the amount is exactly 1
+    ('1 microfarad', '2 microfarads')."""
+    if number is not None:
+        try:
+            if float(number) == 1.0:
+                if word.endswith("ies"):
+                    return word[:-3] + "y"
+                return word[:-1] if word.endswith("s") else word
+        except ValueError:
+            pass
+    return word
+
+
+def _micro_unicode(text: str) -> str:
+    """µ/μ + unit letter typed as raw Unicode -> the micro unit word.
+    A µ that is the friction coefficient (µN, µ = 0.4) is untouched and
+    falls through to the plain 'mu' replacement."""
+    def repl(m: re.Match) -> str:
+        word = _micro_word(_MICRO_UNICODE_UNITS[m.group(2)], m.group(1))
+        return f" {m.group(1)} {word} " if m.group(1) else f" {word} "
+    return _MICRO_UNICODE_RE.sub(repl, text)
+
+
+# unit symbols the bank writes bare inside a maths span, with no
+# \text{...} around them ($-3.4eV$, $50 Hz$): spoken in full. Only
+# symbols that are never variables in this position.
+_BARE_UNIT_RUNS = {
+    "eV": "electron volts", "keV": "kilo-electron volts",
+    "MeV": "mega-electron volts", "GeV": "giga-electron volts",
+    "Hz": "hertz", "kHz": "kilohertz", "MHz": "megahertz",
+    "GHz": "gigahertz", "Pa": "pascals", "kPa": "kilopascals",
+    "atm": "atmospheres", "mol": "moles", "cal": "calories",
+    "kcal": "kilocalories",
+}
 
 
 _TRIG_WORDS = {"sine", "cosine", "tangent", "secant", "cosecant",
@@ -340,14 +462,33 @@ class _Parser:
         if self.s[self.i] == "\\":
             return self._command()
         if self.s[self.i].isalpha():
+            start = self.i
             j = self.i
             while j < self.n and self.s[j].isalpha():
                 j += 1
             run = self.s[self.i:j]
             self.i = j
+            if run == "sec" and re.search(r"\d\s*$", self.s[:start]):
+                # 100 sec is a hundred seconds — the secant follows an
+                # operator or an opening, never a bare number
+                word = "seconds"
+            elif run in _BARE_UNIT_RUNS:
+                word = _BARE_UNIT_RUNS[run]
+                amount = re.search(r"(\d+(?:\.\d+)?)\s*$",
+                                   self.s[:start])
+                if amount and float(amount.group(1)) == 1.0 \
+                        and word.endswith("s"):
+                    word = word[:-1]  # 1 mole, 1 electron volt
+            elif run == "K" and re.search(r"\d\s*$", self.s[:start]) \
+                    and (self.i >= self.n
+                         or (self.s[self.i] not in "_{"
+                             and not self.s[self.i].isalpha())):
+                # 320K is kelvin; $2K{O_2}$ keeps its potassium — the
+                # group immediately after the K is what saves it
+                word = "kelvin"
             # a bare function name written without its backslash ($ln$,
             # $sin x$ in bank texts) is the function, not variables
-            if run in _BARE_FUNCS:
+            elif run in _BARE_FUNCS:
                 word = _BARE_FUNCS[run]
             # TeX identifiers: 3+ letters are one word (rot, total, rad);
             # 1–2 letters are separate variables (m v, K E, d x, c m).
@@ -407,6 +548,11 @@ class _Parser:
                     out.append(self._sim_word(out))
                     continue
                 out.append(self._command())
+                continue
+            if ch == "~":
+                # a TeX non-breaking space, not a symbol to speak
+                out.append(" ")
+                self.i += 1
                 continue
             if ch in "^_":
                 base = ""
@@ -528,6 +674,19 @@ class _Parser:
             return f"{base} prime" if base else "prime"
         if body == "transpose":  # A^\top is "A transpose", not a power
             return f"{base} transpose" if base else "transpose"
+        squashed = body.replace(" ", "")
+        if squashed in ("st", "nd", "rd", "th") \
+                and re.fullmatch(r"\d+", base or ""):
+            # $2^{nd}$ is "second", not "2 to the power n d" — 432 in
+            # the bank (excited states, roots, terms of a series)
+            return _ordinal_word(int(base)) or f"{base}{squashed}"
+        if body == "o":
+            # $25^{o}$C is a degree sign typed with the letter o (1,296
+            # in the bank); $E_{cell}^o$ is the standard-state mark,
+            # which a teacher reads as "naught"
+            if re.fullmatch(r"[\d.]+", base or ""):
+                return f"{base} degrees"
+            return f"{base} naught" if base else "naught"
         if body in ("one half", "1 divided by 2"):
             return f"square root of {base}" if base else "square root"
         if body.startswith("- "):
@@ -549,6 +708,7 @@ class _Parser:
     # -- commands -------------------------------------------------------------
     def _command(self) -> str:
         # self.s[self.i] == '\\'
+        cmd_start = self.i
         nxt = self.s[self.i + 1] if self.i + 1 < self.n else ""
         if nxt == "\\":  # row break
             self.i += 2
@@ -694,6 +854,11 @@ class _Parser:
         if name in _PASSTHROUGH:
             start = self.i
             out = self._raw_group()
+            if out == "K" and self._peek() != "_" and re.search(
+                    r"\d\s*(?:\\,\s*)?$", self.s[:cmd_start]):
+                # 300 \text{K} is kelvin; \mathrm{K}_4[Fe(CN)_6] keeps
+                # its potassium — the subscript right after saves it
+                out = "kelvin"
             if not out and "\\" in self.s[start:self.i]:
                 # the group held only commands (\boldsymbol{\alpha}):
                 # re-read it as an expression rather than saying nothing
@@ -709,6 +874,10 @@ class _Parser:
         if name in ("begin", "end"):
             self._group()  # environments are pre-processed; never spoken raw
             return ""
+        if name == "mu":
+            micro = self._micro_unit(cmd_start)
+            if micro:
+                return micro
         if name in _GREEK:
             base = _GREEK[name]
             if name == "Omega" and re.search(
@@ -789,6 +958,58 @@ class _Parser:
             return f"the limit as {cond} of"
         return base
 
+    def _micro_unit(self, cmd_start: int) -> str:
+        """\\mu as the micro prefix: 100\\,\\mu m is '100 micrometres'
+        and 10 \\mu F is '10 microfarads', while \\mu_k N is the
+        friction coefficient and stays 'mu'. The prefix reading needs
+        a number immediately before the \\mu in the source and a unit
+        token immediately after it; anything else returns ''."""
+        num = re.search(r"(\d+(?:\.\d+)?)\s*(?:\\,\s*)?$",
+                        self.s[:cmd_start])
+        # a closing group or bracket right before the \mu also carries
+        # the amount: {100(1-e^{-t})}\mu C is that many microcoulombs.
+        # The bare letter m stays digit-only even then — a product
+        # (M+m)\mu m must not become a micrometre.
+        group_before = re.search(r"[})]\s*(?:\\,\s*)?$",
+                                 self.s[:cmd_start])
+        if not num and not group_before:
+            return ""
+        amount = num.group(1) if num else None
+        j = self.i
+        while True:  # skip spaces and thin spaces (\, is a space in TeX)
+            while j < self.n and self.s[j] in " \t\n":
+                j += 1
+            if self.s.startswith(r"\,", j):
+                j += 2
+                continue
+            break
+        m = re.match(r"\\(?:mathrm|text)\{([^{}]*)\}", self.s[j:])
+        if m:
+            content = m.group(1).replace("~", "").strip()
+            if content in _MICRO_UNITS:
+                self.i = j + len(m.group(0))
+                return _micro_word(_MICRO_UNITS[content], amount)
+            return ""
+        m = re.match(r"([a-zA-Z])", self.s[j:])
+        if not m or m.group(1) not in _MICRO_UNITS:
+            return ""
+        letter = m.group(1)
+        if letter == "m" and not num:
+            return ""
+        after = j + 1
+        if letter == "m":
+            # \mu m g is mu times mass times g, not a micrometre: a
+            # lone letter after the m means a product, not a unit
+            k = after
+            while k < self.n and self.s[k] in " \t\n":
+                k += 1
+            if k < self.n and self.s[k].isalpha():
+                return ""
+        elif after < self.n and self.s[after].isalpha():
+            return ""
+        self.i = after
+        return _micro_word(_MICRO_UNITS[letter], amount)
+
     def _chemical(self) -> str:
         """\\ce{H2SO4}: a formula is spoken letter by letter with its
         numbers bare — 'H 2 S O 4'. Charges and state symbols stay as
@@ -802,9 +1023,24 @@ class _Parser:
         return _tidy(raw)
 
 
+_OHM_PREFIX = {"k": "kilo-ohm", "M": "megaohm", "m": "milliohm"}
+
+
 def _join(parts: list[str]) -> str:
-    text = " ".join(p for p in (p.strip() for p in parts) if p)
-    return text
+    parts = [p.strip() for p in parts if p and p.strip()]
+    merged: list[str] = []
+    for p in parts:
+        if p == "ohm" and len(merged) >= 2 \
+                and merged[-1] in _OHM_PREFIX \
+                and re.fullmatch(r"-?[\d.]+", merged[-2]):
+            # 25 k\Omega is "25 kilo-ohm": the prefix letter was parsed
+            # as its own atom before the \Omega became "ohm"
+            num, _pre = merged[-2], merged.pop()
+            merged[-1] = num
+            merged.append(_OHM_PREFIX[_pre])
+        else:
+            merged.append(p)
+    return " ".join(merged)
 
 
 _ENV_RE = re.compile(r"\\begin\{([a-zA-Z*]+)\}(.*?)\\end\{\1\}", re.S)
@@ -901,9 +1137,67 @@ def _single_bar_meanings(tex: str) -> str:
     return tex
 
 
+# unit phrases the bank writes bare inside a span (mol/L, g/mol):
+# spliced in as a \text{...} group so the parser keeps them whole
+_TEX_UNIT_SPLICES = [
+    (r"\bmol/L\b", "moles per litre"), (r"\bmol/lit\b", "moles per litre"),
+    (r"\bmol/kg\b", "moles per kilogram"),
+    (r"\bg/mol\b", "grams per mole"), (r"\bcal/g\b", "calories per gram"),
+    (r"\bg/L\b", "grams per litre"), (r"\bg/mL\b", "grams per millilitre"),
+    (r"\bJ/K\b", "joules per kelvin"),
+    (r"\bppm\b", "parts per million"), (r"\bppb\b", "parts per billion"),
+    (r"\bamu\b", "atomic mass units"),
+]
+
+_COMPOSITE_UNIT_RE = re.compile(
+    r"\\(?:mathrm|text)\{~?([a-zA-Z]+)\}\s*/\s*"
+    r"\\(?:mathrm|text)\{~?([a-zA-Z]+)\}")
+
+
+def _composite_unit(m: re.Match) -> str:
+    """\\mathrm{m}/\\mathrm{s}^2 -> \\text{m/s}^2 when the pair is a known
+    unit (511 spans in the bank); anything else is left exactly as-is."""
+    pair = f"{m.group(1)}/{m.group(2)}"
+    return r"\text{" + pair + "}" if pair in _UNITS_RAW else m.group(0)
+
+
+def _tex_prepass(tex: str) -> str:
+    """Round-2 normalisations applied to a TeX fragment before parsing:
+    Unicode the bank pastes into spans (µ, Å, °C, ×, ∆) and the bare
+    unit phrases above. Words spliced bare are single tokens the
+    parser's identifier rule keeps whole (3+ letters) or ride in a
+    \\text{...} group."""
+    tex = tex.replace("°C", " degrees Celsius ")
+    tex = tex.replace("°F", " degrees Fahrenheit ")
+    tex = _micro_unicode(tex)
+    tex = tex.replace("µ", r"\text{mu}").replace("μ", r"\text{mu}")
+    tex = tex.replace("Å", " angstroms ")
+    tex = tex.replace("×", r" \times ").replace("÷", r" \div ")
+    tex = tex.replace("·", r" \cdot ")
+    tex = tex.replace("−", "-").replace("–", "-").replace("—", "-")
+    tex = tex.replace("√", r" \text{square root of } ")
+    tex = tex.replace("∆", " delta ")
+    tex = _COMPOSITE_UNIT_RE.sub(_composite_unit, tex)
+    for pat, words in _TEX_UNIT_SPLICES:
+        tex = re.sub(pat, r"\\text{" + words + "}", tex)
+    return tex
+
+
+def _ratio_chain_tex(m: re.Match) -> str:
+    """A ratio chain in spoken TeX output ('34: 39: 45') -> 'is to'
+    between the parts — except a clock shape (06:00), which a span
+    cannot be told apart from a ratio 6:0, so it is left alone."""
+    parts = [p.strip() for p in m.group(0).split(":")]
+    if len(parts) == 2 and len(parts[1]) == 2 \
+            and int(parts[0]) <= 12 and int(parts[1]) <= 59:
+        return m.group(0)
+    return " is to ".join(parts)
+
+
 def tex_to_speech(tex: str) -> str:
     """Linearise one TeX fragment (no delimiters) into spoken English."""
     tex = _decode_entities(str(tex or ""))
+    tex = _tex_prepass(tex)
     # |x| is a modulus and \|v\| a magnitude: name them before the parser
     # can pass the bars through as raw symbols. The words ride in a
     # \text{...} group so the parser keeps them whole ("of" spliced in
@@ -940,7 +1234,16 @@ def tex_to_speech(tex: str) -> str:
                  lambda m: r" \text{modulus of } " + m.group(1) + " ", tex)
     out = _Parser(tex)._expr()
     # a lone unmatched bar is scaffolding, not speech
-    return _tidy(out.replace("|", " "))
+    out = _tidy(out.replace("|", " "))
+    # spoken-text tidy-ups (round 2): % and ratios are read as words,
+    # and a degree C/F that arrived as separate atoms is named in full
+    out = re.sub(r"(\d)\s*%", r"\1 percent", out)
+    if "%" in out:
+        out = _tidy(out.replace("%", " percent "))
+    out = re.sub(r"\d+(?:\s*:\s*\d+)+", _ratio_chain_tex, out)
+    out = re.sub(r"\bdegrees C\b", "degrees Celsius", out)
+    out = re.sub(r"\bdegrees F\b", "degrees Fahrenheit", out)
+    return out
 
 
 # ---------------------------------------------------------------------------
@@ -976,6 +1279,9 @@ _UNICODE_WORDS = {
     "₈": " eight ", "₉": " nine ",
     "ƒ": " f ", "⇌": " is in equilibrium with ", "∩": " intersection ",
     "∪": " union ", "⇒": " implies ", "º": " degrees ",
+    # --- round 2: symbols that used to reach the voice raw
+    "∆": " delta ", "ℝ": " R ", "⇋": " is in equilibrium with ",
+    "Ω": " omega ", "Å": " angstroms ",
 }
 
 _SUPER_DIGITS = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹", "0123456789")
@@ -1042,6 +1348,132 @@ def _bare_scripts(text: str) -> str:
     return text
 
 
+# slash-unit pairs written plainly in prose ("in g/mol", "J/K"): the
+# pair is always the unit, digit or no digit before it
+_PROSE_PAIRS = {
+    "kJ/mol": "kilojoules per mole", "KJ/mol": "kilojoules per mole",
+    "kJ/mole": "kilojoules per mole", "g/mol": "grams per mole",
+    "J/mol": "joules per mole", "mol/L": "moles per litre",
+    "mol/kg": "moles per kilogram", "g/mL": "grams per millilitre",
+    "g/ml": "grams per millilitre",
+    "gm/cc": "grams per cubic centimetre",
+    "g/cc": "grams per cubic centimetre",
+    "cal/g": "calories per gram", "J/K": "joules per kelvin",
+    "J/s": "joules per second", "J/kg": "joules per kilogram",
+    "V/m": "volts per metre", "kV/m": "kilovolts per metre",
+    "V/cm": "volts per centimetre", "A/m": "amperes per metre",
+    "N/m": "newtons per metre", "N/C": "newtons per coulomb",
+    "km/hr": "kilometres per hour", "km/sec": "kilometres per second",
+    "m/sec": "metres per second",
+}
+_PROSE_PAIR_RE = re.compile(r"\b(" + "|".join(
+    sorted((re.escape(k) for k in _PROSE_PAIRS), key=len, reverse=True))
+    + r")\b")
+
+
+def _digit_unit(singular: str, plural: str):
+    def repl(m: re.Match) -> str:
+        try:
+            one = float(m.group(1)) == 1.0
+        except ValueError:
+            one = False
+        return f"{m.group(1)} {singular if one else plural}"
+    return repl
+
+
+# a number directly before the unit in prose. Single letters are here
+# only where the corpus sampling showed the unit reading wins (V, N, J
+# sampled 8/8, 7/8, 8/8 as units); A, W, L, T, H, F, S stay letters —
+# the samples showed variables and letter-counting mixed in. The
+# "atoms" guard keeps element counting ("3 N atoms") out of the N rule.
+_PROSE_DIGIT_UNITS = [
+    (re.compile(r"(\d+(?:\.\d+)?)\s*kWh\b"), "kilowatt hour", "kilowatt hours"),
+    (re.compile(r"(\d+(?:\.\d+)?)\s*(?:mL|ml)\b"), "millilitre", "millilitres"),
+    (re.compile(r"(\d+(?:\.\d+)?)\s*kPa\b"), "kilopascal", "kilopascals"),
+    (re.compile(r"(\d+(?:\.\d+)?)\s*Pa\b"), "pascal", "pascals"),
+    (re.compile(r"(\d+(?:\.\d+)?)\s*kHz\b"), "kilohertz", "kilohertz"),
+    (re.compile(r"(\d+(?:\.\d+)?)\s*MHz\b"), "megahertz", "megahertz"),
+    (re.compile(r"(\d+(?:\.\d+)?)\s*GHz\b"), "gigahertz", "gigahertz"),
+    (re.compile(r"(\d+(?:\.\d+)?)\s*Hz\b"), "hertz", "hertz"),
+    (re.compile(r"(\d+(?:\.\d+)?)\s*atm\b"), "atmosphere", "atmospheres"),
+    (re.compile(r"(\d+(?:\.\d+)?)\s+K\b(?!\s*=)(?!\s+atoms?\b)"),
+     "kelvin", "kelvin"),
+    (re.compile(r"(\d+(?:\.\d+)?)\s+V\b"), "volt", "volts"),
+    (re.compile(r"(\d+(?:\.\d+)?)\s+N\b(?!\s+atoms?\b)"),
+     "newton", "newtons"),
+    (re.compile(r"(\d+(?:\.\d+)?)\s+J\b"), "joule", "joules"),
+    (re.compile(r"(\d+(?:\.\d+)?)\s*gm\b"), "gram", "grams"),
+]
+
+# multi-letter units that are never variables: safe to apply even
+# after maths spans are restored, for the split-span shape where the
+# number sat in its own span and the unit waited in prose
+# ("$-13.6$ eV", "$100$ mL")
+_POST_RESTORE_UNITS = [
+    (re.compile(r"(\d+(?:\.\d+)?)\s*kWh\b"),
+     "kilowatt hour", "kilowatt hours"),
+    (re.compile(r"(\d+(?:\.\d+)?)\s*(?:mL|ml)\b"),
+     "millilitre", "millilitres"),
+]
+
+_EV_WORDS = {"eV": ("electron volt", "electron volts"),
+             "keV": ("kilo-electron volt", "kilo-electron volts"),
+             "MeV": ("mega-electron volt", "mega-electron volts"),
+             "GeV": ("giga-electron volt", "giga-electron volts")}
+
+_SQ_UNITS = {"cm": "centimetres", "mm": "millimetres",
+             "km": "kilometres", "dm": "decimetres", "m": "metres"}
+
+
+def _ev_repl(m: re.Match) -> str:
+    singular, plural = _EV_WORDS[m.group(2)]
+    one = float(m.group(1)) == 1.0
+    return f"{m.group(1)} {singular if one else plural}"
+
+
+def _ratio_chain_prose(m: re.Match) -> str:
+    """A ratio chain in prose ('9 : 1 : 3.5') -> 'is to' between the
+    parts; a clock time ('10:10 am') is left exactly as written."""
+    if m.group(2):
+        return m.group(0)
+    parts = [p.strip() for p in m.group(1).split(":")]
+    return " is to ".join(parts)
+
+
+def _prose_units(text: str) -> str:
+    """Round-2 prose unit rules. Runs while maths spans are still
+    stashed behind placeholders, so every rule here sees prose only —
+    a formula's variables are unreachable."""
+    text = re.sub(r"(\d+(?:\.\d+)?)\s*J/°C\b",
+                  r"\1 joules per degree Celsius", text)
+    text = _PROSE_PAIR_RE.sub(lambda m: _PROSE_PAIRS[m.group(1)], text)
+    text = re.sub(r"(\d+(?:\.\d+)?)\s*mm\s?Hg\b",
+                  r"\1 millimetres of mercury", text)
+    text = re.sub(r"(\d+(?:\.\d+)?)\s*(keV|MeV|GeV|eV)\b",
+                  _ev_repl, text)
+    for rx, singular, plural in _PROSE_DIGIT_UNITS:
+        text = rx.sub(_digit_unit(singular, plural), text)
+    for power, word in ((2, "square"), (3, "cubic")):
+        mark = "²" if power == 2 else "³"
+        text = re.sub(
+            r"(\d+(?:\.\d+)?)\s*(cm|mm|km|dm|m)" + mark,
+            lambda m: f"{m.group(1)} {word} {_SQ_UNITS[m.group(2)]}",
+            text)
+        text = re.sub(
+            r"(?<![A-Za-z0-9])(cm|mm|km|dm|m)" + mark,
+            lambda m: f" {word} {_SQ_UNITS[m.group(1)]}", text)
+    text = re.sub(
+        r"(\d+(?:\.\d+)?(?:\s*:\s*\d+(?:\.\d+)?)+)"
+        r"(\s*(?:a\.m\.?|p\.m\.?|am\b|pm\b))?",
+        _ratio_chain_prose, text)
+    text = re.sub(r"₹\s*(\d)", r"rupees \1", text)
+    text = re.sub(r"\bRs\.?\s*(\d)", r"rupees \1", text)
+    text = re.sub(r"\bppm\b", "parts per million", text)
+    text = re.sub(r"\bppb\b", "parts per billion", text)
+    text = re.sub(r"\bamu\b", "atomic mass units", text)
+    return text
+
+
 # units written plainly in prose ("5 m/s", "9.8 m/s^2"): spoken in full
 _PROSE_UNITS = [
     (re.compile(r"(\d)\s*(?:m/s\^2|m/s²)\b"), "metres per second squared"),
@@ -1068,9 +1500,18 @@ def linearise(md: str, max_chars: int = MAX_SPEECH_CHARS) -> str:
     text = re.sub(r"```[^\n]*\n.*?```", " ", text, flags=re.S)
     # citations are visual cross-references — dropped (see module docstring)
     text = _CITE_RE.sub("", text)
-    # maths spans → spoken TeX
+    # maths spans → spoken TeX. The spoken output waits behind
+    # placeholders while the prose passes run: a unit rule written for
+    # prose ("5 N" is 5 newtons) must never rewrite a formula's
+    # variable (the "3 N" inside $(6-3N)$ keeps its N).
+    spoken_spans: list[str] = []
+
+    def _stash(m: re.Match) -> str:
+        spoken_spans.append(tex_to_speech(m.group(1)))
+        return f" \x03{len(spoken_spans) - 1}\x04 "
+
     for rx, _disp in _MATH_SPANS:
-        text = rx.sub(lambda m: " " + tex_to_speech(m.group(1)) + " ", text)
+        text = rx.sub(_stash, text)
     # stray TeX outside delimiters (models do this): linearise \-commands
     # (up to two argument groups, so a stray \frac{a}{b} survives whole)
     text = re.sub(r"\\[a-zA-Z]+(?:\{[^{}]*\}){0,2}",
@@ -1078,8 +1519,25 @@ def linearise(md: str, max_chars: int = MAX_SPEECH_CHARS) -> str:
     # units in prose are spoken in full ("5 m/s" -> "5 metres per second")
     for rx, words in _PROSE_UNITS:
         text = rx.sub(lambda m: f"{m.group(1)} {words}", text)
+    text = _prose_units(text)
     # scripts and symbols written without $...$ (concept notes do this)
     text = _bare_scripts(text)
+    # the spans come back now that the prose rules have had their turn
+    if spoken_spans:
+        text = re.sub(r"\x03(\d+)\x04",
+                      lambda m: spoken_spans[int(m.group(1))], text)
+        # a number typed in its own span ("$5$ m/s") still gets its
+        # prose unit read in full — the prose pass runs once more
+        for rx, words in _PROSE_UNITS:
+            text = rx.sub(lambda m: f"{m.group(1)} {words}", text)
+        # and the never-variable units follow the number across the
+        # span edge ("$-13.6$ eV"); single letters stay protected
+        text = re.sub(r"(\d+(?:\.\d+)?)\s*(keV|MeV|GeV|eV)\b",
+                      _ev_repl, text)
+        text = re.sub(r"(\d+(?:\.\d+)?)\s*mm\s?Hg\b",
+                      r"\1 millimetres of mercury", text)
+        for rx, singular, plural in _POST_RESTORE_UNITS:
+            text = rx.sub(_digit_unit(singular, plural), text)
     # markdown structure
     text = re.sub(r"!\[([^\]]*)\]\([^)]*\)", r"\1", text)          # images → alt
     text = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", text)           # links → text
@@ -1106,6 +1564,30 @@ def linearise(md: str, max_chars: int = MAX_SPEECH_CHARS) -> str:
     # readable core stays.
     text = text.replace("{", " ").replace("}", " ").replace("\\", " ")
     text = text.replace("^", " ").replace("_", " ")
+    # Unicode typed straight into prose (round 2): °C/°F are named in
+    # full, µ before a unit letter is the micro prefix, and a number
+    # before Ω is ohms — all before the plain symbol map below turns
+    # the same characters into bare letter names
+    text = text.replace("°C", " degrees Celsius ")
+    text = text.replace("°F", " degrees Fahrenheit ")
+    text = _micro_unicode(text)
+    text = re.sub(
+        r"(\d+(?:\.\d+)?)\s*(kΩ|MΩ|mΩ|Ω)",
+        lambda m: f"{m.group(1)} "
+                  f"{ {'kΩ': 'kilo-ohm', 'MΩ': 'megaohm', 'mΩ': 'milliohm', 'Ω': 'ohm'}[m.group(2)]}",
+        text)
+    # Unicode typed straight into prose (round 2): °C/°F are named in
+    # full, µ before a unit letter is the micro prefix, and a number
+    # before Ω is ohms — all before the plain symbol map below turns
+    # the same characters into bare letter names
+    text = text.replace("°C", " degrees Celsius ")
+    text = text.replace("°F", " degrees Fahrenheit ")
+    text = _micro_unicode(text)
+    text = re.sub(
+        r"(\d+(?:\.\d+)?)\s*(kΩ|MΩ|mΩ|Ω)",
+        lambda m: f"{m.group(1)} "
+                  f"{ {'kΩ': 'kilo-ohm', 'MΩ': 'megaohm', 'mΩ': 'milliohm', 'Ω': 'ohm'}[m.group(2)]}",
+        text)
     text = _unicode_superscripts(text)
     for sym, word in _UNICODE_WORDS.items():
         text = text.replace(sym, word)
@@ -1115,6 +1597,21 @@ def linearise(md: str, max_chars: int = MAX_SPEECH_CHARS) -> str:
     text = _tidy(text)
     text = re.sub(r"\.{2,}", ".", text)
     text = re.sub(r"([.!?])\s*([A-Z])", r"\1 \2", text)
+    # cross-boundary finishes (round 2): a span that ended in "degrees"
+    # with the C typed in prose after it ("$25^{o}$C"), a µ split from
+    # its unit by a span edge ("$10$ $\mu$ F"), and any % the earlier
+    # passes could not reach
+    text = re.sub(r"\bdegrees C\b", "degrees Celsius", text)
+    text = re.sub(r"\bdegrees F\b", "degrees Fahrenheit", text)
+    text = re.sub(
+        r"(\d+(?:\.\d+)?)\s+mu\s+(m|F|C|s|A|V|W|L)\b",
+        lambda m: f"{m.group(1)} "
+                  f"{_micro_word(_MICRO_UNITS[m.group(2)], m.group(1))}",
+        text)
+    text = re.sub(r"(\d)\s*%", r"\1 percent", text)
+    if "%" in text:
+        text = _tidy(text.replace("%", " percent "))
+    text = _tidy(text)
     if len(text) > max_chars:
         cut = text[:max_chars]
         end = max(cut.rfind(". "), cut.rfind("! "), cut.rfind("? "))
