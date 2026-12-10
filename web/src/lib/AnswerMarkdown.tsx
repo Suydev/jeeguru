@@ -282,8 +282,11 @@ export const AnswerBody = memo(function AnswerBody({
     p: ({ children }) => <>{children}</>,
   }
   const sections = splitSections(prepared.markdown)
+  // Hindi (Devanagari) answers get lang="hi" so the Devanagari font stack
+  // and taller line height in index.css apply; English answers unchanged.
+  const isHindi = /[\u0900-\u097F]/.test(prepared.markdown)
   return (
-    <div className="md font-serif text-body">
+    <div className="md font-serif text-body" lang={isHindi ? 'hi' : undefined}>
       {sections.map((s, i) => {
         const inner: ReactNode = (
           <>

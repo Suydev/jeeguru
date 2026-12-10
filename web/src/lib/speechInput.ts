@@ -102,9 +102,20 @@ function appendWords(base: string, words: string) {
   return base.trim() ? `${base.trim()} ${next}` : next
 }
 
-export function useSpeechInput(options?: { lang?: string }): SpeechInput {
+/* Language rule (2026-12-10): English first. Voice starts in Indian
+   English, which handles Hinglish speech best-effort. If the student's
+   existing composer text is Hindi (Devanagari), the next voice session
+   listens in Hindi instead — the student's own words choose. */
+export function speechLangForText(text: string): 'en-IN' | 'hi-IN' {
+  return /[\u0900-\u097F]/.test(text) ? 'hi-IN' : 'en-IN'
+}
+
+export function useSpeechInput(options?: {
+  lang?: string
+  seedText?: string
+}): SpeechInput {
   const supported = speechCtor() !== null
-  const lang = options?.lang ?? 'en-IN'
+  const lang = options?.lang ?? speechLangForText(options?.seedText ?? '')
 
   const [state, setState] = useState<SpeechState>('idle')
   const [transcript, setTranscript] = useState('')

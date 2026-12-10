@@ -9,6 +9,24 @@
 @import "@fontsource/caveat/600.css";
 @import "@fontsource/caveat/700.css";
 
+/* Devanagari subsets (Noto, OFL): unicode-range means the browser
+   downloads these ONLY when Hindi glyphs actually appear — English
+   students pay zero bytes. Guarantees Hindi renders on every device. */
+@font-face {
+  font-family: "Noto Sans Devanagari";
+  src: url("/fonts/noto-sans-devanagari-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0900-097F, U+200C-200D, U+25CC;
+}
+@font-face {
+  font-family: "Noto Serif Devanagari";
+  src: url("/fonts/noto-serif-devanagari-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0900-097F, U+200C-200D, U+25CC;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 /*
@@ -266,9 +284,9 @@ html.scenery {
 }
 
 @theme inline {
-  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter Variable", "Inter", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-sans);
-  --font-serif: "Source Serif 4", "Times New Roman", Georgia, serif;
+  --font-serif: "Source Serif 4", "Noto Serif Devanagari", "Times New Roman", Georgia, serif;
   --font-hand: "Caveat", cursive;
 
   --color-background: var(--background);
@@ -368,6 +386,20 @@ html.scenery {
     background: var(--highlight);
     color: var(--on-highlight);
   }
+}
+
+/* Devanagari (Hindi) rendering — language rule 2026-12-10: Hindi appears
+   only when the student chooses it, and then it must read well. The font
+   stacks above carry Noto Devanagari fallbacks (system fonts on Android
+   and iOS cover it with no download); taller line height gives the
+   headline stroke and matras room, maths keeps its own baseline. */
+:lang(hi) {
+  font-family: "Noto Sans Devanagari", var(--font-sans);
+  line-height: 1.8;
+}
+.md :lang(hi) .katex,
+:lang(hi) .katex {
+  line-height: 1.2;
 }
 
 /* KaTeX treatment — DESIGN-DIRECTION §7 */

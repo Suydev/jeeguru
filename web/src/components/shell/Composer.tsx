@@ -203,7 +203,7 @@ export function Composer(props: ComposerProps) {
   const chipPrev = useRef<{ mode: Mode; scope: Scope; effort: Effort } | null>(null)
   const [pickerForced, setPickerForced] = useState(false)
   const reduceMotion = useReducedMotion()
-  const speech = useSpeechInput({ lang: 'en-IN' })
+  const speech = useSpeechInput({ seedText: value }) // en-IN first; Hindi text in the box switches listening to hi-IN
   const voiceBase = useRef('')
   const [pendingVoiceSend, setPendingVoiceSend] = useState<string | null>(null)
 

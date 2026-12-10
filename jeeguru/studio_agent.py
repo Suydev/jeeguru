@@ -393,7 +393,9 @@ count is questions for pyq-set/test/pdf (default 12, max 50) and
 episodes for qis-series (default 5, max 8). durationMin only for test.
 For ladder/echo, include "qid" only when the student named a question id.
 For challenge, include "track": "main" (default) or "advanced" when named.
-No author names, no links, no tool or model names in the title."""
+No author names, no links, no tool or model names in the title.
+Title language: English by default; mirror the student only when
+they asked in Hinglish or Hindi."""
 
 
 # --- question selection ------------------------------------------------------
