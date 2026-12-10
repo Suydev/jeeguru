@@ -205,6 +205,26 @@ def _gap(chapter: str, reason: str) -> dict:
             "gap": reason, "cached": False}
 
 
+def _core_figures(item: dict[str, Any], file: str, label: str) -> list[dict[str, Any]]:
+    """The notes figures verified onto one core point, shaped as the
+    diagram slides every other surface uses ({src, alt, title}). The
+    authored data carries only {path, page} — the hand-verified join,
+    never a runtime match; a point with no verified figure has none."""
+    out: list[dict[str, Any]] = []
+    for fig in item.get("figures") or []:
+        if not isinstance(fig, dict):
+            continue
+        path = str(fig.get("path") or "").lstrip("/")
+        if not path:
+            continue
+        page = fig.get("page")
+        out.append({"src": f"/{path}",
+                    "alt": f"Notes diagram — {label}" if label else "Notes diagram",
+                    "title": f"{file} · p.{page}" if isinstance(page, int) else file,
+                    "page": page if isinstance(page, int) else None})
+    return out
+
+
 def _shape_payload(entry: dict[str, Any], file: str, *, chapter: str,
                    given: str, find: str, subject: str, topic: str,
                    title: str, thin: bool, gap: str) -> dict:
@@ -228,8 +248,13 @@ def _shape_payload(entry: dict[str, Any], file: str, *, chapter: str,
     for f in entry.get("formulas", []):
         for k, v in (f.get("symbols") or {}).items():
             symbols.setdefault(k, v)
-    core = [{"text": c["text"], "marks": c.get("marks", []), "page": c.get("page")}
-            for c in entry.get("core", [])]
+    core = []
+    for c in entry.get("core", []):
+        shaped = {"text": c["text"], "marks": c.get("marks", []), "page": c.get("page")}
+        figs = _core_figures(c, file, topic or title or chapter)
+        if figs:
+            shaped["figures"] = figs
+        core.append(shaped)
     concepts = [{"text": c["text"], "source": source_n.get(c.get("page"), 1)} for c in entry.get("core", [])]
     return {"chapter": chapter, "covered": True, "given": given, "find": find,
             "sources": sources, "formulas": formulas,

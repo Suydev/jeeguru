@@ -519,7 +519,13 @@ export interface ConceptSheet {
   subject?: string
   topic?: string
   title?: string
-  core?: { text: string; marks: string[]; page: number | null }[]
+  core?: {
+    text: string
+    marks: string[]
+    page: number | null
+    /** Notes figures verified onto this core point (absent when none). */
+    figures?: { src: string; alt: string; title?: string; page: number | null }[]
+  }[]
   callout?: { title: string; lines: string[] } | null
   patterns?: { pattern: string; move: string; page: number | null }[]
   remember?: string[]

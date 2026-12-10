@@ -27,6 +27,7 @@ import {
   type SavedConceptSheet,
 } from '@/lib/conceptSheetStore'
 import { NotebookBookmarkButton } from '@/components/notebook/NotebookBookmarkButton'
+import { DiagramFigure } from './DiagramFigure'
 
 /**
  * KaTeX lays a fraction out as a table of zero-height rows whose glyphs
@@ -222,6 +223,9 @@ export function NoteCard({
   onOpenPyq?: (qids: string[], startIndex: number, title: string) => void
 }) {
   const pageSource = new Map(sheet.sources.map((s) => [s.page, s]))
+  // Every figure attached to this sheet's core points, in reading
+  // order — the gallery the shared viewer swipes through.
+  const sheetFigures = (sheet.core ?? []).flatMap((c) => c.figures ?? [])
   // A topic sheet leads with its topic; the chapter sits in the crumb.
   const crumb = sheet.isTopicSheet
     ? [sheet.subject, sheet.chapter].filter(Boolean).join(' · ')
@@ -342,6 +346,15 @@ export function NoteCard({
                     />
                   )}
                 </p>
+                {(c.figures ?? []).map((fig) => (
+                  <DiagramFigure
+                    key={fig.src}
+                    slide={fig}
+                    gallery={sheetFigures}
+                    caption={fig.page != null ? `From your notes · p.${fig.page}` : undefined}
+                    className="mt-3 max-w-sm font-sans"
+                  />
+                ))}
                 {i === 0 && sheet.callout && (
                   <aside className="mt-3 rounded-xl border border-border-strong bg-raised p-3.5 sm:hidden">
                     <p
