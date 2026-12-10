@@ -18,6 +18,7 @@ from urllib.parse import parse_qs, quote, unquote, urlparse
 
 from . import __version__
 from . import config, retrieve, advanced_retrieve, speech
+from . import guardrail
 
 STATIC = Path(__file__).parent / "static"
 DATA_DIR = Path(config.load()["data_dir"])
@@ -2236,6 +2237,27 @@ class Handler(BaseHTTPRequestHandler):
                 return
             if body.get("kind") not in (None, "", "notes", "pyq"):
                 self._json({"error": "kind must be notes, pyq or null"}, 400)
+                return
+            # Teacher guardrail, at the front door: undress/sexualise
+            # requests are refused plainly BEFORE retrieval or any
+            # model call, identically on the shared lane and the
+            # student's own-model lane (both pass through here).
+            refusal = guardrail.check(body.get("question", ""))
+            if refusal:
+                if u.path == "/api/chat":
+                    self.send_response(200)
+                    self.send_header("Content-Type", "text/event-stream")
+                    self.send_header("Cache-Control", "no-cache")
+                    self.end_headers()
+                    self.wfile.write(sse("delta", {"t": refusal}))
+                    self.wfile.write(sse("done", {"pyq_choice": []}))
+                else:
+                    self._json({
+                        "question": str(body.get("question", "")),
+                        "answer": refusal,
+                        "passages": [], "diagrams": [], "pyq": [],
+                        "pyq_candidates": [], "guardrail": True,
+                    })
                 return
         if u.path == "/api/pyq/drill":
             # --- TRACK PYQ-DRILL R3: JSON twin of GET /api/pyq/drill ---
