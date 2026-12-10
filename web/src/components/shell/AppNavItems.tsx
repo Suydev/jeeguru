@@ -14,7 +14,7 @@ import {
   Settings,
 } from 'lucide-react'
 import { useTheme } from 'next-themes'
-import type { ComponentType } from 'react'
+import { useRef, type ComponentType } from 'react'
 
 import { GlassLayer } from '@/components/liquid-glass/glass-layer'
 import {
@@ -22,6 +22,7 @@ import {
   JG_OPTICS_PILL,
 } from '@/components/liquid-glass-jeerag/preset'
 import { SegmentedControl } from '@/components/ui/segmented-control'
+import { applyThemeWithSweep } from '@/lib/themeSweep'
 import { cn } from '@/lib/utils'
 
 export interface ChatSummary {
@@ -172,6 +173,10 @@ export function AppNavItems({
   onNavigate?: () => void
 }) {
   const { theme, setTheme } = useTheme()
+  /** The control the student actually tapped, remembered on pointer
+   *  down so the theme-change animation (themeSweep) can grow from
+   *  it; keyboard changes fall back to the control itself. */
+  const themeOriginRef = useRef<HTMLElement | null>(null)
 
   const selectedTheme: ThemeValue =
     theme === 'light' || theme === 'scenery' || theme === 'dark'
@@ -425,12 +430,21 @@ export function AppNavItems({
             selection is the kit's travelling glass lens. It drives
             next-themes directly, so Settings and the shell cannot
             disagree — the same wiring the hand-built grid had. */}
-        <SegmentedControl
-          aria-label="Appearance theme"
-          options={THEME_MODES}
-          value={selectedTheme}
-          onValueChange={(value) => setTheme(value)}
-        />
+        <span
+          className="block"
+          onPointerDownCapture={(event) => {
+            themeOriginRef.current = event.target as HTMLElement
+          }}
+        >
+          <SegmentedControl
+            aria-label="Appearance theme"
+            options={THEME_MODES}
+            value={selectedTheme}
+            onValueChange={(value) =>
+              applyThemeWithSweep(setTheme, value, themeOriginRef.current)
+            }
+          />
+        </span>
       </div>
     </>
   )

@@ -1,9 +1,15 @@
 import { useId, useState, type FormEvent } from 'react'
 
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
+import { GlassButton } from '@/components/liquid-glass/glass-button'
+import { GlassInput } from '@/components/liquid-glass/glass-input'
+import { sweepFrom, sweepPage } from '@/components/liquid-glass/glass-sweep'
 import { Label } from '@/components/ui/label'
 import type { AuthResult } from '@/lib/auth'
+import { pageMotionAllowed } from '@/lib/themeSweep'
+
+/** The sweep's colours, back of the wake to its front: jeerag's own
+ *  indigo family (the kit's demo palette is not ours). */
+const SWEEP_COLORS = ['#141c33', '#2f4bb3', '#7d92e8', '#dfe6ff'] as const
 
 export interface AuthFormProps {
   submitLabel: string
@@ -40,6 +46,9 @@ export function AuthForm({
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    // Captured synchronously: after the await below, React has
+    // finished dispatching and event.currentTarget is null.
+    const form = event.currentTarget
     const trimmed = email.trim()
     if (!trimmed || !password) {
       setError('Enter your email and a password.')
@@ -50,7 +59,25 @@ export function AuthForm({
     try {
       const result = await onSubmit(trimmed, password)
       if (result.ok) {
-        onSuccess?.(result)
+        // OS-9: the sign-in moment is the kit's one named sweepPage
+        // use — the page leans in from the pressed button and a wave
+        // crosses as the app replaces the auth screen. The animation
+        // tier (Smoother/Off) and reduced motion skip it, as does no
+        // WebGL2/view-transitions: sweepPage returns false and the
+        // success lands directly, the same end state.
+        const button = form.querySelector<HTMLElement>(
+          'button[type="submit"]',
+        )
+        const swept =
+          button && pageMotionAllowed()
+            ? sweepPage({
+                ...sweepFrom(button, 'center'),
+                colors: [...SWEEP_COLORS],
+                work: Promise.resolve(),
+                change: () => onSuccess?.(result),
+              })
+            : false
+        if (!swept) onSuccess?.(result)
         return
       }
       setError(result.locked ? retryHint(result.retryAfterSeconds) : result.message ?? 'That did not work.')
@@ -65,33 +92,42 @@ export function AuthForm({
     <form className="flex flex-col gap-4" onSubmit={handleSubmit} noValidate>
       <div className="flex flex-col gap-1.5">
         <Label htmlFor={emailId}>Email</Label>
-        <Input
+        {/* OS-9: the kit's GlassInput — Clear glass with the expanding
+            focus band and the clear droplet; on a failed check the
+            field shakes (aria-invalid below). The visible Label stays
+            (forms rule: a visible label, never placeholder-only). */}
+        <GlassInput
           id={emailId}
           name="email"
           type="email"
           value={email}
-          onChange={(event) => setEmail(event.target.value)}
+          onValueChange={(value) => setEmail(value)}
           autoComplete="email"
           autoCapitalize="none"
           spellCheck={false}
           maxLength={254}
           required
           disabled={pending}
-          className="h-11"
+          size="lg"
+          className="w-full"
+          aria-invalid={error ? true : undefined}
         />
       </div>
       <div className="flex flex-col gap-1.5">
         <Label htmlFor={passwordId}>Password</Label>
-        <Input
+        <GlassInput
           id={passwordId}
           name="password"
           type="password"
           value={password}
-          onChange={(event) => setPassword(event.target.value)}
+          onValueChange={(value) => setPassword(value)}
           autoComplete={autoCompletePassword}
           required
           disabled={pending}
-          className="h-11"
+          size="lg"
+          className="w-full"
+          clearable={false}
+          aria-invalid={error ? true : undefined}
         />
         {notice ? (
           <p className="mt-1 text-meta text-ink-3">{notice}</p>
@@ -102,9 +138,9 @@ export function AuthForm({
           {error}
         </p>
       ) : null}
-      <Button type="submit" size="lg" disabled={pending} className="mt-1 h-11 w-full">
+      <GlassButton type="submit" size="lg" material="tinted" disabled={pending} className="mt-1 w-full bg-primary text-primary-foreground">
         {pending ? pendingLabel : submitLabel}
-      </Button>
+      </GlassButton>
     </form>
   )
 }

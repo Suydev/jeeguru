@@ -119,9 +119,11 @@ function GateApp() {
   )
 }
 
+const gateTheme = new URLSearchParams(window.location.search).get('theme') ?? 'dark'
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <ThemeProvider attribute="class" defaultTheme="dark" forcedTheme="dark" enableSystem={false}>
+    <ThemeProvider attribute="class" defaultTheme={gateTheme} forcedTheme={gateTheme} enableSystem={false}>
       <DiagramViewerProvider>
         <GateApp />
       </DiagramViewerProvider>

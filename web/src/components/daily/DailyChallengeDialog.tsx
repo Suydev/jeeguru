@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Award, CalendarDays, Check, Flame, LockKeyhole, Target } from 'lucide-react'
 
+import { GlassBadge } from '@/components/liquid-glass/glass-badge'
 import { QuestionText } from '@/components/question/QuestionText'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
@@ -318,6 +319,14 @@ export function DailyChallengeDialog({ open, onOpenChange }: { open: boolean; on
       <DialogHeader><DialogTitle className="flex items-center gap-2"><CalendarDays className="size-4 text-highlight" />99 Percentile Challenge</DialogTitle><DialogDescription>20 bank questions, one at a time. Check each answer to see its solution — no clock, no auto-submit.</DialogDescription></DialogHeader>
 
       {(phase === 'home' || phase === 'loading') && <div className="space-y-5">
+        {/* The live "today" marker for the challenge home: the kit's
+            GlassBadge, its word flowing through the glass drop. Home
+            phase only — it is not rendered while sitting or on the
+            result screen. */}
+        <div className="flex items-center gap-2">
+          <GlassBadge>Today</GlassBadge>
+          <span className="text-meta text-ink-3">{formatDay(today)}</span>
+        </div>
         <div className="grid grid-cols-3 gap-2"><Stat icon={<Award className="size-4" />} value={`${summary.xp}`} label="real XP" /><Stat icon={<Flame className="size-4" />} value={`${summary.streak.current}`} label="day streak" /><Stat icon={<Target className="size-4" />} value="20" label="questions · no clock" /></div>
         <div className="rounded-xl border border-border bg-panel p-4"><p className="text-ui text-ink-2">{GENERATION_RULE}</p><p className="mt-2 text-meta text-ink-3">{CATCH_UP_RULE}</p><p data-testid="streak-rule" className="mt-2 text-meta text-ink-3">{summary.streak.rule}</p></div>
         <Grid records={records} today={today} />

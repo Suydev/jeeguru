@@ -7,7 +7,6 @@ import {
 } from 'react'
 import {
   CheckCircle2,
-  ChevronDown,
   Layers,
   Loader2,
   RotateCcw,
@@ -19,6 +18,14 @@ import {
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { cn } from 'cn'
 
+import { GlassSelectField } from '@/components/liquid-glass-jeerag/glass-select-field'
+import { JG_BLUR, JG_OPTICS_PILL, JG_TINT } from '@/components/liquid-glass-jeerag/preset'
+import {
+  GlassAccordion,
+  GlassAccordionContent,
+  GlassAccordionItem,
+  GlassAccordionTrigger,
+} from '@/components/liquid-glass/glass-accordion'
 import { Skeleton } from '@/components/ui/skeleton'
 import { DiagramFigure } from '@/components/shell/DiagramFigure'
 import { AnswerBody } from '@/lib/AnswerMarkdown'
@@ -297,26 +304,19 @@ function ViewControls(p: {
             )}
           />
         </div>
-        <div className="relative shrink-0">
-          <select
+        <div className="shrink-0">
+          {/* The app's one sort control, as a glass pill: the kit's
+              GlassSelect is a fixed-width labelled field, so the deck
+              uses the jeerag adapter built from the kit's own popup
+              pieces (liquid-glass-jeerag/glass-select-field.tsx). */}
+          <GlassSelectField
             value={p.sort}
-            onChange={(e) => p.onSort(e.target.value as DeckSortMode)}
-            aria-label="Sort cards"
-            data-testid="deck-sort"
-            className={cn(
-              'min-h-11 cursor-pointer appearance-none rounded-full border border-border bg-panel pr-9 pl-4 text-ui text-foreground',
-              'outline-none transition-colors duration-state focus-visible:ring-2 focus-visible:ring-highlight',
-            )}
-          >
-            {SORTS.map(([key, label]) => (
-              <option key={key} value={key}>
-                {label}
-              </option>
-            ))}
-          </select>
-          <ChevronDown
-            className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-ink-3"
-            aria-hidden="true"
+            onValueChange={(v) => {
+              if (v) p.onSort(v as DeckSortMode)
+            }}
+            ariaLabel="Sort cards"
+            testId="deck-sort"
+            options={SORTS.map(([key, label]) => ({ value: key, label }))}
           />
         </div>
       </div>
@@ -394,19 +394,44 @@ function GroupedDueList({
   activeId?: DeckCardId
   onPick: (id: DeckCardId) => void
 }) {
+  /* Chapter view as the kit's GlassAccordion. The placement plan asked
+   * for variant="pills" first, but the pills' opened card is capped by
+   * the kit at 25rem wide and sized to its content's own width — the
+   * deck's card lists are full-width rows with their own scroll area, so
+   * a pill would squeeze every chapter into a ≤400px box. Tiles are the
+   * kit's full-width variant, built for long content: each chapter is a
+   * tile whose trigger reads "Chapter · N cards" and whose content is
+   * that chapter's DueList, unchanged. First chapter starts open. */
   return (
-    <div className="space-y-4" aria-label="Grouped deck cards">
+    <GlassAccordion
+      variant="tiles"
+      aria-label="Grouped deck cards"
+      defaultValue={groups[0] ? [groups[0].key] : []}
+      tint={JG_TINT}
+      blur={JG_BLUR}
+      optics={JG_OPTICS_PILL}
+    >
       {groups.map((group) => (
-        <section key={group.key} data-testid="deck-group" data-group={group.key}>
-          <DueList
-            cards={group.cards}
-            activeId={activeId}
-            onPick={onPick}
-            title={`${group.key} · ${plural(group.cards.length, 'card')}`}
-          />
-        </section>
+        <GlassAccordionItem
+          key={group.key}
+          value={group.key}
+          data-testid="deck-group"
+          data-group={group.key}
+        >
+          <GlassAccordionTrigger>
+            {`${group.key} · ${plural(group.cards.length, 'card')}`}
+          </GlassAccordionTrigger>
+          <GlassAccordionContent>
+            <DueList
+              cards={group.cards}
+              activeId={activeId}
+              onPick={onPick}
+              title={`${group.key} · ${plural(group.cards.length, 'card')}`}
+            />
+          </GlassAccordionContent>
+        </GlassAccordionItem>
       ))}
-    </div>
+    </GlassAccordion>
   )
 }
 

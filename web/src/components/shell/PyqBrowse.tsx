@@ -16,6 +16,7 @@ import {
   type PyqPaperMeta,
 } from '@/lib/api'
 import { questionNotebookItem } from '@/lib/notebookMeta'
+import { Checkbox } from '@/components/liquid-glass/controls/Checkbox'
 import { cn } from '@/lib/utils'
 
 /**
@@ -61,6 +62,40 @@ export function fmtDate(iso?: string | null): string {
 
 function cap(s?: string | null): string {
   return s ? s.charAt(0).toUpperCase() + s.slice(1) : ''
+}
+
+/**
+ * The app accent as a literal hex, for the kit Checkbox whose colour prop
+ * cannot take a CSS variable. next-themes marks the theme as a class on
+ * <html> (dark / light / scenery); some surfaces also carry data-theme,
+ * so both are watched with a MutationObserver and the hex follows the
+ * theme live. Hexes are index.css's --highlight values per theme.
+ */
+function currentAppThemeName(): string {
+  if (typeof document === 'undefined') return 'dark'
+  const el = document.documentElement
+  const dataTheme = el.getAttribute('data-theme')
+  if (dataTheme) return dataTheme
+  if (el.classList.contains('scenery')) return 'scenery'
+  if (el.classList.contains('light')) return 'light'
+  return 'dark'
+}
+
+function useAppAccent(): { hex: string; glassTheme: 'light' | 'dark' } {
+  const [appTheme, setAppTheme] = useState(currentAppThemeName)
+  useEffect(() => {
+    const sync = () => setAppTheme(currentAppThemeName())
+    sync()
+    const observer = new MutationObserver(sync)
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['class', 'data-theme'],
+    })
+    return () => observer.disconnect()
+  }, [])
+  if (appTheme === 'light') return { hex: '#9a7b1e', glassTheme: 'light' }
+  if (appTheme === 'scenery') return { hex: '#a11c49', glassTheme: 'light' }
+  return { hex: '#a5b4fc', glassTheme: 'dark' }
 }
 
 /** The identity line every question carries: where it is from, what it is. */
@@ -247,6 +282,7 @@ export default function PyqBrowse({
         r.bankChapter?.toLowerCase() === chapter.name.toLowerCase() &&
         r.bankSubject?.toLowerCase() === chapter.subject.toLowerCase(),
     )
+  const { hex: accentHex, glassTheme } = useAppAccent()
   const [exam, setExam] = useState<string>('all')
   const [subject, setSubject] = useState<string>('all')
   const [difficulties, setDifficulties] = useState<string[]>([])
@@ -442,22 +478,40 @@ export default function PyqBrowse({
             </Chip>
           ))}
         </div>
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Difficulty and type">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1" role="group" aria-label="Difficulty and type">
           {DIFFICULTIES.map((d) => (
-            <Chip key={d} active={difficulties.includes(d)} onClick={() => toggle(difficulties, d, setDifficulties)} label={`${cap(d)} difficulty`}>
-              {cap(d)}
-            </Chip>
+            <span key={d} className="flex min-h-11 items-center">
+              <Checkbox
+                label={cap(d)}
+                checked={difficulties.includes(d)}
+                onChange={() => toggle(difficulties, d, setDifficulties)}
+                color={accentHex}
+                theme={glassTheme}
+              />
+            </span>
           ))}
-          <span className="mx-1 hidden border-l border-border sm:block" aria-hidden />
+          <span className="mx-1 hidden self-stretch border-l border-border sm:block" aria-hidden />
           {TYPES.map((t) => (
-            <Chip key={t.id} active={types.includes(t.id)} onClick={() => toggle(types, t.id, setTypes)} label={t.label}>
-              {t.label}
-            </Chip>
+            <span key={t.id} className="flex min-h-11 items-center">
+              <Checkbox
+                label={t.label}
+                checked={types.includes(t.id)}
+                onChange={() => toggle(types, t.id, setTypes)}
+                color={accentHex}
+                theme={glassTheme}
+              />
+            </span>
           ))}
-          <span className="mx-1 hidden border-l border-border sm:block" aria-hidden />
-          <Chip active={uniqueOnly} onClick={() => setUniqueOnly(!uniqueOnly)} label="Unique PYQs">
-            Unique PYQs
-          </Chip>
+          <span className="mx-1 hidden self-stretch border-l border-border sm:block" aria-hidden />
+          <span className="flex min-h-11 items-center">
+            <Checkbox
+              label="Unique PYQs"
+              checked={uniqueOnly}
+              onChange={() => setUniqueOnly(!uniqueOnly)}
+              color={accentHex}
+              theme={glassTheme}
+            />
+          </span>
           {(difficulties.length > 0 || types.length > 0 || exam !== 'all' || subject !== 'all' || uniqueOnly) && (
             <button
               type="button"
@@ -468,7 +522,7 @@ export default function PyqBrowse({
                 setSubject('all')
                 setUniqueOnly(false)
               }}
-              className="inline-flex h-8 items-center gap-1 rounded-full px-2 text-ui text-ink-3 transition-colors duration-state hover:text-foreground"
+              className="inline-flex h-8 items-center gap-1 self-center rounded-full px-2 text-ui text-ink-3 transition-colors duration-state hover:text-foreground"
             >
               <X className="size-3.5" /> Clear filters
             </button>

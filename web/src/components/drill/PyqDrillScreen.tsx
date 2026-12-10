@@ -3,6 +3,9 @@ import { BookmarkPlus, Check, ChevronDown, ChevronLeft, ChevronRight, Clock3, Ey
 import { toast } from '@/components/ui/sonner'
 
 import { MissedConceptBlock } from '@/components/drill/ReviseConcept'
+import { GlassCard } from '@/components/liquid-glass/glass-card'
+import { GlassLayer } from '@/components/liquid-glass/glass-layer'
+import { JG_BLUR, JG_OPTICS_BAR, JG_TINT } from '@/components/liquid-glass-jeerag/preset'
 import { ListenButton } from '@/components/voice/ListenButton'
 import { NotebookBookmarkButton } from '@/components/notebook/NotebookBookmarkButton'
 import { QuestionText } from '@/components/question/QuestionText'
@@ -485,7 +488,9 @@ export default function PyqDrillScreen({ chapter, session, onExit, onWalk, onOpe
   })
 
   return <section className="fixed inset-0 z-50 flex min-h-dvh flex-col overflow-hidden bg-background text-foreground" data-pyq-drill-screen data-chapter-id={chapter?.id}>
-    <header className="flex min-h-14 flex-none items-center gap-1 border-b border-border bg-panel px-2 sm:gap-2 sm:px-4">
+    <div className="flex-none px-2 pt-2 sm:px-3 sm:pt-3">
+    <header data-glass-host="" className="glass-surface-strong glass-shape-lg relative flex min-h-14 items-center gap-1 rounded-full px-2 sm:gap-2 sm:px-4">
+      <GlassLayer optics={JG_OPTICS_BAR} tint={JG_TINT} blur={JG_BLUR} swell={false} pull={false} />
       <Button variant="ghost" size="icon-lg" className="min-h-11 min-w-11" onClick={exit} aria-label="Exit drill"><X /></Button>
       <div className="min-w-0 flex-1"><p className="truncate text-ui font-semibold">{chapter?.name ?? session?.title ?? 'PYQ attempt'}</p><p className="text-meta text-ink-3" data-drill-count>Question {Math.min(index + 1, total)} of {nf.format(total)}<span className="sm:hidden"> · <span className="font-mono tabular-nums">{clock(currentChecked?.timeSpentMs ?? elapsed)}</span>{currentChecked && <span data-timer-paused> · Paused</span>}{!currentChecked && !timerLive && <> · starts on answer</>}</span></p></div>
       <span className="inline-flex min-h-11 items-center gap-1 px-1 font-mono text-meta text-ink-2 tabular-nums max-sm:hidden sm:gap-1.5 sm:px-2"><Clock3 className="size-4" />{clock(currentChecked?.timeSpentMs ?? elapsed)}{currentChecked && <span className="font-sans text-ink-3" data-timer-paused>Paused</span>}{!currentChecked && !timerLive && <span className="font-sans text-ink-3">starts on answer</span>}</span>
@@ -493,6 +498,7 @@ export default function PyqDrillScreen({ chapter, session, onExit, onWalk, onOpe
       <Button variant="ghost" size="icon-lg" className="min-h-11 min-w-11" onClick={() => void save()} disabled={!question} aria-label="Save question to Doubt Deck"><BookmarkPlus /></Button>
       <Button variant="outline" size="lg" className="min-h-11 max-sm:px-2.5" onClick={() => setPaletteOpen((v) => !v)} aria-expanded={paletteOpen}><Grid3X3 /><span className="max-sm:hidden">{Object.keys(checked).length}/{total}</span></Button>
     </header>
+    </div>
 
     <div className="relative flex min-h-0 flex-1">
       {paletteOpen && <aside ref={paletteRef} className="absolute inset-x-0 top-0 z-20 max-h-[55dvh] overflow-y-auto border-b border-border bg-panel p-3 shadow-lg sm:inset-y-0 sm:right-0 sm:left-auto sm:w-80 sm:max-h-none sm:border-b-0 sm:border-l" aria-label="Question palette">
@@ -515,11 +521,11 @@ export default function PyqDrillScreen({ chapter, session, onExit, onWalk, onOpe
       <main className="min-h-0 flex-1 overflow-y-auto">
         <div className="mx-auto flex min-h-full w-full max-w-4xl flex-col justify-center p-4 pb-28 sm:p-6 sm:pb-28">
           {error && <p role="alert" className="rounded-xl border border-error/30 bg-error/8 p-4 text-ui text-error">{error}</p>}
-          {resumeOffer && <div data-testid="drill-resume-offer" className="mx-auto w-full max-w-md rounded-xl border border-highlight/40 bg-highlight/10 p-5 text-center">
+          {resumeOffer && <GlassCard data-testid="drill-resume-offer" optics={JG_OPTICS_BAR} className="mx-auto w-full max-w-md p-5 text-center">
             <h2 className="text-title-3 font-semibold">Unfinished sitting</h2>
             <p className="mt-2 text-ui text-ink-2">{Object.keys(resumeOffer.progress?.checked ?? {}).length} of {nf.format(total)} checked · you left at Question {resumeOffer.currentIndex + 1} of {nf.format(total)}. Your answers and times are saved.</p>
             <div className="mt-4 flex justify-center gap-2"><Button variant="outline" onClick={startFresh}>Start fresh</Button><Button data-testid="drill-resume" onClick={applyResume}>Resume where I stopped</Button></div>
-          </div>}
+          </GlassCard>}
           {!resumeOffer && !queue && !error && <p className="py-20 text-center text-ui text-ink-3">Building the complete scored queue…</p>}
           {!resumeOffer && queue && !question && !error && <p className="py-20 text-center text-ui text-ink-3">Loading question {index + 1}…</p>}
           {!resumeOffer && question && <>

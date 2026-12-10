@@ -13,6 +13,7 @@ import {
   Search,
   Settings,
   BookOpenCheck,
+  Info,
   Moon,
   Sun,
   Zap,
@@ -99,8 +100,93 @@ import type { DeckSnapshot } from '@/lib/deckTypes'
 import { useDiagramViewer } from '@/lib/diagramViewer'
 
 import { readableSource } from '@/lib/sourceText'
-import { setVoiceEnabled, voiceEnabled } from '@/lib/tts'
+import {
+  setListenSpeed,
+  setVoiceEnabled,
+  useListenSpeed,
+  voiceEnabled,
+} from '@/lib/tts'
+import { applyThemeWithSweep } from '@/lib/themeSweep'
+import {
+  GlassPopover,
+  GlassPopoverContent,
+  GlassPopoverTrigger,
+} from '@/components/liquid-glass/glass-popover'
+import { RangeSlider } from '@/components/liquid-glass/controls/RangeSlider'
 import { authClient } from '@/lib/auth'
+
+/**
+ * The app accent as a literal hex, for kit controls whose colour prop
+ * cannot take a CSS variable. next-themes marks the theme as a class on
+ * <html> (dark / light / scenery); some surfaces also carry data-theme,
+ * so both are watched with a MutationObserver and the hex follows the
+ * theme live. Hexes are index.css's --highlight values per theme.
+ */
+function currentAppThemeName(): string {
+  if (typeof document === 'undefined') return 'dark'
+  const el = document.documentElement
+  const dataTheme = el.getAttribute('data-theme')
+  if (dataTheme) return dataTheme
+  if (el.classList.contains('scenery')) return 'scenery'
+  if (el.classList.contains('light')) return 'light'
+  return 'dark'
+}
+
+function useAppAccent(): { hex: string; glassTheme: 'light' | 'dark' } {
+  const [appTheme, setAppTheme] = useState(currentAppThemeName)
+  useEffect(() => {
+    const sync = () => setAppTheme(currentAppThemeName())
+    sync()
+    const observer = new MutationObserver(sync)
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['class', 'data-theme'],
+    })
+    return () => observer.disconnect()
+  }, [])
+  if (appTheme === 'light') return { hex: '#9a7b1e', glassTheme: 'light' }
+  if (appTheme === 'scenery') return { hex: '#a11c49', glassTheme: 'light' }
+  return { hex: '#a5b4fc', glassTheme: 'dark' }
+}
+
+/**
+ * One "How these are computed" line in Study stats: the metric name stays
+ * visible, and a small Info trigger beside it unfolds the explanation in
+ * place (the kit's morphing GlassPopover — the only glass surface here;
+ * the dialog panel itself stays solid). `explanation` is the line's full
+ * original wording, shown verbatim inside the popover.
+ */
+function MetricInfo({
+  name,
+  explanation,
+}: {
+  name: string
+  explanation: string
+}) {
+  return (
+    <div className="flex items-center gap-2">
+      <span className="text-ink-2">{name}</span>
+      <GlassPopover>
+        <GlassPopoverTrigger
+          aria-label={`How ${name} is computed`}
+          style={{
+            height: 24,
+            minHeight: 24,
+            padding: '0 8px',
+            fontSize: 11,
+            gap: 4,
+          }}
+        >
+          <Info aria-hidden />
+          Info
+        </GlassPopoverTrigger>
+        <GlassPopoverContent over="edge" side="bottom" className="w-64">
+          <p className="px-1 text-sm leading-relaxed">{explanation}</p>
+        </GlassPopoverContent>
+      </GlassPopover>
+    </div>
+  )
+}
 
 interface NoteHit {
   key: string
@@ -894,10 +980,22 @@ export function StatsDialog({
 
         <div className="grid gap-2 text-meta text-ink-3">
           <p>How these are computed:</p>
-          <p>• Latest: marks of the most recent sitting.</p>
-          <p>• Last-5 average: question accuracy across the last 5 sittings.</p>
-          <p>• Best: the sitting with the highest marks.</p>
-          <p>• Score / minute: total marks ÷ total minutes spent.</p>
+          <MetricInfo
+            name="Latest"
+            explanation="Latest: marks of the most recent sitting."
+          />
+          <MetricInfo
+            name="Last-5 average"
+            explanation="Last-5 average: question accuracy across the last 5 sittings."
+          />
+          <MetricInfo
+            name="Best"
+            explanation="Best: the sitting with the highest marks."
+          />
+          <MetricInfo
+            name="Score / minute"
+            explanation="Score / minute: total marks ÷ total minutes spent."
+          />
         </div>
 
         <div className="my-2 border-t border-border" />
@@ -1597,6 +1695,10 @@ export function SettingsDialog({
   onOpenChange: (open: boolean) => void
 }) {
   const [voiceOn, setVoiceOn] = useState(voiceEnabled)
+  const listenSpeedValue = useListenSpeed()
+  const { hex: accentHex, glassTheme } = useAppAccent()
+  const themeGroupRef = useRef<HTMLDivElement | null>(null)
+  const listenSpeedLabel = `${parseFloat(listenSpeedValue.toFixed(2))}×`
   // The Reduce motion switch is the calm cap in lib/animPerf: while
   // it is on, the animation level never rises above Smoother. (It
   // used to only flip a data attribute nothing read, and forget
@@ -1640,14 +1742,19 @@ export function SettingsDialog({
                 </p>
               </div>
               <ToggleGroup
+                ref={themeGroupRef}
                 variant="outline"
                 size="sm"
                 spacing={0}
                 value={[themeValue]}
-                onValueChange={(v) => {
+                onValueChange={(v, details) => {
                   const next = (v as string[])[0]
                   if (next === 'dark' || next === 'light' || next === 'scenery')
-                    setTheme(next)
+                    applyThemeWithSweep(
+                      setTheme,
+                      next,
+                      details?.trigger ?? themeGroupRef.current,
+                    )
                 }}
                 aria-labelledby="set-theme-label"
                 data-testid="theme-segment"
@@ -1691,6 +1798,9 @@ export function SettingsDialog({
                 onCheckedChange={setReduceMotion}
               />
             </div>
+
+            {/* OS-5 SEAM: perf job's Animation section mounts here (data-settings-animation-slot) — do not fill */}
+            <section data-settings-animation-slot="" aria-hidden="true" />
           </TabsContent>
 
           <TabsContent value="voice" className="space-y-5 pt-4">
@@ -1710,6 +1820,24 @@ export function SettingsDialog({
                   toast(checked ? 'Listen shown on answers' : 'Listen hidden on answers')
                 }}
               />
+            </div>
+
+            <div>
+              <RangeSlider
+                label={`Listen speed · ${listenSpeedLabel}`}
+                value={listenSpeedValue}
+                onChange={setListenSpeed}
+                min={0.5}
+                max={2}
+                step={0.25}
+                showValue={false}
+                color={accentHex}
+                theme={glassTheme}
+              />
+              <p className="px-1 pt-1 text-meta text-ink-3">
+                How fast Listen reads an answer aloud. Applies from the next
+                line it reads, and is remembered on this device.
+              </p>
             </div>
 
           </TabsContent>

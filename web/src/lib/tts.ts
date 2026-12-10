@@ -84,6 +84,52 @@ export function useVoiceEnabled(): boolean {
   return on
 }
 
+// --- listen speed (same pattern as the voice on/off preference above) ------
+// How fast Listen reads aloud, chosen in Settings → Voice. Remembered in
+// localStorage ('jeerag.listen-speed') and broadcast on LISTEN_SPEED_EVENT
+// so any mounted Settings row stays in step. Applied in playAudio() as the
+// clip's playbackRate (pitch preserved), so it shapes every spoken unit.
+
+export const LISTEN_SPEED_KEY = 'jeerag.listen-speed'
+export const LISTEN_SPEED_EVENT = 'jeerag-listen-speed-change'
+export const LISTEN_SPEED_MIN = 0.5
+export const LISTEN_SPEED_MAX = 2
+
+function clampListenSpeed(value: number): number {
+  if (!Number.isFinite(value)) return 1
+  return Math.min(LISTEN_SPEED_MAX, Math.max(LISTEN_SPEED_MIN, value))
+}
+
+export function listenSpeed(): number {
+  try {
+    const raw = localStorage.getItem(LISTEN_SPEED_KEY)
+    if (raw == null) return 1
+    return clampListenSpeed(Number.parseFloat(raw))
+  } catch {
+    return 1
+  }
+}
+
+export function setListenSpeed(speed: number) {
+  const next = clampListenSpeed(speed)
+  try {
+    localStorage.setItem(LISTEN_SPEED_KEY, String(next))
+  } catch {
+    /* device storage unavailable: the choice still applies this session */
+  }
+  window.dispatchEvent(new Event(LISTEN_SPEED_EVENT))
+}
+
+export function useListenSpeed(): number {
+  const [speed, setSpeed] = useState(listenSpeed)
+  useEffect(() => {
+    const sync = () => setSpeed(listenSpeed())
+    window.addEventListener(LISTEN_SPEED_EVENT, sync)
+    return () => window.removeEventListener(LISTEN_SPEED_EVENT, sync)
+  }, [])
+  return speed
+}
+
 // --- the pacing standard (pauseWant's shape; see the header) ---------------
 const GAP_BASE_MS = 250
 const GAP_PER_SEC_MS = 30
@@ -524,6 +570,10 @@ function playAudio(blob: Blob, signal: AbortSignal): Promise<number> {
   return new Promise((resolve, reject) => {
     const url = URL.createObjectURL(blob)
     const audio = new Audio(url)
+    // The student's Listen speed (Settings → Voice), pitch preserved so a
+    // faster read stays the same voice, just quicker.
+    audio.playbackRate = listenSpeed()
+    audio.preservesPitch = true
     const started = performance.now()
     const cleanup = () => URL.revokeObjectURL(url)
     audio.onended = () => {

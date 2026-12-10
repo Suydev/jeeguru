@@ -21,8 +21,12 @@ import {
 import { motion } from 'motion/react'
 
 import { PageBookmarkButton } from '@/components/notebook/PageBookmarkButton'
-import { GlassLayer } from '@/components/liquid-glass/glass-layer'
-import { JG_BLUR, JG_OPTICS_BAR, JG_TINT } from '@/components/liquid-glass-jeerag/preset'
+import {
+  GlassButtonGroup,
+  GlassButtonGroupItem,
+  GlassButtonGroupSeparator,
+  GlassButtonGroupText,
+} from '@/components/liquid-glass/glass-button-group'
 import { Button } from '@/components/ui/button'
 import { ListenButton } from '@/components/voice/ListenButton'
 import { SolutionRichText } from '@/components/solution/SolutionRichText'
@@ -317,46 +321,41 @@ function ZoomStage({
       </div>
 
       <motion.div
-        data-glass-host=""
         initial={{ opacity: 0, scale: 0.92 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.15, ease: EASE_OUT_EXPO }}
-        className="glass-surface-strong glass-shape-lg absolute top-3 right-3 flex gap-1 rounded-full p-1"
+        className="absolute top-3 right-3"
       >
-        <GlassLayer optics={JG_OPTICS_BAR} tint={JG_TINT} blur={JG_BLUR} swell={false} pull={false} />
-        <Button
-          type="button"
-          variant="ghost"
-          size="icon"
-          className="size-11 rounded-full"
-          aria-label="Zoom out"
-          disabled={!zoomed}
-          onClick={() => zoomAbout(viewRef.current.s / 1.6, 0, 0)}
-        >
-          <ZoomOut />
-        </Button>
-        <Button
-          type="button"
-          variant="ghost"
-          size="icon"
-          className="size-11 rounded-full"
-          aria-label="Zoom in"
-          disabled={view.s >= MAX_ZOOM}
-          onClick={() => zoomAbout(viewRef.current.s * 1.6, 0, 0)}
-        >
-          <ZoomIn />
-        </Button>
-        <Button
-          type="button"
-          variant="ghost"
-          size="icon"
-          className="size-11 rounded-full"
-          aria-label="Fit page"
-          disabled={!zoomed}
-          onClick={() => setView(FIT)}
-        >
-          <Maximize2 />
-        </Button>
+        {/* The zoom cluster is one body of kit glass (GlassButtonGroup):
+            the items are plain, the group swells/presses as one. Items
+            carry an inline 44px floor — the kit's lg item is 40px and
+            jeerag's target rule is ≥44px. */}
+        <GlassButtonGroup aria-label="Zoom" size="lg" material="clear" tint={0.5}>
+          <GlassButtonGroupItem
+            aria-label="Zoom out"
+            disabled={!zoomed}
+            style={{ height: 44, minWidth: 44 }}
+            onClick={() => zoomAbout(viewRef.current.s / 1.6, 0, 0)}
+          >
+            <ZoomOut />
+          </GlassButtonGroupItem>
+          <GlassButtonGroupItem
+            aria-label="Zoom in"
+            disabled={view.s >= MAX_ZOOM}
+            style={{ height: 44, minWidth: 44 }}
+            onClick={() => zoomAbout(viewRef.current.s * 1.6, 0, 0)}
+          >
+            <ZoomIn />
+          </GlassButtonGroupItem>
+          <GlassButtonGroupItem
+            aria-label="Fit page"
+            disabled={!zoomed}
+            style={{ height: 44, minWidth: 44 }}
+            onClick={() => setView(FIT)}
+          >
+            <Maximize2 />
+          </GlassButtonGroupItem>
+        </GlassButtonGroup>
       </motion.div>
     </div>
   )
@@ -688,63 +687,55 @@ function ViewerBody({
             the -50% centring (x) so its rise (y) can't fight it. */}
         <motion.div
           data-page-toolbar=""
-          data-glass-host=""
           initial={{ opacity: 0, x: '-50%', y: 12 }}
           animate={{ opacity: 1, x: '-50%', y: 0 }}
           transition={{ duration: 0.24, ease: EASE_SHEET }}
-          className="glass-surface-strong glass-shape-lg absolute bottom-3 left-1/2 z-10 flex items-center gap-0.5 rounded-full p-1"
+          className="absolute bottom-3 left-1/2 z-10"
         >
-          <GlassLayer optics={JG_OPTICS_BAR} tint={JG_TINT} blur={JG_BLUR} swell={false} pull={false} />
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            className="size-11 rounded-full"
-            aria-label="Previous page"
-            disabled={page <= 1}
-            onClick={() => setPage((n) => Math.max(1, n - 1))}
-          >
-            <ChevronLeft />
-          </Button>
-          <span className="min-w-14 px-1 text-center font-mono text-meta text-foreground tabular-nums">
-            Page {page}
-          </span>
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            className="size-11 rounded-full"
-            aria-label="Next page"
-            onClick={() => setPage((n) => n + 1)}
-          >
-            <ChevronRight />
-          </Button>
-          <span
-            aria-hidden
-            className="mx-0.5 h-6 w-px bg-[color-mix(in_oklab,var(--text-1)_18%,transparent)]"
-          />
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            className="size-11 rounded-full"
-            aria-label={fullscreen ? 'Exit fullscreen' : 'Open fullscreen'}
-            onClick={onToggleFullscreen}
-          >
-            {fullscreen ? <Minimize2 /> : <Expand />}
-          </Button>
-          {/* The Notebook bookmark rides in the toolbar now, in the
-              seat the close (X) button used to hold — the X moved to
-              the header's top-right. Same 44px round seat in the glass
-              pill, so the cluster keeps its shape and tap targets;
-              the button keeps its own "Save to Notebook" name and
-              pressed state for screen readers. */}
-          <PageBookmarkButton
-            file={target.file}
-            page={page}
-            excerpt={excerpt}
-            className="size-11 flex-none rounded-full"
-          />
+          {/* One toolbar, two bodies of kit glass (GlassButtonGroup's
+              group-of-groups pattern): paging + fullscreen travel
+              together, the Notebook bookmark sits apart in the seat
+              the close (X) button used to hold — the X moved to the
+              header's top-right. The page count is the group's own
+              text item, so it rides the same glass. */}
+          <GlassButtonGroup aria-label="Page viewer controls" size="lg">
+            <GlassButtonGroup aria-label="Paging" size="lg" material="clear" tint={0.5}>
+              <GlassButtonGroupItem
+                aria-label="Previous page"
+                disabled={page <= 1}
+                style={{ height: 44, minWidth: 44 }}
+                onClick={() => setPage((n) => Math.max(1, n - 1))}
+              >
+                <ChevronLeft />
+              </GlassButtonGroupItem>
+              <GlassButtonGroupText className="min-w-14 px-1 font-mono text-meta tabular-nums opacity-100">
+                Page {page}
+              </GlassButtonGroupText>
+              <GlassButtonGroupItem
+                aria-label="Next page"
+                style={{ height: 44, minWidth: 44 }}
+                onClick={() => setPage((n) => n + 1)}
+              >
+                <ChevronRight />
+              </GlassButtonGroupItem>
+              <GlassButtonGroupSeparator />
+              <GlassButtonGroupItem
+                aria-label={fullscreen ? 'Exit fullscreen' : 'Open fullscreen'}
+                style={{ height: 44, minWidth: 44 }}
+                onClick={onToggleFullscreen}
+              >
+                {fullscreen ? <Minimize2 /> : <Expand />}
+              </GlassButtonGroupItem>
+            </GlassButtonGroup>
+            <GlassButtonGroup aria-label="Save" size="lg" material="clear" tint={0.5}>
+              <PageBookmarkButton
+                file={target.file}
+                page={page}
+                excerpt={excerpt}
+                className="size-11 flex-none rounded-full"
+              />
+            </GlassButtonGroup>
+          </GlassButtonGroup>
         </motion.div>
       </div>
     </>

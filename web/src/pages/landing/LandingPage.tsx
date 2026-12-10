@@ -1,3 +1,4 @@
+import { GlassButton } from '@/components/liquid-glass/glass-button'
 import { buttonVariants } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
@@ -61,13 +62,16 @@ export function LandingPage() {
             and answers from what they say.
           </p>
           <div className="flex flex-wrap items-center gap-3 pt-1">
-            <a
-              href="/signup"
-              data-testid="landing-signup"
-              className={cn(buttonVariants({ size: 'lg' }), 'h-11 px-4')}
-            >
-              Create an account
-            </a>
+            {/* OS-9: the primary CTA is the kit's GlassButton (tinted
+                with the app's primary colour — the one tinted element
+                on the page, per Apple's primary-only tint rule). It
+                swells on hover and grows on press on the kit's own
+                springs; the anchor inside keeps the real link. */}
+            <GlassButton asChild size="lg" material="tinted" className="bg-primary text-primary-foreground">
+              <a href="/signup" data-testid="landing-signup">
+                Create an account
+              </a>
+            </GlassButton>
             <a
               href="/login"
               className={cn(buttonVariants({ variant: 'outline', size: 'lg' }), 'h-11 px-4')}
