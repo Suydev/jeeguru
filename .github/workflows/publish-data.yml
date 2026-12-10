@@ -1,28 +1,29 @@
-name: publish-data
+name: Verify published data
+
+# The data-site branch serves exactly two live payloads: img/ (bank
+# question figures the app loads) and notes/ (the old-corpus archive
+# copy). The pre-SpidR bank shards, the 2026-12-07 index copy,
+# manifest.json and semantic/ were retired on 2026-12-10 — the app
+# reads its index from master's data/index.db, never from Pages.
+# This workflow only checks that what remains is intact.
 
 on:
   push:
     branches: [data-site]
     paths:
-      - "data/**"
-      - "bank/**"
-      - "semantic/**"
-      - "img/**"
-      - "manifest.json"
+      - 'img/**'
+      - 'notes/**'
+      - '.github/workflows/publish-data.yml'
   workflow_dispatch:
 
 jobs:
-  verify-payload:
+  verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Verify data payload
+      - name: Verify live payloads are intact
         run: |
-          set -euo pipefail
-          test -f manifest.json
-          test -f bank/meta.json
-          test -f semantic/semantic.json
-          ls -l bank/*.json.gz
-          echo "chapter shards: $(find bank/chapters -name '*.json' | wc -l)"
-          echo "images: $(find img -type f | wc -l)"
-          python3 -c "import json; m=json.load(open('manifest.json')); print('manifest totals:', m['totals'])"
+          echo "img files: $(find img -type f | wc -l)"
+          echo "notes files: $(find notes -type f | wc -l)"
+          test "$(find img -type f | wc -l)" -gt 0
+          test "$(find notes -type f | wc -l)" -gt 0
