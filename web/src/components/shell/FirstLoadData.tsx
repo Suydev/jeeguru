@@ -1,0 +1,65 @@
+import { useEffect, useRef, useState } from 'react'
+
+import { LoadingData } from '@/components/shell/LoadingData'
+import { preloadBrowserData } from '@/lib/browserData'
+
+/**
+ * First-load gate: downloads the study-data map (catalogue + drill
+ * metadata) from GitHub with real progress, once. When the map is
+ * already on the device this renders nothing. On failure: plain words
+ * + Try again, with a quiet way through (server fallback still works).
+ */
+export function FirstLoadData() {
+  const [phase, setPhase] = useState<'checking' | 'loading' | 'done' | 'error' | 'gone'>('checking')
+  const [bytes, setBytes] = useState({ done: 0, total: 0 })
+  const [attempt, setAttempt] = useState(0)
+  const started = useRef(false)
+
+  useEffect(() => {
+    if (started.current && attempt === 0) return
+    started.current = true
+    let live = true
+    preloadBrowserData((done, total) => {
+      if (!live) return
+      setBytes({ done, total })
+      setPhase((p) => (p === 'checking' || p === 'error' ? 'loading' : p))
+    })
+      .then((result) => {
+        if (!live) return
+        setPhase(result === 'cached' ? 'gone' : 'done')
+      })
+      .catch(() => {
+        if (live) setPhase('error')
+      })
+    return () => {
+      live = false
+    }
+  }, [attempt])
+
+  if (phase === 'checking' || phase === 'gone') return null
+  return (
+    <>
+      <LoadingData
+        state={phase === 'error' ? 'error' : phase === 'done' ? 'done' : 'loading'}
+        doneBytes={bytes.done}
+        totalBytes={bytes.total}
+        showSize={bytes.total > 0}
+        progress={bytes.total > 0 ? bytes.done / bytes.total : 0}
+        onRetry={() => {
+          setPhase('loading')
+          setAttempt((a) => a + 1)
+        }}
+        onRevealDone={() => setPhase('gone')}
+      />
+      {phase === 'error' && (
+        <button
+          type="button"
+          onClick={() => setPhase('gone')}
+          className="fixed inset-x-0 bottom-10 z-[10000] mx-auto w-fit cursor-pointer text-sm text-[var(--text-2)] underline underline-offset-4"
+        >
+          Continue without it for now
+        </button>
+      )}
+    </>
+  )
+}

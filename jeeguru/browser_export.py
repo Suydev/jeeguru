@@ -27,6 +27,9 @@ runs inside index.yml after the notes/bank builds and writes, under
                                         dia/ URL (hash, bytes, format)
   text/<file-id>.<hash8>.json.gz        per notes file: chunks + pages
   bank/<subject>/<chapter>.<hash8>.json.gz   full question records
+  idx/g-<gen>/bank-meta.json.gz         slim per-question drill metadata
+                                        (the map drills filter/count over;
+                                        bodies stay in bank/ pieces)
   sheets/<subject>/<chapter>.<hash8>.json.gz concept_sheet.build() outputs
   dia/<slug>/<name>.<hash8>.<ext>       notes diagrams, WebP-converted
                                         (PNG kept where WebP is not
@@ -356,6 +359,40 @@ def main() -> None:
                  f"full question records: {subject}/{chapter_id} ({len(grows)})")
 
     # ------------------------------------------------------------------
+    # bank-meta piece — slim drill metadata (Slice 2). One row per
+    # question with exactly the fields pyq_drill.get_drill filters,
+    # orders and returns (_light) plus the server's own unscored rule,
+    # derived-unique class and extra chapters, so the browser computes
+    # identical queues/counts without downloading question bodies.
+    # ------------------------------------------------------------------
+    meta_out = []
+    for r in rows:
+        q = pyq_bank.row_to_question(r)
+        meta_out.append({
+            "qid": q["qid"], "rowid": r["_rowid"], "exam": q.get("exam"),
+            "sourceExam": q.get("sourceExam") or q.get("exam"),
+            "year": q.get("year"), "date": q.get("date"),
+            "paperKey": q.get("paperKey"), "paperTitle": q.get("paperTitle"),
+            "shift": q.get("shift"), "session": q.get("session"),
+            "paper": q.get("paper"), "number": q.get("number"),
+            "subject": q.get("subject"), "chapter": q.get("chapter"),
+            "chapterId": q.get("chapterId"), "topic": q.get("topic"),
+            "topicId": q.get("topicId"), "type": q.get("type"),
+            "difficulty": q.get("difficulty") or None,
+            "marks": q.get("marks"), "negMarks": q.get("negMarks"),
+            "gapFlags": q.get("gapFlags") or [],
+            "unscored": bool(pyq_drill._is_unscored(dict(r))),
+            "derivedClass": (labels.get(q["qid"]) or {}).get("derived_class"),
+            "extraChapters": extra.get(q["qid"]) or [],
+        })
+    meta_payload = {"format": "jeeguru-bank-meta-v1", "generation": gen,
+                    "rows": meta_out}
+    meta_data = gz_bytes(json.dumps(
+        meta_payload, ensure_ascii=False, separators=(",", ":")).encode())
+    meta_path = write_piece(f"idx/{gen}/bank-meta.json.gz", meta_data)
+    register("bank-meta", meta_path,
+             "slim drill metadata for every question (filter/count/queue map)")
+    # ------------------------------------------------------------------
     # sheets/ pieces — concept_sheet.build() outputs verbatim
     # ------------------------------------------------------------------
     sheet_slugs = Slugger()
@@ -368,8 +405,11 @@ def main() -> None:
         slug = sheet_slugs.get(f"{subject}-{chapter_payload.get('chapter')}",
                                f"{subject}|{chapter_payload.get('chapter')}")
         topics = {}
-        for t in (chapter_payload.get("concepts") or []):
-            name = t.get("topic") if isinstance(t, dict) else None
+        # Topic-split chapters list summaries under "topics" (name/title/
+        # counts); publish each topic sheet beside the chapter sheet.
+        # (Reading "concepts" here published zero topic sheets.)
+        for t in (chapter_payload.get("topics") or []):
+            name = t.get("name") if isinstance(t, dict) else None
             if name:
                 tp = concept_sheet.build(f["file"], name)
                 if tp and not tp.get("gap"):
@@ -464,6 +504,11 @@ def main() -> None:
     scored = chk.execute("SELECT COUNT(*) FROM question_meta WHERE unscored=0").fetchone()[0]
     if scored != meta["scoredTotal"]:
         problems.append(f"question_meta scored {scored} != meta scoredTotal {meta['scoredTotal']}")
+    if len(meta_out) != counts["questions"]:
+        problems.append(f"bank-meta rows {len(meta_out)} != questions {counts['questions']}")
+    meta_scored = sum(1 for m in meta_out if not m["unscored"])
+    if meta_scored != meta["scoredTotal"]:
+        problems.append(f"bank-meta scored {meta_scored} != meta scoredTotal {meta['scoredTotal']}")
     qt = chk.execute("SELECT COUNT(*) FROM question_topics").fetchone()[0]
     if qt != counts["questions"]:
         problems.append(f"question_topics {qt} != questions {counts['questions']}")

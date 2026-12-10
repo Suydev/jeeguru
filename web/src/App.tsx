@@ -20,6 +20,7 @@ import { configureAccountNotebook } from '@/lib/notebookStore'
 import { configureMissedCardStates } from '@/lib/missedCardStates'
 import { configureConceptCards } from '@/lib/conceptCardStore'
 import { configureAccountProvider } from '@/lib/api'
+import { FirstLoadData } from '@/components/shell/FirstLoadData'
 
 const FixturePage = lazy(async () => {
   const m = await import('@/components/shell/FixturePage')
@@ -207,9 +208,12 @@ export default function App() {
       )
     case 'app':
       return (
-        <Suspense fallback={<ShellSplash />}>
-          <AuthenticatedApp accountId={accountId} />
-        </Suspense>
+        <>
+          <Suspense fallback={<ShellSplash />}>
+            <AuthenticatedApp accountId={accountId} />
+          </Suspense>
+          <FirstLoadData />
+        </>
       )
   }
 }

@@ -7,6 +7,33 @@
  * and Phase 5's vercel.json routes the same paths in production.
  */
 
+import {
+  browserDataEnabled,
+  browserDrillQueue,
+  browserDrillQuestion,
+  browserPyqMeta,
+  browserSheet,
+  browserSheetIndex,
+} from './browserData'
+
+/**
+ * Slice 2 (browser-first): sheets + drills read GitHub data-site pieces
+ * first; any failure falls back to the server route below, unchanged.
+ * Aborts are never swallowed.
+ */
+async function tryBrowser<T>(
+  signal: AbortSignal | undefined,
+  run: () => Promise<T>,
+): Promise<T | null> {
+  if (!browserDataEnabled()) return null
+  try {
+    return await run()
+  } catch (err) {
+    if (signal?.aborted) throw err
+    return null
+  }
+}
+
 export interface Passage {
   file: string
   page: number
@@ -594,6 +621,10 @@ export async function fetchTopics(signal?: AbortSignal): Promise<TopicRow[]> {
   return (await res.json()) as TopicRow[]
 }
 export async function fetchConceptSheet(chapter: string, topic?: string, signal?: AbortSignal): Promise<ConceptSheet> {
+  const fromBrowser = await tryBrowser(signal, () =>
+    browserSheet(chapter, topic, signal),
+  )
+  if (fromBrowser) return fromBrowser as unknown as ConceptSheet
   const q = topic ? `&topic=${encodeURIComponent(topic)}` : ''
   const res = await fetch(`/api/concept-sheet?chapter=${encodeURIComponent(chapter)}${q}`, { signal })
   if (!res.ok) throw new Error('concept sheet unavailable')
@@ -621,6 +652,8 @@ export interface ConceptSheetIndexRow {
   searchText: string
 }
 export async function fetchConceptSheetIndex(signal?: AbortSignal): Promise<ConceptSheetIndexRow[]> {
+  const fromBrowser = await tryBrowser(signal, () => browserSheetIndex(signal))
+  if (fromBrowser) return fromBrowser as ConceptSheetIndexRow[]
   const res = await fetch('/api/concept-sheets', { signal })
   if (!res.ok) throw new Error('concept sheet index unavailable')
   const body = (await res.json()) as ConceptSheetIndexRow[]
@@ -662,6 +695,27 @@ export interface PyqMeta {
 }
 
 export async function fetchPyqMeta(signal?: AbortSignal): Promise<PyqMeta> {
+  const browserMeta = await tryBrowser(signal, () => browserPyqMeta(signal))
+  if (browserMeta) {
+    const body = browserMeta as {
+      total?: number
+      scoredTotal?: number
+      chapterDetails?: PyqChapterMeta[]
+      breakdowns?: Record<string, Record<string, number>>
+      papers?: PyqPaperMeta[]
+      extraChapters?: Record<string, string[]>
+    }
+    if (Array.isArray(body.chapterDetails) && body.chapterDetails.length) {
+      return {
+        total: Number(body.total) || 0,
+        scoredTotal: Number(body.scoredTotal) || 0,
+        chapterDetails: body.chapterDetails,
+        breakdowns: body.breakdowns ?? {},
+        papers: Array.isArray(body.papers) ? body.papers : [],
+        extraChapters: body.extraChapters ?? {},
+      }
+    }
+  }
   const res = await fetch('/api/pyq/meta', {
     signal,
     headers: { accept: 'application/json' },
@@ -819,6 +873,15 @@ export interface PyqDrillQuestion extends PyqDrillRow {
 
 /** Complete scored queue for the chapter, scoped by subject for duplicate names. */
 export async function fetchChapterDrill(chapter: PyqChapterMeta, signal?: AbortSignal): Promise<PyqDrillQueue> {
+  const fromBrowser = await tryBrowser(signal, () =>
+    browserDrillQueue(
+      'chapter',
+      { chapterId: chapter.id, subject: [chapter.subject] },
+      {},
+      signal,
+    ),
+  )
+  if (fromBrowser) return fromBrowser as PyqDrillQueue
   const params = new URLSearchParams({
     mode: 'chapter',
     chapterId: chapter.id,
@@ -857,6 +920,15 @@ export async function fetchDrillQueue(
   opts?: { facets?: boolean; limit?: number },
   signal?: AbortSignal,
 ): Promise<PyqDrillQueue> {
+  const fromBrowser = await tryBrowser(signal, () =>
+    browserDrillQueue(
+      filters.paperKey ? 'paper' : 'exam',
+      filters,
+      opts ?? {},
+      signal,
+    ),
+  )
+  if (fromBrowser) return fromBrowser as PyqDrillQueue
   const params = new URLSearchParams({ mode: filters.paperKey ? 'paper' : 'exam' })
   for (const value of filters.exam ?? []) params.append('exam', value)
   for (const value of filters.subject ?? []) params.append('subject', value)
@@ -887,6 +959,10 @@ export async function fetchDrillQueue(
 }
 
 export async function fetchDrillQuestion(qid: string, signal?: AbortSignal): Promise<PyqDrillQuestion> {
+  const fromBrowser = await tryBrowser(signal, () =>
+    browserDrillQuestion(qid, signal),
+  )
+  if (fromBrowser) return fromBrowser as unknown as PyqDrillQuestion
   const res = await fetch(`/api/pyq/question/${encodeURIComponent(qid)}`, {
     signal,
     headers: { accept: 'application/json' },
