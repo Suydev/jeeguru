@@ -10,15 +10,19 @@ enforce:
    user data takes an account_id and puts it in the WHERE clause. There is
    no helper that reads a user's chat/exchange/deck/run without one.
 
-Connections are opened per call and closed; cold starts on serverless
-matter, so the module keeps the client light (psycopg3, no pool, no ORM)
-and lets the transaction-mode pooler on the Supabase side own pooling.
+One warm connection is reused across calls on a warm instance
+(2026-12-10: per-call connect paid a fresh TLS handshake to the pooler
+on every login/session check — seconds from a far region). The
+transaction-mode pooler on the Supabase side still owns pooling; a
+dead/stale warm connection is discarded and replaced, never retried
+blindly mid-transaction.
 Prepared statements are disabled because the transaction pooler does not
 support them.
 """
 from __future__ import annotations
 
 import os
+import threading
 from contextlib import contextmanager
 from typing import Any, Iterator, Optional
 
@@ -39,19 +43,58 @@ def dsn() -> str:
     return value
 
 
+_warm: Optional[psycopg.Connection] = None
+_warm_lock = threading.Lock()
+
+
+def _fresh() -> psycopg.Connection:
+    return psycopg.connect(dsn(), row_factory=dict_row,
+                           prepare_threshold=None, connect_timeout=10)
+
+
+def _usable(con: Optional[psycopg.Connection]) -> bool:
+    if con is None or con.closed:
+        return False
+    try:
+        from psycopg.pq import ConnStatus
+        return con.pgconn.status == ConnStatus.OK
+    except Exception:
+        return False
+
+
 @contextmanager
 def connect() -> Iterator[psycopg.Connection]:
-    """One short-lived connection. Transaction-pooler safe (no prepared
-    statements, autocommit off; caller commits)."""
-    con = psycopg.connect(dsn(), row_factory=dict_row, prepare_threshold=None)
-    try:
-        yield con
-        con.commit()
-    except Exception:
-        con.rollback()
-        raise
-    finally:
-        con.close()
+    """Warm-reused connection. Transaction-pooler safe (no prepared
+    statements, autocommit off; caller commits). Serialised by a lock:
+    one instance serves one cloud call at a time, which matches the
+    serverless one-request-at-a-time shape and keeps transactions
+    from interleaving on the shared connection."""
+    global _warm
+    with _warm_lock:
+        if not _usable(_warm):
+            if _warm is not None:
+                try:
+                    _warm.close()
+                except Exception:
+                    pass
+            _warm = _fresh()
+        con = _warm
+        try:
+            yield con
+            con.commit()
+        except Exception:
+            try:
+                con.rollback()
+            except Exception:
+                # Connection itself is broken: drop it so the next
+                # call reconnects instead of inheriting a corpse.
+                try:
+                    con.close()
+                except Exception:
+                    pass
+                if _warm is con:
+                    _warm = None
+            raise
 
 
 def configured() -> bool:

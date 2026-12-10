@@ -349,11 +349,19 @@ class OpenAICompatibleProvider(LLMProvider):
                             # instead of raw fault text as the "answer".
                             raise LLMProviderError(
                                 f"non-JSON response body: {data[:200]}")
-                    if clean_done:
+                    if clean_done and yielded_any:
                         return
-                    last_err = last_err or LLMProviderError('stream ended without content')
-            except LLMProviderError:
-                raise
+                    # Clean [DONE] with no content (2026-12-10 live:
+                    # reasoning-heavy lane spent the turn thinking and
+                    # emitted nothing, ~31 s, student saw failure then
+                    # Retry worked). That is a retryable empty, never a
+                    # finished answer: fall through to the silent retry.
+                    last_err = last_err or LLMProviderError(
+                        'stream ended without content')
+            except LLMProviderError as e:
+                if yielded_any:
+                    raise
+                last_err = e
             except Exception as e:  # noqa: BLE001
                 last_err = LLMProviderError(
                     f"stream read error: {type(e).__name__}: {e}"
@@ -362,6 +370,13 @@ class OpenAICompatibleProvider(LLMProvider):
             if yielded_any:
                 return
 
+            # Silent retry before the student sees failure: up to two
+            # extra attempts when nothing was yielded (empty reasoning
+            # turn, SSE error, dropped stream). The walk path sets
+            # llm_retries=0, so its single-attempt budget is unchanged.
+            if attempt < min(max_retries, 2):
+                time.sleep(0.5)
+                continue
             if self.no_complete_fallback:
                 # One bounded streaming attempt per try (walk path): never
                 # double the budget with a non-streaming re-POST.
@@ -393,6 +408,7 @@ class OpenAICompatibleProvider(LLMProvider):
                 except json.JSONDecodeError:
                     raise LLMProviderError(
                         f"non-JSON response body: {data.strip()[:200]}")
+                got = False
                 for ch in obj.get("choices") or []:
                     delta = (
                         (ch.get("delta") or {}).get("content")
@@ -400,8 +416,16 @@ class OpenAICompatibleProvider(LLMProvider):
                         or ""
                     )
                     if delta:
+                        got = True
                         yield delta
-                return
+                if got:
+                    return
+                last_err = LLMProviderError(
+                    'empty completion (no content)')
+                if attempt < min(max_retries, 2):
+                    time.sleep(0.5)
+                    continue
+                raise last_err
             elif status in (401, 402, 403, 429):
                 last_err = LLMProviderError(f"HTTP {status}: {data[:200]}")
                 if attempt < max_retries:

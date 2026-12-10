@@ -351,16 +351,33 @@ def login(req: Request):
     if unconfigured:
         return unconfigured
     with cloud_store.connect() as con:
-        lock = _locked(con, keys)
+        # Lock check + account lookup in ONE pipelined round trip
+        # (2026-12-10: login took 12-17 s live — serial round trips
+        # from a far region; every saved trip is student-visible).
+        with con.pipeline():
+            lock_cur = con.execute(
+                "SELECT key, failures, window_start FROM login_attempts "
+                "WHERE key = ANY(%s)", (keys,))
+            acct_cur = con.execute(
+                "SELECT id, name, auth_user_id FROM accounts "
+                "WHERE lower(email) = %s", (email,))
+        rows = {r["key"]: r for r in lock_cur.fetchall()}
+        lock = None
+        pair_wait = _retry_after(rows.get(keys[0]))
+        if pair_wait:
+            lock = (423, pair_wait)
+        else:
+            ip_wait = _retry_after(rows.get(keys[1]),
+                                   limit=IP_MAX_FAILURES)
+            if ip_wait:
+                lock = (429, ip_wait)
         if lock:
             status, wait = lock
             return _response(status, {
                 "message": "Too many wrong attempts. Try again later.",
                 "retryAfterSeconds": wait},
                 {"Retry-After": str(wait)})
-        account = con.execute(
-            "SELECT id, name, auth_user_id FROM accounts "
-            "WHERE lower(email) = %s", (email,)).fetchone()
+        account = acct_cur.fetchone()
         if account is None or not account["auth_user_id"]:
             # Unknown email — or a legacy account that has not been
             # claimed yet. Either way the answer is the same shape and
