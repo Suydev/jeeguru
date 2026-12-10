@@ -234,7 +234,7 @@
    "kind": "exact",
    "value": 0
   },
-  "solution": "<p>To find the fractional charge on each atom in a diatomic molecule, we can use the relationship between dipole moment (μ), charge (q), and distance (d):</p>\n\n<p>$\\mu = q \\times d$</p>\n\n<p>Where:</p>\n<ul>\n<li>μ is the dipole moment.</li>\n<br/><li>q is the magnitude of the charge on each atom.</li>\n<br/><li>d is the distance between the charges.</li>\n</ul>\n\n<p>First, convert units to be consistent with esu:</p>\n<ul>\n<li>Bond distance in cm: $1 \\mathrm{~A}^{\\circ} = 1 \\times 10^{-8} \\mathrm{~cm}$</li>\n<br/><li>Dipole moment in esu·cm: $1.2 \\mathrm{~D} = 1.2 \\times 10^{-18} \\mathrm{~esucm}$</li>\n</ul>\n\n<p>We are given that the bond distance ($ d $) is $ 1 \\mathrm{~A}^{\\circ} $ and that the dipole moment $( \\mu $) is $ 1.2 \\mathrm{~D} $. Using these values, we can calculate the charge ($ q $) as follows:</p>\n\n<p>$q = \\frac{\\mu}{d}$</p>\n\n<p>Now plug in the given values:</p>\n\n<p>$q = \\frac{1.2 \\times 10^{-18} \\mathrm{~esucm}}{1 \\times 10^{-8} \\mathrm{~cm}}$</p>\n<p>$q = 1.2 \\times 10^{-10} \\mathrm{~esu}$</p>\n<p>$q = 1.2 \\times 10^{-9} \\times 10^{-1} \\mathrm{~esu}$</p>\n<p>$q = 0.000000012 \\times 10^{-1} \\mathrm{~esu}$</p>",
+  "solution": "<p>To find the fractional charge on each atom in a diatomic molecule, we can use the relationship between dipole moment (\u03bc), charge (q), and distance (d):</p>\n\n<p>$\\mu = q \\times d$</p>\n\n<p>Where:</p>\n<ul>\n<li>\u03bc is the dipole moment.</li>\n<br/><li>q is the magnitude of the charge on each atom.</li>\n<br/><li>d is the distance between the charges.</li>\n</ul>\n\n<p>First, convert units to be consistent with esu:</p>\n<ul>\n<li>Bond distance in cm: $1 \\mathrm{~A}^{\\circ} = 1 \\times 10^{-8} \\mathrm{~cm}$</li>\n<br/><li>Dipole moment in esu\u00b7cm: $1.2 \\mathrm{~D} = 1.2 \\times 10^{-18} \\mathrm{~esucm}$</li>\n</ul>\n\n<p>We are given that the bond distance ($ d $) is $ 1 \\mathrm{~A}^{\\circ} $ and that the dipole moment $( \\mu $) is $ 1.2 \\mathrm{~D} $. Using these values, we can calculate the charge ($ q $) as follows:</p>\n\n<p>$q = \\frac{\\mu}{d}$</p>\n\n<p>Now plug in the given values:</p>\n\n<p>$q = \\frac{1.2 \\times 10^{-18} \\mathrm{~esucm}}{1 \\times 10^{-8} \\mathrm{~cm}}$</p>\n<p>$q = 1.2 \\times 10^{-10} \\mathrm{~esu}$</p>\n<p>$q = 1.2 \\times 10^{-9} \\times 10^{-1} \\mathrm{~esu}$</p>\n<p>$q = 0.000000012 \\times 10^{-1} \\mathrm{~esu}$</p>",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
@@ -1425,5 +1425,62 @@
   "tags": [],
   "fillSource": "spidr-raw-recovery",
   "fillNote": "excluded by original converter damage/image gate; stem flag was a false positive (see GAP-AUDIT)"
+ },
+ "jaoe38c1lsd8qgsn": {
+  "id": "jaoe38c1lsd8qgsn",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2024-online-31st-january-evening-shift",
+  "paperTitle": "JEE Main 2024 (Online) 31st January Evening Shift",
+  "year": 2024,
+  "date": "2024-01-31T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "chemistry",
+  "chapter": "Hydrocarbons",
+  "chapterId": "hydrocarbons",
+  "chapterGroup": "organic-chemistry",
+  "unit": "Hydrocarbons",
+  "topic": "Reaction of Alkenes",
+  "topicId": "reaction-of-alkenes",
+  "concept": null,
+  "type": "mcqm",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Major product of the following reaction is -</p>\n<p><img src=\"img/2044c208a4374431777d.webp\"></p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<img src=\"img/5026505d58717a5a218e.webp\">"
+   },
+   {
+    "id": "B",
+    "text": "<img src=\"img/bbcd4b0a06d3f3d11669.webp\">"
+   },
+   {
+    "id": "C",
+    "text": "<img src=\"img/53f7380094ee61295fdc.webp\">"
+   },
+   {
+    "id": "D",
+    "text": "<img src=\"img/88d2387b44784f862c7c.webp\">"
+   }
+  ],
+  "correct": [
+   "C",
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p><img src=\"img/c1c5d86bec6ae9c1f1f8.webp\"></p>\n<p>D\u207a adds to the CH carbon, giving a planar tertiary carbocation; Cl\u207b attacks it from either face, so both diastereomers (C: D and Cl cis, D: D and Cl trans) are formed, each as a racemate. Both options are accepted.</p>",
+  "images": [],
+  "source": "examside",
+  "sourceUrl": "https://questions.examside.com/past-years/jee/question/pmajor-product-of-the-following-reaction-is-p-pimage-jee-main-chemistry-some-basic-concepts-of-chemistry-bex5skk0ymyfqrop",
+  "tags": [],
+  "fillSource": "examside-recovery",
+  "marksSource": "JEE Main strict rule: MCQ +4/-1 (task rule; NTA scheme); answer verified via ExamSide check_answer and its worked explanation"
  }
 }

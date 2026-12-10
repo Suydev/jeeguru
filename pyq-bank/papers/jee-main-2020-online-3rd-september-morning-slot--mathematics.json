@@ -323,7 +323,7 @@
   ],
   "answer": null,
   "answerSpec": null,
-  "solution": "$\\Delta$ = $\\left| {\\matrix{    {x - 2} & {2x - 3} & {3x - 4}  \\cr     {2x - 3} & {3x - 4} & {4x - 5}  \\cr     {3x - 5} & {5x - 8} & {10x - 17}  \\cr   } } \\right|$\n<br><br>$R_{2}$ $\\to$ $R_{2}$ – $R_{1}$ \n<br>$R_{3}$ $\\to$ $R_{3}$ – $R_{2}$\n<br><br>= $\\left| {\\matrix{    {x - 2} & {2x - 3} & {3x - 4}  \\cr     {x - 1} & {x - 1} & {x - 1}  \\cr     {x - 2} & {2\\left( {x - 2} \\right)} & {6\\left( {x - 2} \\right)}  \\cr   } } \\right|$\n<br><br>= $\\left( {x - 1} \\right)\\left( {x - 2} \\right)\\left| {\\matrix{    {x - 2} & {2x - 3} & {3x - 4}  \\cr     1 & 1 & 1  \\cr     1 & 2 & 6  \\cr   } } \\right|$\n<br><br>$C_{1}$ $\\to$ $C_{1}$ - $C_{2}$\n<br>$C_{2}$ $\\to$ $C_{2}$ - $C_{3}$\n<br><br>= $\\left( {x - 1} \\right)\\left( {x - 2} \\right)\\left| {\\matrix{    { - x + 1} & { - x + 1} & {3x - 4}  \\cr     0 & 0 & 1  \\cr     { - 1} & { - 4} & 6  \\cr   } } \\right|$\n<br><br>= -(x - 1)(x - 2)[-4(1 - x) + 1(1 - x)]\n<br><br>= -($x^{2}$ - 3x + 2)[3x - 3]\n<br><br>= -$3x^{3}$ + $9x^{2}$ - 6x + $3x^{2}$ - 9x + 6\n<br><br>= -$3x^{3}$ + $12x^{2}$ - 15x + 6 = $Ax^{3}$ + $Bx^{2}$ + Cx + D\n<br><br>$\\therefore$ A = -3, B = 12, C = -15\n<br><br>$\\therefore$ $B + C = 12$ – 15 = – 3 ",
+  "solution": "$\\Delta$ = $\\left| {\\matrix{    {x - 2} & {2x - 3} & {3x - 4}  \\cr     {2x - 3} & {3x - 4} & {4x - 5}  \\cr     {3x - 5} & {5x - 8} & {10x - 17}  \\cr   } } \\right|$\n<br><br>$R_{2}$ $\\to$ $R_{2}$ \u2013 $R_{1}$ \n<br>$R_{3}$ $\\to$ $R_{3}$ \u2013 $R_{2}$\n<br><br>= $\\left| {\\matrix{    {x - 2} & {2x - 3} & {3x - 4}  \\cr     {x - 1} & {x - 1} & {x - 1}  \\cr     {x - 2} & {2\\left( {x - 2} \\right)} & {6\\left( {x - 2} \\right)}  \\cr   } } \\right|$\n<br><br>= $\\left( {x - 1} \\right)\\left( {x - 2} \\right)\\left| {\\matrix{    {x - 2} & {2x - 3} & {3x - 4}  \\cr     1 & 1 & 1  \\cr     1 & 2 & 6  \\cr   } } \\right|$\n<br><br>$C_{1}$ $\\to$ $C_{1}$ - $C_{2}$\n<br>$C_{2}$ $\\to$ $C_{2}$ - $C_{3}$\n<br><br>= $\\left( {x - 1} \\right)\\left( {x - 2} \\right)\\left| {\\matrix{    { - x + 1} & { - x + 1} & {3x - 4}  \\cr     0 & 0 & 1  \\cr     { - 1} & { - 4} & 6  \\cr   } } \\right|$\n<br><br>= -(x - 1)(x - 2)[-4(1 - x) + 1(1 - x)]\n<br><br>= -($x^{2}$ - 3x + 2)[3x - 3]\n<br><br>= -$3x^{3}$ + $9x^{2}$ - 6x + $3x^{2}$ - 9x + 6\n<br><br>= -$3x^{3}$ + $12x^{2}$ - 15x + 6 = $Ax^{3}$ + $Bx^{2}$ + Cx + D\n<br><br>$\\therefore$ A = -3, B = 12, C = -15\n<br><br>$\\therefore$ $B + C = 12$ \u2013 15 = \u2013 3 ",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
@@ -407,23 +407,23 @@
   "difficulty": "medium",
   "marks": 4.0,
   "negMarks": 1.0,
-  "content": "The foot of the perpendicular drawn from the point (4, 2, 3) to the line joining the points (1, –2, 3) and (1, 1, 0) lies on the plane :",
+  "content": "The foot of the perpendicular drawn from the point (4, 2, 3) to the line joining the points (1, \u20132, 3) and (1, 1, 0) lies on the plane :",
   "options": [
    {
     "id": "A",
-    "text": "x – 2y + z = 1"
+    "text": "x \u2013 2y + z = 1"
    },
    {
     "id": "B",
-    "text": "x + 2y – z = 1"
+    "text": "x + 2y \u2013 z = 1"
    },
    {
     "id": "C",
-    "text": "x – y – 2y = 1"
+    "text": "x \u2013 y \u2013 2y = 1"
    },
    {
     "id": "D",
-    "text": "2x + y – z = 1"
+    "text": "2x + y \u2013 z = 1"
    }
   ],
   "correct": [
@@ -431,7 +431,7 @@
   ],
   "answer": null,
   "answerSpec": null,
-  "solution": "<img src=\"img/17bffa113b392c4463f6.webp\">\n<br><br>Equation of AB,\n<br><br>${{x - 1} \\over 0} = {{y + 2} \\over 3} = {{z - 3} \\over { - 3}} = \\lambda$\n<br><br>$\\therefore$ Coordinates of any point on the line (M) = $\\left( { - 3,3\\lambda  - 2, - 3\\lambda } \\right)$\n<br><br>$\\overrightarrow {PM}  =  - 3\\widehat i + \\left( {3\\lambda  - 4} \\right)\\widehat j - 3\\lambda \\widehat k$\n<br><br>$\\overrightarrow {AB}  = 3\\widehat j - 3\\widehat k$\n<br><br>As $\\overrightarrow {PM}  \\bot \\overrightarrow {AB}$\n<br><br>$\\therefore$ $\\overrightarrow {PM} .\\overrightarrow {AB}  = 0$\n<br><br>$\\Rightarrow$ $\\left( { - 3} \\right).0 + \\left( {3\\lambda  - 4} \\right)\\left( 3 \\right) + \\left( { - 3\\lambda } \\right)\\left( { - 3} \\right)$ = 0\n<br><br>$\\Rightarrow$ $\\lambda$ = ${2 \\over 3}$\n<br><br>$\\therefore$ M = (1, 0, 1)\n<br><br>By checking each options we can see M lies on 2x + y – z = 1.",
+  "solution": "<img src=\"img/17bffa113b392c4463f6.webp\">\n<br><br>Equation of AB,\n<br><br>${{x - 1} \\over 0} = {{y + 2} \\over 3} = {{z - 3} \\over { - 3}} = \\lambda$\n<br><br>$\\therefore$ Coordinates of any point on the line (M) = $\\left( { - 3,3\\lambda  - 2, - 3\\lambda } \\right)$\n<br><br>$\\overrightarrow {PM}  =  - 3\\widehat i + \\left( {3\\lambda  - 4} \\right)\\widehat j - 3\\lambda \\widehat k$\n<br><br>$\\overrightarrow {AB}  = 3\\widehat j - 3\\widehat k$\n<br><br>As $\\overrightarrow {PM}  \\bot \\overrightarrow {AB}$\n<br><br>$\\therefore$ $\\overrightarrow {PM} .\\overrightarrow {AB}  = 0$\n<br><br>$\\Rightarrow$ $\\left( { - 3} \\right).0 + \\left( {3\\lambda  - 4} \\right)\\left( 3 \\right) + \\left( { - 3\\lambda } \\right)\\left( { - 3} \\right)$ = 0\n<br><br>$\\Rightarrow$ $\\lambda$ = ${2 \\over 3}$\n<br><br>$\\therefore$ M = (1, 0, 1)\n<br><br>By checking each options we can see M lies on 2x + y \u2013 z = 1.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
@@ -461,7 +461,7 @@
   "difficulty": "medium",
   "marks": 4.0,
   "negMarks": 1.0,
-  "content": "The value of (2.^{1}$P_{0}$  – 3.^{2}$P_{1}$ + 4.^{3}$P_{2}$ .... up to $51^{th}$ term)<br> + (1! – 2! + 3! – ..... up to $51^{th}$ term) is equal to :",
+  "content": "The value of (2.^{1}$P_{0}$  \u2013 3.^{2}$P_{1}$ + 4.^{3}$P_{2}$ .... up to $51^{th}$ term)<br> + (1! \u2013 2! + 3! \u2013 ..... up to $51^{th}$ term) is equal to :",
   "options": [
    {
     "id": "A",
@@ -473,7 +473,7 @@
    },
    {
     "id": "C",
-    "text": "1 – 51(51)!"
+    "text": "1 \u2013 51(51)!"
    },
    {
     "id": "D",
@@ -485,7 +485,7 @@
   ],
   "answer": null,
   "answerSpec": null,
-  "solution": "(2.^{1}$P_{0}$  – 3.^{2}$P_{1}$ + 4.^{3}$P_{2}$ .... up to $51^{th}$ term)<br> + (1! – 2! + 3! – ..... up to $51^{th}$ term)\n<br><br>= ( 2.1! - 3.2! + 4.3! - ....+ 52.51!)\n<br>+ ( 1! – 2! + 3! – ..... + (51)! )\n<br><br>= (2! - 3! + 4! .....+ 52! )\n<br>+ ( 1! - 2! + 3! - 4! + .....+ 51! )\n<br><br>= 1 + (52)!",
+  "solution": "(2.^{1}$P_{0}$  \u2013 3.^{2}$P_{1}$ + 4.^{3}$P_{2}$ .... up to $51^{th}$ term)<br> + (1! \u2013 2! + 3! \u2013 ..... up to $51^{th}$ term)\n<br><br>= ( 2.1! - 3.2! + 4.3! - ....+ 52.51!)\n<br>+ ( 1! \u2013 2! + 3! \u2013 ..... + (51)! )\n<br><br>= (2! - 3! + 4! .....+ 52! )\n<br>+ ( 1! - 2! + 3! - 4! + .....+ 51! )\n<br><br>= 1 + (52)!",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
@@ -593,7 +593,7 @@
   ],
   "answer": null,
   "answerSpec": null,
-  "solution": "$L_{1}$ = $\\overrightarrow r  = \\left( {\\widehat i - \\widehat j} \\right) + l\\left( {2\\widehat i + \\widehat k} \\right)$\n<br><br>= $\\widehat i\\left( {1 + 2l} \\right) + \\widehat j\\left( { - 1} \\right) + \\widehat k\\left( l \\right)$\n<br><br>$L_{2}$ = $\\overrightarrow r  = \\left( {2\\widehat i - \\widehat j} \\right) + m\\left( {\\widehat i + \\widehat j + \\widehat k} \\right)$\n<br><br>= $\\widehat i\\left( {2 + m} \\right) + \\widehat j\\left( {m - 1} \\right) + \\widehat k\\left( { - m} \\right)$\n<br><br>Equating coefficient of $\\widehat i$, $\\widehat j$ and $\\widehat k$ of $L_{1}$  and $L_{2}$\n<br><br>2l + 1 = m + 2 ... (1)\n<br><br>–1 = –1 + m ...(2)\n<br><br>l = –m ...(3)\n<br><br>from (ii) m = 0\n<br><br>from (iii) $l$ = 0\n<br><br>These values of m and $l$ do not satisfy equation (1).\n<br><br>Hence the two lines do not intersect for any values of $l$ and m.",
+  "solution": "$L_{1}$ = $\\overrightarrow r  = \\left( {\\widehat i - \\widehat j} \\right) + l\\left( {2\\widehat i + \\widehat k} \\right)$\n<br><br>= $\\widehat i\\left( {1 + 2l} \\right) + \\widehat j\\left( { - 1} \\right) + \\widehat k\\left( l \\right)$\n<br><br>$L_{2}$ = $\\overrightarrow r  = \\left( {2\\widehat i - \\widehat j} \\right) + m\\left( {\\widehat i + \\widehat j + \\widehat k} \\right)$\n<br><br>= $\\widehat i\\left( {2 + m} \\right) + \\widehat j\\left( {m - 1} \\right) + \\widehat k\\left( { - m} \\right)$\n<br><br>Equating coefficient of $\\widehat i$, $\\widehat j$ and $\\widehat k$ of $L_{1}$  and $L_{2}$\n<br><br>2l + 1 = m + 2 ... (1)\n<br><br>\u20131 = \u20131 + m ...(2)\n<br><br>l = \u2013m ...(3)\n<br><br>from (ii) m = 0\n<br><br>from (iii) $l$ = 0\n<br><br>These values of m and $l$ do not satisfy equation (1).\n<br><br>Hence the two lines do not intersect for any values of $l$ and m.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
@@ -877,15 +877,15 @@
   "difficulty": "medium",
   "marks": 4.0,
   "negMarks": 1.0,
-  "content": "Consider the two sets :\n<br>A = {m $\\in$ R : both the roots of<br> $x^{2}$  – (m + 1)x + m + 4 = 0 are real} \n<br>and B = [–3, 5).\n<br>Which of the following is not true?",
+  "content": "Consider the two sets :\n<br>A = {m $\\in$ R : both the roots of<br> $x^{2}$  \u2013 (m + 1)x + m + 4 = 0 are real} \n<br>and B = [\u20133, 5).\n<br>Which of the following is not true?",
   "options": [
    {
     "id": "A",
-    "text": "A $\\cap$ B = {–3}"
+    "text": "A $\\cap$ B = {\u20133}"
    },
    {
     "id": "B",
-    "text": "B – A = (–3, 5)"
+    "text": "B \u2013 A = (\u20133, 5)"
    },
    {
     "id": "C",
@@ -901,7 +901,7 @@
   ],
   "answer": null,
   "answerSpec": null,
-  "solution": "As roots are real so, $D \\ge 0$<br><br>${(m + 1)^2} - 4(m + 4) \\ge 0$<br><br>$\\Rightarrow {m^2} - 2m - 15 \\ge 0$<br><br>$\\Rightarrow$ $(m - 5)(m + 3) \\ge 0$<br><br>$m\\, \\in \\,$($-$$\\propto$, $-$3] $\\cup$ [5, $\\propto$)<br><br>$A= ( -$$\\propto$, $-$3] $\\cup$ [5, $\\propto$)<br><br>Given B = [$-$3, 5)<br><p>Now, let's examine the options.</p>\n<p><b>Option A :</b> A ∩ B = {–3} The intersection of sets A and B would be the set of elements common to both sets. In this case, the only common element is -3. So, option A is true.</p>\n<p><b>Option B :</b> B – A = (–3, 5) The subtraction (or difference) of sets A from B is the set of elements that are in B but not in A. B is [–3, 5), and A is (-∞, -3] U [5, ∞). Subtracting A from B would leave an open interval (-3, 5), not including -3 and 5. So, option B is also true.</p>\n<p><b>Option C :</b> A ∪ B = R The union of sets A and B is the set of elements that are in A, or B, or both. Here, A U B would cover all real numbers. So, option C is true.</p>\n<p><b>Option D :</b> A - B = (-∞, -3) ∪ (5, ∞) The subtraction (or difference) of set B from A is the set of elements that are in A but not in B. B is [–3, 5), and A is (-∞, -3] U [5, ∞). Subtracting B from A would leave (-∞, -3) U [5, ∞), not including -3 and 5. But according to the convention for writing intervals, it should be (-∞, -3) U (5, ∞). So, option D is not true.</p>",
+  "solution": "As roots are real so, $D \\ge 0$<br><br>${(m + 1)^2} - 4(m + 4) \\ge 0$<br><br>$\\Rightarrow {m^2} - 2m - 15 \\ge 0$<br><br>$\\Rightarrow$ $(m - 5)(m + 3) \\ge 0$<br><br>$m\\, \\in \\,$($-$$\\propto$, $-$3] $\\cup$ [5, $\\propto$)<br><br>$A= ( -$$\\propto$, $-$3] $\\cup$ [5, $\\propto$)<br><br>Given B = [$-$3, 5)<br><p>Now, let's examine the options.</p>\n<p><b>Option A :</b> A \u2229 B = {\u20133} The intersection of sets A and B would be the set of elements common to both sets. In this case, the only common element is -3. So, option A is true.</p>\n<p><b>Option B :</b> B \u2013 A = (\u20133, 5) The subtraction (or difference) of sets A from B is the set of elements that are in B but not in A. B is [\u20133, 5), and A is (-\u221e, -3] U [5, \u221e). Subtracting A from B would leave an open interval (-3, 5), not including -3 and 5. So, option B is also true.</p>\n<p><b>Option C :</b> A \u222a B = R The union of sets A and B is the set of elements that are in A, or B, or both. Here, A U B would cover all real numbers. So, option C is true.</p>\n<p><b>Option D :</b> A - B = (-\u221e, -3) \u222a (5, \u221e) The subtraction (or difference) of set B from A is the set of elements that are in A but not in B. B is [\u20133, 5), and A is (-\u221e, -3] U [5, \u221e). Subtracting B from A would leave (-\u221e, -3) U [5, \u221e), not including -3 and 5. But according to the convention for writing intervals, it should be (-\u221e, -3) U (5, \u221e). So, option D is not true.</p>",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
@@ -1025,7 +1025,7 @@
   "difficulty": "medium",
   "marks": 4.0,
   "negMarks": 1.0,
-  "content": "The function, f(x) = (3x – 7)$x^{2/3}$, x $\\in$ R, is increasing for all x lying in :",
+  "content": "The function, f(x) = (3x \u2013 7)$x^{2/3}$, x $\\in$ R, is increasing for all x lying in :",
   "options": [
    {
     "id": "A",
@@ -1049,7 +1049,7 @@
   ],
   "answer": null,
   "answerSpec": null,
-  "solution": "f(x) = (3x – 7)$x^{2/3}$\n<br><br>f’(x) = $\\left( {3x - 7} \\right){2 \\over {3{x^{1/3}}}} + {x^{{2 \\over 3}}}.3$\n<br><br>= ${{6x - 14 - 9x} \\over {3{x^{1/3}}}}$\n<br><br>= ${{15x - 14} \\over {3{x^{1/3}}}}$\n<br><br>As f(x) increasing so f'(x) > 0\n<br><br>$\\therefore$ ${{15x - 14} \\over {3{x^{1/3}}}}$ > 0\n<img src=\"img/164300cece167ca568ba.webp\">\n<br>$\\therefore$ x $\\in$ $\\left( { - \\infty ,0} \\right) \\cup \\left( {{{14} \\over {15}},\\infty } \\right)$",
+  "solution": "f(x) = (3x \u2013 7)$x^{2/3}$\n<br><br>f\u2019(x) = $\\left( {3x - 7} \\right){2 \\over {3{x^{1/3}}}} + {x^{{2 \\over 3}}}.3$\n<br><br>= ${{6x - 14 - 9x} \\over {3{x^{1/3}}}}$\n<br><br>= ${{15x - 14} \\over {3{x^{1/3}}}}$\n<br><br>As f(x) increasing so f'(x) > 0\n<br><br>$\\therefore$ ${{15x - 14} \\over {3{x^{1/3}}}}$ > 0\n<img src=\"img/164300cece167ca568ba.webp\">\n<br>$\\therefore$ x $\\in$ $\\left( { - \\infty ,0} \\right) \\cup \\left( {{{14} \\over {15}},\\infty } \\right)$",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
@@ -1211,10 +1211,66 @@
   ],
   "answer": null,
   "answerSpec": null,
-  "solution": "Given $y^{2}$ + $log_{e}$ ($cos^{2}$x) = y .....(1)\n<br><br>Put x  = 0, we get\n<br><br>$y^{2}$ + $log_{e}$ (1) = y\n<br><br>$\\Rightarrow$ $y^{2}$ = y\n<br><br>$\\Rightarrow$ y = 0, 1\n<br><br>Differentiating (1) we get\n<br><br>2yy' + ${1 \\over {\\cos x}}\\left( { - \\sin x} \\right)$ = y'\n<br><br>$\\Rightarrow$ 2yy' - 2tanx = y'  ....(2)\n<br><br>From (2) when x = 0, y = 0 then y'(0) = 0\n<br><br>From (2) when x = 0, y = 1 then \n<br><br>2y' = y'\n<br><br>$\\Rightarrow$ y'(0) = 0\n<br><br>Again differentiating (2) we get\n<br><br>2(y')^{2}  + 2yy'' – $2sec^{2}$x = y''\n<br><br>from (2) when x = 0, y = 0, y’(0) = 0 then\n<br><br>y”(0) = -2\n<br><br>Also from (2) when x = 0, y = 1, y’(0) = 0 then\n<br><br>y”(0) = 2\n<br><br>$\\therefore$ |y''(0)| = 2",
+  "solution": "Given $y^{2}$ + $log_{e}$ ($cos^{2}$x) = y .....(1)\n<br><br>Put x  = 0, we get\n<br><br>$y^{2}$ + $log_{e}$ (1) = y\n<br><br>$\\Rightarrow$ $y^{2}$ = y\n<br><br>$\\Rightarrow$ y = 0, 1\n<br><br>Differentiating (1) we get\n<br><br>2yy' + ${1 \\over {\\cos x}}\\left( { - \\sin x} \\right)$ = y'\n<br><br>$\\Rightarrow$ 2yy' - 2tanx = y'  ....(2)\n<br><br>From (2) when x = 0, y = 0 then y'(0) = 0\n<br><br>From (2) when x = 0, y = 1 then \n<br><br>2y' = y'\n<br><br>$\\Rightarrow$ y'(0) = 0\n<br><br>Again differentiating (2) we get\n<br><br>2(y')^{2}  + 2yy'' \u2013 $2sec^{2}$x = y''\n<br><br>from (2) when x = 0, y = 0, y\u2019(0) = 0 then\n<br><br>y\u201d(0) = -2\n<br><br>Also from (2) when x = 0, y = 1, y\u2019(0) = 0 then\n<br><br>y\u201d(0) = 2\n<br><br>$\\therefore$ |y''(0)| = 2",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
   "tags": []
+ },
+ "FXaLJaXBdLHMOgP6Umjgy2xukf0yjac8": {
+  "id": "FXaLJaXBdLHMOgP6Umjgy2xukf0yjac8",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2020-online-3rd-september-morning-slot",
+  "paperTitle": "JEE Main 2020 (Online) 3rd September Morning Slot",
+  "year": 2020,
+  "date": "2020-09-03T03:30:00.000Z",
+  "shift": "1",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Mathematical Reasoning",
+  "chapterId": "mathematical-reasoning",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Logical Connectives",
+  "topicId": "logical-connectives",
+  "concept": "Logical Connectives",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "The proposition p $\\rightarrow$ ~ (p $\\wedge$ ~q) is equivalent to :",
+  "options": [
+   {
+    "id": "A",
+    "text": "($\\sim$p) $\\vee$ q"
+   },
+   {
+    "id": "B",
+    "text": "q"
+   },
+   {
+    "id": "C",
+    "text": "($\\sim$p) $\\wedge$ q"
+   },
+   {
+    "id": "D",
+    "text": "($\\sim$p) $\\vee$ ($\\sim$q)"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>By De Morgan's law, $\\sim(p\\wedge\\sim q)\\equiv\\sim p\\vee q$, so the proposition is</p>\n<p>$p\\rightarrow(\\sim p\\vee q)$</p>\n<p>Using $a\\rightarrow b\\equiv\\sim a\\vee b$:</p>\n<p>$p\\rightarrow(\\sim p\\vee q)\\equiv\\sim p\\vee(\\sim p\\vee q)\\equiv\\sim p\\vee q$</p>\n<p>The other options differ: at $p=F,q=F$ the proposition is true while $q$ and $(\\sim p)\\wedge q$ are false; at $p=T,q=T$ it is true while $(\\sim p)\\vee(\\sim q)$ is false.</p>\n<p>Hence, the correct option is (A).</p>",
+  "images": [],
+  "source": "examside",
+  "sourceUrl": "https://questions.examside.com/past-years/jee/question/the-proposition-p--to---p--wedge--q-is-equival-jee-main-mathematics-mathematical-reasoning-6f02vej72yisghfx",
+  "tags": [],
+  "fillSource": "examside-recovery",
+  "marksSource": "JEE Main strict rule: MCQ +4/-1 (task rule; NTA scheme); answer verified via ExamSide check_answer and its worked explanation"
  }
 }

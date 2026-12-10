@@ -828,7 +828,7 @@
    "kind": "exact",
    "value": 20
   },
-  "solution": "<p>To determine the overall energy of activation for the given complex reaction with rate constants $k_1$, $k_2$, and $k_3$, we start with the expression for the overall rate constant $k$:</p>\n<p>$ k = \\sqrt{\\frac{k_1 k_3}{k_2}} $</p>\n<p>The rate constant can also be expressed in terms of the Arrhenius equation:</p>\n<p>$ A \\cdot e^{-E_a / RT} = \\sqrt{\\frac{A_1 e^{-E_{a_1} / RT} \\cdot A_3 e^{-E_{a_3} / RT}}{A_2 e^{-E_{a_2} / RT}}} $</p>\n<p>By comparing the exponential terms from both sides, we have:</p>\n<p>$ \\frac{E_a}{RT} = \\frac{1}{2} \\left( \\frac{E_{a_1}}{RT} + \\frac{E_{a_3}}{RT} - \\frac{E_{a_2}}{RT} \\right) $</p>\n<p>This simplifies to:</p>\n<p>$ E_a = \\frac{E_{a_1} + E_{a_3} - E_{a_2}}{2} $</p>\n<p>Substituting the given activation energies—$E_{a_1} = 60 \\, \\text{kJ mol}^{-1}$, $E_{a_2} = 30 \\, \\text{kJ mol}^{-1}$, and $E_{a_3} = 10 \\, \\text{kJ mol}^{-1}$:</p>\n<p>$ E_a = \\frac{60 + 10 - 30}{2} = \\frac{40}{2} = 20 \\, \\text{kJ mol}^{-1} $</p>\n<p>Therefore, the overall energy of activation is 20 kJ/mol.</p>",
+  "solution": "<p>To determine the overall energy of activation for the given complex reaction with rate constants $k_1$, $k_2$, and $k_3$, we start with the expression for the overall rate constant $k$:</p>\n<p>$ k = \\sqrt{\\frac{k_1 k_3}{k_2}} $</p>\n<p>The rate constant can also be expressed in terms of the Arrhenius equation:</p>\n<p>$ A \\cdot e^{-E_a / RT} = \\sqrt{\\frac{A_1 e^{-E_{a_1} / RT} \\cdot A_3 e^{-E_{a_3} / RT}}{A_2 e^{-E_{a_2} / RT}}} $</p>\n<p>By comparing the exponential terms from both sides, we have:</p>\n<p>$ \\frac{E_a}{RT} = \\frac{1}{2} \\left( \\frac{E_{a_1}}{RT} + \\frac{E_{a_3}}{RT} - \\frac{E_{a_2}}{RT} \\right) $</p>\n<p>This simplifies to:</p>\n<p>$ E_a = \\frac{E_{a_1} + E_{a_3} - E_{a_2}}{2} $</p>\n<p>Substituting the given activation energies\u2014$E_{a_1} = 60 \\, \\text{kJ mol}^{-1}$, $E_{a_2} = 30 \\, \\text{kJ mol}^{-1}$, and $E_{a_3} = 10 \\, \\text{kJ mol}^{-1}$:</p>\n<p>$ E_a = \\frac{60 + 10 - 30}{2} = \\frac{40}{2} = 20 \\, \\text{kJ mol}^{-1} $</p>\n<p>Therefore, the overall energy of activation is 20 kJ/mol.</p>",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
@@ -1146,7 +1146,7 @@
   ],
   "answer": null,
   "answerSpec": null,
-  "solution": "<p>To determine the strongest reducing agent among the options, we need to consider which species most readily donates electrons (i.e., is most easily oxidized). One standard method is to compare the standard reduction potentials of the corresponding half-reactions. A lower (more negative) standard reduction potential indicates that the reduced species is less stable and more prone to oxidation.</p>\n<p>Here’s the data provided:</p>\n\n<p><p>$\\mathrm{Cr}_2\\mathrm{O}_7^{2-} + 14H^+ + 6e^- \\rightarrow 2\\mathrm{Cr}^{3+} + 7H_2O,\\quad E^\\circ = +1.33\\,V$  </p></p>\n<p><p>$\\mathrm{Cl}_2 + 2e^- \\rightarrow 2\\mathrm{Cl}^-,\\quad E^\\circ = +1.36\\,V$  </p></p>\n<p><p>$\\mathrm{MnO}_4^- + 8H^+ + 5e^- \\rightarrow \\mathrm{Mn}^{2+} + 4H_2O,\\quad E^\\circ = +1.51\\,V$  </p></p>\n<p><p>$\\mathrm{Cr}^{3+} + 3e^- \\rightarrow \\mathrm{Cr},\\quad E^\\circ = -0.74\\,V$  </p></p>\n\n<p>Now, let’s consider the species from the Options:</p>\n\n<p><p><strong>Option A: Cl⁻</strong>  </p>\n<p>The relevant half-reaction is:  </p>\n<p>$\\mathrm{Cl}_2 + 2e^- \\rightarrow 2\\mathrm{Cl}^-,\\quad E^\\circ = +1.36\\,V.$  </p>\n<p>The reduced form here is Cl⁻. Its corresponding oxidation (the reverse reaction) would have an electrode potential of  </p>\n<p>$E^\\circ_{\\text{oxidation}} = -1.36\\,V.$  </p></p>\n<p><p><strong>Option B: MnO₄⁻</strong>  </p>\n<p>In the given half-reaction, MnO₄⁻ acts as the oxidizing agent (it is reduced to Mn²⁺). Therefore, MnO₄⁻ is not a good reducing agent.</p></p>\n<p><p><strong>Option C: Cr (metallic chromium)</strong>  </p>\n<p>The relevant half-reaction is:  </p>\n<p>$\\mathrm{Cr}^{3+} + 3e^- \\rightarrow \\mathrm{Cr},\\quad E^\\circ = -0.74\\,V.$  </p>\n<p>Here, Cr is the reduced species. Reversing this reaction gives:  </p>\n<p>$\\mathrm{Cr} \\rightarrow \\mathrm{Cr}^{3+} + 3e^-,$  </p>\n<p>with an effective oxidation potential of  </p>\n<p>$E^\\circ_{\\text{oxidation}} = +0.74\\,V.$</p></p>\n<p><p><strong>Option D: Mn²⁺</strong>  </p>\n<p>In the MnO₄⁻/Mn²⁺ couple, Mn²⁺ is the reduced form. Its reverse (oxidation) potential would be:  </p>\n<p>$E^\\circ_{\\text{oxidation}} = -1.51\\,V.$  </p></p>\n\n<p>When comparing the oxidation potentials (remember, a higher oxidation potential means the species is more willing to lose electrons), we have:</p>\n\n<p><p>Cl⁻: $E^\\circ_{\\text{ox}} = -1.36\\,V$  </p></p>\n<p><p>Cr: $E^\\circ_{\\text{ox}} = +0.74\\,V$  </p></p>\n<p><p>Mn²⁺: $E^\\circ_{\\text{ox}} = -1.51\\,V$  </p></p>\n\n<p>Among these, metallic Cr stands out because its corresponding reduction half-reaction has the most negative potential ($-0.74\\,V$). This negative value indicates that Cr (in its elemental form) is unstable relative to its oxidized form ($\\mathrm{Cr}^{3+}$) and, therefore, is the most eager to lose electrons. In other words, Cr is the strongest reducing agent.</p>\n<p>Thus, the answer is:</p>\n<p>Option C: $\\mathrm{Cr}$</p>",
+  "solution": "<p>To determine the strongest reducing agent among the options, we need to consider which species most readily donates electrons (i.e., is most easily oxidized). One standard method is to compare the standard reduction potentials of the corresponding half-reactions. A lower (more negative) standard reduction potential indicates that the reduced species is less stable and more prone to oxidation.</p>\n<p>Here\u2019s the data provided:</p>\n\n<p><p>$\\mathrm{Cr}_2\\mathrm{O}_7^{2-} + 14H^+ + 6e^- \\rightarrow 2\\mathrm{Cr}^{3+} + 7H_2O,\\quad E^\\circ = +1.33\\,V$  </p></p>\n<p><p>$\\mathrm{Cl}_2 + 2e^- \\rightarrow 2\\mathrm{Cl}^-,\\quad E^\\circ = +1.36\\,V$  </p></p>\n<p><p>$\\mathrm{MnO}_4^- + 8H^+ + 5e^- \\rightarrow \\mathrm{Mn}^{2+} + 4H_2O,\\quad E^\\circ = +1.51\\,V$  </p></p>\n<p><p>$\\mathrm{Cr}^{3+} + 3e^- \\rightarrow \\mathrm{Cr},\\quad E^\\circ = -0.74\\,V$  </p></p>\n\n<p>Now, let\u2019s consider the species from the Options:</p>\n\n<p><p><strong>Option A: Cl\u207b</strong>  </p>\n<p>The relevant half-reaction is:  </p>\n<p>$\\mathrm{Cl}_2 + 2e^- \\rightarrow 2\\mathrm{Cl}^-,\\quad E^\\circ = +1.36\\,V.$  </p>\n<p>The reduced form here is Cl\u207b. Its corresponding oxidation (the reverse reaction) would have an electrode potential of  </p>\n<p>$E^\\circ_{\\text{oxidation}} = -1.36\\,V.$  </p></p>\n<p><p><strong>Option B: MnO\u2084\u207b</strong>  </p>\n<p>In the given half-reaction, MnO\u2084\u207b acts as the oxidizing agent (it is reduced to Mn\u00b2\u207a). Therefore, MnO\u2084\u207b is not a good reducing agent.</p></p>\n<p><p><strong>Option C: Cr (metallic chromium)</strong>  </p>\n<p>The relevant half-reaction is:  </p>\n<p>$\\mathrm{Cr}^{3+} + 3e^- \\rightarrow \\mathrm{Cr},\\quad E^\\circ = -0.74\\,V.$  </p>\n<p>Here, Cr is the reduced species. Reversing this reaction gives:  </p>\n<p>$\\mathrm{Cr} \\rightarrow \\mathrm{Cr}^{3+} + 3e^-,$  </p>\n<p>with an effective oxidation potential of  </p>\n<p>$E^\\circ_{\\text{oxidation}} = +0.74\\,V.$</p></p>\n<p><p><strong>Option D: Mn\u00b2\u207a</strong>  </p>\n<p>In the MnO\u2084\u207b/Mn\u00b2\u207a couple, Mn\u00b2\u207a is the reduced form. Its reverse (oxidation) potential would be:  </p>\n<p>$E^\\circ_{\\text{oxidation}} = -1.51\\,V.$  </p></p>\n\n<p>When comparing the oxidation potentials (remember, a higher oxidation potential means the species is more willing to lose electrons), we have:</p>\n\n<p><p>Cl\u207b: $E^\\circ_{\\text{ox}} = -1.36\\,V$  </p></p>\n<p><p>Cr: $E^\\circ_{\\text{ox}} = +0.74\\,V$  </p></p>\n<p><p>Mn\u00b2\u207a: $E^\\circ_{\\text{ox}} = -1.51\\,V$  </p></p>\n\n<p>Among these, metallic Cr stands out because its corresponding reduction half-reaction has the most negative potential ($-0.74\\,V$). This negative value indicates that Cr (in its elemental form) is unstable relative to its oxidized form ($\\mathrm{Cr}^{3+}$) and, therefore, is the most eager to lose electrons. In other words, Cr is the strongest reducing agent.</p>\n<p>Thus, the answer is:</p>\n<p>Option C: $\\mathrm{Cr}$</p>",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
@@ -1251,5 +1251,61 @@
   "tags": [],
   "fillSource": "spidr-raw-recovery",
   "fillNote": "excluded by original converter damage/image gate; stem flag was a false positive (see GAP-AUDIT)"
+ },
+ "m6v43dqc": {
+  "id": "m6v43dqc",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2025-online-24th-january-evening-shift",
+  "paperTitle": "JEE Main 2025 (Online) 24th January Evening Shift",
+  "year": 2025,
+  "date": "2025-01-24T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "chemistry",
+  "chapter": "Haloalkanes and Haloarenes",
+  "chapterId": "haloalkanes-and-haloarenes",
+  "chapterGroup": "organic-chemistry",
+  "unit": "Organic Chemistry",
+  "topic": "Haloalkanes",
+  "topicId": "haloalkanes",
+  "concept": "Haloalkanes",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>The structure of the major product formed in the following reaction is :</p>\n<p><img src=\"img/21153f6281857fbae1b7.webp\"></p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "<img src=\"img/afe386db4fc4cb2fb4c2.webp\">"
+   },
+   {
+    "id": "B",
+    "text": "<img src=\"img/52533e5f4b3c50f48706.webp\">"
+   },
+   {
+    "id": "C",
+    "text": "<img src=\"img/9b8e22cc34f648983d22.webp\">"
+   },
+   {
+    "id": "D",
+    "text": "<img src=\"img/2102370eefac24da409f.webp\">"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Silver cyanide is largely covalent, so only the lone pair on nitrogen is available for attack, and an alkyl halide gives the isocyanide:</p>\n<p>$R-Cl+AgCNR-NC+AgCl$</p>\n<p>The only $sp^{3}$ carbon-halogen bond in the substrate is the benzylic $C-Cl$ of the $-CH_{2}Cl$ group, which is replaced to give $-CH_{2}NC$.</p>\n<p>The $C-I$ and $C-Br$ bonds are on the benzene ring, where the $sp^{2}$ carbon and partial double-bond character from resonance make aryl halides inert to nucleophilic substitution; iodine stays on the ring even though $I^{-}$ is the better leaving group in alkyl halides.</p>\n<p>Hence, the correct option is (B).</p>",
+  "images": [],
+  "source": "examside",
+  "sourceUrl": "https://questions.examside.com/past-years/jee/question/pthe-structure-of-the-major-product-formed-in-the-followin-jee-main-chemistry-some-basic-concepts-of-chemistry-wsgd52p59hu7pqul",
+  "tags": [],
+  "fillSource": "examside-recovery",
+  "marksSource": "JEE Main strict rule: MCQ +4/-1 (task rule; NTA scheme); answer verified via ExamSide check_answer and its worked explanation"
  }
 }

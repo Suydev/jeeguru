@@ -85,7 +85,7 @@
    "kind": "exact",
    "value": 14
   },
-  "solution": "First A.P. is 3, 7, 11, 15, 19, 23, ..... 407\n<br><br>$d_{1}$ = 4\n<br><br>Second A.P. is 2, 9, 16, 23, ..... 709\n<br><br>$d_{2}$ = 7\n<br><br>First common term = 23\n<br><br>Common difference of new A.P using the common terms of the two given A.P's is d = L.C.M. (4, 7) = 28\n<br><br>Last term $\\le$ 407\n<br><br>$\\Rightarrow$  23 + (n – 1) (28) $\\le$ 407\n<br><br>$\\Rightarrow$ n $\\le$ 14.7\n<br><br>$\\therefore$ n = 14",
+  "solution": "First A.P. is 3, 7, 11, 15, 19, 23, ..... 407\n<br><br>$d_{1}$ = 4\n<br><br>Second A.P. is 2, 9, 16, 23, ..... 709\n<br><br>$d_{2}$ = 7\n<br><br>First common term = 23\n<br><br>Common difference of new A.P using the common terms of the two given A.P's is d = L.C.M. (4, 7) = 28\n<br><br>Last term $\\le$ 407\n<br><br>$\\Rightarrow$  23 + (n \u2013 1) (28) $\\le$ 407\n<br><br>$\\Rightarrow$ n $\\le$ 14.7\n<br><br>$\\therefore$ n = 14",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
@@ -193,7 +193,7 @@
   ],
   "answer": null,
   "answerSpec": null,
-  "solution": "$T_{r + 1}$ = ^{16}$C_{r}$${\\left( {{x \\over {\\cos \\theta }}} \\right)^{16 - r}}{\\left( {{1 \\over {x\\sin \\theta }}} \\right)^r}$\n<br><br>= ^{16}$C_{r}$${\\left( x \\right)^{16 - 2r}} \\times {1 \\over {{{\\left( {\\cos \\theta } \\right)}^{16 - r}}{{\\left( {\\sin \\theta } \\right)}^r}}}$\n<br><br>term is independent of x when\n<br><br>$\\therefore$ 16 – 2r = 0\n<br><br>$\\Rightarrow$ r = 8\n<br><br>$T_{9}$ = ^{16}$C_{8}$ $\\times$ ${1 \\over {{{\\cos }^8}\\theta {{\\sin }^8}\\theta }}$\n<br><br>= ^{16}$C_{8}$ $\\times$ ${{{2^8}} \\over {{{\\left( {\\sin 2\\theta } \\right)}^8}}}$\n<br><br>If $\\theta  \\in \\left[ {{\\pi  \\over 8},{\\pi  \\over 4}} \\right]$ then $2\\theta  \\in \\left[ {{\\pi  \\over 4},{\\pi  \\over 2}} \\right]$\n<br><br>In the range $\\left[ {{\\pi  \\over 4},{\\pi  \\over 2}} \\right]$, sin 2$\\theta$ is increasing. \n<br><br>And value of $T_{9}$ is least when sin 2$\\theta$ is maximum.\n<br><br>And sin 2$\\theta$ is maximum in the range $\\left[ {{\\pi  \\over 4},{\\pi  \\over 2}} \\right]$ <br>when 2$\\theta$ = ${{\\pi  \\over 2}}$\n<br><br>$\\therefore$ ${l_1}$ = ^{16}$C_{8}$ $\\times$ $2^{8}$\n\n<br><br>AgainIf $\\theta  \\in \\left[ {{\\pi  \\over {16}},{\\pi  \\over 8}} \\right]$ then $2\\theta  \\in \\left[ {{\\pi  \\over 8},{\\pi  \\over 4}} \\right]$\n<br><br>In the range $\\left[ {{\\pi  \\over 8},{\\pi  \\over 4}} \\right]$, sin 2$\\theta$ is increasing. \n<br><br>And value of $T_{9}$ is least when sin 2$\\theta$ is maximum.\n<br><br>And sin 2$\\theta$ is maximum in the range $\\left[ {{\\pi  \\over 8},{\\pi  \\over 4}} \\right]$ <br>when 2$\\theta$ = ${{\\pi  \\over 4}}$\n<br><br>$\\therefore$ ${l_2}$ = ^{16}$C_{8}$ $\\times$ ${{{2^8}} \\over {{{\\left( {{1 \\over {\\sqrt 2 }}} \\right)}^8}}}$\n<br><br> = ^{16}$C_{8}$ $\\times$ ${{2^8}{2^4}}$\n<br><br>$\\therefore$ ${{{l_2}} \\over {{l_1}}}$ = ${{{2^4}} \\over 1}$ = ${{16} \\over 1}$",
+  "solution": "$T_{r + 1}$ = ^{16}$C_{r}$${\\left( {{x \\over {\\cos \\theta }}} \\right)^{16 - r}}{\\left( {{1 \\over {x\\sin \\theta }}} \\right)^r}$\n<br><br>= ^{16}$C_{r}$${\\left( x \\right)^{16 - 2r}} \\times {1 \\over {{{\\left( {\\cos \\theta } \\right)}^{16 - r}}{{\\left( {\\sin \\theta } \\right)}^r}}}$\n<br><br>term is independent of x when\n<br><br>$\\therefore$ 16 \u2013 2r = 0\n<br><br>$\\Rightarrow$ r = 8\n<br><br>$T_{9}$ = ^{16}$C_{8}$ $\\times$ ${1 \\over {{{\\cos }^8}\\theta {{\\sin }^8}\\theta }}$\n<br><br>= ^{16}$C_{8}$ $\\times$ ${{{2^8}} \\over {{{\\left( {\\sin 2\\theta } \\right)}^8}}}$\n<br><br>If $\\theta  \\in \\left[ {{\\pi  \\over 8},{\\pi  \\over 4}} \\right]$ then $2\\theta  \\in \\left[ {{\\pi  \\over 4},{\\pi  \\over 2}} \\right]$\n<br><br>In the range $\\left[ {{\\pi  \\over 4},{\\pi  \\over 2}} \\right]$, sin 2$\\theta$ is increasing. \n<br><br>And value of $T_{9}$ is least when sin 2$\\theta$ is maximum.\n<br><br>And sin 2$\\theta$ is maximum in the range $\\left[ {{\\pi  \\over 4},{\\pi  \\over 2}} \\right]$ <br>when 2$\\theta$ = ${{\\pi  \\over 2}}$\n<br><br>$\\therefore$ ${l_1}$ = ^{16}$C_{8}$ $\\times$ $2^{8}$\n\n<br><br>AgainIf $\\theta  \\in \\left[ {{\\pi  \\over {16}},{\\pi  \\over 8}} \\right]$ then $2\\theta  \\in \\left[ {{\\pi  \\over 8},{\\pi  \\over 4}} \\right]$\n<br><br>In the range $\\left[ {{\\pi  \\over 8},{\\pi  \\over 4}} \\right]$, sin 2$\\theta$ is increasing. \n<br><br>And value of $T_{9}$ is least when sin 2$\\theta$ is maximum.\n<br><br>And sin 2$\\theta$ is maximum in the range $\\left[ {{\\pi  \\over 8},{\\pi  \\over 4}} \\right]$ <br>when 2$\\theta$ = ${{\\pi  \\over 4}}$\n<br><br>$\\therefore$ ${l_2}$ = ^{16}$C_{8}$ $\\times$ ${{{2^8}} \\over {{{\\left( {{1 \\over {\\sqrt 2 }}} \\right)}^8}}}$\n<br><br> = ^{16}$C_{8}$ $\\times$ ${{2^8}{2^4}}$\n<br><br>$\\therefore$ ${{{l_2}} \\over {{l_1}}}$ = ${{{2^4}} \\over 1}$ = ${{16} \\over 1}$",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
@@ -265,11 +265,11 @@
   "options": [
    {
     "id": "A",
-    "text": "2x – y – 24 = 0"
+    "text": "2x \u2013 y \u2013 24 = 0"
    },
    {
     "id": "B",
-    "text": "x – 2y + 8 = 0"
+    "text": "x \u2013 2y + 8 = 0"
    },
    {
     "id": "C",
@@ -277,7 +277,7 @@
    },
    {
     "id": "D",
-    "text": "2x + y – 24 = 0"
+    "text": "2x + y \u2013 24 = 0"
    }
   ],
   "correct": [
@@ -285,7 +285,7 @@
   ],
   "answer": null,
   "answerSpec": null,
-  "solution": "Given parabola $y^{2}$  = 8x\n<br><br> $\\therefore$ a = 2\n<br><br>Let one end of focal chord is A($at^{2}$ , 2at) = $\\left( {{1 \\over 2}, - 2} \\right)$\n<br><br>$\\therefore$ 2at = -2\n<br><br>$\\Rightarrow$ t = $- {1 \\over 2}$\n<br><br>Other end of focal chord will be B$\\left( {{a \\over {{t^2}}}, - {{2a} \\over t}} \\right)$ $\\equiv$ (8, 8)\n<br><br>$\\therefore$ Equation of tangent at B is\n<br><br>8y = 4(x + 8) \n<br><br>$\\Rightarrow$ x – 2y + 8 = 0",
+  "solution": "Given parabola $y^{2}$  = 8x\n<br><br> $\\therefore$ a = 2\n<br><br>Let one end of focal chord is A($at^{2}$ , 2at) = $\\left( {{1 \\over 2}, - 2} \\right)$\n<br><br>$\\therefore$ 2at = -2\n<br><br>$\\Rightarrow$ t = $- {1 \\over 2}$\n<br><br>Other end of focal chord will be B$\\left( {{a \\over {{t^2}}}, - {{2a} \\over t}} \\right)$ $\\equiv$ (8, 8)\n<br><br>$\\therefore$ Equation of tangent at B is\n<br><br>8y = 4(x + 8) \n<br><br>$\\Rightarrow$ x \u2013 2y + 8 = 0",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
@@ -315,7 +315,7 @@
   "difficulty": "medium",
   "marks": 4.0,
   "negMarks": 1.0,
-  "content": "The following system of linear equations<br> 7x + 6y – 2z = 0<br> 3x + 4y + 2z = 0<br> x – 2y – 6z = 0, has",
+  "content": "The following system of linear equations<br> 7x + 6y \u2013 2z = 0<br> 3x + 4y + 2z = 0<br> x \u2013 2y \u2013 6z = 0, has",
   "options": [
    {
     "id": "A",
@@ -339,7 +339,7 @@
   ],
   "answer": null,
   "answerSpec": null,
-  "solution": "Given\n<br>7x + 6y – 2z = 0 .......(1)<br> 3x + 4y + 2z = 0 ......(2)<br> x – 2y – 6z = 0 .......(3)\n<br><br>$\\Delta$ = $\\left| {\\matrix{    7 & 6 & { - 2}  \\cr     3 & 4 & 2  \\cr     1 & { - 2} & { - 6}  \\cr   } } \\right|$\n<br><br>=  7(–24 + 4) – 6(–18 – 2) – 2(–6 – 4) = 0\n<br><br>$\\therefore$ $\\Delta$ = 0\n<br><br>The system of equation has infinite non-trival solution.\n<br><br>Also adding equation (1) and 3$\\times$(3), we get\n<br><br>10x = 20z\n<br><br>$\\Rightarrow$ x = 2z",
+  "solution": "Given\n<br>7x + 6y \u2013 2z = 0 .......(1)<br> 3x + 4y + 2z = 0 ......(2)<br> x \u2013 2y \u2013 6z = 0 .......(3)\n<br><br>$\\Delta$ = $\\left| {\\matrix{    7 & 6 & { - 2}  \\cr     3 & 4 & 2  \\cr     1 & { - 2} & { - 6}  \\cr   } } \\right|$\n<br><br>=  7(\u201324 + 4) \u2013 6(\u201318 \u2013 2) \u2013 2(\u20136 \u2013 4) = 0\n<br><br>$\\therefore$ $\\Delta$ = 0\n<br><br>The system of equation has infinite non-trival solution.\n<br><br>Also adding equation (1) and 3$\\times$(3), we get\n<br><br>10x = 20z\n<br><br>$\\Rightarrow$ x = 2z",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
@@ -369,7 +369,7 @@
   "difficulty": "medium",
   "marks": 4.0,
   "negMarks": 0.0,
-  "content": "If the distance between the plane, 23x – 10y – 2z + 48 = 0 and the plane<br><br> containing the lines ${{x + 1} \\over 2} = {{y - 3} \\over 4} = {{z + 1} \\over 3}$<br><br> and ${{x + 3} \\over 2} = {{y + 2} \\over 6} = {{z - 1} \\over \\lambda }\\left( {\\lambda  \\in R} \\right)$<br><br> is equal to ${k \\over {\\sqrt {633} }}$, then k is equal to ______.",
+  "content": "If the distance between the plane, 23x \u2013 10y \u2013 2z + 48 = 0 and the plane<br><br> containing the lines ${{x + 1} \\over 2} = {{y - 3} \\over 4} = {{z + 1} \\over 3}$<br><br> and ${{x + 3} \\over 2} = {{y + 2} \\over 6} = {{z - 1} \\over \\lambda }\\left( {\\lambda  \\in R} \\right)$<br><br> is equal to ${k \\over {\\sqrt {633} }}$, then k is equal to ______.",
   "options": [],
   "correct": [],
   "answer": "3",
@@ -377,7 +377,7 @@
    "kind": "exact",
    "value": 3
   },
-  "solution": "Required distance = perpendicular distance of plane 23x – 10y – 2z + 48 = 0 either from (–1, 3, –1) or (–3, –2, 1)\n<br><br>$\\Rightarrow$ $\\left| {{{ - 23 - 30 + 2 + 48} \\over {\\sqrt {{{\\left( {23} \\right)}^2} + {{\\left( {10} \\right)}^2} + {{\\left( 2 \\right)}^2}} }}} \\right|$ = ${k \\over {\\sqrt {633} }}$\n<br><br>$\\Rightarrow$ $\\left| {{3 \\over {\\sqrt {633} }}} \\right|$ = ${k \\over {\\sqrt {633} }}$\n<br><br>$\\Rightarrow$ k = 3",
+  "solution": "Required distance = perpendicular distance of plane 23x \u2013 10y \u2013 2z + 48 = 0 either from (\u20131, 3, \u20131) or (\u20133, \u20132, 1)\n<br><br>$\\Rightarrow$ $\\left| {{{ - 23 - 30 + 2 + 48} \\over {\\sqrt {{{\\left( {23} \\right)}^2} + {{\\left( {10} \\right)}^2} + {{\\left( 2 \\right)}^2}} }}} \\right|$ = ${k \\over {\\sqrt {633} }}$\n<br><br>$\\Rightarrow$ $\\left| {{3 \\over {\\sqrt {633} }}} \\right|$ = ${k \\over {\\sqrt {633} }}$\n<br><br>$\\Rightarrow$ k = 3",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
@@ -553,7 +553,7 @@
   "difficulty": "medium",
   "marks": 4.0,
   "negMarks": 0.0,
-  "content": "If the curves, $x^{2}$ – 6x + $y^{2}$ + 8 = 0 and\n<br>$x^{2}$ – 8y + $y^{2}$ + 16 – k = 0, (k > 0) touch each other at a point, then the largest value of k is ______.",
+  "content": "If the curves, $x^{2}$ \u2013 6x + $y^{2}$ + 8 = 0 and\n<br>$x^{2}$ \u2013 8y + $y^{2}$ + 16 \u2013 k = 0, (k > 0) touch each other at a point, then the largest value of k is ______.",
   "options": [],
   "correct": [],
   "answer": "36",
@@ -561,7 +561,7 @@
    "kind": "exact",
    "value": 36
   },
-  "solution": "$C_{1}$ : $x^{2}$ + $y^{2}$ – 6x +  + 8 = 0\n<br><br>$C_{1}$(3, 0) and $r_{1}$ = 1\n<br><br>$C_{2}$ : $x^{2}$ + $y^{2}$ – 8y + 16 – k = 0\n<br><br>$C_{2}$(0, 4) and $r_{2}$ = $\\sqrt k$\n<br><br>Two circles touch each other\n<br><br>$\\therefore$  $C_{1}C_{2}$ = | $r_{1}$ $\\pm$ $r_{2}$ |\n<br><br>$\\Rightarrow$ 5 = | 1 $\\pm$ $\\sqrt k$ |\n<br><br>$\\therefore$ 1 + $\\sqrt k$ = 5 or $\\sqrt k$ - 1 = 5\n<br><br>$\\Rightarrow$ k = 16 or k = 36\n<br><br>So largest value of k = 36.",
+  "solution": "$C_{1}$ : $x^{2}$ + $y^{2}$ \u2013 6x +  + 8 = 0\n<br><br>$C_{1}$(3, 0) and $r_{1}$ = 1\n<br><br>$C_{2}$ : $x^{2}$ + $y^{2}$ \u2013 8y + 16 \u2013 k = 0\n<br><br>$C_{2}$(0, 4) and $r_{2}$ = $\\sqrt k$\n<br><br>Two circles touch each other\n<br><br>$\\therefore$  $C_{1}C_{2}$ = | $r_{1}$ $\\pm$ $r_{2}$ |\n<br><br>$\\Rightarrow$ 5 = | 1 $\\pm$ $\\sqrt k$ |\n<br><br>$\\therefore$ 1 + $\\sqrt k$ = 5 or $\\sqrt k$ - 1 = 5\n<br><br>$\\Rightarrow$ k = 16 or k = 36\n<br><br>So largest value of k = 36.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
@@ -591,7 +591,7 @@
   "difficulty": "medium",
   "marks": 4.0,
   "negMarks": 1.0,
-  "content": "Let a function ƒ : [0, 5] $\\to$ R be continuous, ƒ(1) = 3 and F be defined as :<br><br> $F(x) = \\int\\limits_1^x {{t^2}g(t)dt}$ , where $g(t) = \\int\\limits_1^t {f(u)du}$ <br><br>Then for the function F, the point x = 1 is :",
+  "content": "Let a function \u0192 : [0, 5] $\\to$ R be continuous, \u0192(1) = 3 and F be defined as :<br><br> $F(x) = \\int\\limits_1^x {{t^2}g(t)dt}$ , where $g(t) = \\int\\limits_1^t {f(u)du}$ <br><br>Then for the function F, the point x = 1 is :",
   "options": [
    {
     "id": "A",
@@ -645,7 +645,7 @@
   "difficulty": "medium",
   "marks": 4.0,
   "negMarks": 1.0,
-  "content": "Let a, b $\\in$ R, a $\\ne$ 0 be such that the equation, $ax^{2}$ – 2bx + 5 = 0 has a repeated root $\\alpha$, which is also a root of the equation, $x^{2}$ – 2bx – 10 = 0. If $\\beta$ is the other root of this equation, then $\\alpha$^{2} + $\\beta$^{2} is equal to :",
+  "content": "Let a, b $\\in$ R, a $\\ne$ 0 be such that the equation, $ax^{2}$ \u2013 2bx + 5 = 0 has a repeated root $\\alpha$, which is also a root of the equation, $x^{2}$ \u2013 2bx \u2013 10 = 0. If $\\beta$ is the other root of this equation, then $\\alpha$^{2} + $\\beta$^{2} is equal to :",
   "options": [
    {
     "id": "A",
@@ -669,7 +669,7 @@
   ],
   "answer": null,
   "answerSpec": null,
-  "solution": "Roots of equation $ax^{2}$ – 2bx + 5 = 0 are $\\alpha$, $\\alpha$.\n<br><br>$\\therefore$ $\\alpha$ + $\\alpha$ = ${{2b} \\over a}$\n<br><br>$\\Rightarrow$ 2$\\alpha$ = ${{2b} \\over a}$\n<br><br>$\\Rightarrow$ $\\alpha$ = ${{b} \\over a}$ ....(1)\n<br><br>and $\\alpha$^{2} = ${5 \\over a}$ ....(2)\n<br><br>From (1) and (2), we get\n<br><br>${{{b^2}} \\over {{a^2}}} = {5 \\over a}$\n<br><br>$\\Rightarrow$ $b^{2}$ = 5a\n<br><br>$\\alpha$, $\\beta$ are the roots  of equation $x^{2}$ – 2bx – 10 = 0\n<br><br>$\\therefore$ $\\alpha$ + $\\beta$ = 2b\n<br><br>and $\\alpha$$\\beta$ = -10\n<br><br>As $\\alpha$ is a root of the equation $x^{2}$ – 2bx – 10 = 0.\n<br><br>$\\therefore$ $\\alpha$^{2} - 2b$\\alpha$ - 10 = 0\n<br><br>$\\Rightarrow$ ${{{b^2}} \\over {{a^2}}} - {{2{b^2}} \\over a} - 10 = 0$\n<br><br>$\\Rightarrow$ ${{5a} \\over {{a^2}}} - {{10a} \\over a} - 10 = 0$\n<br><br>$\\Rightarrow$ ${5 \\over a} - 10 - 10 = 0$\n<br><br>$\\Rightarrow$ $a$ = ${1 \\over 4}$\n<br><br>$\\Rightarrow$ ${\\alpha ^2}$ = 20\n<br><br>$\\alpha$$\\beta$ = -10\n<br><br>$\\Rightarrow$${\\beta ^2}$ = 5\n<br><br>$\\therefore$ ${\\alpha ^2} + {\\beta ^2}$ = 20 + 5 = 25",
+  "solution": "Roots of equation $ax^{2}$ \u2013 2bx + 5 = 0 are $\\alpha$, $\\alpha$.\n<br><br>$\\therefore$ $\\alpha$ + $\\alpha$ = ${{2b} \\over a}$\n<br><br>$\\Rightarrow$ 2$\\alpha$ = ${{2b} \\over a}$\n<br><br>$\\Rightarrow$ $\\alpha$ = ${{b} \\over a}$ ....(1)\n<br><br>and $\\alpha$^{2} = ${5 \\over a}$ ....(2)\n<br><br>From (1) and (2), we get\n<br><br>${{{b^2}} \\over {{a^2}}} = {5 \\over a}$\n<br><br>$\\Rightarrow$ $b^{2}$ = 5a\n<br><br>$\\alpha$, $\\beta$ are the roots  of equation $x^{2}$ \u2013 2bx \u2013 10 = 0\n<br><br>$\\therefore$ $\\alpha$ + $\\beta$ = 2b\n<br><br>and $\\alpha$$\\beta$ = -10\n<br><br>As $\\alpha$ is a root of the equation $x^{2}$ \u2013 2bx \u2013 10 = 0.\n<br><br>$\\therefore$ $\\alpha$^{2} - 2b$\\alpha$ - 10 = 0\n<br><br>$\\Rightarrow$ ${{{b^2}} \\over {{a^2}}} - {{2{b^2}} \\over a} - 10 = 0$\n<br><br>$\\Rightarrow$ ${{5a} \\over {{a^2}}} - {{10a} \\over a} - 10 = 0$\n<br><br>$\\Rightarrow$ ${5 \\over a} - 10 - 10 = 0$\n<br><br>$\\Rightarrow$ $a$ = ${1 \\over 4}$\n<br><br>$\\Rightarrow$ ${\\alpha ^2}$ = 20\n<br><br>$\\alpha$$\\beta$ = -10\n<br><br>$\\Rightarrow$${\\beta ^2}$ = 5\n<br><br>$\\therefore$ ${\\alpha ^2} + {\\beta ^2}$ = 20 + 5 = 25",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
@@ -699,7 +699,7 @@
   "difficulty": "medium",
   "marks": 4.0,
   "negMarks": 1.0,
-  "content": "Given : $f(x) = \\left\\{ {\\matrix{    {x\\,\\,\\,\\,\\,,} & {0 \\le x < {1 \\over 2}}  \\cr     {{1 \\over 2}\\,\\,\\,\\,,} & {x = {1 \\over 2}}  \\cr     {1 - x\\,\\,\\,,} & {{1 \\over 2} < x \\le 1}  \\cr   } } \\right.$<br><br> and $g(x) = \\left( {x - {1 \\over 2}} \\right)^2,x \\in R$ <br><br>Then the area (in sq. units) of the region bounded by the curves, y = ƒ(x) and y = g(x) between the lines, 2x = 1 and 2x = $\\sqrt 3$, is :",
+  "content": "Given : $f(x) = \\left\\{ {\\matrix{    {x\\,\\,\\,\\,\\,,} & {0 \\le x < {1 \\over 2}}  \\cr     {{1 \\over 2}\\,\\,\\,\\,,} & {x = {1 \\over 2}}  \\cr     {1 - x\\,\\,\\,,} & {{1 \\over 2} < x \\le 1}  \\cr   } } \\right.$<br><br> and $g(x) = \\left( {x - {1 \\over 2}} \\right)^2,x \\in R$ <br><br>Then the area (in sq. units) of the region bounded by the curves, y = \u0192(x) and y = g(x) between the lines, 2x = 1 and 2x = $\\sqrt 3$, is :",
   "options": [
    {
     "id": "A",
@@ -723,7 +723,7 @@
   ],
   "answer": null,
   "answerSpec": null,
-  "solution": "<img src=\"img/081ecdca17100737b436.webp\">\n<br><br>Required area = Area of trepezium ABCD – Area of parabola between x = ${1 \\over 2}$ and x = ${{\\sqrt 3 } \\over 2}$\n<br><br>= Area of trepezium ABCD - $\\int\\limits_{{1 \\over 2}}^{{{\\sqrt 3 } \\over 2}} {{{\\left( {x - {1 \\over 2}} \\right)}^2}dx}$\n<br><br>= ${1 \\over 2}\\left( {{{\\sqrt 3 } \\over 2} - {1 \\over 2}} \\right)\\left( {{1 \\over 2} + 1 - {{\\sqrt 3 } \\over 2}} \\right)$ - ${1 \\over 3}\\left[ {{{\\left( {x - {1 \\over 2}} \\right)}^3}} \\right]_{{1 \\over 2}}^{{{\\sqrt 3 } \\over 2}}$\n<br><br>= ${1 \\over 2}\\left( {{{\\sqrt 3  - 1} \\over 2}} \\right)\\left( {{{3 - \\sqrt 3 } \\over 2}} \\right)$ $- {1 \\over 3}\\left[ {{{\\left( {{{\\sqrt 3  - 1} \\over 2}} \\right)}^3} - 0} \\right]$\n<br><br>= ${{\\sqrt 3 } \\over 4} - {1 \\over 3}$",
+  "solution": "<img src=\"img/081ecdca17100737b436.webp\">\n<br><br>Required area = Area of trepezium ABCD \u2013 Area of parabola between x = ${1 \\over 2}$ and x = ${{\\sqrt 3 } \\over 2}$\n<br><br>= Area of trepezium ABCD - $\\int\\limits_{{1 \\over 2}}^{{{\\sqrt 3 } \\over 2}} {{{\\left( {x - {1 \\over 2}} \\right)}^2}dx}$\n<br><br>= ${1 \\over 2}\\left( {{{\\sqrt 3 } \\over 2} - {1 \\over 2}} \\right)\\left( {{1 \\over 2} + 1 - {{\\sqrt 3 } \\over 2}} \\right)$ - ${1 \\over 3}\\left[ {{{\\left( {x - {1 \\over 2}} \\right)}^3}} \\right]_{{1 \\over 2}}^{{{\\sqrt 3 } \\over 2}}$\n<br><br>= ${1 \\over 2}\\left( {{{\\sqrt 3  - 1} \\over 2}} \\right)\\left( {{{3 - \\sqrt 3 } \\over 2}} \\right)$ $- {1 \\over 3}\\left[ {{{\\left( {{{\\sqrt 3  - 1} \\over 2}} \\right)}^3} - 0} \\right]$\n<br><br>= ${{\\sqrt 3 } \\over 4} - {1 \\over 3}$",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
@@ -753,23 +753,23 @@
   "difficulty": "medium",
   "marks": 4.0,
   "negMarks": 1.0,
-  "content": "If A = {x $\\in$ R : |x| < 2} and B = {x $\\in$ R : |x – 2| $\\ge$ 3}; then :",
+  "content": "If A = {x $\\in$ R : |x| < 2} and B = {x $\\in$ R : |x \u2013 2| $\\ge$ 3}; then :",
   "options": [
    {
     "id": "A",
-    "text": "A – B = [–1, 2)"
+    "text": "A \u2013 B = [\u20131, 2)"
    },
    {
     "id": "B",
-    "text": "A $\\cup$ B = R – (2, 5)"
+    "text": "A $\\cup$ B = R \u2013 (2, 5)"
    },
    {
     "id": "C",
-    "text": "A $\\cap$ B = (–2, –1)"
+    "text": "A $\\cap$ B = (\u20132, \u20131)"
    },
    {
     "id": "D",
-    "text": "B – A = R – (–2, 5)"
+    "text": "B \u2013 A = R \u2013 (\u20132, 5)"
    }
   ],
   "correct": [
@@ -777,7 +777,7 @@
   ],
   "answer": null,
   "answerSpec": null,
-  "solution": "A : x $\\in$ (–2, 2); \n<br><br>B : x $\\in$ (–$\\infty$, –1] $\\cup$ [5, $\\infty$)\n<br><br>$\\Rightarrow$ B – A = R – (–2, 5)\n<br><br><img src=\"img/384f7680037a9d04cf27.webp\">",
+  "solution": "A : x $\\in$ (\u20132, 2); \n<br><br>B : x $\\in$ (\u2013$\\infty$, \u20131] $\\cup$ [5, $\\infty$)\n<br><br>$\\Rightarrow$ B \u2013 A = R \u2013 (\u20132, 5)\n<br><br><img src=\"img/384f7680037a9d04cf27.webp\">",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
@@ -871,7 +871,7 @@
    },
    {
     "id": "B",
-    "text": "y(1 – x) = 1"
+    "text": "y(1 \u2013 x) = 1"
    },
    {
     "id": "C",
@@ -879,7 +879,7 @@
    },
    {
     "id": "D",
-    "text": "x(1 – y) = 1"
+    "text": "x(1 \u2013 y) = 1"
    }
   ],
   "correct": [
@@ -887,7 +887,7 @@
   ],
   "answer": null,
   "answerSpec": null,
-  "solution": "$x = \\sum\\limits_{n = 0}^\\infty  {{{\\left( { - 1} \\right)}^n}{{\\tan }^{2n}}\\theta }$\n<br><br>= 1 – $tan^{2}$$\\theta$ + $tan^{2}$ 4$\\theta$ + ...\n<br><br>= ${1 \\over {1 + {{\\tan }^2}\\theta }}$ = $cos^{2}$ $\\theta$ ....(1)\n<br><br>$y = \\sum\\limits_{n = 0}^\\infty  {{{\\cos }^{2n}}\\theta }$\n<br><br>=  1 + $cos^{2}$ $\\theta$ + $cos^{4}$ $\\theta$ + $cos^{6}$ $\\theta$ + ....\n<br><br>= ${1 \\over {1 - {{\\cos }^2}\\theta }}$ = ${1 \\over {{{\\sin }^2}\\theta }}$\n<br><br>$\\Rightarrow$ $sin^{2}$ $\\theta$ = ${1 \\over y}$ ...(2)\n<br><br>Adding (1) and (2), we get, \n<br><br>x + ${1 \\over y}$ = $sin^{2}$ $\\theta$ + $cos^{2}$ $\\theta$\n<br><br>$\\Rightarrow$ x + ${1 \\over y}$ = 1\n<br><br>$\\Rightarrow$ y(1 – x) = 1",
+  "solution": "$x = \\sum\\limits_{n = 0}^\\infty  {{{\\left( { - 1} \\right)}^n}{{\\tan }^{2n}}\\theta }$\n<br><br>= 1 \u2013 $tan^{2}$$\\theta$ + $tan^{2}$ 4$\\theta$ + ...\n<br><br>= ${1 \\over {1 + {{\\tan }^2}\\theta }}$ = $cos^{2}$ $\\theta$ ....(1)\n<br><br>$y = \\sum\\limits_{n = 0}^\\infty  {{{\\cos }^{2n}}\\theta }$\n<br><br>=  1 + $cos^{2}$ $\\theta$ + $cos^{4}$ $\\theta$ + $cos^{6}$ $\\theta$ + ....\n<br><br>= ${1 \\over {1 - {{\\cos }^2}\\theta }}$ = ${1 \\over {{{\\sin }^2}\\theta }}$\n<br><br>$\\Rightarrow$ $sin^{2}$ $\\theta$ = ${1 \\over y}$ ...(2)\n<br><br>Adding (1) and (2), we get, \n<br><br>x + ${1 \\over y}$ = $sin^{2}$ $\\theta$ + $cos^{2}$ $\\theta$\n<br><br>$\\Rightarrow$ x + ${1 \\over y}$ = 1\n<br><br>$\\Rightarrow$ y(1 \u2013 x) = 1",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
@@ -995,7 +995,7 @@
   ],
   "answer": null,
   "answerSpec": null,
-  "solution": "$\\sum\\limits_{i = 1}^5 {P(X)}$ = 1\n<br><br>$\\Rightarrow$ $K^{2}$  + 2K + K + 2K + $5K^{2}$  = 1\n<br><br>$\\Rightarrow$ $6K^{2}$  + 5K – 1 = 0\n<br><br>$\\Rightarrow$ (6K - 1)(k + 1) = 0\n<br><br>$\\Rightarrow$ K = ${1 \\over 6}$ and K = -1(rejected)\n<br><br>$\\therefore$ P(X $>$ 2)\n<br><br>=  K + 2K + $5K^{2}$\n<br><br>= ${1 \\over 6} + {2 \\over 6} + {5 \\over {36}}$\n<br><br>= ${{23} \\over {36}}$",
+  "solution": "$\\sum\\limits_{i = 1}^5 {P(X)}$ = 1\n<br><br>$\\Rightarrow$ $K^{2}$  + 2K + K + 2K + $5K^{2}$  = 1\n<br><br>$\\Rightarrow$ $6K^{2}$  + 5K \u2013 1 = 0\n<br><br>$\\Rightarrow$ (6K - 1)(k + 1) = 0\n<br><br>$\\Rightarrow$ K = ${1 \\over 6}$ and K = -1(rejected)\n<br><br>$\\therefore$ P(X $>$ 2)\n<br><br>=  K + 2K + $5K^{2}$\n<br><br>= ${1 \\over 6} + {2 \\over 6} + {5 \\over {36}}$\n<br><br>= ${{23} \\over {36}}$",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
@@ -1027,23 +1027,23 @@
   "difficulty": "medium",
   "marks": 4.0,
   "negMarks": 1.0,
-  "content": "Let a – 2b + c = 1.<br><br> If $f(x)=\\left| {\\matrix{    {x + a} & {x + 2} & {x + 1}  \\cr     {x + b} & {x + 3} & {x + 2}  \\cr     {x + c} & {x + 4} & {x + 3}  \\cr   } } \\right|$, then:",
+  "content": "Let a \u2013 2b + c = 1.<br><br> If $f(x)=\\left| {\\matrix{    {x + a} & {x + 2} & {x + 1}  \\cr     {x + b} & {x + 3} & {x + 2}  \\cr     {x + c} & {x + 4} & {x + 3}  \\cr   } } \\right|$, then:",
   "options": [
    {
     "id": "A",
-    "text": "ƒ(50) = 1"
+    "text": "\u0192(50) = 1"
    },
    {
     "id": "B",
-    "text": "ƒ(–50) = –1"
+    "text": "\u0192(\u201350) = \u20131"
    },
    {
     "id": "C",
-    "text": "ƒ(50) = –501"
+    "text": "\u0192(50) = \u2013501"
    },
    {
     "id": "D",
-    "text": "ƒ(–50) = 501"
+    "text": "\u0192(\u201350) = 501"
    }
   ],
   "correct": [
@@ -1051,7 +1051,7 @@
   ],
   "answer": null,
   "answerSpec": null,
-  "solution": "$R_{1}$ $\\to$ $R_{1}$ + $R_{3}$ – $2R_{2}$\n<br><br>f(x) = $\\left| {\\matrix{    {a + c - 2b} & 0 & 0  \\cr     {x + b} & {x + 3} & {x + 2}  \\cr     {x + c} & {x + 4} & {x + 3}  \\cr   } } \\right|$\n<br><br>= (a + c – 2b) ((x + 3)^{2} – (x + 2)(x + 4))\n<br><br>= $x^{2}$ + 6x + 9 – $x^{2}$ – 6x – 8 = 1\n<br><br>$\\therefore$ f(x) = 1\n<br><br>$\\Rightarrow$  f(50) = 1",
+  "solution": "$R_{1}$ $\\to$ $R_{1}$ + $R_{3}$ \u2013 $2R_{2}$\n<br><br>f(x) = $\\left| {\\matrix{    {a + c - 2b} & 0 & 0  \\cr     {x + b} & {x + 3} & {x + 2}  \\cr     {x + c} & {x + 4} & {x + 3}  \\cr   } } \\right|$\n<br><br>= (a + c \u2013 2b) ((x + 3)^{2} \u2013 (x + 2)(x + 4))\n<br><br>= $x^{2}$ + 6x + 9 \u2013 $x^{2}$ \u2013 6x \u2013 8 = 1\n<br><br>$\\therefore$ f(x) = 1\n<br><br>$\\Rightarrow$  f(50) = 1",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
@@ -1081,11 +1081,11 @@
   "difficulty": "medium",
   "marks": 4.0,
   "negMarks": 1.0,
-  "content": "If $\\int {{{d\\theta } \\over {{{\\cos }^2}\\theta \\left( {\\tan 2\\theta  + \\sec 2\\theta } \\right)}}}  = \\lambda \\tan \\theta  + 2{\\log _e}\\left| {f\\left( \\theta  \\right)} \\right| + C$<br><br> where C is a constant of integration, then the ordered pair ($\\lambda$, ƒ($\\theta$)) is equal to :",
+  "content": "If $\\int {{{d\\theta } \\over {{{\\cos }^2}\\theta \\left( {\\tan 2\\theta  + \\sec 2\\theta } \\right)}}}  = \\lambda \\tan \\theta  + 2{\\log _e}\\left| {f\\left( \\theta  \\right)} \\right| + C$<br><br> where C is a constant of integration, then the ordered pair ($\\lambda$, \u0192($\\theta$)) is equal to :",
   "options": [
    {
     "id": "A",
-    "text": "(–1, 1 – tan $\\theta$)"
+    "text": "(\u20131, 1 \u2013 tan $\\theta$)"
    },
    {
     "id": "B",
@@ -1093,11 +1093,11 @@
    },
    {
     "id": "C",
-    "text": "(–1, 1 + tan $\\theta$)"
+    "text": "(\u20131, 1 + tan $\\theta$)"
    },
    {
     "id": "D",
-    "text": "(1, 1 – tan $\\theta$)"
+    "text": "(1, 1 \u2013 tan $\\theta$)"
    }
   ],
   "correct": [
@@ -1105,7 +1105,7 @@
   ],
   "answer": null,
   "answerSpec": null,
-  "solution": "I = $\\int {{{d\\theta } \\over {{{\\cos }^2}\\theta \\left( {\\tan 2\\theta  + \\sec 2\\theta } \\right)}}}$\n<br><br>= $\\int {{{{{\\sec }^2}\\theta d\\theta } \\over {{{2\\tan \\theta } \\over {1 - {{\\tan }^2}\\theta }} + {{1 + {{\\tan }^2}\\theta } \\over {1 - {{\\tan }^2}\\theta }}}}}$\n<br><br>= $\\int {{{\\left( {1 - {{\\tan }^2}\\theta } \\right){{\\sec }^2}\\theta d\\theta } \\over {{{\\left( {1 + {{\\tan }}\\theta } \\right)}^2}}}}$\n<br><br>tan $\\theta$ = t $\\Rightarrow$ $sec^{2}$ $\\theta$ d$\\theta$ = dt\n<br><br>= $\\int {{{\\left( {1 - {t^2}} \\right)dt} \\over {{{\\left( {1 + {t}} \\right)}^2}}}}$\n<br><br>= $\\int {{{\\left( {1 - t} \\right)\\left( {1 + t} \\right)dt} \\over {{{\\left( {1 + {t}} \\right)}^2}}}}$\n<br><br>= $\\int {{{\\left( {1 - t} \\right)} \\over {\\left( {1 + t} \\right)}}} dt$\n<br><br>= $\\int {\\left( {{1 \\over {\\left( {1 + t} \\right)}} - {t \\over {\\left( {1 + t} \\right)}}} \\right)} dt$\n<br><br>= ${\\log _e}\\left| {1 + t} \\right|$ - $\\int {\\left( {{{1 + t} \\over {\\left( {1 + t} \\right)}} - {1 \\over {\\left( {1 + t} \\right)}}} \\right)} dt$\n<br><br>= ${\\log _e}\\left| {1 + t} \\right|$ - t + ${\\log _e}\\left| {1 + t} \\right|$ + C\n<br><br>= 2${\\log _e}\\left| {1 + t} \\right|$ - t + C\n<br><br>= 2${\\log _e}\\left| {1 + \\tan \\theta } \\right|$ - tan $\\theta$ + C\n<br><br>$\\therefore$ $\\lambda$ = -1 and ƒ($\\theta$) = 1 + tan $\\theta$",
+  "solution": "I = $\\int {{{d\\theta } \\over {{{\\cos }^2}\\theta \\left( {\\tan 2\\theta  + \\sec 2\\theta } \\right)}}}$\n<br><br>= $\\int {{{{{\\sec }^2}\\theta d\\theta } \\over {{{2\\tan \\theta } \\over {1 - {{\\tan }^2}\\theta }} + {{1 + {{\\tan }^2}\\theta } \\over {1 - {{\\tan }^2}\\theta }}}}}$\n<br><br>= $\\int {{{\\left( {1 - {{\\tan }^2}\\theta } \\right){{\\sec }^2}\\theta d\\theta } \\over {{{\\left( {1 + {{\\tan }}\\theta } \\right)}^2}}}}$\n<br><br>tan $\\theta$ = t $\\Rightarrow$ $sec^{2}$ $\\theta$ d$\\theta$ = dt\n<br><br>= $\\int {{{\\left( {1 - {t^2}} \\right)dt} \\over {{{\\left( {1 + {t}} \\right)}^2}}}}$\n<br><br>= $\\int {{{\\left( {1 - t} \\right)\\left( {1 + t} \\right)dt} \\over {{{\\left( {1 + {t}} \\right)}^2}}}}$\n<br><br>= $\\int {{{\\left( {1 - t} \\right)} \\over {\\left( {1 + t} \\right)}}} dt$\n<br><br>= $\\int {\\left( {{1 \\over {\\left( {1 + t} \\right)}} - {t \\over {\\left( {1 + t} \\right)}}} \\right)} dt$\n<br><br>= ${\\log _e}\\left| {1 + t} \\right|$ - $\\int {\\left( {{{1 + t} \\over {\\left( {1 + t} \\right)}} - {1 \\over {\\left( {1 + t} \\right)}}} \\right)} dt$\n<br><br>= ${\\log _e}\\left| {1 + t} \\right|$ - t + ${\\log _e}\\left| {1 + t} \\right|$ + C\n<br><br>= 2${\\log _e}\\left| {1 + t} \\right|$ - t + C\n<br><br>= 2${\\log _e}\\left| {1 + \\tan \\theta } \\right|$ - tan $\\theta$ + C\n<br><br>$\\therefore$ $\\lambda$ = -1 and \u0192($\\theta$) = 1 + tan $\\theta$",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
@@ -1135,7 +1135,7 @@
   "difficulty": "medium",
   "marks": 4.0,
   "negMarks": 1.0,
-  "content": "Let ƒ and g be differentiable functions on R such that fog is the identity function. If for some a, b $\\in$ R, g'(a) = 5 and g(a) = b, then ƒ'(b) is equal to :",
+  "content": "Let \u0192 and g be differentiable functions on R such that fog is the identity function. If for some a, b $\\in$ R, g'(a) = 5 and g(a) = b, then \u0192'(b) is equal to :",
   "options": [
    {
     "id": "A",
@@ -1159,7 +1159,7 @@
   ],
   "answer": null,
   "answerSpec": null,
-  "solution": "Given the function composition f(g(x)) is the identity function, it means f(g(x)) = x for all x.\n\n<br><br>$\\Rightarrow$ ƒ'(g(x)) g'(x) = 1\n<br><br>put x = a\n<br><br>$\\Rightarrow$ ƒ'(b) g'(a) = 1\n<br><br>$\\Rightarrow$ ƒ'(b) = ${1 \\over 5}$",
+  "solution": "Given the function composition f(g(x)) is the identity function, it means f(g(x)) = x for all x.\n\n<br><br>$\\Rightarrow$ \u0192'(g(x)) g'(x) = 1\n<br><br>put x = a\n<br><br>$\\Rightarrow$ \u0192'(b) g'(a) = 1\n<br><br>$\\Rightarrow$ \u0192'(b) = ${1 \\over 5}$",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
@@ -1213,10 +1213,66 @@
   ],
   "answer": null,
   "answerSpec": null,
-  "solution": "$x = 2\\sin \\theta  - \\sin 2\\theta$\n<br><br>$\\Rightarrow$ ${{dx} \\over {d\\theta }}$ = $2\\cos \\theta  - 2\\cos 2\\theta$\n<br><br>$y = 2\\cos \\theta  - \\cos 2\\theta$\n<br><br>$\\Rightarrow$ ${{dy} \\over {d\\theta }}$ = –2sin $\\theta$ + 2sin2$\\theta$\n<br><br>${{dy} \\over {dx}} = {{{{dy} \\over {d\\theta }}} \\over {{{dx} \\over {d\\theta }}}}$ = ${{\\sin 2\\theta  - \\sin \\theta } \\over {\\cos \\theta  - \\cos 2\\theta }}$\n<br/><br/>This expression is simplified by recognizing that $\\sin 2 \\theta = 2\\sin \\theta \\cos \\theta$ and $\\cos 2 \\theta = 2\\cos^2 \\theta -1$, leading to the expression:\n\n<br/><br/>$\\frac{dy}{dx} = \\frac{2 \\sin \\frac{\\theta}{2} \\cdot \\cos \\frac{3 \\theta}{2}}{2 \\sin \\frac{\\theta}{2} \\cdot \\sin \\frac{3 \\theta}{2}}=\\cot \\frac{3 \\theta}{2}$\n\n<br/><br/>This is the rate of change of y with respect to x, as a function of θ.\n\n<br/><br/>Next, we differentiate this function with respect to θ to find $\\frac{d^2 y}{dx^2}$, yielding :\n\n<br/><br/>$\\frac{d^2 y}{dx^2}=\\frac{d}{d \\theta}\\left(\\frac{d y}{d x}\\right) \\frac{d \\theta}{d x}=-\\frac{3}{2} \\operatorname{cosec}^2 \\frac{3 \\theta}{2} \\cdot \\frac{d \\theta}{d x}$\n\n<br/><br/>Here, $\\frac{d \\theta}{d x}$ is the reciprocal of $\\frac{dx}{d\\theta}$, so the equation becomes :\n\n<br/><br/>$\\frac{d^2 y}{dx^2}=\\frac{-\\frac{3}{2} \\operatorname{cosec}^2 \\frac{3 \\theta}{2}}{2\\left(\\cos \\theta-\\cos2 \\theta\\right)}$\n\n<br/><br/>Finally, we evaluate this expression at $\\theta = \\pi$, yielding :\n\n<br/><br/>$\\frac{d^2 y}{dx^2}(\\pi)=\\frac{-3}{4(-1-1)}=\\frac{3}{8}$\n\n<br/><br/>Therefore, the correct answer is (A) $\\frac{3}{8}$.\n<br/><br/><b>Alternate Method :</b>\n<br/><br/>First, let's find the derivatives of x and y with respect to θ :\n\n<br/><br/>1) $\\frac{dx}{d\\theta} = 2\\cos \\theta - 2\\cos 2\\theta$\n<br/><br/>2) $\\frac{dy}{d\\theta} = -2\\sin \\theta + 2\\sin 2\\theta$\n\n<br/><br/>We know that $\\frac{dy}{dx} = \\frac{\\frac{dy}{d\\theta}}{\\frac{dx}{d\\theta}}$\n\n<br/><br/>So, we substitute 1) and 2) into this equation :\n\n<br/><br/>We have \n\n<br/><br/>$\\frac{dy}{dx} = \\frac{-2\\sin \\theta + 2\\sin 2\\theta}{2\\cos \\theta - 2\\cos 2\\theta} = \\frac{\\sin 2\\theta - \\sin \\theta}{\\cos \\theta - \\cos 2\\theta}$\n\n<br/><br/>For simplification, let's denote the numerator as $N = \\sin 2\\theta - \\sin \\theta$ and the denominator as $D = \\cos \\theta - \\cos 2\\theta$.\n\n<br/><br/>We have to compute $\\frac{d}{d\\theta}(\\frac{dy}{dx})$ which is $\\frac{d}{d\\theta}(\\frac{N}{D})$.\n\n<br/><br/>We can use the quotient rule for differentiation, which states that if we have a function of the form $\\frac{u}{v}$, then its derivative is given by $\\frac{vu' - uv'}{v^2}$. \n\n<br/><br/>So here, $N' = 2\\cos 2\\theta - \\cos \\theta$ and $D' = -\\sin \\theta + 2\\sin 2\\theta$.\n\n<br/><br/>Applying the quotient rule :\n\n<br/><br/>$\\frac{d}{d\\theta}(\\frac{dy}{dx}) = \\frac{D N' - N D'}{D^2}$ \n\n<br/><br/>Substituting the expressions for $N'$, $D'$, $N$, and $D$ we get :\n\n<br/><br/>$\\frac{d}{d\\theta}(\\frac{dy}{dx}) = \\frac{(\\cos \\theta - \\cos 2\\theta)(2\\cos 2\\theta - \\cos \\theta) - (\\sin 2\\theta - \\sin \\theta)(-\\sin \\theta + 2\\sin 2\\theta)}{(\\cos \\theta - \\cos 2\\theta)^2}$\n<br/><br/>Now $\\frac{d^2 y}{d x^2}=\\frac{d}{d x}\\left(\\frac{d y}{d x}\\right)=\\frac{d}{d \\theta}\\left(\\frac{d y}{d x}\\right) \\times \\frac{d \\theta}{d x}$\n<br/><br/>=  $\\frac{(\\cos \\theta - \\cos 2\\theta)(2\\cos 2\\theta - \\cos \\theta) - (\\sin 2\\theta - \\sin \\theta)(-\\sin \\theta + 2\\sin 2\\theta)}{(\\cos \\theta - \\cos 2\\theta)^2}$$\\times \\frac{1}{(2 \\cos \\theta-2 \\cos 2 \\theta)}$\n<br/><br/>$\\begin{aligned} \\left.\\therefore \\frac{d^2 y}{d x^2}\\right|_{\\theta=\\pi} & =\\frac{(-1-1)(2+1)-(0-0)(-0+0)}{2(-1-1)^3} \\\\\\\\ & =\\frac{-2 \\times 3}{-2 \\times 8}=\\frac{3}{8} \\end{aligned}$",
+  "solution": "$x = 2\\sin \\theta  - \\sin 2\\theta$\n<br><br>$\\Rightarrow$ ${{dx} \\over {d\\theta }}$ = $2\\cos \\theta  - 2\\cos 2\\theta$\n<br><br>$y = 2\\cos \\theta  - \\cos 2\\theta$\n<br><br>$\\Rightarrow$ ${{dy} \\over {d\\theta }}$ = \u20132sin $\\theta$ + 2sin2$\\theta$\n<br><br>${{dy} \\over {dx}} = {{{{dy} \\over {d\\theta }}} \\over {{{dx} \\over {d\\theta }}}}$ = ${{\\sin 2\\theta  - \\sin \\theta } \\over {\\cos \\theta  - \\cos 2\\theta }}$\n<br/><br/>This expression is simplified by recognizing that $\\sin 2 \\theta = 2\\sin \\theta \\cos \\theta$ and $\\cos 2 \\theta = 2\\cos^2 \\theta -1$, leading to the expression:\n\n<br/><br/>$\\frac{dy}{dx} = \\frac{2 \\sin \\frac{\\theta}{2} \\cdot \\cos \\frac{3 \\theta}{2}}{2 \\sin \\frac{\\theta}{2} \\cdot \\sin \\frac{3 \\theta}{2}}=\\cot \\frac{3 \\theta}{2}$\n\n<br/><br/>This is the rate of change of y with respect to x, as a function of \u03b8.\n\n<br/><br/>Next, we differentiate this function with respect to \u03b8 to find $\\frac{d^2 y}{dx^2}$, yielding :\n\n<br/><br/>$\\frac{d^2 y}{dx^2}=\\frac{d}{d \\theta}\\left(\\frac{d y}{d x}\\right) \\frac{d \\theta}{d x}=-\\frac{3}{2} \\operatorname{cosec}^2 \\frac{3 \\theta}{2} \\cdot \\frac{d \\theta}{d x}$\n\n<br/><br/>Here, $\\frac{d \\theta}{d x}$ is the reciprocal of $\\frac{dx}{d\\theta}$, so the equation becomes :\n\n<br/><br/>$\\frac{d^2 y}{dx^2}=\\frac{-\\frac{3}{2} \\operatorname{cosec}^2 \\frac{3 \\theta}{2}}{2\\left(\\cos \\theta-\\cos2 \\theta\\right)}$\n\n<br/><br/>Finally, we evaluate this expression at $\\theta = \\pi$, yielding :\n\n<br/><br/>$\\frac{d^2 y}{dx^2}(\\pi)=\\frac{-3}{4(-1-1)}=\\frac{3}{8}$\n\n<br/><br/>Therefore, the correct answer is (A) $\\frac{3}{8}$.\n<br/><br/><b>Alternate Method :</b>\n<br/><br/>First, let's find the derivatives of x and y with respect to \u03b8 :\n\n<br/><br/>1) $\\frac{dx}{d\\theta} = 2\\cos \\theta - 2\\cos 2\\theta$\n<br/><br/>2) $\\frac{dy}{d\\theta} = -2\\sin \\theta + 2\\sin 2\\theta$\n\n<br/><br/>We know that $\\frac{dy}{dx} = \\frac{\\frac{dy}{d\\theta}}{\\frac{dx}{d\\theta}}$\n\n<br/><br/>So, we substitute 1) and 2) into this equation :\n\n<br/><br/>We have \n\n<br/><br/>$\\frac{dy}{dx} = \\frac{-2\\sin \\theta + 2\\sin 2\\theta}{2\\cos \\theta - 2\\cos 2\\theta} = \\frac{\\sin 2\\theta - \\sin \\theta}{\\cos \\theta - \\cos 2\\theta}$\n\n<br/><br/>For simplification, let's denote the numerator as $N = \\sin 2\\theta - \\sin \\theta$ and the denominator as $D = \\cos \\theta - \\cos 2\\theta$.\n\n<br/><br/>We have to compute $\\frac{d}{d\\theta}(\\frac{dy}{dx})$ which is $\\frac{d}{d\\theta}(\\frac{N}{D})$.\n\n<br/><br/>We can use the quotient rule for differentiation, which states that if we have a function of the form $\\frac{u}{v}$, then its derivative is given by $\\frac{vu' - uv'}{v^2}$. \n\n<br/><br/>So here, $N' = 2\\cos 2\\theta - \\cos \\theta$ and $D' = -\\sin \\theta + 2\\sin 2\\theta$.\n\n<br/><br/>Applying the quotient rule :\n\n<br/><br/>$\\frac{d}{d\\theta}(\\frac{dy}{dx}) = \\frac{D N' - N D'}{D^2}$ \n\n<br/><br/>Substituting the expressions for $N'$, $D'$, $N$, and $D$ we get :\n\n<br/><br/>$\\frac{d}{d\\theta}(\\frac{dy}{dx}) = \\frac{(\\cos \\theta - \\cos 2\\theta)(2\\cos 2\\theta - \\cos \\theta) - (\\sin 2\\theta - \\sin \\theta)(-\\sin \\theta + 2\\sin 2\\theta)}{(\\cos \\theta - \\cos 2\\theta)^2}$\n<br/><br/>Now $\\frac{d^2 y}{d x^2}=\\frac{d}{d x}\\left(\\frac{d y}{d x}\\right)=\\frac{d}{d \\theta}\\left(\\frac{d y}{d x}\\right) \\times \\frac{d \\theta}{d x}$\n<br/><br/>=  $\\frac{(\\cos \\theta - \\cos 2\\theta)(2\\cos 2\\theta - \\cos \\theta) - (\\sin 2\\theta - \\sin \\theta)(-\\sin \\theta + 2\\sin 2\\theta)}{(\\cos \\theta - \\cos 2\\theta)^2}$$\\times \\frac{1}{(2 \\cos \\theta-2 \\cos 2 \\theta)}$\n<br/><br/>$\\begin{aligned} \\left.\\therefore \\frac{d^2 y}{d x^2}\\right|_{\\theta=\\pi} & =\\frac{(-1-1)(2+1)-(0-0)(-0+0)}{2(-1-1)^3} \\\\\\\\ & =\\frac{-2 \\times 3}{-2 \\times 8}=\\frac{3}{8} \\end{aligned}$",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
   "tags": []
+ },
+ "nFlqKR4iPQURZOKVmP7k9k2k5khoedh": {
+  "id": "nFlqKR4iPQURZOKVmP7k9k2k5khoedh",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2020-online-9th-january-evening-slot",
+  "paperTitle": "JEE Main 2020 (Online) 9th January Evening Slot",
+  "year": 2020,
+  "date": "2020-01-09T09:30:00.000Z",
+  "shift": "2",
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Mathematical Reasoning",
+  "chapterId": "mathematical-reasoning",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Logical Connectives",
+  "topicId": "logical-connectives",
+  "concept": "Logical Connectives",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "If p $\\rightarrow$ (p $\\wedge$ ~q) is false, then the truth values of p and q are respectively :",
+  "options": [
+   {
+    "id": "A",
+    "text": "T, T"
+   },
+   {
+    "id": "B",
+    "text": "T, F"
+   },
+   {
+    "id": "C",
+    "text": "F, T"
+   },
+   {
+    "id": "D",
+    "text": "F, F"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "p $\\rightarrow$ (p $\\wedge$ ~q) will be false only when p is true and (p $\\wedge$ ~q) is false. <br><br>So, p = T, q = T",
+  "images": [],
+  "source": "examside",
+  "sourceUrl": "https://questions.examside.com/past-years/jee/question/if-p--to--p--wedge--q-is-false-then-the-truth-jee-main-mathematics-complex-numbers-33yc6evtmvb3zj8n",
+  "tags": [],
+  "fillSource": "examside-recovery",
+  "marksSource": "JEE Main strict rule: MCQ +4/-1 (task rule; NTA scheme); answer verified via ExamSide check_answer and its worked explanation"
  }
 }
