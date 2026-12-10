@@ -103,7 +103,7 @@ class HeaderTests(unittest.TestCase):
         # config verbatim — lane key included. It must pop the secret
         # values and report presence only, like GET does.
         import inspect
-        src = inspect.getsource(webapp.Handler.do_POST)
+        src = inspect.getsource(webapp.Handler._do_POST)  # audit B wrapper split
         self.assertIn('resp.pop("llm_api_key"', src)
         self.assertIn('resp.pop("llm_keys"', src)
         self.assertIn('resp.pop("concept_cards_github_token"', src)

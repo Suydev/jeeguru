@@ -19,12 +19,16 @@ sys.path.insert(0, str(ROOT))
 from jeeguru import websearch  # noqa: E402
 
 
-_ENV_KEYS = ("SEARCH_PROVIDER", "SEARXNG_BASE_URL", "BRAVE_SEARCH_API_KEY")
+_ENV_KEYS = ("SEARCH_PROVIDER", "SEARXNG_BASE_URL", "BRAVE_SEARCH_API_KEY",
+             "JEEGURU_ALLOW_PRIVATE_WEBFETCH")
 
 
 def _reset_env():
     for key in _ENV_KEYS:
         os.environ.pop(key, None)
+    # Stub server is on 127.0.0.1 (local-install case); the SSRF test
+    # removes this opt-in itself.
+    os.environ["JEEGURU_ALLOW_PRIVATE_WEBFETCH"] = "1"
 
 
 class _StubHandler(BaseHTTPRequestHandler):
@@ -174,7 +178,22 @@ def test_provider_error_no_exception():
     print("provider error: PASS")
 
 
+def test_web_fetch_refuses_private_addresses():
+    # Audit B SSRF guard: without the local-install opt-in, loopback /
+    # private / metadata addresses are refused before any fetch.
+    os.environ.pop("JEEGURU_ALLOW_PRIVATE_WEBFETCH", None)
+    for url in ("http://127.0.0.1:9/x", "http://10.0.0.1/x",
+                "http://169.254.169.254/latest/meta-data/",
+                "http://[::1]/x"):
+        out = websearch.web_fetch(url)
+        assert out["ok"] is False, (url, out)
+    print("web_fetch SSRF guard: PASS")
+
+
 def main():
+    # The stub server is on 127.0.0.1: that is the local-install case
+    # the opt-in exists for. The SSRF test turns it off itself.
+    os.environ["JEEGURU_ALLOW_PRIVATE_WEBFETCH"] = "1"
     orig_env = {key: os.environ.get(key) for key in _ENV_KEYS}
     orig_urlopen = websearch._urlopen
     try:
@@ -184,6 +203,7 @@ def main():
         test_ddg_parser_fixture()
         test_web_fetch_local_stub()
         test_provider_error_no_exception()
+        test_web_fetch_refuses_private_addresses()
     finally:
         _reset_env()
         for key, value in orig_env.items():

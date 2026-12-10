@@ -173,10 +173,39 @@ def _session_state(cookies: dict) -> str:
 
 # --- WSGI plumbing ------------------------------------------------------------
 
+# Per-instance voice rate limit (audit B): same honest serverless
+# shape as jeeguru.ratelimit, kept inline so this function stays lite.
+# 180/minute per student — a Listen press fires many unit requests,
+# a script gets cut.
+_rl_lock = threading.Lock()
+_rl_buckets: dict[str, list] = {}
+
+
+def _rate_ok(identity: str) -> tuple[bool, int]:
+    now = time.monotonic()
+    with _rl_lock:
+        if len(_rl_buckets) > 20000:
+            for k in [k for k, v in _rl_buckets.items()
+                      if now - v[1] > 3600]:
+                del _rl_buckets[k]
+        tokens, seen = _rl_buckets.get(identity, (180.0, now))
+        tokens = min(180.0, tokens + (now - seen) * 3.0)
+        if tokens >= 1.0:
+            _rl_buckets[identity] = [tokens - 1.0, now]
+            return True, 0
+        _rl_buckets[identity] = [tokens, now]
+        return False, max(1, int((1.0 - tokens) / 3.0) + 1)
+
+
 def _respond(start_response, status, body: bytes, ctype: str,
              extra: list | None = None):
     headers = [("Content-Type", ctype),
                ("Content-Length", str(len(body))),
+               ("Strict-Transport-Security",
+                "max-age=31536000; includeSubDomains"),
+               ("X-Content-Type-Options", "nosniff"),
+               ("X-Frame-Options", "DENY"),
+               ("Referrer-Policy", "strict-origin-when-cross-origin"),
                ("X-Jeeguru-Tts", "lite1")]
     if extra:
         headers.extend(extra)
@@ -198,6 +227,10 @@ def app(environ, start_response):
         length = int(environ.get("CONTENT_LENGTH") or 0)
     except (TypeError, ValueError):
         length = 0
+    if length > 262_144:
+        return _json(start_response, "413 Request Entity Too Large",
+                     {"error": "That was too large to send. "
+                               "Try a smaller one."})
     raw_body = environ["wsgi.input"].read(length) if length else b""
     try:
         body = json.loads(raw_body.decode("utf-8")) if raw_body else {}
@@ -219,10 +252,26 @@ def app(environ, start_response):
         return _json(start_response, "401 Unauthorized",
                      {"message": "Sign in first."})
 
+    sid = cookies.get(_SESSION_COOKIE) or cookies.get(_LEGACY_SESSION_COOKIE)
+    identity = ("s:" + hashlib.sha256(sid.encode()).hexdigest()[:24]
+                if sid else "ip:" + (environ.get("HTTP_X_REAL_IP")
+                                     or environ.get("REMOTE_ADDR")
+                                     or "0.0.0.0"))
+    ok, retry = _rate_ok(identity)
+    if not ok:
+        msg = ("You're going a little fast — wait a few seconds "
+               "and try again.")
+        return _json(start_response, "429 Too Many Requests",
+                     {"error": msg, "message": msg},
+                     extra=[("Retry-After", str(retry))])
     raw = str(body.get("text", ""))
     if not raw.strip():
         return _json(start_response, "400 Bad Request",
                      {"error": "text required"})
+    if len(raw) > 30000:
+        return _json(start_response, "413 Request Entity Too Large",
+                     {"error": "That is too much text to read aloud "
+                               "at once."})
     voice = VOICE
     spoken = speech.linearise(raw)
     if not spoken:
@@ -250,7 +299,8 @@ def app(environ, start_response):
     except Exception as e:
         return _json(start_response, "502 Bad Gateway",
                      {"ok": False,
-                      "error": f"TTS unavailable ({type(e).__name__}: {e})"})
+                      "error": "Voice is unavailable right now. "
+                               "Try again in a moment."})
     return _respond(start_response, "200 OK", data, "audio/mpeg",
                     [("Cache-Control", "private, max-age=86400"),
                      ("X-Tts-Key",

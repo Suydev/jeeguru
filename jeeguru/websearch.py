@@ -22,11 +22,14 @@ Every HTTP call has a timeout <= 6 s so a tool run fits the 8 s budget.
 from __future__ import annotations
 
 import html
+import ipaddress
 import json
 import os
 import re
+import socket
 from urllib.parse import parse_qs, quote_plus, urlparse
-from urllib.request import Request, urlopen
+from urllib.request import (HTTPRedirectHandler, Request, build_opener,
+                            urlopen)
 
 TIMEOUT_S = 6.0
 PROVIDERS = ("searxng", "brave", "ddg")
@@ -37,15 +40,60 @@ UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
 _urlopen = urlopen
 
 
+def _assert_public_host(url: str) -> None:
+    """SSRF guard (audit B): web_fetch takes model/student-chosen URLs,
+    so the server must never fetch private, loopback, link-local or
+    reserved addresses (cloud metadata included). Hostnames are
+    resolved and EVERY answer must be public. A local install may
+    point SearXNG at localhost — JEEGURU_ALLOW_PRIVATE_WEBFETCH=1 is
+    that deliberate opt-in, never set on the hosted build. Residual:
+    DNS can change between this check and the connect (rebinding);
+    closing that needs connect-to-checked-IP, noted in REPORT-B."""
+    if os.environ.get("JEEGURU_ALLOW_PRIVATE_WEBFETCH") == "1":
+        return
+    host = urlparse(url).hostname or ""
+    if not host:
+        raise ValueError("URL has no host")
+    try:
+        infos = socket.getaddrinfo(host, None)
+    except OSError as e:
+        raise ValueError(f"cannot resolve host: {host}") from e
+    if not infos:
+        raise ValueError(f"cannot resolve host: {host}")
+    for info in infos:
+        ip = ipaddress.ip_address(info[4][0])
+        if (ip.is_private or ip.is_loopback or ip.is_link_local
+                or ip.is_reserved or ip.is_multicast
+                or ip.is_unspecified):
+            raise ValueError("that address is not a public web page")
+
+
+class _GuardedRedirect(HTTPRedirectHandler):
+    """A public URL must not redirect the server somewhere private."""
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        _assert_public_host(newurl)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+_guarded_opener = build_opener(_GuardedRedirect)
+
+
+def _open(req, timeout):
+    if _urlopen is not urlopen:
+        return _urlopen(req, timeout=timeout)
+    return _guarded_opener.open(req, timeout=timeout)
+
+
 def _get(url: str, headers: dict | None = None, limit: int = 1_000_000) -> tuple[str, str]:
     """GET -> (text, content_type).  Raises on HTTP/transport errors."""
     scheme = urlparse(url).scheme.lower()
     if scheme not in ("http", "https"):
         raise ValueError(f"unsupported scheme: {scheme or 'none'}")
+    _assert_public_host(url)
     hdrs = {"User-Agent": UA}
     hdrs.update(headers or {})
     req = Request(url, headers=hdrs)
-    with _urlopen(req, timeout=TIMEOUT_S) as resp:  # noqa: S310
+    with _open(req, timeout=TIMEOUT_S) as resp:  # noqa: S310
         raw = resp.read(limit)
         ctype = ""
         try:
