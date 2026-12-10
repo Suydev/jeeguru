@@ -2589,14 +2589,22 @@ class Handler(BaseHTTPRequestHandler):
 
         _send_lock = threading.Lock()
         _hb_stop = threading.Event()
+        _gone = threading.Event()
 
         def send(ev, data):
+            # A dropped student connection must never kill generation
+            # (2026-12-10: cancel/reconnect continues the walk). The
+            # build runs to completion and caches; a re-press joins it
+            # or serves the finished walk. Writes after the drop are
+            # simply skipped.
+            if _gone.is_set():
+                return
             try:
                 with _send_lock:
                     self.wfile.write(sse(ev, data))
                     self.wfile.flush()
-            except (BrokenPipeError, ConnectionResetError):
-                raise SystemExit
+            except (BrokenPipeError, ConnectionResetError, OSError):
+                _gone.set()
 
         def progress(stage, message):
             send("status", {"stage": stage, "message": message})

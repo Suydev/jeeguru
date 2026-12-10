@@ -31,6 +31,16 @@ export class WalkFailedError extends Error {
   }
 }
 
+/** The connection dropped (or timed out) before the walk arrived.
+ *  Not a verdict on the walk: the server keeps building it, so the
+ *  caller reconnects and continues instead of failing the student. */
+class WalkDroppedError extends WalkFailedError {
+  constructor() {
+    super(TEACHER_UNAVAILABLE)
+    this.name = 'WalkDroppedError'
+  }
+}
+
 export interface WalkRequest {
   question: string
   answer: string
@@ -377,7 +387,11 @@ export interface FetchWalkOptions {
   onStatus?: (message: string) => void
 }
 
-export async function fetchWalk(req: WalkRequest, opts: FetchWalkOptions = {}): Promise<InteractiveSolutionWalkData> {
+async function fetchWalkOnce(
+  req: WalkRequest,
+  opts: FetchWalkOptions,
+  reportDrop: (message: string) => void,
+): Promise<InteractiveSolutionWalkData> {
   const signal = opts.signal
   // The server budgets a walk generation at ~150 s; cap the wait at
   // 180 s so a stalled lane becomes this error state, not an endless
@@ -413,12 +427,11 @@ export async function fetchWalk(req: WalkRequest, opts: FetchWalkOptions = {}): 
     // A timeout and a dropped connection are the same event for the
     // student: the teacher did not answer. (A caller abort lands here
     // too; the hook ignores results after unmount either way.)
-    if (timeout.timedOut()) {
-      logFailure('The walk request timed out after 180 seconds.')
-    } else if (!signal?.aborted) {
-      logFailure(`Network error while asking for the walk (${error instanceof Error && error.message ? error.message : 'connection dropped'}).`)
-    }
-    throw new WalkFailedError(TEACHER_UNAVAILABLE)
+    if (signal?.aborted) throw new WalkFailedError(TEACHER_UNAVAILABLE)
+    reportDrop(timeout.timedOut()
+      ? 'The walk request timed out after 180 seconds.'
+      : `Network error while asking for the walk (${error instanceof Error && error.message ? error.message : 'connection dropped'}).`)
+    throw new WalkDroppedError()
   }
   if (response.status === 404 || response.status === 501) {
     timeout.done()
@@ -508,12 +521,11 @@ export async function fetchWalk(req: WalkRequest, opts: FetchWalkOptions = {}): 
     if (buffer.trim()) handleBlock(buffer)
   } catch (error) {
     timeout.done()
-    if (timeout.timedOut()) {
-      logFailure('The walk request timed out after 180 seconds.')
-    } else if (!signal?.aborted) {
-      logFailure(`The walk stream dropped (${error instanceof Error && error.message ? error.message : 'connection dropped'}).`)
-    }
-    throw new WalkFailedError(TEACHER_UNAVAILABLE)
+    if (signal?.aborted) throw new WalkFailedError(TEACHER_UNAVAILABLE)
+    reportDrop(timeout.timedOut()
+      ? 'The walk request timed out after 180 seconds.'
+      : `The walk stream dropped (${error instanceof Error && error.message ? error.message : 'connection dropped'}).`)
+    throw new WalkDroppedError()
   }
   timeout.done()
   if (result) return result
@@ -522,6 +534,61 @@ export async function fetchWalk(req: WalkRequest, opts: FetchWalkOptions = {}): 
       ? streamError.detail : streamError.message)
     throw new WalkFailedError(politeWalkFailure(streamError.message))
   }
-  logFailure('The walk stream ended without a walk.')
-  throw new WalkFailedError(TEACHER_UNAVAILABLE)
+  reportDrop('The walk stream ended without a walk.')
+  throw new WalkDroppedError()
+}
+
+/**
+ * Fetch the walk, reconnecting by itself if the connection drops.
+ *
+ * Suyash's rule (2026-12-10): "connection should reconnect or continue
+ * if I cancel and re-press the walkthrough button." Server-side, one
+ * generation per walk runs at a time and a re-press joins it or serves
+ * the finished cached walk; here, a dropped stream simply reconnects
+ * (backoff 1s→8s, up to ~6 minutes total) and the stage messages
+ * resume. The student sees "Reconnecting…" only if the gap lasts
+ * more than a moment. Honest server failures (error event, rejected
+ * request, unsupported) are never retried.
+ */
+export async function fetchWalk(req: WalkRequest, opts: FetchWalkOptions = {}): Promise<InteractiveSolutionWalkData> {
+  const deadline = Date.now() + 360_000
+  let lastDrop = 'The walk stream dropped (connection dropped).'
+  let backoff = 1_000
+  let reconnectTimer: ReturnType<typeof setTimeout> | undefined
+  const clearReconnectNote = () => {
+    if (reconnectTimer !== undefined) clearTimeout(reconnectTimer)
+    reconnectTimer = undefined
+  }
+  const onStatus = (message: string) => {
+    clearReconnectNote()
+    opts.onStatus?.(message)
+  }
+  try {
+    for (;;) {
+      try {
+        return await fetchWalkOnce(req, { ...opts, onStatus }, (m) => { lastDrop = m })
+      } catch (error) {
+        if (!(error instanceof WalkDroppedError)) throw error
+        if (opts.signal?.aborted || Date.now() + backoff >= deadline) {
+          if (!opts.signal?.aborted) {
+            recordModelError('Walk', currentModelLabel(loadProviderConfig).model, lastDrop, {
+              mode: 'walk',
+              questionLength: req.question.length,
+            })
+          }
+          throw new WalkFailedError(TEACHER_UNAVAILABLE)
+        }
+        // Plain words, only if the gap lasts more than a moment.
+        clearReconnectNote()
+        reconnectTimer = setTimeout(() => opts.onStatus?.('Reconnecting…'), 1_500)
+        await new Promise<void>((resolve) => {
+          const t = setTimeout(resolve, backoff)
+          opts.signal?.addEventListener('abort', () => { clearTimeout(t); resolve() }, { once: true })
+        })
+        backoff = Math.min(backoff * 2, 8_000)
+      }
+    }
+  } finally {
+    clearReconnectNote()
+  }
 }

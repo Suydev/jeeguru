@@ -222,6 +222,68 @@ def cache_put(key,value):
         _cache[key]=(time.time(),value)
         while len(_cache)>WALK_CACHE_MAX: _cache.popitem(last=False)
 
+# In-flight generation registry (2026-12-10, Suyash: "connection should
+# reconnect or continue if I cancel and re-press the walkthrough
+# button"). One generation per shared key runs at a time on this
+# instance; a re-press, a reconnect, or a second student asking for the
+# same walk JOINS the running generation and receives its stage
+# messages and its finished walk — never a duplicate generation, never
+# "Teacher unavailable" while the server is still working or already
+# done. The finished walk lands in the shared cache as before, so a
+# later press on any instance serves it from there.
+_inflight={}
+_inflight_lock=threading.Lock()
+
+class _Inflight:
+    __slots__=('done','walk','error','stage','message')
+    def __init__(self):
+        self.done=threading.Event(); self.walk=None; self.error=None
+        self.stage='planning'; self.message='Planning the solution…'
+
+def _safe_stage(on_stage):
+    """Stage sink that can never kill generation: a dropped student
+    connection surfaces here as a write error, and generation must
+    finish and cache regardless (the student may re-press)."""
+    if not on_stage: return None
+    def emit(stage,message):
+        try: on_stage(stage,message)
+        except Exception: pass
+    return emit
+
+def _join_inflight(key,attempt,on_stage,wait_seconds):
+    """Wait on a running generation for key. Returns the personalised
+    walk, raises the leader's error, or None when nothing is running
+    (or the wait ran out — the caller then generates/retries)."""
+    with _inflight_lock:
+        entry=_inflight.get(key)
+    if entry is None: return None
+    emit=_safe_stage(on_stage)
+    deadline=time.monotonic()+wait_seconds; last=None
+    while not entry.done.is_set():
+        if entry.message!=last:
+            last=entry.message
+            if emit: emit(entry.stage,entry.message)
+        if time.monotonic()>=deadline: return None
+        entry.done.wait(1.0)
+    if entry.error is not None: raise entry.error
+    if entry.walk is not None: return _personalise(entry.walk,attempt)
+    return None
+
+def _claim_inflight(key):
+    """Atomically become the generating leader for key, or return the
+    running entry to join. (entry, is_leader)"""
+    with _inflight_lock:
+        entry=_inflight.get(key)
+        if entry is not None: return entry,False
+        entry=_Inflight(); _inflight[key]=entry
+        return entry,True
+
+def _release_inflight(key,entry,walk=None,error=None):
+    entry.walk=walk; entry.error=error
+    with _inflight_lock:
+        if _inflight.get(key) is entry: _inflight.pop(key,None)
+    entry.done.set()
+
 def _page_pair(item):
     try: return (str(item['file']),int(item['page']))
     except (KeyError,TypeError,ValueError): return None
@@ -1478,6 +1540,42 @@ def generate_walk(question,answer,passages,diagrams,kind=None,cfg=None,attempt=N
     if shared: return _personalise(shared,attempt)
     hit=cache_get(shared_key)
     if hit: return _personalise(hit,attempt)
+    # Join a generation already running for this walk (cancel +
+    # re-press, a dropped stream reconnecting, a second student):
+    # continue it, never restart it.
+    joined=_join_inflight(shared_key,attempt,on_stage,_walk_total_budget(cfg)+60)
+    if joined is not None: return joined
+    entry,is_leader=_claim_inflight(shared_key)
+    if not is_leader:
+        joined=_join_inflight(shared_key,attempt,on_stage,_walk_total_budget(cfg)+60)
+        if joined is not None: return joined
+        # The leader finished without a walk we can serve (its error
+        # was raised above) or the wait ran out: fall through and
+        # generate as a fresh leader below.
+        entry,is_leader=_claim_inflight(shared_key)
+        if not is_leader:
+            joined=_join_inflight(shared_key,attempt,on_stage,_walk_total_budget(cfg)+60)
+            if joined is not None: return joined
+            raise RuntimeError('The walk could not be generated this time.')
+    # Leader: publish every stage to joiners, and make the stage sink
+    # disconnect-proof so generation finishes + caches even if this
+    # student leaves mid-build.
+    emit=_safe_stage(on_stage)
+    def leader_stage(stage,message):
+        entry.stage=stage; entry.message=message
+        if emit: emit(stage,message)
+    try:
+        walk=_generate_walk_leader(question,answer,passages,diagrams,kind,cfg,attempt,
+                                   student_context,options,correct_answer,leader_stage,shared_key)
+    except BaseException as e:
+        _release_inflight(shared_key,entry,error=e if isinstance(e,Exception) else None)
+        raise
+    _release_inflight(shared_key,entry,walk=walk)
+    return _personalise(walk,attempt)
+
+def _generate_walk_leader(question,answer,passages,diagrams,kind,cfg,attempt,
+                          student_context,options,correct_answer,on_stage,shared_key):
+    # Returns the attempt-free stored walk (personalised by the caller).
     from . import llm
     # A BYO student needs no server lane at all: their own provider is the
     # configuration, exactly as on the ask path.
@@ -1515,7 +1613,7 @@ def generate_walk(question,answer,passages,diagrams,kind=None,cfg=None,attempt=N
                 errors.append(e); break
             violations=_violations(walk,answer)
             if not violations:
-                return _store_walk(shared_key,walk,attempt)
+                _store_walk(shared_key,walk,attempt); return walk
             if complaint is None and tries==1:
                 # One regeneration with the complaint fed back, on the
                 # same strategy — the guarantee is enforced, not hoped.
@@ -1525,7 +1623,7 @@ def generate_walk(question,answer,passages,diagrams,kind=None,cfg=None,attempt=N
                 continue
             fixed=_apply_fallbacks(walk,options,correct_answer or (walk.get('notes') or {}).get('answer'),answer)
             if fixed is not None:
-                return _store_walk(shared_key,fixed,attempt)
+                _store_walk(shared_key,fixed,attempt); return fixed
             errors.append(_TooFewSteps('walk failed the gate/reading guarantee'))
             break
     last=errors[-1]
@@ -1539,8 +1637,18 @@ def walk_for_request(body,cfg=None,on_stage=None):
     question=str(body.get('question') or '').strip(); answer=str(body.get('answer') or '').strip()
     if not question: raise ValueError('question is required')
     if not answer: raise ValueError('answer is required')
-    if on_stage: on_stage('seeing','Seeing your question…')
+    emit=_safe_stage(on_stage)
+    if emit: emit('seeing','Seeing your question…')
+    on_stage=emit
     kind={'notes':'notes','notes-pyq':None}.get(body.get('scope'),None)
+    # Cancel + re-press / reconnect: if this walk is already built or
+    # already building, continue from there — no fresh search, no
+    # fresh generation.
+    shared_key=_key(question,answer,kind,None)
+    shared=_shared_get(shared_key) or cache_get(shared_key)
+    if shared: return _personalise(shared,body.get('attempt'))
+    joined=_join_inflight(shared_key,body.get('attempt'),on_stage,_walk_total_budget(cfg)+60)
+    if joined is not None: return joined
     supplied=body.get('passages')
     diagrams=None
     if isinstance(supplied,list) and supplied:
