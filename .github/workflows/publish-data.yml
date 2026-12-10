@@ -1,11 +1,17 @@
 name: Verify published data
 
-# The data-site branch serves exactly two live payloads: img/ (bank
-# question figures the app loads) and notes/ (the old-corpus archive
-# copy). The pre-SpidR bank shards, the 2026-12-07 index copy,
-# manifest.json and semantic/ were retired on 2026-12-10 — the app
-# reads its index from master's data/index.db, never from Pages.
-# This workflow only checks that what remains is intact.
+# The data-site branch serves three payloads: img/ (bank question
+# figures the app loads), notes/ (the old-corpus archive copy) and —
+# since Slice 1 of the browser-first build — the browser-data payload
+# (idx/, text/, bank/, sheets/, dia/) that index.yml publishes from
+# master. This workflow checks after any push that everything on the
+# branch is intact: the legacy payloads are present, and the browser
+# payload matches its manifest hash-for-hash.
+#
+# Pushes made by index.yml with the workflow token do not trigger
+# runs (a GitHub rule), so index.yml verifies the live site itself
+# after publishing; this workflow covers pushes from every other
+# route (PAT landings, manual edits) and manual dispatch.
 
 on:
   push:
@@ -13,6 +19,11 @@ on:
     paths:
       - 'img/**'
       - 'notes/**'
+      - 'idx/**'
+      - 'text/**'
+      - 'bank/**'
+      - 'sheets/**'
+      - 'dia/**'
       - '.github/workflows/publish-data.yml'
   workflow_dispatch:
 
@@ -27,3 +38,6 @@ jobs:
           echo "notes files: $(find notes -type f | wc -l)"
           test "$(find img -type f | wc -l)" -gt 0
           test "$(find notes -type f | wc -l)" -gt 0
+      - name: Verify browser-data payload against its manifest
+        if: hashFiles('idx/manifest.json') != ''
+        run: python3 scripts/publish_browser_data.py verify --site .
