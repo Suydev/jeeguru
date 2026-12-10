@@ -5,6 +5,8 @@ on:
     paths:
       - 'papers/**'
       - 'pyq-bank/**'
+      - 'notes/**'
+      - 'data/diagrams/**'
       - 'jeerag/pyq_bank.py'
       - 'jeerag/index.py'
       - 'jeerag/retrieve.py'
@@ -46,11 +48,35 @@ jobs:
         run: |
           python -m jeerag.index --purge-pyq
 
+      - name: Build notes index (resumable; skips already-indexed pages)
+        run: |
+          python -m jeerag.index --notes-dir notes
+
       - name: Build PYQ question bank (questions + questions_fts)
         env:
           JEERAG_NOTES_DIR: ${{ github.workspace }}/papers/jee-main
         run: |
           python -m jeerag.pyq_bank --bank-dir pyq-bank
+
+      - name: Regenerate extra_chapters sidecar from the rebuilt bank
+        run: |
+          python project-knowledge/code/build_extra_chapters.py
+
+      - name: Report derived_unique drift (informational, never fails)
+        run: |
+          python - <<'PY' || true
+          import json, glob
+          bank = set()
+          for path in glob.glob('pyq-bank/papers/*.json') + glob.glob('pyq-bank/gapfill/*.json'):
+              for q in json.load(open(path)):
+                  bank.add(q['id'])
+          side = json.load(open('jeerag/derived_unique.json'))
+          labelled = {k for k in side if k != '_meta'}
+          print(f"derived_unique: {len(labelled)} labelled; "
+                f"orphans (labelled, not in bank): {len(labelled - bank)}")
+          print("NOTE: full coverage check needs the pool definition; "
+                "orphan count > 0 means the bank moved and labels are stale.")
+          PY
 
       - name: Show index stats
         env:
@@ -66,6 +92,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/index.db data/diagrams/ papers/
-          git commit -m "Build index from JEE PYQ papers (${{ github.sha }})" || echo "nothing to commit"
+          git add data/index.db data/diagrams/ papers/ jeerag/extra_chapters.json
+          git commit -m "Build index (notes + PYQ bank) (${{ github.sha }})" || echo "nothing to commit"
           git push
