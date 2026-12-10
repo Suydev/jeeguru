@@ -23,6 +23,9 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v5
 
+      - name: Check knowledge base freshness
+        run: python3 scripts/check_knowledge_base.py
+
       - name: Set up Python
         uses: actions/setup-python@v6
         with:
