@@ -115,6 +115,15 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/index.db data/diagrams/ papers/ jeerag/extra_chapters.json
           git commit -m "Build index (notes + PYQ bank) (${{ github.sha }})" || echo "nothing to commit"
+          # Master moves while this job runs (other landings): rebase the
+          # bot commit onto the fresh head and retry, instead of failing
+          # the whole run on a non-fast-forward push.
+          for attempt in 1 2 3; do
+            if git push; then break; fi
+            echo "push rejected (attempt $attempt) - fetching and rebasing"
+            git fetch origin master
+            git rebase origin/master
+          done
           git push
 
       - name: Publish browser-data payload to the data-site branch
