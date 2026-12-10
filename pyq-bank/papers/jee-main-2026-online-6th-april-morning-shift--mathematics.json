@@ -1131,7 +1131,7 @@
   "difficulty": "medium",
   "marks": 4.0,
   "negMarks": 1.0,
-  "content": "<p>Let [ • ] denote the greatest integer function. If the domain of the function $f(x)=\\sin ^{-1}\\left(\\frac{x+[x]}{3}\\right)$ is $[\\alpha, \\beta)$, then $\\alpha^2+\\beta^2$ is equal to:</p> ",
+  "content": "<p>Let [ \u2022 ] denote the greatest integer function. If the domain of the function $f(x)=\\sin ^{-1}\\left(\\frac{x+[x]}{3}\\right)$ is $[\\alpha, \\beta)$, then $\\alpha^2+\\beta^2$ is equal to:</p> ",
   "options": [
    {
     "id": "A",
@@ -1214,5 +1214,61 @@
   "source": "spidr",
   "sourceUrl": "",
   "tags": []
+ },
+ "mnswhtlt": {
+  "id": "mnswhtlt",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2026-online-6th-april-morning-shift",
+  "paperTitle": "JEE Main 2026 (Online) 6th April Morning Shift",
+  "year": 2026,
+  "date": "2026-04-06T03:30:00.000Z",
+  "shift": "1",
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Inverse Trigonometric Functions",
+  "chapterId": "inverse-trigonometric-functions",
+  "chapterGroup": "trigonometry",
+  "unit": "Trigonometry",
+  "topic": "Properties of Inverse Trigonometric Functions",
+  "topicId": "properties-of-inverse-trigonometric-functions",
+  "concept": "Properties of Inverse Trigonometric Functions",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "<p>Let $0<\\alpha<1,\\beta=\\frac{1}{3\\alpha}$ and $\\tan-^{1}(1-\\alpha)+\\tan-^{1}(1-\\beta)=\\frac{\\pi}{4}$. Then $6(\\alpha+\\beta)$ is equal to:</p>",
+  "options": [
+   {
+    "id": "A",
+    "text": "6"
+   },
+   {
+    "id": "B",
+    "text": "7"
+   },
+   {
+    "id": "C",
+    "text": "8"
+   },
+   {
+    "id": "D",
+    "text": "9"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Let  </p>\n<p>$A=\\tan-^{1}(1-\\alpha),B=\\tan-^{1}(1-\\beta)$</p>\n<p>and it is given that</p>\n<p>$A+B=\\frac{\\pi}{4}.$</p>\n<p>Also,</p>\n<p>$0<\\alpha<1,\\beta=\\frac{1}{3\\alpha}.$</p>\n<p>We have to find $6(\\alpha+\\beta)$.</p>\n\n<p>Using the tangent addition formula,</p>\n<p>$\\tan(A+B)=\\frac{\\tan A+\\tan B}{1-\\tan A\\tan B}.$</p>\n<p>Since</p>\n<p>$A+B=\\frac{\\pi}{4},$</p>\n<p>we get</p>\n<p>$\\tan(A+B)=1.$</p>\n<p>Now,</p>\n<p>$\\tan A=1-\\alpha,\\tan B=1-\\beta.$</p>\n<p>So,</p>\n<p>$\\frac{(1-\\alpha)+(1-\\beta)}{1-(1-\\alpha)(1-\\beta)}=1.$</p>\n<p>Simplifying the numerator:</p>\n<p>$(1-\\alpha)+(1-\\beta)=2-\\alpha-\\beta.$</p>\n<p>Now simplify the denominator:</p>\n<p>$1-(1-\\alpha)(1-\\beta)=1-(1-\\alpha-\\beta+\\alpha\\beta)=\\alpha+\\beta-\\alpha\\beta.$</p>\n<p>Hence,</p>\n<p>$\\frac{2-\\alpha-\\beta}{\\alpha+\\beta-\\alpha\\beta}=1.$</p>\n<p>Therefore,</p>\n<p>$2-\\alpha-\\beta=\\alpha+\\beta-\\alpha\\beta.$</p>\n<p>So,</p>\n<p>$2=2\\alpha+2\\beta-\\alpha\\beta.$</p>\n<p>Now use</p>\n<p>$\\beta=\\frac{1}{3\\alpha}.$</p>\n<p>Substituting:</p>\n<p>$2=2\\alpha+\\frac{2}{3\\alpha}-\\alpha\\cdot\\frac{1}{3\\alpha}.$</p>\n<p>Since</p>\n<p>$\\alpha\\cdot\\frac{1}{3\\alpha}=\\frac{1}{3},$</p>\n<p>we get</p>\n<p>$2=2\\alpha+\\frac{2}{3\\alpha}-\\frac{1}{3}.$</p>\n<p>Add $\\frac{1}{3}$ to both sides:</p>\n<p>$\\frac{7}{3}=2\\alpha+\\frac{2}{3\\alpha}.$</p>\n<p>Multiply by $3\\alpha$:</p>\n<p>$7\\alpha=6\\alpha^{2}+2.$</p>\n<p>So,</p>\n<p>$6\\alpha^{2}-7\\alpha+2=0.$</p>\n<p>Factorising:</p>\n<p>$(3\\alpha-2)(2\\alpha-1)=0.$</p>\n<p>Thus,</p>\n<p>$\\alpha=\\frac{2}{3}\\alpha=\\frac{1}{2}.$</p>\n<p>Now find $\\beta=\\frac{1}{3\\alpha}$.</p>\n<h3>Case 1:</h3>\n<p>If</p>\n<p>$\\alpha=\\frac{2}{3},$</p>\n<p>then</p>\n<p>$\\beta=\\frac{1}{2}.$</p>\n<p>So,</p>\n<p>$\\alpha+\\beta=\\frac{2}{3}+\\frac{1}{2}=\\frac{7}{6}.$</p>\n<p>Hence,</p>\n<p>$6(\\alpha+\\beta)=7.$</p>\n<h3>Case 2:</h3>\n<p>If</p>\n<p>$\\alpha=\\frac{1}{2},$</p>\n<p>then</p>\n<p>$\\beta=\\frac{2}{3}.$</p>\n<p>Again,</p>\n<p>$\\alpha+\\beta=\\frac{1}{2}+\\frac{2}{3}=\\frac{7}{6}.$</p>\n<p>Hence,</p>\n<p>$6(\\alpha+\\beta)=7.$</p>\n<p>Therefore, the required value is</p>\n<p>$7$</p>\n<p>So, the correct option is <strong>Option B</strong>.</p>",
+  "images": [],
+  "source": "examside",
+  "sourceUrl": "https://questions.examside.com/past-years/jee/question/plet-0alpha1-betafrac13-alpha-and-tan--1-jee-main-mathematics-trigonometric-functions-and-equations-rfoqw0o4aqzivl6e",
+  "tags": [],
+  "fillSource": "examside-recovery",
+  "marksSource": "JEE Main strict rule: MCQ +4/-1 (task rule; NTA scheme); answer verified via ExamSide check_answer and its worked explanation"
  }
 }

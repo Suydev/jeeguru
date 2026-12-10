@@ -1628,5 +1628,61 @@
   "tags": [],
   "fillSource": "examside-recovery",
   "marksSource": "JEE Main strict rule: MCQ +4/-1 (task rule; NTA scheme); answer verified via ExamSide check_answer and its worked explanation"
+ },
+ "jOj59BLFNC2XX5e3x3WAq": {
+  "id": "jOj59BLFNC2XX5e3x3WAq",
+  "exam": "jee-main",
+  "sourceExam": "jee-main",
+  "paperKey": "jee-main-2014-online-12th-april-morning-slot",
+  "paperTitle": "JEE Main 2014 (Online) 12th April Morning Slot",
+  "year": 2014,
+  "date": "2014-04-12T09:00:00.000Z",
+  "shift": 1,
+  "session": 2,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Matrices and Determinants",
+  "chapterId": "matrices-and-determinants",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Expansion of Determinant",
+  "topicId": "expansion-of-determinant",
+  "concept": "Expansion of Determinant",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "$\\mid$ <br><br>then k is equal to :",
+  "options": [
+   {
+    "id": "A",
+    "text": "4$\\lambda$abc"
+   },
+   {
+    "id": "B",
+    "text": "$-$ 4$\\lambda$abc"
+   },
+   {
+    "id": "C",
+    "text": "4$\\lambda$<sup>2</sup>"
+   },
+   {
+    "id": "D",
+    "text": "$-$4$\\lambda$<sup>2</sup>"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Let $\\Delta=\\mid$. In the left determinant apply $R_{2}\\rightarrow R_{2}-R_{3}$.</p>\n<p>Since $(a+\\lambda)^{2}-(a-\\lambda)^{2}=4\\lambda a$, the new $R_{2}$ is $4\\lambda(a,b,c)$; take $4\\lambda$ out.</p>\n<p>Now $R_{3}$ has entries $(a-\\lambda)^{2}=a^{2}-2\\lambda a+\\lambda^{2}$; apply $R_{3}\\rightarrow R_{3}-R_{1}+2\\lambda R_{2}$, so $R_{3}$ becomes $\\lambda^{2}(1,1,1)$.</p>\n<p>Hence the left side $=4\\lambda\\cdot\\lambda^{2}\\Delta=4\\lambda^{3}\\Delta$.</p>\n<p>Comparing with $k\\lambda\\Delta$ and using $\\lambda\\ne0$: $k=4\\lambda^{2}$.</p>",
+  "images": [],
+  "source": "examside",
+  "sourceUrl": "https://questions.examside.com/past-years/jee/question/left-matrix-a2-b2-c2-cr-jee-main-mathematics-trigonometric-functions-and-equations-sjqzldjse29zmh1b",
+  "tags": [],
+  "fillSource": "examside-recovery",
+  "marksSource": "JEE Main strict rule: MCQ +4/-1 (task rule; NTA scheme); answer verified via ExamSide check_answer and its worked explanation"
  }
 }

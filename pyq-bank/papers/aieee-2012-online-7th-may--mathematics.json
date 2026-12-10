@@ -1622,5 +1622,61 @@
   "tags": [],
   "fillSource": "examside-recovery",
   "marksSource": "AIEEE official scheme for this paper: sections of +4/-1 and +8/-2; this question sits in the +4/-1 section per the source marks badge, consistent with the bank records corrected in the marks pass (marks-fix SCHEMES.md); answer verified via ExamSide check_answer and its worked explanation"
+ },
+ "mvkk1o19": {
+  "id": "mvkk1o19",
+  "exam": "jee-main",
+  "sourceExam": "aieee",
+  "paperKey": "aieee-2012-online-7th-may",
+  "paperTitle": "AIEEE 2012 (Online) 7th May",
+  "year": 2012,
+  "date": "2012-05-07T09:00:00.000Z",
+  "shift": null,
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Binomial Theorem",
+  "chapterId": "binomial-theorem",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "General Term",
+  "topicId": "general-term",
+  "concept": "General Term",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "If $f(y)=1-(y-1)+(y-1)^{2}-(y-1)^{3}+\\ldots-(y-1)^{17}$ then the coefficient of $y^{2}$ in it is",
+  "options": [
+   {
+    "id": "A",
+    "text": "$17C2$"
+   },
+   {
+    "id": "B",
+    "text": "$17C3$"
+   },
+   {
+    "id": "C",
+    "text": "$18C2$"
+   },
+   {
+    "id": "D",
+    "text": "$18C3$"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>$f(y)=\\sum_{k=0}^{17}(1-y)^{k}$, and the coefficient of $y^{2}$ in $(1-y)^{k}$ is $kC2$.</p>\n<p>So the required coefficient is $2C2+3C2+\\ldots+17C2=18C3$, using $\\sum nk=rkCr=n+1Cr+1$.</p>\n<p>Check: as a geometric series $f(y)=\\frac{1-(1-y)^{18}}{y}$.</p>\n<p>The coefficient of $y^{2}$ in it is minus the coefficient of $y^{3}$ in $(1-y)^{18}$, i.e. $-(-^{18}C_{3})=^{18}C_{3}$.</p>\n<p>So the coefficient of $y^{2}$ is $18C3$.</p>",
+  "images": [],
+  "source": "examside",
+  "sourceUrl": "https://questions.examside.com/past-years/jee/question/if-fy1-y-1y-12-y-13ldots-y-117-then-t-jee-main-mathematics-hns9bmisxhxkqy4a",
+  "tags": [],
+  "fillSource": "examside-recovery",
+  "marksSource": "AIEEE official scheme for this paper per the marks pass; source marks badge agrees (marks-fix SCHEMES.md); answer verified via ExamSide check_answer and its worked explanation"
  }
 }

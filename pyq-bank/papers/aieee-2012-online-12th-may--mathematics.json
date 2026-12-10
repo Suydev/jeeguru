@@ -1622,5 +1622,61 @@
   "tags": [],
   "fillSource": "examside-recovery",
   "marksSource": "AIEEE official scheme for this paper: sections of +4/-1 and +8/-2; this question sits in the +4/-1 section per the source marks badge, consistent with the bank records corrected in the marks pass (marks-fix SCHEMES.md); answer verified via ExamSide check_answer and its worked explanation"
+ },
+ "mvkk215m": {
+  "id": "mvkk215m",
+  "exam": "jee-main",
+  "sourceExam": "aieee",
+  "paperKey": "aieee-2012-online-12th-may",
+  "paperTitle": "AIEEE 2012 (Online) 12th May",
+  "year": 2012,
+  "date": "2012-05-12T09:00:00.000Z",
+  "shift": null,
+  "session": 1,
+  "paper": null,
+  "number": null,
+  "subject": "mathematics",
+  "chapter": "Matrices and Determinants",
+  "chapterId": "matrices-and-determinants",
+  "chapterGroup": "algebra",
+  "unit": "Algebra",
+  "topic": "Adjoint of a Matrix",
+  "topicId": "adjoint-of-a-matrix",
+  "concept": "Adjoint of a Matrix",
+  "type": "mcq",
+  "difficulty": "medium",
+  "marks": 4.0,
+  "negMarks": 1.0,
+  "content": "If $\\mid$<br>then $\\alpha$ is equal to",
+  "options": [
+   {
+    "id": "A",
+    "text": "$a+b+c$"
+   },
+   {
+    "id": "B",
+    "text": "$abc$"
+   },
+   {
+    "id": "C",
+    "text": "4"
+   },
+   {
+    "id": "D",
+    "text": "1"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
+  "answer": null,
+  "answerSpec": null,
+  "solution": "<p>Call the determinant $\\Delta$; it is a homogeneous polynomial of degree $3$ in $a,b,c$.</p>\n<p>Put $a=-b$: the rows become $(2b,0,c-b)$, $(0,-2b,b+c)$, $(c-b,b+c,-2c)$, and expanding gives $2b[4bc-(b+c)^{2}+(c-b)^{2}]=0$.</p>\n<p>So $a+b$ is a factor, and by the symmetry of $\\Delta$ so are $b+c$ and $c+a$; hence $\\Delta=\\alpha(a+b)(b+c)(c+a)$ with $\\alpha$ a constant.</p>\n<p>Put $a=b=c=1$: $\\Delta=\\mid$ and $(a+b)(b+c)(c+a)=8$.</p>\n<p>Check with $a=1,b=2,c=0$: $\\Delta=24$ and $(a+b)(b+c)(c+a)=6$.</p>\n<p>So $\\alpha=4$.</p>",
+  "images": [],
+  "source": "examside",
+  "sourceUrl": "https://questions.examside.com/past-years/jee/question/if-beginvmatrix-2a--ab--ac-ba--2b--bc-ca-jee-main-mathematics-9idr0xzgxymkcf6d",
+  "tags": [],
+  "fillSource": "examside-recovery",
+  "marksSource": "AIEEE official scheme for this paper per the marks pass; source marks badge agrees (marks-fix SCHEMES.md); answer verified via ExamSide check_answer and its worked explanation"
  }
 }
