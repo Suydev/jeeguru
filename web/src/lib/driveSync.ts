@@ -105,6 +105,13 @@ declare global {
 }
 
 let accessToken: string | null = null
+// Which JEE Guru account the in-memory token was connected under.
+// Without this, signing out and in as another account on the same
+// device would reuse the first account's Google token and sync the
+// second account's files into the first account's Drive (security
+// audit 2026-12-10, part C). A mismatch forgets + revokes the token
+// and asks Google again.
+let accessTokenAccount: string | null | undefined = undefined
 let gisLoading: Promise<void> | null = null
 
 function loadGis(): Promise<void> {
@@ -167,6 +174,13 @@ export function forgetDriveToken(): void {
     window.google.accounts.oauth2.revoke(accessToken)
   }
   accessToken = null
+  accessTokenAccount = undefined
+}
+
+/** The in-memory token, only if it was connected under this account. */
+function tokenForAccount(accountId: string | null): string | null {
+  if (accessToken && accessTokenAccount !== accountId) forgetDriveToken()
+  return accessToken
 }
 
 /* ---------------- Drive REST client (injectable for tests) --------- */
@@ -385,6 +399,7 @@ export async function connectAndSync(
   accountId: string | null,
 ): Promise<SyncResult> {
   const token = await requestDriveToken(true)
+  accessTokenAccount = accountId
   return syncWithDrive(accountId, new DriveClient(token))
 }
 
@@ -392,7 +407,8 @@ export async function connectAndSync(
 export async function syncNow(
   accountId: string | null,
 ): Promise<SyncResult> {
-  const token = accessToken ?? (await requestDriveToken(false))
+  const token = tokenForAccount(accountId) ?? (await requestDriveToken(false))
+  accessTokenAccount = accountId
   return syncWithDrive(accountId, new DriveClient(token))
 }
 
