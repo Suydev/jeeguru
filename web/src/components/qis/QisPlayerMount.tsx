@@ -44,6 +44,7 @@ export function QisPlayerMount({
   const backRef = useRef(onBackToAnswer)
   backRef.current = onBackToAnswer
   const [error, setError] = useState<string | null>(null)
+  const [attempt, setAttempt] = useState(0)
   // One recorder per walk, created with the FIRST context it is given
   // (the chat the walk was launched from — later renders of the same
   // walk must not move the memory to a different chat).
@@ -142,7 +143,7 @@ export function QisPlayerMount({
 
     let signalled = false
     const watchdog = window.setTimeout(() => {
-      if (!signalled) setError('The guided player did not start. The written answer is unaffected.')
+      if (!signalled) setError('The walk did not start this time. Your written answer is still there.')
     }, 20_000)
 
     channel.port1.onmessage = (event: MessageEvent<QisMessage>) => {
@@ -168,7 +169,23 @@ export function QisPlayerMount({
       if (message.type === 'feedback' && message.key) {
         channel.port1.postMessage({ qis: 1, type: 'feedbackSaved', key: message.key })
       }
-      if (message.type === 'error') setError(`${message.code ?? 'player'}: ${message.detail ?? 'The guided player stopped.'}`)
+      if (message.type === 'error') {
+        // A failed voice clip is NOT fatal: the player itself drops
+        // that line to timed captions and plays on (gs-data clip()
+        // rejects into the line's caption). The report that rides
+        // along with it used to land here as a fatal error and
+        // replace the whole walk with "could not open" — one bad
+        // clip killed the lesson. Clip reports (and a missing audio
+        // file) are the player's own business; only a real player
+        // failure reaches the student, and only in plain words —
+        // never a code, a path or a URL (invisible mechanism).
+        const detail = message.detail ?? ''
+        const voiceOnly = message.code === 'clip'
+          || (message.code === 'missing' && /^(blob:|assets\/audio\/)/.test(detail))
+        if (!voiceOnly) {
+          setError('The walk stopped this time. Your written answer is still there.')
+        }
+      }
     }
     channel.port1.start()
 
@@ -196,7 +213,7 @@ export function QisPlayerMount({
           },
         })
       })
-      .catch((reason: unknown) => setError(reason instanceof Error ? reason.message : 'The guided player could not start.'))
+      .catch(() => setError('The walk could not start this time. Your written answer is still there.'))
 
     return () => {
       dead = true
@@ -211,17 +228,23 @@ export function QisPlayerMount({
       // abandoned walk instead. A no-op after a real close.
       recorder?.flushAbandoned()
     }
-  }, [bundle, question, walk.walkId, recorder])
+  }, [bundle, question, walk.walkId, recorder, attempt])
 
   if (error) return <section className="rounded-xl border border-border bg-panel p-4" role="alert" data-qis-error>
     <p className="font-serif text-body">The guided walk could not open.</p>
     <p className="mt-1 text-ui text-ink-2">{error}</p>
-    {onBackToAnswer && (
-      <button type="button" className="mt-3 text-ui font-medium text-highlight underline underline-offset-4"
-        onClick={onBackToAnswer}>
-        Back to the answer
+    <div className="mt-3 flex items-center gap-4">
+      <button type="button" className="text-ui font-medium text-highlight underline underline-offset-4"
+        onClick={() => { setError(null); setStarted(false); setAttempt((n) => n + 1) }}>
+        Try again
       </button>
-    )}
+      {onBackToAnswer && (
+        <button type="button" className="text-ui font-medium text-highlight underline underline-offset-4"
+          onClick={onBackToAnswer}>
+          Back to the answer
+        </button>
+      )}
+    </div>
   </section>
 
   return <section

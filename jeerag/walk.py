@@ -201,9 +201,13 @@ def _attempt_echo(a):
 
 def _key(q,a,kind,attempt):
     # The empty second segment is the retired BYO provider-fingerprint
-    # slot: it stays empty so every key already in the shared store
-    # keeps matching after the parity change (2026-12-10).
-    raw='qis-v2||'+str(kind or '')+'|'+json.dumps(_attempt(attempt),sort_keys=True)+'|'+re.sub(r'\s+',' ',(q+' '+a).lower())
+    # slot. qis-v3 (2026-12-10): walks cached under v2 predate concept
+    # marking, the figure ladder and serve-time citation stripping —
+    # a fresh friction walk served from that cache carried spoken
+    # citations, no concepts and no drawn figure. The version bump
+    # makes every walk regenerate under the current checker instead
+    # of serving the old shape forever.
+    raw='qis-v3||'+str(kind or '')+'|'+json.dumps(_attempt(attempt),sort_keys=True)+'|'+re.sub(r'\s+',' ',(q+' '+a).lower())
     return hashlib.sha256(raw.encode()).hexdigest()
 
 def cache_get(key):
@@ -389,13 +393,28 @@ def _clean_stuck(raw,ids):
         if val: out[field]=val
     return out
 
+def _grouped_concepts(steps):
+    """Deterministic concept marks grouping the steps into 2-6 ideas
+    (one concept per step only when the walk is too short to group).
+    The fallback when the model supplied no usable concepts, and the
+    serve-time backfill for a cached walk that predates concept
+    marking — seek/resume must land on concept starts on EVERY walk,
+    not only on generations where the model remembered."""
+    n=len(steps)
+    if not n: return []
+    k=min(6,max(2,(n+1)//2)) if n>=4 else n
+    starts=sorted({round(i*n/k) for i in range(k)})
+    return [{'id':f'c{i+1}','title':steps[j].get('title') or f'Step {j+1}',
+             'stepId':steps[j]['id']} for i,j in enumerate(starts)]
+
 def _clean_concepts(raw,steps):
     """Concept marks: the only places the player may land a seek or a
-    resume. Validated against the real step ids, kept in step order;
-    when the model supplied none (or none survive), every step starts
-    its own concept named by the step's title — the fallback is stated
-    in the walk-quality report, and new generations are rejected by
-    _violations until they carry real concepts."""
+    resume. The model's marks are kept when they are usable as they
+    stand (2-6, in step order, first at the first step, grouping
+    rather than mirroring); anything else — none supplied, empty,
+    mirroring the steps one-for-one, pointing at steps that do not
+    exist — is replaced by grouped marks derived from the steps, so
+    no served walk ever carries an empty or mirror concept list."""
     order={s['id']:i for i,s in enumerate(steps)}
     out=[]; seen=set()
     for x in (raw if isinstance(raw,list) else []):
@@ -405,12 +424,11 @@ def _clean_concepts(raw,steps):
         seen.add(sid)
         out.append({'id':_s(x.get('id')) or f'c{len(out)+1}','title':title,'stepId':sid})
     out.sort(key=lambda c: order[c['stepId']])
-    if not out or out[0]['stepId']!=steps[0]['id']:
-        have={c['stepId'] for c in out}
-        derived=[{'id':f'c{i+1}','title':s.get('title') or f'Step {i+1}','stepId':s['id']}
-                 for i,s in enumerate(steps) if s['id'] not in have]
-        out=sorted(derived+out,key=lambda c: order[c['stepId']])
-        for i,c in enumerate(out): c['id']=f'c{i+1}'
+    usable=(out and out[0]['stepId']==steps[0]['id']
+            and (len(steps)<4 or 2<=len(out)<=6)
+            and not (len(steps)>=4 and len(out)>=len(steps)))
+    if not usable: return _grouped_concepts(steps)
+    for i,c in enumerate(out): c['id']=f'c{i+1}'
     return out
 
 # --- figures: the shared figure spec (web/src/lib/figures) --------
@@ -1171,12 +1189,28 @@ def _violations(walk,answer=None):
             out.append(f'the detour in step {step.get("id")} contains "::" (rule B6)')
         if body and len(body.split())>90:
             out.append(f'the detour in step {step.get("id")} runs to {len(body.split())} words; a detour body is at most 90 words in short lines (rule D2)')
-    # Concept marks must group the steps, not mirror them.
+    # Concept marks must group the steps, not mirror them — and must
+    # exist: an empty list leaves seek/resume landing on raw step
+    # starts, which is how a cached pre-concepts walk played.
     concepts=walk.get('concepts') or []
+    if len(steps)>=4 and not 2<=len(concepts)<=6:
+        out.append(f'it carries {len(concepts)} concept mark(s); concepts must group the steps into 2–6 ideas (rule K1)')
     if len(steps)>=4 and len(concepts)>=len(steps):
         out.append('its concepts mirror the steps one-for-one; concepts must group steps into 2–6 ideas (rule K1)')
     if steps and concepts and concepts[0].get('stepId')!=steps[0].get('id'):
         out.append('its first concept does not start at the first step (rule K1)')
+    # Apparatus honesty (rules B7/FG4): a walk whose steps work a
+    # rolling body or an incline must carry the drawn figure for it —
+    # a notes-page image in the reading section is not the pen-drawn
+    # apparatus, and words alone left the friction walk pictureless.
+    apparatus=' '.join(
+        [str(step.get('title') or '') for step in steps]
+        +[str(line.get('text') or '')+' '+str(line.get('narration') or '')
+          for _step,line in all_lines])
+    drawn=bool((walk.get('reading') or {}).get('figure')
+               or any(step.get('figure') for step in steps))
+    if not drawn and re.search(r'\b(rolling|rolls|inclined plane|incline|slope angle|on the slope|down the slope|up the slope)\b',apparatus,re.I):
+        out.append('its steps work a rolling body or an incline but no step carries a drawn figure — attach the rolling or incline figure spec (rules B7/FG4), or rewrite the lines so no apparatus is worked')
     # Formula sanity against the supplied answer (rule B8).
     if answer:
         answer_eqs=[(span,_eq_tokens(span)) for span in _answer_equations(answer,walk)]
@@ -1302,6 +1336,12 @@ def _personalise(walk,attempt):
     attempt-free; the opening echo is recomputed for THIS student."""
     w=_strip_walk_citations(json.loads(json.dumps(walk)))
     w.pop('_figureDrops',None)
+    # A cached walk from before concept marking serves with grouped
+    # concepts backfilled, never an empty list (seek/resume land on
+    # concept starts on every walk).
+    steps=w.get('steps') or []
+    if steps:
+        w['concepts']=_clean_concepts(w.get('concepts'),steps)
     safe=_attempt(attempt); echo=_attempt_echo(safe)
     if echo: w['opening']['attemptEcho']=echo; w['opening']['attempt']=safe
     else:

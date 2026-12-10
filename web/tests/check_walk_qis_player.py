@@ -17,6 +17,11 @@ by check_walk_qis.py; this one drives the extracted QIS player):
     no walk-records POST while it is open.
   QIS-UNVOICED-NOTE — an unvoiced mount says so on the page
     ([data-walk-unvoiced]) instead of playing silent without a word.
+  QIS-ONE-CLIP-FAILS — one clip of the prefetch fails (the third):
+    that line plays caption-only and the walk opens and plays on; no
+    fatal error card, no raw machine text on the page (staging drive
+    2026-12-10: one failed clip killed the whole walk with
+    "clip: blob:https://…" shown to the student).
   QIS-VOICE-SLOW-SUCCESS — with the voice service slow but working
     (slow, the measured staging range is 1.7-5 s a clip), the walk mounts
     VOICED: the mount waits for the prefetch (primary language first,
@@ -292,6 +297,69 @@ def main() -> int:
                   f"voiced mount on a slow-but-healthy voice service "
                   f"(tts calls={counts2['tts']}, unvoiced note="
                   f"{page2.locator('[data-walk-unvoiced]').count()})")
+
+            # Scenario 3: exactly one clip fails (the third prefetch).
+            # That line degrades to captions; the walk must open, play,
+            # and show no error card and no machine text.
+            counts3 = {"tts": 0}
+
+            def one_bad_tts(route) -> None:
+                counts3["tts"] += 1
+                if counts3["tts"] == 3:
+                    route.fulfill(status=500, content_type="application/json",
+                                  body=json.dumps({"error": "one clip down"}))
+                else:
+                    route.fulfill(status=200, content_type="audio/mpeg",
+                                  body=tiny_mp3)
+
+            page3 = browser.new_page(viewport={"width": 1280, "height": 800})
+            page3.route("**/api/auth/session*", lambda route: route.fulfill(
+                status=200, content_type="application/json",
+                body=json.dumps({"authenticated": True,
+                                 "account": {"id": "acc_qis_player", "name": "QisPlayer"},
+                                 "expiresAt": "2099-01-01T00:00:00+00:00"})))
+            page3.route("**/api/sync/**", lambda route: route.fulfill(
+                status=200, content_type="application/json",
+                body=json.dumps({"collection": "chats",
+                                 "serverNow": "2026-12-07T00:00:00+00:00",
+                                 "records": [], "accepted": []})))
+            page3.route("**/api/chat", lambda route: route.fulfill(
+                status=200, content_type="text/event-stream",
+                body=('event: context\ndata: {"passages":[],"diagrams":[]}\n\n'
+                      f'event: delta\ndata: {json.dumps({"t": CHAT_ANSWER})}\n\n'
+                      'event: done\ndata: {"pyq_choice":[]}\n\n')))
+            page3.route("**/api/solution-walk", walk)
+            page3.route("**/api/tts", one_bad_tts)
+            page3.route("**/api/walk-records", walk_records)
+            page3.goto(BASE, wait_until="load", timeout=90000)
+            page3.evaluate("localStorage.clear()")
+            page3.reload(wait_until="load", timeout=90000)
+            page3.wait_for_selector('textarea[aria-label="Ask a question"]', timeout=90000)
+            page3.get_by_label("Ask a question").fill("Which force balances the weight?")
+            page3.get_by_label("Teach me step by step").click()
+            page3.wait_for_selector("[data-qis-player]", state="attached", timeout=60000)
+            quiet = 0
+            last = -1
+            for _ in range(90):
+                page3.wait_for_timeout(500)
+                if counts3["tts"] == last and counts3["tts"] >= 5:
+                    quiet += 1
+                    if quiet >= 4:
+                        break
+                else:
+                    quiet = 0
+                    last = counts3["tts"]
+            page3.get_by_text("Start Interactive Solution").click(timeout=30000)
+            page3.wait_for_selector(".l5-modal:not([hidden])", timeout=60000)
+            page3.wait_for_timeout(3000)
+            body_text = page3.evaluate("() => document.body.innerText")
+            check("QIS-ONE-CLIP-FAILS",
+                  page3.locator("[data-qis-error]").count() == 0
+                  and page3.locator(".l5-modal:not([hidden])").count() > 0
+                  and "blob:" not in body_text
+                  and "could not open" not in body_text,
+                  f"one failed clip of {counts3['tts']}: walk open, "
+                  f"error cards={page3.locator('[data-qis-error]').count()}")
             browser.close()
     finally:
         preview.terminate()

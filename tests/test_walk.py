@@ -681,5 +681,78 @@ class SharedCacheTests(unittest.TestCase):
         self.assertIn('You marked D', w2['opening']['attemptEcho'])
 
 
+class UniformityTests(unittest.TestCase):
+    """Every generation, not most (staging drive, 2026-12-10): a fresh
+    friction walk served spoken citations, no drawn figure and an
+    empty concept list. The cleaner/checker/serve path now hold all
+    three on every walk, cached ones included."""
+
+    def _rolling(self, concepts=None, figure=None):
+        steps = []
+        for i in range(6):
+            step = {'id': f's{i+1}', 'title': f'Idea {i+1}',
+                    'lines': [{'id': f's{i+1}l1', 'role': 'derivation',
+                               'text': 'pure rolling contact',
+                               'narration': 'Pure rolling means the contact '
+                                            'point is at rest. '
+                                            '(20 ROTATION NOTES.pdf, p.13)'}],
+                    'gate': {'id': f'g{i+1}', 'type': 'your-turn',
+                             'prompt': 'Which friction?',
+                             'options': ['static', 'kinetic'],
+                             'correctIndex': 0}}
+            if figure and i == 0:
+                step['figure'] = figure
+            steps.append(step)
+        raw = {'opening': {'intro': 'Rolling or sliding?'},
+               'reading': {'lines': [
+                   {'id': 'r1', 'role': 'given', 'text': 'wheel radius R',
+                    'narration': 'A wheel of radius R.'},
+                   {'id': 'r2', 'role': 'find', 'text': 'find friction',
+                    'narration': 'We find the friction.'}]},
+               'steps': steps, 'keyPoints': ['Check slip first.'],
+               'insight': 'Slip decides.', 'notes': {'answer': 'static'}}
+        if concepts is not None:
+            raw['concepts'] = concepts
+        return raw
+
+    def test_no_concepts_supplied_still_groups(self):
+        w = walk.normalise_walk(self._rolling(), 'q', PASSAGES, [], 'id1')
+        self.assertTrue(2 <= len(w['concepts']) <= 6)
+        self.assertEqual(w['concepts'][0]['stepId'], 's1')
+        self.assertLess(len(w['concepts']), len(w['steps']))
+
+    def test_mirror_concepts_replaced_by_grouping(self):
+        mirror = [{'id': f'c{i+1}', 'title': f'Idea {i+1}',
+                   'stepId': f's{i+1}'} for i in range(6)]
+        w = walk.normalise_walk(self._rolling(concepts=mirror), 'q',
+                                PASSAGES, [], 'id2')
+        self.assertLess(len(w['concepts']), 6)
+
+    def test_rolling_without_figure_is_a_violation(self):
+        w = walk.normalise_walk(self._rolling(), 'q', PASSAGES, [], 'id3')
+        self.assertTrue(any('drawn figure' in v
+                            for v in walk._violations(w)))
+
+    def test_rolling_with_figure_and_no_spoken_citations(self):
+        fig = {'kind': 'rolling', 'body': 'ring',
+               'frictionDir': 'backward',
+               'show': ['surface', 'body', 'forces', 'motion']}
+        w = walk.normalise_walk(self._rolling(figure=fig), 'q',
+                                PASSAGES, [], 'id4')
+        self.assertEqual(walk._violations(w), [])
+        for step in w['steps']:
+            for line in step['lines']:
+                self.assertNotIn('.pdf', line.get('narration') or '')
+
+    def test_cached_dirty_walk_cleaned_on_serve(self):
+        cached = self._rolling()
+        cached['steps'] = [
+            {'id': s['id'], 'title': s['title'], 'lines': s['lines']}
+            for s in cached['steps']]
+        served = walk._personalise(cached, None)
+        self.assertTrue(2 <= len(served['concepts']) <= 6)
+        self.assertNotIn('.pdf, p.', json.dumps(served))
+
+
 if __name__ == '__main__':
     unittest.main()
