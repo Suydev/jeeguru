@@ -36,11 +36,20 @@ function lineSay(line: BoardLine, lang: 'en' | 'hi', fallback: string): string {
  * caption text keep the spoken words. This is also the safety net for
  * walks generated before the generation prompt learned the rule. */
 export function boardText(text: string): string {
+  const cleanPart = (part: string): string =>
+    part
+      .replace(/\s*\([^()]*\.pdf\b[^()]*\)/gi, '')
+      .replace(/\bmu_?0\b/gi, '$\\mu_0$')
+      .replace(/\bepsilon_?0\b/gi, '$\\epsilon_0$')
+      .replace(/\s+/g, ' ')
+  // A formula the model already wrote in the text keeps its own dollars:
+  // rewriting mu_0 inside $…$ would turn valid `$\mu_0$` into the
+  // mangled `$\$\mu_0$$`. Only the bare words outside maths are
+  // converted (the $$…$$ alternative first, so display maths is one span).
   return text
-    .replace(/\s*\([^()]*\.pdf\b[^()]*\)/gi, '')
-    .replace(/\bmu_?0\b/gi, '$\\mu_0$')
-    .replace(/\bepsilon_?0\b/gi, '$\\epsilon_0$')
-    .replace(/\s+/g, ' ')
+    .split(/(\$\$[^$]*\$\$|\$[^$]*\$)/g)
+    .map((part, i) => (i % 2 === 1 ? part : cleanPart(part)))
+    .join('')
     .trim()
 }
 
@@ -157,18 +166,51 @@ const BANK_FIGURE_BASE = 'https://suydev.github.io/jeerag/'
  * bank's table CSS printed as raw text on student surfaces before),
  * inline style attributes go (they carry fixed pixel widths — and in
  * places a literal "undefined;"), and bank figures are pointed at the
- * published figure host, the same rule QuestionText uses. */
+ * published figure host, the same rule QuestionText uses.
+ *
+ * The table rides into the question panel through dangerouslySetInnerHTML,
+ * so this is the only barrier between bank HTML and script running in
+ * the app's origin: event handlers are stripped in either quoting,
+ * javascript:/data:/vbscript: links are stripped, and tags that load
+ * foreign content (iframe, object, embed, form) go with their contents.
+ * (Unquoted handlers are the known residual: bank HTML is serialised
+ * with quoted attributes, and stripping bare `on…=` runs would also eat
+ * cell text such as "onward=5".) */
 export function sanitiseQuestionHtml(html: string): string {
   return html
     .replace(/<(style|script)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '')
+    .replace(/<(iframe|object|embed|form)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '')
+    .replace(/<(iframe|object|embed|form)\b[^>]*\/?>/gi, '')
     .replace(/\sstyle\s*=\s*"[^"]*"/gi, '')
     .replace(/\sstyle\s*=\s*'[^']*'/gi, '')
     .replace(/\son\w+\s*=\s*"[^"]*"/gi, '')
+    .replace(/\son\w+\s*=\s*'[^']*'/gi, '')
+    .replace(/\s(?:href|src|xlink:href)\s*=\s*"(?:javascript|data|vbscript):[^"]*"/gi, '')
+    .replace(/\s(?:href|src|xlink:href)\s*=\s*'(?:javascript|data|vbscript):[^']*'/gi, '')
     .replace(/<img\b[^>]*?\bsrc\s*=\s*"(img\/[^"]+)"[^>]*>/gi,
       (_m, src: string) => `<img src="${BANK_FIGURE_BASE}${src}" alt="">`)
     .replace(/<img\b(?![^>]*src\s*=\s*"https:)[^>]*>/gi, '')
     .trim()
 }
+
+/** The question's reading clauses, exactly as the lesson speaks them:
+ *  a table question reads its lead-in AND closing clauses (from the
+ *  bank HTML); anything else reads the plain stem's clauses. The
+ *  lesson (makeLesson) and the voice prefetch (walkSections) MUST use
+ *  this one source — a clause the lesson speaks but the prefetch never
+ *  fetches plays caption-only (silent), which is how the table's
+ *  closing lines lost their voice when the table feature landed. */
+export function walkReadingClauses(walk: InteractiveSolutionWalkData): string[] {
+  const table = walk.questionHtml ? questionWithTable(walk.questionHtml) : null
+  return table ? table.clauses : questionClauses(walk.question)
+}
+
+/** The lesson's fallback replies: the wrong-pick nudge and the reveal.
+ *  The engine speaks them when a gate has no per-pick text of its own,
+ *  so they are spoken lines like any other — the prefetch covers them
+ *  (walkSections' `generic` section), never just the note() calls here. */
+const GENERIC_TRY_AGAIN = 'That does not fit. Look once more.'
+const GENERIC_REVEAL = 'Here is the right answer.'
 
 /** A question whose content IS a table ("Match List I with List II"):
  * the plain-text stem keeps only the lead-in line, so the question
@@ -305,9 +347,11 @@ function makeLesson(walk: InteractiveSolutionWalkData, lang: 'en' | 'hi', clips:
   // question whose bank HTML carries a table (a match-the-lists
   // question) reads its lead-in and closing lines as clauses and shows
   // the table itself in the panel — the plain-text stem alone would
-  // show the panel a question with no content.
+  // show the panel a question with no content. The clauses come from
+  // walkReadingClauses — the same source the voice prefetch uses — so
+  // a spoken clause always has a clip.
   const tableQuestion = walk.questionHtml ? questionWithTable(walk.questionHtml) : null
-  const clauses = tableQuestion ? tableQuestion.clauses : questionClauses(walk.question)
+  const clauses = walkReadingClauses(walk)
   clauses.forEach((clause, i) => {
     note(clause)
     items.push({ type: 'point', target: `p${i + 1}`, mark: 'underline', say: clause, caption: clause })
@@ -336,8 +380,8 @@ function makeLesson(walk: InteractiveSolutionWalkData, lang: 'en' | 'hi', clips:
   buildStepItems(walk.steps, lang, { items, sides, note })
 
   addSay(walk.ending.confidencePrompt || 'How sure are you now?')
-  note('That does not fit. Look once more.')
-  note('Here is the right answer.')
+  note(GENERIC_TRY_AGAIN)
+  note(GENERIC_REVEAL)
   if (walk.notes.keyPoints[0]) note(clean(walk.notes.keyPoints[0]))
 
   const markedQuestion = tableQuestion
@@ -381,8 +425,8 @@ function makeLesson(walk: InteractiveSolutionWalkData, lang: 'en' | 'hi', clips:
         options: playerOptions(walk).map((option) => option.text),
       },
       generic: {
-        tryAgain: { say: 'That does not fit. Look once more.', caption: 'That does not fit. Look once more.' },
-        reveal: { say: 'Here is the right answer.', caption: 'Here is the right answer.' },
+        tryAgain: { say: GENERIC_TRY_AGAIN, caption: GENERIC_TRY_AGAIN },
+        reveal: { say: GENERIC_REVEAL, caption: GENERIC_REVEAL },
       },
       scenes: [{ id: 'main', items }],
       ...(faster ? { faster } : {}),
@@ -409,7 +453,11 @@ export function walkSayTexts(walk: InteractiveSolutionWalkData, lang: 'en' | 'hi
  *  section per step (its lines, its gate's voices, its stuck detour),
  *  and the ending. Voice chunks are fetched per section, in parallel
  *  inside the section, so a section's handwriting can be timed to its
- *  own chunk of speech. Mirrors makeLesson's say production exactly. */
+ *  own chunk of speech. Mirrors makeLesson's say production exactly —
+ *  the sections' says ARE walkSayTexts as a set (the reading clauses
+ *  come from walkReadingClauses, the fallback replies ride as `generic`
+ *  last so they never delay the lesson's own sections): a spoken line
+ *  missing here gets no clip and plays silent. */
 export function walkSections(
   walk: InteractiveSolutionWalkData,
   lang: 'en' | 'hi',
@@ -428,7 +476,10 @@ export function walkSections(
     clean(walk.opening.attemptEcho ?? walk.opening.intro
       ?? 'Let us walk through the solution step by step.').slice(0, 360),
   ])
-  push('reading-clauses', questionClauses(walk.question))
+  // The same clauses the lesson speaks (walkReadingClauses): a table
+  // question's closing lines are spoken, so they are prefetched here
+  // too — the plain stem alone would leave them silent.
+  push('reading-clauses', walkReadingClauses(walk))
   if (walk.reading?.lines.length) {
     push('reading-board', walk.reading.lines.map(
       (line, i) => lineSay(line, lang, 'Reading the question') || `reading-${i + 1}`))
@@ -454,6 +505,11 @@ export function walkSections(
   const ending = [clean(walk.ending.confidencePrompt || 'How sure are you now?')]
   if (walk.notes.keyPoints[0]) ending.push(clean(walk.notes.keyPoints[0]))
   push('ending', ending)
+  // Last, so it never delays the lesson's own sections: the fallback
+  // replies the engine speaks when a gate has no per-pick text. They
+  // are spoken lines like any other — prefetching them is what makes
+  // walkSections cover exactly walkSayTexts.
+  push('generic', [GENERIC_TRY_AGAIN, GENERIC_REVEAL])
   return sections
 }
 
