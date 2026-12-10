@@ -88,6 +88,12 @@
     "file": "48 CAPACITANCE NOTES T24J1-min.pdf",
     "page": 30,
     "url": "/pdfpage/48%20CAPACITANCE%20NOTES%20T24J1-min.pdf/30.png"
+   },
+   {
+    "n": 15,
+    "file": "48 CAPACITANCE NOTES T24J1-min.pdf",
+    "page": 34,
+    "url": "/pdfpage/48%20CAPACITANCE%20NOTES%20T24J1-min.pdf/34.png"
    }
   ],
   "formulas": [
@@ -200,6 +206,10 @@
    {
     "text": "When a switch is shifted, charges move almost instantaneously and part of the battery's work is lost as heat (radiation): $\\Delta W_{bat} = \\Delta U + \\Delta H$. If the change is made very slowly — plates moved or a slab inserted gradually — no heat is generated, but the external agent's work must enter the balance: $\\Delta W_{bat} + \\Delta W_{ext} = \\Delta U$.",
     "source": 12
+   },
+   {
+    "text": "Concentric shells with earthing become an ordinary circuit: imagine one more shell at infinity shorted to earth (zero potential), put one capacitor in each gap between neighbouring shells, label equal potentials with one node, and combine — a shorted or hanging gap-capacitor then drops out by itself.",
+    "source": 15
    }
   ],
   "core": [
@@ -254,6 +264,14 @@
      "no heat is generated"
     ],
     "page": 20
+   },
+   {
+    "text": "Concentric shells with earthing become an ordinary circuit: imagine one more shell at infinity shorted to earth (zero potential), put one capacitor in each gap between neighbouring shells, label equal potentials with one node, and combine — a shorted or hanging gap-capacitor then drops out by itself.",
+    "marks": [
+     "one more shell at infinity",
+     "drops out by itself"
+    ],
+    "page": 34
    }
   ],
   "callout": {
@@ -314,9 +332,9 @@
     "title": "Capacitance is geometry alone — charge and voltage only reveal it",
     "counts": {
      "core": 6,
-     "formulas": 3,
+     "formulas": 4,
      "patterns": 1,
-     "remember": 1
+     "remember": 3
     },
     "pyqCount": 12
    },
@@ -324,10 +342,10 @@
     "name": "Parallel Plate Capacitor",
     "title": "Infinite-plate field, and the pull between the plates",
     "counts": {
-     "core": 3,
-     "formulas": 2,
+     "core": 4,
+     "formulas": 3,
      "patterns": 1,
-     "remember": 1
+     "remember": 2
     },
     "pyqCount": 14
    },
@@ -337,8 +355,8 @@
     "counts": {
      "core": 4,
      "formulas": 2,
-     "patterns": 0,
-     "remember": 1
+     "patterns": 1,
+     "remember": 3
     },
     "pyqCount": 18
    },
@@ -349,7 +367,7 @@
      "core": 6,
      "formulas": 1,
      "patterns": 1,
-     "remember": 1
+     "remember": 4
     },
     "pyqCount": 27
    },
@@ -359,8 +377,8 @@
     "counts": {
      "core": 8,
      "formulas": 2,
-     "patterns": 4,
-     "remember": 1
+     "patterns": 5,
+     "remember": 3
     },
     "pyqCount": 29
    },
@@ -368,8 +386,8 @@
     "name": "Switching, Heat Generation and Charge Islands",
     "title": "Sudden switching always burns energy — the first law keeps the accounts",
     "counts": {
-     "core": 6,
-     "formulas": 1,
+     "core": 7,
+     "formulas": 2,
      "patterns": 2,
      "remember": 3
     },
@@ -424,6 +442,11 @@
      "tex": "C = \\frac{4\\pi\\epsilon_0 ab}{b-a}",
      "label": "concentric spherical shell capacitor; $b \\to \\infty$ gives the isolated sphere $C = 4\\pi\\epsilon_0 R$",
      "source": 3
+    },
+    {
+     "tex": "C = 4\\pi\\epsilon_0 R",
+     "label": "Capacitance of an isolated sphere (other conductor at infinity)",
+     "source": 4
     }
    ],
    "symbols": [
@@ -446,6 +469,10 @@
     {
      "symbol": "l",
      "meaning": "length"
+    },
+    {
+     "symbol": "R",
+     "meaning": "sphere radius"
     }
    ],
    "concepts": [
@@ -535,7 +562,9 @@
     }
    ],
    "remember": [
-    "Capacitance never depends on $Q$ or $V$: scale the charges by any factor and the field and the potential difference scale by the same factor, leaving $C$ unchanged."
+    "Capacitance never depends on $Q$ or $V$: scale the charges by any factor and the field and the potential difference scale by the same factor, leaving $C$ unchanged.",
+    "The $Q$ in $C = Q/V$ is the magnitude on one conductor of an equal-and-opposite pair: if the plates carry unequal charges, $Q/V$ with a single plate's charge is meaningless until the charges are split into the facing pair and the common excess.",
+    "Cylindrical capacitance depends only logarithmically on the radii ratio, $C \\propto 1/\\ln(b/a)$ — doubling the outer radius barely changes $C$, while a thin gap ($b-a \\ll a$) recovers the parallel-plate form $\\epsilon_0(2\\pi a l)/(b-a)$."
    ],
    "subject": "Physics",
    "topic": "Capacitance and the Calculation Routine",
@@ -656,6 +685,11 @@
      "tex": "F = \\frac{Q^2}{2A\\epsilon_0}",
      "label": "force of attraction between parallel plates (field of one plate × charge of the other)",
      "source": 1
+    },
+    {
+     "tex": "F = \\frac{\\epsilon_0 A V^2}{2d^2}\\quad\\text{(fixed }V\\text{)}, \\qquad F = \\frac{Q^2}{2A\\epsilon_0}\\quad\\text{(fixed }Q\\text{)}",
+     "label": "Attraction between parallel plates under fixed voltage and fixed charge",
+     "source": 3
     }
    ],
    "symbols": [
@@ -666,6 +700,14 @@
     {
      "symbol": "d",
      "meaning": "plate separation"
+    },
+    {
+     "symbol": "V",
+     "meaning": "potential difference"
+    },
+    {
+     "symbol": "Q",
+     "meaning": "charge on a plate"
     }
    ],
    "concepts": [
@@ -680,6 +722,10 @@
     {
      "text": "The infinite-plate model is only an approximation: near the end of a plate there is a distortion of field lines called fringing, which becomes an important consideration in some analyses, such as suction forces on dielectrics. For a point at a very large distance from the capacitor, the capacitor will behave like a point dipole.",
      "source": 2
+    },
+    {
+     "text": "The plate attraction behaves oppositely under the two common constraints: at fixed charge $F = Q^2/2A\\epsilon_0$ is independent of separation, but at fixed voltage $F = \\epsilon_0 A V^2/2d^2$ grows as the plates close — which is why a spring-held plate at fixed voltage has a maximum stable voltage and then pulls in.",
+     "source": 3
     }
    ],
    "core": [
@@ -721,6 +767,14 @@
        "page": 3
       }
      ]
+    },
+    {
+     "text": "The plate attraction behaves oppositely under the two common constraints: at fixed charge $F = Q^2/2A\\epsilon_0$ is independent of separation, but at fixed voltage $F = \\epsilon_0 A V^2/2d^2$ grows as the plates close — which is why a spring-held plate at fixed voltage has a maximum stable voltage and then pulls in.",
+     "marks": [
+      "oppositely under the two common constraints",
+      "maximum stable voltage"
+     ],
+     "page": 37
     }
    ],
    "callout": null,
@@ -732,7 +786,8 @@
     }
    ],
    "remember": [
-    "The attraction between plates uses the field of ONE plate, $\\sigma/2\\epsilon_0$ — putting the total field $\\sigma/\\epsilon_0$ in its place doubles the force wrongly."
+    "The attraction between plates uses the field of ONE plate, $\\sigma/2\\epsilon_0$ — putting the total field $\\sigma/\\epsilon_0$ in its place doubles the force wrongly.",
+    "Far from a charged capacitor the field is not zero but dipolar, and near the edges fringing bends the field outwards — $C = \\epsilon_0 A/d$ and uniform $E$ are interior, large-plate approximations, not exact results."
    ],
    "subject": "Physics",
    "topic": "Parallel Plate Capacitor",
@@ -853,6 +908,12 @@
      "file": "48 CAPACITANCE NOTES T24J1-min.pdf",
      "page": 5,
      "url": "/pdfpage/48%20CAPACITANCE%20NOTES%20T24J1-min.pdf/5.png"
+    },
+    {
+     "n": 4,
+     "file": "48 CAPACITANCE NOTES T24J1-min.pdf",
+     "page": 20,
+     "url": "/pdfpage/48%20CAPACITANCE%20NOTES%20T24J1-min.pdf/20.png"
     }
    ],
    "formulas": [
@@ -931,9 +992,17 @@
     }
    ],
    "callout": null,
-   "patterns": [],
+   "patterns": [
+    {
+     "pattern": "Plates separated or a slab inserted, once with battery connected and once isolated; energy and work asked",
+     "move": "Fix what is held constant first: battery connected means $V$ fixed, use $U = \\frac{1}{2}CV^2$ and battery work $\\mathcal{E}\\,\\Delta Q$; isolated means $Q$ fixed, use $U = Q^2/2C$ with no battery work. The two cases give opposite energy trends for the same geometry change.",
+     "page": 20
+    }
+   ],
    "remember": [
-    "Energy density $u = \\frac{1}{2}\\epsilon_0 E^2$ is not a capacitor-only formula: it gives the energy stored in any region of free space where the field is $E$, whatever produced that field."
+    "Energy density $u = \\frac{1}{2}\\epsilon_0 E^2$ is not a capacitor-only formula: it gives the energy stored in any region of free space where the field is $E$, whatever produced that field.",
+    "Choose the energy form by the constraint: at fixed $Q$, larger $C$ means smaller $U = Q^2/2C$; at fixed $V$, larger $C$ means larger $U = \\frac{1}{2}CV^2$ — quoting a trend without the constraint is meaningless.",
+    "Charging an uncharged capacitor from a battery stores only half the battery's work; the other half is heat — the factor $1/2$ in $U$ and the missing half in the accounts are the same fact."
    ],
    "subject": "Physics",
    "topic": "Energy Stored in a Capacitor",
@@ -1200,7 +1269,10 @@
     }
    ],
    "remember": [
-    "Loop rule signs: crossing a capacitor from its $+q$ plate write $+q/C$, from its $-q$ plate write $-q/C$; hitting a battery's negative terminal write $-\\mathcal{E}$, positive terminal $+\\mathcal{E}$."
+    "Loop rule signs: crossing a capacitor from its $+q$ plate write $+q/C$, from its $-q$ plate write $-q/C$; hitting a battery's negative terminal write $-\\mathcal{E}$, positive terminal $+\\mathcal{E}$.",
+    "The junction rule here conserves charge, not current: in the final steady state no current flows at all, and any net charge initially trapped at a node or island must appear in the junction equation.",
+    "Battery work is signed: charge pushed through a battery from $+$ to $-$ (charging it backwards) makes $\\Delta W_{bat}$ negative — the battery absorbs energy instead of supplying it.",
+    "Bridge balance $C_1/C_2 = C_3/C_4$ depends on which arms are paired: check the ratio against the actual drawing, since swapping one pair of arms turns a balanced bridge into an unbalanced one."
    ],
    "subject": "Physics",
    "topic": "Kirchhoff's Laws and the Node Voltage Method",
@@ -1415,17 +1487,23 @@
     {
      "n": 6,
      "file": "48 CAPACITANCE NOTES T24J1-min.pdf",
+     "page": 25,
+     "url": "/pdfpage/48%20CAPACITANCE%20NOTES%20T24J1-min.pdf/25.png"
+    },
+    {
+     "n": 7,
+     "file": "48 CAPACITANCE NOTES T24J1-min.pdf",
      "page": 27,
      "url": "/pdfpage/48%20CAPACITANCE%20NOTES%20T24J1-min.pdf/27.png"
     },
     {
-     "n": 7,
+     "n": 8,
      "file": "48 CAPACITANCE NOTES T24J1-min.pdf",
      "page": 29,
      "url": "/pdfpage/48%20CAPACITANCE%20NOTES%20T24J1-min.pdf/29.png"
     },
     {
-     "n": 8,
+     "n": 9,
      "file": "48 CAPACITANCE NOTES T24J1-min.pdf",
      "page": 30,
      "url": "/pdfpage/48%20CAPACITANCE%20NOTES%20T24J1-min.pdf/30.png"
@@ -1471,11 +1549,11 @@
     },
     {
      "text": "In any circuit, if two points are equipotential then anything connected between those points (except a battery) is redundant, since it sits between equipotential points and no charge flows through it. Joining equipotential points together, or disconnecting them, makes no difference to potentials and charges — redrawing, even flattening a 3D circuit into 2D, is always allowed as long as the connections between nodes are kept.",
-     "source": 7
+     "source": 8
     },
     {
      "text": "Symmetry about an equator: visualise the positive terminal's connection point as the North pole and the negative terminal's as the South pole. If there is a North–South symmetry about an equator, the potential of all points at the equator is the average of the potentials of the North and South poles, so all equatorial points are equipotential: their mutual connections can be ignored, all points on the equator can be fused together, and the circuit becomes a series combination of the North half and the South half. Rotational symmetry works the same way — points on the same latitude circle share a potential.",
-     "source": 8
+     "source": 9
     }
    ],
    "core": [
@@ -1584,10 +1662,17 @@
      "pattern": "An infinite ladder built by repeating one identical link of capacitors",
      "move": "Removing a finite number of units cannot change an infinite ladder's capacitance: call the whole ladder $x$, peel off one link, and demand the remainder still be $x$; solve the resulting self-consistency equation (keeping the positive root). Charges and potential drops then fall off in a geometric progression along the ladder.",
      "page": 27
+    },
+    {
+     "pattern": "Charge on one chosen capacitor in a network driven by several batteries",
+     "move": "Use superposition (one battery at a time, the others short-circuited — not removed) or Thevenin: replace the driving network by its open-circuit voltage in series with the capacitance seen from the opened terminals with batteries shorted.",
+     "page": 25
     }
    ],
    "remember": [
-    "Anything connected between two equipotential points (except a battery) is redundant: no charge flows through it, whatever its capacitance."
+    "Anything connected between two equipotential points (except a battery) is redundant: no charge flows through it, whatever its capacitance.",
+    "Series capacitance is smaller than the smallest member and parallel capacitance larger than the largest — the exact opposite of resistors; a result outside those bounds signals a grouping error.",
+    "Division rules are opposite too: in parallel, charge divides in direct ratio of capacitances; in series, voltage divides in inverse ratio — the smaller series capacitor takes the larger share of the voltage."
    ],
    "subject": "Physics",
    "topic": "Combination of Capacitors",
@@ -1829,12 +1914,25 @@
      "tex": "\\Delta H = \\frac{1}{2}C\\left(V_f - V_i\\right)^2",
      "label": "heat generated when a capacitor precharged to $V_i$ is charged to $V_f$ by a battery",
      "source": 5
+    },
+    {
+     "tex": "V = \\frac{q_1 - q_2}{2C}",
+     "label": "Potential drop across a capacitor whose plates carry signed charges q1 and q2",
+     "source": 1
     }
    ],
    "symbols": [
     {
      "symbol": "\\Delta H",
      "meaning": "heat lost to the atmosphere"
+    },
+    {
+     "symbol": "q_1,q_2",
+     "meaning": "signed charges on the two plates"
+    },
+    {
+     "symbol": "C",
+     "meaning": "capacitance"
     }
    ],
    "concepts": [
@@ -1860,6 +1958,10 @@
     },
     {
      "text": "A charge island is a portion of a circuit not in contact with the rest of the circuit through direct conducting contact; if the net charge on this portion is non-zero, that net charge remains conserved after a switch opens. Whenever such charge islands come into existence after shifting of switches, one must be very careful in charge-flow calculations — the charge conservation constraint must be kept in mind, and one can't start the circuit from zero charge for the purpose of calculating charge flows.",
+     "source": 7
+    },
+    {
+     "text": "Heat can be generated even when stored energy ends unchanged: shifting a switch can leave $\\Delta U = 0$ while the battery still does work, and the whole of that work appears as heat. Energy accounts must always include the battery term, never just the change in $U$.",
      "source": 7
     }
    ],
@@ -1926,6 +2028,14 @@
        "page": 22
       }
      ]
+    },
+    {
+     "text": "Heat can be generated even when stored energy ends unchanged: shifting a switch can leave $\\Delta U = 0$ while the battery still does work, and the whole of that work appears as heat. Energy accounts must always include the battery term, never just the change in $U$.",
+     "marks": [
+      "even when stored energy ends unchanged",
+      "whole of that work appears as heat"
+     ],
+     "page": 22
     }
    ],
    "callout": null,

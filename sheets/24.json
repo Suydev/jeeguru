@@ -157,6 +157,10 @@
    {
     "text": "A is as good as a permanent axis for velocities, kinetic energy and angular momentum, but not for accelerations: its own acceleration need not be zero. To write $\\tau = I\\alpha$ about A, first add the pseudo force for A's acceleration; for a balanced wheel that pseudo force passes through the CM, so its torque about A (and about C) vanishes.",
     "source": 7
+   },
+   {
+    "text": "Rolling energy has a shortcut with a condition: $KE=\\frac{1}{2}I_A\\omega^2$ about the contact point works only in pure rolling, where the contact really is A. The moment the wheel slips, A moves off the contact and the shortcut must be rebuilt about the true instantaneous axis.",
+    "source": 6
    }
   ],
   "core": [
@@ -214,6 +218,14 @@
      "torque about A (and about C) vanishes"
     ],
     "page": 13
+   },
+   {
+    "text": "Rolling energy has a shortcut with a condition: $KE=\\frac{1}{2}I_A\\omega^2$ about the contact point works only in pure rolling, where the contact really is A. The moment the wheel slips, A moves off the contact and the shortcut must be rebuilt about the true instantaneous axis.",
+    "marks": [
+     "only in pure rolling",
+     "A moves off the contact"
+    ],
+    "page": 10
    }
   ],
   "callout": {
@@ -260,7 +272,7 @@
    "Velocity of the instantaneous axis is zero, its acceleration is not — never treat A as a fixed axis for accelerations without pseudo forces.",
    "In slipping, never write $W_f = -\\mu mg\\cos\\theta \\times l$ — different particles keep coming into contact; integrate the power of friction or use the work–energy theorem.",
    "In pure rolling, assume friction in either direction freely — a negative answer simply means it acts the other way.",
-   "If a calculation gives a hanging block an acceleration greater than $g$, the thread has gone loose — tension cannot be negative (Irodov missed this case).",
+   "If a calculation gives a hanging block an acceleration greater than $g$, the thread has gone loose — tension cannot be negative.",
    "The bottommost point is not automatically the instantaneous axis: for a ring with a welded bead on a smooth surface it is not, and the ring's centre is not the system's CM."
   ],
   "subject": "Physics",
@@ -274,10 +286,10 @@
     "name": "The Instantaneous Axis and How to Locate It",
     "title": "Treat the instantaneous axis as a fixed axis — but only for velocities, energy and angular momentum",
     "counts": {
-     "core": 6,
+     "core": 8,
      "formulas": 4,
-     "patterns": 3,
-     "remember": 2
+     "patterns": 4,
+     "remember": 3
     },
     "pyqCount": 85
    },
@@ -285,10 +297,10 @@
     "name": "Pure Rolling, Slipping and Moving Bases",
     "title": "Rolling means v = ωR at the contact — everything else is slipping, forward or backward",
     "counts": {
-     "core": 4,
-     "formulas": 3,
-     "patterns": 1,
-     "remember": 2
+     "core": 5,
+     "formulas": 4,
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 85
    },
@@ -296,10 +308,10 @@
     "name": "Dynamics About the Instantaneous Axis",
     "title": "τ = Iα about A works — once you pay for A's own acceleration with a pseudo force",
     "counts": {
-     "core": 5,
+     "core": 6,
      "formulas": 2,
-     "patterns": 3,
-     "remember": 2
+     "patterns": 4,
+     "remember": 3
     },
     "pyqCount": 85
    },
@@ -307,10 +319,10 @@
     "name": "Rotational Constraints",
     "title": "Constraints are geometry first: write the relation, then differentiate it",
     "counts": {
-     "core": 4,
-     "formulas": 0,
-     "patterns": 2,
-     "remember": 2
+     "core": 6,
+     "formulas": 1,
+     "patterns": 3,
+     "remember": 3
     },
     "pyqCount": 85
    },
@@ -318,21 +330,21 @@
     "name": "Centre of Percussion and the Sweet Spot",
     "title": "One point carries the whole momentum about the pivot — hit there and the pivot feels nothing",
     "counts": {
-     "core": 5,
-     "formulas": 1,
+     "core": 6,
+     "formulas": 2,
      "patterns": 1,
-     "remember": 2
+     "remember": 3
     },
-    "pyqCount": 0
+    "pyqCount": 54
    },
    {
     "name": "Roll or Slip? And the Work Done by Friction",
     "title": "Assume rolling, compute the friction it needs, and let μN deliver the verdict",
     "counts": {
-     "core": 5,
-     "formulas": 0,
-     "patterns": 1,
-     "remember": 2
+     "core": 7,
+     "formulas": 1,
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 85
    }

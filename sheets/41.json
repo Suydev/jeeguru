@@ -192,6 +192,10 @@
    {
     "text": "Field and potential are two views of the same thing: $\\vec E = -\\vec\\nabla V$ — the field is the negative rate of change of potential in each direction. Reverse it by partial integration: integrating w.r.t. $x$ leaves an arbitrary function of the other variables, fixed by the remaining components and the chosen reference point.",
     "source": 10
+   },
+   {
+    "text": "Potential is the scalar shortcut: superposition adds $kq/r$ terms without components, $\\vec E=-\\vec\\nabla V$ recovers the field, and pair counting $U=\\sum kq_iq_j/r_{ij}$ (each pair once) gives system energy — with $U=0$ forced when every charge is in equilibrium.",
+    "source": 7
    }
   ],
   "core": [
@@ -250,6 +254,14 @@
      "arbitrary function of the other variables"
     ],
     "page": 12
+   },
+   {
+    "text": "Potential is the scalar shortcut: superposition adds $kq/r$ terms without components, $\\vec E=-\\vec\\nabla V$ recovers the field, and pair counting $U=\\sum kq_iq_j/r_{ij}$ (each pair once) gives system energy — with $U=0$ forced when every charge is in equilibrium.",
+    "marks": [
+     "Potential is the scalar shortcut",
+     "each pair once"
+    ],
+    "page": 7
    }
   ],
   "callout": {
@@ -311,8 +323,8 @@
     "counts": {
      "core": 5,
      "formulas": 3,
-     "patterns": 1,
-     "remember": 2
+     "patterns": 2,
+     "remember": 4
     },
     "pyqCount": 79
    },
@@ -322,8 +334,8 @@
     "counts": {
      "core": 5,
      "formulas": 3,
-     "patterns": 3,
-     "remember": 2
+     "patterns": 4,
+     "remember": 4
     },
     "pyqCount": 79
    },
@@ -332,9 +344,9 @@
     "title": "A Coulomb encounter is solved by energy plus angular momentum about the centre",
     "counts": {
      "core": 3,
-     "formulas": 1,
+     "formulas": 2,
      "patterns": 1,
-     "remember": 1
+     "remember": 4
     },
     "pyqCount": 79
    },
@@ -343,9 +355,9 @@
     "title": "Differentiate V to get E; integrate E — carefully — to get V back",
     "counts": {
      "core": 7,
-     "formulas": 1,
-     "patterns": 2,
-     "remember": 1
+     "formulas": 2,
+     "patterns": 3,
+     "remember": 4
     },
     "pyqCount": 79
    },
@@ -354,9 +366,9 @@
     "title": "Potential integrates as a scalar — then differentiate it to get the field",
     "counts": {
      "core": 6,
-     "formulas": 3,
-     "patterns": 0,
-     "remember": 1
+     "formulas": 5,
+     "patterns": 2,
+     "remember": 4
     },
     "pyqCount": 79
    }
@@ -386,6 +398,12 @@
      "file": "41 ELECTRIC POTENTIAL NOTES T24J1-min.pdf",
      "page": 3,
      "url": "/pdfpage/41%20ELECTRIC%20POTENTIAL%20NOTES%20T24J1-min.pdf/3.png"
+    },
+    {
+     "n": 4,
+     "file": "41 ELECTRIC POTENTIAL NOTES T24J1-min.pdf",
+     "page": 4,
+     "url": "/pdfpage/41%20ELECTRIC%20POTENTIAL%20NOTES%20T24J1-min.pdf/4.png"
     }
    ],
    "formulas": [
@@ -489,11 +507,18 @@
      "pattern": "Field given as a function, e.g. $\\vec E = E_0 e^{-\\alpha r}\\hat r$, potential asked with zero at a stated point",
      "move": "Write $dV = -\\vec E \\cdot d\\vec r$ and integrate from that reference point — do not force infinity as the reference",
      "page": 3
+    },
+    {
+     "pattern": "Charge released from rest in a known potential — kinetic energy at another point or at infinity",
+     "move": "Loss in potential energy is gain in kinetic energy: $\\Delta KE=-q\\Delta V$ with the sign of $q$ included; a positive charge released where $V$ falls gains exactly $q$ times the drop.",
+     "page": 4
     }
    ],
    "remember": [
     "The potential at the point where charge $q$ is being placed excludes the contribution of $q$ itself.",
-    "Potential decreases along field lines for the potential itself; a negative charge's potential energy does the opposite, since $\\Delta U = q\\Delta V$ carries the sign of $q$."
+    "Potential decreases along field lines for the potential itself; a negative charge's potential energy does the opposite, since $\\Delta U = q\\Delta V$ carries the sign of $q$.",
+    "Equipotential spacing measures field strength: closely spaced equipotentials mean a strong field, and $\\vec E$ points along their normal towards decreasing potential.",
+    "$V_2-V_1$ equals external work per unit charge only when kinetic energy does not change; if the charge speeds up, part of the work is kinetic, not potential."
    ],
    "subject": "Physics",
    "topic": "Potential, Potential Difference and Equipotentials",
@@ -1020,6 +1045,12 @@
     {
      "n": 6,
      "file": "41 ELECTRIC POTENTIAL NOTES T24J1-min.pdf",
+     "page": 9,
+     "url": "/pdfpage/41%20ELECTRIC%20POTENTIAL%20NOTES%20T24J1-min.pdf/9.png"
+    },
+    {
+     "n": 7,
+     "file": "41 ELECTRIC POTENTIAL NOTES T24J1-min.pdf",
      "page": 25,
      "url": "/pdfpage/41%20ELECTRIC%20POTENTIAL%20NOTES%20T24J1-min.pdf/25.png"
     }
@@ -1066,7 +1097,7 @@
     },
     {
      "text": "If every charge of a system is in equilibrium, the system's potential energy must be zero: scaling the whole configuration up by an arbitrarily large factor does no work (every force stays zero), yet at infinite separation the potential energy is zero by definition — so it was zero all along. This is the trick that fixes, for example, the charge to place at a cube's centre so that each corner charge is in equilibrium.",
-     "source": 6
+     "source": 7
     }
    ],
    "core": [
@@ -1143,11 +1174,18 @@
      "pattern": "Minimum launch speed for a charged bead sliding along a string/wire to just reach the far end",
      "move": "Find where potential energy is maximum along the path (the potential hill — here the foot of the perpendicular from the origin); initial KE must cover that maximum, not just the end-to-end $\\Delta U$",
      "page": 4
+    },
+    {
+     "pattern": "Charges released one by one from a symmetric arrangement — difference of kinetic energies asked",
+     "move": "The first released charge loses interactions with all others, the second with all but the first; the kinetic-energy difference is exactly the one interaction term present for the first and absent for the second.",
+     "page": 9
     }
    ],
    "remember": [
     "Count each pair once: if the $r_{ij}$ term is counted, do not count $r_{ji}$ again — total terms are $\\binom{n}{2}$.",
-    "Minimum initial KE is governed by the maximum potential energy to be overcome on the way, not just the difference of final and initial PE."
+    "Minimum initial KE is governed by the maximum potential energy to be overcome on the way, not just the difference of final and initial PE.",
+    "Sign of pair energy $U=kq_1q_2/r$ follows the product: like charges store positive energy (work was needed to assemble them), unlike charges negative (the system would release energy separating to infinity).",
+    "Removing one ion from a lattice costs minus the sum of its own interaction terms only — not the whole lattice energy; count the edges, face diagonals and body diagonals touching that one ion."
    ],
    "subject": "Physics",
    "topic": "Potential Energy of a System of Point Charges",
@@ -1659,9 +1697,27 @@
      "tex": "\\tan\\frac{\\theta}{2} = \\frac{kQq}{2Tb}",
      "label": "Rutherford deviation angle for impact parameter b and kinetic energy T",
      "source": 1
+    },
+    {
+     "tex": "x=b\\left(\\tan\\frac{\\theta}{2}+\\sec\\frac{\\theta}{2}\\right)",
+     "label": "Distance of closest approach in Rutherford scattering",
+     "source": 2
     }
    ],
-   "symbols": [],
+   "symbols": [
+    {
+     "symbol": "x",
+     "meaning": "closest approach"
+    },
+    {
+     "symbol": "b",
+     "meaning": "impact parameter"
+    },
+    {
+     "symbol": "\\theta",
+     "meaning": "deviation angle"
+    }
+   ],
    "concepts": [
     {
      "text": "A particle of mass $m$ and charge $q$ is thrown from infinity towards a fixed charge with impact parameter $b$ and kinetic energy $T$; the notes prove the deviation angle obeys a tangent law in $b$ and $T$ — the whole encounter is governed by the Coulomb potential energy, with no contact anywhere.",
@@ -1718,7 +1774,10 @@
     }
    ],
    "remember": [
-    "Scattering questions are never force-at-an-instant questions: conserve angular momentum about the fixed charge and energy, and work with the impulse along the bisector."
+    "Scattering questions are never force-at-an-instant questions: conserve angular momentum about the fixed charge and energy, and work with the impulse along the bisector.",
+    "Head-on approach is $b=0$: $\\tan(\\theta/2)$ diverges, $\\theta\\to180^\\circ$, and closest approach is $kQq/T$ — the impact-parameter formula must be read as a limit there.",
+    "The tangent law as written assumes repulsion ($Qq>0$); an attractive centre bends the particle the other way and the sign in the impulse integral flips.",
+    "Speed at infinity is the same before and after (elastic encounter with a fixed centre); only the direction changes, which is why momentum change is purely along the bisector."
    ],
    "subject": "Physics",
    "topic": "Rutherford Scattering",
@@ -2266,6 +2325,11 @@
      "tex": "\\vec{E} = -\\vec{\\nabla} V, \\quad E_x = -\\frac{\\partial V}{\\partial x}",
      "label": "Field from potential (gradient)",
      "source": 2
+    },
+    {
+     "tex": "E_r=-\\frac{\\partial V}{\\partial r},\\qquad E_\\theta=-\\frac{1}{r}\\frac{\\partial V}{\\partial\\theta}",
+     "label": "Field from potential in polar coordinates",
+     "source": 2
     }
    ],
    "symbols": [],
@@ -2382,10 +2446,18 @@
      "pattern": "A drawn field-line picture; can it represent an electrostatic field?",
      "move": "Test the closed loop: if work round some closed path (e.g. unequal parallel stretches) is non-zero, or cross derivatives differ, the field is non-conservative and cannot be electrostatic.",
      "page": 23
+    },
+    {
+     "pattern": "Potential given in polar form, e.g. $V=f(r)\\sin\\theta$ — field components asked",
+     "move": "Differentiate radially for $E_r=-\\partial V/\\partial r$ and tangentially with the $1/r$ factor for $E_\\theta$; keep $\\theta$ measured from the stated axis.",
+     "page": 12
     }
    ],
    "remember": [
-    "The $\\vec\\nabla \\times \\vec E = 0$ test needs the field continuous and differentiable everywhere: $(y\\hat i - x\\hat j)/(x^2+y^2)$ passes the cross-derivative check yet does $-2\\pi$ work around the origin — it is non-conservative."
+    "The $\\vec\\nabla \\times \\vec E = 0$ test needs the field continuous and differentiable everywhere: $(y\\hat i - x\\hat j)/(x^2+y^2)$ passes the cross-derivative check yet does $-2\\pi$ work around the origin — it is non-conservative.",
+    "In polar coordinates $E_\\theta=-\\frac{1}{r}\\frac{\\partial V}{\\partial\\theta}$ carries the $1/r$ because tangential displacement is $r\\,d\\theta$; dropping it is the standard polar-gradient error.",
+    "Partial integration leaves an arbitrary function of the other variables, not a constant; it is fixed only by matching the remaining field components, and the final constant by the reference point.",
+    "The orthogonal-slope method gives the equipotential family only — which curve, never the potential value on it; values need $V$ itself."
    ],
    "subject": "Physics",
    "topic": "Field from Potential: Gradient, Conservative Test and Partial Integration",
@@ -2919,6 +2991,16 @@
      "tex": "V = \\frac{\\lambda}{2\\pi\\varepsilon_0} \\ln\\left(\\frac{r_0}{r}\\right)",
      "label": "Potential due to an infinite line charge, zero at r = r₀",
      "source": 4
+    },
+    {
+     "tex": "V_{\\text{rim}}=\\frac{\\sigma R}{\\pi\\varepsilon_0}",
+     "label": "Potential at the periphery of a uniformly charged disc",
+     "source": 3
+    },
+    {
+     "tex": "V=-\\frac{\\sigma |x|}{2\\varepsilon_0}+C",
+     "label": "Potential of an infinite sheet (zero at the sheet)",
+     "source": 4
     }
    ],
    "symbols": [
@@ -3031,9 +3113,23 @@
     }
    ],
    "callout": null,
-   "patterns": [],
+   "patterns": [
+    {
+     "pattern": "Potential difference between two points near an infinite sheet or line charge",
+     "move": "Never reference infinity: sheet $\\Delta V=-\\sigma\\Delta x/(2\\varepsilon_0)$ on one side, line $V_2-V_1=\\frac{\\lambda}{2\\pi\\varepsilon_0}\\ln(r_1/r_2)$ — differences only, with a finite reference.",
+     "page": 22
+    },
+    {
+     "pattern": "Potential at the rim of a uniformly charged disc",
+     "move": "Slice the disc into arcs centred at the rim point: every point of an arc is equidistant from it, so $dV=k\\,dq/r$ is elementary; integrating over arcs (by parts) gives $V=\\sigma R/(\\pi\\varepsilon_0)$.",
+     "page": 21
+    }
+   ],
    "remember": [
-    "For an infinite sheet or line charge, never take zero potential at infinity — every potential becomes infinite (or a log undefined); fix zero at a finite reference point."
+    "For an infinite sheet or line charge, never take zero potential at infinity — every potential becomes infinite (or a log undefined); fix zero at a finite reference point.",
+    "Disc axial potential uses $|x|$: $V=2\\pi k\\sigma[\\sqrt{R^2+x^2}-|x|]$ is symmetric about the disc, while the field reverses sign across it.",
+    "Rim potential of a disc, $\\sigma R/(\\pi\\varepsilon_0)$, is less than centre potential $\\sigma R/(2\\varepsilon_0)$; the centre is the maximum, not the rim.",
+    "Far away every distribution looks like a point charge only to leading order; at distances comparable to its size the ring/disc formulas, not $kQ/r$, are required."
    ],
    "subject": "Physics",
    "topic": "Potential of Continuous Charge Distributions",

@@ -169,6 +169,10 @@
    {
     "text": "In 3D, angular velocities add as vectors and, about principal axes, $\\vec L = I_x\\omega_x\\hat i + I_y\\omega_y\\hat j + I_z\\omega_z\\hat k$ — so $\\vec L$ need not be parallel to $\\vec\\omega$, and a rotating $\\vec L$ gives precession via $\\vec\\tau = d\\vec L/dt$.",
     "source": 12
+   },
+   {
+    "text": "Choosing the point is the whole skill in collisions: conserve $L$ about the pivot, the step edge or the contact line — wherever the unknown impulses have no moment — and energy and linear momentum may both fail while $L$ about that point survives untouched.",
+    "source": 9
    }
   ],
   "core": [
@@ -219,6 +223,14 @@
      "$\\vec L$ need not be parallel to $\\vec\\omega$"
     ],
     "page": 25
+   },
+   {
+    "text": "Choosing the point is the whole skill in collisions: conserve $L$ about the pivot, the step edge or the contact line — wherever the unknown impulses have no moment — and energy and linear momentum may both fail while $L$ about that point survives untouched.",
+    "marks": [
+     "Choosing the point is the whole skill",
+     "unknown impulses have no moment"
+    ],
+    "page": 17
    }
   ],
   "callout": {
@@ -281,8 +293,8 @@
     "counts": {
      "core": 5,
      "formulas": 2,
-     "patterns": 1,
-     "remember": 2
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 3
    },
@@ -290,21 +302,21 @@
     "name": "The Effective Potential and Orbital Extremes",
     "title": "Add the centrifugal barrier to U(r) and the orbit becomes a one-dimensional energy problem",
     "counts": {
-     "core": 4,
-     "formulas": 2,
+     "core": 5,
+     "formulas": 3,
      "patterns": 2,
-     "remember": 2
+     "remember": 3
     },
-    "pyqCount": 0
+    "pyqCount": 3
    },
    {
     "name": "Angular Momentum of a Rigid Body in Plane Motion",
     "title": "L about any point = the CM treated as a point mass, plus spin about the CM",
     "counts": {
-     "core": 5,
+     "core": 6,
      "formulas": 1,
-     "patterns": 1,
-     "remember": 2
+     "patterns": 3,
+     "remember": 3
     },
     "pyqCount": 62
    },
@@ -312,10 +324,10 @@
     "name": "Angular Impulse and Collisions",
     "title": "Integrate torque over the blow: angular impulse is the change in L, and L survives when the impulse about your point is zero",
     "counts": {
-     "core": 5,
+     "core": 7,
      "formulas": 1,
-     "patterns": 2,
-     "remember": 2
+     "patterns": 3,
+     "remember": 3
     },
     "pyqCount": 62
    },
@@ -323,10 +335,10 @@
     "name": "Rotation in 3D: Chasles' Theorem and Adding Angular Velocities",
     "title": "Any motion is a translation plus a rotation — and angular velocities add like vectors",
     "counts": {
-     "core": 4,
-     "formulas": 2,
-     "patterns": 1,
-     "remember": 2
+     "core": 5,
+     "formulas": 3,
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 0
    },
@@ -334,10 +346,10 @@
     "name": "Angular Momentum in 3D and Precession",
     "title": "In 3D, L is built component-wise from principal moments — and a rotating L is precession",
     "counts": {
-     "core": 6,
+     "core": 8,
      "formulas": 3,
-     "patterns": 1,
-     "remember": 2
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 62
    },
@@ -345,10 +357,10 @@
     "name": "Angular Momentum of Variable-Particle Systems",
     "title": "For flowing systems, torque balances the angular momentum carried away by the stream",
     "counts": {
-     "core": 3,
-     "formulas": 0,
+     "core": 4,
+     "formulas": 1,
      "patterns": 1,
-     "remember": 1
+     "remember": 3
     },
     "pyqCount": 0
    }
@@ -378,6 +390,12 @@
      "file": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
      "page": 3,
      "url": "/pdfpage/21%20ANGULAR%20MOMENTUM%20AND%203D%20ROTATION%20NOTES%20T25J1-min.pdf/3.png"
+    },
+    {
+     "n": 4,
+     "file": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
+     "page": 4,
+     "url": "/pdfpage/21%20ANGULAR%20MOMENTUM%20AND%203D%20ROTATION%20NOTES%20T25J1-min.pdf/4.png"
     }
    ],
    "formulas": [
@@ -411,7 +429,7 @@
      "source": 2
     },
     {
-     "text": "The notes' method for a full trajectory: write down the two conserved quantities, energy $E$ and angular momentum $L$, from the initial conditions, use them to eliminate variables until a differential equation in one variable remains, and first reduce with $E$ and $L$, then integrate one variable at a time — $r(t)$ first, then $\\theta(t)$ from $L = mr^2\\dot\\theta$.",
+     "text": "Method for a full trajectory: write down the two conserved quantities, energy $E$ and angular momentum $L$, from the initial conditions, use them to eliminate variables until a differential equation in one variable remains, and first reduce with $E$ and $L$, then integrate one variable at a time — $r(t)$ first, then $\\theta(t)$ from $L = mr^2\\dot\\theta$.",
      "source": 2
     }
    ],
@@ -454,7 +472,7 @@
      "page": 2
     },
     {
-     "text": "The notes' method for a full trajectory: write down the two conserved quantities, energy $E$ and angular momentum $L$, from the initial conditions, use them to eliminate variables until a differential equation in one variable remains, and first reduce with $E$ and $L$, then integrate one variable at a time — $r(t)$ first, then $\\theta(t)$ from $L = mr^2\\dot\\theta$.",
+     "text": "Method for a full trajectory: write down the two conserved quantities, energy $E$ and angular momentum $L$, from the initial conditions, use them to eliminate variables until a differential equation in one variable remains, and first reduce with $E$ and $L$, then integrate one variable at a time — $r(t)$ first, then $\\theta(t)$ from $L = mr^2\\dot\\theta$.",
      "marks": [
       "first reduce with $E$ and $L$, then integrate one variable at a time"
      ],
@@ -474,11 +492,17 @@
      "pattern": "Initial position and velocity given in a central field; trajectory or $r(t)$, $\\theta(t)$ asked",
      "move": "Compute $L$ and $E$ from the initial data, eliminate $\\dot\\theta$ using $L = mr^2\\dot\\theta$, and integrate the resulting single-variable equation for $r(t)$; then get $\\theta(t)$ from the same $L$ relation.",
      "page": 3
+    },
+    {
+     "pattern": "Given the spiral path $r(\\theta)$ in a central field, find the potential $U(r)$ that produces it",
+     "move": "Write $E=U(r)+\\frac{1}{2}m\\dot r^2+L^2/2mr^2$, trade $\\dot r$ for $dr/d\\theta$ using $\\dot\\theta=L/mr^2$, substitute the given $r(\\theta)$, and read off $U(r)$.",
+     "page": 4
     }
    ],
    "remember": [
     "Conservation holds about the centre of the field — the one point every force line passes through. About any other point the torque is generally not zero.",
-    "Mechanical energy is also conserved in a central field, because central forces here are conservative — the pair $(E, L)$ is the complete toolkit."
+    "Mechanical energy is also conserved in a central field, because central forces here are conservative — the pair $(E, L)$ is the complete toolkit.",
+    "If $L=0$ the motion is purely radial: areal velocity is zero, $\\dot\\theta=0$, and the 'orbit plane' is undefined — do not divide by $L$ or use $v=L/mr$ in that degenerate case."
    ],
    "subject": "Physics",
    "topic": "Central Forces: Conservation of Angular Momentum",
@@ -551,6 +575,11 @@
      "tex": "E = U_{eff}(r) + \\frac{1}{2}m\\dot{r}^{2}",
      "label": "Energy as a 1D problem in r",
      "source": 1
+    },
+    {
+     "tex": "\\left.\\frac{dU_{eff}}{dr}\\right|_{r_0}=0\\ \\Rightarrow\\ \\text{circular orbit at }r_0",
+     "label": "Circular orbit condition from effective potential",
+     "source": 2
     }
    ],
    "symbols": [],
@@ -570,6 +599,10 @@
     {
      "text": "For a particle arriving from infinity with impact parameter $b$, the data at infinity are $L = mv_0b$ and $E = \\frac{1}{2}mv_0^2$. Whether it reaches the origin is decided by the barrier: capture needs $E > U_{eff}^{max}$, where the maximum is located from $dU_{eff}/dr = 0$; below the barrier top the particle turns around at some $r_{min}$ and escapes again.",
      "source": 3
+    },
+    {
+     "text": "Reading the $U_{eff}$ graph is the whole dynamics: allowed $r$ where $U_{eff}\\le E$, turning points where the horizontal line $E$ cuts the curve, a valley bottom ($dU_{eff}/dr=0$, minimum) giving a stable circular orbit, and a peak giving an unstable circular orbit that the slightest disturbance destroys.",
+     "source": 2
     }
    ],
    "core": [
@@ -609,6 +642,15 @@
        "page": 5
       }
      ]
+    },
+    {
+     "text": "Reading the $U_{eff}$ graph is the whole dynamics: allowed $r$ where $U_{eff}\\le E$, turning points where the horizontal line $E$ cuts the curve, a valley bottom ($dU_{eff}/dr=0$, minimum) giving a stable circular orbit, and a peak giving an unstable circular orbit that the slightest disturbance destroys.",
+     "marks": [
+      "Reading the $U_{eff}$ graph",
+      "stable circular orbit",
+      "unstable circular orbit"
+     ],
+     "page": 4
     }
    ],
    "callout": {
@@ -633,7 +675,8 @@
    ],
    "remember": [
     "The centrifugal term $L^2/2mr^2$ is not a real potential — it is tangential kinetic energy in disguise, and it changes if $L$ changes.",
-    "At $r_{min}$ and $r_{max}$ the velocity is purely tangential; using $v = L/mr$ there closes most extreme-distance problems in two lines."
+    "At $r_{min}$ and $r_{max}$ the velocity is purely tangential; using $v = L/mr$ there closes most extreme-distance problems in two lines.",
+    "A circular orbit is not $E=U_{eff}$ at an arbitrary $r$ — it needs $E$ exactly at the minimum of $U_{eff}$, so $\\dot r$ stays zero instead of merely touching zero at a turning point."
    ],
    "subject": "Physics",
    "topic": "The Effective Potential and Orbital Extremes",
@@ -643,8 +686,27 @@
    "cached": false,
    "isTopicSheet": true,
    "chapterFile": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
-   "bankTopic": null,
-   "pyqs": []
+   "bankTopic": "Angular Momentum Conservation",
+   "pyqs": [
+    {
+     "qid": "ml8t8l7h",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnrjwycu",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnutuj",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    }
+   ]
   },
   "Angular Momentum of a Rigid Body in Plane Motion": {
    "chapter": "Angular Momentum and 3D Rotation",
@@ -675,6 +737,18 @@
      "file": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
      "page": 10,
      "url": "/pdfpage/21%20ANGULAR%20MOMENTUM%20AND%203D%20ROTATION%20NOTES%20T25J1-min.pdf/10.png"
+    },
+    {
+     "n": 5,
+     "file": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
+     "page": 11,
+     "url": "/pdfpage/21%20ANGULAR%20MOMENTUM%20AND%203D%20ROTATION%20NOTES%20T25J1-min.pdf/11.png"
+    },
+    {
+     "n": 6,
+     "file": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
+     "page": 12,
+     "url": "/pdfpage/21%20ANGULAR%20MOMENTUM%20AND%203D%20ROTATION%20NOTES%20T25J1-min.pdf/12.png"
     }
    ],
    "formulas": [
@@ -695,16 +769,20 @@
      "source": 1
     },
     {
-     "text": "In plane motion the notes treat $\\vec L$ as a signed scalar: $L_O = \\pm M(r_\\perp V_{cm}) \\pm I_{cm}\\omega$, each sign fixed by whether that contribution is clockwise or anticlockwise. The sign of the orbital term is the one students get wrong, and it is exactly what the pivot-and-stick construction in the callout is for.",
+     "text": "In plane motion treat $\\vec L$ as a signed scalar: $L_O = \\pm M(r_\\perp V_{cm}) \\pm I_{cm}\\omega$, each sign fixed by whether that contribution is clockwise or anticlockwise. The sign of the orbital term is the one students get wrong, and it is exactly what the pivot-and-stick construction in the callout is for.",
      "source": 2
     },
     {
-     "text": "Point $P$ on the rolling disc is not point $P'$ fixed on the ground: $L$ about them differs, because from $P$'s own frame $P$ is the instantaneous axis and $L = I_P\\omega$, while about the coincident ground point the orbital-plus-spin formula applies. The notes add that $L$ is the same about every point on the line through the contact parallel to $\\vec V_{cm}$, since the perpendicular distance entering the orbital term is unchanged.",
+     "text": "Point $P$ on the rolling disc is not point $P'$ fixed on the ground: $L$ about them differs, because from $P$'s own frame $P$ is the instantaneous axis and $L = I_P\\omega$, while about the coincident ground point the orbital-plus-spin formula applies. Also, $L$ is the same about every point on the line through the contact parallel to $\\vec V_{cm}$, since the perpendicular distance entering the orbital term is unchanged.",
      "source": 3
     },
     {
      "text": "The conservation law is just $\\vec\\tau = d\\vec L/dt$ read backwards: if net external torque about a point is zero, $L$ about that point is conserved — for a single body and for a system alike, because internal torques cancel in pairs. The whole skill is choosing the point: one where the unknown forces (friction, normal, hinge) have no moment.",
      "source": 3
+    },
+    {
+     "text": "Heat lost in slipping-to-rolling is frame-independent, so compute friction's work in whichever frame is easiest — often the belt or surface frame, where the contact point's slip speed is the only motion. The external agent's work, by contrast, does depend on the frame and must be computed in the ground frame.",
+     "source": 6
     }
    ],
    "core": [
@@ -724,14 +802,14 @@
      "page": 7
     },
     {
-     "text": "In plane motion the notes treat $\\vec L$ as a signed scalar: $L_O = \\pm M(r_\\perp V_{cm}) \\pm I_{cm}\\omega$, each sign fixed by whether that contribution is clockwise or anticlockwise. The sign of the orbital term is the one students get wrong, and it is exactly what the pivot-and-stick construction in the callout is for.",
+     "text": "In plane motion treat $\\vec L$ as a signed scalar: $L_O = \\pm M(r_\\perp V_{cm}) \\pm I_{cm}\\omega$, each sign fixed by whether that contribution is clockwise or anticlockwise. The sign of the orbital term is the one students get wrong, and it is exactly what the pivot-and-stick construction in the callout is for.",
      "marks": [
       "treat $\\vec L$ as a signed scalar"
      ],
      "page": 8
     },
     {
-     "text": "Point $P$ on the rolling disc is not point $P'$ fixed on the ground: $L$ about them differs, because from $P$'s own frame $P$ is the instantaneous axis and $L = I_P\\omega$, while about the coincident ground point the orbital-plus-spin formula applies. The notes add that $L$ is the same about every point on the line through the contact parallel to $\\vec V_{cm}$, since the perpendicular distance entering the orbital term is unchanged.",
+     "text": "Point $P$ on the rolling disc is not point $P'$ fixed on the ground: $L$ about them differs, because from $P$'s own frame $P$ is the instantaneous axis and $L = I_P\\omega$, while about the coincident ground point the orbital-plus-spin formula applies. Also, $L$ is the same about every point on the line through the contact parallel to $\\vec V_{cm}$, since the perpendicular distance entering the orbital term is unchanged.",
      "marks": [
       "on the rolling disc is not point $P'$ fixed on the ground"
      ],
@@ -743,6 +821,14 @@
       "if net external torque about a point is zero, $L$ about that point is conserved"
      ],
      "page": 9
+    },
+    {
+     "text": "Heat lost in slipping-to-rolling is frame-independent, so compute friction's work in whichever frame is easiest — often the belt or surface frame, where the contact point's slip speed is the only motion. The external agent's work, by contrast, does depend on the frame and must be computed in the ground frame.",
+     "marks": [
+      "Heat lost in slipping-to-rolling is frame-independent",
+      "external agent's work, by contrast, does depend on the frame"
+     ],
+     "page": 12
     }
    ],
    "callout": {
@@ -758,11 +844,22 @@
      "pattern": "Ball slides, then starts rolling without slipping; friction unknown",
      "move": "Conserve $L$ about the contact line/point: torque of friction, $N$ and $mg$ about it is zero, so no detail of friction is needed.",
      "page": 10
+    },
+    {
+     "pattern": "Mass on a string through a hole, string pulled to a smaller radius — work done asked",
+     "move": "Torque about the hole is zero so $L$ is conserved; $KE=L^2/2mr^2$ at each radius, and the pulling work is exactly the increase in kinetic energy.",
+     "page": 11
+    },
+    {
+     "pattern": "Coin or ball thrown with backspin, condition for it to come to rest or return",
+     "move": "Conserve $L$ about a ground contact point (friction, $N$, $mg$ have no moment about it); final rest needs total $L$ about that point to be zero, which fixes the spin-to-speed ratio.",
+     "page": 11
     }
    ],
    "remember": [
     "Point $P$ on the rolling disc is not point $P'$ fixed on the ground: $L$ about them differs — $P$ itself is the instantaneous axis in its own frame.",
-    "Fix the sign of the orbital term and the spin term separately; they can oppose each other."
+    "Fix the sign of the orbital term and the spin term separately; they can oppose each other.",
+    "$L$ about every point on the line through the contact parallel to $\\vec V_{cm}$ is the same — moving the reference point along that line changes nothing, moving it off the line does."
    ],
    "subject": "Physics",
    "topic": "Angular Momentum of a Rigid Body in Plane Motion",
@@ -1181,6 +1278,12 @@
     {
      "n": 5,
      "file": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
+     "page": 18,
+     "url": "/pdfpage/21%20ANGULAR%20MOMENTUM%20AND%203D%20ROTATION%20NOTES%20T25J1-min.pdf/18.png"
+    },
+    {
+     "n": 6,
+     "file": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
      "page": 19,
      "url": "/pdfpage/21%20ANGULAR%20MOMENTUM%20AND%203D%20ROTATION%20NOTES%20T25J1-min.pdf/19.png"
     }
@@ -1213,6 +1316,14 @@
     {
      "text": "In a collision, if the net external angular impulse about some point is zero, $L$ about that point is conserved. For a free collision every impulse is internal, so $L$ can be conserved about any axis perpendicular to the plane of motion; for a pivoted body, conserve $L$ about the pivot, because the pivot impulse has no moment about its own point.",
      "source": 4
+    },
+    {
+     "text": "In any elastic collision involving rotation, restitution applies at the impact point, not at the centres: velocity of separation of the two material points that touched equals their velocity of approach. Using centre velocities in the restitution equation is the standard way to get a rotating collision wrong.",
+     "source": 5
+    },
+    {
+     "text": "A rolling cylinder hitting a step can be impossible to satisfy: conserving $L$ about the step edge gives the post-impact $\\omega$, energy then demands a minimum $\\omega$ to climb, but staying on the edge demands a maximum $\\omega$ before it flies off — when the minimum exceeds the maximum, it cannot climb without leaving the surface.",
+     "source": 6
     }
    ],
    "core": [
@@ -1259,6 +1370,22 @@
        "page": 17
       }
      ]
+    },
+    {
+     "text": "In any elastic collision involving rotation, restitution applies at the impact point, not at the centres: velocity of separation of the two material points that touched equals their velocity of approach. Using centre velocities in the restitution equation is the standard way to get a rotating collision wrong.",
+     "marks": [
+      "restitution applies at the impact point",
+      "not at the centres"
+     ],
+     "page": 18
+    },
+    {
+     "text": "A rolling cylinder hitting a step can be impossible to satisfy: conserving $L$ about the step edge gives the post-impact $\\omega$, energy then demands a minimum $\\omega$ to climb, but staying on the edge demands a maximum $\\omega$ before it flies off — when the minimum exceeds the maximum, it cannot climb without leaving the surface.",
+     "marks": [
+      "conserving $L$ about the step edge",
+      "cannot climb without leaving the surface"
+     ],
+     "page": 19
     }
    ],
    "callout": {
@@ -1279,11 +1406,17 @@
      "pattern": "Cylinder rolling towards a step, or a spoke/pencil hitting a new pivot",
      "move": "Conserve $L$ about the step edge/new pivot — normal and friction act through it — then use energy afterwards for climbing or terminal speed.",
      "page": 19
+    },
+    {
+     "pattern": "Pivoted rod struck elastically, pivot impulse also asked",
+     "move": "Conserve $L$ about the pivot and apply restitution at the strike point to get $\\omega$ and the ball's rebound; then linear impulse of the whole system gives the pivot impulse $J_p$, which is generally not zero.",
+     "page": 18
     }
    ],
    "remember": [
     "In a sudden collision, ignore angular impulse of small forces like gravity and spring force; over a long duration you cannot.",
-    "Writing angular impulse about a point on the body (not a ground point) needs a pseudo impulse $-m\\Delta\\vec v$ at the CM."
+    "Writing angular impulse about a point on the body (not a ground point) needs a pseudo impulse $-m\\Delta\\vec v$ at the CM.",
+    "Conserving $L$ about the pivot does not make linear momentum conserved — the pivot can and usually does deliver an impulse; only its moment about the pivot vanishes."
    ],
    "subject": "Physics",
    "topic": "Angular Impulse and Collisions",
@@ -1702,6 +1835,18 @@
     {
      "n": 5,
      "file": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
+     "page": 33,
+     "url": "/pdfpage/21%20ANGULAR%20MOMENTUM%20AND%203D%20ROTATION%20NOTES%20T25J1-min.pdf/33.png"
+    },
+    {
+     "n": 6,
+     "file": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
+     "page": 36,
+     "url": "/pdfpage/21%20ANGULAR%20MOMENTUM%20AND%203D%20ROTATION%20NOTES%20T25J1-min.pdf/36.png"
+    },
+    {
+     "n": 7,
+     "file": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
      "page": 37,
      "url": "/pdfpage/21%20ANGULAR%20MOMENTUM%20AND%203D%20ROTATION%20NOTES%20T25J1-min.pdf/37.png"
     }
@@ -1716,6 +1861,11 @@
      "tex": "\\vec{v} = \\vec{\\omega} \\times \\vec{r}",
      "label": "Velocity of a point in general rotation about a base point",
      "source": 2
+    },
+    {
+     "tex": "\\vec F_{pseudo}=-2m\\,\\vec\\omega\\times\\vec v_{rel}-m\\,\\vec\\omega\\times(\\vec\\omega\\times\\vec r)-m\\,\\dot{\\vec\\omega}\\times\\vec r",
+     "label": "Coriolis, centrifugal and Euler pseudo forces in a rotating frame",
+     "source": 7
     }
    ],
    "symbols": [],
@@ -1734,6 +1884,10 @@
     },
     {
      "text": "Working inside a rotating frame (as in the JEE Advanced problem of a block sliding in a slot on a rotating disc) brings three pseudo forces: Coriolis, centrifugal and Euler pseudo forces, plus $-m\\vec a$ if the frame's origin itself accelerates. In that problem the wall reaction is the Coriolis term $2m\\,\\vec\\omega \\times \\vec v_{rel}$, and the radial motion follows from energy in the rotating frame with the centrifugal potential.",
+     "source": 7
+    },
+    {
+     "text": "For a cone rolling on another cone (or a disc rolling in a circle), the net $\\vec\\omega=\\vec\\Omega+\\vec\\omega_s$ must lie along the instantaneous axis — the contact generator. That one direction condition, components perpendicular to the contact line cancelling, fixes the ratio of precession to spin without any dynamics.",
      "source": 5
     }
    ],
@@ -1781,6 +1935,14 @@
       "Coriolis, centrifugal and Euler pseudo forces"
      ],
      "page": 37
+    },
+    {
+     "text": "For a cone rolling on another cone (or a disc rolling in a circle), the net $\\vec\\omega=\\vec\\Omega+\\vec\\omega_s$ must lie along the instantaneous axis — the contact generator. That one direction condition, components perpendicular to the contact line cancelling, fixes the ratio of precession to spin without any dynamics.",
+     "marks": [
+      "net $\\vec\\omega=\\vec\\Omega+\\vec\\omega_s$ must lie along the instantaneous axis",
+      "components perpendicular to the contact line cancelling"
+     ],
+     "page": 33
     }
    ],
    "callout": {
@@ -1796,11 +1958,17 @@
      "pattern": "Sphere or disc simultaneously spinning about one axis and precessing about another — find the net angular velocity",
      "move": "Name the spin frame and the precessing frame, assign each its angular velocity vector, and add them; the resultant $\\vec\\omega$ traces a cone about the precession axis.",
      "page": 23
+    },
+    {
+     "pattern": "Block sliding in a slot on a rotating disc, distance or wall reaction asked",
+     "move": "Work in the disc frame: centrifugal potential $-\\frac{1}{2}m\\omega^2r^2$ gives radial motion from energy, and the slot wall's reaction is the Coriolis force $2m\\omega v_{rel}$.",
+     "page": 36
     }
    ],
    "remember": [
     "Proper angular velocity includes precession too: $\\vec\\omega = \\vec\\Omega + \\vec\\omega_s$, not just the spin.",
-    "The instantaneous axis in 3D rotation about a point generally moves; do not treat it as a fixed axle."
+    "The instantaneous axis in 3D rotation about a point generally moves; do not treat it as a fixed axle.",
+    "Angular velocities add as vectors, finite rotations do not: $\\vec\\omega_{13}=\\vec\\omega_{12}+\\vec\\omega_{23}$ is an instantaneous statement — do not add finite turn angles about different axes in either order and expect the same orientation."
    ],
    "subject": "Physics",
    "topic": "Rotation in 3D: Chasles' Theorem and Adding Angular Velocities",
@@ -1858,6 +2026,12 @@
     {
      "n": 7,
      "file": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
+     "page": 31,
+     "url": "/pdfpage/21%20ANGULAR%20MOMENTUM%20AND%203D%20ROTATION%20NOTES%20T25J1-min.pdf/31.png"
+    },
+    {
+     "n": 8,
+     "file": "21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
      "page": 33,
      "url": "/pdfpage/21%20ANGULAR%20MOMENTUM%20AND%203D%20ROTATION%20NOTES%20T25J1-min.pdf/33.png"
     }
@@ -1886,7 +2060,7 @@
      "source": 2
     },
     {
-     "text": "For general axes the formula is heavier: $L_x = I_x\\omega_x - I_{xy}\\omega_y - I_{xz}\\omega_z$ and cyclically — with products of inertia, each component of $\\vec L$ mixes all three components of $\\vec\\omega$. Choosing principal axes is what kills the mixing terms, which is why every 3D problem in the notes starts by locating them.",
+     "text": "For general axes the formula is heavier: $L_x = I_x\\omega_x - I_{xy}\\omega_y - I_{xz}\\omega_z$ and cyclically — with products of inertia, each component of $\\vec L$ mixes all three components of $\\vec\\omega$. Choosing principal axes is what kills the mixing terms, which is why every 3D problem starts by locating them.",
      "source": 1
     },
     {
@@ -1902,8 +2076,16 @@
      "source": 5
     },
     {
-     "text": "A gyroscope that is forced to precess demands a torque to change its $\\vec L$, and the reaction couple pitches the vehicle: a ship turning with a spinning propeller, or an aircraft with a turbine shaft, experiences a couple about the pitch axis (in the notes' example the nose tends to dip and the tail to rise). The required torque magnitude is $L\\Omega = I\\omega_s\\Omega$ about the third, mutually perpendicular axis.",
+     "text": "A gyroscope that is forced to precess demands a torque to change its $\\vec L$, and the reaction couple pitches the vehicle: a ship turning with a spinning propeller, or an aircraft with a turbine shaft, experiences a couple about the pitch axis (the nose tends to dip and the tail to rise). The required torque magnitude is $L\\Omega = I\\omega_s\\Omega$ about the third, mutually perpendicular axis.",
+     "source": 8
+    },
+    {
+     "text": "The gyroscope is the exact cousin of the top: when the spin axis is exactly perpendicular to the precession axis there is no approximation in $L_s=I\\omega_s$, and $\\Omega=mgl/(I\\omega_s)$ is exact. The top's formula is approximate only because precession itself contributes angular momentum along a tilted axis.",
      "source": 7
+    },
+    {
+     "text": "A precessing top also needs friction: the CM travels in a circle, so ground friction must supply its centripetal force. That sets a limit on the tilt angle $\\theta$ for clean fixed-point precession — beyond it the tip slips and the motion is no longer pure precession.",
+     "source": 6
     }
    ],
    "core": [
@@ -1916,7 +2098,7 @@
      "page": 25
     },
     {
-     "text": "For general axes the formula is heavier: $L_x = I_x\\omega_x - I_{xy}\\omega_y - I_{xz}\\omega_z$ and cyclically — with products of inertia, each component of $\\vec L$ mixes all three components of $\\vec\\omega$. Choosing principal axes is what kills the mixing terms, which is why every 3D problem in the notes starts by locating them.",
+     "text": "For general axes the formula is heavier: $L_x = I_x\\omega_x - I_{xy}\\omega_y - I_{xz}\\omega_z$ and cyclically — with products of inertia, each component of $\\vec L$ mixes all three components of $\\vec\\omega$. Choosing principal axes is what kills the mixing terms, which is why every 3D problem starts by locating them.",
      "marks": [
       "with products of inertia, each component of $\\vec L$ mixes all three components of $\\vec\\omega$"
      ],
@@ -1960,11 +2142,27 @@
      ]
     },
     {
-     "text": "A gyroscope that is forced to precess demands a torque to change its $\\vec L$, and the reaction couple pitches the vehicle: a ship turning with a spinning propeller, or an aircraft with a turbine shaft, experiences a couple about the pitch axis (in the notes' example the nose tends to dip and the tail to rise). The required torque magnitude is $L\\Omega = I\\omega_s\\Omega$ about the third, mutually perpendicular axis.",
+     "text": "A gyroscope that is forced to precess demands a torque to change its $\\vec L$, and the reaction couple pitches the vehicle: a ship turning with a spinning propeller, or an aircraft with a turbine shaft, experiences a couple about the pitch axis (the nose tends to dip and the tail to rise). The required torque magnitude is $L\\Omega = I\\omega_s\\Omega$ about the third, mutually perpendicular axis.",
      "marks": [
       "the reaction couple pitches the vehicle"
      ],
      "page": 33
+    },
+    {
+     "text": "The gyroscope is the exact cousin of the top: when the spin axis is exactly perpendicular to the precession axis there is no approximation in $L_s=I\\omega_s$, and $\\Omega=mgl/(I\\omega_s)$ is exact. The top's formula is approximate only because precession itself contributes angular momentum along a tilted axis.",
+     "marks": [
+      "gyroscope is the exact cousin of the top",
+      "$\\Omega=mgl/(I\\omega_s)$ is exact"
+     ],
+     "page": 31
+    },
+    {
+     "text": "A precessing top also needs friction: the CM travels in a circle, so ground friction must supply its centripetal force. That sets a limit on the tilt angle $\\theta$ for clean fixed-point precession — beyond it the tip slips and the motion is no longer pure precession.",
+     "marks": [
+      "needs friction",
+      "limit on the tilt angle $\\theta$"
+     ],
+     "page": 30
     }
    ],
    "callout": {
@@ -1980,11 +2178,17 @@
      "pattern": "Inclined rod, top or gyroscope precessing steadily; find angle or $\\Omega$",
      "move": "Get $\\vec L$ from principal axes; only its horizontal component rotates, so $dL/dt = L_H\\Omega$; equate to the gravity torque about the pivot.",
      "page": 26
+    },
+    {
+     "pattern": "Sphere rolling in a circle on a plane, kinetic energy asked",
+     "move": "Add spin and precession vectors first, locate the instantaneous axis through the contact, then $KE=\\frac{1}{2}I_{axis}\\omega_{net}^2$ — or use $KE=\\frac{1}{2}\\vec L\\cdot\\vec\\omega$ about that axis.",
+     "page": 28
     }
    ],
    "remember": [
     "$\\vec L$ and $\\vec\\omega$ are parallel only for a principal axis (or equal principal moments); otherwise $\\vec\\omega$ must change even with zero torque to keep $\\vec L$ fixed.",
-    "The precession formula $\\Omega = mgl/(I\\omega_s)$ assumes spin dominates ($\\omega_s \\gg \\Omega$); the exact treatment must include the angular momentum of precession itself."
+    "The precession formula $\\Omega = mgl/(I\\omega_s)$ assumes spin dominates ($\\omega_s \\gg \\Omega$); the exact treatment must include the angular momentum of precession itself.",
+    "Only the horizontal component of $\\vec L$ rotates in steady precession; the vertical component is constant, so $|d\\vec L/dt|=L\\sin\\theta\\,\\Omega$ — using the full $L$ overstates the torque by $1/\\sin\\theta$."
    ],
    "subject": "Physics",
    "topic": "Angular Momentum in 3D and Precession",
@@ -2383,7 +2587,13 @@
      "url": "/pdfpage/21%20ANGULAR%20MOMENTUM%20AND%203D%20ROTATION%20NOTES%20T25J1-min.pdf/39.png"
     }
    ],
-   "formulas": [],
+   "formulas": [
+    {
+     "tex": "\\vec\\tau_{ext}=\\sum_{out}\\dot m_i\\,\\vec r_i\\times\\vec v_i-\\sum_{in}\\dot m_i\\,\\vec r_i\\times\\vec v_i",
+     "label": "Torque equals net angular-momentum flux (steady flow, container not angularly accelerating)",
+     "source": 1
+    }
+   ],
    "symbols": [],
    "concepts": [
     {
@@ -2396,6 +2606,10 @@
     },
     {
      "text": "The lawn-sprinkler example runs entirely on this balance: there is no external torque about the vertical axis, so the rate at which the ejected water creates clockwise angular momentum must equal the rate at which the sprinkler gains anticlockwise angular momentum — which fixes the sprinkler's angular acceleration from the flow rate, the nozzle radius and its moment of inertia.",
+     "source": 1
+    },
+    {
+     "text": "Once the sprinkler itself rotates at $\\omega$, the water leaves with tangential speed $u-\\omega l$ relative to the ground ($u$ relative to the nozzle, $l$ the nozzle radius), so the angular-momentum flux falls as $\\omega$ grows. Terminal rotation is reached when the flux vanishes, $\\omega=u/l$, and no further angular acceleration is produced.",
      "source": 1
     }
    ],
@@ -2428,6 +2642,14 @@
       "ejected water creates clockwise angular momentum"
      ],
      "page": 39
+    },
+    {
+     "text": "Once the sprinkler itself rotates at $\\omega$, the water leaves with tangential speed $u-\\omega l$ relative to the ground ($u$ relative to the nozzle, $l$ the nozzle radius), so the angular-momentum flux falls as $\\omega$ grows. Terminal rotation is reached when the flux vanishes, $\\omega=u/l$, and no further angular acceleration is produced.",
+     "marks": [
+      "tangential speed $u-\\omega l$",
+      "Terminal rotation is reached when the flux vanishes"
+     ],
+     "page": 39
     }
    ],
    "callout": {
@@ -2445,7 +2667,9 @@
     }
    ],
    "remember": [
-    "Do not apply rigid-body $\\tau = I\\alpha$ to the fluid alone — for flowing systems the flux of angular momentum through inlets and outlets is part of the balance."
+    "Do not apply rigid-body $\\tau = I\\alpha$ to the fluid alone — for flowing systems the flux of angular momentum through inlets and outlets is part of the balance.",
+    "Flux signs are out minus in: reversing the order flips the predicted sense of rotation of a sprinkler or turbine.",
+    "Use ground-frame velocities in $\\vec r\\times\\vec v$ for the flux — the nozzle-relative speed $u$ alone overstates the angular momentum carried away once the container is rotating."
    ],
    "subject": "Physics",
    "topic": "Angular Momentum of Variable-Particle Systems",

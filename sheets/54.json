@@ -68,23 +68,29 @@
    {
     "n": 11,
     "file": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
+    "page": 16,
+    "url": "/pdfpage/54%20MAGNETIC%20FIELD%20NOTES%20T24J1-min.pdf/16.png"
+   },
+   {
+    "n": 12,
+    "file": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
     "page": 19,
     "url": "/pdfpage/54%20MAGNETIC%20FIELD%20NOTES%20T24J1-min.pdf/19.png"
    },
    {
-    "n": 12,
+    "n": 13,
     "file": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
     "page": 20,
     "url": "/pdfpage/54%20MAGNETIC%20FIELD%20NOTES%20T24J1-min.pdf/20.png"
    },
    {
-    "n": 13,
+    "n": 14,
     "file": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
     "page": 21,
     "url": "/pdfpage/54%20MAGNETIC%20FIELD%20NOTES%20T24J1-min.pdf/21.png"
    },
    {
-    "n": 14,
+    "n": 15,
     "file": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
     "page": 30,
     "url": "/pdfpage/54%20MAGNETIC%20FIELD%20NOTES%20T24J1-min.pdf/30.png"
@@ -134,12 +140,12 @@
    {
     "tex": "\\oint \\vec{B} \\cdot d\\vec{l} = \\mu_0 i_{enc}",
     "label": "Ampere's law: circulation equals $\\mu_0$ times the signed enclosed current",
-    "source": 11
+    "source": 12
    },
    {
     "tex": "B = \\frac{\\mu_0 J r}{2} \\quad (r < R), \\qquad B = \\frac{\\mu_0 J R^2}{2r} \\quad (r > R)",
     "label": "Solid cylindrical conductor with uniform current density $J$: linear inside, $1/r$ outside, maximum at the surface",
-    "source": 12
+    "source": 13
    }
   ],
   "symbols": [
@@ -207,6 +213,10 @@
    },
    {
     "text": "Ampere's law trades integration for symmetry: $\\oint \\vec{B} \\cdot d\\vec{l} = \\mu_0 i_{enc}$. Only enclosed current counts — currents outside the loop contribute nothing to the circulation. With a well-chosen Amperian loop it gives the cylinder, solenoid, toroid and current sheet in a few lines.",
+    "source": 12
+   },
+   {
+    "text": "Parallel wires attract or repel with force per unit length $F/l=\\mu_0I_1I_2/2\\pi d$: like currents attract, unlike currents repel. This fixed the classical ampere — 1 A in wires 1 m apart gives $2\\times10^{-7}$ N/m.",
     "source": 11
    }
   ],
@@ -266,6 +276,14 @@
      "Amperian loop"
     ],
     "page": 19
+   },
+   {
+    "text": "Parallel wires attract or repel with force per unit length $F/l=\\mu_0I_1I_2/2\\pi d$: like currents attract, unlike currents repel. This fixed the classical ampere — 1 A in wires 1 m apart gives $2\\times10^{-7}$ N/m.",
+    "marks": [
+     "like currents attract",
+     "classical ampere"
+    ],
+    "page": 16
    }
   ],
   "callout": {
@@ -325,10 +343,10 @@
     "name": "Biot–Savart Law and Gauss's Law for Magnetism",
     "title": "One current element, integrated or superposed, makes every field in the chapter",
     "counts": {
-     "core": 4,
+     "core": 5,
      "formulas": 2,
      "patterns": 1,
-     "remember": 1
+     "remember": 3
     },
     "pyqCount": 70
    },
@@ -336,10 +354,10 @@
     "name": "Magnetic Field of a Moving Charge",
     "title": "A moving charge is a current element — and if you know its E, you already know its B",
     "counts": {
-     "core": 4,
+     "core": 5,
      "formulas": 2,
      "patterns": 1,
-     "remember": 1
+     "remember": 3
     },
     "pyqCount": 4
    },
@@ -347,8 +365,8 @@
     "name": "Fields of Wires, Arcs, Loops and Solenoids",
     "title": "Every standard field is one Biot–Savart integration with signed angles",
     "counts": {
-     "core": 6,
-     "formulas": 5,
+     "core": 8,
+     "formulas": 6,
      "patterns": 3,
      "remember": 3
     },
@@ -358,10 +376,10 @@
     "name": "Ampere's Circuital Law",
     "title": "Circulation counts only the current a loop encloses — and only its sign matters",
     "counts": {
-     "core": 5,
-     "formulas": 1,
+     "core": 6,
+     "formulas": 2,
      "patterns": 1,
-     "remember": 1
+     "remember": 3
     },
     "pyqCount": 12
    },
@@ -369,10 +387,10 @@
     "name": "Ampere's Law at Work: Cylinder, Solenoid, Toroid and Current Sheet",
     "title": "With symmetry, one Amperian loop replaces every Biot–Savart integral",
     "counts": {
-     "core": 6,
-     "formulas": 3,
-     "patterns": 2,
-     "remember": 1
+     "core": 9,
+     "formulas": 4,
+     "patterns": 3,
+     "remember": 3
     },
     "pyqCount": 12
    },
@@ -380,10 +398,10 @@
     "name": "Differential Ampere's Law, Reciprocity and Magnetic Pressure",
     "title": "The same law in local form — and two tricks that turn hard integrals into one-liners",
     "counts": {
-     "core": 4,
+     "core": 6,
      "formulas": 2,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 12
    }
@@ -447,6 +465,10 @@
     {
      "text": "Applying Gauss's law to a small cuboid and shrinking it gives the differential form $\\vec{\\nabla} \\cdot \\vec{B} = 0$: the divergence of $\\vec B$ vanishes everywhere. Magnetic monopoles do not exist; field lines never end.",
      "source": 2
+    },
+    {
+     "text": "Magnitude form: $|d\\vec B|=\\frac{\\mu_0}{4\\pi}\\frac{i\\,dl\\sin\\theta}{r^2}$, where $\\theta$ is the angle between current element and the line to the point. The field is strongest broadside to the element and zero along its own line — the $\\sin\\theta$ is not optional.",
+     "source": 1
     }
    ],
    "core": [
@@ -497,6 +519,14 @@
       "Magnetic monopoles do not exist"
      ],
      "page": 2
+    },
+    {
+     "text": "Magnitude form: $|d\\vec B|=\\frac{\\mu_0}{4\\pi}\\frac{i\\,dl\\sin\\theta}{r^2}$, where $\\theta$ is the angle between current element and the line to the point. The field is strongest broadside to the element and zero along its own line — the $\\sin\\theta$ is not optional.",
+     "marks": [
+      "Magnitude form",
+      "not optional"
+     ],
+     "page": 1
     }
    ],
    "callout": {
@@ -515,7 +545,9 @@
     }
    ],
    "remember": [
-    "Magnetic monopoles do not exist: ∮ B · dS = 0 for every closed surface, however the currents inside are arranged."
+    "Magnetic monopoles do not exist: ∮ B · dS = 0 for every closed surface, however the currents inside are arranged.",
+    "Gauss's law for magnetism has zero on the right always — unlike electrostatics there is no enclosed magnetic charge to count, however strong the currents inside.",
+    "$\\vec\\nabla\\cdot\\vec B=0$ and $\\nabla\\times\\vec B=\\mu_0\\vec J$ answer different questions: divergence is always zero, curl is set by local current density."
    ],
    "subject": "Physics",
    "topic": "Biot–Savart Law and Gauss's Law for Magnetism",
@@ -1020,6 +1052,10 @@
     {
      "text": "Newton's third law in its standard form fails for magnetic forces: for two suitably moving charges, the magnetic field of one at the other's location can be zero while the second exerts a magnetic force on the first. Linear momentum is still conserved once the momentum carried by the electromagnetic field itself is counted — a photon is a manifestation of a time-varying field and carries energy $h\\nu$ and momentum $h/\\lambda$.",
      "source": 3
+    },
+    {
+     "text": "Direction is by right-hand thumb rule: thumb along charge flow (velocity of a positive charge, opposite for an electron's motion), curled fingers give the sense of the circular field lines around that line.",
+     "source": 3
     }
    ],
    "core": [
@@ -1069,6 +1105,14 @@
        "page": 5
       }
      ]
+    },
+    {
+     "text": "Direction is by right-hand thumb rule: thumb along charge flow (velocity of a positive charge, opposite for an electron's motion), curled fingers give the sense of the circular field lines around that line.",
+     "marks": [
+      "right-hand thumb rule",
+      "circular field lines"
+     ],
+     "page": 5
     }
    ],
    "callout": {
@@ -1087,7 +1131,9 @@
     }
    ],
    "remember": [
-    "The B = (v × E)/c² relation is a low-speed (v ≪ c) result — it comes from μ₀ε₀ = 1/c²."
+    "The B = (v × E)/c² relation is a low-speed (v ≪ c) result — it comes from μ₀ε₀ = 1/c².",
+    "Field of a moving charge is zero on its line of motion and maximum in the plane perpendicular to velocity through the charge — $\\sin\\theta$ with $\\theta$ from $\\vec v$.",
+    "Newton's third law can fail between two moving charges magnetically; momentum is rescued by field momentum, so do not force action–reaction pairs in such setups."
    ],
    "subject": "Physics",
    "topic": "Magnetic Field of a Moving Charge",
@@ -1146,26 +1192,38 @@
     {
      "n": 3,
      "file": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
+     "page": 8,
+     "url": "/pdfpage/54%20MAGNETIC%20FIELD%20NOTES%20T24J1-min.pdf/8.png"
+    },
+    {
+     "n": 4,
+     "file": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
      "page": 10,
      "url": "/pdfpage/54%20MAGNETIC%20FIELD%20NOTES%20T24J1-min.pdf/10.png"
     },
     {
-     "n": 4,
+     "n": 5,
      "file": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
      "page": 11,
      "url": "/pdfpage/54%20MAGNETIC%20FIELD%20NOTES%20T24J1-min.pdf/11.png"
     },
     {
-     "n": 5,
+     "n": 6,
      "file": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
      "page": 13,
      "url": "/pdfpage/54%20MAGNETIC%20FIELD%20NOTES%20T24J1-min.pdf/13.png"
     },
     {
-     "n": 6,
+     "n": 7,
      "file": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
      "page": 15,
      "url": "/pdfpage/54%20MAGNETIC%20FIELD%20NOTES%20T24J1-min.pdf/15.png"
+    },
+    {
+     "n": 8,
+     "file": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
+     "page": 36,
+     "url": "/pdfpage/54%20MAGNETIC%20FIELD%20NOTES%20T24J1-min.pdf/36.png"
     }
    ],
    "formulas": [
@@ -1182,17 +1240,22 @@
     {
      "tex": "B = \\frac{\\mu_0 i \\theta}{4\\pi R}",
      "label": "Arc at its centre of curvature; full loop (θ = 2π) gives μ₀i/2R",
-     "source": 3
+     "source": 4
     },
     {
      "tex": "B = \\frac{\\mu_0 i}{2} \\cdot \\frac{R^2}{(z^2 + R^2)^{3/2}}",
      "label": "On the axis of a circular loop, distance z from its centre (multiply by N for N turns)",
-     "source": 3
+     "source": 4
     },
     {
      "tex": "B = \\frac{\\mu_0 n i}{2} \\left[ \\sin\\alpha + \\sin\\beta \\right]",
      "label": "On the axis of a finite solenoid; well inside a long one α = β = 90° and B = μ₀ni, at the end face B = μ₀ni/2",
-     "source": 5
+     "source": 6
+    },
+    {
+     "tex": "B_{focus}=\\frac{\\mu_0 i}{2l}",
+     "label": "Field at focus of a conic current loop, semi-latus rectum l",
+     "source": 8
     }
    ],
    "symbols": [
@@ -1220,19 +1283,27 @@
     },
     {
      "text": "For a current arc, every element is at the same distance $R$ from the centre of curvature and contributes in the same direction, so the field at the centre is $B = \\mu_0 i\\theta/4\\pi R$ — for a complete loop ($\\theta = 2\\pi$) this is $\\mu_0 i/2R$, i.e. the arc is simply the fraction $\\theta/2\\pi$ of a full loop. Direction: curl the fingers of the right hand along the arc current; the thumb gives the field at the centre.",
-     "source": 3
-    },
-    {
-     "text": "On the axis of a circular loop the radial components from opposite elements cancel and only the axial components add, giving $B = \\frac{\\mu_0 i}{2} \\cdot \\frac{R^2}{(z^2 + R^2)^{3/2}}$ (times $N$ for $N$ turns). In terms of the loop's magnetic moment this reads $B = \\frac{\\mu_0}{4\\pi} \\cdot \\frac{2m}{z^3}$ far away.",
-     "source": 3
-    },
-    {
-     "text": "Far from a loop ($z \\gg R$) the loop is a point magnetic dipole: the axial field is $\\vec{B}_a = \\frac{\\mu_0}{4\\pi} \\frac{2\\vec{m}}{r^3}$ and the equatorial field is half that, reversed — an exact parallel of the electric dipole, with $\\vec{\\tau} = \\vec{m} \\times \\vec{B}$ and $U = -\\vec{m} \\cdot \\vec{B}$. The only difference is that magnetic field lines form perfectly closed loops while electric monopoles exist and magnetic ones do not.",
      "source": 4
     },
     {
-     "text": "A solenoid is a stack of coaxial loops. Summing the loop-axis field over the stack with the same signed-angle pair gives $B = \\frac{\\mu_0 n i}{2}[\\sin\\alpha + \\sin\\beta]$ on the axis. For a point well inside a very long solenoid $\\alpha = \\beta = 90^\\circ$ and $B = \\mu_0 n i$; at the centre of an end face one angle is $0$ and $B = \\mu_0 n i/2$.",
+     "text": "On the axis of a circular loop the radial components from opposite elements cancel and only the axial components add, giving $B = \\frac{\\mu_0 i}{2} \\cdot \\frac{R^2}{(z^2 + R^2)^{3/2}}$ (times $N$ for $N$ turns). In terms of the loop's magnetic moment this reads $B = \\frac{\\mu_0}{4\\pi} \\cdot \\frac{2m}{z^3}$ far away.",
+     "source": 4
+    },
+    {
+     "text": "Far from a loop ($z \\gg R$) the loop is a point magnetic dipole: the axial field is $\\vec{B}_a = \\frac{\\mu_0}{4\\pi} \\frac{2\\vec{m}}{r^3}$ and the equatorial field is half that, reversed — an exact parallel of the electric dipole, with $\\vec{\\tau} = \\vec{m} \\times \\vec{B}$ and $U = -\\vec{m} \\cdot \\vec{B}$. The only difference is that magnetic field lines form perfectly closed loops while electric monopoles exist and magnetic ones do not.",
      "source": 5
+    },
+    {
+     "text": "A solenoid is a stack of coaxial loops. Summing the loop-axis field over the stack with the same signed-angle pair gives $B = \\frac{\\mu_0 n i}{2}[\\sin\\alpha + \\sin\\beta]$ on the axis. For a point well inside a very long solenoid $\\alpha = \\beta = 90^\\circ$ and $B = \\mu_0 n i$; at the centre of an end face one angle is $0$ and $B = \\mu_0 n i/2$.",
+     "source": 6
+    },
+    {
+     "text": "Polygon frames with radial entry and exit give zero field at the centre when all sides have equal resistance, by mirror-image cancellation — even for a circle with radial leads. Unequal side resistances break the mirror symmetry and the centre field is generally not zero.",
+     "source": 3
+    },
+    {
+     "text": "At the focus of a current-carrying conic section the field is $B=\\mu_0i/2l$, where $l$ is the semi-latus rectum, independent of eccentricity: circle, ellipse and parabola with the same $l$ and current give the same focal field, because only the tangential component of each element contributes.",
+     "source": 8
     }
    ],
    "core": [
@@ -1297,6 +1368,22 @@
       "end face"
      ],
      "page": 13
+    },
+    {
+     "text": "Polygon frames with radial entry and exit give zero field at the centre when all sides have equal resistance, by mirror-image cancellation — even for a circle with radial leads. Unequal side resistances break the mirror symmetry and the centre field is generally not zero.",
+     "marks": [
+      "zero field at the centre",
+      "Unequal side resistances"
+     ],
+     "page": 8
+    },
+    {
+     "text": "At the focus of a current-carrying conic section the field is $B=\\mu_0i/2l$, where $l$ is the semi-latus rectum, independent of eccentricity: circle, ellipse and parabola with the same $l$ and current give the same focal field, because only the tangential component of each element contributes.",
+     "marks": [
+      "independent of eccentricity",
+      "same focal field"
+     ],
+     "page": 36
     }
    ],
    "callout": {
@@ -1802,6 +1889,11 @@
      "tex": "\\oint \\vec{B} \\cdot d\\vec{l} = \\mu_0 i_{enc}",
      "label": "Ampere's law: circulation equals μ₀ times the signed enclosed current",
      "source": 4
+    },
+    {
+     "tex": "\\oint\\vec B\\cdot d\\vec l=\\mu_0\\left(i_{enc}+\\epsilon_0\\frac{d\\Phi_E}{dt}\\right)",
+     "label": "Ampere–Maxwell law",
+     "source": 5
     }
    ],
    "symbols": [
@@ -1829,6 +1921,10 @@
     },
     {
      "text": "Ampere's law in this form requires that there be no time-varying electric flux through the Amperian loop; when such flux is present the law is modified to the Ampere–Maxwell law, with an extra term from the rate of change of electric flux.",
+     "source": 5
+    },
+    {
+     "text": "Ampere's law in the form $\\oint\\vec B\\cdot d\\vec l=\\mu_0i_{enc}$ is exact only with no time-varying electric flux through the loop; otherwise the Ampere–Maxwell term $\\mu_0\\epsilon_0\\,d\\Phi_E/dt$ must be added. A charging capacitor gap is the standard place the simple form fails.",
      "source": 5
     }
    ],
@@ -1887,6 +1983,14 @@
       "Ampere–Maxwell law"
      ],
      "page": 20
+    },
+    {
+     "text": "Ampere's law in the form $\\oint\\vec B\\cdot d\\vec l=\\mu_0i_{enc}$ is exact only with no time-varying electric flux through the loop; otherwise the Ampere–Maxwell term $\\mu_0\\epsilon_0\\,d\\Phi_E/dt$ must be added. A charging capacitor gap is the standard place the simple form fails.",
+     "marks": [
+      "exact only",
+      "simple form fails"
+     ],
+     "page": 20
     }
    ],
    "callout": {
@@ -1906,7 +2010,9 @@
     }
    ],
    "remember": [
-    "In Ampere's law the sign of an enclosed current is set by its angle with the loop's directed area normal (acute = positive); currents outside the loop add nothing to the circulation (pages 18–19)."
+    "In Ampere's law the sign of an enclosed current is set by its angle with the loop's directed area normal (acute = positive); currents outside the loop add nothing to the circulation (pages 18–19).",
+    "Zero circulation does not mean zero field: outside currents and non-encircling loops give $\\oint\\vec B\\cdot d\\vec l=0$ while $\\vec B$ is nonzero at every point of the path.",
+    "Reversing loop traversal flips both circulation sign and enclosed-current sign together — flip only one and Ampere's law appears violated."
    ],
    "subject": "Physics",
    "topic": "Ampere's Circuital Law",
@@ -2019,14 +2125,26 @@
     {
      "n": 4,
      "file": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
-     "page": 25,
-     "url": "/pdfpage/54%20MAGNETIC%20FIELD%20NOTES%20T24J1-min.pdf/25.png"
+     "page": 24,
+     "url": "/pdfpage/54%20MAGNETIC%20FIELD%20NOTES%20T24J1-min.pdf/24.png"
     },
     {
      "n": 5,
      "file": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
+     "page": 25,
+     "url": "/pdfpage/54%20MAGNETIC%20FIELD%20NOTES%20T24J1-min.pdf/25.png"
+    },
+    {
+     "n": 6,
+     "file": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
      "page": 26,
      "url": "/pdfpage/54%20MAGNETIC%20FIELD%20NOTES%20T24J1-min.pdf/26.png"
+    },
+    {
+     "n": 7,
+     "file": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
+     "page": 27,
+     "url": "/pdfpage/54%20MAGNETIC%20FIELD%20NOTES%20T24J1-min.pdf/27.png"
     }
    ],
    "formulas": [
@@ -2038,11 +2156,16 @@
     {
      "tex": "B = \\mu_0 n i",
      "label": "Inside the bore of a toroid (and everywhere inside an infinite solenoid)",
-     "source": 5
+     "source": 6
     },
     {
      "tex": "B = \\frac{\\mu_0 \\alpha}{2}",
      "label": "Field on either side of an infinite current sheet",
+     "source": 6
+    },
+    {
+     "tex": "p=\\frac{B^2}{2\\mu_0}",
+     "label": "Magnetic pressure on solenoid winding / current sheet",
      "source": 5
     }
    ],
@@ -2079,15 +2202,27 @@
     },
     {
      "text": "A toroid is a coil wound on a torus. Applying Ampere's law to a circular loop inside the bore, the field there is $B = \\mu_0 n i$ with $n$ the turns per unit length along the ring; for a point outside the toroid the Amperian loop encloses no net current and the field is zero. (Real windings also advance along the ring, leaving a small ring-like field outside.)",
-     "source": 5
+     "source": 6
     },
     {
      "text": "For an infinite sheet of current, symmetry forces the field to be parallel to the sheet and oppositely directed on the two sides; an Amperian rectangle straddling the sheet then gives $B = \\mu_0\\alpha/2$ on each side, where $\\alpha$ is the current per unit width — independent of distance from the sheet.",
-     "source": 5
+     "source": 6
     },
     {
      "text": "The windings of a solenoid repel each other radially: the field jumps from $\\mu_0 n i$ just inside the winding layer to zero just outside, and the average field acting on the surface current produces an outward magnetic pressure that tries to expand the solenoid — the same formula applies to a spinning charged shell.",
+     "source": 5
+    },
+    {
+     "text": "Toroid field is not uniform across its bore: $n$ is turns per unit length at that radius, so $B=\\mu_0Ni/2\\pi r$ falls as $1/r$ from inner to outer edge; $B=\\mu_0ni$ with constant $n$ is only the thin-toroid approximation.",
+     "source": 6
+    },
+    {
+     "text": "Real solenoid windings are helical, so besides the axial field there is a small tangential field outside, like that of a straight wire carrying the total axial current: $B_\\phi=\\mu_0i/2\\pi r$ outside a real solenoid.",
      "source": 4
+    },
+    {
+     "text": "Magnetic pressure on a solenoid winding is $p=B^2/2\\mu_0$, outward: the field acting on the surface current is the average of inside ($\\mu_0ni$) and outside (zero) values, half the interior field — using the full interior $B$ doubles the pressure.",
+     "source": 5
     }
    ],
    "core": [
@@ -2153,6 +2288,30 @@
       "expand the solenoid"
      ],
      "page": 25
+    },
+    {
+     "text": "Toroid field is not uniform across its bore: $n$ is turns per unit length at that radius, so $B=\\mu_0Ni/2\\pi r$ falls as $1/r$ from inner to outer edge; $B=\\mu_0ni$ with constant $n$ is only the thin-toroid approximation.",
+     "marks": [
+      "not uniform",
+      "thin-toroid approximation"
+     ],
+     "page": 26
+    },
+    {
+     "text": "Real solenoid windings are helical, so besides the axial field there is a small tangential field outside, like that of a straight wire carrying the total axial current: $B_\\phi=\\mu_0i/2\\pi r$ outside a real solenoid.",
+     "marks": [
+      "helical",
+      "tangential field outside"
+     ],
+     "page": 24
+    },
+    {
+     "text": "Magnetic pressure on a solenoid winding is $p=B^2/2\\mu_0$, outward: the field acting on the surface current is the average of inside ($\\mu_0ni$) and outside (zero) values, half the interior field — using the full interior $B$ doubles the pressure.",
+     "marks": [
+      "average of inside",
+      "doubles the pressure"
+     ],
+     "page": 25
     }
    ],
    "callout": {
@@ -2174,10 +2333,17 @@
      "pattern": "A cylindrical cavity cut off-axis inside a current-carrying cylinder; field inside the cavity",
      "move": "Model the cavity as superposition of +J (full cylinder) and −J (cavity cylinder): B = (μ₀/2) J × l, uniform everywhere inside the cavity, where l joins the two axes.",
      "page": 21
+    },
+    {
+     "pattern": "Rotating charged cylinder or shell, field inside and outside asked",
+     "move": "Treat as stacked solenoidal surface currents with current per unit length from charge density and rotation; inside field is uniform like a solenoid, outside zero for a long shell.",
+     "page": 27
     }
    ],
    "remember": [
-    "Inside an infinite solenoid B = μ₀ni everywhere and zero outside, but at the end face it drops to exactly half, μ₀ni/2 (page 23)."
+    "Inside an infinite solenoid B = μ₀ni everywhere and zero outside, but at the end face it drops to exactly half, μ₀ni/2 (page 23).",
+    "Current-sheet field $\\mu_0\\alpha/2$ does not fall with distance and flips direction across the sheet — contrast a charged sheet, where $E$ also flips but for a different source.",
+    "Inside a hollow cylindrical conductor carrying axial current the field is zero, outside it acts like a thin wire on the axis — the magnetic shell theorem, parallel to the electric case."
    ],
    "subject": "Physics",
    "topic": "Ampere's Law at Work: Cylinder, Solenoid, Toroid and Current Sheet",
@@ -2296,6 +2462,12 @@
     {
      "n": 5,
      "file": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
+     "page": 36,
+     "url": "/pdfpage/54%20MAGNETIC%20FIELD%20NOTES%20T24J1-min.pdf/36.png"
+    },
+    {
+     "n": 6,
+     "file": "54 MAGNETIC FIELD NOTES T24J1-min.pdf",
      "page": 39,
      "url": "/pdfpage/54%20MAGNETIC%20FIELD%20NOTES%20T24J1-min.pdf/39.png"
     }
@@ -2337,6 +2509,14 @@
     },
     {
      "text": "A current-carrying surface feels both a pressure and a shear stress from the magnetic field: resolving the fields just above and just below the sheet into the sheet's own field and the field of the rest of the universe, the force per unit area is set by the external field acting on the surface current — its normal component is the magnetic pressure and its tangential component the shear stress.",
+     "source": 6
+    },
+    {
+     "text": "Work in moving a current loop at constant current follows flux: $U=-i\\phi$, so translating a loop coplanar with a straight wire changes $\\phi$ logarithmically with distance and the work is $i$ times the flux change — sign set by whether flux through the loop, along its moment direction, grows or shrinks.",
+     "source": 4
+    },
+    {
+     "text": "Force on an arbitrary wire in the plane perpendicular to an infinite wire depends only on its radial projection: tangential elements feel no force because $\\vec B$ is tangential there, so a semicircular wire can be replaced by its diameter and a closed loop in that plane feels zero net force (though torque may remain).",
      "source": 5
     }
    ],
@@ -2370,6 +2550,22 @@
       "pressure and a shear stress"
      ],
      "page": 39
+    },
+    {
+     "text": "Work in moving a current loop at constant current follows flux: $U=-i\\phi$, so translating a loop coplanar with a straight wire changes $\\phi$ logarithmically with distance and the work is $i$ times the flux change — sign set by whether flux through the loop, along its moment direction, grows or shrinks.",
+     "marks": [
+      "follows flux",
+      "sign set"
+     ],
+     "page": 32
+    },
+    {
+     "text": "Force on an arbitrary wire in the plane perpendicular to an infinite wire depends only on its radial projection: tangential elements feel no force because $\\vec B$ is tangential there, so a semicircular wire can be replaced by its diameter and a closed loop in that plane feels zero net force (though torque may remain).",
+     "marks": [
+      "radial projection",
+      "zero net force"
+     ],
+     "page": 36
     }
    ],
    "callout": {
@@ -2385,10 +2581,17 @@
      "pattern": "∫ B · dl asked along an awkward open path, e.g. the full axis of a current loop from −∞ to +∞",
      "move": "Use reciprocity: swap the roles — send the same current down an infinite wire on that path and read the integral as the circulation around the loop, so Ampere's law gives μ₀I directly, for any such threading path.",
      "page": 30
+    },
+    {
+     "pattern": "Current density in a region where B is given as a function of position",
+     "move": "Take the curl: $\\vec J=(\\nabla\\times\\vec B)/\\mu_0$ component by component; a field linear in coordinates means uniform $\\vec J$.",
+     "page": 31
     }
    ],
    "remember": [
-    "Reciprocity needs the same current in both arrangements — it equates two circulations, not two fields."
+    "Reciprocity needs the same current in both arrangements — it equates two circulations, not two fields.",
+    "$U=-i\\phi$ holds at constant current; if the loop current is allowed to change, energy bookkeeping must include the source maintaining or not maintaining it.",
+    "Magnetic pressure uses the average field across a current sheet, not the field on one side — the sheet does not exert force on itself through its own field."
    ],
    "subject": "Physics",
    "topic": "Differential Ampere's Law, Reciprocity and Magnetic Pressure",

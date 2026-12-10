@@ -92,11 +92,17 @@
    {
     "n": 15,
     "file": "13 WORK POWER AND ENERGY T25J1-min.pdf",
+    "page": 36,
+    "url": "/pdfpage/13%20WORK%20POWER%20AND%20ENERGY%20T25J1-min.pdf/36.png"
+   },
+   {
+    "n": 16,
+    "file": "13 WORK POWER AND ENERGY T25J1-min.pdf",
     "page": 37,
     "url": "/pdfpage/13%20WORK%20POWER%20AND%20ENERGY%20T25J1-min.pdf/37.png"
    },
    {
-    "n": 16,
+    "n": 17,
     "file": "13 WORK POWER AND ENERGY T25J1-min.pdf",
     "page": 39,
     "url": "/pdfpage/13%20WORK%20POWER%20AND%20ENERGY%20T25J1-min.pdf/39.png"
@@ -175,6 +181,10 @@
    {
     "text": "A force is conservative when its work is path independent — equivalently, zero round a closed path. All central forces and their superpositions are conservative; for them $\\Delta U$ is minus the work done, and work done against them is fully retrievable.",
     "source": 10
+   },
+   {
+    "text": "To recover $U$ from a conservative force, integrate one component at a time: partial integration adds an arbitrary function of the other variables, and that function is fixed by feeding the result into the next component's equation — never by integrating each equation separately and adding.",
+    "source": 15
    }
   ],
   "core": [
@@ -231,6 +241,14 @@
      "zero round a closed path"
     ],
     "page": 15
+   },
+   {
+    "text": "To recover $U$ from a conservative force, integrate one component at a time: partial integration adds an arbitrary function of the other variables, and that function is fixed by feeding the result into the next component's equation — never by integrating each equation separately and adding.",
+    "marks": [
+     "arbitrary function of the other variables",
+     "never by integrating each equation separately"
+    ],
+    "page": 36
    }
   ],
   "callout": {
@@ -291,10 +309,10 @@
     "name": "Work: Point of Application and Frame Dependence",
     "title": "Work uses the displacement of the particle the force acts on",
     "counts": {
-     "core": 6,
+     "core": 7,
      "formulas": 2,
-     "patterns": 1,
-     "remember": 2
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 42
    },
@@ -302,10 +320,10 @@
     "name": "Work-Energy Theorem for Particles and Systems",
     "title": "Net work of all forces, internal included, equals $\\Delta KE$",
     "counts": {
-     "core": 4,
+     "core": 5,
      "formulas": 1,
-     "patterns": 1,
-     "remember": 2
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 106
    },
@@ -313,10 +331,10 @@
     "name": "Power and the Work of Gravity, Friction and Springs",
     "title": "$P = \\vec F \\cdot \\vec v$, and pair works that are frame independent",
     "counts": {
-     "core": 7,
+     "core": 8,
      "formulas": 4,
-     "patterns": 1,
-     "remember": 2
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 25
    },
@@ -324,10 +342,10 @@
     "name": "Conservative Forces, Central Forces and the Curl Test",
     "title": "Path independence, and how to test for it without doing the integral",
     "counts": {
-     "core": 7,
-     "formulas": 0,
-     "patterns": 2,
-     "remember": 2
+     "core": 8,
+     "formulas": 3,
+     "patterns": 3,
+     "remember": 3
     },
     "pyqCount": 106
    },
@@ -336,9 +354,9 @@
     "title": "$\\vec F = -\\nabla U$, and $W_{other} = \\Delta ME$ (CHIME)",
     "counts": {
      "core": 6,
-     "formulas": 3,
-     "patterns": 1,
-     "remember": 2
+     "formulas": 6,
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 106
    }
@@ -368,6 +386,12 @@
      "file": "13 WORK POWER AND ENERGY T25J1-min.pdf",
      "page": 3,
      "url": "/pdfpage/13%20WORK%20POWER%20AND%20ENERGY%20T25J1-min.pdf/3.png"
+    },
+    {
+     "n": 4,
+     "file": "13 WORK POWER AND ENERGY T25J1-min.pdf",
+     "page": 4,
+     "url": "/pdfpage/13%20WORK%20POWER%20AND%20ENERGY%20T25J1-min.pdf/4.png"
     }
    ],
    "formulas": [
@@ -407,6 +431,10 @@
     {
      "text": "When a monkey climbs a rope counterbalanced by an equal mass, the hand holding the rope actually moves down as the monkey rises relative to the rope, so the work done by tension on the monkey must be computed from the hand's ground-frame displacement, not from the monkey's rise.",
      "source": 3
+    },
+    {
+     "text": "The monkey-and-mirror case gives a number, not just a sign: climbing slowly a distance $h$ relative to the rope, the hand moves down $h/2$ in the ground frame against tension $mg$, so the work done by tension on the monkey is $-mgh/2$ even though the monkey rises.",
+     "source": 4
     }
    ],
    "core": [
@@ -472,6 +500,14 @@
        "page": 3
       }
      ]
+    },
+    {
+     "text": "The monkey-and-mirror case gives a number, not just a sign: climbing slowly a distance $h$ relative to the rope, the hand moves down $h/2$ in the ground frame against tension $mg$, so the work done by tension on the monkey is $-mgh/2$ even though the monkey rises.",
+     "marks": [
+      "hand moves down $h/2$",
+      "work done by tension on the monkey is $-mgh/2$"
+     ],
+     "page": 4
     }
    ],
    "callout": {
@@ -486,11 +522,17 @@
      "pattern": "Sign of work asked in two different frames (petting a still dog; a man accelerating from rest)",
      "move": "Ignore the body's motion — find the displacement of the exact particles the force acts on in that frame; the planted foot does not move, so static friction does zero work on the running man.",
      "page": 2
+    },
+    {
+     "pattern": "Bob slowly pulled sideways by a gradually changing horizontal force to angle $\\theta$",
+     "move": "At angle $\\phi$ equilibrium gives $F=mg\\tan\\phi$; the tangential displacement is $L\\,d\\phi$ with horizontal component $L\\cos\\phi\\,d\\phi$, so $dW=mgL\\sin\\phi\\,d\\phi$ and $W=mgL(1-\\cos\\theta)$ — exactly cancelling gravity's $-mgL(1-\\cos\\theta)$.",
+     "page": 4
     }
    ],
    "remember": [
     "Work uses the displacement of the point of application, not of the body — static friction propels the running man yet does zero work on him.",
-    "The sign of work can flip between frames; a sign stated without a frame is meaningless."
+    "The sign of work can flip between frames; a sign stated without a frame is meaningless.",
+    "$\\Delta W=\\vec F\\cdot\\vec S$ needs the force constant in both magnitude and direction; a force of fixed size that keeps turning must be integrated piece by piece."
    ],
    "subject": "Physics",
    "topic": "Work: Point of Application and Frame Dependence",
@@ -805,6 +847,10 @@
     {
      "text": "Slow processes are the theorem's shortcut: slowly hauling or pulling means $\\Delta KE = 0$, so the works of all forces sum to zero and the external agent's work is fixed by gravity and friction alone, without any force–time detail.",
      "source": 3
+    },
+    {
+     "text": "The $F$–$x$ area is signed: area where the force points against the motion subtracts from the kinetic energy, so a graph crossing the axis can give zero net work even while the speed first rises and then falls back.",
+     "source": 1
     }
    ],
    "core": [
@@ -855,6 +901,14 @@
        "page": 11
       }
      ]
+    },
+    {
+     "text": "The $F$–$x$ area is signed: area where the force points against the motion subtracts from the kinetic energy, so a graph crossing the axis can give zero net work even while the speed first rises and then falls back.",
+     "marks": [
+      "area is signed",
+      "zero net work"
+     ],
+     "page": 5
     }
    ],
    "callout": {
@@ -869,11 +923,17 @@
      "pattern": "Body moved slowly — chain pulled up onto a table, body hauled up a rough hill",
      "move": "Slow means $\\Delta KE = 0$, so total work is zero and $W_{ext} = -W_{gravity} - W_{friction}$. On the hill, write $dW_f = -\\mu mg\\cos\\theta\\, ds$ and note $ds\\cos\\theta$ is the horizontal shadow: $W_f = -\\mu mgl$, the hill's shape never matters.",
      "page": 11
+    },
+    {
+     "pattern": "Force–position graph given; final speed asked",
+     "move": "Net work is the signed area under the $F$–$x$ graph; set it equal to $\\frac12 m(v^2-u^2)$ and solve for $v$ — no acceleration or time is needed.",
+     "page": 5
     }
    ],
    "remember": [
     "Do not drop internal forces from the work–energy theorem for a system — a bomb blast gains kinetic energy from internal work alone.",
-    "The slow-process trick ($\\Delta KE = 0$) fails the moment the motion is not slow; the notes flag this explicitly for the rough-hill problem."
+    "The slow-process trick ($\\Delta KE = 0$) fails the moment the motion is not slow; as the rough-hill problem shows.",
+    "Net work fixes the change in speed, not in velocity: a body whose velocity is exactly reversed has the same kinetic energy, so the net work over that reversal is zero."
    ],
    "subject": "Physics",
    "topic": "Work-Energy Theorem for Particles and Systems",
@@ -1564,6 +1624,12 @@
      "file": "13 WORK POWER AND ENERGY T25J1-min.pdf",
      "page": 13,
      "url": "/pdfpage/13%20WORK%20POWER%20AND%20ENERGY%20T25J1-min.pdf/13.png"
+    },
+    {
+     "n": 7,
+     "file": "13 WORK POWER AND ENERGY T25J1-min.pdf",
+     "page": 42,
+     "url": "/pdfpage/13%20WORK%20POWER%20AND%20ENERGY%20T25J1-min.pdf/42.png"
     }
    ],
    "formulas": [
@@ -1616,6 +1682,10 @@
     },
     {
      "text": "Stretching a massless spring by $x$ from natural length, the external agent does $+\\frac12 kx^2$ of work, so the work done by the spring's internal forces is $W_s = -\\frac12 kx^2$, with $x$ either an extension or a compression.",
+     "source": 6
+    },
+    {
+     "text": "If the kinetic friction force itself varies, integrate the pair work in the rest frame of one surface, where only one block moves and friction acts against its displacement throughout.",
      "source": 6
     }
    ],
@@ -1691,6 +1761,14 @@
       "extension or a compression"
      ],
      "page": 13
+    },
+    {
+     "text": "If the kinetic friction force itself varies, integrate the pair work in the rest frame of one surface, where only one block moves and friction acts against its displacement throughout.",
+     "marks": [
+      "rest frame of one surface",
+      "only one block moves"
+     ],
+     "page": 13
     }
    ],
    "callout": {
@@ -1705,11 +1783,17 @@
      "pattern": "Gravity's work needed on a rotating or shape-changing body (rod falling about a pivot)",
      "move": "Track only the centre of mass: $\\Delta W_g = -Mg\\,\\Delta h$ with a reference making one CM height zero, then set it equal to $\\Delta KE$ to get $\\omega = \\sqrt{3g\\cos\\theta / l}$.",
      "page": 10
+    },
+    {
+     "pattern": "Block sliding on a moving conveyor belt; work of friction asked in ground and belt frames",
+     "move": "The friction pair's work is frame independent: compute it in the belt frame from the relative slipped distance, then split it between block and belt in the ground frame using each one's own displacement.",
+     "page": 42
     }
    ],
    "remember": [
     "Kinetic friction's pair work is always negative and frame independent: $-f \\times$ relative slipped distance, never $-f \\times$ one block's own displacement.",
-    "Potential energy is never absolute — only $\\Delta U$ is. Pick the reference that makes an initial or final CM height zero."
+    "Potential energy is never absolute — only $\\Delta U$ is. Pick the reference that makes an initial or final CM height zero.",
+    "The zero tension-work result needs massless strings and frictionless massless pulleys; an extensible string breaks it, because neighbouring particles then move at different speeds along the string."
    ],
    "subject": "Physics",
    "topic": "Power and the Work of Gravity, Friction and Springs",
@@ -1894,35 +1978,69 @@
     {
      "n": 3,
      "file": "13 WORK POWER AND ENERGY T25J1-min.pdf",
+     "page": 16,
+     "url": "/pdfpage/13%20WORK%20POWER%20AND%20ENERGY%20T25J1-min.pdf/16.png"
+    },
+    {
+     "n": 4,
+     "file": "13 WORK POWER AND ENERGY T25J1-min.pdf",
      "page": 17,
      "url": "/pdfpage/13%20WORK%20POWER%20AND%20ENERGY%20T25J1-min.pdf/17.png"
     },
     {
-     "n": 4,
+     "n": 5,
      "file": "13 WORK POWER AND ENERGY T25J1-min.pdf",
      "page": 19,
      "url": "/pdfpage/13%20WORK%20POWER%20AND%20ENERGY%20T25J1-min.pdf/19.png"
     },
     {
-     "n": 5,
+     "n": 6,
+     "file": "13 WORK POWER AND ENERGY T25J1-min.pdf",
+     "page": 20,
+     "url": "/pdfpage/13%20WORK%20POWER%20AND%20ENERGY%20T25J1-min.pdf/20.png"
+    },
+    {
+     "n": 7,
      "file": "13 WORK POWER AND ENERGY T25J1-min.pdf",
      "page": 21,
      "url": "/pdfpage/13%20WORK%20POWER%20AND%20ENERGY%20T25J1-min.pdf/21.png"
     },
     {
-     "n": 6,
+     "n": 8,
+     "file": "13 WORK POWER AND ENERGY T25J1-min.pdf",
+     "page": 22,
+     "url": "/pdfpage/13%20WORK%20POWER%20AND%20ENERGY%20T25J1-min.pdf/22.png"
+    },
+    {
+     "n": 9,
      "file": "13 WORK POWER AND ENERGY T25J1-min.pdf",
      "page": 37,
      "url": "/pdfpage/13%20WORK%20POWER%20AND%20ENERGY%20T25J1-min.pdf/37.png"
     },
     {
-     "n": 7,
+     "n": 10,
      "file": "13 WORK POWER AND ENERGY T25J1-min.pdf",
      "page": 39,
      "url": "/pdfpage/13%20WORK%20POWER%20AND%20ENERGY%20T25J1-min.pdf/39.png"
     }
    ],
-   "formulas": [],
+   "formulas": [
+    {
+     "tex": "\\vec F(\\vec r)=f(r)\\,\\hat r",
+     "label": "Central force: radial direction, magnitude depending only on distance from the centre",
+     "source": 1
+    },
+    {
+     "tex": "\\frac{\\partial F_y}{\\partial x}=\\frac{\\partial F_x}{\\partial y},\\quad \\frac{\\partial F_z}{\\partial y}=\\frac{\\partial F_y}{\\partial z},\\quad \\frac{\\partial F_x}{\\partial z}=\\frac{\\partial F_z}{\\partial x}",
+     "label": "Cross-partial conditions for a conservative field, from zero work round small rectangles",
+     "source": 5
+    },
+    {
+     "tex": "\\nabla\\times\\vec F=0",
+     "label": "Curl test for a conservative field (valid only where the field is continuous and differentiable)",
+     "source": 6
+    }
+   ],
    "symbols": [],
    "concepts": [
     {
@@ -1943,15 +2061,19 @@
     },
     {
      "text": "Partial derivatives are directional slopes: $\\partial f/\\partial y$ is the slope of the surface with $x$ held constant, and while computing a partial derivative every other variable is treated as a constant. Mixed second derivatives are equal, $\\partial^2 f/\\partial x\\partial y = \\partial^2 f/\\partial y\\partial x$, whenever they are continuous.",
-     "source": 3
-    },
-    {
-     "text": "Going round an infinitesimal rectangle in the $xy$-plane, zero net work forces $\\partial F_y/\\partial x = \\partial F_x/\\partial y$, with cyclic partners in the other planes; compactly, a conservative field has $\\nabla \\times \\vec F = 0$ identically.",
      "source": 4
     },
     {
-     "text": "The curl test is valid only if $\\vec F$ is continuous and differentiable everywhere inside the loop. The field $\\vec F = (-y\\,\\hat i + x\\,\\hat j)/(x^2+y^2)$ passes the test yet is non-conservative — it is undefined at the origin, one circuit of the origin costs $2\\pi$ of work, and $n$ circuits cost $2n\\pi$.",
+     "text": "Going round an infinitesimal rectangle in the $xy$-plane, zero net work forces $\\partial F_y/\\partial x = \\partial F_x/\\partial y$, with cyclic partners in the other planes; compactly, a conservative field has $\\nabla \\times \\vec F = 0$ identically.",
      "source": 5
+    },
+    {
+     "text": "The curl test is valid only if $\\vec F$ is continuous and differentiable everywhere inside the loop. The field $\\vec F = (-y\\,\\hat i + x\\,\\hat j)/(x^2+y^2)$ passes the test yet is non-conservative — it is undefined at the origin, one circuit of the origin costs $2\\pi$ of work, and $n$ circuits cost $2n\\pi$.",
+     "source": 7
+    },
+    {
+     "text": "Non-conservative forces are also called dissipative: kinetic friction, viscous drag and the induced electric field lose energy to the surroundings as heat, light or sound, and that lost energy is not retrievable even when the body returns to its starting point.",
+     "source": 3
     }
    ],
    "core": [
@@ -2010,6 +2132,14 @@
       "one circuit of the origin costs $2\\pi$"
      ],
      "page": 21
+    },
+    {
+     "text": "Non-conservative forces are also called dissipative: kinetic friction, viscous drag and the induced electric field lose energy to the surroundings as heat, light or sound, and that lost energy is not retrievable even when the body returns to its starting point.",
+     "marks": [
+      "dissipative",
+      "not retrievable"
+     ],
+     "page": 16
     }
    ],
    "callout": {
@@ -2029,11 +2159,17 @@
      "pattern": "Work asked along a stated path, e.g. from (0, 0) to (a, a$^2$) along $y = x^2$",
      "move": "Write $dW = F_x dx + F_y dy$, use the path equation to convert everything to one variable ($dy = 2x\\,dx$), then integrate; a different path gives a different answer, proving the force non-conservative.",
      "page": 39
+    },
+    {
+     "pattern": "Field $\\vec F=(-y\\hat i+x\\hat j)/(x^2+y^2)$; work round a closed path asked",
+     "move": "Go to polar form: the field is $\\hat\\theta/r$ and $dW=d\\theta$, so work depends only on the net angle swept — zero if the path does not enclose the origin, $2\\pi$ per circuit if it does.",
+     "page": 22
     }
    ],
    "remember": [
     "Zero curl does not prove a field conservative if the field is undefined somewhere inside the loop — one circuit of the origin still costs $2\\pi$ of work, $n$ circuits $2n\\pi$.",
-    "Never integrate the $\\partial U$ equations separately and add: mixed terms get duplicated. Integrate the first, then use it inside the second."
+    "Never integrate the $\\partial U$ equations separately and add: mixed terms get duplicated. Integrate the first, then use it inside the second.",
+    "A force field depends on position alone; a force that depends on velocity, like viscous drag, has no potential energy function to find."
    ],
    "subject": "Physics",
    "topic": "Conservative Forces, Central Forces and the Curl Test",
@@ -2716,6 +2852,12 @@
     {
      "n": 5,
      "file": "13 WORK POWER AND ENERGY T25J1-min.pdf",
+     "page": 27,
+     "url": "/pdfpage/13%20WORK%20POWER%20AND%20ENERGY%20T25J1-min.pdf/27.png"
+    },
+    {
+     "n": 6,
+     "file": "13 WORK POWER AND ENERGY T25J1-min.pdf",
      "page": 28,
      "url": "/pdfpage/13%20WORK%20POWER%20AND%20ENERGY%20T25J1-min.pdf/28.png"
     }
@@ -2735,6 +2877,21 @@
      "tex": "\\Delta W_{o} = \\Delta ME",
      "label": "CHIME: work done by forces other than conservative ones equals change in mechanical energy",
      "source": 4
+    },
+    {
+     "tex": "U_s=\\frac{1}{2}kx^2",
+     "label": "Spring potential energy, x measured from natural length",
+     "source": 4
+    },
+    {
+     "tex": "F_r=-\\frac{\\partial U}{\\partial r},\\qquad F_\\theta=-\\frac{1}{r}\\frac{\\partial U}{\\partial\\theta}",
+     "label": "Force components from potential energy in polar form",
+     "source": 5
+    },
+    {
+     "tex": "U=-\\frac{1}{2}m\\omega^2 r^2",
+     "label": "Centrifugal potential energy in a rotating frame, zero at the centre",
+     "source": 5
     }
    ],
    "symbols": [],
@@ -2826,11 +2983,17 @@
      "pattern": "Minimum constant force to just shift a second block through a spring, with friction",
      "move": "In the limiting case the first block stops momentarily exactly when $kx = \\mu m_2 g$; apply CHIME to block + spring with KE zero at both ends: $Fx - \\mu m_1 g x = \\frac12 kx^2$, giving $F = \\mu g(m_1 + m_2/2)$.",
      "page": 28
+    },
+    {
+     "pattern": "Particle moved very slowly by an external agent in a conservative field; agent's work asked",
+     "move": "Slow means $\\Delta KE=0$, so the agent's work is exactly $\\Delta U$ between the end points — compute $U$ at both points, never integrate the agent's force.",
+     "page": 25
     }
    ],
    "remember": [
     "Potential energy is never absolute — only $\\Delta U$ is; two different references give different $U$ values but identical $\\Delta U$.",
-    "In a rotating frame only the centrifugal force does work — the Coriolis force is always perpendicular to the velocity in that frame, so it does zero work."
+    "In a rotating frame only the centrifugal force does work — the Coriolis force is always perpendicular to the velocity in that frame, so it does zero work.",
+    "CHIME counts every non-conservative force, including forces of unknown origin; mechanical energy is conserved only when their total work is zero, not merely when friction is absent."
    ],
    "subject": "Physics",
    "topic": "Potential Energy, Force from Potential, and Mechanical Energy",

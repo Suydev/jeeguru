@@ -56,59 +56,65 @@
    {
     "n": 9,
     "file": "47 SOUND WAVES T24J1-min.pdf",
+    "page": 20,
+    "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/20.png"
+   },
+   {
+    "n": 10,
+    "file": "47 SOUND WAVES T24J1-min.pdf",
     "page": 21,
     "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/21.png"
    },
    {
-    "n": 10,
+    "n": 11,
     "file": "47 SOUND WAVES T24J1-min.pdf",
     "page": 23,
     "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/23.png"
    },
    {
-    "n": 11,
+    "n": 12,
     "file": "47 SOUND WAVES T24J1-min.pdf",
     "page": 24,
     "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/24.png"
    },
    {
-    "n": 12,
+    "n": 13,
     "file": "47 SOUND WAVES T24J1-min.pdf",
     "page": 25,
     "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/25.png"
    },
    {
-    "n": 13,
+    "n": 14,
     "file": "47 SOUND WAVES T24J1-min.pdf",
     "page": 27,
     "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/27.png"
    },
    {
-    "n": 14,
+    "n": 15,
     "file": "47 SOUND WAVES T24J1-min.pdf",
     "page": 30,
     "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/30.png"
    },
    {
-    "n": 15,
+    "n": 16,
     "file": "47 SOUND WAVES T24J1-min.pdf",
     "page": 31,
     "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/31.png"
    },
    {
-    "n": 16,
+    "n": 17,
     "file": "47 SOUND WAVES T24J1-min.pdf",
     "page": 35,
     "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/35.png"
    },
    {
-    "n": 17,
+    "n": 18,
     "file": "47 SOUND WAVES T24J1-min.pdf",
     "page": 38,
     "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/38.png"
    },
    {
-    "n": 18,
+    "n": 19,
     "file": "47 SOUND WAVES T24J1-min.pdf",
     "page": 43,
     "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/43.png"
@@ -153,17 +159,17 @@
    {
     "tex": "\\nu = \\frac{nv}{2L}",
     "label": "Natural frequencies, pipe open at both ends",
-    "source": 10
+    "source": 11
    },
    {
     "tex": "\\nu = (2n+1)\\frac{v}{4L}",
     "label": "Natural frequencies, pipe closed at one end",
-    "source": 11
+    "source": 12
    },
    {
     "tex": "\\nu' = \\nu\\left[\\frac{c - v_o\\cos\\phi}{c - v_s\\cos\\theta}\\right]",
     "label": "General Doppler formula, oblique motion",
-    "source": 17
+    "source": 18
    }
   ],
   "symbols": [
@@ -263,11 +269,15 @@
    },
    {
     "text": "Reflection decides the pipe modes: at a closed end the displacement wave takes a $\\pi$ shift (node) and the pressure wave none (antinode); at an open end it is exactly reversed. So an open pipe gives all harmonics, a closed pipe only odd ones.",
-    "source": 9
+    "source": 10
    },
    {
     "text": "Superposition runs the rest of the chapter: coherent sources give interference set by $\\Delta\\phi = \\Delta\\phi_0 - \\frac{2\\pi}{\\lambda}\\Delta r$, slightly different frequencies give beats, and relative motion of source and observer gives the Doppler shift.",
-    "source": 14
+    "source": 15
+   },
+   {
+    "text": "Reflection at a boundary between two media is decided by the product $\\rho v$ (the acoustic impedance), not by speed alone: sound going from air to water has its displacement wave flipped by $\\pi$ even though sound is faster in water, because $\\rho v$ is far larger there.",
+    "source": 9
    }
   ],
   "core": [
@@ -326,6 +336,14 @@
       "page": 30
      }
     ]
+   },
+   {
+    "text": "Reflection at a boundary between two media is decided by the product $\\rho v$ (the acoustic impedance), not by speed alone: sound going from air to water has its displacement wave flipped by $\\pi$ even though sound is faster in water, because $\\rho v$ is far larger there.",
+    "marks": [
+     "acoustic impedance",
+     "not by speed alone"
+    ],
+    "page": 20
    }
   ],
   "callout": {
@@ -385,10 +403,10 @@
     "name": "Displacement, Strain and Pressure Waves",
     "title": "One slope of the displacement graph gives the strain, the pressure and the density",
     "counts": {
-     "core": 5,
+     "core": 6,
      "formulas": 2,
      "patterns": 1,
-     "remember": 2
+     "remember": 4
     },
     "pyqCount": 69
    },
@@ -396,10 +414,10 @@
     "name": "Speed of Sound, Energy, Intensity and Loudness",
     "title": "Elasticity over inertia sets the speed; pressure amplitude sets the intensity",
     "counts": {
-     "core": 6,
+     "core": 7,
      "formulas": 5,
      "patterns": 2,
-     "remember": 2
+     "remember": 4
     },
     "pyqCount": 69
    },
@@ -409,7 +427,7 @@
     "counts": {
      "core": 6,
      "formulas": 2,
-     "patterns": 2,
+     "patterns": 3,
      "remember": 3
     },
     "pyqCount": 57
@@ -418,10 +436,10 @@
     "name": "Interference of Sound Waves",
     "title": "Add the pressures, and let the total phase difference decide loud and silent",
     "counts": {
-     "core": 3,
-     "formulas": 1,
-     "patterns": 1,
-     "remember": 2
+     "core": 4,
+     "formulas": 2,
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 57
    },
@@ -429,10 +447,10 @@
     "name": "Beats",
     "title": "Beats are interference in time: the loudness itself oscillates at $|\\nu_1 - \\nu_2|$",
     "counts": {
-     "core": 3,
+     "core": 4,
      "formulas": 1,
      "patterns": 2,
-     "remember": 2
+     "remember": 4
     },
     "pyqCount": 57
    },
@@ -441,9 +459,9 @@
     "title": "Source motion changes the wavelength; observer motion changes the rate of meeting wavefronts",
     "counts": {
      "core": 8,
-     "formulas": 1,
-     "patterns": 2,
-     "remember": 2
+     "formulas": 2,
+     "patterns": 3,
+     "remember": 4
     },
     "pyqCount": 40
    }
@@ -541,6 +559,10 @@
     {
      "text": "Following the two waves through space and time: where the displacement wave crosses zero with negative slope, the pressure wave peaks (a compression); where displacement is at an extreme, the slope is zero and the excess pressure vanishes. So pressure is maximum where displacement is zero, and the displacement and pressure graphs are the same shape shifted by a quarter cycle — read one off the other by the sign of the slope.",
      "source": 5
+    },
+    {
+     "text": "The $\\pi/2$ phase relation flips with direction and with what you plot: for a right-going wave the pressure leads the displacement in time, for a left-going wave it lags; plotted against position at one instant the pressure lags the displacement for both directions. State time-or-space and right-or-left before quoting a lead or lag.",
+     "source": 5
     }
    ],
    "core": [
@@ -599,6 +621,14 @@
       "sign of the slope"
      ],
      "page": 5
+    },
+    {
+     "text": "The $\\pi/2$ phase relation flips with direction and with what you plot: for a right-going wave the pressure leads the displacement in time, for a left-going wave it lags; plotted against position at one instant the pressure lags the displacement for both directions. State time-or-space and right-or-left before quoting a lead or lag.",
+     "marks": [
+      "flips with direction",
+      "before quoting a lead or lag"
+     ],
+     "page": 5
     }
    ],
    "callout": {
@@ -617,7 +647,9 @@
    ],
    "remember": [
     "The $y$ on a sound-wave graph is a displacement along the direction of travel, not a height — never read it as a transverse wave.",
-    "Pressure peaks where displacement is zero (with negative slope); displacement peaks where excess pressure is zero."
+    "Pressure peaks where displacement is zero (with negative slope); displacement peaks where excess pressure is zero.",
+    "$p$ in $p = -B\\,\\partial y/\\partial x$ is excess (gauge) pressure over the ambient pressure, not absolute pressure — a rarefaction has negative $p$ but still positive absolute pressure.",
+    "Density and pressure waves are in phase with each other and both are $\\pi/2$ from displacement: maximum density sits at a displacement zero-crossing, not at a displacement crest."
    ],
    "subject": "Physics",
    "topic": "Displacement, Strain and Pressure Waves",
@@ -1171,6 +1203,10 @@
     {
      "text": "Loudness is measured on a logarithmic scale because the ear responds to ratios, not differences: $\\beta = 10\\log_{10}(I/I_0)$ decibels, with the reference intensity $I_0 = 10^{-12}\\,\\mathrm{W/m^2}$, the minimum audible intensity at $1$ kHz. Ten times the intensity is $+10$ dB, whatever the starting level.",
      "source": 5
+    },
+    {
+     "text": "A trapped air column is a spring: pushing a piston of area $A$ into a column of length $l$ gives restoring force with $k_{eff} = BA/l$, where $B$ depends on the process — $\\gamma P$ adiabatic, $P$ isothermal, $nP$ polytropic. The same $B$ sets both the spring and the sound speed.",
+     "source": 2
     }
    ],
    "core": [
@@ -1237,6 +1273,14 @@
        "page": 17
       }
      ]
+    },
+    {
+     "text": "A trapped air column is a spring: pushing a piston of area $A$ into a column of length $l$ gives restoring force with $k_{eff} = BA/l$, where $B$ depends on the process — $\\gamma P$ adiabatic, $P$ isothermal, $nP$ polytropic. The same $B$ sets both the spring and the sound speed.",
+     "marks": [
+      "trapped air column is a spring",
+      "depends on the process"
+     ],
+     "page": 7
     }
    ],
    "callout": null,
@@ -1254,7 +1298,9 @@
    ],
    "remember": [
     "For JEE, always use $I_0 = 10^{-12}\\,\\mathrm{W/m^2}$ in loudness, even if a problem states a different threshold.",
-    "Sound speed in a gas depends on temperature ($\\propto \\sqrt{T}$), not on pressure — raising $P$ at fixed $T$ raises $\\rho$ in the same ratio."
+    "Sound speed in a gas depends on temperature ($\\propto \\sqrt{T}$), not on pressure — raising $P$ at fixed $T$ raises $\\rho$ in the same ratio.",
+    "Equal intensity means equal pressure amplitude, whatever the frequency: $I = p_m^2/2\\rho v$ has no $\\nu$ in it, so the displacement amplitude must fall as $1/\\nu$ to keep the same intensity at higher frequency.",
+    "Amplitude falls as $1/r$ from a point source but only as $1/\\sqrt{r}$ from a line (cylindrical) source — intensity $1/r^2$ against $1/r$; doubling intensity is $+3$ dB, ten times is $+10$ dB."
    ],
    "subject": "Physics",
    "topic": "Speed of Sound, Energy, Intensity and Loudness",
@@ -1872,6 +1918,11 @@
      "pattern": "Resonance column: first and second resonance lengths recorded",
      "move": "Write $l_1 + e = \\lambda/4$ and $l_2 + e = 3\\lambda/4$; subtract to kill the end correction: $v = 2\\nu(l_2 - l_1)$ and $e = (l_2 - 3l_1)/2$.",
      "page": 27
+    },
+    {
+     "pattern": "Kundt's tube: dust heaps spacing, or Young's modulus of a rod coupled to an air column",
+     "move": "Heaps collect at displacement nodes, so heap spacing is $\\lambda_{air}/2$; the rod and air share one frequency, and with the rod in its fundamental ($L = \\lambda_{rod}/2$) equate $v_{air}/\\lambda_{air} = v_{rod}/\\lambda_{rod}$ with $v_{rod} = \\sqrt{Y/\\rho}$.",
+     "page": 28
     }
    ],
    "remember": [
@@ -2256,12 +2307,23 @@
      "file": "47 SOUND WAVES T24J1-min.pdf",
      "page": 31,
      "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/31.png"
+    },
+    {
+     "n": 4,
+     "file": "47 SOUND WAVES T24J1-min.pdf",
+     "page": 33,
+     "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/33.png"
     }
    ],
    "formulas": [
     {
      "tex": "\\Delta\\phi = \\Delta\\phi_0 - \\frac{2\\pi}{\\lambda}\\Delta r",
      "label": "Phase difference between two coherent sound waves at a point",
+     "source": 2
+    },
+    {
+     "tex": "I = I_1 + I_2 + 2\\sqrt{I_1 I_2}\\cos\\Delta\\phi",
+     "label": "Resultant intensity of two coherent sound waves",
      "source": 2
     }
    ],
@@ -2273,6 +2335,14 @@
     {
      "symbol": "\\Delta\\phi_0",
      "meaning": "initial phase difference of the sources"
+    },
+    {
+     "symbol": "I_1,I_2",
+     "meaning": "individual intensities"
+    },
+    {
+     "symbol": "\\Delta\\phi",
+     "meaning": "total phase difference at the point"
     }
    ],
    "concepts": [
@@ -2287,6 +2357,10 @@
     {
      "text": "The notes work the standard geometry: two loudspeakers driven in phase, and the maxima and minima at a point found by computing the path difference from the geometry — maxima need $\\Delta r = n\\lambda$, minima $\\Delta r = (2n-1)\\lambda/2$, converted with $\\lambda = v/\\nu$ when the question asks for frequencies instead of positions.",
      "source": 3
+    },
+    {
+     "text": "Resultant intensity is $I = I_1 + I_2 + 2\\sqrt{I_1 I_2}\\cos\\Delta\\phi$: maxima reach $(\\sqrt{I_1}+\\sqrt{I_2})^2$ and minima only fall to $(\\sqrt{I_1}-\\sqrt{I_2})^2$, so complete silence needs equal intensities as well as opposite phase.",
+     "source": 2
     }
    ],
    "core": [
@@ -2329,6 +2403,14 @@
       "path difference from the geometry"
      ],
      "page": 31
+    },
+    {
+     "text": "Resultant intensity is $I = I_1 + I_2 + 2\\sqrt{I_1 I_2}\\cos\\Delta\\phi$: maxima reach $(\\sqrt{I_1}+\\sqrt{I_2})^2$ and minima only fall to $(\\sqrt{I_1}-\\sqrt{I_2})^2$, so complete silence needs equal intensities as well as opposite phase.",
+     "marks": [
+      "complete silence needs equal intensities",
+      "opposite phase"
+     ],
+     "page": 30
     }
    ],
    "callout": null,
@@ -2337,11 +2419,17 @@
      "pattern": "Two loudspeakers driven in phase; find frequencies of maxima or minima at a point",
      "move": "Compute the path difference $\\Delta r$ from the geometry; maxima need $\\Delta r = n\\lambda$, minima $\\Delta r = (2n-1)\\lambda/2$; convert with $\\lambda = v/\\nu$.",
      "page": 31
+    },
+    {
+     "pattern": "Quincke's tube: sliding section moved between a maximum and a minimum of sound",
+     "move": "Sliding the inner tube by $x$ changes the path difference by $2x$ (both arms change), so maximum-to-minimum needs $2x = \\lambda/2$, i.e. $x = \\lambda/4$; with the frequency known this gives the speed of sound.",
+     "page": 33
     }
    ],
    "remember": [
     "Decide maxima and minima from the total phase difference — a source phase difference $\\Delta\\phi_0$ shifts every maximum and minimum.",
-    "Interference redistributes energy; it does not create or destroy it — the minima are paid for by the maxima."
+    "Interference redistributes energy; it does not create or destroy it — the minima are paid for by the maxima.",
+    "Incoherent sources (no fixed phase difference) give no steady pattern: intensities simply add, $I = I_1 + I_2$, and the interference term averages away."
    ],
    "subject": "Physics",
    "topic": "Interference of Sound Waves",
@@ -2706,11 +2794,17 @@
     {
      "n": 1,
      "file": "47 SOUND WAVES T24J1-min.pdf",
+     "page": 34,
+     "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/34.png"
+    },
+    {
+     "n": 2,
+     "file": "47 SOUND WAVES T24J1-min.pdf",
      "page": 35,
      "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/35.png"
     },
     {
-     "n": 2,
+     "n": 3,
      "file": "47 SOUND WAVES T24J1-min.pdf",
      "page": 36,
      "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/36.png"
@@ -2720,22 +2814,26 @@
     {
      "tex": "\\nu_{beat} = |\\nu_1 - \\nu_2|",
      "label": "Beat frequency of two close frequencies",
-     "source": 1
+     "source": 2
     }
    ],
    "symbols": [],
    "concepts": [
     {
      "text": "Two sound waves of slightly different frequencies superpose into beats: the loudness rises and falls at the beat frequency $\\nu_{beat} = |\\nu_1 - \\nu_2|$. The notes also view it with phasors — relative to one wave's phasor the other appears to rotate at $\\omega_2 - \\omega_1$, and a loud sound is heard whenever the two phasors align.",
-     "source": 1
+     "source": 2
     },
     {
      "text": "A beat count alone leaves two candidates for an unknown frequency, $\\nu \\pm \\nu_{beat}$. The tie-breaker is loading: wax lowers a fork's frequency (filing raises it), so if beats decrease on loading, the unknown fork was the higher one — in the notes' example, $3$ beats per second with a $384$ Hz fork and decreasing beats on waxing fix the unknown at $387$ Hz, not $381$ Hz.",
-     "source": 1
+     "source": 2
     },
     {
      "text": "With three or more frequencies the picture complicates: for equal amplitudes the beat frequency is the difference of the highest and lowest frequencies, but with unequal amplitudes the observed beat frequency can be less than this. In general that difference is only the maximum possible beat frequency, and finding the actual beats of an arbitrary mixture requires plotting the superposition.",
-     "source": 2
+     "source": 3
+    },
+    {
+     "text": "The envelope of two close tones oscillates at half the beat frequency: the amplitude factor is $2A\\cos(\\pi(\\nu_1-\\nu_2)t)$, but loudness depends on its square, so loud maxima come twice per envelope cycle, at $|\\nu_1-\\nu_2|$ per second.",
+     "source": 1
     }
    ],
    "core": [
@@ -2770,6 +2868,14 @@
        "page": 36
       }
      ]
+    },
+    {
+     "text": "The envelope of two close tones oscillates at half the beat frequency: the amplitude factor is $2A\\cos(\\pi(\\nu_1-\\nu_2)t)$, but loudness depends on its square, so loud maxima come twice per envelope cycle, at $|\\nu_1-\\nu_2|$ per second.",
+     "marks": [
+      "half the beat frequency",
+      "twice per envelope cycle"
+     ],
+     "page": 34
     }
    ],
    "callout": null,
@@ -2787,7 +2893,9 @@
    ],
    "remember": [
     "Beats give $\\nu \\pm \\nu_{beat}$ — never report one value until a loading or filing test breaks the tie.",
-    "Waxing lowers a fork's frequency; filing raises it. Beats decreasing after waxing means the unknown started higher."
+    "Waxing lowers a fork's frequency; filing raises it. Beats decreasing after waxing means the unknown started higher.",
+    "Beats are only heard as beats while $|\\nu_1-\\nu_2|$ is small (of order ten per second or less); a larger difference is heard as two separate tones, not a pulsing loudness.",
+    "With three or more tones the highest-minus-lowest frequency is only the maximum possible beat frequency — unequal amplitudes can give slower beats, and the actual pattern may need plotting."
    ],
    "subject": "Physics",
    "topic": "Beats",
@@ -3184,6 +3292,18 @@
      "file": "47 SOUND WAVES T24J1-min.pdf",
      "page": 51,
      "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/51.png"
+    },
+    {
+     "n": 7,
+     "file": "47 SOUND WAVES T24J1-min.pdf",
+     "page": 52,
+     "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/52.png"
+    },
+    {
+     "n": 8,
+     "file": "47 SOUND WAVES T24J1-min.pdf",
+     "page": 53,
+     "url": "/pdfpage/47%20SOUND%20WAVES%20T24J1-min.pdf/53.png"
     }
    ],
    "formulas": [
@@ -3191,6 +3311,11 @@
      "tex": "\\nu' = \\nu\\left[\\frac{c - v_o\\cos\\phi}{c - v_s\\cos\\theta}\\right]",
      "label": "General Doppler formula, oblique motion",
      "source": 1
+    },
+    {
+     "tex": "\\sin\\theta = \\frac{c}{v_s} = \\frac{1}{M}",
+     "label": "Mach cone semi-angle for a supersonic source",
+     "source": 7
     }
    ],
    "symbols": [
@@ -3209,6 +3334,14 @@
     {
      "symbol": "v_s",
      "meaning": "source speed"
+    },
+    {
+     "symbol": "\\theta",
+     "meaning": "semi-angle of the shock cone"
+    },
+    {
+     "symbol": "M",
+     "meaning": "Mach number"
     }
    ],
    "concepts": [
@@ -3341,11 +3474,18 @@
      "pattern": "Doppler shift asked with wind blowing between source and listener",
      "move": "Shift every velocity into the wind's frame first, then apply the ordinary Doppler formula with those relative velocities.",
      "page": 44
+    },
+    {
+     "pattern": "Supersonic source: when is the sonic boom heard after it passes overhead?",
+     "move": "Draw the Mach cone, $\\sin\\theta = c/v_s$: the boom arrives when the cone surface sweeps past the listener, which is after the source has passed overhead — geometry of the cone and altitude gives the delay, not the overhead instant.",
+     "page": 53
     }
    ],
    "remember": [
     "Doppler signs by common sense, one mover at a time: shrinking distance raises the frequency. Source values are taken at the instant of emission, observer values at the instant of reception.",
-    "Wavelength depends only on the source's motion; the observer's motion changes only the rate at which wavefronts arrive."
+    "Wavelength depends only on the source's motion; the observer's motion changes only the rate at which wavefronts arrive.",
+    "Source motion and observer motion are not interchangeable: observer speed enters the numerator, source speed the denominator, so approaching at the same relative speed gives different shifts depending on who moves through the medium.",
+    "Only the velocity component along the line from the source's emission position to the observer's reception position counts — at the instant of closest approach that component can be zero even for a fast source, and the heard pitch is set by where the source was when the sound left it."
    ],
    "subject": "Physics",
    "topic": "The Doppler Effect",

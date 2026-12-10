@@ -104,11 +104,17 @@
    {
     "n": 17,
     "file": "63 WAVE OPTICS NOTES T24J1-min.pdf",
+    "page": 46,
+    "url": "/pdfpage/63%20WAVE%20OPTICS%20NOTES%20T24J1-min.pdf/46.png"
+   },
+   {
+    "n": 18,
+    "file": "63 WAVE OPTICS NOTES T24J1-min.pdf",
     "page": 51,
     "url": "/pdfpage/63%20WAVE%20OPTICS%20NOTES%20T24J1-min.pdf/51.png"
    },
    {
-    "n": 18,
+    "n": 19,
     "file": "63 WAVE OPTICS NOTES T24J1-min.pdf",
     "page": 52,
     "url": "/pdfpage/63%20WAVE%20OPTICS%20NOTES%20T24J1-min.pdf/52.png"
@@ -163,7 +169,7 @@
    {
     "tex": "\\Delta\\phi_{min} = \\frac{1.22\\lambda}{d}",
     "label": "Rayleigh criterion — smallest resolvable angular separation, circular aperture",
-    "source": 17
+    "source": 18
    }
   ],
   "symbols": [
@@ -236,6 +242,10 @@
    {
     "text": "A single slit is a continuum of phasors: they cancel completely when the top-to-bottom phase difference is $2m\\pi$, giving minima at $a\\sin\\theta = m\\lambda$ and one dominant central maximum of angular width $2\\lambda/a$. A double slit is the two-slit interference pattern multiplied by this diffraction envelope.",
     "source": 15
+   },
+   {
+    "text": "Multiple slits add as a phasor geometric series, amplitude $a\\sin(N\\delta/2)/\\sin(\\delta/2)$: more slits means sharper principal maxima at the same positions.",
+    "source": 17
    }
   ],
   "core": [
@@ -293,6 +303,14 @@
      "multiplied by this diffraction envelope"
     ],
     "page": 40
+   },
+   {
+    "text": "Multiple slits add as a phasor geometric series, amplitude $a\\sin(N\\delta/2)/\\sin(\\delta/2)$: more slits means sharper principal maxima at the same positions.",
+    "marks": [
+     "phasor geometric series",
+     "sharper principal maxima"
+    ],
+    "page": 46
    }
   ],
   "callout": {
@@ -339,7 +357,8 @@
    "A thin film over a slit shifts the whole pattern towards that slit but leaves the fringe width unchanged — only the optical path changes.",
    "Reflection from a denser medium adds a $\\pi$ phase shift: in thin films and Lloyd's mirror the maxima and minima conditions swap, and Lloyd's point in front of the mid-point is dark despite zero path difference.",
    "When $d/\\lambda$ is an exact integer, the outermost maxima and minima lie at infinity and are not on the screen — subtract 2 from the GIF count.",
-   "For slits of unequal width, question setters take each slit's intensity as proportional to its width; then add amplitudes ($\\sqrt{I}$), never intensities, to get $I_{max}/I_{min}$."
+   "For slits of unequal width, question setters take each slit's intensity as proportional to its width; then add amplitudes ($\\sqrt{I}$), never intensities, to get $I_{max}/I_{min}$.",
+   "A wide source washes fringes out once patterns from its two ends shift by half a fringe against each other."
   ],
   "subject": "Physics",
   "topic": "Interference and Diffraction",
@@ -353,9 +372,9 @@
     "title": "Every point on a wavefront is a new source",
     "counts": {
      "core": 5,
-     "formulas": 0,
-     "patterns": 0,
-     "remember": 2
+     "formulas": 1,
+     "patterns": 1,
+     "remember": 4
     },
     "pyqCount": 117
    },
@@ -363,10 +382,10 @@
     "name": "Coherence, Phase Difference and Interference",
     "title": "Add amplitudes with their phases; the phase decides everything",
     "counts": {
-     "core": 6,
+     "core": 7,
      "formulas": 3,
-     "patterns": 1,
-     "remember": 2
+     "patterns": 2,
+     "remember": 4
     },
     "pyqCount": 117
    },
@@ -374,10 +393,10 @@
     "name": "Young's Double Slit Experiment",
     "title": "Path difference dy/D, one fringe width rules the pattern",
     "counts": {
-     "core": 6,
+     "core": 7,
      "formulas": 2,
-     "patterns": 2,
-     "remember": 2
+     "patterns": 3,
+     "remember": 4
     },
     "pyqCount": 117
    },
@@ -387,8 +406,8 @@
     "counts": {
      "core": 6,
      "formulas": 1,
-     "patterns": 1,
-     "remember": 2
+     "patterns": 2,
+     "remember": 4
     },
     "pyqCount": 117
    },
@@ -397,9 +416,9 @@
     "title": "Two virtual images of one source, then plain YDSE arithmetic",
     "counts": {
      "core": 5,
-     "formulas": 0,
-     "patterns": 2,
-     "remember": 2
+     "formulas": 2,
+     "patterns": 3,
+     "remember": 4
     },
     "pyqCount": 117
    },
@@ -408,9 +427,9 @@
     "title": "Division of amplitude, with one π shift to keep track of",
     "counts": {
      "core": 6,
-     "formulas": 2,
-     "patterns": 1,
-     "remember": 2
+     "formulas": 3,
+     "patterns": 2,
+     "remember": 4
     },
     "pyqCount": 117
    },
@@ -418,10 +437,10 @@
     "name": "Diffraction: Single Slit, Double Slit Envelope and Resolution",
     "title": "A continuum of phasors, and Rayleigh's limit",
     "counts": {
-     "core": 6,
-     "formulas": 2,
-     "patterns": 2,
-     "remember": 2
+     "core": 7,
+     "formulas": 3,
+     "patterns": 3,
+     "remember": 4
     },
     "pyqCount": 32
    }
@@ -455,11 +474,29 @@
     {
      "n": 4,
      "file": "63 WAVE OPTICS NOTES T24J1-min.pdf",
+     "page": 4,
+     "url": "/pdfpage/63%20WAVE%20OPTICS%20NOTES%20T24J1-min.pdf/4.png"
+    },
+    {
+     "n": 5,
+     "file": "63 WAVE OPTICS NOTES T24J1-min.pdf",
      "page": 5,
      "url": "/pdfpage/63%20WAVE%20OPTICS%20NOTES%20T24J1-min.pdf/5.png"
+    },
+    {
+     "n": 6,
+     "file": "63 WAVE OPTICS NOTES T24J1-min.pdf",
+     "page": 7,
+     "url": "/pdfpage/63%20WAVE%20OPTICS%20NOTES%20T24J1-min.pdf/7.png"
     }
    ],
-   "formulas": [],
+   "formulas": [
+    {
+     "tex": "\\frac{\\sin i}{\\sin r} = \\frac{v_1}{v_2} = \\frac{n_2}{n_1}",
+     "label": "Snell's law from Huygens construction",
+     "source": 4
+    }
+   ],
    "symbols": [],
    "concepts": [
     {
@@ -476,11 +513,11 @@
     },
     {
      "text": "The reflection proof is the same construction on one side of the surface: the wavelet grown in time $t$ has the same radius $vt$ as the incident wavefront's travel, the two triangles are congruent, and $i = r$ follows. Wavefronts are always perpendicular to the rays, just as equipotentials are perpendicular to field lines, so a device's wavefront shapes can be sketched straight from its ray diagram.",
-     "source": 4
+     "source": 5
     },
     {
      "text": "The standard wavefronts differ in how their intensity falls: for a spherical wavefront from a point source the power spreads over $4\\pi r^2$, so intensity goes as $1/r^2$ and amplitude as $1/r$; for a cylindrical wavefront from a line source intensity goes as $1/r$ and amplitude as $1/\\sqrt{r}$; a plane wavefront, from a source effectively at infinity, keeps constant intensity and amplitude. At large distances spherical and cylindrical fronts can locally be treated as plane.",
-     "source": 4
+     "source": 5
     }
    ],
    "core": [
@@ -541,10 +578,18 @@
     }
    ],
    "callout": null,
-   "patterns": [],
+   "patterns": [
+    {
+     "pattern": "Sketch the wavefront emerging from a lens, mirror or prism",
+     "move": "Draw the rays first, then draw surfaces everywhere perpendicular to them: converging devices give wavefronts closing towards the focus, diverging devices give wavefronts opening away from it, and a prism tilts the plane wavefront.",
+     "page": 7
+    }
+   ],
    "remember": [
     "Huygens' original theory explains the geometry of reflection, refraction and diffraction but not the quantitative intensities, and not the photoelectric effect or polarization.",
-    "Wavefronts are perpendicular to rays — sketch one and you have the other."
+    "Wavefronts are perpendicular to rays — sketch one and you have the other.",
+    "Amplitude falls as $1/r$ for a spherical wave and $1/\\sqrt{r}$ for a cylindrical wave, while intensity falls as the square — do not apply the $1/r^2$ law to a line source.",
+    "A plane wavefront is an idealisation valid far from the source; near the source the curvature of the front cannot be ignored."
    ],
    "subject": "Physics",
    "topic": "Huygens' Principle and Wavefronts",
@@ -1295,6 +1340,12 @@
      "file": "63 WAVE OPTICS NOTES T24J1-min.pdf",
      "page": 12,
      "url": "/pdfpage/63%20WAVE%20OPTICS%20NOTES%20T24J1-min.pdf/12.png"
+    },
+    {
+     "n": 6,
+     "file": "63 WAVE OPTICS NOTES T24J1-min.pdf",
+     "page": 46,
+     "url": "/pdfpage/63%20WAVE%20OPTICS%20NOTES%20T24J1-min.pdf/46.png"
     }
    ],
    "formulas": [
@@ -1347,6 +1398,10 @@
     },
     {
      "text": "Interference redistributes energy; it does not create or destroy it. Averaged over a full cycle of phase differences, the cross term vanishes and the mean intensity is $I_1 + I_2$ — exactly what the two sources would give incoherently — with the energy piled into the maxima taken from the minima.",
+     "source": 3
+    },
+    {
+     "text": "The intensity formula $I = I_1 + I_2 + 2\\sqrt{I_1 I_2}\\cos\\Delta\\phi$ assumes the two waves share the same plane of polarization. Cross-polarized components do not produce a cross term, however coherent they are.",
      "source": 3
     }
    ],
@@ -1414,6 +1469,14 @@
       "piled into the maxima taken from the minima"
      ],
      "page": 10
+    },
+    {
+     "text": "The intensity formula $I = I_1 + I_2 + 2\\sqrt{I_1 I_2}\\cos\\Delta\\phi$ assumes the two waves share the same plane of polarization. Cross-polarized components do not produce a cross term, however coherent they are.",
+     "marks": [
+      "share the same plane of polarization",
+      "do not produce a cross term"
+     ],
+     "page": 10
     }
    ],
    "callout": null,
@@ -1422,11 +1485,18 @@
      "pattern": "Two coherent sources with a given initial phase lead; find the nature of the point where path lengths differ",
      "move": "Superpose with signs: net lead at the point = initial lead minus the lag $\\frac{2\\pi}{\\lambda}\\Delta x$ from the longer path, then test against $2n\\pi$ / $(2n+1)\\pi$.",
      "page": 12
+    },
+    {
+     "pattern": "Intensity from $N$ equally spaced coherent slits or oscillators",
+     "move": "Add the phasors as a geometric series: the resultant amplitude is $a\\,\\sin(N\\delta/2)/\\sin(\\delta/2)$ for phase step $\\delta$ between neighbours, and intensity is its square.",
+     "page": 46
     }
    ],
    "remember": [
     "For incoherent sources there are no fringes at all — intensities simply add, $I = I_1 + I_2$.",
-    "Never add intensities for coherent light: add amplitudes ($\\sqrt{I}$) with the phase between them."
+    "Never add intensities for coherent light: add amplitudes ($\\sqrt{I}$) with the phase between them.",
+    "An initial lead and a path lag carry opposite signs: subtract the lag $2\\pi\\Delta x/\\lambda$ from the lead before testing for constructive or destructive.",
+    "Same frequency alone does not make sources coherent — without a constant phase difference the cross term averages away and intensities just add."
    ],
    "subject": "Physics",
    "topic": "Coherence, Phase Difference and Interference",
@@ -2169,26 +2239,38 @@
     {
      "n": 4,
      "file": "63 WAVE OPTICS NOTES T24J1-min.pdf",
+     "page": 16,
+     "url": "/pdfpage/63%20WAVE%20OPTICS%20NOTES%20T24J1-min.pdf/16.png"
+    },
+    {
+     "n": 5,
+     "file": "63 WAVE OPTICS NOTES T24J1-min.pdf",
      "page": 17,
      "url": "/pdfpage/63%20WAVE%20OPTICS%20NOTES%20T24J1-min.pdf/17.png"
     },
     {
-     "n": 5,
+     "n": 6,
      "file": "63 WAVE OPTICS NOTES T24J1-min.pdf",
      "page": 18,
      "url": "/pdfpage/63%20WAVE%20OPTICS%20NOTES%20T24J1-min.pdf/18.png"
     },
     {
-     "n": 6,
+     "n": 7,
      "file": "63 WAVE OPTICS NOTES T24J1-min.pdf",
      "page": 19,
      "url": "/pdfpage/63%20WAVE%20OPTICS%20NOTES%20T24J1-min.pdf/19.png"
     },
     {
-     "n": 7,
+     "n": 8,
      "file": "63 WAVE OPTICS NOTES T24J1-min.pdf",
      "page": 20,
      "url": "/pdfpage/63%20WAVE%20OPTICS%20NOTES%20T24J1-min.pdf/20.png"
+    },
+    {
+     "n": 9,
+     "file": "63 WAVE OPTICS NOTES T24J1-min.pdf",
+     "page": 26,
+     "url": "/pdfpage/63%20WAVE%20OPTICS%20NOTES%20T24J1-min.pdf/26.png"
     }
    ],
    "formulas": [
@@ -2200,7 +2282,7 @@
     {
      "tex": "I = 4I_0\\cos^2\\left(\\frac{\\pi y}{\\beta}\\right)",
      "label": "YDSE intensity at position y (equal slits)",
-     "source": 5
+     "source": 6
     }
    ],
    "symbols": [
@@ -2240,11 +2322,15 @@
     },
     {
      "text": "Angular positions, $\\theta = \\sin^{-1}(n\\lambda/d)$, do not depend on $D$ at all. The surfaces of constant path difference are hyperboloids about the line joining the slits, so the fringes are conic sections: near-straight bands on the usual parallel screen (really pieces of hyperbolas of huge radius), and circles on a screen perpendicular to the slit line — where the highest-order ring has the smallest radius, because the path difference is largest at the centre.",
-     "source": 4
+     "source": 5
     },
     {
      "text": "With equal slits each giving intensity $I_0$, the pattern is $I = 4I_0\\cos^2(\\pi y/\\beta)$ — most handy when $y$ is given as a multiple of $\\beta$. Immersing the whole set-up in a liquid changes only the wavelength, $\\lambda \\to \\lambda/\\mu$: the fringe width shrinks by $\\mu$ and the fringe counts grow by the same factor, with all the counting rules unchanged.",
-     "source": 5
+     "source": 6
+    },
+    {
+     "text": "The counting edge cases matter: if the fractional part of $d/\\lambda$ is exactly $1/2$, the outermost minima also sit at infinity, and whether they count must be read from the question. A minimum beyond the last maximum exists only when that fractional part exceeds $1/2$.",
+     "source": 4
     }
    ],
    "core": [
@@ -2311,6 +2397,14 @@
       "fringe width shrinks by $\\mu$"
      ],
      "page": 18
+    },
+    {
+     "text": "The counting edge cases matter: if the fractional part of $d/\\lambda$ is exactly $1/2$, the outermost minima also sit at infinity, and whether they count must be read from the question. A minimum beyond the last maximum exists only when that fractional part exceeds $1/2$.",
+     "marks": [
+      "counting edge cases matter",
+      "only when that fractional part exceeds $1/2$"
+     ],
+     "page": 16
     }
    ],
    "callout": {
@@ -2330,11 +2424,18 @@
      "pattern": "Count the total bright and dark fringes (often with the set-up immersed in a liquid)",
      "move": "Replace $\\lambda$ by $\\lambda/\\mu$ in the liquid, then $N_{max} = 2\\,\\mathrm{GIF}(d/\\lambda) + 1$ and $N_{min} = 2\\,\\mathrm{GIF}(d/\\lambda + 1/2)$; if $d/\\lambda$ is an exact integer, subtract 2 — those fringes sit at infinity, off the screen.",
      "page": 20
+    },
+    {
+     "pattern": "Two in-phase sources on a line perpendicular to the screen: fringe shape and ring radii",
+     "move": "Path difference is largest at the centre and falls to zero far out, so fringes are circles with the highest order at the centre; set the exact path difference $\\sqrt{D^2+r^2}-D$ (or its binomial form) equal to $n\\lambda$ for bright rings.",
+     "page": 26
     }
    ],
    "remember": [
     "$\\sin\\theta \\approx \\tan\\theta$ is an assumption, not a law: for large angles (the notes use a beam tilted $30^\\circ$) work with $\\sin\\theta$ exactly, and always measure $\\theta$ from the mid-point of the two slits.",
-    "When $d/\\lambda$ is an exact integer, the outermost maxima and minima lie at infinity and are not on the screen — subtract 2 from the GIF count."
+    "When $d/\\lambda$ is an exact integer, the outermost maxima and minima lie at infinity and are not on the screen — subtract 2 from the GIF count.",
+    "On a screen perpendicular to the slit line the order decreases as you move out — the centre carries the highest order, the reverse of standard YDSE.",
+    "The intensity formula $I = 4I_0\\cos^2(\\pi y/\\beta)$ inherits the small-angle approximation; at large $\\theta$ go back to $\\Delta x = d\\sin\\theta$."
    ],
    "subject": "Physics",
    "topic": "Young's Double Slit Experiment",
@@ -3208,11 +3309,18 @@
      "pattern": "A thin film is placed in front of one (or both) slits; find the shift or restore the central maximum",
      "move": "Work in optical path: the film adds $(\\mu - 1)t$, shifting the pattern by $N = (\\mu - 1)t/\\lambda$ fringes towards the covered slit; no net shift when $(\\mu_1 - 1)t_1 = (\\mu_2 - 1)t_2$.",
      "page": 23
+    },
+    {
+     "pattern": "Film-covered slits with the whole apparatus immersed in a liquid: new central maximum",
+     "move": "Use optical paths with indices relative to the liquid, or equivalently demand zero time difference between the two routes; a balance that held in air generally breaks on immersion because the relative indices change.",
+     "page": 23
     }
    ],
    "remember": [
     "A thin film over a slit shifts the whole pattern towards that slit but leaves the fringe width unchanged — only the optical path changes.",
-    "Central maximum means zero optical path difference — never assume it sits at the screen's midpoint once films, liquids or tilted beams appear."
+    "Central maximum means zero optical path difference — never assume it sits at the screen's midpoint once films, liquids or tilted beams appear.",
+    "Ignoring the bending of light inside the covering film is a small-angle approximation; it fails once the pattern shifts to large angles.",
+    "In white light only the central fringe is white — colours separate immediately away from it because $\\beta$ depends on $\\lambda$."
    ],
    "subject": "Physics",
    "topic": "Modified YDSE: Optical Path, Thin Films and Tilted Beams",
@@ -3969,10 +4077,44 @@
      "file": "63 WAVE OPTICS NOTES T24J1-min.pdf",
      "page": 32,
      "url": "/pdfpage/63%20WAVE%20OPTICS%20NOTES%20T24J1-min.pdf/32.png"
+    },
+    {
+     "n": 7,
+     "file": "63 WAVE OPTICS NOTES T24J1-min.pdf",
+     "page": 49,
+     "url": "/pdfpage/63%20WAVE%20OPTICS%20NOTES%20T24J1-min.pdf/49.png"
     }
    ],
-   "formulas": [],
-   "symbols": [],
+   "formulas": [
+    {
+     "tex": "d = 2a(\\mu-1)A",
+     "label": "Biprism virtual-source separation",
+     "source": 1
+    },
+    {
+     "tex": "d = 2b\\phi",
+     "label": "Fresnel mirrors virtual-source separation",
+     "source": 3
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "a",
+     "meaning": "source-to-prism distance"
+    },
+    {
+     "symbol": "A",
+     "meaning": "prism angle (radians)"
+    },
+    {
+     "symbol": "b",
+     "meaning": "source distance from common edge"
+    },
+    {
+     "symbol": "\\phi",
+     "meaning": "angle between mirrors (radians)"
+    }
+   ],
    "concepts": [
     {
      "text": "In the Fresnel biprism arrangement, two thin prisms form two images of one source, and those two images act as the coherent sources, exactly like the two slits. With prism angle $A$ and index $\\mu$ the image separation is $d = 2a(\\mu - 1)A$ for source distance $a$; interference exists only in the overlap region where light from both prisms reaches, and the number of observable fringes is that region's width divided by the fringe width.",
@@ -4065,11 +4207,18 @@
      "pattern": "Billet split lens: fringe width and width of the interference region",
      "move": "Use the lens formula on each half to locate its image, giving $d$; $D$ is measured from the image plane to the screen; the region's width follows from the cone angle the two images subtend.",
      "page": 30
+    },
+    {
+     "pattern": "How wide can the source slit be before Fresnel-mirror fringes wash out?",
+     "move": "Treat the slit as two point sources at its ends; fringes stay sharp only while the pattern shift between the two ends stays below half a fringe width.",
+     "page": 49
     }
    ],
    "remember": [
     "Reflection from a denser medium adds a $\\pi$ phase shift: in thin films and Lloyd's mirror the maxima and minima conditions swap, and Lloyd's point in front of the mid-point is dark despite zero path difference.",
-    "In every division-of-wavefront set-up, fringes live only in the overlap of the two beams — count fringes inside that region, not across the whole screen."
+    "In every division-of-wavefront set-up, fringes live only in the overlap of the two beams — count fringes inside that region, not across the whole screen.",
+    "A wide source is many incoherent sources side by side: once their patterns shift by about half a fringe against each other, maxima fill minima and the fringes vanish.",
+    "Angles in $d = 2a(\\mu-1)A$ and $d = 2b\\phi$ must be in radians — degrees here silently wreck the separation."
    ],
    "subject": "Physics",
    "topic": "Other Division-of-Wavefront Setups: Biprism, Fresnel Mirrors, Billet Lens and Lloyd's Mirror",
@@ -4826,6 +4975,12 @@
      "file": "63 WAVE OPTICS NOTES T24J1-min.pdf",
      "page": 38,
      "url": "/pdfpage/63%20WAVE%20OPTICS%20NOTES%20T24J1-min.pdf/38.png"
+    },
+    {
+     "n": 7,
+     "file": "63 WAVE OPTICS NOTES T24J1-min.pdf",
+     "page": 53,
+     "url": "/pdfpage/63%20WAVE%20OPTICS%20NOTES%20T24J1-min.pdf/53.png"
     }
    ],
    "formulas": [
@@ -4838,6 +4993,11 @@
      "tex": "r_m = \\sqrt{\\frac{n\\lambda R}{\\mu}}",
      "label": "Radius of the nth dark Newton's ring",
      "source": 6
+    },
+    {
+     "tex": "\\beta = \\frac{\\lambda}{2\\mu\\theta}",
+     "label": "Wedge fringe width (near-normal incidence)",
+     "source": 4
     }
    ],
    "symbols": [
@@ -4856,6 +5016,10 @@
     {
      "symbol": "n",
      "meaning": "ring order"
+    },
+    {
+     "symbol": "\\theta",
+     "meaning": "wedge angle (radians)"
     }
    ],
    "concepts": [
@@ -4956,11 +5120,18 @@
      "pattern": "White light normally incident on a thin film — which wavelength is most strongly reflected?",
      "move": "One reflection is off a denser medium, so the $\\pi$ shift swaps the conditions: strong reflection needs $2\\mu t = (2n + 1)\\lambda/2$; solve for $\\lambda$ at each n and keep only the value inside the visible range.",
      "page": 35
+    },
+    {
+     "pattern": "Film thinning steadily, or a reflector moving: time between successive maxima",
+     "move": "One maximum-to-maximum cycle means the optical path difference changed by exactly one wavelength; write $2\\mu t$ (or $2h\\sin\\theta$) as a function of time and set its change equal to $\\lambda$.",
+     "page": 53
     }
    ],
    "remember": [
     "Reflection from a denser medium adds a $\\pi$ phase shift — count how many of the two reflections have it before writing any maxima condition.",
-    "Film too thin or too thick both kill the colours, for opposite reasons: no path difference, or every wavelength fitting at once."
+    "Film too thin or too thick both kill the colours, for opposite reasons: no path difference, or every wavelength fitting at once.",
+    "Strongly reflected colours are weakly transmitted and vice versa — the transmitted pattern is complementary, not identical.",
+    "In an air wedge the $\\pi$ shift is on the lower reflection, opposite to a film in air; check which surface is denser before swapping conditions."
    ],
    "subject": "Physics",
    "topic": "Thin Films, Wedges and Newton's Rings",
@@ -5715,17 +5886,29 @@
     {
      "n": 6,
      "file": "63 WAVE OPTICS NOTES T24J1-min.pdf",
+     "page": 45,
+     "url": "/pdfpage/63%20WAVE%20OPTICS%20NOTES%20T24J1-min.pdf/45.png"
+    },
+    {
+     "n": 7,
+     "file": "63 WAVE OPTICS NOTES T24J1-min.pdf",
+     "page": 46,
+     "url": "/pdfpage/63%20WAVE%20OPTICS%20NOTES%20T24J1-min.pdf/46.png"
+    },
+    {
+     "n": 8,
+     "file": "63 WAVE OPTICS NOTES T24J1-min.pdf",
      "page": 50,
      "url": "/pdfpage/63%20WAVE%20OPTICS%20NOTES%20T24J1-min.pdf/50.png"
     },
     {
-     "n": 7,
+     "n": 9,
      "file": "63 WAVE OPTICS NOTES T24J1-min.pdf",
      "page": 51,
      "url": "/pdfpage/63%20WAVE%20OPTICS%20NOTES%20T24J1-min.pdf/51.png"
     },
     {
-     "n": 8,
+     "n": 10,
      "file": "63 WAVE OPTICS NOTES T24J1-min.pdf",
      "page": 52,
      "url": "/pdfpage/63%20WAVE%20OPTICS%20NOTES%20T24J1-min.pdf/52.png"
@@ -5740,7 +5923,12 @@
     {
      "tex": "\\Delta\\phi_{min} = \\frac{1.22\\lambda}{d}",
      "label": "Rayleigh criterion — smallest resolvable angular separation, circular aperture",
-     "source": 7
+     "source": 9
+    },
+    {
+     "tex": "I = I_0\\left(\\frac{\\sin\\alpha}{\\alpha}\\right)^2,\\quad \\alpha = \\frac{\\pi a\\sin\\theta}{\\lambda}",
+     "label": "Single-slit intensity distribution",
+     "source": 3
     }
    ],
    "symbols": [
@@ -5776,7 +5964,11 @@
     },
     {
      "text": "A circular aperture concentrates its light into an Airy disc of angular radius $1.22\\lambda/d$, and by Rayleigh's criterion two point sources are barely resolved when the centre of one disc falls on the first dark ring of the other: $\\Delta\\phi_{min} = 1.22\\lambda/d$. Bigger aperture or shorter wavelength resolves finer — the worked eye example gives about 1 arcminute for a 2 mm pupil, matching the familiar limit of human vision.",
-     "source": 6
+     "source": 8
+    },
+    {
+     "text": "For $N$ equidistant slits the phasors form a geometric series and the resultant amplitude is $a\\,\\sin(N\\delta/2)/\\sin(\\delta/2)$, where $\\delta$ is the phase step between neighbouring slits. Principal maxima sharpen as $N$ grows, because the numerator oscillates ever faster against the same denominator.",
+     "source": 7
     }
    ],
    "core": [
@@ -5844,6 +6036,14 @@
        "page": 50
       }
      ]
+    },
+    {
+     "text": "For $N$ equidistant slits the phasors form a geometric series and the resultant amplitude is $a\\,\\sin(N\\delta/2)/\\sin(\\delta/2)$, where $\\delta$ is the phase step between neighbouring slits. Principal maxima sharpen as $N$ grows, because the numerator oscillates ever faster against the same denominator.",
+     "marks": [
+      "phasors form a geometric series",
+      "Principal maxima sharpen as $N$ grows"
+     ],
+     "page": 46
     }
    ],
    "callout": null,
@@ -5857,11 +6057,18 @@
      "pattern": "Resolution of an eye, telescope or aperture — smallest angle or separation distinguishable",
      "move": "Apply Rayleigh directly: $\\Delta\\phi_{min} = 1.22\\lambda/d$ with d the aperture diameter, then convert to a linear separation with $\\Delta l = L\\,\\Delta\\phi_{min}$ if a distance L is given.",
      "page": 52
+    },
+    {
+     "pattern": "Three or more slits: intensity at a point with given path differences",
+     "move": "Convert each path difference to a phase lag from the longest path, draw the phasors head-to-tail, and square the resultant amplitude — three phasors at $120^\\circ$ steps give three times one slit's intensity, not nine.",
+     "page": 45
     }
    ],
    "remember": [
     "For slits of unequal width, question setters take each slit's intensity as proportional to its width; then add amplitudes ($\\sqrt{I}$), never intensities, to get $I_{max}/I_{min}$.",
-    "The bank's diffraction topic also carries Doppler-effect questions, but these notes teach no Doppler effect of light — that slice has no notes ground here."
+    "The bank's diffraction topic also carries Doppler-effect questions, but these notes teach no Doppler effect of light — that slice has no notes ground here.",
+    "Side maxima sit only approximately midway between minima; the exact positions need the transcendental equation, so $0.045\\,I_0$ for the first side maximum is an approximation to $0.047\\,I_0$.",
+    "If the slit width $a < \\lambda$ there are no diffraction minima at all — one broad maximum fills the screen."
    ],
    "subject": "Physics",
    "topic": "Diffraction: Single Slit, Double Slit Envelope and Resolution",

@@ -208,6 +208,10 @@
    {
     "text": "Mutual inductance is flux linkage in one coil per unit current in the other, and it is reciprocal: $M_{21} = M_{12} = M$. Its sign is a convention set by the assumed current directions — self and mutual fields in the same direction give $M$ positive; the dot convention removes the ambiguity.",
     "source": 14
+   },
+   {
+    "text": "One bookkeeping rule runs through the chapter: flux linkage $Li$ behaves like momentum — conserved across forced switching and in superconducting loops, divided by changes in parallel, and exchanged with charge in LC oscillation.",
+    "source": 9
    }
   ],
   "core": [
@@ -266,6 +270,14 @@
       "page": 26
      }
     ]
+   },
+   {
+    "text": "One bookkeeping rule runs through the chapter: flux linkage $Li$ behaves like momentum — conserved across forced switching and in superconducting loops, divided by changes in parallel, and exchanged with charge in LC oscillation.",
+    "marks": [
+     "flux linkage $Li$ behaves like momentum",
+     "exchanged with charge in LC oscillation"
+    ],
+    "page": 14
    }
   ],
   "callout": {
@@ -328,7 +340,7 @@
      "core": 8,
      "formulas": 8,
      "patterns": 1,
-     "remember": 1
+     "remember": 4
     },
     "pyqCount": 45
    },
@@ -336,10 +348,10 @@
     "name": "LR Growth and Decay Circuits",
     "title": "One universal exponential — find i₀, i∞ and τ and the transient is done",
     "counts": {
-     "core": 5,
+     "core": 6,
      "formulas": 1,
-     "patterns": 2,
-     "remember": 2
+     "patterns": 3,
+     "remember": 3
     },
     "pyqCount": 45
    },
@@ -347,10 +359,10 @@
     "name": "Abrupt Switching, Flux Conservation and the Inductor Slider",
     "title": "When currents are forced to jump, flux linkage plays the role of momentum",
     "counts": {
-     "core": 3,
-     "formulas": 1,
+     "core": 4,
+     "formulas": 2,
      "patterns": 2,
-     "remember": 1
+     "remember": 3
     },
     "pyqCount": 45
    },
@@ -361,7 +373,7 @@
      "core": 4,
      "formulas": 2,
      "patterns": 1,
-     "remember": 1
+     "remember": 4
     },
     "pyqCount": 45
    },
@@ -370,9 +382,9 @@
     "title": "Flux per unit current — or, when flux is ambiguous, energy per unit current squared",
     "counts": {
      "core": 3,
-     "formulas": 1,
+     "formulas": 2,
      "patterns": 1,
-     "remember": 1
+     "remember": 3
     },
     "pyqCount": 45
    },
@@ -380,10 +392,10 @@
     "name": "Mutual Inductance and Coupled Coils",
     "title": "One M both ways — its sign is a convention, its size is capped by √(L₁L₂)",
     "counts": {
-     "core": 6,
-     "formulas": 3,
+     "core": 7,
+     "formulas": 4,
      "patterns": 1,
-     "remember": 1
+     "remember": 3
     },
     "pyqCount": 45
    }
@@ -640,7 +652,10 @@
     }
    ],
    "remember": [
-    "In parallel, currents themselves do not divide in the inverse ratio of inductances — only the changes in currents do; forgetting the initial currents is the standard error."
+    "In parallel, currents themselves do not divide in the inverse ratio of inductances — only the changes in currents do; forgetting the initial currents is the standard error.",
+    "A pure inductor on a fixed battery has no steady state: current grows linearly forever, $i = \\varepsilon t/L$, unlike an LR circuit that saturates.",
+    "In series, inductor voltage drops divide in the direct ratio of inductances — the mirror image of the parallel rule, where current changes divide inversely.",
+    "Replace the inductor by a battery $L\\,di/dt$ against the current whether the current rises or falls; if $di/dt$ is negative that battery simply points along the current."
    ],
    "subject": "Physics",
    "topic": "Self Inductance and the Energy of an Inductor",
@@ -945,17 +960,23 @@
     {
      "n": 3,
      "file": "57 INDUCTANCE NOTES T24J1-min.pdf",
+     "page": 10,
+     "url": "/pdfpage/57%20INDUCTANCE%20NOTES%20T24J1-min.pdf/10.png"
+    },
+    {
+     "n": 4,
+     "file": "57 INDUCTANCE NOTES T24J1-min.pdf",
      "page": 11,
      "url": "/pdfpage/57%20INDUCTANCE%20NOTES%20T24J1-min.pdf/11.png"
     },
     {
-     "n": 4,
+     "n": 5,
      "file": "57 INDUCTANCE NOTES T24J1-min.pdf",
      "page": 12,
      "url": "/pdfpage/57%20INDUCTANCE%20NOTES%20T24J1-min.pdf/12.png"
     },
     {
-     "n": 5,
+     "n": 6,
      "file": "57 INDUCTANCE NOTES T24J1-min.pdf",
      "page": 13,
      "url": "/pdfpage/57%20INDUCTANCE%20NOTES%20T24J1-min.pdf/13.png"
@@ -993,11 +1014,15 @@
     },
     {
      "text": "In an R–L decay circuit (inductor discharging through a resistor) the current falls exponentially, $i = i_0 e^{-t/\\tau}$; the tangent at the start would take it to zero in one time constant $\\tau = L/R$ had it decayed at the initial rate throughout.",
-     "source": 3
+     "source": 4
     },
     {
      "text": "Steady-state (DC) rules for the basic elements: a capacitor behaves like an open circuit and an inductor like a short circuit. Immediately after a circuit is started, the picture reverses in spirit — a capacitor behaves like a short circuit (uncharged) and an inductor like an open circuit (current not yet built up).",
-     "source": 4
+     "source": 5
+    },
+    {
+     "text": "Energy enters an inductor fastest halfway up the growth curve: the storage rate $Li\\,di/dt$ peaks when $i = \\varepsilon/2R$, i.e. when $e^{-t/\\tau} = 1/2$, not at switch-on when $di/dt$ is largest.",
+     "source": 3
     }
    ],
    "core": [
@@ -1056,6 +1081,14 @@
        "page": 12
       }
      ]
+    },
+    {
+     "text": "Energy enters an inductor fastest halfway up the growth curve: the storage rate $Li\\,di/dt$ peaks when $i = \\varepsilon/2R$, i.e. when $e^{-t/\\tau} = 1/2$, not at switch-on when $di/dt$ is largest.",
+     "marks": [
+      "fastest halfway up the growth curve",
+      "$e^{-t/\\tau} = 1/2$"
+     ],
+     "page": 10
     }
    ],
    "callout": {
@@ -1077,11 +1110,17 @@
      "pattern": "Mixed R, C, L circuit under DC (steady) conditions",
      "move": "Replace every capacitor by an open circuit and every inductor by a short circuit, solve the purely resistive circuit, then read off energies ½CV² and ½Li².",
      "page": 13
+    },
+    {
+     "pattern": "Second switch thrown at a later time t₁ in an LR circuit; current afterwards asked",
+     "move": "Find i at t₁ from the first transient, use it as the new i₀ with the new i∞ and τ, and time-shift the exponent to (t − t₁) — the clock restarts at each switching.",
+     "page": 11
     }
    ],
    "remember": [
     "With non-zero initial current, heat rate is (i₀ + x)²R for the additional current x, not x²R.",
-    "In steady state an inductor is a short circuit and a capacitor an open circuit; immediately after switching, the reverse picture holds for the inductor's current, which stays at its old value."
+    "In steady state an inductor is a short circuit and a capacitor an open circuit; immediately after switching, the reverse picture holds for the inductor's current, which stays at its old value.",
+    "Maximum storage rate is at half the final current, because rate is the product $Li \\times di/dt$ and the two factors trade off."
    ],
    "subject": "Physics",
    "topic": "LR Growth and Decay Circuits",
@@ -1386,11 +1425,23 @@
     {
      "n": 3,
      "file": "57 INDUCTANCE NOTES T24J1-min.pdf",
+     "page": 15,
+     "url": "/pdfpage/57%20INDUCTANCE%20NOTES%20T24J1-min.pdf/15.png"
+    },
+    {
+     "n": 4,
+     "file": "57 INDUCTANCE NOTES T24J1-min.pdf",
+     "page": 16,
+     "url": "/pdfpage/57%20INDUCTANCE%20NOTES%20T24J1-min.pdf/16.png"
+    },
+    {
+     "n": 5,
+     "file": "57 INDUCTANCE NOTES T24J1-min.pdf",
      "page": 21,
      "url": "/pdfpage/57%20INDUCTANCE%20NOTES%20T24J1-min.pdf/21.png"
     },
     {
-     "n": 4,
+     "n": 6,
      "file": "57 INDUCTANCE NOTES T24J1-min.pdf",
      "page": 22,
      "url": "/pdfpage/57%20INDUCTANCE%20NOTES%20T24J1-min.pdf/22.png"
@@ -1401,6 +1452,11 @@
      "tex": "\\sum_i L_i \\Delta i_i = 0",
      "label": "Forced switching: total flux linkage around the loop is conserved",
      "source": 2
+    },
+    {
+     "tex": "\\omega = \\frac{Bl}{\\sqrt{mL}}",
+     "label": "Inductor-slider oscillation frequency (no resistance)",
+     "source": 3
     }
    ],
    "symbols": [],
@@ -1415,7 +1471,11 @@
     },
     {
      "text": "The net EMF in any perfectly conducting loop must be zero, since any finite EMF would lead to infinite current. Therefore the total flux through a perfectly conducting (superconducting) loop always remains constant: if the external field is switched off or the loop is rotated, a current is induced such that the self-inductance flux $Li$ exactly compensates the lost external flux.",
-     "source": 3
+     "source": 5
+    },
+    {
+     "text": "The same slider pulled by a constant force also executes SHM, about a shifted mean: velocity grows as $v = \\frac{F}{m\\omega}\\sin\\omega t$ with $\\omega = Bl/\\sqrt{mL}$, starting from the mean position instead of an extreme.",
+     "source": 4
     }
    ],
    "core": [
@@ -1442,6 +1502,14 @@
       "always remains constant"
      ],
      "page": 21
+    },
+    {
+     "text": "The same slider pulled by a constant force also executes SHM, about a shifted mean: velocity grows as $v = \\frac{F}{m\\omega}\\sin\\omega t$ with $\\omega = Bl/\\sqrt{mL}$, starting from the mean position instead of an extreme.",
+     "marks": [
+      "also executes SHM",
+      "starting from the mean position"
+     ],
+     "page": 16
     }
    ],
    "callout": {
@@ -1464,7 +1532,9 @@
     }
    ],
    "remember": [
-    "Do not use −m · B as potential energy when the magnetic moment itself changes during the process — it is valid only for constant m. Rotating a superconducting loop is exactly such a case: work must be computed from the torque with the changing current."
+    "Do not use −m · B as potential energy when the magnetic moment itself changes during the process — it is valid only for constant m. Rotating a superconducting loop is exactly such a case: work must be computed from the torque with the changing current.",
+    "Flux conservation $\\sum L_i\\Delta i_i = 0$ holds across the switching instant only, with signs taken around the loop; afterwards ordinary LR decay resumes with the new common current.",
+    "Energy is not conserved in abrupt switching — like an inelastic collision, the jump to a common current loses stored energy even though flux linkage is conserved."
    ],
    "subject": "Physics",
    "topic": "Abrupt Switching, Flux Conservation and the Inductor Slider",
@@ -1861,7 +1931,10 @@
     }
    ],
    "remember": [
-    "q and i are 90° out of phase; which one is said to 'lead' depends on the sign convention adopted for i (dq/dt versus −dq/dt) — fix the convention before answering."
+    "q and i are 90° out of phase; which one is said to 'lead' depends on the sign convention adopted for i (dq/dt versus −dq/dt) — fix the convention before answering.",
+    "With a series battery the charge oscillates about $C\\varepsilon$, so the amplitude is the gap between the starting charge and $C\\varepsilon$, not the starting charge itself.",
+    "Each energy, electric and magnetic, peaks twice per cycle (period $T/2$) while $q$ and $i$ need the full $T$ — do not read an energy graph's period as the oscillation period.",
+    "$I_{max} = \\omega Q_{max}$ ties the two extremes; quoting one extreme without the other usually means a factor of $\\omega$ is missing."
    ],
    "subject": "Physics",
    "topic": "LC Oscillations",
@@ -2162,6 +2235,12 @@
      "file": "57 INDUCTANCE NOTES T24J1-min.pdf",
      "page": 24,
      "url": "/pdfpage/57%20INDUCTANCE%20NOTES%20T24J1-min.pdf/24.png"
+    },
+    {
+     "n": 3,
+     "file": "57 INDUCTANCE NOTES T24J1-min.pdf",
+     "page": 25,
+     "url": "/pdfpage/57%20INDUCTANCE%20NOTES%20T24J1-min.pdf/25.png"
     }
    ],
    "formulas": [
@@ -2169,6 +2248,11 @@
      "tex": "L = \\frac{2U}{I^2}",
      "label": "Inductance from the total stored magnetic energy",
      "source": 2
+    },
+    {
+     "tex": "\\frac{L}{l} = \\frac{\\mu_0}{8\\pi} + \\frac{\\mu_0}{2\\pi}\\ln\\frac{b}{a}",
+     "label": "Coaxial cable inductance per unit length: inner-conductor term plus gap term",
+     "source": 3
     }
    ],
    "symbols": [
@@ -2240,7 +2324,9 @@
     }
    ],
    "remember": [
-    "Outside a coaxial cable B = 0, but the field inside the solid inner conductor still stores energy — and still counts towards L."
+    "Outside a coaxial cable B = 0, but the field inside the solid inner conductor still stores energy — and still counts towards L.",
+    "The flux in $L = \\phi/I$ is through the cross-section perpendicular to the field lines, not through the circuit's own loop area — for a coaxial cable that cross-section is the radial rectangle.",
+    "The $\\mu_0/8\\pi$ term in a coaxial cable comes from field inside the solid inner conductor; a hollow inner conductor would not carry that term."
    ],
    "subject": "Physics",
    "topic": "Finding the Inductance of a Geometry",
@@ -2565,6 +2651,12 @@
      "file": "57 INDUCTANCE NOTES T24J1-min.pdf",
      "page": 32,
      "url": "/pdfpage/57%20INDUCTANCE%20NOTES%20T24J1-min.pdf/32.png"
+    },
+    {
+     "n": 7,
+     "file": "57 INDUCTANCE NOTES T24J1-min.pdf",
+     "page": 35,
+     "url": "/pdfpage/57%20INDUCTANCE%20NOTES%20T24J1-min.pdf/35.png"
     }
    ],
    "formulas": [
@@ -2582,6 +2674,11 @@
      "tex": "U = \\frac{1}{2}L_1 i_1^2 + \\frac{1}{2}L_2 i_2^2 + M i_1 i_2",
      "label": "Energy stored in a pair of coupled inductors",
      "source": 5
+    },
+    {
+     "tex": "L_{eq} = \\frac{L_1L_2 - M^2}{L_1 + L_2 - 2M}",
+     "label": "Coupled inductors in parallel, mutual flux supporting (replace M by −M if opposing)",
+     "source": 4
     }
    ],
    "symbols": [
@@ -2614,6 +2711,10 @@
     {
      "text": "The energy of a coupled circuit is $U = \\frac{1}{2}L_1 i_1^2 + \\frac{1}{2}L_2 i_2^2 + M i_1 i_2$ — self energies plus an interaction energy. Building the same final state in the opposite order (coil 2 first, then coil 1) must store the same total energy, and comparing the two builds is exactly what proves reciprocity, $M_{21} = M_{12}$.",
      "source": 5
+    },
+    {
+     "text": "If the currents are held constant while the coils' relative orientation changes, $M$ itself changes and induces EMF in both coils; each battery then does work $i_1i_2\\,\\Delta M$, the stored energy changes by the same $i_1i_2\\,\\Delta M$, and the external agent supplies or absorbs the other half.",
+     "source": 7
     }
    ],
    "core": [
@@ -2680,6 +2781,14 @@
       "proves reciprocity"
      ],
      "page": 31
+    },
+    {
+     "text": "If the currents are held constant while the coils' relative orientation changes, $M$ itself changes and induces EMF in both coils; each battery then does work $i_1i_2\\,\\Delta M$, the stored energy changes by the same $i_1i_2\\,\\Delta M$, and the external agent supplies or absorbs the other half.",
+     "marks": [
+      "$M$ itself changes and induces EMF",
+      "external agent supplies or absorbs the other half"
+     ],
+     "page": 35
     }
    ],
    "callout": {
@@ -2699,7 +2808,9 @@
     }
    ],
    "remember": [
-    "The sign of M is not absolute: flip the assumed direction of one current and the sign flips; in circuit diagrams use the dots, where M is always taken positive."
+    "The sign of M is not absolute: flip the assumed direction of one current and the sign flips; in circuit diagrams use the dots, where M is always taken positive.",
+    "$k = M/\\sqrt{L_1L_2}$ can never exceed 1; a series-opposing pair with $k$ near 1 and $L_1 \\approx L_2$ has almost zero equivalent inductance.",
+    "The interaction energy $Mi_1i_2$ carries the sign of $M$: opposing fluxes store less total energy than the two self energies alone."
    ],
    "subject": "Physics",
    "topic": "Mutual Inductance and Coupled Coils",

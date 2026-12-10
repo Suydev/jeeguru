@@ -196,7 +196,7 @@
   ],
   "concepts": [
    {
-    "text": "The ordinary average of a sinusoid is zero, so it carries no information about the amplitude. The notes therefore characterise any periodic function by its rms value — the square root of the average of the square — and by its rectified average value, the average of $|v|$. For a sinusoid, $V_{rms} = V_0/\\sqrt{2}$ and $V_{rav} = 2V_0/\\pi$, and the rectified average is always the smaller of the two.",
+    "text": "The ordinary average of a sinusoid is zero, so it carries no information about the amplitude. Any periodic function is therefore characterised by its rms value — the square root of the average of the square — and by its rectified average value, the average of $|v|$. For a sinusoid, $V_{rms} = V_0/\\sqrt{2}$ and $V_{rav} = 2V_0/\\pi$, and the rectified average is always the smaller of the two.",
     "source": 1
    },
    {
@@ -214,11 +214,15 @@
    {
     "text": "Average power is dissipated only in the resistor: $P_{avg} = V_{rms} I_{rms}\\cos\\phi = I_{rms}^2 R$, where $\\cos\\phi = R/Z$ is the power factor. At resonance $X_L = X_C$, so $\\tilde{Z}$ is purely real, $Z = R$, the current is maximum and in phase with the source. $R$ never shifts $\\omega_0 = 1/\\sqrt{LC}$ — it only sets the bandwidth $\\Delta\\omega = R/L$ and hence the sharpness $Q = \\omega_0/\\Delta\\omega$.",
     "source": 12
+   },
+   {
+    "text": "Every AC answer is a phasor answer at one frequency: convert elements to impedances at that $\\omega$, combine them like resistances, and keep peak and rms values in separate columns until the end.",
+    "source": 5
    }
   ],
   "core": [
    {
-    "text": "The ordinary average of a sinusoid is zero, so it carries no information about the amplitude. The notes therefore characterise any periodic function by its rms value — the square root of the average of the square — and by its rectified average value, the average of $|v|$. For a sinusoid, $V_{rms} = V_0/\\sqrt{2}$ and $V_{rav} = 2V_0/\\pi$, and the rectified average is always the smaller of the two.",
+    "text": "The ordinary average of a sinusoid is zero, so it carries no information about the amplitude. Any periodic function is therefore characterised by its rms value — the square root of the average of the square — and by its rectified average value, the average of $|v|$. For a sinusoid, $V_{rms} = V_0/\\sqrt{2}$ and $V_{rav} = 2V_0/\\pi$, and the rectified average is always the smaller of the two.",
     "marks": [
      "rms value",
      "rectified average value"
@@ -272,6 +276,14 @@
       "page": 25
      }
     ]
+   },
+   {
+    "text": "Every AC answer is a phasor answer at one frequency: convert elements to impedances at that $\\omega$, combine them like resistances, and keep peak and rms values in separate columns until the end.",
+    "marks": [
+     "phasor answer at one frequency",
+     "keep peak and rms values in separate columns"
+    ],
+    "page": 14
    }
   ],
   "callout": {
@@ -331,10 +343,10 @@
     "name": "RMS and Rectified Average Values",
     "title": "A periodic waveform is summarised by the root of the mean square — and by the mean of its absolute value",
     "counts": {
-     "core": 5,
-     "formulas": 4,
+     "core": 6,
+     "formulas": 5,
      "patterns": 1,
-     "remember": 1
+     "remember": 3
     },
     "pyqCount": 134
    },
@@ -345,7 +357,7 @@
      "core": 4,
      "formulas": 1,
      "patterns": 1,
-     "remember": 1
+     "remember": 4
     },
     "pyqCount": 134
    },
@@ -353,10 +365,10 @@
     "name": "Impedance, Admittance and the Circuit Elements",
     "title": "L and C behave like resistances — complex ones",
     "counts": {
-     "core": 5,
-     "formulas": 2,
+     "core": 6,
+     "formulas": 3,
      "patterns": 2,
-     "remember": 1
+     "remember": 3
     },
     "pyqCount": 134
    },
@@ -367,7 +379,7 @@
      "core": 4,
      "formulas": 4,
      "patterns": 2,
-     "remember": 2
+     "remember": 3
     },
     "pyqCount": 134
    },
@@ -378,7 +390,7 @@
      "core": 5,
      "formulas": 2,
      "patterns": 1,
-     "remember": 2
+     "remember": 3
     },
     "pyqCount": 5
    },
@@ -386,10 +398,10 @@
     "name": "Transformers",
     "title": "Turns ratio sets the voltages; energy conservation sets the currents",
     "counts": {
-     "core": 5,
+     "core": 6,
      "formulas": 1,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 16
    }
@@ -447,6 +459,11 @@
      "tex": "I_{rms} = \\frac{I_0}{\\sqrt{3}}",
      "label": "RMS value of a sawtooth wave of peak I₀",
      "source": 2
+    },
+    {
+     "tex": "\\text{form factor} = \\frac{V_{rms}}{V_{rav}} = \\frac{\\pi}{2\\sqrt{2}} \\approx 1.11",
+     "label": "Form factor of a sinusoid",
+     "source": 4
     }
    ],
    "symbols": [
@@ -461,7 +478,7 @@
    ],
    "concepts": [
     {
-     "text": "The ordinary average of a sinusoid is zero, so it carries no information about the amplitude. The notes therefore characterise any periodic function by its rms value — the square root of the average of the square — and by its rectified average value, the average of $|v|$. The ratio of the rms value to the rectified average value is called the form factor.",
+     "text": "The ordinary average of a sinusoid is zero, so it carries no information about the amplitude. Any periodic function is therefore characterised by its rms value — the square root of the average of the square — and by its rectified average value, the average of $|v|$. The ratio of the rms value to the rectified average value is called the form factor.",
      "source": 1
     },
     {
@@ -479,11 +496,15 @@
     {
      "text": "If a period is divided into pieces of durations $T_1$ and $T_2$, the net rms combines the pieces' rms values with duration-weighted squares, and the net rectified average combines them with plain duration weights. Split the waveform, evaluate each simple piece, then combine.",
      "source": 4
+    },
+    {
+     "text": "For a sinusoid the form factor is a fixed number: $V_{rms}/V_{rav} = \\pi/(2\\sqrt{2}) \\approx 1.11$, because the rectified average $2V_0/\\pi$ always sits below the rms $V_0/\\sqrt{2}$.",
+     "source": 4
     }
    ],
    "core": [
     {
-     "text": "The ordinary average of a sinusoid is zero, so it carries no information about the amplitude. The notes therefore characterise any periodic function by its rms value — the square root of the average of the square — and by its rectified average value, the average of $|v|$. The ratio of the rms value to the rectified average value is called the form factor.",
+     "text": "The ordinary average of a sinusoid is zero, so it carries no information about the amplitude. Any periodic function is therefore characterised by its rms value — the square root of the average of the square — and by its rectified average value, the average of $|v|$. The ratio of the rms value to the rectified average value is called the form factor.",
      "marks": [
       "rms value",
       "rectified average value",
@@ -526,6 +547,14 @@
       "duration-weighted squares"
      ],
      "page": 4
+    },
+    {
+     "text": "For a sinusoid the form factor is a fixed number: $V_{rms}/V_{rav} = \\pi/(2\\sqrt{2}) \\approx 1.11$, because the rectified average $2V_0/\\pi$ always sits below the rms $V_0/\\sqrt{2}$.",
+     "marks": [
+      "form factor is a fixed number",
+      "always sits below the rms"
+     ],
+     "page": 4
     }
    ],
    "callout": {
@@ -544,7 +573,9 @@
     }
    ],
    "remember": [
-    "Amplitudes are invisible to the plain average of a sinusoid — that is the whole reason rms and rectified averages exist."
+    "Amplitudes are invisible to the plain average of a sinusoid — that is the whole reason rms and rectified averages exist.",
+    "Piecewise rms values never add directly: combine duration-weighted squares and take the root at the end; rectified averages combine with plain duration weights.",
+    "A constant (DC) piece has rms and rectified average equal to itself — do not divide a flat segment by $\\sqrt{2}$."
    ],
    "subject": "Physics",
    "topic": "RMS and Rectified Average Values",
@@ -1504,7 +1535,10 @@
     }
    ],
    "remember": [
-    "A source written with sin must be shifted by −90° before it enters a cos-based phasor calculation (page 9)."
+    "A source written with sin must be shifted by −90° before it enters a cos-based phasor calculation (page 9).",
+    "Phasors add only at one common frequency: two sources of different frequencies need separate phasor solutions, superposed afterwards in time.",
+    "The phasor solution is the steady state only; the exponentially decaying transient rides on top at switch-on and is invisible to the $j\\omega$ algebra.",
+    "Use $j$, not $i$, for $\\sqrt{-1}$ in circuit work, and add in rectangular form but multiply/divide in polar form."
    ],
    "subject": "Physics",
    "topic": "Phasors and Complex Numbers",
@@ -2369,6 +2403,11 @@
      "tex": "\\tilde{Y} = \\frac{1}{\\tilde{Z}} = G + jB",
      "label": "Admittance: conductance G and susceptance B from the impedance",
      "source": 3
+    },
+    {
+     "tex": "G = \\frac{R}{R^2+X^2}, \\quad B = \\frac{-X}{R^2+X^2}",
+     "label": "Conductance and susceptance from impedance R + jX",
+     "source": 4
     }
    ],
    "symbols": [],
@@ -2392,6 +2431,10 @@
     {
      "text": "At very low frequencies an inductor ($Z = j\\omega L \\to 0$) acts almost like a short circuit and a capacitor ($|Z| = 1/\\omega C \\to \\infty$) like an open circuit; at very high frequencies the roles reverse — the inductor opens and the capacitor shorts.",
      "source": 3
+    },
+    {
+     "text": "Admittance splits as $\\tilde Y = G + jB$ with $G = R/(R^2+X^2)$ and $B = -X/(R^2+X^2)$: the conductance is not $1/R$ unless the reactance vanishes, and the susceptance carries the opposite sign to the reactance.",
+     "source": 4
     }
    ],
    "core": [
@@ -2443,6 +2486,14 @@
       "roles reverse"
      ],
      "page": 15
+    },
+    {
+     "text": "Admittance splits as $\\tilde Y = G + jB$ with $G = R/(R^2+X^2)$ and $B = -X/(R^2+X^2)$: the conductance is not $1/R$ unless the reactance vanishes, and the susceptance carries the opposite sign to the reactance.",
+     "marks": [
+      "conductance is not $1/R$",
+      "opposite sign to the reactance"
+     ],
+     "page": 16
     }
    ],
    "callout": {
@@ -2465,7 +2516,9 @@
     }
    ],
    "remember": [
-    "Impedance Z̃ is not a phasor — it is a complex constant with no ωt in it (page 14)."
+    "Impedance Z̃ is not a phasor — it is a complex constant with no ωt in it (page 14).",
+    "Maximum power transfer needs the load to be the complex conjugate of the source impedance, not equal to it — the reactances must cancel, the resistances match.",
+    "Series voltages divide in the ratio of impedances; parallel currents divide in the ratio of admittances (the inverse ratio of impedances)."
    ],
    "subject": "Physics",
    "topic": "Impedance, Admittance and the Circuit Elements",
@@ -3463,7 +3516,8 @@
    ],
    "remember": [
     "Amplitudes never add arithmetically: V ≠ V_L + V_R + V_C — instantaneous voltages add algebraically, amplitudes add only as phasors (page 23).",
-    "Do not mix peak and rms: V = IZ holds for both sets, but V_rms = V₀/√2 and i_rms = i_max/√2 must be applied consistently (page 22)."
+    "Do not mix peak and rms: V = IZ holds for both sets, but V_rms = V₀/√2 and i_rms = i_max/√2 must be applied consistently (page 22).",
+    "At or near resonance $V_L$ or $V_C$ alone can exceed the source voltage — only their phasor difference is bounded by the source."
    ],
    "subject": "Physics",
    "topic": "The Series LCR Circuit and AC Power",
@@ -4418,7 +4472,8 @@
    ],
    "remember": [
     "Resonance in a parallel circuit minimises the source current — the opposite of the series case (page 29).",
-    "Doubling R halves Q and doubles the bandwidth but leaves ω₀ exactly where it was."
+    "Doubling R halves Q and doubles the bandwidth but leaves ω₀ exactly where it was.",
+    "Half-power means current down by $\\sqrt{2}$, not by 2; the two half-power frequencies are related geometrically, $\\omega_1\\omega_2 = \\omega_0^2$, and sit symmetrically about $\\omega_0$ only when $R$ is small."
    ],
    "subject": "Physics",
    "topic": "Resonance, Bandwidth and Quality Factor",
@@ -4489,6 +4544,18 @@
     {
      "n": 4,
      "file": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
+     "page": 32,
+     "url": "/pdfpage/58%20ALTERNATING%20CURRENT%20NOTES%20T24J1-min.pdf/32.png"
+    },
+    {
+     "n": 5,
+     "file": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
+     "page": 33,
+     "url": "/pdfpage/58%20ALTERNATING%20CURRENT%20NOTES%20T24J1-min.pdf/33.png"
+    },
+    {
+     "n": 6,
+     "file": "58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
      "page": 35,
      "url": "/pdfpage/58%20ALTERNATING%20CURRENT%20NOTES%20T24J1-min.pdf/35.png"
     }
@@ -4525,6 +4592,10 @@
     },
     {
      "text": "Long-distance transmission is done at very high voltage for one reason: at fixed delivered power, raising the voltage lowers the line current, and the line loss $I^2R$ and the voltage drop $IR$ along the line fall with it. A step-up transformer at the plant and a step-down near the consumer make the saving possible.",
+     "source": 6
+    },
+    {
+     "text": "Alternating current crowds towards a conductor's surface — the skin effect: self-induction opposes the current near the centre and supports it near the periphery, raising the effective resistance, more so at higher frequencies.",
      "source": 4
     }
    ],
@@ -4578,6 +4649,14 @@
        "page": 35
       }
      ]
+    },
+    {
+     "text": "Alternating current crowds towards a conductor's surface — the skin effect: self-induction opposes the current near the centre and supports it near the periphery, raising the effective resistance, more so at higher frequencies.",
+     "marks": [
+      "crowds towards a conductor's surface",
+      "raising the effective resistance"
+     ],
+     "page": 32
     }
    ],
    "callout": {
@@ -4593,10 +4672,17 @@
      "pattern": "Power transmission: plant must deliver a stated power over a line of known resistance; required supply and step-up ratio asked",
      "move": "Line current comes from the delivered power at the transmission voltage, I = P/V; line loss is I²R and the drop is IR; the plant must supply delivered power plus line loss, and the step-up must cover load voltage plus line drop.",
      "page": 35
+    },
+    {
+     "pattern": "Load resistance on the secondary; what the primary circuit sees asked",
+     "move": "Reflect the load through the turns ratio: effective resistance seen by the primary is (N_P/N_S)² times the secondary load, while the transformer's own winding resistance stays zero in the ideal model.",
+     "page": 33
     }
    ],
    "remember": [
-    "Copper loss lives in the windings (I²R), iron loss in the core (eddy currents) — laminating the core attacks only the iron loss."
+    "Copper loss lives in the windings (I²R), iron loss in the core (eddy currents) — laminating the core attacks only the iron loss.",
+    "Step-up means voltage up and current down in the inverse ratio — a transformer never steps up power; efficiency is output over input with copper and iron losses subtracted.",
+    "The reflected resistance $(N_P/N_S)^2 R_{load}$ is what the primary sees, not a real resistor inside the transformer."
    ],
    "subject": "Physics",
    "topic": "Transformers",

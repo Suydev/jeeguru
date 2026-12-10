@@ -157,6 +157,10 @@
    {
     "text": "Graphs are the same calculus read geometrically: slope of $x$–$t$ is velocity and its concavity gives the sign of $a$; area under $v$–$t$ is displacement, under $a$–$t$ is change in velocity, under $a$–$x$ is change in kinetic energy per unit mass.",
     "source": 9
+   },
+   {
+    "text": "Relative motion is subtraction done consistently: relative position, velocity and acceleration are each the second body's quantity minus the first's, and meeting problems become one quadratic in the relative frame.",
+    "source": 12
    }
   ],
   "core": [
@@ -207,6 +211,14 @@
      "area under $v$–$t$ is displacement"
     ],
     "page": 13
+   },
+   {
+    "text": "Relative motion is subtraction done consistently: relative position, velocity and acceleration are each the second body's quantity minus the first's, and meeting problems become one quadratic in the relative frame.",
+    "marks": [
+     "subtraction done consistently",
+     "one quadratic in the relative frame"
+    ],
+    "page": 21
    }
   ],
   "callout": {
@@ -267,9 +279,9 @@
     "title": "Average speed is never less than the magnitude of average velocity",
     "counts": {
      "core": 6,
-     "formulas": 2,
-     "patterns": 2,
-     "remember": 2
+     "formulas": 3,
+     "patterns": 3,
+     "remember": 3
     },
     "pyqCount": 9
    },
@@ -279,8 +291,8 @@
     "counts": {
      "core": 5,
      "formulas": 5,
-     "patterns": 1,
-     "remember": 2
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 21
    },
@@ -290,8 +302,8 @@
     "counts": {
      "core": 6,
      "formulas": 1,
-     "patterns": 2,
-     "remember": 2
+     "patterns": 3,
+     "remember": 3
     },
     "pyqCount": 22
    },
@@ -300,9 +312,9 @@
     "title": "Slope is a derivative, area is an integral — read both ways",
     "counts": {
      "core": 7,
-     "formulas": 0,
-     "patterns": 3,
-     "remember": 2
+     "formulas": 1,
+     "patterns": 4,
+     "remember": 3
     },
     "pyqCount": 24
    },
@@ -310,10 +322,10 @@
     "name": "Variable Acceleration Motion",
     "title": "When $a$ is not constant, go back to the differential equations and integrate",
     "counts": {
-     "core": 5,
+     "core": 6,
      "formulas": 1,
      "patterns": 2,
-     "remember": 2
+     "remember": 3
     },
     "pyqCount": 16
    },
@@ -323,8 +335,8 @@
     "counts": {
      "core": 6,
      "formulas": 1,
-     "patterns": 2,
-     "remember": 2
+     "patterns": 3,
+     "remember": 3
     },
     "pyqCount": 10
    }
@@ -384,6 +396,11 @@
      "tex": "\\vec{v} = \\frac{d\\vec{s}}{dt} = \\frac{d\\vec{r}}{dt} = \\lim_{\\Delta t \\to 0} \\frac{\\Delta \\vec{r}}{\\Delta t}",
      "label": "Instantaneous velocity",
      "source": 3
+    },
+    {
+     "tex": "v_{avg}=\\frac{l}{\\Delta t},\\quad \\vec a_{avg}=\\frac{\\Delta\\vec v}{\\Delta t},\\quad \\vec a=\\frac{d\\vec v}{dt}",
+     "label": "Average speed, average and instantaneous acceleration",
+     "source": 6
     }
    ],
    "symbols": [],
@@ -490,11 +507,17 @@
      "pattern": "A walker covers a fraction of the way, turns back, and the total walking time is given; find the fraction at which he turned",
      "move": "Write the total distance actually covered in terms of the fraction, set the walking time equal to the given time, and solve for the fraction.",
      "page": 6
+    },
+    {
+     "pattern": "Average acceleration over an interval, or instantaneous acceleration from $\\vec v(t)$",
+     "move": "Average acceleration is total change in velocity over the interval, $\\Delta\\vec v/\\Delta t$; instantaneous acceleration is its infinitesimal limit $d\\vec v/dt$, directed along the change in velocity, not along the velocity.",
+     "page": 6
     }
    ],
    "remember": [
     "For distance after a reversal, split at the instant $v = 0$ and add the magnitudes of each leg — displacement alone undercounts it.",
-    "$\\langle|\\vec{v}|\\rangle \\ge |\\langle\\vec{v}\\rangle|$: average of the magnitude (average speed) is not the magnitude of the average (average velocity)."
+    "$\\langle|\\vec{v}|\\rangle \\ge |\\langle\\vec{v}\\rangle|$: average of the magnitude (average speed) is not the magnitude of the average (average velocity).",
+    "On a round trip average velocity is zero while average speed is not — zero average velocity never means the particle stayed still."
    ],
    "subject": "Physics",
    "topic": "Distance, Displacement and Average Quantities",
@@ -633,7 +656,7 @@
      "source": 2
     },
     {
-     "text": "At the midpoint of a uniformly accelerated run the speed is $v_0 = \\sqrt{\\frac{u^2+v^2}{2}}$, which is more than the average speed $\\frac{u+v}{2}$ — the notes prove this by showing the difference of the squares is $\\frac{(u-v)^2}{4} > 0$.",
+     "text": "At the midpoint of a uniformly accelerated run the speed is $v_0 = \\sqrt{\\frac{u^2+v^2}{2}}$, which is more than the average speed $\\frac{u+v}{2}$ — this is proved by showing the difference of the squares is $\\frac{(u-v)^2}{4} > 0$.",
      "source": 3
     }
    ],
@@ -671,7 +694,7 @@
      "page": 8
     },
     {
-     "text": "At the midpoint of a uniformly accelerated run the speed is $v_0 = \\sqrt{\\frac{u^2+v^2}{2}}$, which is more than the average speed $\\frac{u+v}{2}$ — the notes prove this by showing the difference of the squares is $\\frac{(u-v)^2}{4} > 0$.",
+     "text": "At the midpoint of a uniformly accelerated run the speed is $v_0 = \\sqrt{\\frac{u^2+v^2}{2}}$, which is more than the average speed $\\frac{u+v}{2}$ — this is proved by showing the difference of the squares is $\\frac{(u-v)^2}{4} > 0$.",
      "marks": [
       "midpoint",
       "more than the average speed"
@@ -691,11 +714,17 @@
      "pattern": "Braking car passes marks at known speeds; find where a given speed $v_0$ occurred",
      "move": "Apply $v^2-u^2=2as$ on each segment and divide the two equations — $a$ and $l$ cancel, leaving the fraction.",
      "page": 9
+    },
+    {
+     "pattern": "Speed at the midpoint of a uniformly accelerated run, end speeds $u$ and $v$ given",
+     "move": "Use $v^2-u^2=2as$ over the half-distance: midpoint speed is $\\sqrt{(u^2+v^2)/2}$, larger than the average speed $(u+v)/2$.",
+     "page": 9
     }
    ],
    "remember": [
     "$s_{nth} = u + \\frac{1}{2}a(2n-1)$ only looks dimensionally wrong — the whole expression is multiplied by $1\\ \\mathrm{s}$.",
-    "Speed at the midpoint of the run is not the average speed: the midpoint speed is the root-mean-square of the end speeds, and it is larger."
+    "Speed at the midpoint of the run is not the average speed: the midpoint speed is the root-mean-square of the end speeds, and it is larger.",
+    "Displacement $s$ in these equations is signed: after a reversal it can shrink or go negative while distance keeps growing. Do not read $s$ as distance travelled."
    ],
    "subject": "Physics",
    "topic": "Constant Acceleration Motion",
@@ -975,13 +1004,19 @@
     },
     {
      "pattern": "Duration for which a projected stone stays above a given fraction of its maximum height",
-     "move": "Use the symmetry of ascent and descent: find the time to reach that height on the way up and double the remaining time to the top-related fall time, as the notes do for the fraction case.",
+     "move": "Use the symmetry of ascent and descent: find the time to reach that height on the way up and double the remaining time to the top-related fall time, as in the fraction case.",
      "page": 11
+    },
+    {
+     "pattern": "Distance travelled by a vertically projected stone up to time $t$, before or after the top",
+     "move": "Split at the reversal time $u/g$: before it, distance equals displacement magnitude; after it, add the upward distance $u^2/2g$ and the downward fall separately.",
+     "page": 12
     }
    ],
    "remember": [
     "Fix the sign convention before substituting: $a = -g$ only when upward is positive; with downward positive it is $a = +g$.",
-    "Distance travelled after the top of a throw is not the displacement — split at the reversal and add magnitudes."
+    "Distance travelled after the top of a throw is not the displacement — split at the reversal and add magnitudes.",
+    "$T=2u/g$ and landing speed $=u$ hold only when the stone lands back at the launch level; from a tower or into a well, solve the quadratic instead of quoting them."
    ],
    "subject": "Physics",
    "topic": "Motion Under Gravity",
@@ -1170,7 +1205,13 @@
      "url": "/pdfpage/6%20KINEMATICS%20MOTION%20IN%201D%20NOTES%20T25J1-min.pdf/26.png"
     }
    ],
-   "formulas": [],
+   "formulas": [
+    {
+     "tex": "\\Delta x=\\int v\\,dt,\\quad \\Delta v=\\int a\\,dt,\\quad \\Delta\\left(\\tfrac12v^2\\right)=\\int a\\,dx",
+     "label": "Areas under v-t, a-t and a-x graphs",
+     "source": 2
+    }
+   ],
    "symbols": [],
    "concepts": [
     {
@@ -1292,11 +1333,17 @@
      "pattern": "A car accelerates, then retards uniformly, coming to rest in total time $T$; find maximum velocity and total displacement",
      "move": "Sketch the $v$–$t$ graph first: maximum velocity comes from the two slope times adding to $T$, and displacement is the area under the graph.",
      "page": 17
+    },
+    {
+     "pattern": "Two motions with the same $v$–$t$ segments in different order; compare displacements",
+     "move": "Shuffling $v$–$t$ segments does not change total displacement (same signed area); shuffling $a$–$t$ segments does not change $\\Delta v$, but high acceleration first covers more displacement in a given time.",
+     "page": 26
     }
    ],
    "remember": [
     "Area under a $v$–$t$ graph below the $t$-axis counts negative; an $l$–$t$ graph, unlike $s$–$t$, is always monotonically rising.",
-    "Do the graph qualitatively before the algebra — a graphical picture can reduce the number of variables in a multi-segment motion."
+    "Do the graph qualitatively before the algebra — a graphical picture can reduce the number of variables in a multi-segment motion.",
+    "Slope and value are different readings: a high point on an $x$–$t$ graph can have zero or negative velocity, and a steep $v$–$t$ graph means large acceleration, not large velocity."
    ],
    "subject": "Physics",
    "topic": "Graphs in Kinematics",
@@ -1489,6 +1536,12 @@
      "file": "6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf",
      "page": 24,
      "url": "/pdfpage/6%20KINEMATICS%20MOTION%20IN%201D%20NOTES%20T25J1-min.pdf/24.png"
+    },
+    {
+     "n": 6,
+     "file": "6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf",
+     "page": 28,
+     "url": "/pdfpage/6%20KINEMATICS%20MOTION%20IN%201D%20NOTES%20T25J1-min.pdf/28.png"
     }
    ],
    "formulas": [
@@ -1513,12 +1566,16 @@
      "source": 2
     },
     {
-     "text": "For distance calculations with variable motion, first locate the possible reversal times from $v = 0$, then add the displacement magnitudes over the intervals in which no reversal occurs; the notes stress that for dealing with distance calculations one must always carefully consider possible reversal times.",
+     "text": "For distance calculations with variable motion, first locate the possible reversal times from $v = 0$, then add the displacement magnitudes over the intervals in which no reversal occurs; for dealing with distance calculations one must always carefully consider possible reversal times.",
      "source": 4
     },
     {
      "text": "A reversal is genuine only if the velocity actually changes sign across that instant; in the worked example $v$ did change sign across $t = 3/2$, so the motion had to be split there even though the net displacement over the whole interval was zero.",
      "source": 5
+    },
+    {
+     "text": "With air drag the up and down journeys stop being symmetric: drag always opposes the velocity, mechanical energy is lost, and the landing speed is less than the launch speed — so the round-trip time with drag is less than the no-drag value $2u/g$ built from the same launch speed.",
+     "source": 6
     }
    ],
    "core": [
@@ -1555,7 +1612,7 @@
      ]
     },
     {
-     "text": "For distance calculations with variable motion, first locate the possible reversal times from $v = 0$, then add the displacement magnitudes over the intervals in which no reversal occurs; the notes stress that for dealing with distance calculations one must always carefully consider possible reversal times.",
+     "text": "For distance calculations with variable motion, first locate the possible reversal times from $v = 0$, then add the displacement magnitudes over the intervals in which no reversal occurs; for dealing with distance calculations one must always carefully consider possible reversal times.",
      "marks": [
       "possible reversal times",
       "no reversal occurs"
@@ -1569,6 +1626,14 @@
       "net displacement"
      ],
      "page": 24
+    },
+    {
+     "text": "With air drag the up and down journeys stop being symmetric: drag always opposes the velocity, mechanical energy is lost, and the landing speed is less than the launch speed — so the round-trip time with drag is less than the no-drag value $2u/g$ built from the same launch speed.",
+     "marks": [
+      "stop being symmetric",
+      "landing speed is less than the launch speed"
+     ],
+     "page": 28
     }
    ],
    "callout": null,
@@ -1586,7 +1651,8 @@
    ],
    "remember": [
     "Never use $v = u + at$ or $s = ut + \\frac{1}{2}at^2$ when acceleration varies — those came from integrating a constant $a$.",
-    "A zero of velocity is only a split point for distance if the velocity changes sign there."
+    "A zero of velocity is only a split point for distance if the velocity changes sign there.",
+    "Integrating $a(t)$ gives velocity only up to a constant: the initial velocity must be put in as a limit or a condition, or every later position is shifted."
    ],
    "subject": "Physics",
    "topic": "Variable Acceleration Motion",
@@ -1723,6 +1789,12 @@
     {
      "n": 4,
      "file": "6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf",
+     "page": 23,
+     "url": "/pdfpage/6%20KINEMATICS%20MOTION%20IN%201D%20NOTES%20T25J1-min.pdf/23.png"
+    },
+    {
+     "n": 5,
+     "file": "6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf",
      "page": 28,
      "url": "/pdfpage/6%20KINEMATICS%20MOTION%20IN%201D%20NOTES%20T25J1-min.pdf/28.png"
     }
@@ -1758,7 +1830,7 @@
     },
     {
      "text": "While two stones are both in free fall their relative acceleration is zero, so their relative velocity stays constant; a separation–time graph for two dropped stones is therefore first a parabola (only one stone falling) and then a straight line, until the first stone lands.",
-     "source": 4
+     "source": 5
     }
    ],
    "core": [
@@ -1830,11 +1902,17 @@
      "pattern": "Separation–time graph of two stones dropped one after the other; find the tower height and the second stone's height when the first lands",
      "move": "Relative acceleration is zero once both are falling, so the graph's straight segment fixes the landing time; tower height follows from free fall, and the second stone's fall is delayed by the drop interval.",
      "page": 28
+    },
+    {
+     "pattern": "Bolt dropped inside a moving elevator; time to hit the floor and distance travelled",
+     "move": "Treat it as a collision of bolt with floor in relative coordinates: write the relative position equation, keep the positive root for the time, then check for a reversal before calling displacement the distance.",
+     "page": 23
     }
    ],
    "remember": [
     "A negative root of the collision equation is a crossing in the past — reject it; two positive roots mean two genuine crossings.",
-    "Relative quantities are always second minus first, consistently for position, velocity and acceleration — mixing the order flips every sign."
+    "Relative quantities are always second minus first, consistently for position, velocity and acceleration — mixing the order flips every sign.",
+    "If the discriminant of the collision quadratic is negative, the particles never meet at any time, past or future — there is no root to reject, the meeting simply does not exist."
    ],
    "subject": "Physics",
    "topic": "Relative Motion in One Dimension",

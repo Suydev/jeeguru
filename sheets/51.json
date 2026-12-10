@@ -62,11 +62,17 @@
    {
     "n": 10,
     "file": "51 ELECTRICAL MEASURING INSTRUMENTS NOTES T24J1-min.pdf",
+    "page": 11,
+    "url": "/pdfpage/51%20ELECTRICAL%20MEASURING%20INSTRUMENTS%20NOTES%20T24J1-min.pdf/11.png"
+   },
+   {
+    "n": 11,
+    "file": "51 ELECTRICAL MEASURING INSTRUMENTS NOTES T24J1-min.pdf",
     "page": 12,
     "url": "/pdfpage/51%20ELECTRICAL%20MEASURING%20INSTRUMENTS%20NOTES%20T24J1-min.pdf/12.png"
    },
    {
-    "n": 11,
+    "n": 12,
     "file": "51 ELECTRICAL MEASURING INSTRUMENTS NOTES T24J1-min.pdf",
     "page": 17,
     "url": "/pdfpage/51%20ELECTRICAL%20MEASURING%20INSTRUMENTS%20NOTES%20T24J1-min.pdf/17.png"
@@ -116,7 +122,7 @@
    {
     "tex": "X = \\left(\\frac{P}{Q}\\right) R",
     "label": "Unknown resistance from a post office box at balance",
-    "source": 10
+    "source": 11
    }
   ],
   "symbols": [
@@ -209,6 +215,10 @@
    {
     "text": "The potentiometer is a null method: a driver cell sends a steady current through a long uniform wire, and at the jockey position where the galvanometer reads zero, the drop along the wire exactly equals the EMF being measured — so no current is drawn from that cell.",
     "source": 7
+   },
+   {
+    "text": "Every real meter loads the circuit it measures: an ammeter's small resistance adds in series and a voltmeter's finite resistance draws a parallel current. Null methods — metre bridge and potentiometer — escape this at balance, because the galvanometer branch then carries no current at all.",
+    "source": 10
    }
   ],
   "core": [
@@ -267,6 +277,14 @@
       "page": 8
      }
     ]
+   },
+   {
+    "text": "Every real meter loads the circuit it measures: an ammeter's small resistance adds in series and a voltmeter's finite resistance draws a parallel current. Null methods — metre bridge and potentiometer — escape this at balance, because the galvanometer branch then carries no current at all.",
+    "marks": [
+     "loads the circuit",
+     "no current at all"
+    ],
+    "page": 11
    }
   ],
   "callout": {
@@ -326,10 +344,10 @@
     "name": "Galvanometer to Ammeter: The Shunt",
     "title": "A galvanometer plus a small parallel shunt becomes an ammeter",
     "counts": {
-     "core": 4,
+     "core": 5,
      "formulas": 3,
      "patterns": 2,
-     "remember": 1
+     "remember": 4
     },
     "pyqCount": 60
    },
@@ -337,10 +355,10 @@
     "name": "Galvanometer to Voltmeter, Ohmmeter and Multimeter",
     "title": "A large series resistance makes a voltmeter — and real meters always load the circuit",
     "counts": {
-     "core": 6,
+     "core": 8,
      "formulas": 2,
-     "patterns": 2,
-     "remember": 2
+     "patterns": 3,
+     "remember": 4
     },
     "pyqCount": 60
    },
@@ -348,10 +366,10 @@
     "name": "Metre Bridge",
     "title": "A Wheatstone bridge whose ratio arms are two lengths of one wire",
     "counts": {
-     "core": 3,
-     "formulas": 1,
+     "core": 4,
+     "formulas": 2,
      "patterns": 1,
-     "remember": 1
+     "remember": 3
     },
     "pyqCount": 21
    },
@@ -359,10 +377,10 @@
     "name": "Potentiometer",
     "title": "Measuring EMF by balancing it against a wire's drop — drawing no current at all",
     "counts": {
-     "core": 4,
-     "formulas": 2,
-     "patterns": 1,
-     "remember": 1
+     "core": 6,
+     "formulas": 3,
+     "patterns": 2,
+     "remember": 4
     },
     "pyqCount": 26
    },
@@ -370,10 +388,10 @@
     "name": "Post Office Box, Resistance Box and Rheostat",
     "title": "The bridge packaged as an instrument — plus the boxes that feed it",
     "counts": {
-     "core": 4,
+     "core": 6,
      "formulas": 1,
-     "patterns": 0,
-     "remember": 1
+     "patterns": 1,
+     "remember": 3
     },
     "pyqCount": 17
    }
@@ -464,6 +482,10 @@
     {
      "text": "When current $I$ flows in the main branch, only $I_g$ of it passes through the galvanometer at full scale; in general we must multiply the galvanometer reading by $I/I_g$ to get the actual current in the main branch — this multiplier is known as the calibration factor, $k = \\frac{I}{I_g} = \\frac{G+S}{S}$. Most of the time $I_g \\ll I$, and we might approximate $I - I_g \\approx I$ in the shunt formula.",
      "source": 2
+    },
+    {
+     "text": "The shunt works because coil and shunt share the same potential drop: $(I-I_g)S=I_gG$ at full scale. The finished ammeter's resistance $R_A=GS/(G+S)$ is smaller than either part, which is why a good ammeter barely disturbs the branch it sits in.",
+     "source": 2
     }
    ],
    "core": [
@@ -514,6 +536,14 @@
        "page": 2
       }
      ]
+    },
+    {
+     "text": "The shunt works because coil and shunt share the same potential drop: $(I-I_g)S=I_gG$ at full scale. The finished ammeter's resistance $R_A=GS/(G+S)$ is smaller than either part, which is why a good ammeter barely disturbs the branch it sits in.",
+     "marks": [
+      "same potential drop",
+      "smaller than either part"
+     ],
+     "page": 2
     }
    ],
    "callout": null,
@@ -530,7 +560,10 @@
     }
    ],
    "remember": [
-    "Most of the time $I_g \\ll I$, so $I - I_g \\approx I$ — but use the exact shunt formula unless the approximation is stated."
+    "Most of the time $I_g \\ll I$, so $I - I_g \\approx I$ — but use the exact shunt formula unless the approximation is stated.",
+    "A centre-zero galvanometer deflects both ways: the sign of deflection gives current direction, unlike an ammeter scale that starts at zero.",
+    "Raising ammeter range means a smaller shunt, not a larger one: more of the main current must bypass the coil, and $R_A$ falls further.",
+    "Never connect a low-resistance ammeter directly across a battery or component — in parallel it is nearly a short circuit; it belongs in series with the branch."
    ],
    "subject": "Physics",
    "topic": "Galvanometer to Ammeter: The Shunt",
@@ -937,6 +970,12 @@
     {
      "n": 5,
      "file": "51 ELECTRICAL MEASURING INSTRUMENTS NOTES T24J1-min.pdf",
+     "page": 15,
+     "url": "/pdfpage/51%20ELECTRICAL%20MEASURING%20INSTRUMENTS%20NOTES%20T24J1-min.pdf/15.png"
+    },
+    {
+     "n": 6,
+     "file": "51 ELECTRICAL MEASURING INSTRUMENTS NOTES T24J1-min.pdf",
      "page": 17,
      "url": "/pdfpage/51%20ELECTRICAL%20MEASURING%20INSTRUMENTS%20NOTES%20T24J1-min.pdf/17.png"
     }
@@ -998,6 +1037,14 @@
     },
     {
      "text": "In the standard Ohm's-law verification set-up, readings of current and voltage at each rheostat step give a straight-line $V$–$I$ graph whose slope is the resistance. Note that this circuit overestimates the current, since a part of the current will also branch out into the voltmeter; therefore the estimated resistance is on the lower side — what we get is actually the parallel combination $RR_V/(R + R_V)$, where $R_V$ is the resistance of the voltmeter. The alternate arrangement, with the ammeter placed immediately after the resistor, gives the correct current but a higher estimate of potential difference, and so overestimates the resistance as $R + R_A$.",
+     "source": 4
+    },
+    {
+     "text": "An ohmmeter really measures a ratio: it drives current through the unknown from its own internal source and reads $V/I$ across its terminals, so the component must not be powered by anything else while it is being measured. Digital meters instead pass a constant current and read the voltage.",
+     "source": 5
+    },
+    {
+     "text": "The two Ohm's-law set-ups err in opposite directions: voltmeter across the resistor alone under-reads as $RR_V/(R+R_V)$, while ammeter immediately after the resistor over-reads as $R+R_A$ — choose by whether $R$ is small or large compared with the meter resistances.",
      "source": 4
     }
    ],
@@ -1065,6 +1112,22 @@
        "page": 11
       }
      ]
+    },
+    {
+     "text": "An ohmmeter really measures a ratio: it drives current through the unknown from its own internal source and reads $V/I$ across its terminals, so the component must not be powered by anything else while it is being measured. Digital meters instead pass a constant current and read the voltage.",
+     "marks": [
+      "measures a ratio",
+      "must not be powered"
+     ],
+     "page": 15
+    },
+    {
+     "text": "The two Ohm's-law set-ups err in opposite directions: voltmeter across the resistor alone under-reads as $RR_V/(R+R_V)$, while ammeter immediately after the resistor over-reads as $R+R_A$ — choose by whether $R$ is small or large compared with the meter resistances.",
+     "marks": [
+      "opposite directions",
+      "under-reads"
+     ],
+     "page": 11
     }
    ],
    "callout": null,
@@ -1078,11 +1141,18 @@
      "pattern": "Real (non-ideal) ammeter and voltmeter in a circuit, places swapped or ranges changed, readings given in both setups",
      "move": "Model each meter by its own resistance, write the loop law and junction law for each setup, and solve the pair of equations for $R$, $R_A$ and $R_V$.",
      "page": 17
+    },
+    {
+     "pattern": "Which Ohm's-law arrangement gives the better resistance estimate?",
+     "move": "Compare errors: parallel-voltmeter error shrinks when $R\\ll R_V$; series-ammeter error shrinks when $R\\gg R_A$. Pick the arrangement whose meter resistance matters less.",
+     "page": 11
     }
    ],
    "remember": [
     "Never swap the recipes: ammeter = small shunt in parallel; voltmeter = large resistance in series.",
-    "A voltmeter across a resistor in an Ohm's-law set-up steals current, so the measured resistance comes out low — what you get is the parallel combination $RR_V/(R + R_V)$."
+    "A voltmeter across a resistor in an Ohm's-law set-up steals current, so the measured resistance comes out low — what you get is the parallel combination $RR_V/(R + R_V)$.",
+    "Sensitivity and range trade off: a higher-range voltmeter needs more series resistance and deflects less per volt — you cannot raise both by adding resistance.",
+    "An ohmmeter carries its own battery, so it must never be connected to a live circuit; the reading assumes its internal source is the only driver."
    ],
    "subject": "Physics",
    "topic": "Galvanometer to Voltmeter, Ohmmeter and Multimeter",
@@ -1480,6 +1550,11 @@
      "tex": "X = \\left(\\frac{100 - l}{l}\\right) R",
      "label": "Unknown resistance from metre bridge balance length l (in cm)",
      "source": 1
+    },
+    {
+     "tex": "\\frac{dX}{X}=\\frac{100\\,dl}{l(100-l)}",
+     "label": "Fractional error from balance-length least count",
+     "source": 2
     }
    ],
    "symbols": [
@@ -1494,6 +1569,10 @@
     {
      "symbol": "l",
      "meaning": "balance length from left end"
+    },
+    {
+     "symbol": "dl",
+     "meaning": "least count"
     }
    ],
    "concepts": [
@@ -1507,6 +1586,10 @@
     },
     {
      "text": "To minimise the error in the calculation of $X$, $R$ should be chosen so as to get the null point around the middle of the wire: error theory shows the fractional error in $X$ involves $dl$ (the least count of the metre scale) divided by terms that are smallest near $l = 50$ cm. Sometimes, to get a better estimate of $X$, the experiment is repeated by exchanging the positions of $X$ and $R$.",
+     "source": 2
+    },
+    {
+     "text": "The fractional error in $X$ from the least count $dl$ is $\\frac{dX}{X}=\\frac{100\\,dl}{l(100-l)}$, which is smallest at $l=50$ cm and grows sharply near either end — that is the quantitative reason for choosing the known resistance $R$ comparable to $X$.",
      "source": 2
     }
    ],
@@ -1550,6 +1633,14 @@
        "page": 7
       }
      ]
+    },
+    {
+     "text": "The fractional error in $X$ from the least count $dl$ is $\\frac{dX}{X}=\\frac{100\\,dl}{l(100-l)}$, which is smallest at $l=50$ cm and grows sharply near either end — that is the quantitative reason for choosing the known resistance $R$ comparable to $X$.",
+     "marks": [
+      "fractional error",
+      "smallest at $l=50$ cm"
+     ],
+     "page": 7
     }
    ],
    "callout": null,
@@ -1561,7 +1652,9 @@
     }
    ],
    "remember": [
-    "Metre bridge error is least when the null point is near the middle, $l = 50$ cm; choose $R$ to aim there, and allow end corrections $\\alpha, \\beta$ for strip and contact resistances."
+    "Metre bridge error is least when the null point is near the middle, $l = 50$ cm; choose $R$ to aim there, and allow end corrections $\\alpha, \\beta$ for strip and contact resistances.",
+    "Lengths are measured from the correct end: swapping $X$ and $R$ moves balance from $l$ to $100-l$; using the old $l$ after a swap inverts the ratio.",
+    "End corrections add to lengths, they do not replace them: use $(l+\\alpha)$ and $(100-l+\\beta)$; ignoring strip and contact resistance biases $X$ most when balance is near an end."
    ],
    "subject": "Physics",
    "topic": "Metre Bridge",
@@ -1736,6 +1829,11 @@
      "tex": "r = R\\left(\\frac{l_1 - l_2}{l_2}\\right)",
      "label": "Internal resistance of a cell by potentiometer",
      "source": 2
+    },
+    {
+     "tex": "\\mathcal{E}=I\\rho_l l",
+     "label": "EMF from potentiometer balance length",
+     "source": 1
     }
    ],
    "symbols": [
@@ -1762,6 +1860,10 @@
     {
      "symbol": "r",
      "meaning": "internal resistance"
+    },
+    {
+     "symbol": "\\rho_l",
+     "meaning": "resistance per unit length"
     }
    ],
    "concepts": [
@@ -1780,6 +1882,14 @@
     {
      "text": "For finding the internal resistance of a cell: first the balance length $l_1$ is found with the key open (open circuit), so it measures $\\mathcal{E}$ itself. Then the key is inserted, putting a resistance $R$ in parallel with the cell; the new balance length $l_2$ measures the terminal voltage $V = \\mathcal{E} - ir$. Dividing the two relations gives $r = R\\left(\\frac{l_1 - l_2}{l_2}\\right)$.",
      "source": 2
+    },
+    {
+     "text": "A null point exists only if the total drop across the potentiometer wire exceeds the EMF being measured. Driver EMF greater than the cell EMF is not sufficient by itself, because the rheostat takes its share: the condition is $\\mathcal{E}_D\\,R_P/(R_P+R_h)>\\mathcal{E}$, with $R_P$ the wire resistance and $R_h$ the rheostat resistance.",
+     "source": 2
+    },
+    {
+     "text": "Sensitivity of a potentiometer is set by the potential gradient $I\\rho_l$: a smaller gradient spreads the same EMF over a longer balance length and reads it more precisely, but the gradient must stay large enough that the null point still falls on the wire.",
+     "source": 1
     }
    ],
    "core": [
@@ -1821,6 +1931,22 @@
       "terminal voltage"
      ],
      "page": 9
+    },
+    {
+     "text": "A null point exists only if the total drop across the potentiometer wire exceeds the EMF being measured. Driver EMF greater than the cell EMF is not sufficient by itself, because the rheostat takes its share: the condition is $\\mathcal{E}_D\\,R_P/(R_P+R_h)>\\mathcal{E}$, with $R_P$ the wire resistance and $R_h$ the rheostat resistance.",
+     "marks": [
+      "null point exists only if",
+      "not sufficient"
+     ],
+     "page": 9
+    },
+    {
+     "text": "Sensitivity of a potentiometer is set by the potential gradient $I\\rho_l$: a smaller gradient spreads the same EMF over a longer balance length and reads it more precisely, but the gradient must stay large enough that the null point still falls on the wire.",
+     "marks": [
+      "potential gradient",
+      "more precisely"
+     ],
+     "page": 8
     }
    ],
    "callout": {
@@ -1835,10 +1961,18 @@
      "pattern": "Potentiometer wire with a second battery: find where potentials match, or whether a null point exists",
      "move": "Potential drop along a uniform wire is proportional to length; equate drops to locate the point — if the battery EMF exceeds the total drop on the wire, no null point exists anywhere.",
      "page": 10
+    },
+    {
+     "pattern": "Internal resistance from two balance lengths, with and without a shunt resistance R across the cell",
+     "move": "Open-circuit length $l_1$ measures $\\mathcal{E}$; shunted length $l_2$ measures terminal voltage; combine as $r=R(l_1-l_2)/l_2$ — note $l_2<l_1$ always.",
+     "page": 9
     }
    ],
    "remember": [
-    "The potentiometer measures true EMF, not terminal voltage, precisely because at the null point it draws no current from the cell — something no voltmeter, however idealised in a problem, should be assumed to do unless stated."
+    "The potentiometer measures true EMF, not terminal voltage, precisely because at the null point it draws no current from the cell — something no voltmeter, however idealised in a problem, should be assumed to do unless stated.",
+    "No null point anywhere means the wire's total drop is too small, not that the cell is faulty: raise driver EMF or lower rheostat resistance until $\\mathcal{E}_D R_P/(R_P+R_h)>\\mathcal{E}$.",
+    "Comparing EMFs by $l_1/l_2$ needs the same driver current for both readings — touching the rheostat between cells destroys the ratio.",
+    "In $r=R(l_1-l_2)/l_2$ the denominator is the loaded length $l_2$, not $l_1$; swapping them is the standard slip."
    ],
    "subject": "Physics",
    "topic": "Potentiometer",
@@ -2023,6 +2157,12 @@
     {
      "n": 2,
      "file": "51 ELECTRICAL MEASURING INSTRUMENTS NOTES T24J1-min.pdf",
+     "page": 13,
+     "url": "/pdfpage/51%20ELECTRICAL%20MEASURING%20INSTRUMENTS%20NOTES%20T24J1-min.pdf/13.png"
+    },
+    {
+     "n": 3,
+     "file": "51 ELECTRICAL MEASURING INSTRUMENTS NOTES T24J1-min.pdf",
      "page": 14,
      "url": "/pdfpage/51%20ELECTRICAL%20MEASURING%20INSTRUMENTS%20NOTES%20T24J1-min.pdf/14.png"
     }
@@ -2054,16 +2194,24 @@
      "source": 1
     },
     {
-     "text": "Since $R$ is being varied in discrete steps of $1\\ \\Omega$, we will not get exactly zero deflection; however, the deflection will change its direction as $R$ is varied from a value less than that required for balancing to a value more than that required. So the unknown is pinned digit by digit: with $P/Q = 1$ the units digit is found (deflection reverses between two consecutive $R$ values); then $P/Q$ is stepped down by a factor of 10 and the balancing $R$ reveals the first decimal place, then the second, and so on — the notes work the example $X = 3.1415\\ \\Omega$ through to $3.14$.",
+     "text": "Since $R$ is being varied in discrete steps of $1\\ \\Omega$, we will not get exactly zero deflection; however, the deflection will change its direction as $R$ is varied from a value less than that required for balancing to a value more than that required. So the unknown is pinned digit by digit: with $P/Q = 1$ the units digit is found (deflection reverses between two consecutive $R$ values); then $P/Q$ is stepped down by a factor of 10 and the balancing $R$ reveals the first decimal place, then the second, and so on — for example $X=3.1415\\ \\Omega$ is pinned down digit by digit to $3.14\\ \\Omega$.",
      "source": 1
     },
     {
      "text": "A resistance box is a box in which several resistances can be activated by pulling out various keys. The keys short the resistors connected between two highly conducting thick copper conductors; pulling a key out brings its resistor into the circuit.",
-     "source": 2
+     "source": 3
     },
     {
      "text": "A rheostat is essentially a resistance coil from which we can obtain a desired value of resistance by suitably sliding a wiper. It has two fixed terminals and one sliding terminal. For using a rheostat to provide variable resistance, only two terminals are used — the sliding one and one fixed one. It can also be used as a potential divider by connecting the fixed terminals across a battery and getting the desired voltage by setting the slider.",
+     "source": 3
+    },
+    {
+     "text": "Ratio arms set the scale of the search: start with $P/Q=10$, $100$ or $1000$ for large unknowns to save time, and step down by tens for decimals. In a typical box $P/Q$ runs only from $100$ to $1/100$, so the finest decimals are not actually reachable.",
      "source": 2
+    },
+    {
+     "text": "Keys in a resistance box work backwards from intuition: an inserted key shorts its resistor out between the thick copper conductors, and pulling the key out brings that resistor into the circuit.",
+     "source": 3
     }
    ],
    "core": [
@@ -2076,7 +2224,7 @@
      "page": 12
     },
     {
-     "text": "Since $R$ is being varied in discrete steps of $1\\ \\Omega$, we will not get exactly zero deflection; however, the deflection will change its direction as $R$ is varied from a value less than that required for balancing to a value more than that required. So the unknown is pinned digit by digit: with $P/Q = 1$ the units digit is found (deflection reverses between two consecutive $R$ values); then $P/Q$ is stepped down by a factor of 10 and the balancing $R$ reveals the first decimal place, then the second, and so on — the notes work the example $X = 3.1415\\ \\Omega$ through to $3.14$.",
+     "text": "Since $R$ is being varied in discrete steps of $1\\ \\Omega$, we will not get exactly zero deflection; however, the deflection will change its direction as $R$ is varied from a value less than that required for balancing to a value more than that required. So the unknown is pinned digit by digit: with $P/Q = 1$ the units digit is found (deflection reverses between two consecutive $R$ values); then $P/Q$ is stepped down by a factor of 10 and the balancing $R$ reveals the first decimal place, then the second, and so on — for example $X=3.1415\\ \\Omega$ is pinned down digit by digit to $3.14\\ \\Omega$.",
      "marks": [
       "deflection will change its direction",
       "digit by digit"
@@ -2106,12 +2254,36 @@
        "page": 14
       }
      ]
+    },
+    {
+     "text": "Ratio arms set the scale of the search: start with $P/Q=10$, $100$ or $1000$ for large unknowns to save time, and step down by tens for decimals. In a typical box $P/Q$ runs only from $100$ to $1/100$, so the finest decimals are not actually reachable.",
+     "marks": [
+      "Ratio arms set the scale",
+      "not actually reachable"
+     ],
+     "page": 13
+    },
+    {
+     "text": "Keys in a resistance box work backwards from intuition: an inserted key shorts its resistor out between the thick copper conductors, and pulling the key out brings that resistor into the circuit.",
+     "marks": [
+      "shorts its resistor out",
+      "pulling the key out"
+     ],
+     "page": 14
     }
    ],
    "callout": null,
-   "patterns": [],
+   "patterns": [
+    {
+     "pattern": "Unknown resistance by post office box, digits asked",
+     "move": "Set $P/Q$ so the balancing $R$ is in range, watch deflection reverse between consecutive $1\\,\\Omega$ steps to fix one digit, then divide $P/Q$ by 10 for each further decimal.",
+     "page": 12
+    }
+   ],
    "remember": [
-    "In a post office box $R$ changes in discrete 1 $\\Omega$ steps, so you find each digit by watching the galvanometer deflection reverse as $P/Q$ is stepped down by factors of 10."
+    "In a post office box $R$ changes in discrete 1 $\\Omega$ steps, so you find each digit by watching the galvanometer deflection reverse as $P/Q$ is stepped down by factors of 10.",
+    "A rheostat as variable resistance uses only two terminals — slider plus one fixed end; using both fixed ends turns it into a potential divider instead.",
+    "Exact balance is impossible in a post office box because $R$ jumps in $1\\,\\Omega$ steps: the answer is bracketed by deflection reversal, never read from a perfect zero."
    ],
    "subject": "Physics",
    "topic": "Post Office Box, Resistance Box and Rheostat",

@@ -146,6 +146,10 @@
    {
     "text": "The error in any screw gauge or micrometer measurement is one least count. Propagate it by log differentiation: a quantity raised to a power contributes that many times its relative error.",
     "source": 3
+   },
+   {
+    "text": "Comparing two instruments is a least-count comparison done symbolically: build the vernier least count from $\\mathrm{MSD} - \\mathrm{VSD}$ and the screw-gauge least count from pitch over divisions, keeping the pitch in main-scale divisions until a value is forced.",
+    "source": 5
    }
   ],
   "core": [
@@ -185,6 +189,14 @@
      "log differentiation"
     ],
     "page": 3
+   },
+   {
+    "text": "Comparing two instruments is a least-count comparison done symbolically: build the vernier least count from $\\mathrm{MSD} - \\mathrm{VSD}$ and the screw-gauge least count from pitch over divisions, keeping the pitch in main-scale divisions until a value is forced.",
+    "marks": [
+     "least-count comparison done symbolically",
+     "keeping the pitch in main-scale divisions"
+    ],
+    "page": 5
    }
   ],
   "callout": {
@@ -241,32 +253,32 @@
     "counts": {
      "core": 5,
      "formulas": 3,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
-    "pyqCount": 0
+    "pyqCount": 1
    },
    {
     "name": "Zero Error: Positive, Negative and the Correction",
     "title": "True reading is observed minus the signed zero error",
     "counts": {
      "core": 5,
-     "formulas": 2,
+     "formulas": 3,
      "patterns": 2,
-     "remember": 2
+     "remember": 4
     },
-    "pyqCount": 0
+    "pyqCount": 1
    },
    {
     "name": "From Diameter to Derived Quantities and Their Errors",
     "title": "One least count of error, multiplied by the power",
     "counts": {
-     "core": 4,
+     "core": 5,
      "formulas": 5,
      "patterns": 2,
-     "remember": 2
+     "remember": 4
     },
-    "pyqCount": 0
+    "pyqCount": 1
    }
   ]
  },
@@ -411,10 +423,17 @@
      "pattern": "Statements comparing a vernier callipers and a screw gauge through their least counts",
      "move": "Compute both least counts symbolically (vernier: MSD − VSD; screw gauge: pitch/N, with pitch in main scale divisions) and test each statement.",
      "page": 5
+    },
+    {
+     "pattern": "Pitch and circular divisions given, main-scale etchings visible in a figure — observed reading asked",
+     "move": "Least count first (pitch/N), then main-scale reading as etch count times pitch, then add coinciding division times least count.",
+     "page": 1
     }
    ],
    "remember": [
-    "Main scale etchings equal the pitch unless stated otherwise — with pitch 0.5 mm each etch is 0.5 mm, not 1 mm."
+    "Main scale etchings equal the pitch unless stated otherwise — with pitch 0.5 mm each etch is 0.5 mm, not 1 mm.",
+    "Pitch is the advance in one full turn; least count is that advance split among $N$ divisions — never use the pitch itself as the value of one circular division.",
+    "Count etchings, then multiply by the pitch: three etchings at pitch $2$ mm mean $6$ mm, and three etchings at pitch $0.5$ mm mean $1.5$ mm."
    ],
    "subject": "Physics",
    "topic": "Least Count and Reading a Screw Gauge",
@@ -424,8 +443,15 @@
    "cached": false,
    "isTopicSheet": true,
    "chapterFile": "32 SCREW GAUGE MICROMETER NOTES T24J1-min.pdf",
-   "bankTopic": null,
-   "pyqs": []
+   "bankTopic": "Practical Physics",
+   "pyqs": [
+    {
+     "qid": "mp9wxf6z",
+     "exam": "jee-advanced",
+     "year": 2026,
+     "type": "integer"
+    }
+   ]
   },
   "Zero Error: Positive, Negative and the Correction": {
    "chapter": "Screw Gauge Micrometer",
@@ -462,6 +488,11 @@
      "tex": "\\text{Zero error} = -\\text{pitch} + n \\times \\text{LC} = -1 + 97 \\times 0.01 = -0.03 \\text{ mm}",
      "label": "Negative zero error: 97th division coincides, main scale zero invisible",
      "source": 2
+    },
+    {
+     "tex": "\\text{Zero error} = +n \\times \\text{LC} \\quad (\\text{reference line above circular zero})",
+     "label": "Positive zero error from the coinciding division",
+     "source": 1
     }
    ],
    "symbols": [],
@@ -543,7 +574,9 @@
    ],
    "remember": [
     "Zero error sign is the biggest trap: true reading = observed − zero error, keeping the sign — a negative zero error increases the answer.",
-    "Reference line above the circular scale's zero means positive zero error; count the coinciding division × LC."
+    "Reference line above the circular scale's zero means positive zero error; count the coinciding division × LC.",
+    "A negative zero error is small, not near a full pitch: the 97th division coinciding means $-0.03$ mm, not $-0.97$ mm — the $-\\text{pitch}$ term does the work.",
+    "Apply the correction once, at the end, to the observed reading; do not also shift the main-scale reading by the zero error."
    ],
    "subject": "Physics",
    "topic": "Zero Error: Positive, Negative and the Correction",
@@ -553,8 +586,15 @@
    "cached": false,
    "isTopicSheet": true,
    "chapterFile": "32 SCREW GAUGE MICROMETER NOTES T24J1-min.pdf",
-   "bankTopic": null,
-   "pyqs": []
+   "bankTopic": "Practical Physics",
+   "pyqs": [
+    {
+     "qid": "mp9wxf6z",
+     "exam": "jee-advanced",
+     "year": 2026,
+     "type": "integer"
+    }
+   ]
   },
   "From Diameter to Derived Quantities and Their Errors": {
    "chapter": "Screw Gauge Micrometer",
@@ -640,6 +680,10 @@
     {
      "text": "Density pushes the same lesson one power further: for a solid ball, $\\rho = \\frac{m}{\\frac{4}{3}\\pi (d/2)^3}$ with the diameter read as $2.5 + 20 \\times 0.01 = 2.70$ mm, and the relative error is $\\frac{\\Delta\\rho}{\\rho} = \\frac{\\Delta m}{m} + 3\\frac{\\Delta d}{d}$ — the diameter counts three times. A diameter measured to one least count therefore dominates the density's error budget unless the mass is unusually crude.",
      "source": 2
+    },
+    {
+     "text": "The density numbers show the budget plainly: mass relative error $2\\%$ plus three times the diameter term, $3 \\times (0.01/2.70) \\times 100\\%$, gives about $3.1\\%$ — the cubed diameter adds more than a whole percent on top of the mass error.",
+     "source": 2
     }
    ],
    "core": [
@@ -674,6 +718,14 @@
       "for a solid ball"
      ],
      "page": 3
+    },
+    {
+     "text": "The density numbers show the budget plainly: mass relative error $2\\%$ plus three times the diameter term, $3 \\times (0.01/2.70) \\times 100\\%$, gives about $3.1\\%$ — the cubed diameter adds more than a whole percent on top of the mass error.",
+     "marks": [
+      "budget plainly",
+      "cubed diameter"
+     ],
+     "page": 3
     }
    ],
    "callout": null,
@@ -691,7 +743,9 @@
    ],
    "remember": [
     "Error in a measured diameter is one least count, and it multiplies: ×2 in Young's modulus, ×3 in density.",
-    "Report the final answer only to the significant figures the data allows (length 5.6 cm forces 2 significant figures)."
+    "Report the final answer only to the significant figures the data allows (length 5.6 cm forces 2 significant figures).",
+    "Convert units before the geometry: a diameter of $1.47$ mm is $0.147$ cm when the wire length is given in centimetres.",
+    "Take $\\Delta d$ as one full least count, not half of it, when building a maximum probable error."
    ],
    "subject": "Physics",
    "topic": "From Diameter to Derived Quantities and Their Errors",
@@ -701,8 +755,15 @@
    "cached": false,
    "isTopicSheet": true,
    "chapterFile": "32 SCREW GAUGE MICROMETER NOTES T24J1-min.pdf",
-   "bankTopic": null,
-   "pyqs": []
+   "bankTopic": "Practical Physics",
+   "pyqs": [
+    {
+     "qid": "mp9wxf6z",
+     "exam": "jee-advanced",
+     "year": 2026,
+     "type": "integer"
+    }
+   ]
   }
  }
 }

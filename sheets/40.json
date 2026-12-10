@@ -230,6 +230,10 @@
    {
     "text": "For continuous charge, take an element $dQ$, write its field, and let symmetry kill one component before integrating: ring elements give the disc, the disc with $R \\to \\infty$ gives the sheet, and a lamina reduces to its solid angle.",
     "source": 7
+   },
+   {
+    "text": "Continuous charge is handled by elements plus symmetry: ring, arc, disc and rod results all come from killing one component before integrating, and the lamina shortcut $E_N=k\\sigma\\Omega$ replaces integration by solid angle when $\\sigma$ is uniform.",
+    "source": 14
    }
   ],
   "core": [
@@ -287,6 +291,14 @@
      "reduces to its solid angle"
     ],
     "page": 10
+   },
+   {
+    "text": "Continuous charge is handled by elements plus symmetry: ring, arc, disc and rod results all come from killing one component before integrating, and the lamina shortcut $E_N=k\\sigma\\Omega$ replaces integration by solid angle when $\\sigma$ is uniform.",
+    "marks": [
+     "elements plus symmetry",
+     "$E_N=k\\sigma\\Omega$"
+    ],
+    "page": 18
    }
   ],
   "callout": {
@@ -347,10 +359,10 @@
     "name": "Electric Charge, Coulomb's Law and Superposition",
     "title": "Pair forces ignore the rest of the universe; a medium does not",
     "counts": {
-     "core": 6,
+     "core": 7,
      "formulas": 2,
      "patterns": 2,
-     "remember": 2
+     "remember": 4
     },
     "pyqCount": 38
    },
@@ -359,9 +371,9 @@
     "title": "Field is force per unit charge; lines show its direction and strength",
     "counts": {
      "core": 6,
-     "formulas": 1,
+     "formulas": 2,
      "patterns": 1,
-     "remember": 1
+     "remember": 4
     },
     "pyqCount": 76
    },
@@ -371,8 +383,8 @@
     "counts": {
      "core": 5,
      "formulas": 4,
-     "patterns": 1,
-     "remember": 2
+     "patterns": 2,
+     "remember": 4
     },
     "pyqCount": 76
    },
@@ -381,9 +393,9 @@
     "title": "Two signed angles at the ends give both components of a rod's field",
     "counts": {
      "core": 4,
-     "formulas": 1,
-     "patterns": 2,
-     "remember": 1
+     "formulas": 2,
+     "patterns": 3,
+     "remember": 3
     },
     "pyqCount": 76
    },
@@ -392,9 +404,9 @@
     "title": "The normal field of a uniform lamina is set by the solid angle it subtends",
     "counts": {
      "core": 6,
-     "formulas": 2,
+     "formulas": 3,
      "patterns": 1,
-     "remember": 1
+     "remember": 4
     },
     "pyqCount": 76
    },
@@ -403,9 +415,9 @@
     "title": "A field line is a curve whose slope everywhere matches the field",
     "counts": {
      "core": 3,
-     "formulas": 0,
+     "formulas": 1,
      "patterns": 1,
-     "remember": 1
+     "remember": 3
     },
     "pyqCount": 76
    }
@@ -497,6 +509,10 @@
     {
      "text": "The dielectric reduction does not violate superposition: the force each charge exerts on the other is still $F_0$; the reduction comes from the extra force of the polarised medium itself, whose positive and negative charge centres separate under the immersed charges.",
      "source": 4
+    },
+    {
+     "text": "A neutral conductor near a charge is attracted even though its net charge is zero: induction separates its positive and negative charges, the nearer opposite charge is pulled more strongly than the farther like charge is pushed, so the net force is towards the inducing charge — why a charged rod lifts neutral paper chits.",
+     "source": 1
     }
    ],
    "core": [
@@ -555,6 +571,14 @@
       "extra force of the polarised medium"
      ],
      "page": 4
+    },
+    {
+     "text": "A neutral conductor near a charge is attracted even though its net charge is zero: induction separates its positive and negative charges, the nearer opposite charge is pulled more strongly than the farther like charge is pushed, so the net force is towards the inducing charge — why a charged rod lifts neutral paper chits.",
+     "marks": [
+      "neutral conductor near a charge is attracted",
+      "net force is towards the inducing charge"
+     ],
+     "page": 1
     }
    ],
    "callout": null,
@@ -572,7 +596,9 @@
    ],
    "remember": [
     "Dielectric reduction does not violate superposition: the pair force is still $F_0$; the extra force comes from the polarised medium.",
-    "Charge is conserved algebraically even in pair annihilation — positive and negative charge can destroy each other, the net charge cannot change."
+    "Charge is conserved algebraically even in pair annihilation — positive and negative charge can destroy each other, the net charge cannot change.",
+    "In $\\vec F_{21}=\\frac{kq_1q_2}{r_{21}^3}\\vec r_{21}$ the sign of $q_1q_2$ does the attracting or repelling; $\\vec r_{21}$ points from charge 1 to charge 2 — swapping the subscript order flips the vector.",
+    "Charging by induction has an order: separate the conducting pair while the inducing charge is still near, then remove it; remove the inducer first and the separated charges simply recombine to neutral."
    ],
    "subject": "Physics",
    "topic": "Electric Charge, Coulomb's Law and Superposition",
@@ -850,6 +876,11 @@
      "tex": "\\vec{E} = \\frac{k q}{r^2} \\hat{r}",
      "label": "Field due to a point charge",
      "source": 1
+    },
+    {
+     "tex": "T_{\\perp}=2\\pi\\sqrt{\\frac{mL^3}{2kQq}}",
+     "label": "Small oscillations perpendicular to the line of two fixed charges",
+     "source": 4
     }
    ],
    "symbols": [
@@ -960,7 +991,10 @@
     }
    ],
    "remember": [
-    "Field lines never intersect and electrostatic lines never form closed loops; at a conductor they meet the surface along the normal."
+    "Field lines never intersect and electrostatic lines never form closed loops; at a conductor they meet the surface along the normal.",
+    "$\\vec F=q\\vec E$ carries the sign of $q$: a negative charge accelerates opposite to the field lines, never along them.",
+    "Field-line density in a drawing is a picture convention proportional to strength; the field itself is defined by force per unit charge, not by counting drawn lines.",
+    "Midpoint SHM needs small displacement $x\\ll L$ and the right sign pairing: axial oscillation uses a like-signed charge, perpendicular oscillation the opposite sign, and the periods differ by a factor $\\sqrt{2}$."
    ],
    "subject": "Physics",
    "topic": "Electric Field and Field Lines",
@@ -1459,6 +1493,12 @@
      "file": "40 ELECTRIC FIELD NOTES T24J1-min.pdf",
      "page": 13,
      "url": "/pdfpage/40%20ELECTRIC%20FIELD%20NOTES%20T24J1-min.pdf/13.png"
+    },
+    {
+     "n": 5,
+     "file": "40 ELECTRIC FIELD NOTES T24J1-min.pdf",
+     "page": 16,
+     "url": "/pdfpage/40%20ELECTRIC%20FIELD%20NOTES%20T24J1-min.pdf/16.png"
     }
    ],
    "formulas": [
@@ -1592,11 +1632,18 @@
      "pattern": "A symmetrically cut body (truncated pyramid) — field of the remainder at the apex",
      "move": "Use similar volumes: charge ratio is the cube and field ratio the first power of the linear ratio, so $E_{removed}/E_0 = h/H$; subtract from the whole.",
      "page": 10
+    },
+    {
+     "pattern": "Identical charges at the vertices of an equilateral triangle — show a zero-field point on each median besides the centroid",
+     "move": "Treat the two base charges as a ring: their axial field falls slower than the apex charge's field near the centroid, so the total field reverses sign between centroid and base midpoint and must vanish in between — four zero points in all.",
+     "page": 16
     }
    ],
    "remember": [
     "Ring field is maximum at $x = \\pm a/\\sqrt{2}$, zero at the centre, and for $x \\ll a$ it is linear in $x$ — that linearity is what makes SHM near a ring's centre work.",
-    "Even for a non-uniformly charged ring the axial field is unchanged; only the radial field changes, and it runs through the centre of charge."
+    "Even for a non-uniformly charged ring the axial field is unchanged; only the radial field changes, and it runs through the centre of charge.",
+    "The disc formula $E_x=\\frac{\\sigma}{2\\varepsilon_0}\\left[1-\\frac{x}{\\sqrt{x^2+R^2}}\\right]$ is written for $x>0$ on one side; on the other side the field reverses — use $|x|$ in the bracket and fix direction by symmetry.",
+    "Arc and ring formulas take angles in radians: $E=\\frac{kQ}{a^2}\\cdot\\frac{\\sin(\\theta/2)}{(\\theta/2)}$ fails numerically if $\\theta$ is fed in degrees."
    ],
    "subject": "Physics",
    "topic": "Field of Continuous Distributions: Ring, Arc and Disc",
@@ -2096,6 +2143,11 @@
      "tex": "E_{\\perp} = \\frac{k\\lambda}{r}\\left[\\sin\\alpha + \\sin\\beta\\right]",
      "label": "Perpendicular field of a uniformly charged rod",
      "source": 2
+    },
+    {
+     "tex": "E_{\\parallel}=\\frac{k\\lambda}{r}\\left[\\cos\\alpha-\\cos\\beta\\right]",
+     "label": "Parallel field of a uniformly charged rod (signed angles)",
+     "source": 1
     }
    ],
    "symbols": [
@@ -2172,10 +2224,17 @@
      "pattern": "Field at the centroid of the triangle formed by three infinite line charges",
      "move": "Each line's field at the centroid works out proportional to the opposite side's direction; the three contributions sum to zero.",
      "page": 15
+    },
+    {
+     "pattern": "Field beside a semi-infinite or infinite rod, point above the end or beside the middle",
+     "move": "Read signed angles: semi-infinite with point above the end gives $E_\\perp=E_\\parallel=k\\lambda/r$ (field at $45^\\circ$ to the rod); infinite both ways gives $E_\\parallel=0$, $E_\\perp=2k\\lambda/r$.",
+     "page": 14
     }
    ],
    "remember": [
-    "For a rod, $\\alpha$ and $\\beta$ are signed angles — an end on the other side of the foot of the perpendicular takes a negative angle."
+    "For a rod, $\\alpha$ and $\\beta$ are signed angles — an end on the other side of the foot of the perpendicular takes a negative angle.",
+    "The equivalent arc has the same linear density $\\lambda$ as the rod, not the same total charge; its radius is the distance from the field point $P$, and it is centred at $P$.",
+    "For an infinite rod $E_\\perp=\\frac{2k\\lambda}{r}=\\frac{\\lambda}{2\\pi\\varepsilon_0 r}$ falls as $1/r$, not $1/r^2$ — line sources decay one power slower than point charges."
    ],
    "subject": "Physics",
    "topic": "Field of a Charged Rod and the Equivalent Arc",
@@ -2683,8 +2742,13 @@
      "source": 1
     },
     {
-     "tex": "F_N = k\\sigma\\Omega",
+     "tex": "E_N = k\\sigma\\Omega",
      "label": "Normal field of a uniformly charged lamina",
+     "source": 2
+    },
+    {
+     "tex": "\\Omega=2\\pi(1-\\cos\\theta)",
+     "label": "Solid angle of a spherical cap of semi-vertex angle theta",
      "source": 2
     }
    ],
@@ -2800,7 +2864,10 @@
     }
    ],
    "remember": [
-    "Two surfaces mounted on the same perimeter subtend the same solid angle — swap an awkward lamina for its flat lid before computing $\\Omega$."
+    "Two surfaces mounted on the same perimeter subtend the same solid angle — swap an awkward lamina for its flat lid before computing $\\Omega$.",
+    "$E_N=k\\sigma\\Omega$ gives only the normal component and only for uniform $\\sigma$; the parallel component needs symmetry or a separate argument, and non-uniform density breaks the shortcut.",
+    "Solid angle is signed by orientation: a lamina seen from its other side contributes with the opposite normal, so completing-geometry tricks must track which side the point sits on.",
+    "Hemisphere $\\sigma/4\\varepsilon_0$ versus infinite sheet $\\sigma/2\\varepsilon_0$: the factor two is the solid angle, $2\\pi$ steradians against the sheet's effective share — do not swap them."
    ],
    "subject": "Physics",
    "topic": "Laminae, Shells and the Solid Angle Shortcut",
@@ -3289,7 +3356,13 @@
      "url": "/pdfpage/40%20ELECTRIC%20FIELD%20NOTES%20T24J1-min.pdf/21.png"
     }
    ],
-   "formulas": [],
+   "formulas": [
+    {
+     "tex": "\\frac{dy}{dx}=\\frac{E_y}{E_x}",
+     "label": "Differential equation of a field line",
+     "source": 1
+    }
+   ],
    "symbols": [],
    "concepts": [
     {
@@ -3346,7 +3419,9 @@
     }
    ],
    "remember": [
-    "The integration gives a family, not one line — a field line is only pinned down after the constant is fixed by the point it must pass through."
+    "The integration gives a family, not one line — a field line is only pinned down after the constant is fixed by the point it must pass through.",
+    "Slope of a field line is $dy/dx=E_y/E_x$, not its reciprocal; swapping them gives the equipotential family instead.",
+    "Where $E_x=0$ the field line is vertical and $dy/dx$ blows up — switch to $dx/dy=E_x/E_y$ there instead of declaring no line exists."
    ],
    "subject": "Physics",
    "topic": "Equation of a Field Line",

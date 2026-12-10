@@ -68,23 +68,29 @@
    {
     "n": 11,
     "file": "39 HEAT TRANSFER NOTES T24J1-min.pdf",
+    "page": 29,
+    "url": "/pdfpage/39%20HEAT%20TRANSFER%20NOTES%20T24J1-min.pdf/29.png"
+   },
+   {
+    "n": 12,
+    "file": "39 HEAT TRANSFER NOTES T24J1-min.pdf",
     "page": 31,
     "url": "/pdfpage/39%20HEAT%20TRANSFER%20NOTES%20T24J1-min.pdf/31.png"
    },
    {
-    "n": 12,
+    "n": 13,
     "file": "39 HEAT TRANSFER NOTES T24J1-min.pdf",
     "page": 36,
     "url": "/pdfpage/39%20HEAT%20TRANSFER%20NOTES%20T24J1-min.pdf/36.png"
    },
    {
-    "n": 13,
+    "n": 14,
     "file": "39 HEAT TRANSFER NOTES T24J1-min.pdf",
     "page": 37,
     "url": "/pdfpage/39%20HEAT%20TRANSFER%20NOTES%20T24J1-min.pdf/37.png"
    },
    {
-    "n": 14,
+    "n": 15,
     "file": "39 HEAT TRANSFER NOTES T24J1-min.pdf",
     "page": 38,
     "url": "/pdfpage/39%20HEAT%20TRANSFER%20NOTES%20T24J1-min.pdf/38.png"
@@ -139,7 +145,7 @@
    {
     "tex": "T = T_\\infty + \\left(T_i - T_\\infty\\right)e^{-kt}",
     "label": "Newton's law of cooling, integrated form",
-    "source": 12
+    "source": 13
    }
   ],
   "symbols": [
@@ -196,6 +202,10 @@
    {
     "text": "Planck's radiation law gives the whole blackbody spectrum $I(\\lambda, T)$. Integrating it over all wavelengths yields Stefan's $T^4$ law; differentiating it yields Wien's law, $\\lambda_{max} T = b$ — the peak shifts to shorter wavelengths as the body gets hotter.",
     "source": 10
+   },
+   {
+    "text": "Radiation geometry is its own tool: solid angle, Lambert's $\\cos\\theta$, $E=\\pi I$ and view factors with $A_1f_{12}=A_2f_{21}$ decide where the $\\sigma T^4$ power actually goes; unpowered surfaces settle where received and emitted radiation balance.",
+    "source": 11
    }
   ],
   "core": [
@@ -254,6 +264,14 @@
      "peak shifts to shorter wavelengths"
     ],
     "page": 22
+   },
+   {
+    "text": "Radiation geometry is its own tool: solid angle, Lambert's $\\cos\\theta$, $E=\\pi I$ and view factors with $A_1f_{12}=A_2f_{21}$ decide where the $\\sigma T^4$ power actually goes; unpowered surfaces settle where received and emitted radiation balance.",
+    "marks": [
+     "Radiation geometry is its own tool",
+     "$A_1f_{12}=A_2f_{21}$"
+    ],
+    "page": 29
    }
   ],
   "callout": {
@@ -313,10 +331,10 @@
     "name": "The Three Modes and Fourier's Law of Conduction",
     "title": "Conduction, convection, radiation — and heat always flows downhill in T",
     "counts": {
-     "core": 5,
+     "core": 6,
      "formulas": 2,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 43
    },
@@ -326,8 +344,8 @@
     "counts": {
      "core": 6,
      "formulas": 3,
-     "patterns": 1,
-     "remember": 2
+     "patterns": 2,
+     "remember": 4
     },
     "pyqCount": 43
    },
@@ -335,10 +353,10 @@
     "name": "Thermal Resistance and Steady-State Conduction Circuits",
     "title": "Temperature is potential, heat rate is current, slabs are resistors",
     "counts": {
-     "core": 7,
+     "core": 8,
      "formulas": 4,
-     "patterns": 3,
-     "remember": 2
+     "patterns": 5,
+     "remember": 4
     },
     "pyqCount": 43
    },
@@ -347,9 +365,9 @@
     "title": "One curve per temperature — Planck's law contains Stefan and Wien",
     "counts": {
      "core": 6,
-     "formulas": 2,
-     "patterns": 1,
-     "remember": 1
+     "formulas": 3,
+     "patterns": 2,
+     "remember": 4
     },
     "pyqCount": 43
    },
@@ -357,10 +375,10 @@
     "name": "Geometry of Radiation: Solid Angle, Lambert's Law and View Factors",
     "title": "Where the radiation goes: cos θ, diffuse emitters and who sees whom",
     "counts": {
-     "core": 7,
-     "formulas": 2,
-     "patterns": 3,
-     "remember": 2
+     "core": 8,
+     "formulas": 4,
+     "patterns": 4,
+     "remember": 4
     },
     "pyqCount": 43
    },
@@ -369,9 +387,9 @@
     "title": "Exponential cooling, the average-form shortcut, and x ∝ √t ice",
     "counts": {
      "core": 5,
-     "formulas": 1,
+     "formulas": 2,
      "patterns": 3,
-     "remember": 2
+     "remember": 4
     },
     "pyqCount": 43
    }
@@ -401,6 +419,12 @@
      "file": "39 HEAT TRANSFER NOTES T24J1-min.pdf",
      "page": 3,
      "url": "/pdfpage/39%20HEAT%20TRANSFER%20NOTES%20T24J1-min.pdf/3.png"
+    },
+    {
+     "n": 4,
+     "file": "39 HEAT TRANSFER NOTES T24J1-min.pdf",
+     "page": 8,
+     "url": "/pdfpage/39%20HEAT%20TRANSFER%20NOTES%20T24J1-min.pdf/8.png"
     }
    ],
    "formulas": [
@@ -453,6 +477,10 @@
     {
      "text": "The physics of convection is quite complicated, but the observed rate is also proportional to the temperature difference from the surroundings and to the area of the cooling surface: $\\dot Q_{conv} = hA_s(T_s - T_\\infty)$ — Newton's law of cooling. The coefficient $h$ depends on surface geometry, the nature of the fluid flow, properties of the fluid and bulk fluid velocity, and is usually found experimentally.",
      "source": 3
+    },
+    {
+     "text": "Fourier's law generalises to three dimensions: heat rates along $x$, $y$, $z$ follow the temperature gradient in each direction, $\\dot Q_x=-kA_x\\,\\partial T/\\partial x$ and cyclically for an isotropic material; an anisotropic material can have a different $k$ along different directions.",
+     "source": 4
     }
    ],
    "core": [
@@ -511,6 +539,14 @@
        "page": 3
       }
      ]
+    },
+    {
+     "text": "Fourier's law generalises to three dimensions: heat rates along $x$, $y$, $z$ follow the temperature gradient in each direction, $\\dot Q_x=-kA_x\\,\\partial T/\\partial x$ and cyclically for an isotropic material; an anisotropic material can have a different $k$ along different directions.",
+     "marks": [
+      "generalises to three dimensions",
+      "different $k$ along different directions"
+     ],
+     "page": 8
     }
    ],
    "callout": {
@@ -525,10 +561,17 @@
      "pattern": "Heat conducted through a wall of given k, A and thickness with a temperature difference across it — rate, and energy lost in an hour",
      "move": "Use the slab form $\\dot Q = kA\\Delta T/L$; energy is rate × time — the notes' wall example gives 1.69 kW and about $1.69 \\times 10^4$ kWh over the stated period scaled accordingly.",
      "page": 2
+    },
+    {
+     "pattern": "Surface losing heat by convection, rate and temperatures given — find $h$",
+     "move": "Use $\\dot Q=hA_s(T_s-T_\\infty)$ and solve for $h$; this assumes all transfer is convection, so any radiation present makes the $h$ so found an overestimate.",
+     "page": 3
     }
    ],
    "remember": [
-    "The minus sign in Fourier's law is the physics: heat flows against the temperature gradient, from hot to cold."
+    "The minus sign in Fourier's law is the physics: heat flows against the temperature gradient, from hot to cold.",
+    "$h$ is not a material constant like $k$: it depends on surface geometry, fluid, flow nature and bulk velocity, and is usually found experimentally — never carry an $h$ value to a different flow setup.",
+    "Conduction moves energy with no bulk motion of material; the moment fluid itself carries the energy it is convection, with a different law and coefficient."
    ],
    "subject": "Physics",
    "topic": "The Three Modes and Fourier's Law of Conduction",
@@ -965,11 +1008,18 @@
      "pattern": "Person or object in a room with wall temperature different from air temperature — radiation loss, then convection loss with a breeze",
      "move": "Radiation: $\\epsilon\\sigma A(T_s^4 - T_{surr}^4)$ with the wall temperature as $T_{surr}$ and kelvin throughout. Convection: $hA(T_s - T_{air})$ with the air temperature — the two modes see different surroundings.",
      "page": 6
+    },
+    {
+     "pattern": "Two surfaces separated by an air gap, vacuum, or foam insulation — which modes carry the heat and how much",
+     "move": "Opaque solid between them: conduction only. Gas: conduction/convection plus radiation. Vacuum: radiation only. Add the surviving modes; a foam with slightly higher $k$ can still win by killing the radiation term.",
+     "page": 7
     }
    ],
    "remember": [
     "Always convert temperatures to kelvin before using any radiation formula — T⁴ taken in °C is meaningless.",
-    "Q̇_rad = εσA(T_s⁴ − T_surr⁴) assumes a flat or convex surface inside a much larger enclosure — a concave surface also radiates onto itself."
+    "Q̇_rad = εσA(T_s⁴ − T_surr⁴) assumes a flat or convex surface inside a much larger enclosure — a concave surface also radiates onto itself.",
+    "Kirchhoff's $\\epsilon=\\alpha$ holds at a given temperature and wavelength; treating it as one number for all wavelengths is the grey-body assumption, not the law itself.",
+    "Emitted power $\\epsilon\\sigma AT^4$ is not net loss: surroundings radiate back, and only the difference of fourth powers is the net exchange."
    ],
    "subject": "Physics",
    "topic": "Radiation Basics: Stefan–Boltzmann, Kirchhoff and Combined Transfer",
@@ -1282,6 +1332,18 @@
      "file": "39 HEAT TRANSFER NOTES T24J1-min.pdf",
      "page": 15,
      "url": "/pdfpage/39%20HEAT%20TRANSFER%20NOTES%20T24J1-min.pdf/15.png"
+    },
+    {
+     "n": 7,
+     "file": "39 HEAT TRANSFER NOTES T24J1-min.pdf",
+     "page": 17,
+     "url": "/pdfpage/39%20HEAT%20TRANSFER%20NOTES%20T24J1-min.pdf/17.png"
+    },
+    {
+     "n": 8,
+     "file": "39 HEAT TRANSFER NOTES T24J1-min.pdf",
+     "page": 18,
+     "url": "/pdfpage/39%20HEAT%20TRANSFER%20NOTES%20T24J1-min.pdf/18.png"
     }
    ],
    "formulas": [
@@ -1344,6 +1406,10 @@
     {
      "text": "With internal heat generation, steady state demands that the heat generated in any volume equals the heat escaping from its surface: for a sphere or cylinder generating heat uniformly, this balance applied to a core of radius $r$ gives the temperature profile — the centre runs hottest, and for the sphere the notes get $T(r) = T_0 + \\frac{W}{6k}(R^2 - r^2)$-type parabolas in terms of the generation rate $W$ per unit volume. Temperature-dependent conductivity $k(T)$ is handled the same way, keeping $k$ inside the temperature integral when integrating Fourier's law at constant $\\dot Q$.",
      "source": 6
+    },
+    {
+     "text": "Two bodies joined by a thermal resistance exchange heat until their temperature difference decays exponentially: $\\dot Q=(T_1-T_2)/R_T$ with $\\dot Q=C_2\\dot T_2=-C_1\\dot T_1$ gives $\\Delta T=\\Delta T_0 e^{-\\alpha t}$, $\\alpha=\\frac{1}{R_T}\\left(\\frac{1}{C_1}+\\frac{1}{C_2}\\right)$; energy conservation $C_1T_1+C_2T_2=\\text{const}$ then fixes the final common temperature.",
+     "source": 7
     }
    ],
    "core": [
@@ -1416,6 +1482,14 @@
       "heat generated in any volume equals the heat escaping"
      ],
      "page": 15
+    },
+    {
+     "text": "Two bodies joined by a thermal resistance exchange heat until their temperature difference decays exponentially: $\\dot Q=(T_1-T_2)/R_T$ with $\\dot Q=C_2\\dot T_2=-C_1\\dot T_1$ gives $\\Delta T=\\Delta T_0 e^{-\\alpha t}$, $\\alpha=\\frac{1}{R_T}\\left(\\frac{1}{C_1}+\\frac{1}{C_2}\\right)$; energy conservation $C_1T_1+C_2T_2=\\text{const}$ then fixes the final common temperature.",
+     "marks": [
+      "temperature difference decays exponentially",
+      "$\\Delta T=\\Delta T_0 e^{-\\alpha t}$"
+     ],
+     "page": 17
     }
    ],
    "callout": {
@@ -1440,11 +1514,23 @@
      "pattern": "Two blocks or rods side by side between the same hot and cold reservoirs, total current or its split asked",
      "move": "Parallel connection: same $\\Delta T$ across both, so the heat currents divide in the inverse ratio of resistances — for equal sizes, in the direct ratio of conductivities.",
      "page": 12
+    },
+    {
+     "pattern": "Sphere or cylinder generating heat uniformly inside, surface temperature fixed — temperature profile asked",
+     "move": "Balance generation inside radius $r$ against conduction out through that surface; integrating gives a parabola, centre hottest, e.g. for the sphere $T(r)=T_0+\\frac{W}{6k}(R^2-r^2)$ with $W$ the generation per unit volume.",
+     "page": 15
+    },
+    {
+     "pattern": "Conductivity given as a function of temperature, e.g. $k\\propto\\sqrt{T}$, between plates at fixed temperatures — profile asked",
+     "move": "Steady $\\dot Q$ is constant, so integrate $\\dot Q=-k(T)A\\,dT/dx$ keeping $k(T)$ inside; the profile comes out in powers of $T$, not linear in $x$.",
+     "page": 18
     }
    ],
    "remember": [
     "Inside a spherical shell the temperature varies hyperbolically, not linearly: at mid-thickness it lies closer to the outer surface's temperature, because the inner half has the larger resistance.",
-    "Steady state must be earned: before it is reached, part of the heat flow is busy changing internal energies, and the circuit equations do not yet apply."
+    "Steady state must be earned: before it is reached, part of the heat flow is busy changing internal energies, and the circuit equations do not yet apply.",
+    "Steady state with internal generation is not uniform temperature: generation in every volume must escape through its surface, so the centre runs hottest with a parabolic profile.",
+    "If $k$ depends on temperature, $R=L/kA$ with one $k$ value is wrong; keep $k(T)$ inside the temperature integral at constant $\\dot Q$."
    ],
    "subject": "Physics",
    "topic": "Thermal Resistance and Steady-State Conduction Circuits",
@@ -1757,6 +1843,11 @@
      "tex": "\\lambda_{max} T = b = 2.9\\ \\text{mm K}",
      "label": "Wien's displacement law",
      "source": 1
+    },
+    {
+     "tex": "I(\\lambda,T)\\propto \\frac{T}{\\lambda^4}",
+     "label": "Rayleigh–Jeans law (long wavelengths only)",
+     "source": 2
     }
    ],
    "symbols": [
@@ -1872,10 +1963,18 @@
      "pattern": "Colour of a star or a glowing coil at a given temperature — or temperature from the observed peak colour",
      "move": "Wien's law both ways: $\\lambda_{max} = b/T$ for the peak colour at given $T$, and $T = b/\\lambda_{max}$ to read a temperature off a spectrum.",
      "page": 19
+    },
+    {
+     "pattern": "Blackbody temperature changed by a factor — peak wavelength and total power asked",
+     "move": "Wien: $\\lambda_{max}$ scales as $1/T$. Stefan: total power (area under the spectrum) scales as $T^4$. Apply the two scalings separately; the peak shift and the power jump are different powers of the factor.",
+     "page": 19
     }
    ],
    "remember": [
-    "Cavity radiation depends only on the cavity's temperature, not on the wall material — that universality is exactly what made it the testing ground for Planck's law."
+    "Cavity radiation depends only on the cavity's temperature, not on the wall material — that universality is exactly what made it the testing ground for Planck's law.",
+    "$\\lambda_{max}$ is the peak of the per-unit-wavelength spectrum, not a mean wavelength; Wien's law locates the peak only.",
+    "Rayleigh–Jeans $I\\propto T/\\lambda^4$ is a long-wavelength limit of Planck's law — using it at short wavelengths is exactly the ultraviolet catastrophe.",
+    "A blackbody at room temperature still radiates strongly, just in the infrared; 'does not glow' never means 'does not radiate'."
    ],
    "subject": "Physics",
    "topic": "The Blackbody Spectrum: Wien, Rayleigh–Jeans and Planck",
@@ -2204,6 +2303,18 @@
     {
      "n": 9,
      "file": "39 HEAT TRANSFER NOTES T24J1-min.pdf",
+     "page": 32,
+     "url": "/pdfpage/39%20HEAT%20TRANSFER%20NOTES%20T24J1-min.pdf/32.png"
+    },
+    {
+     "n": 10,
+     "file": "39 HEAT TRANSFER NOTES T24J1-min.pdf",
+     "page": 39,
+     "url": "/pdfpage/39%20HEAT%20TRANSFER%20NOTES%20T24J1-min.pdf/39.png"
+    },
+    {
+     "n": 11,
+     "file": "39 HEAT TRANSFER NOTES T24J1-min.pdf",
      "page": 42,
      "url": "/pdfpage/39%20HEAT%20TRANSFER%20NOTES%20T24J1-min.pdf/42.png"
     }
@@ -2218,6 +2329,16 @@
      "tex": "A_1 f_{12} = A_2 f_{21}",
      "label": "View-factor reciprocity",
      "source": 6
+    },
+    {
+     "tex": "E=\\pi I",
+     "label": "Hemispherical emissive power of a diffuse emitter",
+     "source": 4
+    },
+    {
+     "tex": "\\sum_j f_{ij}=1",
+     "label": "View-factor summation rule",
+     "source": 6
     }
    ],
    "symbols": [
@@ -2228,6 +2349,10 @@
     {
      "symbol": "f_{12}",
      "meaning": "fraction of surface 1's emission intercepted by surface 2"
+    },
+    {
+     "symbol": "I",
+     "meaning": "directional intensity"
     }
    ],
    "concepts": [
@@ -2256,8 +2381,12 @@
      "source": 6
     },
     {
-     "text": "For an unpowered body in steady state, the power received through radiation must equal the power radiated out — this single balance, with view factors supplying the geometry, fixes the temperatures of unpowered plates, shells and shields throughout the notes' examples: a hemispherical shell over a base at $T_0$ settles at $T_0/3^{1/4}$, three parallel black plates with the left one held at $T_0$ settle at $T_B = T_0/3^{1/4}$ and $T_C = T_0/(3/2)^{1/4}$-type fractions, and $N$ identical radiation shields between two surfaces cut the exchange so the inner probe temperature follows $T_0 = T/(N+1)^{1/4}$.",
+     "text": "For an unpowered body in steady state, the power received through radiation must equal the power radiated out — this single balance, with view factors supplying the geometry, fixes the temperatures of unpowered plates, shells and shields throughout the examples: a hemispherical shell over a base at $T_0$ settles at $T_0/3^{1/4}$, three parallel black plates with the left one held at $T_0$ settle at $T_B=(2/3)^{1/4}T_0$ and $T_C=T_0/3^{1/4}$, and a self-heated probe wrapped in $N$ identical shields warms to $T_0=T(N+1)^{1/4}$ (equivalently, its heating power can be cut by the factor $N+1$ to hold the same temperature).",
      "source": 8
+    },
+    {
+     "text": "Radiation carries momentum: a blackbody patch emitting with directional intensity $I$ recoils with pressure $P_r=\\frac{2\\pi}{3}\\frac{I}{c}$, so $P_r/E_b=2/(3c)$ where $E_b=\\pi I$ is the emitted power per unit area — only the normal component of photon momentum survives, the sideways parts cancel by symmetry.",
+     "source": 10
     }
    ],
    "core": [
@@ -2325,11 +2454,20 @@
      ]
     },
     {
-     "text": "For an unpowered body in steady state, the power received through radiation must equal the power radiated out — this single balance, with view factors supplying the geometry, fixes the temperatures of unpowered plates, shells and shields throughout the notes' examples: a hemispherical shell over a base at $T_0$ settles at $T_0/3^{1/4}$, three parallel black plates with the left one held at $T_0$ settle at $T_B = T_0/3^{1/4}$ and $T_C = T_0/(3/2)^{1/4}$-type fractions, and $N$ identical radiation shields between two surfaces cut the exchange so the inner probe temperature follows $T_0 = T/(N+1)^{1/4}$.",
+     "text": "For an unpowered body in steady state, the power received through radiation must equal the power radiated out — this single balance, with view factors supplying the geometry, fixes the temperatures of unpowered plates, shells and shields throughout the examples: a hemispherical shell over a base at $T_0$ settles at $T_0/3^{1/4}$, three parallel black plates with the left one held at $T_0$ settle at $T_B=(2/3)^{1/4}T_0$ and $T_C=T_0/3^{1/4}$, and a self-heated probe wrapped in $N$ identical shields warms to $T_0=T(N+1)^{1/4}$ (equivalently, its heating power can be cut by the factor $N+1$ to hold the same temperature).",
      "marks": [
-      "unpowered body in steady state"
+      "power received through radiation must equal the power radiated out",
+      "$T_0=T(N+1)^{1/4}$"
      ],
      "page": 31
+    },
+    {
+     "text": "Radiation carries momentum: a blackbody patch emitting with directional intensity $I$ recoils with pressure $P_r=\\frac{2\\pi}{3}\\frac{I}{c}$, so $P_r/E_b=2/(3c)$ where $E_b=\\pi I$ is the emitted power per unit area — only the normal component of photon momentum survives, the sideways parts cancel by symmetry.",
+     "marks": [
+      "Radiation carries momentum",
+      "$P_r/E_b=2/(3c)$"
+     ],
+     "page": 39
     }
    ],
    "callout": {
@@ -2354,11 +2492,18 @@
      "pattern": "Estimate a planet's equilibrium temperature from the Sun's temperature and the orbital distance (solar constant given)",
      "move": "Energy conservation for the planet as a blackbody: power intercepted on its projected disc $\\pi R^2$ equals power re-radiated over its whole surface $4\\pi R^2$; the notes get $T_e = T_s\\sqrt{R_s/(2r)}$ in terms of the Sun's radius $R_s$ and distance $r$ — and a planet $n$ times closer runs $\\sqrt{n}$ times hotter (Mercury: $2 \\times 290\\ \\mathrm{K} = 580\\ \\mathrm{K}$).",
      "page": 42
+    },
+    {
+     "pattern": "Odd enclosure — inclined strips, tetrahedral tent with a missing wall, hemispheres — unpowered surface temperature asked",
+     "move": "Use symmetry plus the summation rule (and an imagined closing surface if needed) to get view factors, then set net radiation of the unpowered surface to zero and solve the $T^4$ balance.",
+     "page": 32
     }
    ],
    "remember": [
     "A diffuse emitter looks equally bright from all directions, but the power it sends towards you still falls as $\\cos\\theta$ — brightness and power are different statements.",
-    "Flat and convex surfaces cannot see themselves ($f_{ii} = 0$); only concave surfaces radiate partly onto themselves."
+    "Flat and convex surfaces cannot see themselves ($f_{ii} = 0$); only concave surfaces radiate partly onto themselves.",
+    "View factors are pure geometry: they do not depend on temperatures or emissivities, so compute them once from areas and angles before any $T^4$ balance.",
+    "$f_{12}\\ne f_{21}$ in general — reciprocity $A_1f_{12}=A_2f_{21}$ weights by area, and the smaller surface has the larger view factor to the bigger one."
    ],
    "subject": "Physics",
    "topic": "Geometry of Radiation: Solid Angle, Lambert's Law and View Factors",
@@ -2678,12 +2823,29 @@
      "tex": "T = T_\\infty + \\left(T_i - T_\\infty\\right)e^{-kt}",
      "label": "Newton's law of cooling, integrated form",
      "source": 2
+    },
+    {
+     "tex": "x^2=\\frac{2k|\\theta|}{\\rho L}\\,t",
+     "label": "Ice thickness versus time on a lake",
+     "source": 4
     }
    ],
    "symbols": [
     {
      "symbol": "k",
      "meaning": "constant fixed by surface geometry, mass and specific heat"
+    },
+    {
+     "symbol": "\\theta",
+     "meaning": "air temperature below zero"
+    },
+    {
+     "symbol": "\\rho",
+     "meaning": "density of ice"
+    },
+    {
+     "symbol": "L",
+     "meaning": "latent heat of fusion"
     }
    ],
    "concepts": [
@@ -2783,7 +2945,9 @@
    ],
    "remember": [
     "The Newton's-law form for radiation, Q̇ ∝ (T − T∞), holds only when ΔT/T∞ ≪ 1; the fourth-power dependence makes errors considerable otherwise.",
-    "Only a lagged bar keeps a constant dT/dx; an unlagged bar loses heat from its curved surface, so Q̇ and |dT/dx| both decrease along its length."
+    "Only a lagged bar keeps a constant dT/dx; an unlagged bar loses heat from its curved surface, so Q̇ and |dT/dx| both decrease along its length.",
+    "The average form of Newton's law is an approximation for hand calculation, not the exact exponential; wide temperature ranges need the logarithmic exact form.",
+    "In ice growth $\\theta$ is negative (sub-zero air): the driving difference is $0-\\theta=|\\theta|$, and $x\\propto\\sqrt{t}$ holds only while air temperature stays constant."
    ],
    "subject": "Physics",
    "topic": "Newton's Law of Cooling and Ice Growth",

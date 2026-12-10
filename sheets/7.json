@@ -74,17 +74,23 @@
    {
     "n": 12,
     "file": "7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf",
+    "page": 21,
+    "url": "/pdfpage/7%20KINEMATICS%20MOTION%20IN%202D%20NOTES%20T25J1-min.pdf/21.png"
+   },
+   {
+    "n": 13,
+    "file": "7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf",
     "page": 24,
     "url": "/pdfpage/7%20KINEMATICS%20MOTION%20IN%202D%20NOTES%20T25J1-min.pdf/24.png"
    },
    {
-    "n": 13,
+    "n": 14,
     "file": "7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf",
     "page": 25,
     "url": "/pdfpage/7%20KINEMATICS%20MOTION%20IN%202D%20NOTES%20T25J1-min.pdf/25.png"
    },
    {
-    "n": 14,
+    "n": 15,
     "file": "7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf",
     "page": 29,
     "url": "/pdfpage/7%20KINEMATICS%20MOTION%20IN%202D%20NOTES%20T25J1-min.pdf/29.png"
@@ -139,7 +145,7 @@
    {
     "tex": "\\vec{a} = \\left(\\ddot{r} - \\omega^2 r\\right)\\hat{r} + \\left(r\\alpha + 2\\omega\\dot{r}\\right)\\hat{\\theta}",
     "label": "Acceleration in polar coordinates",
-    "source": 14
+    "source": 15
    }
   ],
   "symbols": [],
@@ -162,6 +168,10 @@
    },
    {
     "text": "Gravity cancels between two projectiles, so their relative velocity is constant and each sees the other move in a straight line. In polar coordinates the unit vectors themselves rotate, $\\dot{\\hat{r}} = \\omega\\hat{\\theta}$ and $\\dot{\\hat{\\theta}} = -\\omega\\hat{r}$, which is what generates the $\\omega^2 r$ and $2\\omega\\dot{r}$ terms in acceleration.",
+    "source": 13
+   },
+   {
+    "text": "The safety envelope $y = \\frac{u^2}{2g} - \\frac{gx^2}{2u^2}$ is the outer boundary of every point reachable at speed $u$: a point on it is the maximum achievable height for that $x$, and a point outside it cannot be hit at any launch angle.",
     "source": 12
    }
   ],
@@ -213,6 +223,15 @@
      "unit vectors themselves rotate"
     ],
     "page": 24
+   },
+   {
+    "text": "The safety envelope $y = \\frac{u^2}{2g} - \\frac{gx^2}{2u^2}$ is the outer boundary of every point reachable at speed $u$: a point on it is the maximum achievable height for that $x$, and a point outside it cannot be hit at any launch angle.",
+    "marks": [
+     "safety envelope",
+     "maximum achievable height",
+     "cannot be hit at any launch angle"
+    ],
+    "page": 21
    }
   ],
   "callout": {
@@ -261,7 +280,7 @@
    "Projection down the incline needs no new derivation — substitute $\\beta \\to -\\beta$ in every up-the-incline formula.",
    "In polar coordinates $\\hat{\\theta}$ is perpendicular to $\\vec{r}$, not the tangent to the path; take $\\theta$ positive anticlockwise only, or use the vector formulas.",
    "For maximum range on an incline, the landing velocity is perpendicular to the launching velocity.",
-   "Velocity at the highest point is $u\\cos\\theta$, not zero: the kinetic energy there is $K\\cos^2\\theta$ of the launch value — the notes use exactly this $\\frac{1}{2}m(u\\cos\\theta)^2$ term in the energy-conservation step on page 15."
+   "Velocity at the highest point is $u\\cos\\theta$, not zero: the kinetic energy there is $K\\cos^2\\theta$ of the launch value $K$."
   ],
   "subject": "Physics",
   "topic": "Curvilinear and Projectile Motion",
@@ -274,10 +293,10 @@
     "name": "Motion in a Plane: Components of Velocity and Acceleration",
     "title": "Run the 1D motion independently along each axis",
     "counts": {
-     "core": 4,
-     "formulas": 1,
+     "core": 6,
+     "formulas": 2,
      "patterns": 2,
-     "remember": 1
+     "remember": 3
     },
     "pyqCount": 1
    },
@@ -285,10 +304,10 @@
     "name": "Tangential and Normal Acceleration, Radius of Curvature",
     "title": "Split acceleration along the velocity and across it",
     "counts": {
-     "core": 4,
-     "formulas": 2,
-     "patterns": 1,
-     "remember": 2
+     "core": 5,
+     "formulas": 3,
+     "patterns": 2,
+     "remember": 4
     },
     "pyqCount": 0
    },
@@ -296,10 +315,10 @@
     "name": "Projectile Motion: Ground to Ground",
     "title": "Horizontal motion never changes; vertical motion is uniformly accelerated",
     "counts": {
-     "core": 6,
-     "formulas": 4,
-     "patterns": 2,
-     "remember": 2
+     "core": 7,
+     "formulas": 6,
+     "patterns": 3,
+     "remember": 4
     },
     "pyqCount": 58
    },
@@ -307,10 +326,10 @@
     "name": "Projectile Motion on an Incline, Minimum Speed and the Safety Envelope",
     "title": "Rotate the axes to the plane, and the flat-ground results return",
     "counts": {
-     "core": 5,
-     "formulas": 2,
-     "patterns": 2,
-     "remember": 2
+     "core": 7,
+     "formulas": 5,
+     "patterns": 3,
+     "remember": 4
     },
     "pyqCount": 58
    },
@@ -318,10 +337,10 @@
     "name": "One Projectile Seen From Another",
     "title": "Gravity cancels, so the other projectile moves in a straight line",
     "counts": {
-     "core": 4,
-     "formulas": 0,
-     "patterns": 1,
-     "remember": 1
+     "core": 6,
+     "formulas": 1,
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 17
    },
@@ -329,10 +348,10 @@
     "name": "Motion in Polar Coordinates",
     "title": "The unit vectors rotate, and that rotation creates extra acceleration terms",
     "counts": {
-     "core": 4,
-     "formulas": 1,
-     "patterns": 0,
-     "remember": 1
+     "core": 6,
+     "formulas": 2,
+     "patterns": 1,
+     "remember": 3
     },
     "pyqCount": 0
    }
@@ -369,6 +388,11 @@
      "tex": "\\vec{v} = \\frac{dx}{dt}\\hat{i} + \\frac{dy}{dt}\\hat{j} + \\frac{dz}{dt}\\hat{k} = \\frac{d\\vec{r}}{dt}",
      "label": "Instantaneous velocity in components",
      "source": 1
+    },
+    {
+     "tex": "\\vec{a} = \\frac{d^2x}{dt^2}\\hat{i} + \\frac{d^2y}{dt^2}\\hat{j} + \\frac{d^2z}{dt^2}\\hat{k}",
+     "label": "Acceleration in components",
+     "source": 1
     }
    ],
    "symbols": [],
@@ -386,8 +410,16 @@
      "source": 3
     },
     {
-     "text": "The angle between velocity and acceleration is settled by their dot product: where $\\vec{v} \\cdot \\vec{a} = 0$ the two are perpendicular, which for the circular-type examples in the notes is true at every instant.",
+     "text": "The angle between velocity and acceleration is settled by their dot product: where $\\vec{v} \\cdot \\vec{a} = 0$ the two are perpendicular, which for circular-type motion is true at every instant.",
      "source": 3
+    },
+    {
+     "text": "Average velocity is displacement over the whole interval, $\\vec{v}_{av} = \\Delta\\vec{r}/\\Delta t$, and instantaneous velocity is that average shrunk to an infinitesimal interval; the same limit step turns average acceleration $\\Delta\\vec{v}/\\Delta t$ into $\\vec{a} = d\\vec{v}/dt$.",
+     "source": 1
+    },
+    {
+     "text": "Eliminating $t$ between $x(t)$ and $y(t)$ gives the trajectory — the shape of the path — but it throws away when the particle is at each point, so keep the time equations whenever speed, arrival time or distance travelled is asked.",
+     "source": 2
     }
    ],
    "core": [
@@ -432,12 +464,30 @@
      "page": 3
     },
     {
-     "text": "The angle between velocity and acceleration is settled by their dot product: where $\\vec{v} \\cdot \\vec{a} = 0$ the two are perpendicular, which for the circular-type examples in the notes is true at every instant.",
+     "text": "The angle between velocity and acceleration is settled by their dot product: where $\\vec{v} \\cdot \\vec{a} = 0$ the two are perpendicular, which for circular-type motion is true at every instant.",
      "marks": [
       "dot product",
       "perpendicular"
      ],
      "page": 3
+    },
+    {
+     "text": "Average velocity is displacement over the whole interval, $\\vec{v}_{av} = \\Delta\\vec{r}/\\Delta t$, and instantaneous velocity is that average shrunk to an infinitesimal interval; the same limit step turns average acceleration $\\Delta\\vec{v}/\\Delta t$ into $\\vec{a} = d\\vec{v}/dt$.",
+     "marks": [
+      "Average velocity",
+      "infinitesimal interval",
+      "$\\vec{a} = d\\vec{v}/dt$"
+     ],
+     "page": 1
+    },
+    {
+     "text": "Eliminating $t$ between $x(t)$ and $y(t)$ gives the trajectory — the shape of the path — but it throws away when the particle is at each point, so keep the time equations whenever speed, arrival time or distance travelled is asked.",
+     "marks": [
+      "Eliminating $t$",
+      "shape of the path",
+      "throws away when"
+     ],
+     "page": 2
     }
    ],
    "callout": null,
@@ -454,7 +504,9 @@
     }
    ],
    "remember": [
-    "Velocity is along the tangent to the path, but acceleration in general is not — it points wherever the change of the velocity vector points."
+    "Velocity is along the tangent to the path, but acceleration in general is not — it points wherever the change of the velocity vector points.",
+    "Constant speed does not mean zero acceleration: the velocity vector can keep turning at fixed magnitude, with $\\vec{v} \\cdot \\vec{a} = 0$ at every instant (p. 3).",
+    "Displacement is the change of position vector, not the length of the path; average velocity uses displacement, so a closed trip can have zero average velocity with non-zero speed throughout (p. 1)."
    ],
    "subject": "Physics",
    "topic": "Motion in a Plane: Components of Velocity and Acceleration",
@@ -515,6 +567,11 @@
      "tex": "R = \\frac{v^2}{a_n}",
      "label": "Radius of curvature from normal acceleration",
      "source": 2
+    },
+    {
+     "tex": "a = \\sqrt{a_t^2 + a_n^2}",
+     "label": "Total acceleration from its tangential and normal parts",
+     "source": 3
     }
    ],
    "symbols": [],
@@ -534,6 +591,10 @@
     {
      "text": "Radius of curvature is purely a shape property of the curve — it does not depend on the speed of travel, so a constant speed may be assumed to find it, for example when computing the radius of curvature of a projectile's path at a general point.",
      "source": 4
+    },
+    {
+     "text": "With $\\hat{t}$ the unit vector along the tangent, the tangential part is the projection $a_t = \\vec{a} \\cdot \\hat{t}$ and the normal part follows from $a_n = \\sqrt{a^2 - a_t^2}$; if the speed is constant then $a_t = 0$ and the whole acceleration is normal to the curve, pointing towards the centre of curvature.",
+     "source": 2
     }
    ],
    "core": [
@@ -584,6 +645,15 @@
       "does not depend on the speed"
      ],
      "page": 11
+    },
+    {
+     "text": "With $\\hat{t}$ the unit vector along the tangent, the tangential part is the projection $a_t = \\vec{a} \\cdot \\hat{t}$ and the normal part follows from $a_n = \\sqrt{a^2 - a_t^2}$; if the speed is constant then $a_t = 0$ and the whole acceleration is normal to the curve, pointing towards the centre of curvature.",
+     "marks": [
+      "$a_t = \\vec{a} \\cdot \\hat{t}$",
+      "whole acceleration is normal",
+      "centre of curvature"
+     ],
+     "page": 7
     }
    ],
    "callout": null,
@@ -592,11 +662,18 @@
      "pattern": "$w_\\tau = a$ and $w_n = bt^4$ given, particle starting from rest; find $R$ and total acceleration versus distance covered $l$",
      "move": "Use $w_\\tau = v\\,dv/dl$ to get $v^2 = 2al$ and $v = at$ to rewrite $w_n$ in terms of $l$; then $R = v^2/w_n$ and $w = \\sqrt{w_n^2 + w_\\tau^2}$.",
      "page": 8
+    },
+    {
+     "pattern": "Tangential acceleration given as a function of position along the path, $a_t = v\\,dv/dl$, with speed at one point known; find speed elsewhere",
+     "move": "Integrate $v\\,dv = a_t\\,dl$ between the two points — do not use $a_t = dv/dt$ when the data is given against distance $l$, not time.",
+     "page": 6
     }
    ],
    "remember": [
     "Radius of curvature is purely a shape property of the curve — it does not depend on the speed of travel, so a constant speed may be assumed to find it.",
-    "Sign of $a_t$ is read off the angle between $\\vec{a}$ and $\\vec{v}$: acute means speed increasing, obtuse means speed decreasing."
+    "Sign of $a_t$ is read off the angle between $\\vec{a}$ and $\\vec{v}$: acute means speed increasing, obtuse means speed decreasing.",
+    "$a_n = v^2/R$ is zero on a straight stretch ($R \\to \\infty$) even at high speed, and $a_t$ is zero at constant speed even on a sharp curve — the two parts fail independently (pp. 6–7).",
+    "Total acceleration is $\\sqrt{a_t^2 + a_n^2}$, never $a_t + a_n$: the parts are perpendicular, so adding them as scalars overstates $|\\vec{a}|$ (p. 8)."
    ],
    "subject": "Physics",
    "topic": "Tangential and Normal Acceleration, Radius of Curvature",
@@ -630,8 +707,20 @@
     {
      "n": 3,
      "file": "7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf",
+     "page": 11,
+     "url": "/pdfpage/7%20KINEMATICS%20MOTION%20IN%202D%20NOTES%20T25J1-min.pdf/11.png"
+    },
+    {
+     "n": 4,
+     "file": "7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf",
      "page": 12,
      "url": "/pdfpage/7%20KINEMATICS%20MOTION%20IN%202D%20NOTES%20T25J1-min.pdf/12.png"
+    },
+    {
+     "n": 5,
+     "file": "7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf",
+     "page": 14,
+     "url": "/pdfpage/7%20KINEMATICS%20MOTION%20IN%202D%20NOTES%20T25J1-min.pdf/14.png"
     }
    ],
    "formulas": [
@@ -654,6 +743,16 @@
      "tex": "y = x\\tan\\theta\\left[1 - \\frac{x}{R}\\right]",
      "label": "Trajectory equation, range form",
      "source": 2
+    },
+    {
+     "tex": "v = \\frac{u\\cos\\theta}{\\cos\\phi}",
+     "label": "Speed at flying angle phi, from constant horizontal component",
+     "source": 2
+    },
+    {
+     "tex": "R_{curv} = \\frac{u^2\\cos^2\\theta}{g\\cos^3\\phi}",
+     "label": "Radius of curvature of the trajectory at flying angle phi",
+     "source": 3
     }
    ],
    "symbols": [],
@@ -675,11 +774,15 @@
      "source": 2
     },
     {
-     "text": "For complementary launch angles at the same speed, the heights add cleanly because $\\sin^2\\theta + \\cos^2\\theta = 1$: the notes obtain $u = \\sqrt{2g(H_1+H_2)}$ and $R = 4\\sqrt{H_1H_2}$, and from the two flight times $\\tan\\theta = T_1/T_2$ and $R = \\frac{1}{2}gT_1T_2$.",
-     "source": 3
+     "text": "For complementary launch angles at the same speed, the heights add cleanly because $\\sin^2\\theta + \\cos^2\\theta = 1$: this gives $u = \\sqrt{2g(H_1+H_2)}$ and $R = 4\\sqrt{H_1H_2}$, and from the two flight times $\\tan\\theta = T_1/T_2$ and $R = \\frac{1}{2}gT_1T_2$.",
+     "source": 4
     },
     {
      "text": "The horizontal distance between the two points where the projectile is at a height $\\eta H$ comes from treating the range form as a quadratic in $x$: the difference of its roots is $\\Delta x = R\\sqrt{1-\\eta}$, and the time between the points is $T\\sqrt{1-\\eta}$.",
+     "source": 4
+    },
+    {
+     "text": "At a general flying angle $\\phi$ the horizontal component fixes the speed, $u\\cos\\theta = v\\cos\\phi$, so $v = u\\cos\\theta/\\cos\\phi$; the normal acceleration there is $a_n = g\\cos\\phi$, giving radius of curvature $R = \\frac{u^2\\cos^2\\theta}{g\\cos^3\\phi}$, smallest at the highest point ($\\phi = 0$) and largest at launch and landing for ground-to-ground flight.",
      "source": 3
     }
    ],
@@ -717,7 +820,7 @@
      "page": 10
     },
     {
-     "text": "For complementary launch angles at the same speed, the heights add cleanly because $\\sin^2\\theta + \\cos^2\\theta = 1$: the notes obtain $u = \\sqrt{2g(H_1+H_2)}$ and $R = 4\\sqrt{H_1H_2}$, and from the two flight times $\\tan\\theta = T_1/T_2$ and $R = \\frac{1}{2}gT_1T_2$.",
+     "text": "For complementary launch angles at the same speed, the heights add cleanly because $\\sin^2\\theta + \\cos^2\\theta = 1$: this gives $u = \\sqrt{2g(H_1+H_2)}$ and $R = 4\\sqrt{H_1H_2}$, and from the two flight times $\\tan\\theta = T_1/T_2$ and $R = \\frac{1}{2}gT_1T_2$.",
      "marks": [
       "complementary launch angles",
       "heights add cleanly"
@@ -731,6 +834,15 @@
       "difference of its roots"
      ],
      "page": 12
+    },
+    {
+     "text": "At a general flying angle $\\phi$ the horizontal component fixes the speed, $u\\cos\\theta = v\\cos\\phi$, so $v = u\\cos\\theta/\\cos\\phi$; the normal acceleration there is $a_n = g\\cos\\phi$, giving radius of curvature $R = \\frac{u^2\\cos^2\\theta}{g\\cos^3\\phi}$, smallest at the highest point ($\\phi = 0$) and largest at launch and landing for ground-to-ground flight.",
+     "marks": [
+      "$v = u\\cos\\theta/\\cos\\phi$",
+      "$a_n = g\\cos\\phi$",
+      "smallest at the highest point"
+     ],
+     "page": 11
     }
    ],
    "callout": null,
@@ -744,11 +856,18 @@
      "pattern": "Data given for complementary launch angles: heights $H_1, H_2$ or flight times $T_1, T_2$ at the same speed",
      "move": "Add the heights using $\\sin^2\\theta + \\cos^2\\theta = 1$: $u = \\sqrt{2g(H_1 + H_2)}$ and $R = 4\\sqrt{H_1 H_2}$; from the times, $\\tan\\theta = T_1/T_2$ and $R = \\tfrac{1}{2}gT_1T_2$.",
      "page": 12
+    },
+    {
+     "pattern": "Projectile just grazes the corners of a figure (triangle, hexagon) or crosses two horizontal levels at stated times",
+     "move": "Use symmetry about the highest point and the fact that horizontal distance is proportional to time ($u\\cos\\theta$ constant); vertical drops from the top are $\\frac{1}{2}gt^2$ measured from the top, not from launch.",
+     "page": 14
     }
    ],
    "remember": [
     "Velocity at the highest point is $u\\cos\\theta$, not zero: the kinetic energy there is $\\cos^2\\theta$ of the launch value.",
-    "The trajectory equation and its range form stay true below ground level; do not discard them for targets below launch."
+    "The trajectory equation and its range form stay true below ground level; do not discard them for targets below launch.",
+    "$\\theta = 45^\\circ$ maximises range only for landing at the launch level; from a tower or onto a raised point the best angle shifts away from $45^\\circ$ (pp. 10, 22).",
+    "Complementary angles give the same range but different heights and flight times — equal $R$ does not mean equal $H$ or $T$; the steeper launch flies higher and longer (pp. 10, 12)."
    ],
    "subject": "Physics",
    "topic": "Projectile Motion: Ground to Ground",
@@ -1139,6 +1258,12 @@
      "file": "7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf",
      "page": 20,
      "url": "/pdfpage/7%20KINEMATICS%20MOTION%20IN%202D%20NOTES%20T25J1-min.pdf/20.png"
+    },
+    {
+     "n": 5,
+     "file": "7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf",
+     "page": 21,
+     "url": "/pdfpage/7%20KINEMATICS%20MOTION%20IN%202D%20NOTES%20T25J1-min.pdf/21.png"
     }
    ],
    "formulas": [
@@ -1151,6 +1276,21 @@
      "tex": "u_{min} = \\sqrt{g(R + h)}",
      "label": "Minimum speed to hit a point at distance R, height h",
      "source": 3
+    },
+    {
+     "tex": "T = \\frac{2u\\sin(\\theta-\\beta)}{g\\cos\\beta}",
+     "label": "Time of flight on an incline, theta from horizontal",
+     "source": 1
+    },
+    {
+     "tex": "R_{max} = \\frac{u^2}{g(1+\\sin\\beta)},\\quad \\theta = 45^\\circ + \\frac{\\beta}{2}",
+     "label": "Maximum range up an incline and its launch angle",
+     "source": 2
+    },
+    {
+     "tex": "y = \\frac{u^2}{2g} - \\frac{gx^2}{2u^2}",
+     "label": "Safety envelope (safety parabola) for launch speed u",
+     "source": 5
     }
    ],
    "symbols": [],
@@ -1168,12 +1308,20 @@
      "source": 2
     },
     {
-     "text": "The minimum speed to hit a given point is $u_{min} = \\sqrt{g(R + h)}$, where $R$ is the target's distance and $h$ its height above launch, negative if the point lies below; the notes reach it by imagining an incline from the launch point to the target.",
+     "text": "The minimum speed to hit a given point is $u_{min} = \\sqrt{g(R + h)}$, where $R$ is the target's distance and $h$ its height above launch, negative if the point lies below; it is reached by imagining an incline from the launch point to the target.",
      "source": 3
     },
     {
      "text": "The safety envelope is the boundary of the region a projectile of given speed can reach at all: points outside it cannot be hit at any launch angle, which is exactly the condition behind the minimum-speed result.",
      "source": 4
+    },
+    {
+     "text": "On the incline the launch angle $\\theta$ is still measured from the horizontal, so the angle with the plane is $\\theta - \\beta$ and the time of flight is $T = \\frac{2u\\sin(\\theta-\\beta)}{g\\cos\\beta}$; maximum range up the plane is $R_{max} = \\frac{u^2}{g(1+\\sin\\beta)}$ at $\\theta = 45^\\circ + \\beta/2$, and the same range occurs at $\\theta$ and at $90^\\circ + \\beta - \\theta$.",
+     "source": 2
+    },
+    {
+     "text": "The safety envelope $y = \\frac{u^2}{2g} - \\frac{gx^2}{2u^2}$ comes from reading a point $(x, y)$ on it as the maximum achievable height at that $x$ — equivalently, the speed $u$ is the minimum speed that can reach that point at all.",
+     "source": 5
     }
    ],
    "core": [
@@ -1210,7 +1358,7 @@
      ]
     },
     {
-     "text": "The minimum speed to hit a given point is $u_{min} = \\sqrt{g(R + h)}$, where $R$ is the target's distance and $h$ its height above launch, negative if the point lies below; the notes reach it by imagining an incline from the launch point to the target.",
+     "text": "The minimum speed to hit a given point is $u_{min} = \\sqrt{g(R + h)}$, where $R$ is the target's distance and $h$ its height above launch, negative if the point lies below; it is reached by imagining an incline from the launch point to the target.",
      "marks": [
       "minimum speed to hit a given point",
       "imagining an incline"
@@ -1232,6 +1380,24 @@
       "cannot be hit at any launch angle"
      ],
      "page": 20
+    },
+    {
+     "text": "On the incline the launch angle $\\theta$ is still measured from the horizontal, so the angle with the plane is $\\theta - \\beta$ and the time of flight is $T = \\frac{2u\\sin(\\theta-\\beta)}{g\\cos\\beta}$; maximum range up the plane is $R_{max} = \\frac{u^2}{g(1+\\sin\\beta)}$ at $\\theta = 45^\\circ + \\beta/2$, and the same range occurs at $\\theta$ and at $90^\\circ + \\beta - \\theta$.",
+     "marks": [
+      "angle with the plane is $\\theta - \\beta$",
+      "$R_{max} = \\frac{u^2}{g(1+\\sin\\beta)}$",
+      "same range occurs"
+     ],
+     "page": 18
+    },
+    {
+     "text": "The safety envelope $y = \\frac{u^2}{2g} - \\frac{gx^2}{2u^2}$ comes from reading a point $(x, y)$ on it as the maximum achievable height at that $x$ — equivalently, the speed $u$ is the minimum speed that can reach that point at all.",
+     "marks": [
+      "safety envelope",
+      "maximum achievable height",
+      "minimum speed"
+     ],
+     "page": 21
     }
    ],
    "callout": {
@@ -1251,11 +1417,18 @@
      "pattern": "Minimum launch speed that can reach a stated target point",
      "move": "Use $u_{min} = \\sqrt{g(R+h)}$ with $h$ signed — negative when the point lies below launch, while $R$ is always positive.",
      "page": 19
+    },
+    {
+     "pattern": "Shots at fixed speed $u$ fired towards a wall at distance $x_0$; maximum height reachable on the wall",
+     "move": "Imagine the incline from launch to that highest point: $u$ is then the minimum speed to reach it, so $u^2 = g(\\sqrt{x_0^2 + y_m^2} + y_m)$; solve for $y_m$ instead of optimising over angle.",
+     "page": 20
     }
    ],
    "remember": [
     "Projection down the incline needs no new derivation — substitute $\\beta \\to -\\beta$ in every up-the-incline formula.",
-    "In $u_{min} = \\sqrt{g(R+h)}$, $h$ is negative below launch but $R$ is always positive."
+    "In $u_{min} = \\sqrt{g(R+h)}$, $h$ is negative below launch but $R$ is always positive.",
+    "Do not measure $\\theta$ from the incline in these formulas: $\\theta$ is from the horizontal, and it is $\\theta - \\beta$ that plays the role of the flat-ground launch angle (p. 17).",
+    "Down the incline the equal-range pair and best angle flip sign with $\\beta$: $R_{max} = u^2/[g(1-\\sin\\beta)]$ at $\\theta = 45^\\circ - \\beta/2$, larger than the up-the-plane value (p. 21)."
    ],
    "subject": "Physics",
    "topic": "Projectile Motion on an Incline, Minimum Speed and the Safety Envelope",
@@ -1640,9 +1813,21 @@
      "file": "7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf",
      "page": 25,
      "url": "/pdfpage/7%20KINEMATICS%20MOTION%20IN%202D%20NOTES%20T25J1-min.pdf/25.png"
+    },
+    {
+     "n": 4,
+     "file": "7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf",
+     "page": 26,
+     "url": "/pdfpage/7%20KINEMATICS%20MOTION%20IN%202D%20NOTES%20T25J1-min.pdf/26.png"
     }
    ],
-   "formulas": [],
+   "formulas": [
+    {
+     "tex": "\\vec{v}_{BA} = (u_B\\cos\\theta_B - u_A\\cos\\theta_A)\\hat{i} + (u_B\\sin\\theta_B - u_A\\sin\\theta_A)\\hat{j}",
+     "label": "Constant relative velocity of two projectiles",
+     "source": 2
+    }
+   ],
    "symbols": [],
    "concepts": [
     {
@@ -1660,6 +1845,14 @@
     {
      "text": "When the two bodies are projected simultaneously from the same point, their positions differ only through their launch velocities: the $-\\frac{1}{2}gt^2$ term is common to both position equations, so the relative position is simply the difference of the two launch motions, growing linearly with time.",
      "source": 1
+    },
+    {
+     "text": "Special directions are read off the components: equal vertical launch components make the other projectile appear to move horizontally, and equal horizontal components make it appear to move vertically.",
+     "source": 2
+    },
+    {
+     "text": "Different launch points change only the starting offset: the relative position gains the initial relative position, but the relative velocity expression is unchanged, and for collision that relative velocity must point exactly opposite the initial relative position — a head-on approach in the other projectile's frame.",
+     "source": 2
     }
    ],
    "core": [
@@ -1694,6 +1887,24 @@
       "relative position is simply"
      ],
      "page": 23
+    },
+    {
+     "text": "Special directions are read off the components: equal vertical launch components make the other projectile appear to move horizontally, and equal horizontal components make it appear to move vertically.",
+     "marks": [
+      "equal vertical launch components",
+      "appear to move horizontally",
+      "appear to move vertically"
+     ],
+     "page": 24
+    },
+    {
+     "text": "Different launch points change only the starting offset: the relative position gains the initial relative position, but the relative velocity expression is unchanged, and for collision that relative velocity must point exactly opposite the initial relative position — a head-on approach in the other projectile's frame.",
+     "marks": [
+      "starting offset",
+      "relative velocity expression is unchanged",
+      "exactly opposite"
+     ],
+     "page": 24
     }
    ],
    "callout": null,
@@ -1702,10 +1913,17 @@
      "pattern": "Two projectiles launched simultaneously: will they collide, or what is their minimum separation?",
      "move": "Shift to one projectile's frame, where the other moves in a straight line at constant relative velocity; collision needs that velocity aimed exactly along the initial relative position, and minimum separation is the perpendicular distance in that frame.",
      "page": 25
+    },
+    {
+     "pattern": "Two projectiles must meet after a stated time, or one must hit the other launched from a different point",
+     "move": "Set the relative velocity along the line joining the launch points (collision direction first), then use equal coordinates at the stated instant to fix the unknown speed or angle.",
+     "page": 26
     }
    ],
    "remember": [
-    "Relative motion of two projectiles is never a parabola — in either projectile's frame the other travels straight, because both share the same $\\vec{g}$."
+    "Relative motion of two projectiles is never a parabola — in either projectile's frame the other travels straight, because both share the same $\\vec{g}$.",
+    "Aimed along the joining line is not enough — the relative velocity must point towards the other projectile, opposite the initial relative position, or they separate instead of colliding (p. 24).",
+    "Gravity cancels only while both are in free flight; once one lands or is stopped, the straight-line relative motion ends (pp. 23–24)."
    ],
    "subject": "Physics",
    "topic": "One Projectile Seen From Another",
@@ -1844,6 +2062,12 @@
      "file": "7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf",
      "page": 29,
      "url": "/pdfpage/7%20KINEMATICS%20MOTION%20IN%202D%20NOTES%20T25J1-min.pdf/29.png"
+    },
+    {
+     "n": 4,
+     "file": "7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf",
+     "page": 30,
+     "url": "/pdfpage/7%20KINEMATICS%20MOTION%20IN%202D%20NOTES%20T25J1-min.pdf/30.png"
     }
    ],
    "formulas": [
@@ -1851,6 +2075,11 @@
      "tex": "\\vec{a} = \\left(\\ddot{r} - \\omega^2 r\\right)\\hat{r} + \\left(r\\alpha + 2\\omega\\dot{r}\\right)\\hat{\\theta}",
      "label": "Acceleration in polar coordinates",
      "source": 3
+    },
+    {
+     "tex": "\\vec{v} = \\dot{r}\\hat{r} + r\\omega\\hat{\\theta}",
+     "label": "Velocity in polar coordinates: radial plus transverse",
+     "source": 2
     }
    ],
    "symbols": [],
@@ -1870,6 +2099,14 @@
     {
      "text": "Velocity in polar coordinates splits the same way: $\\dot{r}$ represents the radial component of velocity and $r\\omega$ the tangential component, and the vector formula works irrespective of whether the particle is rotating clockwise or anticlockwise, because $\\vec{\\omega}$ itself changes direction with the sense of rotation.",
      "source": 2
+    },
+    {
+     "text": "The transverse acceleration $r\\alpha + 2\\omega\\dot{r}$ has two separate sources: $r\\alpha$ from the rate of rotation changing, and the Coriolis term $2\\omega\\dot{r}$ from moving radially while the frame turns; at constant radius it reduces to $r\\alpha$ tangentially and $-\\omega^2 r$ radially, the centripetal part.",
+     "source": 3
+    },
+    {
+     "text": "Angular velocity and angular acceleration need not point the same way: speeding rotation up puts $\\vec{\\alpha}$ along $\\vec{\\omega}$, slowing it down puts $\\vec{\\alpha}$ opposite $\\vec{\\omega}$, with $\\theta$ positive anticlockwise giving $\\vec{\\omega}$ out of the page.",
+     "source": 3
     }
    ],
    "core": [
@@ -1904,12 +2141,38 @@
       "irrespective of whether"
      ],
      "page": 28
+    },
+    {
+     "text": "The transverse acceleration $r\\alpha + 2\\omega\\dot{r}$ has two separate sources: $r\\alpha$ from the rate of rotation changing, and the Coriolis term $2\\omega\\dot{r}$ from moving radially while the frame turns; at constant radius it reduces to $r\\alpha$ tangentially and $-\\omega^2 r$ radially, the centripetal part.",
+     "marks": [
+      "two separate sources",
+      "Coriolis term $2\\omega\\dot{r}$",
+      "centripetal part"
+     ],
+     "page": 29
+    },
+    {
+     "text": "Angular velocity and angular acceleration need not point the same way: speeding rotation up puts $\\vec{\\alpha}$ along $\\vec{\\omega}$, slowing it down puts $\\vec{\\alpha}$ opposite $\\vec{\\omega}$, with $\\theta$ positive anticlockwise giving $\\vec{\\omega}$ out of the page.",
+     "marks": [
+      "need not point the same way",
+      "opposite $\\vec{\\omega}$",
+      "out of the page"
+     ],
+     "page": 29
     }
    ],
    "callout": null,
-   "patterns": [],
+   "patterns": [
+    {
+     "pattern": "$r(t)$ and $\\theta(t)$ given (for example a spiral $r$ growing with $\\theta$); find radial/transverse velocity or acceleration, or when the two acceleration parts are equal",
+     "move": "Differentiate to get $\\dot{r}, \\ddot{r}, \\omega, \\alpha$ at the stated instant, then insert into $(\\ddot{r} - \\omega^2 r)$ and $(r\\alpha + 2\\omega\\dot{r})$ — never differentiate $r\\hat{r}$ as if $\\hat{r}$ were fixed.",
+     "page": 30
+    }
+   ],
    "remember": [
-    "In polar coordinates $\\hat{\\theta}$ is perpendicular to $\\vec{r}$, not the tangent to the path; take $\\theta$ positive anticlockwise only, or use the vector formulas."
+    "In polar coordinates $\\hat{\\theta}$ is perpendicular to $\\vec{r}$, not the tangent to the path; take $\\theta$ positive anticlockwise only, or use the vector formulas.",
+    "Radial acceleration is $\\ddot{r} - \\omega^2 r$, not $\\ddot{r}$ alone: a particle circling at constant $r$ has $\\ddot{r} = 0$ but still has inward radial acceleration $-\\omega^2 r$ (p. 29).",
+    "Take $\\theta$ positive anticlockwise only in the scalar polar formulas; for clockwise motion either flip the sign of $\\omega$ consistently or use the vector forms, or the $2\\omega\\dot{r}$ term gets the wrong sign (p. 30)."
    ],
    "subject": "Physics",
    "topic": "Motion in Polar Coordinates",

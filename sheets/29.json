@@ -160,6 +160,10 @@
    {
     "text": "If the same measured variable appears in two parts of an expression, the errors are correlated: never add the parts' fractional errors separately. Simplify to one expression in the raw variables, collect each variable's coefficient, and only then take the modulus.",
     "source": 8
+   },
+   {
+    "text": "The most expensive error habit is splitting a formula whose parts share a variable: combine first, collect each variable's coefficient, and take moduli only at the end.",
+    "source": 8
    }
   ],
   "core": [
@@ -200,6 +204,14 @@
     "marks": [
      "correlated",
      "only then take the modulus"
+    ],
+    "page": 11
+   },
+   {
+    "text": "The most expensive error habit is splitting a formula whose parts share a variable: combine first, collect each variable's coefficient, and take moduli only at the end.",
+    "marks": [
+     "combine first",
+     "moduli only at the end"
     ],
     "page": 11
    }
@@ -263,9 +275,9 @@
     "title": "Error is a signed difference; accuracy and precision are different things",
     "counts": {
      "core": 4,
-     "formulas": 1,
+     "formulas": 2,
      "patterns": 1,
-     "remember": 1
+     "remember": 3
     },
     "pyqCount": 57
    },
@@ -273,10 +285,10 @@
     "name": "Kinds of Errors: Systematic, Random, Least Count and Gross",
     "title": "One-way errors, irregular errors, and blunders",
     "counts": {
-     "core": 5,
+     "core": 6,
      "formulas": 0,
      "patterns": 1,
-     "remember": 2
+     "remember": 3
     },
     "pyqCount": 57
    },
@@ -287,7 +299,7 @@
      "core": 4,
      "formulas": 5,
      "patterns": 1,
-     "remember": 2
+     "remember": 4
     },
     "pyqCount": 57
    },
@@ -297,8 +309,8 @@
     "counts": {
      "core": 4,
      "formulas": 4,
-     "patterns": 3,
-     "remember": 2
+     "patterns": 4,
+     "remember": 4
     },
     "pyqCount": 57
    },
@@ -306,10 +318,10 @@
     "name": "Correlated Errors: When One Variable Appears Twice",
     "title": "Combine first, collect coefficients, take moduli last",
     "counts": {
-     "core": 4,
+     "core": 5,
      "formulas": 0,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 57
    },
@@ -317,10 +329,10 @@
     "name": "Significant Figures and Order of Magnitude",
     "title": "Digits that mean something — and how arithmetic keeps them honest",
     "counts": {
-     "core": 6,
+     "core": 7,
      "formulas": 0,
-     "patterns": 2,
-     "remember": 2
+     "patterns": 3,
+     "remember": 4
     },
     "pyqCount": 57
    }
@@ -350,6 +362,11 @@
     {
      "tex": "\\text{Error} = \\text{Measured value} - \\text{True value}",
      "label": "error; correction is its negative",
+     "source": 1
+    },
+    {
+     "tex": "\\text{True value} = \\text{Measured value} + \\text{Correction}",
+     "label": "Correction is the negative of the error",
      "source": 1
     }
    ],
@@ -422,7 +439,9 @@
     }
    ],
    "remember": [
-    "More decimal places means more precision, never automatically more accuracy — a finely divided but badly zeroed instrument is precise and wrong."
+    "More decimal places means more precision, never automatically more accuracy — a finely divided but badly zeroed instrument is precise and wrong.",
+    "Correction carries the opposite sign to error: a balance reading $2$ g too high has error $+2$ g and correction $-2$ g. Adding the error instead of subtracting it doubles the mistake.",
+    "Resolution is not always the least count: internal noise can make the last displayed digit flicker, so the honestly readable step can be coarser than the display suggests."
    ],
    "subject": "Physics",
    "topic": "Error, Accuracy and Precision",
@@ -825,6 +844,10 @@
     {
      "text": "Two boundary cases complete the taxonomy. Least count error is the uncertainty forced by the instrument's resolution — a value can only be reported to within $\\pm$ one least count — and it counts as both systematic and random, since its size is fixed but its sign is arbitrary. A gross error is a blunder: a misread or misrecorded value from plain carelessness, and no correction factor can repair it — the reading must be discarded.",
      "source": 3
+    },
+    {
+     "text": "Two species sit on the boundary: backlash error is both systematic and random (the play in the screw threads biases the reading, but by a varying amount), and least count error is both as well — fixed in size, arbitrary in sign. Both are beaten by procedure (one-direction approach, finer instrument), not by averaging.",
+     "source": 2
     }
    ],
    "core": [
@@ -867,6 +890,14 @@
       "gross error"
      ],
      "page": 5
+    },
+    {
+     "text": "Two species sit on the boundary: backlash error is both systematic and random (the play in the screw threads biases the reading, but by a varying amount), and least count error is both as well — fixed in size, arbitrary in sign. Both are beaten by procedure (one-direction approach, finer instrument), not by averaging.",
+     "marks": [
+      "both systematic and random",
+      "beaten by procedure"
+     ],
+     "page": 4
     }
    ],
    "callout": null,
@@ -879,7 +910,8 @@
    ],
    "remember": [
     "Backlash is beaten by habit, not arithmetic: always approach a screw-gauge reading rotating in one direction only.",
-    "Averaging cures random error only; a systematic error survives any number of repetitions untouched."
+    "Averaging cures random error only; a systematic error survives any number of repetitions untouched.",
+    "A gross error admits no correction factor: the reading is a blunder and must be discarded and retaken, never adjusted into line. Parallax is cured by looking along the normal to the scale, not by repeating the sideways reading."
    ],
    "subject": "Physics",
    "topic": "Kinds of Errors: Systematic, Random, Least Count and Gross",
@@ -1359,7 +1391,9 @@
    ],
    "remember": [
     "Report value and error to the same decimal place: $2.6 \\pm 0.1$ s, not $2.62 \\pm 0.11$ s; if options differ, quote the % error on the higher side.",
-    "Zero error cancels in a difference or time interval — for interval timing pick the clock with the smaller random spread, not the smaller zero error."
+    "Zero error cancels in a difference or time interval — for interval timing pick the clock with the smaller random spread, not the smaller zero error.",
+    "Round the mean to the least count of the readings before computing deviations, and keep the individual $\\Delta a_i$ signed until the final mean-absolute step — averaging signed errors first would cancel them to near zero and fake a perfect measurement.",
+    "Relative and percentage errors are dimensionless: they survive any change of units, unlike the absolute error, which must always carry its unit."
    ],
    "subject": "Physics",
    "topic": "Reporting a Measurement: Mean, Absolute and Relative Error",
@@ -1750,6 +1784,12 @@
      "file": "29 ERROR ANALYSIS NOTES T24J1-min.pdf",
      "page": 17,
      "url": "/pdfpage/29%20ERROR%20ANALYSIS%20NOTES%20T24J1-min.pdf/17.png"
+    },
+    {
+     "n": 6,
+     "file": "29 ERROR ANALYSIS NOTES T24J1-min.pdf",
+     "page": 18,
+     "url": "/pdfpage/29%20ERROR%20ANALYSIS%20NOTES%20T24J1-min.pdf/18.png"
     }
    ],
    "formulas": [
@@ -1843,11 +1883,18 @@
      "pattern": "Error in a function of a measured angle, e.g. $\\cos\\theta$ for $\\theta = 60^\\circ \\pm 1^\\circ$, or a triangle's area from base and angle",
      "move": "Partial derivatives (Taylor form); convert $\\Delta\\theta$ to radians first: $\\Delta(\\cos\\theta) = |{-\\sin\\theta}\\,\\Delta\\theta| \\approx 0.015$.",
      "page": 17
+    },
+    {
+     "pattern": "Area of a triangle from a measured base and angle, or any $Z = f(a,b)$ with unlike variables",
+     "move": "Use the Taylor (partial-derivative) form $\\Delta Z = |\\partial f/\\partial a|\\Delta a + |\\partial f/\\partial b|\\Delta b$ with $\\Delta\\theta$ in radians; do not force it into the product rule.",
+     "page": 18
     }
    ],
    "remember": [
     "Errors are added even in a subtraction — errors are never subtracted (p. 9).",
-    "In trig-function errors $\\Delta\\theta$ must be in radians, and the derivative method fails near $\\theta = 90^\\circ$ where $\\tan\\theta$ blows up."
+    "In trig-function errors $\\Delta\\theta$ must be in radians, and the derivative method fails near $\\theta = 90^\\circ$ where $\\tan\\theta$ blows up.",
+    "The product rule drops the second-order term $\\Delta A\\Delta B$: it is valid only while errors are small, and the quotient's minus sign must be flipped to a plus when taking the maximum error.",
+    "Power weighting ($p\\,\\Delta A/A + q\\,\\Delta B/B + r\\,\\Delta C/C$) assumes the quantities are uncorrelated and measured independently — the moment one variable appears twice, that formula overcounts."
    ],
    "subject": "Physics",
    "topic": "Error Propagation: Sums, Products, Powers and Functions",
@@ -2246,6 +2293,10 @@
     {
      "text": "The lens formula $f = uv/(u+v)$ and the parallel-resistor combination $R = R_1R_2/(R_1+R_2)$ demand the same discipline — each variable appears in both a numerator factor and the sum in the denominator. For the NCERT parallel pair $R_1 = 100 \\pm 3\\ \\Omega$, $R_2 = 200 \\pm 4\\ \\Omega$, the combined method gives $R = 66.7 \\pm 1.8\\ \\Omega$; the Atwood-machine acceleration in the notes' think-yourself exercise is the same shape in $m_1, m_2$.",
      "source": 3
+    },
+    {
+     "text": "The Atwood-machine acceleration shows the same trap in mechanics dress: both masses appear in numerator and denominator of $a = (M-m)g/(M+m)$, so their error coefficients must be collected from the single combined expression before any modulus is taken. The lens formula and parallel resistors are the same shape.",
+     "source": 3
     }
    ],
    "core": [
@@ -2280,6 +2331,14 @@
       "parallel-resistor combination"
      ],
      "page": 15
+    },
+    {
+     "text": "The Atwood-machine acceleration shows the same trap in mechanics dress: both masses appear in numerator and denominator of $a = (M-m)g/(M+m)$, so their error coefficients must be collected from the single combined expression before any modulus is taken. The lens formula and parallel resistors are the same shape.",
+     "marks": [
+      "single combined expression",
+      "same shape"
+     ],
+     "page": 15
     }
    ],
    "callout": null,
@@ -2288,10 +2347,17 @@
      "pattern": "One variable appears twice in the formula — relative density $s = W_a/(W_a - W_w)$, lens $f = uv/(u+v)$, parallel resistors",
      "move": "Keep one combined expression, differentiate it, collect the repeated variable's coefficient before taking moduli: relative density error is 3%, not the 5% the split method gives.",
      "page": 13
+    },
+    {
+     "pattern": "Error in Atwood acceleration, lens focal length or parallel resistance — a variable in both numerator and denominator",
+     "move": "Keep one combined expression, differentiate, collect the repeated variable's coefficient (watch the partial cancellation), and only then maximise with moduli.",
+     "page": 15
     }
    ],
    "remember": [
-    "Splitting a formula into parts that share a variable double-counts its error: the relative-density split gives 5%, the correct combined method 3%."
+    "Splitting a formula into parts that share a variable double-counts its error: the relative-density split gives 5%, the correct combined method 3%.",
+    "Collect coefficients before taking moduli: compensation between the two appearances of one variable is real, and maximising each appearance separately invents error that cannot occur.",
+    "The split method always overstates, never understates: if a combined calculation gives a larger error than the split one, an algebra sign has gone wrong."
    ],
    "subject": "Physics",
    "topic": "Correlated Errors: When One Variable Appears Twice",
@@ -2710,6 +2776,10 @@
     {
      "text": "A value quoted in significant figures carries an implied error of $\\pm 1$ in the last significant place: 16.2 cm means $16.2 \\pm 0.1$ cm and 2.99 m/s means $2.99 \\pm 0.01$ m/s. Once the error is written in this form, ordinary propagation takes over — the notes' rectangle with $l = 16.2$ cm, $b = 10.1$ cm gives $A = 164 \\pm 3$ cm², rounded so the units digit itself is uncertain. Note the subtlety: the error depends on the number itself, not just its figure count — $\\pm 0.1$ in 16.2 cm is a different relative error from $\\pm 0.1$ in 10.1 cm.",
      "source": 5
+    },
+    {
+     "text": "Two working rules protect multi-step work: carry one extra significant figure in intermediate results so rounding errors do not accumulate, and remember engineering notation writes the exponent in multiples of three (prefixes like mega) while significant figures are still counted in the mantissa alone.",
+     "source": 4
     }
    ],
    "core": [
@@ -2760,6 +2830,14 @@
       "units digit itself is uncertain"
      ],
      "page": 23
+    },
+    {
+     "text": "Two working rules protect multi-step work: carry one extra significant figure in intermediate results so rounding errors do not accumulate, and remember engineering notation writes the exponent in multiples of three (prefixes like mega) while significant figures are still counted in the mantissa alone.",
+     "marks": [
+      "one extra significant figure",
+      "multiples of three"
+     ],
+     "page": 22
     }
    ],
    "callout": null,
@@ -2773,11 +2851,18 @@
      "pattern": "Cube of edge 7.203 m — surface area and volume to appropriate significant figures",
      "move": "Exact constants (6, $\\pi$) have infinite significant figures, so the input 7.203 m alone fixes four figures: surface area 311.3 m², volume 373.7 m³.",
      "page": 23
+    },
+    {
+     "pattern": "Density from mass and volume quoted to different significant figures",
+     "move": "Division keeps the fewer significant-figure count: $5.74/1.2$ is reported as $4.8$, not $4.7833$ — the calculator's extra digits are not measurement.",
+     "page": 23
     }
    ],
    "remember": [
     "Addition/subtraction round by decimal places; multiplication/division round by significant figures — the two rules are not interchangeable.",
-    "Trailing zeros without a decimal point are not significant: 4700 mm has two significant figures unless written in scientific notation."
+    "Trailing zeros without a decimal point are not significant: 4700 mm has two significant figures unless written in scientific notation.",
+    "Exact constants ($2$, $\\pi$, $6$ in $6l^2$) have infinite significant figures and never limit the answer; only measured inputs do. Intermediate steps keep one extra figure, rounded only at the end. Percentage error also depends on the leading digit, not just the figure count: $16.2$ cm carries $1/162 \\approx 0.62\\%$ while $10.1$ cm carries $1/101 \\approx 0.99\\%$, both at three significant figures.",
+    "Order of magnitude rounds the mantissa at $5$: $a \\le 5$ goes to $1$, $a > 5$ goes to $10$ and bumps the power — $9.11 \\times 10^{-31}$ kg is of order $10^{-30}$ kg, not $10^{-31}$."
    ],
    "subject": "Physics",
    "topic": "Significant Figures and Order of Magnitude",

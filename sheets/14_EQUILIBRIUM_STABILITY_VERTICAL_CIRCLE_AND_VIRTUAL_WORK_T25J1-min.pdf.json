@@ -80,11 +80,17 @@
    {
     "n": 13,
     "file": "14_EQUILIBRIUM_STABILITY_VERTICAL_CIRCLE_AND_VIRTUAL_WORK_T25J1-min.pdf",
+    "page": 23,
+    "url": "/pdfpage/14_EQUILIBRIUM_STABILITY_VERTICAL_CIRCLE_AND_VIRTUAL_WORK_T25J1-min.pdf/23.png"
+   },
+   {
+    "n": 14,
+    "file": "14_EQUILIBRIUM_STABILITY_VERTICAL_CIRCLE_AND_VIRTUAL_WORK_T25J1-min.pdf",
     "page": 24,
     "url": "/pdfpage/14_EQUILIBRIUM_STABILITY_VERTICAL_CIRCLE_AND_VIRTUAL_WORK_T25J1-min.pdf/24.png"
    },
    {
-    "n": 14,
+    "n": 15,
     "file": "14_EQUILIBRIUM_STABILITY_VERTICAL_CIRCLE_AND_VIRTUAL_WORK_T25J1-min.pdf",
     "page": 27,
     "url": "/pdfpage/14_EQUILIBRIUM_STABILITY_VERTICAL_CIRCLE_AND_VIRTUAL_WORK_T25J1-min.pdf/27.png"
@@ -139,7 +145,7 @@
    {
     "tex": "P = \\vec{F} \\cdot \\vec{v}",
     "label": "Instantaneous power developed by a force",
-    "source": 13
+    "source": 14
    }
   ],
   "symbols": [],
@@ -163,6 +169,10 @@
    {
     "text": "Virtual work handles static equilibrium of linked systems: for any small imagined displacement consistent with the constraints, the total work of the active forces is zero. Reactive forces at supports and internal forces in frictionless links do no work, so they never enter the equation.",
     "source": 12
+   },
+   {
+    "text": "A couple's work is $dW=M\\,d\\theta$, positive when the rotation is in the sense of the couple, and it is independent of the translating frame chosen — so a couple can be priced into an equilibrium by its moment times the virtual angle.",
+    "source": 13
    }
   ],
   "core": [
@@ -221,6 +231,14 @@
       "page": 20
      }
     ]
+   },
+   {
+    "text": "A couple's work is $dW=M\\,d\\theta$, positive when the rotation is in the sense of the couple, and it is independent of the translating frame chosen — so a couple can be priced into an equilibrium by its moment times the virtual angle.",
+    "marks": [
+     "$dW=M\\,d\\theta$",
+     "independent of the translating frame"
+    ],
+    "page": 23
    }
   ],
   "callout": {
@@ -291,10 +309,10 @@
     "name": "Equilibrium, Stability and Energy Diagrams",
     "title": "Read equilibrium and its stability off the shape of $U$",
     "counts": {
-     "core": 6,
-     "formulas": 3,
-     "patterns": 2,
-     "remember": 2
+     "core": 7,
+     "formulas": 4,
+     "patterns": 3,
+     "remember": 3
     },
     "pyqCount": 106
    },
@@ -302,10 +320,10 @@
     "name": "Vertical Circle: String, Rod, Hoop, Hemisphere and Tube",
     "title": "Two equations only — energy for speed, radial balance for the constraint force",
     "counts": {
-     "core": 9,
-     "formulas": 6,
-     "patterns": 3,
-     "remember": 3
+     "core": 10,
+     "formulas": 7,
+     "patterns": 4,
+     "remember": 4
     },
     "pyqCount": 106
    },
@@ -314,9 +332,9 @@
     "title": "Imagine a small allowed displacement; active forces do zero total work",
     "counts": {
      "core": 5,
-     "formulas": 0,
-     "patterns": 1,
-     "remember": 2
+     "formulas": 1,
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 42
    },
@@ -325,9 +343,9 @@
     "title": "$P = dK/dt$: constant power makes $v \\propto \\sqrt{t}$",
     "counts": {
      "core": 4,
-     "formulas": 1,
-     "patterns": 2,
-     "remember": 2
+     "formulas": 3,
+     "patterns": 3,
+     "remember": 3
     },
     "pyqCount": 25
    }
@@ -398,6 +416,11 @@
      "tex": "\\frac{dU}{dx} = 0, \\qquad \\frac{d^2U}{dx^2} < 0",
      "label": "Unstable equilibrium (maximum of U)",
      "source": 3
+    },
+    {
+     "tex": "K_{\\min}=U(\\infty)-U(x_0)",
+     "label": "Minimum kinetic energy at the equilibrium point to escape to infinity",
+     "source": 6
     }
    ],
    "symbols": [],
@@ -425,6 +448,10 @@
     {
      "text": "In two dimensions, complete stability needs $U$ lower than at all neighbouring points. A saddle point is stable in one direction and unstable in another, and $\\partial^2U/\\partial x^2$ and $\\partial^2U/\\partial y^2$ both negative does not guarantee instability in every direction — a surface can peak along $x$ and $y$ yet form a valley along the bisector.",
      "source": 7
+    },
+    {
+     "text": "Under central forces the same test runs on the radius alone: equilibrium at a fixed radius needs $dU/dr=0$, with $d^2U/dr^2>0$ for stability and $d^2U/dr^2<0$ for instability.",
+     "source": 6
     }
    ],
    "core": [
@@ -491,6 +518,13 @@
       "valley along the bisector"
      ],
      "page": 7
+    },
+    {
+     "text": "Under central forces the same test runs on the radius alone: equilibrium at a fixed radius needs $dU/dr=0$, with $d^2U/dr^2>0$ for stability and $d^2U/dr^2<0$ for instability.",
+     "marks": [
+      "equilibrium at a fixed radius needs $dU/dr=0$"
+     ],
+     "page": 6
     }
    ],
    "callout": {
@@ -511,11 +545,17 @@
      "pattern": "Two-term potential such as $U = A/x^2 - B/x$, or a diatomic $U = a/r^{12} - b/r^6$: equilibrium separation, escape or dissociation energy, small-oscillation stiffness",
      "move": "Set $U'(x) = 0$ for the equilibrium point; minimum KE to escape is $U(\\infty) - U(x_0) = -U(x_0)$; near equilibrium $F \\approx -kx$ with $k = U''(x_0)$ from a Taylor expansion.",
      "page": 6
+    },
+    {
+     "pattern": "Same escape-speed energy given towards the origin instead of outwards; nearest approach asked",
+     "move": "Total energy is the same, so the turning point is where $U(x)=E$ on the inner side; solve that equation for the smallest $x$ reached.",
+     "page": 6
     }
    ],
    "remember": [
     "$d^2U/dx^2 = 0$ is necessary for neutral equilibrium but does not guarantee it — it is a failure of the second-derivative test; check higher even derivatives.",
-    "In 2D, $\\partial^2U/\\partial x^2$ and $\\partial^2U/\\partial y^2$ both negative does not guarantee instability in every direction — saddle points are stable one way, unstable the other."
+    "In 2D, $\\partial^2U/\\partial x^2$ and $\\partial^2U/\\partial y^2$ both negative does not guarantee instability in every direction — saddle points are stable one way, unstable the other.",
+    "Equilibrium in one direction is not equilibrium: if only some partial derivatives of $U$ vanish, the particle still accelerates along the directions where they do not."
    ],
    "subject": "Physics",
    "topic": "Equilibrium, Stability and Energy Diagrams",
@@ -1210,6 +1250,12 @@
     {
      "n": 7,
      "file": "14_EQUILIBRIUM_STABILITY_VERTICAL_CIRCLE_AND_VIRTUAL_WORK_T25J1-min.pdf",
+     "page": 15,
+     "url": "/pdfpage/14_EQUILIBRIUM_STABILITY_VERTICAL_CIRCLE_AND_VIRTUAL_WORK_T25J1-min.pdf/15.png"
+    },
+    {
+     "n": 8,
+     "file": "14_EQUILIBRIUM_STABILITY_VERTICAL_CIRCLE_AND_VIRTUAL_WORK_T25J1-min.pdf",
      "page": 18,
      "url": "/pdfpage/14_EQUILIBRIUM_STABILITY_VERTICAL_CIRCLE_AND_VIRTUAL_WORK_T25J1-min.pdf/18.png"
     }
@@ -1244,6 +1290,11 @@
      "tex": "\\cos\\theta = \\frac{2}{3}",
      "label": "Angle from the vertical at which a block released from the top of a smooth hemisphere loses contact",
      "source": 5
+    },
+    {
+     "tex": "v^2=u^2-2gR(1-\\cos\\theta)",
+     "label": "Speed at angle theta from the vertical, launched with u at the bottom",
+     "source": 1
     }
    ],
    "symbols": [],
@@ -1283,6 +1334,10 @@
     {
      "text": "On a smooth inclined plane every vertical-circle result survives with $g$ replaced by $g\\sin\\theta$, the component of gravity in the plane, because $mg\\cos\\theta$ is always balanced by the normal reaction and plays no role. In an accelerating vehicle, replace $g$ by effective gravity $\\vec g_{eff} = \\vec g - \\vec a$ — but topmost and bottommost are then measured along effective gravity, not Earth's.",
      "source": 6
+    },
+    {
+     "text": "Tension is largest at the bottom and falls steadily up to the top, so the string is most likely to snap at the lowest point and most likely to slacken at the highest — check strength at the bottom, tautness at the top.",
+     "source": 1
     }
    ],
    "core": [
@@ -1373,6 +1428,14 @@
       "measured along effective gravity"
      ],
      "page": 14
+    },
+    {
+     "text": "Tension is largest at the bottom and falls steadily up to the top, so the string is most likely to snap at the lowest point and most likely to slacken at the highest — check strength at the bottom, tautness at the top.",
+     "marks": [
+      "largest at the bottom",
+      "check strength at the bottom, tautness at the top"
+     ],
+     "page": 9
     }
    ],
    "callout": {
@@ -1397,12 +1460,18 @@
      "pattern": "Vertical circle inside an accelerating vehicle, or on an inclined plane",
      "move": "Replace $g$ by effective gravity $g_{eff} = g - a$ (or by $g\\sin\\theta$ on an incline) and reuse all standard results — but 'topmost' and 'bottommost' are now measured along effective gravity, not Earth's.",
      "page": 18
+    },
+    {
+     "pattern": "Beads sliding in a ring/bowl that can lift or tip; limiting mass ratio asked",
+     "move": "Write $N$ from energy plus the radial equation at a general angle, take the component that lifts the support, maximise it over the angle, and set that maximum against the support's weight.",
+     "page": 15
     }
    ],
    "remember": [
     "A string can never go loose on the lower arc: below the pivot's horizontal level, gravity's radial component and the centrifugal effect both tighten it — slack is possible only above that level.",
     "A rod never gets 'loose' — it can bear compressive load, so its critical case has zero speed at the top, giving $u_{min} = \\sqrt{4gR}$, not $\\sqrt{5gR}$.",
-    "The angle $\\cos^{-1}(2/3)$ keeps recurring: hemisphere contact loss, rod tensile-to-compressive transition, and the tube's inner/outer wall switch are the same energy-plus-radial calculation."
+    "The angle $\\cos^{-1}(2/3)$ keeps recurring: hemisphere contact loss, rod tensile-to-compressive transition, and the tube's inner/outer wall switch are the same energy-plus-radial calculation.",
+    "Released from rest on a hemisphere, contact is lost at $\\cos\\theta=2/3$; flicked at the top, contact is lost at once only if $v\\ge\\sqrt{gR}$ — different questions, different conditions."
    ],
    "subject": "Physics",
    "topic": "Vertical Circle: String, Rod, Hoop, Hemisphere and Tube",
@@ -2075,9 +2144,21 @@
      "file": "14_EQUILIBRIUM_STABILITY_VERTICAL_CIRCLE_AND_VIRTUAL_WORK_T25J1-min.pdf",
      "page": 23,
      "url": "/pdfpage/14_EQUILIBRIUM_STABILITY_VERTICAL_CIRCLE_AND_VIRTUAL_WORK_T25J1-min.pdf/23.png"
+    },
+    {
+     "n": 4,
+     "file": "14_EQUILIBRIUM_STABILITY_VERTICAL_CIRCLE_AND_VIRTUAL_WORK_T25J1-min.pdf",
+     "page": 24,
+     "url": "/pdfpage/14_EQUILIBRIUM_STABILITY_VERTICAL_CIRCLE_AND_VIRTUAL_WORK_T25J1-min.pdf/24.png"
     }
    ],
-   "formulas": [],
+   "formulas": [
+    {
+     "tex": "dW=M\\,d\\theta",
+     "label": "Work done by a couple in a rotation d-theta",
+     "source": 3
+    }
+   ],
    "symbols": [],
    "concepts": [
     {
@@ -2172,11 +2253,17 @@
      "pattern": "Linked rods/linkages in equilibrium under a load: find the equilibrium angle or an unknown force",
      "move": "Write each active force's point coordinates in one angle $\\theta$, take their virtual displacements $\\delta x, \\delta h$, and set total virtual work to zero — supports and internal forces drop out automatically.",
      "page": 20
+    },
+    {
+     "pattern": "Couple applied to a linkage held in equilibrium at a stated angle; couple asked",
+     "move": "Write the potential energy of the massive members as a function of the angle; the couple's virtual work $M\\,\\delta\\theta$ must equal $\\delta U$, so $M=dU/d\\theta$ at that angle.",
+     "page": 24
     }
    ],
    "remember": [
     "Only active forces enter the virtual-work equation; putting a support reaction in is the standard way to wreck the method.",
-    "The same linkage problem can be checked by torque balance — the notes verify the two-rod result both ways and get the same $\\tan\\theta$ relation."
+    "The same linkage problem can be checked by torque balance — the two-rod result checks both ways and gives the same $\\tan\\theta$ relation.",
+    "Internal forces drop out only when there is no kinetic friction between members; with slipping joints their pair work is not zero and virtual work alone will not balance."
    ],
    "subject": "Physics",
    "topic": "Method of Virtual Work",
@@ -2471,6 +2558,12 @@
      "file": "14_EQUILIBRIUM_STABILITY_VERTICAL_CIRCLE_AND_VIRTUAL_WORK_T25J1-min.pdf",
      "page": 27,
      "url": "/pdfpage/14_EQUILIBRIUM_STABILITY_VERTICAL_CIRCLE_AND_VIRTUAL_WORK_T25J1-min.pdf/27.png"
+    },
+    {
+     "n": 5,
+     "file": "14_EQUILIBRIUM_STABILITY_VERTICAL_CIRCLE_AND_VIRTUAL_WORK_T25J1-min.pdf",
+     "page": 28,
+     "url": "/pdfpage/14_EQUILIBRIUM_STABILITY_VERTICAL_CIRCLE_AND_VIRTUAL_WORK_T25J1-min.pdf/28.png"
     }
    ],
    "formulas": [
@@ -2478,6 +2571,16 @@
      "tex": "P = \\vec{F} \\cdot \\vec{v}",
      "label": "Instantaneous power developed by a force",
      "source": 1
+    },
+    {
+     "tex": "\\sum P=\\frac{dK}{dt}",
+     "label": "Power form of the work-energy theorem: total power equals rate of change of kinetic energy",
+     "source": 1
+    },
+    {
+     "tex": "s=\\frac{2}{3}\\sqrt{\\frac{2P}{m}}\\,t^{3/2}",
+     "label": "Displacement under constant power from rest",
+     "source": 2
     }
    ],
    "symbols": [],
@@ -2566,11 +2669,17 @@
      "pattern": "Work to slowly pull an elastic cord out against friction, where the pulling force first grows, then stays constant",
      "move": "Split into stages: while the force grows linearly its work is the triangle area $\\frac12 F\\Delta x$; once the force is constant (equal to friction $F$) its work is $F \\times$ distance moved. Add the stages.",
      "page": 27
+    },
+    {
+     "pattern": "Heat or thermal power asked while a spring is being stretched by a moving load",
+     "move": "Thermal power is the difference of two rates: power developed by gravity minus the rate of storage of spring potential energy, $dU_s/dt$, at that instant.",
+     "page": 28
     }
    ],
    "remember": [
     "Under constant power a body does not gain speed linearly — $v \\propto \\sqrt{t}$; using constant-acceleration formulas here is the planted error.",
-    "Heat liberated in a slow pull is the work done by the external agent minus the change in stored potential energy of the spring — not the agent's work alone."
+    "Heat liberated in a slow pull is the work done by the external agent minus the change in stored potential energy of the spring — not the agent's work alone.",
+    "Average power is total work over total time; $P=\\vec F\\cdot\\vec v$ is instantaneous — a force can do zero work overall yet develop large power at instants in between, and a perpendicular force like tension on a wrapping string develops none at any instant."
    ],
    "subject": "Physics",
    "topic": "Power and the Power Form of the Work-Energy Theorem",

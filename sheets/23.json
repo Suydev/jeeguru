@@ -298,10 +298,10 @@
     "name": "Describing Flow: Fields, Streamlines and Flow Types",
     "title": "Describe the field, not the particles — and let streamlines draw the picture",
     "counts": {
-     "core": 6,
+     "core": 7,
      "formulas": 1,
      "patterns": 1,
-     "remember": 1
+     "remember": 3
     },
     "pyqCount": 73
    },
@@ -309,10 +309,10 @@
     "name": "Material Acceleration and Euler's Equation",
     "title": "A particle can accelerate in a steady flow — Euler turns that into pressure",
     "counts": {
-     "core": 3,
+     "core": 4,
      "formulas": 2,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 73
    },
@@ -320,10 +320,10 @@
     "name": "Flow Rate, Continuity and Ideal Flow",
     "title": "What flows in must flow out — and average velocity is only for flow rate",
     "counts": {
-     "core": 5,
-     "formulas": 1,
+     "core": 6,
+     "formulas": 2,
      "patterns": 1,
-     "remember": 1
+     "remember": 3
     },
     "pyqCount": 73
    },
@@ -331,10 +331,10 @@
     "name": "Bernoulli's Equation and Its Moving-Frame Forms",
     "title": "Bernoulli is the work–energy theorem per unit volume, with one extra term per new force",
     "counts": {
-     "core": 5,
+     "core": 6,
      "formulas": 4,
-     "patterns": 2,
-     "remember": 1
+     "patterns": 3,
+     "remember": 3
     },
     "pyqCount": 73
    },
@@ -342,10 +342,10 @@
     "name": "Efflux, Siphons and Cavitation",
     "title": "Torricelli's law runs holes and siphons — and cavitation caps both at about 10.3 m",
     "counts": {
-     "core": 4,
-     "formulas": 1,
+     "core": 5,
+     "formulas": 2,
      "patterns": 1,
-     "remember": 2
+     "remember": 3
     },
     "pyqCount": 73
    },
@@ -354,9 +354,9 @@
     "title": "Pitot and venturi read speeds from pressures — head bookkeeping handles the losses",
     "counts": {
      "core": 6,
-     "formulas": 1,
+     "formulas": 3,
      "patterns": 3,
-     "remember": 2
+     "remember": 3
     },
     "pyqCount": 73
    },
@@ -364,10 +364,10 @@
     "name": "Compressible Flow: Euler's Equation for Polytropic Processes",
     "title": "For gases, replace P/ρ by ∫dP/ρ — the process law does the integral",
     "counts": {
-     "core": 5,
+     "core": 6,
      "formulas": 1,
      "patterns": 1,
-     "remember": 2
+     "remember": 3
     },
     "pyqCount": 73
    }
@@ -443,6 +443,10 @@
     {
      "text": "The equation of a streamline comes from the velocity being directed along it: resolving the velocity into components $u$ and $v$ gives $dy/dx = v/u$. Given the velocity field, integrate this and fix the arbitrary constant from the point through which the streamline is required.",
      "source": 4
+    },
+    {
+     "text": "Steady and uniform are independent labels: steady is about time at a fixed point, uniform is about space across a section. A flow can be steady but non-uniform (fixed velocity profile in a pipe), unsteady but uniform (whole section speeding up together), or any other combination — check which axis a statement is about before using it.",
+     "source": 2
     }
    ],
    "core": [
@@ -510,6 +514,15 @@
        "page": 4
       }
      ]
+    },
+    {
+     "text": "Steady and uniform are independent labels: steady is about time at a fixed point, uniform is about space across a section. A flow can be steady but non-uniform (fixed velocity profile in a pipe), unsteady but uniform (whole section speeding up together), or any other combination — check which axis a statement is about before using it.",
+     "marks": [
+      "Steady and uniform are independent labels",
+      "steady is about time",
+      "uniform is about space"
+     ],
+     "page": 2
     }
    ],
    "callout": null,
@@ -521,7 +534,9 @@
     }
    ],
    "remember": [
-    "Streamlines never intersect — at an intersection the velocity would need two directions at once; the only zero-speed exception is a stagnation point."
+    "Streamlines never intersect — at an intersection the velocity would need two directions at once; the only zero-speed exception is a stagnation point.",
+    "Crowded streamlines mean high speed only when the same flow rate passes between neighbouring lines; compare spacing within one diagram, not across different diagrams.",
+    "Laminar is not the same as steady: a laminar profile can grow or decay in time, and a turbulent flow can have a steady mean — the labels classify different things."
    ],
    "subject": "Physics",
    "topic": "Describing Flow: Fields, Streamlines and Flow Types",
@@ -1017,6 +1032,10 @@
     {
      "text": "Euler's equation is Newton's second law for an element of non-viscous fluid: balancing pressure forces on the faces of the element against gravity and its mass times acceleration gives $-\\nabla P + \\rho \\vec g = \\rho \\vec a$. No shearing forces appear, because a non-viscous liquid cannot provide any. The equation is used for finding the pressure field from the acceleration field.",
      "source": 2
+    },
+    {
+     "text": "Euler's equation reads as a pressure-gradient statement: $-\\nabla P$ is the net pressure force per unit volume, so fluid accelerates from high pressure towards low pressure, with gravity adding $\\rho\\vec g$ per unit volume. Given the acceleration field, integrate $-\\nabla P=\\rho(\\vec a-\\vec g)$ to recover the pressure field up to one constant.",
+     "source": 2
     }
    ],
    "core": [
@@ -1053,6 +1072,14 @@
        "page": 7
       }
      ]
+    },
+    {
+     "text": "Euler's equation reads as a pressure-gradient statement: $-\\nabla P$ is the net pressure force per unit volume, so fluid accelerates from high pressure towards low pressure, with gravity adding $\\rho\\vec g$ per unit volume. Given the acceleration field, integrate $-\\nabla P=\\rho(\\vec a-\\vec g)$ to recover the pressure field up to one constant.",
+     "marks": [
+      "fluid accelerates from high pressure towards low pressure",
+      "recover the pressure field"
+     ],
+     "page": 7
     }
    ],
    "callout": null,
@@ -1061,10 +1088,17 @@
      "pattern": "A steady velocity field is given — calculate the material acceleration field at a point",
      "move": "Steady flow kills only $\\partial \\vec V/\\partial t$; compute each component of $(\\vec V \\cdot \\nabla)\\vec V$ from the field, e.g. $a_x = u\\,\\partial u/\\partial x + v\\,\\partial u/\\partial y$, and assemble the vector.",
      "page": 6
+    },
+    {
+     "pattern": "Velocity field given, pressure difference between two points asked",
+     "move": "Compute material acceleration from the field, then integrate Euler's equation along a path between the points: $\\Delta P=-\\int\\rho(\\vec a-\\vec g)\\cdot d\\vec l$.",
+     "page": 7
     }
    ],
    "remember": [
-    "Steady flow can still accelerate particles: $\\partial \\vec V/\\partial t = 0$ kills only the first term of material acceleration, not the $(\\vec V \\cdot \\nabla)\\vec V$ term."
+    "Steady flow can still accelerate particles: $\\partial \\vec V/\\partial t = 0$ kills only the first term of material acceleration, not the $(\\vec V \\cdot \\nabla)\\vec V$ term.",
+    "Euler's equation has no shear term because an ideal fluid cannot sustain shear — the moment viscosity matters, pressure alone no longer balances $\\rho\\vec a$ and Bernoulli needs head loss.",
+    "In $a_x=u\\,\\partial u/\\partial x+v\\,\\partial u/\\partial y$, both terms are needed even in 2D steady flow; dropping the cross term $v\\,\\partial u/\\partial y$ is the commonest material-acceleration error."
    ],
    "subject": "Physics",
    "topic": "Material Acceleration and Euler's Equation",
@@ -1546,6 +1580,11 @@
      "tex": "Q = A_1 V_1 = A_2 V_2",
      "label": "Continuity equation, incompressible fluid",
      "source": 3
+    },
+    {
+     "tex": "\\dot m=\\rho_1A_1V_1=\\rho_2A_2V_2",
+     "label": "Mass continuity for compressible steady flow",
+     "source": 1
     }
    ],
    "symbols": [],
@@ -1569,6 +1608,10 @@
     {
      "text": "Irrotational means the circulation vanishes, $\\oint \\vec v \\cdot d\\vec l = 0$ along any contour, i.e. $\\nabla \\times \\vec v = 0$: a paddle wheel placed anywhere in the flow will not rotate. This is the condition that later decides whether Bernoulli may be used across streamlines, not just along one.",
      "source": 3
+    },
+    {
+     "text": "For compressible flow continuity is mass, not volume: $\\rho_1A_1V_1=\\rho_2A_2V_2$, and only when $\\rho$ is constant does it collapse to $A_1V_1=A_2V_2$. Momentum and kinetic-energy fluxes likewise integrate element by element, $\\int\\rho v^2\\,dA$ and $\\int\\frac{1}{2}\\rho v^3\\,dA$, never $\\rho V_{avg}^2A$.",
+     "source": 1
     }
    ],
    "core": [
@@ -1621,6 +1664,14 @@
       "will not rotate"
      ],
      "page": 10
+    },
+    {
+     "text": "For compressible flow continuity is mass, not volume: $\\rho_1A_1V_1=\\rho_2A_2V_2$, and only when $\\rho$ is constant does it collapse to $A_1V_1=A_2V_2$. Momentum and kinetic-energy fluxes likewise integrate element by element, $\\int\\rho v^2\\,dA$ and $\\int\\frac{1}{2}\\rho v^3\\,dA$, never $\\rho V_{avg}^2A$.",
+     "marks": [
+      "continuity is mass, not volume",
+      "$\\rho_1A_1V_1=\\rho_2A_2V_2$"
+     ],
+     "page": 8
     }
    ],
    "callout": null,
@@ -1632,7 +1683,9 @@
     }
    ],
    "remember": [
-    "Average velocity $V_{avg} = Q/A$ cannot be used for momentum or kinetic-energy flow rates — integrate the elemental rates instead."
+    "Average velocity $V_{avg} = Q/A$ cannot be used for momentum or kinetic-energy flow rates — integrate the elemental rates instead.",
+    "$Q=\\vec V\\cdot\\vec A$ uses only the normal component: tilting a pipe mouth enlarges its area but leaves $Q$ unchanged — use the shadow area perpendicular to the flow.",
+    "Continuity $A_1V_1=A_2V_2$ assumes rigid walls and no accumulation; a filling tank or elastic pipe stores fluid, and inflow minus outflow then equals the rate of storage."
    ],
    "subject": "Physics",
    "topic": "Flow Rate, Continuity and Ideal Flow",
@@ -2123,11 +2176,17 @@
     {
      "n": 6,
      "file": "23 FLUID DYNAMICS T25J1-min.pdf",
+     "page": 28,
+     "url": "/pdfpage/23%20FLUID%20DYNAMICS%20T25J1-min.pdf/28.png"
+    },
+    {
+     "n": 7,
+     "file": "23 FLUID DYNAMICS T25J1-min.pdf",
      "page": 30,
      "url": "/pdfpage/23%20FLUID%20DYNAMICS%20T25J1-min.pdf/30.png"
     },
     {
-     "n": 7,
+     "n": 8,
      "file": "23 FLUID DYNAMICS T25J1-min.pdf",
      "page": 32,
      "url": "/pdfpage/23%20FLUID%20DYNAMICS%20T25J1-min.pdf/32.png"
@@ -2176,6 +2235,10 @@
     {
      "text": "In a horizontally accelerated vessel the pseudo-force does work $\\rho a x$ per unit volume as the element moves along the streamline, so the constant becomes $P + \\frac12\\rho v^2 + \\rho g h + \\rho a x$. If the vessel also has a vertical component of acceleration $a_y$, $g$ in the equation is replaced by $g + a_y$. In a rotating vessel the centrifugal potential energy per unit volume enters with the opposite sign, $-\\frac12\\rho\\omega^2 r^2$, and the velocity in the equation is the velocity in the rotating frame.",
      "source": 4
+    },
+    {
+     "text": "Where streamlines bend, pressure must supply the centripetal push: on the inside of a bend pressure is lower and streamlines crowd closer, on the outside pressure is higher. Bernoulli along each streamline plus this cross-stream pressure gradient is what explains lift and the pressure drop in curved ducts.",
+     "source": 6
     }
    ],
    "core": [
@@ -2234,6 +2297,14 @@
       "velocity in the rotating frame"
      ],
      "page": 14
+    },
+    {
+     "text": "Where streamlines bend, pressure must supply the centripetal push: on the inside of a bend pressure is lower and streamlines crowd closer, on the outside pressure is higher. Bernoulli along each streamline plus this cross-stream pressure gradient is what explains lift and the pressure drop in curved ducts.",
+     "marks": [
+      "inside of a bend pressure is lower",
+      "streamlines crowd closer"
+     ],
+     "page": 28
     }
    ],
    "callout": {
@@ -2253,10 +2324,17 @@
      "pattern": "A wide vessel holds two liquid layers (water below, kerosene above) with a hole at the bottom — find the efflux speed",
      "move": "The two liquids are different, so Bernoulli cannot be applied straight from the top surface to the hole; take the pressure at the interface as the hydrostatic pressure of the upper column, then apply Bernoulli within the lower liquid — equivalently, convert the upper column into an equivalent column of the lower liquid and use Torricelli's law.",
      "page": 32
+    },
+    {
+     "pattern": "Force exerted by flowing liquid on a tapering tube, bend or nozzle",
+     "move": "Bernoulli plus continuity give the pressures and speeds at both ends; then momentum balance on the liquid volume (rate of change of momentum equals pressure forces plus wall force) gives the force on the tube, equal and opposite.",
+     "page": 30
     }
    ],
    "remember": [
-    "Bernoulli between two points on different streamlines is simply wrong unless the flow is irrotational — the notes' counterexample manufactures $1 = 0$ from exactly this mistake."
+    "Bernoulli between two points on different streamlines is simply wrong unless the flow is irrotational — a standard counterexample manufactures $1 = 0$ from exactly this mistake.",
+    "The Bernoulli constant can differ from streamline to streamline; equality across streamlines needs irrotational flow, not merely steady flow.",
+    "In rotating-frame Bernoulli the $v$ is velocity relative to the rotating vessel — substituting the ground-frame speed double-counts the rotation already carried by the $-\\frac{1}{2}\\rho\\omega^2r^2$ term."
    ],
    "subject": "Physics",
    "topic": "Bernoulli's Equation and Its Moving-Frame Forms",
@@ -2738,6 +2816,11 @@
      "tex": "v = \\sqrt{\\frac{2gh}{1-(a/A)^2}}",
      "label": "Exact efflux velocity, hole area a, vessel area A, depth h; reduces to sqrt(2gh) if a << A",
      "source": 1
+    },
+    {
+     "tex": "t_{empty}=\\frac{A}{a}\\sqrt{\\frac{2H}{g}}",
+     "label": "Time to drain a prismatic tank of initial head H through a small hole",
+     "source": 2
     }
    ],
    "symbols": [],
@@ -2757,6 +2840,10 @@
     {
      "text": "The least pressure in a siphon occurs at its highest point $B$. If that pressure falls too low the water vaporises there, a vapour cavity develops, and the siphon stops functioning — this condition is called cavitation. Since pressure cannot theoretically be negative, $P_B \\ge 0$ gives $H + h \\le P_0/\\rho g \\approx 10.31$ m for water, and practically cavitation starts before the theoretical limit because the boiling point drops at low pressure. For the same reason no pump placed on the ground can pull water from more than about $10.31$ m deep — which is why submersible pumps are used when the water table is low.",
      "source": 3
+    },
+    {
+     "text": "Draining time follows from the surface speed: $-A\\,dh/dt=a\\sqrt{2gh}$ for a prismatic tank, so $\\sqrt{h}$ falls linearly with time and total emptying time is $t=(A/a)\\sqrt{2H/g}$. Half the liquid leaves in the first $1-1/\\sqrt{2}\\approx29\\%$ of that time because the head, and hence the efflux speed, is largest at the start.",
+     "source": 2
     }
    ],
    "core": [
@@ -2809,6 +2896,14 @@
       "10.31"
      ],
      "page": 22
+    },
+    {
+     "text": "Draining time follows from the surface speed: $-A\\,dh/dt=a\\sqrt{2gh}$ for a prismatic tank, so $\\sqrt{h}$ falls linearly with time and total emptying time is $t=(A/a)\\sqrt{2H/g}$. Half the liquid leaves in the first $1-1/\\sqrt{2}\\approx29\\%$ of that time because the head, and hence the efflux speed, is largest at the start.",
+     "marks": [
+      "$\\sqrt{h}$ falls linearly with time",
+      "$t=(A/a)\\sqrt{2H/g}$"
+     ],
+     "page": 16
     }
    ],
    "callout": null,
@@ -2821,7 +2916,8 @@
    ],
    "remember": [
     "A siphon fails by cavitation once $H + h \\ge P_0/\\rho g$ — about $10.31$ m for water; no ground pump can pull water from deeper than this.",
-    "In a freely falling stream, not surrounded by any conduit, the pressure inside the stream is atmospheric."
+    "In a freely falling stream, not surrounded by any conduit, the pressure inside the stream is atmospheric.",
+    "Torricelli's $\\sqrt{2gh}$ needs $a\\ll A$; when the hole is not small, keep the surface speed and use $v=\\sqrt{2gh/(1-(a/A)^2)}$, which is always larger."
    ],
    "subject": "Physics",
    "topic": "Efflux, Siphons and Cavitation",
@@ -3306,17 +3402,23 @@
     {
      "n": 5,
      "file": "23 FLUID DYNAMICS T25J1-min.pdf",
+     "page": 24,
+     "url": "/pdfpage/23%20FLUID%20DYNAMICS%20T25J1-min.pdf/24.png"
+    },
+    {
+     "n": 6,
+     "file": "23 FLUID DYNAMICS T25J1-min.pdf",
      "page": 25,
      "url": "/pdfpage/23%20FLUID%20DYNAMICS%20T25J1-min.pdf/25.png"
     },
     {
-     "n": 6,
+     "n": 7,
      "file": "23 FLUID DYNAMICS T25J1-min.pdf",
      "page": 26,
      "url": "/pdfpage/23%20FLUID%20DYNAMICS%20T25J1-min.pdf/26.png"
     },
     {
-     "n": 7,
+     "n": 8,
      "file": "23 FLUID DYNAMICS T25J1-min.pdf",
      "page": 27,
      "url": "/pdfpage/23%20FLUID%20DYNAMICS%20T25J1-min.pdf/27.png"
@@ -3327,6 +3429,16 @@
      "tex": "V = \\sqrt{\\frac{2(P_{stag}-P)}{\\rho}} = \\sqrt{2g\\Delta h}",
      "label": "Flow speed from Pitot tube and piezometer, stagnation minus static pressure",
      "source": 2
+    },
+    {
+     "tex": "V_1=\\sqrt{\\frac{2(P_1-P_2)}{\\rho\\left[(d_1/d_2)^4-1\\right]}},\\qquad P_1-P_2=(\\rho_0-\\rho)gh",
+     "label": "Venturimeter inlet velocity from manometer reading",
+     "source": 3
+    },
+    {
+     "tex": "\\frac{P_A}{\\rho g}+\\frac{v_A^2}{2g}+z_A=\\frac{P_B}{\\rho g}+\\frac{v_B^2}{2g}+z_B+h_l",
+     "label": "Head-form Bernoulli with head loss h_l",
+     "source": 5
     }
    ],
    "symbols": [],
@@ -3349,11 +3461,11 @@
     },
     {
      "text": "Bernoulli's theorem can be used only when the flow is steady, non-viscous and streamlined, the fluid incompressible, with no shaft work (no pump or turbine) and negligible heat transfer, since heat changes density. Head loss and head gain are the standard modifications that relax the no-friction and no-shaft-work conditions.",
-     "source": 5
+     "source": 6
     },
     {
      "text": "For two tanks joined by a very fine duct, strict Bernoulli fails, but when the duct's radius is very small compared with the liquid heights, the pressure at the duct's exit may be taken as simply the hydrostatic pressure of the receiving vessel — a small volume discharged slowly under a deep ocean does not change the pressure near the ocean bed. With the surface velocities nearly zero, Bernoulli between the two surfaces then gives the instantaneous speed $v = \\sqrt{2g(h_1 - h_2)}$; the head loss here is the inelastic collision of the exiting particles with the receiving tank's liquid.",
-     "source": 6
+     "source": 7
     }
    ],
    "core": [
@@ -3440,14 +3552,15 @@
      "page": 27
     },
     {
-     "pattern": "Flow through a pipe with a stated head loss per unit length (Irodov-style)",
+     "pattern": "Flow through a pipe with a stated head loss per unit length",
      "move": "Total the head loss over the pipe's length, put it on the downstream side of the head-form Bernoulli equation between the tank surface and the exit, and solve for the exit speed.",
      "page": 25
     }
    ],
    "remember": [
     "Bernoulli needs steady, non-viscous, incompressible, streamlined flow with no shaft work and negligible heat transfer; viscosity or a turbine means adding head loss or head gain.",
-    "Static pressure taps must be drilled carefully: an obstacle near the piezometer mouth slows or speeds the local flow and corrupts the static reading."
+    "Static pressure taps must be drilled carefully: an obstacle near the piezometer mouth slows or speeds the local flow and corrupts the static reading.",
+    "Head loss sits on the downstream side and head gain enters with the opposite sign; putting $h_l$ on the wrong side predicts a faster exit with more friction."
    ],
    "subject": "Physics",
    "topic": "Measuring Flow, Head and Head Loss",
@@ -3934,6 +4047,12 @@
      "file": "23 FLUID DYNAMICS T25J1-min.pdf",
      "page": 39,
      "url": "/pdfpage/23%20FLUID%20DYNAMICS%20T25J1-min.pdf/39.png"
+    },
+    {
+     "n": 6,
+     "file": "23 FLUID DYNAMICS T25J1-min.pdf",
+     "page": 40,
+     "url": "/pdfpage/23%20FLUID%20DYNAMICS%20T25J1-min.pdf/40.png"
     }
    ],
    "formulas": [
@@ -3950,7 +4069,7 @@
      "source": 1
     },
     {
-     "text": "The polytropic formula cannot be used at $x = 1$: for isothermal flow the integral must be done from basics, $\\int dP/\\rho = C \\int dP/P$ with $C = P/\\rho$ constant, giving a logarithmic term — the Bernoulli equation for isothermal flow carries $\\frac{P}{\\rho}\\ln P$ in place of $P/\\rho$. For an incompressible fluid ($x = 0$ in the notes' notation) the polytropic form reduces to the standard Bernoulli equation.",
+     "text": "The polytropic formula cannot be used at $x = 1$: for isothermal flow the integral must be done from basics, $\\int dP/\\rho = C \\int dP/P$ with $C = P/\\rho$ constant, giving a logarithmic term — the Bernoulli equation for isothermal flow carries $\\frac{P}{\\rho}\\ln P$ in place of $P/\\rho$. For an incompressible fluid ($x = 0$ in this notation) the polytropic form reduces to the standard Bernoulli equation.",
      "source": 2
     },
     {
@@ -3962,8 +4081,12 @@
      "source": 5
     },
     {
-     "text": "A spinning ball feels the Magnus effect: the ball's rough surface drags the air at its top along with the spin and slows the air below, so the streamlines crowd at the top, the pressure there is lower, and a net force pushes the ball toward the low-pressure side — in the notes' example, upward, giving a flighted trajectory that travels farther before falling. Reversing the spin's direction produces a downward push or a sideways deflection instead.",
+     "text": "A spinning ball feels the Magnus effect: the ball's rough surface drags the air at its top along with the spin and slows the air below, so the streamlines crowd at the top, the pressure there is lower, and a net force pushes the ball toward the low-pressure side — upward in this case, giving a flighted trajectory that travels farther before falling. Reversing the spin's direction produces a downward push or a sideways deflection instead.",
      "source": 5
+    },
+    {
+     "text": "An aerofoil lifts by the same crowding: streamlines squeeze over the curved upper surface, speed there rises, pressure falls, and the pressure difference across the wing is the lift. It is Bernoulli read across the wing in the aircraft frame, where the flow is steady.",
+     "source": 6
     }
    ],
    "core": [
@@ -3984,7 +4107,7 @@
      ]
     },
     {
-     "text": "The polytropic formula cannot be used at $x = 1$: for isothermal flow the integral must be done from basics, $\\int dP/\\rho = C \\int dP/P$ with $C = P/\\rho$ constant, giving a logarithmic term — the Bernoulli equation for isothermal flow carries $\\frac{P}{\\rho}\\ln P$ in place of $P/\\rho$. For an incompressible fluid ($x = 0$ in the notes' notation) the polytropic form reduces to the standard Bernoulli equation.",
+     "text": "The polytropic formula cannot be used at $x = 1$: for isothermal flow the integral must be done from basics, $\\int dP/\\rho = C \\int dP/P$ with $C = P/\\rho$ constant, giving a logarithmic term — the Bernoulli equation for isothermal flow carries $\\frac{P}{\\rho}\\ln P$ in place of $P/\\rho$. For an incompressible fluid ($x = 0$ in this notation) the polytropic form reduces to the standard Bernoulli equation.",
      "marks": [
       "logarithmic term",
       "reduces to the standard Bernoulli equation"
@@ -4018,13 +4141,21 @@
      "page": 39
     },
     {
-     "text": "A spinning ball feels the Magnus effect: the ball's rough surface drags the air at its top along with the spin and slows the air below, so the streamlines crowd at the top, the pressure there is lower, and a net force pushes the ball toward the low-pressure side — in the notes' example, upward, giving a flighted trajectory that travels farther before falling. Reversing the spin's direction produces a downward push or a sideways deflection instead.",
+     "text": "A spinning ball feels the Magnus effect: the ball's rough surface drags the air at its top along with the spin and slows the air below, so the streamlines crowd at the top, the pressure there is lower, and a net force pushes the ball toward the low-pressure side — upward in this case, giving a flighted trajectory that travels farther before falling. Reversing the spin's direction produces a downward push or a sideways deflection instead.",
      "marks": [
       "Magnus effect",
       "streamlines crowd at the top",
       "net force"
      ],
      "page": 39
+    },
+    {
+     "text": "An aerofoil lifts by the same crowding: streamlines squeeze over the curved upper surface, speed there rises, pressure falls, and the pressure difference across the wing is the lift. It is Bernoulli read across the wing in the aircraft frame, where the flow is steady.",
+     "marks": [
+      "streamlines squeeze over the curved upper surface",
+      "pressure difference across the wing is the lift"
+     ],
+     "page": 40
     }
    ],
    "callout": null,
@@ -4037,7 +4168,8 @@
    ],
    "remember": [
     "Never put $x = 1$ into the polytropic formula — isothermal flow needs the logarithmic form, integrated from basics.",
-    "For gases, keep all three relations in play: $\\rho A v$ constant, the process law $P/\\rho^x$ constant, and Euler's equation; dropping one leaves the problem underdetermined."
+    "For gases, keep all three relations in play: $\\rho A v$ constant, the process law $P/\\rho^x$ constant, and Euler's equation; dropping one leaves the problem underdetermined.",
+    "For gases the $gz$ term is usually negligible beside $P/\\rho$ over laboratory heights, but in a tall chimney or atmosphere column it is the whole effect — compare sizes before dropping it."
    ],
    "subject": "Physics",
    "topic": "Compressible Flow: Euler's Equation for Polytropic Processes",

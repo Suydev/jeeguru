@@ -228,6 +228,10 @@
    {
     "text": "A spherical mirror has a sharp focus only for paraxial rays: marginal rays focus nearer the pole, and that spread is spherical aberration. For paraxial rays $f = R/2$, and the Cartesian mirror formula with $m = -v/u$ then fixes every image; measuring distances $x, y$ from the focus instead gives Newton's $xy = f^2$.",
     "source": 8
+   },
+   {
+    "text": "Two habits solve most reflection problems: signed angles run in arithmetic progression between inclined mirrors, and Newtonian coordinates $xy = f^2$ turn spherical-mirror positions, magnifications and velocities into mental arithmetic.",
+    "source": 10
    }
   ],
   "core": [
@@ -277,6 +281,14 @@
       "page": 19
      }
     ]
+   },
+   {
+    "text": "Two habits solve most reflection problems: signed angles run in arithmetic progression between inclined mirrors, and Newtonian coordinates $xy = f^2$ turn spherical-mirror positions, magnifications and velocities into mental arithmetic.",
+    "marks": [
+     "signed angles run in arithmetic progression",
+     "mental arithmetic"
+    ],
+    "page": 21
    }
   ],
   "callout": {
@@ -336,10 +348,10 @@
     "name": "Laws of Reflection, Deviation and Rotating Mirrors",
     "title": "Only the normal component of the ray reverses",
     "counts": {
-     "core": 5,
+     "core": 6,
      "formulas": 2,
      "patterns": 1,
-     "remember": 2
+     "remember": 4
     },
     "pyqCount": 46
    },
@@ -349,8 +361,8 @@
     "counts": {
      "core": 5,
      "formulas": 1,
-     "patterns": 2,
-     "remember": 2
+     "patterns": 3,
+     "remember": 4
     },
     "pyqCount": 46
    },
@@ -358,10 +370,10 @@
     "name": "Plane Mirrors: Images, Image Velocity and Field of View",
     "title": "The mirror is a window into image space",
     "counts": {
-     "core": 6,
-     "formulas": 0,
+     "core": 7,
+     "formulas": 1,
      "patterns": 2,
-     "remember": 2
+     "remember": 4
     },
     "pyqCount": 46
    },
@@ -369,10 +381,10 @@
     "name": "Spherical Mirrors: Focus, Aberration and the Mirror Formula",
     "title": "Paraxial rays focus at R/2; marginal rays do not",
     "counts": {
-     "core": 5,
+     "core": 6,
      "formulas": 5,
-     "patterns": 1,
-     "remember": 2
+     "patterns": 2,
+     "remember": 4
     },
     "pyqCount": 46
    },
@@ -382,8 +394,8 @@
     "counts": {
      "core": 4,
      "formulas": 2,
-     "patterns": 1,
-     "remember": 2
+     "patterns": 2,
+     "remember": 4
     },
     "pyqCount": 46
    }
@@ -405,17 +417,23 @@
     {
      "n": 2,
      "file": "60 REFLECTION OF LIGHT NOTES T25J1-min.pdf",
+     "page": 2,
+     "url": "/pdfpage/60%20REFLECTION%20OF%20LIGHT%20NOTES%20T25J1-min.pdf/2.png"
+    },
+    {
+     "n": 3,
+     "file": "60 REFLECTION OF LIGHT NOTES T25J1-min.pdf",
      "page": 3,
      "url": "/pdfpage/60%20REFLECTION%20OF%20LIGHT%20NOTES%20T25J1-min.pdf/3.png"
     },
     {
-     "n": 3,
+     "n": 4,
      "file": "60 REFLECTION OF LIGHT NOTES T25J1-min.pdf",
      "page": 4,
      "url": "/pdfpage/60%20REFLECTION%20OF%20LIGHT%20NOTES%20T25J1-min.pdf/4.png"
     },
     {
-     "n": 4,
+     "n": 5,
      "file": "60 REFLECTION OF LIGHT NOTES T25J1-min.pdf",
      "page": 6,
      "url": "/pdfpage/60%20REFLECTION%20OF%20LIGHT%20NOTES%20T25J1-min.pdf/6.png"
@@ -425,12 +443,12 @@
     {
      "tex": "\\hat{R} = \\hat{I} - 2(\\hat{I}\\cdot\\hat{n})\\hat{n}",
      "label": "Vector form of the law of reflection",
-     "source": 2
+     "source": 3
     },
     {
      "tex": "\\delta = \\pi - 2\\theta",
      "label": "Angle of deviation at a mirror",
-     "source": 3
+     "source": 4
     }
    ],
    "symbols": [
@@ -458,19 +476,23 @@
     },
     {
      "text": "Reflection is governed by $i = r$ with incident ray, normal and reflected ray in one plane. On a smooth finish the reflection is specular — one definite reflected direction — while a rough, matt surface scatters the light in many directions, which is diffuse reflection.",
-     "source": 2
-    },
-    {
-     "text": "In vector form only the component normal to the mirror reverses; the parallel component is unchanged. With unit vectors along the incident ray, the normal and the reflected ray, this is $\\hat{R} = \\hat{I} - 2(\\hat{I}\\cdot\\hat{n})\\hat{n}$, the convenient way to find a reflected ray when the mirror's orientation is given in $\\hat{i}, \\hat{j}, \\hat{k}$ components.",
-     "source": 2
-    },
-    {
-     "text": "A ray is deviated by $\\delta = \\pi - 2\\theta$ at a mirror. Rotating the mirror (normal) by $\\phi$ rotates the reflected ray by $2\\phi$; rotating the incident ray by $\\alpha$ rotates it by $\\alpha$ the other way — combine separate rotations by superposition.",
      "source": 3
     },
     {
-     "text": "After two reflections from mirrors inclined at $\\theta$, the total deviation is $2\\theta$ (with a definite sense), independent of the first incidence angle — and the same independence holds for any even number of reflections. At $\\theta = 90^\\circ$ the ray makes a full U-turn.",
+     "text": "In vector form only the component normal to the mirror reverses; the parallel component is unchanged. With unit vectors along the incident ray, the normal and the reflected ray, this is $\\hat{R} = \\hat{I} - 2(\\hat{I}\\cdot\\hat{n})\\hat{n}$, the convenient way to find a reflected ray when the mirror's orientation is given in $\\hat{i}, \\hat{j}, \\hat{k}$ components.",
+     "source": 3
+    },
+    {
+     "text": "A ray is deviated by $\\delta = \\pi - 2\\theta$ at a mirror. Rotating the mirror (normal) by $\\phi$ rotates the reflected ray by $2\\phi$; rotating the incident ray by $\\alpha$ rotates it by $\\alpha$ the other way — combine separate rotations by superposition.",
      "source": 4
+    },
+    {
+     "text": "After two reflections from mirrors inclined at $\\theta$, the total deviation is $2\\theta$ (with a definite sense), independent of the first incidence angle — and the same independence holds for any even number of reflections. At $\\theta = 90^\\circ$ the ray makes a full U-turn.",
+     "source": 5
+    },
+    {
+     "text": "Depth perception is parallax: the two eyes form slightly shifted images of an object, the shift is larger for nearer objects, and the brain reads distance from that shift.",
+     "source": 2
     }
    ],
    "core": [
@@ -522,6 +544,14 @@
       "any even number of reflections"
      ],
      "page": 6
+    },
+    {
+     "text": "Depth perception is parallax: the two eyes form slightly shifted images of an object, the shift is larger for nearer objects, and the brain reads distance from that shift.",
+     "marks": [
+      "Depth perception is parallax",
+      "brain reads distance from that shift"
+     ],
+     "page": 2
     }
    ],
    "callout": null,
@@ -534,7 +564,9 @@
    ],
    "remember": [
     "Rotating the incident ray turns the reflected ray the opposite way; rotating the mirror turns it the same way, doubled.",
-    "Deviation at each hit uses signed incidence angles: successive clockwise deviations are $180^\\circ - 2\\beta$ with $\\beta$ signed."
+    "Deviation at each hit uses signed incidence angles: successive clockwise deviations are $180^\\circ - 2\\beta$ with $\\beta$ signed.",
+    "Deviation $\\delta = 180^\\circ - 2\\theta$ runs from $180^\\circ$ at normal incidence to $0$ at grazing incidence — a ray that barely touches the mirror is barely deviated.",
+    "Diffuse reflection still obeys $i = r$ at every point; the scattering comes from the surface normal changing from point to point, not from the law failing."
    ],
    "subject": "Physics",
    "topic": "Laws of Reflection, Deviation and Rotating Mirrors",
@@ -859,6 +891,12 @@
      "file": "60 REFLECTION OF LIGHT NOTES T25J1-min.pdf",
      "page": 16,
      "url": "/pdfpage/60%20REFLECTION%20OF%20LIGHT%20NOTES%20T25J1-min.pdf/16.png"
+    },
+    {
+     "n": 6,
+     "file": "60 REFLECTION OF LIGHT NOTES T25J1-min.pdf",
+     "page": 34,
+     "url": "/pdfpage/60%20REFLECTION%20OF%20LIGHT%20NOTES%20T25J1-min.pdf/34.png"
     }
    ],
    "formulas": [
@@ -896,7 +934,7 @@
      "source": 4
     },
     {
-     "text": "For arbitrary angles the notes give an angular-coordinate algorithm: track each image's angular coordinate relative to its mirror, never letting it exceed $180^\\circ$; if the entries of the last row add up to $360^\\circ$, the images in that row coincide and count as a single image. This replaces the school rule $360^\\circ/\\theta$, which fails whenever $360^\\circ/\\theta$ is not an integer.",
+     "text": "For arbitrary angles an angular-coordinate algorithm applies: track each image's angular coordinate relative to its mirror, never letting it exceed $180^\\circ$; if the entries of the last row add up to $360^\\circ$, the images in that row coincide and count as a single image. This replaces the school rule $360^\\circ/\\theta$, which fails whenever $360^\\circ/\\theta$ is not an integer.",
      "source": 5
     }
    ],
@@ -941,7 +979,7 @@
      "page": 14
     },
     {
-     "text": "For arbitrary angles the notes give an angular-coordinate algorithm: track each image's angular coordinate relative to its mirror, never letting it exceed $180^\\circ$; if the entries of the last row add up to $360^\\circ$, the images in that row coincide and count as a single image. This replaces the school rule $360^\\circ/\\theta$, which fails whenever $360^\\circ/\\theta$ is not an integer.",
+     "text": "For arbitrary angles an angular-coordinate algorithm applies: track each image's angular coordinate relative to its mirror, never letting it exceed $180^\\circ$; if the entries of the last row add up to $360^\\circ$, the images in that row coincide and count as a single image. This replaces the school rule $360^\\circ/\\theta$, which fails whenever $360^\\circ/\\theta$ is not an integer.",
      "marks": [
       "angular-coordinate algorithm",
       "fails whenever $360^\\circ/\\theta$ is not an integer"
@@ -960,11 +998,18 @@
      "pattern": "Ray retraces its path after the nth reflection, or emerges parallel after n reflections — find the angle between the mirrors",
      "move": "Retracing means normal incidence at that hit: set $\\beta_n = \\beta_1 - (n-1)\\theta = 0$ and solve for $\\theta$.",
      "page": 6
+    },
+    {
+     "pattern": "Successive reflections between inclined mirrors, or inside a cone, with many hits",
+     "move": "Unfold instead of bouncing: reflect the mirror (or flip the cone) at each hit and let the ray run straight; count intersections with the flipped edges to get the number of reflections.",
+     "page": 34
     }
    ],
    "remember": [
     "Signed incidence angles matter between inclined mirrors: a negative $\\beta$ means the ray is heading away from the corner, and $-90^\\circ$ means it runs parallel to the mirror — no further reflection.",
-    "The $360^\\circ/\\theta$ image-count rule fails when $360^\\circ/\\theta$ is not an integer — use the angular-coordinate algorithm, and count coincident last-row images only once."
+    "The $360^\\circ/\\theta$ image-count rule fails when $360^\\circ/\\theta$ is not an integer — use the angular-coordinate algorithm, and count coincident last-row images only once.",
+    "All images between inclined mirrors lie on one circle centred at the mirrors' intersection, at the object's distance from that edge.",
+    "Near $90^\\circ$ the count is fragile: at exactly $90^\\circ$ there are 3 images, but at $89^\\circ$ or $91^\\circ$ six distinct images appear because the last two no longer coincide."
    ],
    "subject": "Physics",
    "topic": "Inclined Mirrors: Successive Reflections and Retracing",
@@ -1297,7 +1342,13 @@
      "url": "/pdfpage/60%20REFLECTION%20OF%20LIGHT%20NOTES%20T25J1-min.pdf/13.png"
     }
    ],
-   "formulas": [],
+   "formulas": [
+    {
+     "tex": "h_{mirror} = \\frac{h}{2}",
+     "label": "Minimum plane-mirror height to see one's full body",
+     "source": 6
+    }
+   ],
    "symbols": [],
    "concepts": [
     {
@@ -1323,6 +1374,10 @@
     {
      "text": "Treating the mirror as a window into image space and using reversibility (the image of the eye must be visible from a point for that point to be visible to the eye), similar triangles give the classic result: to see your full body you need a mirror of height $h/2$, placed with its ends at the midpoints between the eyes and the head and feet.",
      "source": 6
+    },
+    {
+     "text": "Seeing an image needs more than receiving its light: the eye needs a divergent pencil whose point of divergence is at least $25$ cm away, the least distance of distinct vision; a convergent pencil reaching the eye illuminates the retina without forming a proper image.",
+     "source": 5
     }
    ],
    "core": [
@@ -1389,6 +1444,14 @@
       "mirror of height $h/2$"
      ],
      "page": 13
+    },
+    {
+     "text": "Seeing an image needs more than receiving its light: the eye needs a divergent pencil whose point of divergence is at least $25$ cm away, the least distance of distinct vision; a convergent pencil reaching the eye illuminates the retina without forming a proper image.",
+     "marks": [
+      "least distance of distinct vision",
+      "without forming a proper image"
+     ],
+     "page": 11
     }
    ],
    "callout": null,
@@ -1406,7 +1469,9 @@
    ],
    "remember": [
     "If the mirror itself moves, solve the image velocity in the mirror's frame first, then convert to the ground frame.",
-    "A virtual image cannot be caught on a screen, but it can be seen and photographed — 'virtual' does not mean 'not really there'."
+    "A virtual image cannot be caught on a screen, but it can be seen and photographed — 'virtual' does not mean 'not really there'.",
+    "A plane mirror swaps real and virtual both ways: a virtual object (convergent rays intercepted) gives a real image in front of the mirror.",
+    "The $h/2$ full-body mirror works at any distance from it — what changes with distance is where its ends must sit, at the eye-to-head and eye-to-feet midpoints."
    ],
    "subject": "Physics",
    "topic": "Plane Mirrors: Images, Image Velocity and Field of View",
@@ -1731,6 +1796,18 @@
      "file": "60 REFLECTION OF LIGHT NOTES T25J1-min.pdf",
      "page": 22,
      "url": "/pdfpage/60%20REFLECTION%20OF%20LIGHT%20NOTES%20T25J1-min.pdf/22.png"
+    },
+    {
+     "n": 6,
+     "file": "60 REFLECTION OF LIGHT NOTES T25J1-min.pdf",
+     "page": 24,
+     "url": "/pdfpage/60%20REFLECTION%20OF%20LIGHT%20NOTES%20T25J1-min.pdf/24.png"
+    },
+    {
+     "n": 7,
+     "file": "60 REFLECTION OF LIGHT NOTES T25J1-min.pdf",
+     "page": 32,
+     "url": "/pdfpage/60%20REFLECTION%20OF%20LIGHT%20NOTES%20T25J1-min.pdf/32.png"
     }
    ],
    "formulas": [
@@ -1810,6 +1887,10 @@
     {
      "text": "Measuring distances $x, y$ from the focus instead gives Newton's $xy = f^2$: $x$ and $y$ must always have the same sign, so object and image always lie on the same side of the focus. The magnification becomes $m = -f/x = -y/f$, which turns most mirror sums into mental calculation. The nature tables for concave and convex mirrors — which combinations of real/virtual object give real/virtual, erect/inverted images — can all be read off the $1/v$ versus $1/u$ straight line of negative slope.",
      "source": 4
+    },
+    {
+     "text": "Four rays do all spherical-mirror tracing: through the focus out parallel, parallel in through the focus, through the centre of curvature back on itself, and at the pole reflected symmetrically about the axis; for a virtual object pick two rays of the convergent pencil and reflect them by the same rules.",
+     "source": 6
     }
    ],
    "core": [
@@ -1868,6 +1949,14 @@
        "page": 21
       }
      ]
+    },
+    {
+     "text": "Four rays do all spherical-mirror tracing: through the focus out parallel, parallel in through the focus, through the centre of curvature back on itself, and at the pole reflected symmetrically about the axis; for a virtual object pick two rays of the convergent pencil and reflect them by the same rules.",
+     "marks": [
+      "Four rays do all spherical-mirror tracing",
+      "same rules"
+     ],
+     "page": 24
     }
    ],
    "callout": {
@@ -1882,11 +1971,18 @@
      "pattern": "Image size and orientation given, mirror type and object distance asked (e.g. erect, diminished image of a real object)",
      "move": "Read the nature table backwards to fix the mirror and the sign of $f$ (erect + diminished for a real object means convex, $f > 0$), then solve mirror formula with $m = -v/u$ together.",
      "page": 22
+    },
+    {
+     "pattern": "Oblique parallel beam striking a spherical mirror; where it focuses asked",
+     "move": "Treat the beam as a bundle focusing in the focal plane: send its ray through the focus out parallel to the axis (or the reverse for convex), and where that ray cuts the focal plane is the secondary focus the whole beam passes through.",
+     "page": 32
     }
    ],
    "remember": [
     "Cartesian signs decide everything: for a concave mirror $f$ and $R$ are negative; $u < 0$ is a real object, $v < 0$ a real image, $v > 0$ a virtual image.",
-    "The mirror formula assumes paraxial rays and a small aperture — a wide-aperture spherical mirror has no single focus at all."
+    "The mirror formula assumes paraxial rays and a small aperture — a wide-aperture spherical mirror has no single focus at all.",
+    "Object and image always lie on the same side of the focus ($xy = f^2$ with $x,y$ same sign); an answer placing them on opposite sides of $F$ is wrong before any arithmetic.",
+    "The $1/v$ versus $1/u$ graph is a straight line of negative slope, and $v$ versus $u$ is a rectangular hyperbola shifted by $f$ — read nature (real/virtual, erect/inverted) off the graph instead of memorising tables."
    ],
    "subject": "Physics",
    "topic": "Spherical Mirrors: Focus, Aberration and the Mirror Formula",
@@ -2239,7 +2335,7 @@
    ],
    "concepts": [
     {
-     "text": "For a small object lying along the principal axis, the longitudinal magnification is $m_L = -m^2$: the image span is the transverse magnification squared, and the negative sign records that an axial image is always longitudinally inverted. For an object whose length is comparable to $f$ this shortcut fails badly — locate each end separately with the mirror formula, as the notes' worked example shows a large error when the small-object assumption is stretched.",
+     "text": "For a small object lying along the principal axis, the longitudinal magnification is $m_L = -m^2$: the image span is the transverse magnification squared, and the negative sign records that an axial image is always longitudinally inverted. For an object whose length is comparable to $f$ this shortcut fails badly — locate each end separately with the mirror formula, as the worked example shows a large error when the small-object assumption is stretched.",
      "source": 1
     },
     {
@@ -2257,7 +2353,7 @@
    ],
    "core": [
     {
-     "text": "For a small object lying along the principal axis, the longitudinal magnification is $m_L = -m^2$: the image span is the transverse magnification squared, and the negative sign records that an axial image is always longitudinally inverted. For an object whose length is comparable to $f$ this shortcut fails badly — locate each end separately with the mirror formula, as the notes' worked example shows a large error when the small-object assumption is stretched.",
+     "text": "For a small object lying along the principal axis, the longitudinal magnification is $m_L = -m^2$: the image span is the transverse magnification squared, and the negative sign records that an axial image is always longitudinally inverted. For an object whose length is comparable to $f$ this shortcut fails badly — locate each end separately with the mirror formula, as the worked example shows a large error when the small-object assumption is stretched.",
      "marks": [
       "$m_L = -m^2$",
       "locate each end separately"
@@ -2311,11 +2407,18 @@
      "pattern": "Axial or L-shaped object, or an object moving along/across the axis — image span, shape or velocity",
      "move": "Work in Newtonian coordinates: $y = f^2/x$, $m_L = -y/x$; differentiate $xy = f^2$ for velocities. For an object not small against $f$, image each end separately instead of using $m_L = -m^2$.",
      "page": 26
+    },
+    {
+     "pattern": "Two facing mirrors, single image required (autocollimation spacing asked)",
+     "move": "Try the two single-reflector routes: source at the common centre of curvature (ray reversal) or at the common focus (parallel beam exchanged between mirrors); spacings follow as d = R or d = 2f type relations.",
+     "page": 29
     }
    ],
    "remember": [
     "Splitting a mirror changes nothing about image position or size — each piece acts as the full mirror; the images are only dimmer, and separated pieces give separated images.",
-    "$m_L = -m^2$ is only for objects small compared with $f$; for a long axial object, image the two ends separately."
+    "$m_L = -m^2$ is only for objects small compared with $f$; for a long axial object, image the two ends separately.",
+    "Split-mirror image separation must include the separation of the pieces' own principal axes — locating each image from its own axis and forgetting the axis offset undercounts the gap.",
+    "Image velocity signs follow the incident-light direction as positive; $V_L = m_L U_L$ with $m_L$ negative means the image moves opposite to the object's axial motion."
    ],
    "subject": "Physics",
    "topic": "Longitudinal Magnification, Image Velocity and Split Mirrors",

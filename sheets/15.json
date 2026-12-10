@@ -169,6 +169,10 @@
    {
     "text": "The CM frame is a zero-momentum frame. Total kinetic energy splits as $K = K_{cm} + K_0$, CM motion plus motion about the CM, so $K$ is least when seen from the CM frame; for two bodies $K_0 = \\frac{1}{2}\\mu v_{rel}^2$.",
     "source": 11
+   },
+   {
+    "text": "The interaction impulse between two particles is $J=\\mu\\,\\Delta v_{rel}$: only the change in their relative velocity, times the reduced mass, decides how much momentum each one exchanges.",
+    "source": 13
    }
   ],
   "core": [
@@ -227,6 +231,14 @@
      "$K = K_{cm} + K_0$"
     ],
     "page": 19
+   },
+   {
+    "text": "The interaction impulse between two particles is $J=\\mu\\,\\Delta v_{rel}$: only the change in their relative velocity, times the reduced mass, decides how much momentum each one exchanges.",
+    "marks": [
+     "$J=\\mu\\,\\Delta v_{rel}$",
+     "change in their relative velocity"
+    ],
+    "page": 22
    }
   ],
   "callout": {
@@ -235,7 +247,7 @@
     "Work in an inertial frame moving with the initial velocity of the CM — the NTF.",
     "Momentum and energy equations collapse: often one equation, one line."
    ],
-   "title": "Ninja Teknik Frame"
+   "title": "The Initial-CM-Velocity Frame"
   },
   "patterns": [
    {
@@ -265,7 +277,7 @@
    },
    {
     "pattern": "A disc climbs a smooth movable ramp; maximum height asked",
-    "move": "Use the Ninja Teknik Frame: in the NTF the whole rise is $\\frac{1}{2}\\mu v^2 = mgh$, giving $h = Mv^2/[2(M+m)g]$ in one line.",
+    "move": "Use the initial-CM-velocity frame: in that frame the whole rise is $\\frac{1}{2}\\mu v^2 = mgh$, giving $h = Mv^2/[2(M+m)g]$ in one line.",
     "page": 28
    }
   ],
@@ -289,8 +301,8 @@
     "counts": {
      "core": 4,
      "formulas": 1,
-     "patterns": 0,
-     "remember": 1
+     "patterns": 1,
+     "remember": 3
     },
     "pyqCount": 9
    },
@@ -300,8 +312,8 @@
     "counts": {
      "core": 3,
      "formulas": 0,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 2
     },
     "pyqCount": 3
    },
@@ -310,9 +322,9 @@
     "title": "Replace the sum by $\\frac1M \\int \\vec r\\, dm$ — and reuse known pieces",
     "counts": {
      "core": 7,
-     "formulas": 3,
-     "patterns": 0,
-     "remember": 1
+     "formulas": 7,
+     "patterns": 1,
+     "remember": 2
     },
     "pyqCount": 15
    },
@@ -322,8 +334,8 @@
     "counts": {
      "core": 6,
      "formulas": 3,
-     "patterns": 3,
-     "remember": 2
+     "patterns": 4,
+     "remember": 3
     },
     "pyqCount": 4
    },
@@ -333,8 +345,8 @@
     "counts": {
      "core": 7,
      "formulas": 3,
-     "patterns": 2,
-     "remember": 3
+     "patterns": 3,
+     "remember": 4
     },
     "pyqCount": 0
    }
@@ -444,9 +456,17 @@
      "Integration — when neither symmetry nor parts suffice"
     ]
    },
-   "patterns": [],
+   "patterns": [
+    {
+     "pattern": "Two or more joined bodies of known shape; combined CM asked",
+     "move": "Replace each body by a point mass at its own CM and take the mass-weighted average of those points — never average the geometric centres unless the masses are equal.",
+     "page": 2
+    }
+   ],
    "remember": [
-    "CM equals centre of gravity only in a uniform gravitational field."
+    "CM equals centre of gravity only in a uniform gravitational field.",
+    "Symmetry locates the CM only for homogeneous bodies; if density varies, the CM shifts towards the heavier side and symmetry arguments silently fail.",
+    "The CM need not lie inside the material — for a circular arc it sits inside the curve, on empty space along the bisector."
    ],
    "subject": "Physics",
    "topic": "Centre of Mass of Discrete Particles and Composite Bodies",
@@ -547,7 +567,7 @@
      "source": 1
     },
     {
-     "text": "In the notes' worked example a sphere of radius $R/2$ is hollowed out of a solid sphere of radius $R$: the removed sphere has mass $-M$ against the full sphere's $8M$ (masses scale as radius cubed), symmetry leaves only one coordinate to find, and the CM shifts away from the hollowed side, to the side that was made heavier by comparison — here it shifts left, opposite the cavity.",
+     "text": "In the worked example a sphere of radius $R/2$ is hollowed out of a solid sphere of radius $R$: the removed sphere has mass $-M$ against the full sphere's $8M$ (masses scale as radius cubed), symmetry leaves only one coordinate to find, and the CM shifts away from the hollowed side, to the side that was made heavier by comparison — here it shifts left, opposite the cavity.",
      "source": 2
     },
     {
@@ -565,7 +585,7 @@
      "page": 2
     },
     {
-     "text": "In the notes' worked example a sphere of radius $R/2$ is hollowed out of a solid sphere of radius $R$: the removed sphere has mass $-M$ against the full sphere's $8M$ (masses scale as radius cubed), symmetry leaves only one coordinate to find, and the CM shifts away from the hollowed side, to the side that was made heavier by comparison — here it shifts left, opposite the cavity.",
+     "text": "In the worked example a sphere of radius $R/2$ is hollowed out of a solid sphere of radius $R$: the removed sphere has mass $-M$ against the full sphere's $8M$ (masses scale as radius cubed), symmetry leaves only one coordinate to find, and the CM shifts away from the hollowed side, to the side that was made heavier by comparison — here it shifts left, opposite the cavity.",
      "marks": [
       "masses scale as radius cubed",
       "CM shifts away from the hollowed side"
@@ -601,10 +621,16 @@
      "pattern": "A sphere, disc or lamina with a portion hollowed out; find the new CM",
      "move": "Treat the removed part as negative mass and apply the composite-body method; symmetry leaves only one coordinate to find.",
      "page": 3
+    },
+    {
+     "pattern": "Hemisphere with a cone on top; limiting cone height for stability asked",
+     "move": "Set the combined CM exactly at the hemisphere's centre (the neutral case) using the composite method with each part at its own CM; below that centre is stable, above it unstable.",
+     "page": 13
     }
    ],
    "remember": [
-    "The CM always shifts away from a cavity — if your calculation shifts it towards the hole, a sign is wrong."
+    "The CM always shifts away from a cavity — if your calculation shifts it towards the hole, a sign is wrong.",
+    "Cavity masses scale with volume (or area), not with radius: halving a sphere's radius makes the removed mass one-eighth, and the denominator is full mass minus removed mass."
    ],
    "subject": "Physics",
    "topic": "Cavity Problems: Removed Parts as Negative Mass",
@@ -675,14 +701,26 @@
     {
      "n": 6,
      "file": "15 CENTRE OF MASS AND MOMENTUM NOTES T25J1-min.pdf",
-     "page": 8,
-     "url": "/pdfpage/15%20CENTRE%20OF%20MASS%20AND%20MOMENTUM%20NOTES%20T25J1-min.pdf/8.png"
+     "page": 7,
+     "url": "/pdfpage/15%20CENTRE%20OF%20MASS%20AND%20MOMENTUM%20NOTES%20T25J1-min.pdf/7.png"
     },
     {
      "n": 7,
      "file": "15 CENTRE OF MASS AND MOMENTUM NOTES T25J1-min.pdf",
+     "page": 8,
+     "url": "/pdfpage/15%20CENTRE%20OF%20MASS%20AND%20MOMENTUM%20NOTES%20T25J1-min.pdf/8.png"
+    },
+    {
+     "n": 8,
+     "file": "15 CENTRE OF MASS AND MOMENTUM NOTES T25J1-min.pdf",
      "page": 9,
      "url": "/pdfpage/15%20CENTRE%20OF%20MASS%20AND%20MOMENTUM%20NOTES%20T25J1-min.pdf/9.png"
+    },
+    {
+     "n": 9,
+     "file": "15 CENTRE OF MASS AND MOMENTUM NOTES T25J1-min.pdf",
+     "page": 10,
+     "url": "/pdfpage/15%20CENTRE%20OF%20MASS%20AND%20MOMENTUM%20NOTES%20T25J1-min.pdf/10.png"
     }
    ],
    "formulas": [
@@ -700,6 +738,26 @@
      "tex": "y_{cm} = \\frac{2}{3}\\left(\\frac{R\\sin\\theta}{\\theta}\\right)",
      "label": "Sector of a circle; semicircular lamina gives 4R/3pi",
      "source": 4
+    },
+    {
+     "tex": "\\bar y=\\frac{h}{3}",
+     "label": "Triangular lamina: CM one-third of the altitude from any side",
+     "source": 3
+    },
+    {
+     "tex": "y_{cm}=\\frac{h}{3}\\ \\text{(shell)},\\qquad y_{cm}=\\frac{3H}{4}\\ \\text{from apex (solid)}",
+     "label": "Conical shell (from base) and solid cone CM",
+     "source": 4
+    },
+    {
+     "tex": "y_{cm}=\\frac{R}{2}\\ \\text{(shell)},\\qquad y_{cm}=\\frac{3R}{8}\\ \\text{(solid)}",
+     "label": "Hemispherical shell and solid hemisphere CM from the centre",
+     "source": 6
+    },
+    {
+     "tex": "A=2\\pi\\bar y\\,L,\\qquad V=2\\pi\\bar y\\,A",
+     "label": "Pappus theorems: surface and volume from distance travelled by the CM",
+     "source": 8
     }
    ],
    "symbols": [],
@@ -726,11 +784,11 @@
     },
     {
      "text": "Pappus's (Guldinus's) theorems run the CM backwards: the surface area generated by rotating a curve about an axis is its length times the distance travelled by its CM, and the volume generated by rotating a lamina is its area times the distance travelled by its CM — so a known volume or area hands you the CM coordinate.",
-     "source": 7
+     "source": 8
     },
     {
      "text": "If an object is squeezed so that one coordinate of every particle is unchanged, that coordinate of the CM is also unchanged — the squeezing (Pappus-type) argument that locates, for example, the CM of a parabolic area by first finding the CM of the rod it squeezes into, whose density varies as a power of position.",
-     "source": 6
+     "source": 7
     }
    ],
    "core": [
@@ -814,9 +872,16 @@
      "Solid cone: $3H/4$ from apex; solid hemisphere: $3R/8$ from centre"
     ]
    },
-   "patterns": [],
+   "patterns": [
+    {
+     "pattern": "Volume or area of a body of revolution given (or asked); CM of the generating shape involved",
+     "move": "Use Pappus backwards or forwards: volume equals generating area times $2\\pi\\bar y$, surface equals curve length times $2\\pi\\bar y$, so a known volume hands you $\\bar y$ directly.",
+     "page": 10
+    }
+   ],
    "remember": [
-    "Build unfamiliar shapes from pieces whose CM you already know (triangles into sectors, pyramids into spherical sectors) before reaching for an integral."
+    "Build unfamiliar shapes from pieces whose CM you already know (triangles into sectors, pyramids into spherical sectors) before reaching for an integral.",
+    "Arc versus lamina: a semicircular arc has CM at $2R/\\pi$, a semicircular lamina at $4R/3\\pi$ — and a hemispherical shell at $R/2$ against a solid hemisphere's $3R/8$. Mixing the pair is the standard slip."
    ],
    "subject": "Physics",
    "topic": "Centre of Mass of Continuous Bodies",
@@ -1096,11 +1161,17 @@
      "pattern": "A shell explodes in mid-air into fragments; locate the other fragment",
      "move": "Explosion is internal, so the CM keeps following the original projectile trajectory; get $\\vec r_{cm}$ at that instant and invert $\\vec r_{cm} = (m_1\\vec r_1 + m_2\\vec r_2)/(m_1+m_2)$.",
      "page": 31
+    },
+    {
+     "pattern": "Two sides of a pulley with monkeys climbing ladders; ladder shift asked",
+     "move": "Equal total mass and equal tension on both sides make the CM displacement identical on each side; equate the two CM displacements with ground-frame shifts and solve for the ladder's movement.",
+     "page": 31
     }
    ],
    "remember": [
     "Momentum can be conserved in one direction while it is not conserved in another — always check component-wise.",
-    "Displacements inside $\\sum m_i \\Delta\\vec r_i = 0$ are ground-frame displacements, not displacements relative to the boat or wedge."
+    "Displacements inside $\\sum m_i \\Delta\\vec r_i = 0$ are ground-frame displacements, not displacements relative to the boat or wedge.",
+    "CCOM ($\\sum m_i\\Delta\\vec r_i=0$) needs both conditions together: no external force in that direction AND zero initial CM velocity there. Momentum conservation alone does not fix the CM."
    ],
    "subject": "Physics",
    "topic": "Motion of the Centre of Mass and Conservation of Momentum",
@@ -1171,6 +1242,12 @@
     {
      "n": 5,
      "file": "15 CENTRE OF MASS AND MOMENTUM NOTES T25J1-min.pdf",
+     "page": 24,
+     "url": "/pdfpage/15%20CENTRE%20OF%20MASS%20AND%20MOMENTUM%20NOTES%20T25J1-min.pdf/24.png"
+    },
+    {
+     "n": 6,
+     "file": "15 CENTRE OF MASS AND MOMENTUM NOTES T25J1-min.pdf",
      "page": 28,
      "url": "/pdfpage/15%20CENTRE%20OF%20MASS%20AND%20MOMENTUM%20NOTES%20T25J1-min.pdf/28.png"
     }
@@ -1219,8 +1296,8 @@
      "source": 3
     },
     {
-     "text": "When the CM itself is accelerated it is a non-inertial frame and must not be used directly; instead work in the Ninja Teknik Frame, an inertial frame moving with the initial velocity of the CM, where momentum and energy equations collapse — often to one equation in one line.",
-     "source": 5
+     "text": "When the CM itself is accelerated it is a non-inertial frame and must not be used directly; instead work in the initial-CM-velocity frame, an inertial frame moving with the initial velocity of the CM, where momentum and energy equations collapse — often to one equation in one line.",
+     "source": 6
     }
    ],
    "core": [
@@ -1272,9 +1349,9 @@
      "page": 21
     },
     {
-     "text": "When the CM itself is accelerated it is a non-inertial frame and must not be used directly; instead work in the Ninja Teknik Frame, an inertial frame moving with the initial velocity of the CM, where momentum and energy equations collapse — often to one equation in one line.",
+     "text": "When the CM itself is accelerated it is a non-inertial frame and must not be used directly; instead work in the initial-CM-velocity frame, an inertial frame moving with the initial velocity of the CM, where momentum and energy equations collapse — often to one equation in one line.",
      "marks": [
-      "Ninja Teknik Frame",
+      "initial-CM-velocity frame",
       "initial velocity of the CM"
      ],
      "page": 28,
@@ -1289,7 +1366,7 @@
     }
    ],
    "callout": {
-    "title": "Ninja Teknik Frame",
+    "title": "The Initial-CM-Velocity Frame",
     "lines": [
      "If the CM is accelerated, do not work in the CM frame.",
      "Work in an inertial frame moving with the initial velocity of the CM — the NTF.",
@@ -1304,14 +1381,20 @@
     },
     {
      "pattern": "A disc climbs a smooth movable ramp; maximum height asked",
-     "move": "Use the Ninja Teknik Frame: in the NTF the whole rise is $\\frac{1}{2}\\mu v^2 = mgh$, giving $h = Mv^2/[2(M+m)g]$ in one line.",
+     "move": "Use the initial-CM-velocity frame: in that frame the whole rise is $\\frac{1}{2}\\mu v^2 = mgh$, giving $h = Mv^2/[2(M+m)g]$ in one line.",
      "page": 28
+    },
+    {
+     "pattern": "Constant force applied to one of two spring-joined blocks; maximum elongation asked",
+     "move": "Work in the CM frame: pseudo forces act on both blocks, their total work is zero, and at maximum elongation both blocks have shifted equally opposite ways — work-energy there gives the elongation in one equation.",
+     "page": 24
     }
    ],
    "remember": [
     "Blunder alert: $\\vec p_1$ is momentum seen from the CM, but $\\vec v_{12}$ is velocity of 1 seen from particle 2 — do not mix the two frames.",
     "Total work of pseudo forces, and of uniform gravity, seen from the CM frame is zero.",
-    "Two men jumping one after the other give the buggy a greater speed than jumping simultaneously — sequential impulses add with a shrinking system mass."
+    "Two men jumping one after the other give the buggy a greater speed than jumping simultaneously — sequential impulses add with a shrinking system mass.",
+    "Reduced mass $\\mu$ is smaller than both masses, and $K_0=\\frac12\\mu v_{rel}^2$ is the least kinetic energy the pair can show in any frame — it is not zero just because total momentum is zero in the CM frame."
    ],
    "subject": "Physics",
    "topic": "The CM Frame, Kinetic Energy Split and Two-Particle Systems",

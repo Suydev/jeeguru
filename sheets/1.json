@@ -151,6 +151,10 @@
    {
     "text": "Every modified graph comes from one parent graph: in $y = af[b(x+c)] + d$, $a$ scales vertically, $b$ scales horizontally, $c$ shifts horizontally and $d$ shifts vertically. Swapping $x$ and $y$ gives the inverse function, the mirror image in $y = x$.",
     "source": 10
+   },
+   {
+    "text": "The chapter's traps are all sign-and-range traps: quadrant fixes trig signs, principal range fixes inverse values, the inside of a bracket shifts a graph the 'wrong' way, and $x\\ll1$ in radians is the licence for every small-quantity approximation.",
+    "source": 3
    }
   ],
   "core": [
@@ -193,6 +197,14 @@
      "mirror image in $y = x$"
     ],
     "page": 15
+   },
+   {
+    "text": "The chapter's traps are all sign-and-range traps: quadrant fixes trig signs, principal range fixes inverse values, the inside of a bracket shifts a graph the 'wrong' way, and $x\\ll1$ in radians is the licence for every small-quantity approximation.",
+    "marks": [
+     "sign-and-range traps",
+     "licence for every small-quantity approximation"
+    ],
+    "page": 3
    }
   ],
   "callout": {
@@ -226,7 +238,7 @@
    },
    {
     "pattern": "Express $\\cos[\\tan^{-1}(u)]$ in terms of $u$ alone",
-    "move": "Set $\\theta = \\tan^{-1}(u)$, so $\\tan\\theta = u$; use $\\sec^2\\theta = 1 + \\tan^2\\theta$ to get $\\cos\\theta = 1/\\sqrt{1+u^2}$, positive in quadrants I and II.",
+    "move": "Set $\\theta = \\tan^{-1}(u)$, so $\\tan\\theta = u$; use $\\sec^2\\theta = 1 + \\tan^2\\theta$ to get $\\cos\\theta = 1/\\sqrt{1+u^2}$, positive in quadrants IV and I.",
     "page": 9
    },
    {
@@ -253,10 +265,10 @@
     "name": "Binomial Expansion, Series and Approximation",
     "title": "Expand (1+x)^n, then throw away the small terms on purpose",
     "counts": {
-     "core": 5,
-     "formulas": 4,
+     "core": 6,
+     "formulas": 6,
      "patterns": 2,
-     "remember": 3
+     "remember": 4
     },
     "pyqCount": 0
    },
@@ -265,9 +277,9 @@
     "title": "Read every ratio off one point P(x, y) — the quadrant fixes the sign",
     "counts": {
      "core": 6,
-     "formulas": 3,
+     "formulas": 5,
      "patterns": 2,
-     "remember": 3
+     "remember": 4
     },
     "pyqCount": 0
    },
@@ -276,9 +288,9 @@
     "title": "An inverse trig value is an angle — and only the principal range makes it one angle",
     "counts": {
      "core": 4,
-     "formulas": 0,
-     "patterns": 1,
-     "remember": 2
+     "formulas": 1,
+     "patterns": 2,
+     "remember": 4
     },
     "pyqCount": 0
    },
@@ -288,8 +300,8 @@
     "counts": {
      "core": 3,
      "formulas": 2,
-     "patterns": 0,
-     "remember": 1
+     "patterns": 1,
+     "remember": 3
     },
     "pyqCount": 0
    },
@@ -297,10 +309,10 @@
     "name": "Functions, Graphs and Their Transformations",
     "title": "One parent graph, four moves: scale, scale, shift, shift",
     "counts": {
-     "core": 7,
+     "core": 8,
      "formulas": 0,
-     "patterns": 1,
-     "remember": 2
+     "patterns": 2,
+     "remember": 4
     },
     "pyqCount": 0
    },
@@ -308,10 +320,10 @@
     "name": "Straight Lines and the Ellipse",
     "title": "Slope is a tangent of an angle; an ellipse is two distance rules in one curve",
     "counts": {
-     "core": 3,
-     "formulas": 1,
-     "patterns": 0,
-     "remember": 1
+     "core": 4,
+     "formulas": 3,
+     "patterns": 1,
+     "remember": 3
     },
     "pyqCount": 0
    }
@@ -341,6 +353,12 @@
      "file": "1 PRE CALCULUS BASIC MATHS NOTES T25J1-min.pdf",
      "page": 3,
      "url": "/pdfpage/1%20PRE%20CALCULUS%20BASIC%20MATHS%20NOTES%20T25J1-min.pdf/3.png"
+    },
+    {
+     "n": 4,
+     "file": "1 PRE CALCULUS BASIC MATHS NOTES T25J1-min.pdf",
+     "page": 21,
+     "url": "/pdfpage/1%20PRE%20CALCULUS%20BASIC%20MATHS%20NOTES%20T25J1-min.pdf/21.png"
     }
    ],
    "formulas": [
@@ -363,6 +381,16 @@
      "tex": "\\ln(1+x) = x - \\frac{x^2}{2} + \\frac{x^3}{3} - \\frac{x^4}{4} + \\frac{x^5}{5} + \\cdots",
      "label": "Expansion of ln(1+x)",
      "source": 3
+    },
+    {
+     "tex": "\\sin x = x - \\frac{x^3}{3!} + \\frac{x^5}{5!} - \\cdots,\\quad \\cos x = 1 - \\frac{x^2}{2!} + \\frac{x^4}{4!} - \\cdots",
+     "label": "Sine and cosine series",
+     "source": 3
+    },
+    {
+     "tex": "(1-x)^n \\approx 1 - nx,\\quad x \\ll 1",
+     "label": "First-order approximation, minus sign",
+     "source": 4
     }
    ],
    "symbols": [],
@@ -380,12 +408,16 @@
      "source": 2
     },
     {
-     "text": "Euler's number $e \\approx 2.718$ is an irrational constant with great significance in physics and natural phenomena, on the same footing as $\\pi$. Logarithms to base $e$ are called natural logarithms, written $\\ln$; the notes single out $\\ln 2 \\approx 0.693$ as especially useful in radioactivity and chemical kinetics.",
+     "text": "Euler's number $e \\approx 2.718$ is an irrational constant with great significance in physics and natural phenomena, on the same footing as $\\pi$. Logarithms to base $e$ are called natural logarithms, written $\\ln$; $\\ln 2 \\approx 0.693$ is especially useful in radioactivity and chemical kinetics.",
      "source": 3
     },
     {
      "text": "Three expansions are worth memorising alongside the binomial series: $e^x$, $\\ln(1+x)$ and the sine series. For very small angles the sine series collapses to $\\sin x \\approx x$, and keeping one more term gives the second-order small-angle results — but $x$ must be put in radians before any of these are used.",
      "source": 3
+    },
+    {
+     "text": "Logarithm bases must not be mixed: $\\ln x = 2.303\\,\\log_{10} x$, so converting a base-10 logarithm to a natural one multiplies by $2.303$, never divides. The summary values $\\log_{10}2 = 0.3010$ and $\\log_{10}3 = 0.4771$ pair with $\\ln 2 \\approx 0.693$ through exactly that factor.",
+     "source": 4
     }
    ],
    "core": [
@@ -415,7 +447,7 @@
      "page": 2
     },
     {
-     "text": "Euler's number $e \\approx 2.718$ is an irrational constant with great significance in physics and natural phenomena, on the same footing as $\\pi$. Logarithms to base $e$ are called natural logarithms, written $\\ln$; the notes single out $\\ln 2 \\approx 0.693$ as especially useful in radioactivity and chemical kinetics.",
+     "text": "Euler's number $e \\approx 2.718$ is an irrational constant with great significance in physics and natural phenomena, on the same footing as $\\pi$. Logarithms to base $e$ are called natural logarithms, written $\\ln$; $\\ln 2 \\approx 0.693$ is especially useful in radioactivity and chemical kinetics.",
      "marks": [
       "natural logarithms",
       "$\\ln 2 \\approx 0.693$"
@@ -429,6 +461,14 @@
       "$x$ must be put in radians"
      ],
      "page": 3
+    },
+    {
+     "text": "Logarithm bases must not be mixed: $\\ln x = 2.303\\,\\log_{10} x$, so converting a base-10 logarithm to a natural one multiplies by $2.303$, never divides. The summary values $\\log_{10}2 = 0.3010$ and $\\log_{10}3 = 0.4771$ pair with $\\ln 2 \\approx 0.693$ through exactly that factor.",
+     "marks": [
+      "must not be mixed",
+      "multiplies by $2.303$, never divides"
+     ],
+     "page": 21
     }
    ],
    "callout": {
@@ -454,7 +494,8 @@
    "remember": [
     "For natural $n$ the binomial series ends only because a factor $(n-n)$ makes every later term zero.",
     "Small-angle results $\\sin x \\approx x$ and $\\cos x \\approx 1 - x^2/2$ need $x$ in radians.",
-    "An approximation is only honest at the order you kept: dropping the $x^2$ term throws away everything of that size and smaller."
+    "An approximation is only honest at the order you kept: dropping the $x^2$ term throws away everything of that size and smaller.",
+    "$\\ln x$ and $\\log_{10} x$ differ by the factor $2.303$: $\\ln x = 2.303\\,\\log_{10} x$ — using one where the other is meant scales the answer, it does not shift it."
    ],
    "subject": "Physics",
    "topic": "Binomial Expansion, Series and Approximation",
@@ -496,6 +537,12 @@
      "file": "1 PRE CALCULUS BASIC MATHS NOTES T25J1-min.pdf",
      "page": 7,
      "url": "/pdfpage/1%20PRE%20CALCULUS%20BASIC%20MATHS%20NOTES%20T25J1-min.pdf/7.png"
+    },
+    {
+     "n": 5,
+     "file": "1 PRE CALCULUS BASIC MATHS NOTES T25J1-min.pdf",
+     "page": 21,
+     "url": "/pdfpage/1%20PRE%20CALCULUS%20BASIC%20MATHS%20NOTES%20T25J1-min.pdf/21.png"
     }
    ],
    "formulas": [
@@ -513,6 +560,16 @@
      "tex": "\\sin(180^\\circ - \\theta) = \\sin\\theta, \\quad \\cos(180^\\circ - \\theta) = -\\cos\\theta, \\quad \\tan(180^\\circ - \\theta) = -\\tan\\theta",
      "label": "Ratios in the second quadrant",
      "source": 3
+    },
+    {
+     "tex": "\\sin(A\\pm B)=\\sin A\\cos B\\pm\\cos A\\sin B,\\quad \\cos(A\\pm B)=\\cos A\\cos B\\mp\\sin A\\sin B",
+     "label": "Addition formulas for sine and cosine",
+     "source": 2
+    },
+    {
+     "tex": "\\sin 2\\theta = 2\\sin\\theta\\cos\\theta,\\quad \\cos 2\\theta = \\cos^2\\theta-\\sin^2\\theta = 2\\cos^2\\theta-1 = 1-2\\sin^2\\theta",
+     "label": "Double-angle formulas",
+     "source": 5
     }
    ],
    "symbols": [
@@ -547,7 +604,7 @@
      "source": 4
     },
     {
-     "text": "Underneath everything sits the basic identity $\\sin^2\\theta + \\cos^2\\theta = 1$, which follows directly from $x^2 + y^2 = r^2$ for the defining point $P(x,y)$. The notes also state the addition formulas for sine, cosine and tangent of $A \\pm B$ on the same page as the basic identities.",
+     "text": "Underneath everything sits the basic identity $\\sin^2\\theta + \\cos^2\\theta = 1$, which follows directly from $x^2 + y^2 = r^2$ for the defining point $P(x,y)$. The addition formulas for sine, cosine and tangent of $A \\pm B$ sit on the same page as the basic identities.",
      "source": 2
     }
    ],
@@ -610,7 +667,7 @@
      "page": 7
     },
     {
-     "text": "Underneath everything sits the basic identity $\\sin^2\\theta + \\cos^2\\theta = 1$, which follows directly from $x^2 + y^2 = r^2$ for the defining point $P(x,y)$. The notes also state the addition formulas for sine, cosine and tangent of $A \\pm B$ on the same page as the basic identities.",
+     "text": "Underneath everything sits the basic identity $\\sin^2\\theta + \\cos^2\\theta = 1$, which follows directly from $x^2 + y^2 = r^2$ for the defining point $P(x,y)$. The addition formulas for sine, cosine and tangent of $A \\pm B$ sit on the same page as the basic identities.",
      "marks": [
       "$\\sin^2\\theta + \\cos^2\\theta = 1$",
       "$x^2 + y^2 = r^2$"
@@ -640,7 +697,8 @@
    "remember": [
     "$r$ is always taken positive; the signs of the ratios come only from $x$ and $y$.",
     "A bare angle in a formula means radians — convert degrees before using series or small-angle results.",
-    "Magnitudes come from the reference angle; never quote a ratio for a big angle without fixing its sign from the quadrant."
+    "Magnitudes come from the reference angle; never quote a ratio for a big angle without fixing its sign from the quadrant.",
+    "The $\\mp$ in $\\cos(A\\pm B)$ runs opposite to the $\\pm$ in $\\sin(A\\pm B)$: cosine of a sum takes the minus, sine of a sum takes the plus."
    ],
    "subject": "Physics",
    "topic": "Trigonometry for General Angles",
@@ -678,7 +736,13 @@
      "url": "/pdfpage/1%20PRE%20CALCULUS%20BASIC%20MATHS%20NOTES%20T25J1-min.pdf/9.png"
     }
    ],
-   "formulas": [],
+   "formulas": [
+    {
+     "tex": "\\sin^{-1}x\\in\\left[-\\frac{\\pi}{2},\\frac{\\pi}{2}\\right],\\quad \\cos^{-1}x\\in[0,\\pi],\\quad \\tan^{-1}x\\in\\left(-\\frac{\\pi}{2},\\frac{\\pi}{2}\\right)",
+     "label": "Principal ranges of the inverse ratios",
+     "source": 2
+    }
+   ],
    "symbols": [],
    "concepts": [
     {
@@ -690,11 +754,11 @@
      "source": 2
     },
     {
-     "text": "For $\\cos^{-1} x$ the principal range is the first two quadrants, $0$ to $180^\\circ$: a positive input gives an angle between $0^\\circ$ and $90^\\circ$, a negative input one between $90^\\circ$ and $180^\\circ$. For $\\tan^{-1} x$ the range matches the sine scheme, negative inputs again landing in the fourth quadrant; the ranges for $\\cot^{-1}$, $\\sec^{-1}$ and $\\csc^{-1}$ follow those of $\\sin^{-1}$, $\\cos^{-1}$ and $\\tan^{-1}$ respectively.",
+     "text": "For $\\cos^{-1} x$ the principal range is the first two quadrants, $0$ to $180^\\circ$: a positive input gives an angle between $0^\\circ$ and $90^\\circ$, a negative input one between $90^\\circ$ and $180^\\circ$. For $\\tan^{-1} x$ the range matches the sine scheme, negative inputs again landing in the fourth quadrant; the ranges for $\\csc^{-1}$, $\\sec^{-1}$ and $\\cot^{-1}$ follow those of $\\sin^{-1}$, $\\cos^{-1}$ and $\\tan^{-1}$ respectively.",
      "source": 3
     },
     {
-     "text": "To express one inverse function through a plain variable, name the angle and rebuild its triangle: set $\\theta = \\tan^{-1}(u)$, so $\\tan\\theta = u$; use $\\sec^2\\theta = 1 + \\tan^2\\theta$ to get $\\cos\\theta = 1/\\sqrt{1+u^2}$, positive in quadrants I and II. The sign of the answer is decided by which quadrants the principal range allows, before any algebra.",
+     "text": "To express one inverse function through a plain variable, name the angle and rebuild its triangle: set $\\theta = \\tan^{-1}(u)$, so $\\tan\\theta = u$; use $\\sec^2\\theta = 1 + \\tan^2\\theta$ to get $\\cos\\theta = 1/\\sqrt{1+u^2}$, positive in quadrants IV and I. The sign of the answer is decided by which quadrants the principal range allows, before any algebra.",
      "source": 3
     }
    ],
@@ -724,7 +788,7 @@
      ]
     },
     {
-     "text": "For $\\cos^{-1} x$ the principal range is the first two quadrants, $0$ to $180^\\circ$: a positive input gives an angle between $0^\\circ$ and $90^\\circ$, a negative input one between $90^\\circ$ and $180^\\circ$. For $\\tan^{-1} x$ the range matches the sine scheme, negative inputs again landing in the fourth quadrant; the ranges for $\\cot^{-1}$, $\\sec^{-1}$ and $\\csc^{-1}$ follow those of $\\sin^{-1}$, $\\cos^{-1}$ and $\\tan^{-1}$ respectively.",
+     "text": "For $\\cos^{-1} x$ the principal range is the first two quadrants, $0$ to $180^\\circ$: a positive input gives an angle between $0^\\circ$ and $90^\\circ$, a negative input one between $90^\\circ$ and $180^\\circ$. For $\\tan^{-1} x$ the range matches the sine scheme, negative inputs again landing in the fourth quadrant; the ranges for $\\csc^{-1}$, $\\sec^{-1}$ and $\\cot^{-1}$ follow those of $\\sin^{-1}$, $\\cos^{-1}$ and $\\tan^{-1}$ respectively.",
      "marks": [
       "principal range is the first two quadrants",
       "negative inputs again landing in the fourth quadrant"
@@ -732,7 +796,7 @@
      "page": 9
     },
     {
-     "text": "To express one inverse function through a plain variable, name the angle and rebuild its triangle: set $\\theta = \\tan^{-1}(u)$, so $\\tan\\theta = u$; use $\\sec^2\\theta = 1 + \\tan^2\\theta$ to get $\\cos\\theta = 1/\\sqrt{1+u^2}$, positive in quadrants I and II. The sign of the answer is decided by which quadrants the principal range allows, before any algebra.",
+     "text": "To express one inverse function through a plain variable, name the angle and rebuild its triangle: set $\\theta = \\tan^{-1}(u)$, so $\\tan\\theta = u$; use $\\sec^2\\theta = 1 + \\tan^2\\theta$ to get $\\cos\\theta = 1/\\sqrt{1+u^2}$, positive in quadrants IV and I. The sign of the answer is decided by which quadrants the principal range allows, before any algebra.",
      "marks": [
       "name the angle and rebuild its triangle",
       "$\\cos\\theta = 1/\\sqrt{1+u^2}$"
@@ -751,13 +815,20 @@
    "patterns": [
     {
      "pattern": "Express $\\cos[\\tan^{-1}(u)]$ in terms of $u$ alone",
-     "move": "Set $\\theta = \\tan^{-1}(u)$, so $\\tan\\theta = u$; use $\\sec^2\\theta = 1 + \\tan^2\\theta$ to get $\\cos\\theta = 1/\\sqrt{1+u^2}$, positive in quadrants I and II.",
+     "move": "Set $\\theta = \\tan^{-1}(u)$, so $\\tan\\theta = u$; use $\\sec^2\\theta = 1 + \\tan^2\\theta$ to get $\\cos\\theta = 1/\\sqrt{1+u^2}$, positive in quadrants IV and I.",
+     "page": 9
+    },
+    {
+     "pattern": "Express $\\sin[\\tan^{-1}(u)]$ in terms of $u$ alone",
+     "move": "Set $\\theta=\\tan^{-1}u$ in quadrant IV or I, so the sign of $\\sin\\theta$ follows the sign of $u$; with perpendicular $u$ and base $1$, hypotenuse $\\sqrt{1+u^2}$ gives $\\sin\\theta = u/\\sqrt{1+u^2}$.",
      "page": 9
     }
    ],
    "remember": [
     "Without a restricted range, $\\sin^{-1}x$ is ambiguous — always return the principal value.",
-    "Check the sign from the allowed quadrants first: for $\\cos[\\tan^{-1}(u)]$ the cosine must come out positive."
+    "Check the sign from the allowed quadrants first: for $\\cos[\\tan^{-1}(u)]$ the cosine must come out positive.",
+    "$\\tan^{-1}x$ never actually reaches $\\pm\\pi/2$ — its range is the open interval $(-\\pi/2,\\pi/2)$, while $\\sin^{-1}x$ does include its end points $\\pm\\pi/2$.",
+    "In $\\sin[\\tan^{-1}(u)] = u/\\sqrt{1+u^2}$ the sign follows $u$, but in $\\cos[\\tan^{-1}(u)] = 1/\\sqrt{1+u^2}$ it never does — the principal range (quadrants IV and I) makes cosine positive and sine sign-carrying."
    ],
    "subject": "Physics",
    "topic": "Inverse Trigonometric Functions",
@@ -844,9 +915,17 @@
      "Both are proved from one drawn altitude — no right angle in the original triangle is needed."
     ]
    },
-   "patterns": [],
+   "patterns": [
+    {
+     "pattern": "Two sides and the included angle given, third side wanted — or all three sides given, an angle wanted",
+     "move": "Use the cosine law with the wanted side isolated on the left and the angle opposite it on the right; for an angle, rearrange to $\\cos\\gamma = (a^2+b^2-c^2)/(2ab)$ before taking the inverse cosine.",
+     "page": 10
+    }
+   ],
    "remember": [
-    "The cosine law's minus sign sits with $\\cos\\gamma$ of the angle between the two sides $a$ and $b$ — match the side on the left to the angle opposite it."
+    "The cosine law's minus sign sits with $\\cos\\gamma$ of the angle between the two sides $a$ and $b$ — match the side on the left to the angle opposite it.",
+    "If $\\gamma$ is obtuse, $\\cos\\gamma<0$ and the correction term adds: $c^2 > a^2+b^2$. A result $c^2<a^2+b^2$ for an obtuse included angle means the sign was dropped.",
+    "The sine law needs a known side–opposite-angle pair to start; with two sides and the included angle there is no such pair, so the cosine law must go first."
    ],
    "subject": "Physics",
    "topic": "Sine and Cosine Laws",
@@ -886,26 +965,38 @@
     {
      "n": 4,
      "file": "1 PRE CALCULUS BASIC MATHS NOTES T25J1-min.pdf",
+     "page": 14,
+     "url": "/pdfpage/1%20PRE%20CALCULUS%20BASIC%20MATHS%20NOTES%20T25J1-min.pdf/14.png"
+    },
+    {
+     "n": 5,
+     "file": "1 PRE CALCULUS BASIC MATHS NOTES T25J1-min.pdf",
      "page": 15,
      "url": "/pdfpage/1%20PRE%20CALCULUS%20BASIC%20MATHS%20NOTES%20T25J1-min.pdf/15.png"
     },
     {
-     "n": 5,
+     "n": 6,
      "file": "1 PRE CALCULUS BASIC MATHS NOTES T25J1-min.pdf",
      "page": 16,
      "url": "/pdfpage/1%20PRE%20CALCULUS%20BASIC%20MATHS%20NOTES%20T25J1-min.pdf/16.png"
     },
     {
-     "n": 6,
+     "n": 7,
      "file": "1 PRE CALCULUS BASIC MATHS NOTES T25J1-min.pdf",
      "page": 17,
      "url": "/pdfpage/1%20PRE%20CALCULUS%20BASIC%20MATHS%20NOTES%20T25J1-min.pdf/17.png"
     },
     {
-     "n": 7,
+     "n": 8,
      "file": "1 PRE CALCULUS BASIC MATHS NOTES T25J1-min.pdf",
      "page": 18,
      "url": "/pdfpage/1%20PRE%20CALCULUS%20BASIC%20MATHS%20NOTES%20T25J1-min.pdf/18.png"
+    },
+    {
+     "n": 9,
+     "file": "1 PRE CALCULUS BASIC MATHS NOTES T25J1-min.pdf",
+     "page": 19,
+     "url": "/pdfpage/1%20PRE%20CALCULUS%20BASIC%20MATHS%20NOTES%20T25J1-min.pdf/19.png"
     }
    ],
    "formulas": [],
@@ -925,19 +1016,23 @@
     },
     {
      "text": "Every modified graph comes from one parent graph: in $y = af[b(x+c)] + d$, $a$ scales vertically, $b$ scales horizontally, $c$ shifts horizontally and $d$ shifts vertically. A positive $c$ inside the bracket shifts the graph to the left, and $d$ outside shifts it up — the inside change always acts opposite to first instinct.",
-     "source": 4
-    },
-    {
-     "text": "Horizontal scaling works in reverse: $y = f(cx)$ compresses the graph horizontally by factor $c$, not stretches it, because $f(cx)$ reaches at $x/c$ the value $f$ reaches at $x$. Vertical scaling has no such reversal: $y = 3f(x)$ stretches the graph of $\\sqrt{x}$ vertically by $3$, while $y = \\tfrac{1}{3}f(x)$ compresses it by $3$.",
      "source": 5
     },
     {
-     "text": "Reflections are scalings by $-1$: $y = -f(x)$ reflects the graph about the $x$-axis and $y = f(-x)$ reflects it about the $y$-axis. The worked examples chain the moves — compress horizontally by $2$ then reflect about the $y$-axis, or compress vertically by $2$ then reflect about the $x$-axis — by rewriting the argument and the value step by step.",
+     "text": "Horizontal scaling works in reverse: $y = f(cx)$ compresses the graph horizontally by factor $c$, not stretches it, because $f(cx)$ reaches at $x/c$ the value $f$ reaches at $x$. Vertical scaling has no such reversal: $y = 3f(x)$ stretches the graph of $\\sqrt{x}$ vertically by $3$, while $y = \\tfrac{1}{3}f(x)$ compresses it by $3$.",
      "source": 6
     },
     {
-     "text": "A shifted graph is read off its vertex: $f(x + a)$ is the parent shifted $a$ units left and $f(x) + a$ is the parent shifted $a$ units up. The notes drill this both ways — writing $g(x) = -(x+7)^2$ for a reflected parabola moved to a new vertex, and $y = x^2 + 3$ for one lifted straight up.",
+     "text": "Reflections are scalings by $-1$: $y = -f(x)$ reflects the graph about the $x$-axis and $y = f(-x)$ reflects it about the $y$-axis. The worked examples chain the moves — compress horizontally by $2$ then reflect about the $y$-axis, or compress vertically by $2$ then reflect about the $x$-axis — by rewriting the argument and the value step by step.",
      "source": 7
+    },
+    {
+     "text": "A shifted graph is read off its vertex: $f(x + a)$ is the parent shifted $a$ units left and $f(x) + a$ is the parent shifted $a$ units up. This is drilled both ways — writing $g(x) = -(x+7)^2$ for a reflected parabola moved to a new vertex, and $y = x^2 + 3$ for one lifted straight up.",
+     "source": 8
+    },
+    {
+     "text": "Exponential and logarithm plots flip with the base: for $a>1$, $y=a^x$ rises through $(0,1)$ and $y=\\log_a x$ rises through $(1,0)$; for $0<a<1$ both fall instead. The two curves are mirror images in $y=x$ in either case, because each is the inverse of the other.",
+     "source": 4
     }
    ],
    "core": [
@@ -1006,12 +1101,20 @@
      "page": 17
     },
     {
-     "text": "A shifted graph is read off its vertex: $f(x + a)$ is the parent shifted $a$ units left and $f(x) + a$ is the parent shifted $a$ units up. The notes drill this both ways — writing $g(x) = -(x+7)^2$ for a reflected parabola moved to a new vertex, and $y = x^2 + 3$ for one lifted straight up.",
+     "text": "A shifted graph is read off its vertex: $f(x + a)$ is the parent shifted $a$ units left and $f(x) + a$ is the parent shifted $a$ units up. This is drilled both ways — writing $g(x) = -(x+7)^2$ for a reflected parabola moved to a new vertex, and $y = x^2 + 3$ for one lifted straight up.",
      "marks": [
       "read off its vertex",
       "$f(x + a)$ is the parent shifted $a$ units left"
      ],
      "page": 18
+    },
+    {
+     "text": "Exponential and logarithm plots flip with the base: for $a>1$, $y=a^x$ rises through $(0,1)$ and $y=\\log_a x$ rises through $(1,0)$; for $0<a<1$ both fall instead. The two curves are mirror images in $y=x$ in either case, because each is the inverse of the other.",
+     "marks": [
+      "flip with the base",
+      "for $0<a<1$ both fall"
+     ],
+     "page": 14
     }
    ],
    "callout": {
@@ -1027,11 +1130,18 @@
      "pattern": "A shown graph is $y = -x^2$ or $y = x^2$ shifted to a new position — write its equation",
      "move": "Read the shift off the vertex: $f(x+a)$ shifts $a$ units left, $f(x) + a$ shifts $a$ units up, e.g. $g(x) = -(x+7)^2$ and $y = x^2 + 3$.",
      "page": 18
+    },
+    {
+     "pattern": "Match shifted parabolas $y=(x\\mp h)^2\\pm k$ to their graphs",
+     "move": "Read the vertex first: $y=(x-2)^2+2$ has vertex $(2,2)$ (right and up), $y=(x+3)^2-2$ has vertex $(-3,-2)$ (left and down) — the sign inside the bracket points opposite to the shift.",
+     "page": 19
     }
    ],
    "remember": [
     "Horizontal scaling works in reverse: $y = f(cx)$ compresses the graph horizontally by factor $c$, not stretches it.",
-    "The shift inside the bracket goes the 'wrong' way: $f(x + c)$ moves the graph left, not right."
+    "The shift inside the bracket goes the 'wrong' way: $f(x + c)$ moves the graph left, not right.",
+    "For $0<a<1$ the exponential $y=a^x$ falls as $x$ grows; only for $a>1$ does it rise. Quoting 'exponential growth' without checking the base reverses the graph.",
+    "$\\tan x$ blows up at $x=\\pm\\pi/2,\\pm3\\pi/2,\\dots$ and repeats every $\\pi$, not $2\\pi$ — its branches are separated by asymptotes, unlike sine and cosine."
    ],
    "subject": "Physics",
    "topic": "Functions, Graphs and Their Transformations",
@@ -1074,6 +1184,16 @@
      "tex": "x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}",
      "label": "Roots of ax^2 + bx + c = 0",
      "source": 3
+    },
+    {
+     "tex": "\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1\\ (a^2>b^2),\\quad e=\\sqrt{1-\\frac{b^2}{a^2}},\\quad \\text{foci }(\\pm ae,0)",
+     "label": "Ellipse: equation, eccentricity and foci",
+     "source": 1
+    },
+    {
+     "tex": "x_1+x_2=-\\frac{b}{a},\\quad x_1x_2=\\frac{c}{a}",
+     "label": "Sum and product of quadratic roots",
+     "source": 3
     }
    ],
    "symbols": [],
@@ -1088,6 +1208,10 @@
     },
     {
      "text": "The chapter closes with a two-page summary of important formulae gathering the whole toolkit — expansions, trigonometric ratios and identities, and graph rules — as the reference to return to while working through the rest of Physics.",
+     "source": 3
+    },
+    {
+     "text": "The summary toolkit closes the chapter: for $ax^2+bx+c=0$ the roots add to $-b/a$ and multiply to $c/a$; an arithmetic progression sums to $S_n=\\frac{n}{2}[2a+(n-1)d]$ and a geometric one to $S_n=\\frac{a(1-r^n)}{1-r}$, with the infinite sum $\\frac{a}{1-r}$ valid only when $|r|<1$.",
      "source": 3
     }
    ],
@@ -1123,6 +1247,14 @@
       "summary of important formulae"
      ],
      "page": 21
+    },
+    {
+     "text": "The summary toolkit closes the chapter: for $ax^2+bx+c=0$ the roots add to $-b/a$ and multiply to $c/a$; an arithmetic progression sums to $S_n=\\frac{n}{2}[2a+(n-1)d]$ and a geometric one to $S_n=\\frac{a(1-r^n)}{1-r}$, with the infinite sum $\\frac{a}{1-r}$ valid only when $|r|<1$.",
+     "marks": [
+      "roots add to $-b/a$",
+      "valid only when $|r|<1$"
+     ],
+     "page": 21
     }
    ],
    "callout": {
@@ -1132,9 +1264,17 @@
      "$m = \\tan\\theta$ for the angle with the positive $x$-axis — the same slope idea the derivative formalises."
     ]
    },
-   "patterns": [],
+   "patterns": [
+    {
+     "pattern": "Ellipse equation given; find foci, vertices, eccentricity and directrices",
+     "move": "Read $a$ and $b$ off $x^2/a^2+y^2/b^2=1$ (here $a^2>b^2$): vertices $(\\pm a,0)$, foci $(\\pm ae,0)$ with $e=\\sqrt{1-b^2/a^2}$, directrices $x=\\pm a/e$.",
+     "page": 19
+    }
+   ],
    "remember": [
-    "Do not mix the two ellipse definitions: eccentricity is a ratio to focus and directrix; the constant-sum rule belongs to the two foci."
+    "Do not mix the two ellipse definitions: eccentricity is a ratio to focus and directrix; the constant-sum rule belongs to the two foci.",
+    "For the ellipse $e<1$ always, and the constant distance sum is $s_1+s_2=2a$ — the full major-axis length, not $a$.",
+    "A negative slope means an obtuse angle with the positive $x$-axis ($m=\\tan\\theta<0$); a vertical line has no finite slope at all, since $\\tan 90^\\circ$ is undefined — it cannot be written as $y=mx+c$."
    ],
    "subject": "Physics",
    "topic": "Straight Lines and the Ellipse",

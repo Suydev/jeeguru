@@ -32,41 +32,47 @@
    {
     "n": 5,
     "file": "3 APPLICATION OF DERIVATIVES NOTES T25J1-min.pdf",
+    "page": 6,
+    "url": "/pdfpage/3%20APPLICATION%20OF%20DERIVATIVES%20NOTES%20T25J1-min.pdf/6.png"
+   },
+   {
+    "n": 6,
+    "file": "3 APPLICATION OF DERIVATIVES NOTES T25J1-min.pdf",
     "page": 7,
     "url": "/pdfpage/3%20APPLICATION%20OF%20DERIVATIVES%20NOTES%20T25J1-min.pdf/7.png"
    },
    {
-    "n": 6,
+    "n": 7,
     "file": "3 APPLICATION OF DERIVATIVES NOTES T25J1-min.pdf",
     "page": 9,
     "url": "/pdfpage/3%20APPLICATION%20OF%20DERIVATIVES%20NOTES%20T25J1-min.pdf/9.png"
    },
    {
-    "n": 7,
+    "n": 8,
     "file": "3 APPLICATION OF DERIVATIVES NOTES T25J1-min.pdf",
     "page": 11,
     "url": "/pdfpage/3%20APPLICATION%20OF%20DERIVATIVES%20NOTES%20T25J1-min.pdf/11.png"
    },
    {
-    "n": 8,
+    "n": 9,
     "file": "3 APPLICATION OF DERIVATIVES NOTES T25J1-min.pdf",
     "page": 16,
     "url": "/pdfpage/3%20APPLICATION%20OF%20DERIVATIVES%20NOTES%20T25J1-min.pdf/16.png"
    },
    {
-    "n": 9,
+    "n": 10,
     "file": "3 APPLICATION OF DERIVATIVES NOTES T25J1-min.pdf",
     "page": 17,
     "url": "/pdfpage/3%20APPLICATION%20OF%20DERIVATIVES%20NOTES%20T25J1-min.pdf/17.png"
    },
    {
-    "n": 10,
+    "n": 11,
     "file": "3 APPLICATION OF DERIVATIVES NOTES T25J1-min.pdf",
     "page": 20,
     "url": "/pdfpage/3%20APPLICATION%20OF%20DERIVATIVES%20NOTES%20T25J1-min.pdf/20.png"
    },
    {
-    "n": 11,
+    "n": 12,
     "file": "3 APPLICATION OF DERIVATIVES NOTES T25J1-min.pdf",
     "page": 22,
     "url": "/pdfpage/3%20APPLICATION%20OF%20DERIVATIVES%20NOTES%20T25J1-min.pdf/22.png"
@@ -91,37 +97,37 @@
    {
     "tex": "\\mu_1\\sin\\theta_1 = \\mu_2\\sin\\theta_2",
     "label": "Snell's law, from least time (Fermat's principle)",
-    "source": 6
+    "source": 7
    },
    {
     "tex": "P = \\frac{V^2 R}{(R+r)^2}",
     "label": "Power dissipated in external resistance R",
-    "source": 7
+    "source": 8
    },
    {
     "tex": "\\frac{dV}{dt} = 4\\pi r^2 \\frac{dr}{dt}",
     "label": "Related rates for a spherical balloon",
-    "source": 8
+    "source": 9
    },
    {
     "tex": "f(x+\\Delta x) = f(x) + \\frac{f'(x)\\Delta x}{1!} + \\frac{f''(x)\\Delta x^2}{2!} + \\frac{f'''(x)\\Delta x^3}{3!} + \\cdots",
     "label": "Taylor series",
-    "source": 10
+    "source": 11
    },
    {
     "tex": "\\Delta y \\approx \\frac{dy}{dx}\\,\\Delta x",
     "label": "First-order (linear) approximation",
-    "source": 10
+    "source": 11
    },
    {
     "tex": "y = f(a) + f'(a)(x-a)",
     "label": "Linearisation at x = a — the tangent line",
-    "source": 10
+    "source": 11
    },
    {
-    "tex": "R = \\frac{(1+y'^2)^{3/2}}{y''}",
+    "tex": "R = \\frac{(1+y'^2)^{3/2}}{|y''|}",
     "label": "Radius of curvature of y = f(x)",
-    "source": 11
+    "source": 12
    }
   ],
   "symbols": [],
@@ -139,12 +145,16 @@
     "source": 4
    },
    {
-    "text": "Every applied optimisation in the notes follows one route: express the quantity to be maximised or minimised as a function of a single general variable $x$, then set its derivative to zero and confirm the nature of the point.",
-    "source": 5
+    "text": "Every applied optimisation follows one route: express the quantity to be maximised or minimised as a function of a single general variable $x$, then set its derivative to zero and confirm the nature of the point.",
+    "source": 6
    },
    {
     "text": "Related rates are one differentiation away: write the geometric relation between the quantities, then differentiate both sides with respect to time — as with the balloon, $V=\\frac{4}{3}\\pi r^3$ gives $\\dot r = \\frac{1}{4\\pi r^2}\\dot V$.",
-    "source": 8
+    "source": 9
+   },
+   {
+    "text": "An inflection point is certified by a sign change of $f''$, not by $f''=0$ alone — exactly parallel to an extremum needing a sign change of $f'$, not merely $f'=0$.",
+    "source": 5
    }
   ],
   "core": [
@@ -188,7 +198,7 @@
     ]
    },
    {
-    "text": "Every applied optimisation in the notes follows one route: express the quantity to be maximised or minimised as a function of a single general variable $x$, then set its derivative to zero and confirm the nature of the point.",
+    "text": "Every applied optimisation follows one route: express the quantity to be maximised or minimised as a function of a single general variable $x$, then set its derivative to zero and confirm the nature of the point.",
     "marks": [
      "a function of a single general variable $x$",
      "set its derivative to zero"
@@ -201,6 +211,14 @@
      "differentiate both sides with respect to time"
     ],
     "page": 16
+   },
+   {
+    "text": "An inflection point is certified by a sign change of $f''$, not by $f''=0$ alone — exactly parallel to an extremum needing a sign change of $f'$, not merely $f'=0$.",
+    "marks": [
+     "certified by a sign change of $f''$",
+     "not merely $f'=0$"
+    ],
+    "page": 6
    }
   ],
   "callout": {
@@ -218,7 +236,7 @@
    },
    {
     "pattern": "Classify the critical points of a given function",
-    "move": "Solve $f'(x)=0$ and read the sign of $f''$ at each point; if $f''=0$ there, check the sign of $f''$ on either side — for $(x^2-1)^3$, $x=\\pm1$ turn out to be neither maximum nor minimum.",
+    "move": "Solve $f'(x)=0$ and read the sign of $f''$ at each point; if $f''=0$ there, check the sign of $f'$ on either side — for $(x^2-1)^3$, $x=\\pm1$ turn out to be neither maximum nor minimum.",
     "page": 4
    },
    {
@@ -232,7 +250,7 @@
     "page": 7
    },
    {
-    "pattern": "Quickest path across two regions of different speeds (light across media, car leaving a highway — Irodov 1.17)",
+    "pattern": "Quickest path across two regions of different speeds (light across media, car leaving a highway)",
     "move": "Write total time $T$ using the constraint linking the two legs, set $dT=0$ and eliminate the other rate; light gives Snell's law, the car gives turn-off distance $x = l/\\sqrt{\\eta^2-1}$.",
     "page": 9
    },
@@ -245,7 +263,7 @@
   "remember": [
    "On a limited domain, always check the end points as well — an end point can be the absolute extremum.",
    "$f'(x)=0$ does not guarantee an extremum: $f(x)=x^3$ has a critical point at $x=0$ that is neither maximum nor minimum.",
-   "If $f''=0$ at a critical point, the second derivative test is silent — check the sign of $f''$ on either side before concluding.",
+   "If $f''=0$ at a critical point, the second derivative test is silent — check the sign of $f'$ on either side before concluding.",
    "In related rates and Taylor estimates, always convert angles to radians before differentiating.",
    "Linear approximation is only as good as $\\Delta x$ is small — if $\\Delta x$ is large, the error in the estimate increases."
   ],
@@ -263,7 +281,7 @@
      "core": 6,
      "formulas": 2,
      "patterns": 3,
-     "remember": 3
+     "remember": 4
     },
     "pyqCount": 145
    },
@@ -273,8 +291,8 @@
     "counts": {
      "core": 4,
      "formulas": 1,
-     "patterns": 0,
-     "remember": 2
+     "patterns": 1,
+     "remember": 3
     },
     "pyqCount": 64
    },
@@ -284,8 +302,8 @@
     "counts": {
      "core": 7,
      "formulas": 2,
-     "patterns": 2,
-     "remember": 2
+     "patterns": 3,
+     "remember": 3
     },
     "pyqCount": 145
    },
@@ -293,10 +311,10 @@
     "name": "Related Rates",
     "title": "Write the geometric relation first — then differentiate both sides with respect to time",
     "counts": {
-     "core": 4,
+     "core": 5,
      "formulas": 1,
-     "patterns": 1,
-     "remember": 2
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 18
    },
@@ -306,8 +324,8 @@
     "counts": {
      "core": 5,
      "formulas": 3,
-     "patterns": 0,
-     "remember": 2
+     "patterns": 1,
+     "remember": 3
     },
     "pyqCount": 0
    },
@@ -317,8 +335,8 @@
     "counts": {
      "core": 3,
      "formulas": 1,
-     "patterns": 0,
-     "remember": 1
+     "patterns": 1,
+     "remember": 3
     },
     "pyqCount": 0
    }
@@ -387,7 +405,7 @@
      "source": 3
     },
     {
-     "text": "If $f''=0$ at a critical point, the second derivative test is silent — check the sign of $f''$ on either side before concluding. The notes' example $(x^2-1)^3$ shows both $x = 1$ and $x = -1$ failing the test this way and turning out to be neither maximum nor minimum.",
+     "text": "If $f''=0$ at a critical point, the second derivative test is silent — check the sign of $f'$ on either side before concluding. The example $(x^2-1)^3$ shows both $x = 1$ and $x = -1$ failing the test this way and turning out to be neither maximum nor minimum.",
      "source": 4
     },
     {
@@ -445,10 +463,10 @@
      "page": 3
     },
     {
-     "text": "If $f''=0$ at a critical point, the second derivative test is silent — check the sign of $f''$ on either side before concluding. The notes' example $(x^2-1)^3$ shows both $x = 1$ and $x = -1$ failing the test this way and turning out to be neither maximum nor minimum.",
+     "text": "If $f''=0$ at a critical point, the second derivative test is silent — check the sign of $f'$ on either side before concluding. The example $(x^2-1)^3$ shows both $x = 1$ and $x = -1$ failing the test this way and turning out to be neither maximum nor minimum.",
      "marks": [
       "the second derivative test is silent",
-      "check the sign of $f''$ on either side"
+      "check the sign of $f'$ on either side"
      ],
      "page": 4
     },
@@ -477,7 +495,7 @@
     },
     {
      "pattern": "Classify the critical points of a given function",
-     "move": "Solve $f'(x)=0$ and read the sign of $f''$ at each point; if $f''=0$ there, check the sign of $f''$ on either side — for $(x^2-1)^3$, $x=\\pm1$ turn out to be neither maximum nor minimum.",
+     "move": "Solve $f'(x)=0$ and read the sign of $f''$ at each point; if $f''=0$ there, check the sign of $f'$ on either side — for $(x^2-1)^3$, $x=\\pm1$ turn out to be neither maximum nor minimum.",
      "page": 4
     },
     {
@@ -489,7 +507,8 @@
    "remember": [
     "On a limited domain, always check the end points as well — an end point can be the absolute extremum.",
     "$f'(x)=0$ does not guarantee an extremum: $f(x)=x^3$ has a critical point at $x=0$ that is neither maximum nor minimum.",
-    "If $f''=0$ at a critical point, the second derivative test is silent — check the sign of $f''$ on either side before concluding."
+    "If $f''=0$ at a critical point, the second derivative test is silent — check the sign of $f'$ on either side before concluding.",
+    "A sharp peak or valley has no single tangent, so $f'(x)=0$ need not hold there — the derivative test locates smooth extrema only; sharp points must be checked as candidates separately."
    ],
    "subject": "Physics",
    "topic": "Maxima and Minima",
@@ -1410,11 +1429,11 @@
      "source": 1
     },
     {
-     "text": "A point where a curve changes its concavity sense from upward to downward, or the other way round, is called a point of inflection: $f''$ changes sign as one crosses it. In the notes' worked curve the second derivative is zero at the candidate point, negative before it and positive after it — that sign change, not the zero alone, certifies the inflection.",
+     "text": "A point where a curve changes its concavity sense from upward to downward, or the other way round, is called a point of inflection: $f''$ changes sign as one crosses it. In the worked curve the second derivative is zero at the candidate point, negative before it and positive after it — that sign change, not the zero alone, certifies the inflection.",
      "source": 2
     },
     {
-     "text": "Reading a graph from its derivatives is a single combined skill: $f'$ gives where the curve rises, falls and levels off, $f''$ gives where it bends up or down and where the bending flips. The notes close the section by sketching the graphical behaviour of functions from exactly these two sign charts.",
+     "text": "Reading a graph from its derivatives is a single combined skill: $f'$ gives where the curve rises, falls and levels off, $f''$ gives where it bends up or down and where the bending flips. The section closes by sketching the graphical behaviour of functions from exactly these two sign charts.",
      "source": 2
     }
    ],
@@ -1444,7 +1463,7 @@
      "page": 5
     },
     {
-     "text": "A point where a curve changes its concavity sense from upward to downward, or the other way round, is called a point of inflection: $f''$ changes sign as one crosses it. In the notes' worked curve the second derivative is zero at the candidate point, negative before it and positive after it — that sign change, not the zero alone, certifies the inflection.",
+     "text": "A point where a curve changes its concavity sense from upward to downward, or the other way round, is called a point of inflection: $f''$ changes sign as one crosses it. In the worked curve the second derivative is zero at the candidate point, negative before it and positive after it — that sign change, not the zero alone, certifies the inflection.",
      "marks": [
       "point of inflection",
       "that sign change, not the zero alone"
@@ -1460,7 +1479,7 @@
      ]
     },
     {
-     "text": "Reading a graph from its derivatives is a single combined skill: $f'$ gives where the curve rises, falls and levels off, $f''$ gives where it bends up or down and where the bending flips. The notes close the section by sketching the graphical behaviour of functions from exactly these two sign charts.",
+     "text": "Reading a graph from its derivatives is a single combined skill: $f'$ gives where the curve rises, falls and levels off, $f''$ gives where it bends up or down and where the bending flips. The section closes by sketching the graphical behaviour of functions from exactly these two sign charts.",
      "marks": [
       "two sign charts",
       "graphical behaviour of functions"
@@ -1475,10 +1494,17 @@
      "Sign of $f''$: concave up or down — a sign change of $f''$ marks a point of inflection."
     ]
    },
-   "patterns": [],
+   "patterns": [
+    {
+     "pattern": "Intervals where a function such as $f(x)=x^3-12x+5$ increases and decreases",
+     "move": "Solve $f'(x)=0$ for the dividing points, then test the sign of $f'$ in each interval between them and quote the intervals, not just the points.",
+     "page": 5
+    }
+   ],
    "remember": [
     "A zero of $f''$ is only a candidate inflection point — demand the sign change of $f''$ across it.",
-    "Monotonicity is an interval statement: quote the intervals where $f' > 0$ and $f' < 0$, not just the critical points."
+    "Monotonicity is an interval statement: quote the intervals where $f' > 0$ and $f' < 0$, not just the critical points.",
+    "$f''(x)>0$ says the curve bends upward; it does not say $f$ is increasing. Rise and fall belong to $f'$, bending belongs to $f''$ — swapping them reverses conclusions."
    ],
    "subject": "Physics",
    "topic": "Monotonicity, Concavity and Points of Inflection",
@@ -1909,11 +1935,17 @@
     {
      "n": 5,
      "file": "3 APPLICATION OF DERIVATIVES NOTES T25J1-min.pdf",
+     "page": 12,
+     "url": "/pdfpage/3%20APPLICATION%20OF%20DERIVATIVES%20NOTES%20T25J1-min.pdf/12.png"
+    },
+    {
+     "n": 6,
+     "file": "3 APPLICATION OF DERIVATIVES NOTES T25J1-min.pdf",
      "page": 13,
      "url": "/pdfpage/3%20APPLICATION%20OF%20DERIVATIVES%20NOTES%20T25J1-min.pdf/13.png"
     },
     {
-     "n": 6,
+     "n": 7,
      "file": "3 APPLICATION OF DERIVATIVES NOTES T25J1-min.pdf",
      "page": 15,
      "url": "/pdfpage/3%20APPLICATION%20OF%20DERIVATIVES%20NOTES%20T25J1-min.pdf/15.png"
@@ -1951,7 +1983,7 @@
    ],
    "concepts": [
     {
-     "text": "Every applied optimisation in the notes follows one route: express the quantity to be maximised or minimised as a function of a single general variable $x$, then set its derivative to zero and confirm the nature of the point. The constraint is what removes the second variable — capacity fixes the can's height once its radius is chosen, the sheet's size fixes the box's base once the cut $x$ is chosen.",
+     "text": "Every applied optimisation follows one route: express the quantity to be maximised or minimised as a function of a single general variable $x$, then set its derivative to zero and confirm the nature of the point. The constraint is what removes the second variable — capacity fixes the can's height once its radius is chosen, the sheet's size fixes the box's base once the cut $x$ is chosen.",
      "source": 1
     },
     {
@@ -1959,11 +1991,11 @@
      "source": 1
     },
     {
-     "text": "Least-time problems write total time as a function of the crossing point and set $dT = 0$: light crossing two media yields Snell's law $\\mu_1\\sin\\theta_1 = \\mu_2\\sin\\theta_2$ from Fermat's principle, and the car leaving a highway for a field point yields the turn-off distance $x = l/\\sqrt{\\eta^2-1}$ in the Irodov 1.17 problem. The geometry differs; the move — one variable, differentiate, eliminate the other rate — is identical.",
+     "text": "Least-time problems write total time as a function of the crossing point and set $dT = 0$: light crossing two media yields Snell's law $\\mu_1\\sin\\theta_1 = \\mu_2\\sin\\theta_2$ from Fermat's principle, and the car leaving a highway for a field point yields the turn-off distance $x = l/\\sqrt{\\eta^2-1}$ in the highway problem. The geometry differs; the move — one variable, differentiate, eliminate the other rate — is identical.",
      "source": 2
     },
     {
-     "text": "The fenced-field example shows the same route with area: with 1200 units of fencing against a boundary, writing the area in one variable and setting its derivative to zero gives the maximum at a 300-unit side. A longest-ladder-around-a-corner problem instead minimises a length built from two right triangles, and the notes carry it through to about $24.16$ m.",
+     "text": "The fenced-field example shows the same route with area: with 1200 units of fencing against a boundary, writing the area in one variable and setting its derivative to zero gives the maximum at a 300-unit side. A longest-ladder-around-a-corner problem instead minimises a length built from two right triangles, and it is carried through to about $24.16$ m.",
      "source": 3
     },
     {
@@ -1971,17 +2003,17 @@
      "source": 4
     },
     {
-     "text": "Very often in physics problems it is unnecessary to mathematically check for maximum or minimum, because we are able to infer it from purely physical arguments based on the physical situation — there is only one critical root, so this must be the extremum sought. The notes still differentiate and set to zero first; the physics argument only replaces the second-derivative check, never the locating step.",
-     "source": 5
+     "text": "Very often in physics problems it is unnecessary to mathematically check for maximum or minimum, because we are able to infer it from purely physical arguments based on the physical situation — there is only one critical root, so this must be the extremum sought. Still differentiate and set to zero first; the physics argument only replaces the second-derivative check, never the locating step.",
+     "source": 6
     },
     {
      "text": "Two further worked shapes round out the section: maximising the illumination at the edge of a circular table, where the illumination falls off with both distance and angle, fixes the lamp's height above the centre; and maximising the angle subtended at the eye gives the optimal viewing distance by minimising a denominator rather than maximising the angle directly — minimising $1/f$ is a legitimate stand-in when $f$ is positive.",
-     "source": 6
+     "source": 7
     }
    ],
    "core": [
     {
-     "text": "Every applied optimisation in the notes follows one route: express the quantity to be maximised or minimised as a function of a single general variable $x$, then set its derivative to zero and confirm the nature of the point. The constraint is what removes the second variable — capacity fixes the can's height once its radius is chosen, the sheet's size fixes the box's base once the cut $x$ is chosen.",
+     "text": "Every applied optimisation follows one route: express the quantity to be maximised or minimised as a function of a single general variable $x$, then set its derivative to zero and confirm the nature of the point. The constraint is what removes the second variable — capacity fixes the can's height once its radius is chosen, the sheet's size fixes the box's base once the cut $x$ is chosen.",
      "marks": [
       "a function of a single general variable $x$",
       "The constraint is what removes the second variable"
@@ -1997,7 +2029,7 @@
      "page": 7
     },
     {
-     "text": "Least-time problems write total time as a function of the crossing point and set $dT = 0$: light crossing two media yields Snell's law $\\mu_1\\sin\\theta_1 = \\mu_2\\sin\\theta_2$ from Fermat's principle, and the car leaving a highway for a field point yields the turn-off distance $x = l/\\sqrt{\\eta^2-1}$ in the Irodov 1.17 problem. The geometry differs; the move — one variable, differentiate, eliminate the other rate — is identical.",
+     "text": "Least-time problems write total time as a function of the crossing point and set $dT = 0$: light crossing two media yields Snell's law $\\mu_1\\sin\\theta_1 = \\mu_2\\sin\\theta_2$ from Fermat's principle, and the car leaving a highway for a field point yields the turn-off distance $x = l/\\sqrt{\\eta^2-1}$ in the highway problem. The geometry differs; the move — one variable, differentiate, eliminate the other rate — is identical.",
      "marks": [
       "Snell's law",
       "one variable, differentiate, eliminate the other rate"
@@ -2005,7 +2037,7 @@
      "page": 9
     },
     {
-     "text": "The fenced-field example shows the same route with area: with 1200 units of fencing against a boundary, writing the area in one variable and setting its derivative to zero gives the maximum at a 300-unit side. A longest-ladder-around-a-corner problem instead minimises a length built from two right triangles, and the notes carry it through to about $24.16$ m.",
+     "text": "The fenced-field example shows the same route with area: with 1200 units of fencing against a boundary, writing the area in one variable and setting its derivative to zero gives the maximum at a 300-unit side. A longest-ladder-around-a-corner problem instead minimises a length built from two right triangles, and it is carried through to about $24.16$ m.",
      "marks": [
       "maximum at a 300-unit side",
       "minimises a length built from two right triangles"
@@ -2021,7 +2053,7 @@
      "page": 11
     },
     {
-     "text": "Very often in physics problems it is unnecessary to mathematically check for maximum or minimum, because we are able to infer it from purely physical arguments based on the physical situation — there is only one critical root, so this must be the extremum sought. The notes still differentiate and set to zero first; the physics argument only replaces the second-derivative check, never the locating step.",
+     "text": "Very often in physics problems it is unnecessary to mathematically check for maximum or minimum, because we are able to infer it from purely physical arguments based on the physical situation — there is only one critical root, so this must be the extremum sought. Still differentiate and set to zero first; the physics argument only replaces the second-derivative check, never the locating step.",
      "marks": [
       "infer it from purely physical arguments",
       "only replaces the second-derivative check"
@@ -2052,14 +2084,20 @@
      "page": 7
     },
     {
-     "pattern": "Quickest path across two regions of different speeds (light across media, car leaving a highway — Irodov 1.17)",
+     "pattern": "Quickest path across two regions of different speeds (light across media, car leaving a highway)",
      "move": "Write total time $T$ using the constraint linking the two legs, set $dT=0$ and eliminate the other rate; light gives Snell's law, the car gives turn-off distance $x = l/\\sqrt{\\eta^2-1}$.",
      "page": 9
+    },
+    {
+     "pattern": "Maximise a quantity whose formula has a messy denominator, e.g. force of a circular current on an axial magnet",
+     "move": "Maximising $f$ and minimising its denominator (or $1/f$, for positive $f$) are the same problem — differentiate whichever form is simpler, here giving the maximum at $x=a/\\sqrt{2}$.",
+     "page": 12
     }
    ],
    "remember": [
     "If the constraint is not used first, you will differentiate a two-variable expression and stall — eliminate before differentiating.",
-    "A physics argument can replace the max/min check only when there is a single critical root and the situation forces an extremum to exist."
+    "A physics argument can replace the max/min check only when there is a single critical root and the situation forces an extremum to exist.",
+    "Reject critical roots outside the physical domain: for the box $V=(12-2x)^2x$, the root $x=6$ leaves no base at all, so only $x=2$ can be the maximum."
    ],
    "subject": "Physics",
    "topic": "Applied Optimisation",
@@ -2966,6 +3004,12 @@
      "file": "3 APPLICATION OF DERIVATIVES NOTES T25J1-min.pdf",
      "page": 18,
      "url": "/pdfpage/3%20APPLICATION%20OF%20DERIVATIVES%20NOTES%20T25J1-min.pdf/18.png"
+    },
+    {
+     "n": 4,
+     "file": "3 APPLICATION OF DERIVATIVES NOTES T25J1-min.pdf",
+     "page": 19,
+     "url": "/pdfpage/3%20APPLICATION%20OF%20DERIVATIVES%20NOTES%20T25J1-min.pdf/19.png"
     }
    ],
    "formulas": [
@@ -2982,7 +3026,7 @@
      "source": 1
     },
     {
-     "text": "In related rates and Taylor estimates, always convert angles to radians before differentiating. Trigonometric derivatives assume radian measure, and the notes' rotating-line example converts its $20^\\circ$/min-style rate into radians per minute before any differentiation happens.",
+     "text": "In related rates and Taylor estimates, always convert angles to radians before differentiating. Trigonometric derivatives assume radian measure, and the rotating-line example converts its $20^\\circ$/min-style rate into radians per minute before any differentiation happens.",
      "source": 3
     },
     {
@@ -2990,8 +3034,12 @@
      "source": 2
     },
     {
-     "text": "The sign of an answer is information, not an error: in the notes' closing examples a negative rate simply records that the quantity is decreasing with time, as with the separating carts on one rope and the sliding ladder, whose top's rate comes out of differentiating $x^2 + y^2 = \\text{const}$ and reading the sign.",
+     "text": "The sign of an answer is information, not an error: in the closing examples a negative rate simply records that the quantity is decreasing with time, as with the separating carts on one rope and the sliding ladder, whose top's rate comes out of differentiating $x^2 + y^2 = \\text{const}$ and reading the sign.",
      "source": 2
+    },
+    {
+     "text": "Newton's dot notation keeps related rates compact: $\\dot r$ and $\\dot V$ are rates with respect to time, so $\\dot V = 4\\pi r^2\\dot r$ for the balloon says the volume rate is the surface area times the radius rate — the geometry factor is exactly the area through which the radius grows.",
+     "source": 1
     }
    ],
    "core": [
@@ -3004,7 +3052,7 @@
      "page": 16
     },
     {
-     "text": "In related rates and Taylor estimates, always convert angles to radians before differentiating. Trigonometric derivatives assume radian measure, and the notes' rotating-line example converts its $20^\\circ$/min-style rate into radians per minute before any differentiation happens.",
+     "text": "In related rates and Taylor estimates, always convert angles to radians before differentiating. Trigonometric derivatives assume radian measure, and the rotating-line example converts its $20^\\circ$/min-style rate into radians per minute before any differentiation happens.",
      "marks": [
       "always convert angles to radians before differentiating",
       "Trigonometric derivatives assume radian measure"
@@ -3020,12 +3068,20 @@
      "page": 17
     },
     {
-     "text": "The sign of an answer is information, not an error: in the notes' closing examples a negative rate simply records that the quantity is decreasing with time, as with the separating carts on one rope and the sliding ladder, whose top's rate comes out of differentiating $x^2 + y^2 = \\text{const}$ and reading the sign.",
+     "text": "The sign of an answer is information, not an error: in the closing examples a negative rate simply records that the quantity is decreasing with time, as with the separating carts on one rope and the sliding ladder, whose top's rate comes out of differentiating $x^2 + y^2 = \\text{const}$ and reading the sign.",
      "marks": [
       "a negative rate simply records that the quantity is decreasing",
       "differentiating $x^2 + y^2 = \\text{const}$"
      ],
      "page": 17
+    },
+    {
+     "text": "Newton's dot notation keeps related rates compact: $\\dot r$ and $\\dot V$ are rates with respect to time, so $\\dot V = 4\\pi r^2\\dot r$ for the balloon says the volume rate is the surface area times the radius rate — the geometry factor is exactly the area through which the radius grows.",
+     "marks": [
+      "rates with respect to time",
+      "surface area times the radius rate"
+     ],
+     "page": 16
     }
    ],
    "callout": {
@@ -3041,11 +3097,17 @@
      "pattern": "One rate given, another rate wanted: conical tank filling, sliding ladder, two carts on one rope",
      "move": "Write the constraint relation, first eliminate the extra variable using the geometry (in the cone, similar triangles give $x=y/2$, so $V=\\frac{1}{12}\\pi y^3$), then differentiate with respect to $t$ and put in the instant's values.",
      "page": 17
+    },
+    {
+     "pattern": "Sliding ladder or two carts on one rope; one rate given, the other wanted",
+     "move": "Write the fixed-length constraint ($x^2+y^2=\\text{const}$ for the ladder), differentiate with respect to time, substitute the instant's values, and read a negative answer as a decreasing quantity.",
+     "page": 19
     }
    ],
    "remember": [
     "In related rates, always convert angles to radians before differentiating.",
-    "Never substitute the instant's values before differentiating — you would be differentiating constants."
+    "Never substitute the instant's values before differentiating — you would be differentiating constants.",
+    "A negative rate is information, not an error: it records that the quantity is decreasing. Dropping the sign to make the answer 'look right' destroys that information."
    ],
    "subject": "Physics",
    "topic": "Related Rates",
@@ -3214,7 +3276,7 @@
      "source": 1
     },
     {
-     "text": "Linear approximation is only as good as $\\Delta x$ is small — if $\\Delta x$ is large, the error in the estimate increases. The notes' check is numerical: linearising near $x = 3$ estimates a nearby value to within less than a thousandth, because the step taken was small.",
+     "text": "Linear approximation is only as good as $\\Delta x$ is small — if $\\Delta x$ is large, the error in the estimate increases. The check is numerical: linearising near $x = 3$ estimates a nearby value to within less than a thousandth, because the step taken was small.",
      "source": 2
     },
     {
@@ -3222,7 +3284,7 @@
      "source": 2
     },
     {
-     "text": "Taking up to the $(\\Delta x)^2$ term in the Taylor expansion gives the quadratic approximation, which is generally more accurate than the linear approximation. The notes use it on a root-type function near $x = 0$ and match the calculator to three decimals where the linear estimate alone would drift.",
+     "text": "Taking up to the $(\\Delta x)^2$ term in the Taylor expansion gives the quadratic approximation, which is generally more accurate than the linear approximation. It is used on a root-type function near $x = 0$ and match the calculator to three decimals where the linear estimate alone would drift.",
      "source": 2
     }
    ],
@@ -3252,7 +3314,7 @@
      "page": 20
     },
     {
-     "text": "Linear approximation is only as good as $\\Delta x$ is small — if $\\Delta x$ is large, the error in the estimate increases. The notes' check is numerical: linearising near $x = 3$ estimates a nearby value to within less than a thousandth, because the step taken was small.",
+     "text": "Linear approximation is only as good as $\\Delta x$ is small — if $\\Delta x$ is large, the error in the estimate increases. The check is numerical: linearising near $x = 3$ estimates a nearby value to within less than a thousandth, because the step taken was small.",
      "marks": [
       "only as good as $\\Delta x$ is small",
       "within less than a thousandth"
@@ -3268,7 +3330,7 @@
      "page": 21
     },
     {
-     "text": "Taking up to the $(\\Delta x)^2$ term in the Taylor expansion gives the quadratic approximation, which is generally more accurate than the linear approximation. The notes use it on a root-type function near $x = 0$ and match the calculator to three decimals where the linear estimate alone would drift.",
+     "text": "Taking up to the $(\\Delta x)^2$ term in the Taylor expansion gives the quadratic approximation, which is generally more accurate than the linear approximation. It is used on a root-type function near $x = 0$ and match the calculator to three decimals where the linear estimate alone would drift.",
      "marks": [
       "quadratic approximation",
       "generally more accurate than the linear approximation"
@@ -3292,10 +3354,17 @@
      "Every rung is only trustworthy while $\\Delta x$ stays small."
     ]
    },
-   "patterns": [],
+   "patterns": [
+    {
+     "pattern": "Estimate a trigonometric ratio near a standard angle, e.g. $\\sin 31^\\circ$ from $\\sin 30^\\circ$",
+     "move": "Linearise: $\\sin 31^\\circ\\approx\\sin30^\\circ+\\cos30^\\circ\\times(1^\\circ\\text{ in radians})$; the step must be converted to radians before it multiplies the derivative.",
+     "page": 21
+    }
+   ],
    "remember": [
     "Linear approximation is only as good as $\\Delta x$ is small — if $\\Delta x$ is large, the error in the estimate increases.",
-    "Angle steps in Taylor estimates must be in radians, even when the angle itself is quoted in degrees."
+    "Angle steps in Taylor estimates must be in radians, even when the angle itself is quoted in degrees.",
+    "The quadratic term carries $f''(x)/2$, with the $2!$ in the denominator — writing $f''(x)\\,\\Delta x^2$ without the half doubles the correction."
    ],
    "subject": "Physics",
    "topic": "Taylor Series, Linearisation and Approximation",
@@ -3329,7 +3398,7 @@
    ],
    "formulas": [
     {
-     "tex": "R = \\frac{(1+y'^2)^{3/2}}{y''}",
+     "tex": "R = \\frac{(1+y'^2)^{3/2}}{|y''|}",
      "label": "Radius of curvature of y = f(x)",
      "source": 1
     }
@@ -3341,11 +3410,11 @@
      "source": 1
     },
     {
-     "text": "For a curve $y = f(x)$ the radius at a general point is $R = \\frac{(1+y'^2)^{3/2}}{y''}$. At a smooth peak or valley $y' = 0$, so the formula collapses to $R = 1/y''$ there — the sharper the peak (larger $y''$), the smaller the osculating circle.",
+     "text": "For a curve $y = f(x)$ the radius at a general point is $R = \\frac{(1+y'^2)^{3/2}}{|y''|}$. At a smooth peak or valley $y' = 0$, so the formula collapses to $R = 1/|y''|$ there — the sharper the peak (larger $y''$), the smaller the osculating circle.",
      "source": 1
     },
     {
-     "text": "The proof reads the geometry off the tangent's turning: with $\\tan\\theta = y'$, the arc element and the angle the tangent turns through give $R$ as the ratio of arc length to turning angle, and differentiating $\\tan\\theta = y'$ supplies the $y''$ in the denominator. The notes then apply the formula to a parabola-type curve at two points and, by implicit differentiation, to the ellipse $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1$ at the end of its axis.",
+     "text": "The proof reads the geometry off the tangent's turning: with $\\tan\\theta = y'$, the arc element and the angle the tangent turns through give $R$ as the ratio of arc length to turning angle, and differentiating $\\tan\\theta = y'$ supplies the $y''$ in the denominator. Then apply the formula to a parabola-type curve at two points and, by implicit differentiation, to the ellipse $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1$ at the end of its axis.",
      "source": 2
     }
    ],
@@ -3367,15 +3436,15 @@
      ]
     },
     {
-     "text": "For a curve $y = f(x)$ the radius at a general point is $R = \\frac{(1+y'^2)^{3/2}}{y''}$. At a smooth peak or valley $y' = 0$, so the formula collapses to $R = 1/y''$ there — the sharper the peak (larger $y''$), the smaller the osculating circle.",
+     "text": "For a curve $y = f(x)$ the radius at a general point is $R = \\frac{(1+y'^2)^{3/2}}{|y''|}$. At a smooth peak or valley $y' = 0$, so the formula collapses to $R = 1/|y''|$ there — the sharper the peak (larger $y''$), the smaller the osculating circle.",
      "marks": [
-      "collapses to $R = 1/y''$",
+      "collapses to $R = 1/|y''|$",
       "the smaller the osculating circle"
      ],
      "page": 22
     },
     {
-     "text": "The proof reads the geometry off the tangent's turning: with $\\tan\\theta = y'$, the arc element and the angle the tangent turns through give $R$ as the ratio of arc length to turning angle, and differentiating $\\tan\\theta = y'$ supplies the $y''$ in the denominator. The notes then apply the formula to a parabola-type curve at two points and, by implicit differentiation, to the ellipse $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1$ at the end of its axis.",
+     "text": "The proof reads the geometry off the tangent's turning: with $\\tan\\theta = y'$, the arc element and the angle the tangent turns through give $R$ as the ratio of arc length to turning angle, and differentiating $\\tan\\theta = y'$ supplies the $y''$ in the denominator. Then apply the formula to a parabola-type curve at two points and, by implicit differentiation, to the ellipse $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1$ at the end of its axis.",
      "marks": [
       "the ratio of arc length to turning angle",
       "by implicit differentiation, to the ellipse"
@@ -3394,13 +3463,21 @@
    "callout": {
     "title": "Radius of Curvature",
     "lines": [
-     "$R = \\frac{(1+y'^2)^{3/2}}{y''}$ at a general point.",
+     "$R = \\frac{(1+y'^2)^{3/2}}{|y''|}$ at a general point.",
      "At a peak or valley, $y' = 0$: $R = 1/y''$."
     ]
    },
-   "patterns": [],
+   "patterns": [
+    {
+     "pattern": "Radius of curvature of the ellipse $x^2/a^2+y^2/b^2=1$ at the end of its axis $(0,b)$",
+     "move": "Differentiate implicitly twice to get $y'=0$ and $y''=-b/a^2$ at $(0,b)$, then $R=1/|y''|=a^2/b$ there.",
+     "page": 23
+    }
+   ],
    "remember": [
-    "Radius of curvature is a local quantity — quoting one $R$ for a whole curve is meaningless; always attach it to a point."
+    "Radius of curvature is a local quantity — quoting one $R$ for a whole curve is meaningless; always attach it to a point.",
+    "Radius of curvature is a length and must come out positive: at a peak $y''<0$, so use $R=(1+y'^2)^{3/2}/|y''|$ — a negative $R$ means the sign of $y''$ was carried through.",
+    "Where $y''=0$ (an inflection point) the fitting circle has infinite radius — the curve is locally straight there, not sharply bent."
    ],
    "subject": "Physics",
    "topic": "Radius of Curvature",

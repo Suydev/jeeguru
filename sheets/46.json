@@ -80,23 +80,29 @@
    {
     "n": 13,
     "file": "46 STRING WAVES NOTES T24J1-min.pdf",
+    "page": 41,
+    "url": "/pdfpage/46%20STRING%20WAVES%20NOTES%20T24J1-min.pdf/41.png"
+   },
+   {
+    "n": 14,
+    "file": "46 STRING WAVES NOTES T24J1-min.pdf",
     "page": 42,
     "url": "/pdfpage/46%20STRING%20WAVES%20NOTES%20T24J1-min.pdf/42.png"
    },
    {
-    "n": 14,
+    "n": 15,
     "file": "46 STRING WAVES NOTES T24J1-min.pdf",
     "page": 43,
     "url": "/pdfpage/46%20STRING%20WAVES%20NOTES%20T24J1-min.pdf/43.png"
    },
    {
-    "n": 15,
+    "n": 16,
     "file": "46 STRING WAVES NOTES T24J1-min.pdf",
     "page": 47,
     "url": "/pdfpage/46%20STRING%20WAVES%20NOTES%20T24J1-min.pdf/47.png"
    },
    {
-    "n": 16,
+    "n": 17,
     "file": "46 STRING WAVES NOTES T24J1-min.pdf",
     "page": 49,
     "url": "/pdfpage/46%20STRING%20WAVES%20NOTES%20T24J1-min.pdf/49.png"
@@ -146,12 +152,12 @@
    {
     "tex": "y = 2A \\sin kx \\cos \\omega t",
     "label": "Standing wave from two equal oppositely travelling waves",
-    "source": 14
+    "source": 15
    },
    {
     "tex": "\\nu_n = \\frac{nv}{2L}",
     "label": "Resonant frequencies, string fixed at both ends (nth harmonic)",
-    "source": 15
+    "source": 16
    }
   ],
   "symbols": [
@@ -223,7 +229,11 @@
    },
    {
     "text": "Two equal waves travelling in opposite directions superpose into a standing wave $y = 2A \\sin kx \\cos \\omega t$: nodes (never move) sit every $\\lambda/2$, antinodes midway between them, and no power crosses a node or an antinode.",
-    "source": 14
+    "source": 15
+   },
+   {
+    "text": "At a junction, amplitude and energy tell different stories: entering a rarer string the transmitted amplitude can exceed the incident one, yet the transmitted energy fraction $4v_1v_2/(v_1+v_2)^2$ is always below 1 — the lighter string moves more but carries energy away no faster than it arrives.",
+    "source": 13
    }
   ],
   "core": [
@@ -281,6 +291,14 @@
      "nodes (never move) sit every $\\lambda/2$"
     ],
     "page": 43
+   },
+   {
+    "text": "At a junction, amplitude and energy tell different stories: entering a rarer string the transmitted amplitude can exceed the incident one, yet the transmitted energy fraction $4v_1v_2/(v_1+v_2)^2$ is always below 1 — the lighter string moves more but carries energy away no faster than it arrives.",
+    "marks": [
+     "amplitude and energy tell different stories",
+     "always below 1"
+    ],
+    "page": 41
    }
   ],
   "callout": {
@@ -342,8 +360,8 @@
     "counts": {
      "core": 6,
      "formulas": 2,
-     "patterns": 2,
-     "remember": 2
+     "patterns": 3,
+     "remember": 4
     },
     "pyqCount": 69
    },
@@ -352,9 +370,9 @@
     "title": "Every particle does the source's SHM, delayed by the travel time",
     "counts": {
      "core": 5,
-     "formulas": 3,
+     "formulas": 4,
      "patterns": 2,
-     "remember": 2
+     "remember": 4
     },
     "pyqCount": 69
    },
@@ -362,10 +380,10 @@
     "name": "Energy, Power and Intensity of String Waves",
     "title": "A progressive wave carries equal kinetic and elastic energy in every segment",
     "counts": {
-     "core": 6,
+     "core": 7,
      "formulas": 2,
      "patterns": 1,
-     "remember": 2
+     "remember": 4
     },
     "pyqCount": 69
    },
@@ -374,9 +392,9 @@
     "title": "Two continuity conditions at the junction decide both the reflected and the transmitted wave",
     "counts": {
      "core": 6,
-     "formulas": 2,
+     "formulas": 3,
      "patterns": 2,
-     "remember": 2
+     "remember": 4
     },
     "pyqCount": 57
    },
@@ -384,10 +402,10 @@
     "name": "Superposition, Interference and Standing Waves",
     "title": "Equal waves travelling oppositely freeze into nodes and antinodes",
     "counts": {
-     "core": 4,
+     "core": 5,
      "formulas": 1,
      "patterns": 1,
-     "remember": 2
+     "remember": 4
     },
     "pyqCount": 57
    },
@@ -395,10 +413,10 @@
     "name": "Resonant Frequencies of Strings: Harmonics, Sonometer and Melde's Experiment",
     "title": "Only the modes that fit the end conditions can resonate",
     "counts": {
-     "core": 5,
+     "core": 6,
      "formulas": 2,
      "patterns": 1,
-     "remember": 2
+     "remember": 4
     },
     "pyqCount": 57
    }
@@ -589,11 +607,18 @@
      "pattern": "Snapshot of the string at one instant given: write the wave equation $y(x, t)$",
      "move": "Fix $A$ and $\\lambda$ from the snapshot, then shift the snapshot function by $vt$: replace $x$ by $x - vt$ for rightward travel (sign from the given particle velocity).",
      "page": 5
+    },
+    {
+     "pattern": "Pulse on a hanging rope or a string whose tension or density varies with position",
+     "move": "Use the local speed $v(x) = \\sqrt{T(x)/\\mu(x)}$ and integrate $dt = dx/v(x)$ for the travel time; on a uniform hanging rope the pulse climbs with constant acceleration $g/2$.",
+     "page": 12
     }
    ],
    "remember": [
     "An unbounded function such as $e^{x-4t}$ or $1/(x-5t)$ has a mathematical velocity but is not a physical wave.",
-    "Wave speed on a string is set by the medium ($T$ and $\\mu$), never by how hard the source shakes."
+    "Wave speed on a string is set by the medium ($T$ and $\\mu$), never by how hard the source shakes.",
+    "$v = \\sqrt{T/\\mu}$ is the small-slope result, with $T$ the (nearly constant) horizontal tension: for large slopes the tension itself changes along the wave and the simple speed fails.",
+    "Read direction and speed from the argument as a whole: $f(2x - 6t)$ travels right at $3$, not $6$ — the speed is the ratio of the $t$ and $x$ coefficients, and the argument must carry units of length."
    ],
    "subject": "Physics",
    "topic": "Travelling Waves: Functional Form, the Wave Equation and Speed on a String",
@@ -1085,6 +1110,11 @@
      "tex": "\\Delta\\phi = \\frac{2\\pi}{\\lambda}\\Delta x",
      "label": "Phase difference between two particles",
      "source": 6
+    },
+    {
+     "tex": "(v_p)_{\\max} = A\\omega, \\qquad (a_p)_{\\max} = A\\omega^2",
+     "label": "Maximum particle speed (at mean position) and acceleration (at extremes)",
+     "source": 5
     }
    ],
    "symbols": [
@@ -1212,7 +1242,9 @@
    ],
    "remember": [
     "Particle velocity comes from the slope, not from the displacement: a particle at a crest has maximum displacement and zero velocity.",
-    "Frequency is fixed by the source and cannot change along the string; if $\\lambda$ changes, it is $\\mu$ (through $v$) that changed."
+    "Frequency is fixed by the source and cannot change along the string; if $\\lambda$ changes, it is $\\mu$ (through $v$) that changed.",
+    "Maximum particle speed $A\\omega$ is not the wave speed $\\omega/k$: their ratio is $Ak$, the maximum slope — for small-slope waves particles move far slower than the pattern.",
+    "Two snapshots a known time apart do not fix the wave uniquely: the pattern may have shifted by whole extra wavelengths, or even travelled the other way — the answer is a family $v = (\\Delta x + n\\lambda)/\\Delta t$ unless more is given."
    ],
    "subject": "Physics",
    "topic": "Sinusoidal Progressive Waves: Phase and Particle Velocity",
@@ -1667,17 +1699,23 @@
     {
      "n": 4,
      "file": "46 STRING WAVES NOTES T24J1-min.pdf",
+     "page": 23,
+     "url": "/pdfpage/46%20STRING%20WAVES%20NOTES%20T24J1-min.pdf/23.png"
+    },
+    {
+     "n": 5,
+     "file": "46 STRING WAVES NOTES T24J1-min.pdf",
      "page": 24,
      "url": "/pdfpage/46%20STRING%20WAVES%20NOTES%20T24J1-min.pdf/24.png"
     },
     {
-     "n": 5,
+     "n": 6,
      "file": "46 STRING WAVES NOTES T24J1-min.pdf",
      "page": 25,
      "url": "/pdfpage/46%20STRING%20WAVES%20NOTES%20T24J1-min.pdf/25.png"
     },
     {
-     "n": 6,
+     "n": 7,
      "file": "46 STRING WAVES NOTES T24J1-min.pdf",
      "page": 27,
      "url": "/pdfpage/46%20STRING%20WAVES%20NOTES%20T24J1-min.pdf/27.png"
@@ -1687,12 +1725,12 @@
     {
      "tex": "P = -T\\frac{\\partial y}{\\partial x}\\cdot\\frac{\\partial y}{\\partial t}",
      "label": "Instantaneous power transmitted at a point (all 1-D string waves)",
-     "source": 4
+     "source": 5
     },
     {
      "tex": "\\langle P \\rangle = \\frac{1}{2}\\mu v A^2 \\omega^2",
      "label": "Average power of a sinusoidal progressive wave",
-     "source": 5
+     "source": 6
     }
    ],
    "symbols": [],
@@ -1711,15 +1749,19 @@
     },
     {
      "text": "Power transmitted across a point of the string is the rate at which the part of the string on one side does work on the other: $P = -T\\frac{\\partial y}{\\partial x}\\cdot\\frac{\\partial y}{\\partial t}$, valid instantaneously for all one-dimensional string waves. It is the vertical component of the tension of the part beyond the point, times the particle velocity at the point.",
-     "source": 4
-    },
-    {
-     "text": "Averaging over a period, a sinusoidal progressive wave transmits $\\langle P \\rangle = \\frac{1}{2}\\mu v A^2 \\omega^2$ — the average energy per unit length, carried past the point at the wave speed $v$. The notes define intensity for string waves from this power, and treat damped waves, whose amplitude and hence power decay as they travel, as the worked example of the section.",
      "source": 5
     },
     {
-     "text": "Superposed waves do not always carry the sum of their separate powers. For two oppositely directed sinusoidal waves the powers simply add — a standing wave transports no net power — while for two waves travelling in the same direction there is a cross term that survives averaging, so the total power depends on their relative phase.",
+     "text": "Averaging over a period, a sinusoidal progressive wave transmits $\\langle P \\rangle = \\frac{1}{2}\\mu v A^2 \\omega^2$ — the average energy per unit length, carried past the point at the wave speed $v$. The notes define intensity for string waves from this power, and treat damped waves, whose amplitude and hence power decay as they travel, as the worked example of the section.",
      "source": 6
+    },
+    {
+     "text": "Superposed waves do not always carry the sum of their separate powers. For two oppositely directed sinusoidal waves the powers simply add — a standing wave transports no net power — while for two waves travelling in the same direction there is a cross term that survives averaging, so the total power depends on their relative phase.",
+     "source": 7
+    },
+    {
+     "text": "Average energy per unit length may be multiplied by a segment's length only when the segment is an exact multiple of $\\lambda/2$ (or many wavelengths long, approximately): a shorter piece contains an unfair share of crests or mean positions and must be integrated directly.",
+     "source": 4
     }
    ],
    "core": [
@@ -1786,6 +1828,14 @@
       "cross term that survives averaging"
      ],
      "page": 27
+    },
+    {
+     "text": "Average energy per unit length may be multiplied by a segment's length only when the segment is an exact multiple of $\\lambda/2$ (or many wavelengths long, approximately): a shorter piece contains an unfair share of crests or mean positions and must be integrated directly.",
+     "marks": [
+      "exact multiple of $\\lambda/2$",
+      "integrated directly"
+     ],
+     "page": 23
     }
    ],
    "callout": null,
@@ -1798,7 +1848,9 @@
    ],
    "remember": [
     "In a progressive wave KE per unit length equals PE per unit length in every segment — both are maximum at the mean position and zero at the extremes, unlike a single SHM particle.",
-    "Power scales as $A^2\\omega^2$: frequency changes hurt (or help) quadratically, never linearly."
+    "Power scales as $A^2\\omega^2$: frequency changes hurt (or help) quadratically, never linearly.",
+    "Instantaneous power $P = -T(\\partial y/\\partial x)(\\partial y/\\partial t)$ carries a sign: positive everywhere for a right-going progressive wave, negative everywhere for a left-going one — the sign is the direction of energy flow.",
+    "A damped wave whose amplitude falls as $e^{-bx}$ carries power falling as $e^{-2bx}$: halve the amplitude and the power quarters, so small damping of amplitude is strong damping of energy."
    ],
    "subject": "Physics",
    "topic": "Energy, Power and Intensity of String Waves",
@@ -2271,6 +2323,12 @@
     {
      "n": 7,
      "file": "46 STRING WAVES NOTES T24J1-min.pdf",
+     "page": 41,
+     "url": "/pdfpage/46%20STRING%20WAVES%20NOTES%20T24J1-min.pdf/41.png"
+    },
+    {
+     "n": 8,
+     "file": "46 STRING WAVES NOTES T24J1-min.pdf",
      "page": 42,
      "url": "/pdfpage/46%20STRING%20WAVES%20NOTES%20T24J1-min.pdf/42.png"
     }
@@ -2285,6 +2343,11 @@
      "tex": "y_t = \\frac{2v_2}{v_1 + v_2}\\,y_i",
      "label": "Transmitted disturbance at a boundary between two strings",
      "source": 2
+    },
+    {
+     "tex": "\\eta_r = \\left(\\frac{v_2-v_1}{v_2+v_1}\\right)^2, \\qquad \\eta_t = \\frac{4v_1v_2}{(v_1+v_2)^2}",
+     "label": "Reflected and transmitted energy fractions at a junction",
+     "source": 7
     }
    ],
    "symbols": [
@@ -2295,6 +2358,10 @@
     {
      "symbol": "v_2",
      "meaning": "wave speed in second string"
+    },
+    {
+     "symbol": "v_1,v_2",
+     "meaning": "wave speeds in the two strings"
     }
    ],
    "concepts": [
@@ -2320,7 +2387,7 @@
     },
     {
      "text": "Energy splits at the boundary in proportion to the squared amplitude ratios: the fraction of energy reflected is $\\eta_r = \\left(\\frac{v_2 - v_1}{v_2 + v_1}\\right)^2$. Because of the square, a given reflected fraction gives two possible speed ratios — one rarer, one denser second medium — and the transmitted amplitudes differ between the two cases.",
-     "source": 7
+     "source": 8
     }
    ],
    "core": [
@@ -2411,7 +2478,9 @@
    ],
    "remember": [
     "Reflection from a denser medium ($v_2 < v_1$) flips the pulse with a phase change of $\\pi$; from a rarer medium there is no phase change, and the transmitted amplitude can exceed the incident amplitude.",
-    "Frequency never changes at a boundary — only speed, wavelength and amplitude do."
+    "Frequency never changes at a boundary — only speed, wavelength and amplitude do.",
+    "'Denser medium' here means slower wave speed: at the same tension that is larger $\\mu$, since $v = \\sqrt{T/\\mu}$ — judge by $v_2$ against $v_1$, not by which string looks heavier if tensions differ.",
+    "At a fixed end the overlapping pulses momentarily cancel the displacement but not the motion (all kinetic energy); at a free end they double the height with all energy potential — zero displacement never means zero energy."
    ],
    "subject": "Physics",
    "topic": "Reflection and Transmission at Boundaries and Ends",
@@ -2776,17 +2845,23 @@
     {
      "n": 1,
      "file": "46 STRING WAVES NOTES T24J1-min.pdf",
+     "page": 27,
+     "url": "/pdfpage/46%20STRING%20WAVES%20NOTES%20T24J1-min.pdf/27.png"
+    },
+    {
+     "n": 2,
+     "file": "46 STRING WAVES NOTES T24J1-min.pdf",
      "page": 42,
      "url": "/pdfpage/46%20STRING%20WAVES%20NOTES%20T24J1-min.pdf/42.png"
     },
     {
-     "n": 2,
+     "n": 3,
      "file": "46 STRING WAVES NOTES T24J1-min.pdf",
      "page": 43,
      "url": "/pdfpage/46%20STRING%20WAVES%20NOTES%20T24J1-min.pdf/43.png"
     },
     {
-     "n": 3,
+     "n": 4,
      "file": "46 STRING WAVES NOTES T24J1-min.pdf",
      "page": 44,
      "url": "/pdfpage/46%20STRING%20WAVES%20NOTES%20T24J1-min.pdf/44.png"
@@ -2796,26 +2871,30 @@
     {
      "tex": "y = 2A \\sin kx \\cos \\omega t",
      "label": "Standing wave from two equal oppositely travelling waves",
-     "source": 2
+     "source": 3
     }
    ],
    "symbols": [],
    "concepts": [
     {
      "text": "The superposition principle for mechanical waves: when two or more travelling waves combine at a point, the resulting displacement of the medium element is the algebraic sum of the motions each wave would produce alone. Two pulses that meet, overlap and produce a combined shape then continue as if they have passed through each other unaffected — that overlap is interference.",
-     "source": 1
+     "source": 2
     },
     {
      "text": "Two equal waves travelling in opposite directions superpose into a standing wave $y = 2A \\sin kx \\cos \\omega t$: nodes (never move) sit every $\\lambda/2$, antinodes midway between them, and no power crosses a node or an antinode.",
-     "source": 2
+     "source": 3
     },
     {
      "text": "In the standing wave each particle still performs SHM at the common frequency $\\omega$, but with a position-dependent amplitude $2A|\\sin kx|$: zero at the nodes, maximum $2A$ at the antinodes. All particles between two nodes move in phase, and particles in adjacent segments move in opposite phase — there is no travelling pattern at all.",
-     "source": 2
+     "source": 3
     },
     {
      "text": "Because no power crosses a node or an antinode, the energy of a standing wave stays trapped in each segment, sloshing back and forth between kinetic form (all particles moving fastest through the mean position) and potential form (maximum stretch at the extremes) — unlike a progressive wave, there is no net transport of energy.",
-     "source": 3
+     "source": 4
+    },
+    {
+     "text": "Perfect nodes need equal amplitudes: two opposite waves of unequal amplitude leave a standing part plus a travelling remainder, the minima never quite reach zero, and net power flows in the direction of the stronger wave, equal to the difference of the two powers.",
+     "source": 1
     }
    ],
    "core": [
@@ -2858,6 +2937,14 @@
        "page": 44
       }
      ]
+    },
+    {
+     "text": "Perfect nodes need equal amplitudes: two opposite waves of unequal amplitude leave a standing part plus a travelling remainder, the minima never quite reach zero, and net power flows in the direction of the stronger wave, equal to the difference of the two powers.",
+     "marks": [
+      "Perfect nodes need equal amplitudes",
+      "difference of the two powers"
+     ],
+     "page": 27
     }
    ],
    "callout": null,
@@ -2870,7 +2957,9 @@
    ],
    "remember": [
     "Adjacent nodes are $\\lambda/2$ apart, node to nearest antinode is $\\lambda/4$ — never read $\\lambda$ off a node spacing directly.",
-    "A standing wave transports no net energy: power crosses neither a node nor an antinode."
+    "A standing wave transports no net energy: power crosses neither a node nor an antinode.",
+    "Superposition is a small-amplitude result: it rests on the wave equation being linear, so large disturbances that distort the medium past linear restoring forces do not pass through each other unchanged.",
+    "Particles on opposite sides of a node move in opposite phase, and the phase flips by $\\pi$ across every node — two particles the same distance either side of a node are never in phase."
    ],
    "subject": "Physics",
    "topic": "Superposition, Interference and Standing Waves",
@@ -3261,6 +3350,12 @@
      "file": "46 STRING WAVES NOTES T24J1-min.pdf",
      "page": 50,
      "url": "/pdfpage/46%20STRING%20WAVES%20NOTES%20T24J1-min.pdf/50.png"
+    },
+    {
+     "n": 6,
+     "file": "46 STRING WAVES NOTES T24J1-min.pdf",
+     "page": 56,
+     "url": "/pdfpage/46%20STRING%20WAVES%20NOTES%20T24J1-min.pdf/56.png"
     }
    ],
    "formulas": [
@@ -3301,6 +3396,10 @@
     {
      "text": "Melde's experiment studies the same standing waves with an electrically driven tuning fork. With the fork's prongs vibrating perpendicular to the string (transverse mode) the string vibrates at half the frequency of the fork; with the prongs along the string (longitudinal mode) the string and fork vibrate at the same frequency — mixing the two modes up doubles or halves the answer.",
      "source": 5
+    },
+    {
+     "text": "Resonance is round-trip reinforcement: a pulse returns after $2L/v$, so driving at that period (or a whole-number fraction of it) builds a large standing wave. The same round-trip time, integrated as $\\oint dx/v(x)$, gives the natural frequencies even when $\\mu$ varies along the string.",
+     "source": 6
     }
    ],
    "core": [
@@ -3359,6 +3458,14 @@
        "page": 50
       }
      ]
+    },
+    {
+     "text": "Resonance is round-trip reinforcement: a pulse returns after $2L/v$, so driving at that period (or a whole-number fraction of it) builds a large standing wave. The same round-trip time, integrated as $\\oint dx/v(x)$, gives the natural frequencies even when $\\mu$ varies along the string.",
+     "marks": [
+      "round-trip reinforcement",
+      "even when $\\mu$ varies"
+     ],
+     "page": 56
     }
    ],
    "callout": null,
@@ -3371,7 +3478,9 @@
    ],
    "remember": [
     "Harmonic number $n$ is overtone number $n - 1$; a string fixed at one end and free at the other allows only odd harmonics, $\\nu = (2n+1)v/4L$.",
-    "In Melde's experiment the transverse mode halves the fork frequency; the longitudinal mode keeps it equal."
+    "In Melde's experiment the transverse mode halves the fork frequency; the longitudinal mode keeps it equal.",
+    "Overtone counting shifts with the ends: for a string fixed at one end and free at the other, the first overtone is the third harmonic ($3v/4L$) — there is no second harmonic to count.",
+    "A sonometer wire driven by an electromagnet on AC mains is forced at twice the mains frequency, and the paper rider is thrown off at an antinode — both are factor-of-two and position traps in the laboratory version."
    ],
    "subject": "Physics",
    "topic": "Resonant Frequencies of Strings: Harmonics, Sonometer and Melde's Experiment",

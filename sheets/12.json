@@ -100,6 +100,12 @@
     "file": "12 CIRCULAR MOTION NOTES T25J1-min.pdf",
     "page": 19,
     "url": "/pdfpage/12%20CIRCULAR%20MOTION%20NOTES%20T25J1-min.pdf/19.png"
+   },
+   {
+    "n": 17,
+    "file": "12 CIRCULAR MOTION NOTES T25J1-min.pdf",
+    "page": 20,
+    "url": "/pdfpage/12%20CIRCULAR%20MOTION%20NOTES%20T25J1-min.pdf/20.png"
    }
   ],
   "formulas": [
@@ -175,6 +181,10 @@
    {
     "text": "Any curve is built of infinitesimal circular arcs, so circular-motion results apply to arbitrary paths through the radius of curvature $R = v^2/a_c$, with $a_c$ the acceleration component normal to the path.",
     "source": 15
+   },
+   {
+    "text": "For a point moving on the surface of a sphere, the component of acceleration towards the sphere's centre is $v^2/R$ with $R$ the sphere's radius, whatever the path on the surface — the tangential part contributes nothing towards the centre.",
+    "source": 17
    }
   ],
   "core": [
@@ -231,6 +241,15 @@
       "page": 18
      }
     ]
+   },
+   {
+    "text": "For a point moving on the surface of a sphere, the component of acceleration towards the sphere's centre is $v^2/R$ with $R$ the sphere's radius, whatever the path on the surface — the tangential part contributes nothing towards the centre.",
+    "marks": [
+     "surface of a sphere",
+     "towards the sphere's centre",
+     "$v^2/R$"
+    ],
+    "page": 20
    }
   ],
   "callout": {
@@ -291,21 +310,21 @@
     "name": "Angular Kinematics and the 1D Analogy",
     "title": "Angle variables obey exactly the 1D motion equations",
     "counts": {
-     "core": 6,
-     "formulas": 4,
+     "core": 7,
+     "formulas": 5,
      "patterns": 1,
-     "remember": 2
+     "remember": 4
     },
-    "pyqCount": 0
+    "pyqCount": 61
    },
    {
     "name": "Uniform Circular Motion and Centripetal Acceleration",
     "title": "Constant speed still means an inward acceleration $v^2/R$",
     "counts": {
-     "core": 5,
-     "formulas": 2,
+     "core": 6,
+     "formulas": 3,
      "patterns": 1,
-     "remember": 2
+     "remember": 4
     },
     "pyqCount": 61
    },
@@ -313,10 +332,10 @@
     "name": "Circular Motion in Rotating Frames: Conical Pendulum and Banking",
     "title": "In the rotating frame, circular motion becomes an equilibrium problem",
     "counts": {
-     "core": 7,
-     "formulas": 2,
+     "core": 9,
+     "formulas": 3,
      "patterns": 3,
-     "remember": 2
+     "remember": 4
     },
     "pyqCount": 61
    },
@@ -324,10 +343,10 @@
     "name": "Non-Uniform Circular Motion: Tangential Acceleration, Euler and Coriolis Forces",
     "title": "Changing speed adds a tangential part $dv/dt = R\\alpha$ to the inward part",
     "counts": {
-     "core": 6,
-     "formulas": 1,
+     "core": 7,
+     "formulas": 2,
      "patterns": 2,
-     "remember": 2
+     "remember": 4
     },
     "pyqCount": 12
    },
@@ -335,10 +354,10 @@
     "name": "Radius of Curvature and Motion on Arbitrary Curves",
     "title": "Every curve is locally a circle of radius $R = v^2/a_c$",
     "counts": {
-     "core": 4,
-     "formulas": 1,
-     "patterns": 1,
-     "remember": 2
+     "core": 5,
+     "formulas": 2,
+     "patterns": 2,
+     "remember": 4
     },
     "pyqCount": 0
    }
@@ -396,6 +415,11 @@
      "tex": "v = |\\omega| R",
      "label": "Speed from angular velocity",
      "source": 4
+    },
+    {
+     "tex": "\\Delta\\theta = \\omega_0 t + \\frac{1}{2}\\alpha t^2",
+     "label": "Angle turned under constant angular acceleration",
+     "source": 3
     }
    ],
    "symbols": [],
@@ -423,6 +447,10 @@
     {
      "text": "Arc length gives the bridge between angular and linear quantities: an arc subtending $d\\theta$ has length $R\\,d\\theta$, so the total path length covered is $R\\int |\\omega|\\,dt$ and the instantaneous speed is $v = |\\omega| R$.",
      "source": 4
+    },
+    {
+     "text": "Average angular velocity is total angular displacement over total time and average angular acceleration is total change in $\\omega$ over total time; the instantaneous values are those averages shrunk to an infinitesimal interval, exactly as in 1D motion.",
+     "source": 2
     }
    ],
    "core": [
@@ -481,6 +509,15 @@
       "$v = |\\omega| R$"
      ],
      "page": 4
+    },
+    {
+     "text": "Average angular velocity is total angular displacement over total time and average angular acceleration is total change in $\\omega$ over total time; the instantaneous values are those averages shrunk to an infinitesimal interval, exactly as in 1D motion.",
+     "marks": [
+      "Average angular velocity",
+      "infinitesimal interval",
+      "exactly as in 1D motion"
+     ],
+     "page": 2
     }
    ],
    "callout": {
@@ -500,7 +537,9 @@
    ],
    "remember": [
     "An angle of $30^\\circ$ is not the same as $390^\\circ$ for angular displacement — the picture alone cannot tell you $\\Delta\\theta$.",
-    "Anticlockwise is positive by convention, but a problem may be easier with clockwise taken positive — fix the sign convention before writing equations."
+    "Anticlockwise is positive by convention, but a problem may be easier with clockwise taken positive — fix the sign convention before writing equations.",
+    "Angles in $v = |\\omega|R$, arc length $R\\Delta\\theta$ and $a_\\tau = R\\alpha$ must be in radians; feeding degrees into them scales every answer by $180/\\pi$ (pp. 3–4).",
+    "$\\alpha$ opposite in sign to $\\omega$ means slowing rotation, same sign means speeding up — the sign of $\\alpha$ alone does not say which way the particle is turning (p. 2)."
    ],
    "subject": "Physics",
    "topic": "Angular Kinematics and the 1D Analogy",
@@ -510,8 +549,375 @@
    "cached": false,
    "isTopicSheet": true,
    "chapterFile": "12 CIRCULAR MOTION NOTES T25J1-min.pdf",
-   "bankTopic": null,
-   "pyqs": []
+   "bankTopic": "Uniform Circular Motion",
+   "pyqs": [
+    {
+     "qid": "ml7ro30t",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "ml7sfuat",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnsik6bp",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rp5u4l",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6ulvj6d",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6v43di7",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m9e5j2wj",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnut4s",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsc35sf0",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lse6hrcw",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsf1k2mp",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsfln4re",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lsbkstf7",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lsbla2py",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv2es3k6",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv5gsxza",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv9s20xk",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvb2955q",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldsal8zn",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldsp8hcq",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldui3641",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldwrt6cw",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgozv6yz",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lguxs3kl",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh247dhr",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh24hwif",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh301c4l",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh30s344",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "ldo7c3jq",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "ldo7daud",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "ldqwd3b1",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1l58beb40",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l59lxvo1",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l59m92bx",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l59pr8gl",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5bbi2oh",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5bbzc2e",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5c2yhy3",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5w3akjf",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6dxvr5w",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6p43wr0",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktbncda8",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktdz96vv",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "5MMZ73pL7eDQbr29qn1kmlvnwrq",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "7E3GUEg1rObPsh8wYl1kmj2dcpx",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "EHIIk9UkGtVApYd4mN1kmiopld3",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "JTeCJURXbnCUArkIRP1kmhnrlv6",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "S5lZvUCZYGi9u6LbmG1krpljzgn",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "yeOAPlBsskllmodDsi1kltipn9x",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "0sTInJTxtvGaHbK3TUjgy2xukfro4ykf",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "7DBJ4qBfeKvStWIpeOjgy2xukev0pl32",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "SB95hGshHFXpQ73VH97k9k2k5gxsc7e",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "NqvTe2S7LfrbBiP8jttgK",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "THBiRPAzVvdBokVoIA3rsa0w2w9jx6nytqs",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "VdYTnxX0JjVZXsi6weoRM",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "PJBY3ec0cow284JnDLWaD",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "2JlyHsCElIpON8bV24GxQ",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "QUTOe3ixMeVyWi9A",
+     "exam": "jee-main",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "CYX8eg1ZwaGiHPvR",
+     "exam": "jee-main",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "t24lssV0vCNG1oNS",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "9XwDckxIh9qNOdxb",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
   },
   "Uniform Circular Motion and Centripetal Acceleration": {
    "chapter": "Circular Motion",
@@ -542,6 +948,11 @@
      "tex": "\\vec{F}_p = m\\omega^2 R \\, \\hat{r}",
      "label": "Centrifugal (pseudo) force in rotating frame",
      "source": 2
+    },
+    {
+     "tex": "T = \\frac{2\\pi}{|\\omega|},\\quad a_c = \\frac{4\\pi^2 R}{T^2}",
+     "label": "Period and centripetal acceleration in terms of period",
+     "source": 1
     }
    ],
    "symbols": [],
@@ -565,6 +976,10 @@
     {
      "text": "The centrifugal force is the pseudo force that appears in that rotating frame: with real force $\\vec F$ on the particle, equilibrium in the rotating frame needs $\\vec F + \\vec F_p = 0$, giving $\\vec F_p = m\\omega^2 R\\,\\hat r$, acting away from the centre.",
      "source": 2
+    },
+    {
+     "text": "One full turn is $\\Delta\\theta = 2\\pi$, so at constant $\\omega$ the period is $T = 2\\pi/|\\omega|$ and the speed can equally be written $v = 2\\pi R/T$, giving $a_c = 4\\pi^2 R/T^2$ towards the centre.",
+     "source": 1
     }
    ],
    "core": [
@@ -623,6 +1038,15 @@
       "acting away from the centre"
      ],
      "page": 5
+    },
+    {
+     "text": "One full turn is $\\Delta\\theta = 2\\pi$, so at constant $\\omega$ the period is $T = 2\\pi/|\\omega|$ and the speed can equally be written $v = 2\\pi R/T$, giving $a_c = 4\\pi^2 R/T^2$ towards the centre.",
+     "marks": [
+      "period is $T = 2\\pi/|\\omega|$",
+      "$v = 2\\pi R/T$",
+      "towards the centre"
+     ],
+     "page": 4
     }
    ],
    "callout": {
@@ -641,7 +1065,9 @@
    ],
    "remember": [
     "Uniform circular motion is not uniform motion: the velocity vector changes direction at every instant.",
-    "Centripetal acceleration comes from real forces pointing inwards — never draw it as an extra force alongside them."
+    "Centripetal acceleration comes from real forces pointing inwards — never draw it as an extra force alongside them.",
+    "Centrifugal force exists only in the rotating frame: in the ground frame there is no outward force to balance, only real forces supplying the inward $mv^2/R$ (p. 5).",
+    "$R$ in $v^2/R$ is the radius of the circle actually travelled, not automatically a string length or rod length — in a conical pendulum it is the horizontal circle radius $r$ (p. 6)."
    ],
    "subject": "Physics",
    "topic": "Uniform Circular Motion and Centripetal Acceleration",
@@ -1068,6 +1494,11 @@
      "tex": "v_{max} = \\sqrt{gR \\tan(\\theta + \\phi_s)}",
      "label": "Maximum speed on banked road with friction, $\\mu = \\tan\\phi_s$",
      "source": 3
+    },
+    {
+     "tex": "v_{min} = \\sqrt{gR\\tan(\\theta - \\phi_s)}",
+     "label": "Minimum speed on banked road with friction",
+     "source": 4
     }
    ],
    "symbols": [],
@@ -1099,6 +1530,14 @@
     {
      "text": "At too small a speed the centrifugal effect becomes too weak against the component of $mg$ down the incline, the vehicle tends to skid downwards, and friction must act up the plane; if the banking angle equals the angle of repose, a vehicle can just be left parked on the bank.",
      "source": 4
+    },
+    {
+     "text": "The banked-road bounds also give the minimum friction needed for a chosen maximum speed, $\\phi_s = \\tan^{-1}(v_{max}^2/Rg) - \\theta$ with $\\mu_{min} = \\tan\\phi_s$; below the no-friction speed friction acts up the plane, above it down the plane.",
+     "source": 4
+    },
+    {
+     "text": "A conical pendulum cannot turn arbitrarily slowly: $\\tan\\theta = v^2/rg$ with $v = \\omega r$ forces a minimum angular speed $\\omega_{min} = \\sqrt{g/l}$ and a maximum period equal to that of a simple pendulum of the same length.",
+     "source": 1
     }
    ],
    "core": [
@@ -1172,6 +1611,24 @@
       "banking angle equals the angle of repose"
      ],
      "page": 9
+    },
+    {
+     "text": "The banked-road bounds also give the minimum friction needed for a chosen maximum speed, $\\phi_s = \\tan^{-1}(v_{max}^2/Rg) - \\theta$ with $\\mu_{min} = \\tan\\phi_s$; below the no-friction speed friction acts up the plane, above it down the plane.",
+     "marks": [
+      "minimum friction needed",
+      "$\\mu_{min} = \\tan\\phi_s$",
+      "up the plane"
+     ],
+     "page": 9
+    },
+    {
+     "text": "A conical pendulum cannot turn arbitrarily slowly: $\\tan\\theta = v^2/rg$ with $v = \\omega r$ forces a minimum angular speed $\\omega_{min} = \\sqrt{g/l}$ and a maximum period equal to that of a simple pendulum of the same length.",
+     "marks": [
+      "cannot turn arbitrarily slowly",
+      "minimum angular speed",
+      "maximum period"
+     ],
+     "page": 6
     }
    ],
    "callout": {
@@ -1201,7 +1658,9 @@
    ],
    "remember": [
     "If $\\theta + \\phi_s \\ge 90^\\circ$ on a banked road, there is no upper bound on the speed — $v_{max}$ goes to infinity.",
-    "Friction reverses direction between $v_{max}$ (down the incline) and $v_{min}$ (up the incline) — getting its direction wrong flips the whole answer."
+    "Friction reverses direction between $v_{max}$ (down the incline) and $v_{min}$ (up the incline) — getting its direction wrong flips the whole answer.",
+    "If banking angle $\\theta \\le \\phi_s$, $v_{min}$ is zero or imaginary: the vehicle can be parked on the bank, and quoting a positive minimum speed there is wrong (p. 9).",
+    "The no-friction banking speed is a single speed, not a range: faster or slower than $\\sqrt{gR\\tan\\theta}$, friction must act, in opposite directions on the two sides (pp. 7–9)."
    ],
    "subject": "Physics",
    "topic": "Circular Motion in Rotating Frames: Conical Pendulum and Banking",
@@ -1616,6 +2075,12 @@
      "file": "12 CIRCULAR MOTION NOTES T25J1-min.pdf",
      "page": 16,
      "url": "/pdfpage/12%20CIRCULAR%20MOTION%20NOTES%20T25J1-min.pdf/16.png"
+    },
+    {
+     "n": 6,
+     "file": "12 CIRCULAR MOTION NOTES T25J1-min.pdf",
+     "page": 17,
+     "url": "/pdfpage/12%20CIRCULAR%20MOTION%20NOTES%20T25J1-min.pdf/17.png"
     }
    ],
    "formulas": [
@@ -1623,6 +2088,11 @@
      "tex": "a_\\tau = \\frac{dv}{dt} = R\\alpha",
      "label": "Tangential acceleration",
      "source": 2
+    },
+    {
+     "tex": "\\vec{F}_{Euler} = -mR\\alpha\\,\\hat{\\theta},\\quad \\vec{F}_{cor} = -2m\\,\\vec{\\omega}\\times\\vec{v}_{rot}",
+     "label": "Euler and Coriolis pseudo forces in the rotating frame",
+     "source": 6
     }
    ],
    "symbols": [],
@@ -1648,8 +2118,12 @@
      "source": 3
     },
     {
-     "text": "If the particle also moves inside the rotating frame, a Coriolis force appears as well; in the notes' derivation it enters as the extra term $2m\\omega' v_{rel}$-type contribution alongside the centrifugal term when the observer revolves at a different angular velocity from the particle.",
+     "text": "If the particle also moves inside the rotating frame, a Coriolis force appears as well; in the derivation it enters as the extra term $2m\\omega' v_{rel}$-type contribution alongside the centrifugal term when the observer revolves at a different angular velocity from the particle.",
      "source": 5
+    },
+    {
+     "text": "Total acceleration tilts from the radial direction by an angle with $\\tan\\theta = a_\\tau/a_c$; on a turntable starting with constant $\\alpha$, the Euler force stays constant while centrifugal force grows as $\\omega^2 = \\alpha^2 t^2$, so impending slip arrives when their resultant reaches $\\mu mg$.",
+     "source": 4
     }
    ],
    "core": [
@@ -1710,12 +2184,21 @@
      "page": 14
     },
     {
-     "text": "If the particle also moves inside the rotating frame, a Coriolis force appears as well; in the notes' derivation it enters as the extra term $2m\\omega' v_{rel}$-type contribution alongside the centrifugal term when the observer revolves at a different angular velocity from the particle.",
+     "text": "If the particle also moves inside the rotating frame, a Coriolis force appears as well; in the derivation it enters as the extra term $2m\\omega' v_{rel}$-type contribution alongside the centrifugal term when the observer revolves at a different angular velocity from the particle.",
      "marks": [
       "Coriolis force",
       "also moves inside the rotating frame"
      ],
      "page": 16
+    },
+    {
+     "text": "Total acceleration tilts from the radial direction by an angle with $\\tan\\theta = a_\\tau/a_c$; on a turntable starting with constant $\\alpha$, the Euler force stays constant while centrifugal force grows as $\\omega^2 = \\alpha^2 t^2$, so impending slip arrives when their resultant reaches $\\mu mg$.",
+     "marks": [
+      "$\\tan\\theta = a_\\tau/a_c$",
+      "Euler force stays constant",
+      "resultant reaches $\\mu mg$"
+     ],
+     "page": 15
     }
    ],
    "callout": {
@@ -1739,7 +2222,9 @@
    ],
    "remember": [
     "Blunder alert: $|d\\vec{v}| \\ne dv$ — read $dv/dt$ as $d(\\text{speed})/dt$; even at constant speed $d\\vec{v} \\ne 0$.",
-    "Angle between total acceleration and velocity obtuse means slowing down; acute means speeding up."
+    "Angle between total acceleration and velocity obtuse means slowing down; acute means speeding up.",
+    "Skidding on a flat turn is set by total acceleration reaching $\\mu g$, not by centripetal acceleration alone — a speeding-up car skids earlier than $v^2/R = \\mu g$ predicts (p. 14).",
+    "Coriolis force needs motion inside the rotating frame: a particle fixed in that frame feels centrifugal and Euler terms only, however fast the frame spins (pp. 16–17)."
    ],
    "subject": "Physics",
    "topic": "Non-Uniform Circular Motion: Tangential Acceleration, Euler and Coriolis Forces",
@@ -1848,6 +2333,12 @@
      "file": "12 CIRCULAR MOTION NOTES T25J1-min.pdf",
      "page": 20,
      "url": "/pdfpage/12%20CIRCULAR%20MOTION%20NOTES%20T25J1-min.pdf/20.png"
+    },
+    {
+     "n": 4,
+     "file": "12 CIRCULAR MOTION NOTES T25J1-min.pdf",
+     "page": 22,
+     "url": "/pdfpage/12%20CIRCULAR%20MOTION%20NOTES%20T25J1-min.pdf/22.png"
     }
    ],
    "formulas": [
@@ -1855,6 +2346,11 @@
      "tex": "R = \\frac{v^2}{a_c} = \\frac{(1 + y'^2)^{3/2}}{y''}",
      "label": "Radius of curvature of an arbitrary curve",
      "source": 1
+    },
+    {
+     "tex": "a_{towards\\ centre} = \\frac{v^2}{R_{sphere}}",
+     "label": "Acceleration component towards centre for motion on a sphere",
+     "source": 3
     }
    ],
    "symbols": [],
@@ -1874,6 +2370,10 @@
     {
      "text": "For a point moving on the surface of a sphere, the elemental path can be imagined as part of a circle drawn on the sphere; the tangential acceleration has no component towards the sphere's centre, while the centripetal part contributes a component along the line to the centre, so the acceleration component towards the centre is fixed by the speed and the sphere's radius alone.",
      "source": 3
+    },
+    {
+     "text": "Radius of curvature is frame-dependent in practice: for a block in a groove on a rotating turntable, ground-frame speed and the real normal force give $R = v_{ground}^2/(N/m)$, different from anything read off in the rotating frame where pseudo forces act.",
+     "source": 2
     }
    ],
    "core": [
@@ -1916,6 +2416,15 @@
       "part of a circle drawn on the sphere"
      ],
      "page": 20
+    },
+    {
+     "text": "Radius of curvature is frame-dependent in practice: for a block in a groove on a rotating turntable, ground-frame speed and the real normal force give $R = v_{ground}^2/(N/m)$, different from anything read off in the rotating frame where pseudo forces act.",
+     "marks": [
+      "frame-dependent",
+      "ground-frame speed",
+      "real normal force"
+     ],
+     "page": 19
     }
    ],
    "callout": {
@@ -1930,11 +2439,18 @@
      "pattern": "Radius of curvature of a projectile at a point where it flies at angle $\\phi$ to the horizontal",
      "move": "Horizontal speed is constant, so $v = u\\cos\\theta/\\cos\\phi$; the normal component of gravity is $a_c = g\\cos\\phi$; then $R = v^2/a_c$.",
      "page": 19
+    },
+    {
+     "pattern": "Fastest turn through a stated angle with bounded acceleration, or minimum radius of curvature of the turn",
+     "move": "Keep acceleration at its maximum magnitude along the change in velocity vector; the path is then like a projectile's, and minimum radius of curvature comes from the normal component at the tightest point.",
+     "page": 22
     }
    ],
    "remember": [
     "Use only the normal component of acceleration in $R = v^2/a_c$ — the tangential component changes the speed, not the curvature.",
-    "The same trajectory has different radii of curvature in different frames, because both the speed and the normal acceleration are frame-dependent."
+    "The same trajectory has different radii of curvature in different frames, because both the speed and the normal acceleration are frame-dependent.",
+    "At a straight point of the path $a_c = 0$ and radius of curvature is infinite, however fast the particle moves; curvature is about turning, not speed (p. 18).",
+    "The formula $R = (1+y'^2)^{3/2}/y''$ needs the sign and size of $y''$ at that point — using total acceleration or $|\\vec{a}|$ in place of the normal component understates $R$ (p. 18)."
    ],
    "subject": "Physics",
    "topic": "Radius of Curvature and Motion on Arbitrary Curves",

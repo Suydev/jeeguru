@@ -50,47 +50,53 @@
    {
     "n": 8,
     "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
+    "page": 13,
+    "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/13.png"
+   },
+   {
+    "n": 9,
+    "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
     "page": 16,
     "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/16.png"
    },
    {
-    "n": 9,
+    "n": 10,
     "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
     "page": 17,
     "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/17.png"
    },
    {
-    "n": 10,
+    "n": 11,
     "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
     "page": 23,
     "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/23.png"
    },
    {
-    "n": 11,
+    "n": 12,
     "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
     "page": 29,
     "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/29.png"
    },
    {
-    "n": 12,
+    "n": 13,
     "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
     "page": 30,
     "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/30.png"
    },
    {
-    "n": 13,
+    "n": 14,
     "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
     "page": 33,
     "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/33.png"
    },
    {
-    "n": 14,
+    "n": 15,
     "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
     "page": 35,
     "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/35.png"
    },
    {
-    "n": 15,
+    "n": 16,
     "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
     "page": 39,
     "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/39.png"
@@ -125,27 +131,27 @@
    {
     "tex": "|dL| = \\frac{q\\,d\\phi}{2\\pi}",
     "label": "Angular momentum change crossing an annulus of axial field, from the flux crossed",
-    "source": 10
+    "source": 11
    },
    {
     "tex": "v = \\frac{E}{B}",
     "label": "Velocity selector: speed that passes crossed E and B undeflected",
-    "source": 15
+    "source": 16
    },
    {
     "tex": "\\vec F = I\\,\\vec l \\times \\vec B",
     "label": "Force on any wire in uniform B; l joins the end points",
-    "source": 11
+    "source": 12
    },
    {
     "tex": "\\vec m = I\\vec A",
     "label": "Magnetic moment of a current loop",
-    "source": 12
+    "source": 13
    },
    {
     "tex": "\\vec\\tau = \\vec m \\times \\vec B",
     "label": "Torque on a current loop (any shape)",
-    "source": 13
+    "source": 14
    }
   ],
   "symbols": [
@@ -201,11 +207,15 @@
    },
    {
     "text": "In crossed $\\vec E$ and $\\vec B$ use the full Lorentz force. A charge released from rest with $\\vec E \\perp \\vec B$ traces a cycloid: in the frame moving at $E/B$ along $\\vec E \\times \\vec B$ it simply circles, and that moving centre is the guiding centre. Gravity joins in as an effective field $\\vec E_{\\text{eff}} = \\vec E + m\\vec g/q$.",
-    "source": 8
+    "source": 9
    },
    {
     "text": "A wire is a system of moving charges, so $d\\vec F = I\\,d\\vec l \\times \\vec B$; in uniform $\\vec B$ the whole wire feels $\\vec F = I\\,\\vec l \\times \\vec B$ with $\\vec l$ joining its end points. A loop is then a magnetic dipole $\\vec m = I\\vec A$: it feels torque $\\vec\\tau = \\vec m \\times \\vec B$ and carries energy $U = -\\vec m \\cdot \\vec B$, exactly like an electric dipole.",
-    "source": 13
+    "source": 14
+   },
+   {
+    "text": "With friction or viscous drag added, the split of labour is clean: magnetic force supplies only the centripetal acceleration and friction only the tangential acceleration, so energy loss is entirely friction's doing while the velocity vector still rotates at the gyro-frequency $\\omega=qB/m$.",
+    "source": 8
    }
   ],
   "core": [
@@ -252,6 +262,14 @@
      "$\\vec\\tau = \\vec m \\times \\vec B$"
     ],
     "page": 33
+   },
+   {
+    "text": "With friction or viscous drag added, the split of labour is clean: magnetic force supplies only the centripetal acceleration and friction only the tangential acceleration, so energy loss is entirely friction's doing while the velocity vector still rotates at the gyro-frequency $\\omega=qB/m$.",
+    "marks": [
+     "split of labour",
+     "entirely friction's doing"
+    ],
+    "page": 13
    }
   ],
   "callout": {
@@ -313,8 +331,8 @@
     "name": "Magnetic Force and Circular Motion of a Charged Particle",
     "title": "The magnetic force only turns the velocity — it never speeds the particle up",
     "counts": {
-     "core": 7,
-     "formulas": 5,
+     "core": 10,
+     "formulas": 6,
      "patterns": 3,
      "remember": 4
     },
@@ -324,10 +342,10 @@
     "name": "Motion in Crossed Electric and Magnetic Fields",
     "title": "Add the electric force and circles become helices of changing pitch and rolling cycloids",
     "counts": {
-     "core": 7,
+     "core": 9,
      "formulas": 2,
      "patterns": 2,
-     "remember": 3
+     "remember": 4
     },
     "pyqCount": 60
    },
@@ -335,10 +353,10 @@
     "name": "Angular Momentum Change, Magnetic Flux and the Cyclotron",
     "title": "Crossing an axial field trades angular momentum for flux — and the cyclotron exploits the fixed period",
     "counts": {
-     "core": 6,
+     "core": 7,
      "formulas": 2,
      "patterns": 2,
-     "remember": 2
+     "remember": 4
     },
     "pyqCount": 60
    },
@@ -346,10 +364,10 @@
     "name": "Force on a Current-Carrying Wire",
     "title": "A wire is a system of moving charges, so its force depends only on its end points",
     "counts": {
-     "core": 4,
+     "core": 6,
      "formulas": 1,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 43
    },
@@ -357,10 +375,10 @@
     "name": "Magnetic Moment and Torque on a Current Loop",
     "title": "A loop is a magnetic dipole: torque turns it, and the field stores its energy",
     "counts": {
-     "core": 5,
+     "core": 7,
      "formulas": 3,
      "patterns": 2,
-     "remember": 2
+     "remember": 4
     },
     "pyqCount": 21
    },
@@ -368,10 +386,10 @@
     "name": "Measuring with Magnetic Forces: Hall Effect, Velocity Selector and Galvanometer",
     "title": "Three instruments that read charge, speed and current off magnetic forces",
     "counts": {
-     "core": 6,
-     "formulas": 3,
+     "core": 8,
+     "formulas": 4,
      "patterns": 1,
-     "remember": 2
+     "remember": 4
     },
     "pyqCount": 5
    }
@@ -425,6 +443,18 @@
      "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
      "page": 8,
      "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/8.png"
+    },
+    {
+     "n": 8,
+     "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
+     "page": 12,
+     "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/12.png"
+    },
+    {
+     "n": 9,
+     "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
+     "page": 13,
+     "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/13.png"
     }
    ],
    "formulas": [
@@ -452,6 +482,11 @@
      "tex": "\\lambda = \\frac{2\\pi m v \\cos\\theta}{qB}",
      "label": "Pitch of the helix",
      "source": 6
+    },
+    {
+     "tex": "\\rho=\\frac{R}{\\cos^2\\theta}",
+     "label": "Radius of curvature of a helix versus Larmor radius R",
+     "source": 8
     }
    ],
    "symbols": [
@@ -508,6 +543,18 @@
     {
      "text": "With $\\vec v$ at an angle to $\\vec B$, split it: $v_{\\parallel} = v\\cos\\theta$ drifts unchanged along $\\vec B$ (that component feels no force) while $v_{\\perp} = v\\sin\\theta$ circles. The result is a helix. The radius of the enveloping cylinder of the helix is called the Larmor radius (also gyro radius or cyclotron radius), and the angle the velocity makes with $\\vec B$ is the pitch angle.",
      "source": 5
+    },
+    {
+     "text": "Entering a field strip at an angle changes the deviation geometry: draw the complete circle first — its centre may lie inside or outside the field region — and read the deviation from the chord the strip cuts, instead of blindly using $\\sin\\theta=d/R$ which is only the normal-entry case.",
+     "source": 4
+    },
+    {
+     "text": "Larmor radius is not the radius of curvature of a helix: curvature uses the full speed, $\\rho=v/a_c$, giving $\\rho=R/\\cos^2\\theta$ where $R$ is the Larmor radius and $\\theta$ the pitch angle. They agree only when $\\theta=0$.",
+     "source": 8
+    },
+    {
+     "text": "With viscous drag the speed decays exponentially while the velocity direction rotates at constant rate $\\omega=qB/m$; total displacement to rest follows from impulse–momentum, $\\Delta\\vec p=q\\,\\Delta\\vec r\\times\\vec B$ integrated, without solving the trajectory.",
+     "source": 9
     }
    ],
    "core": [
@@ -580,6 +627,30 @@
        "page": 6
       }
      ]
+    },
+    {
+     "text": "Entering a field strip at an angle changes the deviation geometry: draw the complete circle first — its centre may lie inside or outside the field region — and read the deviation from the chord the strip cuts, instead of blindly using $\\sin\\theta=d/R$ which is only the normal-entry case.",
+     "marks": [
+      "complete circle first",
+      "normal-entry case"
+     ],
+     "page": 4
+    },
+    {
+     "text": "Larmor radius is not the radius of curvature of a helix: curvature uses the full speed, $\\rho=v/a_c$, giving $\\rho=R/\\cos^2\\theta$ where $R$ is the Larmor radius and $\\theta$ the pitch angle. They agree only when $\\theta=0$.",
+     "marks": [
+      "not the radius of curvature",
+      "agree only"
+     ],
+     "page": 12
+    },
+    {
+     "text": "With viscous drag the speed decays exponentially while the velocity direction rotates at constant rate $\\omega=qB/m$; total displacement to rest follows from impulse–momentum, $\\Delta\\vec p=q\\,\\Delta\\vec r\\times\\vec B$ integrated, without solving the trajectory.",
+     "marks": [
+      "decays exponentially",
+      "impulse–momentum"
+     ],
+     "page": 13
     }
    ],
    "callout": {
@@ -1013,23 +1084,29 @@
     {
      "n": 4,
      "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
+     "page": 15,
+     "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/15.png"
+    },
+    {
+     "n": 5,
+     "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
      "page": 16,
      "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/16.png"
     },
     {
-     "n": 5,
+     "n": 6,
      "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
      "page": 17,
      "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/17.png"
     },
     {
-     "n": 6,
+     "n": 7,
      "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
      "page": 19,
      "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/19.png"
     },
     {
-     "n": 7,
+     "n": 8,
      "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
      "page": 22,
      "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/22.png"
@@ -1044,7 +1121,7 @@
     {
      "tex": "R = \\frac{mE}{qB^2}",
      "label": "Rolling radius of the cycloid for a charge released from rest in E perpendicular to B",
-     "source": 4
+     "source": 5
     }
    ],
    "symbols": [],
@@ -1067,14 +1144,22 @@
     },
     {
      "text": "A charge released from rest with $\\vec E \\perp \\vec B$ traces a cycloid: in the frame moving at $E/B$ along $\\vec E \\times \\vec B$ it simply circles, and that moving centre is the guiding centre. The motion is exactly that of a point on the rim of a rolling cylinder, and the plane of motion is perpendicular to $\\vec B$.",
-     "source": 4
-    },
-    {
-     "text": "If instead of being released from rest the particle is projected in the plane perpendicular to $\\vec B$, the path depends on the projection speed measured in the guiding-centre frame: equal to the rolling speed gives a cycloid, less gives an inferior trochoid, and more gives a superior trochoid.",
      "source": 5
     },
     {
+     "text": "If instead of being released from rest the particle is projected in the plane perpendicular to $\\vec B$, the path depends on the projection speed measured in the guiding-centre frame: equal to the rolling speed gives a cycloid, less gives an inferior trochoid, and more gives a superior trochoid.",
+     "source": 6
+    },
+    {
      "text": "A constant gravitational field crossed with a magnetic field is handled by the same trochoid theory: model gravity as an equivalent electric field $\\vec E = m\\vec g/q$, i.e. set by the specific charge, and apply the standard rolling-cylinder results.",
+     "source": 7
+    },
+    {
+     "text": "In the guiding-centre frame the magnetic field is practically unchanged, $\\vec B'\\approx\\vec B$, when $V\\ll c$; field components parallel to the frame velocity never change, and only the perpendicular electric component is cancelled by choosing $V=E/B$ along $\\vec E\\times\\vec B$.",
+     "source": 4
+    },
+    {
+     "text": "For release from rest the cycloid touches its rolling line every $2\\pi R$ and rises to a maximum height $2R$ above it, with $R=mE/qB^2$; at the top the speed is $2E/B$, twice the drift speed.",
      "source": 6
     }
    ],
@@ -1148,6 +1233,22 @@
       "equivalent electric field"
      ],
      "page": 19
+    },
+    {
+     "text": "In the guiding-centre frame the magnetic field is practically unchanged, $\\vec B'\\approx\\vec B$, when $V\\ll c$; field components parallel to the frame velocity never change, and only the perpendicular electric component is cancelled by choosing $V=E/B$ along $\\vec E\\times\\vec B$.",
+     "marks": [
+      "practically unchanged",
+      "parallel to the frame velocity"
+     ],
+     "page": 15
+    },
+    {
+     "text": "For release from rest the cycloid touches its rolling line every $2\\pi R$ and rises to a maximum height $2R$ above it, with $R=mE/qB^2$; at the top the speed is $2E/B$, twice the drift speed.",
+     "marks": [
+      "every $2\\pi R$",
+      "twice the drift speed"
+     ],
+     "page": 17
     }
    ],
    "callout": {
@@ -1174,7 +1275,8 @@
    "remember": [
     "In crossed fields the speed at any point can be found from the work–energy theorem using only the displacement along E, because the magnetic field does no work.",
     "The drift of the guiding centre is always along E × B, whichever sign the charge carries.",
-    "Gravity enters crossed-field problems only through the effective field mg/q — a heavy, weakly charged particle drifts very differently from a light one."
+    "Gravity enters crossed-field problems only through the effective field mg/q — a heavy, weakly charged particle drifts very differently from a light one.",
+    "Trochoid type is decided by speed relative to the guiding centre, not lab speed: compare $|\\vec v-\\vec V_{drift}|$ with $E/B$ — equal gives a cycloid with cusps, less an inferior trochoid that never stops, more a superior trochoid with loops."
    ],
    "subject": "Physics",
    "topic": "Motion in Crossed Electric and Magnetic Fields",
@@ -1633,6 +1735,10 @@
     {
      "text": "A magnetic bottle uses two coils producing very strong fields at the ends to confine high-energy charged particles, which spiral back and forth between the strong-field regions. The same trapping in Earth's field concentrates solar-wind particles near the poles, where they ionise oxygen and nitrogen and produce the aurora borealis (northern lights).",
      "source": 6
+    },
+    {
+     "text": "Average field over a cross-section is flux over area, $B_{avg}=\\Phi/A$, which need not equal the field at the edge: for $B=B_0r/R$ the average is $2B_0/3$ while the periphery field is $B_0$, a ratio of $3/2$. Flux, not edge field, is what the angular-momentum rule consumes.",
+     "source": 2
     }
    ],
    "core": [
@@ -1697,6 +1803,14 @@
       "aurora borealis"
      ],
      "page": 38
+    },
+    {
+     "text": "Average field over a cross-section is flux over area, $B_{avg}=\\Phi/A$, which need not equal the field at the edge: for $B=B_0r/R$ the average is $2B_0/3$ while the periphery field is $B_0$, a ratio of $3/2$. Flux, not edge field, is what the angular-momentum rule consumes.",
+     "marks": [
+      "Average field",
+      "Flux, not edge field"
+     ],
+     "page": 23
     }
    ],
    "callout": {
@@ -1722,7 +1836,9 @@
    ],
    "remember": [
     "The cyclotron works only because the period is independent of speed and radius — the same fact that makes T = 2πm/qB so important.",
-    "Angular momentum change in an axial field is bought with flux: ΔL = qΦ/2π, with no need to follow the detailed trajectory."
+    "Angular momentum change in an axial field is bought with flux: ΔL = qΦ/2π, with no need to follow the detailed trajectory.",
+    "Even multiples of the cyclotron frequency fail: after an even number of half-cycles the polarity has not reversed at the gap, so the particle is decelerated instead of accelerated.",
+    "Final cyclotron energy is set by dee radius and field, $K=q^2B^2R^2/2m$, not by gap voltage — voltage only decides how many turns it takes to get there."
    ],
    "subject": "Physics",
    "topic": "Angular Momentum Change, Magnetic Flux and the Cyclotron",
@@ -2150,6 +2266,14 @@
     {
      "text": "For straight thin wires in uniform fields, the effective point of application of the magnetic force can be taken at the midpoint of the wire, because the force is uniformly distributed along it.",
      "source": 2
+    },
+    {
+     "text": "Only perpendicular components contribute to the magnitude: $F=Il_\\perp B=IlB_\\perp$, where $l_\\perp$ is the component of the end-to-end vector perpendicular to $\\vec B$. A wire whose ends are separated parallel to $\\vec B$ feels no net force however long it is.",
+     "source": 2
+    },
+    {
+     "text": "A neutral system ($Q=0$) in uniform $\\vec B$ feels zero net magnetic force by $\\vec F=Q\\vec v_c\\times\\vec B$, yet it can still feel a torque — that is exactly the current loop.",
+     "source": 1
     }
    ],
    "core": [
@@ -2189,6 +2313,22 @@
       "midpoint of the wire"
      ],
      "page": 29
+    },
+    {
+     "text": "Only perpendicular components contribute to the magnitude: $F=Il_\\perp B=IlB_\\perp$, where $l_\\perp$ is the component of the end-to-end vector perpendicular to $\\vec B$. A wire whose ends are separated parallel to $\\vec B$ feels no net force however long it is.",
+     "marks": [
+      "perpendicular components",
+      "no net force"
+     ],
+     "page": 29
+    },
+    {
+     "text": "A neutral system ($Q=0$) in uniform $\\vec B$ feels zero net magnetic force by $\\vec F=Q\\vec v_c\\times\\vec B$, yet it can still feel a torque — that is exactly the current loop.",
+     "marks": [
+      "neutral system",
+      "still feel a torque"
+     ],
+     "page": 28
     }
    ],
    "callout": {
@@ -2204,10 +2344,17 @@
      "pattern": "A flexible wire carrying current in a magnetic field hangs under tension",
      "move": "Balance tension against the magnetic force on a small element: with T, B and I all constant along the wire, the radius of curvature comes out constant — the wire must take the shape of a circular arc.",
      "page": 44
+    },
+    {
+     "pattern": "Force on a bent, semicircular or polygonal wire in uniform B",
+     "move": "Replace the wire by the straight vector joining its end points and use $\\vec F=I\\,\\vec l\\times\\vec B$; shape details matter only for torque or non-uniform fields.",
+     "page": 29
     }
    ],
    "remember": [
-    "A closed loop in uniform B feels zero net force, and any wire's force depends only on its end points, not its shape."
+    "A closed loop in uniform B feels zero net force, and any wire's force depends only on its end points, not its shape.",
+    "End-points rule needs uniform $\\vec B$: in a non-uniform field shape matters and $I\\,d\\vec l\\times\\vec B$ must be integrated element by element.",
+    "$d\\vec l$ points along conventional current, opposite electron drift — using electron velocity direction flips the force sign."
    ],
    "subject": "Physics",
    "topic": "Force on a Current-Carrying Wire",
@@ -2520,6 +2667,12 @@
      "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
      "page": 35,
      "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/35.png"
+    },
+    {
+     "n": 7,
+     "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
+     "page": 43,
+     "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/43.png"
     }
    ],
    "formulas": [
@@ -2565,6 +2718,14 @@
     {
      "text": "By the same work argument used for an electric dipole, the potential energy of a current loop is $U = -\\vec m \\cdot \\vec B$. In a non-uniform field a magnetic dipole also feels a net force, by formulae exactly parallel to the electric-dipole case (in free space, where $\\nabla \\times \\vec B = 0$ away from currents).",
      "source": 5
+    },
+    {
+     "text": "The gyromagnetic ratio $m/L=q/2m_{particle}$ holds for any uniformly charged spinning rigid body, not only a sphere or disc, because every mass element carries charge in the same ratio; the body's shape enters only through its angular momentum.",
+     "source": 4
+    },
+    {
+     "text": "Whether a loop flips over is an energy question, not only a torque balance: at the threshold current the gain in gravitational potential energy exactly equals the loss in magnetic potential energy $U=-\\vec m\\cdot\\vec B$ at every angle, so the loop rises with negligible kinetic energy.",
+     "source": 7
     }
    ],
    "core": [
@@ -2613,6 +2774,22 @@
       "net force"
      ],
      "page": 34
+    },
+    {
+     "text": "The gyromagnetic ratio $m/L=q/2m_{particle}$ holds for any uniformly charged spinning rigid body, not only a sphere or disc, because every mass element carries charge in the same ratio; the body's shape enters only through its angular momentum.",
+     "marks": [
+      "any uniformly charged spinning rigid body",
+      "same ratio"
+     ],
+     "page": 33
+    },
+    {
+     "text": "Whether a loop flips over is an energy question, not only a torque balance: at the threshold current the gain in gravitational potential energy exactly equals the loss in magnetic potential energy $U=-\\vec m\\cdot\\vec B$ at every angle, so the loop rises with negligible kinetic energy.",
+     "marks": [
+      "energy question",
+      "negligible kinetic energy"
+     ],
+     "page": 43
     }
    ],
    "callout": {
@@ -2637,7 +2814,9 @@
    ],
    "remember": [
     "The torque of a couple is independent of the point about which it is calculated — τ = m × B can be applied about any pivot directly.",
-    "A loop in uniform B can feel torque without any net force; a net force on a dipole needs a non-uniform field."
+    "A loop in uniform B can feel torque without any net force; a net force on a dipole needs a non-uniform field.",
+    "Magnetic moment direction is by right-hand thumb along current curl — reversing current flips $\\vec m$, torque and the sign of $U$ together.",
+    "Stable equilibrium is $\\vec m$ parallel to $\\vec B$ ($U$ minimum), unstable is antiparallel ($U$ maximum); torque is zero at both, so zero torque alone does not mean stable."
    ],
    "subject": "Physics",
    "topic": "Magnetic Moment and Torque on a Current Loop",
@@ -2792,17 +2971,23 @@
     {
      "n": 2,
      "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
+     "page": 37,
+     "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/37.png"
+    },
+    {
+     "n": 3,
+     "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
      "page": 39,
      "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/39.png"
     },
     {
-     "n": 3,
+     "n": 4,
      "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
      "page": 40,
      "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/40.png"
     },
     {
-     "n": 4,
+     "n": 5,
      "file": "53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
      "page": 41,
      "url": "/pdfpage/53%20MAGNETIC%20FORCE%20AND%20TORQUE%20NOTES%20T24J1-min.pdf/41.png"
@@ -2812,17 +2997,22 @@
     {
      "tex": "v = \\frac{E}{B}",
      "label": "Velocity selector: speed that passes crossed E and B undeflected",
-     "source": 2
+     "source": 3
     },
     {
      "tex": "I = \\frac{C\\theta}{NAB}",
      "label": "Galvanometer current for a deflection θ",
-     "source": 3
+     "source": 4
     },
     {
      "tex": "S_i = \\frac{NAB}{C}",
      "label": "Current sensitivity of a moving coil galvanometer",
-     "source": 3
+     "source": 4
+    },
+    {
+     "tex": "V_H=\\frac{IB}{nth}",
+     "label": "Hall voltage for slab thickness t, width h",
+     "source": 1
     }
    ],
    "symbols": [
@@ -2837,6 +3027,10 @@
     {
      "symbol": "A",
      "meaning": "coil area"
+    },
+    {
+     "symbol": "n",
+     "meaning": "carrier density"
     }
    ],
    "concepts": [
@@ -2850,19 +3044,27 @@
     },
     {
      "text": "A velocity selector uses crossed electric and magnetic fields: only particles for which $qE = qvB$ move straight through, so every particle escaping the selector has the single velocity $v = E/B$, adjustable through the ratio $E/B$.",
-     "source": 2
-    },
-    {
-     "text": "A mass spectrometer couples a velocity selector to a second region of pure magnetic field, where the selected ions bend in a semicircle of radius $r = mv/qB_0$. The landing position then measures the specific charge, $q/m = E/(rBB_0)$, and so separates the isotopes in an ion mixture.",
-     "source": 2
-    },
-    {
-     "text": "A moving coil galvanometer is a rectangular coil of $N$ turns on a soft-iron core, pivoted in a radial magnetic field. Because the field is radial, it always lies in the plane of the coil, so the torque is simply $NIAB$ at every deflection. Equilibrium against the torsional spring, $NIAB = C\\theta$, makes the deflection proportional to the current: $I = C\\theta/NAB$.",
      "source": 3
     },
     {
-     "text": "Current sensitivity — deflection per unit current — is $S_i = NAB/C$, improved by more turns, larger area, stronger field or a softer spring, at the cost of range. Voltage sensitivity, however, cannot be improved by increasing the number of turns: the coil resistance grows with $N$ in the same proportion, so voltage sensitivity is independent of $N$.",
+     "text": "A mass spectrometer couples a velocity selector to a second region of pure magnetic field, where the selected ions bend in a semicircle of radius $r = mv/qB_0$. The landing position then measures the specific charge, $q/m = E/(rBB_0)$, and so separates the isotopes in an ion mixture.",
+     "source": 3
+    },
+    {
+     "text": "A moving coil galvanometer is a rectangular coil of $N$ turns on a soft-iron core, pivoted in a radial magnetic field. Because the field is radial, it always lies in the plane of the coil, so the torque is simply $NIAB$ at every deflection. Equilibrium against the torsional spring, $NIAB = C\\theta$, makes the deflection proportional to the current: $I = C\\theta/NAB$.",
      "source": 4
+    },
+    {
+     "text": "Current sensitivity — deflection per unit current — is $S_i = NAB/C$, improved by more turns, larger area, stronger field or a softer spring, at the cost of range. Voltage sensitivity, however, cannot be improved by increasing the number of turns: the coil resistance grows with $N$ in the same proportion, so voltage sensitivity is independent of $N$.",
+     "source": 5
+    },
+    {
+     "text": "Hall voltage in measurable quantities is $V_H=IB/(nth)$ for a slab of thickness $t$ along $\\vec B$ and width $h$ across which the voltage is read; thinner slabs give larger Hall voltage at the same current, which is why Hall probes are thin.",
+     "source": 1
+    },
+    {
+     "text": "The same magnetic force pumps conducting liquid: a current across a pipe in a transverse field gives a gauge pressure $\\Delta p=IB/a$ across the pipe, the basis of electromagnetic pumps for molten metal.",
+     "source": 2
     }
    ],
    "core": [
@@ -2928,6 +3130,22 @@
       "independent of $N$"
      ],
      "page": 41
+    },
+    {
+     "text": "Hall voltage in measurable quantities is $V_H=IB/(nth)$ for a slab of thickness $t$ along $\\vec B$ and width $h$ across which the voltage is read; thinner slabs give larger Hall voltage at the same current, which is why Hall probes are thin.",
+     "marks": [
+      "thinner slabs",
+      "larger Hall voltage"
+     ],
+     "page": 36
+    },
+    {
+     "text": "The same magnetic force pumps conducting liquid: a current across a pipe in a transverse field gives a gauge pressure $\\Delta p=IB/a$ across the pipe, the basis of electromagnetic pumps for molten metal.",
+     "marks": [
+      "pumps conducting liquid",
+      "gauge pressure"
+     ],
+     "page": 37
     }
    ],
    "callout": {
@@ -2947,7 +3165,9 @@
    ],
    "remember": [
     "In the Hall setup the sign of the transverse voltage tells you the sign of the charge carriers — that was the whole point of the experiment.",
-    "Increasing N raises a galvanometer's current sensitivity but leaves its voltage sensitivity unchanged."
+    "Increasing N raises a galvanometer's current sensitivity but leaves its voltage sensitivity unchanged.",
+    "Velocity selector selects speed, not energy or momentum: particles of any mass and charge with $v=E/B$ pass straight, which is why a second magnetic region is needed to separate by $q/m$.",
+    "Galvanometer linearity $\\theta\\propto I$ depends on the radial field keeping torque $NIAB$ at all deflections; in a uniform fixed-direction field the torque would carry a $\\sin$ factor and the scale would not be linear."
    ],
    "subject": "Physics",
    "topic": "Measuring with Magnetic Forces: Hall Effect, Velocity Selector and Galvanometer",

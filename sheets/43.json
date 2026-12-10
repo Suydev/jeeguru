@@ -98,6 +98,12 @@
    {
     "n": 16,
     "file": "43 GAUSS LAW NOTES T24 J1watermarked-min.pdf",
+    "page": 41,
+    "url": "/pdfpage/43%20GAUSS%20LAW%20NOTES%20T24%20J1watermarked-min.pdf/41.png"
+   },
+   {
+    "n": 17,
+    "file": "43 GAUSS LAW NOTES T24 J1watermarked-min.pdf",
     "page": 42,
     "url": "/pdfpage/43%20GAUSS%20LAW%20NOTES%20T24%20J1watermarked-min.pdf/42.png"
    }
@@ -231,6 +237,10 @@
    },
    {
     "text": "Total electrostatic energy = self energies + interaction energies. Self energy is the work of assembling a body from infinity, and it is stored in the field itself, with density $u = \\frac{1}{2}\\epsilon_0 E^2$ everywhere in space.",
+    "source": 17
+   },
+   {
+    "text": "Self energy depends on how the charge is spread, not only on $Q$ and $R$: a shell stores $kQ^2/2R$, a uniformly charged solid sphere $3kQ^2/5R$ (the extra tenth, $kQ^2/10R$, sits in the field inside the sphere), and a uniform disc $8kQ^2/3\\pi R$. In every case $U \\propto Q^2/\\text{(linear size)}$.",
     "source": 16
    }
   ],
@@ -274,6 +284,14 @@
      "stored in the field itself"
     ],
     "page": 42
+   },
+   {
+    "text": "Self energy depends on how the charge is spread, not only on $Q$ and $R$: a shell stores $kQ^2/2R$, a uniformly charged solid sphere $3kQ^2/5R$ (the extra tenth, $kQ^2/10R$, sits in the field inside the sphere), and a uniform disc $8kQ^2/3\\pi R$. In every case $U \\propto Q^2/\\text{(linear size)}$.",
+    "marks": [
+     "depends on how the charge is spread",
+     "extra tenth"
+    ],
+    "page": 41
    }
   ],
   "callout": {
@@ -333,10 +351,10 @@
     "name": "Electric Flux and Flux per Unit Solid Angle",
     "title": "Flux counts field lines through a surface — and a point charge hands them out at a fixed rate per steradian",
     "counts": {
-     "core": 6,
+     "core": 7,
      "formulas": 2,
      "patterns": 3,
-     "remember": 2
+     "remember": 4
     },
     "pyqCount": 63
    },
@@ -344,10 +362,10 @@
     "name": "Gauss's Law and Its Differential Form",
     "title": "Net flux is $q_{in}/\\epsilon_0$ always — but it only hands you $E$ when symmetry cooperates",
     "counts": {
-     "core": 5,
-     "formulas": 2,
-     "patterns": 2,
-     "remember": 1
+     "core": 6,
+     "formulas": 3,
+     "patterns": 3,
+     "remember": 4
     },
     "pyqCount": 63
    },
@@ -355,10 +373,10 @@
     "name": "Planar Symmetry: Sheets, Slabs and the Force on a Lamina",
     "title": "A pillbox across a sheet gives a field that never fades with distance",
     "counts": {
-     "core": 5,
-     "formulas": 2,
+     "core": 6,
+     "formulas": 3,
      "patterns": 3,
-     "remember": 1
+     "remember": 4
     },
     "pyqCount": 63
    },
@@ -368,8 +386,8 @@
     "counts": {
      "core": 7,
      "formulas": 3,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 4
     },
     "pyqCount": 63
    },
@@ -378,9 +396,9 @@
     "title": "Flux lives only on the curved surface of the Gaussian cylinder",
     "counts": {
      "core": 5,
-     "formulas": 0,
-     "patterns": 1,
-     "remember": 1
+     "formulas": 2,
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 63
    },
@@ -388,10 +406,10 @@
     "name": "Electrostatic Pressure and Self Energy",
     "title": "A charged body pushes on itself — and its assembly work is stored in the field at $\\frac{1}{2}\\epsilon_0 E^2$ per unit volume",
     "counts": {
-     "core": 7,
-     "formulas": 1,
+     "core": 8,
+     "formulas": 3,
      "patterns": 2,
-     "remember": 2
+     "remember": 4
     },
     "pyqCount": 79
    }
@@ -507,6 +525,10 @@
     {
      "text": "Signed solid angle handles the patches where flux is negative: the solid angle is taken positive when the angle between field and area vector is acute, negative when obtuse. That is exactly how a charge outside a closed surface ends up contributing zero — the illuminated part of the surface collects negative solid angle and the dark part an equal positive amount, both parts being mounted on the same perimeter.",
      "source": 5
+    },
+    {
+     "text": "The angle in $EA\\cos\\theta$ is measured from the normal, not from the surface itself: field along the surface ($\\theta = 90^\\circ$ to the normal) gives zero flux however large $E$ and $A$ are, and resolving $E$ normal to the patch or projecting the area perpendicular to $E$ gives the same product.",
+     "source": 1
     }
    ],
    "core": [
@@ -572,6 +594,14 @@
        "page": 6
       }
      ]
+    },
+    {
+     "text": "The angle in $EA\\cos\\theta$ is measured from the normal, not from the surface itself: field along the surface ($\\theta = 90^\\circ$ to the normal) gives zero flux however large $E$ and $A$ are, and resolving $E$ normal to the patch or projecting the area perpendicular to $E$ gives the same product.",
+     "marks": [
+      "measured from the normal",
+      "zero flux"
+     ],
+     "page": 2
     }
    ],
    "callout": null,
@@ -594,7 +624,9 @@
    ],
    "remember": [
     "Faces that touch a corner charge carry zero flux; the whole Q/8ε₀ escapes through the three far faces.",
-    "Solid-angle formulae for pyramids and rectangles are stated in the notes without proof and are explicitly not required to be memorised."
+    "Solid-angle formulae for pyramids and rectangles are stated in the notes without proof and are explicitly not required to be memorised.",
+    "A charge exactly at a cube corner is a knife-edge case: nudge it slightly outside and the net flux drops to zero, nudge it slightly inside and it jumps to $Q/\\epsilon_0$ — while the flux through the three far faces stays almost unchanged at $Q/8\\epsilon_0$ in total.",
+    "Flux is not field strength: a huge $E$ grazing a surface gives zero flux, and the same flux can come from a weak field square-on or a strong field at an angle — only $E\\cos\\theta$ counts."
    ],
    "subject": "Physics",
    "topic": "Electric Flux and Flux per Unit Solid Angle",
@@ -1033,6 +1065,11 @@
      "tex": "\\vec{\\nabla}\\cdot\\vec{E} = \\frac{\\rho}{\\epsilon_0}",
      "label": "Gauss's law, differential (local) form",
      "source": 3
+    },
+    {
+     "tex": "\\nabla^2 V = -\\frac{\\rho}{\\epsilon_0}",
+     "label": "Poisson's equation (Laplace's equation when rho = 0)",
+     "source": 3
     }
    ],
    "symbols": [
@@ -1043,6 +1080,10 @@
     {
      "symbol": "\\rho",
      "meaning": "local volume charge density"
+    },
+    {
+     "symbol": "V",
+     "meaning": "electric potential"
     }
    ],
    "concepts": [
@@ -1065,6 +1106,10 @@
     {
      "text": "Earnshaw's theorem is Gauss's law in disguise: a point charge cannot be held in stable stationary equilibrium by electrostatic interactions alone — stability would need all field lines directed towards the equilibrium point, i.e. a negative flux through a Gaussian surface around it with nothing enclosed, violating Gauss's law. The same argument works for a negative charge.",
      "source": 5
+    },
+    {
+     "text": "With $\\vec E = -\\nabla V$, the local form becomes Poisson's equation $\\nabla^2 V = -\\rho/\\epsilon_0$ — note the minus sign, which comes from $\\vec E = -\\nabla V$. Where there is no charge ($\\rho = 0$) it reduces to Laplace's equation $\\nabla^2 V = 0$.",
+     "source": 3
     }
    ],
    "core": [
@@ -1123,6 +1168,14 @@
        "page": 37
       }
      ]
+    },
+    {
+     "text": "With $\\vec E = -\\nabla V$, the local form becomes Poisson's equation $\\nabla^2 V = -\\rho/\\epsilon_0$ — note the minus sign, which comes from $\\vec E = -\\nabla V$. Where there is no charge ($\\rho = 0$) it reduces to Laplace's equation $\\nabla^2 V = 0$.",
+     "marks": [
+      "Poisson's equation",
+      "minus sign"
+     ],
+     "page": 9
     }
    ],
    "callout": {
@@ -1142,10 +1195,18 @@
      "pattern": "Field function in Cartesian form given; charge density and flux through a sphere asked",
      "move": "Compute the divergence $\\partial E_x/\\partial x + \\partial E_y/\\partial y + \\partial E_z/\\partial z$ for $\\rho$, and the total enclosed charge (or the surface integral) for the flux.",
      "page": 9
+    },
+    {
+     "pattern": "Can a charge rest stably under electrostatic forces alone, or find where a charge is in stable equilibrium?",
+     "move": "Use Earnshaw's argument: stability needs field lines pointing in towards the point from every side, i.e. negative flux through a small Gaussian surface enclosing no charge — impossible. Equilibrium may exist, but it is unstable in at least one direction.",
+     "page": 37
     }
    ],
    "remember": [
-    "The differential forms need E continuous and differentiable: a 1/r field gives ρ = 0 everywhere yet hides a line charge on the axis where the formula breaks."
+    "The differential forms need E continuous and differentiable: a 1/r field gives ρ = 0 everywhere yet hides a line charge on the axis where the formula breaks.",
+    "Outside charges do change $\\vec E$ at every point of the surface — they only cancel in the total. Zero net flux never means zero field on the surface.",
+    "Gauss's law is always true but not always useful: without planar, cylindrical or spherical symmetry it gives the total flux, not $E$ at a point — do not pull $E$ out of the integral unless $|E|$ is constant on the part carrying flux.",
+    "Poisson's equation carries a minus sign, $\\nabla^2 V = -\\rho/\\epsilon_0$; dropping it flips the sign of every charge density found from a given $V$."
    ],
    "subject": "Physics",
    "topic": "Gauss's Law and Its Differential Form",
@@ -1578,6 +1639,11 @@
      "tex": "F_N = \\sigma \\times \\phi",
      "label": "Normal force on a charged lamina, using flux of the other charges only",
      "source": 3
+    },
+    {
+     "tex": "E = \\frac{\\rho x}{\\epsilon_0}\\ (|x|<l), \\qquad E = \\frac{\\rho l}{\\epsilon_0}\\ (|x|>l)",
+     "label": "Field of an infinite slab of thickness 2l, x from the central plane",
+     "source": 2
     }
    ],
    "symbols": [
@@ -1592,6 +1658,18 @@
     {
      "symbol": "\\phi",
      "meaning": "flux through it due to all other charges"
+    },
+    {
+     "symbol": "\\rho",
+     "meaning": "volume charge density"
+    },
+    {
+     "symbol": "l",
+     "meaning": "half-thickness of the slab"
+    },
+    {
+     "symbol": "x",
+     "meaning": "distance from the central plane"
     }
    ],
    "concepts": [
@@ -1614,6 +1692,10 @@
     {
      "text": "The tetrahedron-face problem is the template: hug the body with a Gaussian surface just outside it, split its total flux $4Q/\\epsilon_0$ equally among the faces, subtract the face's own contribution (its field on its own side is $\\sigma/2\\epsilon_0$), and the remainder is the flux due to the other faces — multiply by $\\sigma$ for the force, divide by area for the average pressure.",
      "source": 3
+    },
+    {
+     "text": "For a slab of thickness $2l$ the inside and outside results join smoothly at the face: inside $E = \\rho x/\\epsilon_0$ (zero at the central plane, growing linearly), and at $x = l$ this reaches $\\rho l/\\epsilon_0$, exactly the constant outside value — the field is continuous here because the charge is spread through a volume, not on a surface.",
+     "source": 2
     }
    ],
    "core": [
@@ -1672,6 +1754,14 @@
       "subtract the face's own contribution"
      ],
      "page": 12
+    },
+    {
+     "text": "For a slab of thickness $2l$ the inside and outside results join smoothly at the face: inside $E = \\rho x/\\epsilon_0$ (zero at the central plane, growing linearly), and at $x = l$ this reaches $\\rho l/\\epsilon_0$, exactly the constant outside value — the field is continuous here because the charge is spread through a volume, not on a surface.",
+     "marks": [
+      "join smoothly at the face",
+      "field is continuous"
+     ],
+     "page": 11
     }
    ],
    "callout": null,
@@ -1693,7 +1783,10 @@
     }
    ],
    "remember": [
-    "In $F_N = \\sigma\\phi$, $\\phi$ counts only the fields of the other charges — never the lamina's own field."
+    "In $F_N = \\sigma\\phi$, $\\phi$ counts only the fields of the other charges — never the lamina's own field.",
+    "A sheet's field flips direction across the sheet but keeps magnitude $\\sigma/2\\epsilon_0$ at every distance — that constancy is an infinite-sheet result; a finite plate's field fades and fringes near its edges.",
+    "In $F_N = \\sigma\\phi$, $\\sigma$ can be pulled out only if it is uniform over the lamina, and the result is only the normal component of the force — a tangential pull needs a separate argument.",
+    "Do not confuse the slab with the sheet: inside a thick slab $E$ grows linearly from zero at the centre, while a thin sheet has the full $\\sigma/2\\epsilon_0$ immediately on either side and a jump of $\\sigma/\\epsilon_0$ across it."
    ],
    "subject": "Physics",
    "topic": "Planar Symmetry: Sheets, Slabs and the Force on a Lamina",
@@ -2279,10 +2372,18 @@
      "pattern": "Hemispherical shell: potentials on its flat face, or force between two hemispherical shells",
      "move": "Complete the sphere with a mirror hemisphere and invoke the shell theorem (field inside a full shell is zero), then argue by symmetry and halve the completed result.",
      "page": 27
+    },
+    {
+     "pattern": "Field inside a spherical cavity cut in a uniformly charged sphere, or force on a charge placed in the cavity",
+     "move": "Superpose the full sphere and a sphere of density $-\\rho$ filling the cavity: the $r$-dependence cancels, leaving the uniform field $\\rho\\vec a/3\\epsilon_0$ along the line of centres, so the force $q\\vec E$ is the same wherever the charge sits in the cavity.",
+     "page": 24
     }
    ],
    "remember": [
-    "Inside a charged shell E = 0 but V is not zero — V stays at the surface value kQ/R all the way in."
+    "Inside a charged shell E = 0 but V is not zero — V stays at the surface value kQ/R all the way in.",
+    "Across a charged shell $E$ jumps by $\\sigma/\\epsilon_0$ (zero inside, $\\sigma/\\epsilon_0$ just outside) but $V$ is continuous — a jump in $E$ does not mean a jump in $V$.",
+    "The cavity field $\\rho\\vec a/3\\epsilon_0$ depends only on the separation of the centres — not on the cavity's radius and not on where inside the cavity you stand; a concentric cavity ($a = 0$) has no field at all.",
+    "For a solid sphere $E$ is largest at the surface but $V$ is largest at the centre ($3kQ/2R$): field and potential peak in different places."
    ],
    "subject": "Physics",
    "topic": "Spherical Symmetry: Shells, Solid Spheres and Cavities",
@@ -2705,8 +2806,36 @@
      "url": "/pdfpage/43%20GAUSS%20LAW%20NOTES%20T24%20J1watermarked-min.pdf/38.png"
     }
    ],
-   "formulas": [],
-   "symbols": [],
+   "formulas": [
+    {
+     "tex": "E = \\frac{\\lambda}{2\\pi\\epsilon_0 r}",
+     "label": "Field of an infinite wire (and outside a cylindrical shell, with lambda = 2 pi R sigma)",
+     "source": 1
+    },
+    {
+     "tex": "\\vec{E} = \\frac{\\rho\\vec{r}}{2\\epsilon_0}\\ (r<R), \\qquad E = \\frac{\\rho R^2}{2\\epsilon_0 r}\\ (r>R)",
+     "label": "Field of a solid long cylinder of uniform volume charge density",
+     "source": 3
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "\\lambda",
+     "meaning": "charge per unit length"
+    },
+    {
+     "symbol": "r",
+     "meaning": "distance from the axis"
+    },
+    {
+     "symbol": "\\rho",
+     "meaning": "volume charge density"
+    },
+    {
+     "symbol": "R",
+     "meaning": "cylinder radius"
+    }
+   ],
    "concepts": [
     {
      "text": "Around an infinite wire of linear charge density $\\lambda$, the flux is associated only with the curved surface of the Gaussian cylinder — the field is parallel to the flat end faces — so $E \\times 2\\pi r l = \\lambda l/\\epsilon_0$ and the field falls as $1/r$.",
@@ -2792,10 +2921,17 @@
      "pattern": "Field and potential graphs of a thin cylindrical shell",
      "move": "Inside: $E = 0$ and $V$ constant at the surface value; outside: $E$ falls as $1/r$ and $V$ falls logarithmically, with zero potential taken at the surface.",
      "page": 35
+    },
+    {
+     "pattern": "Field in an axial cylindrical cavity inside a charged solid cylinder",
+     "move": "Superpose the full cylinder and a cylinder of density $-\\rho$ in the cavity: the result is the constant field $\\rho\\vec a/2\\epsilon_0$, with $\\vec a$ the separation of the axes — the cylindrical twin of the spherical cavity, with 2 in place of 3.",
+     "page": 36
     }
    ],
    "remember": [
-    "Cylindrical shell inside is exactly like spherical shell inside — zero field — but outside the fall is $1/r$, not $1/r^2$: the enclosed charge grows with the cylinder's length, not with $r^2$."
+    "Cylindrical shell inside is exactly like spherical shell inside — zero field — but outside the fall is $1/r$, not $1/r^2$: the enclosed charge grows with the cylinder's length, not with $r^2$.",
+    "For an infinite wire or cylindrical shell the potential falls logarithmically, $V \\propto -\\ln r$, so zero potential cannot be taken at infinity — fix the reference at a finite radius (often the surface) and state it.",
+    "Solid cylinder versus solid sphere inside: $\\rho r/2\\epsilon_0$ against $\\rho r/3\\epsilon_0$ — the 2 and 3 are the fingerprints of cylindrical and spherical symmetry; swapping them is a classic slip."
    ],
    "subject": "Physics",
    "topic": "Cylindrical Symmetry: Wires, Shells and Solid Cylinders",
@@ -3208,32 +3344,50 @@
     {
      "n": 3,
      "file": "43 GAUSS LAW NOTES T24 J1watermarked-min.pdf",
+     "page": 27,
+     "url": "/pdfpage/43%20GAUSS%20LAW%20NOTES%20T24%20J1watermarked-min.pdf/27.png"
+    },
+    {
+     "n": 4,
+     "file": "43 GAUSS LAW NOTES T24 J1watermarked-min.pdf",
      "page": 29,
      "url": "/pdfpage/43%20GAUSS%20LAW%20NOTES%20T24%20J1watermarked-min.pdf/29.png"
     },
     {
-     "n": 4,
+     "n": 5,
      "file": "43 GAUSS LAW NOTES T24 J1watermarked-min.pdf",
      "page": 31,
      "url": "/pdfpage/43%20GAUSS%20LAW%20NOTES%20T24%20J1watermarked-min.pdf/31.png"
     },
     {
-     "n": 5,
+     "n": 6,
      "file": "43 GAUSS LAW NOTES T24 J1watermarked-min.pdf",
      "page": 39,
      "url": "/pdfpage/43%20GAUSS%20LAW%20NOTES%20T24%20J1watermarked-min.pdf/39.png"
     },
     {
-     "n": 6,
+     "n": 7,
      "file": "43 GAUSS LAW NOTES T24 J1watermarked-min.pdf",
      "page": 40,
      "url": "/pdfpage/43%20GAUSS%20LAW%20NOTES%20T24%20J1watermarked-min.pdf/40.png"
     },
     {
-     "n": 7,
+     "n": 8,
+     "file": "43 GAUSS LAW NOTES T24 J1watermarked-min.pdf",
+     "page": 41,
+     "url": "/pdfpage/43%20GAUSS%20LAW%20NOTES%20T24%20J1watermarked-min.pdf/41.png"
+    },
+    {
+     "n": 9,
      "file": "43 GAUSS LAW NOTES T24 J1watermarked-min.pdf",
      "page": 42,
      "url": "/pdfpage/43%20GAUSS%20LAW%20NOTES%20T24%20J1watermarked-min.pdf/42.png"
+    },
+    {
+     "n": 10,
+     "file": "43 GAUSS LAW NOTES T24 J1watermarked-min.pdf",
+     "page": 44,
+     "url": "/pdfpage/43%20GAUSS%20LAW%20NOTES%20T24%20J1watermarked-min.pdf/44.png"
     }
    ],
    "formulas": [
@@ -3241,12 +3395,42 @@
      "tex": "P = \\frac{\\sigma^2}{2\\epsilon_0}",
      "label": "Electrostatic pressure on a charged shell, cylinder or face",
      "source": 1
+    },
+    {
+     "tex": "U_{\\text{shell}} = \\frac{kQ^2}{2R}, \\qquad U_{\\text{solid sphere}} = \\frac{3kQ^2}{5R}, \\qquad U_{\\text{disc}} = \\frac{8kQ^2}{3\\pi R}",
+     "label": "Self energies of a shell, a uniform solid sphere and a uniform disc",
+     "source": 8
+    },
+    {
+     "tex": "u = \\frac{1}{2}\\epsilon_0 E^2",
+     "label": "Electrostatic energy density in space",
+     "source": 3
     }
    ],
    "symbols": [
     {
      "symbol": "P",
      "meaning": "outward pressure on the surface"
+    },
+    {
+     "symbol": "Q",
+     "meaning": "total charge"
+    },
+    {
+     "symbol": "R",
+     "meaning": "radius"
+    },
+    {
+     "symbol": "k",
+     "meaning": "1/(4 pi epsilon_0)"
+    },
+    {
+     "symbol": "u",
+     "meaning": "energy per unit volume"
+    },
+    {
+     "symbol": "E",
+     "meaning": "local electric field"
     }
    ],
    "concepts": [
@@ -3260,23 +3444,27 @@
     },
     {
      "text": "Inside a solid charged sphere the same repulsion is held by tensile stresses between layers: balancing the electrostatic force on a thin layer element against the difference of tensile forces across it gives the material stress profile, zero at the surface and maximum at the centre — and the force between two solid hemispheres follows by integrating that stress over the equatorial plane.",
-     "source": 3
+     "source": 4
     },
     {
      "text": "Self energy is the negation of the work done by electrostatic forces in assembling a continuous geometry, bringing each infinitesimal charge from infinity: for a shell, accumulate charge $dq$ against the surface potential $kq/R$ of the charge already there and integrate.",
-     "source": 5
-    },
-    {
-     "text": "The shell's self energy computed by assembling equals the field energy $\\int \\frac{1}{2}\\epsilon_0 E^2\\,d\\tau$ integrated over all space; for a solid sphere the assembly route (growing the sphere shell by shell) and the field-energy route (outside energy plus the extra stored inside) give the same total.",
      "source": 6
     },
     {
-     "text": "Total electrostatic energy = self energies + interaction energies. Self energy is the work of assembling a body from infinity, and it is stored in the field itself, with density $u = \\frac{1}{2}\\epsilon_0 E^2$ everywhere in space.",
+     "text": "The shell's self energy computed by assembling equals the field energy $\\int \\frac{1}{2}\\epsilon_0 E^2\\,d\\tau$ integrated over all space; for a solid sphere the assembly route (growing the sphere shell by shell) and the field-energy route (outside energy plus the extra stored inside) give the same total.",
      "source": 7
     },
     {
+     "text": "Total electrostatic energy = self energies + interaction energies. Self energy is the work of assembling a body from infinity, and it is stored in the field itself, with density $u = \\frac{1}{2}\\epsilon_0 E^2$ everywhere in space.",
+     "source": 9
+    },
+    {
      "text": "Shrinking a body changes only its self energy; moving bodies apart changes only their interaction energy — so the work of an external agent in any slow rearrangement is read off by asking which of the two parts changed. The interaction energy of two bodies is likewise the cross term $\\int \\epsilon_0 \\vec E_1 \\cdot \\vec E_2\\,d\\tau$ of the total field energy.",
-     "source": 7
+     "source": 9
+    },
+    {
+     "text": "Interaction energy can stay fixed while positions change: a charged shell completely inside another shell has the same interaction energy wherever it sits inside, because the outer shell makes its whole interior an equipotential — work is done only while bringing the inner shell up to the outer surface, none after it is inside.",
+     "source": 10
     }
    ],
    "core": [
@@ -3351,6 +3539,14 @@
       "which of the two parts changed"
      ],
      "page": 42
+    },
+    {
+     "text": "Interaction energy can stay fixed while positions change: a charged shell completely inside another shell has the same interaction energy wherever it sits inside, because the outer shell makes its whole interior an equipotential — work is done only while bringing the inner shell up to the outer surface, none after it is inside.",
+     "marks": [
+      "same interaction energy wherever it sits",
+      "none after it is inside"
+     ],
+     "page": 44
     }
    ],
    "callout": null,
@@ -3368,7 +3564,9 @@
    ],
    "remember": [
     "A point charge's self energy is infinite; it is set to zero because only changes in total energy (= self + interaction) ever matter.",
-    "A patch never feels its own field — in every pressure calculation the acting field is the rest of the universe's $\\sigma/2\\epsilon_0$, half the field just outside."
+    "A patch never feels its own field — in every pressure calculation the acting field is the rest of the universe's $\\sigma/2\\epsilon_0$, half the field just outside.",
+    "Electrostatic pressure $P = \\sigma^2/2\\epsilon_0$ depends on $\\sigma^2$, so it pushes outward for a negatively charged surface too — the sign of the charge never turns the pressure inward.",
+    "Expanding a charged shell: the field does positive work and the self energy falls as $1/R$, so a slowly expanding shell needs the external agent to hold it back (negative external work), not push it."
    ],
    "subject": "Physics",
    "topic": "Electrostatic Pressure and Self Energy",

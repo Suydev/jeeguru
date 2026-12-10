@@ -216,6 +216,10 @@
    {
     "text": "Energy bookkeeping while charging: $\\mathcal{E}i = i^2R + iq/C$ splits battery power into heat and storage. In complete charging from zero charge, exactly $50\\%$ is dissipated and $50\\%$ is stored.",
     "source": 5
+   },
+   {
+    "text": "A leaky capacitor is an ideal capacitor in parallel with its own dielectric resistance, so it self-discharges with $\\tau=\\rho\\epsilon_0k$ whatever its shape or size. Even held at fixed voltage it keeps passing a steady leakage current — it never becomes a perfect open circuit.",
+    "source": 12
    }
   ],
   "core": [
@@ -265,6 +269,14 @@
      "exactly $50\\%$ is dissipated and $50\\%$ is stored"
     ],
     "page": 6
+   },
+   {
+    "text": "A leaky capacitor is an ideal capacitor in parallel with its own dielectric resistance, so it self-discharges with $\\tau=\\rho\\epsilon_0k$ whatever its shape or size. Even held at fixed voltage it keeps passing a steady leakage current — it never becomes a perfect open circuit.",
+    "marks": [
+     "leaky capacitor",
+     "never becomes a perfect open circuit"
+    ],
+    "page": 15
    }
   ],
   "callout": {
@@ -326,12 +338,12 @@
     "name": "Charging an Uncharged Capacitor",
     "title": "One loop equation, one exponential — charge climbs, current dies",
     "counts": {
-     "core": 4,
+     "core": 5,
      "formulas": 4,
      "patterns": 1,
-     "remember": 1
+     "remember": 4
     },
-    "pyqCount": 0
+    "pyqCount": 21
    },
    {
     "name": "Energy Bookkeeping and the Precharged Capacitor",
@@ -339,21 +351,21 @@
     "counts": {
      "core": 5,
      "formulas": 2,
-     "patterns": 0,
-     "remember": 1
+     "patterns": 1,
+     "remember": 4
     },
-    "pyqCount": 0
+    "pyqCount": 21
    },
    {
     "name": "RC Circuits in Networks: Thevenin and the Master Form",
     "title": "Thevenise once, then every branch is initial value, final value, and one exponential",
     "counts": {
-     "core": 5,
+     "core": 6,
      "formulas": 1,
      "patterns": 2,
-     "remember": 1
+     "remember": 4
     },
-    "pyqCount": 0
+    "pyqCount": 21
    },
    {
     "name": "Discharging and Parallel RC Branches",
@@ -362,31 +374,31 @@
      "core": 4,
      "formulas": 1,
      "patterns": 2,
-     "remember": 1
+     "remember": 4
     },
-    "pyqCount": 0
+    "pyqCount": 21
    },
    {
     "name": "The Leaky Capacitor",
     "title": "A leaky capacitor discharges through itself, on a clock set only by its dielectric",
     "counts": {
-     "core": 3,
+     "core": 5,
      "formulas": 2,
-     "patterns": 0,
-     "remember": 1
+     "patterns": 1,
+     "remember": 3
     },
-    "pyqCount": 0
+    "pyqCount": 21
    },
    {
     "name": "Special RC Situations",
     "title": "Many capacitors, square waves, and zero-resistance shortcuts",
     "counts": {
-     "core": 3,
-     "formulas": 0,
-     "patterns": 1,
-     "remember": 1
+     "core": 5,
+     "formulas": 1,
+     "patterns": 2,
+     "remember": 3
     },
-    "pyqCount": 0
+    "pyqCount": 21
    }
   ]
  },
@@ -476,6 +488,10 @@
     {
      "text": "While charging, the voltage across the capacitor grows as $V_C = \\mathcal{E}(1 - e^{-t/\\tau})$ and the voltage across the resistor falls as $V_R = \\mathcal{E}e^{-t/\\tau}$; note that at every instant the two always add up to $\\mathcal{E}$, the EMF of the battery — KVL leaves them no choice.",
      "source": 3
+    },
+    {
+     "text": "The time constant is also read off the graph: the tangent to the $q$–$t$ curve at $t=0$ meets the saturation line $q_\\infty$ at $t=\\tau$, and the current falls to $1/e$ of its initial value in exactly one time constant.",
+     "source": 2
     }
    ],
    "core": [
@@ -525,6 +541,14 @@
       "always add up to $\\mathcal{E}$"
      ],
      "page": 3
+    },
+    {
+     "text": "The time constant is also read off the graph: the tangent to the $q$–$t$ curve at $t=0$ meets the saturation line $q_\\infty$ at $t=\\tau$, and the current falls to $1/e$ of its initial value in exactly one time constant.",
+     "marks": [
+      "tangent",
+      "$1/e$"
+     ],
+     "page": 2
     }
    ],
    "callout": null,
@@ -536,7 +560,10 @@
     }
    ],
    "remember": [
-    "Read every RC circuit at its two easy instants first: an uncharged capacitor is a short circuit at $t = 0$ and an open circuit at $t = \\infty$ — $i_0$ and $i_\\infty$ frame everything in between."
+    "Read every RC circuit at its two easy instants first: an uncharged capacitor is a short circuit at $t = 0$ and an open circuit at $t = \\infty$ — $i_0$ and $i_\\infty$ frame everything in between.",
+    "63.2% in one $\\tau$ is of the final charge, not of the remaining gap each time added linearly: 86.5% at $2\\tau$ and 95% at $3\\tau$ — full charge is a limit, never reached in finite time.",
+    "Same saturation charge on two charging graphs means $\\mathcal{E}_1C_1=\\mathcal{E}_2C_2$ only; it says nothing about $C_1$ versus $C_2$ or $R_1$ versus $R_2$ without knowing the EMFs.",
+    "$V_C+V_R=\\mathcal{E}$ at every instant, so $V_R$ is largest exactly when $V_C$ is zero — do not picture both voltages growing together."
    ],
    "subject": "Physics",
    "topic": "Charging an Uncharged Capacitor",
@@ -546,8 +573,135 @@
    "cached": false,
    "isTopicSheet": true,
    "chapterFile": "52 RC CIRCUITS NOTES T24J1-min.pdf",
-   "bankTopic": null,
-   "pyqs": []
+   "bankTopic": "RC Circuit",
+   "pyqs": [
+    {
+     "qid": "lv7v4hb7",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgozzkb4",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh02cuxe",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "liipdhq4",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l54uvv2l",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kryupm2e",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktafge1u",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kte0dvz3",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktmpgub8",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "EReEWAwXNFUGzLHWQn1kmkrpisf",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "YAwwgDdVolx3D60sDCjgy2xukfrn3nim",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "KK0gyQH82W8shqIoykYob",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "yg2gJJrfgloNTeGbeAnEh",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kz186g2a",
+     "exam": "jee-advanced",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "vCQT6Zfy0CzhYiVu",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "C9HGa3gABDwNQm4vob1qpqahkk8fhkhtw",
+     "exam": "jee-main",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l4au8htg",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "integer"
+    },
+    {
+     "qid": "HtWT6Zb6CiRWcsU2",
+     "exam": "jee-main",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg1ntbg6",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "mguoq6qq",
+     "exam": "jee-advanced",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgdzph85",
+     "exam": "jee-advanced",
+     "year": 2005,
+     "type": "mcq"
+    }
+   ]
   },
   "Energy Bookkeeping and the Precharged Capacitor": {
    "chapter": "RC Circuits",
@@ -686,9 +840,18 @@
     }
    ],
    "callout": null,
-   "patterns": [],
+   "patterns": [
+    {
+     "pattern": "Heat dissipated in a resistor during charging up to time t, or in complete charging",
+     "move": "Use the first law $\\Delta H=\\Delta W_{bat}-\\Delta U$ with $\\Delta W_{bat}=\\mathcal{E}\\,\\Delta q$; integrating $i^2R$ is the slower check. Complete charging from zero always splits half heat, half stored.",
+     "page": 5
+    }
+   ],
    "remember": [
-    "$V_0$ of a precharged capacitor is a signed value: reversed initial polarity means substituting $-V_0$, which changes the effective EMF."
+    "$V_0$ of a precharged capacitor is a signed value: reversed initial polarity means substituting $-V_0$, which changes the effective EMF.",
+    "The 50–50 split holds for complete charging from zero charge only: precharged, partial, or reversed-polarity charging splits differently, and $R$ never changes the complete-charging split, only its speed.",
+    "Rate of energy storage peaks midway, at $t=\\tau\\ln2$ when $V_C=\\mathcal{E}/2$ — it is zero at both ends, so fastest storage is not at switch-on when current is largest.",
+    "Battery work is $\\mathcal{E}$ times charge actually flown, not $\\mathcal{E}q_\\infty$ when the capacitor started precharged — use the extra charge $x$, then superpose."
    ],
    "subject": "Physics",
    "topic": "Energy Bookkeeping and the Precharged Capacitor",
@@ -698,8 +861,135 @@
    "cached": false,
    "isTopicSheet": true,
    "chapterFile": "52 RC CIRCUITS NOTES T24J1-min.pdf",
-   "bankTopic": null,
-   "pyqs": []
+   "bankTopic": "RC Circuit",
+   "pyqs": [
+    {
+     "qid": "lv7v4hb7",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgozzkb4",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh02cuxe",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "liipdhq4",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l54uvv2l",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kryupm2e",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktafge1u",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kte0dvz3",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktmpgub8",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "EReEWAwXNFUGzLHWQn1kmkrpisf",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "YAwwgDdVolx3D60sDCjgy2xukfrn3nim",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "KK0gyQH82W8shqIoykYob",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "yg2gJJrfgloNTeGbeAnEh",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kz186g2a",
+     "exam": "jee-advanced",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "vCQT6Zfy0CzhYiVu",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "C9HGa3gABDwNQm4vob1qpqahkk8fhkhtw",
+     "exam": "jee-main",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l4au8htg",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "integer"
+    },
+    {
+     "qid": "HtWT6Zb6CiRWcsU2",
+     "exam": "jee-main",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg1ntbg6",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "mguoq6qq",
+     "exam": "jee-advanced",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgdzph85",
+     "exam": "jee-advanced",
+     "year": 2005,
+     "type": "mcq"
+    }
+   ]
   },
   "RC Circuits in Networks: Thevenin and the Master Form": {
    "chapter": "RC Circuits",
@@ -775,6 +1065,10 @@
     {
      "text": "In a circuit with multiple capacitors, in general it will not be possible to define a unique time constant — except for simple circuits which can be simplified into series or parallel equivalents. The steady-state charges are still well defined even when no single $\\tau$ exists.",
      "source": 4
+    },
+    {
+     "text": "Switching changes the circuit, so the time constant must be found after the switch moves, while the initial capacitor voltage is inherited from before it moved: a capacitor charged during a long-closed switch keeps that $V_0$ at $t=0^+$ and then relaxes toward the new circuit's $V_\\infty$.",
+     "source": 3
     }
    ],
    "core": [
@@ -833,6 +1127,14 @@
        "page": 10
       }
      ]
+    },
+    {
+     "text": "Switching changes the circuit, so the time constant must be found after the switch moves, while the initial capacitor voltage is inherited from before it moved: a capacitor charged during a long-closed switch keeps that $V_0$ at $t=0^+$ and then relaxes toward the new circuit's $V_\\infty$.",
+     "marks": [
+      "after the switch moves",
+      "inherited from before"
+     ],
+     "page": 9
     }
    ],
    "callout": {
@@ -857,7 +1159,10 @@
     }
    ],
    "remember": [
-    "With several capacitors a unique time constant generally does not exist, unless the circuit reduces to series or parallel equivalents."
+    "With several capacitors a unique time constant generally does not exist, unless the circuit reduces to series or parallel equivalents.",
+    "$i_0$ means capacitor replaced by a short only if it is uncharged; a precharged capacitor at $t=0$ acts as a battery of its initial voltage, not a short.",
+    "Thevenin resistance for $\\tau=R_{th}C$ is seen from the capacitor's terminals with the capacitor removed — using the total circuit resistance instead is wrong whenever branches parallel the capacitor.",
+    "Steady state first, transient second: with several capacitors the final charges are still fixed by open-circuit replacement and trapped-charge boundaries even when no single $\\tau$ exists."
    ],
    "subject": "Physics",
    "topic": "RC Circuits in Networks: Thevenin and the Master Form",
@@ -867,8 +1172,135 @@
    "cached": false,
    "isTopicSheet": true,
    "chapterFile": "52 RC CIRCUITS NOTES T24J1-min.pdf",
-   "bankTopic": null,
-   "pyqs": []
+   "bankTopic": "RC Circuit",
+   "pyqs": [
+    {
+     "qid": "lv7v4hb7",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgozzkb4",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh02cuxe",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "liipdhq4",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l54uvv2l",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kryupm2e",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktafge1u",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kte0dvz3",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktmpgub8",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "EReEWAwXNFUGzLHWQn1kmkrpisf",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "YAwwgDdVolx3D60sDCjgy2xukfrn3nim",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "KK0gyQH82W8shqIoykYob",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "yg2gJJrfgloNTeGbeAnEh",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kz186g2a",
+     "exam": "jee-advanced",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "vCQT6Zfy0CzhYiVu",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "C9HGa3gABDwNQm4vob1qpqahkk8fhkhtw",
+     "exam": "jee-main",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l4au8htg",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "integer"
+    },
+    {
+     "qid": "HtWT6Zb6CiRWcsU2",
+     "exam": "jee-main",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg1ntbg6",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "mguoq6qq",
+     "exam": "jee-advanced",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgdzph85",
+     "exam": "jee-advanced",
+     "year": 2005,
+     "type": "mcq"
+    }
+   ]
   },
   "Discharging and Parallel RC Branches": {
    "chapter": "RC Circuits",
@@ -999,7 +1431,10 @@
     }
    ],
    "remember": [
-    "Discharging current comes out negative when its direction is taken as the charging direction — quote the magnitude $|i| = |i_0|e^{-t/\\tau}$ when only size is asked."
+    "Discharging current comes out negative when its direction is taken as the charging direction — quote the magnitude $|i| = |i_0|e^{-t/\\tau}$ when only size is asked.",
+    "Parallel branches across an ideal battery decay independently with their own $R_iC_i$; across a real battery they interact through the internal resistance unless $R_1C_1=R_2C_2$ makes corresponding points equipotential.",
+    "Equal initial charge on two discharging graphs does not mean equal capacitance unless initial voltages also match: $Q_0/C$ sets the starting voltage, the tangent intercept sets $RC$.",
+    "Discharging is not charging run backwards in energy: all stored energy $Q_0^2/2C$ ends as heat in the resistor, with no battery to share it."
    ],
    "subject": "Physics",
    "topic": "Discharging and Parallel RC Branches",
@@ -1009,8 +1444,135 @@
    "cached": false,
    "isTopicSheet": true,
    "chapterFile": "52 RC CIRCUITS NOTES T24J1-min.pdf",
-   "bankTopic": null,
-   "pyqs": []
+   "bankTopic": "RC Circuit",
+   "pyqs": [
+    {
+     "qid": "lv7v4hb7",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgozzkb4",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh02cuxe",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "liipdhq4",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l54uvv2l",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kryupm2e",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktafge1u",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kte0dvz3",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktmpgub8",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "EReEWAwXNFUGzLHWQn1kmkrpisf",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "YAwwgDdVolx3D60sDCjgy2xukfrn3nim",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "KK0gyQH82W8shqIoykYob",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "yg2gJJrfgloNTeGbeAnEh",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kz186g2a",
+     "exam": "jee-advanced",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "vCQT6Zfy0CzhYiVu",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "C9HGa3gABDwNQm4vob1qpqahkk8fhkhtw",
+     "exam": "jee-main",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l4au8htg",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "integer"
+    },
+    {
+     "qid": "HtWT6Zb6CiRWcsU2",
+     "exam": "jee-main",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg1ntbg6",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "mguoq6qq",
+     "exam": "jee-advanced",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgdzph85",
+     "exam": "jee-advanced",
+     "year": 2005,
+     "type": "mcq"
+    }
+   ]
   },
   "The Leaky Capacitor": {
    "chapter": "RC Circuits",
@@ -1032,6 +1594,18 @@
     },
     {
      "n": 3,
+     "file": "52 RC CIRCUITS NOTES T24J1-min.pdf",
+     "page": 17,
+     "url": "/pdfpage/52%20RC%20CIRCUITS%20NOTES%20T24J1-min.pdf/17.png"
+    },
+    {
+     "n": 4,
+     "file": "52 RC CIRCUITS NOTES T24J1-min.pdf",
+     "page": 18,
+     "url": "/pdfpage/52%20RC%20CIRCUITS%20NOTES%20T24J1-min.pdf/18.png"
+    },
+    {
+     "n": 5,
      "file": "52 RC CIRCUITS NOTES T24J1-min.pdf",
      "page": 24,
      "url": "/pdfpage/52%20RC%20CIRCUITS%20NOTES%20T24J1-min.pdf/24.png"
@@ -1074,7 +1648,15 @@
     },
     {
      "text": "The concentric spherical leaky capacitor shows the same cancellation at work: with $C = \\frac{4\\pi\\epsilon_0 k\\,ab}{b-a}$ and the resistance between the shells $R = \\frac{\\rho(b-a)}{4\\pi ab}$, the time constant is again $\\tau = RC = \\rho\\varepsilon_0 k$; the steady state current through the battery and the maximum charge on the capacitor then follow from the parallel $R$–$C$ picture.",
+     "source": 5
+    },
+    {
+     "text": "With two dielectric layers of different resistivity, steady leakage makes the fields divide by resistivity through current continuity, while the interface carries a free charge found from the jump in $KE$ across it — a leaky layered capacitor is not a simple series-capacitor problem in steady state.",
      "source": 3
+    },
+    {
+     "text": "A charged leaky sphere eventually loses all its charge through the dielectric, and the total heat liberated equals the electrostatic energy originally stored in the dielectric region — leakage converts the whole stored energy to heat.",
+     "source": 4
     }
    ],
    "core": [
@@ -1108,12 +1690,36 @@
       "steady state current"
      ],
      "page": 24
+    },
+    {
+     "text": "With two dielectric layers of different resistivity, steady leakage makes the fields divide by resistivity through current continuity, while the interface carries a free charge found from the jump in $KE$ across it — a leaky layered capacitor is not a simple series-capacitor problem in steady state.",
+     "marks": [
+      "divide by resistivity",
+      "not a simple series-capacitor problem"
+     ],
+     "page": 17
+    },
+    {
+     "text": "A charged leaky sphere eventually loses all its charge through the dielectric, and the total heat liberated equals the electrostatic energy originally stored in the dielectric region — leakage converts the whole stored energy to heat.",
+     "marks": [
+      "loses all its charge",
+      "whole stored energy to heat"
+     ],
+     "page": 18
     }
    ],
    "callout": null,
-   "patterns": [],
+   "patterns": [
+    {
+     "pattern": "Leaky capacitor connected to a battery through a series resistor: steady current and maximum charge asked",
+     "move": "Model the capacitor as ideal $C$ in parallel with leakage resistance $R=\\rho\\epsilon_0k/C$; steady current flows through the series resistor and leakage path, and maximum charge is $C$ times the voltage actually across the capacitor, not the full EMF.",
+     "page": 24
+    }
+   ],
    "remember": [
-    "The self-discharge time of a leaky capacitor does not depend on its size or shape at all — only on the filling medium's $\\rho$ and $k$."
+    "The self-discharge time of a leaky capacitor does not depend on its size or shape at all — only on the filling medium's $\\rho$ and $k$.",
+    "Held at fixed voltage, a leaky capacitor passes a permanent leakage current $I=\\frac{V}{\\rho}\\frac{C}{\\epsilon_0k}$ — steady state is not zero current, unlike an ideal capacitor.",
+    "Doubling a leaky capacitor's size does not change its self-discharge time: $R$ and $C$ scale oppositely and $\\tau=\\rho\\epsilon_0k$ depends only on the medium."
    ],
    "subject": "Physics",
    "topic": "The Leaky Capacitor",
@@ -1123,8 +1729,135 @@
    "cached": false,
    "isTopicSheet": true,
    "chapterFile": "52 RC CIRCUITS NOTES T24J1-min.pdf",
-   "bankTopic": null,
-   "pyqs": []
+   "bankTopic": "RC Circuit",
+   "pyqs": [
+    {
+     "qid": "lv7v4hb7",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgozzkb4",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh02cuxe",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "liipdhq4",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l54uvv2l",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kryupm2e",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktafge1u",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kte0dvz3",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktmpgub8",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "EReEWAwXNFUGzLHWQn1kmkrpisf",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "YAwwgDdVolx3D60sDCjgy2xukfrn3nim",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "KK0gyQH82W8shqIoykYob",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "yg2gJJrfgloNTeGbeAnEh",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kz186g2a",
+     "exam": "jee-advanced",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "vCQT6Zfy0CzhYiVu",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "C9HGa3gABDwNQm4vob1qpqahkk8fhkhtw",
+     "exam": "jee-main",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l4au8htg",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "integer"
+    },
+    {
+     "qid": "HtWT6Zb6CiRWcsU2",
+     "exam": "jee-main",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg1ntbg6",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "mguoq6qq",
+     "exam": "jee-advanced",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgdzph85",
+     "exam": "jee-advanced",
+     "year": 2005,
+     "type": "mcq"
+    }
+   ]
   },
   "Special RC Situations": {
    "chapter": "RC Circuits",
@@ -1141,41 +1874,67 @@
     {
      "n": 2,
      "file": "52 RC CIRCUITS NOTES T24J1-min.pdf",
+     "page": 22,
+     "url": "/pdfpage/52%20RC%20CIRCUITS%20NOTES%20T24J1-min.pdf/22.png"
+    },
+    {
+     "n": 3,
+     "file": "52 RC CIRCUITS NOTES T24J1-min.pdf",
      "page": 23,
      "url": "/pdfpage/52%20RC%20CIRCUITS%20NOTES%20T24J1-min.pdf/23.png"
     },
     {
-     "n": 3,
+     "n": 4,
      "file": "52 RC CIRCUITS NOTES T24J1-min.pdf",
      "page": 24,
      "url": "/pdfpage/52%20RC%20CIRCUITS%20NOTES%20T24J1-min.pdf/24.png"
     },
     {
-     "n": 4,
+     "n": 5,
+     "file": "52 RC CIRCUITS NOTES T24J1-min.pdf",
+     "page": 25,
+     "url": "/pdfpage/52%20RC%20CIRCUITS%20NOTES%20T24J1-min.pdf/25.png"
+    },
+    {
+     "n": 6,
      "file": "52 RC CIRCUITS NOTES T24J1-min.pdf",
      "page": 26,
      "url": "/pdfpage/52%20RC%20CIRCUITS%20NOTES%20T24J1-min.pdf/26.png"
     }
    ],
-   "formulas": [],
+   "formulas": [
+    {
+     "tex": "V_{min}=V_{max}e^{-T/\\tau},\\qquad V_{max}=V\\left(1-e^{-T/\\tau}\\right)+V_{min}e^{-T/\\tau}",
+     "label": "Square-wave periodic steady state, half-period T",
+     "source": 5
+    }
+   ],
    "symbols": [],
    "concepts": [
     {
-     "text": "The transient response of RC circuits with an arbitrary number of capacitors in arbitrary configurations can lead to complicated systems of simultaneous linear differential equations, which is beyond the scope of JEE; the notes still give a general procedure for one such problem. The tool is the differential operator $D$ (differentiation with respect to time), which in many ways behaves just like an algebraic variable: equations can be operated upon by suitable differential polynomials to eliminate variables and obtain a differential equation in a single variable, whose characteristic equation is solved exactly as for damped oscillations.",
+     "text": "The transient response of RC circuits with an arbitrary number of capacitors in arbitrary configurations can lead to complicated systems of simultaneous linear differential equations, which is beyond the scope of JEE; a general procedure still exists for such problems. The tool is the differential operator $D$ (differentiation with respect to time), which in many ways behaves just like an algebraic variable: equations can be operated upon by suitable differential polynomials to eliminate variables and obtain a differential equation in a single variable, whose characteristic equation is solved exactly as for damped oscillations.",
      "source": 1
     },
     {
      "text": "For an RC circuit subjected to a square-tooth wave EMF, the initial response is not periodic; however, after a long time the potential difference across the capacitor becomes periodic, oscillating between a maximum value $V_{max}$ and a minimum value $V_{min}$. In the steady state, discharging from $V_{max}$ for one half-period reaches $V_{min}$, and charging back (breaking the capacitor into a battery plus an empty capacitor) for the next half-period returns to $V_{max}$ — these two relations fix both values. The current periodically reverses direction, and the area under the forward current graph equals the area under the reverse.",
-     "source": 3
+     "source": 4
     },
     {
      "text": "For finite potential differences, any path with some finite resistance will have a finite charge flow rate — a finite charge cannot suddenly flow through it. However, for zero-resistance paths a sudden flow of charge is possible: if the capacitors can be charged without charge passing through any resistor, then immediately after closing the switch the capacitors will get charged as if they were in series. After this instant, the slow charge flow through the resistors is worked out by forming the differential equations, treating the resistors as open circuits when finding the charges at $t = 0^+$.",
-     "source": 4
+     "source": 6
+    },
+    {
+     "text": "Under a square-wave EMF the response becomes periodic only after a long time: in the periodic steady state the capacitor swings between $V_{max}$ and $V_{min}$, discharging for one half-period and charging back for the next, and the forward and reverse charge flows per cycle are equal.",
+     "source": 5
+    },
+    {
+     "text": "When initial conditions of two coupled capacitors are scaled versions of each other, the whole solutions scale the same way, so charge and current ratios stay constant in time and heats split in the ratio of squares of currents.",
+     "source": 2
     }
    ],
    "core": [
     {
-     "text": "The transient response of RC circuits with an arbitrary number of capacitors in arbitrary configurations can lead to complicated systems of simultaneous linear differential equations, which is beyond the scope of JEE; the notes still give a general procedure for one such problem. The tool is the differential operator $D$ (differentiation with respect to time), which in many ways behaves just like an algebraic variable: equations can be operated upon by suitable differential polynomials to eliminate variables and obtain a differential equation in a single variable, whose characteristic equation is solved exactly as for damped oscillations.",
+     "text": "The transient response of RC circuits with an arbitrary number of capacitors in arbitrary configurations can lead to complicated systems of simultaneous linear differential equations, which is beyond the scope of JEE; a general procedure still exists for such problems. The tool is the differential operator $D$ (differentiation with respect to time), which in many ways behaves just like an algebraic variable: equations can be operated upon by suitable differential polynomials to eliminate variables and obtain a differential equation in a single variable, whose characteristic equation is solved exactly as for damped oscillations.",
      "marks": [
       "beyond the scope of JEE",
       "differential operator"
@@ -1213,6 +1972,22 @@
        "page": 26
       }
      ]
+    },
+    {
+     "text": "Under a square-wave EMF the response becomes periodic only after a long time: in the periodic steady state the capacitor swings between $V_{max}$ and $V_{min}$, discharging for one half-period and charging back for the next, and the forward and reverse charge flows per cycle are equal.",
+     "marks": [
+      "periodic only after a long time",
+      "equal"
+     ],
+     "page": 25
+    },
+    {
+     "text": "When initial conditions of two coupled capacitors are scaled versions of each other, the whole solutions scale the same way, so charge and current ratios stay constant in time and heats split in the ratio of squares of currents.",
+     "marks": [
+      "scaled versions",
+      "ratios stay constant"
+     ],
+     "page": 22
     }
    ],
    "callout": null,
@@ -1221,10 +1996,17 @@
      "pattern": "Total charge flown through a resistor until steady state is reached",
      "move": "Write KVL with branch currents, then integrate: the integrals of the capacitor-branch currents are the final capacitor charges, known beforehand — no differential equation needed.",
      "page": 23
+    },
+    {
+     "pattern": "Square-wave driven RC circuit, maximum and minimum capacitor voltage in periodic steady state",
+     "move": "Write discharge $V_{min}=V_{max}e^{-T/\\tau}$ for one half-period and charging back toward $V$ for the next; solve the pair together — neither extreme is $V$ or zero.",
+     "page": 25
     }
    ],
    "remember": [
-    "Through a zero-resistance path charge can flow suddenly: on switching, such capacitors charge instantly as if in series, and only then does the slow RC flow begin."
+    "Through a zero-resistance path charge can flow suddenly: on switching, such capacitors charge instantly as if in series, and only then does the slow RC flow begin.",
+    "At $t=0^+$ treat resistors as open circuits when finding sudden capacitor charges through zero-resistance paths; finite-resistance paths cannot pass finite charge instantly.",
+    "Periodic steady state is not the first cycle: $V_{max}$ and $V_{min}$ are reached only after many cycles, and forward charge per cycle equals reverse charge per cycle there."
    ],
    "subject": "Physics",
    "topic": "Special RC Situations",
@@ -1234,8 +2016,135 @@
    "cached": false,
    "isTopicSheet": true,
    "chapterFile": "52 RC CIRCUITS NOTES T24J1-min.pdf",
-   "bankTopic": null,
-   "pyqs": []
+   "bankTopic": "RC Circuit",
+   "pyqs": [
+    {
+     "qid": "lv7v4hb7",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgozzkb4",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh02cuxe",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "liipdhq4",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l54uvv2l",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kryupm2e",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktafge1u",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kte0dvz3",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktmpgub8",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "EReEWAwXNFUGzLHWQn1kmkrpisf",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "YAwwgDdVolx3D60sDCjgy2xukfrn3nim",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "KK0gyQH82W8shqIoykYob",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "yg2gJJrfgloNTeGbeAnEh",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kz186g2a",
+     "exam": "jee-advanced",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "vCQT6Zfy0CzhYiVu",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "C9HGa3gABDwNQm4vob1qpqahkk8fhkhtw",
+     "exam": "jee-main",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l4au8htg",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "integer"
+    },
+    {
+     "qid": "HtWT6Zb6CiRWcsU2",
+     "exam": "jee-main",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg1ntbg6",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "mguoq6qq",
+     "exam": "jee-advanced",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgdzph85",
+     "exam": "jee-advanced",
+     "year": 2005,
+     "type": "mcq"
+    }
+   ]
   }
  }
 }

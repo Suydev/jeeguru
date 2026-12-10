@@ -373,10 +373,10 @@
     "name": "Elements of a Communication System",
     "title": "Source, transmitter, channel, receiver, user — noise joins at the channel",
     "counts": {
-     "core": 3,
+     "core": 5,
      "formulas": 0,
-     "patterns": 1,
-     "remember": 2
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 41
    },
@@ -384,10 +384,10 @@
     "name": "Propagation of EM Waves",
     "title": "Frequency decides how a wave travels",
     "counts": {
-     "core": 3,
-     "formulas": 2,
-     "patterns": 1,
-     "remember": 2
+     "core": 5,
+     "formulas": 3,
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 41
    },
@@ -395,10 +395,10 @@
     "name": "Why Modulation Is Needed",
     "title": "Baseband cannot travel: three problems, one fix",
     "counts": {
-     "core": 2,
+     "core": 4,
      "formulas": 0,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 55
    },
@@ -406,10 +406,10 @@
     "name": "Amplitude Modulation",
     "title": "The carrier's height carries the message — and wastes the power",
     "counts": {
-     "core": 4,
-     "formulas": 6,
-     "patterns": 3,
-     "remember": 3
+     "core": 7,
+     "formulas": 7,
+     "patterns": 4,
+     "remember": 4
     },
     "pyqCount": 55
    },
@@ -417,10 +417,10 @@
     "name": "Detection of AM Waves",
     "title": "The envelope detector's RC must sit in a narrow window",
     "counts": {
-     "core": 2,
+     "core": 3,
      "formulas": 1,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 2
     },
     "pyqCount": 55
    },
@@ -428,10 +428,10 @@
     "name": "Frequency Modulation",
     "title": "Constant amplitude; the frequency does the talking",
     "counts": {
-     "core": 2,
-     "formulas": 1,
-     "patterns": 1,
-     "remember": 2
+     "core": 4,
+     "formulas": 2,
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 55
    }
@@ -467,6 +467,18 @@
      "file": "72 COMMUNICATION SYSTEMS T24J1-min.pdf",
      "page": 6,
      "url": "/pdfpage/72%20COMMUNICATION%20SYSTEMS%20T24J1-min.pdf/6.png"
+    },
+    {
+     "n": 5,
+     "file": "72 COMMUNICATION SYSTEMS T24J1-min.pdf",
+     "page": 7,
+     "url": "/pdfpage/72%20COMMUNICATION%20SYSTEMS%20T24J1-min.pdf/7.png"
+    },
+    {
+     "n": 6,
+     "file": "72 COMMUNICATION SYSTEMS T24J1-min.pdf",
+     "page": 10,
+     "url": "/pdfpage/72%20COMMUNICATION%20SYSTEMS%20T24J1-min.pdf/10.png"
     }
    ],
    "formulas": [],
@@ -483,6 +495,14 @@
     {
      "text": "Every link has a range and a bandwidth: the channel and the transmission medium pass only a band of frequencies — audio, video and TV signals each demand their own bandwidth — and repeaters placed along the way receive, amplify and retransmit the signal to extend the range beyond one hop.",
      "source": 4
+    },
+    {
+     "text": "Two modes cover everything: point-to-point, one transmitter to one receiver as in telephony, and broadcast, one transmitter to many receivers as in radio and television.",
+     "source": 2
+    },
+    {
+     "text": "Bandwidth demand grows with information richness: speech needs about $2.8$ kHz, music $20$ kHz, a video signal $4.2$ MHz and a full TV channel $6$ MHz — which is why media are chosen by the bandwidth they can carry, coaxial cable about $750$ MHz and optical fibre above $100$ GHz.",
+     "source": 5
     }
    ],
    "core": [
@@ -509,6 +529,22 @@
       "extend the range"
      ],
      "page": 6
+    },
+    {
+     "text": "Two modes cover everything: point-to-point, one transmitter to one receiver as in telephony, and broadcast, one transmitter to many receivers as in radio and television.",
+     "marks": [
+      "point-to-point",
+      "broadcast"
+     ],
+     "page": 3
+    },
+    {
+     "text": "Bandwidth demand grows with information richness: speech needs about $2.8$ kHz, music $20$ kHz, a video signal $4.2$ MHz and a full TV channel $6$ MHz — which is why media are chosen by the bandwidth they can carry, coaxial cable about $750$ MHz and optical fibre above $100$ GHz.",
+     "marks": [
+      "speech needs about $2.8$ kHz",
+      "optical fibre above $100$ GHz"
+     ],
+     "page": 7
     }
    ],
    "callout": {
@@ -525,11 +561,17 @@
      "pattern": "Which element of the chain does a described job (coding, amplifying en route, converting sound to voltage)?",
      "move": "Match the job to the chain position: conversion at the ends = transducer, processing for the channel = transmitter, mid-way boost = repeater, added corruption = noise at the channel",
      "page": 5
+    },
+    {
+     "pattern": "How many channels of a stated bandwidth fit in an allotted band",
+     "move": "Divide the total available bandwidth by the bandwidth per channel, keeping units consistent (MHz with MHz) — the same division allots TV channels inside a UHF band.",
+     "page": 10
     }
    ],
    "remember": [
     "Noise enters at the channel, not at the source — the transmitter sends a clean signal; the channel corrupts it.",
-    "A repeater does not just amplify: it receives and retransmits, which is why it can extend range without piling up the noise of the whole route."
+    "A repeater does not just amplify: it receives and retransmits, which is why it can extend range without piling up the noise of the whole route.",
+    "Attenuation, distortion and noise are three different injuries: attenuation is loss of strength, distortion is the channel reshaping the signal, noise is unwanted signal mixed in."
    ],
    "subject": "Physics",
    "topic": "Elements of a Communication System",
@@ -798,29 +840,35 @@
     {
      "n": 1,
      "file": "72 COMMUNICATION SYSTEMS T24J1-min.pdf",
+     "page": 11,
+     "url": "/pdfpage/72%20COMMUNICATION%20SYSTEMS%20T24J1-min.pdf/11.png"
+    },
+    {
+     "n": 2,
+     "file": "72 COMMUNICATION SYSTEMS T24J1-min.pdf",
      "page": 12,
      "url": "/pdfpage/72%20COMMUNICATION%20SYSTEMS%20T24J1-min.pdf/12.png"
     },
     {
-     "n": 2,
+     "n": 3,
      "file": "72 COMMUNICATION SYSTEMS T24J1-min.pdf",
      "page": 13,
      "url": "/pdfpage/72%20COMMUNICATION%20SYSTEMS%20T24J1-min.pdf/13.png"
     },
     {
-     "n": 3,
+     "n": 4,
      "file": "72 COMMUNICATION SYSTEMS T24J1-min.pdf",
      "page": 14,
      "url": "/pdfpage/72%20COMMUNICATION%20SYSTEMS%20T24J1-min.pdf/14.png"
     },
     {
-     "n": 4,
+     "n": 5,
      "file": "72 COMMUNICATION SYSTEMS T24J1-min.pdf",
      "page": 15,
      "url": "/pdfpage/72%20COMMUNICATION%20SYSTEMS%20T24J1-min.pdf/15.png"
     },
     {
-     "n": 5,
+     "n": 6,
      "file": "72 COMMUNICATION SYSTEMS T24J1-min.pdf",
      "page": 16,
      "url": "/pdfpage/72%20COMMUNICATION%20SYSTEMS%20T24J1-min.pdf/16.png"
@@ -830,12 +878,17 @@
     {
      "tex": "d_M = \\sqrt{2Rh_T} + \\sqrt{2Rh_R}",
      "label": "Maximum line-of-sight distance between two antennae",
-     "source": 4
+     "source": 5
     },
     {
      "tex": "f_c = 9\\sqrt{N}",
      "label": "Critical frequency of the ionosphere (upper limit for sky-wave reflection)",
-     "source": 3
+     "source": 4
+    },
+    {
+     "tex": "\\text{MUF} = \\frac{f_c}{\\cos\\theta}",
+     "label": "Maximum usable frequency at incidence angle θ",
+     "source": 4
     }
    ],
    "symbols": [
@@ -863,15 +916,23 @@
    "concepts": [
     {
      "text": "Frequency decides how a wave travels. Ground waves glide over the earth's surface and suit frequencies below a few MHz (AM broadcast, 540–1600 kHz). Sky waves, 3 to 30 MHz, are reflected back by the ionosphere and can hop ~4000 km in one reflection. Above ~30 MHz waves penetrate the ionosphere, so space waves travel straight — line-of-sight only.",
-     "source": 1
-    },
-    {
-     "text": "The ionosphere reflects only up to its critical frequency $f_c = 9\\sqrt{N}$, set by its electron density $N$; above the maximum usable frequency for the geometry, the wave is no longer bent back to earth and sky-wave communication fails.",
      "source": 2
     },
     {
+     "text": "The ionosphere reflects only up to its critical frequency $f_c = 9\\sqrt{N}$, set by its electron density $N$; above the maximum usable frequency for the geometry, the wave is no longer bent back to earth and sky-wave communication fails.",
+     "source": 3
+    },
+    {
      "text": "Line-of-sight range is pure geometry: each antenna sees to its horizon $d = \\sqrt{2Rh}$, so two towers together cover $d_M = \\sqrt{2Rh_T} + \\sqrt{2Rh_R}$ — raising either antenna extends the range, but only as the square root of its height.",
-     "source": 4
+     "source": 5
+    },
+    {
+     "text": "Sky-wave reception has a blind ring: inside the skip distance no reflected wave lands, and where ground waves have also died out there is a skip zone reached by neither — lowering the frequency shrinks it, and a well-chosen frequency can close it entirely.",
+     "source": 3
+    },
+    {
+     "text": "Ground waves pay for hugging the earth: they induce currents in the ground and lose energy to it, and this attenuation rises very rapidly with frequency, which caps ground-wave working below a few MHz.",
+     "source": 1
     }
    ],
    "core": [
@@ -906,6 +967,22 @@
       "square root of its height"
      ],
      "page": 15
+    },
+    {
+     "text": "Sky-wave reception has a blind ring: inside the skip distance no reflected wave lands, and where ground waves have also died out there is a skip zone reached by neither — lowering the frequency shrinks it, and a well-chosen frequency can close it entirely.",
+     "marks": [
+      "skip zone reached by neither",
+      "lowering the frequency shrinks it"
+     ],
+     "page": 13
+    },
+    {
+     "text": "Ground waves pay for hugging the earth: they induce currents in the ground and lose energy to it, and this attenuation rises very rapidly with frequency, which caps ground-wave working below a few MHz.",
+     "marks": [
+      "attenuation rises very rapidly with frequency",
+      "caps ground-wave working below a few MHz"
+     ],
+     "page": 11
     }
    ],
    "callout": {
@@ -921,11 +998,17 @@
      "pattern": "Heights of a transmitting tower and a receiving antenna are given; find the maximum distance for satisfactory LOS communication",
      "move": "Add the two horizon distances: $d_M = \\sqrt{2Rh_T} + \\sqrt{2Rh_R}$, using $d^2 = (R+h)^2 - R^2 \\approx 2Rh$ since $h \\ll R$ (NCERT Ex. 15.1: 32 m and 50 m give 45.5 km).",
      "page": 16
+    },
+    {
+     "pattern": "Critical frequency from ionospheric electron density, or MUF at a given incidence angle",
+     "move": "First $f_c = 9\\sqrt{N}$ (with $N$ in m$^{-3}$, $f_c$ in Hz); for oblique incidence the highest reflected frequency rises to $\\text{MUF} = f_c/\\cos\\theta$.",
+     "page": 14
     }
    ],
    "remember": [
     "Sky waves work only in the 3–30 MHz band: above ~30 MHz the wave penetrates the ionosphere instead of reflecting, so it cannot come back to earth.",
-    "Doubling an antenna's height multiplies its horizon only by √2 — range questions punish linear thinking."
+    "Doubling an antenna's height multiplies its horizon only by √2 — range questions punish linear thinking.",
+    "Critical frequency is the vertical-incidence limit; at oblique incidence higher frequencies still reflect, up to the MUF — do not use $f_c$ as the limit for every angle."
    ],
    "subject": "Physics",
    "topic": "Propagation of EM Waves",
@@ -1202,6 +1285,12 @@
      "file": "72 COMMUNICATION SYSTEMS T24J1-min.pdf",
      "page": 18,
      "url": "/pdfpage/72%20COMMUNICATION%20SYSTEMS%20T24J1-min.pdf/18.png"
+    },
+    {
+     "n": 3,
+     "file": "72 COMMUNICATION SYSTEMS T24J1-min.pdf",
+     "page": 19,
+     "url": "/pdfpage/72%20COMMUNICATION%20SYSTEMS%20T24J1-min.pdf/19.png"
     }
    ],
    "formulas": [],
@@ -1213,6 +1302,14 @@
     },
     {
      "text": "The carrier can be a continuous sinusoid or a train of pulses; in either case the message is written onto one of its parameters — amplitude, frequency or phase for a sinusoid — and the receiver reads that parameter back off.",
+     "source": 2
+    },
+    {
+     "text": "A pulse carrier offers different handles: pulse amplitude, pulse duration (width) and pulse position can each be modulated — PAM, PDM/PWM and PPM — and pulse code modulation (PCM) encodes the message digitally instead.",
+     "source": 3
+    },
+    {
+     "text": "Frequency and phase modulation produce waves of similar functional form; looking at the finished wave alone cannot tell which was used — the difference is in how the message was written onto it.",
      "source": 2
     }
    ],
@@ -1240,6 +1337,22 @@
       "amplitude, frequency or phase"
      ],
      "page": 18
+    },
+    {
+     "text": "A pulse carrier offers different handles: pulse amplitude, pulse duration (width) and pulse position can each be modulated — PAM, PDM/PWM and PPM — and pulse code modulation (PCM) encodes the message digitally instead.",
+     "marks": [
+      "pulse amplitude, pulse duration (width) and pulse position",
+      "pulse code modulation (PCM)"
+     ],
+     "page": 19
+    },
+    {
+     "text": "Frequency and phase modulation produce waves of similar functional form; looking at the finished wave alone cannot tell which was used — the difference is in how the message was written onto it.",
+     "marks": [
+      "similar functional form",
+      "cannot tell which was used"
+     ],
+     "page": 18
     }
    ],
    "callout": {
@@ -1255,10 +1368,17 @@
      "pattern": "Antenna height needed for a given audio frequency, or why a 1 kHz signal is never transmitted directly",
      "move": "Compute λ = c/f and quote λ/4; then state the power and mixing arguments — examiners want all three reasons",
      "page": 17
+    },
+    {
+     "pattern": "Name the modulation from what the message controls",
+     "move": "Sinusoidal carrier: amplitude → AM, frequency → FM, phase → PM. Pulse carrier: height → PAM, width → PWM, position → PPM.",
+     "page": 18
     }
    ],
    "remember": [
-    "Modulation does not add information; it relocates the same information to a frequency where antennas are practical and stations can be separated."
+    "Modulation does not add information; it relocates the same information to a frequency where antennas are practical and stations can be separated.",
+    "$\\lambda/4$ is the minimum practical antenna height, not an exact required length — taller antennas still work, shorter ones radiate very poorly.",
+    "Radiated power scales as $(l/\\lambda)^2$: halving the wavelength at fixed antenna length quadruples the radiated power."
    ],
    "subject": "Physics",
    "topic": "Why Modulation Is Needed",
@@ -1629,17 +1749,29 @@
     {
      "n": 4,
      "file": "72 COMMUNICATION SYSTEMS T24J1-min.pdf",
+     "page": 22,
+     "url": "/pdfpage/72%20COMMUNICATION%20SYSTEMS%20T24J1-min.pdf/22.png"
+    },
+    {
+     "n": 5,
+     "file": "72 COMMUNICATION SYSTEMS T24J1-min.pdf",
      "page": 23,
      "url": "/pdfpage/72%20COMMUNICATION%20SYSTEMS%20T24J1-min.pdf/23.png"
     },
     {
-     "n": 5,
+     "n": 6,
      "file": "72 COMMUNICATION SYSTEMS T24J1-min.pdf",
      "page": 24,
      "url": "/pdfpage/72%20COMMUNICATION%20SYSTEMS%20T24J1-min.pdf/24.png"
     },
     {
-     "n": 6,
+     "n": 7,
+     "file": "72 COMMUNICATION SYSTEMS T24J1-min.pdf",
+     "page": 25,
+     "url": "/pdfpage/72%20COMMUNICATION%20SYSTEMS%20T24J1-min.pdf/25.png"
+    },
+    {
+     "n": 8,
      "file": "72 COMMUNICATION SYSTEMS T24J1-min.pdf",
      "page": 33,
      "url": "/pdfpage/72%20COMMUNICATION%20SYSTEMS%20T24J1-min.pdf/33.png"
@@ -1664,17 +1796,22 @@
     {
      "tex": "P_T = P_c\\left(1 + \\dfrac{\\mu^2}{2}\\right)",
      "label": "Total transmitted power of an AM wave",
-     "source": 4
+     "source": 5
     },
     {
      "tex": "\\eta = \\dfrac{\\mu^2}{2 + \\mu^2}",
      "label": "Transmission efficiency of AM (sideband power / total power)",
-     "source": 4
+     "source": 5
     },
     {
      "tex": "\\dfrac{I_t}{I_c} = \\sqrt{1 + \\dfrac{\\mu^2}{2}}",
      "label": "Transmitter current in terms of carrier current",
-     "source": 5
+     "source": 6
+    },
+    {
+     "tex": "\\mu = \\sqrt{\\mu_1^2 + \\mu_2^2 + \\cdots}",
+     "label": "Total modulation index for a multitone message",
+     "source": 4
     }
    ],
    "symbols": [
@@ -1738,11 +1875,23 @@
     },
     {
      "text": "Power exposes AM's waste: the total is $P_T = P_c(1 + \\mu^2/2)$, all of the growth sitting in the sidebands, so the transmission efficiency $\\eta = \\mu^2/(2 + \\mu^2)$ reaches only $33\\%$ even at the best case $\\mu = 1$ — two-thirds of the power rides in the information-free carrier.",
-     "source": 4
+     "source": 5
     },
     {
      "text": "The antenna current follows the same factor: $I_t/I_c = \\sqrt{1 + \\mu^2/2}$, which lets a measured rise in antenna current be inverted to find the percent modulation.",
-     "source": 5
+     "source": 6
+    },
+    {
+     "text": "With several message tones at once, the partial modulation indices combine in quadrature: $\\mu = \\sqrt{\\mu_1^2 + \\mu_2^2 + \\dots}$, not by simple addition, and it is this total that must stay below 1.",
+     "source": 4
+    },
+    {
+     "text": "An AM wave is manufactured with a square-law device: message plus carrier go through the non-linear element, and a band-pass filter centred at $\\omega_c$ keeps only the carrier and its two sidebands, rejecting the dc, low-frequency and $2\\omega_c$ terms.",
+     "source": 7
+    },
+    {
+     "text": "AM's weaknesses are structural: noisy reception, low efficiency, small operating range and poor audio quality — the reasons most radio has moved to FM.",
+     "source": 6
     }
    ],
    "core": [
@@ -1777,6 +1926,30 @@
       "inverted to find the percent modulation"
      ],
      "page": 24
+    },
+    {
+     "text": "With several message tones at once, the partial modulation indices combine in quadrature: $\\mu = \\sqrt{\\mu_1^2 + \\mu_2^2 + \\dots}$, not by simple addition, and it is this total that must stay below 1.",
+     "marks": [
+      "combine in quadrature",
+      "must stay below 1"
+     ],
+     "page": 22
+    },
+    {
+     "text": "An AM wave is manufactured with a square-law device: message plus carrier go through the non-linear element, and a band-pass filter centred at $\\omega_c$ keeps only the carrier and its two sidebands, rejecting the dc, low-frequency and $2\\omega_c$ terms.",
+     "marks": [
+      "square-law device",
+      "band-pass filter centred at $\\omega_c$"
+     ],
+     "page": 25
+    },
+    {
+     "text": "AM's weaknesses are structural: noisy reception, low efficiency, small operating range and poor audio quality — the reasons most radio has moved to FM.",
+     "marks": [
+      "noisy reception, low efficiency, small operating range and poor audio quality",
+      "moved to FM"
+     ],
+     "page": 24
     }
    ],
    "callout": {
@@ -1801,12 +1974,18 @@
      "pattern": "A band (or a percentage of a source frequency) is available and each channel needs a stated bandwidth; how many channels fit, or where can a new station be allotted?",
      "move": "Number of channels = total available bandwidth ÷ bandwidth per channel; a new carrier must be placed so its sidebands ($f_c \\pm f_m$) do not overlap the existing station's — check the options against the forbidden interval.",
      "page": 33
+    },
+    {
+     "pattern": "Two tones modulate one carrier with given partial indices; total index or efficiency asked",
+     "move": "Combine in quadrature, $\\mu = \\sqrt{\\mu_1^2+\\mu_2^2}$, then use the ordinary power and efficiency formulas with that total $\\mu$.",
+     "page": 22
     }
    ],
    "remember": [
     "μ ≥ 1 is overmodulation: the envelope touches zero, the wave's power hits zero at that instant, and the receiver picks up only noise — always keep μ < 1.",
     "Even at the best case μ = 1, AM transmission efficiency is only η_max = 33%, because the carrier carries power but no information.",
-    "AM bandwidth is 2f_m — set by the message frequency alone, not by the carrier frequency."
+    "AM bandwidth is 2f_m — set by the message frequency alone, not by the carrier frequency.",
+    "Each sideband has amplitude only $\\mu A_c/2$ — sideband power is a $\\mu^2$ effect, which is why small $\\mu$ wastes almost everything in the carrier."
    ],
    "subject": "Physics",
    "topic": "Amplitude Modulation",
@@ -2159,17 +2338,23 @@
     {
      "n": 1,
      "file": "72 COMMUNICATION SYSTEMS T24J1-min.pdf",
+     "page": 26,
+     "url": "/pdfpage/72%20COMMUNICATION%20SYSTEMS%20T24J1-min.pdf/26.png"
+    },
+    {
+     "n": 2,
+     "file": "72 COMMUNICATION SYSTEMS T24J1-min.pdf",
      "page": 27,
      "url": "/pdfpage/72%20COMMUNICATION%20SYSTEMS%20T24J1-min.pdf/27.png"
     },
     {
-     "n": 2,
+     "n": 3,
      "file": "72 COMMUNICATION SYSTEMS T24J1-min.pdf",
      "page": 28,
      "url": "/pdfpage/72%20COMMUNICATION%20SYSTEMS%20T24J1-min.pdf/28.png"
     },
     {
-     "n": 3,
+     "n": 4,
      "file": "72 COMMUNICATION SYSTEMS T24J1-min.pdf",
      "page": 29,
      "url": "/pdfpage/72%20COMMUNICATION%20SYSTEMS%20T24J1-min.pdf/29.png"
@@ -2179,7 +2364,7 @@
     {
      "tex": "\\dfrac{1}{\\omega_c} \\le RC \\le \\dfrac{\\sqrt{1-\\mu^2}}{\\mu\\,\\omega_m}",
      "label": "Detector time-constant window for good envelope detection",
-     "source": 2
+     "source": 3
     }
    ],
    "symbols": [
@@ -2191,11 +2376,15 @@
    "concepts": [
     {
      "text": "Detection reverses modulation: the envelope detector — a diode feeding a parallel $RC$ load — rectifies the AM wave and lets the capacitor follow the envelope, recovering the message from the carrier.",
-     "source": 1
+     "source": 2
     },
     {
      "text": "The time constant has failure modes both ways: too small and the diode never turns off as the wave dips; too large and the capacitor cannot discharge fast enough to follow the envelope down to the next, smaller peak. Good detection needs $1/\\omega_c \\le RC \\le \\sqrt{1-\\mu^2}/(\\mu\\,\\omega_m)$.",
-     "source": 2
+     "source": 3
+    },
+    {
+     "text": "The receiver is a chain, not just a detector: antenna, amplifier (the wave has attenuated on the way), an intermediate-frequency stage that shifts the signal down for efficient detection, and only then the envelope detector.",
+     "source": 1
     }
    ],
    "core": [
@@ -2230,6 +2419,14 @@
        "page": 28
       }
      ]
+    },
+    {
+     "text": "The receiver is a chain, not just a detector: antenna, amplifier (the wave has attenuated on the way), an intermediate-frequency stage that shifts the signal down for efficient detection, and only then the envelope detector.",
+     "marks": [
+      "intermediate-frequency stage",
+      "only then the envelope detector"
+     ],
+     "page": 26
     }
    ],
    "callout": {
@@ -2245,10 +2442,16 @@
      "pattern": "A diode detector has given C, load R and percent modulation; find the maximum modulating frequency it can detect and the minimum carrier frequency (JEE Main 2013)",
      "move": "Work both ends of the RC window: $f_m \\le \\sqrt{1-\\mu^2}/(2\\pi\\mu RC)$ from the upper bound, and $f_c \\ge 1/(2\\pi RC)$ from the lower bound.",
      "page": 29
+    },
+    {
+     "pattern": "Choose detector R and C for a given carrier, message frequency and modulation index",
+     "move": "Pick $RC$ inside the window $1/\\omega_c \\le RC \\le \\sqrt{1-\\mu^2}/(\\mu\\omega_m)$ — in practice about $RC \\approx 1/\\sqrt{\\omega_c\\omega_m}$ sits safely between the two failure modes.",
+     "page": 28
     }
    ],
    "remember": [
-    "Detector RC has failure modes both ways: too small and the diode never turns off as the wave dips; too large and it misses the next, smaller peak — it must sit inside 1/ω_c ≤ RC ≤ √(1−μ²)/(μω_m)."
+    "Detector RC has failure modes both ways: too small and the diode never turns off as the wave dips; too large and it misses the next, smaller peak — it must sit inside 1/ω_c ≤ RC ≤ √(1−μ²)/(μω_m).",
+    "The detector diode conducts only near the peaks of the AM wave; between peaks the capacitor alone holds the output up by discharging through $R$."
    ],
    "subject": "Physics",
    "topic": "Detection of AM Waves",
@@ -2601,11 +2804,17 @@
     {
      "n": 1,
      "file": "72 COMMUNICATION SYSTEMS T24J1-min.pdf",
+     "page": 29,
+     "url": "/pdfpage/72%20COMMUNICATION%20SYSTEMS%20T24J1-min.pdf/29.png"
+    },
+    {
+     "n": 2,
+     "file": "72 COMMUNICATION SYSTEMS T24J1-min.pdf",
      "page": 31,
      "url": "/pdfpage/72%20COMMUNICATION%20SYSTEMS%20T24J1-min.pdf/31.png"
     },
     {
-     "n": 2,
+     "n": 3,
      "file": "72 COMMUNICATION SYSTEMS T24J1-min.pdf",
      "page": 32,
      "url": "/pdfpage/72%20COMMUNICATION%20SYSTEMS%20T24J1-min.pdf/32.png"
@@ -2615,7 +2824,12 @@
     {
      "tex": "B.W. = 2(\\mu + 1)f_m, \\qquad \\mu = \\dfrac{\\delta}{f_m}",
      "label": "FM bandwidth by Carson's rule",
-     "source": 1
+     "source": 2
+    },
+    {
+     "tex": "C_m(t) = A_c\\cos\\left(2\\pi f_c t + \\frac{\\delta}{f_m}\\sin 2\\pi f_m t\\right)",
+     "label": "Frequency-modulated wave (single-tone message)",
+     "source": 2
     }
    ],
    "symbols": [
@@ -2631,10 +2845,18 @@
    "concepts": [
     {
      "text": "FM keeps the amplitude constant and lets the instantaneous frequency $f(t) = \\frac{1}{2\\pi}\\frac{d\\theta}{dt}$ follow the message, swinging between $f_c - \\delta$ and $f_c + \\delta$. An FM wave has infinitely many sidebands, but about 98% of the energy sits in a few near the carrier — Carson's rule counts $2(\\mu+1)$ significant sidebands.",
-     "source": 1
+     "source": 2
     },
     {
      "text": "The FM modulation index is a ratio of frequencies, $\\mu = \\delta/f_m$, where the deviation $\\delta = K_f A_m$ is set by the message amplitude through the modulator sensitivity $K_f$; the bandwidth then follows Carson's rule, $B.W. = 2(\\mu + 1)f_m$.",
+     "source": 2
+    },
+    {
+     "text": "Carrier swing is the full frequency excursion, $2\\delta$, from $f_c-\\delta$ to $f_c+\\delta$; the deviation ratio compares the largest deviation to the highest modulating frequency and fixes the bandwidth a practical FM system must reserve.",
+     "source": 2
+    },
+    {
+     "text": "FM's constant amplitude is the point: transmitted power does not fluctuate with the message, avoiding the noisy reception that AM's varying amplitude invites.",
      "source": 1
     }
    ],
@@ -2654,6 +2876,22 @@
       "$B.W. = 2(\\mu + 1)f_m$"
      ],
      "page": 31
+    },
+    {
+     "text": "Carrier swing is the full frequency excursion, $2\\delta$, from $f_c-\\delta$ to $f_c+\\delta$; the deviation ratio compares the largest deviation to the highest modulating frequency and fixes the bandwidth a practical FM system must reserve.",
+     "marks": [
+      "Carrier swing is the full frequency excursion, $2\\delta$",
+      "deviation ratio"
+     ],
+     "page": 31
+    },
+    {
+     "text": "FM's constant amplitude is the point: transmitted power does not fluctuate with the message, avoiding the noisy reception that AM's varying amplitude invites.",
+     "marks": [
+      "constant amplitude is the point",
+      "power does not fluctuate"
+     ],
+     "page": 29
     }
    ],
    "callout": {
@@ -2669,11 +2907,17 @@
      "pattern": "FM set-up with carrier frequency, modulating frequency and frequency deviation given; find modulation index, number of sidebands and bandwidth",
      "move": "Carson's rule chain: $\\mu = \\delta/f_m$, significant sidebands $n = 2(\\mu+1)$, bandwidth $= 2(\\mu+1)f_m$ (notes' example: δ = 75 kHz, f_m = 15 kHz → μ = 5, 12 sidebands, 180 kHz).",
      "page": 32
+    },
+    {
+     "pattern": "Deviation ratio and modulating frequency given; FM bandwidth asked",
+     "move": "Deviation ratio $= \\delta/f_m$ gives $\\delta$; the reserved bandwidth is the full swing $2\\delta$, half on each side of the carrier.",
+     "page": 32
     }
    ],
    "remember": [
     "Mind the units of the FM sensitivity K_f: δ = K_f A_m only if K_f is in Hz/volt; if K_f is in rad/volt·s, δ = K_f A_m/2π.",
-    "Unlike AM, FM's μ is not capped at 1 — wideband FM runs at μ = 5 and more; the cap belongs to the AM envelope only."
+    "Unlike AM, FM's μ is not capped at 1 — wideband FM runs at μ = 5 and more; the cap belongs to the AM envelope only.",
+    "FM sidebands are infinite in principle but finite in practice: Carson's rule keeps the significant ones carrying about $98\\%$ of the energy — never answer 'infinite bandwidth'."
    ],
    "subject": "Physics",
    "topic": "Frequency Modulation",

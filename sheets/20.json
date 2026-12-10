@@ -157,6 +157,10 @@
    {
     "text": "A is as good as a permanent axis for velocities, kinetic energy and angular momentum, but not for accelerations: its own acceleration need not be zero. To write $\\tau = I\\alpha$ about A, first add the pseudo force for A's acceleration; for a balanced wheel that pseudo force passes through the CM, so its torque about A (and about C) vanishes.",
     "source": 7
+   },
+   {
+    "text": "Rolling energy has a shortcut with a condition: $KE=\\frac{1}{2}I_A\\omega^2$ about the contact point works only in pure rolling, where the contact really is A. The moment the wheel slips, A moves off the contact and the shortcut must be rebuilt about the true instantaneous axis.",
+    "source": 6
    }
   ],
   "core": [
@@ -214,6 +218,14 @@
      "torque about A (and about C) vanishes"
     ],
     "page": 13
+   },
+   {
+    "text": "Rolling energy has a shortcut with a condition: $KE=\\frac{1}{2}I_A\\omega^2$ about the contact point works only in pure rolling, where the contact really is A. The moment the wheel slips, A moves off the contact and the shortcut must be rebuilt about the true instantaneous axis.",
+    "marks": [
+     "only in pure rolling",
+     "A moves off the contact"
+    ],
+    "page": 10
    }
   ],
   "callout": {
@@ -260,7 +272,7 @@
    "Velocity of the instantaneous axis is zero, its acceleration is not — never treat A as a fixed axis for accelerations without pseudo forces.",
    "In slipping, never write $W_f = -\\mu mg\\cos\\theta \\times l$ — different particles keep coming into contact; integrate the power of friction or use the work–energy theorem.",
    "In pure rolling, assume friction in either direction freely — a negative answer simply means it acts the other way.",
-   "If a calculation gives a hanging block an acceleration greater than $g$, the thread has gone loose — tension cannot be negative (Irodov missed this case).",
+   "If a calculation gives a hanging block an acceleration greater than $g$, the thread has gone loose — tension cannot be negative.",
    "The bottommost point is not automatically the instantaneous axis: for a ring with a welded bead on a smooth surface it is not, and the ring's centre is not the system's CM."
   ],
   "subject": "Physics",
@@ -274,10 +286,10 @@
     "name": "The Instantaneous Axis and How to Locate It",
     "title": "Treat the instantaneous axis as a fixed axis — but only for velocities, energy and angular momentum",
     "counts": {
-     "core": 6,
+     "core": 8,
      "formulas": 4,
-     "patterns": 3,
-     "remember": 2
+     "patterns": 4,
+     "remember": 3
     },
     "pyqCount": 85
    },
@@ -285,10 +297,10 @@
     "name": "Pure Rolling, Slipping and Moving Bases",
     "title": "Rolling means v = ωR at the contact — everything else is slipping, forward or backward",
     "counts": {
-     "core": 4,
-     "formulas": 3,
-     "patterns": 1,
-     "remember": 2
+     "core": 5,
+     "formulas": 4,
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 85
    },
@@ -296,10 +308,10 @@
     "name": "Dynamics About the Instantaneous Axis",
     "title": "τ = Iα about A works — once you pay for A's own acceleration with a pseudo force",
     "counts": {
-     "core": 5,
+     "core": 6,
      "formulas": 2,
-     "patterns": 3,
-     "remember": 2
+     "patterns": 4,
+     "remember": 3
     },
     "pyqCount": 85
    },
@@ -307,10 +319,10 @@
     "name": "Rotational Constraints",
     "title": "Constraints are geometry first: write the relation, then differentiate it",
     "counts": {
-     "core": 4,
-     "formulas": 0,
-     "patterns": 2,
-     "remember": 2
+     "core": 6,
+     "formulas": 1,
+     "patterns": 3,
+     "remember": 3
     },
     "pyqCount": 85
    },
@@ -318,21 +330,21 @@
     "name": "Centre of Percussion and the Sweet Spot",
     "title": "One point carries the whole momentum about the pivot — hit there and the pivot feels nothing",
     "counts": {
-     "core": 5,
-     "formulas": 1,
+     "core": 6,
+     "formulas": 2,
      "patterns": 1,
-     "remember": 2
+     "remember": 3
     },
-    "pyqCount": 0
+    "pyqCount": 54
    },
    {
     "name": "Roll or Slip? And the Work Done by Friction",
     "title": "Assume rolling, compute the friction it needs, and let μN deliver the verdict",
     "counts": {
-     "core": 5,
-     "formulas": 0,
-     "patterns": 1,
-     "remember": 2
+     "core": 7,
+     "formulas": 1,
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 85
    }
@@ -360,23 +372,35 @@
     {
      "n": 3,
      "file": "20 ROTATION INSTANTANEOUS AXIS ROLLING AND SLIPPING T24J1-min.pdf",
+     "page": 3,
+     "url": "/pdfpage/20%20ROTATION%20INSTANTANEOUS%20AXIS%20ROLLING%20AND%20SLIPPING%20T24J1-min.pdf/3.png"
+    },
+    {
+     "n": 4,
+     "file": "20 ROTATION INSTANTANEOUS AXIS ROLLING AND SLIPPING T24J1-min.pdf",
      "page": 5,
      "url": "/pdfpage/20%20ROTATION%20INSTANTANEOUS%20AXIS%20ROLLING%20AND%20SLIPPING%20T24J1-min.pdf/5.png"
     },
     {
-     "n": 4,
+     "n": 5,
      "file": "20 ROTATION INSTANTANEOUS AXIS ROLLING AND SLIPPING T24J1-min.pdf",
      "page": 6,
      "url": "/pdfpage/20%20ROTATION%20INSTANTANEOUS%20AXIS%20ROLLING%20AND%20SLIPPING%20T24J1-min.pdf/6.png"
     },
     {
-     "n": 5,
+     "n": 6,
      "file": "20 ROTATION INSTANTANEOUS AXIS ROLLING AND SLIPPING T24J1-min.pdf",
      "page": 8,
      "url": "/pdfpage/20%20ROTATION%20INSTANTANEOUS%20AXIS%20ROLLING%20AND%20SLIPPING%20T24J1-min.pdf/8.png"
     },
     {
-     "n": 6,
+     "n": 7,
+     "file": "20 ROTATION INSTANTANEOUS AXIS ROLLING AND SLIPPING T24J1-min.pdf",
+     "page": 9,
+     "url": "/pdfpage/20%20ROTATION%20INSTANTANEOUS%20AXIS%20ROLLING%20AND%20SLIPPING%20T24J1-min.pdf/9.png"
+    },
+    {
+     "n": 8,
      "file": "20 ROTATION INSTANTANEOUS AXIS ROLLING AND SLIPPING T24J1-min.pdf",
      "page": 35,
      "url": "/pdfpage/20%20ROTATION%20INSTANTANEOUS%20AXIS%20ROLLING%20AND%20SLIPPING%20T24J1-min.pdf/35.png"
@@ -416,7 +440,7 @@
     },
     {
      "text": "For two points with parallel velocities A divides $AB$ externally, and with antiparallel velocities internally, in the ratio of their speeds — speeds are proportional to distance from A. Equivalently $\\omega = v_{AB}/AB$, then locate A from $v/\\omega$.",
-     "source": 5
+     "source": 6
     },
     {
      "text": "A need not lie inside the material body: imagine the body embedded in an infinite imaginary rigid extension that rotates with it. The existence proof builds A by superposition — translate a trial axis with velocity $\\vec v_P$ and rotate about it; at distance $v_P/\\omega$ along the perpendicular the two contributions cancel and the velocity is exactly zero.",
@@ -428,7 +452,15 @@
     },
     {
      "text": "The bottommost point is not automatically the instantaneous axis: for a ring with a welded bead rolling on a smooth surface it is not, because the system's centre of mass is not the ring's centre and the motion is not pure rolling about the contact. Always locate A from velocities, never from habit.",
+     "source": 8
+    },
+    {
+     "text": "The section formula locates velocities (and accelerations) of points on the line joining two known points without finding A first: a point dividing the join in ratio $\\lambda:1$ carries the same weighted average of the end velocities. It is the fast route when only one interior point's speed is asked.",
      "source": 6
+    },
+    {
+     "text": "A is frame-dependent: a spinning ball carried sideways has its instantaneous axis displaced $v_{cm}/\\omega$ from its centre in the ground frame, but through its centre in the carrier's frame. Kinetic energy and $L_A=I_A\\omega$ must be computed in the same frame in which A was located.",
+     "source": 3
     }
    ],
    "core": [
@@ -491,6 +523,23 @@
       "bottommost point is not automatically the instantaneous axis"
      ],
      "page": 35
+    },
+    {
+     "text": "The section formula locates velocities (and accelerations) of points on the line joining two known points without finding A first: a point dividing the join in ratio $\\lambda:1$ carries the same weighted average of the end velocities. It is the fast route when only one interior point's speed is asked.",
+     "marks": [
+      "section formula",
+      "weighted average of the end velocities"
+     ],
+     "page": 8
+    },
+    {
+     "text": "A is frame-dependent: a spinning ball carried sideways has its instantaneous axis displaced $v_{cm}/\\omega$ from its centre in the ground frame, but through its centre in the carrier's frame. Kinetic energy and $L_A=I_A\\omega$ must be computed in the same frame in which A was located.",
+     "marks": [
+      "A is frame-dependent",
+      "displaced $v_{cm}/\\omega$ from its centre",
+      "same frame in which A was located"
+     ],
+     "page": 3
     }
    ],
    "callout": {
@@ -515,11 +564,17 @@
      "pattern": "Disc or wheel caught between two surfaces moving at different speeds",
      "move": "Velocities at the two contact points are antiparallel: $\\omega = (v_A + v_B)/2R$, IC sits at $v_A/\\omega$ from A, and any other point's speed is $\\omega$ times its distance from IC — or use the section formula on the joining line.",
      "page": 8
+    },
+    {
+     "pattern": "Planet gear rolling inside a fixed ring gear, or gears driven by a rotating link",
+     "move": "No slipping makes each contact point's velocity match the fixed gear (zero) or the mating gear; chain $v=\\omega r$ contact by contact from the known link speed to the unknown gear.",
+     "page": 9
     }
    ],
    "remember": [
     "Velocity of the instantaneous axis is zero, its acceleration is not — never treat A as a fixed axis for accelerations without pseudo forces.",
-    "The bottommost point is not automatically the instantaneous axis: for a ring with a welded bead on a smooth surface it is not, and the ring's centre is not the system's CM."
+    "The bottommost point is not automatically the instantaneous axis: for a ring with a welded bead on a smooth surface it is not, and the ring's centre is not the system's CM.",
+    "The fastest point of the body is the one farthest from A, with speed $\\omega\\times$(that distance) — check rim points against A, not against the centre, when $v_{cm}\\ne\\omega R$."
    ],
    "subject": "Physics",
    "topic": "The Instantaneous Axis and How to Locate It",
@@ -1058,8 +1113,20 @@
     {
      "n": 2,
      "file": "20 ROTATION INSTANTANEOUS AXIS ROLLING AND SLIPPING T24J1-min.pdf",
+     "page": 11,
+     "url": "/pdfpage/20%20ROTATION%20INSTANTANEOUS%20AXIS%20ROLLING%20AND%20SLIPPING%20T24J1-min.pdf/11.png"
+    },
+    {
+     "n": 3,
+     "file": "20 ROTATION INSTANTANEOUS AXIS ROLLING AND SLIPPING T24J1-min.pdf",
      "page": 18,
      "url": "/pdfpage/20%20ROTATION%20INSTANTANEOUS%20AXIS%20ROLLING%20AND%20SLIPPING%20T24J1-min.pdf/18.png"
+    },
+    {
+     "n": 4,
+     "file": "20 ROTATION INSTANTANEOUS AXIS ROLLING AND SLIPPING T24J1-min.pdf",
+     "page": 22,
+     "url": "/pdfpage/20%20ROTATION%20INSTANTANEOUS%20AXIS%20ROLLING%20AND%20SLIPPING%20T24J1-min.pdf/22.png"
     }
    ],
    "formulas": [
@@ -1076,6 +1143,11 @@
     {
      "tex": "v - v_b = \\omega R",
      "label": "Pure rolling on a moving base (v_b: base velocity, v: centre velocity)",
+     "source": 3
+    },
+    {
+     "tex": "v_{rim}=2v\\sin(\\theta/2),\\quad L_{cycloid}=8R",
+     "label": "Rim point speed and cycloid arch length in pure rolling",
      "source": 2
     }
    ],
@@ -1095,6 +1167,10 @@
     },
     {
      "text": "Rolling on a moving base is pure rolling in the base's frame: the centre's velocity relative to the base obeys $v - v_b = \\omega R$, and if the base accelerates, $a - a_b = \\alpha R$. Either work in the frame of the base (adding pseudo forces) or write equations about the wheel's CM, where pseudo-force torques do not enter — but force equations must always carry the pseudo force of whichever frame you chose.",
+     "source": 3
+    },
+    {
+     "text": "A rim point's speed is not constant even in uniform rolling: it is $2v\\sin(\\theta/2)$ where $\\theta$ is the angle turned from the contact position, reaching $2v$ at the top and zero at the cusp where it touches the ground. One full cycloid arch has length $8R$, longer than the $2\\pi R$ the centre travels.",
      "source": 2
     }
    ],
@@ -1135,6 +1211,14 @@
       "work in the frame of the base"
      ],
      "page": 18
+    },
+    {
+     "text": "A rim point's speed is not constant even in uniform rolling: it is $2v\\sin(\\theta/2)$ where $\\theta$ is the angle turned from the contact position, reaching $2v$ at the top and zero at the cusp where it touches the ground. One full cycloid arch has length $8R$, longer than the $2\\pi R$ the centre travels.",
+     "marks": [
+      "$2v\\sin(\\theta/2)$",
+      "length $8R$"
+     ],
+     "page": 11
     }
    ],
    "callout": {
@@ -1150,11 +1234,17 @@
      "pattern": "Wheel rolling on a moving conveyor, vehicle deck or accelerating plank",
      "move": "Shift to the base frame and apply the ordinary rolling condition to relative velocity and relative acceleration; add pseudo forces if you also write force equations in that frame.",
      "page": 18
+    },
+    {
+     "pattern": "Kinetic energy of a crawler track, belt or chain whose lower run rests on the ground",
+     "move": "In the vehicle frame the whole belt circulates at speed $v$; add CM translation: $KE=\\frac{1}{2}mv^2+\\frac{1}{2}mv^2=mv^2$, not the $\\frac{1}{2}mv^2$ of a sliding block.",
+     "page": 22
     }
    ],
    "remember": [
     "Slipping direction is decided by comparing $v_c$ with $\\omega R$, not by the direction of friction — friction opposes the slipping, and in pure rolling it can point either way.",
-    "The acceleration condition $a_c = \\alpha R$ follows from the velocity condition only if rolling held from the start; a wheel that begins by slipping does not satisfy it."
+    "The acceleration condition $a_c = \\alpha R$ follows from the velocity condition only if rolling held from the start; a wheel that begins by slipping does not satisfy it.",
+    "Zero velocity at the contact cusp does not mean zero acceleration: the contact point accelerates straight up with $\\omega^2R$, which is why it lifts off the ground path instantly."
    ],
    "subject": "Physics",
    "topic": "Pure Rolling, Slipping and Moving Bases",
@@ -1699,17 +1789,23 @@
     {
      "n": 3,
      "file": "20 ROTATION INSTANTANEOUS AXIS ROLLING AND SLIPPING T24J1-min.pdf",
+     "page": 15,
+     "url": "/pdfpage/20%20ROTATION%20INSTANTANEOUS%20AXIS%20ROLLING%20AND%20SLIPPING%20T24J1-min.pdf/15.png"
+    },
+    {
+     "n": 4,
+     "file": "20 ROTATION INSTANTANEOUS AXIS ROLLING AND SLIPPING T24J1-min.pdf",
      "page": 17,
      "url": "/pdfpage/20%20ROTATION%20INSTANTANEOUS%20AXIS%20ROLLING%20AND%20SLIPPING%20T24J1-min.pdf/17.png"
     },
     {
-     "n": 4,
+     "n": 5,
      "file": "20 ROTATION INSTANTANEOUS AXIS ROLLING AND SLIPPING T24J1-min.pdf",
      "page": 21,
      "url": "/pdfpage/20%20ROTATION%20INSTANTANEOUS%20AXIS%20ROLLING%20AND%20SLIPPING%20T24J1-min.pdf/21.png"
     },
     {
-     "n": 5,
+     "n": 6,
      "file": "20 ROTATION INSTANTANEOUS AXIS ROLLING AND SLIPPING T24J1-min.pdf",
      "page": 33,
      "url": "/pdfpage/20%20ROTATION%20INSTANTANEOUS%20AXIS%20ROLLING%20AND%20SLIPPING%20T24J1-min.pdf/33.png"
@@ -1724,7 +1820,7 @@
     {
      "tex": "\\mu \\geq \\frac{I_{cm}}{I_A} \\tan\\theta",
      "label": "Minimum friction coefficient for pure rolling down an incline",
-     "source": 5
+     "source": 6
     }
    ],
    "symbols": [],
@@ -1743,10 +1839,14 @@
     },
     {
      "text": "A wheel rolling freely down an incline needs enough static friction: writing $\\tau_{cm} = I_{cm}\\alpha$ and $\\tau_A = I_A\\alpha$ together gives the required friction $f_r = \\frac{I_{cm}}{I_A} mg\\sin\\theta$ against $N = mg\\cos\\theta$, hence the condition $\\mu \\geq \\frac{I_{cm}}{I_A} \\tan\\theta$ for pure rolling.",
-     "source": 5
+     "source": 6
     },
     {
      "text": "A cylinder unwinding from fixed threads, or a spool pulled by its wound thread, is pure rolling with the thread itself is the base: the contact with the thread is the instantaneous axis, and one torque equation about it gives $\\alpha$ immediately — for the unwinding uniform cylinder, $mgR = \\frac{3}{2}mR^2\\alpha$.",
+     "source": 4
+    },
+    {
+     "text": "For a balanced wheel (CM at the geometric centre) there are two clean torque points: about A and about C, $\\tau_A=I_A\\alpha$ and $\\tau_C=I_C\\alpha$, because the pseudo force for A's acceleration acts at the CM — its torque about C is zero and about A it is along the line through A. Pick A to kill friction and $N$, pick C to kill weight and $N$.",
      "source": 3
     }
    ],
@@ -1802,6 +1902,14 @@
        "page": 17
       }
      ]
+    },
+    {
+     "text": "For a balanced wheel (CM at the geometric centre) there are two clean torque points: about A and about C, $\\tau_A=I_A\\alpha$ and $\\tau_C=I_C\\alpha$, because the pseudo force for A's acceleration acts at the CM — its torque about C is zero and about A it is along the line through A. Pick A to kill friction and $N$, pick C to kill weight and $N$.",
+     "marks": [
+      "two clean torque points",
+      "Pick A to kill friction and $N$"
+     ],
+     "page": 15
     }
    ],
    "callout": {
@@ -1827,11 +1935,17 @@
      "pattern": "Cylinder rolling from a flat surface onto an incline across a sharp edge — maximum speed without jumping",
      "move": "At the edge the cylinder pivots about the edge as its new instantaneous axis: use energy conservation up to the limiting angle and radial (centrifugal) force balance with $N = 0$ at the point of losing contact.",
      "page": 21
+    },
+    {
+     "pattern": "Spool or cylinder pulled by a wound thread, maximum pull before slipping asked",
+     "move": "Write $\\tau_A=I_A\\alpha$ and $\\tau_C=I_C\\alpha$ plus $N$ from vertical balance; eliminate $\\alpha$ to get friction as a fraction of the pull, then set $f=\\mu N$ for the limiting pull.",
+     "page": 17
     }
    ],
    "remember": [
     "About A, torque of $N$ and friction vanish — that is why A is the favourite point for torque equations in rolling.",
-    "For an unbalanced wheel the pseudo force of A's acceleration does produce torque about A; the balanced-wheel shortcut must not be borrowed."
+    "For an unbalanced wheel the pseudo force of A's acceleration does produce torque about A; the balanced-wheel shortcut must not be borrowed.",
+    "In the CM frame the pseudo force passes through the CM itself, so $\\tau_C=I_C\\alpha$ survives even on an accelerating base — but the force equation in that frame must still include the pseudo force."
    ],
    "subject": "Physics",
    "topic": "Dynamics About the Instantaneous Axis",
@@ -2384,9 +2498,21 @@
      "file": "20 ROTATION INSTANTANEOUS AXIS ROLLING AND SLIPPING T24J1-min.pdf",
      "page": 25,
      "url": "/pdfpage/20%20ROTATION%20INSTANTANEOUS%20AXIS%20ROLLING%20AND%20SLIPPING%20T24J1-min.pdf/25.png"
+    },
+    {
+     "n": 5,
+     "file": "20 ROTATION INSTANTANEOUS AXIS ROLLING AND SLIPPING T24J1-min.pdf",
+     "page": 27,
+     "url": "/pdfpage/20%20ROTATION%20INSTANTANEOUS%20AXIS%20ROLLING%20AND%20SLIPPING%20T24J1-min.pdf/27.png"
     }
    ],
-   "formulas": [],
+   "formulas": [
+    {
+     "tex": "v_{P,\\parallel}=v_{thread},\\qquad a=\\frac{dv}{dt},\\ \\alpha=\\frac{d\\omega}{dt}\\ \\text{from differentiating the constraint}",
+     "label": "Inextensible-thread constraint and its derivatives",
+     "source": 5
+    }
+   ],
    "symbols": [],
    "concepts": [
     {
@@ -2394,7 +2520,7 @@
      "source": 1
     },
     {
-     "text": "The notes' key learning for constrained systems: assign the acceleration variable to the constrained point, make force equations in directions where unknown forces are avoided as much as possible, and make the torque equation about the point where torques of unknown forces are avoided as much as possible. Chosen this way, most problems collapse to a small number of unknowns and equations.",
+     "text": "The key learning for constrained systems: assign the acceleration variable to the constrained point, make force equations in directions where unknown forces are avoided as much as possible, and make the torque equation about the point where torques of unknown forces are avoided as much as possible. Chosen this way, most problems collapse to a small number of unknowns and equations.",
      "source": 3
     },
     {
@@ -2404,6 +2530,14 @@
     {
      "text": "For bobbins and spools pulled by threads, the velocity of the centre follows from the thread geometry and the pure-rolling condition at the ground contact; differentiate the velocity relation to get the acceleration and $\\alpha$, and if the pulling force is asked, fold the system into an effective inertia and use $P = I_{eff}\\omega\\,\\alpha$-style power bookkeeping.",
      "source": 4
+    },
+    {
+     "text": "An inextensible thread constrains only the velocity component along itself: the contact point of a disc on a thread must move perpendicular to the thread, and that single direction fact locates the instantaneous axis. Components across the thread are free and generally unequal on the two sides.",
+     "source": 5
+    },
+    {
+     "text": "Toppling is a constraint problem too: the corner that stays on the surface is the constrained point, so assign it the acceleration variable, write torque about that corner with the pseudo force at the CM, and pair it with a force equation along the direction that avoids the unknown normal reaction.",
+     "source": 3
     }
    ],
    "core": [
@@ -2423,7 +2557,7 @@
      ]
     },
     {
-     "text": "The notes' key learning for constrained systems: assign the acceleration variable to the constrained point, make force equations in directions where unknown forces are avoided as much as possible, and make the torque equation about the point where torques of unknown forces are avoided as much as possible. Chosen this way, most problems collapse to a small number of unknowns and equations.",
+     "text": "The key learning for constrained systems: assign the acceleration variable to the constrained point, make force equations in directions where unknown forces are avoided as much as possible, and make the torque equation about the point where torques of unknown forces are avoided as much as possible. Chosen this way, most problems collapse to a small number of unknowns and equations.",
      "marks": [
       "assign the acceleration variable to the constrained point"
      ],
@@ -2450,6 +2584,22 @@
        "page": 25
       }
      ]
+    },
+    {
+     "text": "An inextensible thread constrains only the velocity component along itself: the contact point of a disc on a thread must move perpendicular to the thread, and that single direction fact locates the instantaneous axis. Components across the thread are free and generally unequal on the two sides.",
+     "marks": [
+      "constrains only the velocity component along itself",
+      "move perpendicular to the thread"
+     ],
+     "page": 27
+    },
+    {
+     "text": "Toppling is a constraint problem too: the corner that stays on the surface is the constrained point, so assign it the acceleration variable, write torque about that corner with the pseudo force at the CM, and pair it with a force equation along the direction that avoids the unknown normal reaction.",
+     "marks": [
+      "corner that stays on the surface is the constrained point",
+      "torque about that corner"
+     ],
+     "page": 24
     }
    ],
    "callout": {
@@ -2458,7 +2608,7 @@
      "Make force equations in directions where unknown forces are avoided.",
      "Make the torque equation about the point where torques of unknown forces are avoided."
     ],
-    "title": "The Notes' Key Learning"
+    "title": "Key Learning"
    },
    "patterns": [
     {
@@ -2470,11 +2620,17 @@
      "pattern": "Bobbin rolling while a hinged board leans on it — angular velocity of the board asked",
      "move": "Get the bobbin's $\\omega$ from the thread speed and rolling condition, locate the contact geometry, then transfer the contact velocity to the board's hinge line to read off the board's angular velocity as a function of angle.",
      "page": 25
+    },
+    {
+     "pattern": "Bobbin pulled by a thread at an angle, centre velocity asked as a function of the angle",
+     "move": "Pure rolling gives $v_{cm}=\\omega R$; the thread point's velocity along the thread equals the pull speed, so resolve $\\vec v_{cm}+\\vec\\omega\\times\\vec r$ along the thread and solve for $v_{cm}(\\theta)$; differentiate for acceleration.",
+     "page": 25
     }
    ],
    "remember": [
-    "If a calculation gives a hanging block an acceleration greater than $g$, the thread has gone loose — tension cannot be negative (Irodov missed this case).",
-    "Introduce as few unknowns as possible: a solution that needs many simultaneous equations is usually a sign the torque point or the acceleration variable was chosen badly."
+    "If a calculation gives a hanging block an acceleration greater than $g$, the thread has gone loose — tension cannot be negative.",
+    "Introduce as few unknowns as possible: a solution that needs many simultaneous equations is usually a sign the torque point or the acceleration variable was chosen badly.",
+    "Just after a string is cut, velocities are still zero, so there is no centripetal acceleration anywhere yet — any end still tied by a string can accelerate only perpendicular to that string at that first instant."
    ],
    "subject": "Physics",
    "topic": "Rotational Constraints",
@@ -3028,6 +3184,11 @@
      "tex": "x_p = \\frac{k_{cm}^2}{r_{cm}}",
      "label": "Centre of percussion: distance from CM, k_cm = centroidal radius of gyration, r_cm = CM distance from pivot",
      "source": 1
+    },
+    {
+     "tex": "r_{cm}\\,x_p=k_{cm}^2",
+     "label": "Centre of percussion, reciprocal form",
+     "source": 1
     }
    ],
    "symbols": [
@@ -3060,6 +3221,10 @@
     {
      "text": "Apply the force above the sweet spot and $\\alpha$ grows while $a_{cm}$ stays fixed by the force, so the wheel slips backward on a smooth surface (friction acts forward on a rough one); below it, forward slipping on a smooth surface (backward friction on a rough one). The sweet spot thus predicts the direction of friction before any equation is written.",
      "source": 3
+    },
+    {
+     "text": "The reciprocal form is the one to memorise: $r_{cm}\\,x_p=k_{cm}^2$. Move the pivot closer to the CM and the centre of percussion moves farther out in inverse proportion; pivot exactly at the CM and no finite blow point can silence the pivot, because the required $x_p$ runs to infinity.",
+     "source": 1
     }
    ],
    "core": [
@@ -3113,6 +3278,14 @@
       "below it, forward slipping"
      ],
      "page": 30
+    },
+    {
+     "text": "The reciprocal form is the one to memorise: $r_{cm}\\,x_p=k_{cm}^2$. Move the pivot closer to the CM and the centre of percussion moves farther out in inverse proportion; pivot exactly at the CM and no finite blow point can silence the pivot, because the required $x_p$ runs to infinity.",
+     "marks": [
+      "$r_{cm}\\,x_p=k_{cm}^2$",
+      "inverse proportion"
+     ],
+     "page": 28
     }
    ],
    "callout": {
@@ -3131,7 +3304,8 @@
    ],
    "remember": [
     "The centre of percussion is measured from the CM with $x_p = k_{cm}^2/r_{cm}$; the distance from the pivot is $r_{cm} + x_p$ — do not mix the two.",
-    "For a wheel, force applied exactly at the sweet spot needs no friction at all to roll purely."
+    "For a wheel, force applied exactly at the sweet spot needs no friction at all to roll purely.",
+    "The sweet-spot height above the centre, $k_{cm}^2/R$, is always at most $R$ (ring) and smaller for mass concentrated near the centre (disc $R/2$, solid sphere $2R/5$) — a force at the top of a disc is already above its sweet spot."
    ],
    "subject": "Physics",
    "topic": "Centre of Percussion and the Sweet Spot",
@@ -3141,8 +3315,333 @@
    "cached": false,
    "isTopicSheet": true,
    "chapterFile": "20 ROTATION INSTANTANEOUS AXIS ROLLING AND SLIPPING T24J1-min.pdf",
-   "bankTopic": null,
-   "pyqs": []
+   "bankTopic": "Torque",
+   "pyqs": [
+    {
+     "qid": "m6qn64qy",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6rja0g8",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rp5u2s",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6t9xvoz",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9do8yt4",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m9dunrik",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9ghxmfx",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lscp2nwn",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "luz2uzm2",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1lduhy6i3",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgp0utju",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgvs5aid",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "liiprg7j",
+     "exam": "jee-advanced",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1l55jt87j",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l55mk131",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5ak88g7",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5c4u6zp",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6jk2emh",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l6rhk51x",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krwcrwzr",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "EBY84tAudUadnrGYPm1kmiq73xb",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "HBw8KBk3vF4Bcjh6p11kmhpfulc",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "ZpW3Yp2GclYzmoxzkc1kmhpt3jc",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "scvuKQkLiMXBnMLgPK1kmj1m9ad",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "wQEYxGZIs3cHnLxTc61kmlw4y83",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "60q1AvE0F7mWohQowPjgy2xukfhqolwj",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "JrssBZ51hSXvZY2mV2jgy2xukev12neo",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "NMunNWfWOtf3IRdAgWjgy2xukf3u81sh",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "hdFSrrJ2kxtBiY45N57k9k2k5iodr83",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "lDFg2L8arkAJ0UK1bR7k9k2k5fdi1on",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "wXxeYhCfgk1xEq5wzGjgy2xukev0ufcj",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "7IgcOr0hYSrQ4geKwMzue",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "99ytypmVzB3HdMTD16VFF",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "IV0U97rDEiJcSEdkhLKlq",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "J4UGaA7Sbv6AC8krkWEm0",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "J6qFLZxpmEoyDoSyWBzkh",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "KNqMILrsamP2z6oBIv3rsa0w2w9jwzhlt2a",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "P2ZmuhDyMqDIgR4NS83rsa0w2w9jx3e9jgg",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "lIeeCoZEUWeWBWBfNL18hoxe66ijvzncp98",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "vMaqrY8yal6coKj5AlsEU",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "hxxseQetp6B4gyc4ZPhis",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "neeivCZGZMIeBaGwBIyu8",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "xifytadWvZeQkeLsnjmvY",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kz16y3j7",
+     "exam": "jee-advanced",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "MJRqack07GUqVV3WcQzZQ",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "shugQNB8jJKFVrgp4ot79",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "vJvFfvFSPmK8XIM4",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "SEush98CufvOvXvQ",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "OsJPOD1fEuLTK5CQ",
+     "exam": "jee-main",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l2kmhdub",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "xmtiN91wgRQTentL",
+     "exam": "jee-main",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg4ennxj",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "tD2xnNx3ZNaZCq8b",
+     "exam": "jee-main",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgdydmhh",
+     "exam": "jee-advanced",
+     "year": 2005,
+     "type": "mcq"
+    }
+   ]
   },
   "Roll or Slip? And the Work Done by Friction": {
    "chapter": "Rotation: Instantaneous Axis, Rolling and Slipping",
@@ -3159,17 +3658,29 @@
     {
      "n": 2,
      "file": "20 ROTATION INSTANTANEOUS AXIS ROLLING AND SLIPPING T24J1-min.pdf",
+     "page": 32,
+     "url": "/pdfpage/20%20ROTATION%20INSTANTANEOUS%20AXIS%20ROLLING%20AND%20SLIPPING%20T24J1-min.pdf/32.png"
+    },
+    {
+     "n": 3,
+     "file": "20 ROTATION INSTANTANEOUS AXIS ROLLING AND SLIPPING T24J1-min.pdf",
      "page": 33,
      "url": "/pdfpage/20%20ROTATION%20INSTANTANEOUS%20AXIS%20ROLLING%20AND%20SLIPPING%20T24J1-min.pdf/33.png"
     },
     {
-     "n": 3,
+     "n": 4,
      "file": "20 ROTATION INSTANTANEOUS AXIS ROLLING AND SLIPPING T24J1-min.pdf",
      "page": 34,
      "url": "/pdfpage/20%20ROTATION%20INSTANTANEOUS%20AXIS%20ROLLING%20AND%20SLIPPING%20T24J1-min.pdf/34.png"
     }
    ],
-   "formulas": [],
+   "formulas": [
+    {
+     "tex": "P_f=-f\\,(v-\\omega R)",
+     "label": "Power of kinetic friction for a forward-slipping wheel",
+     "source": 3
+    }
+   ],
    "symbols": [],
    "concepts": [
     {
@@ -3177,20 +3688,28 @@
      "source": 1
     },
     {
-     "text": "In the notes' worked case — a force $4Mg$ applied at the top of a disc with $\\mu = 0.5$ — pure rolling would need $f_r = 4Mg/3 > \\mu Mg$, so it slips; redone with kinetic friction the disc gets $\\alpha = 7g/R$. Note that the direction of friction in the slipping solution was known in advance from the sweet-spot argument, because the force was applied above the centre of percussion.",
+     "text": "Worked case: a force $4Mg$ applied at the top of a disc with $\\mu = 0.5$ — pure rolling would need $f_r = 4Mg/3 > \\mu Mg$, so it slips; redone with kinetic friction the disc gets $\\alpha = 7g/R$. Note that the direction of friction in the slipping solution was known in advance from the sweet-spot argument, because the force was applied above the centre of percussion.",
      "source": 1
     },
     {
      "text": "In slipping, never write $W_f = -\\mu mg\\cos\\theta \\times l$: work is displacement of the particle the force acts on, and in slipping different particles keep coming into contact. Instead integrate the power of friction — which splits into a translational part and a rotational part — or bypass the issue entirely with the work–energy theorem.",
-     "source": 2
+     "source": 3
     },
     {
      "text": "In pure rolling the net work done by friction is zero: friction there is static, the contact point is instantaneously at rest, and the work on the incline is zero in its own frame, so the work on the wheel is zero too. Friction in pure rolling redirects energy between translation and rotation without dissipating any.",
-     "source": 3
+     "source": 4
     },
     {
      "text": "If part of a surface is smooth and the rest rough, a body can slip for some distance and then settle into pure rolling: pure rolling can begin partway down, at the position where $v = \\omega R$ is first reached, and the time spent slipping must be computed with the slipping equations up to that point.",
+     "source": 4
+    },
+    {
+     "text": "Friction's power in slipping splits cleanly: $P_f=-f(v-\\omega R)$ for a wheel slipping forward, the $-fv$ part draining translational energy and the $+f\\omega R$ part feeding rotation. The net loss rate is friction times the relative slip speed at the contact — that relative speed, not the centre's travel, sets the energy dissipated.",
      "source": 3
+    },
+    {
+     "text": "If you start by assuming kinetic friction, the check is directional: the relative acceleration of the contact point must come out opposite to the assumed friction direction. If it does not, the assumed direction (or the slipping assumption itself) is wrong and the problem must be redone.",
+     "source": 2
     }
    ],
    "core": [
@@ -3210,7 +3729,7 @@
      ]
     },
     {
-     "text": "In the notes' worked case — a force $4Mg$ applied at the top of a disc with $\\mu = 0.5$ — pure rolling would need $f_r = 4Mg/3 > \\mu Mg$, so it slips; redone with kinetic friction the disc gets $\\alpha = 7g/R$. Note that the direction of friction in the slipping solution was known in advance from the sweet-spot argument, because the force was applied above the centre of percussion.",
+     "text": "Worked case: a force $4Mg$ applied at the top of a disc with $\\mu = 0.5$ — pure rolling would need $f_r = 4Mg/3 > \\mu Mg$, so it slips; redone with kinetic friction the disc gets $\\alpha = 7g/R$. Note that the direction of friction in the slipping solution was known in advance from the sweet-spot argument, because the force was applied above the centre of percussion.",
      "marks": [
       "$f_r = 4Mg/3 > \\mu Mg$, so it slips"
      ],
@@ -3236,6 +3755,22 @@
       "pure rolling can begin partway down"
      ],
      "page": 34
+    },
+    {
+     "text": "Friction's power in slipping splits cleanly: $P_f=-f(v-\\omega R)$ for a wheel slipping forward, the $-fv$ part draining translational energy and the $+f\\omega R$ part feeding rotation. The net loss rate is friction times the relative slip speed at the contact — that relative speed, not the centre's travel, sets the energy dissipated.",
+     "marks": [
+      "$P_f=-f(v-\\omega R)$",
+      "relative slip speed at the contact"
+     ],
+     "page": 33
+    },
+    {
+     "text": "If you start by assuming kinetic friction, the check is directional: the relative acceleration of the contact point must come out opposite to the assumed friction direction. If it does not, the assumed direction (or the slipping assumption itself) is wrong and the problem must be redone.",
+     "marks": [
+      "relative acceleration of the contact point",
+      "opposite to the assumed friction direction"
+     ],
+     "page": 32
     }
    ],
    "callout": {
@@ -3251,11 +3786,17 @@
      "pattern": "Strong force applied on a wheel — will it roll or slip?",
      "move": "Assume pure rolling, use $\\tau_A = I_A\\alpha$ to get the required friction, and compare with limiting friction $\\mu N$; here $f_r = 4Mg/3 > \\mu Mg$, so it slips and must be redone with kinetic friction, $\\alpha = 7g/R$.",
      "page": 31
+    },
+    {
+     "pattern": "Body slips on a rough patch after a smooth stretch, time or distance until pure rolling begins",
+     "move": "Get $v$ and $\\omega$ at the start of the rough patch from the smooth stretch, write slipping equations ($a$ and $\\alpha$ with kinetic friction), and solve $v(t)=\\omega(t)R$ for the instant rolling takes over.",
+     "page": 34
     }
    ],
    "remember": [
     "In slipping, never write $W_f = -\\mu mg\\cos\\theta \\times l$ — different particles keep coming into contact; integrate the power of friction or use the work–energy theorem.",
-    "In pure rolling, assume friction in either direction freely — a negative answer simply means it acts the other way."
+    "In pure rolling, assume friction in either direction freely — a negative answer simply means it acts the other way.",
+    "Energy lost to slipping friction equals $f_k\\times$(relative slip distance at the contact), which is less than $f_k\\times$(distance the centre travelled) whenever rotation is being spun up."
    ],
    "subject": "Physics",
    "topic": "Roll or Slip? And the Work Done by Friction",

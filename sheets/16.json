@@ -163,6 +163,10 @@
    {
     "text": "In an oblique collision, resolve velocities along and perpendicular to the line of impact: the perpendicular components remain unchanged, and every head-on formula applies to the normal components alone, with $u_1, u_2, v_1, v_2$ replaced by $u_{1N}, u_{2N}, v_{1N}, v_{2N}$.",
     "source": 11
+   },
+   {
+    "text": "Collisions are classified by $e$ through the energy loss: $e=1$ loses nothing, $0<e<1$ loses part of the CM-frame kinetic energy, and $e=0$ loses all of it — the loss is the fraction $(1-e^2)$ of the CM-frame energy, never of the lab-frame energy.",
+    "source": 6
    }
   ],
   "core": [
@@ -212,6 +216,14 @@
      "normal components alone"
     ],
     "page": 14
+   },
+   {
+    "text": "Collisions are classified by $e$ through the energy loss: $e=1$ loses nothing, $0<e<1$ loses part of the CM-frame kinetic energy, and $e=0$ loses all of it — the loss is the fraction $(1-e^2)$ of the CM-frame energy, never of the lab-frame energy.",
+    "marks": [
+     "fraction $(1-e^2)$ of the CM-frame energy",
+     "never of the lab-frame energy"
+    ],
+    "page": 8
    }
   ],
   "callout": {
@@ -271,10 +283,10 @@
     "name": "Impulse and the Impulse-Momentum Theorem",
     "title": "$\\vec J = \\Delta\\vec p$, for one particle or for a whole system",
     "counts": {
-     "core": 2,
+     "core": 3,
      "formulas": 2,
-     "patterns": 0,
-     "remember": 1
+     "patterns": 1,
+     "remember": 2
     },
     "pyqCount": 5
    },
@@ -282,10 +294,10 @@
     "name": "Sudden Phenomena and Free Impulse Diagrams",
     "title": "In a jerk or impact, only the huge impulses count",
     "counts": {
-     "core": 4,
+     "core": 5,
      "formulas": 0,
-     "patterns": 2,
-     "remember": 1
+     "patterns": 3,
+     "remember": 2
     },
     "pyqCount": 5
    },
@@ -294,9 +306,9 @@
     "title": "Deformation then reformation; $e$ measures how much comes back",
     "counts": {
      "core": 8,
-     "formulas": 6,
-     "patterns": 2,
-     "remember": 2
+     "formulas": 7,
+     "patterns": 3,
+     "remember": 3
     },
     "pyqCount": 7
    },
@@ -306,8 +318,8 @@
     "counts": {
      "core": 4,
      "formulas": 2,
-     "patterns": 0,
-     "remember": 1
+     "patterns": 1,
+     "remember": 2
     },
     "pyqCount": 7
    },
@@ -317,8 +329,8 @@
     "counts": {
      "core": 4,
      "formulas": 0,
-     "patterns": 2,
-     "remember": 2
+     "patterns": 3,
+     "remember": 3
     },
     "pyqCount": 7
    }
@@ -336,6 +348,12 @@
      "file": "16 IMPULSE AND COLLISIONS T25J1-min.pdf",
      "page": 1,
      "url": "/pdfpage/16%20IMPULSE%20AND%20COLLISIONS%20T25J1-min.pdf/1.png"
+    },
+    {
+     "n": 2,
+     "file": "16 IMPULSE AND COLLISIONS T25J1-min.pdf",
+     "page": 11,
+     "url": "/pdfpage/16%20IMPULSE%20AND%20COLLISIONS%20T25J1-min.pdf/11.png"
     }
    ],
    "formulas": [
@@ -359,6 +377,10 @@
     {
      "text": "For a system, internal impulses cancel in action–reaction pairs, so only the external impulse changes the system's momentum: $\\vec J_{ext} = \\Delta \\vec p_{sys}$. This too is a vector equation and can be used one component at a time.",
      "source": 1
+    },
+    {
+     "text": "On a force–time graph the impulse is the signed area under the curve, and the average force over the contact is $J/\\Delta t$ — a short, violent impact and a long, gentle push with the same area change momentum identically.",
+     "source": 2
     }
    ],
    "core": [
@@ -377,6 +399,14 @@
       "$\\vec J_{ext} = \\Delta \\vec p_{sys}$"
      ],
      "page": 1
+    },
+    {
+     "text": "On a force–time graph the impulse is the signed area under the curve, and the average force over the contact is $J/\\Delta t$ — a short, violent impact and a long, gentle push with the same area change momentum identically.",
+     "marks": [
+      "signed area under the curve",
+      "average force over the contact is $J/\\Delta t$"
+     ],
+     "page": 11
     }
    ],
    "callout": {
@@ -386,9 +416,16 @@
      "System: external impulse only $= \\Delta\\vec p_{sys}$; internal impulses cancel in pairs"
     ]
    },
-   "patterns": [],
+   "patterns": [
+    {
+     "pattern": "Interaction force given against time, or collision duration given with average force asked",
+     "move": "Impulse is the area under the $F$–$t$ graph; divide by the duration for average force, and apply the impulse to each body separately for the post-collision speeds.",
+     "page": 11
+    }
+   ],
    "remember": [
-    "Apply the theorem component-wise whenever the impulse has a direction in which nothing happens — that component gives a conservation law for free."
+    "Apply the theorem component-wise whenever the impulse has a direction in which nothing happens — that component gives a conservation law for free.",
+    "Internal impulses cancel only for the whole system; each individual body still receives its impulse in full. And $\\Delta\\vec p$ is final minus initial — reversing it flips every sign."
    ],
    "subject": "Physics",
    "topic": "Impulse and the Impulse-Momentum Theorem",
@@ -447,14 +484,26 @@
     {
      "n": 2,
      "file": "16 IMPULSE AND COLLISIONS T25J1-min.pdf",
-     "page": 4,
-     "url": "/pdfpage/16%20IMPULSE%20AND%20COLLISIONS%20T25J1-min.pdf/4.png"
+     "page": 3,
+     "url": "/pdfpage/16%20IMPULSE%20AND%20COLLISIONS%20T25J1-min.pdf/3.png"
     },
     {
      "n": 3,
      "file": "16 IMPULSE AND COLLISIONS T25J1-min.pdf",
+     "page": 4,
+     "url": "/pdfpage/16%20IMPULSE%20AND%20COLLISIONS%20T25J1-min.pdf/4.png"
+    },
+    {
+     "n": 4,
+     "file": "16 IMPULSE AND COLLISIONS T25J1-min.pdf",
      "page": 5,
      "url": "/pdfpage/16%20IMPULSE%20AND%20COLLISIONS%20T25J1-min.pdf/5.png"
+    },
+    {
+     "n": 5,
+     "file": "16 IMPULSE AND COLLISIONS T25J1-min.pdf",
+     "page": 6,
+     "url": "/pdfpage/16%20IMPULSE%20AND%20COLLISIONS%20T25J1-min.pdf/6.png"
     }
    ],
    "formulas": [],
@@ -470,11 +519,15 @@
     },
     {
      "text": "When a slack string between two balls on a smooth table suddenly becomes taut, the tension impulse is internal, so the system's momentum along the string is conserved and both balls end with a common along-string component; the component of each ball's momentum perpendicular to the string is separately conserved because the impulse acts only along the string.",
-     "source": 2
+     "source": 3
     },
     {
      "text": "After the string is taut the two balls execute circular motion about their common CM, and the subsequent (non-impulsive) tension follows from that circular motion — the impulse stage and the motion stage must not be mixed.",
-     "source": 3
+     "source": 4
+    },
+    {
+     "text": "The collisions treated here are of smooth objects: there is no impulse of friction during contact, so the only impulse is along the line of impact and tangential momentum of each body survives untouched.",
+     "source": 5
     }
    ],
    "core": [
@@ -517,6 +570,14 @@
       "must not be mixed"
      ],
      "page": 5
+    },
+    {
+     "text": "The collisions treated here are of smooth objects: there is no impulse of friction during contact, so the only impulse is along the line of impact and tangential momentum of each body survives untouched.",
+     "marks": [
+      "no impulse of friction during contact",
+      "tangential momentum of each body survives"
+     ],
+     "page": 6
     }
    ],
    "callout": {
@@ -537,10 +598,16 @@
      "pattern": "A slack string suddenly becomes taut between two balls on a smooth table",
      "move": "Tension impulse is internal, so conserve system momentum along the string to get the common along-string speed; the component perpendicular to the string is conserved for each ball, giving the angular velocity, then find tension from circular motion about the CM.",
      "page": 4
+    },
+    {
+     "pattern": "Ball on a slack cord suddenly checked by the cord becoming taut",
+     "move": "The cord's impulse acts along the cord, so the along-cord component of velocity reverses (elastic cord) while the tangential component is unchanged; the impulse is twice the along-cord momentum.",
+     "page": 3
     }
    ],
    "remember": [
-    "Ignore gravity and spring impulses only inside the small window of a sudden phenomenon — not before or after it."
+    "Ignore gravity and spring impulses only inside the small window of a sudden phenomenon — not before or after it.",
+    "Impulsive tension during the jerk and ordinary tension afterwards are different quantities: find speeds from the impulse stage first, then tension from the motion that follows — never equate them."
    ],
    "subject": "Physics",
    "topic": "Sudden Phenomena and Free Impulse Diagrams",
@@ -663,6 +730,11 @@
      "tex": "v = \\frac{m_1u_1 + m_2u_2}{m_1 + m_2}",
      "label": "Common velocity after a perfectly inelastic collision (e = 0)",
      "source": 5
+    },
+    {
+     "tex": "J_D=\\mu u_{rel},\\qquad J_R=e\\,\\mu u_{rel}",
+     "label": "Deformation and reformation impulses in a head-on collision",
+     "source": 2
     }
    ],
    "symbols": [],
@@ -799,11 +871,17 @@
      "pattern": "Ballistic pendulum: a bullet embeds in a suspended block and the rise is asked",
      "move": "Treat embedding as perfectly inelastic — momentum conservation gives the common velocity $v = mu/(M+m)$ — then use energy conservation for the swing, $h = v^2/2g$. Never use energy across the embedding.",
      "page": 12
+    },
+    {
+     "pattern": "Duration of collision and $e$ given; deformation impulse, total impulse and average force asked",
+     "move": "$J_D=\\mu u_{rel}$, $J_R=eJ_D$, total $J=J_D+J_R$; average force is $J$ divided by the duration, and post-collision speeds come from applying $J$ to each body.",
+     "page": 11
     }
    ],
    "remember": [
     "Perfectly inelastic ($e = 0$) loses all the KE available in the CM frame, not all the KE in the lab frame.",
-    "Against a very massive body (wall, floor), its velocity stays unchanged and its exact mass is not needed — the restitution equation alone gives the light body's final speed."
+    "Against a very massive body (wall, floor), its velocity stays unchanged and its exact mass is not needed — the restitution equation alone gives the light body's final speed.",
+    "$e$ for an ordinary collision lies between 0 and 1, and the energy lost is the fraction $(1-e^2)$ of the CM-frame kinetic energy — quoting it as a fraction of lab-frame energy overstates the loss whenever the CM moves."
    ],
    "subject": "Physics",
    "topic": "Head-On Collisions and Restitution",
@@ -874,6 +952,12 @@
     {
      "n": 2,
      "file": "16 IMPULSE AND COLLISIONS T25J1-min.pdf",
+     "page": 17,
+     "url": "/pdfpage/16%20IMPULSE%20AND%20COLLISIONS%20T25J1-min.pdf/17.png"
+    },
+    {
+     "n": 3,
+     "file": "16 IMPULSE AND COLLISIONS T25J1-min.pdf",
      "page": 18,
      "url": "/pdfpage/16%20IMPULSE%20AND%20COLLISIONS%20T25J1-min.pdf/18.png"
     }
@@ -887,7 +971,7 @@
     {
      "tex": "\\sin\\theta = \\frac{m_2}{m_1}",
      "label": "Maximum deviation angle of the striking particle in an elastic collision with a stationary lighter particle",
-     "source": 2
+     "source": 3
     }
    ],
    "symbols": [],
@@ -906,7 +990,7 @@
     },
     {
      "text": "For an elastic collision of a moving particle with a stationary lighter particle, the striking particle's deviation is bounded: working in the CM frame, its CM-frame velocity keeps its magnitude and only turns, and the resultant with the CM velocity is tangent to a circle in the limiting case, giving maximum deviation $\\sin\\theta = m_2/m_1$.",
-     "source": 2
+     "source": 3
     }
    ],
    "core": [
@@ -950,9 +1034,16 @@
      "$T$ parts: unchanged. $N$ parts: full head-on machinery"
     ]
    },
-   "patterns": [],
+   "patterns": [
+    {
+     "pattern": "Elastic collision of equal masses, one at rest; angle between outgoing velocities asked",
+     "move": "Normal components exchange and tangential components stay, which forces the two outgoing velocities to be perpendicular — read it off the components, not from energy alone.",
+     "page": 17
+    }
+   ],
    "remember": [
-    "Restitution, impulse and energy-loss formulas use only the components along the line of impact; tangential components never change."
+    "Restitution, impulse and energy-loss formulas use only the components along the line of impact; tangential components never change.",
+    "Perfectly inelastic oblique collision does not make the bodies move as one: only the normal components become equal, the tangential components remain different."
    ],
    "subject": "Physics",
    "topic": "Oblique Collisions",
@@ -1037,6 +1128,12 @@
      "file": "16 IMPULSE AND COLLISIONS T25J1-min.pdf",
      "page": 23,
      "url": "/pdfpage/16%20IMPULSE%20AND%20COLLISIONS%20T25J1-min.pdf/23.png"
+    },
+    {
+     "n": 5,
+     "file": "16 IMPULSE AND COLLISIONS T25J1-min.pdf",
+     "page": 25,
+     "url": "/pdfpage/16%20IMPULSE%20AND%20COLLISIONS%20T25J1-min.pdf/25.png"
     }
    ],
    "formulas": [],
@@ -1126,11 +1223,17 @@
      "pattern": "Identical blocks colliding elastically with each other and a wall, repeatedly",
      "move": "Equal masses exchange velocities in every elastic collision, as if they pass through each other — picture a train taking a U-turn at the wall: final separation is restored and both velocities are simply reversed.",
      "page": 23
+    },
+    {
+     "pattern": "Ball bouncing repeatedly; $e$ or rebound heights and times asked",
+     "move": "At each bounce $e$ is rebound speed over impact speed, so heights shrink by $e^2$ each time and flight times by $e$; sum the geometric series for total time or distance.",
+     "page": 25
     }
    ],
    "remember": [
     "For a string that jerks taut, $e$ is approach over separation — the reverse of a collision; swapping them is the planted trap.",
-    "In a constrained collision, do not write total momentum conservation — find the direction perpendicular to the third-party impulse and conserve momentum only there."
+    "In a constrained collision, do not write total momentum conservation — find the direction perpendicular to the third-party impulse and conserve momentum only there.",
+    "A third-party impulse does not destroy the restitution equation: $e$ still relates separation to approach along the line of impact — only total momentum conservation is lost."
    ],
    "subject": "Physics",
    "topic": "Constrained Collisions and Restitution for Strings",

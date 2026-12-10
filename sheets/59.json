@@ -112,7 +112,7 @@
    },
    {
     "tex": "\\vec{I} = \\frac{\\vec{E} \\times \\vec{B}}{\\mu_0}",
-    "label": "Poynting vector (notes write it as I)",
+    "label": "Poynting vector",
     "source": 7
    },
    {
@@ -194,6 +194,10 @@
    {
     "text": "The wave's energy is shared equally between its electric and magnetic parts, flows along $\\vec E \\times \\vec B$ as the Poynting vector, and carries momentum — which is why radiation exerts pressure on a surface.",
     "source": 6
+   },
+   {
+    "text": "One ratio organises the whole chapter: $E/B$ equals the wave speed — $c$ in free space, $c/n$ in a dielectric — and with it come equal electric and magnetic energies, intensity $I = uc$ and pressure $I/c$.",
+    "source": 13
    }
   ],
   "core": [
@@ -233,6 +237,14 @@
      "radiation exerts pressure"
     ],
     "page": 9
+   },
+   {
+    "text": "One ratio organises the whole chapter: $E/B$ equals the wave speed — $c$ in free space, $c/n$ in a dielectric — and with it come equal electric and magnetic energies, intensity $I = uc$ and pressure $I/c$.",
+    "marks": [
+     "One ratio organises the whole chapter",
+     "pressure $I/c$"
+    ],
+    "page": 22
    }
   ],
   "callout": {
@@ -295,7 +307,7 @@
      "core": 5,
      "formulas": 2,
      "patterns": 1,
-     "remember": 2
+     "remember": 4
     },
     "pyqCount": 135
    },
@@ -304,9 +316,9 @@
     "title": "E and B cross, in phase, moving at c",
     "counts": {
      "core": 5,
-     "formulas": 1,
+     "formulas": 2,
      "patterns": 2,
-     "remember": 2
+     "remember": 4
     },
     "pyqCount": 135
    },
@@ -314,10 +326,10 @@
     "name": "EM Waves in a Dielectric Medium",
     "title": "The wave slows, the frequency does not",
     "counts": {
-     "core": 6,
+     "core": 7,
      "formulas": 2,
      "patterns": 1,
-     "remember": 2
+     "remember": 4
     },
     "pyqCount": 135
    },
@@ -328,7 +340,7 @@
      "core": 5,
      "formulas": 4,
      "patterns": 2,
-     "remember": 2
+     "remember": 4
     },
     "pyqCount": 135
    },
@@ -337,9 +349,9 @@
     "title": "Light pushes — twice as hard on a mirror",
     "counts": {
      "core": 5,
-     "formulas": 2,
+     "formulas": 3,
      "patterns": 2,
-     "remember": 2
+     "remember": 3
     },
     "pyqCount": 135
    },
@@ -347,10 +359,10 @@
     "name": "The Electromagnetic Spectrum",
     "title": "One family, divided only by how waves are made and caught",
     "counts": {
-     "core": 3,
-     "formulas": 0,
-     "patterns": 0,
-     "remember": 1
+     "core": 6,
+     "formulas": 1,
+     "patterns": 1,
+     "remember": 3
     },
     "pyqCount": 21
    }
@@ -491,7 +503,9 @@
    ],
    "remember": [
     "The displacement current through the capacitor gap equals the conduction current in the wires — never treat the gap as breaking the current.",
-    "Maxwell's equations hold in every inertial frame; that is why the EM wave speed comes out $c$ for every observer."
+    "Maxwell's equations hold in every inertial frame; that is why the EM wave speed comes out $c$ for every observer.",
+    "The Amperian surface is your choice, the answer is not: conduction current through one mounting equals displacement current through another on the same loop.",
+    "Between capacitor plates $B$ grows linearly with radius inside the plates because only the enclosed fraction of displacement flux counts — the full conduction current is recovered only at the plate edge."
    ],
    "subject": "Physics",
    "topic": "Displacement Current and Maxwell's Equations",
@@ -1350,6 +1364,12 @@
      "file": "59 ELECTROMAGNETIC WAVES T24J1-min.pdf",
      "page": 14,
      "url": "/pdfpage/59%20ELECTROMAGNETIC%20WAVES%20T24J1-min.pdf/14.png"
+    },
+    {
+     "n": 6,
+     "file": "59 ELECTROMAGNETIC WAVES T24J1-min.pdf",
+     "page": 24,
+     "url": "/pdfpage/59%20ELECTROMAGNETIC%20WAVES%20T24J1-min.pdf/24.png"
     }
    ],
    "formulas": [
@@ -1357,6 +1377,11 @@
      "tex": "\\frac{E_m}{B_m} = \\frac{E}{B} = \\frac{\\omega}{k} = c = \\frac{1}{\\sqrt{\\mu_0 \\epsilon_0}}",
      "label": "Field ratio in a travelling wave",
      "source": 2
+    },
+    {
+     "tex": "\\vec B = \\frac{\\hat k \\times \\vec E}{c}, \\quad \\vec E = c\\,\\vec B \\times \\hat k",
+     "label": "Field of a travelling wave from the other field, k-hat along propagation",
+     "source": 6
     }
    ],
    "symbols": [],
@@ -1378,7 +1403,7 @@
      "source": 3
     },
     {
-     "text": "For a wave travelling in an arbitrary direction the notes give operator forms of Faraday's and Ampère's laws for solving directly for the unknown field, and the quick relation $\\vec{B} = \\frac{\\hat{k} \\times \\vec{E}}{c}$ where $\\hat{k}$ is the propagation direction. Even a stationary (standing) field pattern can be handled this way, as the worked example of a standing electric field shows.",
+     "text": "For a wave travelling in an arbitrary direction the operator forms of Faraday's and Ampère's laws for solving directly for the unknown field, and the quick relation $\\vec{B} = \\frac{\\hat{k} \\times \\vec{E}}{c}$ where $\\hat{k}$ is the propagation direction. Even a stationary (standing) field pattern can be handled this way, as the worked example of a standing electric field shows.",
      "source": 4
     }
    ],
@@ -1424,7 +1449,7 @@
      ]
     },
     {
-     "text": "For a wave travelling in an arbitrary direction the notes give operator forms of Faraday's and Ampère's laws for solving directly for the unknown field, and the quick relation $\\vec{B} = \\frac{\\hat{k} \\times \\vec{E}}{c}$ where $\\hat{k}$ is the propagation direction. Even a stationary (standing) field pattern can be handled this way, as the worked example of a standing electric field shows.",
+     "text": "For a wave travelling in an arbitrary direction the operator forms of Faraday's and Ampère's laws for solving directly for the unknown field, and the quick relation $\\vec{B} = \\frac{\\hat{k} \\times \\vec{E}}{c}$ where $\\hat{k}$ is the propagation direction. Even a stationary (standing) field pattern can be handled this way, as the worked example of a standing electric field shows.",
      "marks": [
       "solving directly for the unknown field",
       "standing electric field"
@@ -1447,7 +1472,9 @@
    ],
    "remember": [
     "$\\vec E$ and $\\vec B$ are in phase in a travelling wave — if one is a sine of $(kx - \\omega t)$, so is the other, with the same argument.",
-    "Direction first, magnitude second: get $\\hat{B}$ from $\\hat{c} \\times \\hat{E}$ (cyclic), then use $B_m = E_m/c$."
+    "Direction first, magnitude second: get $\\hat{B}$ from $\\hat{c} \\times \\hat{E}$ (cyclic), then use $B_m = E_m/c$.",
+    "A standing field pattern is the exception to the in-phase rule: its $E$ and $B$ carry different space-time factors, so never copy the travelling-wave phase onto it.",
+    "Radiation from an oscillating dipole is strongest perpendicular to the oscillation direction — orientation of the antenna decides where the energy goes."
    ],
    "subject": "Physics",
    "topic": "The Travelling Plane EM Wave",
@@ -2354,6 +2381,10 @@
     {
      "text": "With no loss, the intensity entering a dielectric must equal the intensity inside it, and since intensity is (energy density) $\\times$ (speed), the slower speed forces a larger energy density. Working this through gives the electric amplitude falling by $\\sqrt{n}$ on entry while the magnetic amplitude rises by $\\sqrt{n}$; if a fraction of the light is reflected first, multiply the incident intensity by the transmitted fraction before equating.",
      "source": 3
+    },
+    {
+     "text": "In a dielectric the field ratio follows the speed: $E/B = v = c/n$, and the energy is still split equally between electric and magnetic parts, exactly as in free space.",
+     "source": 3
     }
    ],
    "core": [
@@ -2411,6 +2442,14 @@
       "magnetic amplitude rises by $\\sqrt{n}$"
      ],
      "page": 22
+    },
+    {
+     "text": "In a dielectric the field ratio follows the speed: $E/B = v = c/n$, and the energy is still split equally between electric and magnetic parts, exactly as in free space.",
+     "marks": [
+      "field ratio follows the speed",
+      "still split equally"
+     ],
+     "page": 22
     }
    ],
    "callout": null,
@@ -2423,7 +2462,9 @@
    ],
    "remember": [
     "On refraction the frequency never changes — the wavelength does, because the speed drops to $c/n$.",
-    "Never use the static dielectric constant (80 for water) for light: $n = \\sqrt{K}$ needs $K$ at optical frequencies."
+    "Never use the static dielectric constant (80 for water) for light: $n = \\sqrt{K}$ needs $K$ at optical frequencies.",
+    "In a poorly conducting medium conduction and displacement current densities are a quarter-cycle out of phase; compare their amplitudes through $\\sigma/(\\epsilon\\epsilon_0\\omega)$, not their instantaneous values.",
+    "$n = \\sqrt{K}$ assumes a non-ferromagnetic medium ($\\mu_r \\approx 1$); with magnetic material the speed is $1/\\sqrt{\\mu\\epsilon}$ with both constants kept."
    ],
    "subject": "Physics",
    "topic": "EM Waves in a Dielectric Medium",
@@ -3298,7 +3339,7 @@
     },
     {
      "tex": "\\vec{I} = \\frac{\\vec{E} \\times \\vec{B}}{\\mu_0}",
-     "label": "Poynting vector (notes write it as I)",
+     "label": "Poynting vector",
      "source": 3
     },
     {
@@ -3332,7 +3373,7 @@
      "source": 1
     },
     {
-     "text": "In time $dt$ the wave advances $c\\,dt$, so all the energy in the slab of volume $A \\cdot c\\,dt$ crosses the area $A$: intensity, the energy crossing per unit time per unit area, is $I = uc$. The Poynting vector is the vector with this magnitude along the propagation direction, $\\vec{I} = \\frac{\\vec{E} \\times \\vec{B}}{\\mu_0}$ in the notes' notation.",
+     "text": "In time $dt$ the wave advances $c\\,dt$, so all the energy in the slab of volume $A \\cdot c\\,dt$ crosses the area $A$: intensity, the energy crossing per unit time per unit area, is $I = uc$. The Poynting vector is the vector with this magnitude along the propagation direction, $\\vec{I} = \\frac{\\vec{E} \\times \\vec{B}}{\\mu_0}$.",
      "source": 2
     },
     {
@@ -3358,7 +3399,7 @@
      "page": 9
     },
     {
-     "text": "In time $dt$ the wave advances $c\\,dt$, so all the energy in the slab of volume $A \\cdot c\\,dt$ crosses the area $A$: intensity, the energy crossing per unit time per unit area, is $I = uc$. The Poynting vector is the vector with this magnitude along the propagation direction, $\\vec{I} = \\frac{\\vec{E} \\times \\vec{B}}{\\mu_0}$ in the notes' notation.",
+     "text": "In time $dt$ the wave advances $c\\,dt$, so all the energy in the slab of volume $A \\cdot c\\,dt$ crosses the area $A$: intensity, the energy crossing per unit time per unit area, is $I = uc$. The Poynting vector is the vector with this magnitude along the propagation direction, $\\vec{I} = \\frac{\\vec{E} \\times \\vec{B}}{\\mu_0}$.",
      "marks": [
       "intensity, the energy crossing per unit time per unit area",
       "$I = uc$"
@@ -3413,7 +3454,9 @@
    ],
    "remember": [
     "An unspecified field of an EM wave means the rms field: $E_{rms} = E_m/\\sqrt{2}$ and $B_{rms} = B_m/\\sqrt{2}$.",
-    "Electric and magnetic energy densities are equal at every instant in a travelling wave — if a calculation gives different averages, it is wrong."
+    "Electric and magnetic energy densities are equal at every instant in a travelling wave — if a calculation gives different averages, it is wrong.",
+    "Poynting flux through a patch uses only the projected area perpendicular to the flow — a patch edge-on to $\\vec E \\times \\vec B$ passes no energy.",
+    "Energy reaches a resistor through the space around it, not down the wire's interior; the surface integral of the Poynting vector returns exactly $I^2R$."
    ],
    "subject": "Physics",
    "topic": "Energy, Poynting Vector and Intensity",
@@ -4284,6 +4327,11 @@
      "tex": "P_r = 2u \\cos^2\\theta = \\frac{2I}{c} \\cos^2\\theta, \\qquad \\sigma_s = 0",
      "label": "Radiation pressure, perfectly reflecting surface",
      "source": 3
+    },
+    {
+     "tex": "P_r = (1+\\eta)\\frac{I}{c}\\cos^2\\theta, \\quad \\sigma_s = (1-\\eta)\\frac{I}{c}\\cos\\theta\\sin\\theta",
+     "label": "Partly reflecting surface, reflectivity eta: pressure and shear stress",
+     "source": 3
     }
    ],
    "symbols": [
@@ -4397,7 +4445,8 @@
    ],
    "remember": [
     "Normal incidence: radiation pressure is I/c on a perfect absorber but 2I/c on a perfect reflector, and a reflector has zero shear stress.",
-    "For a hemisphere the radiation force is identical for perfect absorption and perfect reflection — a special case to remember, not re-derive."
+    "For a hemisphere the radiation force is identical for perfect absorption and perfect reflection — a special case to remember, not re-derive.",
+    "Partial reflection interpolates, it does not switch: pressure carries $(1+\\eta)$ and shear stress $(1-\\eta)$, so shear vanishes only at perfect reflection $\\eta = 1$."
    ],
    "subject": "Physics",
    "topic": "Radiation Pressure and Shear Stress",
@@ -5244,9 +5293,21 @@
      "file": "59 ELECTROMAGNETIC WAVES T24J1-min.pdf",
      "page": 21,
      "url": "/pdfpage/59%20ELECTROMAGNETIC%20WAVES%20T24J1-min.pdf/21.png"
+    },
+    {
+     "n": 4,
+     "file": "59 ELECTROMAGNETIC WAVES T24J1-min.pdf",
+     "page": 22,
+     "url": "/pdfpage/59%20ELECTROMAGNETIC%20WAVES%20T24J1-min.pdf/22.png"
     }
    ],
-   "formulas": [],
+   "formulas": [
+    {
+     "tex": "\\lambda_{visible} \\approx 400\\ \\text{nm (violet)} \\text{ to } 700\\ \\text{nm (red)}",
+     "label": "Visible band limits",
+     "source": 2
+    }
+   ],
    "symbols": [],
    "concepts": [
     {
@@ -5258,7 +5319,19 @@
      "source": 1
     },
     {
-     "text": "The notes devote a page each to the uses of the different bands and to how each band is produced and detected — the two organising ideas of the whole spectrum section, since production and detection are what separate the bands in the first place.",
+     "text": "The uses of the different bands, and how each band is produced and detected, are the two organising ideas of the whole spectrum section, since production and detection are what separate the bands in the first place.",
+     "source": 3
+    },
+    {
+     "text": "In order of increasing frequency the family runs radio, microwave, infrared, visible, ultraviolet, X-rays, gamma rays; visible light spans roughly $700$ nm (red) to $400$ nm (violet), a narrow slice of the whole range.",
+     "source": 2
+    },
+    {
+     "text": "Production fixes the band as much as wavelength does: radio from accelerating electrons in aerials, microwaves from klystron or magnetron valves, infrared from vibrating atoms and molecules, light and ultraviolet from electrons dropping between atomic levels, X-rays from inner-shell electrons, gamma rays from radioactive decay of the nucleus.",
+     "source": 4
+    },
+    {
+     "text": "Uses follow the band: radio for broadcasting, microwaves for cooking and satellite links, infrared for heaters, night vision and remote controls, ultraviolet in fluorescent lamps, X-rays for seeing inside the body, gamma rays for sterilising food and medical equipment.",
      "source": 3
     }
    ],
@@ -5279,18 +5352,50 @@
      "page": 3
     },
     {
-     "text": "The notes devote a page each to the uses of the different bands and to how each band is produced and detected — the two organising ideas of the whole spectrum section, since production and detection are what separate the bands in the first place.",
+     "text": "The uses of the different bands, and how each band is produced and detected, are the two organising ideas of the whole spectrum section, since production and detection are what separate the bands in the first place.",
      "marks": [
       "uses of the different bands",
       "production and detection are what separate the bands"
      ],
      "page": 21
+    },
+    {
+     "text": "In order of increasing frequency the family runs radio, microwave, infrared, visible, ultraviolet, X-rays, gamma rays; visible light spans roughly $700$ nm (red) to $400$ nm (violet), a narrow slice of the whole range.",
+     "marks": [
+      "increasing frequency the family runs",
+      "$700$ nm (red) to $400$ nm (violet)"
+     ],
+     "page": 20
+    },
+    {
+     "text": "Production fixes the band as much as wavelength does: radio from accelerating electrons in aerials, microwaves from klystron or magnetron valves, infrared from vibrating atoms and molecules, light and ultraviolet from electrons dropping between atomic levels, X-rays from inner-shell electrons, gamma rays from radioactive decay of the nucleus.",
+     "marks": [
+      "Production fixes the band",
+      "gamma rays from radioactive decay of the nucleus"
+     ],
+     "page": 22
+    },
+    {
+     "text": "Uses follow the band: radio for broadcasting, microwaves for cooking and satellite links, infrared for heaters, night vision and remote controls, ultraviolet in fluorescent lamps, X-rays for seeing inside the body, gamma rays for sterilising food and medical equipment.",
+     "marks": [
+      "Uses follow the band",
+      "gamma rays for sterilising"
+     ],
+     "page": 21
     }
    ],
    "callout": null,
-   "patterns": [],
+   "patterns": [
+    {
+     "pattern": "A wave of stated wavelength or use; band, production or detection asked",
+     "move": "Place the wavelength in the ordered spectrum first (radio > 0.1 m down to gamma < 10⁻³ nm), then read off how that band is produced and detected — boundaries are rough, so argue from production when near an edge.",
+     "page": 22
+    }
+   ],
    "remember": [
-    "The spectrum has no sharp divisions; bands are separated roughly by how the waves are produced or detected."
+    "The spectrum has no sharp divisions; bands are separated roughly by how the waves are produced or detected.",
+    "Frequency and wavelength run opposite ways along the spectrum: gamma rays are highest frequency and shortest wavelength, radio the reverse — never order bands by both at once.",
+    "Overlapping ranges are real: X-ray and gamma-ray wavelengths overlap, and the name then follows the source (inner-shell electrons versus nucleus), not the wavelength alone."
    ],
    "subject": "Physics",
    "topic": "The Electromagnetic Spectrum",

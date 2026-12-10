@@ -100,6 +100,12 @@
     "file": "45 GRAVITATION NOTES T24J1-min.pdf",
     "page": 43,
     "url": "/pdfpage/45%20GRAVITATION%20NOTES%20T24J1-min.pdf/43.png"
+   },
+   {
+    "n": 17,
+    "file": "45 GRAVITATION NOTES T24J1-min.pdf",
+    "page": 54,
+    "url": "/pdfpage/45%20GRAVITATION%20NOTES%20T24J1-min.pdf/54.png"
    }
   ],
   "formulas": [
@@ -184,6 +190,10 @@
    {
     "text": "Gravity is a central force, so in any orbit both angular momentum and mechanical energy are conserved. For an ellipse the energy depends only on the semi-major axis, $E = -\\frac{GMm}{2a}$ — orbits with the same major axis but different eccentricities carry the same total energy.",
     "source": 14
+   },
+   {
+    "text": "Gravitation has its own Gauss law with a sign change: the flux of $\\vec g$ through a closed surface is $-4\\pi G M_{in}$, negative because field lines point inwards towards mass. Field, potential, flux and shell results all mirror electrostatics with mass in the role of charge.",
+    "source": 17
    }
   ],
   "core": [
@@ -226,6 +236,14 @@
      "depends only on the semi-major axis"
     ],
     "page": 36
+   },
+   {
+    "text": "Gravitation has its own Gauss law with a sign change: the flux of $\\vec g$ through a closed surface is $-4\\pi G M_{in}$, negative because field lines point inwards towards mass. Field, potential, flux and shell results all mirror electrostatics with mass in the role of charge.",
+    "marks": [
+     "sign change",
+     "point inwards towards mass"
+    ],
+    "page": 54
    }
   ],
   "callout": {
@@ -290,8 +308,8 @@
     "counts": {
      "core": 6,
      "formulas": 2,
-     "patterns": 2,
-     "remember": 2
+     "patterns": 3,
+     "remember": 4
     },
     "pyqCount": 67
    },
@@ -299,10 +317,10 @@
     "name": "Gravitational Field and Potential: Shells and Solid Spheres",
     "title": "Field is force per unit mass; potential turns energy questions into subtraction",
     "counts": {
-     "core": 6,
-     "formulas": 2,
+     "core": 7,
+     "formulas": 4,
      "patterns": 1,
-     "remember": 2
+     "remember": 4
     },
     "pyqCount": 25
    },
@@ -311,9 +329,9 @@
     "title": "g falls twice as fast going up as going down — and rotation trims it at the equator",
     "counts": {
      "core": 5,
-     "formulas": 2,
+     "formulas": 3,
      "patterns": 2,
-     "remember": 2
+     "remember": 4
     },
     "pyqCount": 57
    },
@@ -321,10 +339,10 @@
     "name": "Circular Orbits, Satellites and Orbital Energy",
     "title": "One force balance generates the speed, the period and the energy of every circular orbit",
     "counts": {
-     "core": 5,
+     "core": 6,
      "formulas": 2,
-     "patterns": 1,
-     "remember": 2
+     "patterns": 2,
+     "remember": 4
     },
     "pyqCount": 62
    },
@@ -333,9 +351,9 @@
     "title": "Reach zero total energy and you never come back — whatever direction you were launched",
     "counts": {
      "core": 6,
-     "formulas": 1,
+     "formulas": 2,
      "patterns": 1,
-     "remember": 2
+     "remember": 4
     },
     "pyqCount": 62
    },
@@ -343,10 +361,10 @@
     "name": "Elliptical Orbits and Kepler's Laws",
     "title": "Two conserved quantities — angular momentum and energy — run every elliptical orbit",
     "counts": {
-     "core": 6,
-     "formulas": 1,
+     "core": 7,
+     "formulas": 2,
      "patterns": 2,
-     "remember": 2
+     "remember": 4
     },
     "pyqCount": 67
    },
@@ -355,11 +373,11 @@
     "title": "When both bodies move, replace the pair by one body with the reduced mass",
     "counts": {
      "core": 5,
-     "formulas": 2,
+     "formulas": 3,
      "patterns": 1,
-     "remember": 2
+     "remember": 4
     },
-    "pyqCount": 0
+    "pyqCount": 67
    }
   ]
  },
@@ -514,11 +532,18 @@
      "pattern": "Force between a point mass and an extended body such as a rod",
      "move": "Slice the body into elements, write $dF$ for one element, use symmetry to kill the perpendicular components, and integrate the surviving component over the body.",
      "page": 2
+    },
+    {
+     "pattern": "Work needed to separate a system of masses to infinity, or to assemble it from infinity",
+     "move": "External work (slowly, no kinetic energy change) is the change in interaction energy: separating to infinity costs $-U_{initial}$, assembling from infinity releases the same amount — the negative sign of $U$ is the whole calculation.",
+     "page": 5
     }
    ],
    "remember": [
     "In a system's potential energy, count each pairwise interaction only once.",
-    "The force between two bodies does not change because a third body is nearby — superposition lets you add pairwise forces as vectors."
+    "The force between two bodies does not change because a third body is nearby — superposition lets you add pairwise forces as vectors.",
+    "Interaction energy is negative for a bound system with zero taken at infinity: separating the masses needs positive external work $+Gm_1m_2/r$, and gravity does negative work during the separation.",
+    "Treating two spheres as point masses at their centres works only while they stay outside each other — once one enters the other, the shell results, not the point-mass formula, take over."
    ],
    "subject": "Physics",
    "topic": "Newton's Universal Law and Interaction Energy of a System",
@@ -967,11 +992,17 @@
     {
      "n": 5,
      "file": "45 GRAVITATION NOTES T24J1-min.pdf",
+     "page": 11,
+     "url": "/pdfpage/45%20GRAVITATION%20NOTES%20T24J1-min.pdf/11.png"
+    },
+    {
+     "n": 6,
+     "file": "45 GRAVITATION NOTES T24J1-min.pdf",
      "page": 13,
      "url": "/pdfpage/45%20GRAVITATION%20NOTES%20T24J1-min.pdf/13.png"
     },
     {
-     "n": 6,
+     "n": 7,
      "file": "45 GRAVITATION NOTES T24J1-min.pdf",
      "page": 14,
      "url": "/pdfpage/45%20GRAVITATION%20NOTES%20T24J1-min.pdf/14.png"
@@ -986,6 +1017,16 @@
     {
      "tex": "\\vec{g} = -\\frac{GMr}{R^3}\\,\\hat{r} = -\\frac{4\\pi G\\rho}{3}\\,\\vec{r}",
      "label": "Field inside a uniform solid sphere (r < R)",
+     "source": 6
+    },
+    {
+     "tex": "V(r) = -\\frac{GM}{2R}\\left(3 - \\frac{r^2}{R^2}\\right)\\ (r<R), \\qquad V_{centre} = -\\frac{3GM}{2R}",
+     "label": "Potential inside a uniform solid sphere",
+     "source": 7
+    },
+    {
+     "tex": "g = \\frac{2G\\lambda}{r}, \\qquad V = 2G\\lambda\\ln\\frac{r_0}{r}",
+     "label": "Field and potential of an infinite line mass, zero potential at r = r_0",
      "source": 5
     }
    ],
@@ -993,6 +1034,26 @@
     {
      "symbol": "\\rho",
      "meaning": "density of the sphere"
+    },
+    {
+     "symbol": "M",
+     "meaning": "total mass"
+    },
+    {
+     "symbol": "R",
+     "meaning": "sphere radius"
+    },
+    {
+     "symbol": "r",
+     "meaning": "distance from centre"
+    },
+    {
+     "symbol": "\\lambda",
+     "meaning": "mass per unit length"
+    },
+    {
+     "symbol": "r_0",
+     "meaning": "reference distance where V = 0"
     }
    ],
    "concepts": [
@@ -1014,11 +1075,15 @@
     },
     {
      "text": "Shell theorems run the whole chapter: outside, a shell or solid sphere acts as a point mass at its centre; inside a shell the field is zero but the potential stays constant at $-GM/R$; inside a solid sphere only the mass within your radius counts, so $g \\propto r$.",
-     "source": 5
+     "source": 6
     },
     {
      "text": "A solid sphere can be pictured as nested thin shells: for an outside point every shell acts as a central point mass, and for an inside point the shells outside your radius contribute nothing while the inner sphere acts from the centre. That one picture produces both the field and the potential plots for the solid sphere, inside and out.",
-     "source": 6
+     "source": 7
+    },
+    {
+     "text": "On a ring's axis the field and potential behave oppositely at the centre: $V = -GM/a$ there (every element is the same distance $a$ away) while $g = 0$ by symmetry, and $|g|$ grows to its maximum at $x = a/\\sqrt{2}$ before fading like a point mass far away.",
+     "source": 4
     }
    ],
    "core": [
@@ -1085,6 +1150,14 @@
        "page": 14
       }
      ]
+    },
+    {
+     "text": "On a ring's axis the field and potential behave oppositely at the centre: $V = -GM/a$ there (every element is the same distance $a$ away) while $g = 0$ by symmetry, and $|g|$ grows to its maximum at $x = a/\\sqrt{2}$ before fading like a point mass far away.",
+     "marks": [
+      "behave oppositely at the centre",
+      "maximum at $x = a/\\sqrt{2}$"
+     ],
+     "page": 9
     }
    ],
    "callout": null,
@@ -1097,7 +1170,9 @@
    ],
    "remember": [
     "Inside a shell the field is zero, but the potential is not: it is constant at $-GM/R$ everywhere inside.",
-    "Potential is a scalar and field is its negative gradient — when an integration looks ugly for $\\vec{g}$, find $V$ first and differentiate."
+    "Potential is a scalar and field is its negative gradient — when an integration looks ugly for $\\vec{g}$, find $V$ first and differentiate.",
+    "For an infinite line mass the potential is logarithmic, so zero potential cannot be placed at infinity — choose a finite reference distance $r_0$ and keep it in the answer.",
+    "Inside a solid sphere $|g|$ is largest at the surface but $V$ is most negative at the centre, $-3GM/2R$ — field and potential do not peak at the same place."
    ],
    "subject": "Physics",
    "topic": "Gravitational Field and Potential: Shells and Solid Spheres",
@@ -1290,9 +1365,27 @@
      "tex": "g' = g\\left(1 + \\frac{h}{R}\\right)^{-2} \\approx g\\left(1 - \\frac{2h}{R}\\right)",
      "label": "g at height h — exact form, then binomial form valid only for h << R",
      "source": 1
+    },
+    {
+     "tex": "g_{\\text{eff}} = g - \\omega^2 R\\cos^2\\lambda",
+     "label": "Effective gravity at latitude lambda, radial part",
+     "source": 1
     }
    ],
-   "symbols": [],
+   "symbols": [
+    {
+     "symbol": "\\omega",
+     "meaning": "Earth's angular speed"
+    },
+    {
+     "symbol": "R",
+     "meaning": "Earth's radius"
+    },
+    {
+     "symbol": "\\lambda",
+     "meaning": "latitude"
+    }
+   ],
    "concepts": [
     {
      "text": "At a height $h$ the exact result is $g' = g\\left(1 + \\frac{h}{R}\\right)^{-2} = \\frac{gR^2}{(R+h)^2}$; only when $h \\ll R$ may you expand it binomially to $g' \\approx g\\left(1 - \\frac{2h}{R}\\right)$. The approximation is a small-height tool, not a formula.",
@@ -1389,7 +1482,9 @@
    ],
    "remember": [
     "Use $g(1 - 2h/R)$ only when $h \\ll R$; otherwise use the exact $gR^2/(R+h)^2$. For small distances g falls twice as fast with height as with depth.",
-    "The depth formula $g(1 - h/R)$ assumes uniform density — the notes flag that real Earth does not satisfy this."
+    "The depth formula $g(1 - h/R)$ assumes uniform density — the notes flag that real Earth does not satisfy this.",
+    "Effective gravity is not exactly towards Earth's centre except at the poles and equator: rotation adds a tangential component too, tiny for Earth but the reason a plumb line is not exactly radial at mid-latitudes.",
+    "The 84.6-minute tunnel period needs uniform density and a frictionless tunnel; it is independent of the chord and of the amplitude, but it is not a property of the real, layered Earth."
    ],
    "subject": "Physics",
    "topic": "Variation of g: Height, Depth, Latitude and the Earth Tunnel",
@@ -1774,6 +1869,12 @@
      "file": "45 GRAVITATION NOTES T24J1-min.pdf",
      "page": 22,
      "url": "/pdfpage/45%20GRAVITATION%20NOTES%20T24J1-min.pdf/22.png"
+    },
+    {
+     "n": 5,
+     "file": "45 GRAVITATION NOTES T24J1-min.pdf",
+     "page": 23,
+     "url": "/pdfpage/45%20GRAVITATION%20NOTES%20T24J1-min.pdf/23.png"
     }
    ],
    "formulas": [
@@ -1809,6 +1910,10 @@
     {
      "text": "Two satellites in different orbits keep meeting: the time between successive overhead passes or collinear configurations is set by the relative angular speed — $|\\omega - \\omega_e|$ when both go the same way (prograde), $\\omega + \\omega_e$ when opposed (retrograde). Work in the rotating frame and count the relative angle that must be swept.",
      "source": 2
+    },
+    {
+     "text": "A satellite spiralling in under weak drag speeds up as it falls: drag removes total energy, the orbit radius shrinks, and $v_o = \\sqrt{GM/r}$ grows — the kinetic energy rises even though a resistive force is acting, because potential energy falls twice as fast.",
+     "source": 5
     }
    ],
    "core": [
@@ -1867,6 +1972,14 @@
        "page": 19
       }
      ]
+    },
+    {
+     "text": "A satellite spiralling in under weak drag speeds up as it falls: drag removes total energy, the orbit radius shrinks, and $v_o = \\sqrt{GM/r}$ grows — the kinetic energy rises even though a resistive force is acting, because potential energy falls twice as fast.",
+     "marks": [
+      "speeds up as it falls",
+      "potential energy falls twice as fast"
+     ],
+     "page": 23
     }
    ],
    "callout": null,
@@ -1875,11 +1988,18 @@
      "pattern": "Time between successive overhead passes, or two satellites becoming collinear again",
      "move": "Work in Earth's rotating frame with relative angular speed $|\\omega - \\omega_e|$ (prograde) or $\\omega + \\omega_e$ (retrograde); for collinearity the relative angle to sweep is only $\\pi$, not $2\\pi$.",
      "page": 19
+    },
+    {
+     "pattern": "Compare two circular orbits: speeds, periods, energies, angular momenta",
+     "move": "Read every quantity off the radius: $v \\propto r^{-1/2}$, $T \\propto r^{3/2}$, $E = -GMm/2r$ (higher orbit, less negative energy), $L = m\\sqrt{GMr}$ (higher orbit, more angular momentum despite moving slower).",
+     "page": 22
     }
    ],
    "remember": [
     "Orbit radius is measured from the centre: r = R + h. For the geostationary orbit, subtract Earth's radius from 42,164 km to get the altitude, about 36,000 km.",
-    "A bound circular orbit always has $E = -K = U/2$ — if your energy comes out positive, the body is not in a closed orbit."
+    "A bound circular orbit always has $E = -K = U/2$ — if your energy comes out positive, the body is not in a closed orbit.",
+    "Orbital speed and period do not depend on the satellite's own mass — it cancels in $mv_o^2/r = GMm/r^2$; only the central mass and the orbit radius matter.",
+    "A geostationary orbit is not just any 24-hour orbit: it must also be circular, equatorial and prograde, or the satellite will wander north-south or east-west instead of staying fixed."
    ],
    "subject": "Physics",
    "topic": "Circular Orbits, Satellites and Orbital Energy",
@@ -2292,6 +2412,12 @@
     {
      "n": 4,
      "file": "45 GRAVITATION NOTES T24J1-min.pdf",
+     "page": 31,
+     "url": "/pdfpage/45%20GRAVITATION%20NOTES%20T24J1-min.pdf/31.png"
+    },
+    {
+     "n": 5,
+     "file": "45 GRAVITATION NOTES T24J1-min.pdf",
      "page": 32,
      "url": "/pdfpage/45%20GRAVITATION%20NOTES%20T24J1-min.pdf/32.png"
     }
@@ -2301,9 +2427,23 @@
      "tex": "v_e = \\sqrt{\\frac{2GM}{r}} = \\sqrt{2}\\,v_o",
      "label": "Escape velocity from distance r (11.2 km/s from Earth's surface)",
      "source": 1
+    },
+    {
+     "tex": "U_{\\text{shell}} = -\\frac{GM^2}{2R}, \\qquad U_{\\text{solid sphere}} = -\\frac{3GM^2}{5R}",
+     "label": "Gravitational self-energies of a shell and a uniform solid sphere",
+     "source": 4
     }
    ],
-   "symbols": [],
+   "symbols": [
+    {
+     "symbol": "M",
+     "meaning": "total mass"
+    },
+    {
+     "symbol": "R",
+     "meaning": "radius"
+    }
+   ],
    "concepts": [
     {
      "text": "Escape velocity is the minimum launch speed that takes a projectile to infinity, found from energy conservation in the limiting case where it arrives at infinity with zero speed: $\\frac{1}{2}mv_e^2 - \\frac{GMm}{r} = 0$, giving $v_e = \\sqrt{2GM/r} = \\sqrt{2}\\,v_o$ — $11.2$ km/s from Earth's surface.",
@@ -2408,7 +2548,9 @@
    ],
    "remember": [
     "Escape velocity does not depend on the angle of launching — anything launched above the horizon faster than $v_e$ escapes.",
-    "Self-energy of a point mass is taken as zero in practice: it is infinite but constant, so it cancels from energy balances as long as the mass is never split."
+    "Self-energy of a point mass is taken as zero in practice: it is infinite but constant, so it cancels from energy balances as long as the mass is never split.",
+    "Escape speed depends on where you start: $v_e = \\sqrt{2GM/r}$ falls with $r$, and from a circular orbit the extra tangential speed needed is only $(\\sqrt{2}-1)v_o$, not a fresh $v_e$.",
+    "Self-energies are negative (gravity assembles the body for free): expanding a shell needs positive external work, and a contracting shell releases kinetic energy equal to the fall in self-energy."
    ],
    "subject": "Physics",
    "topic": "Escape Velocity, Projectile Trajectories and Self-Energy",
@@ -2821,23 +2963,29 @@
     {
      "n": 4,
      "file": "45 GRAVITATION NOTES T24J1-min.pdf",
+     "page": 37,
+     "url": "/pdfpage/45%20GRAVITATION%20NOTES%20T24J1-min.pdf/37.png"
+    },
+    {
+     "n": 5,
+     "file": "45 GRAVITATION NOTES T24J1-min.pdf",
      "page": 40,
      "url": "/pdfpage/45%20GRAVITATION%20NOTES%20T24J1-min.pdf/40.png"
     },
     {
-     "n": 5,
+     "n": 6,
      "file": "45 GRAVITATION NOTES T24J1-min.pdf",
      "page": 41,
      "url": "/pdfpage/45%20GRAVITATION%20NOTES%20T24J1-min.pdf/41.png"
     },
     {
-     "n": 6,
+     "n": 7,
      "file": "45 GRAVITATION NOTES T24J1-min.pdf",
      "page": 42,
      "url": "/pdfpage/45%20GRAVITATION%20NOTES%20T24J1-min.pdf/42.png"
     },
     {
-     "n": 7,
+     "n": 8,
      "file": "45 GRAVITATION NOTES T24J1-min.pdf",
      "page": 43,
      "url": "/pdfpage/45%20GRAVITATION%20NOTES%20T24J1-min.pdf/43.png"
@@ -2847,10 +2995,28 @@
     {
      "tex": "T^2 = \\frac{4\\pi^2 a^3}{GM}",
      "label": "Kepler's third law — a is the semi-major axis",
-     "source": 6
+     "source": 7
+    },
+    {
+     "tex": "E = -\\frac{GMm}{2a}, \\qquad \\frac{v_p}{v_A} = \\frac{1+e}{1-e}",
+     "label": "Energy of an elliptical orbit and perihelion-to-aphelion speed ratio",
+     "source": 3
     }
    ],
-   "symbols": [],
+   "symbols": [
+    {
+     "symbol": "a",
+     "meaning": "semi-major axis"
+    },
+    {
+     "symbol": "e",
+     "meaning": "eccentricity"
+    },
+    {
+     "symbol": "v_p,v_A",
+     "meaning": "speeds at perihelion and aphelion"
+    }
+   ],
    "concepts": [
     {
      "text": "An elliptical orbit is fixed by its geometry: semi-major axis $a$, eccentricity $e$, perihelion distance $a(1-e)$ and aphelion distance $a(1+e)$, with the central mass at one focus. The notes set out this geometry — including the ascending and descending nodes where an inclined orbit crosses the reference plane — before doing any physics with it.",
@@ -2866,15 +3032,19 @@
     },
     {
      "text": "Kepler's first law states the shape: all planets move in elliptical orbits with the Sun at one of the foci. The notes' general strategy for any central force is to start from the two conservation laws, eliminate one variable between them, and reduce the motion to a one-dimensional problem in $r$ with an effective potential $U_{eff} = U(r) + \\frac{L^2}{2mr^2}$.",
-     "source": 4
-    },
-    {
-     "text": "Kepler's second law — the line joining planet to Sun sweeps equal areas in equal times — is angular momentum conservation in disguise: the areal velocity is $\\frac{dA}{dt} = \\frac{L}{2m}$, constant because $L$ is constant for any central force, gravity or not.",
      "source": 5
     },
     {
-     "text": "Kepler's third law follows from the second: the area of the ellipse is $\\pi a b$, dividing by the constant areal velocity gives the period, and $T^2 = \\frac{4\\pi^2 a^3}{GM}$ — the square of the period is proportional to the cube of the semi-major axis, for circles and ellipses alike.",
+     "text": "Kepler's second law — the line joining planet to Sun sweeps equal areas in equal times — is angular momentum conservation in disguise: the areal velocity is $\\frac{dA}{dt} = \\frac{L}{2m}$, constant because $L$ is constant for any central force, gravity or not.",
      "source": 6
+    },
+    {
+     "text": "Kepler's third law follows from the second: the area of the ellipse is $\\pi a b$, dividing by the constant areal velocity gives the period, and $T^2 = \\frac{4\\pi^2 a^3}{GM}$ — the square of the period is proportional to the cube of the semi-major axis, for circles and ellipses alike.",
+     "source": 7
+    },
+    {
+     "text": "Launching at exactly the circular speed $v_o$ does not guarantee a circular orbit: unless the launch is perpendicular to the radius, the launch point is the end of the minor axis of an ellipse with the same energy and semi-major axis ($r = a$ there, speed $\\sqrt{GM/a}$) — direction decides the shape, speed alone decides the energy.",
+     "source": 4
     }
    ],
    "core": [
@@ -2941,6 +3111,14 @@
       "cube of the semi-major axis"
      ],
      "page": 42
+    },
+    {
+     "text": "Launching at exactly the circular speed $v_o$ does not guarantee a circular orbit: unless the launch is perpendicular to the radius, the launch point is the end of the minor axis of an ellipse with the same energy and semi-major axis ($r = a$ there, speed $\\sqrt{GM/a}$) — direction decides the shape, speed alone decides the energy.",
+     "marks": [
+      "does not guarantee a circular orbit",
+      "direction decides the shape"
+     ],
+     "page": 37
     }
    ],
    "callout": null,
@@ -2958,7 +3136,9 @@
    ],
    "remember": [
     "In Kepler's third law, $a$ is the semi-major axis — for an ellipse use $a$, not the perihelion or aphelion distance.",
-    "Orbits with the same semi-major axis have the same total energy, whatever their eccentricity."
+    "Orbits with the same semi-major axis have the same total energy, whatever their eccentricity.",
+    "Angular momentum conservation is $mvr\\sin\\theta$ in general; the simple $mv_pr_p = mv_Ar_A$ works at perihelion and aphelion only because velocity is perpendicular to the radius exactly there.",
+    "Same speed at the same distance means same energy and same semi-major axis, whatever the launch direction — but eccentricity, perihelion and aphelion all change with direction."
    ],
    "subject": "Physics",
    "topic": "Elliptical Orbits and Kepler's Laws",
@@ -3427,12 +3607,21 @@
      "tex": "\\mu = \\frac{m_1m_2}{m_1 + m_2}",
      "label": "Reduced mass of a two-body system",
      "source": 3
+    },
+    {
+     "tex": "\\oint \\vec{g}\\cdot d\\vec{S} = -4\\pi G M_{in}",
+     "label": "Gauss's law for gravitation",
+     "source": 6
     }
    ],
    "symbols": [
     {
      "symbol": "\\mu",
      "meaning": "reduced mass"
+    },
+    {
+     "symbol": "M_{in}",
+     "meaning": "mass enclosed by the closed surface"
     }
    ],
    "concepts": [
@@ -3528,7 +3717,9 @@
    ],
    "remember": [
     "For binary stars the Kepler formula takes the total mass $m_1 + m_2$ — using one star's mass alone is the standard error.",
-    "$L_1$, $L_2$, $L_3$ are unstable; only $L_4$ and $L_5$ can hold objects stably, and only for a large mass ratio."
+    "$L_1$, $L_2$, $L_3$ are unstable; only $L_4$ and $L_5$ can hold objects stably, and only for a large mass ratio.",
+    "The reduced mass $\\mu = m_1m_2/(m_1+m_2)$ is always smaller than either mass, and only when one mass dominates does $\\mu$ approach the smaller mass and the fixed-centre picture become accurate.",
+    "Lagrange points exist only in the rotating frame of the two bodies: in an inertial frame a body at $L_4$ is orbiting, not resting, and $L_1, L_2, L_3$ need active correction because they are unstable."
    ],
    "subject": "Physics",
    "topic": "Binary Stars, Reduced Mass, Orbit Stability and Lagrange Points",
@@ -3538,8 +3729,411 @@
    "cached": false,
    "isTopicSheet": true,
    "chapterFile": "45 GRAVITATION NOTES T24J1-min.pdf",
-   "bankTopic": null,
-   "pyqs": []
+   "bankTopic": "Kepler's Law and Universal Law of Gravitation",
+   "pyqs": [
+    {
+     "qid": "mnrjy1a9",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qjznto",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6qvbxtx",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6t9xt3e",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6t9xwsf",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6ulv9b8",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e4iu4s",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9fnurp1",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "maw573ey",
+     "exam": "jee-advanced",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lse61sz2",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsflq7rh",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lsamy2vh",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv0vxkbr",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv3vefj4",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv5gse0c",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldsamjxf",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldsnu25e",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldtyi5sp",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldwrgknp",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgyftz9l",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lh252xti",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "lgny675b",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l54v1rrr",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l55jw5xz",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l568yvnp",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l56ued56",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5bbgmzz",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6dy2uti",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krqd0iy8",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krumgywu",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ks18gqcx",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktmpo7e1",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kudxe3ke",
+     "exam": "jee-advanced",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "7JnEoGPaIoBFxShumE1klri98sn",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "7SlPrQN46cTFTLyekk1kmlvpws3",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "doA9Yy306JJCrcWKTC1kmkrmejs",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "gsljhrfY7zIYTCsx3S1kltj103i",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "ikQPxx5wpz4uPOxaba1klrholsa",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "sxZy0kS8uRzbdMJOWj1kltjgndt",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "tRpFJfRFsTl5EOSBbL1klrwwvqy",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "uB8v7xxObniWZRhlP31kmhonmay",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "4I8WG8eRN0d7ejkTUzjgy2xukfrnbi36",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "mYzxw4TiukOxKfgLep7k9k2k5i769zr",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "BLvNqZnVNi2UZOuJmedUr",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "IjovubYYBDXwSEvtJk3rsa0w2w9jwzj35e6",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "Pgj6jvM2w18KjZxPjfiml",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "Zm8A4R0DDaWZNwNrzM1kjbbhwu1",
+     "exam": "jee-advanced",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "aXBMAIzVxhLTr7gzAc3rsa0w2w9jx7j2kaz",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "fymKG3IhXIFlVqb7wfnK1",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "QIkfT9oveO52Y6u2byKfH",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "eyOAI1M2PavCgFN5",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "mKP2Enm75ee61Rtm",
+     "exam": "jee-advanced",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "ny8ocbFf8QMDPlOwFsttQ",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "GQPgMDHwzwQuFX8qhdxQY",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "D1B7JPA4oRHdibvJyjLN7",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "dpTC7VlO8TZX66eCroaTp",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "zCvl7ZsbAfY7A1zIAZ1klmj6kx1",
+     "exam": "jee-advanced",
+     "year": 2015,
+     "type": "integer"
+    },
+    {
+     "qid": "ahlnTnaPo4XNBFY8",
+     "exam": "jee-main",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "UcUDj0rqluNkvjkl",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "integer"
+    },
+    {
+     "qid": "1lg1xcdig",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "mguomlxo",
+     "exam": "jee-advanced",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "HX17M0EaT8QqzrLp",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "ZcBvISXpJculBaNl",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "fKNFrQLaoB5ALOA8",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "KtUWn2cwiqkCwKsv",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "R4pcXzy0527zrAzT",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "6qCaJGywpVm4aQ1h",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
   }
  }
 }

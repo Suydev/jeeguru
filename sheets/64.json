@@ -56,11 +56,17 @@
    {
     "n": 9,
     "file": "64 POLARIZATION NOTES T24J1-min.pdf",
+    "page": 12,
+    "url": "/pdfpage/64%20POLARIZATION%20NOTES%20T24J1-min.pdf/12.png"
+   },
+   {
+    "n": 10,
+    "file": "64 POLARIZATION NOTES T24J1-min.pdf",
     "page": 13,
     "url": "/pdfpage/64%20POLARIZATION%20NOTES%20T24J1-min.pdf/13.png"
    },
    {
-    "n": 10,
+    "n": 11,
     "file": "64 POLARIZATION NOTES T24J1-min.pdf",
     "page": 14,
     "url": "/pdfpage/64%20POLARIZATION%20NOTES%20T24J1-min.pdf/14.png"
@@ -105,7 +111,7 @@
    {
     "tex": "I_{\\perp}' = I_{\\perp}\\,\\frac{\\sin^2(\\theta_1 - \\theta_2)}{\\sin^2(\\theta_1 + \\theta_2)}",
     "label": "Fresnel equation (optional) — reflected intensity, E perpendicular to plane of incidence",
-    "source": 9
+    "source": 10
    }
   ],
   "symbols": [
@@ -169,7 +175,11 @@
    },
    {
     "text": "Superposing two mutually perpendicular polarized waves gives elliptically polarized light in general; with equal amplitudes and a phase difference of $\\pi/2$ the $\\vec{E}$ tip traces a circle — circularly polarized light. A birefringent quarter-wave plate supplies exactly this phase shift, converting plane polarized light to circular and back.",
-    "source": 10
+    "source": 11
+   },
+   {
+    "text": "Real polarizers leak a little of the blocked component, so crossed sheets never give perfect extinction and the degree of polarization from any real stack stays below 1.",
+    "source": 9
    }
   ],
   "core": [
@@ -228,6 +238,14 @@
      "phase difference of $\\pi/2$"
     ],
     "page": 14
+   },
+   {
+    "text": "Real polarizers leak a little of the blocked component, so crossed sheets never give perfect extinction and the degree of polarization from any real stack stays below 1.",
+    "marks": [
+     "Real polarizers leak",
+     "stays below 1"
+    ],
+    "page": 12
    }
   ],
   "callout": {
@@ -270,7 +288,8 @@
    "With crossed first and last polarizers, the middle sheet's second angle is $90^\\circ - \\theta$, so the product is $\\cos^2\\theta\\,\\sin^2\\theta$, not $\\cos^4\\theta$.",
    "At Brewster's angle only the reflected beam is completely polarized; the refracted beam is only slightly polarized.",
    "Partially polarized light never goes dark through a rotating analyzer — $I_{\\min} > 0$; full extinction means the light was fully plane polarized.",
-   "The O-ray obeys the ordinary laws of refraction; the E-ray does not — and along the optic axis the two merge into one ray with one speed."
+   "The O-ray obeys the ordinary laws of refraction; the E-ray does not — and along the optic axis the two merge into one ray with one speed.",
+   "Brewster's law and the critical angle both use the relative index of the pair of media, not the absolute index of one side."
   ],
   "subject": "Physics",
   "topic": "Polarization of Light",
@@ -285,8 +304,8 @@
     "counts": {
      "core": 4,
      "formulas": 0,
-     "patterns": 0,
-     "remember": 2
+     "patterns": 1,
+     "remember": 4
     },
     "pyqCount": 27
    },
@@ -294,10 +313,10 @@
     "name": "Polarizers, Analyzers and Malus's Law",
     "title": "First sheet halves, every later sheet applies Malus",
     "counts": {
-     "core": 5,
+     "core": 6,
      "formulas": 3,
      "patterns": 2,
-     "remember": 2
+     "remember": 4
     },
     "pyqCount": 27
    },
@@ -305,10 +324,10 @@
     "name": "Polarization by Reflection, Scattering and Double Refraction",
     "title": "Brewster's angle, the blue sky, and two rays in calcite",
     "counts": {
-     "core": 6,
+     "core": 7,
      "formulas": 2,
-     "patterns": 0,
-     "remember": 2
+     "patterns": 1,
+     "remember": 4
     },
     "pyqCount": 27
    },
@@ -316,10 +335,10 @@
     "name": "Partial Polarization, Degree of Polarization and Prism Stacks",
     "title": "How polarized is it? η measures the polarized share",
     "counts": {
-     "core": 5,
+     "core": 6,
      "formulas": 3,
-     "patterns": 3,
-     "remember": 2
+     "patterns": 4,
+     "remember": 4
     },
     "pyqCount": 27
    },
@@ -328,9 +347,9 @@
     "title": "Two perpendicular oscillations, a phase apart, trace an ellipse",
     "counts": {
      "core": 3,
-     "formulas": 0,
-     "patterns": 0,
-     "remember": 2
+     "formulas": 1,
+     "patterns": 1,
+     "remember": 4
     },
     "pyqCount": 27
    }
@@ -440,10 +459,18 @@
      "Partially polarized light: intensity varies but never reaches zero — some light always passes"
     ]
    },
-   "patterns": [],
+   "patterns": [
+    {
+     "pattern": "Unknown beam through a rotating polaroid: unpolarized, plane, or partially polarized?",
+     "move": "Read the extremes: constant intensity means unpolarized, variation down to zero twice per turn means plane polarized, and variation that never reaches zero means partially polarized.",
+     "page": 6
+    }
+   ],
    "remember": [
     "Polarization is defined by $\\vec{E}$ alone, never by $\\vec{B}$ — $\\vec{B}$ is fixed once $\\vec{E}$ and the propagation direction are known.",
-    "Partially polarized light never goes dark through a rotating analyzer — $I_{min} > 0$; full extinction means the light was fully plane polarized."
+    "Partially polarized light never goes dark through a rotating analyzer — $I_{min} > 0$; full extinction means the light was fully plane polarized.",
+    "Plane of vibration contains $\\vec{E}$; plane of polarization is perpendicular to it and contains $\\vec{B}$ — the two names are swapped relative to first instinct, so state which you mean.",
+    "Unpolarized does not mean $\\vec{E}$ is absent or fixed at $45^\\circ$; its direction is random in the transverse plane and changes with time."
    ],
    "subject": "Physics",
    "topic": "Polarized and Unpolarized Light",
@@ -701,6 +728,10 @@
     {
      "text": "The same selective absorption is what 3D glasses use: the two sides transmit waves of different polarizations, so the two eyes are fed two slightly different images, giving depth perception by parallax just as in ordinary binocular vision.",
      "source": 4
+    },
+    {
+     "text": "Crossed sheets extinguish the beam completely only for ideal sheets and fully polarized input: at $\\phi = 90^\\circ$ Malus gives zero, and the transmitted intensity vanishes twice in every full turn of the analyzer, at the two crossed positions.",
+     "source": 4
     }
    ],
    "core": [
@@ -745,6 +776,14 @@
       "depth perception by parallax"
      ],
      "page": 6
+    },
+    {
+     "text": "Crossed sheets extinguish the beam completely only for ideal sheets and fully polarized input: at $\\phi = 90^\\circ$ Malus gives zero, and the transmitted intensity vanishes twice in every full turn of the analyzer, at the two crossed positions.",
+     "marks": [
+      "vanishes twice in every full turn",
+      "two crossed positions"
+     ],
+     "page": 6
     }
    ],
    "callout": null,
@@ -762,7 +801,9 @@
    ],
    "remember": [
     "Never apply Malus's law to unpolarized light: the first polaroid passes $I_u/2$ whatever its angle — Malus starts only from the second sheet.",
-    "With crossed first and last polarizers, the middle sheet's second angle is $90^\\circ - \\theta$, so the product is $\\cos^2\\theta\\,\\sin^2\\theta$, not $\\cos^4\\theta$."
+    "With crossed first and last polarizers, the middle sheet's second angle is $90^\\circ - \\theta$, so the product is $\\cos^2\\theta\\,\\sin^2\\theta$, not $\\cos^4\\theta$.",
+    "Malus's $\\phi$ is the angle between transmission axes — which, after the first sheet, is also the angle between $\\vec{E}$ and the analyzer axis; measuring it from the propagation direction is meaningless.",
+    "Inserting a middle sheet between crossed polarizers lets light through: each step rotates the polarization partway, so three sheets can transmit where two cannot."
    ],
    "subject": "Physics",
    "topic": "Polarizers, Analyzers and Malus's Law",
@@ -1021,6 +1062,10 @@
     {
      "text": "A Nicol prism turns birefringence into a polarizer: two calcite crystals are cemented with Canada balsam ($\\mu = 1.523$), which is rarer than calcite for the O-ray, so at the cement layer (incidence about $69^\\circ$ in the notes' prism) the O-ray suffers total internal reflection and is removed, while for the E-ray the balsam is slightly denser and the ray passes through. The emergent light is plane polarized, and the same prism works as an analyzer.",
      "source": 5
+    },
+    {
+     "text": "The Nicol prism works only inside a window of incidence at the balsam layer: the O-ray must strike it above its critical angle (about $69^\\circ$ in the standard prism) while the E-ray, seeing the balsam as slightly denser, cannot totally reflect at all. Outside that window the prism leaks the wrong component or blocks both.",
+     "source": 5
     }
    ],
    "core": [
@@ -1089,13 +1134,29 @@
        "page": 10
       }
      ]
+    },
+    {
+     "text": "The Nicol prism works only inside a window of incidence at the balsam layer: the O-ray must strike it above its critical angle (about $69^\\circ$ in the standard prism) while the E-ray, seeing the balsam as slightly denser, cannot totally reflect at all. Outside that window the prism leaks the wrong component or blocks both.",
+     "marks": [
+      "only inside a window of incidence",
+      "cannot totally reflect at all"
+     ],
+     "page": 10
     }
    ],
    "callout": null,
-   "patterns": [],
+   "patterns": [
+    {
+     "pattern": "Brewster incidence given, find the refraction angle or the index of the second medium",
+     "move": "Use perpendicularity first: $\\theta_B + r = 90^\\circ$, then Snell's law or $\\tan\\theta_B = \\mu_2/\\mu_1$ with the relative index of the pair.",
+     "page": 6
+    }
+   ],
    "remember": [
     "At Brewster's angle only the reflected beam is completely polarized; the refracted beam is only slightly polarized.",
-    "The O-ray obeys the ordinary laws of refraction; the E-ray does not — and along the optic axis the two merge into one ray with one speed."
+    "The O-ray obeys the ordinary laws of refraction; the E-ray does not — and along the optic axis the two merge into one ray with one speed.",
+    "Brewster's law uses the relative index: $\\tan\\theta_B = \\mu_2/\\mu_1$, not always $\\mu$ — that short form assumes incidence from air.",
+    "Scattered light is fully polarized only at $90^\\circ$ to the incident direction; at other scattering angles it is only partially polarized."
    ],
    "subject": "Physics",
    "topic": "Polarization by Reflection, Scattering and Double Refraction",
@@ -1292,6 +1353,12 @@
     {
      "n": 3,
      "file": "64 POLARIZATION NOTES T24J1-min.pdf",
+     "page": 12,
+     "url": "/pdfpage/64%20POLARIZATION%20NOTES%20T24J1-min.pdf/12.png"
+    },
+    {
+     "n": 4,
+     "file": "64 POLARIZATION NOTES T24J1-min.pdf",
      "page": 13,
      "url": "/pdfpage/64%20POLARIZATION%20NOTES%20T24J1-min.pdf/13.png"
     }
@@ -1310,7 +1377,7 @@
     {
      "tex": "I_{\\perp}' = I_{\\perp}\\,\\frac{\\sin^2(\\theta_1 - \\theta_2)}{\\sin^2(\\theta_1 + \\theta_2)}",
      "label": "Fresnel equation (optional) — reflected intensity, E perpendicular to plane of incidence",
-     "source": 3
+     "source": 4
     }
    ],
    "symbols": [
@@ -1354,6 +1421,10 @@
     },
     {
      "text": "For completeness the notes quote, as optional, the Fresnel equations for how reflected and transmitted intensities split between the component with $\\vec{E}$ perpendicular to the plane of incidence and the component in it — the quantitative reason reflection polarizes at all angles, completely at Brewster's.",
+     "source": 4
+    },
+    {
+     "text": "Real polarizers leak: if the transmissivities for the two perpendicular components are $\\tau_\\parallel$ and $\\tau_\\perp$ (ideal: 1 and 0), parallel and crossed pairs transmit different combinations of them, and the ratio of crossed to parallel transmission measures the leak. Even a small leak caps the degree of polarization a stack can produce below 1.",
      "source": 3
     }
    ],
@@ -1397,6 +1468,14 @@
       "quantitative reason reflection polarizes"
      ],
      "page": 13
+    },
+    {
+     "text": "Real polarizers leak: if the transmissivities for the two perpendicular components are $\\tau_\\parallel$ and $\\tau_\\perp$ (ideal: 1 and 0), parallel and crossed pairs transmit different combinations of them, and the ratio of crossed to parallel transmission measures the leak. Even a small leak caps the degree of polarization a stack can produce below 1.",
+     "marks": [
+      "Real polarizers leak",
+      "caps the degree of polarization"
+     ],
+     "page": 12
     }
    ],
    "callout": null,
@@ -1415,11 +1494,18 @@
      "pattern": "Plane polarized light falls on a polarizer rotating at angular velocity ω; find the energy passing per revolution, given the incident flux Φ₀",
      "move": "Instantaneous transmission is $I_0\\cos^2\\theta$, whose average over a revolution is $I_0/2$; energy $= \\frac{\\Phi_0}{2}\\cdot\\frac{2\\pi}{\\omega} = \\frac{\\Phi_0\\pi}{\\omega}$",
      "page": 11
+    },
+    {
+     "pattern": "Non-ideal prisms: parallel and crossed transmission given, find the leak and the resulting degree of polarization",
+     "move": "Write the transmitted intensity for parallel axes and for crossed axes in terms of the two component transmissivities, take their ratio to solve for the leak, then feed it into $\\eta = (I_{max}-I_{min})/(I_{max}+I_{min})$.",
+     "page": 12
     }
    ],
    "remember": [
     "$\\eta = 0$ is natural light and $\\eta = 1$ is fully plane polarized — a measured $I_{min} > 0$ always means $\\eta < 1$.",
-    "In a prism or polaroid stack, halve only once, at the first element; Malus's law does all the rest."
+    "In a prism or polaroid stack, halve only once, at the first element; Malus's law does all the rest.",
+    "$\\eta$ is defined from the extreme intensities over a full rotation; a single reading at one angle cannot give it without knowing where the extremes sit.",
+    "A rotating analyzer passes the same average energy, $I_0/2$, for plane polarized and unpolarized light — only the variation within the turn tells them apart."
    ],
    "subject": "Physics",
    "topic": "Partial Polarization, Degree of Polarization and Prism Stacks",
@@ -1614,7 +1700,13 @@
      "url": "/pdfpage/64%20POLARIZATION%20NOTES%20T24J1-min.pdf/15.png"
     }
    ],
-   "formulas": [],
+   "formulas": [
+    {
+     "tex": "t = \\frac{\\lambda}{4\\,|\\mu_o - \\mu_e|}",
+     "label": "Quarter-wave plate thickness (phase shift pi/2 between components)",
+     "source": 2
+    }
+   ],
    "symbols": [],
    "concepts": [
     {
@@ -1665,10 +1757,18 @@
     }
    ],
    "callout": null,
-   "patterns": [],
+   "patterns": [
+    {
+     "pattern": "Plane polarized light into a quarter-wave plate: when does circular light come out?",
+     "move": "Resolve $\\vec{E}$ along the plate's two axes; equal components need the incident polarization at $45^\\circ$ to those axes, and the plate thickness must add a $\\pi/2$ phase difference — miss either and the output is elliptical.",
+     "page": 15
+    }
+   ],
    "remember": [
     "Circular polarization needs both conditions together: equal perpendicular amplitudes AND a phase difference of $\\pi/2$; either one alone gives an ellipse.",
-    "A quarter-wave plate converts plane → circular and circular → plane; it does not create polarization from unpolarized light."
+    "A quarter-wave plate converts plane → circular and circular → plane; it does not create polarization from unpolarized light.",
+    "Right versus left circular is judged looking into the oncoming wave; reverse your viewpoint and the labels swap, so state the convention with the answer.",
+    "Phase difference $0$ or $\\pi$ between perpendicular components is not elliptical at all — it collapses to plane polarized light along a diagonal."
    ],
    "subject": "Physics",
    "topic": "Circular and Elliptical Polarization",

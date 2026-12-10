@@ -80,6 +80,12 @@
    {
     "n": 13,
     "file": "56 ELECTROMAGNETIC INDUCTION NOTES T24J1-min.pdf",
+    "page": 20,
+    "url": "/pdfpage/56%20ELECTROMAGNETIC%20INDUCTION%20NOTES%20T24J1-min.pdf/20.png"
+   },
+   {
+    "n": 14,
+    "file": "56 ELECTROMAGNETIC INDUCTION NOTES T24J1-min.pdf",
     "page": 23,
     "url": "/pdfpage/56%20ELECTROMAGNETIC%20INDUCTION%20NOTES%20T24J1-min.pdf/23.png"
    }
@@ -133,7 +139,7 @@
    {
     "tex": "B_{p}=\\frac{B_{avg}}{2}",
     "label": "Betatron condition: field at the orbit is half the average field inside it",
-    "source": 13
+    "source": 14
    }
   ],
   "symbols": [
@@ -210,6 +216,10 @@
    {
     "text": "A changing $\\vec{B}$ creates a real, non-conservative electric field $\\vec{E}^{*}$ in space, with or without a conductor. In such fields Kirchhoff's law survives only loop-wise, $\\sum iR = \\varepsilon_{loop}$; branch-wise EMF and even potential difference may be unknowable without symmetry.",
     "source": 12
+   },
+   {
+    "text": "In a time-varying field the safe objects are whole loops: EMF, current and $iR$ drops are loop quantities, a voltmeter reads the $iR$ of its own branch, and eddy currents are the same loop law acting inside bulk metal.",
+    "source": 13
    }
   ],
   "core": [
@@ -258,6 +268,14 @@
      "only loop-wise"
     ],
     "page": 19
+   },
+   {
+    "text": "In a time-varying field the safe objects are whole loops: EMF, current and $iR$ drops are loop quantities, a voltmeter reads the $iR$ of its own branch, and eddy currents are the same loop law acting inside bulk metal.",
+    "marks": [
+     "safe objects are whole loops",
+     "inside bulk metal"
+    ],
+    "page": 20
    }
   ],
   "callout": {
@@ -318,10 +336,10 @@
     "name": "Magnetic Flux, Faraday's Law and Lenz's Law",
     "title": "EMF appears whenever flux changes — and always fights the change",
     "counts": {
-     "core": 6,
+     "core": 7,
      "formulas": 3,
-     "patterns": 3,
-     "remember": 2
+     "patterns": 4,
+     "remember": 3
     },
     "pyqCount": 54
    },
@@ -329,10 +347,10 @@
     "name": "Motional EMF",
     "title": "Charges in a moving wire feel v × B — integrate it along the wire",
     "counts": {
-     "core": 7,
+     "core": 8,
      "formulas": 4,
      "patterns": 2,
-     "remember": 2
+     "remember": 4
     },
     "pyqCount": 49
    },
@@ -340,10 +358,10 @@
     "name": "The Induced Electric Field",
     "title": "A changing B manufactures a real, non-conservative E field in empty space",
     "counts": {
-     "core": 4,
-     "formulas": 2,
+     "core": 5,
+     "formulas": 3,
      "patterns": 1,
-     "remember": 1
+     "remember": 3
     },
     "pyqCount": 54
    },
@@ -351,10 +369,10 @@
     "name": "Circuits in Time-Varying Fields: Kirchhoff's Laws and the Voltmeter",
     "title": "In a changing field, only whole loops have an EMF — and a voltmeter reads iR",
     "counts": {
-     "core": 3,
+     "core": 4,
      "formulas": 1,
      "patterns": 1,
-     "remember": 1
+     "remember": 3
     },
     "pyqCount": 54
    },
@@ -364,8 +382,8 @@
     "counts": {
      "core": 5,
      "formulas": 1,
-     "patterns": 1,
-     "remember": 2
+     "patterns": 3,
+     "remember": 4
     },
     "pyqCount": 49
    }
@@ -482,6 +500,10 @@
     {
      "text": "Lenz's law: the induced current is directed so that the magnetic field it produces opposes the change in flux that induced it — the induced EMF opposes the cause of its production. Cross-check with pole formation: an approaching north pole makes the near face of the loop a north pole (repelled), a receding one makes it a south pole (attracted). Lenz's law is energy conservation — an anti-Lenz law would let magnetic energy and kinetic energy grow together from nothing.",
      "source": 6
+    },
+    {
+     "text": "Flux has no sign until you choose one: the sense of traversal fixes the area normal by the right-hand thumb rule, and reversing the traversal flips the sign of both $\\phi$ and $\\varepsilon$ while the physical current stays the same.",
+     "source": 2
     }
    ],
    "core": [
@@ -545,6 +567,14 @@
        "page": 7
       }
      ]
+    },
+    {
+     "text": "Flux has no sign until you choose one: the sense of traversal fixes the area normal by the right-hand thumb rule, and reversing the traversal flips the sign of both $\\phi$ and $\\varepsilon$ while the physical current stays the same.",
+     "marks": [
+      "Flux has no sign until you choose one",
+      "physical current stays the same"
+     ],
+     "page": 2
     }
    ],
    "callout": {
@@ -570,11 +600,17 @@
      "pattern": "Coil connected to a ballistic galvanometer, flipped or rotated in a field; charge through it asked",
      "move": "Skip the time details: q = Δφ_linkage/R. A 180° flip reverses the normal, so Δφ = 2NBA and q = 2NBA/R.",
      "page": 7
+    },
+    {
+     "pattern": "Loop near a long wire is rotated about a line in its plane; new flux asked",
+     "move": "Count field lines through the projected loop: a 90° rotation about an in-plane line makes the loop equivalent to a coplanar loop of the same inward extent, and the flux comes out half the original in the standard geometry.",
+     "page": 3
     }
    ],
    "remember": [
     "Lenz's law: the induced current opposes the change in flux, not the flux itself — cross-check with pole formation (approaching magnet is repelled, receding one attracted).",
-    "Charge flown depends only on the total flux change, never on how fast it happens; a 180° flip changes flux by 2NBA, not zero."
+    "Charge flown depends only on the total flux change, never on how fast it happens; a 180° flip changes flux by 2NBA, not zero.",
+    "EMF needs no closed circuit — an open coil still has $\\varepsilon = -N\\,d\\phi/dt$; only the current and the charge flown need a resistance to flow through."
    ],
    "subject": "Physics",
    "topic": "Magnetic Flux, Faraday's Law and Lenz's Law",
@@ -1029,6 +1065,10 @@
     {
      "text": "In rail systems a slider pulled by a constant force couples mechanics to the circuit: $F - IlB = ma$ together with $I = Blv/R$. The velocity saturates — the terminal velocity comes from plain force balance, $F = IlB$. Multiplying through by $v$ shows the energy bookkeeping: power developed by the external agent equals the rate of heat dissipation plus the rate of increase of kinetic energy (plus any rate of energy storage when a capacitor or inductor replaces the resistor).",
      "source": 4
+    },
+    {
+     "text": "A slider pulled by a constant force with a capacitor in the rail circuit behaves oppositely to the pure-resistor case: the current settles to the constant $I_\\infty = FBCl/(m + B^2l^2C)$ and the slider then moves with constant acceleration $a = F/(m + B^2l^2C)$, because the growing capacitor voltage absorbs the growing motional EMF.",
+     "source": 5
     }
    ],
    "core": [
@@ -1101,6 +1141,14 @@
        "page": 11
       }
      ]
+    },
+    {
+     "text": "A slider pulled by a constant force with a capacitor in the rail circuit behaves oppositely to the pure-resistor case: the current settles to the constant $I_\\infty = FBCl/(m + B^2l^2C)$ and the slider then moves with constant acceleration $a = F/(m + B^2l^2C)$, because the growing capacitor voltage absorbs the growing motional EMF.",
+     "marks": [
+      "current settles to the constant",
+      "constant acceleration"
+     ],
+     "page": 12
     }
    ],
    "callout": {
@@ -1126,7 +1174,9 @@
    ],
    "remember": [
     "A rotating rod is not Blv: velocity grows along the rod, so integrate to get ½Bωl².",
-    "In (v × B) · dl, components of v or B parallel to the rod give zero — drop them before calculating."
+    "In (v × B) · dl, components of v or B parallel to the rod give zero — drop them before calculating.",
+    "Shape is irrelevant only in pure translation in a uniform field, where $\\vec l$ joining the ends is all that matters; once the wire rotates, where each element sits decides its speed.",
+    "With a capacitor in the rail circuit there is no terminal velocity — current becomes constant and acceleration stays constant, unlike the resistor slider that saturates."
    ],
    "subject": "Physics",
    "topic": "Motional EMF",
@@ -1469,6 +1519,11 @@
      "tex": "E^{*}=\\frac{\\dot{B}R^{2}}{2r}\\quad (r>R)",
      "label": "Induced electric field outside the cylindrical region",
      "source": 2
+    },
+    {
+     "tex": "\\varepsilon = \\frac{1}{2}\\dot B R^2\\theta",
+     "label": "EMF along a path outside the field region, theta = angle subtended at the centre",
+     "source": 3
     }
    ],
    "symbols": [
@@ -1497,6 +1552,10 @@
     {
      "text": "Outside the field region $\\vec E^{*}$ has the $1/r$ form of a conservative field, so its integral vanishes along loops that do not wind around the centre; only a path that goes around the centre picks up EMF, $\\dot B$ times the total sector area — counting multiple turns with their signs if the path winds more than once.",
      "source": 2
+    },
+    {
+     "text": "Outside the changing-field cylinder the induced field depends only on the angle a path subtends at the centre: EMF along an outside curve is $\\frac{1}{2}\\dot B R^2\\theta$, with $\\theta$ counting extra full turns with their signs.",
+     "source": 3
     }
    ],
    "core": [
@@ -1548,6 +1607,14 @@
        "page": 17
       }
      ]
+    },
+    {
+     "text": "Outside the changing-field cylinder the induced field depends only on the angle a path subtends at the centre: EMF along an outside curve is $\\frac{1}{2}\\dot B R^2\\theta$, with $\\theta$ counting extra full turns with their signs.",
+     "marks": [
+      "depends only on the angle",
+      "counting extra full turns"
+     ],
+     "page": 18
     }
    ],
    "callout": {
@@ -1567,7 +1634,9 @@
     }
    ],
    "remember": [
-    "E* is non-conservative: its closed-loop integral is the EMF, not zero — that is exactly what distinguishes it from an electrostatic field."
+    "E* is non-conservative: its closed-loop integral is the EMF, not zero — that is exactly what distinguishes it from an electrostatic field.",
+    "$E^*$ is largest at the periphery $r = R$, where the inside law $\\dot B r/2$ and outside law $\\dot B R^2/2r$ meet; it is zero at the centre and along every radial line.",
+    "A loop outside the field region that does not wind around the centre gets zero EMF, however strong $E^*$ is on its path — winding, not field strength, decides."
    ],
    "subject": "Physics",
    "topic": "The Induced Electric Field",
@@ -1922,6 +1991,12 @@
      "file": "56 ELECTROMAGNETIC INDUCTION NOTES T24J1-min.pdf",
      "page": 20,
      "url": "/pdfpage/56%20ELECTROMAGNETIC%20INDUCTION%20NOTES%20T24J1-min.pdf/20.png"
+    },
+    {
+     "n": 3,
+     "file": "56 ELECTROMAGNETIC INDUCTION NOTES T24J1-min.pdf",
+     "page": 21,
+     "url": "/pdfpage/56%20ELECTROMAGNETIC%20INDUCTION%20NOTES%20T24J1-min.pdf/21.png"
     }
    ],
    "formulas": [
@@ -1949,6 +2024,10 @@
     {
      "text": "A moving-coil voltmeter measures the current through its own coil, so in a time-varying field its reading is simply $iR$ for its branch — not the potential difference between the points it touches, because the wires connecting it carry their own induced EMF. The common belief that a voltmeter measures potential difference is false in time-varying fields.",
      "source": 2
+    },
+    {
+     "text": "Move the voltmeter's connecting wires and the reading moves with them: shifting the voltmeter branch changes the flux through the loop it forms, so the same two points can give a different, even sign-reversed, reading.",
+     "source": 3
     }
    ],
    "core": [
@@ -1983,6 +2062,14 @@
        "page": 20
       }
      ]
+    },
+    {
+     "text": "Move the voltmeter's connecting wires and the reading moves with them: shifting the voltmeter branch changes the flux through the loop it forms, so the same two points can give a different, even sign-reversed, reading.",
+     "marks": [
+      "Move the voltmeter's connecting wires",
+      "even sign-reversed, reading"
+     ],
+     "page": 21
     }
    ],
    "callout": {
@@ -2001,7 +2088,9 @@
     }
    ],
    "remember": [
-    "In time-varying fields a voltmeter reads iR, not potential difference — the three quantities iR, iR ± ε and ε must never be confused."
+    "In time-varying fields a voltmeter reads iR, not potential difference — the three quantities iR, iR ± ε and ε must never be confused.",
+    "For an ideal voltmeter $i \\to 0$ and $R \\to \\infty$, but the product $iR$ — the reading — stays finite; never set the reading to zero just because the current is.",
+    "Branch potential difference exists only when symmetry fixes each branch's share of EMF; shift the loop off-centre and currents stay solvable loop-wise while branch voltages do not."
    ],
    "subject": "Physics",
    "topic": "Circuits in Time-Varying Fields: Kirchhoff's Laws and the Voltmeter",
@@ -2362,6 +2451,12 @@
      "file": "56 ELECTROMAGNETIC INDUCTION NOTES T24J1-min.pdf",
      "page": 25,
      "url": "/pdfpage/56%20ELECTROMAGNETIC%20INDUCTION%20NOTES%20T24J1-min.pdf/25.png"
+    },
+    {
+     "n": 4,
+     "file": "56 ELECTROMAGNETIC INDUCTION NOTES T24J1-min.pdf",
+     "page": 26,
+     "url": "/pdfpage/56%20ELECTROMAGNETIC%20INDUCTION%20NOTES%20T24J1-min.pdf/26.png"
     }
    ],
    "formulas": [
@@ -2465,11 +2560,23 @@
      "pattern": "Betatron: orbit radius or final electron energy asked",
      "move": "Impose the betatron condition B_p = B_avg/2 to fix the orbit radius from the field profile; then total energy = (charge × EMF per revolution) × number of revolutions.",
      "page": 25
+    },
+    {
+     "pattern": "Metal disc or rod moving/oscillating near a magnet; braking or damping asked",
+     "move": "Eddy currents form in the bulk metal and, by Lenz's law, their field opposes the motion: kinetic energy leaves as i²R heat, so the disc brakes and the rod's oscillation dies.",
+     "page": 25
+    },
+    {
+     "pattern": "Core material choice to cut eddy-current heating",
+     "move": "Laminate the core so the insulating layers cut the eddy paths; the loss falls because the current loops are broken, not because the material stops conducting.",
+     "page": 26
     }
    ],
    "remember": [
     "Laminations fight eddy currents by cutting their paths, not by changing the core material's conductivity.",
-    "The betatron's orbit stays at one radius only while B_p = B_avg/2 holds — that single condition does both the bending and the accelerating bookkeeping."
+    "The betatron's orbit stays at one radius only while B_p = B_avg/2 holds — that single condition does both the bending and the accelerating bookkeeping.",
+    "Eddy braking and eddy heating are the same effect read two ways: the Lenz torque that brakes the disc is paid for exactly by the $i^2R$ heat in the metal.",
+    "Betatron energies are relativistic: total energy, rest energy $511$ keV and momentum form a triangle, and only when the energy is far above $511$ keV may all of it be called kinetic."
    ],
    "subject": "Physics",
    "topic": "The Betatron and Eddy Currents",

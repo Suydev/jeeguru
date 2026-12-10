@@ -175,6 +175,10 @@
    {
     "text": "In an accelerating or rotating vessel, work in the vessel frame with pseudo-gravity: the free surface tilts so that $\\tan\\theta = a/g$, isobars stay parallel to it, and buoyancy gains an extra term along the acceleration. Under steady rotation the surface becomes the paraboloid $y = \\omega^2 x^2/2g$.",
     "source": 14
+   },
+   {
+    "text": "Gauge pressure is the working pressure of hydrostatics: atmospheric pressure acts on both sides of walls and gates and cancels in net force and torque, so $F_R=P_cA$ and buoyancy are computed with gauge pressures unless a vacuum or trapped gas makes the offset real.",
+    "source": 8
    }
   ],
   "core": [
@@ -233,6 +237,14 @@
      "$\\tan\\theta = a/g$"
     ],
     "page": 28
+   },
+   {
+    "text": "Gauge pressure is the working pressure of hydrostatics: atmospheric pressure acts on both sides of walls and gates and cancels in net force and torque, so $F_R=P_cA$ and buoyancy are computed with gauge pressures unless a vacuum or trapped gas makes the offset real.",
+    "marks": [
+     "Gauge pressure is the working pressure",
+     "cancels in net force and torque"
+    ],
+    "page": 11
    }
   ],
   "callout": {
@@ -271,7 +283,7 @@
     "page": 20
    },
    {
-    "pattern": "Work done in slowly pulling a submerged body out of water (Pathfinder sphere of water's own density resting on the bottom)",
+    "pattern": "Work done in slowly pulling a submerged body out of water (sphere of water's own density resting on the bottom)",
     "move": "Use the hollow method: while fully submerged a density-matched sphere costs no work; once it emerges, work = gain in the sphere's potential energy minus the potential energy lost by surface water scraped to fill the hollow, giving $W = mgr$.",
     "page": 23
    }
@@ -294,10 +306,10 @@
     "name": "Pressure and Pascal's Law",
     "title": "Pressure is a scalar — the collisions push equally in every direction",
     "counts": {
-     "core": 5,
-     "formulas": 1,
+     "core": 6,
+     "formulas": 2,
      "patterns": 1,
-     "remember": 2
+     "remember": 3
     },
     "pyqCount": 50
    },
@@ -305,10 +317,10 @@
     "name": "Pressure Variation, Barometers and Manometers",
     "title": "Pressure is constant horizontally and grows linearly with depth",
     "counts": {
-     "core": 5,
+     "core": 6,
      "formulas": 3,
-     "patterns": 1,
-     "remember": 3
+     "patterns": 2,
+     "remember": 4
     },
     "pyqCount": 50
    },
@@ -316,12 +328,12 @@
     "name": "Hydrostatic Force on Submerged Surfaces",
     "title": "Force from the centroid pressure — torque from the centre of pressure",
     "counts": {
-     "core": 5,
+     "core": 6,
      "formulas": 2,
      "patterns": 2,
-     "remember": 2
+     "remember": 3
     },
-    "pyqCount": 0
+    "pyqCount": 50
    },
    {
     "name": "Archimedes' Principle and Floating Bodies",
@@ -329,8 +341,8 @@
     "counts": {
      "core": 6,
      "formulas": 1,
-     "patterns": 1,
-     "remember": 3
+     "patterns": 2,
+     "remember": 4
     },
     "pyqCount": 50
    },
@@ -339,9 +351,9 @@
     "title": "Count the hollow: level changes, work, and when a floating body tips over",
     "counts": {
      "core": 6,
-     "formulas": 0,
-     "patterns": 2,
-     "remember": 2
+     "formulas": 2,
+     "patterns": 4,
+     "remember": 3
     },
     "pyqCount": 50
    },
@@ -349,12 +361,12 @@
     "name": "Fluids in Accelerated and Rotating Vessels",
     "title": "Replace gravity by effective gravity — the surface, isobars and buoyancy follow",
     "counts": {
-     "core": 7,
+     "core": 9,
      "formulas": 3,
      "patterns": 2,
-     "remember": 2
+     "remember": 3
     },
-    "pyqCount": 0
+    "pyqCount": 50
    }
   ]
  },
@@ -386,6 +398,12 @@
     {
      "n": 4,
      "file": "22 FLUID STATICS T25J1-min.pdf",
+     "page": 4,
+     "url": "/pdfpage/22%20FLUID%20STATICS%20T25J1-min.pdf/4.png"
+    },
+    {
+     "n": 5,
+     "file": "22 FLUID STATICS T25J1-min.pdf",
      "page": 5,
      "url": "/pdfpage/22%20FLUID%20STATICS%20T25J1-min.pdf/5.png"
     }
@@ -395,6 +413,11 @@
      "tex": "P = \\frac{dF}{dA}",
      "label": "Pressure at a point — normal force per unit area",
      "source": 2
+    },
+    {
+     "tex": "\\gamma=\\rho g,\\qquad h=\\frac{p}{\\gamma}",
+     "label": "Specific weight and pressure head",
+     "source": 4
     }
    ],
    "symbols": [],
@@ -418,6 +441,10 @@
     {
      "text": "Pascal's law is also valid in accelerated vessels, because the acceleration can always be accommodated as pseudo-gravity in the vessel frame — the same trick that runs the whole second half of this chapter.",
      "source": 3
+    },
+    {
+     "text": "Specific weight $\\gamma=\\rho g$ is weight per unit volume, and it is the combination that appears in every hydrostatic formula: $p=P_0+\\gamma h$, manometer readings $\\gamma h$, buoyancy $\\gamma V$. Quoting a pressure as a head of liquid, $h=p/\\gamma$, is the same statement in length units.",
+     "source": 4
     }
    ],
    "core": [
@@ -476,6 +503,14 @@
       "pseudo-gravity"
      ],
      "page": 3
+    },
+    {
+     "text": "Specific weight $\\gamma=\\rho g$ is weight per unit volume, and it is the combination that appears in every hydrostatic formula: $p=P_0+\\gamma h$, manometer readings $\\gamma h$, buoyancy $\\gamma V$. Quoting a pressure as a head of liquid, $h=p/\\gamma$, is the same statement in length units.",
+     "marks": [
+      "Specific weight $\\gamma=\\rho g$",
+      "head of liquid"
+     ],
+     "page": 4
     }
    ],
    "callout": null,
@@ -488,7 +523,8 @@
    ],
    "remember": [
     "Pressure is not a vector: the collision force on a lamina does not depend on the lamina's orientation, so only the magnitude $P = dF/dA$ matters.",
-    "Pascal's law does not fail in an accelerating vessel — work in the vessel frame and fold the acceleration in as pseudo-gravity."
+    "Pascal's law does not fail in an accelerating vessel — work in the vessel frame and fold the acceleration in as pseudo-gravity.",
+    "Pascal transmits the change in pressure, not the absolute value free of gravity: points at different depths still differ by $\\rho g\\Delta h$ after the change is applied everywhere."
    ],
    "subject": "Physics",
    "topic": "Pressure and Pascal's Law",
@@ -871,6 +907,10 @@
     {
      "text": "In manometer tubes, pressure at the same level is the same only if the same continuous liquid column exists between the two points; if the liquids are different, pressures at the same level will in general be different. Where a gas column meets a denser liquid column, the pressure falls faster along the liquid side, so of two points at the same level the one reached through the liquid has the smaller pressure.",
      "source": 3
+    },
+    {
+     "text": "An inclined-tube manometer magnifies the reading: a level difference $l$ along a tube inclined at $\\theta$ is only $l\\sin\\theta$ of vertical head, so $\\Delta p=\\rho g l\\sin\\theta$. Small pressure differences become long, readable displacements — but forgetting the $\\sin\\theta$ overstates $\\Delta p$ badly at shallow angles.",
+     "source": 4
     }
    ],
    "core": [
@@ -930,6 +970,14 @@
       "pressures at the same level will in general be different"
      ],
      "page": 7
+    },
+    {
+     "text": "An inclined-tube manometer magnifies the reading: a level difference $l$ along a tube inclined at $\\theta$ is only $l\\sin\\theta$ of vertical head, so $\\Delta p=\\rho g l\\sin\\theta$. Small pressure differences become long, readable displacements — but forgetting the $\\sin\\theta$ overstates $\\Delta p$ badly at shallow angles.",
+     "marks": [
+      "inclined-tube manometer magnifies the reading",
+      "$\\Delta p=\\rho g l\\sin\\theta$"
+     ],
+     "page": 8
     }
    ],
    "callout": null,
@@ -938,12 +986,18 @@
      "pattern": "Manometer with several liquid columns (funnel with oil, water and mercury, or an inclined-tube manometer)",
      "move": "Travel from one end to the other, adding $\\rho g h$ going down a column and subtracting it going up, equating pressures at the same level in the same continuous liquid; ignore gas columns.",
      "page": 8
+    },
+    {
+     "pattern": "Defective barometer with trapped air, true atmospheric pressure or trapped-air pressure asked",
+     "move": "$P_{atm}=\\rho g h+P_{air}$; if the tube is pushed in or pulled out, the trapped air obeys Boyle's law $P_{air}V=$ const as its volume changes, giving a second equation.",
+     "page": 6
     }
    ],
    "remember": [
     "Pressure at the same level is equal only if the same continuous liquid column joins the two points — different liquids in the two limbs break it.",
     "Gas columns in a manometer are ignored: the gas's specific weight is negligible next to the liquid's.",
-    "A defective barometer reads low: add the trapped air's pressure to the mercury column's pressure before equating to $P_{atm}$."
+    "A defective barometer reads low: add the trapped air's pressure to the mercury column's pressure before equating to $P_{atm}$.",
+    "Travelling through a manometer: add $\\rho g h$ when going down a liquid column, subtract when going up — a sign error here is worth twice the column."
    ],
    "subject": "Physics",
    "topic": "Pressure Variation, Barometers and Manometers",
@@ -1327,6 +1381,10 @@
     {
      "text": "For a curved surface, never integrate directly: split into projections — the horizontal force equals the force on the vertical projection, and the vertical force equals the force on the horizontal projection plus or minus the weight of the liquid block above the surface. With liquid above the surface, $F_V = F_{y} + W$ from the equilibrium of the liquid volume enclosed by the projections; with liquid below the surface the weight enters with the opposite sign, $F_V = F_y - W$. For cylindrical and spherical surfaces every pressure force passes through the centre of curvature, so the torque of the hydrostatic forces about that centre is zero.",
      "source": 4
+    },
+    {
+     "text": "For a horizontal lamina the pressure is uniform over it, so centre of pressure and centroid coincide. The downward shift of the centre of pressure is entirely a depth-gradient effect: the deeper parts of an inclined or vertical lamina are pushed harder, dragging the resultant below the centroid, and the shift $\\bar{k}^2/\\bar{y}$ shrinks as the lamina is submerged deeper.",
+     "source": 2
     }
    ],
    "core": [
@@ -1386,6 +1444,14 @@
       "torque of the hydrostatic forces about that centre is zero"
      ],
      "page": 13
+    },
+    {
+     "text": "For a horizontal lamina the pressure is uniform over it, so centre of pressure and centroid coincide. The downward shift of the centre of pressure is entirely a depth-gradient effect: the deeper parts of an inclined or vertical lamina are pushed harder, dragging the resultant below the centroid, and the shift $\\bar{k}^2/\\bar{y}$ shrinks as the lamina is submerged deeper.",
+     "marks": [
+      "horizontal lamina the pressure is uniform",
+      "shift $\\bar{k}^2/\\bar{y}$ shrinks as the lamina is submerged deeper"
+     ],
+     "page": 10
     }
    ],
    "callout": null,
@@ -1403,7 +1469,8 @@
    ],
    "remember": [
     "The resultant force uses the centroid's pressure, but its torque must be taken about the centre of pressure, which always lies below the centroid.",
-    "On a curved surface the vertical component carries the weight of the liquid block above it — with liquid below the surface that weight subtracts instead of adding."
+    "On a curved surface the vertical component carries the weight of the liquid block above it — with liquid below the surface that weight subtracts instead of adding.",
+    "In $y_p=I_x/(A\\bar{y})$, $y$ is measured along the inclined plane from the free-surface line, not vertically — convert with $\\sin\\theta$ before using depths, and get $I_x$ by putting area where mass sits in the usual moment-of-inertia formulas."
    ],
    "subject": "Physics",
    "topic": "Hydrostatic Force on Submerged Surfaces",
@@ -1413,8 +1480,309 @@
    "cached": false,
    "isTopicSheet": true,
    "chapterFile": "22 FLUID STATICS T25J1-min.pdf",
-   "bankTopic": null,
-   "pyqs": []
+   "bankTopic": "Pressure, Density, Pascal's Law and Archimede's Principle",
+   "pyqs": [
+    {
+     "qid": "m6rkn994",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9dojhbl",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m9dunppr",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m9gxgbj7",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsc4okne",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "luy9cm0f",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv2erj3y",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv3vega4",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv9s2smu",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lwpwqvt6",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldspkn0n",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgxwszgi",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh2zv88f",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6f4dsu7",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6jh308s",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6nq1ikm",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6rip7xz",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1krywddxa",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kuccmmqw",
+     "exam": "jee-advanced",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "5vK8rlj4pgurq9vk4Y1kmkbvztj",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "c9HFhcmWTi79vjNW5j1klriozlo",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "tZ4xOxTSc85rJR1oGM1kmhna31e",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1NEaKu8GUBKDdGYMuDjgy2xukfor3t7t",
+     "exam": "jee-advanced",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "5qA8VP0uw25yF897537k9k2k5guwz42",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "6X6JjUH6s2v9TFYYiS7k9k2k5gxu6av",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "D6cuCx03Gk4g2jMh80jgy2xukf6hhz70",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "PVvrWFVoYt1GSjaJx9jgy2xukff4ggcd",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "mCLhHddTOoWI6N87uMjgy2xukflzok9k",
+     "exam": "jee-advanced",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "rdr5ehPwmHkZTaQrTE7k9k2k5hgvgio",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "41V8MqKuvjHMKW4MdOPFy",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "BLERHm2bQTRneJf51y3rsa0w2w9jwziirp5",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "KMjeyUxDxZZQMay33DVU1",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "MSQZ5Ki0MybDlwwK8bgrV",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "bGBjzCDftlgwRx3RBe5SR",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "oUZOjCPR8sYeAJ8zSh5mM",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "qAMP5Xl7FDpqMigDdw3rsa0w2w9jwzm5p8w",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "xsVgjVvBsUzi3gIJvQ3rsa0w2w9jx7hxz6e",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "5uTPayYBrNWKq8LoJTfsO",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "e0y6LNdqEoe1snKqV7SEa",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "KfPdvEA6LGs3Ov1J",
+     "exam": "jee-advanced",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "qqKpwScGNA7FSKbz",
+     "exam": "jee-advanced",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "CZSy5f20vTaNvEZY",
+     "exam": "jee-main",
+     "year": 2013,
+     "type": "mcq"
+    },
+    {
+     "qid": "fVZnclFKyADXqVE2",
+     "exam": "jee-advanced",
+     "year": 2013,
+     "type": "mcq"
+    },
+    {
+     "qid": "hnFTStN1HDiGYFR0",
+     "exam": "jee-advanced",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l2lel83b",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "8bqfBOBoQsbI3gud",
+     "exam": "jee-main",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "mguoq35z",
+     "exam": "jee-advanced",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "mguoq41g",
+     "exam": "jee-advanced",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "mguoq5ul",
+     "exam": "jee-advanced",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgdwovs1",
+     "exam": "jee-advanced",
+     "year": 2005,
+     "type": "mcq"
+    }
+   ]
   },
   "Archimedes' Principle and Floating Bodies": {
    "chapter": "Fluid Statics",
@@ -1469,7 +1837,7 @@
      "source": 2
     },
     {
-     "text": "When a solid prism crosses several liquids, the net buoyant force is still the net weight of all the liquids displaced — but the individual force due to each liquid is not equal to the weight of that liquid displaced. In the notes' example the force due to the upper liquid is zero while the lower liquid's force exceeds its own displaced weight; only the sum comes out right, because the pressure at the interface acts on the body as well.",
+     "text": "When a solid prism crosses several liquids, the net buoyant force is still the net weight of all the liquids displaced — but the individual force due to each liquid is not equal to the weight of that liquid displaced. In the worked example the force due to the upper liquid is zero while the lower liquid's force exceeds its own displaced weight; only the sum comes out right, because the pressure at the interface acts on the body as well.",
      "source": 3
     },
     {
@@ -1516,7 +1884,7 @@
      "page": 16
     },
     {
-     "text": "When a solid prism crosses several liquids, the net buoyant force is still the net weight of all the liquids displaced — but the individual force due to each liquid is not equal to the weight of that liquid displaced. In the notes' example the force due to the upper liquid is zero while the lower liquid's force exceeds its own displaced weight; only the sum comes out right, because the pressure at the interface acts on the body as well.",
+     "text": "When a solid prism crosses several liquids, the net buoyant force is still the net weight of all the liquids displaced — but the individual force due to each liquid is not equal to the weight of that liquid displaced. In the worked example the force due to the upper liquid is zero while the lower liquid's force exceeds its own displaced weight; only the sum comes out right, because the pressure at the interface acts on the body as well.",
      "marks": [
       "net weight of all the liquids displaced",
       "only the sum comes out right"
@@ -1546,12 +1914,18 @@
      "pattern": "A hydrometer (or any floating instrument) is floated first in water, then in an unknown liquid — find the liquid's density",
      "move": "The instrument's weight is fixed, so the weight of liquid displaced is the same in both: $\\rho_w A z_0 g = \\rho A (z_0 + z) g$ with $z_0, z$ the submerged depths read off the stem; solve for $\\rho$ from the two depths.",
      "page": 16
+    },
+    {
+     "pattern": "Prism floating across two immiscible liquids, its density asked",
+     "move": "Force balance with total buoyancy only: weight equals sum of displaced weights of both liquids, $\\rho V=\\rho_1V_1+\\rho_2V_2$ with $V_1,V_2$ read from the submerged lengths in each liquid.",
+     "page": 17
     }
    ],
    "remember": [
     "Centre of buoyancy belongs to the displaced fluid, not the body — for a non-homogeneous body, still compute it from a homogeneous fluid volume of the same shape.",
     "Across several liquids, only the total buoyancy equals the total displaced weight; never assign each liquid a force equal to its own displaced weight.",
-    "Archimedes' formula fails for a water-tight surface: if no fluid gets under the body, subtract the missing pressure force on that face — the net fluid force can even be downwards."
+    "Archimedes' formula fails for a water-tight surface: if no fluid gets under the body, subtract the missing pressure force on that face — the net fluid force can even be downwards.",
+    "Specific gravity is a pure ratio with no units, and $\\eta=s/s_l>1$ is impossible for floating — it means the body sinks and the floating formula must be abandoned, not capped at 1."
    ],
    "subject": "Physics",
    "topic": "Archimedes' Principle and Floating Bodies",
@@ -1898,17 +2272,40 @@
     {
      "n": 5,
      "file": "22 FLUID STATICS T25J1-min.pdf",
+     "page": 22,
+     "url": "/pdfpage/22%20FLUID%20STATICS%20T25J1-min.pdf/22.png"
+    },
+    {
+     "n": 6,
+     "file": "22 FLUID STATICS T25J1-min.pdf",
      "page": 23,
      "url": "/pdfpage/22%20FLUID%20STATICS%20T25J1-min.pdf/23.png"
     },
     {
-     "n": 6,
+     "n": 7,
+     "file": "22 FLUID STATICS T25J1-min.pdf",
+     "page": 24,
+     "url": "/pdfpage/22%20FLUID%20STATICS%20T25J1-min.pdf/24.png"
+    },
+    {
+     "n": 8,
      "file": "22 FLUID STATICS T25J1-min.pdf",
      "page": 26,
      "url": "/pdfpage/22%20FLUID%20STATICS%20T25J1-min.pdf/26.png"
     }
    ],
-   "formulas": [],
+   "formulas": [
+    {
+     "tex": "W=(M-M_w)g\\,\\Delta y",
+     "label": "Work to raise a fully submerged body by Delta y (M_w = mass of displaced liquid)",
+     "source": 5
+    },
+    {
+     "tex": "\\text{stable floating}\\iff \\text{metacentre }M\\text{ above }G",
+     "label": "Metacentric stability condition for a floating body",
+     "source": 8
+    }
+   ],
    "symbols": [],
    "concepts": [
     {
@@ -1928,12 +2325,12 @@
      "source": 4
     },
     {
-     "text": "Bringing an object from just below the surface to just above it is different: its hollow is now filled by scraping molecules from the surface of the pool, so the work is the gain in the object's potential energy minus the potential energy lost by the scraped surface water. For a sphere of the liquid's own density resting on the bottom (Pathfinder), no work is done until the sphere is just below the surface; after that the sphere gains $mg \\times 2r$ while the water scraped to fill its hollow loses $mgr$, giving net work $W = mgr$. A general movement is handled by superposing the two cases, or by visualising the hollow-filling directly.",
-     "source": 5
+     "text": "Bringing an object from just below the surface to just above it is different: its hollow is now filled by scraping molecules from the surface of the pool, so the work is the gain in the object's potential energy minus the potential energy lost by the scraped surface water. For a sphere of the liquid's own density resting on the bottom, no work is done until the sphere is just below the surface; after that the sphere gains $mg \\times 2r$ while the water scraped to fill its hollow loses $mgr$, giving net work $W = mgr$. A general movement is handled by superposing the two cases, or by visualising the hollow-filling directly.",
+     "source": 6
     },
     {
      "text": "A neutrally buoyant body — average density equal to the fluid's — is stable only if it experiences a restoring torque when turned through an angle; for such a fully submerged body this requires the centre of mass to lie below the centre of buoyancy. For a floating body the displaced shape itself changes on tilting, so the test uses the metacentre: the intersection of the line of the shifted buoyancy force with the body's original vertical line $BG$. The floating body is stable if the metacentre is above $G$, unstable if below; the higher the metacentric height, the greater the stability. For a floating body with negligible waterline, both centres turn with the body, and stability again needs the centre of buoyancy above the centre of gravity.",
-     "source": 6
+     "source": 8
     }
    ],
    "core": [
@@ -1980,7 +2377,7 @@
      "page": 21
     },
     {
-     "text": "Bringing an object from just below the surface to just above it is different: its hollow is now filled by scraping molecules from the surface of the pool, so the work is the gain in the object's potential energy minus the potential energy lost by the scraped surface water. For a sphere of the liquid's own density resting on the bottom (Pathfinder), no work is done until the sphere is just below the surface; after that the sphere gains $mg \\times 2r$ while the water scraped to fill its hollow loses $mgr$, giving net work $W = mgr$. A general movement is handled by superposing the two cases, or by visualising the hollow-filling directly.",
+     "text": "Bringing an object from just below the surface to just above it is different: its hollow is now filled by scraping molecules from the surface of the pool, so the work is the gain in the object's potential energy minus the potential energy lost by the scraped surface water. For a sphere of the liquid's own density resting on the bottom, no work is done until the sphere is just below the surface; after that the sphere gains $mg \\times 2r$ while the water scraped to fill its hollow loses $mgr$, giving net work $W = mgr$. A general movement is handled by superposing the two cases, or by visualising the hollow-filling directly.",
      "marks": [
       "no work is done until the sphere is just below the surface",
       "$W = mgr$"
@@ -2013,14 +2410,25 @@
      "page": 20
     },
     {
-     "pattern": "Work done in slowly pulling a submerged body out of water (Pathfinder sphere of water's own density resting on the bottom)",
+     "pattern": "Work done in slowly pulling a submerged body out of water (sphere of water's own density resting on the bottom)",
      "move": "Use the hollow method: while fully submerged a density-matched sphere costs no work; once it emerges, work = gain in the sphere's potential energy minus the potential energy lost by surface water scraped to fill the hollow, giving $W = mgr$.",
      "page": 23
+    },
+    {
+     "pattern": "Ice held submerged by a tied string melts — level change asked",
+     "move": "Split the submerged volume into the part balancing the ice's weight and the extra part balancing the tension, $T=\\rho_wV_ag$; on melting the extra part vanishes, so the level falls by $V_a/A$.",
+     "page": 24
+    },
+    {
+     "pattern": "Inclined plank or rod floating partly submerged, angle or density asked",
+     "move": "Weight acts through the plank's CM, buoyancy through the centroid of the submerged part; balance torques about the waterline point with both lever arms written in terms of the submerged length.",
+     "page": 24
     }
    ],
    "remember": [
     "'Melting ice leaves the level unchanged' holds only for ice floating freely in water — if the ice rests on the floor, floats in a denser liquid, or carries oil above it, the level changes.",
-    "Stability is a torque question, not a force question: check where the buoyancy line moves relative to $G$ (the metacentre), not whether the forces still balance."
+    "Stability is a torque question, not a force question: check where the buoyancy line moves relative to $G$ (the metacentre), not whether the forces still balance.",
+    "Do not swap the stability tests: a fully submerged neutral body needs CM below centre of buoyancy, a floating body needs metacentre above $G$ — the floating body's centre of buoyancy moves when it tilts, the submerged one's does not."
    ],
    "subject": "Physics",
    "topic": "Melting Ice, Moving Submerged Bodies and Stability",
@@ -2415,7 +2823,7 @@
      "source": 2
     },
     {
-     "text": "The buoyant force in an accelerated vessel is found from the same fluid volume it displaces: the resultant of that volume's weight and the buoyant force must be enough to accelerate the fluid body itself, $\\rho V \\vec{a} = \\vec{F}_B + \\rho V \\vec{g}$, so $\\vec{F}_B = \\rho V \\vec{a} - \\rho V \\vec{g}$. The second term is the usual buoyancy of a stationary vessel; the first is an additional buoyant force directed along the acceleration of the vessel — against the pseudo-gravity. It is this extra term that raises the tension of a block tied to the floor of an upward-accelerating vessel when the block is denser than water.",
+     "text": "The buoyant force in an accelerated vessel is found from the same fluid volume it displaces: the resultant of that volume's weight and the buoyant force must be enough to accelerate the fluid body itself, $\\rho V \\vec{a} = \\vec{F}_B + \\rho V \\vec{g}$, so $\\vec{F}_B = \\rho V \\vec{a} - \\rho V \\vec{g}$. The second term is the usual buoyancy of a stationary vessel; the first is an additional buoyant force directed along the acceleration of the vessel — against the pseudo-gravity. It is this extra term that raises the tension of a block tied to the floor of an upward-accelerating vessel when the block is lighter than water and the string holds it down.",
      "source": 3
     },
     {
@@ -2429,6 +2837,14 @@
     {
      "text": "Pressure at an arbitrary point of a rotating vessel is read off the paraboloid exactly as in statics: $P = P_0 + \\rho g \\times (\\text{depth below the paraboloid surface})$. If the vessel rotates fast enough the vertex touches the floor, and faster still a circular patch of floor is exposed — then the upper level must be found carefully from conservation of the fluid volume. For a vessel with a lid, assume an imaginary paraboloid surface above the vessel for pressure calculations, just as for translationally accelerated vessels.",
      "source": 6
+    },
+    {
+     "text": "For acceleration with both components, effective gravity is the vector sum: the surface tilts by $\\tan\\theta=a_x/(g+a_y)$ for horizontal component $a_x$ and upward component $a_y$, and pressure grows along the effective-gravity direction. A vessel sliding freely down an incline is the limiting case — effective gravity is perpendicular to the incline, so the surface lies parallel to it.",
+     "source": 7
+    },
+    {
+     "text": "A buoyant block tied to the floor of an upward-accelerating vessel: extra buoyancy $\\rho_wVa$ upward beats the pseudo-force $\\rho Va$ downward, so tension must grow by $(\\rho_w-\\rho)Va$ to hold it. Cut the string and the same two extra forces set its acceleration in the vessel frame.",
+     "source": 4
     }
    ],
    "core": [
@@ -2465,7 +2881,7 @@
      "page": 29
     },
     {
-     "text": "The buoyant force in an accelerated vessel is found from the same fluid volume it displaces: the resultant of that volume's weight and the buoyant force must be enough to accelerate the fluid body itself, $\\rho V \\vec{a} = \\vec{F}_B + \\rho V \\vec{g}$, so $\\vec{F}_B = \\rho V \\vec{a} - \\rho V \\vec{g}$. The second term is the usual buoyancy of a stationary vessel; the first is an additional buoyant force directed along the acceleration of the vessel — against the pseudo-gravity. It is this extra term that raises the tension of a block tied to the floor of an upward-accelerating vessel when the block is denser than water.",
+     "text": "The buoyant force in an accelerated vessel is found from the same fluid volume it displaces: the resultant of that volume's weight and the buoyant force must be enough to accelerate the fluid body itself, $\\rho V \\vec{a} = \\vec{F}_B + \\rho V \\vec{g}$, so $\\vec{F}_B = \\rho V \\vec{a} - \\rho V \\vec{g}$. The second term is the usual buoyancy of a stationary vessel; the first is an additional buoyant force directed along the acceleration of the vessel — against the pseudo-gravity. It is this extra term that raises the tension of a block tied to the floor of an upward-accelerating vessel when the block is lighter than water and the string holds it down.",
      "marks": [
       "additional buoyant force",
       "directed along the acceleration of the vessel"
@@ -2504,6 +2920,23 @@
       "conservation of the fluid volume"
      ],
      "page": 33
+    },
+    {
+     "text": "For acceleration with both components, effective gravity is the vector sum: the surface tilts by $\\tan\\theta=a_x/(g+a_y)$ for horizontal component $a_x$ and upward component $a_y$, and pressure grows along the effective-gravity direction. A vessel sliding freely down an incline is the limiting case — effective gravity is perpendicular to the incline, so the surface lies parallel to it.",
+     "marks": [
+      "effective gravity is the vector sum",
+      "$\\tan\\theta=a_x/(g+a_y)$",
+      "surface lies parallel to it"
+     ],
+     "page": 34
+    },
+    {
+     "text": "A buoyant block tied to the floor of an upward-accelerating vessel: extra buoyancy $\\rho_wVa$ upward beats the pseudo-force $\\rho Va$ downward, so tension must grow by $(\\rho_w-\\rho)Va$ to hold it. Cut the string and the same two extra forces set its acceleration in the vessel frame.",
+     "marks": [
+      "extra buoyancy $\\rho_wVa$ upward",
+      "tension must grow by $(\\rho_w-\\rho)Va$"
+     ],
+     "page": 31
     }
    ],
    "callout": null,
@@ -2521,7 +2954,8 @@
    ],
    "remember": [
     "In an accelerated vessel, pressure is equal at equal depths from the tilted free surface — not at equal depths from a horizontal line.",
-    "The extra buoyant force $\\rho V \\vec{a}$ points along the vessel's acceleration, not opposite to it; opposite is the pseudo-force on the body itself."
+    "The extra buoyant force $\\rho V \\vec{a}$ points along the vessel's acceleration, not opposite to it; opposite is the pseudo-force on the body itself.",
+    "In free fall ($\\vec a=\\vec g$) effective gravity vanishes: pressure is uniform through the liquid, there is no buoyant force, and a free surface has no preferred tilt."
    ],
    "subject": "Physics",
    "topic": "Fluids in Accelerated and Rotating Vessels",
@@ -2531,8 +2965,309 @@
    "cached": false,
    "isTopicSheet": true,
    "chapterFile": "22 FLUID STATICS T25J1-min.pdf",
-   "bankTopic": null,
-   "pyqs": []
+   "bankTopic": "Pressure, Density, Pascal's Law and Archimede's Principle",
+   "pyqs": [
+    {
+     "qid": "m6rkn994",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9dojhbl",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m9dunppr",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m9gxgbj7",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsc4okne",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "luy9cm0f",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv2erj3y",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lv3vega4",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv9s2smu",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lwpwqvt6",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldspkn0n",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgxwszgi",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh2zv88f",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6f4dsu7",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6jh308s",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6nq1ikm",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6rip7xz",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1krywddxa",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kuccmmqw",
+     "exam": "jee-advanced",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "5vK8rlj4pgurq9vk4Y1kmkbvztj",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "c9HFhcmWTi79vjNW5j1klriozlo",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "tZ4xOxTSc85rJR1oGM1kmhna31e",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1NEaKu8GUBKDdGYMuDjgy2xukfor3t7t",
+     "exam": "jee-advanced",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "5qA8VP0uw25yF897537k9k2k5guwz42",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "6X6JjUH6s2v9TFYYiS7k9k2k5gxu6av",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "D6cuCx03Gk4g2jMh80jgy2xukf6hhz70",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "PVvrWFVoYt1GSjaJx9jgy2xukff4ggcd",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "mCLhHddTOoWI6N87uMjgy2xukflzok9k",
+     "exam": "jee-advanced",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "rdr5ehPwmHkZTaQrTE7k9k2k5hgvgio",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "41V8MqKuvjHMKW4MdOPFy",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "BLERHm2bQTRneJf51y3rsa0w2w9jwziirp5",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "KMjeyUxDxZZQMay33DVU1",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "MSQZ5Ki0MybDlwwK8bgrV",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "bGBjzCDftlgwRx3RBe5SR",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "oUZOjCPR8sYeAJ8zSh5mM",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "qAMP5Xl7FDpqMigDdw3rsa0w2w9jwzm5p8w",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "xsVgjVvBsUzi3gIJvQ3rsa0w2w9jx7hxz6e",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "5uTPayYBrNWKq8LoJTfsO",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "e0y6LNdqEoe1snKqV7SEa",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "KfPdvEA6LGs3Ov1J",
+     "exam": "jee-advanced",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "qqKpwScGNA7FSKbz",
+     "exam": "jee-advanced",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "CZSy5f20vTaNvEZY",
+     "exam": "jee-main",
+     "year": 2013,
+     "type": "mcq"
+    },
+    {
+     "qid": "fVZnclFKyADXqVE2",
+     "exam": "jee-advanced",
+     "year": 2013,
+     "type": "mcq"
+    },
+    {
+     "qid": "hnFTStN1HDiGYFR0",
+     "exam": "jee-advanced",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l2lel83b",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "mcq"
+    },
+    {
+     "qid": "8bqfBOBoQsbI3gud",
+     "exam": "jee-main",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "mguoq35z",
+     "exam": "jee-advanced",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "mguoq41g",
+     "exam": "jee-advanced",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "mguoq5ul",
+     "exam": "jee-advanced",
+     "year": 2006,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgdwovs1",
+     "exam": "jee-advanced",
+     "year": 2005,
+     "type": "mcq"
+    }
+   ]
   }
  }
 }

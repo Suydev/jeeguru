@@ -334,10 +334,10 @@
     "name": "Transistor Structure and Operation",
     "title": "A thin, lightly doped base lets the emitter flood the collector",
     "counts": {
-     "core": 3,
+     "core": 5,
      "formulas": 1,
-     "patterns": 1,
-     "remember": 2
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 38
    },
@@ -345,9 +345,9 @@
     "name": "Characteristics, Gains and the DC Model",
     "title": "In the active state the transistor is a current source βI_B",
     "counts": {
-     "core": 5,
-     "formulas": 6,
-     "patterns": 3,
+     "core": 7,
+     "formulas": 7,
+     "patterns": 4,
      "remember": 4
     },
     "pyqCount": 38
@@ -356,10 +356,10 @@
     "name": "Transistor as Switch and Amplifier; Feedback and Oscillators",
     "title": "Cut-off/saturation switches; the active region amplifies",
     "counts": {
-     "core": 4,
-     "formulas": 3,
-     "patterns": 1,
-     "remember": 2
+     "core": 6,
+     "formulas": 4,
+     "patterns": 3,
+     "remember": 3
     },
     "pyqCount": 38
    },
@@ -367,10 +367,10 @@
     "name": "Logic Gates and Their Realisation",
     "title": "A gate is its truth table — however it is built",
     "counts": {
-     "core": 4,
+     "core": 6,
      "formulas": 0,
-     "patterns": 2,
-     "remember": 1
+     "patterns": 3,
+     "remember": 3
     },
     "pyqCount": 75
    },
@@ -378,10 +378,10 @@
     "name": "Boolean Algebra and Gate Networks",
     "title": "Simplify stage by stage until one gate survives",
     "counts": {
-     "core": 3,
-     "formulas": 0,
-     "patterns": 1,
-     "remember": 2
+     "core": 5,
+     "formulas": 1,
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 75
    }
@@ -409,15 +409,27 @@
     {
      "n": 3,
      "file": "71 TRANSISTORS AND LOGIC GATES T24J1-min.pdf",
+     "page": 3,
+     "url": "/pdfpage/71%20TRANSISTORS%20AND%20LOGIC%20GATES%20T24J1-min.pdf/3.png"
+    },
+    {
+     "n": 4,
+     "file": "71 TRANSISTORS AND LOGIC GATES T24J1-min.pdf",
      "page": 4,
      "url": "/pdfpage/71%20TRANSISTORS%20AND%20LOGIC%20GATES%20T24J1-min.pdf/4.png"
+    },
+    {
+     "n": 5,
+     "file": "71 TRANSISTORS AND LOGIC GATES T24J1-min.pdf",
+     "page": 6,
+     "url": "/pdfpage/71%20TRANSISTORS%20AND%20LOGIC%20GATES%20T24J1-min.pdf/6.png"
     }
    ],
    "formulas": [
     {
      "tex": "I_E = I_B + I_C",
      "label": "junction (Kirchhoff) law for a transistor",
-     "source": 3
+     "source": 4
     }
    ],
    "symbols": [
@@ -445,7 +457,15 @@
     },
     {
      "text": "The three currents obey the junction (Kirchhoff) law $I_E = I_B + I_C$ at all times, in every configuration — common-base, common-emitter or common-collector differ only in which terminal is shared between input and output.",
+     "source": 4
+    },
+    {
+     "text": "The collector current is a superposition: most of it is majority carriers injected by the emitter and swept across the base, plus the small minority-carrier current any reverse-biased junction carries. The base current is what is left — carriers that recombine in the base instead of crossing it.",
      "source": 3
+    },
+    {
+     "text": "One terminal must be common to the input and output batteries, giving common-base, common-emitter and common-collector connections; common-emitter is the most used and the one examined in detail.",
+     "source": 5
     }
    ],
    "core": [
@@ -488,6 +508,22 @@
        "page": 4
       }
      ]
+    },
+    {
+     "text": "The collector current is a superposition: most of it is majority carriers injected by the emitter and swept across the base, plus the small minority-carrier current any reverse-biased junction carries. The base current is what is left — carriers that recombine in the base instead of crossing it.",
+     "marks": [
+      "superposition",
+      "recombine in the base instead of crossing it"
+     ],
+     "page": 3
+    },
+    {
+     "text": "One terminal must be common to the input and output batteries, giving common-base, common-emitter and common-collector connections; common-emitter is the most used and the one examined in detail.",
+     "marks": [
+      "common-base, common-emitter and common-collector",
+      "common-emitter is the most used"
+     ],
+     "page": 6
     }
    ],
    "callout": {
@@ -503,11 +539,17 @@
      "pattern": "Two of the three terminal currents given, third asked",
      "move": "Apply I_E = I_B + I_C directly; the emitter current is always the largest of the three",
      "page": 4
+    },
+    {
+     "pattern": "Bias polarities for an n-p-n versus a p-n-p transistor",
+     "move": "Forward bias the emitter junction and reverse bias the collector junction in both cases; every battery polarity and carrier type simply swaps between n-p-n and p-n-p, and the emitter arrow always points along conventional current.",
+     "page": 2
     }
    ],
    "remember": [
     "The symbol's arrow is on the emitter and points along conventional current: out of the emitter for n-p-n, into it for p-n-p.",
-    "Reverse-biasing the collector junction does not block the collector current — the carriers are swept across by the junction field, which is the whole point of the device."
+    "Reverse-biasing the collector junction does not block the collector current — the carriers are swept across by the junction field, which is the whole point of the device.",
+    "Emitter and collector are not interchangeable: the emitter is heavily doped to inject, the collector larger and moderately doped to collect — swapping them destroys the action."
    ],
    "subject": "Physics",
    "topic": "Transistor Structure and Operation",
@@ -802,6 +844,12 @@
      "file": "71 TRANSISTORS AND LOGIC GATES T24J1-min.pdf",
      "page": 15,
      "url": "/pdfpage/71%20TRANSISTORS%20AND%20LOGIC%20GATES%20T24J1-min.pdf/15.png"
+    },
+    {
+     "n": 9,
+     "file": "71 TRANSISTORS AND LOGIC GATES T24J1-min.pdf",
+     "page": 23,
+     "url": "/pdfpage/71%20TRANSISTORS%20AND%20LOGIC%20GATES%20T24J1-min.pdf/23.png"
     }
    ],
    "formulas": [
@@ -834,6 +882,11 @@
      "tex": "V_{CE} = V_{CC} - I_C R_C",
      "label": "output-loop equation; also the dc load line",
      "source": 1
+    },
+    {
+     "tex": "r_o = \\left(\\frac{\\Delta V_{CE}}{\\Delta I_C}\\right)_{I_B},\\quad g_m = \\frac{\\Delta I_C}{\\Delta V_{BE}}",
+     "label": "Output resistance and transconductance",
+     "source": 3
     }
    ],
    "symbols": [
@@ -862,6 +915,14 @@
     {
      "text": "The output loop ties the circuit to the transistor through the dc load line $V_{CE} = V_{CC} - I_C R_C$: the operating (Q) point is where this line crosses the $I_C$ curve for the chosen $I_B$, and saturation is the end of the line at $V_{CE} \\to 0$.",
      "source": 1
+    },
+    {
+     "text": "Two more small-signal parameters complete the picture: output resistance $r_o = (\\Delta V_{CE}/\\Delta I_C)_{I_B}$ is very high in the active region (the output curves are nearly flat) and much smaller in saturation, and transconductance $g_m = \\Delta I_C/\\Delta V_{BE}$ links output current change directly to input voltage change.",
+     "source": 3
+    },
+    {
+     "text": "In the active region $I_C$ grows almost linearly with $I_B$, so the ac gain $\\beta_{ac}$ and the dc gain $\\beta_{dc} = I_C/I_B$ come out nearly equal — they are still defined differently and are read differently off the curves.",
+     "source": 3
     }
    ],
    "core": [
@@ -920,6 +981,22 @@
        "page": 8
       }
      ]
+    },
+    {
+     "text": "Two more small-signal parameters complete the picture: output resistance $r_o = (\\Delta V_{CE}/\\Delta I_C)_{I_B}$ is very high in the active region (the output curves are nearly flat) and much smaller in saturation, and transconductance $g_m = \\Delta I_C/\\Delta V_{BE}$ links output current change directly to input voltage change.",
+     "marks": [
+      "output resistance",
+      "transconductance"
+     ],
+     "page": 10
+    },
+    {
+     "text": "In the active region $I_C$ grows almost linearly with $I_B$, so the ac gain $\\beta_{ac}$ and the dc gain $\\beta_{dc} = I_C/I_B$ come out nearly equal — they are still defined differently and are read differently off the curves.",
+     "marks": [
+      "nearly equal",
+      "defined differently"
+     ],
+     "page": 10
     }
    ],
    "callout": {
@@ -946,6 +1023,11 @@
      "pattern": "Minimum base current for the transistor to reach saturation (JEE Main 2019)",
      "move": "Set $V_{CE} = 0$ in $V_{CE} = V_{CC} - I_C R_C$ with $I_C = \\beta I_B$: $I_B = V_{CC} / (\\beta R_C)$.",
      "page": 14
+    },
+    {
+     "pattern": "Draw the dc load line and mark the Q point for a given circuit",
+     "move": "The load line joins $(V_{CE} = V_{CC}, I_C = 0)$ to $(V_{CE} = 0, I_C = V_{CC}/R_C)$; find $I_B$ from the input loop, $I_C = \\beta I_B$, then $V_{CE}$ from the output loop — that $(V_{CE}, I_C)$ is the Q point.",
+     "page": 23
     }
    ],
    "remember": [
@@ -1215,14 +1297,38 @@
     {
      "n": 3,
      "file": "71 TRANSISTORS AND LOGIC GATES T24J1-min.pdf",
-     "page": 20,
-     "url": "/pdfpage/71%20TRANSISTORS%20AND%20LOGIC%20GATES%20T24J1-min.pdf/20.png"
+     "page": 17,
+     "url": "/pdfpage/71%20TRANSISTORS%20AND%20LOGIC%20GATES%20T24J1-min.pdf/17.png"
     },
     {
      "n": 4,
      "file": "71 TRANSISTORS AND LOGIC GATES T24J1-min.pdf",
+     "page": 18,
+     "url": "/pdfpage/71%20TRANSISTORS%20AND%20LOGIC%20GATES%20T24J1-min.pdf/18.png"
+    },
+    {
+     "n": 5,
+     "file": "71 TRANSISTORS AND LOGIC GATES T24J1-min.pdf",
+     "page": 19,
+     "url": "/pdfpage/71%20TRANSISTORS%20AND%20LOGIC%20GATES%20T24J1-min.pdf/19.png"
+    },
+    {
+     "n": 6,
+     "file": "71 TRANSISTORS AND LOGIC GATES T24J1-min.pdf",
+     "page": 20,
+     "url": "/pdfpage/71%20TRANSISTORS%20AND%20LOGIC%20GATES%20T24J1-min.pdf/20.png"
+    },
+    {
+     "n": 7,
+     "file": "71 TRANSISTORS AND LOGIC GATES T24J1-min.pdf",
      "page": 21,
      "url": "/pdfpage/71%20TRANSISTORS%20AND%20LOGIC%20GATES%20T24J1-min.pdf/21.png"
+    },
+    {
+     "n": 8,
+     "file": "71 TRANSISTORS AND LOGIC GATES T24J1-min.pdf",
+     "page": 22,
+     "url": "/pdfpage/71%20TRANSISTORS%20AND%20LOGIC%20GATES%20T24J1-min.pdf/22.png"
     }
    ],
    "formulas": [
@@ -1234,12 +1340,17 @@
     {
      "tex": "A_f = \\frac{A}{1 - \\beta A}",
      "label": "gain with feedback; sustained oscillation when $\\beta A = 1$ (Barkhausen criterion)",
-     "source": 3
+     "source": 6
     },
     {
      "tex": "\\nu = \\frac{1}{2\\pi\\sqrt{LC}}",
      "label": "frequency of a tuned (tank-circuit) oscillator",
-     "source": 4
+     "source": 7
+    },
+    {
+     "tex": "A_p = A_v\\,\\beta = \\beta^2\\frac{R_C}{R_B}",
+     "label": "Power gain of a common-emitter amplifier",
+     "source": 3
     }
    ],
    "symbols": [
@@ -1267,11 +1378,19 @@
     },
     {
      "text": "Feedback returns a fraction $\\beta$ of the output to the input and changes the gain to $A_f = A/(1 - \\beta A)$: negative feedback ($\\beta A > 0$ in the notes' sign use) lowers and stabilises the gain, while the right sign of feedback makes the denominator vanish.",
-     "source": 3
+     "source": 6
     },
     {
      "text": "An oscillator is an amplifier whose feedback sustains itself: when $\\beta A = 1$ (the Barkhausen criterion) the circuit oscillates without any input, and a tuned tank circuit of $L$ and $C$ fixes the frequency at $\\nu = 1/(2\\pi\\sqrt{LC})$.",
-     "source": 4
+     "source": 7
+    },
+    {
+     "text": "Power gain $A_p = A_v \\times \\beta$ does not create energy: the extra output power is paid for by the bias batteries, the transistor only controls the flow.",
+     "source": 3
+    },
+    {
+     "text": "The common-base amplifier does not invert: input and output are in the same phase, unlike the common-emitter stage whose gain carries the minus sign. Coupling capacitors between stages block the dc bias and pass only the ac signal.",
+     "source": 5
     }
    ],
    "core": [
@@ -1322,6 +1441,22 @@
       "$\\nu = 1/(2\\pi\\sqrt{LC})$"
      ],
      "page": 21
+    },
+    {
+     "text": "Power gain $A_p = A_v \\times \\beta$ does not create energy: the extra output power is paid for by the bias batteries, the transistor only controls the flow.",
+     "marks": [
+      "paid for by the bias batteries",
+      "only controls the flow"
+     ],
+     "page": 17
+    },
+    {
+     "text": "The common-base amplifier does not invert: input and output are in the same phase, unlike the common-emitter stage whose gain carries the minus sign. Coupling capacitors between stages block the dc bias and pass only the ac signal.",
+     "marks": [
+      "does not invert",
+      "block the dc bias and pass only the ac signal"
+     ],
+     "page": 19
     }
    ],
    "callout": {
@@ -1337,11 +1472,22 @@
      "pattern": "Amplifier gain asked from β, R_C and the input-side resistance",
      "move": "Apply A_v = −β R_C/R_B and keep the minus sign — phase inversion is usually one of the things being tested",
      "page": 16
+    },
+    {
+     "pattern": "Input-voltage ranges for cut-off, active and saturation in a switch circuit",
+     "move": "Cut-off while $V_{in}$ cannot forward bias the base ($\\lesssim 0.6$ V); saturation once $I_B$ reaches $V_{CC}/(\\beta R_C)$, i.e. $V_{in} \\ge I_{B(sat)}R_B + V_{BE}$; between the two the transistor is active and $I_C = \\beta I_B$ holds.",
+     "page": 18
+    },
+    {
+     "pattern": "Variable capacitor range for a tuned oscillator covering a frequency band",
+     "move": "From $\\nu = 1/(2\\pi\\sqrt{LC})$, $C \\propto 1/\\nu^2$: evaluate $C$ at both band edges — the higher frequency needs the smaller capacitance.",
+     "page": 22
     }
    ],
    "remember": [
     "In saturation the collector current is fixed by V_CC/R_C; pushing I_B higher does not raise I_C further.",
-    "The β in the feedback formula A_f = A/(1 − βA) is the feedback fraction — it has nothing to do with the transistor's current gain β."
+    "The β in the feedback formula A_f = A/(1 − βA) is the feedback fraction — it has nothing to do with the transistor's current gain β.",
+    "An oscillator's output energy comes from the dc supply; feedback only replaces the tank circuit's resistive losses each cycle so the oscillation does not damp out."
    ],
    "subject": "Physics",
    "topic": "Transistor as Switch and Amplifier; Feedback and Oscillators",
@@ -1592,32 +1738,50 @@
     {
      "n": 1,
      "file": "71 TRANSISTORS AND LOGIC GATES T24J1-min.pdf",
+     "page": 24,
+     "url": "/pdfpage/71%20TRANSISTORS%20AND%20LOGIC%20GATES%20T24J1-min.pdf/24.png"
+    },
+    {
+     "n": 2,
+     "file": "71 TRANSISTORS AND LOGIC GATES T24J1-min.pdf",
+     "page": 25,
+     "url": "/pdfpage/71%20TRANSISTORS%20AND%20LOGIC%20GATES%20T24J1-min.pdf/25.png"
+    },
+    {
+     "n": 3,
+     "file": "71 TRANSISTORS AND LOGIC GATES T24J1-min.pdf",
      "page": 27,
      "url": "/pdfpage/71%20TRANSISTORS%20AND%20LOGIC%20GATES%20T24J1-min.pdf/27.png"
     },
     {
-     "n": 2,
+     "n": 4,
      "file": "71 TRANSISTORS AND LOGIC GATES T24J1-min.pdf",
      "page": 28,
      "url": "/pdfpage/71%20TRANSISTORS%20AND%20LOGIC%20GATES%20T24J1-min.pdf/28.png"
     },
     {
-     "n": 3,
+     "n": 5,
      "file": "71 TRANSISTORS AND LOGIC GATES T24J1-min.pdf",
      "page": 30,
      "url": "/pdfpage/71%20TRANSISTORS%20AND%20LOGIC%20GATES%20T24J1-min.pdf/30.png"
     },
     {
-     "n": 4,
+     "n": 6,
      "file": "71 TRANSISTORS AND LOGIC GATES T24J1-min.pdf",
      "page": 31,
      "url": "/pdfpage/71%20TRANSISTORS%20AND%20LOGIC%20GATES%20T24J1-min.pdf/31.png"
     },
     {
-     "n": 5,
+     "n": 7,
      "file": "71 TRANSISTORS AND LOGIC GATES T24J1-min.pdf",
      "page": 32,
      "url": "/pdfpage/71%20TRANSISTORS%20AND%20LOGIC%20GATES%20T24J1-min.pdf/32.png"
+    },
+    {
+     "n": 8,
+     "file": "71 TRANSISTORS AND LOGIC GATES T24J1-min.pdf",
+     "page": 38,
+     "url": "/pdfpage/71%20TRANSISTORS%20AND%20LOGIC%20GATES%20T24J1-min.pdf/38.png"
     }
    ],
    "formulas": [],
@@ -1625,19 +1789,27 @@
    "concepts": [
     {
      "text": "A logic gate is fixed by its Boolean equation and truth table: NOT $Y = \\bar{A}$, OR $Y = A + B$ (1 if any input is 1), AND $Y = A \\cdot B$ (1 only if all inputs are 1). NAND and NOR are just AND and OR followed by NOT; XOR gives 1 only when exactly one input is 1.",
-     "source": 4
+     "source": 6
     },
     {
      "text": "A transistor by itself realises NOT: input high drives it into saturation and pulls the output low, input low cuts it off and the output rises to the supply — the inverter is the seed from which the other gates are built.",
-     "source": 1
+     "source": 3
     },
     {
      "text": "Diodes realise the wired gates: diodes feeding a common output node give OR, and the dual arrangement gives AND; following a diode AND stage with a transistor inverter turns it into NAND, which is how the notes build it.",
-     "source": 2
+     "source": 4
     },
     {
      "text": "With transistors, arrangement decides the gate: transistors in parallel realise OR-type behaviour and in series AND-type behaviour, because series devices must all conduct together while any one parallel device suffices — the notes verify each build by writing out its truth table.",
-     "source": 3
+     "source": 5
+    },
+    {
+     "text": "Digital signals take only two values, 0 and 1, and place values in binary counting are powers of 2 — so $101101_2 = 32 + 8 + 4 + 1 = 45$. An analog signal, by contrast, varies continuously, like a microphone voltage.",
+     "source": 1
+    },
+    {
+     "text": "XOR is built from the basic gates as $Y = A\\bar{B} + \\bar{A}B$: output 1 only when exactly one input is 1, and 0 both when the inputs match at 0 and when they match at 1.",
+     "source": 8
     }
    ],
    "core": [
@@ -1688,6 +1860,22 @@
       "in series AND-type"
      ],
      "page": 30
+    },
+    {
+     "text": "Digital signals take only two values, 0 and 1, and place values in binary counting are powers of 2 — so $101101_2 = 32 + 8 + 4 + 1 = 45$. An analog signal, by contrast, varies continuously, like a microphone voltage.",
+     "marks": [
+      "place values in binary counting are powers of 2",
+      "varies continuously"
+     ],
+     "page": 24
+    },
+    {
+     "text": "XOR is built from the basic gates as $Y = A\\bar{B} + \\bar{A}B$: output 1 only when exactly one input is 1, and 0 both when the inputs match at 0 and when they match at 1.",
+     "marks": [
+      "$Y = A\\bar{B} + \\bar{A}B$",
+      "exactly one input is 1"
+     ],
+     "page": 38
     }
    ],
    "callout": {
@@ -1708,10 +1896,17 @@
      "pattern": "Output waveform to sketch for two time-varying digital inputs at a gate",
      "move": "Slice the time axis at every input edge. For OR, mark low only where both inputs are simultaneously low; for AND/NAND, first mark where both are simultaneously high, then fill the rest with the opposite value.",
      "page": 32
+    },
+    {
+     "pattern": "Convert a decimal number to binary (or read a binary number back)",
+     "move": "Divide repeatedly by 2 and read the remainders in reverse order for decimal-to-binary; for binary-to-decimal, add the powers of 2 where the bits are 1.",
+     "page": 25
     }
    ],
    "remember": [
-    "NAND is 0 only when all inputs are 1; NOR is 1 only when all inputs are 0 — do not swap them."
+    "NAND is 0 only when all inputs are 1; NOR is 1 only when all inputs are 0 — do not swap them.",
+    "XOR is not OR with a decoration: both inputs 1 gives OR = 1 but XOR = 0.",
+    "A truth table for $n$ inputs has $2^n$ rows — if a row is missing, the gate has not actually been identified."
    ],
    "subject": "Physics",
    "topic": "Logic Gates and Their Realisation",
@@ -2200,7 +2395,13 @@
      "url": "/pdfpage/71%20TRANSISTORS%20AND%20LOGIC%20GATES%20T24J1-min.pdf/37.png"
     }
    ],
-   "formulas": [],
+   "formulas": [
+    {
+     "tex": "A + 1 = 1,\\quad A\\cdot 0 = 0,\\quad A + \\bar{A} = 1,\\quad A\\cdot\\bar{A} = 0",
+     "label": "Basic Boolean laws from the truth tables",
+     "source": 1
+    }
+   ],
    "symbols": [],
    "concepts": [
     {
@@ -2214,6 +2415,14 @@
     {
      "text": "The notes close with integrated circuits: gates are no longer wired one by one but fabricated together on a chip, up to VLSI scale — the reason a truth table, not the internal wiring, is the working description of a digital device.",
      "source": 3
+    },
+    {
+     "text": "Two named shortcuts do heavy simplifying: the elimination theorem $X + \\bar{X}Y = X + Y$ and the consensus theorem $XY + \\bar{X}Z + YZ = XY + \\bar{X}Z$, where the third term is redundant and can simply be dropped.",
+     "source": 2
+    },
+    {
+     "text": "Duality: any true Boolean equation stays true if AND and OR are swapped and 0 and 1 are swapped, with variables and their complements left untouched — De Morgan's two theorems are duals of each other.",
+     "source": 2
     }
    ],
    "core": [
@@ -2256,6 +2465,22 @@
        "page": 37
       }
      ]
+    },
+    {
+     "text": "Two named shortcuts do heavy simplifying: the elimination theorem $X + \\bar{X}Y = X + Y$ and the consensus theorem $XY + \\bar{X}Z + YZ = XY + \\bar{X}Z$, where the third term is redundant and can simply be dropped.",
+     "marks": [
+      "elimination theorem",
+      "consensus theorem"
+     ],
+     "page": 36
+    },
+    {
+     "text": "Duality: any true Boolean equation stays true if AND and OR are swapped and 0 and 1 are swapped, with variables and their complements left untouched — De Morgan's two theorems are duals of each other.",
+     "marks": [
+      "Duality",
+      "variables and their complements left untouched"
+     ],
+     "page": 36
     }
    ],
    "callout": {
@@ -2271,11 +2496,17 @@
      "pattern": "A network of gates must be reduced to a single equivalent gate",
      "move": "Write the Boolean expression stage by stage from the inputs, then simplify with the distributive, absorption and De Morgan rules until one operation survives (the worked network collapsed to a 3-input AND, $Z = ABC$).",
      "page": 36
+    },
+    {
+     "pattern": "Simplify a Boolean expression with a complemented variable appearing twice",
+     "move": "Look for the elimination pattern $X + \\bar{X}Y = X + Y$ or a consensus term that can be dropped before expanding everything — it usually collapses the expression in one step.",
+     "page": 37
     }
    ],
    "remember": [
     "In Boolean algebra '+' is OR, not addition: 1 + 1 = 1, and A + A = A — importing ordinary algebra blindly is the usual slip.",
-    "Apply De Morgan to the whole barred expression at once; breaking the bar without flipping the operation is wrong."
+    "Apply De Morgan to the whole barred expression at once; breaking the bar without flipping the operation is wrong.",
+    "In a dual, complements stay as they are: swapping AND/OR and 0/1 but also flipping $\\bar{A}$ to $A$ breaks the theorem."
    ],
    "subject": "Physics",
    "topic": "Boolean Algebra and Gate Networks",

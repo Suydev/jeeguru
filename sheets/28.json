@@ -216,6 +216,10 @@
    {
     "text": "Add a driving force $F_0\\cos\\omega t$ and the full solution is a superposition: a transient (the allied damped solution, which dies out) plus a steady state $x = A\\cos(\\omega t - \\phi)$ at the driver's frequency. After a long time the initial conditions stop mattering; only $A$ and the phase lag $\\phi$ survive.",
     "source": 11
+   },
+   {
+    "text": "Three different frequencies run through this chapter and must not be swapped: the undamped $\\omega_0$, the damped oscillation $\\sqrt{\\omega_0^2-\\beta^2}$, and the resonance peak $\\sqrt{\\omega_0^2-2\\beta^2}$ — in that descending order.",
+    "source": 12
    }
   ],
   "core": [
@@ -274,6 +278,14 @@
       "page": 18
      }
     ]
+   },
+   {
+    "text": "Three different frequencies run through this chapter and must not be swapped: the undamped $\\omega_0$, the damped oscillation $\\sqrt{\\omega_0^2-\\beta^2}$, and the resonance peak $\\sqrt{\\omega_0^2-2\\beta^2}$ — in that descending order.",
+    "marks": [
+     "Three different frequencies",
+     "descending order"
+    ],
+    "page": 19
    }
   ],
   "callout": {
@@ -335,9 +347,9 @@
     "title": "One equation, three root patterns, three motions",
     "counts": {
      "core": 5,
-     "formulas": 3,
-     "patterns": 1,
-     "remember": 1
+     "formulas": 4,
+     "patterns": 2,
+     "remember": 4
     },
     "pyqCount": 11
    },
@@ -346,9 +358,9 @@
     "title": "Peaks fall in geometric progression; energy falls twice as fast",
     "counts": {
      "core": 4,
-     "formulas": 2,
+     "formulas": 4,
      "patterns": 1,
-     "remember": 1
+     "remember": 4
     },
     "pyqCount": 11
    },
@@ -356,10 +368,10 @@
     "name": "Building the Equation for Real Systems and Fixing A and φ",
     "title": "Derive the equation, then let the initial conditions speak",
     "counts": {
-     "core": 4,
-     "formulas": 0,
+     "core": 5,
+     "formulas": 1,
      "patterns": 2,
-     "remember": 1
+     "remember": 4
     },
     "pyqCount": 11
    },
@@ -368,9 +380,9 @@
     "title": "Friction steals a fixed length every half-cycle",
     "counts": {
      "core": 3,
-     "formulas": 1,
+     "formulas": 2,
      "patterns": 1,
-     "remember": 1
+     "remember": 4
     },
     "pyqCount": 11
    },
@@ -378,10 +390,10 @@
     "name": "Forced Oscillations and the Steady State",
     "title": "The driver sets the frequency; the system only chooses amplitude and lag",
     "counts": {
-     "core": 3,
+     "core": 4,
      "formulas": 2,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 4
     },
     "pyqCount": 11
    },
@@ -391,8 +403,8 @@
     "counts": {
      "core": 4,
      "formulas": 2,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 4
     },
     "pyqCount": 11
    }
@@ -451,6 +463,11 @@
      "tex": "T = \\frac{2\\pi}{\\sqrt{\\omega_0^2 - \\beta^2}} = \\frac{2\\pi}{\\omega}",
      "label": "Peak-to-peak time period of damped oscillation",
      "source": 4
+    },
+    {
+     "tex": "\\lambda = -\\beta \\pm \\sqrt{\\beta^2-\\omega_0^2}",
+     "label": "Characteristic roots of the damped oscillator",
+     "source": 2
     }
    ],
    "symbols": [
@@ -553,10 +570,18 @@
      "pattern": "A second-order ODE like $\\ddot{x} + 3\\dot{x} + 2x = 0$ is given to solve",
      "move": "Write the characteristic equation, read the roots: real and distinct → sum of two exponentials; repeated → $Ae^{\\lambda t} + Bte^{\\lambda t}$; conjugate pair → $Ae^{-\\beta t}\\cos(\\omega t + \\phi)$.",
      "page": 3
+    },
+    {
+     "pattern": "By what factor must the resistance grow before the motion stops oscillating",
+     "move": "Oscillation dies when the roots stop being a complex pair, i.e. when the scaled $\\beta$ reaches $\\omega_0$; the factor is $\\omega_0/\\beta$ with $\\beta = c/2m$.",
+     "page": 12
     }
    ],
    "remember": [
-    "Damped motion is not truly periodic — $T$ is just the peak-to-peak time of the sinusoidal part, and it grows as damping grows."
+    "Damped motion is not truly periodic — $T$ is just the peak-to-peak time of the sinusoidal part, and it grows as damping grows.",
+    "The factor of 2 is built in: $2\\beta = c/m$, so $\\beta = c/(2m)$, never $c/m$. Dropping it doubles every decay rate and decrement downstream.",
+    "Damping always lowers the oscillation frequency: $\\omega = \\sqrt{\\omega_0^2-\\beta^2} < \\omega_0$, so the peak-to-peak time is longer than $2\\pi\\sqrt{m/k}$, never shorter.",
+    "At $\\beta \\ge \\omega_0$ there is no oscillation at all — the roots turn real and the mass creeps back; exactly at $\\beta = \\omega_0$ the repeated root forces the extra factor $t$ in $Ae^{\\lambda t} + Bte^{\\lambda t}$."
    ],
    "subject": "Physics",
    "topic": "The Damped Oscillator Equation and Its Three Solutions",
@@ -665,6 +690,16 @@
      "tex": "E = E_0 e^{-2\\beta t}",
      "label": "Energy decay in damped oscillations",
      "source": 2
+    },
+    {
+     "tex": "\\tau = \\frac{1}{\\beta} = \\frac{T}{\\lambda}",
+     "label": "Time constant of amplitude decay",
+     "source": 2
+    },
+    {
+     "tex": "N_e = \\frac{\\tau}{T} = \\frac{1}{\\lambda}, \\quad Q = \\frac{\\pi}{\\lambda}",
+     "label": "Oscillations in one time constant, and quality factor",
+     "source": 2
     }
    ],
    "symbols": [
@@ -749,7 +784,10 @@
     }
    ],
    "remember": [
-    "Amplitude decays as $e^{-\\beta t}$ but energy as $e^{-2\\beta t}$ — do not use the same exponent for both."
+    "Amplitude decays as $e^{-\\beta t}$ but energy as $e^{-2\\beta t}$ — do not use the same exponent for both.",
+    "The damping decrement $e^{\\beta T}$ is old peak over new peak, a number greater than 1; its logarithm $\\lambda = \\beta T$ is dimensionless. Peaks half a cycle apart shrink by $e^{\\beta T/2}$, not by the full decrement.",
+    "$\\tau = 1/\\beta$ is the amplitude's $1/e$ time, not a period: the count of oscillations inside it is $N_e = 1/\\lambda$, while $Q = \\pi/\\lambda$ is larger by a factor $\\pi$ — do not quote one for the other.",
+    "Energy decays with twice the exponent of amplitude, so energy falls to $1/e$ in half the amplitude time constant, $1/(2\\beta)$."
    ],
    "subject": "Physics",
    "topic": "How the Amplitude Dies: Decrement, Time Constant and Energy",
@@ -860,7 +898,13 @@
      "url": "/pdfpage/28%20DAMPED%20AND%20FORCED%20OSCILLATIONS%20NOTES%20T24J1-min.pdf/9.png"
     }
    ],
-   "formulas": [],
+   "formulas": [
+    {
+     "tex": "A = \\sqrt{x_0^2 + \\left(\\frac{v_0+\\beta x_0}{\\omega}\\right)^2}",
+     "label": "Amplitude from initial position and velocity",
+     "source": 4
+    }
+   ],
    "symbols": [],
    "concepts": [
     {
@@ -877,6 +921,10 @@
     },
     {
      "text": "Given $x(0) = x_0$ and $\\dot{x}(0) = v_0$, the constants of $x = Ae^{-\\beta t}\\cos(\\omega t + \\phi)$ come from applying both initial conditions: $\\cos\\phi = x_0/A$ alone does not fix $\\phi$, because the velocity condition carries the sign information — the notes tabulate which quadrant $\\phi$ lies in from the signs of $x_0$ and $v_0$, and warn to keep the amplitude $A$ positive and let $\\phi$ absorb the signs. One Irodov-style variant gives the motion as a sum of two phasors at $90^\\circ$ and asks for the single-cosine form: add the phasors first, then read $A$ and $\\phi$ off the resultant.",
+     "source": 4
+    },
+    {
+     "text": "The quadrant table is the working tool for the phase: $\\cos\\phi = x_0/A$ gives two candidate angles, and the sign of $v_0 + \\beta x_0$ (through $\\sin\\phi$) picks between them. Frequencies quoted in hertz must be converted to radians per second before they enter $\\omega$, $\\beta$ or any phasor angle.",
      "source": 4
     }
    ],
@@ -919,6 +967,14 @@
       "which quadrant"
      ],
      "page": 9
+    },
+    {
+     "text": "The quadrant table is the working tool for the phase: $\\cos\\phi = x_0/A$ gives two candidate angles, and the sign of $v_0 + \\beta x_0$ (through $\\sin\\phi$) picks between them. Frequencies quoted in hertz must be converted to radians per second before they enter $\\omega$, $\\beta$ or any phasor angle.",
+     "marks": [
+      "quadrant table",
+      "converted to radians per second"
+     ],
+     "page": 9
     }
    ],
    "callout": null,
@@ -935,7 +991,10 @@
     }
    ],
    "remember": [
-    "A constant force term in the equation (gravity along an incline, a steady load) moves the mean position only — $\\beta$, $\\omega$ and $T$ are untouched by it."
+    "A constant force term in the equation (gravity along an incline, a steady load) moves the mean position only — $\\beta$, $\\omega$ and $T$ are untouched by it.",
+    "$\\cos\\phi$ alone never fixes $\\phi$: keep $A$ positive and let the signs of $x_0$ and $v_0$ choose the quadrant — a phase in the wrong quadrant flips the initial velocity.",
+    "Force method is written about the mean position (changes of force), energy method from the natural-length configuration (rate of dissipative work equals rate of change of mechanical energy). Mixing the two reference points invents or loses the constant term.",
+    "Constraint factors enter kinetic energy squared: a part moving at $2\\dot{x}$ contributes $\\tfrac12 m(2\\dot{x})^2 = 4$ times, not twice — write every velocity through the one coordinate before differentiating."
    ],
    "subject": "Physics",
    "topic": "Building the Equation for Real Systems and Fixing A and φ",
@@ -1045,6 +1104,11 @@
      "tex": "x_0 - x_1 = \\frac{2\\mu N}{k}",
      "label": "Coulomb damping: amplitude lost in one half-cycle",
      "source": 1
+    },
+    {
+     "tex": "n_{half} = \\left\\lfloor \\frac{kx_0}{2\\mu N} \\right\\rfloor",
+     "label": "Number of half-cycles before Coulomb-damped motion stops",
+     "source": 2
     }
    ],
    "symbols": [
@@ -1114,7 +1178,10 @@
     }
    ],
    "remember": [
-    "Under Coulomb damping the block stops off-centre — the final spring potential energy is not zero, and the amplitude falls in AP, not GP."
+    "Under Coulomb damping the block stops off-centre — the final spring potential energy is not zero, and the amplitude falls in AP, not GP.",
+    "Dry friction does not change the period: each half-cycle is SHM with the undamped $\\omega_0 = \\sqrt{k/m}$ about a shifted centre. Only the amplitude steps down, by $2\\mu N/k$ per half-cycle and $4\\mu N/k$ per full cycle.",
+    "The block stops anywhere inside the dead zone $|x| \\le \\mu N/k$ where spring force cannot beat limiting friction — generally off-centre, with spring potential energy left over. The half-cycle count is a greatest-integer (floor), never rounded up.",
+    "Amplitude falls in arithmetic progression under Coulomb damping but in geometric progression under viscous damping: equal steps versus equal ratios is the diagnostic of which damping is acting."
    ],
    "subject": "Physics",
    "topic": "Coulomb Damping: Oscillation Against Dry Friction",
@@ -1221,11 +1288,17 @@
     {
      "n": 4,
      "file": "28 DAMPED AND FORCED OSCILLATIONS NOTES T24J1-min.pdf",
+     "page": 19,
+     "url": "/pdfpage/28%20DAMPED%20AND%20FORCED%20OSCILLATIONS%20NOTES%20T24J1-min.pdf/19.png"
+    },
+    {
+     "n": 5,
+     "file": "28 DAMPED AND FORCED OSCILLATIONS NOTES T24J1-min.pdf",
      "page": 23,
      "url": "/pdfpage/28%20DAMPED%20AND%20FORCED%20OSCILLATIONS%20NOTES%20T24J1-min.pdf/23.png"
     },
     {
-     "n": 5,
+     "n": 6,
      "file": "28 DAMPED AND FORCED OSCILLATIONS NOTES T24J1-min.pdf",
      "page": 24,
      "url": "/pdfpage/28%20DAMPED%20AND%20FORCED%20OSCILLATIONS%20NOTES%20T24J1-min.pdf/24.png"
@@ -1268,7 +1341,11 @@
     },
     {
      "text": "Sometimes the driver is not a force but a moving support: if the free end of the spring is given a sinusoidal displacement of amplitude $b$, the block's equation is the same forced equation with effective force amplitude $kb$ — base excitation is forced oscillation with $F_0$ replaced by $kb$, and all the steady-state theory applies unchanged. The closing example pushes this through a massless link: torque balance on the link converts the support's motion into exactly such an equivalent driving force.",
-     "source": 5
+     "source": 6
+    },
+    {
+     "text": "The steady amplitude has two readable limits: at very low driver frequency it tends to the static displacement $F_0/k$ (the spring simply follows the force), and at very high frequency it tends to zero (the mass cannot keep up). Between them it peaks near $\\omega_0$, the sharper the smaller the damping.",
+     "source": 4
     }
    ],
    "core": [
@@ -1311,6 +1388,14 @@
        "page": 24
       }
      ]
+    },
+    {
+     "text": "The steady amplitude has two readable limits: at very low driver frequency it tends to the static displacement $F_0/k$ (the spring simply follows the force), and at very high frequency it tends to zero (the mass cannot keep up). Between them it peaks near $\\omega_0$, the sharper the smaller the damping.",
+     "marks": [
+      "static displacement",
+      "cannot keep up"
+     ],
+     "page": 19
     }
    ],
    "callout": null,
@@ -1319,10 +1404,18 @@
      "pattern": "Driven mass with given $F = F_0\\cos\\omega t$ — steady amplitude, or the $\\omega$ range keeping it below a limit",
      "move": "Compute $f_0 = F_0/m$, $\\omega_0 = \\sqrt{k/m}$, $\\beta = c/2m$ and substitute in the steady-state amplitude formula; with $c = 0$ it collapses to $A = |f_0/(\\omega_0^2 - \\omega^2)|$, and the limit becomes an inequality in $\\omega$.",
      "page": 23
+    },
+    {
+     "pattern": "The support of the spring is driven sinusoidally (base excitation) — find the steady response",
+     "move": "Rewrite it as a forced oscillator with effective force amplitude $F_0 = kb$, where $b$ is the support's displacement amplitude, then use the ordinary steady-state amplitude and phase formulas.",
+     "page": 24
     }
    ],
    "remember": [
-    "Phase lag runs $0 \\to \\pi/2 \\to \\pi$ as $\\omega$ runs low $\\to \\omega_0 \\to$ high; NCERT writes the solution as $A\\cos(\\omega t + \\phi)$, so its $\\tan\\phi$ carries a negative sign."
+    "Phase lag runs $0 \\to \\pi/2 \\to \\pi$ as $\\omega$ runs low $\\to \\omega_0 \\to$ high; NCERT writes the solution as $A\\cos(\\omega t + \\phi)$, so its $\\tan\\phi$ carries a negative sign.",
+    "In steady state the mass oscillates at the driver's frequency $\\omega$, not at its own $\\omega_0$; $\\omega_0$ only sets how big the response is. The transient at the damped natural frequency dies as $e^{-\\beta t}$ and takes the initial conditions with it.",
+    "$f_0 = F_0/m$ is force per unit mass: substituting $F_0$ itself into the amplitude formula overstates the response by a factor $m$.",
+    "Writing the answer as $A\\cos(\\omega t + \\phi)$ instead of $A\\cos(\\omega t - \\phi)$ flips the sign of $\\tan\\phi$ — check which form a quoted phase formula belongs to before using it."
    ],
    "subject": "Physics",
    "topic": "Forced Oscillations and the Steady State",
@@ -1519,10 +1612,18 @@
      "pattern": "Several pendulums (or oscillators) driven by one of them — which one responds most strongly",
      "move": "Match natural frequencies: the driven system whose $\\omega_0$ equals the driver's $\\omega$ takes the maximum amplitude; rank the rest by how far their $\\omega_0$ sits from the driver's.",
      "page": 21
+    },
+    {
+     "pattern": "Given the static displacement and the resonant amplitude, find $Q$ (or the damping)",
+     "move": "$Q$ is the magnification factor: resonant amplitude divided by static displacement $F_0/k$, and equally $\\omega_0/(2\\beta) = \\pi/\\lambda$, so any one of the three routes fixes the others.",
+     "page": 21
     }
    ],
    "remember": [
-    "Resonance is at $\\sqrt{\\omega_0^2 - 2\\beta^2}$, not at $\\omega_0$ or at the damped $\\omega$; if $2\\beta^2 > \\omega_0^2$ there is no resonance at all and amplitude falls monotonically with $\\omega$."
+    "Resonance is at $\\sqrt{\\omega_0^2 - 2\\beta^2}$, not at $\\omega_0$ or at the damped $\\omega$; if $2\\beta^2 > \\omega_0^2$ there is no resonance at all and amplitude falls monotonically with $\\omega$.",
+    "Order the three frequencies correctly: $\\omega_{res} = \\sqrt{\\omega_0^2-2\\beta^2}$ sits below the damped frequency $\\sqrt{\\omega_0^2-\\beta^2}$, which sits below $\\omega_0$. Resonance is at none of the other two.",
+    "The phase lag is exactly $\\pi/2$ at $\\omega = \\omega_0$, not at $\\omega_{res}$ — amplitude peak and quarter-cycle lag happen at slightly different driver frequencies.",
+    "If $2\\beta^2 > \\omega_0^2$ there is no resonance peak at any driver frequency: amplitude falls monotonically from its static value. A sharper, taller peak always means smaller $\\beta$ and larger $Q$."
    ],
    "subject": "Physics",
    "topic": "Resonance, Phase Variation and the Quality Factor",

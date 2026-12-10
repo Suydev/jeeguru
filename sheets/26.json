@@ -220,6 +220,10 @@
    {
     "text": "The meniscus shape is set by the contest between adhesive forces (liquid–solid) and cohesive forces (liquid–liquid): adhesion winning gives an acute contact angle and a concave meniscus, cohesion winning gives an obtuse angle and a convex one. The same balance drives capillary rise — or capillary fall when the angle is obtuse.",
     "source": 7
+   },
+   {
+    "text": "Where three films meet along a line, force balance alone fixes the geometry: three equal pulls can only balance at $120^\\circ$ to each other, so every film junction is a $120^\\circ$ junction.",
+    "source": 12
    }
   ],
   "core": [
@@ -278,6 +282,14 @@
      "capillary rise"
     ],
     "page": 8
+   },
+   {
+    "text": "Where three films meet along a line, force balance alone fixes the geometry: three equal pulls can only balance at $120^\\circ$ to each other, so every film junction is a $120^\\circ$ junction.",
+    "marks": [
+     "three equal pulls",
+     "$120^\\circ$"
+    ],
+    "page": 13
    }
   ],
   "callout": {
@@ -341,7 +353,7 @@
      "core": 4,
      "formulas": 1,
      "patterns": 1,
-     "remember": 1
+     "remember": 3
     },
     "pyqCount": 76
    },
@@ -349,10 +361,10 @@
     "name": "Surface Energy",
     "title": "Surface tension is surface energy per unit area — area changes are energy changes",
     "counts": {
-     "core": 3,
-     "formulas": 1,
+     "core": 4,
+     "formulas": 2,
      "patterns": 1,
-     "remember": 1
+     "remember": 3
     },
     "pyqCount": 76
    },
@@ -361,9 +373,9 @@
     "title": "The concave side always carries the higher pressure — count the interfaces for the factor",
     "counts": {
      "core": 4,
-     "formulas": 3,
+     "formulas": 5,
      "patterns": 2,
-     "remember": 2
+     "remember": 4
     },
     "pyqCount": 76
    },
@@ -372,9 +384,9 @@
     "title": "Adhesion versus cohesion sets the meniscus — and the meniscus lifts or drops the column",
     "counts": {
      "core": 5,
-     "formulas": 2,
-     "patterns": 1,
-     "remember": 2
+     "formulas": 3,
+     "patterns": 2,
+     "remember": 4
     },
     "pyqCount": 76
    },
@@ -382,10 +394,10 @@
     "name": "Surface-Tension Limits: Leaking Holes, Puddles and Film Junctions",
     "title": "Equilibrium ends where the radius of curvature bottoms out",
     "counts": {
-     "core": 5,
-     "formulas": 2,
-     "patterns": 1,
-     "remember": 1
+     "core": 6,
+     "formulas": 4,
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 76
    },
@@ -393,10 +405,10 @@
     "name": "Interfacial Tension, Wetting and Pull-Off Forces",
     "title": "Every interface pulls — balance the three tensions and the contact angle falls out",
     "counts": {
-     "core": 4,
-     "formulas": 1,
+     "core": 5,
+     "formulas": 2,
      "patterns": 2,
-     "remember": 1
+     "remember": 3
     },
     "pyqCount": 76
    }
@@ -529,7 +541,9 @@
     }
    ],
    "remember": [
-    "T falls as temperature rises and falls with detergents, but a highly soluble salt like NaCl raises the surface tension of water."
+    "T falls as temperature rises and falls with detergents, but a highly soluble salt like NaCl raises the surface tension of water.",
+    "Surface tension acts along the surface, tangent to it, pulling the two sides of any line together — it is not a pressure pushing normal to the surface; the normal effect appears only when the surface curves.",
+    "$T$ does not grow with the size of the surface: doubling the line doubles the force ($F = Tl$) at the same $T$, just as stretching a film creates more area at the same energy per unit area."
    ],
    "subject": "Physics",
    "topic": "Origin of Surface Tension",
@@ -1023,12 +1037,21 @@
      "tex": "u = T",
      "label": "Surface energy per unit area equals surface tension",
      "source": 1
+    },
+    {
+     "tex": "\\Delta U = 4\\pi R^2T\\left(n^{1/3}-1\\right)",
+     "label": "Surface-energy gain when a drop splits into n equal droplets",
+     "source": 2
     }
    ],
    "symbols": [
     {
      "symbol": "u",
      "meaning": "surface energy per unit area"
+    },
+    {
+     "symbol": "n",
+     "meaning": "number of droplets"
     }
    ],
    "concepts": [
@@ -1042,6 +1065,10 @@
     },
     {
      "text": "Splitting a drop always costs energy: volume conservation fixes the small radius first — one drop of radius $R$ split into $n$ equal droplets gives $$r = R/n^{1/3}$$ — and the total area grows, so $\\Delta U = T \\times (\\text{final area} - \\text{initial area}) > 0$; in the notes' worked example, a drop split into $1000$ droplets gains surface energy $36\\pi T R^2$-style area factor times $T$. Merging droplets runs the same bookkeeping backwards and releases energy.",
+     "source": 2
+    },
+    {
+     "text": "For one drop of radius $R$ split into $n$ equal droplets, volume conservation gives each droplet radius $R/n^{1/3}$ and the surface-energy gain is $\\Delta U = 4\\pi R^2T\\,(n^{1/3}-1)$ — the area grows only as the cube root of $n$, so splitting into $1000$ droplets multiplies the area by $10$, not by $1000$. Merging runs the same formula backwards and releases that energy.",
      "source": 2
     }
    ],
@@ -1079,6 +1106,14 @@
       "releases energy"
      ],
      "page": 5
+    },
+    {
+     "text": "For one drop of radius $R$ split into $n$ equal droplets, volume conservation gives each droplet radius $R/n^{1/3}$ and the surface-energy gain is $\\Delta U = 4\\pi R^2T\\,(n^{1/3}-1)$ — the area grows only as the cube root of $n$, so splitting into $1000$ droplets multiplies the area by $10$, not by $1000$. Merging runs the same formula backwards and releases that energy.",
+     "marks": [
+      "cube root of $n$",
+      "Merging runs the same formula backwards"
+     ],
+     "page": 5
     }
    ],
    "callout": null,
@@ -1090,7 +1125,9 @@
     }
    ],
    "remember": [
-    "Count surfaces before counting energy: a film's area change is twice the geometric area change, because both faces are liquid–air interfaces."
+    "Count surfaces before counting energy: a film's area change is twice the geometric area change, because both faces are liquid–air interfaces.",
+    "The droplet radius is $R/n^{1/3}$, never $R/n$: volume conservation takes a cube root, and the energy factor is $(n^{1/3}-1)$, with the $-1$ removing the original surface.",
+    "Sign discipline: splitting always costs energy ($\\Delta U > 0$), merging always releases it — if your sign says a merged drop gained surface energy, the areas are swapped."
    ],
    "subject": "Physics",
    "topic": "Surface Energy",
@@ -1606,6 +1643,16 @@
      "tex": "\\Delta P = \\frac{4T}{R}",
      "label": "Excess pressure inside a soap bubble (two surfaces)",
      "source": 3
+    },
+    {
+     "tex": "R = \\frac{R_1R_2}{R_1-R_2}",
+     "label": "Radius of curvature of the common film of a double bubble",
+     "source": 4
+    },
+    {
+     "tex": "T = \\frac{p_0\\left(r^3-r_1^3-r_2^3\\right)}{4\\left(r_1^2+r_2^2-r^2\\right)}",
+     "label": "Surface tension from two bubbles coalescing isothermally into one",
+     "source": 4
     }
    ],
    "symbols": [
@@ -1616,6 +1663,10 @@
     {
      "symbol": "R",
      "meaning": "radius of the drop"
+    },
+    {
+     "symbol": "p_0",
+     "meaning": "atmospheric pressure"
     }
    ],
    "concepts": [
@@ -1710,7 +1761,9 @@
    ],
    "remember": [
     "A film or soap bubble has two surfaces — force, energy and excess pressure all double; forgetting this is the classic error.",
-    "Excess pressure is always on the concave side; for an anticlastic (saddle) surface the two radii subtract, ΔP = T/R_1 − T/R_2."
+    "Excess pressure is always on the concave side; for an anticlastic (saddle) surface the two radii subtract, ΔP = T/R_1 − T/R_2.",
+    "Smaller bubble, higher inside pressure ($\\Delta P = 4T/R$): the common film of a double bubble bulges into the larger bubble, and its radius $R_1R_2/(R_1-R_2)$ blows up to a flat film when $R_1 = R_2$.",
+    "An air bubble inside water has one interface ($2T/R$); a soap bubble in air has two ($4T/R$). The word 'bubble' alone does not fix the factor — count the liquid–air surfaces."
    ],
    "subject": "Physics",
    "topic": "Excess Pressure: The Young–Laplace Equation",
@@ -2227,6 +2280,11 @@
      "tex": "h = \\frac{2T}{\\rho g r} - \\frac{r}{3}",
      "label": "Capillary rise corrected for the hemispherical meniscus (θ = 0, water in glass)",
      "source": 3
+    },
+    {
+     "tex": "R = \\frac{r}{\\cos\\theta}",
+     "label": "Radius of curvature of a capillary meniscus",
+     "source": 3
     }
    ],
    "symbols": [
@@ -2333,11 +2391,18 @@
      "pattern": "Capillary with a twist — conical tube, sealed top, or a wedge between plates",
      "move": "Find the meniscus radius of curvature from the geometry, R = r sec(effective angle), then balance excess pressure 2T/R against ρgh; for a sealed tube add isothermal compression of the trapped air",
      "page": 21
+    },
+    {
+     "pattern": "An inclined capillary — how far along the tube does the liquid travel",
+     "move": "Balance forces along the inclined length: the liquid travels farther along the tube, but the vertical projection of that length equals the ordinary vertical rise $2T\\cos\\theta/(r\\rho g)$.",
+     "page": 10
     }
    ],
    "remember": [
     "Obtuse contact angle makes cos θ negative: the formula then gives a capillary fall, not a rise (mercury in glass).",
-    "A capillary shorter than the rise height never overflows — the liquid reaches the top and the contact angle adjusts instead; steady overflow would violate energy conservation."
+    "A capillary shorter than the rise height never overflows — the liquid reaches the top and the contact angle adjusts instead; steady overflow would violate energy conservation.",
+    "Capillary height goes as $1/r$: halving the bore doubles the rise. And the meniscus curvature radius is $r/\\cos\\theta$, not the bore radius $r$ — using $r$ in $2T/R$ drops the $\\cos\\theta$ entirely.",
+    "Inclining the tube changes the length travelled, not the height reached: the vertical projection is invariant, so a near-horizontal capillary can fill a long tube to the same small height."
    ],
    "subject": "Physics",
    "topic": "Angle of Contact and Capillary Rise",
@@ -2830,6 +2895,18 @@
      "file": "26 SURFACE TENSION NOTES T24J1-min.pdf",
      "page": 13,
      "url": "/pdfpage/26%20SURFACE%20TENSION%20NOTES%20T24J1-min.pdf/13.png"
+    },
+    {
+     "n": 4,
+     "file": "26 SURFACE TENSION NOTES T24J1-min.pdf",
+     "page": 18,
+     "url": "/pdfpage/26%20SURFACE%20TENSION%20NOTES%20T24J1-min.pdf/18.png"
+    },
+    {
+     "n": 5,
+     "file": "26 SURFACE TENSION NOTES T24J1-min.pdf",
+     "page": 19,
+     "url": "/pdfpage/26%20SURFACE%20TENSION%20NOTES%20T24J1-min.pdf/19.png"
     }
    ],
    "formulas": [
@@ -2842,6 +2919,16 @@
      "tex": "h = \\sqrt{\\frac{2T(1-\\cos\\theta)}{\\rho g}}",
      "label": "Height of a large puddle (or thin layer left on a surface)",
      "source": 3
+    },
+    {
+     "tex": "h = \\frac{2T}{r\\rho g}\\left(1+\\cos\\theta\\right)",
+     "label": "Maximum column length a vertical capillary can support (lower bulge hemispherical)",
+     "source": 2
+    },
+    {
+     "tex": "h = \\sqrt{\\frac{2T(1-\\sin\\theta)}{\\rho g}}",
+     "label": "Height water rises along a vertical plate",
+     "source": 5
     }
    ],
    "symbols": [
@@ -2874,6 +2961,10 @@
     {
      "text": "Whenever three films meet along a line, the three films pull with equal force per unit length at the line of contact, and the only way three equal forces can be in equilibrium is with equal angles between every pair of films — the junction geometry is forced by force balance alone.",
      "source": 3
+    },
+    {
+     "text": "The same slice balance gives the height water climbs along a vertical glass plate: working in gauge pressures, the suction pressure under the raised water is $\\rho gh/2$ at the centroid of the section, and horizontal balance gives $h = \\sqrt{2T(1-\\sin\\theta)/(\\rho g)}$ — note the $\\sin\\theta$ here where the puddle formula has $\\cos\\theta$, because the plate geometry measures the angle differently.",
+     "source": 5
     }
    ],
    "core": [
@@ -2927,6 +3018,14 @@
       "equal angles"
      ],
      "page": 13
+    },
+    {
+     "text": "The same slice balance gives the height water climbs along a vertical glass plate: working in gauge pressures, the suction pressure under the raised water is $\\rho gh/2$ at the centroid of the section, and horizontal balance gives $h = \\sqrt{2T(1-\\sin\\theta)/(\\rho g)}$ — note the $\\sin\\theta$ here where the puddle formula has $\\cos\\theta$, because the plate geometry measures the angle differently.",
+     "marks": [
+      "gauge pressures",
+      "suction pressure"
+     ],
+     "page": 19
     }
    ],
    "callout": null,
@@ -2935,10 +3034,17 @@
      "pattern": "Maximum height of water in a vessel with a small hole",
      "move": "The bulge at the hole grows until it is hemispherical, where its radius of curvature is minimum; set 2T/r = ρgh at that limit — beyond it no equilibrium exists and leaking starts",
      "page": 11
+    },
+    {
+     "pattern": "Thickness of the thin liquid layer left on a flat surface after the excess spills off",
+     "move": "Take a slice of the layer, leave one molecular layer at the bottom out of the diagram, and balance horizontally: tension pulls against the hydrostatic thrust $\\tfrac12\\rho gh^2$, giving $h = \\sqrt{2T(1-\\cos\\theta)/(\\rho g)}$.",
+     "page": 18
     }
    ],
    "remember": [
-    "Leaking starts at the hemispherical bulge, not when the bulge 'looks big': minimum radius of curvature means maximum supportable pressure difference."
+    "Leaking starts at the hemispherical bulge, not when the bulge 'looks big': minimum radius of curvature means maximum supportable pressure difference.",
+    "A puddle's height does not depend on how much liquid you poured: $h = \\sqrt{2T(1-\\cos\\theta)/(\\rho g)}$ contains no volume or puddle radius — extra liquid spreads the puddle wider, not taller.",
+    "Three films meeting always sit at $120^\\circ$ to each other, never at right angles: three equal pulls balance only at equal angles."
    ],
    "subject": "Physics",
    "topic": "Surface-Tension Limits: Leaking Holes, Puddles and Film Junctions",
@@ -3444,6 +3550,11 @@
      "tex": "\\cos\\theta = \\frac{T_{sg} - T_{sl}}{T}",
      "label": "Young–Dupré: contact angle from interfacial tensions at a solid surface",
      "source": 2
+    },
+    {
+     "tex": "F = \\Delta P\\,\\pi r^2, \\quad \\Delta P \\approx \\frac{2T}{d\\cos\\theta}\\ \\ (d \\ll r)",
+     "label": "Force to separate microscope slides with a thin water layer",
+     "source": 1
     }
    ],
    "symbols": [
@@ -3458,6 +3569,14 @@
     {
      "symbol": "T_{sl}",
      "meaning": "solid–liquid interfacial tension"
+    },
+    {
+     "symbol": "d",
+     "meaning": "gap between slides"
+    },
+    {
+     "symbol": "r",
+     "meaning": "radius of the water patch"
     }
    ],
    "concepts": [
@@ -3476,6 +3595,10 @@
     {
      "text": "Pull-off problems are free-body diagrams with a tension force $T$ along every contact line: for a tube dipped in liquid and pulled up, both the inner and outer edges of a thin-walled tube contribute a contact line, each contributing $T$ times the circumference times $\\cos\\theta$ along the pull, balanced against the tube's weight plus the weight of liquid clinging to it. For a long plate pulled gradually off a liquid surface, the force per unit length varies with the height raised: the shaded liquid portion's horizontal balance gives the meniscus pull through the gauge (suction) pressure under the raised liquid, and the vertical balance on the plate then assembles tension, pressure and the raised liquid's weight terms.",
      "source": 4
+    },
+    {
+     "text": "At a junction of three fluid media the three interfacial tensions balance as vectors, $\\vec{T}_{12} + \\vec{T}_{23} + \\vec{T}_{31} = 0$ — for example an oil drop resting on milk. On a solid, only the component parallel to the surface is balanced this way, because the solid itself supplies whatever normal force is needed; that parallel balance is the Young–Dupré equation.",
+     "source": 1
     }
    ],
    "core": [
@@ -3529,6 +3652,14 @@
        "page": 23
       }
      ]
+    },
+    {
+     "text": "At a junction of three fluid media the three interfacial tensions balance as vectors, $\\vec{T}_{12} + \\vec{T}_{23} + \\vec{T}_{31} = 0$ — for example an oil drop resting on milk. On a solid, only the component parallel to the surface is balanced this way, because the solid itself supplies whatever normal force is needed; that parallel balance is the Young–Dupré equation.",
+     "marks": [
+      "balance as vectors",
+      "only the component parallel to the surface"
+     ],
+     "page": 15
     }
    ],
    "callout": null,
@@ -3545,7 +3676,9 @@
     }
    ],
    "remember": [
-    "When Young–Dupré returns $|\\cos\\theta| > 1$ there is no equilibrium angle at all: $>1$ means the liquid spreads without limit, $<-1$ means it beads up to a point contact."
+    "When Young–Dupré returns $|\\cos\\theta| > 1$ there is no equilibrium angle at all: $>1$ means the liquid spreads without limit, $<-1$ means it beads up to a point contact.",
+    "Young–Dupré is a parallel-to-the-solid balance only: do not also demand vertical balance of the three tensions — the solid's normal reaction absorbs that component.",
+    "For microscope slides the pressure deficit is approximately $2T/(d\\cos\\theta)$ only because $d \\ll r$ lets the $T/r$ term be dropped; the separating force then scales with patch area and as $1/d$, so a thinner film grips far harder."
    ],
    "subject": "Physics",
    "topic": "Interfacial Tension, Wetting and Pull-Off Forces",

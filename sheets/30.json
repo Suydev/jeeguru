@@ -232,6 +232,10 @@
    {
     "text": "Which quantities are 'fundamental' is pure convention, not physics: SI chose seven, but force, velocity and time work just as well as a base set — provided no member of the set can be expressed through the others (energy, momentum, velocity fail, since $E = p \\times v$).",
     "source": 9
+   },
+   {
+    "text": "Behind Rayleigh's method stands the Buckingham $\\pi$ theorem: $n$ quantities spanning $k$ dimensions collapse into $n-k$ dimensionless ratios, and the physics is a relation between those ratios alone.",
+    "source": 8
    }
   ],
   "core": [
@@ -271,6 +275,14 @@
      "pure convention"
     ],
     "page": 11
+   },
+   {
+    "text": "Behind Rayleigh's method stands the Buckingham $\\pi$ theorem: $n$ quantities spanning $k$ dimensions collapse into $n-k$ dimensionless ratios, and the physics is a relation between those ratios alone.",
+    "marks": [
+     "Buckingham",
+     "dimensionless ratios"
+    ],
+    "page": 9
    }
   ],
   "callout": {
@@ -332,8 +344,8 @@
     "counts": {
      "core": 4,
      "formulas": 1,
-     "patterns": 2,
-     "remember": 1
+     "patterns": 3,
+     "remember": 3
     },
     "pyqCount": 15
    },
@@ -341,10 +353,10 @@
     "name": "Dimensions and Dimensional Formulas",
     "title": "Every quantity is a product of powers of the base ones",
     "counts": {
-     "core": 4,
-     "formulas": 4,
+     "core": 5,
+     "formulas": 7,
      "patterns": 1,
-     "remember": 1
+     "remember": 3
     },
     "pyqCount": 114
    },
@@ -354,8 +366,8 @@
     "counts": {
      "core": 5,
      "formulas": 1,
-     "patterns": 3,
-     "remember": 1
+     "patterns": 4,
+     "remember": 3
     },
     "pyqCount": 114
    },
@@ -365,8 +377,8 @@
     "counts": {
      "core": 4,
      "formulas": 2,
-     "patterns": 1,
-     "remember": 2
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 114
    },
@@ -374,10 +386,10 @@
     "name": "Alternative Fundamental Sets, Limitations and the SI System",
     "title": "The base set is a choice — and the method has hard limits",
     "counts": {
-     "core": 4,
+     "core": 5,
      "formulas": 1,
      "patterns": 1,
-     "remember": 2
+     "remember": 3
     },
     "pyqCount": 114
    },
@@ -385,10 +397,10 @@
     "name": "Scaling Laws: Dimensional Analysis at Work",
     "title": "Assume, match, take the ratio — the constant cancels",
     "counts": {
-     "core": 4,
-     "formulas": 1,
+     "core": 5,
+     "formulas": 3,
      "patterns": 1,
-     "remember": 1
+     "remember": 3
     },
     "pyqCount": 114
    }
@@ -510,10 +522,17 @@
      "pattern": "New base units are given in SI (1 unit of time = 10 s, mass = 5 kg, length = 20 m); find 1 unit of a derived quantity",
      "move": "Write the derived quantity in base units — energy is μλ²/τ² — and substitute: 5 kg × (20 m)²/(10 s)² = 20 J",
      "page": 4
+    },
+    {
+     "pattern": "A custom system is fixed by the numerical values of kinetic energy and momentum",
+     "move": "Evaluate both in SI, write each as numerical value times the new units built from $\\Lambda, M, \\tau$, and divide the equations to eliminate variables before solving.",
+     "page": 3
     }
    ],
    "remember": [
-    "The physical quantity is the invariant; only the number moves. Doubling the unit halves the numerical value — never the other way round."
+    "The physical quantity is the invariant; only the number moves. Doubling the unit halves the numerical value — never the other way round.",
+    "Numerical values obey the same algebra as the quantities: the number for a product is the product of the numbers, and for a quotient the quotient — but only when each is expressed in its matching product or quotient unit. Verify a custom system by converting back: the original SI values must reappear.",
+    "Powers apply to the whole unit: if length is measured in a unit $\\lambda$, an area unit is $\\lambda^2$ and a volume unit $\\lambda^3$ — converting only the first power is the usual factor error."
    ],
    "subject": "Physics",
    "topic": "Units and Numerical Values: What Changes When Units Change",
@@ -662,6 +681,21 @@
      "tex": "[\\mu_0] = M^{1}L^{1}T^{-2}A^{-2}",
      "label": "Dimensions of magnetic permeability (table)",
      "source": 2
+    },
+    {
+     "tex": "[\\eta] = ML^{-1}T^{-1}",
+     "label": "Dimensions of coefficient of viscosity (table)",
+     "source": 2
+    },
+    {
+     "tex": "[R] = ML^2T^{-3}A^{-2}",
+     "label": "Dimensions of resistance (table)",
+     "source": 2
+    },
+    {
+     "tex": "[C] = M^{-1}L^{-2}T^4A^2",
+     "label": "Dimensions of capacitance (table)",
+     "source": 2
     }
    ],
    "symbols": [
@@ -706,6 +740,10 @@
     {
      "text": "A quantity with all-zero dimensions is untouched by a change of system: dimensionless numbers do not change on changing units. The Reynolds number, the coefficient of friction, the coefficient of restitution and every pure ratio of like quantities are the notes' examples — they are the same number in SI, CGS or any invented system, which is precisely why engineers trust them.",
      "source": 3
+    },
+    {
+     "text": "The dimension table is a matching tool: capacitance $[M^{-1}L^{-2}T^4A^2]$, resistance $[ML^2T^{-3}A^{-2}]$, coefficient of viscosity $[ML^{-1}T^{-1}]$, thermal resistance $[ML^{-2}T^3K]$. The two supplementary units, radian and steradian, are dimensionless. Changing the base set changes the formula: with charge as a base quantity the magnetic field is $[MT^{-1}C^{-1}]$ instead of $[MT^{-2}A^{-1}]$.",
+     "source": 2
     }
    ],
    "core": [
@@ -740,6 +778,14 @@
       "Reynolds number"
      ],
      "page": 7
+    },
+    {
+     "text": "The dimension table is a matching tool: capacitance $[M^{-1}L^{-2}T^4A^2]$, resistance $[ML^2T^{-3}A^{-2}]$, coefficient of viscosity $[ML^{-1}T^{-1}]$, thermal resistance $[ML^{-2}T^3K]$. The two supplementary units, radian and steradian, are dimensionless. Changing the base set changes the formula: with charge as a base quantity the magnetic field is $[MT^{-1}C^{-1}]$ instead of $[MT^{-2}A^{-1}]$.",
+     "marks": [
+      "matching tool",
+      "dimensionless"
+     ],
+     "page": 6
     }
    ],
    "callout": null,
@@ -751,7 +797,9 @@
     }
    ],
    "remember": [
-    "Same dimensions do not mean same quantity: the table gives pressure and Young's modulus both as [ML⁻¹T⁻²], and momentum and impulse both as [MLT⁻¹]."
+    "Same dimensions do not mean same quantity: the table gives pressure and Young's modulus both as [ML⁻¹T⁻²], and momentum and impulse both as [MLT⁻¹].",
+    "Radian and steradian are dimensionless supplementary units: an angle can never supply a missing $L$ or $T$ in a dimensional check.",
+    "A dimensional formula is relative to the chosen base set: quoting $[B]$ without saying whether current or charge is fundamental invites a mismatch of exactly one $T$ power."
    ],
    "subject": "Physics",
    "topic": "Dimensions and Dimensional Formulas",
@@ -1575,10 +1623,17 @@
      "pattern": "'Check whether this equation could be possibly correct', e.g. P = 3Fv²/(π²t²x)",
      "move": "Compute [LHS] and [RHS] separately; here [ML⁻¹T⁻²] ≠ [ML²T⁻⁶], so the equation is dimensionally incorrect",
      "page": 8
+    },
+    {
+     "pattern": "Convert a value between two unit systems given the base-unit ratios",
+     "move": "Use $N_2 = N_1(M_1/M_2)^a(L_1/L_2)^b(T_1/T_2)^c$ with the quantity's dimensions as exponents — old unit over new unit, each raised to its dimension.",
+     "page": 7
     }
    ],
    "remember": [
-    "A dimensionally wrong equation is certainly wrong; a dimensionally right one is only possibly right — homogeneity can convict but never acquit."
+    "A dimensionally wrong equation is certainly wrong; a dimensionally right one is only possibly right — homogeneity can convict but never acquit.",
+    "In the conversion formula the ratio is old unit divided by new unit, raised to the dimension: inverting a ratio inverts that factor's contribution. Dimensionless quantities skip the whole machine — their number is identical in every system.",
+    "Homogeneity binds every term separately, including inside a differential equation: each term of $m\\ddot{x} + kx = 0$ must carry force dimensions $[MLT^{-2}]$, so $k$ is fixed as $[MT^{-2}]$ by its term alone."
    ],
    "subject": "Physics",
    "topic": "Principle of Homogeneity: Checking Equations and Finding Constants",
@@ -2401,11 +2456,17 @@
      "pattern": "A quantity is stated to depend on three others; derive how it depends on them",
      "move": "Assume the product-of-powers dependence, match M, L, T exponents, solve the linear system; check the count first — variables must be exactly one more than the dimensions for a unique answer.",
      "page": 8
+    },
+    {
+     "pattern": "Displacement depending on initial velocity, acceleration and time — find the functional form",
+     "move": "Four variables, two dimensions, so two dimensionless ratios $\\pi_1 = s/(ut)$ and $\\pi_2 = s/(at^2)$; the relation must be $f(\\pi_1,\\pi_2) = 0$, which $s = ut + \\tfrac12 at^2$ satisfies — Rayleigh alone cannot produce the sum.",
+     "page": 10
     }
    ],
    "remember": [
     "Dimensional analysis says nothing about the proportionality constant — T ∝ √(l/g) never yields the 2π.",
-    "Rayleigh's method works only for multiplicative relations xᵃyᵇzᶜ; it cannot derive a sum like s = ut + ½at²."
+    "Rayleigh's method works only for multiplicative relations xᵃyᵇzᶜ; it cannot derive a sum like s = ut + ½at².",
+    "The list of assumed variables is physics input, not bookkeeping: omit a quantity the answer truly depends on (or include a spurious one) and the exponents come out cleanly wrong. Count first — variables must exceed dimensions by exactly one for a unique proportionality."
    ],
    "subject": "Physics",
    "topic": "Rayleigh's Method and the Buckingham π Theorem",
@@ -3169,6 +3230,10 @@
     {
      "text": "The SI system is the agreed answer to the convention question: seven base units fixed by the international conference on weights and measures, with MKS as its mechanical subset and FPS lingering in Britain and the US. In the 2019 redefinitions, four of the seven base units were redefined in terms of natural constants rather than human artefacts — the kilogram through Planck's constant, the metre through the speed of light, the second through the caesium atom's oscillation, the ampere through the electronic charge. The prefixes table that follows is the working part: the student is advised to remember the prefixes in the marked range and convert through powers of ten.",
      "source": 3
+    },
+    {
+     "text": "SI is the agreed convention: seven base units, with four of them redefined in 2019 through natural constants (caesium transitions for the second, light speed for the metre, Planck's constant for the kilogram, electron charge for the ampere) instead of artefacts. MKS is its mechanical subset; FPS survives in Britain and the US with awkward conversion factors. Prefixes scale units by powers of ten and change the number, never the quantity.",
+     "source": 3
     }
    ],
    "core": [
@@ -3203,6 +3268,14 @@
       "2019 redefinitions"
      ],
      "page": 13
+    },
+    {
+     "text": "SI is the agreed convention: seven base units, with four of them redefined in 2019 through natural constants (caesium transitions for the second, light speed for the metre, Planck's constant for the kilogram, electron charge for the ampere) instead of artefacts. MKS is its mechanical subset; FPS survives in Britain and the US with awkward conversion factors. Prefixes scale units by powers of ten and change the number, never the quantity.",
+     "marks": [
+      "redefined in 2019",
+      "never the quantity"
+     ],
+     "page": 13
     }
    ],
    "callout": null,
@@ -3215,7 +3288,8 @@
    ],
    "remember": [
     "A proposed fundamental set fails if any member is expressible through the others — energy, momentum, velocity fail because $E = p \\times v$.",
-    "It also cannot detect dependence through sin, cos, log-type functions of other quantities."
+    "It also cannot detect dependence through sin, cos, log-type functions of other quantities.",
+    "'Fundamental' is a convention, not a discovery: velocity could replace length as a base quantity, making length derived as velocity times time. What is not negotiable is independence — no member of the base set may be expressible through the others."
    ],
    "subject": "Physics",
    "topic": "Alternative Fundamental Sets, Limitations and the SI System",
@@ -3949,6 +4023,16 @@
      "tex": "E \\propto r^{5}\\,t^{-2}\\rho^{1}",
      "label": "Explosion energy from cloud radius, time and air density (scaling example)",
      "source": 2
+    },
+    {
+     "tex": "T \\propto r^{3/2}\\sqrt{\\frac{\\rho}{\\sigma}}",
+     "label": "Oscillation period of a floating droplet",
+     "source": 3
+    },
+    {
+     "tex": "T \\propto E^{1/3}\\rho^{1/2}p^{-5/6}",
+     "label": "Period of an underwater explosion bubble",
+     "source": 4
     }
    ],
    "symbols": [
@@ -3967,6 +4051,14 @@
     {
      "symbol": "t",
      "meaning": "time after explosion"
+    },
+    {
+     "symbol": "\\sigma",
+     "meaning": "surface tension"
+    },
+    {
+     "symbol": "p",
+     "meaning": "hydrostatic pressure"
     }
    ],
    "concepts": [
@@ -3984,6 +4076,10 @@
     },
     {
      "text": "The underwater-bubble example shows the count being used in reverse: the period of a hollow bubble's expansion oscillation is assumed to depend on the hydrostatic pressure, the fluid density and the explosion's energy precisely because those give four variables against three dimensions — any more and Rayleigh's method could not give a unique answer. The result $t \\propto E^{1/3}P^{-5/6}\\rho^{1/2}$-type scaling then converts a pressure ratio $P_B = 1.3\\,P_A$ directly into the period ratio $t_B/t_A \\approx 0.8$.",
+     "source": 4
+    },
+    {
+     "text": "The helicopter scaling shows variable-counting at its best: power is assumed to depend on linear size, air density and $g$ (mass and helicopter density fold into size and the fixed density ratio), giving $P \\propto l^{7/2}\\rho^{1/2}g^{3/2}$ — doubling every linear dimension multiplies the hovering power by $2^{7/2} \\approx 11.3$, not by $2$ or $8$.",
      "source": 4
     }
    ],
@@ -4035,6 +4131,14 @@
       "hydrostatic pressure, the fluid density"
      ],
      "page": 17
+    },
+    {
+     "text": "The helicopter scaling shows variable-counting at its best: power is assumed to depend on linear size, air density and $g$ (mass and helicopter density fold into size and the fixed density ratio), giving $P \\propto l^{7/2}\\rho^{1/2}g^{3/2}$ — doubling every linear dimension multiplies the hovering power by $2^{7/2} \\approx 11.3$, not by $2$ or $8$.",
+     "marks": [
+      "variable-counting",
+      "$2^{7/2}"
+     ],
+     "page": 17
     }
    ],
    "callout": null,
@@ -4046,7 +4150,9 @@
     }
    ],
    "remember": [
-    "In ratio questions never solve for the constant: form the ratio of the two situations and let it cancel, along with any shared quantity like air density."
+    "In ratio questions never solve for the constant: form the ratio of the two situations and let it cancel, along with any shared quantity like air density.",
+    "Scaling answers are only as good as the assumed dependence: the droplet result assumes period depends on radius, surface tension and density alone — add gravity and the count breaks, and with it the unique answer.",
+    "Doubling a length rarely doubles the answer: hovering power scales as $l^{7/2}$ and explosion energy as $r^5/t^2$, so always form the ratio from the powers, never from intuition."
    ],
    "subject": "Physics",
    "topic": "Scaling Laws: Dimensional Analysis at Work",

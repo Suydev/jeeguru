@@ -97,6 +97,10 @@
    {
     "text": "When the main-scale mark that coincides is not named, the leftover fraction $x$ of the reading obeys $0 < x < 1\\,\\mathrm{VSD}$; that bound alone fixes the unknown integer mark $n$ in the coincidence equation.",
     "source": 4
+   },
+   {
+    "text": "Vernier divisions need not even be equal: when they shrink in arithmetic progression ($0.95, 0.90, 0.85, 0.80$ mm, ...), add the actual lengths of the divisions before the coinciding one into the coincidence equation instead of writing $k\\,\\mathrm{VSD}$.",
+    "source": 5
    }
   ],
   "core": [
@@ -151,6 +155,14 @@
      "that bound alone fixes the unknown integer mark"
     ],
     "page": 4
+   },
+   {
+    "text": "Vernier divisions need not even be equal: when they shrink in arithmetic progression ($0.95, 0.90, 0.85, 0.80$ mm, ...), add the actual lengths of the divisions before the coinciding one into the coincidence equation instead of writing $k\\,\\mathrm{VSD}$.",
+    "marks": [
+     "need not even be equal",
+     "actual lengths"
+    ],
+    "page": 5
    }
   ],
   "callout": {
@@ -211,12 +223,12 @@
     "name": "The Coincidence Equation and the Standard Vernier",
     "title": "One equation runs every vernier problem",
     "counts": {
-     "core": 3,
+     "core": 4,
      "formulas": 2,
      "patterns": 3,
-     "remember": 1
+     "remember": 3
     },
-    "pyqCount": 0
+    "pyqCount": 1
    },
    {
     "name": "Zero Error and the Retrograde Vernier",
@@ -225,20 +237,20 @@
      "core": 3,
      "formulas": 1,
      "patterns": 1,
-     "remember": 2
+     "remember": 4
     },
-    "pyqCount": 0
+    "pyqCount": 1
    },
    {
     "name": "Least Count of Any Vernier Design",
     "title": "Vernier constant is not least count — the gcd is",
     "counts": {
      "core": 4,
-     "formulas": 2,
+     "formulas": 3,
      "patterns": 2,
-     "remember": 2
+     "remember": 4
     },
-    "pyqCount": 0
+    "pyqCount": 1
    }
   ]
  },
@@ -306,6 +318,10 @@
     {
      "text": "When the main-scale mark that coincides is not named, the leftover fraction $x$ of the reading obeys $0 < x < 1\\,\\mathrm{VSD}$; that bound alone fixes the unknown integer mark $n$ in the coincidence equation.",
      "source": 2
+    },
+    {
+     "text": "With unequal vernier divisions there is no single $1\\,\\mathrm{VSD}$ to multiply: the coincidence equation becomes reading plus the sum of the actual division lengths up to the coinciding mark equals a whole number of main-scale divisions. The unknown fraction is still trapped between $0$ and $1$ mm, and that bound fixes the integer.",
+     "source": 3
     }
    ],
    "core": [
@@ -339,6 +355,14 @@
       "fixes the unknown integer mark"
      ],
      "page": 4
+    },
+    {
+     "text": "With unequal vernier divisions there is no single $1\\,\\mathrm{VSD}$ to multiply: the coincidence equation becomes reading plus the sum of the actual division lengths up to the coinciding mark equals a whole number of main-scale divisions. The unknown fraction is still trapped between $0$ and $1$ mm, and that bound fixes the integer.",
+     "marks": [
+      "no single $1\\,\\mathrm{VSD}$",
+      "bound fixes the integer"
+     ],
+     "page": 5
     }
    ],
    "callout": null,
@@ -360,7 +384,9 @@
     }
    ],
    "remember": [
-    "Never start from the memorised 'MSR + k × LC' until the scale statement has been converted into the size of 1 VSD — non-standard verniers punish the shortcut."
+    "Never start from the memorised 'MSR + k × LC' until the scale statement has been converted into the size of 1 VSD — non-standard verniers punish the shortcut.",
+    "$k$ counts vernier divisions from the vernier zero to the coinciding mark — it is not the number of the main-scale mark it meets.",
+    "The length $L$ is where the vernier zero sits, not where the coinciding mark sits; the equation connects the two."
    ],
    "subject": "Physics",
    "topic": "The Coincidence Equation and the Standard Vernier",
@@ -370,8 +396,15 @@
    "cached": false,
    "isTopicSheet": true,
    "chapterFile": "31 VERNIER CALIPERS NOTES T24J1-min.pdf",
-   "bankTopic": null,
-   "pyqs": []
+   "bankTopic": "Practical Physics",
+   "pyqs": [
+    {
+     "qid": "mp9wxf6z",
+     "exam": "jee-advanced",
+     "year": 2026,
+     "type": "integer"
+    }
+   ]
   },
   "Zero Error and the Retrograde Vernier": {
    "chapter": "Vernier Calipers",
@@ -464,7 +497,9 @@
    ],
    "remember": [
     "Subtract the zero error with its sign: a negative zero error increases the corrected reading.",
-    "In the algorithm, take the main-scale reading to the RIGHT of the vernier zero, not the usual left-side reading."
+    "In the algorithm, take the main-scale reading to the RIGHT of the vernier zero, not the usual left-side reading.",
+    "Find the zero error with the jaws closed first, then apply that same signed correction to every reading taken with the instrument.",
+    "In a retrograde vernier $1\\,\\mathrm{MSD} - 1\\,\\mathrm{VSD}$ is negative — do not feed it into a standard least-count shortcut; go back to the coincidence equation."
    ],
    "subject": "Physics",
    "topic": "Zero Error and the Retrograde Vernier",
@@ -474,8 +509,15 @@
    "cached": false,
    "isTopicSheet": true,
    "chapterFile": "31 VERNIER CALIPERS NOTES T24J1-min.pdf",
-   "bankTopic": null,
-   "pyqs": []
+   "bankTopic": "Practical Physics",
+   "pyqs": [
+    {
+     "qid": "mp9wxf6z",
+     "exam": "jee-advanced",
+     "year": 2026,
+     "type": "integer"
+    }
+   ]
   },
   "Least Count of Any Vernier Design": {
    "chapter": "Vernier Calipers",
@@ -505,6 +547,11 @@
     {
      "tex": "\\mathrm{LC} = \\gcd(1\\,\\mathrm{MSD},\\ 1\\,\\mathrm{VSD})",
      "label": "Least count of any vernier design",
+     "source": 1
+    },
+    {
+     "tex": "\\text{Reported length} = \\text{corrected reading} \\pm \\mathrm{LC}",
+     "label": "Final reporting form, with the gcd least count",
      "source": 1
     }
    ],
@@ -584,7 +631,9 @@
    ],
    "remember": [
     "Vernier constant (1 MSD − 1 VSD) may NOT equal the least count — least count is gcd(1 MSD, 1 VSD).",
-    "Quote the final length as reading ± least count; never to more precision than the least count allows."
+    "Quote the final length as reading ± least count; never to more precision than the least count allows.",
+    "A designed vernier can only report in steps of its least count — with $\\mathrm{LC} = 0.2$ mm, readings like $23.2 \\pm 0.2$ mm are honest and a hundredths digit is not.",
+    "Zero error can be larger than the least count (here $-1$ mm against $\\mathrm{LC} = 0.2$ mm); size alone never tells you its sign."
    ],
    "subject": "Physics",
    "topic": "Least Count of Any Vernier Design",
@@ -594,8 +643,15 @@
    "cached": false,
    "isTopicSheet": true,
    "chapterFile": "31 VERNIER CALIPERS NOTES T24J1-min.pdf",
-   "bankTopic": null,
-   "pyqs": []
+   "bankTopic": "Practical Physics",
+   "pyqs": [
+    {
+     "qid": "mp9wxf6z",
+     "exam": "jee-advanced",
+     "year": 2026,
+     "type": "integer"
+    }
+   ]
   }
  }
 }

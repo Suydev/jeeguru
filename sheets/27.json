@@ -210,6 +210,10 @@
    {
     "text": "For any new system, do not guess a period — generate the SHM equation by one of three routes: force method ($\\vec{F} = m\\vec{a}$ at a general coordinate), torque method ($\\tau = I\\alpha$), or the energy method (write KE + PE = constant in one variable, differentiate, cancel the velocity). Then read $\\omega$ off the standard form. Near any stable equilibrium this collapses to $T = 2\\pi\\sqrt{m/U''(x_0)}$, and the simple pendulum is just the physical pendulum with $I_O = ml^2$.",
     "source": 8
+   },
+   {
+    "text": "SHM is the small-oscillation limit of almost everything: near a stable equilibrium any potential is locally quadratic, $T = 2\\pi\\sqrt{m/U''(x_0)}$, and only the exactly quadratic potential keeps that period independent of amplitude.",
+    "source": 15
    }
   ],
   "core": [
@@ -251,6 +255,14 @@
      "energy method"
     ],
     "page": 11
+   },
+   {
+    "text": "SHM is the small-oscillation limit of almost everything: near a stable equilibrium any potential is locally quadratic, $T = 2\\pi\\sqrt{m/U''(x_0)}$, and only the exactly quadratic potential keeps that period independent of amplitude.",
+    "marks": [
+     "locally quadratic",
+     "independent of amplitude"
+    ],
+    "page": 32
    }
   ],
   "callout": {
@@ -313,9 +325,9 @@
     "title": "One differential equation defines all of SHM",
     "counts": {
      "core": 5,
-     "formulas": 3,
+     "formulas": 4,
      "patterns": 1,
-     "remember": 2
+     "remember": 3
     },
     "pyqCount": 111
    },
@@ -324,9 +336,9 @@
     "title": "Every SHM is the shadow of one rotating vector",
     "counts": {
      "core": 5,
-     "formulas": 1,
-     "patterns": 1,
-     "remember": 1
+     "formulas": 2,
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 111
    },
@@ -334,10 +346,10 @@
     "name": "Velocity, Energy and Clipped SHM",
     "title": "Speed and energy depend on position alone",
     "counts": {
-     "core": 4,
-     "formulas": 3,
+     "core": 5,
+     "formulas": 4,
      "patterns": 1,
-     "remember": 1
+     "remember": 3
     },
     "pyqCount": 111
    },
@@ -345,10 +357,10 @@
     "name": "Force Method: Springs, Constraints and Coupled Blocks",
     "title": "Write F = ma at a general position and read off the period",
     "counts": {
-     "core": 6,
-     "formulas": 1,
-     "patterns": 2,
-     "remember": 2
+     "core": 7,
+     "formulas": 2,
+     "patterns": 3,
+     "remember": 4
     },
     "pyqCount": 65
    },
@@ -356,10 +368,10 @@
     "name": "Torque Method and Pendulums",
     "title": "Angular SHM: torque in, period out",
     "counts": {
-     "core": 5,
+     "core": 6,
      "formulas": 2,
      "patterns": 1,
-     "remember": 2
+     "remember": 4
     },
     "pyqCount": 65
    },
@@ -369,8 +381,8 @@
     "counts": {
      "core": 5,
      "formulas": 1,
-     "patterns": 1,
-     "remember": 2
+     "patterns": 2,
+     "remember": 4
     },
     "pyqCount": 65
    },
@@ -378,10 +390,10 @@
     "name": "Superposition of Perpendicular SHMs and Lissajous Figures",
     "title": "Two SHMs at right angles draw ellipses",
     "counts": {
-     "core": 3,
-     "formulas": 0,
+     "core": 4,
+     "formulas": 1,
      "patterns": 1,
-     "remember": 2
+     "remember": 3
     },
     "pyqCount": 111
    }
@@ -433,6 +445,11 @@
     {
      "tex": "T = \\frac{2\\pi}{\\omega}",
      "label": "Time period of the oscillation",
+     "source": 4
+    },
+    {
+     "tex": "f = \\frac{1}{T} = \\frac{\\omega}{2\\pi}",
+     "label": "Frequency of oscillation",
      "source": 4
     }
    ],
@@ -527,7 +544,8 @@
    ],
    "remember": [
     "$x_0$ is the mean value of whichever variable you chose: if $x$ is the spring's elongation, $x_0$ is the mean elongation, not the block's mean position.",
-    "Take $A$ positive; a negative amplitude is the same motion with the phase shifted by $\\pi$."
+    "Take $A$ positive; a negative amplitude is the same motion with the phase shifted by $\\pi$.",
+    "$\\omega$ is not the frequency: $\\omega = 2\\pi f$, so a period read off as $1/\\omega$ is short by a factor $2\\pi$. Acceleration always points back to $x_0$ — a plus sign in $\\ddot{x} = +\\omega^2(x-x_0)$ is not SHM at all, it runs away."
    ],
    "subject": "Physics",
    "topic": "The SHM Equation and Its Solution",
@@ -1242,12 +1260,23 @@
      "file": "27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf",
      "page": 8,
      "url": "/pdfpage/27%20SIMPLE%20HARMONIC%20MOTION%20NOTES%20T24J1-min.pdf/8.png"
+    },
+    {
+     "n": 6,
+     "file": "27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf",
+     "page": 9,
+     "url": "/pdfpage/27%20SIMPLE%20HARMONIC%20MOTION%20NOTES%20T24J1-min.pdf/9.png"
     }
    ],
    "formulas": [
     {
      "tex": "A = \\sqrt{A_1^2 + A_2^2 + 2A_1A_2\\cos(\\Delta\\phi)}",
      "label": "Resultant amplitude when two phasors (same $\\omega$) are added",
+     "source": 5
+    },
+    {
+     "tex": "\\tan\\phi = \\frac{A_1\\sin\\phi_1 + A_2\\sin\\phi_2}{A_1\\cos\\phi_1 + A_2\\cos\\phi_2}",
+     "label": "Phase of the resultant of two same-frequency phasors",
      "source": 5
     }
    ],
@@ -1335,10 +1364,17 @@
      "pattern": "Two SHMs of the same $\\omega$: maximum separation, meeting time, or maximum relative speed",
      "move": "Draw both phasors; the separation (or relative speed) is the projection of the line joining the phasor tips, whose length never changes. It is maximum when that line is parallel to the axis; the time is the angle it must still rotate through, divided by $\\omega$.",
      "page": 5
+    },
+    {
+     "pattern": "Three equal SHMs of the same frequency with phases $120^\\circ$ apart are added",
+     "move": "Draw the three phasors at $t = 0$: three equal vectors at $120^\\circ$ close on themselves, so the resultant amplitude is zero by symmetry — no algebra needed.",
+     "page": 9
     }
    ],
    "remember": [
-    "Never mix forms when adding phasors: convert both SHMs to sines, or both to cosines, before adding — and report the answer in that same form."
+    "Never mix forms when adding phasors: convert both SHMs to sines, or both to cosines, before adding — and report the answer in that same form.",
+    "Phasor addition in this simple form needs the same $\\omega$ for every term: phasors of different frequencies do not keep a fixed angle between them, so their sum is not a single SHM.",
+    "Velocity leads position by $\\pi/2$, never lags: maximum speed happens a quarter cycle before maximum displacement. Maximum separation of two SHMs is the phasor-tip distance, not $A_1 + A_2$, unless they are in antiphase."
    ],
    "subject": "Physics",
    "topic": "Phasor Representation and Addition of SHMs",
@@ -2058,6 +2094,11 @@
      "tex": "PE = \\frac{1}{2}k(x - x_0)^2",
      "label": "Potential energy with PE zero at the mean position",
      "source": 2
+    },
+    {
+     "tex": "E = \\frac{1}{2}m\\omega^2A^2",
+     "label": "Total energy with PE zero at the mean position",
+     "source": 2
     }
    ],
    "symbols": [
@@ -2082,6 +2123,10 @@
     {
      "text": "An obstacle can clip the motion into piecewise SHM. When an obstacle is placed at a distance $A/2$ from the mean position and collisions with it are perfectly elastic, the shaded region of the phasor circle is never visited: the phasor jumps across it, covering only $240^\\circ$ instead of $360^\\circ$ in a cycle, so the period becomes $T' = \\frac{240}{360}T = \\frac{2T}{3}$. The period of a clipped oscillation is always (angle actually covered / $360^\\circ$) times the original period.",
      "source": 3
+    },
+    {
+     "text": "The phasor circle also clocks the motion: each quarter of the circle takes $T/4$, so extreme-to-mean and mean-to-extreme each take exactly a quarter period, however large the amplitude. That symmetry about the mean position is what makes time-between-positions questions angle questions.",
+     "source": 2
     }
    ],
    "core": [
@@ -2116,6 +2161,14 @@
       "angle actually covered"
      ],
      "page": 11
+    },
+    {
+     "text": "The phasor circle also clocks the motion: each quarter of the circle takes $T/4$, so extreme-to-mean and mean-to-extreme each take exactly a quarter period, however large the amplitude. That symmetry about the mean position is what makes time-between-positions questions angle questions.",
+     "marks": [
+      "each quarter of the circle takes $T/4$",
+      "symmetry about the mean position"
+     ],
+     "page": 10
     }
    ],
    "callout": null,
@@ -2127,7 +2180,9 @@
     }
    ],
    "remember": [
-    "KE and PE swap roles symmetrically about the mean position: at a displacement where KE is some fraction of the total, the mirror point has the same split."
+    "KE and PE swap roles symmetrically about the mean position: at a displacement where KE is some fraction of the total, the mirror point has the same split.",
+    "$v = \\omega\\sqrt{A^2-(x-x_0)^2}$ gives speed, not velocity: the sign (direction of travel) must come from which half of the cycle the particle is in.",
+    "KE is maximum at the mean position and PE (zero there) maximum at the extremes; shifting the PE zero shifts PE and total energy together but never touches KE. A clipped oscillation keeps the same $\\omega$ — only the angle covered per cycle, hence the period, shrinks."
    ],
    "subject": "Physics",
    "topic": "Velocity, Energy and Clipped SHM",
@@ -2840,11 +2895,17 @@
     {
      "n": 5,
      "file": "27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf",
+     "page": 16,
+     "url": "/pdfpage/27%20SIMPLE%20HARMONIC%20MOTION%20NOTES%20T24J1-min.pdf/16.png"
+    },
+    {
+     "n": 6,
+     "file": "27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf",
      "page": 18,
      "url": "/pdfpage/27%20SIMPLE%20HARMONIC%20MOTION%20NOTES%20T24J1-min.pdf/18.png"
     },
     {
-     "n": 6,
+     "n": 7,
      "file": "27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf",
      "page": 19,
      "url": "/pdfpage/27%20SIMPLE%20HARMONIC%20MOTION%20NOTES%20T24J1-min.pdf/19.png"
@@ -2854,13 +2915,22 @@
     {
      "tex": "T = 2\\pi\\sqrt{\\frac{\\mu}{k}}",
      "label": "Two blocks joined by a spring on a smooth surface, from the CM frame",
-     "source": 5
+     "source": 6
+    },
+    {
+     "tex": "k_{eff} = k\\cos^2\\theta",
+     "label": "Effective constant of an inclined spring holding a collar",
+     "source": 3
     }
    ],
    "symbols": [
     {
      "symbol": "\\mu",
      "meaning": "reduced mass m_1m_2/(m_1+m_2)"
+    },
+    {
+     "symbol": "\\theta",
+     "meaning": "angle between spring and direction of motion"
     }
    ],
    "concepts": [
@@ -2886,7 +2956,11 @@
     },
     {
      "text": "Two free blocks joined by a spring are handled in the CM frame, where the CM stays at rest: the displacements and amplitudes split in the inverse ratio of the masses ($m_1A_1 = m_2A_2$, $A_1 + A_2 = A$), the spring's length oscillates with $\\omega = \\sqrt{k/\\mu}$ where $\\mu$ is the reduced mass, and zero initial velocity in this frame means the start is an extreme while non-zero means a mean position — read the phasor from that. A steady applied force only adds a pseudo force in the CM frame and shifts the mean position; it does not change $\\omega$.",
-     "source": 6
+     "source": 7
+    },
+    {
+     "text": "When a dough ball sticks to an oscillating block, momentum is conserved in the sticking but mechanical energy is not: the new amplitude comes from the energy left after the loss, $E' = E - \\text{loss}$, with the heavier combined mass oscillating on the same spring. A massless rod on two springs is the opposite trap — zero net torque forces the spring elongations into the inverse ratio of the spring constants, and the midpoint descent is the average of the end descents.",
+     "source": 5
     }
    ],
    "core": [
@@ -2937,6 +3011,14 @@
       "inverse ratio of the masses"
      ],
      "page": 19
+    },
+    {
+     "text": "When a dough ball sticks to an oscillating block, momentum is conserved in the sticking but mechanical energy is not: the new amplitude comes from the energy left after the loss, $E' = E - \\text{loss}$, with the heavier combined mass oscillating on the same spring. A massless rod on two springs is the opposite trap — zero net torque forces the spring elongations into the inverse ratio of the spring constants, and the midpoint descent is the average of the end descents.",
+     "marks": [
+      "momentum is conserved in the sticking",
+      "inverse ratio of the spring constants"
+     ],
+     "page": 16
     }
    ],
    "callout": null,
@@ -2950,11 +3032,18 @@
      "pattern": "Two free blocks joined by a spring, one pushed or a steady force applied",
      "move": "Work in the CM frame, where the CM stays at rest: displacements and amplitudes split in the inverse ratio of the masses $(m_1A_1 = m_2A_2, A_1 + A_2 = A)$, $\\omega = \\sqrt{k/\\mu}$, and zero initial velocity in this frame means the start is an extreme, non-zero means a mean position — read the phasor from that.",
      "page": 19
+    },
+    {
+     "pattern": "A mass drops and sticks onto a block already executing SHM — find the new amplitude",
+     "move": "Conserve momentum through the sticking to get the shared velocity, or bookkeep the energy loss; the spring and mean position are unchanged, only the oscillating mass and amplitude change.",
+     "page": 16
     }
    ],
    "remember": [
     "x_0 is the mean value of whichever variable you chose: if x is the spring's elongation, x_0 is the mean elongation, not the block's mean position (with a 2x constraint the block's mean sits at 2x_0).",
-    "A rubber band is a spring only while in tension; the moment its tension hits zero it is a loose string and the motion stops being SHM (it becomes a vertical projectile)."
+    "A rubber band is a spring only while in tension; the moment its tension hits zero it is a loose string and the motion stops being SHM (it becomes a vertical projectile).",
+    "An inclined spring softens by $\\cos^2\\theta$, not $\\cos\\theta$: one cosine projects the displacement into extra elongation, the second projects the extra force back along the motion.",
+    "Amplitude limits from contact are acceleration limits: no slip needs $A\\omega^2 \\le \\mu g$ and no jumping needs the peak pseudo-force within $mg$ — check them at the extremes, where acceleration peaks, not at the mean."
    ],
    "subject": "Physics",
    "topic": "Force Method: Springs, Constraints and Coupled Blocks",
@@ -3431,6 +3520,10 @@
     {
      "text": "The simple pendulum is not a separate theory: it is the physical pendulum with a point mass on a stick of length $l$, so $I_O = ml^2$ and the general formula collapses to $T = 2\\pi\\sqrt{l/g}$. Whenever a complicated pivoted body appears, first ask what its $I_O$ and CM distance are — the physical-pendulum formula does the rest, as in the notes' bifilar pendulum and hinged-rod examples.",
      "source": 3
+    },
+    {
+     "text": "In rolling and rocking examples (disc between springs, hemispherical bowl, rod on a semicylinder) the torque equation is written about the contact point and only first-order terms in the small angle are kept: changes in moment of inertia and pseudo-force torques are second order and are dropped. Keeping them, or taking $I$ about the CM instead of the pivot, are the two standard ways to get a wrong period.",
+     "source": 4
     }
    ],
    "core": [
@@ -3473,6 +3566,14 @@
       "$I_O = ml^2$"
      ],
      "page": 23
+    },
+    {
+     "text": "In rolling and rocking examples (disc between springs, hemispherical bowl, rod on a semicylinder) the torque equation is written about the contact point and only first-order terms in the small angle are kept: changes in moment of inertia and pseudo-force torques are second order and are dropped. Keeping them, or taking $I$ about the CM instead of the pivot, are the two standard ways to get a wrong period.",
+     "marks": [
+      "only first-order terms",
+      "second order and are dropped"
+     ],
+     "page": 24
     }
    ],
    "callout": null,
@@ -3485,7 +3586,9 @@
    ],
    "remember": [
     "In angular oscillations $\\omega$ is the phasor's angular velocity, not $d\\phi/dt$ of the body — the body's angular velocity varies with time, $\\omega$ does not.",
-    "Physical-pendulum and potential-well period formulas hold for small amplitudes only; the pivot giving the minimum period sits at a distance equal to the radius of gyration about the CM."
+    "Physical-pendulum and potential-well period formulas hold for small amplitudes only; the pivot giving the minimum period sits at a distance equal to the radius of gyration about the CM.",
+    "The physical-pendulum $I_O$ is about the pivot, not the CM: use the parallel-axis theorem first. The minimum-period pivot at the radius of gyration does not make the period zero — it only minimises it.",
+    "Sign check: restoring torque must oppose the displacement ($I\\ddot{\\theta} = -mgl\\theta$ for small $\\theta$). A plus sign means the equilibrium you chose is unstable or the angle was measured from the wrong side."
    ],
    "subject": "Physics",
    "topic": "Torque Method and Pendulums",
@@ -4023,11 +4126,18 @@
      "pattern": "Complicated set-up (rotating pulley, liquid in a bent tube, block on a moving wedge) where forces are messy",
      "move": "Energy method: express KE + PE = constant in a single variable using the constraint, differentiate with respect to time, cancel the common velocity factor, and rearrange into the standard SHM equation to read off T.",
      "page": 29
+    },
+    {
+     "pattern": "Small radial oscillations of a particle in circular motion held by a spring or central force",
+     "move": "Conserve angular momentum, build the effective potential $U_{eff} = U(r) + L^2/(2mr^2)$, and read the radial period from $U_{eff}''$ at the circular-orbit radius — the 1D potential formula in disguise.",
+     "page": 35
     }
    ],
    "remember": [
     "The energy method needs ONE variable for the whole system — use the constraint (e.g. $x = R\\theta$) to eliminate every other variable before differentiating.",
-    "$U''(x_0)$ must be positive for oscillations: a maximum of $U$ is an unstable equilibrium and gives no SHM at all."
+    "$U''(x_0)$ must be positive for oscillations: a maximum of $U$ is an unstable equilibrium and gives no SHM at all.",
+    "Cancelling the velocity factor after differentiating is legitimate even though the velocity passes through zero at the extremes: the equation holds at every instant, so the bracket must vanish identically.",
+    "Amplitude-independent period is the fingerprint of the quadratic potential only ($U \\propto x^2$): for $U \\propto x^n$ with $n \\ne 2$ the period grows or shrinks with amplitude, so 'period independent of $A$' must never be assumed for a general well."
    ],
    "subject": "Physics",
    "topic": "Energy Method and Oscillations in a Potential Field",
@@ -4456,7 +4566,13 @@
      "url": "/pdfpage/27%20SIMPLE%20HARMONIC%20MOTION%20NOTES%20T24J1-min.pdf/38.png"
     }
    ],
-   "formulas": [],
+   "formulas": [
+    {
+     "tex": "\\frac{x^2}{A^2} + \\frac{y^2}{B^2} = 1",
+     "label": "Perpendicular SHMs with phase difference pi/2",
+     "source": 2
+    }
+   ],
    "symbols": [],
    "concepts": [
     {
@@ -4470,6 +4586,10 @@
     {
      "text": "When the angular frequencies in the two directions differ but their ratio is a rational number, the locus is a Lissajous figure: with $x = A\\sin(m\\omega t + \\phi)$ and $y = B\\cos(n\\omega t)$ for integers $m, n$, the path closes on itself and repeats. The notes' exercise for reading such a figure is to find the time-period ratio by counting the left–right cycles and the up–down cycles in one complete traversal of the figure.",
      "source": 3
+    },
+    {
+     "text": "The phase difference also fixes the sense of traversal: crossing the $y$-axis with $\\dot{y} > 0$ needs $\\cos\\phi > 0$, giving a clockwise ellipse for $-\\pi/2 < \\phi < \\pi/2$ and anticlockwise for $\\pi/2 < \\phi < 3\\pi/2$. The path always stays inside the rectangle $|x| \\le A$, $|y| \\le B$.",
+     "source": 1
     }
    ],
    "core": [
@@ -4496,6 +4616,14 @@
       "counting the left–right cycles"
      ],
      "page": 38
+    },
+    {
+     "text": "The phase difference also fixes the sense of traversal: crossing the $y$-axis with $\\dot{y} > 0$ needs $\\cos\\phi > 0$, giving a clockwise ellipse for $-\\pi/2 < \\phi < \\pi/2$ and anticlockwise for $\\pi/2 < \\phi < 3\\pi/2$. The path always stays inside the rectangle $|x| \\le A$, $|y| \\le B$.",
+     "marks": [
+      "sense of traversal",
+      "clockwise ellipse"
+     ],
+     "page": 36
     }
    ],
    "callout": null,
@@ -4508,7 +4636,8 @@
    ],
    "remember": [
     "A Lissajous figure closes only when the frequency ratio is rational; an irrational ratio never repeats and fills the rectangle.",
-    "Same-frequency perpendicular SHMs always give an ellipse (or its straight-line degenerations) — never a circle unless $A = B$ and $\\phi = \\pi/2$."
+    "Same-frequency perpendicular SHMs always give an ellipse (or its straight-line degenerations) — never a circle unless $A = B$ and $\\phi = \\pi/2$.",
+    "$\\phi = 0$ gives a line of slope $+B/A$ and $\\phi = \\pi$ a line of slope $-B/A$ — the sign of the slope is the phase information. A circle needs both $A = B$ and $\\phi = \\pm\\pi/2$; equal amplitudes alone still give a tilted ellipse."
    ],
    "subject": "Physics",
    "topic": "Superposition of Perpendicular SHMs and Lissajous Figures",

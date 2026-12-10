@@ -38,35 +38,41 @@
    {
     "n": 6,
     "file": "34 CALORIMETRY NOTES T24J1-min.pdf",
+    "page": 6,
+    "url": "/pdfpage/34%20CALORIMETRY%20NOTES%20T24J1-min.pdf/6.png"
+   },
+   {
+    "n": 7,
+    "file": "34 CALORIMETRY NOTES T24J1-min.pdf",
     "page": 7,
     "url": "/pdfpage/34%20CALORIMETRY%20NOTES%20T24J1-min.pdf/7.png"
    },
    {
-    "n": 7,
+    "n": 8,
     "file": "34 CALORIMETRY NOTES T24J1-min.pdf",
     "page": 8,
     "url": "/pdfpage/34%20CALORIMETRY%20NOTES%20T24J1-min.pdf/8.png"
    },
    {
-    "n": 8,
+    "n": 9,
     "file": "34 CALORIMETRY NOTES T24J1-min.pdf",
     "page": 9,
     "url": "/pdfpage/34%20CALORIMETRY%20NOTES%20T24J1-min.pdf/9.png"
    },
    {
-    "n": 9,
+    "n": 10,
     "file": "34 CALORIMETRY NOTES T24J1-min.pdf",
     "page": 10,
     "url": "/pdfpage/34%20CALORIMETRY%20NOTES%20T24J1-min.pdf/10.png"
    },
    {
-    "n": 10,
+    "n": 11,
     "file": "34 CALORIMETRY NOTES T24J1-min.pdf",
     "page": 12,
     "url": "/pdfpage/34%20CALORIMETRY%20NOTES%20T24J1-min.pdf/12.png"
    },
    {
-    "n": 11,
+    "n": 12,
     "file": "34 CALORIMETRY NOTES T24J1-min.pdf",
     "page": 13,
     "url": "/pdfpage/34%20CALORIMETRY%20NOTES%20T24J1-min.pdf/13.png"
@@ -111,17 +117,17 @@
    {
     "tex": "\\eta = \\left|\\frac{CT}{L}\\right| = \\frac{|T|}{80}",
     "label": "Fraction of supercooled water at −T °C that freezes",
-    "source": 7
+    "source": 8
    },
    {
     "tex": "\\frac{dP}{dT} = \\frac{L}{T(V_f - V_i)}",
     "label": "Clausius–Clapeyron equation: pressure shifts melting/boiling point",
-    "source": 8
+    "source": 9
    },
    {
     "tex": "W = JH, \\quad J = 4.186",
     "label": "Joule's mechanical equivalent of heat (1 cal = 4.186 J)",
-    "source": 10
+    "source": 11
    }
   ],
   "symbols": [
@@ -185,7 +191,11 @@
    },
    {
     "text": "On a pressure–temperature phase diagram the three curves meet at the triple point, where solid, liquid and gas coexist; for water this is $(0.006\\ \\mathrm{atm},\\ 0.01^\\circ\\mathrm{C})$, and beyond the critical temperature $374^\\circ\\mathrm{C}$ no pressure can liquefy the gas.",
-    "source": 8
+    "source": 9
+   },
+   {
+    "text": "Steam mixing is decided the same way as ice mixing: compare the heat released by condensing all the steam against the heat needed to melt all the ice, assume a final state, solve, and then check the temperature lies in the range that state allows.",
+    "source": 6
    }
   ],
   "core": [
@@ -240,6 +250,14 @@
      "triple point"
     ],
     "page": 9
+   },
+   {
+    "text": "Steam mixing is decided the same way as ice mixing: compare the heat released by condensing all the steam against the heat needed to melt all the ice, assume a final state, solve, and then check the temperature lies in the range that state allows.",
+    "marks": [
+     "decided the same way as ice mixing",
+     "check the temperature lies in the range"
+    ],
+    "page": 6
    }
   ],
   "callout": {
@@ -302,8 +320,8 @@
     "counts": {
      "core": 6,
      "formulas": 4,
-     "patterns": 1,
-     "remember": 2
+     "patterns": 2,
+     "remember": 4
     },
     "pyqCount": 38
    },
@@ -314,7 +332,7 @@
      "core": 4,
      "formulas": 3,
      "patterns": 2,
-     "remember": 1
+     "remember": 4
     },
     "pyqCount": 38
    },
@@ -323,9 +341,9 @@
     "title": "Never assume the final state — compare the heats first",
     "counts": {
      "core": 4,
-     "formulas": 0,
-     "patterns": 1,
-     "remember": 2
+     "formulas": 1,
+     "patterns": 2,
+     "remember": 4
     },
     "pyqCount": 38
    },
@@ -333,10 +351,10 @@
     "name": "Steam Mixing and the Water Equivalent of a Calorimeter",
     "title": "Steam pays twice: once to condense, once to cool as water",
     "counts": {
-     "core": 4,
-     "formulas": 0,
-     "patterns": 1,
-     "remember": 2
+     "core": 5,
+     "formulas": 1,
+     "patterns": 2,
+     "remember": 4
     },
     "pyqCount": 38
    },
@@ -347,7 +365,7 @@
      "core": 5,
      "formulas": 1,
      "patterns": 2,
-     "remember": 2
+     "remember": 4
     },
     "pyqCount": 38
    },
@@ -355,10 +373,10 @@
     "name": "Phase Diagrams and the Clausius–Clapeyron Equation",
     "title": "Pressure moves melting and boiling points — Clausius–Clapeyron says by how much",
     "counts": {
-     "core": 5,
+     "core": 6,
      "formulas": 1,
-     "patterns": 1,
-     "remember": 2
+     "patterns": 2,
+     "remember": 4
     },
     "pyqCount": 38
    },
@@ -366,12 +384,12 @@
     "name": "Joule's Mechanical Equivalent of Heat",
     "title": "Work and heat are the same currency: 1 cal = 4.186 J",
     "counts": {
-     "core": 3,
+     "core": 4,
      "formulas": 1,
      "patterns": 1,
-     "remember": 1
+     "remember": 3
     },
-    "pyqCount": 0
+    "pyqCount": 38
    }
   ]
  },
@@ -539,11 +557,18 @@
      "pattern": "Total heat to turn ice at −20 °C into steam at 100 °C",
      "move": "Split into four steps in order: warm ice, melt ($mL_f$), warm water, vaporise ($mL_v$); add them — the notes get 7300 cal for 10 g.",
      "page": 3
+    },
+    {
+     "pattern": "Heating curve given with section lengths — find specific heats and latent heats from the graph",
+     "move": "Sloped sections give specific heats (length against temperature rise), flat sections give latent heats (length divided by mass); a steeper slope means a smaller specific heat.",
+     "page": 2
     }
    ],
    "remember": [
     "Never skip a step in the heat budget: ice below 0 °C warms first, then melts, then warms as water.",
-    "In the worked example the notes assume the specific heat of water constant through the liquid phase, though it is not strictly true."
+    "In the worked example the notes assume the specific heat of water constant through the liquid phase, though it is not strictly true.",
+    "On a heating curve a steeper slope means a smaller specific heat — ice's slope is double water's because its specific heat is half.",
+    "Latent heat buys phase change at fixed temperature; never attach a $\\Delta T$ to an $mL$ term."
    ],
    "subject": "Physics",
    "topic": "Specific Heat, Latent Heat and the Heating Curve",
@@ -929,7 +954,10 @@
     }
    ],
    "remember": [
-    "The weighted-average formula is only for mixing with no phase change — the moment anything melts or freezes, switch to the final-state comparison method."
+    "The weighted-average formula is only for mixing with no phase change — the moment anything melts or freezes, switch to the final-state comparison method.",
+    "With heat gained taken positive, hot bodies carry negative $\\Delta Q$; mixing signs inside $\\sum \\Delta Q_i = 0$ is the commonest algebra slip.",
+    "The equilibrium temperature is weighted by heat capacities $m_iS_i$, not by masses alone — a small mass with large specific heat can dominate.",
+    "The weighted-average result assumes the volume stays constant; if the system does work while mixing, that work enters the balance too."
    ],
    "subject": "Physics",
    "topic": "Principle of Calorimetry and Mixing Without Phase Change",
@@ -1190,7 +1218,13 @@
      "url": "/pdfpage/34%20CALORIMETRY%20NOTES%20T24J1-min.pdf/5.png"
     }
    ],
-   "formulas": [],
+   "formulas": [
+    {
+     "tex": "Q_{SS} \\ge Q_{LL} + Q_{LS} \\Rightarrow \\text{all freezes}; \\quad Q_{LL} \\ge Q_{SS} + Q_{SL} \\Rightarrow \\text{all melts}",
+     "label": "Final-state decision inequalities for ice-water mixing",
+     "source": 2
+    }
+   ],
    "symbols": [],
    "concepts": [
     {
@@ -1256,11 +1290,18 @@
      "pattern": "Ice dropped in warm water — what is the final state?",
      "move": "Compare $Q_{LL}$ (water cooling to 0 °C) with $Q_{SL}$ (melting all ice): if $Q_{LL} < Q_{SL}$ only part melts, $m_i = Q_{LL}/L$; mixture stays at 0 °C.",
      "page": 5
+    },
+    {
+     "pattern": "Very cold ice with a little warm water — does everything freeze?",
+     "move": "Compare Q_SS against Q_LL + Q_LS: if the ice needs more heat to reach 0 C than cooling plus freezing all the water supplies, the end state is all ice below 0 C.",
+     "page": 5
     }
    ],
    "remember": [
     "Do not assume all the ice melts — compare the available heat with $Q_{SL}$ first; if short, the mixture stays at 0 °C.",
-    "When the mixture ends at $0^\\circ\\mathrm{C}$, do not solve for a final temperature — spend the leftover heat on the mass that changes phase, $m = Q_{left}/L$."
+    "When the mixture ends at $0^\\circ\\mathrm{C}$, do not solve for a final temperature — spend the leftover heat on the mass that changes phase, $m = Q_{left}/L$.",
+    "Equality is a boundary case: exactly enough heat to melt or freeze everything ends at $0^\\circ\\mathrm{C}$ with one phase just exhausted.",
+    "First compare $Q_{SS}$ with $Q_{LL}$ to rule one end state out, then bring in the latent term — skipping the first comparison invites the wrong branch."
    ],
    "subject": "Physics",
    "topic": "Mixing Ice and Water: Deciding the Final State",
@@ -1521,7 +1562,13 @@
      "url": "/pdfpage/34%20CALORIMETRY%20NOTES%20T24J1-min.pdf/7.png"
     }
    ],
-   "formulas": [],
+   "formulas": [
+    {
+     "tex": "H_{\\text{calorimeter}} = W \\times 1\\ \\mathrm{cal/^{\\circ}C}",
+     "label": "Water equivalent W as a heat capacity in calorie units",
+     "source": 1
+    }
+   ],
    "symbols": [],
    "concepts": [
     {
@@ -1539,6 +1586,10 @@
     {
      "text": "The caution: if water freezes or vaporises, the water equivalent cannot simply be added to the water mass, because the calorimeter is not undergoing a phase change unlike the liquid water. No issue arises, however, if steam or ice is merely getting converted to liquid.",
      "source": 1
+    },
+    {
+     "text": "Steam into water in a calorimeter runs both releases in sequence: $1$ kg of water at $9^\\circ\\mathrm{C}$ with water equivalent $0.2$ kg, raised to $90^\\circ\\mathrm{C}$, gains $(1000+200)(90-9)$ cal, paid by condensing steam ($540$ cal/g) plus cooling that condensate from $100$ to $90^\\circ\\mathrm{C}$ — about $176.7$ g of steam condenses.",
+     "source": 2
     }
    ],
    "core": [
@@ -1571,6 +1622,14 @@
       "calorimeter is not undergoing a phase change"
      ],
      "page": 6
+    },
+    {
+     "text": "Steam into water in a calorimeter runs both releases in sequence: $1$ kg of water at $9^\\circ\\mathrm{C}$ with water equivalent $0.2$ kg, raised to $90^\\circ\\mathrm{C}$, gains $(1000+200)(90-9)$ cal, paid by condensing steam ($540$ cal/g) plus cooling that condensate from $100$ to $90^\\circ\\mathrm{C}$ — about $176.7$ g of steam condenses.",
+     "marks": [
+      "both releases in sequence",
+      "176.7"
+     ],
+     "page": 7
     }
    ],
    "callout": {
@@ -1585,11 +1644,18 @@
      "pattern": "Steam passed into ice, or into water in a calorimeter of given water equivalent",
      "move": "Add the water equivalent to the water mass, then balance: heat gained by ice/water + calorimeter = heat lost by steam in condensing ($m_v L_v$) plus cooling as water.",
      "page": 7
+    },
+    {
+     "pattern": "Steam passed into water in a calorimeter until a target temperature — mass of steam condensed asked",
+     "move": "Heat gained by water plus water equivalent equals m_v L_v + m_v(100 - T): condensation and cooling of the condensate both pay.",
+     "page": 7
     }
    ],
    "remember": [
     "Water equivalent can be added to the water mass only if the water does not freeze or vaporise — the calorimeter itself never changes phase.",
-    "When assuming an all-water final state for a steam–ice mix, check the temperature you solve for actually lies in the valid range (between 0 and $100^\\circ\\mathrm{C}$); if it falls outside, the assumed final state was wrong."
+    "When assuming an all-water final state for a steam–ice mix, check the temperature you solve for actually lies in the valid range (between 0 and $100^\\circ\\mathrm{C}$); if it falls outside, the assumed final state was wrong.",
+    "Condensed steam still has heat to give while cooling to the final temperature — $m_vL_v$ alone undercounts what steam delivers.",
+    "Water equivalent is a mass of water, in grams or kilograms matching the water mass it joins — mixing units here silently wrecks the balance."
    ],
    "subject": "Physics",
    "topic": "Steam Mixing and the Water Equivalent of a Calorimeter",
@@ -1883,7 +1949,7 @@
      "source": 1
     },
     {
-     "text": "For water supercooled to $-25^\\circ\\mathrm{C}$: warming 1 g of it to $0^\\circ\\mathrm{C}$ needs 25 cal, and subtracting 25 cal from water at $0^\\circ\\mathrm{C}$ freezes $25/80$ of a gram — so 25% of the sample becomes ice and 75% stays liquid, a mixture of ice and water at $0^\\circ\\mathrm{C}$. In general the fraction frozen is $\\eta = |T|/80$, and the whole sample freezes only if it starts at $-80^\\circ\\mathrm{C}$.",
+     "text": "For water supercooled to $-20^\\circ\\mathrm{C}$: warming 1 g of it to $0^\\circ\\mathrm{C}$ needs 20 cal, and subtracting 20 cal from water at $0^\\circ\\mathrm{C}$ freezes $20/80$ of a gram — so 25% of the sample becomes ice and 75% stays liquid, a mixture of ice and water at $0^\\circ\\mathrm{C}$. In general the fraction frozen is $\\eta = |T|/80$, and the whole sample freezes only if it starts at $-80^\\circ\\mathrm{C}$.",
      "source": 2
     },
     {
@@ -1913,7 +1979,7 @@
      "page": 7
     },
     {
-     "text": "For water supercooled to $-25^\\circ\\mathrm{C}$: warming 1 g of it to $0^\\circ\\mathrm{C}$ needs 25 cal, and subtracting 25 cal from water at $0^\\circ\\mathrm{C}$ freezes $25/80$ of a gram — so 25% of the sample becomes ice and 75% stays liquid, a mixture of ice and water at $0^\\circ\\mathrm{C}$. In general the fraction frozen is $\\eta = |T|/80$, and the whole sample freezes only if it starts at $-80^\\circ\\mathrm{C}$.",
+     "text": "For water supercooled to $-20^\\circ\\mathrm{C}$: warming 1 g of it to $0^\\circ\\mathrm{C}$ needs 20 cal, and subtracting 20 cal from water at $0^\\circ\\mathrm{C}$ freezes $20/80$ of a gram — so 25% of the sample becomes ice and 75% stays liquid, a mixture of ice and water at $0^\\circ\\mathrm{C}$. In general the fraction frozen is $\\eta = |T|/80$, and the whole sample freezes only if it starts at $-80^\\circ\\mathrm{C}$.",
      "marks": [
       "fraction frozen"
      ],
@@ -1955,7 +2021,9 @@
    ],
    "remember": [
     "Latent heat of freezing (80 cal/g) is defined only at 0 °C — route every supercooled-water calculation through 0 °C.",
-    "Supercooled water does not freeze completely on its own unless it starts at $-80^\\circ\\mathrm{C}$; at $-T^\\circ\\mathrm{C}$ only the fraction $|T|/80$ freezes."
+    "Supercooled water does not freeze completely on its own unless it starts at $-80^\\circ\\mathrm{C}$; at $-T^\\circ\\mathrm{C}$ only the fraction $|T|/80$ freezes.",
+    "Supercooled and superheated water both keep specific heat $1\\ \\mathrm{cal/g^\\circ C}$ for these calculations, while steam's is about $0.5\\ \\mathrm{cal/g^\\circ C}$ — do not swap them.",
+    "Supercooling needs purity: impurities give crystallisation a starting site, and shaking or seeding starts freezing at once."
    ],
    "subject": "Physics",
    "topic": "Supercooled Water",
@@ -2263,6 +2331,10 @@
     {
      "text": "Carbon dioxide's phase diagram is the contrast case: its triple point is $(5.11\\ \\mathrm{atm},\\ -56.6^\\circ\\mathrm{C})$ and its critical temperature $31.1^\\circ\\mathrm{C}$, so at atmospheric pressure $\\mathrm{CO_2}$ is a gas at room temperature and a solid at any low temperature — solid $\\mathrm{CO_2}$ is dry ice, which sublimates without producing liquid, and is used on stage for fog and smoke effects.",
      "source": 3
+    },
+    {
+     "text": "Boiling shows the opposite sign to ice melting: vapour takes far more volume than liquid, so $V_f > V_i$ and raising the pressure raises the boiling point. One equation, two signs — the volume change decides.",
+     "source": 1
     }
    ],
    "core": [
@@ -2320,6 +2392,14 @@
        "page": 11
       }
      ]
+    },
+    {
+     "text": "Boiling shows the opposite sign to ice melting: vapour takes far more volume than liquid, so $V_f > V_i$ and raising the pressure raises the boiling point. One equation, two signs — the volume change decides.",
+     "marks": [
+      "opposite sign to ice melting",
+      "volume change decides"
+     ],
+     "page": 9
     }
    ],
    "callout": {
@@ -2334,11 +2414,18 @@
      "pattern": "Pressure needed to lower ice's melting point by 1 °C",
      "move": "Clausius–Clapeyron: $\\Delta P = \\frac{\\Delta T}{T} \\cdot \\frac{L}{V_f - V_i}$ with $V_f < V_i$ for water, so $\\Delta T < 0$ when $\\Delta P > 0$ — about 110.8 atm extra.",
      "page": 10
+    },
+    {
+     "pattern": "Phase diagram given — what happens to a substance held at a stated pressure as temperature changes?",
+     "move": "Move along the constant-pressure line: each curve crossed is a phase change, and below the triple-point pressure the liquid region is never entered.",
+     "page": 11
     }
    ],
    "remember": [
     "For water $V_f < V_i$ on melting, so raising the pressure lowers the melting point — the sign in Clausius–Clapeyron flips versus most substances.",
-    "Below its triple-point pressure, a substance like $\\mathrm{CO_2}$ at 1 atm cannot be liquid at all — it sublimates directly."
+    "Below its triple-point pressure, a substance like $\\mathrm{CO_2}$ at 1 atm cannot be liquid at all — it sublimates directly.",
+    "In the Clausius-Clapeyron equation $T$ is the absolute temperature of the change, not a Celsius reading.",
+    "Past the critical temperature no pressure, however large, liquefies the gas — compression alone cannot force a liquid there."
    ],
    "subject": "Physics",
    "topic": "Phase Diagrams and the Clausius–Clapeyron Equation",
@@ -2628,6 +2715,10 @@
     {
      "text": "The notes close the chapter by separating two ways liquid becomes vapour: boiling occurs at a specific temperature where the entire liquid is at the verge of phase change — that is why bubbles form at the bottom of a container on a burner — whereas evaporation is a surface phenomenon occurring at every temperature, as energetic molecules escape from the surface due to their random kinetic energy.",
      "source": 1
+    },
+    {
+     "text": "Evaporation can freeze what is left: water at $0^\\circ\\mathrm{C}$ in an insulated vessel under a vacuum pump splits into a part that evaporates and a part that freezes, the freezing part paying the latent heat of the evaporating part — about $86.2\\%$ ends as ice.",
+     "source": 2
     }
    ],
    "core": [
@@ -2661,6 +2752,14 @@
       "every temperature"
      ],
      "page": 12
+    },
+    {
+     "text": "Evaporation can freeze what is left: water at $0^\\circ\\mathrm{C}$ in an insulated vessel under a vacuum pump splits into a part that evaporates and a part that freezes, the freezing part paying the latent heat of the evaporating part — about $86.2\\%$ ends as ice.",
+     "marks": [
+      "Evaporation can freeze what is left",
+      "86.2"
+     ],
+     "page": 13
     }
    ],
    "callout": {
@@ -2678,7 +2777,9 @@
     }
    ],
    "remember": [
-    "Boiling happens at one fixed temperature through the whole liquid; evaporation happens at the surface at every temperature — do not use latent-heat-at-boiling reasoning for evaporation questions."
+    "Boiling happens at one fixed temperature through the whole liquid; evaporation happens at the surface at every temperature — do not use latent-heat-at-boiling reasoning for evaporation questions.",
+    "In $W = JH$, $H$ must be in calories for $J = 4.186$; if heat is already in joules, $J$ is simply $1$.",
+    "Evaporation cools the liquid left behind, because the most energetic molecules are the ones that escape."
    ],
    "subject": "Physics",
    "topic": "Joule's Mechanical Equivalent of Heat",
@@ -2688,8 +2789,237 @@
    "cached": false,
    "isTopicSheet": true,
    "chapterFile": "34 CALORIMETRY NOTES T24J1-min.pdf",
-   "bankTopic": null,
-   "pyqs": []
+   "bankTopic": "Specific Heat Capacity, Calorimetry & Change of State",
+   "pyqs": [
+    {
+     "qid": "ml81k4ey",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qvbcbp",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6srn0bl",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9dnlc35",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsc3f7nf",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvb2957z",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvc57cty",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lwpv8za6",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "1lds9yjwc",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l56utt40",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58ii9b3",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l59m3hnv",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5bc1d28",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6f5k912",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1krulsom1",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktbmyhe5",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktfn90in",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "gqLMEbACUGzGo3A1Yf1krplrqkm",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "JAivoVHixP6yfzWUcGjgy2xuketxsk72",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "V2KwCTHz3xQrdzKh1Q7k9k2k5hi0ix1",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "bHoL65jKiqMDEXNs897k9k2k5feclgs",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "uWx2vVr9cgMamH8hmF7k9k2k5dkln9i",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "9scdtfJGNx08W7qOuJB4F",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "DwfLvMCr0LpNvhouT8gC1",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "Y9S8VSVchZtYzf6AAnCqc",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "bfUiMaYwBtFrFmZZ3KdBX",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "pukagGVR02XHr15lnwERI",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "xxbIhbYH4jJG4sIDBboVo",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "m8buGfkTMHHXb97h",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "73fG3Emr0PyubcHvpDd5u",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l1nxc4yu",
+     "exam": "jee-advanced",
+     "year": 2013,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l1p7iwfj",
+     "exam": "jee-advanced",
+     "year": 2013,
+     "type": "mcq"
+    },
+    {
+     "qid": "w4tsdA6ByCH4Xlro",
+     "exam": "jee-main",
+     "year": 2013,
+     "type": "mcq"
+    },
+    {
+     "qid": "IAka2TsVobR0rDC5",
+     "exam": "jee-advanced",
+     "year": 2012,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfo5vqa5",
+     "exam": "jee-advanced",
+     "year": 2009,
+     "type": "integer"
+    },
+    {
+     "qid": "mguonbwh",
+     "exam": "jee-advanced",
+     "year": 2006,
+     "type": "numerical"
+    },
+    {
+     "qid": "PdZBrJ3r2oWdvvgs",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "p9pw0pPuGDcwMcYi",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
   }
  }
 }

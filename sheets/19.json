@@ -74,29 +74,35 @@
    {
     "n": 12,
     "file": "19 FIXED AXIS ROTATION AND MOMENT OF INERTIA T25J1-min.pdf",
+    "page": 26,
+    "url": "/pdfpage/19%20FIXED%20AXIS%20ROTATION%20AND%20MOMENT%20OF%20INERTIA%20T25J1-min.pdf/26.png"
+   },
+   {
+    "n": 13,
+    "file": "19 FIXED AXIS ROTATION AND MOMENT OF INERTIA T25J1-min.pdf",
     "page": 27,
     "url": "/pdfpage/19%20FIXED%20AXIS%20ROTATION%20AND%20MOMENT%20OF%20INERTIA%20T25J1-min.pdf/27.png"
    },
    {
-    "n": 13,
+    "n": 14,
     "file": "19 FIXED AXIS ROTATION AND MOMENT OF INERTIA T25J1-min.pdf",
     "page": 28,
     "url": "/pdfpage/19%20FIXED%20AXIS%20ROTATION%20AND%20MOMENT%20OF%20INERTIA%20T25J1-min.pdf/28.png"
    },
    {
-    "n": 14,
+    "n": 15,
     "file": "19 FIXED AXIS ROTATION AND MOMENT OF INERTIA T25J1-min.pdf",
     "page": 30,
     "url": "/pdfpage/19%20FIXED%20AXIS%20ROTATION%20AND%20MOMENT%20OF%20INERTIA%20T25J1-min.pdf/30.png"
    },
    {
-    "n": 15,
+    "n": 16,
     "file": "19 FIXED AXIS ROTATION AND MOMENT OF INERTIA T25J1-min.pdf",
     "page": 32,
     "url": "/pdfpage/19%20FIXED%20AXIS%20ROTATION%20AND%20MOMENT%20OF%20INERTIA%20T25J1-min.pdf/32.png"
    },
    {
-    "n": 16,
+    "n": 17,
     "file": "19 FIXED AXIS ROTATION AND MOMENT OF INERTIA T25J1-min.pdf",
     "page": 35,
     "url": "/pdfpage/19%20FIXED%20AXIS%20ROTATION%20AND%20MOMENT%20OF%20INERTIA%20T25J1-min.pdf/35.png"
@@ -151,12 +157,12 @@
    {
     "tex": "\\vec L = \\vec r \\times \\vec p, \\quad L_{axis} = r_{\\perp} p",
     "label": "Angular momentum of a particle about an axis: component of r cross p along the axis",
-    "source": 14
+    "source": 15
    },
    {
     "tex": "\\vec{\\tau}_A = I_A \\vec{\\alpha}",
     "label": "Torque about a fixed axis equals I about that axis times angular acceleration",
-    "source": 15
+    "source": 16
    }
   ],
   "symbols": [],
@@ -174,11 +180,15 @@
     "source": 5
    },
    {
-    "text": "Three theorems move $I$ between axes and shapes: perpendicular-axis for laminae, parallel-axis through the centroidal axis, and the principal-axis formula for an axis at any angle. Most 'new' moments of inertia in the notes are old ones moved, not integrated afresh.",
+    "text": "Three theorems move $I$ between axes and shapes: perpendicular-axis for laminae, parallel-axis through the centroidal axis, and the principal-axis formula for an axis at any angle. Most 'new' moments of inertia here are old ones moved, not integrated afresh.",
     "source": 9
    },
    {
     "text": "A wheel tied by strings to blocks is a single-degree-of-freedom system: fold every moving part into one effective inertia from the total kinetic energy, $KE = \\frac{1}{2}I_{eff}\\omega^2$. Then torque about the axis gives $\\vec{\\tau}_A = I_A\\vec{\\alpha}$ and $\\alpha = P/(I_{eff}\\omega)$ directly.",
+    "source": 13
+   },
+   {
+    "text": "Scaling is a trap of its own: $I$ grows as mass times length squared, so when a disc's radius, thickness or density changes, rescale the mass first and only then the length factor. A squeezed shape (ellipse from circle) scales $I$ by the square of the squeeze factor in that direction.",
     "source": 12
    }
   ],
@@ -208,7 +218,7 @@
     "page": 11
    },
    {
-    "text": "Three theorems move $I$ between axes and shapes: perpendicular-axis for laminae, parallel-axis through the centroidal axis, and the principal-axis formula for an axis at any angle. Most 'new' moments of inertia in the notes are old ones moved, not integrated afresh.",
+    "text": "Three theorems move $I$ between axes and shapes: perpendicular-axis for laminae, parallel-axis through the centroidal axis, and the principal-axis formula for an axis at any angle. Most 'new' moments of inertia here are old ones moved, not integrated afresh.",
     "marks": [
      "perpendicular-axis for laminae",
      "parallel-axis through the centroidal axis"
@@ -230,6 +240,14 @@
       "page": 27
      }
     ]
+   },
+   {
+    "text": "Scaling is a trap of its own: $I$ grows as mass times length squared, so when a disc's radius, thickness or density changes, rescale the mass first and only then the length factor. A squeezed shape (ellipse from circle) scales $I$ by the square of the squeeze factor in that direction.",
+    "marks": [
+     "mass times length squared",
+     "square of the squeeze factor"
+    ],
+    "page": 26
    }
   ],
   "callout": {
@@ -291,10 +309,10 @@
     "name": "Kinematics of Fixed-Axis Rotation",
     "title": "Every point circles the axis: v = ω × r, and acceleration splits into tangential plus centripetal",
     "counts": {
-     "core": 6,
-     "formulas": 3,
-     "patterns": 2,
-     "remember": 2
+     "core": 8,
+     "formulas": 4,
+     "patterns": 3,
+     "remember": 3
     },
     "pyqCount": 4
    },
@@ -302,10 +320,10 @@
     "name": "Moment of Inertia and the Sweep Theorem",
     "title": "I counts only distance from the axis — so reshape the body freely, as long as no particle moves radially",
     "counts": {
-     "core": 6,
-     "formulas": 3,
-     "patterns": 1,
-     "remember": 2
+     "core": 8,
+     "formulas": 6,
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 89
    },
@@ -313,10 +331,10 @@
     "name": "Moving I Between Axes: Perpendicular, Parallel and Principal Axes",
     "title": "Most new moments of inertia are old ones moved — by theorems, not by new integrals",
     "counts": {
-     "core": 6,
-     "formulas": 4,
-     "patterns": 1,
-     "remember": 2
+     "core": 10,
+     "formulas": 6,
+     "patterns": 2,
+     "remember": 4
     },
     "pyqCount": 89
    },
@@ -324,10 +342,10 @@
     "name": "Effective Moment of Inertia and the Power Method",
     "title": "Fold every moving part into one effective inertia, then let power do the work",
     "counts": {
-     "core": 4,
+     "core": 6,
      "formulas": 2,
-     "patterns": 1,
-     "remember": 2
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 89
    },
@@ -335,10 +353,10 @@
     "name": "Dynamics About a Fixed Axis: τ = Iα and Hinge Reactions",
     "title": "About a fixed axis, L = Iω and τ = Iα — and energy, torque and force balance each answer one question",
     "counts": {
-     "core": 5,
-     "formulas": 2,
-     "patterns": 1,
-     "remember": 2
+     "core": 7,
+     "formulas": 4,
+     "patterns": 3,
+     "remember": 3
     },
     "pyqCount": 4
    }
@@ -384,14 +402,26 @@
     {
      "n": 6,
      "file": "19 FIXED AXIS ROTATION AND MOMENT OF INERTIA T25J1-min.pdf",
-     "page": 7,
-     "url": "/pdfpage/19%20FIXED%20AXIS%20ROTATION%20AND%20MOMENT%20OF%20INERTIA%20T25J1-min.pdf/7.png"
+     "page": 6,
+     "url": "/pdfpage/19%20FIXED%20AXIS%20ROTATION%20AND%20MOMENT%20OF%20INERTIA%20T25J1-min.pdf/6.png"
     },
     {
      "n": 7,
      "file": "19 FIXED AXIS ROTATION AND MOMENT OF INERTIA T25J1-min.pdf",
+     "page": 7,
+     "url": "/pdfpage/19%20FIXED%20AXIS%20ROTATION%20AND%20MOMENT%20OF%20INERTIA%20T25J1-min.pdf/7.png"
+    },
+    {
+     "n": 8,
+     "file": "19 FIXED AXIS ROTATION AND MOMENT OF INERTIA T25J1-min.pdf",
      "page": 8,
      "url": "/pdfpage/19%20FIXED%20AXIS%20ROTATION%20AND%20MOMENT%20OF%20INERTIA%20T25J1-min.pdf/8.png"
+    },
+    {
+     "n": 9,
+     "file": "19 FIXED AXIS ROTATION AND MOMENT OF INERTIA T25J1-min.pdf",
+     "page": 9,
+     "url": "/pdfpage/19%20FIXED%20AXIS%20ROTATION%20AND%20MOMENT%20OF%20INERTIA%20T25J1-min.pdf/9.png"
     }
    ],
    "formulas": [
@@ -408,6 +438,11 @@
     {
      "tex": "\\alpha = \\omega \\frac{d\\omega}{d\\theta}",
      "label": "Angular acceleration when alpha is given as a function of theta",
+     "source": 5
+    },
+    {
+     "tex": "\\omega=\\omega_0+\\alpha t,\\quad \\theta=\\theta_0+\\omega_0t+\\tfrac{1}{2}\\alpha t^2,\\quad \\omega^2=\\omega_0^2+2\\alpha(\\theta-\\theta_0)",
+     "label": "Uniformly accelerated rotation (constant alpha)",
      "source": 5
     }
    ],
@@ -435,6 +470,14 @@
     },
     {
      "text": "No slipping between two contacting bodies means the contacting particles have the same speed at every instant; differentiating, they must also have the same tangential acceleration at the contact. Both halves of the condition are used — speed for kinematics, tangential acceleration for dynamics.",
+     "source": 7
+    },
+    {
+     "text": "Two special cases mirror straight-line motion: uniform rotation has $\\alpha=0$, constant $\\omega$ and $\\theta=\\theta_0+\\omega t$; uniformly accelerated rotation has constant $\\alpha$, so $\\omega=\\omega_0+\\alpha t$, $\\theta=\\theta_0+\\omega_0t+\\frac{1}{2}\\alpha t^2$ and $\\omega^2=\\omega_0^2+2\\alpha(\\theta-\\theta_0)$. These closed forms are valid only while $\\alpha$ really is constant.",
+     "source": 5
+    },
+    {
+     "text": "Decide the direction of $\\vec{\\omega}$ before computing anything: curl fingers with the rotation and the thumb gives $\\vec{\\omega}$; if $\\omega$ is growing, $\\vec{\\alpha}$ points the same way, and if $\\omega$ is shrinking, $\\vec{\\alpha}$ points opposite. A wrong sign here flips every velocity and tangential-acceleration component that follows.",
      "source": 6
     }
    ],
@@ -498,6 +541,23 @@
       "the same tangential acceleration at the contact"
      ],
      "page": 7
+    },
+    {
+     "text": "Two special cases mirror straight-line motion: uniform rotation has $\\alpha=0$, constant $\\omega$ and $\\theta=\\theta_0+\\omega t$; uniformly accelerated rotation has constant $\\alpha$, so $\\omega=\\omega_0+\\alpha t$, $\\theta=\\theta_0+\\omega_0t+\\frac{1}{2}\\alpha t^2$ and $\\omega^2=\\omega_0^2+2\\alpha(\\theta-\\theta_0)$. These closed forms are valid only while $\\alpha$ really is constant.",
+     "marks": [
+      "uniform rotation",
+      "uniformly accelerated rotation",
+      "only while $\\alpha$ really is constant"
+     ],
+     "page": 5
+    },
+    {
+     "text": "Decide the direction of $\\vec{\\omega}$ before computing anything: curl fingers with the rotation and the thumb gives $\\vec{\\omega}$; if $\\omega$ is growing, $\\vec{\\alpha}$ points the same way, and if $\\omega$ is shrinking, $\\vec{\\alpha}$ points opposite. A wrong sign here flips every velocity and tangential-acceleration component that follows.",
+     "marks": [
+      "Decide the direction of $\\vec{\\omega}$",
+      "$\\vec{\\alpha}$ points opposite"
+     ],
+     "page": 6
     }
    ],
    "callout": {
@@ -518,11 +578,17 @@
      "pattern": "Belts, stepped pulleys and meshing gears with no slipping at contact",
      "move": "Set speeds equal at the contact, v = omega r on each rim, and chain the ratios rim to rim; tangential accelerations at contact are also equal.",
      "page": 8
+    },
+    {
+     "pattern": "Tape, thread or film winding on a spool whose effective radius grows turn by turn",
+     "move": "Write the tape speed as $v=\\omega r(t)$ with $r$ growing by one thickness per turn, then differentiate the product — the $\\omega\\,dr/dt$ term is the part students drop.",
+     "page": 9
     }
    ],
    "remember": [
     "Never confuse curvilinear translation with rotation: in translation every line in the body keeps its orientation.",
-    "No slipping means equal speeds AND equal tangential accelerations at the contact point, at every instant."
+    "No slipping means equal speeds AND equal tangential accelerations at the contact point, at every instant.",
+    "$\\alpha=0$ does not mean zero acceleration: the centripetal part $\\omega^2r$ towards the axis survives in uniform rotation; only the tangential part vanishes."
    ],
    "subject": "Physics",
    "topic": "Kinematics of Fixed-Axis Rotation",
@@ -589,6 +655,24 @@
      "file": "19 FIXED AXIS ROTATION AND MOMENT OF INERTIA T25J1-min.pdf",
      "page": 14,
      "url": "/pdfpage/19%20FIXED%20AXIS%20ROTATION%20AND%20MOMENT%20OF%20INERTIA%20T25J1-min.pdf/14.png"
+    },
+    {
+     "n": 5,
+     "file": "19 FIXED AXIS ROTATION AND MOMENT OF INERTIA T25J1-min.pdf",
+     "page": 15,
+     "url": "/pdfpage/19%20FIXED%20AXIS%20ROTATION%20AND%20MOMENT%20OF%20INERTIA%20T25J1-min.pdf/15.png"
+    },
+    {
+     "n": 6,
+     "file": "19 FIXED AXIS ROTATION AND MOMENT OF INERTIA T25J1-min.pdf",
+     "page": 26,
+     "url": "/pdfpage/19%20FIXED%20AXIS%20ROTATION%20AND%20MOMENT%20OF%20INERTIA%20T25J1-min.pdf/26.png"
+    },
+    {
+     "n": 7,
+     "file": "19 FIXED AXIS ROTATION AND MOMENT OF INERTIA T25J1-min.pdf",
+     "page": 38,
+     "url": "/pdfpage/19%20FIXED%20AXIS%20ROTATION%20AND%20MOMENT%20OF%20INERTIA%20T25J1-min.pdf/38.png"
     }
    ],
    "formulas": [
@@ -606,6 +690,21 @@
      "tex": "I = \\frac{1}{2} m R^2",
      "label": "Disc (and sector, conical shell) about central axis perpendicular to plane / symmetry axis",
      "source": 3
+    },
+    {
+     "tex": "I=\\tfrac{1}{3}ml^2\\sin^2\\theta",
+     "label": "Rod about end axis inclined at theta to the rod",
+     "source": 3
+    },
+    {
+     "tex": "I_{cone}=\\tfrac{3}{10}mR^2,\\quad I_{shell}=\\tfrac{2}{3}mR^2,\\quad I_{sphere}=\\tfrac{2}{5}mR^2",
+     "label": "Solid cone (symmetry axis), spherical shell and solid sphere (diameter)",
+     "source": 5
+    },
+    {
+     "tex": "I=\\tfrac{1}{2}M(R_1^2+R_2^2)",
+     "label": "Hollow cylinder about its symmetry axis, inner R1 outer R2",
+     "source": 7
     }
    ],
    "symbols": [],
@@ -633,6 +732,14 @@
     {
      "text": "A conical shell about its symmetry axis is handled by sweeping: squeeze the cone's particles vertically onto its base and they form a uniform disc, so the shell inherits the disc's $I = \\frac{1}{2}mR^2$ about the symmetry axis. Geometry you cannot integrate directly is geometry you can often sweep into one you can.",
      "source": 4
+    },
+    {
+     "text": "A rod about an axis through its end inclined at $\\theta$ to the rod: project the rod perpendicular to the axis and only the projected length counts, giving $I=\\frac{1}{3}ml^2\\sin^2\\theta$. About a perpendicular bisector inclined at $\\theta$ the same projection gives $I=\\frac{1}{12}ml^2\\sin^2\\theta$ — the $\\sin^2\\theta$ factor is the whole effect of the tilt.",
+     "source": 3
+    },
+    {
+     "text": "Standard bodies by the same element methods: triangular lamina about an axis through the apex parallel to the base, $I=\\frac{1}{2}mh^2$ (squeeze to a rod with density $\\propto y$); solid cone about its symmetry axis, $I=\\frac{3}{10}mR^2$ (disc elements); spherical shell about a diameter, $I=\\frac{2}{3}mR^2$ (ring elements); solid sphere about a diameter, $I=\\frac{2}{5}mR^2$ (shell elements).",
+     "source": 5
     }
    ],
    "core": [
@@ -694,6 +801,24 @@
        "page": 14
       }
      ]
+    },
+    {
+     "text": "A rod about an axis through its end inclined at $\\theta$ to the rod: project the rod perpendicular to the axis and only the projected length counts, giving $I=\\frac{1}{3}ml^2\\sin^2\\theta$. About a perpendicular bisector inclined at $\\theta$ the same projection gives $I=\\frac{1}{12}ml^2\\sin^2\\theta$ — the $\\sin^2\\theta$ factor is the whole effect of the tilt.",
+     "marks": [
+      "only the projected length counts",
+      "$I=\\frac{1}{3}ml^2\\sin^2\\theta$",
+      "$\\sin^2\\theta$ factor"
+     ],
+     "page": 13
+    },
+    {
+     "text": "Standard bodies by the same element methods: triangular lamina about an axis through the apex parallel to the base, $I=\\frac{1}{2}mh^2$ (squeeze to a rod with density $\\propto y$); solid cone about its symmetry axis, $I=\\frac{3}{10}mR^2$ (disc elements); spherical shell about a diameter, $I=\\frac{2}{3}mR^2$ (ring elements); solid sphere about a diameter, $I=\\frac{2}{5}mR^2$ (shell elements).",
+     "marks": [
+      "triangular lamina",
+      "$I=\\frac{3}{10}mR^2$",
+      "$I=\\frac{2}{5}mR^2$"
+     ],
+     "page": 15
     }
    ],
    "callout": {
@@ -710,11 +835,17 @@
      "pattern": "Moment of inertia of an unfamiliar body: disc, conical shell, pyramid shell, cube",
      "move": "Apply the Pichhoo theorem — sweep or squeeze particles parallel to the axis or tangentially until the body becomes a known shape (rod, disc, square lamina) with the same I.",
      "page": 12
+    },
+    {
+     "pattern": "Moment of inertia of a disc, cylinder or sphere when radius, thickness or density is scaled",
+     "move": "$I$ scales as mass times (length)$^2$: first rescale the mass from the new volume and density, then multiply by the square of the length scale — never scale $I$ by the radius ratio alone.",
+     "page": 26
     }
    ],
    "remember": [
     "Radial sweeps are not allowed in the Pichhoo theorem — distance from the axis must be conserved.",
-    "Moment of inertia depends only on distances from the axis: two bodies of completely different shape can have identical $I$ about an axis."
+    "Moment of inertia depends only on distances from the axis: two bodies of completely different shape can have identical $I$ about an axis.",
+    "In $I=\\frac{n+1}{n+3}ml^2$ for $\\lambda=kx^n$, $x$ is measured from the axis end: if density grows towards the far end the coefficient rises towards 1, if it grows towards the axis it falls — check which end $x=0$ sits at before using $n$."
    ],
    "subject": "Physics",
    "topic": "Moment of Inertia and the Sweep Theorem",
@@ -1277,32 +1408,62 @@
     {
      "n": 2,
      "file": "19 FIXED AXIS ROTATION AND MOMENT OF INERTIA T25J1-min.pdf",
+     "page": 17,
+     "url": "/pdfpage/19%20FIXED%20AXIS%20ROTATION%20AND%20MOMENT%20OF%20INERTIA%20T25J1-min.pdf/17.png"
+    },
+    {
+     "n": 3,
+     "file": "19 FIXED AXIS ROTATION AND MOMENT OF INERTIA T25J1-min.pdf",
      "page": 18,
      "url": "/pdfpage/19%20FIXED%20AXIS%20ROTATION%20AND%20MOMENT%20OF%20INERTIA%20T25J1-min.pdf/18.png"
     },
     {
-     "n": 3,
+     "n": 4,
+     "file": "19 FIXED AXIS ROTATION AND MOMENT OF INERTIA T25J1-min.pdf",
+     "page": 19,
+     "url": "/pdfpage/19%20FIXED%20AXIS%20ROTATION%20AND%20MOMENT%20OF%20INERTIA%20T25J1-min.pdf/19.png"
+    },
+    {
+     "n": 5,
+     "file": "19 FIXED AXIS ROTATION AND MOMENT OF INERTIA T25J1-min.pdf",
+     "page": 20,
+     "url": "/pdfpage/19%20FIXED%20AXIS%20ROTATION%20AND%20MOMENT%20OF%20INERTIA%20T25J1-min.pdf/20.png"
+    },
+    {
+     "n": 6,
      "file": "19 FIXED AXIS ROTATION AND MOMENT OF INERTIA T25J1-min.pdf",
      "page": 21,
      "url": "/pdfpage/19%20FIXED%20AXIS%20ROTATION%20AND%20MOMENT%20OF%20INERTIA%20T25J1-min.pdf/21.png"
     },
     {
-     "n": 4,
+     "n": 7,
      "file": "19 FIXED AXIS ROTATION AND MOMENT OF INERTIA T25J1-min.pdf",
      "page": 22,
      "url": "/pdfpage/19%20FIXED%20AXIS%20ROTATION%20AND%20MOMENT%20OF%20INERTIA%20T25J1-min.pdf/22.png"
     },
     {
-     "n": 5,
+     "n": 8,
      "file": "19 FIXED AXIS ROTATION AND MOMENT OF INERTIA T25J1-min.pdf",
      "page": 24,
      "url": "/pdfpage/19%20FIXED%20AXIS%20ROTATION%20AND%20MOMENT%20OF%20INERTIA%20T25J1-min.pdf/24.png"
     },
     {
-     "n": 6,
+     "n": 9,
      "file": "19 FIXED AXIS ROTATION AND MOMENT OF INERTIA T25J1-min.pdf",
      "page": 25,
      "url": "/pdfpage/19%20FIXED%20AXIS%20ROTATION%20AND%20MOMENT%20OF%20INERTIA%20T25J1-min.pdf/25.png"
+    },
+    {
+     "n": 10,
+     "file": "19 FIXED AXIS ROTATION AND MOMENT OF INERTIA T25J1-min.pdf",
+     "page": 26,
+     "url": "/pdfpage/19%20FIXED%20AXIS%20ROTATION%20AND%20MOMENT%20OF%20INERTIA%20T25J1-min.pdf/26.png"
+    },
+    {
+     "n": 11,
+     "file": "19 FIXED AXIS ROTATION AND MOMENT OF INERTIA T25J1-min.pdf",
+     "page": 38,
+     "url": "/pdfpage/19%20FIXED%20AXIS%20ROTATION%20AND%20MOMENT%20OF%20INERTIA%20T25J1-min.pdf/38.png"
     }
    ],
    "formulas": [
@@ -1314,24 +1475,34 @@
     {
      "tex": "I = \\bar{I} + m d^2",
      "label": "Parallel axis theorem: I about an axis at distance d from the centroidal axis",
-     "source": 3
+     "source": 6
     },
     {
      "tex": "I = mk^2",
      "label": "Radius of gyration about an axis",
-     "source": 2
+     "source": 3
     },
     {
      "tex": "I = I_x \\cos^2\\alpha + I_y \\cos^2\\beta + I_z \\cos^2\\gamma",
      "label": "Moment of inertia about an arbitrary axis through principal axes, by direction cosines",
-     "source": 6
+     "source": 9
+    },
+    {
+     "tex": "I=\\tfrac{mR^2}{4}+\\tfrac{ml^2}{12}",
+     "label": "Solid cylinder about transverse centroidal axis",
+     "source": 4
+    },
+    {
+     "tex": "I=\\tfrac{1}{12}M(a^2+b^2)",
+     "label": "Rectangular plate about centroidal axis perpendicular to plate",
+     "source": 11
     }
    ],
    "symbols": [],
    "concepts": [
     {
-     "text": "Three theorems move $I$ between axes and shapes: perpendicular-axis for laminae, parallel-axis through the centroidal axis, and the principal-axis formula for an axis at any angle. Most 'new' moments of inertia in the notes are old ones moved, not integrated afresh.",
-     "source": 3
+     "text": "Three theorems move $I$ between axes and shapes: perpendicular-axis for laminae, parallel-axis through the centroidal axis, and the principal-axis formula for an axis at any angle. Most 'new' moments of inertia here are old ones moved, not integrated afresh.",
+     "source": 6
     },
     {
      "text": "The perpendicular-axis theorem is a bookkeeping identity: for a lamina, $I_x = \\sum m y^2$ and $I_y = \\sum m x^2$, while $I_z = \\sum m(x^2 + y^2)$, so $I_z = I_x + I_y$. It works only for a flat lamina, and it instantly gives a ring or disc about a diameter as half its value about the central perpendicular axis.",
@@ -1339,24 +1510,40 @@
     },
     {
      "text": "In the proof of the parallel-axis theorem the cross term vanishes precisely because the reference axis passes through the centroid ($\\sum m_i \\vec r_i = 0$ about it). A direct consequence: the least moment of inertia among parallel axes is about the centroidal axis, since every other axis adds a positive $md^2$.",
-     "source": 3
+     "source": 6
     },
     {
      "text": "The radius of gyration $k$ about an axis packs the whole distribution into one length: $I = mk^2$, i.e. $k = \\sqrt{I/m}$. It is a kind of average distance of the particles from the axis for the purpose of computing $I$ — e.g. $k = R$ for a ring about its symmetry axis, $k = R/\\sqrt{2}$ for a disc.",
-     "source": 2
+     "source": 3
     },
     {
      "text": "For an arbitrary axis the moment of inertia also involves products of inertia, $I_{xy} = \\int xy\\,dm$ and its cyclic partners. The principal axes are the special mutually perpendicular axes about which all the products of inertia vanish — and for bodies with symmetry they are easy to locate: a symmetry axis, or the intersection of two symmetry planes, is always one of them.",
-     "source": 5
+     "source": 8
     },
     {
      "text": "About principal axes the arbitrary-axis formula collapses to $I = I_x \\cos^2\\alpha + I_y \\cos^2\\beta + I_z \\cos^2\\gamma$, where the cosines are the direction cosines of the new axis. For a thin coin about a centroidal axis tilted at $\\theta$ to its normal this gives $I = \\frac{mR^2}{4}(1 + \\sin^2\\theta)$-type answers without any new integration.",
-     "source": 6
+     "source": 9
+    },
+    {
+     "text": "A square lamina of side $l$ has the same $I=\\frac{ml^2}{12}$ about every centroidal axis in its plane: perpendicular-axis gives $I_z=I_x+I_y$ with $I_x=I_y$ by symmetry, and rotating the in-plane axes cannot change the sum. The same trick makes a cube's $I$ about any centroidal axis $\\frac{ml^2}{6}$, whatever the direction cosines.",
+     "source": 2
+    },
+    {
+     "text": "Superposition by coordinates: $I_z=\\sum m(x^2+y^2)$ splits into two simpler sums. For a solid cylinder about a transverse centroidal axis, $\\sum mx^2$ is a disc-about-diameter value $\\frac{mR^2}{4}$ and $\\sum my^2$ is a rod-about-centre value $\\frac{ml^2}{12}$, so $I=\\frac{mR^2}{4}+\\frac{ml^2}{12}$ — no fresh integral needed.",
+     "source": 4
+    },
+    {
+     "text": "Pyramids inherit their base polygon's $I$: a thin pyramid shell drops vertically onto its base, so a square pyramid shell has $I=\\frac{ml^2}{6}$ about the symmetry axis; a solid pyramid has $\\frac{3}{5}$ of the corresponding polygon value $km a^2$ (for a cone, $\\frac{3}{5}\\cdot\\frac{1}{2}mR^2=\\frac{3}{10}mR^2$).",
+     "source": 5
+    },
+    {
+     "text": "An elliptical lamina (semi-axes $a,b$) about its major axis is a circle of radius $a$ squeezed by $b/a$ along $y$; since $I$ scales with the square of the linear dimension in the squeezed direction, $I=\\frac{ma^2}{4}(b/a)^2=\\frac{mb^2}{4}$. A solid cone about a transverse axis through its apex splits the same way into $I=\\frac{3}{5}mh^2+\\frac{3}{20}mR^2$.",
+     "source": 10
     }
    ],
    "core": [
     {
-     "text": "Three theorems move $I$ between axes and shapes: perpendicular-axis for laminae, parallel-axis through the centroidal axis, and the principal-axis formula for an axis at any angle. Most 'new' moments of inertia in the notes are old ones moved, not integrated afresh.",
+     "text": "Three theorems move $I$ between axes and shapes: perpendicular-axis for laminae, parallel-axis through the centroidal axis, and the principal-axis formula for an axis at any angle. Most 'new' moments of inertia here are old ones moved, not integrated afresh.",
      "marks": [
       "perpendicular-axis for laminae",
       "parallel-axis through the centroidal axis"
@@ -1413,6 +1600,39 @@
        "page": 25
       }
      ]
+    },
+    {
+     "text": "A square lamina of side $l$ has the same $I=\\frac{ml^2}{12}$ about every centroidal axis in its plane: perpendicular-axis gives $I_z=I_x+I_y$ with $I_x=I_y$ by symmetry, and rotating the in-plane axes cannot change the sum. The same trick makes a cube's $I$ about any centroidal axis $\\frac{ml^2}{6}$, whatever the direction cosines.",
+     "marks": [
+      "same $I=\\frac{ml^2}{12}$ about every centroidal axis",
+      "cube's $I$ about any centroidal axis $\\frac{ml^2}{6}$"
+     ],
+     "page": 17
+    },
+    {
+     "text": "Superposition by coordinates: $I_z=\\sum m(x^2+y^2)$ splits into two simpler sums. For a solid cylinder about a transverse centroidal axis, $\\sum mx^2$ is a disc-about-diameter value $\\frac{mR^2}{4}$ and $\\sum my^2$ is a rod-about-centre value $\\frac{ml^2}{12}$, so $I=\\frac{mR^2}{4}+\\frac{ml^2}{12}$ — no fresh integral needed.",
+     "marks": [
+      "Superposition by coordinates",
+      "$I=\\frac{mR^2}{4}+\\frac{ml^2}{12}$"
+     ],
+     "page": 19
+    },
+    {
+     "text": "Pyramids inherit their base polygon's $I$: a thin pyramid shell drops vertically onto its base, so a square pyramid shell has $I=\\frac{ml^2}{6}$ about the symmetry axis; a solid pyramid has $\\frac{3}{5}$ of the corresponding polygon value $km a^2$ (for a cone, $\\frac{3}{5}\\cdot\\frac{1}{2}mR^2=\\frac{3}{10}mR^2$).",
+     "marks": [
+      "Pyramids inherit their base polygon's $I$",
+      "$\\frac{3}{5}$ of the corresponding polygon value"
+     ],
+     "page": 20
+    },
+    {
+     "text": "An elliptical lamina (semi-axes $a,b$) about its major axis is a circle of radius $a$ squeezed by $b/a$ along $y$; since $I$ scales with the square of the linear dimension in the squeezed direction, $I=\\frac{ma^2}{4}(b/a)^2=\\frac{mb^2}{4}$. A solid cone about a transverse axis through its apex splits the same way into $I=\\frac{3}{5}mh^2+\\frac{3}{20}mR^2$.",
+     "marks": [
+      "squeezed by $b/a$",
+      "\\frac{mb^2}{4}",
+      "$I=\\frac{3}{5}mh^2+\\frac{3}{20}mR^2$"
+     ],
+     "page": 26
     }
    ],
    "callout": {
@@ -1427,11 +1647,18 @@
      "pattern": "Moment of inertia about an axis that is not centroidal, e.g. solid hemisphere about a tangent axis at its top",
      "move": "Complete the body to a known one (two hemispheres make a sphere) for the base axis, then shift with the parallel-axis theorem via the centroid — subtract m d_B^2, add m d_A^2.",
      "page": 22
+    },
+    {
+     "pattern": "Moment of inertia about a tilted centroidal axis of a coin, disc or cube",
+     "move": "Use principal moments with direction cosines, $I=I_x\\cos^2\\alpha+I_y\\cos^2\\beta+I_z\\cos^2\\gamma$; for a cube all three are equal so direction drops out entirely.",
+     "page": 25
     }
    ],
    "remember": [
     "Parallel-axis theorem always involves the centroidal axis: I_A is not I_B + m r_AB^2 for two arbitrary axes.",
-    "Perpendicular-axis theorem is only for laminae (flat bodies); it does not apply to a solid cylinder or sphere."
+    "Perpendicular-axis theorem is only for laminae (flat bodies); it does not apply to a solid cylinder or sphere.",
+    "Principal axes are not unique: for a body with a symmetry axis, any two perpendicular axes across it (origin anywhere on the axis) form a principal set with it — do not hunt for one special pair.",
+    "For parallel axes at a fixed distance $d$ from the centroidal axis, $I$ is the same wherever around it the axis sits — only $d$ enters, through $md^2$."
    ],
    "subject": "Physics",
    "topic": "Moving I Between Axes: Perpendicular, Parallel and Principal Axes",
@@ -2006,8 +2233,20 @@
     {
      "n": 4,
      "file": "19 FIXED AXIS ROTATION AND MOMENT OF INERTIA T25J1-min.pdf",
+     "page": 30,
+     "url": "/pdfpage/19%20FIXED%20AXIS%20ROTATION%20AND%20MOMENT%20OF%20INERTIA%20T25J1-min.pdf/30.png"
+    },
+    {
+     "n": 5,
+     "file": "19 FIXED AXIS ROTATION AND MOMENT OF INERTIA T25J1-min.pdf",
      "page": 33,
      "url": "/pdfpage/19%20FIXED%20AXIS%20ROTATION%20AND%20MOMENT%20OF%20INERTIA%20T25J1-min.pdf/33.png"
+    },
+    {
+     "n": 6,
+     "file": "19 FIXED AXIS ROTATION AND MOMENT OF INERTIA T25J1-min.pdf",
+     "page": 34,
+     "url": "/pdfpage/19%20FIXED%20AXIS%20ROTATION%20AND%20MOMENT%20OF%20INERTIA%20T25J1-min.pdf/34.png"
     }
    ],
    "formulas": [
@@ -2029,16 +2268,24 @@
      "source": 1
     },
     {
-     "text": "A block of mass $m$ hanging from a string wrapped at radius $R$ on a wheel of inertia $I$ contributes $mR^2$ to the effective inertia, because its speed is $\\omega R$: in the notes' words, the block behaves as if it were attached to the rim of the wheel. Every translating part contributes $m \\times (\\text{its radius})^2$ in the same way.",
+     "text": "A block of mass $m$ hanging from a string wrapped at radius $R$ on a wheel of inertia $I$ contributes $mR^2$ to the effective inertia, because its speed is $\\omega R$: the block behaves as if it were attached to the rim of the wheel. Every translating part contributes $m \\times (\\text{its radius})^2$ in the same way.",
      "source": 1
     },
     {
-     "text": "The same machinery can be run in torque language: if external forces develop power $P$ on a single-degree-of-freedom system, the effective torque about the axis is $\\tau_{ext} = P/\\omega$, and the angular acceleration is $\\alpha = \\tau_{ext}/I_{eff}$. Power method and torque method are one method — the notes solve the same pulley problem both ways and get the same $\\alpha$.",
-     "source": 4
+     "text": "The same machinery can be run in torque language: if external forces develop power $P$ on a single-degree-of-freedom system, the effective torque about the axis is $\\tau_{ext} = P/\\omega$, and the angular acceleration is $\\alpha = \\tau_{ext}/I_{eff}$. Power method and torque method are one method — solving the same pulley problem both ways gives the same $\\alpha$.",
+     "source": 5
     },
     {
      "text": "Power developed by a force in fixed-axis rotation is $P = \\vec F \\cdot \\vec v = \\vec\\tau \\cdot \\vec\\omega$: only the component of torque along the axis does work, and $P = \\pm\\tau\\omega$ with the sign positive when torque and angular velocity are parallel and negative when antiparallel. Components of torque perpendicular to the axis are borne by the bearings and do nothing.",
      "source": 3
+    },
+    {
+     "text": "A part moving at a fraction of rim speed contributes the square of that fraction: a block carried at $\\omega R/2$ adds only $mR^2/4$ to $I_{eff}$, not $mR^2/2$. Gear and pulley ratios therefore enter $I_{eff}$ squared, exactly as they enter kinetic energy.",
+     "source": 3
+    },
+    {
+     "text": "A massive movable pulley contributes both kinds of energy: $KE=\\frac{1}{2}mv_{cm}^2+\\frac{1}{2}I_{cm}\\omega_{pulley}^2$, with $\\omega_{pulley}$ fixed by the string constraint (for a pulley rolling on a fixed string, $\\omega=v_{cm}/R$). Fold both terms into $I_{eff}$ before using the power method.",
+     "source": 4
     }
    ],
    "core": [
@@ -2059,14 +2306,14 @@
      ]
     },
     {
-     "text": "A block of mass $m$ hanging from a string wrapped at radius $R$ on a wheel of inertia $I$ contributes $mR^2$ to the effective inertia, because its speed is $\\omega R$: in the notes' words, the block behaves as if it were attached to the rim of the wheel. Every translating part contributes $m \\times (\\text{its radius})^2$ in the same way.",
+     "text": "A block of mass $m$ hanging from a string wrapped at radius $R$ on a wheel of inertia $I$ contributes $mR^2$ to the effective inertia, because its speed is $\\omega R$: the block behaves as if it were attached to the rim of the wheel. Every translating part contributes $m \\times (\\text{its radius})^2$ in the same way.",
      "marks": [
       "behaves as if it were attached to the rim of the wheel"
      ],
      "page": 27
     },
     {
-     "text": "The same machinery can be run in torque language: if external forces develop power $P$ on a single-degree-of-freedom system, the effective torque about the axis is $\\tau_{ext} = P/\\omega$, and the angular acceleration is $\\alpha = \\tau_{ext}/I_{eff}$. Power method and torque method are one method — the notes solve the same pulley problem both ways and get the same $\\alpha$.",
+     "text": "The same machinery can be run in torque language: if external forces develop power $P$ on a single-degree-of-freedom system, the effective torque about the axis is $\\tau_{ext} = P/\\omega$, and the angular acceleration is $\\alpha = \\tau_{ext}/I_{eff}$. Power method and torque method are one method — solving the same pulley problem both ways gives the same $\\alpha$.",
      "marks": [
       "$\\tau_{ext} = P/\\omega$"
      ],
@@ -2086,6 +2333,22 @@
        "page": 29
       }
      ]
+    },
+    {
+     "text": "A part moving at a fraction of rim speed contributes the square of that fraction: a block carried at $\\omega R/2$ adds only $mR^2/4$ to $I_{eff}$, not $mR^2/2$. Gear and pulley ratios therefore enter $I_{eff}$ squared, exactly as they enter kinetic energy.",
+     "marks": [
+      "contributes the square of that fraction",
+      "ratios therefore enter $I_{eff}$ squared"
+     ],
+     "page": 29
+    },
+    {
+     "text": "A massive movable pulley contributes both kinds of energy: $KE=\\frac{1}{2}mv_{cm}^2+\\frac{1}{2}I_{cm}\\omega_{pulley}^2$, with $\\omega_{pulley}$ fixed by the string constraint (for a pulley rolling on a fixed string, $\\omega=v_{cm}/R$). Fold both terms into $I_{eff}$ before using the power method.",
+     "marks": [
+      "both kinds of energy",
+      "Fold both terms into $I_{eff}$"
+     ],
+     "page": 30
     }
    ],
    "callout": {
@@ -2100,11 +2363,17 @@
      "pattern": "A wheel or pulley with hanging or sliding blocks tied by strings — find angular acceleration",
      "move": "Build I_eff by writing total KE as (1/2) I_eff omega^2 (each block contributes m times its rim radius squared), write power P of the external forces, then alpha = P/(I_eff omega).",
      "page": 28
+    },
+    {
+     "pattern": "Massless rough pulley with blocks on both sides, or a block tied to a rod-and-pulley system",
+     "move": "Build $I_{eff}$ from every speed written in terms of one $\\omega$ (or one $v$), write gravity's power $P=\\sum \\pm mgv$, then $\\alpha=P/(I_{eff}\\omega)$; tensions never appear.",
+     "page": 34
     }
    ],
    "remember": [
     "Only the component of torque along the axis does work in fixed-axis rotation: P = plus or minus tau omega, sign by whether tau and omega are parallel or anti-parallel.",
-    "In most power-method problems $P$ comes out proportional to $\\omega$, so $\\omega$ cancels in $\\alpha = P/(I_{eff}\\omega)$ — if it does not cancel, recheck the power expression."
+    "In most power-method problems $P$ comes out proportional to $\\omega$, so $\\omega$ cancels in $\\alpha = P/(I_{eff}\\omega)$ — if it does not cancel, recheck the power expression.",
+    "$\\tau_{ext}=P/\\omega$ cannot be evaluated at the starting instant $\\omega=0$; the ratio is still finite because $P\\propto\\omega$ — cancel $\\omega$ symbolically first, then substitute numbers."
    ],
    "subject": "Physics",
    "topic": "Effective Moment of Inertia and the Power Method",
@@ -2667,17 +2936,41 @@
     {
      "n": 2,
      "file": "19 FIXED AXIS ROTATION AND MOMENT OF INERTIA T25J1-min.pdf",
+     "page": 31,
+     "url": "/pdfpage/19%20FIXED%20AXIS%20ROTATION%20AND%20MOMENT%20OF%20INERTIA%20T25J1-min.pdf/31.png"
+    },
+    {
+     "n": 3,
+     "file": "19 FIXED AXIS ROTATION AND MOMENT OF INERTIA T25J1-min.pdf",
      "page": 32,
      "url": "/pdfpage/19%20FIXED%20AXIS%20ROTATION%20AND%20MOMENT%20OF%20INERTIA%20T25J1-min.pdf/32.png"
     },
     {
-     "n": 3,
+     "n": 4,
      "file": "19 FIXED AXIS ROTATION AND MOMENT OF INERTIA T25J1-min.pdf",
      "page": 35,
      "url": "/pdfpage/19%20FIXED%20AXIS%20ROTATION%20AND%20MOMENT%20OF%20INERTIA%20T25J1-min.pdf/35.png"
     },
     {
-     "n": 4,
+     "n": 5,
+     "file": "19 FIXED AXIS ROTATION AND MOMENT OF INERTIA T25J1-min.pdf",
+     "page": 36,
+     "url": "/pdfpage/19%20FIXED%20AXIS%20ROTATION%20AND%20MOMENT%20OF%20INERTIA%20T25J1-min.pdf/36.png"
+    },
+    {
+     "n": 6,
+     "file": "19 FIXED AXIS ROTATION AND MOMENT OF INERTIA T25J1-min.pdf",
+     "page": 37,
+     "url": "/pdfpage/19%20FIXED%20AXIS%20ROTATION%20AND%20MOMENT%20OF%20INERTIA%20T25J1-min.pdf/37.png"
+    },
+    {
+     "n": 7,
+     "file": "19 FIXED AXIS ROTATION AND MOMENT OF INERTIA T25J1-min.pdf",
+     "page": 38,
+     "url": "/pdfpage/19%20FIXED%20AXIS%20ROTATION%20AND%20MOMENT%20OF%20INERTIA%20T25J1-min.pdf/38.png"
+    },
+    {
+     "n": 8,
      "file": "19 FIXED AXIS ROTATION AND MOMENT OF INERTIA T25J1-min.pdf",
      "page": 39,
      "url": "/pdfpage/19%20FIXED%20AXIS%20ROTATION%20AND%20MOMENT%20OF%20INERTIA%20T25J1-min.pdf/39.png"
@@ -2692,7 +2985,17 @@
     {
      "tex": "\\vec{\\tau}_A = I_A \\vec{\\alpha}",
      "label": "Torque about a fixed axis equals I about that axis times angular acceleration",
+     "source": 3
+    },
+    {
+     "tex": "\\tau_{A,ext}=\\frac{dL_A}{dt}",
+     "label": "External torque about an axis and angular momentum about it",
      "source": 2
+    },
+    {
+     "tex": "d=\\frac{I_O}{mr_{cm}}",
+     "label": "Centre of percussion distance from pivot",
+     "source": 4
     }
    ],
    "symbols": [],
@@ -2703,19 +3006,27 @@
     },
     {
      "text": "Summing over a rigid body rotating about a fixed axis gives $L_A = I_A\\omega$ and $\\tau_A = I_A\\alpha$: about a fixed axis, angular momentum is just the moment of inertia times $\\omega$, and its rate of change is the same $I_A$ times $\\alpha$. In 2D problems both torque and angular acceleration are treated as signed scalars, clockwise or anticlockwise.",
-     "source": 2
+     "source": 3
     },
     {
      "text": "The centre of percussion of a pivoted body is the point where a blow produces zero reaction at the pivot: from $\\tau_O = I_O\\alpha$ and $\\vec F_{ext} = m\\vec a_{cm}$ with zero hinge force, its distance from the pivot comes out as $d = I_O/(m r_{cm})$. It is the sweet point of a bat — hit the ball there and the hand feels negligible impulse.",
-     "source": 3
-    },
-    {
-     "text": "Two systems with the same mass and the same moment of inertia about any axis are called equimomental, and they are interchangeable in every fixed-axis calculation. A useful example: an arbitrary triangular lamina is equimomental to three point masses of $M/3$ placed at the midpoints of its sides.",
      "source": 4
     },
     {
-     "text": "For a pivoted body the three questions separate cleanly: energy gives $\\omega$, torque gives $\\alpha$, force balance gives the hinge. The notes' falling-rod example uses conservation of energy for $\\omega(\\theta)$, $\\tau = I\\alpha$ about the pivot for $\\alpha$, and then $\\vec F_{ext} = m\\vec a_{cm}$ along and perpendicular to the rod for the two hinge components.",
-     "source": 3
+     "text": "Two systems with the same mass and the same moment of inertia about any axis are called equimomental, and they are interchangeable in every fixed-axis calculation. A useful example: an arbitrary triangular lamina is equimomental to three point masses of $M/3$ placed at the midpoints of its sides.",
+     "source": 8
+    },
+    {
+     "text": "For a pivoted body the three questions separate cleanly: energy gives $\\omega$, torque gives $\\alpha$, force balance gives the hinge. The falling-rod example uses conservation of energy for $\\omega(\\theta)$, $\\tau = I\\alpha$ about the pivot for $\\alpha$, and then $\\vec F_{ext} = m\\vec a_{cm}$ along and perpendicular to the rod for the two hinge components.",
+     "source": 4
+    },
+    {
+     "text": "About any axis, external torque equals the rate of change of angular momentum about that same axis, $\\tau_{A,ext}=dL_A/dt$ — obtained by dotting the point version with the axis unit vector. For the rigid body this collapses to $\\tau_A=I_A\\alpha$ because $L_A=I_A\\omega$ and $I_A$ is fixed.",
+     "source": 2
+    },
+    {
+     "text": "Where should a body be pivoted so its own weight gives maximum angular acceleration? With pivot distance $x$ from the centroid and centroidal radius of gyration $k$, $\\alpha=g\\sin\\theta\\,x/(k^2+x^2)$; minimising $k^2/x+x$ gives the optimum at $x=k$ — neither at the centroid (no torque) nor far away (too much $I$).",
+     "source": 7
     }
    ],
    "core": [
@@ -2756,11 +3067,27 @@
      "page": 39
     },
     {
-     "text": "For a pivoted body the three questions separate cleanly: energy gives $\\omega$, torque gives $\\alpha$, force balance gives the hinge. The notes' falling-rod example uses conservation of energy for $\\omega(\\theta)$, $\\tau = I\\alpha$ about the pivot for $\\alpha$, and then $\\vec F_{ext} = m\\vec a_{cm}$ along and perpendicular to the rod for the two hinge components.",
+     "text": "For a pivoted body the three questions separate cleanly: energy gives $\\omega$, torque gives $\\alpha$, force balance gives the hinge. The falling-rod example uses conservation of energy for $\\omega(\\theta)$, $\\tau = I\\alpha$ about the pivot for $\\alpha$, and then $\\vec F_{ext} = m\\vec a_{cm}$ along and perpendicular to the rod for the two hinge components.",
      "marks": [
       "energy gives $\\omega$, torque gives $\\alpha$, force balance gives the hinge"
      ],
      "page": 35
+    },
+    {
+     "text": "About any axis, external torque equals the rate of change of angular momentum about that same axis, $\\tau_{A,ext}=dL_A/dt$ — obtained by dotting the point version with the axis unit vector. For the rigid body this collapses to $\\tau_A=I_A\\alpha$ because $L_A=I_A\\omega$ and $I_A$ is fixed.",
+     "marks": [
+      "external torque equals the rate of change of angular momentum",
+      "$\\tau_{A,ext}=dL_A/dt$"
+     ],
+     "page": 31
+    },
+    {
+     "text": "Where should a body be pivoted so its own weight gives maximum angular acceleration? With pivot distance $x$ from the centroid and centroidal radius of gyration $k$, $\\alpha=g\\sin\\theta\\,x/(k^2+x^2)$; minimising $k^2/x+x$ gives the optimum at $x=k$ — neither at the centroid (no torque) nor far away (too much $I$).",
+     "marks": [
+      "maximum angular acceleration",
+      "optimum at $x=k$"
+     ],
+     "page": 38
     }
    ],
    "callout": {
@@ -2775,11 +3102,22 @@
      "pattern": "A pivoted rod released from horizontal, asked for omega, alpha and hinge reaction components after turning through theta",
      "move": "Energy conservation gives omega; tau = I alpha about the pivot gives alpha; then F_ext = m a_cm resolved along and perpendicular to the rod gives the two hinge components.",
      "page": 35
+    },
+    {
+     "pattern": "Pinned wheel or drum brought to rest by friction from a pressed rod or brake",
+     "move": "Find the normal reaction from force balance first — friction $\\mu N$ sets the retarding torque; then work–energy over the stopping angle gives revolutions, and constant $\\alpha$ gives stopping time.",
+     "page": 36
+    },
+    {
+     "pattern": "Rod or body rotating about a centre that is not a visible hinge (instant centre of the constraint)",
+     "move": "Locate the true rotation centre from the constraints; torque of reactions acting through it vanishes, so $\\tau=I\\alpha$ about that centre solves it in one line.",
+     "page": 37
     }
    ],
    "remember": [
     "$\\tau_A = I_A\\alpha$ is about the fixed axis itself — using $I$ about a parallel axis without shifting it is a silent error.",
-    "A blow at the centre of percussion gives zero pivot reaction; a blow anywhere else makes the hinge share the impulse."
+    "A blow at the centre of percussion gives zero pivot reaction; a blow anywhere else makes the hinge share the impulse.",
+    "Hinge reaction is not $mg$ in general: the centre of mass accelerates, so resolve $\\vec F_{ext}=m\\vec a_{cm}$ along and across the rod — the along-rod part carries the centripetal $m\\omega^2r_{cm}$ term."
    ],
    "subject": "Physics",
    "topic": "Dynamics About a Fixed Axis: τ = Iα and Hinge Reactions",

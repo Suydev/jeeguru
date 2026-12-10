@@ -82,6 +82,12 @@
     "file": "10 CONSTRAINT RELATIONS AND SPRINGS T25J1-min.pdf",
     "page": 25,
     "url": "/pdfpage/10%20CONSTRAINT%20RELATIONS%20AND%20SPRINGS%20T25J1-min.pdf/25.png"
+   },
+   {
+    "n": 14,
+    "file": "10 CONSTRAINT RELATIONS AND SPRINGS T25J1-min.pdf",
+    "page": 27,
+    "url": "/pdfpage/10%20CONSTRAINT%20RELATIONS%20AND%20SPRINGS%20T25J1-min.pdf/27.png"
    }
   ],
   "formulas": [
@@ -157,6 +163,10 @@
    {
     "text": "A spring deformed from its natural length applies a restoring force $\\vec{F} = -k\\Delta\\vec{x}$. Springs combine by behaviour, not looks: same deformation with shared load is parallel, same load with shared displacement is series.",
     "source": 7
+   },
+   {
+    "text": "A point spring — zero natural length, or length tiny beside its elongation — exerts the vector force $-k(\\vec{r} - \\vec{r}_0)$ when its free end is pulled to $\\vec{r}$ from a fixed end at $\\vec{r}_0$, which turns angled spring problems into plain vector algebra.",
+    "source": 14
    }
   ],
   "core": [
@@ -214,6 +224,15 @@
       "page": 15
      }
     ]
+   },
+   {
+    "text": "A point spring — zero natural length, or length tiny beside its elongation — exerts the vector force $-k(\\vec{r} - \\vec{r}_0)$ when its free end is pulled to $\\vec{r}$ from a fixed end at $\\vec{r}_0$, which turns angled spring problems into plain vector algebra.",
+    "marks": [
+     "point spring",
+     "vector force",
+     "vector algebra"
+    ],
+    "page": 27
    }
   ],
   "callout": {
@@ -273,10 +292,10 @@
     "name": "Constraint Relations by Visual Inspection and the Slack Method",
     "title": "Move one body by 1 unit and count the slack",
     "counts": {
-     "core": 4,
+     "core": 6,
      "formulas": 1,
-     "patterns": 2,
-     "remember": 1
+     "patterns": 3,
+     "remember": 3
     },
     "pyqCount": 19
    },
@@ -284,10 +303,10 @@
     "name": "Power Methods: Tension Power and Normal Power",
     "title": "For ideal strings the net power of all tensions is zero",
     "counts": {
-     "core": 4,
+     "core": 6,
      "formulas": 1,
-     "patterns": 2,
-     "remember": 1
+     "patterns": 3,
+     "remember": 3
     },
     "pyqCount": 19
    },
@@ -295,10 +314,10 @@
     "name": "Coordinate Constraint Method and Stepped Pulleys",
     "title": "Write total string length in coordinates, then differentiate",
     "counts": {
-     "core": 4,
-     "formulas": 1,
-     "patterns": 1,
-     "remember": 1
+     "core": 5,
+     "formulas": 2,
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 19
    },
@@ -306,10 +325,10 @@
     "name": "Springs: Force, Series and Parallel Combinations",
     "title": "Combine springs by behaviour, not by looks",
     "counts": {
-     "core": 5,
+     "core": 7,
      "formulas": 5,
-     "patterns": 0,
-     "remember": 1
+     "patterns": 1,
+     "remember": 3
     },
     "pyqCount": 4
    },
@@ -317,10 +336,10 @@
     "name": "Spring Arrangements With Pulleys and Gradual Loading",
     "title": "Read each spring's force as a magnification of the load",
     "counts": {
-     "core": 4,
-     "formulas": 2,
-     "patterns": 1,
-     "remember": 2
+     "core": 5,
+     "formulas": 3,
+     "patterns": 2,
+     "remember": 4
     },
     "pyqCount": 4
    },
@@ -328,10 +347,10 @@
     "name": "Massive Springs and Sudden Changes",
     "title": "A spring cannot change its force in zero time; a string can",
     "counts": {
-     "core": 4,
-     "formulas": 0,
-     "patterns": 1,
-     "remember": 1
+     "core": 6,
+     "formulas": 2,
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 4
    }
@@ -387,6 +406,14 @@
     {
      "text": "With simultaneous displacements, a system with two degrees of freedom is handled by superposition: move one body keeping the other fixed and note the effect, then move the second keeping the first fixed, and add the two effects.",
      "source": 3
+    },
+    {
+     "text": "Some systems cannot be moved one body at a time: moving a wedge sideways carries the block on it sideways too, creating slack that the block must then absorb by sliding relative to the wedge — account for the simultaneous shift first, then the relative slide.",
+     "source": 3
+    },
+    {
+     "text": "Differentiating the ladder constraint brings in the turning of the rod itself: the acceleration relation contains a term from $d\\theta/dt$, the angular velocity of the line joining the two ends, on top of the end accelerations.",
+     "source": 1
     }
    ],
    "core": [
@@ -437,6 +464,24 @@
        "page": 5
       }
      ]
+    },
+    {
+     "text": "Some systems cannot be moved one body at a time: moving a wedge sideways carries the block on it sideways too, creating slack that the block must then absorb by sliding relative to the wedge — account for the simultaneous shift first, then the relative slide.",
+     "marks": [
+      "simultaneous shift first",
+      "relative slide",
+      "creating slack"
+     ],
+     "page": 5
+    },
+    {
+     "text": "Differentiating the ladder constraint brings in the turning of the rod itself: the acceleration relation contains a term from $d\\theta/dt$, the angular velocity of the line joining the two ends, on top of the end accelerations.",
+     "marks": [
+      "turning of the rod",
+      "$d\\theta/dt$",
+      "angular velocity"
+     ],
+     "page": 1
     }
    ],
    "callout": null,
@@ -450,10 +495,17 @@
      "pattern": "One block's motion depends on two independently moving blocks (two degrees of freedom)",
      "move": "Superpose: move B keeping A fixed, then move A keeping B fixed, and add the two contributions to the dependent block's velocity.",
      "page": 5
+    },
+    {
+     "pattern": "Wedge accelerating sideways with a block strung over it; block's acceleration asked",
+     "move": "Move wedge and block together by 1 unit, count the slack created, then let the block slide relative to the wedge to absorb it; combine the carried motion and the relative slide vectorially.",
+     "page": 5
     }
    ],
    "remember": [
-    "The displacement ratio found by the slack method is automatically the velocity ratio and the acceleration ratio — differentiate the displacement relation, do not re-derive it."
+    "The displacement ratio found by the slack method is automatically the velocity ratio and the acceleration ratio — differentiate the displacement relation, do not re-derive it.",
+    "Slack counting gives magnitudes only if directions are tracked: a body moving to absorb slack may have to move opposite to the body that created it, and the sign decides whether velocities add or subtract (pp. 2–3).",
+    "Two degrees of freedom means one constraint is not enough: the dependent block's motion is a sum of two independent contributions, found by superposition, not a single ratio (p. 4)."
    ],
    "subject": "Physics",
    "topic": "Constraint Relations by Visual Inspection and the Slack Method",
@@ -598,6 +650,12 @@
      "file": "10 CONSTRAINT RELATIONS AND SPRINGS T25J1-min.pdf",
      "page": 7,
      "url": "/pdfpage/10%20CONSTRAINT%20RELATIONS%20AND%20SPRINGS%20T25J1-min.pdf/7.png"
+    },
+    {
+     "n": 3,
+     "file": "10 CONSTRAINT RELATIONS AND SPRINGS T25J1-min.pdf",
+     "page": 11,
+     "url": "/pdfpage/10%20CONSTRAINT%20RELATIONS%20AND%20SPRINGS%20T25J1-min.pdf/11.png"
     }
    ],
    "formulas": [
@@ -624,6 +682,14 @@
     {
      "text": "Tension power must be written in one single frame — in a moving frame even the wall does work; never mix frames when writing the power equation.",
      "source": 1
+    },
+    {
+     "text": "A hidden pulling agency still counts: if a hand pulling a string is replaced in the diagram by a mere force, imagine the hand as a massive body and include the power of tension on it, or the power sum will not close.",
+     "source": 2
+    },
+    {
+     "text": "A pulley's velocity is the average of the velocities of the string particles on its two sides, which locates any point of the string and any pulley centre without writing the full length equation.",
+     "source": 3
     }
    ],
    "core": [
@@ -674,6 +740,24 @@
       "never mix frames"
      ],
      "page": 6
+    },
+    {
+     "text": "A hidden pulling agency still counts: if a hand pulling a string is replaced in the diagram by a mere force, imagine the hand as a massive body and include the power of tension on it, or the power sum will not close.",
+     "marks": [
+      "hidden pulling agency",
+      "imagine the hand as a massive body",
+      "power sum will not close"
+     ],
+     "page": 7
+    },
+    {
+     "text": "A pulley's velocity is the average of the velocities of the string particles on its two sides, which locates any point of the string and any pulley centre without writing the full length equation.",
+     "marks": [
+      "average of the velocities",
+      "string particles on its two sides",
+      "any pulley centre"
+     ],
+     "page": 11
     }
    ],
    "callout": null,
@@ -687,10 +771,17 @@
      "pattern": "A ball rests on a moving wedge, or a rod follower rides a moving cam",
      "move": "Equate velocity components along the common normal at the contact: ball on wedge gives $v_B\\cos\\theta = v_A\\sin\\theta$, i.e. $v_B = v_A\\tan\\theta$; differentiate for acceleration.",
      "page": 7
+    },
+    {
+     "pattern": "Speed of a marked point P of the string in a pulley nest",
+     "move": "Imagine a massive object attached at P moving with the string, include its tension power in $\\sum \\vec{T}\\cdot\\vec{v} = 0$, or use the pulley-average rule on either side of P.",
+     "page": 11
     }
    ],
    "remember": [
-    "Tension power must be written in one single frame — in a moving frame even the wall does work; never mix frames."
+    "Tension power must be written in one single frame — in a moving frame even the wall does work; never mix frames.",
+    "Power signs come from the angle between tension and velocity: acute is positive, obtuse negative — writing every term positive because tensions pull is the standard sign blunder (p. 6).",
+    "Normal-power equality holds only while the surfaces stay in contact; once they separate, approach velocity along the normal is no longer zero and the constraint dies (p. 7)."
    ],
    "subject": "Physics",
    "topic": "Power Methods: Tension Power and Normal Power",
@@ -847,12 +938,23 @@
      "file": "10 CONSTRAINT RELATIONS AND SPRINGS T25J1-min.pdf",
      "page": 13,
      "url": "/pdfpage/10%20CONSTRAINT%20RELATIONS%20AND%20SPRINGS%20T25J1-min.pdf/13.png"
+    },
+    {
+     "n": 5,
+     "file": "10 CONSTRAINT RELATIONS AND SPRINGS T25J1-min.pdf",
+     "page": 14,
+     "url": "/pdfpage/10%20CONSTRAINT%20RELATIONS%20AND%20SPRINGS%20T25J1-min.pdf/14.png"
     }
    ],
    "formulas": [
     {
      "tex": "\\dot{l} = R\\dot{\\theta} = R\\omega",
      "label": "Spool/stepped pulley: rate at which thread winds on a step of radius R",
+     "source": 4
+    },
+    {
+     "tex": "v_{tangent} = \\omega R_{step}",
+     "label": "Speed of string leaving a stepped-pulley step",
      "source": 4
     }
    ],
@@ -873,6 +975,10 @@
     {
      "text": "For a spool or stepped pulley, the rate at which thread winds on a step of radius $R$ is $\\dot{l} = R\\dot{\\theta} = R\\omega$, linking the thread's linear motion to the spool's rotation step by step.",
      "source": 4
+    },
+    {
+     "text": "On a stepped pulley the straight string segments are not conserved, because thread winds on or off the steps; treat each tangent point as a massive connection point moving at $\\omega R$ for its step radius, then apply the tension-power method.",
+     "source": 5
     }
    ],
    "core": [
@@ -923,6 +1029,15 @@
        "page": 13
       }
      ]
+    },
+    {
+     "text": "On a stepped pulley the straight string segments are not conserved, because thread winds on or off the steps; treat each tangent point as a massive connection point moving at $\\omega R$ for its step radius, then apply the tension-power method.",
+     "marks": [
+      "thread winds on or off",
+      "tangent point",
+      "$\\omega R$"
+     ],
+     "page": 14
     }
    ],
    "callout": {
@@ -937,10 +1052,17 @@
      "pattern": "Constraint where a coordinate is measured from a moving pulley or block",
      "move": "Write the string length in that relative coordinate, differentiate, and interpret the result as a relative velocity before converting to ground-frame velocities.",
      "page": 9
+    },
+    {
+     "pattern": "Stepped pulleys of several radii linked by strings; relation between end velocities",
+     "move": "Mark every tangent point with speed $\\omega R$ for its own step, give each thread its tension from massless balance, and write one tension-power equation for the whole system.",
+     "page": 14
     }
    ],
    "remember": [
-    "Differentiating a velocity constraint, angles change too: $v\\cos\\theta = u$ never gives $a\\cos\\theta = du/dt$ directly."
+    "Differentiating a velocity constraint, angles change too: $v\\cos\\theta = u$ never gives $a\\cos\\theta = du/dt$ directly.",
+    "A coordinate measured from a moving body differentiates to relative velocity: reading it as ground velocity drops the carrier's motion and corrupts every later step (p. 9).",
+    "String length written in coordinates must include every segment, including the parts that double back over movable pulleys — a missed factor of 2 there becomes a wrong velocity ratio (p. 9)."
    ],
    "subject": "Physics",
    "topic": "Coordinate Constraint Method and Stepped Pulleys",
@@ -1147,6 +1269,14 @@
     {
      "text": "The potential energy stored in a spring deformed by $x$ is $U = \\frac{1}{2}kx^2$, which is also the route to effective constants of awkward arrangements: equate the work done by a gradually applied load to the stored energy.",
      "source": 4
+    },
+    {
+     "text": "Load shares follow the constants: in parallel each spring carries load in proportion to its $k$, while in series elongations divide in inverse proportion to $k$, so the softer spring stretches more under the same force.",
+     "source": 2
+    },
+    {
+     "text": "A fraction of a spring is stiffer in inverse proportion to its length: a piece that is a fraction $f$ of the whole has constant $k/f$, so two-thirds of a spring has constant $3k/2$.",
+     "source": 3
     }
    ],
    "core": [
@@ -1205,12 +1335,38 @@
       "$U = \\frac{1}{2}kx^2$"
      ],
      "page": 18
+    },
+    {
+     "text": "Load shares follow the constants: in parallel each spring carries load in proportion to its $k$, while in series elongations divide in inverse proportion to $k$, so the softer spring stretches more under the same force.",
+     "marks": [
+      "in proportion to its $k$",
+      "inverse proportion",
+      "softer spring stretches more"
+     ],
+     "page": 16
+    },
+    {
+     "text": "A fraction of a spring is stiffer in inverse proportion to its length: a piece that is a fraction $f$ of the whole has constant $k/f$, so two-thirds of a spring has constant $3k/2$.",
+     "marks": [
+      "inverse proportion to its length",
+      "fraction $f$",
+      "$k/f$"
+     ],
+     "page": 17
     }
    ],
    "callout": null,
-   "patterns": [],
+   "patterns": [
+    {
+     "pattern": "Spring cut into pieces, pieces recombined in series or parallel; effective constant asked",
+     "move": "First replace each piece by its own constant $k/f$ for its length fraction, then combine those pieces by behaviour — same deformation parallel, same force series.",
+     "page": 17
+    }
+   ],
    "remember": [
-    "Decide series vs parallel by behaviour — same deformation means parallel, same force means series — never by how the drawing looks."
+    "Decide series vs parallel by behaviour — same deformation means parallel, same force means series — never by how the drawing looks.",
+    "Stored energy $U = \\frac{1}{2}kx^2$ is the same for compression as for elongation of the same size; the sign of $x$ matters for force direction, not for energy (p. 18).",
+    "In series the effective constant is smaller than the softest spring, and in parallel larger than the stiffest — a result outside those bounds means series and parallel were swapped (pp. 15–16)."
    ],
    "subject": "Physics",
    "topic": "Springs: Force, Series and Parallel Combinations",
@@ -1289,6 +1445,11 @@
      "tex": "x = \\frac{2F}{k}",
      "label": "Maximum elongation under a constant force F — twice the equilibrium elongation F/k",
      "source": 3
+    },
+    {
+     "tex": "k_e = k\\cos^2\\theta",
+     "label": "Effective constant, collar moving at angle theta to spring (small displacement)",
+     "source": 4
     }
    ],
    "symbols": [],
@@ -1308,6 +1469,10 @@
     {
      "text": "The effective constant of a spring arrangement with a single load can also be found using the work–energy principle: equate the work done by the gradually applied load to the total potential energy stored in all the springs, and read $k_{eff}$ off the resulting quadratic in the displacement.",
      "source": 1
+    },
+    {
+     "text": "For a collar constrained to move at angle $\\theta$ to its spring, small displacements give effective constant $k_e = k\\cos^2\\theta$ — one $\\cos\\theta$ from extra elongation, one from resolving the force back along the allowed motion — valid only while $\\theta$ barely changes.",
+     "source": 4
     }
    ],
    "core": [
@@ -1358,6 +1523,15 @@
       "total potential energy stored"
      ],
      "page": 19
+    },
+    {
+     "text": "For a collar constrained to move at angle $\\theta$ to its spring, small displacements give effective constant $k_e = k\\cos^2\\theta$ — one $\\cos\\theta$ from extra elongation, one from resolving the force back along the allowed motion — valid only while $\\theta$ barely changes.",
+     "marks": [
+      "small displacements",
+      "$k_e = k\\cos^2\\theta$",
+      "while $\\theta$ barely changes"
+     ],
+     "page": 22
     }
    ],
    "callout": null,
@@ -1366,11 +1540,18 @@
      "pattern": "Springs wound through pulleys carry a single load; find effective constant or how far the load descends",
      "move": "Replace the load by a gradually increasing force F, read each spring's tension as a magnification factor f_i of F, then use the $k_{eff}$ formula and descent $x = Mg/k_{eff}$.",
      "page": 20
+    },
+    {
+     "pattern": "Constant force applied suddenly to a spring system; maximum extension or minimum force to reach a point",
+     "move": "Use work–energy with the constant force doing work $Fx$ over the whole travel, not the gradual-load $\\frac{1}{2}Fx$; maximum extension is twice the equilibrium extension.",
+     "page": 21
     }
    ],
    "remember": [
     "A constant force stretches a relaxed spring to twice its equilibrium elongation; the minimum constant pull is half the gradual-force answer.",
-    "No effective spring constant exists if the spring's ends move at an angle to the spring — F then does not vary linearly with x."
+    "No effective spring constant exists if the spring's ends move at an angle to the spring — F then does not vary linearly with x.",
+    "Magnification factors enter squared, $k_{eff} = [\\sum f_i^2/k_i]^{-1}$: a spring carrying twice the load counts four times, not twice, in softening the system (p. 20).",
+    "At $\\theta = 90^\\circ$ the collar result collapses: restoring force is proportional to $x^3$, not $x$, so there is no linear effective constant at all (p. 22)."
    ],
    "subject": "Physics",
    "topic": "Spring Arrangements With Pulleys and Gradual Loading",
@@ -1431,9 +1612,38 @@
      "file": "10 CONSTRAINT RELATIONS AND SPRINGS T25J1-min.pdf",
      "page": 26,
      "url": "/pdfpage/10%20CONSTRAINT%20RELATIONS%20AND%20SPRINGS%20T25J1-min.pdf/26.png"
+    },
+    {
+     "n": 4,
+     "file": "10 CONSTRAINT RELATIONS AND SPRINGS T25J1-min.pdf",
+     "page": 27,
+     "url": "/pdfpage/10%20CONSTRAINT%20RELATIONS%20AND%20SPRINGS%20T25J1-min.pdf/27.png"
+    },
+    {
+     "n": 5,
+     "file": "10 CONSTRAINT RELATIONS AND SPRINGS T25J1-min.pdf",
+     "page": 28,
+     "url": "/pdfpage/10%20CONSTRAINT%20RELATIONS%20AND%20SPRINGS%20T25J1-min.pdf/28.png"
+    },
+    {
+     "n": 6,
+     "file": "10 CONSTRAINT RELATIONS AND SPRINGS T25J1-min.pdf",
+     "page": 29,
+     "url": "/pdfpage/10%20CONSTRAINT%20RELATIONS%20AND%20SPRINGS%20T25J1-min.pdf/29.png"
     }
    ],
-   "formulas": [],
+   "formulas": [
+    {
+     "tex": "\\Delta l_{own} = \\frac{mg}{2k}",
+     "label": "Elongation of a uniform massive spring under its own weight",
+     "source": 1
+    },
+    {
+     "tex": "K_{spring} = \\frac{1}{6}mv^2",
+     "label": "Kinetic energy of a spring pulled at speed v, other end fixed",
+     "source": 1
+    }
+   ],
    "symbols": [],
    "concepts": [
     {
@@ -1449,8 +1659,16 @@
      "source": 2
     },
     {
-     "text": "In the notes' cut-spring example, when the string between two blocks is cut one block goes into free fall while the spring-connected blocks keep their previous accelerations, because none of the springs can contract suddenly and so no spring force changes.",
+     "text": "In the cut-spring example, when the string between two blocks is cut one block goes into free fall while the spring-connected blocks keep their previous accelerations, because none of the springs can contract suddenly and so no spring force changes.",
      "source": 3
+    },
+    {
+     "text": "A point spring of zero natural length exerts $\\vec{F} = -k(\\vec{r} - \\vec{r}_0)$ towards its fixed end, so several point springs on one body add as vectors and angled arrangements simplify without resolving each spring separately.",
+     "source": 4
+    },
+    {
+     "text": "Elastic cords can only pull: once a cord goes slack its tension is zero and stays zero, so in a lift held by cords above and below, acceleration changes first relax one set of cords and only then load the other set further.",
+     "source": 5
     }
    ],
    "core": [
@@ -1487,12 +1705,30 @@
      ]
     },
     {
-     "text": "In the notes' cut-spring example, when the string between two blocks is cut one block goes into free fall while the spring-connected blocks keep their previous accelerations, because none of the springs can contract suddenly and so no spring force changes.",
+     "text": "In the cut-spring example, when the string between two blocks is cut one block goes into free fall while the spring-connected blocks keep their previous accelerations, because none of the springs can contract suddenly and so no spring force changes.",
      "marks": [
       "goes into free fall",
       "no spring force changes"
      ],
      "page": 26
+    },
+    {
+     "text": "A point spring of zero natural length exerts $\\vec{F} = -k(\\vec{r} - \\vec{r}_0)$ towards its fixed end, so several point springs on one body add as vectors and angled arrangements simplify without resolving each spring separately.",
+     "marks": [
+      "point spring",
+      "add as vectors",
+      "without resolving each spring"
+     ],
+     "page": 27
+    },
+    {
+     "text": "Elastic cords can only pull: once a cord goes slack its tension is zero and stays zero, so in a lift held by cords above and below, acceleration changes first relax one set of cords and only then load the other set further.",
+     "marks": [
+      "can only pull",
+      "goes slack",
+      "tension is zero"
+     ],
+     "page": 28
     }
    ],
    "callout": null,
@@ -1501,10 +1737,17 @@
      "pattern": "A string or spring is cut; find accelerations immediately after",
      "move": "A spring cannot contract suddenly, so its force is unchanged at the first instant; only the forces that actually vanished change a body's acceleration.",
      "page": 25
+    },
+    {
+     "pattern": "Block held by elastic cords above and below in a lift; acceleration at which cords slacken",
+     "move": "Track tension changes cord by cord: equal displacement changes every taut cord's tension equally, a cord reaching zero tension drops out, and only the remaining cords supply further force change.",
+     "page": 29
     }
    ],
    "remember": [
-    "At the instant of cutting, cross out only the vanished forces; every spring force stays exactly what it was an instant before."
+    "At the instant of cutting, cross out only the vanished forces; every spring force stays exactly what it was an instant before.",
+    "The no-sudden-change rule needs masses at both ends of the spring: if cutting removes the load at one end, that spring can contract suddenly and its force does vanish at once (p. 24).",
+    "Massive-spring shortcuts differ by job: $m/2$ at the end for elongation under own weight, $m/3$ for kinetic energy — swapping them is a factor error, not a rounding error (p. 23)."
    ],
    "subject": "Physics",
    "topic": "Massive Springs and Sudden Changes",

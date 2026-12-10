@@ -361,10 +361,10 @@
     "name": "Energy Bands and Classification of Solids",
     "title": "The size of the gap decides conductor, semiconductor or insulator",
     "counts": {
-     "core": 5,
+     "core": 7,
      "formulas": 3,
-     "patterns": 1,
-     "remember": 2
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 119
    },
@@ -372,10 +372,10 @@
     "name": "Doping: n-type and p-type Semiconductors",
     "title": "One part per million of impurity rewrites the carrier balance",
     "counts": {
-     "core": 3,
-     "formulas": 2,
-     "patterns": 1,
-     "remember": 2
+     "core": 5,
+     "formulas": 3,
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 119
    },
@@ -383,10 +383,10 @@
     "name": "The p-n Junction and Diode Biasing",
     "title": "Diffusion builds a barrier; bias raises or lowers it",
     "counts": {
-     "core": 3,
+     "core": 5,
      "formulas": 2,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 119
    },
@@ -394,10 +394,10 @@
     "name": "Diode Circuits with Ideal Diodes",
     "title": "First decide ON or OFF — then do ordinary circuit sums",
     "counts": {
-     "core": 4,
+     "core": 5,
      "formulas": 0,
-     "patterns": 4,
-     "remember": 2
+     "patterns": 6,
+     "remember": 3
     },
     "pyqCount": 119
    },
@@ -405,10 +405,10 @@
     "name": "Rectifiers: Half-Wave, Full-Wave and Bridge",
     "title": "AC in, pulsating DC out — then average it",
     "counts": {
-     "core": 4,
-     "formulas": 3,
-     "patterns": 1,
-     "remember": 2
+     "core": 6,
+     "formulas": 5,
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 119
    },
@@ -416,10 +416,10 @@
     "name": "Breakdown and Special Diodes: Zener, LED, Photodiode, Solar Cell",
     "title": "One junction, run four different ways",
     "counts": {
-     "core": 3,
-     "formulas": 0,
-     "patterns": 1,
-     "remember": 2
+     "core": 6,
+     "formulas": 1,
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 119
    }
@@ -435,23 +435,29 @@
     {
      "n": 1,
      "file": "70 SEMICONDUCTORS BAND THEORY AND DIODES NOTES T24J1-min.pdf",
+     "page": 3,
+     "url": "/pdfpage/70%20SEMICONDUCTORS%20BAND%20THEORY%20AND%20DIODES%20NOTES%20T24J1-min.pdf/3.png"
+    },
+    {
+     "n": 2,
+     "file": "70 SEMICONDUCTORS BAND THEORY AND DIODES NOTES T24J1-min.pdf",
      "page": 5,
      "url": "/pdfpage/70%20SEMICONDUCTORS%20BAND%20THEORY%20AND%20DIODES%20NOTES%20T24J1-min.pdf/5.png"
     },
     {
-     "n": 2,
+     "n": 3,
      "file": "70 SEMICONDUCTORS BAND THEORY AND DIODES NOTES T24J1-min.pdf",
      "page": 6,
      "url": "/pdfpage/70%20SEMICONDUCTORS%20BAND%20THEORY%20AND%20DIODES%20NOTES%20T24J1-min.pdf/6.png"
     },
     {
-     "n": 3,
+     "n": 4,
      "file": "70 SEMICONDUCTORS BAND THEORY AND DIODES NOTES T24J1-min.pdf",
      "page": 8,
      "url": "/pdfpage/70%20SEMICONDUCTORS%20BAND%20THEORY%20AND%20DIODES%20NOTES%20T24J1-min.pdf/8.png"
     },
     {
-     "n": 4,
+     "n": 5,
      "file": "70 SEMICONDUCTORS BAND THEORY AND DIODES NOTES T24J1-min.pdf",
      "page": 13,
      "url": "/pdfpage/70%20SEMICONDUCTORS%20BAND%20THEORY%20AND%20DIODES%20NOTES%20T24J1-min.pdf/13.png"
@@ -461,17 +467,17 @@
     {
      "tex": "n_i = N e^{-E_g/2kT}",
      "label": "Intrinsic carrier concentration (thermal pair generation)",
-     "source": 3
+     "source": 4
     },
     {
      "tex": "f(E) = \\frac{1}{1 + e^{(E - E_F)/kT}}",
      "label": "Fermi-Dirac occupation probability; E_F is the level with 50% occupation probability",
-     "source": 3
+     "source": 4
     },
     {
      "tex": "i = E e A n_i \\left[ \\mu_e + \\mu_h \\right]",
      "label": "Total current in an intrinsic semiconductor (electrons + holes)",
-     "source": 4
+     "source": 5
     }
    ],
    "symbols": [
@@ -507,22 +513,30 @@
    "concepts": [
     {
      "text": "In a crystal each atomic level splits into $N$ closely spaced levels — a band. The filled valence band and the empty conduction band are separated by the gap $E_g$: conductors overlap (no gap), semiconductors have $E_g < 3$ eV (Si $1.1$ eV, Ge $0.7$ eV), insulators have $E_g > 3$ eV.",
-     "source": 2
+     "source": 3
     },
     {
      "text": "At $0$ K silicon cannot conduct: the valence band is full with no vacant state to move into, and the conduction band is empty. Heating thermally excites electrons across $E_g$, creating an equal number of conduction electrons and holes — a hole behaves like a charge $+e$ moving along the field.",
-     "source": 1
+     "source": 2
     },
     {
      "text": "Thermal pair generation is exponentially temperature-sensitive: the intrinsic concentration follows $n_i = N e^{-E_g/2kT}$, so a modest rise in temperature multiplies the carrier count — which is why a semiconductor's resistance falls as it warms, the opposite of a metal.",
-     "source": 3
+     "source": 4
     },
     {
      "text": "The Fermi level $E_F$ is the energy whose occupation probability is exactly one half, $f(E_F) = 1/2$ in the Fermi–Dirac distribution; in an intrinsic semiconductor it sits near the middle of the gap.",
-     "source": 3
+     "source": 4
     },
     {
      "text": "Current in a semiconductor is carried by both species at once: electrons drift opposite to the field and holes along it, and the total current adds both contributions, $i = EeAn_i[\\mu_e + \\mu_h]$ for the intrinsic case, with mobilities $\\mu = v/E$ measuring drift speed per unit field.",
+     "source": 5
+    },
+    {
+     "text": "A partly filled band conducts even at $0$ K: in sodium the $3s$ band is half full, so electrons have vacant states immediately above them to move into — no thermal jump across a gap is needed, unlike silicon.",
+     "source": 1
+    },
+    {
+     "text": "At $0$ K the Fermi–Dirac occupation is a sharp step: every state below $E_F$ is filled with probability $1$ and every state above it empty; warming only softens the step near $E_F$, raising occupation just above it and lowering it just below.",
      "source": 4
     }
    ],
@@ -582,6 +596,22 @@
       "mobilities $\\mu = v/E$"
      ],
      "page": 13
+    },
+    {
+     "text": "A partly filled band conducts even at $0$ K: in sodium the $3s$ band is half full, so electrons have vacant states immediately above them to move into — no thermal jump across a gap is needed, unlike silicon.",
+     "marks": [
+      "partly filled band conducts even at $0$ K",
+      "no thermal jump across a gap is needed"
+     ],
+     "page": 3
+    },
+    {
+     "text": "At $0$ K the Fermi–Dirac occupation is a sharp step: every state below $E_F$ is filled with probability $1$ and every state above it empty; warming only softens the step near $E_F$, raising occupation just above it and lowering it just below.",
+     "marks": [
+      "sharp step",
+      "warming only softens the step"
+     ],
+     "page": 8
     }
    ],
    "callout": {
@@ -597,11 +627,17 @@
      "pattern": "Resistance of a semiconductor sample as temperature changes",
      "move": "Carriers grow as e^(−E_g/2kT): warming creates far more carriers, so resistance falls sharply — argue from n_i, not from the metal's scattering picture",
      "page": 8
+    },
+    {
+     "pattern": "Band diagram given: classify the solid and predict its behaviour on warming",
+     "move": "Look at filling first: overlapping or partly filled band means conductor at all temperatures; a small gap ($<3$ eV) means semiconductor whose resistance falls on warming; a large gap means insulator, since room-temperature $kT \\approx 0.025$ eV cannot bridge it.",
+     "page": 6
     }
    ],
    "remember": [
     "At 0 K an intrinsic semiconductor is an insulator: full valence band, empty conduction band, nobody able to move.",
-    "A hole is not a particle fired out of the atom — it is the vacant state left behind, behaving as a +e charge drifting along the field."
+    "A hole is not a particle fired out of the atom — it is the vacant state left behind, behaving as a +e charge drifting along the field.",
+    "Resistivity alone does not classify a solid — the band filling and gap size do; a semiconductor at $0$ K and a metal at $0$ K behave oppositely."
    ],
    "subject": "Physics",
    "topic": "Energy Bands and Classification of Solids",
@@ -1350,6 +1386,12 @@
     {
      "n": 3,
      "file": "70 SEMICONDUCTORS BAND THEORY AND DIODES NOTES T24J1-min.pdf",
+     "page": 12,
+     "url": "/pdfpage/70%20SEMICONDUCTORS%20BAND%20THEORY%20AND%20DIODES%20NOTES%20T24J1-min.pdf/12.png"
+    },
+    {
+     "n": 4,
+     "file": "70 SEMICONDUCTORS BAND THEORY AND DIODES NOTES T24J1-min.pdf",
      "page": 13,
      "url": "/pdfpage/70%20SEMICONDUCTORS%20BAND%20THEORY%20AND%20DIODES%20NOTES%20T24J1-min.pdf/13.png"
     }
@@ -1364,6 +1406,11 @@
      "tex": "n_e - n_h = N_D",
      "label": "n-type carrier balance (for p-type: n_h - n_e = N_A)",
      "source": 2
+    },
+    {
+     "tex": "n_e - n_h = N_D - N_A",
+     "label": "Carrier balance with both donor and acceptor doping",
+     "source": 3
     }
    ],
    "symbols": [
@@ -1395,6 +1442,14 @@
     },
     {
      "text": "Minority carriers never vanish: the mass-action law $n_e n_h = n_i^2$ fixes them once the majority is known, and it is precisely these minority carriers that carry the reverse saturation current of a junction later.",
+     "source": 4
+    },
+    {
+     "text": "Doping moves the Fermi level: n-type doping raises $E_F$ towards the conduction band, p-type lowers it towards the valence band, while in the intrinsic crystal it sits near mid-gap.",
+     "source": 1
+    },
+    {
+     "text": "Donors and acceptors can be present together: what matters is the net doping, $n_e - n_h = N_D - N_A$, so heavy compensation can bring a crystal back towards intrinsic behaviour.",
      "source": 3
     }
    ],
@@ -1430,6 +1485,22 @@
       "minority carriers that carry the reverse saturation current"
      ],
      "page": 13
+    },
+    {
+     "text": "Doping moves the Fermi level: n-type doping raises $E_F$ towards the conduction band, p-type lowers it towards the valence band, while in the intrinsic crystal it sits near mid-gap.",
+     "marks": [
+      "n-type doping raises $E_F$",
+      "p-type lowers it"
+     ],
+     "page": 10
+    },
+    {
+     "text": "Donors and acceptors can be present together: what matters is the net doping, $n_e - n_h = N_D - N_A$, so heavy compensation can bring a crystal back towards intrinsic behaviour.",
+     "marks": [
+      "net doping",
+      "heavy compensation"
+     ],
+     "page": 12
     }
    ],
    "callout": {
@@ -1445,11 +1516,17 @@
      "pattern": "Doped crystal: atom density, ppm of dopant and n_i given, find electrons and holes",
      "move": "Thermal carriers are negligible beside doping, so set the majority concentration ≈ dopant concentration (n_e ≈ N_D), then get the minority from n_e n_h = n_i^2.",
      "page": 11
+    },
+    {
+     "pattern": "Crystal doped with both donors and acceptors; majority carrier asked",
+     "move": "Compare $N_D$ and $N_A$ first: the larger one sets the majority type and roughly its concentration ($|N_D - N_A|$), then mass action $n_en_h = n_i^2$ gives the minority.",
+     "page": 12
     }
    ],
    "remember": [
     "Doping does not make the crystal charged: every donor electron comes with its positive donor ion, so the crystal stays neutral overall.",
-    "n_e n_h = n_i² holds at a given temperature for any doping — if your two answers violate it, one of them is wrong."
+    "n_e n_h = n_i² holds at a given temperature for any doping — if your two answers violate it, one of them is wrong.",
+    "Majority-carrier current is typically mA scale and minority-carrier current µA scale — that gap is why reverse junction current is so small."
    ],
    "subject": "Physics",
    "topic": "Doping: n-type and p-type Semiconductors",
@@ -2186,23 +2263,29 @@
     {
      "n": 1,
      "file": "70 SEMICONDUCTORS BAND THEORY AND DIODES NOTES T24J1-min.pdf",
+     "page": 15,
+     "url": "/pdfpage/70%20SEMICONDUCTORS%20BAND%20THEORY%20AND%20DIODES%20NOTES%20T24J1-min.pdf/15.png"
+    },
+    {
+     "n": 2,
+     "file": "70 SEMICONDUCTORS BAND THEORY AND DIODES NOTES T24J1-min.pdf",
      "page": 17,
      "url": "/pdfpage/70%20SEMICONDUCTORS%20BAND%20THEORY%20AND%20DIODES%20NOTES%20T24J1-min.pdf/17.png"
     },
     {
-     "n": 2,
+     "n": 3,
      "file": "70 SEMICONDUCTORS BAND THEORY AND DIODES NOTES T24J1-min.pdf",
      "page": 18,
      "url": "/pdfpage/70%20SEMICONDUCTORS%20BAND%20THEORY%20AND%20DIODES%20NOTES%20T24J1-min.pdf/18.png"
     },
     {
-     "n": 3,
+     "n": 4,
      "file": "70 SEMICONDUCTORS BAND THEORY AND DIODES NOTES T24J1-min.pdf",
      "page": 19,
      "url": "/pdfpage/70%20SEMICONDUCTORS%20BAND%20THEORY%20AND%20DIODES%20NOTES%20T24J1-min.pdf/19.png"
     },
     {
-     "n": 4,
+     "n": 5,
      "file": "70 SEMICONDUCTORS BAND THEORY AND DIODES NOTES T24J1-min.pdf",
      "page": 20,
      "url": "/pdfpage/70%20SEMICONDUCTORS%20BAND%20THEORY%20AND%20DIODES%20NOTES%20T24J1-min.pdf/20.png"
@@ -2212,12 +2295,12 @@
     {
      "tex": "I = I_0 \\left( e^{eV/2kT} - 1 \\right)",
      "label": "Diode current-voltage relation as written in the notes",
-     "source": 3
+     "source": 4
     },
     {
      "tex": "r_d = \\frac{\\Delta V}{\\Delta I}",
      "label": "Dynamic resistance in forward bias (in reverse bias use V/I)",
-     "source": 4
+     "source": 5
     }
    ],
    "symbols": [
@@ -2233,15 +2316,23 @@
    "concepts": [
     {
      "text": "At a p-n junction, holes diffuse p $\\to$ n and electrons n $\\to$ p, leaving a carrier-free depletion region whose field drives an opposite drift current; in equilibrium the two cancel. The barrier is $\\approx 0.7$ V: forward bias cuts it to $V_0 - V$ and narrows the depletion layer, reverse bias raises it to $V_0 + V$ and leaves only a $\\mu$A minority-carrier current.",
-     "source": 1
-    },
-    {
-     "text": "The diode's V–I curve is exponential in forward bias and almost flat in reverse: forward current runs in mA, reverse (saturation) current in $\\mu$A, so the two sides of the characteristic graph are drawn on different scales.",
      "source": 2
     },
     {
+     "text": "The diode's V–I curve is exponential in forward bias and almost flat in reverse: forward current runs in mA, reverse (saturation) current in $\\mu$A, so the two sides of the characteristic graph are drawn on different scales.",
+     "source": 3
+    },
+    {
      "text": "A real diode in a circuit is handled through its dynamic resistance $r_d = \\Delta V/\\Delta I$ read off the forward characteristic at the operating point; in reverse bias the static ratio $V/I$ is the meaningful resistance.",
-     "source": 4
+     "source": 5
+    },
+    {
+     "text": "A junction cannot be made by pressing a p-slab against an n-slab: the crystal must be continuous at the molecular-bond level, one silicon crystal doped p on one side and n on the other.",
+     "source": 1
+    },
+    {
+     "text": "Reverse current is limited by supply, not by voltage: even a small reverse voltage sweeps across every minority carrier that reaches the junction, so raising the voltage further adds almost nothing until breakdown — the current is capped by the minority-carrier concentration.",
+     "source": 2
     }
    ],
    "core": [
@@ -2268,6 +2359,22 @@
       "operating point"
      ],
      "page": 20
+    },
+    {
+     "text": "A junction cannot be made by pressing a p-slab against an n-slab: the crystal must be continuous at the molecular-bond level, one silicon crystal doped p on one side and n on the other.",
+     "marks": [
+      "continuous at the molecular-bond level",
+      "one silicon crystal"
+     ],
+     "page": 15
+    },
+    {
+     "text": "Reverse current is limited by supply, not by voltage: even a small reverse voltage sweeps across every minority carrier that reaches the junction, so raising the voltage further adds almost nothing until breakdown — the current is capped by the minority-carrier concentration.",
+     "marks": [
+      "limited by supply, not by voltage",
+      "capped by the minority-carrier concentration"
+     ],
+     "page": 17
     }
    ],
    "callout": {
@@ -2283,10 +2390,17 @@
      "pattern": "Reading dynamic resistance off a given V–I characteristic",
      "move": "Take the slope ΔV/ΔI of the curve at the stated operating point — not V/I at that point, which is the static resistance",
      "page": 20
+    },
+    {
+     "pattern": "Barrier height and depletion width compared under forward, zero and reverse bias",
+     "move": "Forward bias: barrier $V_0 - V$, layer narrows. Reverse bias: barrier $V_0 + V$, layer widens. The unbiased barrier itself is about $0.7$ V, with the p-side at the lower potential.",
+     "page": 17
     }
    ],
    "remember": [
-    "Reverse-bias current is not zero — it is a µA minority-carrier (saturation) current, nearly independent of voltage until breakdown; forward current is in mA, so the two sides of the V-I graph use different scales."
+    "Reverse-bias current is not zero — it is a µA minority-carrier (saturation) current, nearly independent of voltage until breakdown; forward current is in mA, so the two sides of the V-I graph use different scales.",
+    "Unbiased does not mean field-free: the depletion field and $0.7$ V barrier exist with no battery, exactly cancelling diffusion so net current is zero.",
+    "Forward bias works by minority-carrier injection — electrons pushed into the p-side and holes into the n-side — which is why the current then grows exponentially."
    ],
    "subject": "Physics",
    "topic": "The p-n Junction and Diode Biasing",
@@ -3041,11 +3155,17 @@
     {
      "n": 4,
      "file": "70 SEMICONDUCTORS BAND THEORY AND DIODES NOTES T24J1-min.pdf",
+     "page": 24,
+     "url": "/pdfpage/70%20SEMICONDUCTORS%20BAND%20THEORY%20AND%20DIODES%20NOTES%20T24J1-min.pdf/24.png"
+    },
+    {
+     "n": 5,
+     "file": "70 SEMICONDUCTORS BAND THEORY AND DIODES NOTES T24J1-min.pdf",
      "page": 25,
      "url": "/pdfpage/70%20SEMICONDUCTORS%20BAND%20THEORY%20AND%20DIODES%20NOTES%20T24J1-min.pdf/25.png"
     },
     {
-     "n": 5,
+     "n": 6,
      "file": "70 SEMICONDUCTORS BAND THEORY AND DIODES NOTES T24J1-min.pdf",
      "page": 26,
      "url": "/pdfpage/70%20SEMICONDUCTORS%20BAND%20THEORY%20AND%20DIODES%20NOTES%20T24J1-min.pdf/26.png"
@@ -3064,10 +3184,14 @@
     },
     {
      "text": "Two diodes of different knee voltages in parallel can never conduct together: the junction cannot sit at two different potentials at once. The lower-knee diode (Ge, 0.3 V) turns on first and clamps the common voltage, keeping the Si diode below its knee.",
-     "source": 4
+     "source": 5
     },
     {
      "text": "With a sinusoidal input, the diode's state can change within one cycle: solve separately for the part of the cycle where it is forward (short — output follows input or is clipped at the series battery level) and where it is reverse (open — output is zero or follows the input through the resistor).",
+     "source": 6
+    },
+    {
+     "text": "Diodes alone can do logic: if any input is high its diode conducts and pulls the output high (OR), while in the dual circuit the output is high only when every input is high and all diodes stay reverse biased (AND).",
      "source": 5
     }
    ],
@@ -3120,6 +3244,14 @@
       "clipped at the series battery level"
      ],
      "page": 26
+    },
+    {
+     "text": "Diodes alone can do logic: if any input is high its diode conducts and pulls the output high (OR), while in the dual circuit the output is high only when every input is high and all diodes stay reverse biased (AND).",
+     "marks": [
+      "any input is high",
+      "every input is high"
+     ],
+     "page": 25
     }
    ],
    "callout": {
@@ -3149,11 +3281,22 @@
      "pattern": "Sinusoidal input to a diode (often with a battery in series or shunt): sketch the output",
      "move": "Find the input-voltage range for which the diode stays forward (short) and where it turns reverse (open); where open, output is zero or follows the input, where short, output follows the input or is clipped at the battery level.",
      "page": 26
+    },
+    {
+     "pattern": "Two diodes head-on against each other in a branch",
+     "move": "No current can flow through that branch whichever way it is driven — treat the branch as open and solve the rest of the circuit without it.",
+     "page": 24
+    },
+    {
+     "pattern": "Diode OR/AND network with unequal input voltages",
+     "move": "Only one diode can be forward biased: in the OR circuit the most positive input wins and clamps the output, in the AND circuit the most negative input wins — a junction cannot sit at several potentials at once.",
+     "page": 25
     }
    ],
    "remember": [
     "Parallel diodes with different knee voltages never conduct together: the junction cannot sit at two different potentials at once, so only the most forward-favoured diode is on.",
-    "A negative current through an assumed-ON diode is the signal to redo the problem with that diode OFF — it is not an answer."
+    "A negative current through an assumed-ON diode is the signal to redo the problem with that diode OFF — it is not an answer.",
+    "An ideal ON diode fixes the voltage across itself (zero, or the knee value in the silicon model), never the current — the current is whatever the rest of the circuit delivers."
    ],
    "subject": "Physics",
    "topic": "Diode Circuits with Ideal Diodes",
@@ -3896,23 +4039,29 @@
     {
      "n": 2,
      "file": "70 SEMICONDUCTORS BAND THEORY AND DIODES NOTES T24J1-min.pdf",
+     "page": 31,
+     "url": "/pdfpage/70%20SEMICONDUCTORS%20BAND%20THEORY%20AND%20DIODES%20NOTES%20T24J1-min.pdf/31.png"
+    },
+    {
+     "n": 3,
+     "file": "70 SEMICONDUCTORS BAND THEORY AND DIODES NOTES T24J1-min.pdf",
      "page": 32,
      "url": "/pdfpage/70%20SEMICONDUCTORS%20BAND%20THEORY%20AND%20DIODES%20NOTES%20T24J1-min.pdf/32.png"
     },
     {
-     "n": 3,
+     "n": 4,
      "file": "70 SEMICONDUCTORS BAND THEORY AND DIODES NOTES T24J1-min.pdf",
      "page": 33,
      "url": "/pdfpage/70%20SEMICONDUCTORS%20BAND%20THEORY%20AND%20DIODES%20NOTES%20T24J1-min.pdf/33.png"
     },
     {
-     "n": 4,
+     "n": 5,
      "file": "70 SEMICONDUCTORS BAND THEORY AND DIODES NOTES T24J1-min.pdf",
      "page": 34,
      "url": "/pdfpage/70%20SEMICONDUCTORS%20BAND%20THEORY%20AND%20DIODES%20NOTES%20T24J1-min.pdf/34.png"
     },
     {
-     "n": 5,
+     "n": 6,
      "file": "70 SEMICONDUCTORS BAND THEORY AND DIODES NOTES T24J1-min.pdf",
      "page": 35,
      "url": "/pdfpage/70%20SEMICONDUCTORS%20BAND%20THEORY%20AND%20DIODES%20NOTES%20T24J1-min.pdf/35.png"
@@ -3927,12 +4076,22 @@
     {
      "tex": "I_{dc} = \\frac{2 I_m}{\\pi} = \\frac{2 V_m}{\\pi R_L}",
      "label": "Full-wave rectifier: dc (average) output current",
-     "source": 2
+     "source": 3
     },
     {
      "tex": "\\eta_{FWR} = \\frac{81.2}{1 + R_f/R_L} \\%",
      "label": "Full-wave rectifier efficiency (half-wave: 40.6 in place of 81.2)",
-     "source": 3
+     "source": 4
+    },
+    {
+     "tex": "I_{rms} = \\frac{I_m}{2}\\ \\text{(half-wave)},\\quad I_{rms} = \\frac{I_m}{\\sqrt{2}}\\ \\text{(full-wave)}",
+     "label": "RMS output current of rectifiers",
+     "source": 1
+    },
+    {
+     "tex": "\\gamma = \\frac{I_{ac}}{I_{dc}} = \\sqrt{\\left(\\frac{I_{rms}}{I_{dc}}\\right)^2 - 1}",
+     "label": "Ripple factor (1.21 half-wave, 0.48 full-wave)",
+     "source": 1
     }
    ],
    "symbols": [
@@ -3956,15 +4115,23 @@
     },
     {
      "text": "Rectifier efficiency is the ratio of dc power delivered to the load to the total ac power drawn: the full-wave value is $\\eta = 81.2/(1 + R_f/R_L)\\%$, exactly double the half-wave figure of $40.6\\%$ in the same form, because no half-cycle is thrown away.",
-     "source": 3
-    },
-    {
-     "text": "The bridge rectifier gets full-wave output from a single secondary winding: one diagonal pair of diodes conducts on one half-cycle and the other pair on the next, so the load current keeps the same direction throughout.",
      "source": 4
     },
     {
-     "text": "A capacitor filter across the load smooths the pulsating output: the capacitor charges near the peak and discharges slowly through the load between peaks, shrinking the ripple at the cost of a small sawtooth variation.",
+     "text": "The bridge rectifier gets full-wave output from a single secondary winding: one diagonal pair of diodes conducts on one half-cycle and the other pair on the next, so the load current keeps the same direction throughout.",
      "source": 5
+    },
+    {
+     "text": "A capacitor filter across the load smooths the pulsating output: the capacitor charges near the peak and discharges slowly through the load between peaks, shrinking the ripple at the cost of a small sawtooth variation.",
+     "source": 6
+    },
+    {
+     "text": "Ripple measures how un-DC the output still is: ripple factor $\\gamma = I_{ac}/I_{dc}$ is $1.21$ for half-wave and $0.48$ for full-wave, and the ripple frequency equals the input frequency for half-wave but doubles for full-wave, which has two bumps per cycle.",
+     "source": 1
+    },
+    {
+     "text": "Peak inverse voltage is the largest reverse voltage the diode must survive, reached on the half-cycle when it is off; it must stay below the breakdown voltage, and diodes are sometimes stacked in series to share it.",
+     "source": 2
     }
    ],
    "core": [
@@ -3999,6 +4166,22 @@
       "shrinking the ripple"
      ],
      "page": 35
+    },
+    {
+     "text": "Ripple measures how un-DC the output still is: ripple factor $\\gamma = I_{ac}/I_{dc}$ is $1.21$ for half-wave and $0.48$ for full-wave, and the ripple frequency equals the input frequency for half-wave but doubles for full-wave, which has two bumps per cycle.",
+     "marks": [
+      "ripple factor",
+      "two bumps per cycle"
+     ],
+     "page": 30
+    },
+    {
+     "text": "Peak inverse voltage is the largest reverse voltage the diode must survive, reached on the half-cycle when it is off; it must stay below the breakdown voltage, and diodes are sometimes stacked in series to share it.",
+     "marks": [
+      "largest reverse voltage the diode must survive",
+      "stacked in series to share it"
+     ],
+     "page": 31
     }
    ],
    "callout": {
@@ -4014,11 +4197,17 @@
      "pattern": "Rectifier efficiency or dc output with diode forward resistance given",
      "move": "Use I_dc for the topology first, then η = 81.2/(1 + R_f/R_L)% (full-wave) — the R_f/R_L term is where the diode's imperfection enters",
      "page": 33
+    },
+    {
+     "pattern": "Ripple frequency or ripple factor asked for a rectifier at given input frequency",
+     "move": "Half-wave: one bump per cycle, ripple at the input frequency, $\\gamma = 1.21$. Full-wave or bridge: two bumps, ripple at twice the input frequency, $\\gamma = 0.48$.",
+     "page": 33
     }
    ],
    "remember": [
     "Do not mix I_dc with I_rms: efficiency and load power sums specify which one; I_dc carries the 1/π or 2/π factor.",
-    "In the bridge, exactly two diodes conduct at a time — the other two are reverse biased; trace the load direction, not each diode separately."
+    "In the bridge, exactly two diodes conduct at a time — the other two are reverse biased; trace the load direction, not each diode separately.",
+    "Even a perfect diode caps rectifier efficiency at $40.6\\%$ (half-wave) or $81.2\\%$ (full-wave) — the missing power is the ripple, not diode loss."
    ],
    "subject": "Physics",
    "topic": "Rectifiers: Half-Wave, Full-Wave and Bridge",
@@ -4769,9 +4958,27 @@
      "file": "70 SEMICONDUCTORS BAND THEORY AND DIODES NOTES T24J1-min.pdf",
      "page": 40,
      "url": "/pdfpage/70%20SEMICONDUCTORS%20BAND%20THEORY%20AND%20DIODES%20NOTES%20T24J1-min.pdf/40.png"
+    },
+    {
+     "n": 4,
+     "file": "70 SEMICONDUCTORS BAND THEORY AND DIODES NOTES T24J1-min.pdf",
+     "page": 41,
+     "url": "/pdfpage/70%20SEMICONDUCTORS%20BAND%20THEORY%20AND%20DIODES%20NOTES%20T24J1-min.pdf/41.png"
+    },
+    {
+     "n": 5,
+     "file": "70 SEMICONDUCTORS BAND THEORY AND DIODES NOTES T24J1-min.pdf",
+     "page": 43,
+     "url": "/pdfpage/70%20SEMICONDUCTORS%20BAND%20THEORY%20AND%20DIODES%20NOTES%20T24J1-min.pdf/43.png"
     }
    ],
-   "formulas": [],
+   "formulas": [
+    {
+     "tex": "h\\nu \\approx E_g,\\quad \\lambda \\approx \\frac{hc}{E_g}",
+     "label": "LED photon energy set by the band gap",
+     "source": 3
+    }
+   ],
    "symbols": [],
    "concepts": [
     {
@@ -4785,6 +4992,18 @@
     {
      "text": "In a Zener regulator the load sits at the fixed $V_Z$: the series resistor takes the difference $V_{in} - V_Z$, and the Zener current is whatever the load does not draw, $I_Z = I_{series} - I_L$. Regulation survives only while $I_Z$ stays above its minimum and below the power limit $P = V_Z I_{Z(max)}$.",
      "source": 2
+    },
+    {
+     "text": "LED colour is chosen by band gap: visible emission needs $E_g$ between about $1.8$ and $3.0$ eV, and raising the forward current brightens the LED only up to a point — beyond it the crystal heats and emission efficiency falls.",
+     "source": 4
+    },
+    {
+     "text": "A photodiode is reverse biased so that light is visible in the current: in forward bias the large ordinary current would bury the small light-induced change, while in reverse the µA current responds clearly to intensity.",
+     "source": 4
+    },
+    {
+     "text": "In a solar cell the p-side is the positive terminal and the n-side the negative; terminal voltage is maximum at open circuit and falls to zero at short circuit, along a curved, non-ohmic V–I characteristic.",
+     "source": 5
     }
    ],
    "core": [
@@ -4827,6 +5046,30 @@
       "power limit $P = V_Z I_{Z(max)}$"
      ],
      "page": 39
+    },
+    {
+     "text": "LED colour is chosen by band gap: visible emission needs $E_g$ between about $1.8$ and $3.0$ eV, and raising the forward current brightens the LED only up to a point — beyond it the crystal heats and emission efficiency falls.",
+     "marks": [
+      "visible emission needs $E_g$ between about $1.8$ and $3.0$ eV",
+      "emission efficiency falls"
+     ],
+     "page": 41
+    },
+    {
+     "text": "A photodiode is reverse biased so that light is visible in the current: in forward bias the large ordinary current would bury the small light-induced change, while in reverse the µA current responds clearly to intensity.",
+     "marks": [
+      "bury the small light-induced change",
+      "responds clearly to intensity"
+     ],
+     "page": 41
+    },
+    {
+     "text": "In a solar cell the p-side is the positive terminal and the n-side the negative; terminal voltage is maximum at open circuit and falls to zero at short circuit, along a curved, non-ohmic V–I characteristic.",
+     "marks": [
+      "p-side is the positive terminal",
+      "maximum at open circuit"
+     ],
+     "page": 43
     }
    ],
    "callout": {
@@ -4843,11 +5086,17 @@
      "pattern": "Zener regulator: find the Zener current, or choose the series resistor R_S",
      "move": "The load sits at V_Z, so I_L = V_Z/R_L; series current is (V_in − V_Z)/R_S; Zener current is the difference, I_Z = I_series − I_L. For good regulation choose I_Z ≈ 5 × I_L (NCERT example).",
      "page": 39
+    },
+    {
+     "pattern": "LED material band gap given; colour or wavelength asked",
+     "move": "Photon energy is about $E_g$ (slightly less), so $\\lambda \\approx hc/E_g$; check the answer falls in the visible only if $E_g$ is roughly $1.8$–$3.0$ eV.",
+     "page": 41
     }
    ],
    "remember": [
     "In a Zener regulator the Zener current is the series current minus the load current — and a minimum Zener current must flow to sustain breakdown, with a maximum set by the power rating P = V_Z I_Z(max).",
-    "Bias direction decides the opto-device: LED works forward biased, photodiode reverse biased, solar cell with no bias at all — and an LED is easily destroyed by reverse voltage, its breakdown being only ≈ 5 V."
+    "Bias direction decides the opto-device: LED works forward biased, photodiode reverse biased, solar cell with no bias at all — and an LED is easily destroyed by reverse voltage, its breakdown being only ≈ 5 V.",
+    "Photodiode and solar cell use the same light-generated pairs differently: the photodiode is reverse biased and measures current, the solar cell is unbiased and delivers power."
    ],
    "subject": "Physics",
    "topic": "Breakdown and Special Diodes: Zener, LED, Photodiode, Solar Cell",

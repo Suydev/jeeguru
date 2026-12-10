@@ -168,6 +168,10 @@
    {
     "text": "Temperature cannot fall indefinitely: if the molecules of a gas stopped colliding with the walls, its pressure would be zero, and setting $P = 0$ in the gas-thermometer formula gives about $-273.16^\\circ\\mathrm{C}$. Temperatures below this cannot exist — it is the theoretically minimum achievable temperature, and the zero of the Kelvin scale.",
     "source": 4
+   },
+   {
+    "text": "Two absolute scales differ only in the size of their degree: each reading is its own triple-point value times the same pressure fraction $P/P_{tr}$, so converting between them is a pure ratio with no offset.",
+    "source": 8
    }
   ],
   "core": [
@@ -210,6 +214,14 @@
      "Kelvin scale"
     ],
     "page": 4
+   },
+   {
+    "text": "Two absolute scales differ only in the size of their degree: each reading is its own triple-point value times the same pressure fraction $P/P_{tr}$, so converting between them is a pure ratio with no offset.",
+    "marks": [
+     "differ only in the size of their degree",
+     "pure ratio with no offset"
+    ],
+    "page": 8
    }
   ],
   "callout": {
@@ -271,8 +283,8 @@
     "counts": {
      "core": 3,
      "formulas": 0,
-     "patterns": 0,
-     "remember": 1
+     "patterns": 1,
+     "remember": 3
     },
     "pyqCount": 35
    },
@@ -280,10 +292,10 @@
     "name": "Defining a Temperature Scale",
     "title": "A scale is built, not found: two fixed points and a straight line",
     "counts": {
-     "core": 3,
+     "core": 4,
      "formulas": 4,
      "patterns": 1,
-     "remember": 2
+     "remember": 4
     },
     "pyqCount": 29
    },
@@ -291,10 +303,10 @@
     "name": "Resistance and Constant-Volume Gas Thermometers",
     "title": "Two workhorse thermometers — and why their readings carry the scale's name",
     "counts": {
-     "core": 4,
+     "core": 5,
      "formulas": 3,
      "patterns": 3,
-     "remember": 2
+     "remember": 4
     },
     "pyqCount": 29
    },
@@ -305,7 +317,7 @@
      "core": 3,
      "formulas": 1,
      "patterns": 1,
-     "remember": 2
+     "remember": 4
     },
     "pyqCount": 29
    },
@@ -316,7 +328,7 @@
      "core": 3,
      "formulas": 2,
      "patterns": 2,
-     "remember": 2
+     "remember": 4
     },
     "pyqCount": 29
    }
@@ -384,9 +396,17 @@
      "Equal thermometer reading with each body separately forces the two bodies to be in equilibrium with each other."
     ]
    },
-   "patterns": [],
+   "patterns": [
+    {
+     "pattern": "Two bodies each brought separately into equilibrium with the same thermometer — are they at the same temperature?",
+     "move": "Yes by the zeroth law: each matches the thermometer, so they match each other, even if they never touch.",
+     "page": 1
+    }
+   ],
    "remember": [
-    "Thermal equilibrium is about zero net macroscopic energy exchange, not about the two bodies having equal total energy — a small hot body and a large cold body can be in equilibrium only when their temperatures match."
+    "Thermal equilibrium is about zero net macroscopic energy exchange, not about the two bodies having equal total energy — a small hot body and a large cold body can be in equilibrium only when their temperatures match.",
+    "Equal temperature means equal energy per degree of freedom, not equal total energy — size and mass do not enter.",
+    "A thermometer reading certifies a temperature only after equilibrium is reached; a still-changing column certifies nothing yet."
    ],
    "subject": "Physics",
    "topic": "Thermal Equilibrium and the Zeroth Law",
@@ -683,6 +703,10 @@
     {
      "text": "The same construction works for any property: replace the length $l$ by resistance $R$ or by gas pressure $P$ and the identical two-point formula gives the temperature on that property's scale. Nothing in the construction prefers one property over another.",
      "source": 2
+    },
+    {
+     "text": "Even the fixed points are a choice: the melting and boiling points of sodium could serve instead of water's. What is not a choice is that the property must change monotonically, so each property value points to one temperature.",
+     "source": 2
     }
    ],
    "core": [
@@ -707,6 +731,14 @@
       "any property"
      ],
      "page": 2
+    },
+    {
+     "text": "Even the fixed points are a choice: the melting and boiling points of sodium could serve instead of water's. What is not a choice is that the property must change monotonically, so each property value points to one temperature.",
+     "marks": [
+      "fixed points are a choice",
+      "change monotonically"
+     ],
+     "page": 2
     }
    ],
    "callout": {
@@ -725,7 +757,9 @@
    ],
    "remember": [
     "Fahrenheit conversions carry the +32 offset from its ice point — dropping it is the standard conversion error.",
-    "The two fixed points and the linear fit are choices, not facts of nature — a different property or different assigned values gives a different, equally valid scale."
+    "The two fixed points and the linear fit are choices, not facts of nature — a different property or different assigned values gives a different, equally valid scale.",
+    "A non-monotonic property cannot define a scale — the same reading would mean two different temperatures.",
+    "Keep range and offset separate: Fahrenheit's $180$ is its range between fixed points, its $32$ is where its zero sits."
    ],
    "subject": "Physics",
    "topic": "Defining a Temperature Scale",
@@ -1003,6 +1037,10 @@
     {
      "text": "The disagreement is not a rounding error: platinum's resistance actually follows a quadratic law in the true Celsius temperature, so when its values at 0, 50 and $100^\\circ\\mathrm{C}$ are fed into the linear platinum formula, a bath truly at $50^\\circ\\mathrm{C}$ reads $50.4^\\circ\\mathrm{P}$ — close to, but not equal to, the mercury reading.",
      "source": 4
+    },
+    {
+     "text": "Platinum's true law carries a negative quadratic term, $\\alpha = 3.8 \\times 10^{-3}\\ ^\\circ\\mathrm{C}^{-1}$ and $\\beta = -5.6 \\times 10^{-7}\\ ^\\circ\\mathrm{C}^{-2}$; that bend is exactly why the linear platinum scale reads $50.4^\\circ\\mathrm{P}$ in a $50^\\circ\\mathrm{C}$ bath.",
+     "source": 3
     }
    ],
    "core": [
@@ -1042,6 +1080,14 @@
       "quadratic law"
      ],
      "page": 6
+    },
+    {
+     "text": "Platinum's true law carries a negative quadratic term, $\\alpha = 3.8 \\times 10^{-3}\\ ^\\circ\\mathrm{C}^{-1}$ and $\\beta = -5.6 \\times 10^{-7}\\ ^\\circ\\mathrm{C}^{-2}$; that bend is exactly why the linear platinum scale reads $50.4^\\circ\\mathrm{P}$ in a $50^\\circ\\mathrm{C}$ bath.",
+     "marks": [
+      "negative quadratic term",
+      "that bend"
+     ],
+     "page": 5
     }
    ],
    "callout": {
@@ -1070,7 +1116,9 @@
    ],
    "remember": [
     "Matching ice and steam points does NOT make two thermometers agree elsewhere — different properties curve differently between the fixed points.",
-    "Always name the scale of a non-standard thermometer's reading (e.g. 400° on the platinum scale, 50.4 °P) — it is not a Celsius value."
+    "Always name the scale of a non-standard thermometer's reading (e.g. 400° on the platinum scale, 50.4 °P) — it is not a Celsius value.",
+    "Constant volume must be actively held — the mercury level is adjusted as pressure changes; a sealed fixed tube is not the same instrument.",
+    "Reading far outside the fixed points (sulphur boiling, $400^\\circ$ on the platinum scale) stretches the linear fit where the true curve has bent most."
    ],
    "subject": "Physics",
    "topic": "Resistance and Constant-Volume Gas Thermometers",
@@ -1345,7 +1393,9 @@
    ],
    "remember": [
     "No temperature below $-273.16^\\circ\\mathrm{C}$ can exist; absolute zero is where an ideal gas would exert zero pressure.",
-    "On an absolute scale, converting between two such scales needs no offset — only the ratio of their triple-point values."
+    "On an absolute scale, converting between two such scales needs no offset — only the ratio of their triple-point values.",
+    "Kelvin temperature is proportional to gas pressure only at constant volume — let the volume drift and the proportion breaks.",
+    "The zero of an absolute scale is fixed by physics, but the size of its degree is still a free choice, set by the triple-point value assigned."
    ],
    "subject": "Physics",
    "topic": "Absolute Zero and the Kelvin Scale",
@@ -1618,7 +1668,9 @@
    ],
    "remember": [
     "Every scale conversion in this chapter is one move: write both scales with the same property fraction and eliminate it.",
-    "If the two scales share the same ice point, the conversion is a pure ratio of ranges; if not, expect an additive offset like Fahrenheit's 32."
+    "If the two scales share the same ice point, the conversion is a pure ratio of ranges; if not, expect an additive offset like Fahrenheit's 32.",
+    "Equal readings can fall outside both fixed-point ranges and below zero, as $-25.6$ does — do not reject a solution for sitting outside the calibration interval.",
+    "Check a conversion at both fixed points before trusting it: ice and steam values must come out right at both ends, not just one."
    ],
    "subject": "Physics",
    "topic": "Converting Between Scales and Equal Readings",

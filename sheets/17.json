@@ -74,6 +74,12 @@
    {
     "n": 12,
     "file": "17 VARIABLE MASS SYSTEMS T25J1-min.pdf",
+    "page": 17,
+    "url": "/pdfpage/17%20VARIABLE%20MASS%20SYSTEMS%20T25J1-min.pdf/17.png"
+   },
+   {
+    "n": 13,
+    "file": "17 VARIABLE MASS SYSTEMS T25J1-min.pdf",
     "page": 20,
     "url": "/pdfpage/17%20VARIABLE%20MASS%20SYSTEMS%20T25J1-min.pdf/20.png"
    }
@@ -127,7 +133,7 @@
    {
     "tex": "\\eta = \\frac{2uv}{u^2 + v^2}",
     "label": "Efficiency of rocket propulsion",
-    "source": 12
+    "source": 13
    }
   ],
   "symbols": [],
@@ -151,6 +157,10 @@
    {
     "text": "Chains split into two kinds: if links stop suddenly at a tight bend, momentum is created at rate $\\lambda v^2$ and energy is lost; if the loop is large and links slow gradually, there is no sudden jerk and mechanical energy is conserved.",
     "source": 11
+   },
+   {
+    "text": "Heat lost when links stop suddenly is frame independent, so it can be computed in whichever frame makes it obvious — from the hand's frame in the pulled-back chain, the chain's whole initial kinetic energy is the heat.",
+    "source": 12
    }
   ],
   "core": [
@@ -199,6 +209,13 @@
       "page": 15
      }
     ]
+   },
+   {
+    "text": "Heat lost when links stop suddenly is frame independent, so it can be computed in whichever frame makes it obvious — from the hand's frame in the pulled-back chain, the chain's whole initial kinetic energy is the heat.",
+    "marks": [
+     "Heat lost when links stop suddenly is frame independent"
+    ],
+    "page": 17
    }
   ],
   "callout": {
@@ -260,8 +277,8 @@
     "counts": {
      "core": 5,
      "formulas": 4,
-     "patterns": 0,
-     "remember": 2
+     "patterns": 1,
+     "remember": 3
     },
     "pyqCount": 0
    },
@@ -271,8 +288,8 @@
     "counts": {
      "core": 5,
      "formulas": 4,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 2
     },
     "pyqCount": 0
    },
@@ -281,9 +298,9 @@
     "title": "New links cost a thrust $\\lambda v^2$; picked-up mass brakes the carrier",
     "counts": {
      "core": 6,
-     "formulas": 1,
-     "patterns": 4,
-     "remember": 2
+     "formulas": 4,
+     "patterns": 5,
+     "remember": 3
     },
     "pyqCount": 0
    },
@@ -292,9 +309,9 @@
     "title": "$\\sum \\vec F = \\dot m\\,\\Delta\\vec v$ for the fluid inside",
     "counts": {
      "core": 5,
-     "formulas": 1,
-     "patterns": 1,
-     "remember": 1
+     "formulas": 3,
+     "patterns": 2,
+     "remember": 2
     },
     "pyqCount": 0
    },
@@ -303,9 +320,9 @@
     "title": "A tight bend destroys energy; a large loop preserves it",
     "counts": {
      "core": 5,
-     "formulas": 0,
-     "patterns": 0,
-     "remember": 2
+     "formulas": 1,
+     "patterns": 1,
+     "remember": 3
     },
     "pyqCount": 0
    }
@@ -329,6 +346,12 @@
      "file": "17 VARIABLE MASS SYSTEMS T25J1-min.pdf",
      "page": 2,
      "url": "/pdfpage/17%20VARIABLE%20MASS%20SYSTEMS%20T25J1-min.pdf/2.png"
+    },
+    {
+     "n": 3,
+     "file": "17 VARIABLE MASS SYSTEMS T25J1-min.pdf",
+     "page": 11,
+     "url": "/pdfpage/17%20VARIABLE%20MASS%20SYSTEMS%20T25J1-min.pdf/11.png"
     }
    ],
    "formulas": [
@@ -425,10 +448,17 @@
      "$dm/dt < 0$ when mass is expelled; $\\vec v_{rel}$ is always relative to the bulk"
     ]
    },
-   "patterns": [],
+   "patterns": [
+    {
+     "pattern": "Thrust always sideways to the velocity (steering rocket); speed and turning angle asked",
+     "move": "Sideways thrust gives only centripetal acceleration, so speed stays constant while direction turns; integrating $d\\theta$ against the mass loss gives the angle as a logarithm of the mass ratio.",
+     "page": 11
+    }
+   ],
    "remember": [
     "Never write $\\vec F_{ext} = d(mv)/dt$: it ignores the velocity of the expelled mass, and equals the correct form only if $\\vec v_0 = 0$.",
-    "Take $dm/dt$ negative when mass is expelled; $\\vec v_{rel}$ is always measured relative to the bulk mass."
+    "Take $dm/dt$ negative when mass is expelled; $\\vec v_{rel}$ is always measured relative to the bulk mass.",
+    "Mass change alone creates no thrust: if the incoming mass already moves with the bulk ($\\vec v_{rel}=0$), thrust is zero however fast mass is added."
    ],
    "subject": "Physics",
    "topic": "Thrust and the Fundamental Variable-Mass Equation",
@@ -507,7 +537,7 @@
      "source": 2
     },
     {
-     "text": "Propulsion efficiency compares the power delivered to the rocket with the total power developed; the notes' chase-frame accounting gives $\\eta = \\frac{2uv}{u^2 + v^2}$, which is largest when the rocket's speed is comparable to the exhaust speed.",
+     "text": "Propulsion efficiency compares the power delivered to the rocket with the total power developed; chase-frame accounting gives $\\eta = \\frac{2uv}{u^2 + v^2}$, which is largest when the rocket's speed is comparable to the exhaust speed.",
      "source": 3
     }
    ],
@@ -545,7 +575,7 @@
      "page": 4
     },
     {
-     "text": "Propulsion efficiency compares the power delivered to the rocket with the total power developed; the notes' chase-frame accounting gives $\\eta = \\frac{2uv}{u^2 + v^2}$, which is largest when the rocket's speed is comparable to the exhaust speed.",
+     "text": "Propulsion efficiency compares the power delivered to the rocket with the total power developed; chase-frame accounting gives $\\eta = \\frac{2uv}{u^2 + v^2}$, which is largest when the rocket's speed is comparable to the exhaust speed.",
      "marks": [
       "largest when the rocket's speed is comparable to the exhaust speed",
       "$\\eta = \\frac{2uv}{u^2 + v^2}$"
@@ -565,10 +595,16 @@
      "pattern": "Rocket fired vertically, fuel burnt at constant rate $c$ and expelled at constant relative speed $u$",
      "move": "Write the variable mass equation with weight as the only external force, separate variables and integrate; set $ct = m_f$ when the fuel runs out.",
      "page": 3
+    },
+    {
+     "pattern": "Propulsion efficiency asked at a given rocket speed",
+     "move": "Compare power delivered to the rocket with total power developed, exhaust included, in the chase frame: $\\eta=2uv/(u^2+v^2)$, best when rocket speed matches exhaust speed.",
+     "page": 20
     }
    ],
    "remember": [
-    "In gravity-free space the rocket's final speed is independent of the mass flow rate; with gravity, burn as fast as possible — open all nozzles together."
+    "In gravity-free space the rocket's final speed is independent of the mass flow rate; with gravity, burn as fast as possible — open all nozzles together.",
+    "Exhaust speed $u$ is measured relative to the rocket, not the ground; using the ground-frame exhaust speed in $u\\ln(m_0/m)$ is the standard slip. Efficiency $\\eta=2uv/(u^2+v^2)$ peaks at $v=u$ and falls on both sides."
    ],
    "subject": "Physics",
    "topic": "Rocket Propulsion",
@@ -608,11 +644,17 @@
     {
      "n": 4,
      "file": "17 VARIABLE MASS SYSTEMS T25J1-min.pdf",
+     "page": 8,
+     "url": "/pdfpage/17%20VARIABLE%20MASS%20SYSTEMS%20T25J1-min.pdf/8.png"
+    },
+    {
+     "n": 5,
+     "file": "17 VARIABLE MASS SYSTEMS T25J1-min.pdf",
      "page": 9,
      "url": "/pdfpage/17%20VARIABLE%20MASS%20SYSTEMS%20T25J1-min.pdf/9.png"
     },
     {
-     "n": 5,
+     "n": 6,
      "file": "17 VARIABLE MASS SYSTEMS T25J1-min.pdf",
      "page": 10,
      "url": "/pdfpage/17%20VARIABLE%20MASS%20SYSTEMS%20T25J1-min.pdf/10.png"
@@ -623,6 +665,21 @@
      "tex": "P = \\lambda y g + \\lambda v^2",
      "label": "Force to lift a chain from a pile at constant speed v",
      "source": 2
+    },
+    {
+     "tex": "P=\\lambda y g",
+     "label": "Force to lower a chain at constant speed: no thrust term",
+     "source": 3
+    },
+    {
+     "tex": "v=\\sqrt{gh}",
+     "label": "Steady speed of chain running between two piles over a pulley",
+     "source": 4
+    },
+    {
+     "tex": "a=\\frac{g}{3}",
+     "label": "Chain falling through a hole, links at rest until they fall (case 1)",
+     "source": 5
     }
    ],
    "symbols": [],
@@ -641,11 +698,11 @@
     },
     {
      "text": "A chain falling through a hole splits into two models. Case 1, links at rest until they fall: the rate of momentum creation $\\lambda v^2$ is the tension at the top of the hanging part, giving $\\lambda g y - \\lambda v^2 = \\lambda y a$ and the constant acceleration $a = g/3$. Case 2, all links sharing one speed: there are no link collisions, mechanical energy is conserved, and the last link leaves faster.",
-     "source": 4
+     "source": 5
     },
     {
      "text": "Sand falling from a stationary hopper into a freely moving railroad car brakes the car by a backward thrust $v\\,dm/dt$; the equation $-vq = (m_0+qt)\\,dv/dt$ integrates to $v = m_0v_0/(m_0+qt)$ — the same result momentum conservation gives directly, since the hopper adds mass with zero horizontal momentum.",
-     "source": 5
+     "source": 6
     },
     {
      "text": "Sand landing on an inclined conveyor costs the motor two forces: the thrust $\\mu v$ down the incline from the incoming sand, plus the force supporting the sand's weight along the belt, $\\mu g h/v$; minimising their sum over belt speed gives $v = \\sqrt{gh}$ for least motor force and least power.",
@@ -745,11 +802,17 @@
      "pattern": "Sand falls with negligible speed onto an inclined conveyor at rate $\\mu$; find belt speed for least motor force",
      "move": "Motor force = thrust $\\mu v$ down the incline plus the force supporting the sand's weight, $\\mu g h/v$; minimise with $dF/dv = 0$ to get $v = \\sqrt{gh}$.",
      "page": 5
+    },
+    {
+     "pattern": "Chain running over a pulley between two piles; steady speed asked",
+     "move": "Momentum is created at rate $\\lambda v^2$ on the rising side against the hanging pull $\\lambda gh$; steady speed is where they balance, $v=\\sqrt{gh}$, with no integration needed.",
+     "page": 8
     }
    ],
    "remember": [
     "Raising and lowering a chain are not symmetric: lowered links loosen, tension at the bottom is zero, and $P = \\lambda y g$ with no thrust term.",
-    "Do not use energy conservation when links stop suddenly — which model (case 1 or case 2) the problem intends decides whether momentum creation or energy conservation governs."
+    "Do not use energy conservation when links stop suddenly — which model (case 1 or case 2) the problem intends decides whether momentum creation or energy conservation governs.",
+    "The floor under a lifted chain feels only the weight of chain still lying on it — the $\\lambda v^2$ thrust is carried by the lifting force, not added to the floor's reaction. Lowering reverses this: the table receives the thrust."
    ],
    "subject": "Physics",
    "topic": "Chains and Streams That Gain or Lose Moving Mass",
@@ -791,6 +854,16 @@
     {
      "tex": "\\sum \\vec F = \\dot m\\,\\Delta\\vec v, \\quad \\Delta\\vec v = \\vec v_2 - \\vec v_1",
      "label": "Force on a steady stream through a container",
+     "source": 1
+    },
+    {
+     "tex": "\\sum\\vec F=\\sum_i \\dot m_i\\vec v_i",
+     "label": "Several inlets and outlets: outflow rates positive, inlet rates negative",
+     "source": 2
+    },
+    {
+     "tex": "\\dot m=\\rho A v",
+     "label": "Mass flow rate of a stream of density rho, area A, speed v",
      "source": 1
     }
    ],
@@ -879,10 +952,16 @@
      "pattern": "Water jet deflected by a blade (vane) itself moving at constant $V$; find force and speed for maximum power",
      "move": "Work in the vane's frame: entering and leaving jet speeds are both $v_A - V$, so $\\dot m = \\rho A(v_A - V)$ and $\\vec F = \\dot m\\,\\Delta\\vec v$; maximise $P = \\vec F_v \\cdot \\vec V$ with $dP/dV = 0$ to get $V = v_A/3$.",
      "page": 12
+    },
+    {
+     "pattern": "Hovering helicopter or fan; minimum power asked",
+     "move": "Force on the air must equal the weight, $\\dot m u=mg$ with $\\dot m=\\rho A u$; minimum power is the rate of kinetic energy given to the air stream, $\\frac12\\dot m u^2$.",
+     "page": 14
     }
    ],
    "remember": [
-    "The $\\sum\\vec F = \\dot m\\,\\Delta\\vec v$ equation gives the force on the fluid — the force on the container or vane is its reaction, opposite in sign."
+    "The $\\sum\\vec F = \\dot m\\,\\Delta\\vec v$ equation gives the force on the fluid — the force on the container or vane is its reaction, opposite in sign.",
+    "In $\\sum\\vec F=\\sum\\dot m_i\\vec v_i$ inlet rates enter negative and pressure forces at inlet and outlet belong in $\\sum\\vec F$; dropping either flips or shrinks the answer. For a jet engine, measure stream speeds in the engine's frame."
    ],
    "subject": "Physics",
    "topic": "Steady Flow Through a Container and Moving Vanes",
@@ -910,11 +989,23 @@
     {
      "n": 2,
      "file": "17 VARIABLE MASS SYSTEMS T25J1-min.pdf",
+     "page": 16,
+     "url": "/pdfpage/17%20VARIABLE%20MASS%20SYSTEMS%20T25J1-min.pdf/16.png"
+    },
+    {
+     "n": 3,
+     "file": "17 VARIABLE MASS SYSTEMS T25J1-min.pdf",
      "page": 17,
      "url": "/pdfpage/17%20VARIABLE%20MASS%20SYSTEMS%20T25J1-min.pdf/17.png"
     }
    ],
-   "formulas": [],
+   "formulas": [
+    {
+     "tex": "F=\\lambda v^2,\\qquad W=\\lambda v^2 L,\\qquad \\Delta Q=\\frac{1}{2}\\lambda v^2 L",
+     "label": "Chain pulled back along itself at constant speed: force, work, heat lost",
+     "source": 3
+    }
+   ],
    "symbols": [],
    "concepts": [
     {
@@ -931,11 +1022,11 @@
     },
     {
      "text": "Pulling a chain back along itself at constant speed $v$ makes the point sharply: the force needed is the momentum-creation rate $\\lambda v^2$, the hand moves twice the straightened length so its work is $\\lambda v^2 L$-scale, the chain's kinetic energy gain is exactly half of that work, and 50% of the work done is lost as heat.",
-     "source": 2
+     "source": 3
     },
     {
      "text": "The heat lost is frame independent, which gives a shortcut: from the hand's frame the chain's entire initial kinetic energy is lost, and equating frames fixes both the work done and the heat without tracking the bend at all.",
-     "source": 2
+     "source": 3
     }
    ],
    "core": [
@@ -1003,10 +1094,17 @@
      "Large loop, links slow gradually: tension survives the bend, energy conserved"
     ]
    },
-   "patterns": [],
+   "patterns": [
+    {
+     "pattern": "Rope/chain falling and piling up; tension at the bend asked",
+     "move": "Tension equals the rate at which momentum is arrested, $dp/dt$ of the moving part; maximise over the fallen length for the largest tension (twice the weight in the falling-rope case).",
+     "page": 16
+    }
+   ],
    "remember": [
     "Do not use energy conservation when links stop suddenly — in the pulled-back chain, 50% of the work done is lost as heat.",
-    "In the non-conserving falling chain the tension at the bottom is set by arrested momentum, $dp/dt$, not by any energy argument."
+    "In the non-conserving falling chain the tension at the bottom is set by arrested momentum, $dp/dt$, not by any energy argument.",
+    "A large loop is not a tight bend: tension there is not zero, links accelerate faster than $g$, and tension is nearly the same on both sides of the bend — energy arguments apply only in this case."
    ],
    "subject": "Physics",
    "topic": "Energy-Conserving and Non-Conserving Chains",

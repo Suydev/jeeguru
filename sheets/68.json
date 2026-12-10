@@ -277,10 +277,10 @@
     "name": "Production of X-Rays and the Continuous Spectrum",
     "title": "Fast electrons stopped in a target pay out photons",
     "counts": {
-     "core": 4,
-     "formulas": 1,
-     "patterns": 1,
-     "remember": 2
+     "core": 6,
+     "formulas": 2,
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 0
    },
@@ -288,9 +288,9 @@
     "name": "Characteristic X-Rays and Moseley's Law",
     "title": "Inner-shell vacancies print the target's fingerprint",
     "counts": {
-     "core": 4,
-     "formulas": 5,
-     "patterns": 5,
+     "core": 6,
+     "formulas": 6,
+     "patterns": 7,
      "remember": 4
     },
     "pyqCount": 0
@@ -299,10 +299,10 @@
     "name": "X-Ray Diffraction and Bragg's Law",
     "title": "A crystal is a grating with Å-sized slits",
     "counts": {
-     "core": 2,
+     "core": 3,
      "formulas": 1,
-     "patterns": 1,
-     "remember": 2
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 0
    }
@@ -330,8 +330,20 @@
     {
      "n": 3,
      "file": "68 X RAYS NOTES T24J1-min.pdf",
+     "page": 6,
+     "url": "/pdfpage/68%20X%20RAYS%20NOTES%20T24J1-min.pdf/6.png"
+    },
+    {
+     "n": 4,
+     "file": "68 X RAYS NOTES T24J1-min.pdf",
      "page": 10,
      "url": "/pdfpage/68%20X%20RAYS%20NOTES%20T24J1-min.pdf/10.png"
+    },
+    {
+     "n": 5,
+     "file": "68 X RAYS NOTES T24J1-min.pdf",
+     "page": 11,
+     "url": "/pdfpage/68%20X%20RAYS%20NOTES%20T24J1-min.pdf/11.png"
     }
    ],
    "formulas": [
@@ -339,6 +351,11 @@
      "tex": "\\lambda_0 = \\frac{hc}{eV_0}",
      "label": "Cut-off (threshold) wavelength of the continuous spectrum",
      "source": 1
+    },
+    {
+     "tex": "\\lambda_0(\\text{Å}) = \\frac{12420}{V_0(\\text{volt})}",
+     "label": "Cut-off wavelength, quick-numbers form",
+     "source": 3
     }
    ],
    "symbols": [
@@ -366,7 +383,15 @@
     },
     {
      "text": "Beyond the physics, the notes close with the uses of X-rays in medical diagnosis and medical therapy — the same penetrating, ionising photons that the tube produces, put to imaging and treatment.",
-     "source": 3
+     "source": 4
+    },
+    {
+     "text": "Hard and soft describe photon energy, not brightness: below about $5$ keV X-rays are soft (the medical-imaging range), $5$–$10$ keV is moderate, and above $10$ keV they are hard. The target needs cooling tubes because the electron collisions heat it enough to risk melting.",
+     "source": 4
+    },
+    {
+     "text": "The filament and the voltage do different jobs: the hot filament supplies electrons by thermionic emission, while the accelerating voltage alone fixes how much energy each electron can hand to a photon.",
+     "source": 1
     }
    ],
    "core": [
@@ -417,6 +442,22 @@
       "penetrating, ionising photons"
      ],
      "page": 10
+    },
+    {
+     "text": "Hard and soft describe photon energy, not brightness: below about $5$ keV X-rays are soft (the medical-imaging range), $5$–$10$ keV is moderate, and above $10$ keV they are hard. The target needs cooling tubes because the electron collisions heat it enough to risk melting.",
+     "marks": [
+      "Hard and soft describe photon energy, not brightness",
+      "cooling tubes"
+     ],
+     "page": 10
+    },
+    {
+     "text": "The filament and the voltage do different jobs: the hot filament supplies electrons by thermionic emission, while the accelerating voltage alone fixes how much energy each electron can hand to a photon.",
+     "marks": [
+      "thermionic emission",
+      "accelerating voltage alone fixes"
+     ],
+     "page": 1
     }
    ],
    "callout": {
@@ -432,11 +473,17 @@
      "pattern": "Tube voltage changed: what happens to the spectrum?",
      "move": "Recompute only the cut-off from λ₀ = hc/eV; characteristic line positions do not move with V",
      "page": 2
+    },
+    {
+     "pattern": "Intensity–wavelength graphs at two tube voltages compared",
+     "move": "The graph with the smaller cut-off wavelength is the higher voltage; doubling $V$ doubles the cut-off photon energy and frequency and halves $\\lambda_0$, while characteristic peaks stay at the same wavelengths.",
+     "page": 11
     }
    ],
    "remember": [
     "Characteristic wavelengths depend only on the target, never on the tube voltage or filament current; doubling V halves only the cut-off wavelength.",
-    "The continuous spectrum starts at λ₀ and runs to ∞ — there is no longest-wavelength edge to compute."
+    "The continuous spectrum starts at λ₀ and runs to ∞ — there is no longest-wavelength edge to compute.",
+    "Cut-off means minimum wavelength but maximum frequency and maximum photon energy — $\\lambda_0$ is the left-hand edge of the spectrum graph, not the peak."
    ],
    "subject": "Physics",
    "topic": "Production of X-Rays and the Continuous Spectrum",
@@ -529,6 +576,11 @@
      "tex": "E_{K\\infty} = \\frac{hc}{\\lambda_{K\\infty}}",
      "label": "K-shell binding energy from the K absorption-edge (short-wave cut-off) wavelength",
      "source": 8
+    },
+    {
+     "tex": "E_{K\\alpha} = 10.2\\,(Z-1)^2\\ \\text{eV},\\quad E_{K\\infty} = 13.6\\,(Z-1)^2\\ \\text{eV}",
+     "label": "Kα energy vs K-shell binding (exciting) energy",
+     "source": 4
     }
    ],
    "symbols": [
@@ -569,6 +621,14 @@
     {
      "text": "A $K$ line appears only if the incident electron can first create the vacancy: its energy must reach the $K \\to \\infty$ excitation energy (the $K$ absorption edge), which is larger than the $K_\\alpha$ photon energy itself. The $K$-shell binding energy is read straight off that edge: $E_{K\\infty} = hc/\\lambda_{K\\infty}$.",
      "source": 8
+    },
+    {
+     "text": "Moseley's straight line settled what orders the elements: plotted against atomic mass, cobalt and nickel fell off the $\\sqrt{\\nu}$ line, but plotted against atomic number $Z$ every point sat on it — proton number, not mass, is the fundamental property.",
+     "source": 3
+    },
+    {
+     "text": "The $(Z-1)$ model is an approximation, not exact theory: it treats the surviving $K$ electron as sitting at the centre and ignores repulsion from the other electrons, which is why each series carries its own screening constant $b$.",
+     "source": 2
     }
    ],
    "core": [
@@ -619,6 +679,22 @@
        "page": 9
       }
      ]
+    },
+    {
+     "text": "Moseley's straight line settled what orders the elements: plotted against atomic mass, cobalt and nickel fell off the $\\sqrt{\\nu}$ line, but plotted against atomic number $Z$ every point sat on it — proton number, not mass, is the fundamental property.",
+     "marks": [
+      "proton number, not mass",
+      "fundamental property"
+     ],
+     "page": 4
+    },
+    {
+     "text": "The $(Z-1)$ model is an approximation, not exact theory: it treats the surviving $K$ electron as sitting at the centre and ignores repulsion from the other electrons, which is why each series carries its own screening constant $b$.",
+     "marks": [
+      "approximation, not exact theory",
+      "its own screening constant $b$"
+     ],
+     "page": 3
     }
    ],
    "callout": {
@@ -652,6 +728,16 @@
     {
      "pattern": "Difference between K and L absorption-edge frequencies given, find the metal",
      "move": "Draw the level diagram: $\\nu_{K\\alpha} = \\nu_{K\\infty} - \\nu_{L\\infty} = A(Z-1)^2$, and solve for Z",
+     "page": 8
+    },
+    {
+     "pattern": "X-ray photon ejects a K-shell photoelectron; its kinetic energy asked",
+     "move": "Photoelectron KE = photon energy − $K$-shell binding energy, with the binding energy from $13.6(Z-1)^2$ eV or from the absorption-edge wavelength $hc/\\lambda_{K\\infty}$.",
+     "page": 9
+    },
+    {
+     "pattern": "Gap between Kα wavelength and K absorption-edge wavelength given",
+     "move": "Get $\\lambda_{K\\alpha}$ from Moseley, subtract the stated gap to reach $\\lambda_{K\\infty}$, then the $K$ binding energy is $hc/\\lambda_{K\\infty}$ — the edge wavelength is always the shorter of the two.",
      "page": 8
     }
    ],
@@ -720,6 +806,10 @@
     {
      "text": "In Bragg's picture the angle $\\theta$ is the glancing angle measured from the plane itself, not from the normal, and the path difference between neighbouring planes is $2d\\sin\\theta$. Constructive interference needs this to be a whole number of wavelengths, $2d\\sin\\theta = n\\lambda$.",
      "source": 2
+    },
+    {
+     "text": "Because a crystal diffracts in three dimensions, its Laue pattern of spots is genuinely complex; reading the spot directions back through Bragg's law is how the spacing and arrangement of atoms in the crystal are measured.",
+     "source": 1
     }
    ],
    "core": [
@@ -754,6 +844,14 @@
        "page": 5
       }
      ]
+    },
+    {
+     "text": "Because a crystal diffracts in three dimensions, its Laue pattern of spots is genuinely complex; reading the spot directions back through Bragg's law is how the spacing and arrangement of atoms in the crystal are measured.",
+     "marks": [
+      "Laue pattern of spots",
+      "spacing and arrangement of atoms"
+     ],
+     "page": 4
     }
    ],
    "callout": {
@@ -768,11 +866,17 @@
      "pattern": "Crystal plane spacing and glancing angle given: find the wavelength, or the highest order possible",
      "move": "Direct Bragg move, $\\lambda = 2d\\sin\\theta$ with $n = 1$; the highest order is the largest n keeping $n\\lambda \\le 2d$",
      "page": 5
+    },
+    {
+     "pattern": "Given λ and plane spacing d, which diffraction orders can appear at all?",
+     "move": "An order $n$ exists only if $n\\lambda \\le 2d$; if $\\lambda > 2d$ there is no Bragg peak at any glancing angle, however the crystal is turned.",
+     "page": 5
     }
    ],
    "remember": [
     "Bragg's θ is the glancing angle with the plane — feeding in the angle from the normal is the standard slip.",
-    "Diffraction works only because d and λ are the same order (~1 Å); visible light cannot diffract off atomic planes."
+    "Diffraction works only because d and λ are the same order (~1 Å); visible light cannot diffract off atomic planes.",
+    "Bragg's law has a hard ceiling: $\\sin\\theta \\le 1$ means $n\\lambda$ can never exceed $2d$ — a wavelength longer than $2d$ gives no first-order peak."
    ],
    "subject": "Physics",
    "topic": "X-Ray Diffraction and Bragg's Law",

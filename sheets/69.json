@@ -342,10 +342,10 @@
     "name": "The Nucleus: Terminology, Size and Density",
     "title": "Almost all the mass in almost none of the volume",
     "counts": {
-     "core": 4,
+     "core": 7,
      "formulas": 1,
-     "patterns": 2,
-     "remember": 2
+     "patterns": 3,
+     "remember": 3
     },
     "pyqCount": 112
    },
@@ -353,10 +353,10 @@
     "name": "Binding Energy and Mass Excess",
     "title": "The missing mass is the glue, measured per nucleon",
     "counts": {
-     "core": 4,
-     "formulas": 3,
-     "patterns": 1,
-     "remember": 2
+     "core": 6,
+     "formulas": 4,
+     "patterns": 2,
+     "remember": 4
     },
     "pyqCount": 54
    },
@@ -364,10 +364,10 @@
     "name": "Radioactive Decay Law, Half-Life and Activity",
     "title": "Random for one nucleus, exact for a sample",
     "counts": {
-     "core": 4,
+     "core": 5,
      "formulas": 3,
-     "patterns": 1,
-     "remember": 2
+     "patterns": 3,
+     "remember": 4
     },
     "pyqCount": 112
    },
@@ -375,10 +375,10 @@
     "name": "Types of Decay and Q-Values",
     "title": "Each decay rewrites (Z, A) by a fixed rule",
     "counts": {
-     "core": 5,
-     "formulas": 3,
-     "patterns": 2,
-     "remember": 2
+     "core": 8,
+     "formulas": 5,
+     "patterns": 4,
+     "remember": 3
     },
     "pyqCount": 112
    },
@@ -386,10 +386,10 @@
     "name": "Successive Decay, Equilibrium, Branching and Dating",
     "title": "Chains where the daughter is radioactive too",
     "counts": {
-     "core": 5,
-     "formulas": 0,
-     "patterns": 1,
-     "remember": 2
+     "core": 7,
+     "formulas": 2,
+     "patterns": 3,
+     "remember": 4
     },
     "pyqCount": 112
    },
@@ -397,10 +397,10 @@
     "name": "Nuclear Fission, Reactors and Fusion",
     "title": "Slide to the middle of the binding curve, from either end",
     "counts": {
-     "core": 7,
-     "formulas": 0,
-     "patterns": 1,
-     "remember": 2
+     "core": 9,
+     "formulas": 1,
+     "patterns": 2,
+     "remember": 4
     },
     "pyqCount": 54
    }
@@ -446,6 +446,12 @@
     {
      "n": 6,
      "file": "69 NUCLEAR PHYSICS T24J1-min.pdf",
+     "page": 10,
+     "url": "/pdfpage/69%20NUCLEAR%20PHYSICS%20T24J1-min.pdf/10.png"
+    },
+    {
+     "n": 7,
+     "file": "69 NUCLEAR PHYSICS T24J1-min.pdf",
      "page": 11,
      "url": "/pdfpage/69%20NUCLEAR%20PHYSICS%20T24J1-min.pdf/11.png"
     }
@@ -483,6 +489,18 @@
     {
      "text": "Nuclei also carry spin and magnetism and sit in their own ladder of energy levels, and the force holding them together — the nuclear force — is very short-ranged, acting only over about 2 fm, which is why each nucleon binds only to its immediate neighbours.",
      "source": 5
+    },
+    {
+     "text": "Two more family words complete the set: isomers share both $Z$ and $N$ but differ in internal arrangement (often only one is stable, the rest metastable), and isodiaphers share the neutron excess $N-Z$.",
+     "source": 2
+    },
+    {
+     "text": "Stability favours pairing: stable nuclei with both $Z$ and $N$ even are the most common, and only five odd–odd species are stable at all.",
+     "source": 4
+    },
+    {
+     "text": "The strong nuclear force is charge-independent — $n$–$n$, $n$–$p$ and $p$–$p$ attraction are the same apart from Coulomb repulsion — and it turns repulsive below about $0.8$ fm, where the potential energy is minimum; beyond a few femtometres it falls rapidly to zero, with no simple formula like Coulomb's law.",
+     "source": 6
     }
    ],
    "core": [
@@ -525,6 +543,30 @@
        "page": 8
       }
      ]
+    },
+    {
+     "text": "Two more family words complete the set: isomers share both $Z$ and $N$ but differ in internal arrangement (often only one is stable, the rest metastable), and isodiaphers share the neutron excess $N-Z$.",
+     "marks": [
+      "isomers share both $Z$ and $N$",
+      "isodiaphers share the neutron excess $N-Z$"
+     ],
+     "page": 2
+    },
+    {
+     "text": "Stability favours pairing: stable nuclei with both $Z$ and $N$ even are the most common, and only five odd–odd species are stable at all.",
+     "marks": [
+      "both $Z$ and $N$ even",
+      "only five odd–odd species are stable"
+     ],
+     "page": 4
+    },
+    {
+     "text": "The strong nuclear force is charge-independent — $n$–$n$, $n$–$p$ and $p$–$p$ attraction are the same apart from Coulomb repulsion — and it turns repulsive below about $0.8$ fm, where the potential energy is minimum; beyond a few femtometres it falls rapidly to zero, with no simple formula like Coulomb's law.",
+     "marks": [
+      "charge-independent",
+      "turns repulsive below about $0.8$ fm"
+     ],
+     "page": 10
     }
    ],
    "callout": {
@@ -545,11 +587,17 @@
      "pattern": "Nuclide identified only by a radius ratio (e.g. radius 2/3 of ${}^{27}$Al, equal protons and neutrons)",
      "move": "Cube the radius ratio using $R \\propto A^{1/3}$ to get $A$, halve it for $Z$, then use the mass-excess binding-energy formula.",
      "page": 11
+    },
+    {
+     "pattern": "Radius, surface area, volume or density compared between two nuclei",
+     "move": "Everything follows $R \\propto A^{1/3}$: area ratio is $(A_1/A_2)^{2/3}$, volume ratio is $A_1/A_2$, and the density ratio is exactly 1.",
+     "page": 4
     }
    ],
    "remember": [
     "Density being A-independent is the same fact as R ∝ A^(1/3): volume grows exactly in step with the number of nucleons.",
-    "Isotopes share Z (chemistry), isobars share A, isotones share N — keep the three words pinned to what stays fixed."
+    "Isotopes share Z (chemistry), isobars share A, isotones share N — keep the three words pinned to what stays fixed.",
+    "$R_0 = 1.2$ fm is the scale constant in $R = R_0A^{1/3}$, not the radius of every nucleus — heavy nuclei are several fm across."
    ],
    "subject": "Physics",
    "topic": "The Nucleus: Terminology, Size and Density",
@@ -1262,6 +1310,18 @@
     {
      "n": 4,
      "file": "69 NUCLEAR PHYSICS T24J1-min.pdf",
+     "page": 11,
+     "url": "/pdfpage/69%20NUCLEAR%20PHYSICS%20T24J1-min.pdf/11.png"
+    },
+    {
+     "n": 5,
+     "file": "69 NUCLEAR PHYSICS T24J1-min.pdf",
+     "page": 12,
+     "url": "/pdfpage/69%20NUCLEAR%20PHYSICS%20T24J1-min.pdf/12.png"
+    },
+    {
+     "n": 6,
+     "file": "69 NUCLEAR PHYSICS T24J1-min.pdf",
      "page": 13,
      "url": "/pdfpage/69%20NUCLEAR%20PHYSICS%20T24J1-min.pdf/13.png"
     }
@@ -1281,6 +1341,11 @@
      "tex": "E_b = \\left(Z\\Delta_H + (A-Z)\\Delta_n - \\Delta\\right)c^2",
      "label": "Binding energy from mass excesses, with 1 u c^2 = 931.5 MeV",
      "source": 3
+    },
+    {
+     "tex": "\\frac{E_b}{A} = \\frac{\\left(Z\\Delta_H + (A-Z)\\Delta_n - \\Delta\\right)c^2}{A}",
+     "label": "Binding energy per nucleon from mass excesses",
+     "source": 4
     }
    ],
    "symbols": [
@@ -1328,7 +1393,15 @@
     },
     {
      "text": "Energy bookkeeping for any rearrangement runs on total binding energies: energy released $= E_{b,\\text{final}} - E_{b,\\text{initial}}$, each total being $A \\times$ (BE per nucleon). If the total binding energy falls, that energy must be supplied from outside.",
-     "source": 4
+     "source": 6
+    },
+    {
+     "text": "The flat middle of the binding curve is saturation: the short-ranged force lets each interior nucleon bind only to its immediate neighbours, so adding nucleons adds binding in proportion to $A$. Surface nucleons have fewer neighbours, which is why the curve sags slightly instead of staying perfectly flat.",
+     "source": 2
+    },
+    {
+     "text": "Separation energy is not binding energy per nucleon: the energy to remove one neutron (or one $\\alpha$) from a specific nucleus is a difference of total binding energies of the two nuclei involved, and it can differ appreciably from the average $E_b/A$.",
+     "source": 5
     }
    ],
    "core": [
@@ -1371,6 +1444,22 @@
       "must be supplied from outside"
      ],
      "page": 13
+    },
+    {
+     "text": "The flat middle of the binding curve is saturation: the short-ranged force lets each interior nucleon bind only to its immediate neighbours, so adding nucleons adds binding in proportion to $A$. Surface nucleons have fewer neighbours, which is why the curve sags slightly instead of staying perfectly flat.",
+     "marks": [
+      "saturation",
+      "Surface nucleons have fewer neighbours"
+     ],
+     "page": 7
+    },
+    {
+     "text": "Separation energy is not binding energy per nucleon: the energy to remove one neutron (or one $\\alpha$) from a specific nucleus is a difference of total binding energies of the two nuclei involved, and it can differ appreciably from the average $E_b/A$.",
+     "marks": [
+      "Separation energy is not binding energy per nucleon",
+      "difference of total binding energies"
+     ],
+     "page": 12
     }
    ],
    "callout": {
@@ -1386,11 +1475,18 @@
      "pattern": "Energy to split a nucleus, or energy of a reaction, with binding energies per nucleon given",
      "move": "Work with total binding energies: energy released $= E_{b,\\text{final}} - E_{b,\\text{initial}}$ (each total is $A \\times$ BE per nucleon); energy required is the reverse difference.",
      "page": 13
+    },
+    {
+     "pattern": "Energy needed to remove a neutron or alpha particle from a nucleus, mass excesses given",
+     "move": "Write the removal as a reaction and take the mass-excess difference of reactants minus products, times $931.5$ MeV/u — equivalently the drop in total binding energy.",
+     "page": 12
     }
    ],
    "remember": [
     "Energy is released only when total binding energy increases; splitting a nucleus into pieces of lower total $E_b$ needs that energy supplied.",
-    "An isolated nucleon has zero binding energy — a free proton in a reaction contributes no $E_b$ term."
+    "An isolated nucleon has zero binding energy — a free proton in a reaction contributes no $E_b$ term.",
+    "Mass excess can be negative (gold: $\\Delta \\approx -0.033$ u) — a negative $\\Delta$ is normal, not a sign error.",
+    "$E_b/A$ is an average over all nucleons; the cost of removing one particular nucleon is its separation energy, a different number."
    ],
    "subject": "Physics",
    "topic": "Binding Energy and Mass Excess",
@@ -1757,6 +1853,12 @@
      "file": "69 NUCLEAR PHYSICS T24J1-min.pdf",
      "page": 18,
      "url": "/pdfpage/69%20NUCLEAR%20PHYSICS%20T24J1-min.pdf/18.png"
+    },
+    {
+     "n": 5,
+     "file": "69 NUCLEAR PHYSICS T24J1-min.pdf",
+     "page": 30,
+     "url": "/pdfpage/69%20NUCLEAR%20PHYSICS%20T24J1-min.pdf/30.png"
     }
    ],
    "formulas": [
@@ -1814,6 +1916,10 @@
     {
      "text": "For a single nucleus the law reads as a survival probability: the chance of surviving time $t$ is $e^{-\\lambda t}$, and the chance it decays within the next interval depends only on the interval's length, never on how old the nucleus already is.",
      "source": 3
+    },
+    {
+     "text": "Activity equals the decay rate only when the products are not themselves radioactive; if the daughter also decays, a detector counts both generations and the simple $A = \\lambda N$ no longer describes the total count rate.",
+     "source": 1
     }
    ],
    "core": [
@@ -1848,6 +1954,14 @@
       "never on how old the nucleus already is"
      ],
      "page": 17
+    },
+    {
+     "text": "Activity equals the decay rate only when the products are not themselves radioactive; if the daughter also decays, a detector counts both generations and the simple $A = \\lambda N$ no longer describes the total count rate.",
+     "marks": [
+      "products are not themselves radioactive",
+      "counts both generations"
+     ],
+     "page": 15
     }
    ],
    "callout": {
@@ -1863,11 +1977,23 @@
      "pattern": "Particles emitted, or counts registered, in a given time",
      "move": "Emitted particles = nuclei decayed $= N_0 - N = N_0(1 - 2^{-t/T_H})$; for two counting times, take the ratio of two such terms and solve for $\\tau$ or $T_H$.",
      "page": 18
+    },
+    {
+     "pattern": "Exactly k of a handful of nuclei decay within a stated time",
+     "move": "Treat each nucleus independently with survival probability $e^{-\\lambda t}$ and use the binomial count: in one half-life each nucleus is a fair coin, so exactly 2 of 4 decaying has probability $\\binom{4}{2}/2^4 = 3/8$.",
+     "page": 17
+    },
+    {
+     "pattern": "Tracer activity per unit volume measured later; volume it diluted into asked",
+     "move": "Activity per unit volume falls by dilution and by decay together: $A' = (A/V)\\,2^{-t/T_H}$ — solve for $V$, watching seconds versus minutes in the activity units.",
+     "page": 30
     }
    ],
    "remember": [
     "Activity is λN, not N: two samples with equal N but different λ have different activities.",
-    "Mean life τ = 1/λ is longer than the half-life by the factor 1/ln 2 — do not use them interchangeably."
+    "Mean life τ = 1/λ is longer than the half-life by the factor 1/ln 2 — do not use them interchangeably.",
+    "Half-life is a statement about a large sample, not a promise for a few nuclei: exactly half of four nuclei decaying in one half-life happens only $3/8$ of the time.",
+    "A nucleus does not age: surviving a long time does not make decay in the next interval any more likely."
    ],
    "subject": "Physics",
    "topic": "Radioactive Decay Law, Half-Life and Activity",
@@ -2586,11 +2712,35 @@
     {
      "n": 5,
      "file": "69 NUCLEAR PHYSICS T24J1-min.pdf",
+     "page": 22,
+     "url": "/pdfpage/69%20NUCLEAR%20PHYSICS%20T24J1-min.pdf/22.png"
+    },
+    {
+     "n": 6,
+     "file": "69 NUCLEAR PHYSICS T24J1-min.pdf",
+     "page": 23,
+     "url": "/pdfpage/69%20NUCLEAR%20PHYSICS%20T24J1-min.pdf/23.png"
+    },
+    {
+     "n": 7,
+     "file": "69 NUCLEAR PHYSICS T24J1-min.pdf",
+     "page": 24,
+     "url": "/pdfpage/69%20NUCLEAR%20PHYSICS%20T24J1-min.pdf/24.png"
+    },
+    {
+     "n": 8,
+     "file": "69 NUCLEAR PHYSICS T24J1-min.pdf",
+     "page": 25,
+     "url": "/pdfpage/69%20NUCLEAR%20PHYSICS%20T24J1-min.pdf/25.png"
+    },
+    {
+     "n": 9,
+     "file": "69 NUCLEAR PHYSICS T24J1-min.pdf",
      "page": 26,
      "url": "/pdfpage/69%20NUCLEAR%20PHYSICS%20T24J1-min.pdf/26.png"
     },
     {
-     "n": 6,
+     "n": 10,
      "file": "69 NUCLEAR PHYSICS T24J1-min.pdf",
      "page": 28,
      "url": "/pdfpage/69%20NUCLEAR%20PHYSICS%20T24J1-min.pdf/28.png"
@@ -2610,7 +2760,17 @@
     {
      "tex": "E_{th} = |Q|\\left[1 + \\frac{m}{M}\\right] = -Q\\left[1 + \\frac{m}{M}\\right]",
      "label": "Threshold energy of an endoergic reaction",
-     "source": 6
+     "source": 10
+    },
+    {
+     "tex": "E_\\alpha = Q\\,\\frac{M_Y}{M_Y + M_\\alpha},\\quad E_Y = Q\\,\\frac{M_\\alpha}{M_Y + M_\\alpha}",
+     "label": "Sharing of alpha-decay Q between alpha particle and daughter",
+     "source": 2
+    },
+    {
+     "tex": "Q_{\\beta^-} = Q_{\\text{K-capture}} = (M_X - M_Y)c^2",
+     "label": "Beta-minus and K-capture Q from atomic masses",
+     "source": 4
     }
    ],
    "symbols": [
@@ -2662,7 +2822,19 @@
     },
     {
      "text": "In $\\alpha$ decay the $Q$ is shared inversely with mass: the lighter $\\alpha$ particle carries off $E_\\alpha = Q\\,M_Y/(M_Y + M_\\alpha)$, nearly all of it, while the heavy daughter barely recoils.",
+     "source": 9
+    },
+    {
+     "text": "Beta-plus decay is a nucleus-only process: a free neutron decays to a proton on its own, but a free proton is stable — proton-to-neutron conversion happens only inside a nucleus where the overall $Q$ allows it.",
      "source": 5
+    },
+    {
+     "text": "K-capture leaves a fingerprint and almost no recoil: the vacancy in the $K$ shell is filled with emission of an X-ray, while practically the whole $Q$ is carried away by the neutrino, so the daughter recoils with a tiny kinetic energy set by momentum conservation, $p = Q/c$.",
+     "source": 6
+    },
+    {
+     "text": "Gamma photons carry typical energies from keV to MeV, overlapping the X-ray range; the emitting nucleus takes practically no recoil energy, so the photon energy is essentially the level spacing.",
+     "source": 8
     }
    ],
    "core": [
@@ -2713,6 +2885,30 @@
       "heavy daughter barely recoils"
      ],
      "page": 26
+    },
+    {
+     "text": "Beta-plus decay is a nucleus-only process: a free neutron decays to a proton on its own, but a free proton is stable — proton-to-neutron conversion happens only inside a nucleus where the overall $Q$ allows it.",
+     "marks": [
+      "free proton is stable",
+      "only inside a nucleus"
+     ],
+     "page": 22
+    },
+    {
+     "text": "K-capture leaves a fingerprint and almost no recoil: the vacancy in the $K$ shell is filled with emission of an X-ray, while practically the whole $Q$ is carried away by the neutrino, so the daughter recoils with a tiny kinetic energy set by momentum conservation, $p = Q/c$.",
+     "marks": [
+      "emission of an X-ray",
+      "practically the whole $Q$ is carried away by the neutrino"
+     ],
+     "page": 23
+    },
+    {
+     "text": "Gamma photons carry typical energies from keV to MeV, overlapping the X-ray range; the emitting nucleus takes practically no recoil energy, so the photon energy is essentially the level spacing.",
+     "marks": [
+      "overlapping the X-ray range",
+      "practically no recoil energy"
+     ],
+     "page": 25
     }
    ],
    "callout": {
@@ -2733,11 +2929,22 @@
      "pattern": "Threshold KE for an endoergic ($Q < 0$) reaction, projectile swapped with target",
      "move": "First get $Q$ from mass excesses, then $E_{th} = |Q|(1 + m/M)$ — less energy is needed when the lighter particle is the projectile on the heavy target.",
      "page": 28
+    },
+    {
+     "pattern": "Daughter recoil after K-capture, Q-value given",
+     "move": "The neutrino takes nearly all of $Q$ with momentum $p = Q/c$; the daughter recoils with the same momentum, so its KE is $Q^2/(2M_Yc^2)$ — of order $10$ eV, not MeV.",
+     "page": 24
+    },
+    {
+     "pattern": "Gamma photon knocks out a K-shell electron; electron speed asked",
+     "move": "Electron KE = gamma energy − $K$-shell binding energy; if that KE is a fair fraction of $m_ec^2 = 511$ keV, use the relativistic energy–momentum relation, not $\\frac{1}{2}mv^2$.",
+     "page": 26
     }
    ],
    "remember": [
     "For $\\beta^+$ decay subtract $2m_e$ in the Q-value; for $\\beta^-$ decay and K-capture the electron masses cancel — never subtract them there.",
-    "The $\\beta$ particle does not get a fixed energy: the neutrino shares $Q$, so electron KE runs from 0 up to $K_{max} = Q$ and is usually less."
+    "The $\\beta$ particle does not get a fixed energy: the neutrino shares $Q$, so electron KE runs from 0 up to $K_{max} = Q$ and is usually less.",
+    "Beta-plus decay needs $(M_X - M_Y)c^2 > 2m_ec^2 \\approx 1.022$ MeV before it can happen at all; below that, K-capture is the only proton-to-neutron route."
    ],
    "subject": "Physics",
    "topic": "Types of Decay and Q-Values",
@@ -3438,50 +3645,81 @@
     {
      "n": 2,
      "file": "69 NUCLEAR PHYSICS T24J1-min.pdf",
+     "page": 29,
+     "url": "/pdfpage/69%20NUCLEAR%20PHYSICS%20T24J1-min.pdf/29.png"
+    },
+    {
+     "n": 3,
+     "file": "69 NUCLEAR PHYSICS T24J1-min.pdf",
      "page": 30,
      "url": "/pdfpage/69%20NUCLEAR%20PHYSICS%20T24J1-min.pdf/30.png"
     },
     {
-     "n": 3,
+     "n": 4,
      "file": "69 NUCLEAR PHYSICS T24J1-min.pdf",
      "page": 31,
      "url": "/pdfpage/69%20NUCLEAR%20PHYSICS%20T24J1-min.pdf/31.png"
     },
     {
-     "n": 4,
+     "n": 5,
+     "file": "69 NUCLEAR PHYSICS T24J1-min.pdf",
+     "page": 32,
+     "url": "/pdfpage/69%20NUCLEAR%20PHYSICS%20T24J1-min.pdf/32.png"
+    },
+    {
+     "n": 6,
      "file": "69 NUCLEAR PHYSICS T24J1-min.pdf",
      "page": 33,
      "url": "/pdfpage/69%20NUCLEAR%20PHYSICS%20T24J1-min.pdf/33.png"
     },
     {
-     "n": 5,
+     "n": 7,
      "file": "69 NUCLEAR PHYSICS T24J1-min.pdf",
      "page": 34,
      "url": "/pdfpage/69%20NUCLEAR%20PHYSICS%20T24J1-min.pdf/34.png"
     }
    ],
-   "formulas": [],
+   "formulas": [
+    {
+     "tex": "\\lambda_1 N_1 = \\lambda_2 N_2",
+     "label": "Secular equilibrium: equal activities of parent and daughter",
+     "source": 5
+    },
+    {
+     "tex": "N_B : N_C = \\lambda_1 : \\lambda_2,\\quad N_A = N_0 e^{-(\\lambda_1+\\lambda_2)t}",
+     "label": "Branching decay: product ratio and parent survival",
+     "source": 7
+    }
+   ],
    "symbols": [],
    "concepts": [
     {
      "text": "When a parent decays into a radioactive daughter, the daughter is produced and decays at the same time: its number follows the successive growth-and-decay process, rising first while production wins and falling later once the parent is depleted.",
-     "source": 2
-    },
-    {
-     "text": "In secular equilibrium ($\\lambda_1 \\ll \\lambda_2$) the daughter's number becomes nearly constant because its production rate equals its decay rate — the long-lived parent feeds it as fast as it decays, so the two activities are equal.",
      "source": 3
     },
     {
-     "text": "Transient equilibrium is the milder case, $\\lambda_1 < \\lambda_2$ but not negligibly so: the daughter's activity first rises, crosses the parent's, and thereafter both decay together with the parent's longer half-life.",
+     "text": "In secular equilibrium ($\\lambda_1 \\ll \\lambda_2$) the daughter's number becomes nearly constant because its production rate equals its decay rate — the long-lived parent feeds it as fast as it decays, so the two activities are equal.",
      "source": 4
     },
     {
+     "text": "Transient equilibrium is the milder case, $\\lambda_1 < \\lambda_2$ but not negligibly so: the daughter's activity first rises, crosses the parent's, and thereafter both decay together with the parent's longer half-life.",
+     "source": 6
+    },
+    {
      "text": "In branching (parallel) decay a species decays by two modes at once, with partial constants $\\lambda_1$ and $\\lambda_2$: the parent disappears with the total $\\lambda_1 + \\lambda_2$, and the two products accumulate in the fixed ratio $\\lambda_1 : \\lambda_2$ of the partial constants.",
-     "source": 5
+     "source": 7
     },
     {
      "text": "Radioactive dating runs the decay law backwards: measuring how much of a long-lived isotope remains (against a stable reference) gives the time since the sample stopped exchanging that isotope with its surroundings.",
      "source": 1
+    },
+    {
+     "text": "Radiocarbon dating works because the clock resets at death: cosmic rays keep the atmospheric $^{14}$C/$^{12}$C ratio constant and living tissue shares it, but once the organism dies the exchange stops and its $^{14}$C simply decays with the $5700$-year half-life.",
+     "source": 2
+    },
+    {
+     "text": "There is also a no-equilibrium case: if the parent decays faster than the daughter ($\\lambda_1 > \\lambda_2$), the parent is soon gone and the daughter then just follows its own decay curve — no shared rhythm ever forms.",
+     "source": 6
     }
    ],
    "core": [
@@ -3524,6 +3762,22 @@
       "time since the sample stopped exchanging"
      ],
      "page": 28
+    },
+    {
+     "text": "Radiocarbon dating works because the clock resets at death: cosmic rays keep the atmospheric $^{14}$C/$^{12}$C ratio constant and living tissue shares it, but once the organism dies the exchange stops and its $^{14}$C simply decays with the $5700$-year half-life.",
+     "marks": [
+      "clock resets at death",
+      "exchange stops"
+     ],
+     "page": 29
+    },
+    {
+     "text": "There is also a no-equilibrium case: if the parent decays faster than the daughter ($\\lambda_1 > \\lambda_2$), the parent is soon gone and the daughter then just follows its own decay curve — no shared rhythm ever forms.",
+     "marks": [
+      "no-equilibrium case",
+      "follows its own decay curve"
+     ],
+     "page": 33
     }
    ],
    "callout": {
@@ -3539,11 +3793,23 @@
      "pattern": "Daughter activity or number in a decay chain at time t",
      "move": "Decide the regime first: if λ₁ ≪ λ₂ use secular equilibrium (activities equal); otherwise write production minus decay for the daughter and solve the growth-and-decay balance",
      "page": 30
+    },
+    {
+     "pattern": "Age of a sample from its remaining activity or isotope ratio",
+     "move": "Run the decay law backwards: $t = (T_H/\\ln 2)\\ln(A_0/A)$, with $A_0$ the activity the sample had when exchange with its surroundings stopped.",
+     "page": 29
+    },
+    {
+     "pattern": "Numbers of two branching products after time t",
+     "move": "First find how much parent has decayed using the total constant $\\lambda_1+\\lambda_2$, then split that amount between the products in the ratio $\\lambda_1 : \\lambda_2$.",
+     "page": 34
     }
    ],
    "remember": [
     "In secular equilibrium ($\\lambda_1 \\ll \\lambda_2$) the daughter's number becomes nearly constant because its production rate equals its decay rate — do not keep applying plain exponential decay to it.",
-    "For branching decay the half-life uses the sum λ₁ + λ₂ — using either partial constant alone overstates the parent's life."
+    "For branching decay the half-life uses the sum λ₁ + λ₂ — using either partial constant alone overstates the parent's life.",
+    "Every dating result assumes the starting ratio is known and the sample stayed a closed system — contamination or later exchange silently breaks the clock.",
+    "Secular equilibrium needs $\\lambda_1 \\ll \\lambda_2$; merely $\\lambda_1 < \\lambda_2$ gives transient equilibrium, where the daughter still decays away with the parent."
    ],
    "subject": "Physics",
    "topic": "Successive Decay, Equilibrium, Branching and Dating",
@@ -4244,23 +4510,41 @@
     {
      "n": 2,
      "file": "69 NUCLEAR PHYSICS T24J1-min.pdf",
+     "page": 36,
+     "url": "/pdfpage/69%20NUCLEAR%20PHYSICS%20T24J1-min.pdf/36.png"
+    },
+    {
+     "n": 3,
+     "file": "69 NUCLEAR PHYSICS T24J1-min.pdf",
      "page": 37,
      "url": "/pdfpage/69%20NUCLEAR%20PHYSICS%20T24J1-min.pdf/37.png"
     },
     {
-     "n": 3,
+     "n": 4,
      "file": "69 NUCLEAR PHYSICS T24J1-min.pdf",
      "page": 38,
      "url": "/pdfpage/69%20NUCLEAR%20PHYSICS%20T24J1-min.pdf/38.png"
     },
     {
-     "n": 4,
+     "n": 5,
      "file": "69 NUCLEAR PHYSICS T24J1-min.pdf",
      "page": 39,
      "url": "/pdfpage/69%20NUCLEAR%20PHYSICS%20T24J1-min.pdf/39.png"
+    },
+    {
+     "n": 6,
+     "file": "69 NUCLEAR PHYSICS T24J1-min.pdf",
+     "page": 40,
+     "url": "/pdfpage/69%20NUCLEAR%20PHYSICS%20T24J1-min.pdf/40.png"
     }
    ],
-   "formulas": [],
+   "formulas": [
+    {
+     "tex": "4\\,{}^1\\mathrm{H} \\rightarrow {}^4\\mathrm{He} + 2e^+ + 2\\nu + 26.7\\ \\text{MeV}",
+     "label": "Net proton–proton cycle in the sun",
+     "source": 6
+    }
+   ],
    "symbols": [],
    "concepts": [
     {
@@ -4277,18 +4561,26 @@
     },
     {
      "text": "A reactor keeps the chain reaction steady with the multiplication factor $k$, the ratio of fissions produced by one neutron generation to the previous one: $k = 1$ is critical (steady power), $k > 1$ is supercritical and runs away exponentially. Control rods of boron or cadmium absorb the excess neutrons to hold $k$ at 1, and safety rods can shut the reaction down in an emergency.",
-     "source": 2
-    },
-    {
-     "text": "Fast fission neutrons cannot efficiently cause further fissions, so a moderator — heavy water, ordinary water or carbon — slows them by collisions to thermal energies; the coolant then carries the heat out through a heat exchanger to raise steam for the turbine.",
-     "source": 2
-    },
-    {
-     "text": "Fusion runs the other way up the curve: light nuclei with enough energy overcome their Coulomb barrier and fuse into a heavier nucleus of greater binding energy per nucleon, releasing energy — the main mode of energy generation in stars. In the sun's proton–proton cycle, four hydrogen nuclei combine into one helium nucleus with a release of 26.7 MeV.",
      "source": 3
     },
     {
+     "text": "Fast fission neutrons cannot efficiently cause further fissions, so a moderator — heavy water, ordinary water or carbon — slows them by collisions to thermal energies; the coolant then carries the heat out through a heat exchanger to raise steam for the turbine.",
+     "source": 3
+    },
+    {
+     "text": "Fusion runs the other way up the curve: light nuclei with enough energy overcome their Coulomb barrier and fuse into a heavier nucleus of greater binding energy per nucleon, releasing energy — the main mode of energy generation in stars. In the sun's proton–proton cycle, four hydrogen nuclei combine into one helium nucleus with a release of 26.7 MeV.",
+     "source": 4
+    },
+    {
      "text": "The Coulomb barrier sets the difficulty: equating thermal kinetic energy to the barrier height gives an ignition temperature of the order of $10^9$ K for protons, yet the sun fuses at only $1.5 \\times 10^7$ K, because some protons move with energies far above the average and because the reaction can proceed at lower energies through barrier tunnelling, as in alpha decay.",
+     "source": 5
+    },
+    {
+     "text": "A reactor is two loops: the primary loop carries heat from the core to a heat exchanger, and the secondary loop turns that heat into steam for the turbine and generator. Fuel rods of uranium oxide sit in assemblies inside a core shielded by thick lead.",
+     "source": 2
+    },
+    {
+     "text": "Spent fuel stays dangerous because it keeps emitting high-energy radiation; it is sealed in waterproof containers and buried in deep geological repositories, with long-lived products converted to short-lived ones where possible.",
      "source": 4
     }
    ],
@@ -4364,6 +4656,22 @@
       "barrier tunnelling"
      ],
      "page": 39
+    },
+    {
+     "text": "A reactor is two loops: the primary loop carries heat from the core to a heat exchanger, and the secondary loop turns that heat into steam for the turbine and generator. Fuel rods of uranium oxide sit in assemblies inside a core shielded by thick lead.",
+     "marks": [
+      "two loops",
+      "heat exchanger"
+     ],
+     "page": 36
+    },
+    {
+     "text": "Spent fuel stays dangerous because it keeps emitting high-energy radiation; it is sealed in waterproof containers and buried in deep geological repositories, with long-lived products converted to short-lived ones where possible.",
+     "marks": [
+      "sealed in waterproof containers",
+      "deep geological repositories"
+     ],
+     "page": 38
     }
    ],
    "callout": {
@@ -4380,11 +4688,18 @@
      "pattern": "Estimate the energy released in fission of a stated heavy nucleus",
      "move": "Take the difference of binding energies per nucleon between fragments (~8.5 MeV) and the heavy nucleus (~7.6 MeV) and multiply by A — the notes get 240 × 0.9 ≈ 216 MeV",
      "page": 35
+    },
+    {
+     "pattern": "Ignition temperature for fusion estimated from the Coulomb barrier",
+     "move": "Equate thermal energy $\\frac{3}{2}kT$ to the barrier height $k e^2/r$ at nuclear contact; the estimate comes out near $10^9$ K, far above the sun's core, because tunnelling and the high-energy tail do the real work.",
+     "page": 39
     }
    ],
    "remember": [
     "k slightly above 1 is not 'a bit more power' — the reaction rate grows exponentially; reactors are held at exactly k = 1.",
-    "Fusion cannot build elements beyond the binding-energy peak (iron): past the peak, fusing costs energy instead of releasing it."
+    "Fusion cannot build elements beyond the binding-energy peak (iron): past the peak, fusing costs energy instead of releasing it.",
+    "Moderator and control rods do opposite jobs: the moderator slows neutrons down so they can cause fission, the boron/cadmium rods absorb neutrons to hold $k = 1$ — do not swap them.",
+    "Natural uranium is mostly $^{238}$U with only a small $^{235}$U fraction, which is why enrichment is needed before it can fuel a reactor."
    ],
    "subject": "Physics",
    "topic": "Nuclear Fission, Reactors and Fusion",

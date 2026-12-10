@@ -32,41 +32,47 @@
    {
     "n": 5,
     "file": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf",
+    "page": 6,
+    "url": "/pdfpage/49%20DIELECTRICS%20LECTURE%20NOTES%20T24J1-min.pdf/6.png"
+   },
+   {
+    "n": 6,
+    "file": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf",
     "page": 7,
     "url": "/pdfpage/49%20DIELECTRICS%20LECTURE%20NOTES%20T24J1-min.pdf/7.png"
    },
    {
-    "n": 6,
+    "n": 7,
     "file": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf",
     "page": 9,
     "url": "/pdfpage/49%20DIELECTRICS%20LECTURE%20NOTES%20T24J1-min.pdf/9.png"
    },
    {
-    "n": 7,
+    "n": 8,
     "file": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf",
     "page": 12,
     "url": "/pdfpage/49%20DIELECTRICS%20LECTURE%20NOTES%20T24J1-min.pdf/12.png"
    },
    {
-    "n": 8,
+    "n": 9,
     "file": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf",
     "page": 13,
     "url": "/pdfpage/49%20DIELECTRICS%20LECTURE%20NOTES%20T24J1-min.pdf/13.png"
    },
    {
-    "n": 9,
+    "n": 10,
     "file": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf",
     "page": 14,
     "url": "/pdfpage/49%20DIELECTRICS%20LECTURE%20NOTES%20T24J1-min.pdf/14.png"
    },
    {
-    "n": 10,
+    "n": 11,
     "file": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf",
     "page": 15,
     "url": "/pdfpage/49%20DIELECTRICS%20LECTURE%20NOTES%20T24J1-min.pdf/15.png"
    },
    {
-    "n": 11,
+    "n": 12,
     "file": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf",
     "page": 22,
     "url": "/pdfpage/49%20DIELECTRICS%20LECTURE%20NOTES%20T24J1-min.pdf/22.png"
@@ -101,27 +107,27 @@
    {
     "tex": "\\vec\\nabla \\cdot \\vec P = -\\rho_b",
     "label": "Volume bound charge density from polarisation",
-    "source": 5
+    "source": 6
    },
    {
     "tex": "\\sigma_b = -\\sigma \\left(1 - \\frac{1}{K}\\right)",
     "label": "Bound charge at a metal–dielectric boundary (always holds there)",
-    "source": 5
+    "source": 6
    },
    {
     "tex": "C' = KC = \\frac{\\epsilon_0 K A}{d}",
     "label": "Parallel-plate capacitor completely filled with dielectric",
-    "source": 7
+    "source": 8
    },
    {
     "tex": "C_{eff} = \\frac{\\epsilon_0 A}{\\frac{t_1}{K_1} + \\frac{t_2}{K_2} + \\frac{t_3}{K_3}}",
     "label": "Slabs stacked parallel to the plates — series combination",
-    "source": 8
+    "source": 9
    },
    {
     "tex": "F = \\frac{1}{2} V^2 \\frac{dC}{dx}",
     "label": "Suction force pulling a dielectric slab into a capacitor",
-    "source": 11
+    "source": 12
    }
   ],
   "symbols": [
@@ -209,7 +215,11 @@
    },
    {
     "text": "Fully filling a parallel-plate capacitor multiplies capacitance by $K$: at the same plate charge the bound charge cuts the field to $E_0/K$, so the potential difference falls by $K$ and $C' = KC$.",
-    "source": 7
+    "source": 8
+   },
+   {
+    "text": "At a dielectric boundary the two components behave oppositely: the tangential field is continuous, $E_{1t}=E_{2t}$, while the normal field jumps so that $K_1E_{1N}=K_2E_{2N}$ when no free charge sits on the boundary. Field lines therefore bend (refract) on entering a dielectric.",
+    "source": 5
    }
   ],
   "core": [
@@ -259,6 +269,14 @@
      "field to $E_0/K$"
     ],
     "page": 12
+   },
+   {
+    "text": "At a dielectric boundary the two components behave oppositely: the tangential field is continuous, $E_{1t}=E_{2t}$, while the normal field jumps so that $K_1E_{1N}=K_2E_{2N}$ when no free charge sits on the boundary. Field lines therefore bend (refract) on entering a dielectric.",
+    "marks": [
+     "tangential field is continuous",
+     "normal field jumps"
+    ],
+    "page": 6
    }
   ],
   "callout": {
@@ -320,8 +338,8 @@
     "counts": {
      "core": 4,
      "formulas": 1,
-     "patterns": 0,
-     "remember": 1
+     "patterns": 1,
+     "remember": 4
     },
     "pyqCount": 0
    },
@@ -329,10 +347,10 @@
     "name": "Bound Charge and Gauss's Law in Dielectrics",
     "title": "Bound charge is bookkeeping — Gauss's law in a dielectric counts free charge only",
     "counts": {
-     "core": 8,
-     "formulas": 6,
+     "core": 11,
+     "formulas": 8,
      "patterns": 3,
-     "remember": 2
+     "remember": 4
     },
     "pyqCount": 46
    },
@@ -340,10 +358,10 @@
     "name": "Dielectric in a Parallel Plate Capacitor",
     "title": "Full fill multiplies C by K; partial fills are series or parallel — if you slice legally",
     "counts": {
-     "core": 6,
-     "formulas": 2,
-     "patterns": 2,
-     "remember": 1
+     "core": 8,
+     "formulas": 3,
+     "patterns": 3,
+     "remember": 4
     },
     "pyqCount": 46
    },
@@ -351,10 +369,10 @@
     "name": "Dielectrics in Spherical and Cylindrical Capacitors",
     "title": "Curved capacitors: a full fill just scales C by K, layers go in series",
     "counts": {
-     "core": 3,
+     "core": 5,
      "formulas": 0,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 46
    },
@@ -362,10 +380,10 @@
     "name": "Suction Force, Energy Density and Excess Pressure",
     "title": "Fringing fields pull dielectrics in — and squeeze liquid dielectrics",
     "counts": {
-     "core": 6,
-     "formulas": 1,
-     "patterns": 1,
-     "remember": 2
+     "core": 9,
+     "formulas": 3,
+     "patterns": 3,
+     "remember": 4
     },
     "pyqCount": 46
    }
@@ -476,9 +494,18 @@
     }
    ],
    "callout": null,
-   "patterns": [],
+   "patterns": [
+    {
+     "pattern": "A dielectric's polarisation weakens on heating, or alignment grows as the field is strengthened — polar or non-polar?",
+     "move": "Permanent dipoles are being aligned against random thermal motion: stronger field aligns more, higher temperature randomises more, so falling polarisation with temperature marks a polar dielectric.",
+     "page": 2
+    }
+   ],
    "remember": [
-    "The clean surface-only picture belongs to homogeneous dielectrics: in a non-homogeneous dielectric there may also be net bound charge in the volume."
+    "The clean surface-only picture belongs to homogeneous dielectrics: in a non-homogeneous dielectric there may also be net bound charge in the volume.",
+    "Permanent dipoles do not mean net polarisation: with no field their random directions cancel and the net dipole moment is zero.",
+    "Polarizability definitions differ between books by a multiplied constant (local field versus applied field) — check which definition a formula is using before comparing values.",
+    "Heating weakens a polar dielectric: stronger random thermal motion fights the field's alignment, so polarizability and susceptibility fall with temperature."
    ],
    "subject": "Physics",
    "topic": "Polarisation: Induced and Permanent Dipoles",
@@ -530,11 +557,17 @@
     {
      "n": 6,
      "file": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf",
+     "page": 8,
+     "url": "/pdfpage/49%20DIELECTRICS%20LECTURE%20NOTES%20T24J1-min.pdf/8.png"
+    },
+    {
+     "n": 7,
+     "file": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf",
      "page": 9,
      "url": "/pdfpage/49%20DIELECTRICS%20LECTURE%20NOTES%20T24J1-min.pdf/9.png"
     },
     {
-     "n": 7,
+     "n": 8,
      "file": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf",
      "page": 31,
      "url": "/pdfpage/49%20DIELECTRICS%20LECTURE%20NOTES%20T24J1-min.pdf/31.png"
@@ -570,6 +603,16 @@
      "tex": "\\sigma_b = -\\sigma \\left(1 - \\frac{1}{K}\\right)",
      "label": "Bound charge at a metal–dielectric boundary (always holds there)",
      "source": 5
+    },
+    {
+     "tex": "\\vec D = \\vec P + \\epsilon_0\\vec E",
+     "label": "Displacement vector",
+     "source": 7
+    },
+    {
+     "tex": "\\epsilon = K\\epsilon_0 = \\epsilon_0\\epsilon_r",
+     "label": "Permittivity of a medium; K is relative permittivity",
+     "source": 4
     }
    ],
    "symbols": [
@@ -604,6 +647,10 @@
     {
      "symbol": "\\sigma",
      "meaning": "free charge density on the metal"
+    },
+    {
+     "symbol": "D",
+     "meaning": "displacement vector"
     }
    ],
    "concepts": [
@@ -638,6 +685,18 @@
     {
      "text": "At a metal–dielectric boundary, if $\\sigma$ is the free charge density on the metal, the bound charge density on the dielectric is $\\sigma_b = -\\sigma(1 - 1/K)$ — this always holds at a metal–dielectric boundary. The local form of the charge-crossing argument is the differential relation $\\vec\\nabla \\cdot \\vec P = -\\rho_b$, which again shows that a uniformly polarised substance ($\\vec\\nabla\\cdot\\vec P = 0$) has no volume bound charge.",
      "source": 5
+    },
+    {
+     "text": "Permittivity of a medium is $\\epsilon=K\\epsilon_0$, and $K$ itself is the relative permittivity, also written $\\epsilon_r$ so that $\\epsilon=\\epsilon_0\\epsilon_r$. The word permittivity alone is sometimes used for the relative value $K$, so check whether a given number carries units or is the pure ratio.",
+     "source": 4
+    },
+    {
+     "text": "A permanent dipole moment can be frozen into certain substances by applying an external field while heating and then cooling them; such a substance is statically polarised and keeps its $\\vec P$ with no field present. Uniform static polarisation still means no volume bound charge — only $\\sigma_b=\\vec P\\cdot\\hat n$ on the surface.",
+     "source": 6
+    },
+    {
+     "text": "The displacement vector is $\\vec D=\\vec P+\\epsilon_0\\vec E$. In vacuum $\\vec P=0$ so $\\vec D=\\epsilon_0\\vec E$, while inside a dielectric $\\vec P=\\chi\\epsilon_0\\vec E$ gives $\\vec D=K\\epsilon_0\\vec E$; its circulation around a loop straddling a boundary comes only from the $\\vec P$ part, since $\\oint\\vec E\\cdot d\\vec l=0$.",
+     "source": 7
     }
    ],
    "core": [
@@ -717,6 +776,30 @@
       "$\\vec\\nabla \\cdot \\vec P = -\\rho_b$"
      ],
      "page": 7
+    },
+    {
+     "text": "Permittivity of a medium is $\\epsilon=K\\epsilon_0$, and $K$ itself is the relative permittivity, also written $\\epsilon_r$ so that $\\epsilon=\\epsilon_0\\epsilon_r$. The word permittivity alone is sometimes used for the relative value $K$, so check whether a given number carries units or is the pure ratio.",
+     "marks": [
+      "relative permittivity",
+      "pure ratio"
+     ],
+     "page": 6
+    },
+    {
+     "text": "A permanent dipole moment can be frozen into certain substances by applying an external field while heating and then cooling them; such a substance is statically polarised and keeps its $\\vec P$ with no field present. Uniform static polarisation still means no volume bound charge — only $\\sigma_b=\\vec P\\cdot\\hat n$ on the surface.",
+     "marks": [
+      "statically polarised",
+      "no volume bound charge"
+     ],
+     "page": 8
+    },
+    {
+     "text": "The displacement vector is $\\vec D=\\vec P+\\epsilon_0\\vec E$. In vacuum $\\vec P=0$ so $\\vec D=\\epsilon_0\\vec E$, while inside a dielectric $\\vec P=\\chi\\epsilon_0\\vec E$ gives $\\vec D=K\\epsilon_0\\vec E$; its circulation around a loop straddling a boundary comes only from the $\\vec P$ part, since $\\oint\\vec E\\cdot d\\vec l=0$.",
+     "marks": [
+      "displacement vector",
+      "circulation"
+     ],
+     "page": 9
     }
    ],
    "callout": null,
@@ -739,7 +822,9 @@
    ],
    "remember": [
     "A homogeneous dielectric has no volume bound charge — do not invent one; bound charge lives only on its surfaces.",
-    "At a metal–dielectric boundary $\\sigma_b = -\\sigma(1 - 1/K)$ always; and where a Gaussian surface passes through metal, that part of the integral is zero."
+    "At a metal–dielectric boundary $\\sigma_b = -\\sigma(1 - 1/K)$ always; and where a Gaussian surface passes through metal, that part of the integral is zero.",
+    "Inner and outer bound charges cancel: a charged conductor wrapped in homogeneous dielectric carries $-q(1-1/K)$ bound charge on the inner surface and exactly $+q(1-1/K)$ on the outer, whatever the shape.",
+    "Tangential $E$ is continuous but normal $E$ is not: $K_1E_{1N}=K_2E_{2N}$ holds only with no free charge on the boundary — do not apply it across a charged metal surface."
    ],
    "subject": "Physics",
    "topic": "Bound Charge and Gauss's Law in Dielectrics",
@@ -1064,6 +1149,12 @@
      "file": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf",
      "page": 18,
      "url": "/pdfpage/49%20DIELECTRICS%20LECTURE%20NOTES%20T24J1-min.pdf/18.png"
+    },
+    {
+     "n": 6,
+     "file": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf",
+     "page": 28,
+     "url": "/pdfpage/49%20DIELECTRICS%20LECTURE%20NOTES%20T24J1-min.pdf/28.png"
     }
    ],
    "formulas": [
@@ -1075,6 +1166,11 @@
     {
      "tex": "C_{eff} = \\frac{\\epsilon_0 A}{\\frac{t_1}{K_1} + \\frac{t_2}{K_2} + \\frac{t_3}{K_3}}",
      "label": "Slabs stacked parallel to the plates — series combination",
+     "source": 2
+    },
+    {
+     "tex": "C_{eff} = \\frac{\\epsilon_0 b}{d}\\left(K_1x_1+K_2x_2+K_3x_3\\right)",
+     "label": "Side-by-side slabs spanning the full gap — parallel combination",
      "source": 2
     }
    ],
@@ -1098,6 +1194,14 @@
     {
      "symbol": "t_i",
      "meaning": "thickness of slab i"
+    },
+    {
+     "symbol": "b",
+     "meaning": "inward depth of plates"
+    },
+    {
+     "symbol": "x_i",
+     "meaning": "width of slab i"
     }
    ],
    "concepts": [
@@ -1124,6 +1228,14 @@
     {
      "text": "If the electric field in a dielectric becomes sufficiently high, electrons start getting ripped off from their bonds and the dielectric starts behaving like a conductor due to the presence of free electrons. The field at which this phenomenon starts is called the dielectric breakdown strength, usually specified in volts per metre. In a cylindrical capacitor the field declines as $1/r$, so if breakdown happens it should happen at the innermost layers of the dielectrics — that layer sets the maximum allowable charge.",
      "source": 5
+    },
+    {
+     "text": "For plates of unequal or skew areas at small separation, only the directly facing overlap counts as the effective area, $C=\\epsilon_0A_{eff}/d$; fringing at the edges is real but is ignored at this level to avoid the mathematics.",
+     "source": 6
+    },
+    {
+     "text": "Whether the field falls on inserting a dielectric depends on what is held fixed: at fixed total charge the field becomes $E_0/K$, but with a battery connected the charge scales up by $C'/C$ and the field scales up by the same factor instead.",
+     "source": 2
     }
    ],
    "core": [
@@ -1189,6 +1301,22 @@
       "behaving like a conductor"
      ],
      "page": 18
+    },
+    {
+     "text": "For plates of unequal or skew areas at small separation, only the directly facing overlap counts as the effective area, $C=\\epsilon_0A_{eff}/d$; fringing at the edges is real but is ignored at this level to avoid the mathematics.",
+     "marks": [
+      "directly facing overlap",
+      "effective area"
+     ],
+     "page": 28
+    },
+    {
+     "text": "Whether the field falls on inserting a dielectric depends on what is held fixed: at fixed total charge the field becomes $E_0/K$, but with a battery connected the charge scales up by $C'/C$ and the field scales up by the same factor instead.",
+     "marks": [
+      "fixed total charge",
+      "battery connected"
+     ],
+     "page": 13
     }
    ],
    "callout": {
@@ -1208,10 +1336,18 @@
      "pattern": "A mixed two-dimensional dielectric arrangement must be reduced to a capacitor network",
      "move": "Draw vertical slicing planes from equipotential plate to equipotential plate to make parallel branches; never slice along an internal boundary that is not an equipotential.",
      "page": 14
+    },
+    {
+     "pattern": "Dielectric inserted into a capacitor that stays connected to a battery, field or charge asked",
+     "move": "Hold $V$ fixed, not $q$: charge and field scale by $C'/C$; only for an isolated capacitor does the field fall to $E_0/K$ at fixed charge.",
+     "page": 13
     }
    ],
    "remember": [
-    "Slicing along a non-equipotential dielectric boundary gives a wrong network — that cut is valid only if a metal plate already lies there."
+    "Slicing along a non-equipotential dielectric boundary gives a wrong network — that cut is valid only if a metal plate already lies there.",
+    "Stacking order does not matter for capacitance — even slicing slabs vertically and shuffling the pieces leaves $C_{eff}$ unchanged; what matters is each slab's thickness over its $K$ (series) or width times its $K$ (parallel).",
+    "Breakdown starts where the field is strongest, not where $K$ is smallest: in a cylindrical capacitor $E\\propto1/r$, so the innermost dielectric layer sets the maximum charge.",
+    "An air or vacuum gap is just another slab with $K=1$ in the series formula — never drop it, it often dominates $\\sum t_i/K_i$."
    ],
    "subject": "Physics",
    "topic": "Dielectric in a Parallel Plate Capacitor",
@@ -1518,6 +1654,12 @@
      "file": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf",
      "page": 15,
      "url": "/pdfpage/49%20DIELECTRICS%20LECTURE%20NOTES%20T24J1-min.pdf/15.png"
+    },
+    {
+     "n": 3,
+     "file": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf",
+     "page": 19,
+     "url": "/pdfpage/49%20DIELECTRICS%20LECTURE%20NOTES%20T24J1-min.pdf/19.png"
     }
    ],
    "formulas": [],
@@ -1534,6 +1676,14 @@
     {
      "text": "For a charge at the centre of a dielectric ball, Gauss's law for dielectrics gives the field inside the ball and ordinary Gauss's law gives it outside; there is a sudden jump in the field just after crossing the dielectric–vacuum boundary at $r = R$. The potential, obtained by integrating the field, is continuous at $R$ but shows a sudden change in slope there, because of the abrupt change in $E$.",
      "source": 1
+    },
+    {
+     "text": "When only part of a spherical capacitor is filled — for example one hemisphere of dielectric — the two halves carry unequal charge in the ratio of their capacitances, because they sit at the same potential difference like a parallel combination.",
+     "source": 3
+    },
+    {
+     "text": "An isolated charged sphere partly coated with dielectric is a series pair: visualise a metallic shell just outside the dielectric boundary, with the outer conductor at infinity, then combine the coated layer and the remaining vacuum shell in series.",
+     "source": 2
     }
    ],
    "core": [
@@ -1560,6 +1710,22 @@
       "change in slope"
      ],
      "page": 10
+    },
+    {
+     "text": "When only part of a spherical capacitor is filled — for example one hemisphere of dielectric — the two halves carry unequal charge in the ratio of their capacitances, because they sit at the same potential difference like a parallel combination.",
+     "marks": [
+      "unequal charge",
+      "same potential difference"
+     ],
+     "page": 19
+    },
+    {
+     "text": "An isolated charged sphere partly coated with dielectric is a series pair: visualise a metallic shell just outside the dielectric boundary, with the outer conductor at infinity, then combine the coated layer and the remaining vacuum shell in series.",
+     "marks": [
+      "metallic shell",
+      "at infinity"
+     ],
+     "page": 15
     }
    ],
    "callout": null,
@@ -1568,10 +1734,17 @@
      "pattern": "Concentric spherical or cylindrical shells with one or more dielectric layers",
      "move": "Imagine a thin metallic shell at each dielectric interface — it changes neither $Q$ nor $V$ — and combine the layer capacitors in series; a completely filled shell simply scales $C$ by $K$.",
      "page": 15
+    },
+    {
+     "pattern": "Isolated sphere with a dielectric coating, capacitance or potential asked",
+     "move": "Put an imaginary metal shell at the dielectric surface and the second plate at infinity; the dielectric layer and outer vacuum layer are series capacitors.",
+     "page": 15
     }
    ],
    "remember": [
-    "A completely filled shell capacitor simply scales by $K$ — do not redo the field integral; only layered or partial fills need the series-layer treatment."
+    "A completely filled shell capacitor simply scales by $K$ — do not redo the field integral; only layered or partial fills need the series-layer treatment.",
+    "At a dielectric–vacuum boundary $E$ jumps suddenly but $V$ does not: potential is continuous there, only its slope changes because slope is $-E$.",
+    "Part-filled curved capacitors split by potential, not by area alone: halves at the same $V$ share charge in the ratio of their capacitances."
    ],
    "subject": "Physics",
    "topic": "Dielectrics in Spherical and Cylindrical Capacitors",
@@ -1888,8 +2061,32 @@
     {
      "n": 4,
      "file": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf",
+     "page": 23,
+     "url": "/pdfpage/49%20DIELECTRICS%20LECTURE%20NOTES%20T24J1-min.pdf/23.png"
+    },
+    {
+     "n": 5,
+     "file": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf",
+     "page": 24,
+     "url": "/pdfpage/49%20DIELECTRICS%20LECTURE%20NOTES%20T24J1-min.pdf/24.png"
+    },
+    {
+     "n": 6,
+     "file": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf",
+     "page": 25,
+     "url": "/pdfpage/49%20DIELECTRICS%20LECTURE%20NOTES%20T24J1-min.pdf/25.png"
+    },
+    {
+     "n": 7,
+     "file": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf",
      "page": 26,
      "url": "/pdfpage/49%20DIELECTRICS%20LECTURE%20NOTES%20T24J1-min.pdf/26.png"
+    },
+    {
+     "n": 8,
+     "file": "49 DIELECTRICS LECTURE NOTES T24J1-min.pdf",
+     "page": 27,
+     "url": "/pdfpage/49%20DIELECTRICS%20LECTURE%20NOTES%20T24J1-min.pdf/27.png"
     }
    ],
    "formulas": [
@@ -1897,6 +2094,16 @@
      "tex": "F = \\frac{1}{2} V^2 \\frac{dC}{dx}",
      "label": "Suction force pulling a dielectric slab into a capacitor",
      "source": 3
+    },
+    {
+     "tex": "u = \\frac{1}{2}K\\epsilon_0E^2",
+     "label": "Energy density in a dielectric",
+     "source": 1
+    },
+    {
+     "tex": "\\tau = \\frac{1}{2}V^2\\frac{dC}{d\\theta}",
+     "label": "Torque pulling a dielectric into the plate region",
+     "source": 5
     }
    ],
    "symbols": [
@@ -1907,6 +2114,22 @@
     {
      "symbol": "x",
      "meaning": "depth of insertion"
+    },
+    {
+     "symbol": "u",
+     "meaning": "energy per unit volume"
+    },
+    {
+     "symbol": "E",
+     "meaning": "field in dielectric"
+    },
+    {
+     "symbol": "\\tau",
+     "meaning": "torque"
+    },
+    {
+     "symbol": "\\theta",
+     "meaning": "angle outside plate region"
     }
    ],
    "concepts": [
@@ -1928,11 +2151,23 @@
     },
     {
      "text": "Where a liquid dielectric meets a metal plate there is always an excess hydrostatic pressure — the pressure over and above the pressure at the same level in the region outside the capacitor — of $\\frac{\\sigma^2}{2\\epsilon_0}(1 - 1/K)$. Because of it, the net force between the plates of a liquid-filled capacitor is reduced by a factor of $K$ compared with the pure electrostatic attraction: the electrostatic force is partly cancelled by the pressure force.",
-     "source": 4
+     "source": 7
     },
     {
      "text": "In the case of solid dielectric slabs, the same effect appears as electrostriction: the slab gets compressed in the direction parallel to the capacitor plates and stretched in the direction perpendicular to the plates if there is clearance; otherwise the normal reaction increases if there is no clearance.",
-     "source": 4
+     "source": 7
+    },
+    {
+     "text": "The suction idea also gives a torque: for a dielectric that rotates into the plate region, $\\tau=\\frac12V^2\\,dC/d\\theta$, found by the same work–energy argument with angle in place of inserted depth.",
+     "source": 5
+    },
+    {
+     "text": "The field does not really jump abruptly at a metal–dielectric boundary; it falls gradually across a layer a few molecules thick. A dipole in that gradient layer is pulled harder on the side nearer the plate, and that push is the microscopic origin of the excess hydrostatic pressure.",
+     "source": 6
+    },
+    {
+     "text": "A liquid dielectric rises between vertical plates until its weight is balanced by pressure forces alone — the net electrostatic force on the neutral liquid portion is zero, so the rise is fixed by the excess pressure, not by a direct pull on the liquid's net charge.",
+     "source": 8
     }
    ],
    "core": [
@@ -1996,6 +2231,30 @@
       "electrostriction"
      ],
      "page": 26
+    },
+    {
+     "text": "The suction idea also gives a torque: for a dielectric that rotates into the plate region, $\\tau=\\frac12V^2\\,dC/d\\theta$, found by the same work–energy argument with angle in place of inserted depth.",
+     "marks": [
+      "torque",
+      "work–energy argument"
+     ],
+     "page": 24
+    },
+    {
+     "text": "The field does not really jump abruptly at a metal–dielectric boundary; it falls gradually across a layer a few molecules thick. A dipole in that gradient layer is pulled harder on the side nearer the plate, and that push is the microscopic origin of the excess hydrostatic pressure.",
+     "marks": [
+      "falls gradually",
+      "excess hydrostatic pressure"
+     ],
+     "page": 25
+    },
+    {
+     "text": "A liquid dielectric rises between vertical plates until its weight is balanced by pressure forces alone — the net electrostatic force on the neutral liquid portion is zero, so the rise is fixed by the excess pressure, not by a direct pull on the liquid's net charge.",
+     "marks": [
+      "weight is balanced by pressure forces",
+      "net electrostatic force"
+     ],
+     "page": 27
     }
    ],
    "callout": null,
@@ -2004,11 +2263,23 @@
      "pattern": "A dielectric slab partly inserted, pulled between two capacitors, or asked to balance or oscillate",
      "move": "Write $C(x)$ for the inserted depth as a parallel combination, then use the energy route $F = \\frac{1}{2}V^2\\,dC/dx$; balance the two pulling forces for equilibrium.",
      "page": 22
+    },
+    {
+     "pattern": "Liquid dielectric rising between charged vertical plates, height asked",
+     "move": "Balance weight of the raised liquid against pressure forces using excess pressure $\\frac{\\sigma^2}{2\\epsilon_0}(1-1/K)$; do not assume equal pressure at the same level inside and outside.",
+     "page": 27
+    },
+    {
+     "pattern": "Slab pulled between two capacitors, or oscillating after a small shift",
+     "move": "Write $C(x)$ as a parallel pair, get $F=\\frac12V^2dC/dx$ for each side and equate for equilibrium; check whether $F$ is truly proportional to displacement before calling the motion simple harmonic — for the single charged capacitor it is nearly constant for small shifts, so it is not SHM.",
+     "page": 23
     }
    ],
    "remember": [
     "Battery connected means $V$ stays constant, battery removed means $q$ stays constant — the suction-force result is the same, but the energy bookkeeping is not.",
-    "Pressure at the same level inside and outside a charged liquid-dielectric capacitor is not equal: there is always an excess pressure $\\frac{\\sigma^2}{2\\epsilon_0}(1 - 1/K)$ inside."
+    "Pressure at the same level inside and outside a charged liquid-dielectric capacitor is not equal: there is always an excess pressure $\\frac{\\sigma^2}{2\\epsilon_0}(1 - 1/K)$ inside.",
+    "A partly inserted slab on an isolated charged capacitor does not automatically oscillate in SHM: the restoring force is nearly constant for small displacements, not proportional to displacement.",
+    "Electrostatic plate attraction is unchanged by a liquid dielectric, but the net force falls by $K$ because excess pressure pushes back — quoting only the electrostatic force overstates the pull."
    ],
    "subject": "Physics",
    "topic": "Suction Force, Energy Density and Excess Pressure",

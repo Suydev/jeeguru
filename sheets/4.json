@@ -139,6 +139,10 @@
    {
     "text": "A definite integral is a sum of infinitesimal parts. For lengths, areas and volumes, write one small element ($dl$, $dA$ or $dV$) and integrate it over the whole figure.",
     "source": 8
+   },
+   {
+    "text": "Definite-integral properties are area bookkeeping: zero width gives zero, constant multiples and sums pass through the integral sign, and adjoining intervals add — all read off the signed-area picture.",
+    "source": 3
    }
   ],
   "core": [
@@ -196,6 +200,14 @@
      "one small element"
     ],
     "page": 11
+   },
+   {
+    "text": "Definite-integral properties are area bookkeeping: zero width gives zero, constant multiples and sums pass through the integral sign, and adjoining intervals add — all read off the signed-area picture.",
+    "marks": [
+     "area bookkeeping",
+     "adjoining intervals add"
+    ],
+    "page": 6
    }
   ],
   "callout": {
@@ -257,9 +269,9 @@
     "title": "Integration is differentiation read backwards — and it is never unique",
     "counts": {
      "core": 5,
-     "formulas": 4,
-     "patterns": 0,
-     "remember": 2
+     "formulas": 7,
+     "patterns": 1,
+     "remember": 3
     },
     "pyqCount": 0
    },
@@ -269,8 +281,8 @@
     "counts": {
      "core": 4,
      "formulas": 0,
-     "patterns": 0,
-     "remember": 1
+     "patterns": 1,
+     "remember": 3
     },
     "pyqCount": 0
    },
@@ -279,9 +291,9 @@
     "title": "F(b) − F(a): an antiderivative evaluated, and a signed area",
     "counts": {
      "core": 5,
-     "formulas": 2,
-     "patterns": 0,
-     "remember": 1
+     "formulas": 3,
+     "patterns": 1,
+     "remember": 3
     },
     "pyqCount": 314
    },
@@ -292,7 +304,7 @@
      "core": 5,
      "formulas": 1,
      "patterns": 4,
-     "remember": 1
+     "remember": 3
     },
     "pyqCount": 0
    },
@@ -303,7 +315,7 @@
      "core": 2,
      "formulas": 1,
      "patterns": 1,
-     "remember": 1
+     "remember": 3
     },
     "pyqCount": 314
    },
@@ -313,8 +325,8 @@
     "counts": {
      "core": 5,
      "formulas": 1,
-     "patterns": 0,
-     "remember": 1
+     "patterns": 1,
+     "remember": 3
     },
     "pyqCount": 0
    },
@@ -323,9 +335,9 @@
     "title": "By parts undoes the product rule; the integrating factor makes a perfect differential",
     "counts": {
      "core": 4,
-     "formulas": 1,
-     "patterns": 1,
-     "remember": 2
+     "formulas": 2,
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 0
    }
@@ -371,6 +383,21 @@
      "tex": "\\int f(ax+b)\\,dx = \\frac{1}{a}\\int f(X)\\,dX, \\quad X = ax+b",
      "label": "Linear-argument rule",
      "source": 2
+    },
+    {
+     "tex": "\\int\\sin kx\\,dx=-\\frac{1}{k}\\cos kx+C,\\quad \\int\\cos kx\\,dx=\\frac{1}{k}\\sin kx+C",
+     "label": "Integrals of sine and cosine with linear argument",
+     "source": 2
+    },
+    {
+     "tex": "\\int\\sec^2 kx\\,dx=\\frac{1}{k}\\tan kx+C,\\quad \\int\\csc^2 kx\\,dx=-\\frac{1}{k}\\cot kx+C",
+     "label": "Integrals of sec squared and csc squared",
+     "source": 2
+    },
+    {
+     "tex": "\\int\\frac{dx}{\\sqrt{1-k^2x^2}}=\\frac{1}{k}\\sin^{-1}kx+C,\\quad \\int\\frac{dx}{1+k^2x^2}=\\frac{1}{k}\\tan^{-1}kx+C",
+     "label": "Inverse-trigonometric antiderivatives",
+     "source": 2
     }
    ],
    "symbols": [],
@@ -380,7 +407,7 @@
      "source": 1
     },
     {
-     "text": "If an initial condition is supplied, the constant stops being arbitrary: for the antiderivative of $3x^2$-type functions the notes substitute the given point, solve for $C$, and report the one particular antiderivative that satisfies the condition. General antiderivative first, constant from the condition second.",
+     "text": "If an initial condition is supplied, the constant stops being arbitrary: for the antiderivative of $3x^2$-type functions substitute the given point, solve for $C$, and report the one particular antiderivative that satisfies the condition. General antiderivative first, constant from the condition second.",
      "source": 1
     },
     {
@@ -406,7 +433,7 @@
      "page": 1
     },
     {
-     "text": "If an initial condition is supplied, the constant stops being arbitrary: for the antiderivative of $3x^2$-type functions the notes substitute the given point, solve for $C$, and report the one particular antiderivative that satisfies the condition. General antiderivative first, constant from the condition second.",
+     "text": "If an initial condition is supplied, the constant stops being arbitrary: for the antiderivative of $3x^2$-type functions substitute the given point, solve for $C$, and report the one particular antiderivative that satisfies the condition. General antiderivative first, constant from the condition second.",
      "marks": [
       "the constant stops being arbitrary",
       "solve for $C$"
@@ -446,10 +473,17 @@
      "Power rule hole: $n = -1$ gives $\\ln|x| + C$, not a power."
     ]
    },
-   "patterns": [],
+   "patterns": [
+    {
+     "pattern": "Antiderivative of a linear-argument function, e.g. $(3x+4)^2$, $\\sin(3x+4)$, $1/(3x+4)$",
+     "move": "Integrate as if the bracket were one variable, then divide by the inner coefficient $3$: $(3x+4)^3/9+C$, $-\\cos(3x+4)/3+C$, $\\ln|3x+4|/3+C$.",
+     "page": 2
+    }
+   ],
    "remember": [
     "The antiderivative is never unique: $x^2$, $x^2 + 1$ and $x^2 + 2$ all differentiate to $2x$ — never drop the $+C$.",
-    "The power rule fails at $n = -1$: $\\int \\frac{1}{x}\\,dx = \\ln|x| + C$, not a power."
+    "The power rule fails at $n = -1$: $\\int \\frac{1}{x}\\,dx = \\ln|x| + C$, not a power.",
+    "Check any antiderivative by differentiating it back: the $1/a$ factor for a linear argument is exactly what makes the check return the original integrand."
    ],
    "subject": "Physics",
    "topic": "Antiderivatives and the Standard Table",
@@ -503,7 +537,7 @@
      "source": 2
     },
     {
-     "text": "The notes solve initial-value problems in chains: integrate once to get velocity from acceleration, use the first initial condition, integrate again to get position, and use the second. Each integration earns one constant and each initial condition spends one — the counts must match before the problem is finished.",
+     "text": "Initial-value problems are solved in chains: integrate once to get velocity from acceleration, use the first initial condition, integrate again to get position, and use the second. Each integration earns one constant and each initial condition spends one — the counts must match before the problem is finished.",
      "source": 3
     }
    ],
@@ -541,7 +575,7 @@
      "page": 4
     },
     {
-     "text": "The notes solve initial-value problems in chains: integrate once to get velocity from acceleration, use the first initial condition, integrate again to get position, and use the second. Each integration earns one constant and each initial condition spends one — the counts must match before the problem is finished.",
+     "text": "Initial-value problems are solved in chains: integrate once to get velocity from acceleration, use the first initial condition, integrate again to get position, and use the second. Each integration earns one constant and each initial condition spends one — the counts must match before the problem is finished.",
      "marks": [
       "Each integration earns one constant",
       "each initial condition spends one"
@@ -557,9 +591,17 @@
      "Initial condition given? Substitute it and fix $C$ — the answer is a particular solution."
     ]
    },
-   "patterns": [],
+   "patterns": [
+    {
+     "pattern": "Initial-value problem needing two integrations, e.g. acceleration given with position and velocity at $t=0$",
+     "move": "Integrate once for velocity and spend the first initial condition, integrate again for position and spend the second — one constant per integration, one condition per constant.",
+     "page": 5
+    }
+   ],
    "remember": [
-    "Integrating both sides of a separated equation produces one arbitrary constant in total — merge the two sides' constants immediately."
+    "Integrating both sides of a separated equation produces one arbitrary constant in total — merge the two sides' constants immediately.",
+    "The order of a differential equation is its highest derivative, not the highest power: $y''$ present means second order even if every term is to the first power.",
+    "Separating variables divides by $g(y)$; any constant value with $g(y)=0$ is a solution that the division throws away — check for it before separating."
    ],
    "subject": "Physics",
    "topic": "Differential Equations: Separable Equations and Initial-Value Problems",
@@ -607,6 +649,11 @@
      "tex": "\\langle f(x) \\rangle = \\frac{1}{b-a}\\int_a^b f(x)\\,dx",
      "label": "Average value of a continuous function on [a, b]",
      "source": 2
+    },
+    {
+     "tex": "\\int_a^a f(x)\\,dx=0,\\quad \\int_a^b kf(x)\\,dx=k\\int_a^b f(x)\\,dx,\\quad \\int_a^b[f(x)+g(x)]\\,dx=\\int_a^b f(x)\\,dx+\\int_a^b g(x)\\,dx",
+     "label": "Zero width, constant multiple and sum properties",
+     "source": 1
     }
    ],
    "symbols": [],
@@ -620,7 +667,7 @@
      "source": 1
     },
     {
-     "text": "Definite integral is signed area: for $f(x) = x^2 - 4$ on $[-2, 2]$ it is $-32/3$, while the actual area has magnitude $32/3$. The notes make the point with a function and its mirror image across the $x$-axis: the two definite integrals differ in sign, the two areas are equal — if a question asks for area, take the magnitude piece by piece.",
+     "text": "Definite integral is signed area: for $f(x) = x^2 - 4$ on $[-2, 2]$ it is $-32/3$, while the actual area has magnitude $32/3$. The point is made with a function and its mirror image across the $x$-axis: the two definite integrals differ in sign, the two areas are equal — if a question asks for area, take the magnitude piece by piece.",
      "source": 3
     },
     {
@@ -628,7 +675,7 @@
      "source": 2
     },
     {
-     "text": "Bounds come from comparing integrands: if one function stays below another on the whole interval, its integral stays below too — the notes use exactly this to show a definite integral's value is less than or equal to a simpler bound, without evaluating the integral itself.",
+     "text": "Bounds come from comparing integrands: if one function stays below another on the whole interval, its integral stays below too — exactly this shows a definite integral's value is less than or equal to a simpler bound, without evaluating the integral itself.",
      "source": 2
     }
    ],
@@ -658,7 +705,7 @@
      "page": 6
     },
     {
-     "text": "Definite integral is signed area: for $f(x) = x^2 - 4$ on $[-2, 2]$ it is $-32/3$, while the actual area has magnitude $32/3$. The notes make the point with a function and its mirror image across the $x$-axis: the two definite integrals differ in sign, the two areas are equal — if a question asks for area, take the magnitude piece by piece.",
+     "text": "Definite integral is signed area: for $f(x) = x^2 - 4$ on $[-2, 2]$ it is $-32/3$, while the actual area has magnitude $32/3$. The point is made with a function and its mirror image across the $x$-axis: the two definite integrals differ in sign, the two areas are equal — if a question asks for area, take the magnitude piece by piece.",
      "marks": [
       "the two definite integrals differ in sign",
       "take the magnitude piece by piece"
@@ -682,7 +729,7 @@
      ]
     },
     {
-     "text": "Bounds come from comparing integrands: if one function stays below another on the whole interval, its integral stays below too — the notes use exactly this to show a definite integral's value is less than or equal to a simpler bound, without evaluating the integral itself.",
+     "text": "Bounds come from comparing integrands: if one function stays below another on the whole interval, its integral stays below too — exactly this shows a definite integral's value is less than or equal to a simpler bound, without evaluating the integral itself.",
      "marks": [
       "comparing integrands",
       "without evaluating the integral itself"
@@ -698,9 +745,17 @@
      "Average value = (1/(b−a)) × the integral — the equal-area rectangle's height."
     ]
    },
-   "patterns": [],
+   "patterns": [
+    {
+     "pattern": "Show a definite integral is below a simpler bound without evaluating it",
+     "move": "Compare integrands on the whole interval: if $f(x)\\le g(x)$ everywhere on $[a,b]$, then $\\int_a^b f\\le\\int_a^b g$ — bound first, never integrate the harder side.",
+     "page": 7
+    }
+   ],
    "remember": [
-    "Definite integral is signed area: for $f(x) = x^2 - 4$ on $[-2, 2]$ it is $-32/3$, while the actual area has magnitude $32/3$."
+    "Definite integral is signed area: for $f(x) = x^2 - 4$ on $[-2, 2]$ it is $-32/3$, while the actual area has magnitude $32/3$.",
+    "Equal limits give zero, $\\int_a^a f(x)\\,dx=0$, however large $f$ is — there is no width, so there is no area.",
+    "Average value divides by $(b-a)$, the signed width; swapping the limits flips the sign of both the integral and the width, leaving the average unchanged."
    ],
    "subject": "Physics",
    "topic": "The Definite Integral and Its Properties",
@@ -2633,7 +2688,7 @@
    "symbols": [],
    "concepts": [
     {
-     "text": "Substitution turns an unrecognisable integral into a standard one: spot a block whose derivative is also present, put $u$ equal to that block, and rewrite everything in $u$. In the notes' first example, $3x^2 + 1$ is recognised as the derivative of $x^3 + x$, the substitution $u = x^3 + x$ collapses the integral to $\\int u\\,du$.",
+     "text": "Substitution turns an unrecognisable integral into a standard one: spot a block whose derivative is also present, put $u$ equal to that block, and rewrite everything in $u$. In the first example, $3x^2 + 1$ is recognised as the derivative of $x^3 + x$, the substitution $u = x^3 + x$ collapses the integral to $\\int u\\,du$.",
      "source": 1
     },
     {
@@ -2649,13 +2704,13 @@
      "source": 2
     },
     {
-     "text": "In a definite integral, changing the variable means changing the limits as well: substitute $u = g(x)$ and change the limits to $g(a)$ and $g(b)$ — do not substitute back. The notes evaluate $\\int_{-1}^{1} 3x^2\\sqrt{x^3+1}\\,dx$ entirely in $u$, limits converted at the moment of substitution.",
+     "text": "In a definite integral, changing the variable means changing the limits as well: substitute $u = g(x)$ and change the limits to $g(a)$ and $g(b)$ — do not substitute back. Evaluate $\\int_{-1}^{1} 3x^2\\sqrt{x^3+1}\\,dx$ entirely in $u$, limits converted at the moment of substitution.",
      "source": 3
     }
    ],
    "core": [
     {
-     "text": "Substitution turns an unrecognisable integral into a standard one: spot a block whose derivative is also present, put $u$ equal to that block, and rewrite everything in $u$. In the notes' first example, $3x^2 + 1$ is recognised as the derivative of $x^3 + x$, the substitution $u = x^3 + x$ collapses the integral to $\\int u\\,du$.",
+     "text": "Substitution turns an unrecognisable integral into a standard one: spot a block whose derivative is also present, put $u$ equal to that block, and rewrite everything in $u$. In the first example, $3x^2 + 1$ is recognised as the derivative of $x^3 + x$, the substitution $u = x^3 + x$ collapses the integral to $\\int u\\,du$.",
      "marks": [
       "spot a block whose derivative is also present",
       "collapses the integral to $\\int u\\,du$"
@@ -2695,7 +2750,7 @@
      "page": 9
     },
     {
-     "text": "In a definite integral, changing the variable means changing the limits as well: substitute $u = g(x)$ and change the limits to $g(a)$ and $g(b)$ — do not substitute back. The notes evaluate $\\int_{-1}^{1} 3x^2\\sqrt{x^3+1}\\,dx$ entirely in $u$, limits converted at the moment of substitution.",
+     "text": "In a definite integral, changing the variable means changing the limits as well: substitute $u = g(x)$ and change the limits to $g(a)$ and $g(b)$ — do not substitute back. Evaluate $\\int_{-1}^{1} 3x^2\\sqrt{x^3+1}\\,dx$ entirely in $u$, limits converted at the moment of substitution.",
      "marks": [
       "changing the limits as well",
       "do not substitute back"
@@ -2742,7 +2797,9 @@
     }
    ],
    "remember": [
-    "In a definite integral, changing the variable means changing the limits as well."
+    "In a definite integral, changing the variable means changing the limits as well.",
+    "Indefinite substitution must end by substituting back into $x$ (with $+C$); definite substitution must not — there the limits were already converted. Mixing the two endings is the classic error.",
+    "A constant factor can be supplied or divided out, but a missing variable factor cannot: if the derivative of the block is absent up to more than a constant, substitution is the wrong tool."
    ],
    "subject": "Physics",
    "topic": "Integration by Substitution",
@@ -2788,7 +2845,7 @@
      "source": 1
     },
     {
-     "text": "The notes' worked case is an even polynomial integrated from $-2$ to $2$: check $f(-x) = f(x)$, halve the work by doubling the integral from $0$ to $2$. Mixed functions should first be split into even and odd parts, the odd part discarded over a symmetric interval and the even part doubled.",
+     "text": "The worked case is an even polynomial integrated from $-2$ to $2$: check $f(-x) = f(x)$, halve the work by doubling the integral from $0$ to $2$. Mixed functions should first be split into even and odd parts, the odd part discarded over a symmetric interval and the even part doubled.",
      "source": 2
     }
    ],
@@ -2802,7 +2859,7 @@
      "page": 10
     },
     {
-     "text": "The notes' worked case is an even polynomial integrated from $-2$ to $2$: check $f(-x) = f(x)$, halve the work by doubling the integral from $0$ to $2$. Mixed functions should first be split into even and odd parts, the odd part discarded over a symmetric interval and the even part doubled.",
+     "text": "The worked case is an even polynomial integrated from $-2$ to $2$: check $f(-x) = f(x)$, halve the work by doubling the integral from $0$ to $2$. Mixed functions should first be split into even and odd parts, the odd part discarded over a symmetric interval and the even part doubled.",
      "marks": [
       "split into even and odd parts",
       "the even part doubled"
@@ -2826,7 +2883,9 @@
     }
    ],
    "remember": [
-    "The shortcut needs both conditions: a symmetric interval AND a purely even or purely odd integrand."
+    "The shortcut needs both conditions: a symmetric interval AND a purely even or purely odd integrand.",
+    "Symmetric means symmetric about $0$, i.e. limits $-a$ to $a$; limits like $-1$ to $3$ do not qualify however even the integrand is.",
+    "Check the whole integrand for evenness, not term by term from memory: one odd term makes the function neither even nor odd until it is split."
    ],
    "subject": "Physics",
    "topic": "Definite Integrals over Symmetric Intervals",
@@ -4787,7 +4846,7 @@
      "source": 4
     },
     {
-     "text": "Arc length comes from Pythagoras on one infinitesimal piece: $dl = \\sqrt{dx^2 + dy^2}$, so $l = \\int_a^b \\sqrt{1 + (y')^2}\\,dx$. The notes apply it to a cubic-type curve between two points, where the expression under the root becomes a perfect square and the integral collapses.",
+     "text": "Arc length comes from Pythagoras on one infinitesimal piece: $dl = \\sqrt{dx^2 + dy^2}$, so $l = \\int_a^b \\sqrt{1 + (y')^2}\\,dx$. It is applied to a cubic-type curve between two points, where the expression under the root becomes a perfect square and the integral collapses.",
      "source": 5
     }
    ],
@@ -4825,7 +4884,7 @@
      "page": 14
     },
     {
-     "text": "Arc length comes from Pythagoras on one infinitesimal piece: $dl = \\sqrt{dx^2 + dy^2}$, so $l = \\int_a^b \\sqrt{1 + (y')^2}\\,dx$. The notes apply it to a cubic-type curve between two points, where the expression under the root becomes a perfect square and the integral collapses.",
+     "text": "Arc length comes from Pythagoras on one infinitesimal piece: $dl = \\sqrt{dx^2 + dy^2}$, so $l = \\int_a^b \\sqrt{1 + (y')^2}\\,dx$. It is applied to a cubic-type curve between two points, where the expression under the root becomes a perfect square and the integral collapses.",
      "marks": [
       "Pythagoras on one infinitesimal piece",
       "becomes a perfect square"
@@ -4849,9 +4908,17 @@
      "3. Integrate. If the element's size needed similar triangles, do that geometry first."
     ]
    },
-   "patterns": [],
+   "patterns": [
+    {
+     "pattern": "Volume or surface area of a sphere, cone or similar solid from one small element",
+     "move": "Choose the element the figure hands you — discs $\\pi(R^2-y^2)\\,dy$ or shells $4\\pi r^2\\,dr$ for the sphere, discs fixed by similar triangles for the cone — write its size exactly, set limits covering the solid once, then integrate.",
+     "page": 13
+    }
+   ],
    "remember": [
-    "An element written approximately (a sector treated as a triangle) is exact only in the limit — that is precisely what the integral takes."
+    "An element written approximately (a sector treated as a triangle) is exact only in the limit — that is precisely what the integral takes.",
+    "The element's limits must tile the figure exactly once: discs from $-R$ to $R$ for a sphere, not $0$ to $R$ doubled by habit — check coverage before integrating.",
+    "Units check the element: $dl$ is a length, $dA$ an area, $dV$ a volume. An element with the wrong power of length cannot integrate to the wanted quantity."
    ],
    "subject": "Physics",
    "topic": "Applications: Lengths, Areas and Volumes from One Small Element",
@@ -4894,6 +4961,11 @@
      "tex": "\\int uv\\,dx = u\\int v\\,dx - \\int \\left(u' \\int v\\,dx\\right)dx",
      "label": "Integration by parts",
      "source": 1
+    },
+    {
+     "tex": "y\\cdot IF=\\int q(x)\\cdot IF\\,dx+C,\\quad IF=e^{\\int p(x)\\,dx}",
+     "label": "General solution of a first-order linear equation",
+     "source": 3
     }
    ],
    "symbols": [],
@@ -4903,7 +4975,7 @@
      "source": 1
     },
     {
-     "text": "Some integrals need by parts twice: for $\\int t e^t dt$-type products the notes apply it repeatedly until the algebraic factor is differentiated away. For $\\int e^x \\sin x\\,dx$ the original integral comes back: apply by parts twice, call the original integral $I$, and solve the equation for $I$ — the returning integral is the solution mechanism, not a failure.",
+     "text": "Some integrals need by parts twice: for $\\int t e^t dt$-type products apply it repeatedly until the algebraic factor is differentiated away. For $\\int e^x \\sin x\\,dx$ the original integral comes back: apply by parts twice, call the original integral $I$, and solve the equation for $I$ — the returning integral is the solution mechanism, not a failure.",
      "source": 1
     },
     {
@@ -4911,7 +4983,7 @@
      "source": 2
     },
     {
-     "text": "For a linear differential equation, first divide through so the coefficient of $y'$ is 1 before reading off $p(x)$ for the integrating factor. The notes' closing examples run the full routine — divide, read $p(x)$, build the factor, multiply, integrate, and where an initial condition is given, fix the constant — ending in the general form $y \\cdot IF = \\int q(x) \\cdot IF\\,dx$.",
+     "text": "For a linear differential equation, first divide through so the coefficient of $y'$ is 1 before reading off $p(x)$ for the integrating factor. The closing examples run the full routine — divide, read $p(x)$, build the factor, multiply, integrate, and where an initial condition is given, fix the constant — ending in the general form $y \\cdot IF = \\int q(x) \\cdot IF\\,dx$.",
      "source": 3
     }
    ],
@@ -4925,7 +4997,7 @@
      "page": 16
     },
     {
-     "text": "Some integrals need by parts twice: for $\\int t e^t dt$-type products the notes apply it repeatedly until the algebraic factor is differentiated away. For $\\int e^x \\sin x\\,dx$ the original integral comes back: apply by parts twice, call the original integral $I$, and solve the equation for $I$ — the returning integral is the solution mechanism, not a failure.",
+     "text": "Some integrals need by parts twice: for $\\int t e^t dt$-type products apply it repeatedly until the algebraic factor is differentiated away. For $\\int e^x \\sin x\\,dx$ the original integral comes back: apply by parts twice, call the original integral $I$, and solve the equation for $I$ — the returning integral is the solution mechanism, not a failure.",
      "marks": [
       "call the original integral $I$, and solve the equation for $I$",
       "not a failure"
@@ -4949,7 +5021,7 @@
      ]
     },
     {
-     "text": "For a linear differential equation, first divide through so the coefficient of $y'$ is 1 before reading off $p(x)$ for the integrating factor. The notes' closing examples run the full routine — divide, read $p(x)$, build the factor, multiply, integrate, and where an initial condition is given, fix the constant — ending in the general form $y \\cdot IF = \\int q(x) \\cdot IF\\,dx$.",
+     "text": "For a linear differential equation, first divide through so the coefficient of $y'$ is 1 before reading off $p(x)$ for the integrating factor. The closing examples run the full routine — divide, read $p(x)$, build the factor, multiply, integrate, and where an initial condition is given, fix the constant — ending in the general form $y \\cdot IF = \\int q(x) \\cdot IF\\,dx$.",
      "marks": [
       "first divide through so the coefficient of $y'$ is 1",
       "fix the constant"
@@ -4970,11 +5042,17 @@
      "pattern": "A product that by-parts brings back itself, e.g. $\\int e^x \\sin x\\,dx$",
      "move": "Apply by parts twice, call the original integral $I$, and solve the equation for $I$.",
      "page": 16
+    },
+    {
+     "pattern": "Product of algebraic and exponential/trigonometric factors, e.g. $\\int t^2e^t\\,dt$ or $x^2\\ln x$",
+     "move": "Choose $u$ by ILATE ($\\ln x$ before $x^2$); for algebraic times exponential, repeat by parts until the algebraic factor is differentiated away.",
+     "page": 16
     }
    ],
    "remember": [
     "For a linear differential equation, first divide through so the coefficient of $y'$ is 1 before reading off $p(x)$ for the integrating factor.",
-    "When by-parts returns the original integral, do not start over — name it $I$ and solve the equation."
+    "When by-parts returns the original integral, do not start over — name it $I$ and solve the equation.",
+    "ILATE is a priority guide for most cases, not a law: the real test is whether the new integral after by parts is simpler than the one you started with."
    ],
    "subject": "Physics",
    "topic": "Integration by Parts and Linear Differential Equations",

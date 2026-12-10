@@ -98,6 +98,12 @@
    {
     "n": 16,
     "file": "65 OPTICAL INSTRUMENTS NOTES  T24J1-min.pdf",
+    "page": 19,
+    "url": "/pdfpage/65%20OPTICAL%20INSTRUMENTS%20NOTES%20%20T24J1-min.pdf/19.png"
+   },
+   {
+    "n": 17,
+    "file": "65 OPTICAL INSTRUMENTS NOTES  T24J1-min.pdf",
     "page": 20,
     "url": "/pdfpage/65%20OPTICAL%20INSTRUMENTS%20NOTES%20%20T24J1-min.pdf/20.png"
    }
@@ -228,6 +234,10 @@
    {
     "text": "Magnification is not resolution. Diffraction spreads every point image by $1.22\\lambda/d$, so by Rayleigh's criterion two points are barely resolved only above a minimum separation — smaller $d_{min}$ (or $\\theta_{min}$) means higher resolving power, $R.P. = 1/d_{min}$.",
     "source": 6
+   },
+   {
+    "text": "A pinhole camera images by similar triangles alone, $m = v/u$, inverted and dim: what a lens adds is brightness, gathering rays the pinhole throws away.",
+    "source": 16
    }
   ],
   "core": [
@@ -278,12 +288,20 @@
       "page": 6
      }
     ]
+   },
+   {
+    "text": "A pinhole camera images by similar triangles alone, $m = v/u$, inverted and dim: what a lens adds is brightness, gathering rays the pinhole throws away.",
+    "marks": [
+     "similar triangles alone",
+     "what a lens adds is brightness"
+    ],
+    "page": 19
    }
   ],
   "callout": {
    "lines": [
     "NCERT calls the optical tube length $L$ (focus of objective to focus of eyepiece) just 'tube length'.",
-    "In JEE Main, 'tube length' is ambiguous but mostly means mechanical tube length: $f_o + L + f_e$."
+    "In JEE Main, 'tube length' is ambiguous but mostly means optical tube length $L$; mechanical tube length is $f_o + L + f_e$."
    ],
    "title": "Tube Length Trap"
   },
@@ -320,11 +338,12 @@
    }
   ],
   "remember": [
-   "JEE 'tube length' usually means mechanical tube length ($f_o + L + f_e$), not NCERT's optical tube length $L$ — read the question before substituting.",
+   "JEE 'tube length' is ambiguous but mostly means optical tube length $L$; mechanical tube length is $f_o + L + f_e$ — read the question before substituting.",
    "If the data for the objective looks insufficient, use $|u_o| \\approx f_o$: the object sits just past the objective's focus for maximum linear magnification.",
    "Compound microscope and astronomical telescope images are inverted — keep the negative sign in $M$; dropping it is fine only when just the magnitude is asked.",
    "The near point recedes with age (about 7 cm at age 10, about 200 cm at age 60) and can be under 25 cm for the young — never force $D = 25$ cm when the problem gives its own value.",
-   "For an arbitrary microscope adjustment you cannot just replace $D$ by the image distance $l$ as you can for a telescope — in a microscope $\\theta = h/D$ itself depends on $D$."
+   "For an arbitrary microscope adjustment you cannot just replace $D$ by the image distance $l$ as you can for a telescope — in a microscope $\\theta = h/D$ itself depends on $D$.",
+   "Numerical aperture is capped by the immersion index, $N.A. \\le \\mu$ — in air it can never exceed 1."
   ],
   "subject": "Physics",
   "topic": "Eye, Microscopes and Telescopes",
@@ -338,9 +357,9 @@
     "title": "One correction move: image at the defective point",
     "counts": {
      "core": 6,
-     "formulas": 0,
-     "patterns": 2,
-     "remember": 2
+     "formulas": 2,
+     "patterns": 3,
+     "remember": 4
     },
     "pyqCount": 21
    },
@@ -349,9 +368,9 @@
     "title": "Angular magnification D/f — and diffraction sets the floor",
     "counts": {
      "core": 3,
-     "formulas": 2,
-     "patterns": 0,
-     "remember": 2
+     "formulas": 3,
+     "patterns": 1,
+     "remember": 4
     },
     "pyqCount": 21
    },
@@ -361,8 +380,8 @@
     "counts": {
      "core": 4,
      "formulas": 2,
-     "patterns": 2,
-     "remember": 3
+     "patterns": 3,
+     "remember": 4
     },
     "pyqCount": 21
    },
@@ -370,10 +389,10 @@
     "name": "Resolving Power of the Microscope",
     "title": "Oil immersion buys resolution through the numerical aperture",
     "counts": {
-     "core": 3,
+     "core": 4,
      "formulas": 1,
-     "patterns": 1,
-     "remember": 2
+     "patterns": 2,
+     "remember": 4
     },
     "pyqCount": 21
    },
@@ -381,10 +400,10 @@
     "name": "Telescopes: Astronomical, Terrestrial, Reflecting and Galilean",
     "title": "Objective makes the image, eyepiece magnifies the angle",
     "counts": {
-     "core": 7,
+     "core": 8,
      "formulas": 5,
-     "patterns": 2,
-     "remember": 2
+     "patterns": 4,
+     "remember": 4
     },
     "pyqCount": 21
    }
@@ -416,7 +435,18 @@
      "url": "/pdfpage/65%20OPTICAL%20INSTRUMENTS%20NOTES%20%20T24J1-min.pdf/3.png"
     }
    ],
-   "formulas": [],
+   "formulas": [
+    {
+     "tex": "P = -\\frac{1}{\\text{far point (m)}}",
+     "label": "Myopia correction power (image of infinity at far point)",
+     "source": 2
+    },
+    {
+     "tex": "\\frac{1}{f} = \\frac{1}{-\\text{near point}} - \\frac{1}{-D}",
+     "label": "Hyperopia correction (object at D imaged at near point)",
+     "source": 3
+    }
+   ],
    "symbols": [],
    "concepts": [
     {
@@ -507,11 +537,18 @@
      "pattern": "Near point given (e.g. 150 cm); find the lens that restores normal vision",
      "move": "Converging lens must image an object at 25 cm at the near point: $\\frac{1}{-1.5} - \\frac{1}{-0.25} = \\frac{1}{f}$, giving $P = +3.33$ D.",
      "page": 3
+    },
+    {
+     "pattern": "Both near and far points defective, or horizontal and vertical lines focus differently: which correction?",
+     "move": "Both points defective is presbyopia — bifocal or progressive lenses with two focal lengths; different focus in different planes is astigmatism — a cylindrical lens that acts in one plane only.",
+     "page": 3
     }
    ],
    "remember": [
     "The near point recedes with age (about 7 cm at age 10, about 200 cm at age 60) and can be under 25 cm for the young — never force $D = 25$ cm when the problem gives its own value.",
-    "Myopia takes a diverging lens, hyperopia a converging one — and in both, the lens images at the defective point, not at 25 cm or infinity directly."
+    "Myopia takes a diverging lens, hyperopia a converging one — and in both, the lens images at the defective point, not at 25 cm or infinity directly.",
+    "Presbyopia is not hyperopia: in presbyopia both near and far points are defective, so one spherical power cannot correct both.",
+    "Spectacle power uses metres: a far point of $200$ cm needs $-0.5$ D, not $-50$ D — the centimetre-to-metre slip is the standard error here."
    ],
    "subject": "Physics",
    "topic": "The Human Eye and Its Defects",
@@ -686,6 +723,11 @@
      "tex": "M = 1 + \\frac{D}{f} = \\frac{D}{|u_e|}",
      "label": "Simple magnifier, near point adjustment (image at D)",
      "source": 2
+    },
+    {
+     "tex": "d_{min} \\approx \\frac{1.22\\lambda f}{d}",
+     "label": "Simple microscope limit of resolution, normal adjustment",
+     "source": 3
     }
    ],
    "symbols": [
@@ -700,6 +742,10 @@
     {
      "symbol": "u_e",
      "meaning": "object distance from the lens in near point adjustment"
+    },
+    {
+     "symbol": "d",
+     "meaning": "lens aperture"
     }
    ],
    "concepts": [
@@ -759,10 +805,18 @@
     }
    ],
    "callout": null,
-   "patterns": [],
+   "patterns": [
+    {
+     "pattern": "Magnifier with final image at a general distance, neither $D$ nor infinity",
+     "move": "Locate the object from the lens formula for that image distance, then $M = D/|u_e|$; normal and near-point adjustments are just the two ends of this family.",
+     "page": 5
+    }
+   ],
    "remember": [
     "Near point adjustment always magnifies exactly 1 more than normal adjustment for a simple magnifier: $1 + D/f$ against $D/f$.",
-    "A bigger magnification with the same aperture only enlarges the blur — resolving power is set by diffraction, not by $M$."
+    "A bigger magnification with the same aperture only enlarges the blur — resolving power is set by diffraction, not by $M$.",
+    "Angular magnification is measured against the object at the near point $D$ — if a problem gives a different least distance, that value replaces 25 cm everywhere, including inside $M$.",
+    "Normal adjustment is the relaxed eye (image at infinity) and near-point adjustment the most strained; the larger magnification is not the comfortable one."
    ],
    "subject": "Physics",
    "topic": "The Simple Magnifier and Resolving Power of a Microscope Lens",
@@ -981,7 +1035,7 @@
      "source": 2
     },
     {
-     "text": "The tube-length vocabulary is a trap: NCERT calls the optical tube length $L$ (focus of objective to focus of eyepiece) just 'tube length', while JEE Main questions use 'tube length' ambiguously but mostly mean the mechanical tube length $f_o + L + f_e$. The notes solve the same microscope problem three ways — mechanical length given, near point final image, optical length given — and get three different eyepieces, so reading which length is meant is the first step of the solution.",
+     "text": "The tube-length vocabulary is a trap: NCERT calls the optical tube length $L$ (focus of objective to focus of eyepiece) just 'tube length', while JEE Main questions use 'tube length' ambiguously for either length, mostly meaning the optical tube length $L$ (mechanical length is $f_o + L + f_e$). The notes solve the same microscope problem three ways — mechanical length given, near point final image, optical length given — and get three different eyepieces, so reading which length is meant is the first step of the solution.",
      "source": 3
     }
    ],
@@ -1011,7 +1065,7 @@
      "page": 8
     },
     {
-     "text": "The tube-length vocabulary is a trap: NCERT calls the optical tube length $L$ (focus of objective to focus of eyepiece) just 'tube length', while JEE Main questions use 'tube length' ambiguously but mostly mean the mechanical tube length $f_o + L + f_e$. The notes solve the same microscope problem three ways — mechanical length given, near point final image, optical length given — and get three different eyepieces, so reading which length is meant is the first step of the solution.",
+     "text": "The tube-length vocabulary is a trap: NCERT calls the optical tube length $L$ (focus of objective to focus of eyepiece) just 'tube length', while JEE Main questions use 'tube length' ambiguously for either length, mostly meaning the optical tube length $L$ (mechanical length is $f_o + L + f_e$). The notes solve the same microscope problem three ways — mechanical length given, near point final image, optical length given — and get three different eyepieces, so reading which length is meant is the first step of the solution.",
      "marks": [
       "tube-length vocabulary is a trap",
       "three different eyepieces"
@@ -1023,7 +1077,7 @@
     "title": "Tube Length Trap",
     "lines": [
      "NCERT calls the optical tube length $L$ (focus of objective to focus of eyepiece) just 'tube length'.",
-     "In JEE Main, 'tube length' is ambiguous but mostly means mechanical tube length: $f_o + L + f_e$."
+     "In JEE Main, 'tube length' is ambiguous but mostly means optical tube length $L$; mechanical tube length is $f_o + L + f_e$."
     ]
    },
    "patterns": [
@@ -1036,12 +1090,18 @@
      "pattern": "Objective and eyepiece focal lengths and their separation given, final image at infinity; find |u_o| and |v_o|",
      "move": "Final image at $\\infty$ means the intermediate image sits at the eyepiece focus, so $v_o = $ separation $- f_e$; then the lens formula on the objective gives $u_o$.",
      "page": 10
+    },
+    {
+     "pattern": "Microscope magnification and mechanical tube length given, final image at the near point: find $f_e$",
+     "move": "Split the mechanical length as $f_o + x + |u_e|$ with $x$ the intermediate image distance from the objective focus, and write $M = (x/f_o)(1 + D/f_e)$; solve the two equations together — the near-point version gives a different $f_e$ from normal adjustment.",
+     "page": 9
     }
    ],
    "remember": [
-    "JEE 'tube length' usually means mechanical tube length ($f_o + L + f_e$), not NCERT's optical tube length $L$ — read the question before substituting.",
+    "JEE 'tube length' is ambiguous but mostly means optical tube length $L$; mechanical tube length is $f_o + L + f_e$ — read the question before substituting.",
     "If the data for the objective looks insufficient, use $|u_o| \\approx f_o$: the object sits just past the objective's focus for maximum linear magnification.",
-    "Compound microscope and astronomical telescope images are inverted — keep the negative sign in $M$; dropping it is fine only when just the magnitude is asked."
+    "Compound microscope and astronomical telescope images are inverted — keep the negative sign in $M$; dropping it is fine only when just the magnitude is asked.",
+    "For an arbitrary final-image distance, rebuild $M = m_o M_e$ from the eyepiece's own magnification; do not swap $D$ for the image distance in the finished microscope formula."
    ],
    "subject": "Physics",
    "topic": "The Compound Microscope",
@@ -1198,6 +1258,12 @@
      "file": "65 OPTICAL INSTRUMENTS NOTES  T24J1-min.pdf",
      "page": 12,
      "url": "/pdfpage/65%20OPTICAL%20INSTRUMENTS%20NOTES%20%20T24J1-min.pdf/12.png"
+    },
+    {
+     "n": 3,
+     "file": "65 OPTICAL INSTRUMENTS NOTES  T24J1-min.pdf",
+     "page": 21,
+     "url": "/pdfpage/65%20OPTICAL%20INSTRUMENTS%20NOTES%20%20T24J1-min.pdf/21.png"
     }
    ],
    "formulas": [
@@ -1233,6 +1299,10 @@
     {
      "text": "The numbers are micrometre-scale: with $N.A. = 0.12$ and $\\lambda = 6000$ Å the limit is about $3\\,\\mu$m, and the notes' oil-immersion example (oil giving $N.A.$ from a $90^\\circ$ cone, $\\lambda = 4850$ Å) reaches about $0.3\\,\\mu$m with resolving power near $3 \\times 10^6$ per metre. Shorter wavelength and larger $N.A.$ are the only two levers.",
      "source": 2
+    },
+    {
+     "text": "The cone half-angle $\\beta$ cannot exceed $90^\\circ$, so $\\sin\\beta \\le 1$ and the numerical aperture is capped by the immersion index itself, $N.A. \\le \\mu$. That cap is why oil of higher index, not a wider cone alone, is the route to finer resolution once the cone is already wide.",
+     "source": 2
     }
    ],
    "core": [
@@ -1267,6 +1337,14 @@
       "only two levers"
      ],
      "page": 12
+    },
+    {
+     "text": "The cone half-angle $\\beta$ cannot exceed $90^\\circ$, so $\\sin\\beta \\le 1$ and the numerical aperture is capped by the immersion index itself, $N.A. \\le \\mu$. That cap is why oil of higher index, not a wider cone alone, is the route to finer resolution once the cone is already wide.",
+     "marks": [
+      "capped by the immersion index itself",
+      "not a wider cone alone"
+     ],
+     "page": 12
     }
    ],
    "callout": null,
@@ -1275,11 +1353,18 @@
      "pattern": "Numerical aperture and wavelength given; find the limit of resolution",
      "move": "Direct substitution in $d_{min} = \\frac{1.22\\lambda}{2\\,N.A.}$; resolving power is its reciprocal (N.A. 0.12, 6000 Å → $d_{min} \\approx 3\\,\\mu\\text{m}$).",
      "page": 12
+    },
+    {
+     "pattern": "Microscope magnification at which the exit beam just fills the eye's pupil",
+     "move": "The beam leaving the eyepiece narrows as magnification grows; matching its diameter to the pupil diameter with the numerical aperture gives the useful magnification beyond which no more light enters the eye.",
+     "page": 21
     }
    ],
    "remember": [
     "Resolution improves with larger numerical aperture and shorter wavelength — magnification does not enter $d_{min}$ at all.",
-    "Oil immersion works through $\\mu$ in $N.A. = \\mu\\sin\\beta$: the oil raises the numerical aperture, it does not magnify."
+    "Oil immersion works through $\\mu$ in $N.A. = \\mu\\sin\\beta$: the oil raises the numerical aperture, it does not magnify.",
+    "$N.A. = \\mu\\sin\\beta$ can exceed 1 only because of the oil's $\\mu$; in air $N.A. \\le 1$ however wide the cone.",
+    "Resolving power here is per unit length ($1/d_{min}$), unlike a telescope's per radian ($1/\\theta_{min}$) — check which reciprocal a question wants."
    ],
    "subject": "Physics",
    "topic": "Resolving Power of the Microscope",
@@ -1464,6 +1549,12 @@
     {
      "n": 7,
      "file": "65 OPTICAL INSTRUMENTS NOTES  T24J1-min.pdf",
+     "page": 19,
+     "url": "/pdfpage/65%20OPTICAL%20INSTRUMENTS%20NOTES%20%20T24J1-min.pdf/19.png"
+    },
+    {
+     "n": 8,
+     "file": "65 OPTICAL INSTRUMENTS NOTES  T24J1-min.pdf",
      "page": 20,
      "url": "/pdfpage/65%20OPTICAL%20INSTRUMENTS%20NOTES%20%20T24J1-min.pdf/20.png"
     }
@@ -1541,6 +1632,10 @@
     {
      "text": "The Galilean telescope pairs a convex objective with a concave eyepiece ($f_e$ negative), giving an erect image and a shorter tube: $L = f_o - |f_e|$ in normal adjustment and $M = f_o/|f_e|$, the arrangement in ordinary binoculars. A telescope can also work as a beam compressor: if the eyepiece just collects all the light the objective gathers, similar triangles give $M = D/d$ from the two apertures, and the beam's intensity grows by $(D/d)^2$.",
      "source": 6
+    },
+    {
+     "text": "A pinhole camera forms its image with no lens at all: similar triangles give the image size from the hole-to-object and hole-to-screen distances, $m = v/u$ in magnitude. The image is inverted and very dim, because the tiny hole admits very few rays — brightness, not sharpness, is what the lens buys.",
+     "source": 7
     }
    ],
    "core": [
@@ -1616,6 +1711,14 @@
       "$M = D/d$"
      ],
      "page": 18
+    },
+    {
+     "text": "A pinhole camera forms its image with no lens at all: similar triangles give the image size from the hole-to-object and hole-to-screen distances, $m = v/u$ in magnitude. The image is inverted and very dim, because the tiny hole admits very few rays — brightness, not sharpness, is what the lens buys.",
+     "marks": [
+      "no lens at all",
+      "brightness, not sharpness"
+     ],
+     "page": 19
     }
    ],
    "callout": null,
@@ -1629,11 +1732,23 @@
      "pattern": "Magnification and tube length of an astronomical telescope given; find both focal lengths",
      "move": "Solve the pair $f_o/f_e = |M|$ and $f_o + f_e = L$ together — two equations, two unknowns, no lens formula needed.",
      "page": 15
+    },
+    {
+     "pattern": "Galilean or astronomical telescope refocused from infinity to a finite object distance: how far must the eyepiece shift?",
+     "move": "Find where the objective now images the object (just past its focal plane, by the Newtonian shift), and move the eyepiece by exactly that shift to restore the same adjustment.",
+     "page": 19
+    },
+    {
+     "pattern": "Beam intensity after passing through a telescope whose eyepiece just collects all the objective's light",
+     "move": "Similar triangles give $M = D/d$ from the apertures, and compressing the beam from diameter $D$ to $d$ raises its intensity by $(D/d)^2 = M^2$.",
+     "page": 20
     }
    ],
    "remember": [
     "For an arbitrary microscope adjustment you cannot just replace $D$ by the image distance $l$ as you can for a telescope — in a microscope $\\theta = h/D$ itself depends on $D$.",
-    "In a Galilean telescope $f_e$ is negative: use $|f_e|$ in tube length, or the signs will silently wreck the answer."
+    "In a Galilean telescope $f_e$ is negative: use $|f_e|$ in tube length, or the signs will silently wreck the answer.",
+    "Terrestrial and Galilean telescopes give erect images, so their magnification carries no negative sign; astronomical and compound-microscope images are inverted and do.",
+    "A reflecting telescope's advantage is mechanical as much as optical: the mirror is supported from behind, while a huge lens can only be held at its rim."
    ],
    "subject": "Physics",
    "topic": "Telescopes: Astronomical, Terrestrial, Reflecting and Galilean",

@@ -170,6 +170,10 @@
    {
     "text": "For an extended body at rest, add torque balance to force balance: the net torque of all forces about every point is zero. Under exactly three forces, equilibrium forces the three lines of action to be concurrent.",
     "source": 14
+   },
+   {
+    "text": "Friction can lock a system completely: pushing at an angle inside the friction cone, the required force for impending slip grows without bound, so equilibrium holds however hard the push — the same geometry that makes a wedge hold its load.",
+    "source": 7
    }
   ],
   "core": [
@@ -220,6 +224,15 @@
      "concurrent"
     ],
     "page": 24
+   },
+   {
+    "text": "Friction can lock a system completely: pushing at an angle inside the friction cone, the required force for impending slip grows without bound, so equilibrium holds however hard the push — the same geometry that makes a wedge hold its load.",
+    "marks": [
+     "lock a system completely",
+     "inside the friction cone",
+     "however hard the push"
+    ],
+    "page": 8
    }
   ],
   "callout": {
@@ -281,10 +294,10 @@
     "name": "Static and Kinetic Friction",
     "title": "Static friction adjusts itself; kinetic friction is (nearly) fixed",
     "counts": {
-     "core": 5,
+     "core": 6,
      "formulas": 2,
-     "patterns": 0,
-     "remember": 2
+     "patterns": 1,
+     "remember": 4
     },
     "pyqCount": 49
    },
@@ -292,10 +305,10 @@
     "name": "Friction Angle, Cone of Friction and Angle of Repose",
     "title": "Merge $N$ and $f$ into one resultant $R$ and tilt it",
     "counts": {
-     "core": 4,
-     "formulas": 3,
-     "patterns": 1,
-     "remember": 1
+     "core": 5,
+     "formulas": 4,
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 49
    },
@@ -303,10 +316,10 @@
     "name": "Impending Motion Applications: Minimum Force and Rope Round a Pole",
     "title": "At impending slip, friction is limiting and points against the impending motion",
     "counts": {
-     "core": 4,
-     "formulas": 2,
+     "core": 6,
+     "formulas": 3,
      "patterns": 1,
-     "remember": 1
+     "remember": 3
     },
     "pyqCount": 49
    },
@@ -314,10 +327,10 @@
     "name": "Deciding the Direction and the Case: Static or Kinetic",
     "title": "Direction first, then assume a case, solve, and verify",
     "counts": {
-     "core": 4,
-     "formulas": 0,
+     "core": 5,
+     "formulas": 1,
      "patterns": 1,
-     "remember": 2
+     "remember": 4
     },
     "pyqCount": 49
    },
@@ -325,10 +338,10 @@
     "name": "Friction at Multiple Interfaces",
     "title": "Guess a case at every interface, solve, and toggle on contradiction",
     "counts": {
-     "core": 6,
+     "core": 8,
      "formulas": 1,
      "patterns": 2,
-     "remember": 1
+     "remember": 3
     },
     "pyqCount": 49
    },
@@ -336,12 +349,12 @@
     "name": "Friction With Torque: Equilibrium of Extended Bodies",
     "title": "Add torque balance, and three forces must be concurrent",
     "counts": {
-     "core": 4,
+     "core": 5,
      "formulas": 1,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
-    "pyqCount": 0
+    "pyqCount": 49
    }
   ]
  },
@@ -402,8 +415,12 @@
      "source": 2
     },
     {
-     "text": "The notes classify friction problems into three types — known static, known kinetic, and unknown case — and the unknown-case type is the one that demands the assume–solve–verify routine of the later sections.",
+     "text": "Friction problems fall into three types — known impending motion, known relative motion, and unknown case — and the unknown-case type is the one that demands the assume–solve–verify routine of the later sections.",
      "source": 3
+    },
+    {
+     "text": "On a plot of applied force against friction, friction first tracks the applied force exactly along a rising line, peaks at limiting friction $f_l = \\mu_s N$, then drops to the nearly constant kinetic value $f_k = \\mu_k N$ once slipping starts.",
+     "source": 2
     }
    ],
    "core": [
@@ -440,19 +457,36 @@
      "page": 2
     },
     {
-     "text": "The notes classify friction problems into three types — known static, known kinetic, and unknown case — and the unknown-case type is the one that demands the assume–solve–verify routine of the later sections.",
+     "text": "Friction problems fall into three types — known impending motion, known relative motion, and unknown case — and the unknown-case type is the one that demands the assume–solve–verify routine of the later sections.",
      "marks": [
       "three types",
       "assume–solve–verify"
      ],
      "page": 4
+    },
+    {
+     "text": "On a plot of applied force against friction, friction first tracks the applied force exactly along a rising line, peaks at limiting friction $f_l = \\mu_s N$, then drops to the nearly constant kinetic value $f_k = \\mu_k N$ once slipping starts.",
+     "marks": [
+      "tracks the applied force exactly",
+      "peaks at limiting friction",
+      "nearly constant kinetic value"
+     ],
+     "page": 2
     }
    ],
    "callout": null,
-   "patterns": [],
+   "patterns": [
+    {
+     "pattern": "Classify the problem first: impending motion known, slipping known, or neither known",
+     "move": "Impending motion: write $f = \\mu_s N$ at once. Slipping known: write $f = \\mu_k N$ against relative motion. Neither: assume static, solve, and verify required friction against $f_l$.",
+     "page": 4
+    }
+   ],
    "remember": [
     "Do not mechanically put $f = \\mu_s N$: with no slipping, friction can be anywhere between $0$ and $\\mu_s N$.",
-    "$\\mu_s$ and $\\mu_k$ do not depend on the area of contact — for a given $N$, limiting and kinetic friction are fixed."
+    "$\\mu_s$ and $\\mu_k$ do not depend on the area of contact — for a given $N$, limiting and kinetic friction are fixed.",
+    "Friction does not always oppose the body's motion — it opposes relative slipping at the contact, so it can be the very force accelerating an upper block forwards (p. 12).",
+    "$N$ is not automatically $mg$: any applied force with a vertical component, or acceleration perpendicular to the surface, changes $N$ and with it both $f_l$ and $f_k$ (p. 9)."
    ],
    "subject": "Physics",
    "topic": "Static and Kinetic Friction",
@@ -806,6 +840,11 @@
      "tex": "\\mu_s = \\tan\\theta_R",
      "label": "Angle of repose gives the static coefficient",
      "source": 3
+    },
+    {
+     "tex": "R = N\\sqrt{1+\\mu_s^2}",
+     "label": "Resultant contact force at limiting equilibrium",
+     "source": 1
     }
    ],
    "symbols": [],
@@ -825,6 +864,10 @@
     {
      "text": "The cone picture turns limiting-equilibrium problems into geometry: put the resultant $R$ at angle $\\phi_s$ to the normal, close the force triangle with the other forces, and apply the sine law instead of writing component equations.",
      "source": 4
+    },
+    {
+     "text": "At limiting equilibrium the resultant contact force has magnitude $R = N\\sqrt{1+\\mu_s^2}$, tilted by $\\phi_s$ from the normal towards the side opposite impending slip; before that point the tilt is smaller, $\\tan\\phi = f/N < \\mu_s$.",
+     "source": 1
     }
    ],
    "core": [
@@ -875,6 +918,15 @@
       "close the force triangle"
      ],
      "page": 6
+    },
+    {
+     "text": "At limiting equilibrium the resultant contact force has magnitude $R = N\\sqrt{1+\\mu_s^2}$, tilted by $\\phi_s$ from the normal towards the side opposite impending slip; before that point the tilt is smaller, $\\tan\\phi = f/N < \\mu_s$.",
+     "marks": [
+      "magnitude $R = N\\sqrt{1+\\mu_s^2}$",
+      "opposite impending slip",
+      "tilt is smaller"
+     ],
+     "page": 3
     }
    ],
    "callout": {
@@ -891,10 +943,17 @@
      "pattern": "Impending motion, minimum force asked (block pushed up an incline; book held against a wall)",
      "move": "Skip force balance for a geometrical solution: put the resultant $R$ at angle $\\phi_s$ to the normal, close the force triangle and apply the sine law.",
      "page": 6
+    },
+    {
+     "pattern": "Measure $\\mu_s$ from the angle at which a block just slips on a tilting incline",
+     "move": "At the angle of repose the along-plane weight component equals limiting friction, so $\\mu_s = \\tan\\theta_R$ directly, with no force measurement needed.",
+     "page": 5
     }
    ],
    "remember": [
-    "Angle of repose and friction angle are the same angle — a block on the point of slipping down an incline is the cone picture in disguise."
+    "Angle of repose and friction angle are the same angle — a block on the point of slipping down an incline is the cone picture in disguise.",
+    "Inside the cone means safe, on the cone means impending, and the kinetic cone is narrower: once slipping starts $R$ jumps to the smaller cone of angle $\\phi_k$, it does not stay on the static cone (p. 4).",
+    "The tilt of $R$ is away from the impending motion, because friction points against it — tilting $R$ towards the motion reverses the friction direction in the force triangle (pp. 3, 6)."
    ],
    "subject": "Physics",
    "topic": "Friction Angle, Cone of Friction and Angle of Repose",
@@ -1243,6 +1302,11 @@
      "tex": "T = T_0 e^{-\\mu\\theta}",
      "label": "Rope round a pole at impending slip: tension falls exponentially with wrap angle",
      "source": 4
+    },
+    {
+     "tex": "F_{min} = mg\\cos\\phi_s",
+     "label": "Minimum force to hold a book against a wall, optimum direction",
+     "source": 2
     }
    ],
    "symbols": [],
@@ -1262,6 +1326,14 @@
     {
      "text": "For equilibrium to be possible the applied force must come out a positive value — otherwise the normal reaction will vanish, and so will the friction with it; this positivity condition bounds the allowable direction of the force in minimum-force problems.",
      "source": 2
+    },
+    {
+     "text": "Minimum-force problems have an optimum direction: for a book pressed to a wall the force is least when applied at angle $90^\\circ - \\phi_s$ in the friction-angle triangle, giving $F_{min} = mg\\cos\\phi_s$, and equilibrium needs the force positive or the normal vanishes.",
+     "source": 2
+    },
+    {
+     "text": "Pushing the other way can self-lock: if the force direction lies inside the friction cone ($\\theta < \\phi_s$), the maximum force before slipping upwards is infinite, because the resultant can stay inside the cone however large the push.",
+     "source": 3
     }
    ],
    "core": [
@@ -1312,6 +1384,24 @@
       "bounds the allowable direction"
      ],
      "page": 7
+    },
+    {
+     "text": "Minimum-force problems have an optimum direction: for a book pressed to a wall the force is least when applied at angle $90^\\circ - \\phi_s$ in the friction-angle triangle, giving $F_{min} = mg\\cos\\phi_s$, and equilibrium needs the force positive or the normal vanishes.",
+     "marks": [
+      "optimum direction",
+      "$F_{min} = mg\\cos\\phi_s$",
+      "normal vanishes"
+     ],
+     "page": 7
+    },
+    {
+     "text": "Pushing the other way can self-lock: if the force direction lies inside the friction cone ($\\theta < \\phi_s$), the maximum force before slipping upwards is infinite, because the resultant can stay inside the cone however large the push.",
+     "marks": [
+      "self-lock",
+      "inside the friction cone",
+      "maximum force"
+     ],
+     "page": 8
     }
    ],
    "callout": null,
@@ -1323,7 +1413,9 @@
     }
    ],
    "remember": [
-    "In the rope-around-pole formula $\\theta$ is the total wrap angle in radians, and the larger tension sits on the side towards which slipping impends."
+    "In the rope-around-pole formula $\\theta$ is the total wrap angle in radians, and the larger tension sits on the side towards which slipping impends.",
+    "The rope formula still works once slipping has started, for a massless rope pulled at constant speed, if $\\mu_k$ replaces $\\mu_s$ — but the impending-slip direction decides which end carries the larger tension (p. 9).",
+    "A negative answer for a minimum holding force means the assumed direction is wrong: the system must be pulled, not pushed, to reach limiting equilibrium, or it rests by itself below the angle of repose (p. 22)."
    ],
    "subject": "Physics",
    "topic": "Impending Motion Applications: Minimum Force and Rope Round a Pole",
@@ -1648,9 +1740,21 @@
      "file": "11 FRICTION NOTES T25J1-min.pdf",
      "page": 12,
      "url": "/pdfpage/11%20FRICTION%20NOTES%20T25J1-min.pdf/12.png"
+    },
+    {
+     "n": 3,
+     "file": "11 FRICTION NOTES T25J1-min.pdf",
+     "page": 13,
+     "url": "/pdfpage/11%20FRICTION%20NOTES%20T25J1-min.pdf/13.png"
     }
    ],
-   "formulas": [],
+   "formulas": [
+    {
+     "tex": "f_{required} \\le \\mu_s N",
+     "label": "Static case is valid only if required friction is within the limit",
+     "source": 1
+    }
+   ],
    "symbols": [],
    "concepts": [
     {
@@ -1666,8 +1770,12 @@
      "source": 2
     },
     {
-     "text": "Method 2 (assuming kinetic friction first) is safe only if $\\mu_s = \\mu_k$; otherwise it can give wrong conclusions, so the notes make Method 1 the default routine.",
+     "text": "Method 2 (assuming kinetic friction first) is safe only if $\\mu_s = \\mu_k$; otherwise it can give wrong conclusions, so Method 1 is the default routine.",
      "source": 2
+    },
+    {
+     "text": "Method 2 checks direction, not size: assuming kinetic friction, the case survives only if relative acceleration at the surface is against the friction; relative acceleration along the friction means the assumption failed and static friction must be tried.",
+     "source": 3
     }
    ],
    "core": [
@@ -1696,12 +1804,21 @@
      "page": 12
     },
     {
-     "text": "Method 2 (assuming kinetic friction first) is safe only if $\\mu_s = \\mu_k$; otherwise it can give wrong conclusions, so the notes make Method 1 the default routine.",
+     "text": "Method 2 (assuming kinetic friction first) is safe only if $\\mu_s = \\mu_k$; otherwise it can give wrong conclusions, so Method 1 is the default routine.",
      "marks": [
       "safe only if $\\mu_s = \\mu_k$",
       "default routine"
      ],
      "page": 12
+    },
+    {
+     "text": "Method 2 checks direction, not size: assuming kinetic friction, the case survives only if relative acceleration at the surface is against the friction; relative acceleration along the friction means the assumption failed and static friction must be tried.",
+     "marks": [
+      "checks direction, not size",
+      "against the friction",
+      "assumption failed"
+     ],
+     "page": 13
     }
    ],
    "callout": null,
@@ -1714,7 +1831,9 @@
    ],
    "remember": [
     "For static friction a wrong assumed direction only flips the sign on solving; kinetic friction must be applied in the correct direction, found by imagining the surface frictionless.",
-    "Method 2 (assuming kinetic friction first) is safe only if $\\mu_s = \\mu_k$; otherwise it can give wrong conclusions."
+    "Method 2 (assuming kinetic friction first) is safe only if $\\mu_s = \\mu_k$; otherwise it can give wrong conclusions.",
+    "Compare magnitudes, not signed values, with $f_l$: a required friction of $-22$ N against a limit of $10$ N still fails the static assumption, the sign only fixing direction (p. 12).",
+    "Relative tendency is judged with the surface imagined frictionless, comparing the two bodies' would-be accelerations — not from which body moves faster in the ground frame (p. 11)."
    ],
    "subject": "Physics",
    "topic": "Deciding the Direction and the Case: Static or Kinetic",
@@ -2049,17 +2168,23 @@
     {
      "n": 4,
      "file": "11 FRICTION NOTES T25J1-min.pdf",
+     "page": 18,
+     "url": "/pdfpage/11%20FRICTION%20NOTES%20T25J1-min.pdf/18.png"
+    },
+    {
+     "n": 5,
+     "file": "11 FRICTION NOTES T25J1-min.pdf",
      "page": 19,
      "url": "/pdfpage/11%20FRICTION%20NOTES%20T25J1-min.pdf/19.png"
     },
     {
-     "n": 5,
+     "n": 6,
      "file": "11 FRICTION NOTES T25J1-min.pdf",
      "page": 22,
      "url": "/pdfpage/11%20FRICTION%20NOTES%20T25J1-min.pdf/22.png"
     },
     {
-     "n": 6,
+     "n": 7,
      "file": "11 FRICTION NOTES T25J1-min.pdf",
      "page": 23,
      "url": "/pdfpage/11%20FRICTION%20NOTES%20T25J1-min.pdf/23.png"
@@ -2069,7 +2194,7 @@
     {
      "tex": "F_{\\max} = (M+m)g\\tan(\\theta + \\phi_s)",
      "label": "Largest force on a wedge so the bar on its incline does not slip up",
-     "source": 5
+     "source": 6
     }
    ],
    "symbols": [],
@@ -2083,8 +2208,8 @@
      "source": 3
     },
     {
-     "text": "The notes' long worked example cycles through all four cases for a three-block stack — static/static, kinetic/static, static/kinetic, kinetic/kinetic — rejecting three on limiting-friction violations before the fourth survives every check.",
-     "source": 4
+     "text": "The long worked example cycles through all four cases for a three-block stack — static/static, kinetic/static, static/kinetic, kinetic/kinetic — rejecting three on limiting-friction violations before the fourth survives every check.",
+     "source": 5
     },
     {
      "text": "For the maximum force so that a stack still moves together, at least one interface is at limiting friction at the maximum — expect the lighter block with the smaller $f_l$ to reach it first; use the combined acceleration, then verify the other interface's required friction is below its limit.",
@@ -2092,11 +2217,19 @@
     },
     {
      "text": "On a wedge driven horizontally, the largest force so that the bar on its incline does not slip up is $F_{max} = (M+m)g\\tan(\\theta + \\phi_s)$ — the friction-angle form again, now with the wedge's pseudo-force picture behind it.",
-     "source": 5
+     "source": 6
     },
     {
      "text": "Once slipping starts in a driven stack, the friction force becomes constant while the applied force keeps growing, so the acceleration of the driven block grows faster after slip than before — the slope of its $a$–$t$ graph increases at the slip instant.",
-     "source": 6
+     "source": 7
+    },
+    {
+     "text": "Guess the first case by size: the heavier interface with larger normal and limiting friction is likely static, the lighter one with smaller $f_l$ likely kinetic, which usually lands on the surviving case with fewer toggles.",
+     "source": 1
+    },
+    {
+     "text": "Relations between frictions eliminate cases before solving: if one friction is forced to be twice another, it cannot be limiting when twice its limit would exceed the other's limit, which can rule out whole combinations at a glance.",
+     "source": 4
     }
    ],
    "core": [
@@ -2133,7 +2266,7 @@
      ]
     },
     {
-     "text": "The notes' long worked example cycles through all four cases for a three-block stack — static/static, kinetic/static, static/kinetic, kinetic/kinetic — rejecting three on limiting-friction violations before the fourth survives every check.",
+     "text": "The long worked example cycles through all four cases for a three-block stack — static/static, kinetic/static, static/kinetic, kinetic/kinetic — rejecting three on limiting-friction violations before the fourth survives every check.",
      "marks": [
       "cycles through all four cases",
       "fourth survives every check"
@@ -2163,6 +2296,24 @@
       "slope of its $a$–$t$ graph increases"
      ],
      "page": 23
+    },
+    {
+     "text": "Guess the first case by size: the heavier interface with larger normal and limiting friction is likely static, the lighter one with smaller $f_l$ likely kinetic, which usually lands on the surviving case with fewer toggles.",
+     "marks": [
+      "Guess the first case by size",
+      "likely static",
+      "likely kinetic"
+     ],
+     "page": 15
+    },
+    {
+     "text": "Relations between frictions eliminate cases before solving: if one friction is forced to be twice another, it cannot be limiting when twice its limit would exceed the other's limit, which can rule out whole combinations at a glance.",
+     "marks": [
+      "eliminate cases before solving",
+      "cannot be limiting",
+      "rule out whole combinations"
+     ],
+     "page": 18
     }
    ],
    "callout": null,
@@ -2179,7 +2330,9 @@
     }
    ],
    "remember": [
-    "Never stop at the first case that solves algebraically — a case counts only when every interface passes its limiting-friction and direction check."
+    "Never stop at the first case that solves algebraically — a case counts only when every interface passes its limiting-friction and direction check.",
+    "At maximum force for moving together, only one interface need be limiting — checking the other interface's required friction against its own limit is part of the answer, not an optional extra (pp. 16–17).",
+    "After slip starts in a driven stack the friction stops growing with applied force, so the driven block's acceleration grows faster than before; a single straight $a$–$t$ line through the slip instant is wrong (p. 23)."
    ],
    "subject": "Physics",
    "topic": "Friction at Multiple Interfaces",
@@ -2536,12 +2689,16 @@
      "source": 2
     },
     {
-     "text": "For a leaning ladder the routine is force balance plus torque balance about a point, with $f = \\mu N$ at the rough contact for impending slipping; the notes obtain $\\tan\\theta = \\frac{1}{2\\mu}$ for the smallest safe angle, and get the same result from the concurrency theorem.",
+     "text": "For a leaning ladder the routine is force balance plus torque balance about a point, with $f = \\mu N$ at the rough contact for impending slipping; this gives $\\tan\\theta = \\frac{1}{2\\mu}$ for the smallest safe angle, and the same result comes from the concurrency theorem.",
      "source": 3
     },
     {
      "text": "Concurrency is also the working tool in the stick-and-cylinder example: the reaction at one contact must pass through the intersection of the other two force lines, after which torque balance about a chosen point and Lami's theorem finish the problem.",
      "source": 4
+    },
+    {
+     "text": "Concurrency includes the parallel case: three equilibrium forces are either concurrent at one point or all parallel, and in a non-inertial frame the torques of pseudo forces must be included in the torque balance too.",
+     "source": 1
     }
    ],
    "core": [
@@ -2570,7 +2727,7 @@
      ]
     },
     {
-     "text": "For a leaning ladder the routine is force balance plus torque balance about a point, with $f = \\mu N$ at the rough contact for impending slipping; the notes obtain $\\tan\\theta = \\frac{1}{2\\mu}$ for the smallest safe angle, and get the same result from the concurrency theorem.",
+     "text": "For a leaning ladder the routine is force balance plus torque balance about a point, with $f = \\mu N$ at the rough contact for impending slipping; this gives $\\tan\\theta = \\frac{1}{2\\mu}$ for the smallest safe angle, and the same result comes from the concurrency theorem.",
      "marks": [
       "smallest safe angle",
       "concurrency theorem"
@@ -2592,6 +2749,15 @@
       "torque balance about a chosen point"
      ],
      "page": 28
+    },
+    {
+     "text": "Concurrency includes the parallel case: three equilibrium forces are either concurrent at one point or all parallel, and in a non-inertial frame the torques of pseudo forces must be included in the torque balance too.",
+     "marks": [
+      "parallel case",
+      "all parallel",
+      "torques of pseudo forces"
+     ],
+     "page": 24
     }
    ],
    "callout": null,
@@ -2600,10 +2766,17 @@
      "pattern": "Leaning ladder on a rough floor against a smooth wall, smallest safe angle",
      "move": "Force balance plus torque balance about a point, with $f = \\mu N$ for impending slipping, giving $\\tan\\theta = 1/2\\mu$ — or get the same result from the concurrency theorem.",
      "page": 26
+    },
+    {
+     "pattern": "Stick resting on a cylinder and incline; minimum $\\mu$ so nothing slips anywhere",
+     "move": "Force the reaction at one contact through the intersection of the other two force lines (concurrency), balance torque about a chosen point, then demand each reaction lie inside its friction cone, $\\alpha \\le \\tan^{-1}\\mu$.",
+     "page": 28
     }
    ],
    "remember": [
-    "A body under exactly three forces cannot be in equilibrium unless the three lines of action meet at one point — use it to find a reaction's direction before any magnitudes."
+    "A body under exactly three forces cannot be in equilibrium unless the three lines of action meet at one point — use it to find a reaction's direction before any magnitudes.",
+    "Choose the torque point to kill unknowns: torque about the intersection of two force lines removes both from the equation, leaving one unknown at a time (pp. 26, 28).",
+    "Torque sign is a convention, clockwise positive or the reverse, but it must be one convention throughout — mixing signs turns balance into a false non-zero torque (p. 25)."
    ],
    "subject": "Physics",
    "topic": "Friction With Torque: Equilibrium of Extended Bodies",
@@ -2613,8 +2786,303 @@
    "cached": false,
    "isTopicSheet": true,
    "chapterFile": "11 FRICTION NOTES T25J1-min.pdf",
-   "bankTopic": null,
-   "pyqs": []
+   "bankTopic": "Friction Force",
+   "pyqs": [
+    {
+     "qid": "m9gxgdp9",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lsg5qj2q",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lscp0asi",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv3ve86t",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv9s20wg",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldnx4lar",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldog12tq",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldsab6xw",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldsoychw",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldtxt5w5",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "ldo6u481",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l54vaigo",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l57pohad",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5c2wdv0",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l5w247bn",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6jh0kik",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krqehz9m",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktbvwych",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktmuipux",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "5IwTAy8MTrpQTH5Vom1kmhni6x7",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "R4TDSdsbcq2EURGhuN1klrir6gs",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "ZW2ewmLaMKVacoPAUs1kmj49v67",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "ZYF3Oo8zJ9HZpxhqoY1kltkd2s8",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "i3P2ASD0HG6OP48b8X1klriunvk",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "j7I5v9bYH91okIx0rT1kmkccxva",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "qHVZi7pLJPuEIbbja31krpn7sqv",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "u7rWobgTog1wLqYw5U1kmkcaxiw",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "Ksg7QUjkF3CMYd54dhjgy2xukfnfeuua",
+     "exam": "jee-advanced",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "OSStcN4dq5uT9ZfUU3jgy2xukfrozb4z",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "155s26BQW9eGBDl6FF3rsa0w2w9jx7fmhdh",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "4P9HnTpgEQcV6cPjA5Vsf",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "AN5YJDwHGIRdF7qHTXemp",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "Ungl4S0RSE4jxQCXmZ3rsa0w2w9jwzjnaon",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "26hup9OWKHgKc37C",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "BuZdpmKL3tYjIoA6oPREZ",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "jq874BQpLYd6vzUxki8aa",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "Xhr5sr90E677hxNpu5ZMT",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "PnlIt96Qke6WKAUq",
+     "exam": "jee-main",
+     "year": 2015,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l17lo8kc",
+     "exam": "jee-advanced",
+     "year": 2014,
+     "type": "mcq"
+    },
+    {
+     "qid": "Ib44hkd6fKrf66xm",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "integer"
+    },
+    {
+     "qid": "c6mq2LhOBWqqA3Jg",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfxdzrvh",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg0yuk7k",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "PtBYu1fTP3vvAe51",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "rtT5xB5de04AZlEZ",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "XBQHMXZU6eEeK9y6",
+     "exam": "jee-main",
+     "year": 2003,
+     "type": "mcq"
+    },
+    {
+     "qid": "DkWOdO2MK1L12ApV",
+     "exam": "jee-advanced",
+     "year": 1994,
+     "type": "mcq"
+    },
+    {
+     "qid": "zEeyMquzCmxx0xRj",
+     "exam": "jee-advanced",
+     "year": 1981,
+     "type": "mcq"
+    },
+    {
+     "qid": "y1FISMvG1x2w0cmF",
+     "exam": "jee-advanced",
+     "year": 1980,
+     "type": "mcq"
+    }
+   ]
   }
  }
 }

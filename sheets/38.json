@@ -202,6 +202,10 @@
    {
     "text": "Entropy is a state property: $\\Delta S = \\int dQ_{rev}/T$ depends only on the end states, so even when a change is irreversible, calculate $\\Delta S$ along an imagined reversible path between the same states; over any complete cycle $\\Delta S = 0$.",
     "source": 9
+   },
+   {
+    "text": "Entropy ties the chapter together: $\\Delta S=\\int dQ_{rev}/T$ is a state property, $S=k\\ln\\Omega$ counts microstates, and $\\oint\\delta Q/T\\le 0$ tests every claimed cycle — equality only when reversible.",
+    "source": 12
    }
   ],
   "core": [
@@ -249,6 +253,14 @@
      "imagined reversible path"
     ],
     "page": 13
+   },
+   {
+    "text": "Entropy ties the chapter together: $\\Delta S=\\int dQ_{rev}/T$ is a state property, $S=k\\ln\\Omega$ counts microstates, and $\\oint\\delta Q/T\\le 0$ tests every claimed cycle — equality only when reversible.",
+    "marks": [
+     "$\\Delta S=\\int dQ_{rev}/T$ is a state property",
+     "$\\oint\\delta Q/T\\le 0$"
+    ],
+    "page": 21
    }
   ],
   "callout": {
@@ -311,7 +323,7 @@
      "core": 4,
      "formulas": 1,
      "patterns": 1,
-     "remember": 1
+     "remember": 3
     },
     "pyqCount": 47
    },
@@ -320,9 +332,9 @@
     "title": "An engine run backwards — the useful side decides its name",
     "counts": {
      "core": 4,
-     "formulas": 2,
+     "formulas": 3,
      "patterns": 1,
-     "remember": 1
+     "remember": 4
     },
     "pyqCount": 47
    },
@@ -330,10 +342,10 @@
     "name": "Reversible Processes and the Carnot Engine",
     "title": "Two isotherms, two adiabats — the ceiling on every engine",
     "counts": {
-     "core": 7,
-     "formulas": 2,
-     "patterns": 1,
-     "remember": 2
+     "core": 8,
+     "formulas": 3,
+     "patterns": 2,
+     "remember": 4
     },
     "pyqCount": 47
    },
@@ -343,8 +355,8 @@
     "counts": {
      "core": 4,
      "formulas": 2,
-     "patterns": 1,
-     "remember": 2
+     "patterns": 3,
+     "remember": 4
     },
     "pyqCount": 47
    },
@@ -353,9 +365,9 @@
     "title": "ΔS = ∫dQ_rev/T — compute it on an imagined reversible path",
     "counts": {
      "core": 7,
-     "formulas": 1,
-     "patterns": 2,
-     "remember": 2
+     "formulas": 2,
+     "patterns": 3,
+     "remember": 4
     },
     "pyqCount": 47
    },
@@ -363,10 +375,10 @@
     "name": "Statistical Entropy and the Clausius Inequality",
     "title": "S = k ln Ω, and ∮δQ/T ≤ 0 as the impossibility test",
     "counts": {
-     "core": 6,
+     "core": 7,
      "formulas": 2,
-     "patterns": 2,
-     "remember": 2
+     "patterns": 3,
+     "remember": 4
     },
     "pyqCount": 47
    }
@@ -475,7 +487,9 @@
     }
    ],
    "remember": [
-    "Efficiency is defined against the heat absorbed at the higher temperature only — heat absorbed at lower temperatures, or the net heat, never goes in the denominator of the basic definition."
+    "Efficiency is defined against the heat absorbed at the higher temperature only — heat absorbed at lower temperatures, or the net heat, never goes in the denominator of the basic definition.",
+    "$\\eta=1$ would need $|Q_c|=0$, which Kelvin–Planck forbids for a cycle; heat can be turned fully into work only in a non-cyclic change, where the system itself ends in a different state.",
+    "Work per cycle and power are different quantities: multiply by cycles per second (rpm divided by 60) before calling anything watts."
    ],
    "subject": "Physics",
    "topic": "Heat Engines and Efficiency",
@@ -800,6 +814,11 @@
      "tex": "\\mathrm{COP}_{HP} = \\frac{|Q_h|}{W}",
      "label": "Coefficient of performance of a heat pump (heating mode)",
      "source": 2
+    },
+    {
+     "tex": "\\mathrm{COP}_{HP}=\\mathrm{COP}_R+1",
+     "label": "Heat-pump and refrigerator COP of the same machine",
+     "source": 2
     }
    ],
    "symbols": [
@@ -881,7 +900,10 @@
     }
    ],
    "remember": [
-    "COP is not an efficiency: it can exceed 1, because it measures heat moved per unit work, not a fraction of an input converted."
+    "COP is not an efficiency: it can exceed 1, because it measures heat moved per unit work, not a fraction of an input converted.",
+    "$\\mathrm{COP}_{HP}=\\mathrm{COP}_R+1$ for the same machine, so a heat-pump COP is always above 1 even when the refrigerator COP is below 1.",
+    "In COP formulas $W$ is work done on the machine; using work done by it flips the sign and the meaning.",
+    "Freezing a sample costs two heats — cooling to $0^\\circ\\mathrm{C}$ and the latent heat at $0^\\circ\\mathrm{C}$; dropping the latent term undercounts the time badly."
    ],
    "subject": "Physics",
    "topic": "Refrigerators, Heat Pumps and Coefficient of Performance",
@@ -1192,17 +1214,23 @@
     {
      "n": 2,
      "file": "38 THERMODYNAMICS HEAT ENGINES AND SECOND LAW T24J1-min.pdf",
+     "page": 6,
+     "url": "/pdfpage/38%20THERMODYNAMICS%20HEAT%20ENGINES%20AND%20SECOND%20LAW%20T24J1-min.pdf/6.png"
+    },
+    {
+     "n": 3,
+     "file": "38 THERMODYNAMICS HEAT ENGINES AND SECOND LAW T24J1-min.pdf",
      "page": 7,
      "url": "/pdfpage/38%20THERMODYNAMICS%20HEAT%20ENGINES%20AND%20SECOND%20LAW%20T24J1-min.pdf/7.png"
     },
     {
-     "n": 3,
+     "n": 4,
      "file": "38 THERMODYNAMICS HEAT ENGINES AND SECOND LAW T24J1-min.pdf",
      "page": 8,
      "url": "/pdfpage/38%20THERMODYNAMICS%20HEAT%20ENGINES%20AND%20SECOND%20LAW%20T24J1-min.pdf/8.png"
     },
     {
-     "n": 4,
+     "n": 5,
      "file": "38 THERMODYNAMICS HEAT ENGINES AND SECOND LAW T24J1-min.pdf",
      "page": 9,
      "url": "/pdfpage/38%20THERMODYNAMICS%20HEAT%20ENGINES%20AND%20SECOND%20LAW%20T24J1-min.pdf/9.png"
@@ -1212,12 +1240,17 @@
     {
      "tex": "\\eta_C = 1 - \\frac{T_L}{T_H}",
      "label": "Efficiency of a Carnot engine",
-     "source": 3
+     "source": 4
     },
     {
      "tex": "\\mathrm{COP}_{HP} = \\frac{T_H}{T_H - T_L} = \\frac{1}{\\eta_{CE}}",
      "label": "Carnot heat pump COP (heating mode)",
-     "source": 4
+     "source": 5
+    },
+    {
+     "tex": "\\mathrm{COP}_{R,\\text{Carnot}}=\\frac{T_L}{T_H-T_L}",
+     "label": "Carnot refrigerator COP (cooling mode)",
+     "source": 5
     }
    ],
    "symbols": [
@@ -1245,23 +1278,27 @@
     },
     {
      "text": "The Carnot cycle — two isotherms joined by two adiabats — is completely reversible, so it caps every real engine between the same reservoirs: $\\eta_C = 1 - T_L/T_H$, with $|Q_H| : |Q_L| = T_H : T_L$, whatever the working fluid.",
-     "source": 3
+     "source": 4
     },
     {
      "text": "Carnot's theorem: no real (irreversible) engine operating between two reservoirs can be more efficient than a Carnot engine operating between the same two reservoirs. The proof couples a hypothetical super-engine to a reversed Carnot engine whose work input exactly matches the super-engine's output; the combined device then pumps heat from cold to hot with no net work — contradicting the Clausius statement.",
-     "source": 2
-    },
-    {
-     "text": "Carnot's second principle: any two reversible engines operating between the same pair of reservoirs have the same efficiency, irrespective of the working fluid. Reversed, the Carnot cycle becomes the Carnot refrigerator: exactly the same cycle with all heat and work interactions reversed, heat absorbed from the low-temperature reservoir and rejected at high temperature with the help of work input.",
-     "source": 2
-    },
-    {
-     "text": "The efficiency derivation uses the adiabats to link the volume ratios: for the two adiabats $TV^{\\gamma-1} = \\text{const}$ gives $V_3/V_4 = V_2/V_1$, so the isothermal heats $|Q_H| = nRT_H\\ln(V_2/V_1)$ and $|Q_L| = nRT_L\\ln(V_3/V_4)$ stand in the ratio $T_H : T_L$, and the logarithms cancel in $\\eta = 1 - |Q_L|/|Q_H|$.",
      "source": 3
     },
     {
-     "text": "Run as a heat pump, the Carnot machine has the maximum possible COP: $\\mathrm{COP}_{HP} = \\frac{T_H}{T_H - T_L} = \\frac{1}{\\eta_{CE}}$. In the notes' house-heating example the heat loss rate is set equal to $\\dot Q_H$ and the resulting work rate — about 3.32 kW — is the theoretical minimum; the actual required work will be more.",
+     "text": "Carnot's second principle: any two reversible engines operating between the same pair of reservoirs have the same efficiency, irrespective of the working fluid. Reversed, the Carnot cycle becomes the Carnot refrigerator: exactly the same cycle with all heat and work interactions reversed, heat absorbed from the low-temperature reservoir and rejected at high temperature with the help of work input.",
+     "source": 3
+    },
+    {
+     "text": "The efficiency derivation uses the adiabats to link the volume ratios: for the two adiabats $TV^{\\gamma-1} = \\text{const}$ gives $V_3/V_4 = V_2/V_1$, so the isothermal heats $|Q_H| = nRT_H\\ln(V_2/V_1)$ and $|Q_L| = nRT_L\\ln(V_3/V_4)$ stand in the ratio $T_H : T_L$, and the logarithms cancel in $\\eta = 1 - |Q_L|/|Q_H|$.",
      "source": 4
+    },
+    {
+     "text": "Run as a heat pump, the Carnot machine has the maximum possible COP: $\\mathrm{COP}_{HP} = \\frac{T_H}{T_H - T_L} = \\frac{1}{\\eta_{CE}}$. In the notes' house-heating example the heat loss rate is set equal to $\\dot Q_H$ and the resulting work rate — about 3.32 kW — is the theoretical minimum; the actual required work will be more.",
+     "source": 5
+    },
+    {
+     "text": "Internal friction converts organised mechanical energy into unorganised internal thermal energy, and that conversion cannot be completely reversed — one more reason every practical process is irreversible and only a very slow, frictionless, infinitesimal-difference process is approximately reversible.",
+     "source": 2
     }
    ],
    "core": [
@@ -1335,6 +1372,14 @@
       "theoretical minimum"
      ],
      "page": 9
+    },
+    {
+     "text": "Internal friction converts organised mechanical energy into unorganised internal thermal energy, and that conversion cannot be completely reversed — one more reason every practical process is irreversible and only a very slow, frictionless, infinitesimal-difference process is approximately reversible.",
+     "marks": [
+      "Internal friction converts organised mechanical energy",
+      "approximately reversible"
+     ],
+     "page": 6
     }
    ],
    "callout": {
@@ -1349,11 +1394,18 @@
      "pattern": "Minimum power to drive a Carnot heat pump keeping a house warm against a known heat loss",
      "move": "Set $\\dot Q_H$ equal to the heat-loss rate, use $\\mathrm{COP}_{HP} = T_H/(T_H - T_L)$ with temperatures in kelvin; Carnot COP is maximum, so this work is the theoretical minimum.",
      "page": 9
+    },
+    {
+     "pattern": "Carnot refrigerator between two reservoirs — COP, or work needed to extract a stated heat",
+     "move": "Use $\\mathrm{COP}_R=T_L/(T_H-T_L)$ with kelvin temperatures; it is the maximum COP, so the work found is the theoretical minimum.",
+     "page": 9
     }
    ],
    "remember": [
     "An irreversible process cannot be drawn on a $P$–$V$ diagram — pressure and temperature are undefined mid-process; only its initial and final states can be plotted.",
-    "No engine between two reservoirs beats Carnot, and every reversible engine between them merely ties Carnot — claims violating either are impossible on sight."
+    "No engine between two reservoirs beats Carnot, and every reversible engine between them merely ties Carnot — claims violating either are impossible on sight.",
+    "Carnot formulas take absolute temperature: $\\eta_C=1-T_L/T_H$ and both COPs need kelvin — Celsius values give a wrong, sometimes negative, efficiency.",
+    "Slow alone is not reversible: finite temperature differences for heat flow and internal friction each destroy reversibility however slowly the piston moves."
    ],
    "subject": "Physics",
    "topic": "Reversible Processes and the Carnot Engine",
@@ -1666,6 +1718,18 @@
      "file": "38 THERMODYNAMICS HEAT ENGINES AND SECOND LAW T24J1-min.pdf",
      "page": 11,
      "url": "/pdfpage/38%20THERMODYNAMICS%20HEAT%20ENGINES%20AND%20SECOND%20LAW%20T24J1-min.pdf/11.png"
+    },
+    {
+     "n": 3,
+     "file": "38 THERMODYNAMICS HEAT ENGINES AND SECOND LAW T24J1-min.pdf",
+     "page": 25,
+     "url": "/pdfpage/38%20THERMODYNAMICS%20HEAT%20ENGINES%20AND%20SECOND%20LAW%20T24J1-min.pdf/25.png"
+    },
+    {
+     "n": 4,
+     "file": "38 THERMODYNAMICS HEAT ENGINES AND SECOND LAW T24J1-min.pdf",
+     "page": 26,
+     "url": "/pdfpage/38%20THERMODYNAMICS%20HEAT%20ENGINES%20AND%20SECOND%20LAW%20T24J1-min.pdf/26.png"
     }
    ],
    "formulas": [
@@ -1760,11 +1824,23 @@
      "pattern": "A $P$–$V$ diagram cycle (mixed adiabat, isochore, isobar legs) — find efficiency",
      "move": "Get missing corner pressures from the adiabat/isochore through known points; heat enters only on the heating legs ($\\Delta Q_H = \\Delta U$ on an isochore, $nC_P\\Delta T$ on an isobar); $\\eta = 1 - |Q_c|/Q_H$, net work = enclosed area.",
      "page": 11
+    },
+    {
+     "pattern": "Cycle of two isochores and two isotherms, volume and temperature ratios given — efficiency asked",
+     "move": "Heat is absorbed on the isochoric warming ($nC_V\\Delta T$) and the hot isotherm ($nRT_H\\ln$ of volume ratio), rejected on the other two legs; $\\eta$ is net work over the two absorbed heats only.",
+     "page": 26
+    },
+    {
+     "pattern": "Cycle of alternate isotherms at three temperatures and adiabats, equal volume ratio on each isothermal expansion — efficiency asked",
+     "move": "Extend the middle isotherm to split the cycle into two Carnot cycles; absorbed heats are $nRT_1\\ln r$ and $nRT_2\\ln r$, rejected heat is $2nRT_3\\ln r$, giving $\\eta=1-2T_3/(T_1+T_2)$.",
+     "page": 25
     }
    ],
    "remember": [
     "For a general cycle, $\\eta$ divides by $\\sum \\Delta Q_+$, the heat actually supplied — never by the net heat of the cycle.",
-    "Clockwise on a $P$–$V$ diagram = net work out (engine); anticlockwise = net work in (refrigerator). All engine cycles must be clockwise."
+    "Clockwise on a $P$–$V$ diagram = net work out (engine); anticlockwise = net work in (refrigerator). All engine cycles must be clockwise.",
+    "In the Otto formula the ratio is compression ratio $V_1/V_2>1$ (large over small volume); inverting it makes efficiency fall as compression rises, the opposite of the truth.",
+    "A leg that partly absorbs and partly rejects heat must be split at its heat-reversal point before summing $\\sum\\Delta Q_+$; the net heat of the whole leg hides the absorbed part."
    ],
    "subject": "Physics",
    "topic": "Efficiency of Arbitrary Cycles and the Otto Cycle",
@@ -2102,12 +2178,25 @@
      "tex": "\\Delta S = \\frac{nf}{2}R \\ln\\left(\\frac{T_2}{T_1}\\right) + nR \\ln\\left(\\frac{V_2}{V_1}\\right)",
      "label": "Entropy change of an ideal gas between two states",
      "source": 2
+    },
+    {
+     "tex": "\\Delta S=ms\\ln\\frac{T_f}{T_i}",
+     "label": "Entropy change of a solid or liquid heated reversibly",
+     "source": 4
     }
    ],
    "symbols": [
     {
      "symbol": "f",
      "meaning": "degrees of freedom of the gas"
+    },
+    {
+     "symbol": "m",
+     "meaning": "mass"
+    },
+    {
+     "symbol": "s",
+     "meaning": "specific heat"
     }
    ],
    "concepts": [
@@ -2228,11 +2317,18 @@
      "pattern": "Hot and cold water (or two bodies) are mixed — total entropy change asked",
      "move": "Find the common final temperature by calorimetry, then compute each body's $\\Delta S = ms\\ln(T_f/T_i)$ on its own reversible path and add; the total comes out positive.",
      "page": 15
+    },
+    {
+     "pattern": "Carnot cycle drawn on a $T$–$S$ diagram — heats and work from areas",
+     "move": "Area under a $T$–$S$ curve is heat supplied; adiabats are vertical lines, so the cycle is a rectangle — hot heat and cold heat are the two rectangle areas and work is the enclosed area.",
+     "page": 17
     }
    ],
    "remember": [
     "Free expansion: $Q = 0$ does NOT give $\\Delta S = 0$ — the notes cross that solution out as WRONG; $\\Delta S$ is defined only through the reversible path.",
-    "Reversible adiabatic and isentropic are the same thing; an irreversible adiabatic (free expansion) is not — its $\\Delta S$ is positive."
+    "Reversible adiabatic and isentropic are the same thing; an irreversible adiabatic (free expansion) is not — its $\\Delta S$ is positive.",
+    "Temperatures inside $\\Delta S=ms\\ln(T_f/T_i)$ and $dQ_{rev}/T$ are absolute; a Celsius ratio can even change the sign of the answer.",
+    "A system's entropy can decrease (the hot water in mixing does); the second law binds the total of system plus surroundings, not each part."
    ],
    "subject": "Physics",
    "topic": "Entropy: A State Property",
@@ -2567,6 +2663,12 @@
     {
      "n": 6,
      "file": "38 THERMODYNAMICS HEAT ENGINES AND SECOND LAW T24J1-min.pdf",
+     "page": 24,
+     "url": "/pdfpage/38%20THERMODYNAMICS%20HEAT%20ENGINES%20AND%20SECOND%20LAW%20T24J1-min.pdf/24.png"
+    },
+    {
+     "n": 7,
+     "file": "38 THERMODYNAMICS HEAT ENGINES AND SECOND LAW T24J1-min.pdf",
      "page": 25,
      "url": "/pdfpage/38%20THERMODYNAMICS%20HEAT%20ENGINES%20AND%20SECOND%20LAW%20T24J1-min.pdf/25.png"
     }
@@ -2617,6 +2719,10 @@
     {
      "text": "The inequality is the working test for claimed engines and for multi-reservoir machines: for a reversible engine exchanging heat with several reservoirs, energy balance over the cycle ($\\Delta U = 0$) together with $\\sum Q_i/T_i = 0$ determines the unknown heats — in the notes' three-reservoir example, absorbing 1200 J at the top temperature and doing 200 J of work forces the middle reservoir to gain 1200 J while the third loses 200 J, with reservoir entropy changes of $+4.5$ and $-1.5$ in the units used.",
      "source": 5
+    },
+    {
+     "text": "At constant volume $dS=dU/T$, so the slope of an $S$–$U$ graph is $1/T$: the system with the smaller slope is hotter, heat flows from it to the steeper-slope system, and the total entropy change $-dQ/T_{hot}+dQ/T_{cold}$ is positive.",
+     "source": 6
     }
    ],
    "core": [
@@ -2681,6 +2787,14 @@
        "page": 23
       }
      ]
+    },
+    {
+     "text": "At constant volume $dS=dU/T$, so the slope of an $S$–$U$ graph is $1/T$: the system with the smaller slope is hotter, heat flows from it to the steeper-slope system, and the total entropy change $-dQ/T_{hot}+dQ/T_{cold}$ is positive.",
+     "marks": [
+      "slope of an $S$–$U$ graph is $1/T$",
+      "total entropy change"
+     ],
+     "page": 24
     }
    ],
    "callout": {
@@ -2700,11 +2814,18 @@
      "pattern": "At what volume does a gas in a given non-polytropic process have maximum entropy?",
      "move": "Write $dS$ for the ideal gas from $dQ = dU + P\\,dV$ along the process, set $dS/dV = 0$ at the maximum and solve for $V$.",
      "page": 25
+    },
+    {
+     "pattern": "Two systems compared through their $S$–$U$ graphs — which is hotter, which way heat flows, sign of total entropy change",
+     "move": "Read temperature from slope $dS/dU=1/T$ (smaller slope, hotter); heat flows hot to cold and $\\Delta S_{total}=dQ(1/T_{cold}-1/T_{hot})>0$.",
+     "page": 24
     }
    ],
    "remember": [
     "Entropy counts arrangements: a macrostate that can be made in more ways has higher $S$, and isolated systems drift towards it — that is the statistical content of the second law.",
-    "Signs in $\\oint \\delta Q/T$: heat absorbed is positive, heat rejected negative; a single sign slip turns an impossible engine into a 'possible' one."
+    "Signs in $\\oint \\delta Q/T$: heat absorbed is positive, heat rejected negative; a single sign slip turns an impossible engine into a 'possible' one.",
+    "$\\Delta S=k\\ln(\\Omega_f/\\Omega_i)$ uses the ratio of microstate counts, never their difference; doubling volume doubles each particle's choices, so the ratio is $2^N$.",
+    "Clausius equality $\\oint\\delta Q/T=0$ holds only for a reversible cycle; an irreversible cycle gives a strictly negative value, not zero."
    ],
    "subject": "Physics",
    "topic": "Statistical Entropy and the Clausius Inequality",

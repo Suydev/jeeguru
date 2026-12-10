@@ -98,6 +98,12 @@
    {
     "n": 16,
     "file": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
+    "page": 31,
+    "url": "/pdfpage/36%20KINETIC%20THEORY%20OF%20GASES%20NOTES%20T24J1-min.pdf/31.png"
+   },
+   {
+    "n": 17,
+    "file": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
     "page": 34,
     "url": "/pdfpage/36%20KINETIC%20THEORY%20OF%20GASES%20NOTES%20T24J1-min.pdf/34.png"
    }
@@ -232,6 +238,10 @@
    {
     "text": "Equipartition splits energy equally: each degree of freedom carries $\\frac{1}{2}kT$ per particle, so $U = \\frac{f}{2}nRT$ with $f = 3$ (monoatomic), $5$ (diatomic), $6$ (non-linear polyatomic), excluding vibration. Real gases break the ideal assumptions; van der Waals repairs them with attraction ($a$) and excluded volume ($b$).",
     "source": 14
+   },
+   {
+    "text": "Specific heats read straight off the degrees of freedom: $C_V = \\frac{f}{2}R$, $C_P = C_V + R$, so $\\gamma = 1 + 2/f$ — and a mixture is handled by mole-averaging $f$ first, never by averaging $\\gamma$.",
+    "source": 16
    }
   ],
   "core": [
@@ -281,6 +291,14 @@
      "U = \\frac{f}{2}nRT"
     ],
     "page": 28
+   },
+   {
+    "text": "Specific heats read straight off the degrees of freedom: $C_V = \\frac{f}{2}R$, $C_P = C_V + R$, so $\\gamma = 1 + 2/f$ — and a mixture is handled by mole-averaging $f$ first, never by averaging $\\gamma$.",
+    "marks": [
+     "read straight off the degrees of freedom",
+     "mole-averaging $f$ first"
+    ],
+    "page": 31
    }
   ],
   "callout": {
@@ -340,10 +358,10 @@
     "name": "Kinetic Theory: Pressure from Wall Collisions",
     "title": "Momentum transfer at the walls builds PV = nRT",
     "counts": {
-     "core": 6,
+     "core": 7,
      "formulas": 3,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 128
    },
@@ -351,10 +369,10 @@
     "name": "Gas Laws, Barometric Formula and Partial Pressures",
     "title": "One equation, many costumes: Boyle, Charles, mixtures and pumping",
     "counts": {
-     "core": 5,
+     "core": 6,
      "formulas": 2,
-     "patterns": 4,
-     "remember": 1
+     "patterns": 5,
+     "remember": 3
     },
     "pyqCount": 128
    },
@@ -362,10 +380,10 @@
     "name": "Maxwell–Boltzmann Distribution and the Three Speeds",
     "title": "Molecules spread over speeds; rms > average > most probable",
     "counts": {
-     "core": 7,
+     "core": 8,
      "formulas": 3,
      "patterns": 1,
-     "remember": 2
+     "remember": 4
     },
     "pyqCount": 128
    },
@@ -374,9 +392,9 @@
     "title": "Between collisions: λ, the relaxation time, and leaks through tiny holes",
     "counts": {
      "core": 5,
-     "formulas": 2,
-     "patterns": 2,
-     "remember": 2
+     "formulas": 3,
+     "patterns": 3,
+     "remember": 4
     },
     "pyqCount": 128
    },
@@ -384,10 +402,10 @@
     "name": "Real Gases and the van der Waals Equation",
     "title": "Two repairs to the ideal gas: attraction a and excluded volume b",
     "counts": {
-     "core": 5,
+     "core": 6,
      "formulas": 1,
      "patterns": 2,
-     "remember": 2
+     "remember": 4
     },
     "pyqCount": 128
    },
@@ -397,8 +415,8 @@
     "counts": {
      "core": 5,
      "formulas": 1,
-     "patterns": 0,
-     "remember": 2
+     "patterns": 1,
+     "remember": 4
     },
     "pyqCount": 58
    },
@@ -406,10 +424,10 @@
     "name": "Molar Specific Heats of a Gas and Mixtures",
     "title": "C_V = fR/2, C_P = C_V + R, γ = 1 + 2/f — and never average γ",
     "counts": {
-     "core": 4,
+     "core": 5,
      "formulas": 1,
-     "patterns": 1,
-     "remember": 2
+     "patterns": 2,
+     "remember": 4
     },
     "pyqCount": 58
    }
@@ -500,6 +518,10 @@
     {
      "text": "The total kinetic energy of the gas follows at once: $U = \\frac{3}{2}nRT = \\frac{3}{2}PV$ for a point-particle (monoatomic) gas. Useful values: $R = 8.314\\ \\mathrm{J\\ mol^{-1}K^{-1}} \\approx 2\\ \\mathrm{cal\\ mol^{-1}K^{-1}} = 0.0821\\ \\mathrm{lit\\ atm\\ mol^{-1}K^{-1}}$ and $k = 1.38 \\times 10^{-23}\\ \\mathrm{J/K}$ per particle.",
      "source": 3
+    },
+    {
+     "text": "The wall-collision bookkeeping runs on timing: a particle with component $v_x$ returns to the same wall after $2L/v_x$, so its average force is the momentum change $2mv_x$ divided by that period — summing over particles and using no directional preference gives the factor $1/3$.",
+     "source": 1
     }
    ],
    "core": [
@@ -555,6 +577,14 @@
       "total kinetic energy"
      ],
      "page": 3
+    },
+    {
+     "text": "The wall-collision bookkeeping runs on timing: a particle with component $v_x$ returns to the same wall after $2L/v_x$, so its average force is the momentum change $2mv_x$ divided by that period — summing over particles and using no directional preference gives the factor $1/3$.",
+     "marks": [
+      "returns to the same wall",
+      "factor $1/3$"
+     ],
+     "page": 1
     }
    ],
    "callout": {
@@ -569,10 +599,17 @@
      "pattern": "Best vacuum achieved is given as a tiny pressure at room temperature — find the particle density",
      "move": "Use the per-particle form $P = \\eta kT$, so $\\eta = P/kT$; convert the pressure from mm of Hg first.",
      "page": 3
+    },
+    {
+     "pattern": "Pressure and density of a gas given — rms speed asked",
+     "move": "Use P = (1/3) rho v_rms^2 directly; no temperature or molar mass is needed.",
+     "page": 2
     }
    ],
    "remember": [
-    "At the same temperature, all gases have the same average kinetic energy per molecule — but not the same speeds: $v_{rms} \\propto 1/\\sqrt{M}$."
+    "At the same temperature, all gases have the same average kinetic energy per molecule — but not the same speeds: $v_{rms} \\propto 1/\\sqrt{M}$.",
+    "Every $T$ in $PV = nRT$ and $v_{rms} = \\sqrt{3RT/M}$ is absolute temperature in kelvin — a Celsius value silently ruins the result.",
+    "$U = \\frac{3}{2}PV$ belongs to the point-particle monoatomic gas; molecules with rotation store more at the same $T$."
    ],
    "subject": "Physics",
    "topic": "Kinetic Theory: Pressure from Wall Collisions",
@@ -1393,8 +1430,20 @@
     {
      "n": 6,
      "file": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
+     "page": 11,
+     "url": "/pdfpage/36%20KINETIC%20THEORY%20OF%20GASES%20NOTES%20T24J1-min.pdf/11.png"
+    },
+    {
+     "n": 7,
+     "file": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
      "page": 34,
      "url": "/pdfpage/36%20KINETIC%20THEORY%20OF%20GASES%20NOTES%20T24J1-min.pdf/34.png"
+    },
+    {
+     "n": 8,
+     "file": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
+     "page": 38,
+     "url": "/pdfpage/36%20KINETIC%20THEORY%20OF%20GASES%20NOTES%20T24J1-min.pdf/38.png"
     }
    ],
    "formulas": [
@@ -1439,6 +1488,10 @@
     {
      "text": "When a pump removes a fixed extra volume $\\Delta V$ of gas per stroke at constant temperature, each stroke multiplies the pressure by $V/(V + \\Delta V)$: the pressure decreases in geometric progression, $P_n = P_0\\left(\\frac{V}{V+\\Delta V}\\right)^n$. If the pumping is continuous instead, the same bookkeeping in differential form gives exponential decay, $P = P_0 e^{-Ct/V}$.",
      "source": 4
+    },
+    {
+     "text": "Partial pressures split in the ratio of moles: $p_i/P = n_i/n_{total}$, which is how a mixture's pressure shares are found before any mass or density is computed.",
+     "source": 6
     }
    ],
    "core": [
@@ -1479,6 +1532,14 @@
       "decreases in geometric progression"
      ],
      "page": 6
+    },
+    {
+     "text": "Partial pressures split in the ratio of moles: $p_i/P = n_i/n_{total}$, which is how a mixture's pressure shares are found before any mass or density is computed.",
+     "marks": [
+      "split in the ratio of moles",
+      "pressure shares"
+     ],
+     "page": 11
     }
    ],
    "callout": {
@@ -1508,10 +1569,17 @@
      "pattern": "Two vessels at the same temperature are connected — find the equilibrium pressure",
      "move": "Conserve moles: add P₁V₁/T + P₂V₂/T and set equal to P(V₁ + V₂)/T; with no work and no heat exchange, T stays unchanged.",
      "page": 34
+    },
+    {
+     "pattern": "Two vessels joined, or a piston settling, with gas redistributing — final pressure or temperature asked",
+     "move": "Conserve total moles, writing n = PV/RT for each part before and after; heat and work conditions then fix what temperature does.",
+     "page": 38
     }
    ],
    "remember": [
-    "Partial pressure of a component is the pressure it would exert if it alone occupied the whole volume — not a share of the volume."
+    "Partial pressure of a component is the pressure it would exert if it alone occupied the whole volume — not a share of the volume.",
+    "The barometric formula assumes constant temperature and constant $g$ — a real atmosphere with a temperature gradient needs a different integration.",
+    "Each pump stroke multiplies pressure by $V/(V + \\Delta V)$; pressures fall in geometric progression, never by equal steps."
    ],
    "subject": "Physics",
    "topic": "Gas Laws, Barometric Formula and Partial Pressures",
@@ -2326,6 +2394,12 @@
     {
      "n": 5,
      "file": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
+     "page": 17,
+     "url": "/pdfpage/36%20KINETIC%20THEORY%20OF%20GASES%20NOTES%20T24J1-min.pdf/17.png"
+    },
+    {
+     "n": 6,
+     "file": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
      "page": 18,
      "url": "/pdfpage/36%20KINETIC%20THEORY%20OF%20GASES%20NOTES%20T24J1-min.pdf/18.png"
     }
@@ -2385,6 +2459,10 @@
     {
      "text": "Most probable kinetic energy does NOT correspond to the most probable speed — equal speed intervals map to larger energy intervals at higher speeds (dE = mv dv). Changing variables to $E = \\frac{1}{2}mv^2$ changes the very form of the distribution function, so its maximum sits at a different place; discrete intuition fails for continuous distributions.",
      "source": 4
+    },
+    {
+     "text": "The distribution also has component-wise and reduced forms: with $u = v/v_{mp}$ the curve collapses to one universal shape in the ratio of speed to most probable speed.",
+     "source": 5
     }
    ],
    "core": [
@@ -2449,6 +2527,14 @@
       "Most probable kinetic energy does NOT correspond to the most probable speed"
      ],
      "page": 16
+    },
+    {
+     "text": "The distribution also has component-wise and reduced forms: with $u = v/v_{mp}$ the curve collapses to one universal shape in the ratio of speed to most probable speed.",
+     "marks": [
+      "reduced forms",
+      "universal shape"
+     ],
+     "page": 17
     }
    ],
    "callout": {
@@ -2467,7 +2553,9 @@
    ],
    "remember": [
     "Most probable kinetic energy does NOT correspond to the most probable speed — equal speed intervals map to larger energy intervals at higher speeds (dE = mv dv).",
-    "The area under $f(v)$ is a probability, so it is dimensionless and totals exactly 1; the area under $dN/dv$ totals $N$."
+    "The area under $f(v)$ is a probability, so it is dimensionless and totals exactly 1; the area under $dN/dv$ totals $N$.",
+    "Raising temperature flattens and widens the curve while the total area stays $1$ — the peak must fall as it shifts right.",
+    "Most probable speed is the peak, average speed is the mean, rms speed weights fast particles most — they are three different numbers, in that rising order."
    ],
    "subject": "Physics",
    "topic": "Maxwell–Boltzmann Distribution and the Three Speeds",
@@ -3290,6 +3378,11 @@
      "tex": "\\lambda = \\frac{1}{\\sqrt{2}\\,\\eta\\,\\pi D^2}",
      "label": "Mean free path, λ = v̄τ",
      "source": 2
+    },
+    {
+     "tex": "\\frac{1}{4}\\eta\\bar{v}",
+     "label": "Collisions per unit area per unit time on a wall",
+     "source": 3
     }
    ],
    "symbols": [
@@ -3398,11 +3491,18 @@
      "pattern": "Gas effuses out of a vessel through a pinhole while outside gas effuses in — how long until the inside pressure changes by a given amount?",
      "move": "Write the net rate of change of particle number from $\\frac{1}{4}\\eta\\bar{v}A$ on both sides, convert to $dP/dt$ with $P = \\eta kT$, and integrate — the notes' exemplar-style answer comes out in days, and the notes flag the printed exemplar answer as incorrect.",
      "page": 22
+    },
+    {
+     "pattern": "Two gases diffusing or effusing through the same opening — relative rates asked",
+     "move": "Rates go as 1/sqrt(M) for each gas (Graham's law); take the ratio so pressure and temperature cancel.",
+     "page": 21
     }
    ],
    "remember": [
     "In collision frequency and relaxation time use the average speed √(8RT/πM), not the rms speed.",
-    "Mean free path depends on density and particle size only — heating at constant volume changes $\\tau$ but not $\\lambda$."
+    "Mean free path depends on density and particle size only — heating at constant volume changes $\\tau$ but not $\\lambda$.",
+    "Effusion needs a hole of order the mean free path or smaller; a much larger hole gives diffusion, a different regime.",
+    "Collision frequency grows with density and particle size squared — doubling the diameter quadruples the swept cross-section."
    ],
    "subject": "Physics",
    "topic": "Collisions, Mean Free Path and Effusion",
@@ -4199,29 +4299,35 @@
     {
      "n": 2,
      "file": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
+     "page": 10,
+     "url": "/pdfpage/36%20KINETIC%20THEORY%20OF%20GASES%20NOTES%20T24J1-min.pdf/10.png"
+    },
+    {
+     "n": 3,
+     "file": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
      "page": 23,
      "url": "/pdfpage/36%20KINETIC%20THEORY%20OF%20GASES%20NOTES%20T24J1-min.pdf/23.png"
     },
     {
-     "n": 3,
+     "n": 4,
      "file": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
      "page": 24,
      "url": "/pdfpage/36%20KINETIC%20THEORY%20OF%20GASES%20NOTES%20T24J1-min.pdf/24.png"
     },
     {
-     "n": 4,
+     "n": 5,
      "file": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
      "page": 25,
      "url": "/pdfpage/36%20KINETIC%20THEORY%20OF%20GASES%20NOTES%20T24J1-min.pdf/25.png"
     },
     {
-     "n": 5,
+     "n": 6,
      "file": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
      "page": 32,
      "url": "/pdfpage/36%20KINETIC%20THEORY%20OF%20GASES%20NOTES%20T24J1-min.pdf/32.png"
     },
     {
-     "n": 6,
+     "n": 7,
      "file": "36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
      "page": 33,
      "url": "/pdfpage/36%20KINETIC%20THEORY%20OF%20GASES%20NOTES%20T24J1-min.pdf/33.png"
@@ -4231,7 +4337,7 @@
     {
      "tex": "\\left(P + \\frac{an^2}{V^2}\\right)(V - nb) = nRT",
      "label": "van der Waals equation for n moles",
-     "source": 4
+     "source": 5
     }
    ],
    "symbols": [
@@ -4255,15 +4361,19 @@
     },
     {
      "text": "Accounting for attraction: the pull on a particle near the wall is proportional to the number of particles surrounding it, and the number of particles per unit area near the wall is also proportional to particle density — so the reduction in pressure is proportional to the square of the particle density, i.e. to $a/V_m^2$ for one mole. The effective pressure driving the gas is therefore $P + a/V_m^2$.",
-     "source": 2
-    },
-    {
-     "text": "Accounting for finite size: the centres of any two solid-ball molecules cannot come closer than one diameter, so the volume excluded per pair works out to four times the molecule's own volume — the excluded volume per particle is $4V_{molecule}$, and for one mole the free volume is $V_m - b$ with $b = 4 \\times$ the volume of 1 mol of molecules. Combining both corrections gives the van der Waals equation.",
      "source": 3
     },
     {
-     "text": "A van der Waals gas also stores potential energy in its attractions: on expanding, it must work against the internal attraction pressure $a/V_m^2$, giving a potential energy $-a/V_m$ (with the constant chosen zero at infinite volume). Its total energy for one mole is therefore $U = C_V T - a/V_m$ in the notes' form — kinetic part depending on $T$ alone, plus the volume-dependent potential part — and as $V_m \\to \\infty$ it reduces to the ideal-gas energy.",
+     "text": "Accounting for finite size: the centres of any two solid-ball molecules cannot come closer than one diameter, so the volume excluded per pair works out to four times the molecule's own volume — the excluded volume per particle is $4V_{molecule}$, and for one mole the free volume is $V_m - b$ with $b = 4 \\times$ the volume of 1 mol of molecules. Combining both corrections gives the van der Waals equation.",
      "source": 4
+    },
+    {
+     "text": "A van der Waals gas also stores potential energy in its attractions: on expanding, it must work against the internal attraction pressure $a/V_m^2$, giving a potential energy $-a/V_m$ (with the constant chosen zero at infinite volume). Its total energy for one mole is therefore $U = C_V T - a/V_m$ in the notes' form — kinetic part depending on $T$ alone, plus the volume-dependent potential part — and as $V_m \\to \\infty$ it reduces to the ideal-gas energy.",
+     "source": 5
+    },
+    {
+     "text": "Molecular size is tiny against gas volume: vapour occupies about $1670$ times the liquid volume, so the molecules themselves fill only about $1/1670$ of the vapour space — the point-particle picture fails by a small, measurable amount.",
+     "source": 2
     }
    ],
    "core": [
@@ -4312,6 +4422,14 @@
       "reduces to the ideal-gas energy"
      ],
      "page": 25
+    },
+    {
+     "text": "Molecular size is tiny against gas volume: vapour occupies about $1670$ times the liquid volume, so the molecules themselves fill only about $1/1670$ of the vapour space — the point-particle picture fails by a small, measurable amount.",
+     "marks": [
+      "tiny against gas volume",
+      "1/1670"
+     ],
+     "page": 10
     }
    ],
    "callout": {
@@ -4335,7 +4453,9 @@
    ],
    "remember": [
     "Excluded volume b is 4 times the actual volume of the molecules, not equal to it.",
-    "A real gas pushes less than ideal at low pressure (inward attraction) and more at high pressure (repulsion dominates); it turns ideal only at low P and high T."
+    "A real gas pushes less than ideal at low pressure (inward attraction) and more at high pressure (repulsion dominates); it turns ideal only at low P and high T.",
+    "The attraction correction adds to pressure, $P + a/V_m^2$, while finite size subtracts from volume, $V_m - b$ — opposite signs, opposite jobs.",
+    "A van der Waals gas stores potential energy $-a/V_m$, so its internal energy depends on volume as well as temperature, unlike an ideal gas."
    ],
    "subject": "Physics",
    "topic": "Real Gases and the van der Waals Equation",
@@ -5225,10 +5345,18 @@
      "Translation always contributes 3; only the rotation count changes with shape."
     ]
    },
-   "patterns": [],
+   "patterns": [
+    {
+     "pattern": "Molecule named (linear, non-linear, diatomic) — count its degrees of freedom for energy or specific heats",
+     "move": "Start from 3N, split into 3 translational plus rotation (2 linear, 3 non-linear, 0 monoatomic), and leave vibration out unless stated.",
+     "page": 27
+    }
+   ],
    "remember": [
     "Vibrational degrees of freedom are ignored in JEE problems unless explicitly stated or implied.",
-    "A diatomic molecule rotates about only two axes — rotation about the bond axis has negligible moment of inertia and contributes nothing."
+    "A diatomic molecule rotates about only two axes — rotation about the bond axis has negligible moment of inertia and contributes nothing.",
+    "A linear polyatomic molecule has $f = 5$ like a diatomic one, not $6$ — shape, not atom count alone, sets the rotational count.",
+    "Equipartition shares energy equally only in thermal equilibrium, and each degree of freedom gets $\\frac{1}{2}kT$ per particle."
    ],
    "subject": "Physics",
    "topic": "Degrees of Freedom and the Law of Equipartition",
@@ -5644,6 +5772,10 @@
     {
      "text": "For a mixture, internal energies add: $U = \\frac{n_1 f_1}{2}RT + \\frac{n_2 f_2}{2}RT$, so the mixture behaves with an effective degrees of freedom $f_{eff} = \\frac{n_1 f_1 + n_2 f_2}{n_1 + n_2}$ — the mole-weighted average of the $f$ values. The direct formula for $\\gamma_{eff}$ in terms of the component gammas is, in the notes' words, very cumbersome and complicated and should in general be avoided: first find $f_{eff}$, then $\\gamma_{eff} = 1 + 2/f_{eff}$.",
      "source": 3
+    },
+    {
+     "text": "The first law behind the specific heats also holds in finite form: net heat supplied equals change in internal energy plus work done by the system, $\\Delta Q = \\Delta U + \\Delta W$.",
+     "source": 1
     }
    ],
    "core": [
@@ -5693,6 +5825,14 @@
       "should in general be avoided"
      ],
      "page": 31
+    },
+    {
+     "text": "The first law behind the specific heats also holds in finite form: net heat supplied equals change in internal energy plus work done by the system, $\\Delta Q = \\Delta U + \\Delta W$.",
+     "marks": [
+      "also holds in finite form",
+      "net heat supplied"
+     ],
+     "page": 29
     }
    ],
    "callout": {
@@ -5707,11 +5847,18 @@
      "pattern": "Two gases with different atomicities are mixed — find the mixture's γ or its specific heats",
      "move": "Average the degrees of freedom with mole weights, $f_{eff} = (n_1f_1 + n_2f_2)/(n_1+n_2)$, then $\\gamma_{eff} = 1 + 2/f_{eff}$ and $C_V = \\frac{f_{eff}}{2}R$.",
      "page": 31
+    },
+    {
+     "pattern": "Mixture of gases with different f — find C_V, C_P or gamma of the mixture",
+     "move": "Mole-average f into f_eff, then C_V = (f_eff/2)R, C_P = C_V + R, gamma = 1 + 2/f_eff.",
+     "page": 31
     }
    ],
    "remember": [
     "$C_P - C_V = R$ holds for an ideal gas; for a van der Waals gas the difference is not $R$ — do not carry the ideal result over.",
-    "Specific heat of a gas is not a property of the gas alone: it depends on the process, which is why $C_V$ and $C_P$ differ at all."
+    "Specific heat of a gas is not a property of the gas alone: it depends on the process, which is why $C_V$ and $C_P$ differ at all.",
+    "Larger $f$ means smaller $\\gamma$: more places to store energy, so temperature rises less for the same heat at constant pressure.",
+    "Never average the gammas of a mixture — average $f$ with mole weights first, then compute $\\gamma_{eff}$."
    ],
    "subject": "Physics",
    "topic": "Molar Specific Heats of a Gas and Mixtures",

@@ -56,35 +56,41 @@
    {
     "n": 9,
     "file": "66 DUAL NATURE OF MATTER AND RADIATION T24J1-min.pdf",
+    "page": 16,
+    "url": "/pdfpage/66%20DUAL%20NATURE%20OF%20MATTER%20AND%20RADIATION%20T24J1-min.pdf/16.png"
+   },
+   {
+    "n": 10,
+    "file": "66 DUAL NATURE OF MATTER AND RADIATION T24J1-min.pdf",
     "page": 17,
     "url": "/pdfpage/66%20DUAL%20NATURE%20OF%20MATTER%20AND%20RADIATION%20T24J1-min.pdf/17.png"
    },
    {
-    "n": 10,
+    "n": 11,
     "file": "66 DUAL NATURE OF MATTER AND RADIATION T24J1-min.pdf",
     "page": 19,
     "url": "/pdfpage/66%20DUAL%20NATURE%20OF%20MATTER%20AND%20RADIATION%20T24J1-min.pdf/19.png"
    },
    {
-    "n": 11,
+    "n": 12,
     "file": "66 DUAL NATURE OF MATTER AND RADIATION T24J1-min.pdf",
     "page": 20,
     "url": "/pdfpage/66%20DUAL%20NATURE%20OF%20MATTER%20AND%20RADIATION%20T24J1-min.pdf/20.png"
    },
    {
-    "n": 12,
+    "n": 13,
     "file": "66 DUAL NATURE OF MATTER AND RADIATION T24J1-min.pdf",
     "page": 22,
     "url": "/pdfpage/66%20DUAL%20NATURE%20OF%20MATTER%20AND%20RADIATION%20T24J1-min.pdf/22.png"
    },
    {
-    "n": 13,
+    "n": 14,
     "file": "66 DUAL NATURE OF MATTER AND RADIATION T24J1-min.pdf",
     "page": 24,
     "url": "/pdfpage/66%20DUAL%20NATURE%20OF%20MATTER%20AND%20RADIATION%20T24J1-min.pdf/24.png"
    },
    {
-    "n": 14,
+    "n": 15,
     "file": "66 DUAL NATURE OF MATTER AND RADIATION T24J1-min.pdf",
     "page": 31,
     "url": "/pdfpage/66%20DUAL%20NATURE%20OF%20MATTER%20AND%20RADIATION%20T24J1-min.pdf/31.png"
@@ -124,22 +130,22 @@
    {
     "tex": "\\lambda = \\sqrt{\\frac{150}{V}}\\ \\text{Å}",
     "label": "de Broglie wavelength of an electron accelerated through V volts",
-    "source": 9
+    "source": 10
    },
    {
     "tex": "\\Delta x\\,\\Delta p \\ge \\frac{h}{4\\pi} = \\frac{\\hbar}{2}",
     "label": "Heisenberg's uncertainty principle (order-of form: Δx Δp ≈ ħ)",
-    "source": 10
+    "source": 11
    },
    {
     "tex": "E_n = \\frac{n^2 h^2}{8mL^2},\\quad n = 1,2,3,\\dots",
     "label": "Permissible energies of a particle in a one-dimensional box of length L",
-    "source": 12
+    "source": 13
    },
    {
     "tex": "\\lambda' - \\lambda_0 = \\frac{h}{m_e c}\\left(1 - \\cos\\theta\\right)",
     "label": "Compton shift; h/(m_e c) = 2.43 pm is the Compton wavelength",
-    "source": 13
+    "source": 14
    }
   ],
   "symbols": [
@@ -208,6 +214,10 @@
    {
     "text": "By symmetry with light, de Broglie gave every moving particle a wave, $\\lambda = h/p$. The wave is a probability wave — its squared magnitude gives the probability of finding the particle — confirmed by electron diffraction, the Davisson–Germer experiment and electron double-slit interference, where the pattern builds up spot by spot.",
     "source": 8
+   },
+   {
+    "text": "Electron diffraction off a nickel crystal peaks where $d\\sin\\phi = n\\lambda$, and the wavelength from the peak matches $\\sqrt{150/V}$ Å from the accelerating voltage — matter waves measured, not just proposed.",
+    "source": 9
    }
   ],
   "core": [
@@ -266,6 +276,13 @@
      "probability wave"
     ],
     "page": 14
+   },
+   {
+    "text": "Electron diffraction off a nickel crystal peaks where $d\\sin\\phi = n\\lambda$, and the wavelength from the peak matches $\\sqrt{150/V}$ Å from the accelerating voltage — matter waves measured, not just proposed.",
+    "marks": [
+     "matter waves measured, not just proposed"
+    ],
+    "page": 16
    }
   ],
   "callout": {
@@ -313,7 +330,8 @@
    "Below the cut-off frequency there is no emission at any intensity, and emission is effectively instant (within 10⁻⁹ s) — both facts kill the classical wave picture.",
    "Keep every energy in eV with hc = 1242 eV·nm; mixing hc/λ in joules with φ in eV is the standard numerical slip.",
    "A free electron cannot absorb a photon completely — momentum and energy conservation together would force it past c (the notes get v = 2c); likewise pair production cannot happen in free space and needs a nucleus nearby.",
-   "A particle in a box can never sit at n = 0: that would make ψ zero everywhere, so it can have neither zero momentum nor zero energy."
+   "A particle in a box can never sit at n = 0: that would make ψ zero everywhere, so it can have neither zero momentum nor zero energy.",
+   "Annihilation and pair production both need momentum bookkeeping: two photons out, or a nucleus nearby to take momentum in."
   ],
   "subject": "Physics",
   "topic": "Photoelectric Effect and Matter Waves",
@@ -326,10 +344,10 @@
     "name": "The Photon: Particle Nature of Light",
     "title": "Light arrives in packets of $E = h\\nu$",
     "counts": {
-     "core": 5,
+     "core": 7,
      "formulas": 2,
-     "patterns": 2,
-     "remember": 2
+     "patterns": 3,
+     "remember": 4
     },
     "pyqCount": 29
    },
@@ -337,10 +355,10 @@
     "name": "Photoelectric Effect",
     "title": "One photon, one electron: frequency sets the energy",
     "counts": {
-     "core": 4,
+     "core": 7,
      "formulas": 3,
-     "patterns": 3,
-     "remember": 2
+     "patterns": 4,
+     "remember": 4
     },
     "pyqCount": 100
    },
@@ -348,10 +366,10 @@
     "name": "Matter Waves and de Broglie Wavelength",
     "title": "Every moving particle is also a wave",
     "counts": {
-     "core": 4,
-     "formulas": 3,
-     "patterns": 1,
-     "remember": 2
+     "core": 6,
+     "formulas": 5,
+     "patterns": 2,
+     "remember": 4
     },
     "pyqCount": 76
    },
@@ -359,23 +377,23 @@
     "name": "Particle in a Box and Schrödinger's Equation",
     "title": "Confine a wave and its energies come in steps",
     "counts": {
-     "core": 5,
+     "core": 7,
      "formulas": 1,
-     "patterns": 1,
-     "remember": 2
+     "patterns": 2,
+     "remember": 4
     },
-    "pyqCount": 0
+    "pyqCount": 76
    },
    {
     "name": "Compton Scattering and Photons in Gravity",
     "title": "A photon that bounces off an electron loses wavelength ground",
     "counts": {
-     "core": 4,
-     "formulas": 1,
-     "patterns": 1,
-     "remember": 2
+     "core": 5,
+     "formulas": 2,
+     "patterns": 2,
+     "remember": 4
     },
-    "pyqCount": 0
+    "pyqCount": 29
    }
   ]
  },
@@ -461,6 +479,14 @@
     {
      "text": "Each of the pair needs its rest-mass energy $m_e c^2 \\approx 0.51$ MeV, so pair production needs a photon of at least about $1.02$ MeV. Below that threshold the photon simply does not have the energy to create the pair's rest mass.",
      "source": 5
+    },
+    {
+     "text": "Quantization came first from black-body radiation: Planck proposed that oscillators in matter emit energy only in multiples of $h\\nu$, escaping the ultraviolet catastrophe. Einstein then took the same packets seriously as particles of light itself — the photon.",
+     "source": 1
+    },
+    {
+     "text": "Photons are neutral, so electric and magnetic fields do not deflect them; they push only by giving up momentum in absorption, reflection or refraction. The reverse of pair production also happens: an electron and positron annihilate into two gamma photons of equal and opposite momenta, each carrying at least the $0.51$ MeV rest-mass energy.",
+     "source": 5
     }
    ],
    "core": [
@@ -511,6 +537,22 @@
       "create the pair's rest mass"
      ],
      "page": 27
+    },
+    {
+     "text": "Quantization came first from black-body radiation: Planck proposed that oscillators in matter emit energy only in multiples of $h\\nu$, escaping the ultraviolet catastrophe. Einstein then took the same packets seriously as particles of light itself — the photon.",
+     "marks": [
+      "multiples of $h\\nu$",
+      "ultraviolet catastrophe"
+     ],
+     "page": 1
+    },
+    {
+     "text": "Photons are neutral, so electric and magnetic fields do not deflect them; they push only by giving up momentum in absorption, reflection or refraction. The reverse of pair production also happens: an electron and positron annihilate into two gamma photons of equal and opposite momenta, each carrying at least the $0.51$ MeV rest-mass energy.",
+     "marks": [
+      "electric and magnetic fields do not deflect them",
+      "annihilate into two gamma photons"
+     ],
+     "page": 27
     }
    ],
    "callout": {
@@ -531,11 +573,18 @@
      "pattern": "Light beam reflected from a mirror, or converged by a lens: find the force on the surface",
      "move": "Treat it as a momentum-flow problem: force = outflow rate − inflow rate of photon momentum, with momentum flow rate P/c per beam (E = pc) — on the mirror this gives the vector change (h/λ)(−î + ĵ) per photon",
      "page": 31
+    },
+    {
+     "pattern": "Photon energy given: can it pair-produce, and with what kinetic energy left over?",
+     "move": "Compare with the $1.02$ MeV threshold (two rest masses); any excess appears as kinetic energy of the pair, and a nearby nucleus must still be present to take momentum.",
+     "page": 27
     }
    ],
    "remember": [
     "Keep every energy in eV with hc = 1242 eV·nm; mixing hc/λ in joules with other energies in eV is the standard numerical slip.",
-    "A free electron cannot absorb a photon completely — momentum and energy conservation together would force it past c; likewise pair production cannot happen in free space and needs a nucleus nearby."
+    "A free electron cannot absorb a photon completely — momentum and energy conservation together would force it past c; likewise pair production cannot happen in free space and needs a nucleus nearby.",
+    "Annihilation makes two photons, not one: a single photon cannot carry away zero net momentum and nonzero energy at once.",
+    "Photon number is not conserved in collisions — photons can be absorbed and new ones emitted — while energy and momentum always are."
    ],
    "subject": "Physics",
    "topic": "The Photon: Particle Nature of Light",
@@ -732,35 +781,47 @@
     {
      "n": 1,
      "file": "66 DUAL NATURE OF MATTER AND RADIATION T24J1-min.pdf",
+     "page": 3,
+     "url": "/pdfpage/66%20DUAL%20NATURE%20OF%20MATTER%20AND%20RADIATION%20T24J1-min.pdf/3.png"
+    },
+    {
+     "n": 2,
+     "file": "66 DUAL NATURE OF MATTER AND RADIATION T24J1-min.pdf",
      "page": 5,
      "url": "/pdfpage/66%20DUAL%20NATURE%20OF%20MATTER%20AND%20RADIATION%20T24J1-min.pdf/5.png"
     },
     {
-     "n": 2,
+     "n": 3,
      "file": "66 DUAL NATURE OF MATTER AND RADIATION T24J1-min.pdf",
      "page": 6,
      "url": "/pdfpage/66%20DUAL%20NATURE%20OF%20MATTER%20AND%20RADIATION%20T24J1-min.pdf/6.png"
     },
     {
-     "n": 3,
+     "n": 4,
      "file": "66 DUAL NATURE OF MATTER AND RADIATION T24J1-min.pdf",
      "page": 7,
      "url": "/pdfpage/66%20DUAL%20NATURE%20OF%20MATTER%20AND%20RADIATION%20T24J1-min.pdf/7.png"
     },
     {
-     "n": 4,
+     "n": 5,
+     "file": "66 DUAL NATURE OF MATTER AND RADIATION T24J1-min.pdf",
+     "page": 8,
+     "url": "/pdfpage/66%20DUAL%20NATURE%20OF%20MATTER%20AND%20RADIATION%20T24J1-min.pdf/8.png"
+    },
+    {
+     "n": 6,
      "file": "66 DUAL NATURE OF MATTER AND RADIATION T24J1-min.pdf",
      "page": 9,
      "url": "/pdfpage/66%20DUAL%20NATURE%20OF%20MATTER%20AND%20RADIATION%20T24J1-min.pdf/9.png"
     },
     {
-     "n": 5,
+     "n": 7,
      "file": "66 DUAL NATURE OF MATTER AND RADIATION T24J1-min.pdf",
      "page": 10,
      "url": "/pdfpage/66%20DUAL%20NATURE%20OF%20MATTER%20AND%20RADIATION%20T24J1-min.pdf/10.png"
     },
     {
-     "n": 6,
+     "n": 8,
      "file": "66 DUAL NATURE OF MATTER AND RADIATION T24J1-min.pdf",
      "page": 11,
      "url": "/pdfpage/66%20DUAL%20NATURE%20OF%20MATTER%20AND%20RADIATION%20T24J1-min.pdf/11.png"
@@ -770,17 +831,17 @@
     {
      "tex": "K_{max} = h\\nu - \\phi = eV_{stop}",
      "label": "Einstein's photoelectric equation, with stopping potential",
-     "source": 1
+     "source": 2
     },
     {
      "tex": "V_s = \\frac{h}{e}\\nu - \\frac{\\phi}{e}",
      "label": "Stopping potential vs frequency: a straight line of slope h/e",
-     "source": 3
+     "source": 4
     },
     {
      "tex": "\\nu_0 = \\frac{\\phi}{h}",
      "label": "Cut-off (threshold) frequency: photon energy just equals the work function",
-     "source": 3
+     "source": 4
     }
    ],
    "symbols": [
@@ -800,19 +861,31 @@
    "concepts": [
     {
      "text": "An electron escapes a metal only if it is given at least the work function $\\phi$ — the minimum energy needed to bring it out of the surface. In photoelectric emission one photon pays $\\phi$ and the rest appears as kinetic energy: $K_{max} = h\\nu - \\phi$.",
-     "source": 1
-    },
-    {
-     "text": "Frequency controls energy, intensity controls number. $K_{max}$ and the stopping potential do not depend on intensity at all — dazzling or dim, same frequency means same $K_{max}$ — while the saturation current is directly proportional to intensity, because more photons knock out more electrons.",
      "source": 2
     },
     {
-     "text": "The $V_{stop}$ vs $\\nu$ graph is a straight line, $V_s = \\frac{h}{e}\\nu - \\frac{\\phi}{e}$: slope $h/e$ for every metal, intercept $-\\phi/e$. Below the cut-off frequency $\\nu_0 = \\phi/h$ the photon cannot pay the work function and there is no emission, however intense the light.",
+     "text": "Frequency controls energy, intensity controls number. $K_{max}$ and the stopping potential do not depend on intensity at all — dazzling or dim, same frequency means same $K_{max}$ — while the saturation current is directly proportional to intensity, because more photons knock out more electrons.",
      "source": 3
     },
     {
+     "text": "The $V_{stop}$ vs $\\nu$ graph is a straight line, $V_s = \\frac{h}{e}\\nu - \\frac{\\phi}{e}$: slope $h/e$ for every metal, intercept $-\\phi/e$. Below the cut-off frequency $\\nu_0 = \\phi/h$ the photon cannot pay the work function and there is no emission, however intense the light.",
+     "source": 4
+    },
+    {
      "text": "Emission is effectively instant and starts only above the cut-off frequency — two facts the classical wave picture cannot explain, since a wave should need time to accumulate energy and should work at any frequency given enough intensity. The notes close the topic by listing this failure of the wave theory explicitly.",
-     "source": 6
+     "source": 8
+    },
+    {
+     "text": "Photoelectric emission is one of three ways to pay the work function: heating the metal (thermionic emission), a very strong electric field of order $10^8$ V/m pulling electrons out (field emission), or photons. Only the photon route ties the escaping energy to a frequency.",
+     "source": 1
+    },
+    {
+     "text": "Photoelectric efficiency — electrons emitted per incident photon — depends on the material, its surface and the frequency, but not on intensity. That is why saturation current tracks intensity exactly: more photons at the same efficiency means proportionally more electrons.",
+     "source": 3
+    },
+    {
+     "text": "At constant intensity, raising the frequency means fewer photons per second carrying more energy each. Whether saturation current then stays fixed depends on how efficiency changes with frequency — a known ambiguity in graph questions, so read whether the question fixes intensity, photon rate, or efficiency before answering.",
+     "source": 5
     }
    ],
    "core": [
@@ -863,6 +936,30 @@
       "failure of the wave theory"
      ],
      "page": 11
+    },
+    {
+     "text": "Photoelectric emission is one of three ways to pay the work function: heating the metal (thermionic emission), a very strong electric field of order $10^8$ V/m pulling electrons out (field emission), or photons. Only the photon route ties the escaping energy to a frequency.",
+     "marks": [
+      "one of three ways to pay the work function",
+      "field emission"
+     ],
+     "page": 3
+    },
+    {
+     "text": "Photoelectric efficiency — electrons emitted per incident photon — depends on the material, its surface and the frequency, but not on intensity. That is why saturation current tracks intensity exactly: more photons at the same efficiency means proportionally more electrons.",
+     "marks": [
+      "electrons emitted per incident photon",
+      "not on intensity"
+     ],
+     "page": 6
+    },
+    {
+     "text": "At constant intensity, raising the frequency means fewer photons per second carrying more energy each. Whether saturation current then stays fixed depends on how efficiency changes with frequency — a known ambiguity in graph questions, so read whether the question fixes intensity, photon rate, or efficiency before answering.",
+     "marks": [
+      "fewer photons per second carrying more energy each",
+      "known ambiguity in graph questions"
+     ],
+     "page": 8
     }
    ],
    "callout": {
@@ -888,11 +985,18 @@
      "pattern": "Radiation whose field is a product of cosines, e.g. E = a(1 + cos ωt) cos ω₀t: find K_max",
      "move": "Expand the product into a sum of simple sinusoids first; the highest frequency term in the sum alone governs K_max = h(ω + ω₀)/2π − φ",
      "page": 10
+    },
+    {
+     "pattern": "Incident power and photoelectric efficiency given: find the saturation current",
+     "move": "Photon rate is $P/h\\nu$; multiply by efficiency for electron rate and by $e$ for current — intensity enters only through the photon count.",
+     "page": 11
     }
    ],
    "remember": [
     "Intensity never changes K_max or the stopping potential — it changes only how many electrons come out, i.e. the photocurrent.",
-    "Below the cut-off frequency there is no emission at any intensity, and emission is effectively instant (within 10⁻⁹ s) — both facts kill the classical wave picture."
+    "Below the cut-off frequency there is no emission at any intensity, and emission is effectively instant (within 10⁻⁹ s) — both facts kill the classical wave picture.",
+    "Emitted electrons have kinetic energies from $0$ up to $K_{max}$, not all at $K_{max}$: electrons below the surface lose energy on the way out.",
+    "Threshold wavelength is a maximum wavelength: $\\lambda_0 = hc/\\phi$, and light longer than $\\lambda_0$ emits nothing however bright."
    ],
    "subject": "Physics",
    "topic": "Photoelectric Effect",
@@ -1521,17 +1625,29 @@
     {
      "n": 2,
      "file": "66 DUAL NATURE OF MATTER AND RADIATION T24J1-min.pdf",
+     "page": 16,
+     "url": "/pdfpage/66%20DUAL%20NATURE%20OF%20MATTER%20AND%20RADIATION%20T24J1-min.pdf/16.png"
+    },
+    {
+     "n": 3,
+     "file": "66 DUAL NATURE OF MATTER AND RADIATION T24J1-min.pdf",
      "page": 17,
      "url": "/pdfpage/66%20DUAL%20NATURE%20OF%20MATTER%20AND%20RADIATION%20T24J1-min.pdf/17.png"
     },
     {
-     "n": 3,
+     "n": 4,
+     "file": "66 DUAL NATURE OF MATTER AND RADIATION T24J1-min.pdf",
+     "page": 18,
+     "url": "/pdfpage/66%20DUAL%20NATURE%20OF%20MATTER%20AND%20RADIATION%20T24J1-min.pdf/18.png"
+    },
+    {
+     "n": 5,
      "file": "66 DUAL NATURE OF MATTER AND RADIATION T24J1-min.pdf",
      "page": 19,
      "url": "/pdfpage/66%20DUAL%20NATURE%20OF%20MATTER%20AND%20RADIATION%20T24J1-min.pdf/19.png"
     },
     {
-     "n": 4,
+     "n": 6,
      "file": "66 DUAL NATURE OF MATTER AND RADIATION T24J1-min.pdf",
      "page": 20,
      "url": "/pdfpage/66%20DUAL%20NATURE%20OF%20MATTER%20AND%20RADIATION%20T24J1-min.pdf/20.png"
@@ -1546,11 +1662,21 @@
     {
      "tex": "\\lambda = \\sqrt{\\frac{150}{V}}\\ \\text{Å}",
      "label": "de Broglie wavelength of an electron accelerated through V volts",
-     "source": 2
+     "source": 3
     },
     {
      "tex": "\\Delta x\\,\\Delta p \\ge \\frac{h}{4\\pi} = \\frac{\\hbar}{2}",
      "label": "Heisenberg's uncertainty principle",
+     "source": 5
+    },
+    {
+     "tex": "d\\sin\\phi = n\\lambda",
+     "label": "Davisson-Germer constructive scattering from crystal surface",
+     "source": 2
+    },
+    {
+     "tex": "2d'\\sin\\theta = n\\lambda",
+     "label": "Bragg form of the same condition (d' = Bragg plane spacing, theta = glancing angle)",
      "source": 3
     }
    ],
@@ -1570,6 +1696,14 @@
     {
      "symbol": "\\Delta x",
      "meaning": "uncertainty in position"
+    },
+    {
+     "symbol": "d",
+     "meaning": "interatomic spacing"
+    },
+    {
+     "symbol": "\\phi",
+     "meaning": "scattering angle"
     }
    ],
    "concepts": [
@@ -1579,14 +1713,22 @@
     },
     {
      "text": "For an electron accelerated from rest through $V$ volts, the kinetic energy is $eV$, so $\\lambda = h/\\sqrt{2m_e eV}$, which the notes evaluate to the ready-to-use form $\\lambda = \\sqrt{150/V}$ Å. Bigger accelerating voltage means a shorter wavelength.",
-     "source": 2
-    },
-    {
-     "text": "Heisenberg's uncertainty principle limits how sharply position and momentum can be known together: $\\Delta x\\,\\Delta p \\ge h/4\\pi$. It is not a defect of the instruments — it is built into the wave nature of the particle itself.",
      "source": 3
     },
     {
+     "text": "Heisenberg's uncertainty principle limits how sharply position and momentum can be known together: $\\Delta x\\,\\Delta p \\ge h/4\\pi$. It is not a defect of the instruments — it is built into the wave nature of the particle itself.",
+     "source": 5
+    },
+    {
      "text": "The same $\\lambda = h/\\sqrt{2mqV}$ form serves every charged particle once its own mass and charge are inserted: the notes work out $\\lambda_\\alpha = 0.101/\\sqrt{V}$ Å and $\\lambda_d = 0.202/\\sqrt{V}$ Å for alpha particles and deuterons accelerated through $V$ volts.",
+     "source": 6
+    },
+    {
+     "text": "In the Davisson–Germer experiment electrons scattered from a nickel crystal peak at a definite angle, exactly as waves diffracting from a grating of atomic spacing $d$: constructive interference needs $d\\sin\\phi = n\\lambda$. At $54$ V the peak gives $\\lambda \\approx 1.65$ Å from the crystal geometry and $1.67$ Å from de Broglie's $\\lambda = \\sqrt{150/V}$ Å — the agreement is the proof.",
+     "source": 2
+    },
+    {
+     "text": "A localized particle is a wave packet: superposing waves of slightly different wavelengths beats them into a small region of large amplitude. The wider the spread of wavelengths (momenta) included, the tighter the localization — which is the uncertainty principle seen from the construction side.",
      "source": 4
     }
    ],
@@ -1622,6 +1764,22 @@
       "$\\lambda_d = 0.202/\\sqrt{V}$ Å"
      ],
      "page": 20
+    },
+    {
+     "text": "In the Davisson–Germer experiment electrons scattered from a nickel crystal peak at a definite angle, exactly as waves diffracting from a grating of atomic spacing $d$: constructive interference needs $d\\sin\\phi = n\\lambda$. At $54$ V the peak gives $\\lambda \\approx 1.65$ Å from the crystal geometry and $1.67$ Å from de Broglie's $\\lambda = \\sqrt{150/V}$ Å — the agreement is the proof.",
+     "marks": [
+      "waves diffracting from a grating",
+      "the agreement is the proof"
+     ],
+     "page": 16
+    },
+    {
+     "text": "A localized particle is a wave packet: superposing waves of slightly different wavelengths beats them into a small region of large amplitude. The wider the spread of wavelengths (momenta) included, the tighter the localization — which is the uncertainty principle seen from the construction side.",
+     "marks": [
+      "localized particle is a wave packet",
+      "uncertainty principle seen from the construction side"
+     ],
+     "page": 18
     }
    ],
    "callout": {
@@ -1636,11 +1794,18 @@
      "pattern": "Compare de Broglie wavelengths of proton, deuteron and alpha particle accelerated through the same V",
      "move": "Use λ = h/√(2mqV) with each particle's mass and charge: λ_α = 0.101/√V Å and λ_d = 0.202/√V Å, and infer the rest — the proton has half the deuteron's mass but the same KE, so λ_p = √2 λ_d",
      "page": 20
+    },
+    {
+     "pattern": "Electron diffraction peak angle and crystal spacing given: check de Broglie wavelength",
+     "move": "Get $\\lambda = d\\sin\\phi/n$ from the peak, and independently $\\lambda = \\sqrt{150/V}$ Å from the accelerating voltage; the two must agree.",
+     "page": 17
     }
    ],
    "remember": [
     "For a particle accelerated through V, λ depends on both mass and charge through √(2mqV) — do not compare particles using mass alone.",
-    "The de Broglie wave is a probability wave: |ψ|² gives the probability of finding the particle, not a smeared-out piece of the particle itself."
+    "The de Broglie wave is a probability wave: |ψ|² gives the probability of finding the particle, not a smeared-out piece of the particle itself.",
+    "The uncertainty relation is an order-of-magnitude statement, $\\Delta x\\,\\Delta p \\sim \\hbar$, with $\\hbar/2$ the sharp lower bound — do not treat $\\Delta x$ as a hard wall where the wave function stops.",
+    "Scattering angle in Davisson–Germer is measured from the incident direction, while the Bragg glancing angle is measured from the crystal planes; mixing them changes $d\\sin\\phi$ into the wrong formula."
    ],
    "subject": "Physics",
    "topic": "Matter Waves and de Broglie Wavelength",
@@ -2127,6 +2292,12 @@
      "file": "66 DUAL NATURE OF MATTER AND RADIATION T24J1-min.pdf",
      "page": 22,
      "url": "/pdfpage/66%20DUAL%20NATURE%20OF%20MATTER%20AND%20RADIATION%20T24J1-min.pdf/22.png"
+    },
+    {
+     "n": 3,
+     "file": "66 DUAL NATURE OF MATTER AND RADIATION T24J1-min.pdf",
+     "page": 23,
+     "url": "/pdfpage/66%20DUAL%20NATURE%20OF%20MATTER%20AND%20RADIATION%20T24J1-min.pdf/23.png"
     }
    ],
    "formulas": [
@@ -2156,6 +2327,14 @@
     },
     {
      "text": "Where the standing wave has nodes, the probability of finding the particle is zero, and elsewhere it varies with position even though the kinetic energy is constant — totally counterintuitive, but that is how it works for subatomic particles. If several electrons share the box, Pauli's exclusion principle allows at most two electrons, with opposite spins, per level.",
+     "source": 2
+    },
+    {
+     "text": "Bohr's angular-momentum rule is the same standing-wave idea wrapped in a circle: an integer number of de Broglie wavelengths must fit the circumference, $2\\pi r = n\\lambda$, which with $\\lambda = h/mv$ gives $mvr = nh/2\\pi$. A non-integer fit would put a node diametrically opposite an antinode and the wave would cancel itself.",
+     "source": 3
+    },
+    {
+     "text": "For massive, everyday bodies the box levels $E_n = n^2h^2/8mL^2$ lie so close together that the quantization is unnoticeable — classical continuous energy is the large-mass limit of the same ladder, not a different law.",
      "source": 2
     }
    ],
@@ -2207,6 +2386,22 @@
       "Pauli's exclusion principle"
      ],
      "page": 22
+    },
+    {
+     "text": "Bohr's angular-momentum rule is the same standing-wave idea wrapped in a circle: an integer number of de Broglie wavelengths must fit the circumference, $2\\pi r = n\\lambda$, which with $\\lambda = h/mv$ gives $mvr = nh/2\\pi$. A non-integer fit would put a node diametrically opposite an antinode and the wave would cancel itself.",
+     "marks": [
+      "integer number of de Broglie wavelengths must fit the circumference",
+      "cancel itself"
+     ],
+     "page": 23
+    },
+    {
+     "text": "For massive, everyday bodies the box levels $E_n = n^2h^2/8mL^2$ lie so close together that the quantization is unnoticeable — classical continuous energy is the large-mass limit of the same ladder, not a different law.",
+     "marks": [
+      "quantization is unnoticeable",
+      "large-mass limit"
+     ],
+     "page": 22
     }
    ],
    "callout": {
@@ -2221,11 +2416,18 @@
      "pattern": "Energies or level spacings of a particle confined in a box of length L",
      "move": "Use E_n ∝ n²/L²: work with ratios of n² and L² instead of recomputing n²h²/8mL² each time; remember the ground state is n = 1, never n = 0",
      "page": 22
+    },
+    {
+     "pattern": "Several electrons confined in a box: ground-state energy of the system",
+     "move": "Fill levels from $n=1$ upward with at most two electrons (opposite spins) per level by Pauli's principle, then sum the occupied $E_n$.",
+     "page": 22
     }
    ],
    "remember": [
     "A particle in a box can never sit at n = 0: that would make ψ zero everywhere, so it can have neither zero momentum nor zero energy.",
-    "Energy levels in the box grow as n² — the gaps widen as n increases, unlike the hydrogen atom where they close up."
+    "Energy levels in the box grow as n² — the gaps widen as n increases, unlike the hydrogen atom where they close up.",
+    "The $n$-th state has $n-1$ interior nodes where the probability of finding the particle is exactly zero, even though its kinetic energy is constant across the box.",
+    "Box energies scale as $1/L^2$: halving the box quadruples every level, ground state included."
    ],
    "subject": "Physics",
    "topic": "Particle in a Box and Schrödinger's Equation",
@@ -2235,8 +2437,465 @@
    "cached": false,
    "isTopicSheet": true,
    "chapterFile": "66 DUAL NATURE OF MATTER AND RADIATION T24J1-min.pdf",
-   "bankTopic": null,
-   "pyqs": []
+   "bankTopic": "Matter Waves",
+   "pyqs": [
+    {
+     "qid": "ml8t8n6z",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qio3ry",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6qvbwns",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6srmttr",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6ulvpik",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6w9o4me",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9doi09c",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m9e3m465",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9e5j31d",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "mb0dwfal",
+     "exam": "jee-advanced",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "lsbl1egu",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "luz2umsu",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv3vefzw",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv5gs90p",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldoft2cf",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lds9f4ne",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lduhmrk0",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldwqrzxu",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgridy8u",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgswtznp",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgxxq9qb",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh02bc3h",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh24nf6c",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "lgny1m5w",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l569lzub",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l58c7ivm",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l59pfvk4",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6f4md7g",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6jihwsz",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6maxo0s",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6rh456f",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krqcfjeb",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krsvip1h",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krue0h9q",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kruesfih",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krw9v9n6",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kryyie9u",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1ktbn77dl",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kth5htn0",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktjo5z23",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktmn3gnl",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ujXZEWsrvDZQdIIKR1kmip1y1j",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "Ao715fGQj3WhooRFKt1klrnm25m",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "JomtsgL1OYNuA3CLyC1klt2e3kk",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "LNSAHbketV1tPsz13U1klrwzxba",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "LOKAsIDhTSqq5LWhlE1kmj3vaqs",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "bKNd2SFGMhjS5LGYuf1kltj44kb",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "bRotoDezyp8SMoF9f21klromxqu",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "rF1dBUOtxgJUOSj40M1kmkrbjo5",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "8x9jjOPX0wtoYeiCH27k9k2k5hhjjfy",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "Z5WfFTlP0aFOz9TVJC7k9k2k5i8f500",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "ei2rUmc6Jy9P32f82P7k9k2k5ld8cvl",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "i9RlreoY3rNewPKMnyjgy2xukg0cq8qq",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "klPxGf59fWvLLQxIwAjgy2xukfrmlo12",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "on0C9OUQaeBK1eukKojgy2xukeu4wpq1",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "p8X6ew2D2guHJPoMhUjgy2xukexwy4e2",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "xSicfEWAfc7KEgJWOm7k9k2k5f4oskk",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "EEzB0y2MGQ0q5jvXbodPz",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "OdwULAdXOexjvxOmahFAV",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "asqToXkbxZF251dVWAPp3",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "gkvdIXp9RRo0p7DYCik64",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "veJ5gtjAQ0lcQMShGoJUf",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "xalFQITtlDzcmeosCIMGX",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "D0GFpBeIrXG4xMsU1E3hh",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "DYdWfFiwVfYSaj1TM9Fxg",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "I2FGpkExYmcIqpafLOzzT",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "G7bISf9Jmp18tn2w",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "mgydk8X4u7rD2Q4z",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "pKvinq2jmUl9UOpNag1klmj3gan",
+     "exam": "jee-advanced",
+     "year": 2015,
+     "type": "integer"
+    },
+    {
+     "qid": "1l2282lkm",
+     "exam": "jee-advanced",
+     "year": 2012,
+     "type": "integer"
+    },
+    {
+     "qid": "1l31gdkry",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "integer"
+    },
+    {
+     "qid": "1lfmhksfe",
+     "exam": "jee-advanced",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfmhomj5",
+     "exam": "jee-advanced",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lg4ekes6",
+     "exam": "jee-advanced",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "alES5b54AmPqiO3X",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "FsFDTRuhDRQdfGrH",
+     "exam": "jee-main",
+     "year": 2002,
+     "type": "mcq"
+    }
+   ]
   },
   "Compton Scattering and Photons in Gravity": {
    "chapter": "Dual Nature of Matter and Radiation",
@@ -2268,6 +2927,11 @@
      "tex": "\\lambda' - \\lambda_0 = \\frac{h}{m_e c}\\left(1 - \\cos\\theta\\right)",
      "label": "Compton shift; h/(m_e c) = 2.43 pm is the Compton wavelength",
      "source": 1
+    },
+    {
+     "tex": "\\nu_\\infty \\approx \\nu\\left(1 - \\frac{GM}{Rc^2}\\right)",
+     "label": "Gravitational redshift on escaping a star of mass M, radius R",
+     "source": 2
     }
    ],
    "symbols": [
@@ -2300,6 +2964,10 @@
     {
      "text": "If the star is compact enough that the escaping photon's frequency would fall to zero, the photon cannot escape at all and the star is a black hole. The exact general-relativistic condition puts all the mass inside the Schwarzschild radius $R_s = 2GM/c^2$; at that radius the escape speed equals the speed of light.",
      "source": 3
+    },
+    {
+     "text": "The Compton shift is largest for back-scattering: at $\\theta = 180^\\circ$, $\\Delta\\lambda = 2h/m_ec \\approx 4.86$ pm, and zero for forward scattering at $\\theta = 0$, where the photon keeps its wavelength and the electron takes no energy.",
+     "source": 1
     }
    ],
    "core": [
@@ -2342,6 +3010,14 @@
       "escape speed equals the speed of light"
      ],
      "page": 26
+    },
+    {
+     "text": "The Compton shift is largest for back-scattering: at $\\theta = 180^\\circ$, $\\Delta\\lambda = 2h/m_ec \\approx 4.86$ pm, and zero for forward scattering at $\\theta = 0$, where the photon keeps its wavelength and the electron takes no energy.",
+     "marks": [
+      "largest for back-scattering",
+      "zero for forward scattering"
+     ],
+     "page": 24
     }
    ],
    "callout": {
@@ -2357,11 +3033,18 @@
      "pattern": "X-ray photon scattered through a given angle: find the new wavelength or the electron's recoil energy",
      "move": "Apply the Compton shift for λ′, then give the electron whatever energy the photon lost: KE = hc(1/λ₀ − 1/λ′)",
      "page": 24
+    },
+    {
+     "pattern": "Photon escaping a compact star: redshift, or does it escape at all?",
+     "move": "Apply energy conservation with gravitational mass $E/c^2$; if $GM/Rc^2$ reaches the black-hole condition ($R \\le 2GM/c^2$) the frequency would fall to zero and no photon escapes.",
+     "page": 26
     }
    ],
    "remember": [
     "The Compton shift depends on the scattering angle alone — the same Δλ for any incident wavelength; what changes with λ₀ is only the fraction of energy lost.",
-    "Compton scattering treats the electron as free and initially at rest; the photoelectric effect, by contrast, needs a bound electron to absorb the whole photon."
+    "Compton scattering treats the electron as free and initially at rest; the photoelectric effect, by contrast, needs a bound electron to absorb the whole photon.",
+    "Compton shift is in wavelength, not frequency: the same $\\Delta\\lambda$ at X-ray and visible wavelengths is a huge fractional change for one and negligible for the other, which is why the effect needs X-rays to see.",
+    "Gravitational redshift is not a Doppler shift from motion — the photon loses energy climbing out of the potential even from a stationary star."
    ],
    "subject": "Physics",
    "topic": "Compton Scattering and Photons in Gravity",
@@ -2371,8 +3054,183 @@
    "cached": false,
    "isTopicSheet": true,
    "chapterFile": "66 DUAL NATURE OF MATTER AND RADIATION T24J1-min.pdf",
-   "bankTopic": null,
-   "pyqs": []
+   "bankTopic": "Particle Nature of Light-The Photon",
+   "pyqs": [
+    {
+     "qid": "ml7z2lnh",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6rk3fsh",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6v42mi4",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m9fnurm5",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "m9ghxmpe",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lsg6tja7",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsfm1x4p",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lsamftqb",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lsan4w1v",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lvb29gzg",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "integer"
+    },
+    {
+     "qid": "lvc58e61",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lwpwfg56",
+     "exam": "jee-advanced",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldpmm2fe",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldr0wjkf",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lguywia1",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5w35hlf",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktjni7lb",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "hetGVoncSv4VpsJYOq1klule2e4",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "jv7KIdATlIqsD0vR9V1klrjq8yv",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "4qtPfpdLJwpftYngWp7k9k2k5dvnumz",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "8tswxI2jopQMLVFddKjgy2xukf3r3te7",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "EIMP9g235QDa5kzPAj3rsa0w2w9jwzmh7cr",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "WqJeIYRdG15J3mj0uQ1kjk19fqv",
+     "exam": "jee-advanced",
+     "year": 2019,
+     "type": "integer"
+    },
+    {
+     "qid": "xhjABBvSWgvzpuiAtKafb",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "cAS8qWFNS1IIclz7QlAnD",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l2ko5ver",
+     "exam": "jee-advanced",
+     "year": 2011,
+     "type": "integer"
+    },
+    {
+     "qid": "2cqPDULK6vwwWYVp",
+     "exam": "jee-main",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfun0qsa",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "Ve4Dqcl01VnIEBou",
+     "exam": "jee-main",
+     "year": 2007,
+     "type": "mcq"
+    }
+   ]
   }
  }
 }

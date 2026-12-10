@@ -179,6 +179,10 @@
    {
     "text": "Facing faces always carry equal and opposite charges — parallel plates, and the facing surfaces of spherical or cylindrical shells. For large parallel plates the two extreme faces each get half the total charge of the whole system.",
     "source": 9
+   },
+   {
+    "text": "Earthing fixes potential, not charge: an earthed conductor sits at zero potential but can still carry charge whenever other charges are nearby — earth supplies exactly the charge that the zero-potential condition demands, no more and no less.",
+    "source": 13
    }
   ],
   "core": [
@@ -237,6 +241,14 @@
       "page": 21
      }
     ]
+   },
+   {
+    "text": "Earthing fixes potential, not charge: an earthed conductor sits at zero potential but can still carry charge whenever other charges are nearby — earth supplies exactly the charge that the zero-potential condition demands, no more and no less.",
+    "marks": [
+     "fixes potential, not charge",
+     "zero-potential condition demands"
+    ],
+    "page": 28
    }
   ],
   "callout": {
@@ -299,8 +311,8 @@
     "counts": {
      "core": 6,
      "formulas": 3,
-     "patterns": 1,
-     "remember": 2
+     "patterns": 2,
+     "remember": 4
     },
     "pyqCount": 0
    },
@@ -308,10 +320,10 @@
     "name": "Induced Distributions, Existence, Uniqueness and Superposition",
     "title": "Guess any distribution that makes $E = 0$ inside — uniqueness certifies it is the answer",
     "counts": {
-     "core": 6,
-     "formulas": 3,
+     "core": 7,
+     "formulas": 4,
      "patterns": 2,
-     "remember": 1
+     "remember": 4
     },
     "pyqCount": 0
    },
@@ -320,9 +332,9 @@
     "title": "The inner and outer worlds produce no field in each other's region",
     "counts": {
      "core": 6,
-     "formulas": 0,
+     "formulas": 1,
      "patterns": 3,
-     "remember": 2
+     "remember": 4
     },
     "pyqCount": 0
    },
@@ -330,10 +342,10 @@
     "name": "Facing Faces, Parallel Plates and Shorting Switches",
     "title": "Facing faces pair off equal and opposite; the extreme faces split the total in half",
     "counts": {
-     "core": 6,
+     "core": 7,
      "formulas": 1,
      "patterns": 2,
-     "remember": 1
+     "remember": 4
     },
     "pyqCount": 0
    },
@@ -341,10 +353,10 @@
     "name": "Curvature, Corona Discharge and Earthing",
     "title": "Charge crowds where curvature is tight, and earth pins a conductor to zero potential",
     "counts": {
-     "core": 6,
-     "formulas": 1,
+     "core": 7,
+     "formulas": 2,
      "patterns": 2,
-     "remember": 2
+     "remember": 4
     },
     "pyqCount": 0
    },
@@ -352,10 +364,10 @@
     "name": "Special Distributions: The Charged Disc and the Earthed Conductor",
     "title": "Two end-of-chapter results got by collapsing a shell and by chasing field lines",
     "counts": {
-     "core": 4,
+     "core": 5,
      "formulas": 1,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 0
    }
@@ -521,11 +533,18 @@
      "pattern": "Solid conducting sphere in a uniform field; force ripping its two hemispheres apart, and how it scales",
      "move": "Use $\\sigma = \\sigma_0\\cos\\theta$ with $\\sigma_0 = 3\\varepsilon_0 E_0$ and pressure $P = \\sigma^2/2\\varepsilon_0$ integrated over a hemisphere; scaling radius by $m$ and field by $n$ scales the force by $m^2 n^2$.",
      "page": 6
+    },
+    {
+     "pattern": "A field-line diagram touching one or two conductors; is the pattern possible?",
+     "move": "Follow the potential along each line: it must always decrease. A line starting and ending on the same conductor, or two lines between the same pair running opposite ways, would make a conductor lower in potential than itself — impossible.",
+     "page": 4
     }
    ],
    "remember": [
     "In $E = \\sigma/\\varepsilon_0$, $\\sigma$ is the local density and $E$ is due to all charges in the universe, not the conductor alone.",
-    "A patch feels only the field of the rest of the universe ($\\sigma/2\\varepsilon_0$), not its own — that factor of 2 is what gives the pressure $\\sigma^2/2\\varepsilon_0$."
+    "A patch feels only the field of the rest of the universe ($\\sigma/2\\varepsilon_0$), not its own — that factor of 2 is what gives the pressure $\\sigma^2/2\\varepsilon_0$.",
+    "Just outside a conductor $E = \\sigma/\\epsilon_0$, not $\\sigma/2\\epsilon_0$: the $/2$ belongs to an isolated charged sheet with field on both sides, while a conductor has zero field inside, so the whole jump $\\sigma/\\epsilon_0$ appears outside.",
+    "Zero field inside is a steady-state result: while charge is still moving to its final distribution the field inside is not yet zero — every property here assumes electrostatic equilibrium."
    ],
    "subject": "Physics",
    "topic": "Properties of a Conductor in Electrostatic Equilibrium",
@@ -535,7 +554,7 @@
    "cached": false,
    "isTopicSheet": true,
    "chapterFile": "44 CONDUCTORS NOTES T24J1-min.pdf",
-   "bankTopic": null,
+   "bankTopic": "Conductors",
    "pyqs": []
   },
   "Induced Distributions, Existence, Uniqueness and Superposition": {
@@ -596,6 +615,11 @@
      "tex": "\\sigma = \\eta\\sigma_0 + \\lambda\\sigma_1 + \\mu\\sigma_2",
      "label": "Superposition for a non-neutral conductor: own isolated distribution plus induced distributions of each surrounding distribution",
      "source": 6
+    },
+    {
+     "tex": "p = 4\\pi\\epsilon_0 R^3 E_0",
+     "label": "Dipole moment of a conducting sphere in a uniform field E_0",
+     "source": 1
     }
    ],
    "symbols": [
@@ -618,6 +642,14 @@
     {
      "symbol": "\\sigma_1, \\sigma_2",
      "meaning": "induced distributions when neutral"
+    },
+    {
+     "symbol": "p",
+     "meaning": "induced dipole moment"
+    },
+    {
+     "symbol": "E_0",
+     "meaning": "applied uniform field"
     }
    ],
    "concepts": [
@@ -644,6 +676,10 @@
     {
      "text": "For a non-neutral conductor the full distribution is a superposition of three pieces: its own isolated distribution (scaled by its total charge), plus the induced distribution it would carry as a neutral conductor for each surrounding distribution separately.",
      "source": 6
+    },
+    {
+     "text": "Outside, the sphere in a uniform field behaves like a point dipole of moment $p = \\frac{4}{3}\\pi R^3\\sigma_0 = 4\\pi\\epsilon_0 R^3 E_0$, aligned with $E_0$ — the induced positive and negative patches are the two ends of that dipole, and their total charge is zero.",
+     "source": 1
     }
    ],
    "core": [
@@ -701,6 +737,14 @@
       "as a neutral conductor"
      ],
      "page": 19
+    },
+    {
+     "text": "Outside, the sphere in a uniform field behaves like a point dipole of moment $p = \\frac{4}{3}\\pi R^3\\sigma_0 = 4\\pi\\epsilon_0 R^3 E_0$, aligned with $E_0$ — the induced positive and negative patches are the two ends of that dipole, and their total charge is zero.",
+     "marks": [
+      "point dipole",
+      "total charge is zero"
+     ],
+     "page": 2
     }
    ],
    "callout": {
@@ -724,7 +768,10 @@
     }
    ],
    "remember": [
-    "Never solve for an induced distribution twice: guess, check zero field inside and total charge, and uniqueness finishes the proof."
+    "Never solve for an induced distribution twice: guess, check zero field inside and total charge, and uniqueness finishes the proof.",
+    "The cosine guess has a different prefactor for each shape — sphere $\\sigma_0 = 3\\epsilon_0 E_0$, long cylinder $2\\epsilon_0 E_0$, infinite sheet $\\epsilon_0 E_0$ — using the sphere's 3 for a cylinder overstates every density by half as much again.",
+    "Uniqueness is for fixed surroundings and fixed total charge: change either one and the old distribution is no longer the answer — re-guess or superpose the change, do not reuse it blindly.",
+    "A neutral conductor's induced patches can be strongly positive and negative locally while totalling exactly zero — 'neutral' never means 'uncharged everywhere'."
    ],
    "subject": "Physics",
    "topic": "Induced Distributions, Existence, Uniqueness and Superposition",
@@ -734,7 +781,7 @@
    "cached": false,
    "isTopicSheet": true,
    "chapterFile": "44 CONDUCTORS NOTES T24J1-min.pdf",
-   "bankTopic": null,
+   "bankTopic": "Conductors",
    "pyqs": []
   },
   "Cavities and Electrostatic Shielding": {
@@ -774,8 +821,23 @@
      "url": "/pdfpage/44%20CONDUCTORS%20NOTES%20T24J1-min.pdf/16.png"
     }
    ],
-   "formulas": [],
-   "symbols": [],
+   "formulas": [
+    {
+     "tex": "Q_{\\text{cavity surface}} = -q_{\\text{enclosed}}, \\qquad Q_{\\text{outer}} = Q_{\\text{conductor}} + q_{\\text{enclosed}}",
+     "label": "Charge bookkeeping for a charge inside a cavity",
+     "source": 2
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "q_{\\text{enclosed}}",
+     "meaning": "charge placed inside the cavity"
+    },
+    {
+     "symbol": "Q_{\\text{conductor}}",
+     "meaning": "net charge of the conductor itself"
+    }
+   ],
    "concepts": [
     {
      "text": "An unoccupied cavity has zero field: field lines inside it would have to start and end on the cavity surface, making the conductor at a lower potential than itself, and completing the circuit through the metal would give non-zero work round a closed path. The digging argument says the same: carve the cavity out of neutral material in a conductor whose field is already zero, and by uniqueness nothing changes.",
@@ -887,7 +949,9 @@
    ],
    "remember": [
     "For thick shells, potentials need the charge on each surface separately; net shell charge works only for thin shells.",
-    "Shielding is about fields, not potentials: a cavity point still sits at the full conductor potential set by the outer world."
+    "Shielding is about fields, not potentials: a cavity point still sits at the full conductor potential set by the outer world.",
+    "Moving the charge around inside a cavity changes the field inside the cavity but not the outer world at all: the outer surface charge and its distribution depend only on the total enclosed charge, never on its position.",
+    "An unoccupied cavity stays field-free with zero surface density even if the conductor is charged or sits in an external field — digging a cavity in neutral material changes nothing, by uniqueness."
    ],
    "subject": "Physics",
    "topic": "Cavities and Electrostatic Shielding",
@@ -897,7 +961,7 @@
    "cached": false,
    "isTopicSheet": true,
    "chapterFile": "44 CONDUCTORS NOTES T24J1-min.pdf",
-   "bankTopic": null,
+   "bankTopic": "Conductors",
    "pyqs": []
   },
   "Facing Faces, Parallel Plates and Shorting Switches": {
@@ -963,6 +1027,10 @@
     {
      "text": "The same facing-face rule governs concentric spherical and cylindrical shells, as a direct consequence of the cavity rule; a switch shorting the innermost and outermost shells is solved the same way — let $x$ flow, use thin-shell net charges for potentials, and equate the two shells' potentials.",
      "source": 4
+    },
+    {
+     "text": "Facing faces carry equal and opposite charges; their densities are equal and opposite only when the facing areas are equal, as for large equal plates. The pairing itself needs no assumption about the other plates — one Gaussian cuboid through the metal of two neighbours proves it for any number of plates.",
+     "source": 1
     }
    ],
    "core": [
@@ -1026,6 +1094,14 @@
       "equate the two shells' potentials"
      ],
      "page": 24
+    },
+    {
+     "text": "Facing faces carry equal and opposite charges; their densities are equal and opposite only when the facing areas are equal, as for large equal plates. The pairing itself needs no assumption about the other plates — one Gaussian cuboid through the metal of two neighbours proves it for any number of plates.",
+     "marks": [
+      "densities are equal and opposite only when",
+      "any number of plates"
+     ],
+     "page": 21
     }
    ],
    "callout": null,
@@ -1042,7 +1118,10 @@
     }
    ],
    "remember": [
-    "Extreme faces split the total only for an isolated plate system — earthing any plate breaks the rule (see the earthing topic)."
+    "Extreme faces split the total only for an isolated plate system — earthing any plate breaks the rule (see the earthing topic).",
+    "The extreme-faces-split-the-total rule is for an isolated system of large plates: shorting plates together keeps the total (and the extreme faces) unchanged, but earthing any plate destroys the rule completely.",
+    "When a switch is closed, individual plate charges change while the system total does not — set up the unknown flow $x$ first and let conservation plus facing-face pairing rewrite every face before using equal potentials.",
+    "Field in a gap is set by the facing face density, $E = \\sigma_{face}/\\epsilon_0$ in magnitude, not by a plate's total charge — a plate can carry net charge yet face a gap with a quite different density."
    ],
    "subject": "Physics",
    "topic": "Facing Faces, Parallel Plates and Shorting Switches",
@@ -1052,7 +1131,7 @@
    "cached": false,
    "isTopicSheet": true,
    "chapterFile": "44 CONDUCTORS NOTES T24J1-min.pdf",
-   "bankTopic": null,
+   "bankTopic": "Conductors",
    "pyqs": []
   },
   "Curvature, Corona Discharge and Earthing": {
@@ -1064,29 +1143,35 @@
     {
      "n": 1,
      "file": "44 CONDUCTORS NOTES T24J1-min.pdf",
+     "page": 25,
+     "url": "/pdfpage/44%20CONDUCTORS%20NOTES%20T24J1-min.pdf/25.png"
+    },
+    {
+     "n": 2,
+     "file": "44 CONDUCTORS NOTES T24J1-min.pdf",
      "page": 26,
      "url": "/pdfpage/44%20CONDUCTORS%20NOTES%20T24J1-min.pdf/26.png"
     },
     {
-     "n": 2,
+     "n": 3,
      "file": "44 CONDUCTORS NOTES T24J1-min.pdf",
      "page": 27,
      "url": "/pdfpage/44%20CONDUCTORS%20NOTES%20T24J1-min.pdf/27.png"
     },
     {
-     "n": 3,
+     "n": 4,
      "file": "44 CONDUCTORS NOTES T24J1-min.pdf",
      "page": 28,
      "url": "/pdfpage/44%20CONDUCTORS%20NOTES%20T24J1-min.pdf/28.png"
     },
     {
-     "n": 4,
+     "n": 5,
      "file": "44 CONDUCTORS NOTES T24J1-min.pdf",
      "page": 32,
      "url": "/pdfpage/44%20CONDUCTORS%20NOTES%20T24J1-min.pdf/32.png"
     },
     {
-     "n": 5,
+     "n": 6,
      "file": "44 CONDUCTORS NOTES T24J1-min.pdf",
      "page": 33,
      "url": "/pdfpage/44%20CONDUCTORS%20NOTES%20T24J1-min.pdf/33.png"
@@ -1096,7 +1181,12 @@
     {
      "tex": "\\frac{\\sigma_1}{\\sigma_2} = \\frac{R}{r}",
      "label": "Connected spheres: smaller radius of curvature gets the larger density",
-     "source": 1
+     "source": 2
+    },
+    {
+     "tex": "\\frac{Q_1}{Q_2} = \\frac{R}{r}, \\qquad \\frac{\\sigma_1}{\\sigma_2} = \\frac{r}{R}",
+     "label": "Two connected spheres: charge shares with radius, density against it",
+     "source": 2
     }
    ],
    "symbols": [
@@ -1107,32 +1197,48 @@
     {
      "symbol": "r",
      "meaning": "radius of smaller sphere"
+    },
+    {
+     "symbol": "Q_1,Q_2",
+     "meaning": "charges on the spheres"
+    },
+    {
+     "symbol": "R,r",
+     "meaning": "their radii"
+    },
+    {
+     "symbol": "\\sigma_1,\\sigma_2",
+     "meaning": "their surface densities"
     }
    ],
    "concepts": [
     {
      "text": "Connect two conducting spheres by a very long wire and they become a single conductor at one potential: $kQ_1/R = kQ_2/r$ gives $\\sigma_1/\\sigma_2 = R/r$ — the sphere with smaller radius of curvature gets the larger density. In general, convex patches of smaller radius of curvature carry larger charge densities, because the fields of neighbouring areas add up at a steeper angle there and the local patch must supply a larger cancelling density.",
-     "source": 1
+     "source": 2
     },
     {
      "text": "Two cautions come with the rule: it does not mean concave patches flip sign — an isolated conductor cannot simultaneously carry positive and negative charge densities — and $\\sigma \\propto 1/r$ is not quantitatively exact beyond the two-sphere case; the true relation with Gaussian curvature is far beyond JEE scope.",
-     "source": 1
+     "source": 2
     },
     {
      "text": "At pointed features the density, and with it the field just outside ($\\sigma/\\varepsilon_0$), can grow high enough to ionise the surrounding air and make it conducting; the conductor then discharges through the air with crackling sound and light — corona discharge. A lightning conductor exploits exactly this: a pointed, earthed conductor at the top of a building gives atmospheric charge a safe pathway to earth.",
-     "source": 2
-    },
-    {
-     "text": "Earthing connects a conductor to the earth, itself a huge conductor whose potential is taken as zero and is essentially unchanged by the small charges that flow. An earthed conductor's potential therefore becomes zero, and the charge that flows from earth is whatever that condition demands.",
-     "source": 2
-    },
-    {
-     "text": "For concentric shells with the outer shell earthed, the condition can be read directly: zero potential outside means zero field outside, so the outer surface must carry zero charge, the cavity surface takes the negative of the enclosed charge, and earth supplies exactly the difference.",
      "source": 3
     },
     {
-     "text": "Earthing a system of parallel plates modelled as infinite leads to a contradiction — any charge on an extreme face would hold a finite field all the way to infinity and make potentials infinite. The practical rule that resolves it: on earthing, the extreme faces of the system carry zero charge, so potentials stay finite and the net charge of the system is zero, while facing faces still pair off equal and opposite.",
+     "text": "Earthing connects a conductor to the earth, itself a huge conductor whose potential is taken as zero and is essentially unchanged by the small charges that flow. An earthed conductor's potential therefore becomes zero, and the charge that flows from earth is whatever that condition demands.",
+     "source": 3
+    },
+    {
+     "text": "For concentric shells with the outer shell earthed, the condition can be read directly: zero potential outside means zero field outside, so the outer surface must carry zero charge, the cavity surface takes the negative of the enclosed charge, and earth supplies exactly the difference.",
      "source": 4
+    },
+    {
+     "text": "Earthing a system of parallel plates modelled as infinite leads to a contradiction — any charge on an extreme face would hold a finite field all the way to infinity and make potentials infinite. The practical rule that resolves it: on earthing, the extreme faces of the system carry zero charge, so potentials stay finite and the net charge of the system is zero, while facing faces still pair off equal and opposite.",
+     "source": 5
+    },
+    {
+     "text": "The smaller connected sphere carries the larger density but the smaller total charge: at the common potential $Q = 4\\pi\\epsilon_0 R V$, so charge shares in proportion to radius while density shares in inverse proportion. The long connecting wire is assumed to hold negligible charge of its own.",
+     "source": 1
     }
    ],
    "core": [
@@ -1199,6 +1305,14 @@
        "page": 32
       }
      ]
+    },
+    {
+     "text": "The smaller connected sphere carries the larger density but the smaller total charge: at the common potential $Q = 4\\pi\\epsilon_0 R V$, so charge shares in proportion to radius while density shares in inverse proportion. The long connecting wire is assumed to hold negligible charge of its own.",
+     "marks": [
+      "larger density but the smaller total charge",
+      "negligible charge of its own"
+     ],
+     "page": 25
     }
    ],
    "callout": null,
@@ -1216,7 +1330,9 @@
    ],
    "remember": [
     "Small radius of curvature means larger $\\sigma$, but concave patches do not flip sign: an isolated conductor cannot carry positive and negative densities at once, and $\\sigma \\propto 1/r$ is not quantitatively exact beyond the two-sphere case.",
-    "Earthing a plate system breaks the half-total rule: the extreme faces must carry zero charge so potentials stay finite."
+    "Earthing a plate system breaks the half-total rule: the extreme faces must carry zero charge so potentials stay finite.",
+    "Earthing pins $V = 0$, not $Q = 0$: an earthed shell around a charge $+q$ carries $-q$ on its cavity surface and zero on its outer surface, and earth has supplied the difference.",
+    "Corona discharge is a field limit, not a charge limit: it starts where $\\sigma/\\epsilon_0$ at a sharp point is enough to ionise air, so a lightly charged sharp conductor can discharge while a heavily charged smooth sphere holds its charge."
    ],
    "subject": "Physics",
    "topic": "Curvature, Corona Discharge and Earthing",
@@ -1226,7 +1342,7 @@
    "cached": false,
    "isTopicSheet": true,
    "chapterFile": "44 CONDUCTORS NOTES T24J1-min.pdf",
-   "bankTopic": null,
+   "bankTopic": "Conductors",
    "pyqs": []
   },
   "Special Distributions: The Charged Disc and the Earthed Conductor": {
@@ -1278,6 +1394,10 @@
     {
      "text": "A solid metallic body is as good as a shell with an unoccupied cavity for field and charge-distribution purposes; the final example splits a sphere into two sector shells and guesses — equal densities on the curved outer surfaces, equal and opposite uniform charges on the flat faces — then lets the shell theorem plus uniqueness certify the guess, and finishes with electrostatic pressure times the projection area for the force.",
      "source": 3
+    },
+    {
+     "text": "The disc formula $\\sigma' = Q/(2\\pi R\\sqrt{R^2-r^2})$ counts both faces of the disc together — the factor 2 is the two hemispheres of the collapsed shell landing on the same annulus. The density on each face separately is half of $\\sigma'$.",
+     "source": 2
     }
    ],
    "core": [
@@ -1328,6 +1448,14 @@
       "uniqueness certify the guess"
      ],
      "page": 36
+    },
+    {
+     "text": "The disc formula $\\sigma' = Q/(2\\pi R\\sqrt{R^2-r^2})$ counts both faces of the disc together — the factor 2 is the two hemispheres of the collapsed shell landing on the same annulus. The density on each face separately is half of $\\sigma'$.",
+     "marks": [
+      "counts both faces",
+      "half of $\\sigma'$"
+     ],
+     "page": 35
     }
    ],
    "callout": null,
@@ -1336,10 +1464,17 @@
      "pattern": "Charge distribution on a conducting disc (or another equipotential surface with no direct formula)",
      "move": "Find a known zero-field configuration that collapses or deforms onto the target while conserving charge patch by patch; uniqueness then certifies the resulting density.",
      "page": 34
+    },
+    {
+     "pattern": "Can an earthed conductor near a charge carry both signs of density, or induced charge larger than the inducing charge?",
+     "move": "Chase the field lines: lines from a positive patch on an earthed (zero-potential) conductor can end neither at infinity nor on the same conductor, and lines ending on induced charge beyond the inducing charge would have to come from infinity — both contradict $V = 0$, so one sign only, and $|Q_{induced}| \\le |Q_{inducing}|$.",
+     "page": 35
     }
    ],
    "remember": [
-    "The disc's density is not uniform: it is smallest at the centre and grows without bound as $r \\to R$ — the flat-disc version of charge crowding at sharp edges."
+    "The disc's density is not uniform: it is smallest at the centre and grows without bound as $r \\to R$ — the flat-disc version of charge crowding at sharp edges.",
+    "An earthed conductor's induced charge is one-signed and never exceeds the inducing charge in magnitude — if a calculation gives mixed signs or $|Q_{ind}| > |Q|$, the calculation is wrong, not the conductor.",
+    "A solid conductor and a shell with an unoccupied cavity are interchangeable for field and distribution questions — replace one by the other whenever the cavity form makes a guess easier to certify."
    ],
    "subject": "Physics",
    "topic": "Special Distributions: The Charged Disc and the Earthed Conductor",
@@ -1349,7 +1484,7 @@
    "cached": false,
    "isTopicSheet": true,
    "chapterFile": "44 CONDUCTORS NOTES T24J1-min.pdf",
-   "bankTopic": null,
+   "bankTopic": "Conductors",
    "pyqs": []
   }
  }

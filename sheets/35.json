@@ -204,6 +204,10 @@
    {
     "text": "If expansion is prevented, it reappears as elastic stress: imagine the body first expanding freely to its natural size, then being compressed back to the constrained size by the walls. That compression gives the stress and the force.",
     "source": 9
+   },
+   {
+    "text": "A bimetallic strip turns unequal expansion into bending: the metal with the larger $\\alpha$ takes the longer, convex path, with interface radius about $t/[(\\alpha_2-\\alpha_1)\\Delta T]$ for strips of thickness $t$ each.",
+    "source": 8
    }
   ],
   "core": [
@@ -262,6 +266,14 @@
      "expanding freely to its natural size"
     ],
     "page": 9
+   },
+   {
+    "text": "A bimetallic strip turns unequal expansion into bending: the metal with the larger $\\alpha$ takes the longer, convex path, with interface radius about $t/[(\\alpha_2-\\alpha_1)\\Delta T]$ for strips of thickness $t$ each.",
+    "marks": [
+     "turns unequal expansion into bending",
+     "convex path"
+    ],
+    "page": 8
    }
   ],
   "callout": {
@@ -324,8 +336,8 @@
     "counts": {
      "core": 5,
      "formulas": 2,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 29
    },
@@ -333,10 +345,10 @@
     "name": "Areal and Volumetric Expansion",
     "title": "Area takes the factor twice, volume three times: β = 2α, γ = 3α",
     "counts": {
-     "core": 3,
+     "core": 4,
      "formulas": 2,
-     "patterns": 0,
-     "remember": 1
+     "patterns": 1,
+     "remember": 3
     },
     "pyqCount": 29
    },
@@ -344,10 +356,10 @@
     "name": "Expansion in Instruments: Holes, Pendulums and Scales",
     "title": "The instrument expands too — holes grow and clocks slow down",
     "counts": {
-     "core": 4,
+     "core": 5,
      "formulas": 1,
      "patterns": 2,
-     "remember": 2
+     "remember": 4
     },
     "pyqCount": 29
    },
@@ -355,10 +367,10 @@
     "name": "Liquids in Vessels: Density, Buoyancy and Liquid Height",
     "title": "Liquid and vessel expand together — the difference decides what you see",
     "counts": {
-     "core": 5,
-     "formulas": 2,
+     "core": 6,
+     "formulas": 3,
      "patterns": 2,
-     "remember": 2
+     "remember": 4
     },
     "pyqCount": 29
    },
@@ -369,7 +381,7 @@
      "core": 3,
      "formulas": 1,
      "patterns": 1,
-     "remember": 1
+     "remember": 4
     },
     "pyqCount": 29
    },
@@ -378,9 +390,9 @@
     "title": "Prevented expansion reappears as elastic stress",
     "counts": {
      "core": 6,
-     "formulas": 2,
-     "patterns": 2,
-     "remember": 2
+     "formulas": 3,
+     "patterns": 3,
+     "remember": 4
     },
     "pyqCount": 29
    }
@@ -530,10 +542,17 @@
      "pattern": "A rod with a temperature gradient along it (one end fixed, temperature varying linearly) — shift of the free end or of an interior point",
      "move": "Integrate element by element: elongation of the element at $x$ is $\\alpha T(x)\\,dx$; the shift of a point is the integral of elongations of all elements between the fixed end and that point.",
      "page": 13
+    },
+    {
+     "pattern": "Expansion coefficient given as a function of temperature, or a large temperature rise — final length asked",
+     "move": "Integrate alpha = (1/l) dl/dT between the temperatures; the linear formula is only its small-change shadow.",
+     "page": 2
     }
    ],
    "remember": [
-    "$l = l_0(1+\\alpha\\Delta T)$ fails if $\\alpha\\Delta T$ is not much less than 1 or $\\alpha$ varies — integrate $\\alpha = \\frac{1}{l}\\frac{dl}{dT}$ instead."
+    "$l = l_0(1+\\alpha\\Delta T)$ fails if $\\alpha\\Delta T$ is not much less than 1 or $\\alpha$ varies — integrate $\\alpha = \\frac{1}{l}\\frac{dl}{dT}$ instead.",
+    "Expansion is a photographic enlargement in every direction at once — a shape keeps its proportions, only its scale changes.",
+    "Cooling is negative $\\Delta T$ in the same formulas: contraction needs no separate law."
    ],
    "subject": "Physics",
    "topic": "Why Solids Expand and the Linear Expansion Coefficient",
@@ -774,6 +793,10 @@
     {
      "text": "Because expansion is a photographic enlargement, a container's capacity scales up by the same factor as the volume of its material: if $V_0$ is the capacity before heating, the capacity after heating is $V = V_0(1 + \\gamma_m \\Delta T)$ where $\\gamma_m$ is the volumetric coefficient of the container's material — the cavity expands exactly as if it were filled with the container material.",
      "source": 2
+    },
+    {
+     "text": "The factors $2$ and $3$ come from squaring and cubing $(1 + \\alpha\\Delta T)$ and dropping second-order terms, so $\\beta = 2\\alpha$ and $\\gamma = 3\\alpha$ inherit the same small-change condition $\\alpha\\Delta T \\ll 1$.",
+     "source": 1
     }
    ],
    "core": [
@@ -808,6 +831,14 @@
       "same factor as the volume of its material"
      ],
      "page": 5
+    },
+    {
+     "text": "The factors $2$ and $3$ come from squaring and cubing $(1 + \\alpha\\Delta T)$ and dropping second-order terms, so $\\beta = 2\\alpha$ and $\\gamma = 3\\alpha$ inherit the same small-change condition $\\alpha\\Delta T \\ll 1$.",
+     "marks": [
+      "dropping second-order terms",
+      "small-change condition"
+     ],
+     "page": 3
     }
    ],
    "callout": {
@@ -817,9 +848,17 @@
      "Second-order terms are dropped throughout — the same $\\alpha\\Delta T \\ll 1$ approximation as for length."
     ]
    },
-   "patterns": [],
+   "patterns": [
+    {
+     "pattern": "Area, volume or container capacity after heating — which coefficient applies?",
+     "move": "Count the lengths multiplied: area takes beta = 2 alpha, volume and capacity take gamma = 3 alpha of the material concerned.",
+     "page": 3
+    }
+   ],
    "remember": [
-    "Never use $\\alpha$ for an area or volume change: area takes $\\beta = 2\\alpha$, volume takes $\\gamma = 3\\alpha$ — and a container's capacity expands with the container material's $\\gamma$."
+    "Never use $\\alpha$ for an area or volume change: area takes $\\beta = 2\\alpha$, volume takes $\\gamma = 3\\alpha$ — and a container's capacity expands with the container material's $\\gamma$.",
+    "$\\beta = 2\\alpha$ and $\\gamma = 3\\alpha$ are for an isotropic solid in the small-change limit — a material expanding differently along different axes breaks them.",
+    "A cavity expands with the container material's $\\gamma$, even though the cavity is empty space."
    ],
    "subject": "Physics",
    "topic": "Areal and Volumetric Expansion",
@@ -1059,6 +1098,10 @@
     {
      "text": "A compensated pendulum defeats the effect by construction: in the notes' equilateral frame made from two different metals, the design condition is that the depth of the bob's support point below the suspension does not change with temperature — the expansions of the two metals cancel — which fixes the required ratio of the frame's dimensions, $l_1 = 4l_2$ in the worked geometry.",
      "source": 2
+    },
+    {
+     "text": "The scale result in units: if the least count at $0^\\circ\\mathrm{C}$ is one unit, at temperature $\\theta$ each unit has grown to $(1 + \\alpha\\theta)$ units, so a reported count $l_0$ covers a true length $l_0(1 + \\alpha\\theta)$.",
+     "source": 1
     }
    ],
    "core": [
@@ -1093,6 +1136,14 @@
       "does not change with temperature"
      ],
      "page": 7
+    },
+    {
+     "text": "The scale result in units: if the least count at $0^\\circ\\mathrm{C}$ is one unit, at temperature $\\theta$ each unit has grown to $(1 + \\alpha\\theta)$ units, so a reported count $l_0$ covers a true length $l_0(1 + \\alpha\\theta)$.",
+     "marks": [
+      "each unit has grown",
+      "reported count"
+     ],
+     "page": 4
     }
    ],
    "callout": {
@@ -1116,7 +1167,9 @@
    ],
    "remember": [
     "In pendulum questions the notes use $T$ for time period and $\\theta$ for temperature — mixing them flips the $\\frac{1}{2}\\alpha\\Delta\\theta$ result.",
-    "A heated pendulum clock loses time: its period increases, so it ticks fewer times in a day."
+    "A heated pendulum clock loses time: its period increases, so it ticks fewer times in a day.",
+    "A hot scale under-reports: its units are bigger, so fewer of them cover the object, and the true length is larger than the reading.",
+    "Compensation fixes a depth, not a length — the bob's support point must stay put while individual frame members still expand."
    ],
    "subject": "Physics",
    "topic": "Expansion in Instruments: Holes, Pendulums and Scales",
@@ -1345,6 +1398,11 @@
      "tex": "f' = f\\left[1+(\\gamma_l-\\gamma_s)\\Delta T\\right]",
      "label": "New fraction of a floating solid submerged after heating",
      "source": 3
+    },
+    {
+     "tex": "H_0\\alpha_s = h_0\\left(\\gamma_L - 2\\alpha_s\\right)",
+     "label": "Condition for the air column height to stay constant",
+     "source": 2
     }
    ],
    "symbols": [
@@ -1385,6 +1443,10 @@
     {
      "text": "Water breaks the pattern at low temperatures — the anomalous expansion of water: in the ice phase the molecules form a crystalline structure which begins to break on melting, increasing the density, somewhat like crumpling a box made of corrugated cardboard. The density becomes maximum at $4^\\circ\\mathrm{C}$; beyond that, intermolecular spacing increases due to thermal vibration taking over and normal thermal expansion starts.",
      "source": 4
+    },
+    {
+     "text": "The air column above the liquid has its own condition, different from the liquid height's: with vessel height $H_0$ and liquid height $h_0$, the air column stays constant only when $H_0\\alpha_s = h_0(\\gamma_L - 2\\alpha_s)$.",
+     "source": 2
     }
    ],
    "core": [
@@ -1433,6 +1495,14 @@
        "page": 12
       }
      ]
+    },
+    {
+     "text": "The air column above the liquid has its own condition, different from the liquid height's: with vessel height $H_0$ and liquid height $h_0$, the air column stays constant only when $H_0\\alpha_s = h_0(\\gamma_L - 2\\alpha_s)$.",
+     "marks": [
+      "its own condition",
+      "air column stays constant only when"
+     ],
+     "page": 6
     }
    ],
    "callout": {
@@ -1456,7 +1526,9 @@
    ],
    "remember": [
     "Density always falls on heating (water between 0 and $4^\\circ\\mathrm{C}$ excepted) — and the $\\gamma$ in the density formula is the expanding substance's own.",
-    "For liquid height, never compare $\\gamma_L$ with the vessel's $\\gamma_s$ directly: height is volume over base area, so the contest is $\\gamma_L$ against $\\beta_s = 2\\alpha_s$."
+    "For liquid height, never compare $\\gamma_L$ with the vessel's $\\gamma_s$ directly: height is volume over base area, so the contest is $\\gamma_L$ against $\\beta_s = 2\\alpha_s$.",
+    "Constant liquid height and constant air-column height are different conditions — the air column also feels the vessel roof rising.",
+    "Between $0$ and $4^\\circ\\mathrm{C}$ water contracts on heating and its density rises; the usual density-falls rule reverses there."
    ],
    "subject": "Physics",
    "topic": "Liquids in Vessels: Density, Buoyancy and Liquid Height",
@@ -1736,7 +1808,10 @@
     }
    ],
    "remember": [
-    "The strip bends towards the metal with the smaller $\\alpha$ — the larger-$\\alpha$ metal is always on the outside (convex side) of the curve on heating."
+    "The strip bends towards the metal with the smaller $\\alpha$ — the larger-$\\alpha$ metal is always on the outside (convex side) of the curve on heating.",
+    "Here $t$ is the thickness of each strip, not the pair — using the total thickness doubles the radius.",
+    "Radius shrinks as $\\Delta T$ or the mismatch $(\\alpha_2 - \\alpha_1)$ grows; equal coefficients would not bend at all.",
+    "On cooling the bend reverses: the larger-$\\alpha$ metal contracts more and moves to the concave side."
    ],
    "subject": "Physics",
    "topic": "The Bimetallic Strip",
@@ -1953,6 +2028,12 @@
      "file": "35 THERMAL EXPANSION NOTES T24J1-min.pdf",
      "page": 12,
      "url": "/pdfpage/35%20THERMAL%20EXPANSION%20NOTES%20T24J1-min.pdf/12.png"
+    },
+    {
+     "n": 5,
+     "file": "35 THERMAL EXPANSION NOTES T24J1-min.pdf",
+     "page": 13,
+     "url": "/pdfpage/35%20THERMAL%20EXPANSION%20NOTES%20T24J1-min.pdf/13.png"
     }
    ],
    "formulas": [
@@ -1965,6 +2046,11 @@
      "tex": "F = \\frac{\\sum L_i\\alpha_i\\Delta T_i}{\\sum (L_i/Y_i A_i)}",
      "label": "Common compressive force in n rods in series between rigid walls",
      "source": 2
+    },
+    {
+     "tex": "L_a = L\\,\\frac{\\sum Y_iA_i\\left(1 + \\alpha_i\\Delta T_i\\right)}{\\sum Y_iA_i}",
+     "label": "Common actual length of rods welded between movable rigid plates",
+     "source": 3
     }
    ],
    "symbols": [
@@ -2071,11 +2157,18 @@
      "pattern": "Liquid sealed in a rigid spherical tank is heated — increase in stress in the tank wall",
      "move": "Natural volume increase $V\\gamma\\Delta T$ is the compression the tank imposes; bulk modulus turns it into excess pressure $\\Delta P = B\\gamma\\Delta T$, and the thin-wall relation $\\Delta P = 2t\\sigma/R$ gives the wall stress.",
      "page": 12
+    },
+    {
+     "pattern": "Incompressible liquid sealed in an elastic spherical vessel, heated — wall stress asked",
+     "move": "The vessel must expand to the liquid's new volume: volume strain gamma Delta T becomes wall strain through Delta V/V = 3 Delta R/R, and Young's modulus turns that into stress.",
+     "page": 13
     }
    ],
    "remember": [
     "Take $\\Delta T$ as a signed quantity: positive on heating, negative on cooling, so the same stress and series-rod formulas cover contraction.",
-    "In series the force is common, not the stress — rods of different areas carry different stresses under the same $F$."
+    "In series the force is common, not the stress — rods of different areas carry different stresses under the same $F$.",
+    "Series shares one force, parallel shares one length — swapping the two conditions is the standard thermal-stress blunder.",
+    "For a single clamped rod the stress $Y\\alpha\\Delta T$ does not depend on length or area; only the wall force $YA\\alpha\\Delta T$ feels the area."
    ],
    "subject": "Physics",
    "topic": "Thermal Stress: Rods Between Walls, in Series and in Parallel",

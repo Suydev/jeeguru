@@ -100,6 +100,12 @@
     "file": "55 EARTH’S MAGNETISM AND MAGNETISM IN MATTER T24J1-min.pdf",
     "page": 26,
     "url": "/pdfpage/55%20EARTH%E2%80%99S%20MAGNETISM%20AND%20MAGNETISM%20IN%20MATTER%20T24J1-min.pdf/26.png"
+   },
+   {
+    "n": 17,
+    "file": "55 EARTH’S MAGNETISM AND MAGNETISM IN MATTER T24J1-min.pdf",
+    "page": 30,
+    "url": "/pdfpage/55%20EARTH%E2%80%99S%20MAGNETISM%20AND%20MAGNETISM%20IN%20MATTER%20T24J1-min.pdf/30.png"
    }
   ],
   "formulas": [
@@ -228,6 +234,10 @@
    {
     "text": "Ferromagnetism comes from domains: microscopic regions where all atomic moments already align. A field grows the favourably aligned domains; above the Curie temperature the domain structure collapses and the material turns paramagnetic. Hysteresis — retentivity and coercivity — then decides permanent magnet versus electromagnet material.",
     "source": 16
+   },
+   {
+    "text": "Choosing a magnet material is reading a hysteresis loop: high retentivity and coercivity for permanent magnets, high permeability with a slim loop for electromagnets and cores, and soft iron again when the job is shielding a cavity from the field.",
+    "source": 17
    }
   ],
   "core": [
@@ -278,6 +288,14 @@
      "Curie temperature"
     ],
     "page": 26
+   },
+   {
+    "text": "Choosing a magnet material is reading a hysteresis loop: high retentivity and coercivity for permanent magnets, high permeability with a slim loop for electromagnets and cores, and soft iron again when the job is shielding a cavity from the field.",
+    "marks": [
+     "reading a hysteresis loop",
+     "shielding a cavity"
+    ],
+    "page": 30
    }
   ],
   "callout": {
@@ -340,7 +358,7 @@
      "core": 6,
      "formulas": 2,
      "patterns": 1,
-     "remember": 1
+     "remember": 4
     },
     "pyqCount": 14
    },
@@ -348,10 +366,10 @@
     "name": "Field of a Bar Magnet",
     "title": "Axial, equatorial and the general point — one pole pair gives all three",
     "counts": {
-     "core": 4,
-     "formulas": 6,
+     "core": 5,
+     "formulas": 7,
      "patterns": 2,
-     "remember": 2
+     "remember": 4
     },
     "pyqCount": 14
    },
@@ -359,10 +377,10 @@
     "name": "Earth's Magnetism: Elements, Apparent Dip and Null Points",
     "title": "Declination, dip and B_H fix Earth's field anywhere — and a bar magnet can cancel it at null points",
     "counts": {
-     "core": 7,
-     "formulas": 3,
-     "patterns": 2,
-     "remember": 2
+     "core": 8,
+     "formulas": 4,
+     "patterns": 3,
+     "remember": 4
     },
     "pyqCount": 14
    },
@@ -371,9 +389,9 @@
     "title": "H is set by the free currents alone; the material answers with M = χH",
     "counts": {
      "core": 6,
-     "formulas": 2,
+     "formulas": 3,
      "patterns": 1,
-     "remember": 1
+     "remember": 4
     },
     "pyqCount": 41
    },
@@ -381,10 +399,10 @@
     "name": "Diamagnetism, Paramagnetism and Ferromagnetism",
     "title": "Induced moments oppose, permanent moments align, domains cooperate",
     "counts": {
-     "core": 7,
+     "core": 8,
      "formulas": 2,
      "patterns": 1,
-     "remember": 2
+     "remember": 4
     },
     "pyqCount": 41
    },
@@ -392,10 +410,10 @@
     "name": "Hysteresis and Choosing Magnet Materials",
     "title": "The B–H loop remembers the sample's history — its area is the heat you pay per cycle",
     "counts": {
-     "core": 6,
+     "core": 7,
      "formulas": 0,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 4
     },
     "pyqCount": 41
    }
@@ -575,7 +593,10 @@
     }
    ],
    "remember": [
-    "Use the magnetic length, not the geometric length: magnetic length = 0.84 × geometric length, and m = 2q_B l uses that l."
+    "Use the magnetic length, not the geometric length: magnetic length = 0.84 × geometric length, and m = 2q_B l uses that l.",
+    "The poles $\\pm q_B$ are a calculating model, not real isolated charges: magnetic lines close on themselves, so flux through any closed surface stays zero.",
+    "Inside a solenoid the field points opposite to the field inside the matching electric dipole — the dipole analogy is safe outside, not inside.",
+    "A solenoid replaced by two end poles gets more accurate as the observation distance grows compared with the solenoid's size; close in, use the real current geometry."
    ],
    "subject": "Physics",
    "topic": "The Magnetic Dipole and the Pole Model",
@@ -746,6 +767,11 @@
      "tex": "B_r = \\frac{\\mu_0}{4\\pi} \\frac{2m\\cos\\theta}{r^3}, \\quad B_\\theta = \\frac{\\mu_0}{4\\pi} \\frac{m\\sin\\theta}{r^3}",
      "label": "Radial and tangential components of a point dipole's field",
      "source": 5
+    },
+    {
+     "tex": "V_m = \\frac{\\mu_0}{4\\pi}\\frac{m\\cos\\theta}{r^2}",
+     "label": "Magnetic scalar potential of a short dipole (r >> l)",
+     "source": 5
     }
    ],
    "symbols": [
@@ -786,6 +812,10 @@
     {
      "text": "At a general point the dipole field resolves into a radial component $B_r = \\frac{\\mu_0}{4\\pi} \\frac{2m\\cos\\theta}{r^3}$ and a tangential component $B_\\theta = \\frac{\\mu_0}{4\\pi} \\frac{m\\sin\\theta}{r^3}$, with resultant magnitude $B = \\frac{\\mu_0}{4\\pi} \\frac{m\\sqrt{1 + 3\\cos^2\\theta}}{r^3}$. The resultant makes an angle $\\alpha$ with the radial line where $\\tan\\alpha = \\frac{1}{2}\\tan\\theta$.",
      "source": 5
+    },
+    {
+     "text": "A bar magnet also has a magnetic scalar potential, built pole by pole just like electric potential: for $r \\gg l$ it takes the dipole form $V_m = \\frac{\\mu_0}{4\\pi}\\frac{m\\cos\\theta}{r^2}$, so surfaces of constant $V_m$ are fixed by $\\cos\\theta/r^2$ alone.",
+     "source": 4
     }
    ],
    "core": [
@@ -835,6 +865,14 @@
       "tangential component"
      ],
      "page": 8
+    },
+    {
+     "text": "A bar magnet also has a magnetic scalar potential, built pole by pole just like electric potential: for $r \\gg l$ it takes the dipole form $V_m = \\frac{\\mu_0}{4\\pi}\\frac{m\\cos\\theta}{r^2}$, so surfaces of constant $V_m$ are fixed by $\\cos\\theta/r^2$ alone.",
+     "marks": [
+      "magnetic scalar potential",
+      "$\\cos\\theta/r^2$ alone"
+     ],
+     "page": 7
     }
    ],
    "callout": {
@@ -858,7 +896,9 @@
    ],
    "remember": [
     "U = −mB cos θ: parallel is the minimum-energy state, antiparallel the maximum — the sign flips most work-done answers.",
-    "Axial = 2 × equatorial holds only for r >> l; at comparable distances use the full (r² − l²)² and $(r² + l²)^{3/2}$ forms."
+    "Axial = 2 × equatorial holds only for r >> l; at comparable distances use the full (r² − l²)² and $(r² + l²)^{3/2}$ forms.",
+    "The dipole field is perpendicular to $\\vec m$ where $\\tan\\theta = \\sqrt{2}$ ($\\theta \\approx 54.7^\\circ$ from the axis) — not at the equator, where it is antiparallel to $\\vec m$.",
+    "Cutting or bending a magnet never creates or destroys moment per volume: each piece keeps its volume fraction of $m$, and the pieces add as vectors."
    ],
    "subject": "Physics",
    "topic": "Field of a Bar Magnet",
@@ -1020,6 +1060,11 @@
      "tex": "T = 2\\pi\\sqrt{\\frac{I}{mB_H}}",
      "label": "Time period of a magnet oscillating in Earth's horizontal field",
      "source": 7
+    },
+    {
+     "tex": "B_V = B\\sin\\delta, \\quad \\tan\\delta = \\frac{B_V}{B_H}",
+     "label": "Vertical component of Earth's field and dip from the components",
+     "source": 4
     }
    ],
    "symbols": [
@@ -1076,6 +1121,10 @@
     {
      "text": "An oscillation magnetometer suspends a magnet so it can oscillate in the horizontal plane under the restoring torque of $B_H$. The period $T = 2\\pi\\sqrt{I/mB_H}$ measures the product $mB_H$; with the magnet's length known, its pole strength follows, and with a magnet of known $m$ the same instrument measures $B_H$ itself.",
      "source": 7
+    },
+    {
+     "text": "A dip circle finds the meridian by its failure: rotate its vertical plane until the apparent dip is $90^\\circ$ — that plane is perpendicular to the magnetic meridian — then turn exactly $90^\\circ$ and read the true dip directly.",
+     "source": 6
     }
    ],
    "core": [
@@ -1149,6 +1198,14 @@
       "restoring torque"
      ],
      "page": 17
+    },
+    {
+     "text": "A dip circle finds the meridian by its failure: rotate its vertical plane until the apparent dip is $90^\\circ$ — that plane is perpendicular to the magnetic meridian — then turn exactly $90^\\circ$ and read the true dip directly.",
+     "marks": [
+      "apparent dip is $90^\\circ$",
+      "read the true dip directly"
+     ],
+     "page": 15
     }
    ],
    "callout": {
@@ -1169,11 +1226,18 @@
      "pattern": "Neutral (null) points of a bar magnet placed in Earth's field",
      "move": "Set the magnet's field equal and opposite to B_H: magnet's north towards geomagnetic north puts null points on the equatorial line; reversed, they sit on the axis; magnet perpendicular to the meridian puts them on the line at tan⁻¹√2 to the axis.",
      "page": 15
+    },
+    {
+     "pattern": "Dip circle readings in an unknown vertical plane; true dip or meridian direction asked",
+     "move": "First rotate the plane until apparent dip is 90° to locate the plane perpendicular to the meridian, turn 90° into the meridian, then read true dip; for two planes 90° apart use cot²δ = cot²δ₁ + cot²δ₂.",
+     "page": 15
     }
    ],
    "remember": [
     "Apparent dip is never less than true dip, and it is 90° in the plane perpendicular to the magnetic meridian.",
-    "Earth's embedded magnet has its south pole towards geomagnetic north — that is why compass north-seeking poles point 'north'."
+    "Earth's embedded magnet has its south pole towards geomagnetic north — that is why compass north-seeking poles point 'north'.",
+    "Declination is signed: positive when magnetic north lies east of geographic north, negative when it lies west — the sign tells you which way to correct a compass bearing.",
+    "Only $B_H = B\\cos\\delta$ drives a horizontally suspended needle and the oscillation magnetometer; at the magnetic pole $B_H = 0$ and a compass needle has no preferred direction."
    ],
    "subject": "Physics",
    "topic": "Earth's Magnetism: Elements, Apparent Dip and Null Points",
@@ -1306,6 +1370,11 @@
      "tex": "\\vec B = \\mu_0(1 + \\chi)\\vec H, \\quad \\mu_r = 1 + \\chi",
      "label": "Field inside a material and relative permeability",
      "source": 2
+    },
+    {
+     "tex": "\\vec H = \\frac{\\vec B_0}{\\mu_0}, \\quad \\vec B = \\mu\\vec H",
+     "label": "Magnetising field from the applied field, and B in the material",
+     "source": 2
     }
    ],
    "symbols": [
@@ -1423,7 +1492,10 @@
     }
    ],
    "remember": [
-    "H is fixed by the free (winding) currents alone; putting a core in changes M and B, never H."
+    "H is fixed by the free (winding) currents alone; putting a core in changes M and B, never H.",
+    "$\\vec M$ and $\\vec H$ carry the same unit (A/m), so $\\chi$ is a pure number; $\\vec B$ is the odd one out, in tesla.",
+    "$\\vec M = \\chi\\vec H$ with one constant $\\chi$ holds for most materials, not for a ferromagnet, whose response is non-linear and history-dependent.",
+    "Alignment saturates: however strong the field, once the atomic dipoles are nearly perfectly aligned $M$ stops growing — linear $M = \\chi H$ cannot run forever."
    ],
    "subject": "Physics",
    "topic": "Magnetisation, the H Field and Susceptibility",
@@ -1784,6 +1856,10 @@
     {
      "text": "Above the Curie temperature the domain structure ceases to exist and the substance behaves just like a paramagnetic one. Well above $T_c$ its susceptibility follows the Curie–Weiss law $\\chi = C/(T - T_c)$. Because of the domain structure, ferromagnetic susceptibilities are very high — typically a few hundred to a few thousand.",
      "source": 6
+    },
+    {
+     "text": "A diamagnetic liquid in a watch glass between magnet poles betrays the field shape: with poles far apart it bulges in the middle, the weak-field region, and with poles close it develops a depression where the field is strongest.",
+     "source": 3
     }
    ],
    "core": [
@@ -1861,6 +1937,14 @@
        "page": 27
       }
      ]
+    },
+    {
+     "text": "A diamagnetic liquid in a watch glass between magnet poles betrays the field shape: with poles far apart it bulges in the middle, the weak-field region, and with poles close it develops a depression where the field is strongest.",
+     "marks": [
+      "bulges in the middle",
+      "develops a depression"
+     ],
+     "page": 24
     }
    ],
    "callout": {
@@ -1880,7 +1964,9 @@
    ],
    "remember": [
     "χ signs: diamagnetic small and negative (superconductors exactly −1, the Meissner effect), paramagnetic small and positive, ferromagnetic in the hundreds to thousands.",
-    "Diamagnetism hides inside almost every material — it only shows when para- or ferromagnetism does not overshadow it."
+    "Diamagnetism hides inside almost every material — it only shows when para- or ferromagnetism does not overshadow it.",
+    "Temperature separates the families: diamagnetism is almost temperature-independent, while paramagnetic magnetisation falls as $1/T$ (Curie's law) because thermal agitation fights alignment.",
+    "Curie's law $M = CB/T$ fails when $B/T$ is large (near saturation), and Curie–Weiss $\\chi = C/(T-T_c)$ holds only well above $T_c$; a magnetised ferromagnet can be randomised by strong heating or by hammering/dropping it."
    ],
    "subject": "Physics",
    "topic": "Diamagnetism, Paramagnetism and Ferromagnetism",
@@ -2191,6 +2277,10 @@
     {
      "text": "A permanent magnet material needs high retentivity (to produce a strong field), high coercivity (so the field is not erased by temperature fluctuations, stray fields or minor mechanical impacts) and high permeability — steel, alnico and cobalt alloys are used. An electromagnet material needs high permeability, low retentivity and a slim hysteresis loop, since loop area is heat lost per cycle — soft iron is typical, for transformer and solenoid cores, electric bells and lifting machinery. Soft iron also makes magnetic shielding: a thick soft-iron cavity draws most field lines through its walls, protecting what sits inside.",
      "source": 3
+    },
+    {
+     "text": "Magnetic shielding uses the same soft iron in reverse: sensitive equipment sits in a thick soft-iron cavity, and the iron carries most of the field lines through itself, leaving the cavity nearly field-free.",
+     "source": 3
     }
    ],
    "core": [
@@ -2257,6 +2347,14 @@
        "page": 30
       }
      ]
+    },
+    {
+     "text": "Magnetic shielding uses the same soft iron in reverse: sensitive equipment sits in a thick soft-iron cavity, and the iron carries most of the field lines through itself, leaving the cavity nearly field-free.",
+     "marks": [
+      "thick soft-iron cavity",
+      "cavity nearly field-free"
+     ],
+     "page": 30
     }
    ],
    "callout": {
@@ -2272,10 +2370,18 @@
      "pattern": "Choose (or justify) a material for a permanent magnet, electromagnet or transformer core",
      "move": "Read the hysteresis loop: permanent magnets want high retentivity and high coercivity; electromagnets and cores want high permeability, low retentivity and a slim loop to minimise the per-cycle heat loss.",
      "page": 30
+    },
+    {
+     "pattern": "Sensitive instrument must be protected from a strong external magnetic field",
+     "move": "Enclose it in a soft-iron cavity: high permeability pulls the field lines into the iron shell and around the cavity instead of through the instrument.",
+     "page": 30
     }
    ],
    "remember": [
-    "Area of the hysteresis loop is proportional to the energy lost as heat per cycle — that is why transformer cores demand slim loops."
+    "Area of the hysteresis loop is proportional to the energy lost as heat per cycle — that is why transformer cores demand slim loops.",
+    "Retentivity is a $B$ value (the field left at $H = 0$); coercivity is an $H$ value (the reverse field needed to zero the magnetisation) — never swap their units or roles.",
+    "A ferromagnet has no single $\\chi$ or $\\mu$: $B$ for a given $H$ depends on where the sample has been on its loop, so quoting one permeability without the history is meaningless.",
+    "Hard versus soft is about what survives switch-off: hard keeps its magnetisation (permanent magnets), soft loses it (electromagnets, cores, shielding)."
    ],
    "subject": "Physics",
    "topic": "Hysteresis and Choosing Magnet Materials",

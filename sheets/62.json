@@ -86,6 +86,12 @@
    {
     "n": 14,
     "file": "62 GEOMETRICAL OPTICS LENSES AND SPHERICAL SURFACES T24J1-min.pdf",
+    "page": 37,
+    "url": "/pdfpage/62%20GEOMETRICAL%20OPTICS%20LENSES%20AND%20SPHERICAL%20SURFACES%20T24J1-min.pdf/37.png"
+   },
+   {
+    "n": 15,
+    "file": "62 GEOMETRICAL OPTICS LENSES AND SPHERICAL SURFACES T24J1-min.pdf",
     "page": 41,
     "url": "/pdfpage/62%20GEOMETRICAL%20OPTICS%20LENSES%20AND%20SPHERICAL%20SURFACES%20T24J1-min.pdf/41.png"
    }
@@ -208,6 +214,10 @@
    {
     "text": "Combinations are handled event by event, never by a new theory: lenses in contact add powers, $P = P_1 + P_2$ with $P = 1/f$; two separated lenses need the $-d/f_1f_2$ correction; and a silvered lens behaves as one effective mirror because the light refracts through the lens twice and reflects once.",
     "source": 9
+   },
+   {
+    "text": "A cylindrical lens focuses to a line, not a point — infinite radius in one plane, finite in the other — and that one-directional power is what corrects astigmatism.",
+    "source": 14
    }
   ],
   "core": [
@@ -265,6 +275,14 @@
      "refracts through the lens twice and reflects once"
     ],
     "page": 19
+   },
+   {
+    "text": "A cylindrical lens focuses to a line, not a point — infinite radius in one plane, finite in the other — and that one-directional power is what corrects astigmatism.",
+    "marks": [
+     "focuses to a line, not a point",
+     "corrects astigmatism"
+    ],
+    "page": 37
    }
   ],
   "callout": {
@@ -311,7 +329,8 @@
    "Newtonian $xy = -f^2$ for a diverging lens is a silly-mistake trap: avoid it or use it with great caution.",
    "The separated-doublet equivalent lens is valid only for an object at infinity — never use it for any other case.",
    "Power in dioptres needs $f$ in metres in $P = 1/f$: converging lenses have positive power, diverging lenses negative.",
-   "Cutting off or blackening part of a lens (cut parallel to the principal axis) does not change the image's size or position — only its brightness drops; complete the lens mentally to locate the principal axis before solving."
+   "Cutting off or blackening part of a lens (cut parallel to the principal axis) does not change the image's size or position — only its brightness drops; complete the lens mentally to locate the principal axis before solving.",
+   "A thin film of any material on a surface does not move or resize the image; imagining such films is how silvered and liquid-filled systems are split into solvable pieces."
   ],
   "subject": "Physics",
   "topic": "Spherical Surfaces and Lenses",
@@ -324,10 +343,10 @@
     "name": "Refraction at a Single Spherical Surface",
     "title": "One formula that every lens is built from",
     "counts": {
-     "core": 5,
-     "formulas": 3,
+     "core": 6,
+     "formulas": 4,
      "patterns": 2,
-     "remember": 2
+     "remember": 4
     },
     "pyqCount": 110
    },
@@ -335,10 +354,10 @@
     "name": "Thin Lenses and the Lens Maker's Formula",
     "title": "Two spherical refractions back to back",
     "counts": {
-     "core": 7,
+     "core": 9,
      "formulas": 3,
-     "patterns": 0,
-     "remember": 2
+     "patterns": 2,
+     "remember": 4
     },
     "pyqCount": 110
    },
@@ -346,10 +365,10 @@
     "name": "Lens Combinations, Power and the Displacement Method",
     "title": "Powers add in contact; separation subtracts a correction",
     "counts": {
-     "core": 6,
+     "core": 7,
      "formulas": 2,
-     "patterns": 1,
-     "remember": 2
+     "patterns": 2,
+     "remember": 4
     },
     "pyqCount": 110
    },
@@ -357,10 +376,10 @@
     "name": "Silvered Lenses, Immersed Lenses and Power of Surfaces",
     "title": "Add the powers of the events, in the medium where each happens",
     "counts": {
-     "core": 5,
+     "core": 6,
      "formulas": 3,
-     "patterns": 2,
-     "remember": 2
+     "patterns": 3,
+     "remember": 4
     },
     "pyqCount": 110
    },
@@ -368,10 +387,10 @@
     "name": "Aberrations, Cut Lenses and the Focal-Length Experiment",
     "title": "Real lenses blur, and real measurements err",
     "counts": {
-     "core": 5,
-     "formulas": 1,
-     "patterns": 1,
-     "remember": 2
+     "core": 6,
+     "formulas": 2,
+     "patterns": 2,
+     "remember": 4
     },
     "pyqCount": 110
    }
@@ -430,6 +449,11 @@
      "tex": "m = \\frac{n_1 v}{n_2 u}",
      "label": "Transverse magnification from a spherical surface",
      "source": 3
+    },
+    {
+     "tex": "xy = -f_1 f_2",
+     "label": "Newtonian form for a spherical surface (x from first focus, y from second)",
+     "source": 3
     }
    ],
    "symbols": [
@@ -474,6 +498,10 @@
     {
      "text": "A silvered sphere shows the event-by-event method in full: refraction at the front surface, reflection at the silvered back, refraction out again. Autocollimation is possible in the same two ways as for mirrors — ray reversal, with the intermediate image at the centre of curvature, or ray exchange, with it at the pole — and in the notes' example both positions turn out to be virtual objects, at $u = -1$ m and $u = -6$ m for the given sphere.",
      "source": 5
+    },
+    {
+     "text": "Sharp imaging from a spherical surface needs paraxial rays — rays close to the axis making small angles with it, so that $\\sin\\theta \\approx \\tan\\theta \\approx \\theta$ throughout the derivation. Wide-aperture rays break that approximation and blur the image, which is spherical aberration.",
+     "source": 1
     }
    ],
    "core": [
@@ -532,6 +560,14 @@
       "both positions turn out to be virtual objects"
      ],
      "page": 5
+    },
+    {
+     "text": "Sharp imaging from a spherical surface needs paraxial rays — rays close to the axis making small angles with it, so that $\\sin\\theta \\approx \\tan\\theta \\approx \\theta$ throughout the derivation. Wide-aperture rays break that approximation and blur the image, which is spherical aberration.",
+     "marks": [
+      "needs paraxial rays",
+      "Wide-aperture rays break that approximation"
+     ],
+     "page": 1
     }
    ],
    "callout": null,
@@ -549,7 +585,9 @@
    ],
    "remember": [
     "In the surface formula, 1 is always the incident-ray medium and 2 the refracted-ray medium — swapping $n_1$ and $n_2$ flips the whole answer.",
-    "The magnification at a single surface carries the factor $n_1/n_2$; dropping it is the most common slip in sphere problems."
+    "The magnification at a single surface carries the factor $n_1/n_2$; dropping it is the most common slip in sphere problems.",
+    "$R$ is signed by where the centre of curvature sits relative to the incoming light, not by whether the surface looks convex from your side of the diagram.",
+    "For a single surface $f_1 \\ne -f_2$ whenever $n_1 \\ne n_2$; using one focal length for both sides is a lens habit that fails here."
    ],
    "subject": "Physics",
    "topic": "Refraction at a Single Spherical Surface",
@@ -1262,8 +1300,26 @@
     {
      "n": 6,
      "file": "62 GEOMETRICAL OPTICS LENSES AND SPHERICAL SURFACES T24J1-min.pdf",
+     "page": 11,
+     "url": "/pdfpage/62%20GEOMETRICAL%20OPTICS%20LENSES%20AND%20SPHERICAL%20SURFACES%20T24J1-min.pdf/11.png"
+    },
+    {
+     "n": 7,
+     "file": "62 GEOMETRICAL OPTICS LENSES AND SPHERICAL SURFACES T24J1-min.pdf",
      "page": 12,
      "url": "/pdfpage/62%20GEOMETRICAL%20OPTICS%20LENSES%20AND%20SPHERICAL%20SURFACES%20T24J1-min.pdf/12.png"
+    },
+    {
+     "n": 8,
+     "file": "62 GEOMETRICAL OPTICS LENSES AND SPHERICAL SURFACES T24J1-min.pdf",
+     "page": 13,
+     "url": "/pdfpage/62%20GEOMETRICAL%20OPTICS%20LENSES%20AND%20SPHERICAL%20SURFACES%20T24J1-min.pdf/13.png"
+    },
+    {
+     "n": 9,
+     "file": "62 GEOMETRICAL OPTICS LENSES AND SPHERICAL SURFACES T24J1-min.pdf",
+     "page": 14,
+     "url": "/pdfpage/62%20GEOMETRICAL%20OPTICS%20LENSES%20AND%20SPHERICAL%20SURFACES%20T24J1-min.pdf/14.png"
     }
    ],
    "formulas": [
@@ -1280,7 +1336,7 @@
     {
      "tex": "m = \\frac{v}{u}",
      "label": "Transverse (lateral) magnification of a thin lens",
-     "source": 6
+     "source": 7
     }
    ],
    "symbols": [
@@ -1320,6 +1376,14 @@
     },
     {
      "text": "The transverse magnification of a thin lens is $m = v/u$, and the longitudinal magnification for a small axial object is $m_L = m^2$ — a perfect square, so a lens image is never longitudinally inverted, unlike a mirror image. Differentiating the lens formula likewise ties the axial image velocity to the object velocity through $m_L$, with an extra height term for the transverse velocity.",
+     "source": 7
+    },
+    {
+     "text": "The $u$–$v$ graph is a rectangular hyperbola shifted by $f$: as the object approaches the focus the image races to infinity, and object and image exchange roles symmetrically about the line $u = v$. Reading which branch a point sits on tells you real versus virtual before any arithmetic.",
+     "source": 5
+    },
+    {
+     "text": "A lens can be read as a stack of thin prisms of growing angle away from the centre, which is why the deviation $\\delta = h/f$ grows linearly with height $h$ and does not depend on the ray's incidence angle, so long as that angle stays small.",
      "source": 6
     }
    ],
@@ -1396,13 +1460,42 @@
       "$m_L = m^2$"
      ],
      "page": 12
+    },
+    {
+     "text": "The $u$–$v$ graph is a rectangular hyperbola shifted by $f$: as the object approaches the focus the image races to infinity, and object and image exchange roles symmetrically about the line $u = v$. Reading which branch a point sits on tells you real versus virtual before any arithmetic.",
+     "marks": [
+      "rectangular hyperbola shifted by $f$",
+      "exchange roles symmetrically"
+     ],
+     "page": 10
+    },
+    {
+     "text": "A lens can be read as a stack of thin prisms of growing angle away from the centre, which is why the deviation $\\delta = h/f$ grows linearly with height $h$ and does not depend on the ray's incidence angle, so long as that angle stays small.",
+     "marks": [
+      "stack of thin prisms",
+      "does not depend on the ray's incidence angle"
+     ],
+     "page": 11
     }
    ],
    "callout": null,
-   "patterns": [],
+   "patterns": [
+    {
+     "pattern": "Convex lens in front of a convex mirror: separation for the image to coincide with the object",
+     "move": "Autocollimation has two routes — intermediate image at the mirror's centre of curvature (ray reversal) or at its pole (ray exchange); solve the lens formula for each and subtract the mirror offset to get the separation.",
+     "page": 13
+    },
+    {
+     "pattern": "Point source through a lens onto a screen: spot radius and average intensity",
+     "move": "Find the image point from the lens formula, get the spot radius by similar triangles from the aperture, and take the collected power from the solid angle the lens subtends at the source before dividing by the spot area.",
+     "page": 14
+    }
+   ],
    "remember": [
     "Newtonian $xy = -f^2$ for a diverging lens is a silly-mistake trap: avoid it or use it with great caution.",
-    "Flipping a lens does not change its focal length — the lens maker's expression is unchanged when $R_1, R_2$ are swapped with their signs."
+    "Flipping a lens does not change its focal length — the lens maker's expression is unchanged when $R_1, R_2$ are swapped with their signs.",
+    "An object at infinity still makes a finite-size image if it subtends a finite angle at the optical centre — the Sun's image is a disc, not a point.",
+    "Longitudinal magnification $m_L = m^2$ is always positive for a lens, but the axial image velocity still reverses sign relative to the object velocity through the differentiated lens formula."
    ],
    "subject": "Physics",
    "topic": "Thin Lenses and the Lens Maker's Formula",
@@ -2171,6 +2264,10 @@
     {
      "text": "In the displacement method the object and screen stay fixed and the lens is moved: a sharp image appears at two lens positions only if the object–screen distance satisfies $d > 4f$. With $l$ the separation of the two positions, $f = \\frac{d^2 - l^2}{4d}$, the two magnifications are reciprocals ($m_1 m_2 = 1$), and the object height is the geometric mean of the two image heights.",
      "source": 6
+    },
+    {
+     "text": "A thin film of any material laid on a refracting surface changes nothing about image position or size: a lens with the same signed radius on both faces has infinite focal length. This is the licence for imagining thin air films inside silvered lenses and liquid-filled gaps to split them into known pieces.",
+     "source": 5
     }
    ],
    "core": [
@@ -2237,6 +2334,14 @@
        "page": 21
       }
      ]
+    },
+    {
+     "text": "A thin film of any material laid on a refracting surface changes nothing about image position or size: a lens with the same signed radius on both faces has infinite focal length. This is the licence for imagining thin air films inside silvered lenses and liquid-filled gaps to split them into known pieces.",
+     "marks": [
+      "changes nothing about image position or size",
+      "licence for imagining thin air films"
+     ],
+     "page": 19
     }
    ],
    "callout": null,
@@ -2245,11 +2350,18 @@
      "pattern": "Displacement method: object and screen fixed, sharp image at two lens positions",
      "move": "The two positions exist only if $d > 4f$; with separation $l$ between them, $f = \\frac{d^2 - l^2}{4d}$, the two magnifications are reciprocals ($m_1 m_2 = 1$) and object height is the geometric mean of the two image heights.",
      "page": 22
+    },
+    {
+     "pattern": "Two lenses with liquid trapped between them: equivalent focal length",
+     "move": "Insert imagined thin air films so the trapped liquid becomes a lens in its own right, find each piece's focal length from its radii, then add powers in contact.",
+     "page": 22
     }
    ],
    "remember": [
     "The separated-doublet equivalent lens is valid only for an object at infinity — never use it for any other case.",
-    "Power in dioptres needs $f$ in metres in $P = 1/f$: converging lenses have positive power, diverging lenses negative."
+    "Power in dioptres needs $f$ in metres in $P = 1/f$: converging lenses have positive power, diverging lenses negative.",
+    "At exactly $d = 4f$ the two displacement positions merge into one, with $m = -1$; below $4f$ no lens position gives a sharp screen image at all.",
+    "Separated achromatism $d=(f_1+f_2)/2$ is for two lenses of the same material; a stacked achromat instead needs two different dispersive powers with $\\sum \\omega_i/f_i = 0$."
    ],
    "subject": "Physics",
    "topic": "Lens Combinations, Power and the Displacement Method",
@@ -2962,8 +3074,20 @@
     {
      "n": 6,
      "file": "62 GEOMETRICAL OPTICS LENSES AND SPHERICAL SURFACES T24J1-min.pdf",
+     "page": 34,
+     "url": "/pdfpage/62%20GEOMETRICAL%20OPTICS%20LENSES%20AND%20SPHERICAL%20SURFACES%20T24J1-min.pdf/34.png"
+    },
+    {
+     "n": 7,
+     "file": "62 GEOMETRICAL OPTICS LENSES AND SPHERICAL SURFACES T24J1-min.pdf",
      "page": 35,
      "url": "/pdfpage/62%20GEOMETRICAL%20OPTICS%20LENSES%20AND%20SPHERICAL%20SURFACES%20T24J1-min.pdf/35.png"
+    },
+    {
+     "n": 8,
+     "file": "62 GEOMETRICAL OPTICS LENSES AND SPHERICAL SURFACES T24J1-min.pdf",
+     "page": 37,
+     "url": "/pdfpage/62%20GEOMETRICAL%20OPTICS%20LENSES%20AND%20SPHERICAL%20SURFACES%20T24J1-min.pdf/37.png"
     }
    ],
    "formulas": [
@@ -2980,7 +3104,7 @@
     {
      "tex": "P_e = P_m + 2P_R",
      "label": "Silvered lens (also when immersed) as an effective mirror: powers add",
-     "source": 6
+     "source": 7
     }
    ],
    "symbols": [
@@ -3037,6 +3161,10 @@
     {
      "text": "Immersion changes only the outer medium in that sum, but that is enough to flip a system: in the notes' worked stacks, one system keeps $f = +100$ cm on immersion in a liquid of $n = 2$ while the other comes out at $f = -60$ cm — a system converging in air acting as a diverging lens in the liquid. A silvered lens immersed in liquid is handled identically, with the mirror's power taken in the medium it reflects into.",
      "source": 5
+    },
+    {
+     "text": "A cylindrical lens has infinite radius of curvature in one direction and a finite radius in the perpendicular direction, so it converges a parallel beam into a line, not a point, and does nothing along the flat direction. That one-directional power is exactly what corrects astigmatism, where the eye's lens has different radii in different planes.",
+     "source": 8
     }
    ],
    "core": [
@@ -3095,6 +3223,14 @@
       "mirror's power taken in the medium it reflects into"
      ],
      "page": 33
+    },
+    {
+     "text": "A cylindrical lens has infinite radius of curvature in one direction and a finite radius in the perpendicular direction, so it converges a parallel beam into a line, not a point, and does nothing along the flat direction. That one-directional power is exactly what corrects astigmatism, where the eye's lens has different radii in different planes.",
+     "marks": [
+      "converges a parallel beam into a line",
+      "corrects astigmatism"
+     ],
+     "page": 37
     }
    ],
    "callout": {
@@ -3114,11 +3250,18 @@
      "pattern": "Stack of glass and liquid lenses (several curved surfaces) — effective focal length in air, then immersed in a liquid of $n = 2$",
      "move": "Add one term per surface, $(n_{after} - n_{before})/R$ with $R = \\infty$ for flat faces; on immersion only the outer medium changes, so a system converging in air can come out diverging ($f = -60$ cm in the notes' system II).",
      "page": 33
+    },
+    {
+     "pattern": "Lens on top of a vessel, image height changes when the vessel is filled: find the liquid index",
+     "move": "Get the lens focal length and radii from the empty-vessel image first, then apply the surface formula face by face with the liquid on one side and air on the other, solving for the unknown index.",
+     "page": 34
     }
    ],
    "remember": [
     "For a silvered lens the lens power counts twice — the light passes through it on the way in and on the way out.",
-    "A mirror's power depends on the medium it reflects into: $P_m = -n/f$, not $-1/f$, when it is immersed."
+    "A mirror's power depends on the medium it reflects into: $P_m = -n/f$, not $-1/f$, when it is immersed.",
+    "A flat face contributes zero power ($R = \\infty$) but still refracts: apparent-depth shifts at plane surfaces survive even when the power sum ignores them.",
+    "When media differ on the two sides there is no single $f$ from the lens maker's formula — go back to one surface at a time with its own $n_1, n_2$."
    ],
    "subject": "Physics",
    "topic": "Silvered Lenses, Immersed Lenses and Power of Surfaces",
@@ -3819,18 +3962,44 @@
     {
      "n": 4,
      "file": "62 GEOMETRICAL OPTICS LENSES AND SPHERICAL SURFACES T24J1-min.pdf",
+     "page": 37,
+     "url": "/pdfpage/62%20GEOMETRICAL%20OPTICS%20LENSES%20AND%20SPHERICAL%20SURFACES%20T24J1-min.pdf/37.png"
+    },
+    {
+     "n": 5,
+     "file": "62 GEOMETRICAL OPTICS LENSES AND SPHERICAL SURFACES T24J1-min.pdf",
      "page": 41,
      "url": "/pdfpage/62%20GEOMETRICAL%20OPTICS%20LENSES%20AND%20SPHERICAL%20SURFACES%20T24J1-min.pdf/41.png"
+    },
+    {
+     "n": 6,
+     "file": "62 GEOMETRICAL OPTICS LENSES AND SPHERICAL SURFACES T24J1-min.pdf",
+     "page": 42,
+     "url": "/pdfpage/62%20GEOMETRICAL%20OPTICS%20LENSES%20AND%20SPHERICAL%20SURFACES%20T24J1-min.pdf/42.png"
     }
    ],
    "formulas": [
     {
      "tex": "\\Delta f = f^2\\left[\\frac{\\Delta u}{u^2} + \\frac{\\Delta v}{v^2}\\right]",
      "label": "Error in focal length from errors in u and v (optical bench)",
-     "source": 4
+     "source": 5
+    },
+    {
+     "tex": "\\sum_i \\frac{\\omega_i}{f_i} = 0",
+     "label": "Achromatic stacked doublet condition",
+     "source": 1
     }
    ],
-   "symbols": [],
+   "symbols": [
+    {
+     "symbol": "\\omega_i",
+     "meaning": "dispersive power of lens i"
+    },
+    {
+     "symbol": "f_i",
+     "meaning": "focal length for yellow"
+    }
+   ],
    "concepts": [
     {
      "text": "Because the refractive index differs for different colours, a lens has different focal lengths for different colours — smallest in magnitude for violet, which has the highest index. No single lens can focus all colours at once; this image defect is chromatic aberration, and it is corrected with an achromatic doublet of two glasses of different dispersive powers, stacked so that $\\sum \\omega_i/f_i = 0$ for the combination.",
@@ -3850,6 +4019,10 @@
     },
     {
      "text": "The optical-bench experiment plots $u$–$v$ or $1/u$–$1/v$ data after removing parallax error (image and image needle must stay coincident while the head moves side to side) and index error (the mounts' readings corrected against a stick of known length). From the $1/u$–$1/v$ graph $f = 2/(OA' + OB')$ using the two intercepts, and the error propagates as $\\Delta f = f^2\\left[\\frac{\\Delta u}{u^2} + \\frac{\\Delta v}{v^2}\\right]$.",
+     "source": 5
+    },
+    {
+     "text": "Fermat's principle says a perfect focusing surface is not spherical at all: equal travel time for every ray from a point to its focus gives an ellipsoidal (Cartesian oval) surface, and only the paraxial patch of a sphere approximates it. That gap between sphere and ideal is spherical aberration stated geometrically.",
      "source": 4
     }
    ],
@@ -3911,6 +4084,14 @@
       "error propagates"
      ],
      "page": 41
+    },
+    {
+     "text": "Fermat's principle says a perfect focusing surface is not spherical at all: equal travel time for every ray from a point to its focus gives an ellipsoidal (Cartesian oval) surface, and only the paraxial patch of a sphere approximates it. That gap between sphere and ideal is spherical aberration stated geometrically.",
+     "marks": [
+      "perfect focusing surface is not spherical at all",
+      "only the paraxial patch of a sphere approximates it"
+     ],
+     "page": 37
     }
    ],
    "callout": null,
@@ -3919,11 +4100,18 @@
      "pattern": "Optical-bench experiment: focal length from a $u$–$v$ or $1/u$–$1/v$ graph, with error limits (JEE 2006 style)",
      "move": "Read $f$ from the graph intercepts ($f = 2/(OA' + OB')$ on the $1/u$–$1/v$ plot), then propagate the least-count errors: $\\Delta f = f^2\\left[\\frac{\\Delta u}{u^2} + \\frac{\\Delta v}{v^2}\\right]$.",
      "page": 41
+    },
+    {
+     "pattern": "Table of $u$–$v$ readings given: which readings are wrong?",
+     "move": "Compute the theoretical $v$ for each $u$ from the lens or mirror formula and flag readings that disagree beyond the least count — the odd ones out are the erroneous observations.",
+     "page": 42
     }
    ],
    "remember": [
     "Cutting off or blackening part of a lens (cut parallel to the principal axis) does not change the image's size or position — only its brightness drops; complete the lens mentally to locate the principal axis before solving.",
-    "Violet focuses closest to a converging lens, red farthest — chromatic aberration is dispersion acting inside the lens formula."
+    "Violet focuses closest to a converging lens, red farthest — chromatic aberration is dispersion acting inside the lens formula.",
+    "Flipping a plano-convex lens leaves $f$ unchanged but changes the aberration: convex face towards the incoming parallel beam aberrates less.",
+    "Pupils block marginal rays before the lens and stops block them after refraction; both shrink the effective aperture, and both cost brightness."
    ],
    "subject": "Physics",
    "topic": "Aberrations, Cut Lenses and the Focal-Length Experiment",

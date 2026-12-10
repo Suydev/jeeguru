@@ -151,6 +151,10 @@
    {
     "text": "Every modified graph comes from one parent graph: in $y = af[b(x+c)] + d$, $a$ scales vertically, $b$ scales horizontally, $c$ shifts horizontally and $d$ shifts vertically. Swapping $x$ and $y$ gives the inverse function, the mirror image in $y = x$.",
     "source": 10
+   },
+   {
+    "text": "The chapter's traps are all sign-and-range traps: quadrant fixes trig signs, principal range fixes inverse values, the inside of a bracket shifts a graph the 'wrong' way, and $x\\ll1$ in radians is the licence for every small-quantity approximation.",
+    "source": 3
    }
   ],
   "core": [
@@ -193,6 +197,14 @@
      "mirror image in $y = x$"
     ],
     "page": 15
+   },
+   {
+    "text": "The chapter's traps are all sign-and-range traps: quadrant fixes trig signs, principal range fixes inverse values, the inside of a bracket shifts a graph the 'wrong' way, and $x\\ll1$ in radians is the licence for every small-quantity approximation.",
+    "marks": [
+     "sign-and-range traps",
+     "licence for every small-quantity approximation"
+    ],
+    "page": 3
    }
   ],
   "callout": {
@@ -226,7 +238,7 @@
    },
    {
     "pattern": "Express $\\cos[\\tan^{-1}(u)]$ in terms of $u$ alone",
-    "move": "Set $\\theta = \\tan^{-1}(u)$, so $\\tan\\theta = u$; use $\\sec^2\\theta = 1 + \\tan^2\\theta$ to get $\\cos\\theta = 1/\\sqrt{1+u^2}$, positive in quadrants I and II.",
+    "move": "Set $\\theta = \\tan^{-1}(u)$, so $\\tan\\theta = u$; use $\\sec^2\\theta = 1 + \\tan^2\\theta$ to get $\\cos\\theta = 1/\\sqrt{1+u^2}$, positive in quadrants IV and I.",
     "page": 9
    },
    {
@@ -253,10 +265,10 @@
     "name": "Binomial Expansion, Series and Approximation",
     "title": "Expand (1+x)^n, then throw away the small terms on purpose",
     "counts": {
-     "core": 5,
-     "formulas": 4,
+     "core": 6,
+     "formulas": 6,
      "patterns": 2,
-     "remember": 3
+     "remember": 4
     },
     "pyqCount": 0
    },
@@ -265,9 +277,9 @@
     "title": "Read every ratio off one point P(x, y) — the quadrant fixes the sign",
     "counts": {
      "core": 6,
-     "formulas": 3,
+     "formulas": 5,
      "patterns": 2,
-     "remember": 3
+     "remember": 4
     },
     "pyqCount": 0
    },
@@ -276,9 +288,9 @@
     "title": "An inverse trig value is an angle — and only the principal range makes it one angle",
     "counts": {
      "core": 4,
-     "formulas": 0,
-     "patterns": 1,
-     "remember": 2
+     "formulas": 1,
+     "patterns": 2,
+     "remember": 4
     },
     "pyqCount": 0
    },
@@ -288,8 +300,8 @@
     "counts": {
      "core": 3,
      "formulas": 2,
-     "patterns": 0,
-     "remember": 1
+     "patterns": 1,
+     "remember": 3
     },
     "pyqCount": 0
    },
@@ -297,10 +309,10 @@
     "name": "Functions, Graphs and Their Transformations",
     "title": "One parent graph, four moves: scale, scale, shift, shift",
     "counts": {
-     "core": 7,
+     "core": 8,
      "formulas": 0,
-     "patterns": 1,
-     "remember": 2
+     "patterns": 2,
+     "remember": 4
     },
     "pyqCount": 0
    },
@@ -308,10 +320,10 @@
     "name": "Straight Lines and the Ellipse",
     "title": "Slope is a tangent of an angle; an ellipse is two distance rules in one curve",
     "counts": {
-     "core": 3,
-     "formulas": 1,
-     "patterns": 0,
-     "remember": 1
+     "core": 4,
+     "formulas": 3,
+     "patterns": 1,
+     "remember": 3
     },
     "pyqCount": 0
    }

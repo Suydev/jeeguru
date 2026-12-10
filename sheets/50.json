@@ -38,71 +38,77 @@
    {
     "n": 6,
     "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
+    "page": 7,
+    "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/7.png"
+   },
+   {
+    "n": 7,
+    "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
     "page": 8,
     "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/8.png"
    },
    {
-    "n": 7,
+    "n": 8,
     "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
     "page": 10,
     "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/10.png"
    },
    {
-    "n": 8,
+    "n": 9,
     "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
     "page": 12,
     "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/12.png"
    },
    {
-    "n": 9,
+    "n": 10,
     "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
     "page": 13,
     "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/13.png"
    },
    {
-    "n": 10,
+    "n": 11,
     "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
     "page": 15,
     "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/15.png"
    },
    {
-    "n": 11,
+    "n": 12,
     "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
     "page": 16,
     "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/16.png"
    },
    {
-    "n": 12,
+    "n": 13,
     "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
     "page": 18,
     "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/18.png"
    },
    {
-    "n": 13,
+    "n": 14,
     "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
     "page": 20,
     "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/20.png"
    },
    {
-    "n": 14,
+    "n": 15,
     "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
     "page": 21,
     "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/21.png"
    },
    {
-    "n": 15,
+    "n": 16,
     "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
     "page": 27,
     "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/27.png"
    },
    {
-    "n": 16,
+    "n": 17,
     "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
     "page": 30,
     "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/30.png"
    },
    {
-    "n": 17,
+    "n": 18,
     "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
     "page": 31,
     "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/31.png"
@@ -137,27 +143,27 @@
    {
     "tex": "V_1 - V_2 + \\mathcal{E}_{12} = \\sum IR",
     "label": "Ohm's law for any branch, 1 to 2",
-    "source": 6
+    "source": 7
    },
    {
     "tex": "\\rho = \\rho_0(1 + \\alpha \\Delta T)",
     "label": "resistivity versus temperature, near room temperature",
-    "source": 7
+    "source": 8
    },
    {
     "tex": "\\frac{1}{R_{eff}} = \\frac{1}{R_1} + \\frac{1}{R_2}",
     "label": "resistors in parallel; current divides in inverse ratio of resistances",
-    "source": 10
+    "source": 11
    },
    {
     "tex": "\\frac{dH}{dt} = i^2R = Vi = \\frac{V^2}{R}",
     "label": "heat dissipation (power) in a resistor",
-    "source": 16
+    "source": 17
    },
    {
     "tex": "R_L = R_{Th}",
     "label": "load for maximum power transfer",
-    "source": 17
+    "source": 18
    }
   ],
   "symbols": [
@@ -241,15 +247,19 @@
    },
    {
     "text": "Locally, current follows the total pushing field: $\\vec{J} = \\sigma(\\vec{E} + \\vec{E}^*)$, where $\\vec{E}^*$ is the non-electrostatic field inside a battery. Integrated along a branch this becomes Ohm's law for any branch, and round a closed loop it becomes Kirchhoff's loop law, $\\sum \\mathcal{E} = \\sum IR$.",
-    "source": 6
+    "source": 7
    },
    {
     "text": "Kirchhoff's junction law is just charge conservation with no accumulation, and it applies to any closed boundary, not only to a point junction. Effective resistance of any network is $R_{eff} = V/i$ for a test battery connected across it.",
-    "source": 8
+    "source": 9
    },
    {
     "text": "Every circuit of batteries, current sources and resistors is linear: each branch current is a linear combination of the sources. That one fact powers superposition, Thevenin, Norton, Millman and reciprocity — replace a messy network by one source and one resistance seen from the load's terminals.",
-    "source": 11
+    "source": 12
+   },
+   {
+    "text": "A steady current needs surface charge: when a circuit is first closed, charge briefly accumulates on the conductor surface and that distribution creates the field inside the wire that drives the current along it, even though the net charge enclosed in the volume stays zero. The tangential field just outside equals the tangential field just inside.",
+    "source": 6
    }
   ],
   "core": [
@@ -300,6 +310,14 @@
      "one source and one resistance"
     ],
     "page": 16
+   },
+   {
+    "text": "A steady current needs surface charge: when a circuit is first closed, charge briefly accumulates on the conductor surface and that distribution creates the field inside the wire that drives the current along it, even though the net charge enclosed in the volume stays zero. The tangential field just outside equals the tangential field just inside.",
+    "marks": [
+     "surface charge",
+     "tangential field just outside"
+    ],
+    "page": 7
    }
   ],
   "callout": {
@@ -359,10 +377,10 @@
     "name": "Electric Current, Drift Velocity and Current Density",
     "title": "A slow drift riding on fast random motion",
     "counts": {
-     "core": 7,
-     "formulas": 2,
-     "patterns": 0,
-     "remember": 1
+     "core": 9,
+     "formulas": 4,
+     "patterns": 1,
+     "remember": 4
     },
     "pyqCount": 22
    },
@@ -370,10 +388,10 @@
     "name": "Ohm's Law, Resistivity and Temperature",
     "title": "Ohm's law is the drift model averaged — resistivity is the material's fingerprint",
     "counts": {
-     "core": 6,
+     "core": 8,
      "formulas": 4,
-     "patterns": 0,
-     "remember": 1
+     "patterns": 2,
+     "remember": 4
     },
     "pyqCount": 35
    },
@@ -381,10 +399,10 @@
     "name": "Kirchhoff's Laws and the Generalised Ohm's Law",
     "title": "One local law, J = σ(E + E*), integrates into every circuit rule",
     "counts": {
-     "core": 6,
+     "core": 7,
      "formulas": 1,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 46
    },
@@ -392,10 +410,10 @@
     "name": "Combination of Resistances and the Wheatstone Bridge",
     "title": "Same current means series, same voltage means parallel",
     "counts": {
-     "core": 3,
-     "formulas": 1,
-     "patterns": 1,
-     "remember": 1
+     "core": 4,
+     "formulas": 2,
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 44
    },
@@ -403,10 +421,10 @@
     "name": "Circuit Theorems: Superposition, Thevenin and Norton",
     "title": "Linearity is the master key — every theorem is one of its faces",
     "counts": {
-     "core": 7,
-     "formulas": 0,
+     "core": 10,
+     "formulas": 1,
      "patterns": 5,
-     "remember": 3
+     "remember": 4
     },
     "pyqCount": 0
    },
@@ -414,10 +432,10 @@
     "name": "Heating Effect, Maximum Power and Grouping of Cells",
     "title": "Power is the battery's output split by resistances — match the load to the driver",
     "counts": {
-     "core": 6,
-     "formulas": 2,
-     "patterns": 1,
-     "remember": 1
+     "core": 8,
+     "formulas": 3,
+     "patterns": 2,
+     "remember": 4
     },
     "pyqCount": 60
    }
@@ -459,6 +477,18 @@
      "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
      "page": 6,
      "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/6.png"
+    },
+    {
+     "n": 6,
+     "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
+     "page": 9,
+     "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/9.png"
+    },
+    {
+     "n": 7,
+     "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
+     "page": 10,
+     "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/10.png"
     }
    ],
    "formulas": [
@@ -471,6 +501,16 @@
      "tex": "\\vec{v}_d = \\frac{\\vec{E}e}{m}\\tau",
      "label": "drift velocity in a field",
      "source": 4
+    },
+    {
+     "tex": "\\frac{\\tan\\alpha_2}{\\tan\\alpha_1}=\\frac{\\sigma_2}{\\sigma_1}",
+     "label": "Refraction of current lines at a conducting boundary",
+     "source": 6
+    },
+    {
+     "tex": "q_{interface}=\\epsilon_0(\\rho_2-\\rho_1)I",
+     "label": "Charge accumulated at a resistivity interface",
+     "source": 7
     }
    ],
    "symbols": [
@@ -501,6 +541,14 @@
     {
      "symbol": "m",
      "meaning": "electron mass"
+    },
+    {
+     "symbol": "\\alpha",
+     "meaning": "angle with normal"
+    },
+    {
+     "symbol": "\\sigma",
+     "meaning": "conductivity"
     }
    ],
    "concepts": [
@@ -531,6 +579,14 @@
     {
      "text": "The continuity equation is charge conservation applied to a closed surface: the charge flowing out must equal the rate of depletion of charge inside the boundary. For steady state conduction there is no net accumulation or depletion anywhere, so $\\oint \\vec J \\cdot d\\vec S = 0$ — what flows into any closed boundary flows out.",
      "source": 5
+    },
+    {
+     "text": "Current lines refract at the boundary between two conducting media: steady flow makes the normal component of $\\vec J$ continuous and continuity of tangential $E$ gives $\\tan\\alpha_2/\\tan\\alpha_1=\\sigma_2/\\sigma_1$, with angles measured from the normal. The better conductor carries the current line further from the normal.",
+     "source": 6
+    },
+    {
+     "text": "Charge piles up where resistivity changes: two conductors of equal cross-section $S$ joined end to end carry the same current, so $E_1/\\rho_1=E_2/\\rho_2=I/S$, and a pillbox at the interface gives the accumulated charge $q=\\epsilon_0(\\rho_2-\\rho_1)I$ — its sign flips if the current or the resistivity order reverses.",
+     "source": 7
     }
    ],
    "core": [
@@ -604,12 +660,37 @@
       "steady state conduction"
      ],
      "page": 6
+    },
+    {
+     "text": "Current lines refract at the boundary between two conducting media: steady flow makes the normal component of $\\vec J$ continuous and continuity of tangential $E$ gives $\\tan\\alpha_2/\\tan\\alpha_1=\\sigma_2/\\sigma_1$, with angles measured from the normal. The better conductor carries the current line further from the normal.",
+     "marks": [
+      "refract",
+      "normal component"
+     ],
+     "page": 9
+    },
+    {
+     "text": "Charge piles up where resistivity changes: two conductors of equal cross-section $S$ joined end to end carry the same current, so $E_1/\\rho_1=E_2/\\rho_2=I/S$, and a pillbox at the interface gives the accumulated charge $q=\\epsilon_0(\\rho_2-\\rho_1)I$ — its sign flips if the current or the resistivity order reverses.",
+     "marks": [
+      "Charge piles up",
+      "sign flips"
+     ],
+     "page": 10
     }
    ],
    "callout": null,
-   "patterns": [],
+   "patterns": [
+    {
+     "pattern": "Drift speed, current or carrier density asked for a wire of given area",
+     "move": "Use $i=neAv_d$ with $A$ perpendicular to drift; keep $n$ per unit volume, not total carriers, and remember conventional current is opposite electron drift.",
+     "page": 2
+    }
+   ],
    "remember": [
-    "Drift velocity is $\\vec{v}_d = \\vec{E}e\\tau/m$ — the factor of 2 in some books is Drude's historical error; it appears only if collisions are not independent."
+    "Drift velocity is $\\vec{v}_d = \\vec{E}e\\tau/m$ — the factor of 2 in some books is Drude's historical error; it appears only if collisions are not independent.",
+    "Thermal speed ($\\sim10^6$ m/s) is not drift speed (mm/s to cm/s): the huge random motion averages to zero and carries no current by itself.",
+    "Heating a metal lowers drift velocity at fixed field, because collisions come more often and $\\tau$ shrinks — more thermal motion means less directed motion.",
+    "$\\vec J$ direction follows conventional current, opposite the electrons: a leftward electron flow is a rightward current for every circuit calculation."
    ],
    "subject": "Physics",
    "topic": "Electric Current, Drift Velocity and Current Density",
@@ -866,8 +947,16 @@
      "source": 4
     },
     {
-     "text": "Small carbon resistors for printed circuit boards carry their value as a ring pattern: typically there are four rings on such resistors, read as explained by the notes' colour graphic (the notes give a mnemonic for the colour order). Sometimes the fourth ring is missing, which corresponds to a tolerance of $\\pm 20\\%$; sometimes a fifth ring might be present, which represents the temperature coefficient.",
+     "text": "Small carbon resistors for printed circuit boards carry their value as a ring pattern: typically there are four rings on such resistors — first digit, second digit, multiplier, tolerance. Sometimes the fourth ring is missing, which corresponds to a tolerance of $\\pm 20\\%$; sometimes a fifth ring might be present, which represents the temperature coefficient.",
      "source": 5
+    },
+    {
+     "text": "The colour code reads digits in order Black 0, Brown 1, Red 2, Orange 3, Yellow 4, Green 5, Blue 6, Violet 7, Gray 8, White 9; the third ring is the power-of-ten multiplier and the fourth is tolerance — gold $\\pm5\\%$, silver $\\pm10\\%$. Red–black–green–silver is $20\\times10^5\\,\\Omega\\pm10\\%$.",
+     "source": 5
+    },
+    {
+     "text": "Resistivity graphs are not all straight lines: nichrome rises almost linearly, copper curves upward over a wide temperature range, and a semiconductor's resistivity falls steeply — the linear $\\rho=\\rho_0(1+\\alpha\\Delta T)$ form is only a near-room-temperature approximation for metals.",
+     "source": 4
     }
    ],
    "core": [
@@ -918,7 +1007,7 @@
      "page": 10
     },
     {
-     "text": "Small carbon resistors for printed circuit boards carry their value as a ring pattern: typically there are four rings on such resistors, read as explained by the notes' colour graphic (the notes give a mnemonic for the colour order). Sometimes the fourth ring is missing, which corresponds to a tolerance of $\\pm 20\\%$; sometimes a fifth ring might be present, which represents the temperature coefficient.",
+     "text": "Small carbon resistors for printed circuit boards carry their value as a ring pattern: typically there are four rings on such resistors — first digit, second digit, multiplier, tolerance. Sometimes the fourth ring is missing, which corresponds to a tolerance of $\\pm 20\\%$; sometimes a fifth ring might be present, which represents the temperature coefficient.",
      "marks": [
       "four rings",
       "tolerance of $\\pm 20\\%$"
@@ -932,12 +1021,42 @@
        "page": 11
       }
      ]
+    },
+    {
+     "text": "The colour code reads digits in order Black 0, Brown 1, Red 2, Orange 3, Yellow 4, Green 5, Blue 6, Violet 7, Gray 8, White 9; the third ring is the power-of-ten multiplier and the fourth is tolerance — gold $\\pm5\\%$, silver $\\pm10\\%$. Red–black–green–silver is $20\\times10^5\\,\\Omega\\pm10\\%$.",
+     "marks": [
+      "colour code",
+      "multiplier"
+     ],
+     "page": 11
+    },
+    {
+     "text": "Resistivity graphs are not all straight lines: nichrome rises almost linearly, copper curves upward over a wide temperature range, and a semiconductor's resistivity falls steeply — the linear $\\rho=\\rho_0(1+\\alpha\\Delta T)$ form is only a near-room-temperature approximation for metals.",
+     "marks": [
+      "not all straight lines",
+      "near-room-temperature approximation"
+     ],
+     "page": 10
     }
    ],
    "callout": null,
-   "patterns": [],
+   "patterns": [
+    {
+     "pattern": "Wire stretched, bent, or cut and rejoined — new resistance asked",
+     "move": "Resistivity is unchanged; track only $L$ and $A$ in $R=\\rho L/A$, using constant volume ($LA$ fixed) when a wire is stretched so $R$ grows as $L^2$.",
+     "page": 5
+    },
+    {
+     "pattern": "Colour rings given, resistance with tolerance asked",
+     "move": "First two rings are digits, third is the $10^n$ multiplier, fourth is tolerance (gold 5%, silver 10%, missing 20%); write the answer as value $\\pm$ tolerance in ohms.",
+     "page": 11
+    }
+   ],
    "remember": [
-    "Resistivity depends only on the material and its temperature: stretching or bending a wire changes $R$ only through $L$ and $A$ in $R = \\rho L/A$, never through $\\rho$."
+    "Resistivity depends only on the material and its temperature: stretching or bending a wire changes $R$ only through $L$ and $A$ in $R = \\rho L/A$, never through $\\rho$.",
+    "Metal versus semiconductor on heating is opposite: in a metal $n$ is fixed and $\\tau$ falls so $R$ rises; in a semiconductor $n$ itself grows and wins, so $R$ falls.",
+    "$R=V/I$ defines resistance for any conductor, but Ohm's law is the stronger claim that this ratio is constant — a non-ohmic device still has an $R$ at each point, just not one $R$ for all voltages.",
+    "In $R=\\rho L/A$, $L$ is along the current and $A$ across it: current entering the wide face of a slab uses the thickness as $L$, not the long side."
    ],
    "subject": "Physics",
    "topic": "Ohm's Law, Resistivity and Temperature",
@@ -1176,11 +1295,17 @@
     {
      "n": 2,
      "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
+     "page": 9,
+     "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/9.png"
+    },
+    {
+     "n": 3,
+     "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
      "page": 12,
      "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/12.png"
     },
     {
-     "n": 3,
+     "n": 4,
      "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
      "page": 13,
      "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/13.png"
@@ -1210,19 +1335,23 @@
     },
     {
      "text": "Kirchhoff's loop law: the algebraic sum of all potential drops in a closed loop is zero. For applying it, if we cross a resistor while moving along the current we write a drop of $iR$, and a rise if we travel against the current; for batteries the convention is the same as discussed in the lectures on capacitor circuits.",
-     "source": 2
+     "source": 3
     },
     {
      "text": "Kirchhoff's junction law is just charge conservation with no accumulation, and it applies to any closed boundary, not only to a point junction: the net current entering any region with no charge accumulation equals the current leaving it.",
-     "source": 2
+     "source": 3
     },
     {
      "text": "Just as in capacitance circuits, we can take voltage variables at the various nodes and satisfy the junction law at the various nodes to find the node potentials. Since currents depend on potential differences rather than absolute potentials, we can choose the potential at one node as zero and consider it the reference node, relative to which the potentials of all other nodes are defined.",
-     "source": 3
+     "source": 4
     },
     {
      "text": "Effective resistance of any network is $R_{eff} = V/i$ for a test battery connected across it: if a network of resistors is connected across a battery of EMF $V$ and draws a current $i$ from it, the effective resistance is simply $V/i$. The network's resistance is absolute — it does not depend on the voltage or current; the currents in the network simply scale up in proportion to the voltage of the battery.",
-     "source": 3
+     "source": 4
+    },
+    {
+     "text": "Signs in $\\sum\\mathcal{E}=\\sum iR$ are tied to the traversal direction: an EMF counts positive when its driving polarity is along the loop traversal, and a current counts positive when it flows along the traversal. The electrostatic field drops out because $\\oint\\vec E\\cdot d\\vec l=0$ — only the non-electrostatic $\\vec E^*$ survives round a closed loop.",
+     "source": 2
     }
    ],
    "core": [
@@ -1281,6 +1410,14 @@
        "page": 13
       }
      ]
+    },
+    {
+     "text": "Signs in $\\sum\\mathcal{E}=\\sum iR$ are tied to the traversal direction: an EMF counts positive when its driving polarity is along the loop traversal, and a current counts positive when it flows along the traversal. The electrostatic field drops out because $\\oint\\vec E\\cdot d\\vec l=0$ — only the non-electrostatic $\\vec E^*$ survives round a closed loop.",
+     "marks": [
+      "traversal direction",
+      "drops out"
+     ],
+     "page": 9
     }
    ],
    "callout": null,
@@ -1289,10 +1426,17 @@
      "pattern": "Effective resistance of a symmetric resistor network between two points",
      "move": "Use the symmetry to cut the number of unknown branch currents, write one loop equation, then take $R_{eff} = V/i$ for the total current drawn.",
      "page": 13
+    },
+    {
+     "pattern": "Many branches meeting at a few nodes, branch currents asked",
+     "move": "Use node voltages: fix one reference node at zero, write each branch current from the potential difference across it, and impose junction law at every other node.",
+     "page": 13
     }
    ],
    "remember": [
-    "Kirchhoff's junction law is not only for point junctions: it holds for any closed boundary across which no charge accumulates — a whole sub-network can be treated as one junction."
+    "Kirchhoff's junction law is not only for point junctions: it holds for any closed boundary across which no charge accumulates — a whole sub-network can be treated as one junction.",
+    "In $V_1-V_2+\\mathcal{E}_{12}=\\sum IR$ the EMF sign depends on direction 1 to 2: reverse the branch direction and both $I$ and $\\mathcal{E}$ signs must be re-chosen, not copied.",
+    "Effective resistance does not depend on the test battery: doubling $V$ doubles every current, so $R_{eff}=V/i$ is a property of the network alone — pick a convenient test voltage."
    ],
    "subject": "Physics",
    "topic": "Kirchhoff's Laws and the Generalised Ohm's Law",
@@ -1612,6 +1756,11 @@
      "tex": "\\frac{1}{R_{eff}} = \\frac{1}{R_1} + \\frac{1}{R_2}",
      "label": "resistors in parallel; current divides in inverse ratio of resistances",
      "source": 2
+    },
+    {
+     "tex": "R_{eff}=R_1+R_2,\\qquad \\frac{V_1}{V_2}=\\frac{R_1}{R_2}",
+     "label": "Series resistors share current; drops split in direct ratio",
+     "source": 1
     }
    ],
    "symbols": [],
@@ -1627,6 +1776,10 @@
     {
      "text": "In the bridge configuration of the previous section, when the ratio condition holds, the two middle points become equipotential, and any resistor — anything else except a battery — connected between them draws no current; hence that middle branch becomes redundant under such circumstances. When this happens, we say that the circuit is a balanced Wheatstone bridge.",
      "source": 2
+    },
+    {
+     "text": "Balance is a ratio condition, not an equality of all four arms: the middle points are equipotential when the two divider ratios match, $R_1/R_2=R_3/R_4$ in the usual labelling, which is why one unknown arm can be found from three known ones.",
+     "source": 1
     }
    ],
    "core": [
@@ -1669,6 +1822,14 @@
        "page": 15
       }
      ]
+    },
+    {
+     "text": "Balance is a ratio condition, not an equality of all four arms: the middle points are equipotential when the two divider ratios match, $R_1/R_2=R_3/R_4$ in the usual labelling, which is why one unknown arm can be found from three known ones.",
+     "marks": [
+      "ratio condition",
+      "equipotential"
+     ],
+     "page": 14
     }
    ],
    "callout": null,
@@ -1677,10 +1838,17 @@
      "pattern": "Current or voltage in a series-parallel circuit",
      "move": "Collapse parallel pairs with $1/R_{eff} = 1/R_1 + 1/R_2$, add series resistances, get the total current, then split it between parallel branches in the inverse ratio of resistances.",
      "page": 16
+    },
+    {
+     "pattern": "Bridge with a middle resistor, effective resistance or middle current asked",
+     "move": "First test balance by comparing divider ratios; if balanced, delete the middle branch (unless it is a battery) and reduce the two series pairs in parallel.",
+     "page": 15
     }
    ],
    "remember": [
-    "A balanced Wheatstone bridge makes the middle branch redundant only for anything except a battery connected between the equipotential points."
+    "A balanced Wheatstone bridge makes the middle branch redundant only for anything except a battery connected between the equipotential points.",
+    "Series splits voltage in direct ratio of resistances, parallel splits current in inverse ratio — swapping the two ratios is the classic divider error.",
+    "Resistors are in parallel only if both ends sit on the same two nodes; sharing one node, or merely looking side by side in the diagram, is not enough."
    ],
    "subject": "Physics",
    "topic": "Combination of Resistances and the Wheatstone Bridge",
@@ -2015,12 +2183,39 @@
     {
      "n": 9,
      "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
+     "page": 29,
+     "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/29.png"
+    },
+    {
+     "n": 10,
+     "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
      "page": 30,
      "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/30.png"
+    },
+    {
+     "n": 11,
+     "file": "50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
+     "page": 36,
+     "url": "/pdfpage/50%20CURRENT%20ELECTRICITY%20NOTES%20T24J1-min.pdf/36.png"
     }
    ],
-   "formulas": [],
-   "symbols": [],
+   "formulas": [
+    {
+     "tex": "A=\\frac{bc}{a+b+c},\\qquad a=\\frac{AB+BC+CA}{A}",
+     "label": "Delta to star and star to delta (resistors)",
+     "source": 9
+    }
+   ],
+   "symbols": [
+    {
+     "symbol": "a,b,c",
+     "meaning": "delta arms"
+    },
+    {
+     "symbol": "A,B,C",
+     "meaning": "star arms"
+    }
+   ],
    "concepts": [
     {
      "text": "Every circuit of batteries, current sources and resistors is linear: each branch current is a linear combination of the sources. That one fact powers superposition, Thevenin, Norton, Millman and reciprocity — replace a messy network by one source and one resistance seen from the load's terminals.",
@@ -2049,6 +2244,18 @@
     {
      "text": "Norton's theorem: any linear driver circuit can be replaced by a single current source in parallel with a resistance. The Norton resistance $R_N$ is the same as the Thevenin resistance, and the Norton current $I_N$ is the short-circuit current between the two terminals; the two equivalents convert into each other through $\\mathcal{E}_{th} = I_N R_N$.",
      "source": 8
+    },
+    {
+     "text": "Linearity has a boundary: it holds for batteries with resistors, and separately for capacitors with ideal batteries, but not for a circuit containing resistors and capacitors together — that mixed case is the RC transient, where superposition of steady states fails.",
+     "source": 2
+    },
+    {
+     "text": "Star–delta conversion has swapped twins for capacitors: for resistors the star arm is $A=bc/(a+b+c)$ and the delta arm is $a=(AB+BC+CA)/A$, while for capacitors the two formula forms swap. The same shapes are also called Y–$\\Delta$ and T–$\\pi$.",
+     "source": 9
+    },
+    {
+     "text": "A two-port network with no battery or current source inside is reciprocal, $Z_{12}=Z_{21}$: excitation and response swap without change, which is the root of the battery–ammeter swap rule. Any such network can be replaced by a T of three resistors.",
+     "source": 11
     }
    ],
    "core": [
@@ -2123,6 +2330,30 @@
       "$R_N$ is the same as the Thevenin resistance"
      ],
      "page": 28
+    },
+    {
+     "text": "Linearity has a boundary: it holds for batteries with resistors, and separately for capacitors with ideal batteries, but not for a circuit containing resistors and capacitors together — that mixed case is the RC transient, where superposition of steady states fails.",
+     "marks": [
+      "Linearity has a boundary",
+      "mixed case"
+     ],
+     "page": 17
+    },
+    {
+     "text": "Star–delta conversion has swapped twins for capacitors: for resistors the star arm is $A=bc/(a+b+c)$ and the delta arm is $a=(AB+BC+CA)/A$, while for capacitors the two formula forms swap. The same shapes are also called Y–$\\Delta$ and T–$\\pi$.",
+     "marks": [
+      "swapped twins",
+      "formula forms swap"
+     ],
+     "page": 29
+    },
+    {
+     "text": "A two-port network with no battery or current source inside is reciprocal, $Z_{12}=Z_{21}$: excitation and response swap without change, which is the root of the battery–ammeter swap rule. Any such network can be replaced by a T of three resistors.",
+     "marks": [
+      "reciprocal",
+      "T of three resistors"
+     ],
+     "page": 36
     }
    ],
    "callout": {
@@ -2162,7 +2393,8 @@
    "remember": [
     "In superposition, an idle battery is short-circuited but an idle current source is open-circuited — swapping these ruins the answer.",
     "For $R_{Th}$, remove the load first: batteries become short circuits, current sources become open circuits.",
-    "Reciprocity: if in a circuit containing only one battery the battery is swapped with the position of an ideal ammeter, the reading of the ammeter remains unchanged — and likewise for a single current source swapped with an ideal voltmeter."
+    "Reciprocity: if in a circuit containing only one battery the battery is swapped with the position of an ideal ammeter, the reading of the ammeter remains unchanged — and likewise for a single current source swapped with an ideal voltmeter.",
+    "An ideal current source is infinite EMF behind infinite resistance with a finite ratio: its terminal voltage adjusts to the load, exactly opposite to an ideal battery whose voltage is fixed and current adjusts."
    ],
    "subject": "Physics",
    "topic": "Circuit Theorems: Superposition, Thevenin and Norton",
@@ -2222,6 +2454,11 @@
      "tex": "R_L = R_{Th}",
      "label": "load for maximum power transfer",
      "source": 2
+    },
+    {
+     "tex": "V=\\frac{\\sum V_i/R_i}{\\sum 1/R_i},\\qquad \\frac1R=\\sum\\frac1{R_i}",
+     "label": "Millman equivalent of parallel voltage sources (signed V_i)",
+     "source": 3
     }
    ],
    "symbols": [
@@ -2262,6 +2499,14 @@
     {
      "text": "A battery grid of $N$ cells arranged as $m$ rows with $n$ cells in a row (Millman's theorem plus series grouping gives its equivalent EMF and resistance) drives the maximum current through a load $R_L$ when the cells are arranged in such a manner that their effective resistance becomes equal to the external resistance, $mr/n = R_L$ with $mn = N$. Solve the two equations for $m$ and $n$ — provided integer values come out.",
      "source": 5
+    },
+    {
+     "text": "Millman's formula generalises to mixed parallel branches of current and voltage sources: a current source contributes its current $I$ in the numerator (as $\\mathcal{E}/r$ with both infinite) and nothing to the conductance sum, and a resistance in series with an ideal current source does not matter because the source already has infinite resistance.",
+     "source": 4
+    },
+    {
+     "text": "The matching rule is one-sided: choose the load to match a fixed driver, $R_L=R_{Th}$; but if the load is fixed and the driver resistance can be chosen, maximum dissipation wants $R_{Th}=0$, not $R_{Th}=R_L$. The same caution applies to choosing $R_L$ for maximum current from a cell grid.",
+     "source": 2
     }
    ],
    "core": [
@@ -2327,6 +2572,22 @@
       "maximum current"
      ],
      "page": 34
+    },
+    {
+     "text": "Millman's formula generalises to mixed parallel branches of current and voltage sources: a current source contributes its current $I$ in the numerator (as $\\mathcal{E}/r$ with both infinite) and nothing to the conductance sum, and a resistance in series with an ideal current source does not matter because the source already has infinite resistance.",
+     "marks": [
+      "mixed parallel branches",
+      "does not matter"
+     ],
+     "page": 33
+    },
+    {
+     "text": "The matching rule is one-sided: choose the load to match a fixed driver, $R_L=R_{Th}$; but if the load is fixed and the driver resistance can be chosen, maximum dissipation wants $R_{Th}=0$, not $R_{Th}=R_L$. The same caution applies to choosing $R_L$ for maximum current from a cell grid.",
+     "marks": [
+      "one-sided",
+      "maximum dissipation"
+     ],
+     "page": 31
     }
    ],
    "callout": null,
@@ -2335,10 +2596,18 @@
      "pattern": "A fixed stock of N identical cells must drive a given load with maximum current — how should they be arranged?",
      "move": "Impose the grid condition: $mn = N$ and effective internal resistance equal to the load, $mr/n = R_L$; solve for $m$ and $n$, then compute the current from the equivalent grid EMF $n\\mathcal{E}$ and total resistance.",
      "page": 34
+    },
+    {
+     "pattern": "Parallel batteries of different EMF and internal resistance feeding one load",
+     "move": "Millman-reduce with signed EMFs (opposing battery negative), then the load current is $V_{Millman}/(R_{Millman}+R_L)$.",
+     "page": 32
     }
    ],
    "remember": [
-    "Maximum power ($R_L = R_{Th}$) is not maximum efficiency — efficiency keeps rising as $R_L \\to \\infty$."
+    "Maximum power ($R_L = R_{Th}$) is not maximum efficiency — efficiency keeps rising as $R_L \\to \\infty$.",
+    "Millman voltages are signed: a battery connected with opposite polarity enters as negative $V_i$ — using magnitudes silently assumes all batteries support each other.",
+    "The cell-grid optimum $mr/n=R_L$ needs integer $m,n$ with $mn=N$; if the solution is not integral, the best real arrangement is the nearest feasible grid, not the fractional answer.",
+    "Heat $i^2R$ is always positive whichever way current flows, but battery power $\\mathcal{E}i$ changes sign when a battery is being charged — do not equate the two without checking current direction."
    ],
    "subject": "Physics",
    "topic": "Heating Effect, Maximum Power and Grouping of Cells",

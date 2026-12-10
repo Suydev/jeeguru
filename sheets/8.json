@@ -157,6 +157,10 @@
    {
     "text": "Velocity of separation and angular velocity are just the two components of relative velocity: the component along the line joining the particles gives $dl/dt$, the component perpendicular to it, divided by $l$, gives the rate at which the joining line turns. Both can be found by superposing each particle's motion separately.",
     "source": 10
+   },
+   {
+    "text": "A frame can be invented purely to simplify: choose a hypothetical particle whose frame makes the observed particle's initial velocity or acceleration zero — a freely falling frame for a projectile, or a frame moving with the initial velocity so the chase starts from rest.",
+    "source": 2
    }
   ],
   "core": [
@@ -215,6 +219,15 @@
      "superposing each particle's motion"
     ],
     "page": 17
+   },
+   {
+    "text": "A frame can be invented purely to simplify: choose a hypothetical particle whose frame makes the observed particle's initial velocity or acceleration zero — a freely falling frame for a projectile, or a frame moving with the initial velocity so the chase starts from rest.",
+    "marks": [
+     "hypothetical particle",
+     "initial velocity or acceleration zero",
+     "starts from rest"
+    ],
+    "page": 2
    }
   ],
   "callout": {
@@ -274,10 +287,10 @@
     "name": "Relative Position, Velocity and Acceleration",
     "title": "Relative means subtract — for position, velocity and acceleration alike",
     "counts": {
-     "core": 4,
+     "core": 6,
      "formulas": 4,
-     "patterns": 2,
-     "remember": 1
+     "patterns": 3,
+     "remember": 3
     },
     "pyqCount": 17
    },
@@ -285,10 +298,10 @@
     "name": "Closest Approach Between Two Moving Bodies",
     "title": "In one body's frame the other moves straight; drop the perpendicular",
     "counts": {
-     "core": 4,
-     "formulas": 0,
-     "patterns": 1,
-     "remember": 1
+     "core": 5,
+     "formulas": 1,
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 17
    },
@@ -296,10 +309,10 @@
     "name": "River–Boat Problems",
     "title": "Ground velocity = river velocity + velocity relative to the river",
     "counts": {
-     "core": 5,
+     "core": 7,
      "formulas": 4,
-     "patterns": 1,
-     "remember": 2
+     "patterns": 2,
+     "remember": 4
     },
     "pyqCount": 7
    },
@@ -307,10 +320,10 @@
     "name": "Rain–Man Problems",
     "title": "Rain relative to the man is rain minus the man",
     "counts": {
-     "core": 4,
-     "formulas": 0,
-     "patterns": 1,
-     "remember": 1
+     "core": 5,
+     "formulas": 1,
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 2
    },
@@ -318,10 +331,10 @@
     "name": "Velocity of Separation and Angular Velocity of the Joining Line",
     "title": "Resolve relative velocity along the joining line and across it",
     "counts": {
-     "core": 4,
+     "core": 6,
      "formulas": 2,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 17
    },
@@ -329,12 +342,12 @@
     "name": "Pursuit Problems",
     "title": "The pursuer always heads at the target; only the approach component closes the gap",
     "counts": {
-     "core": 5,
-     "formulas": 0,
+     "core": 7,
+     "formulas": 1,
      "patterns": 2,
-     "remember": 1
+     "remember": 3
     },
-    "pyqCount": 0
+    "pyqCount": 17
    }
   ]
  },
@@ -368,6 +381,18 @@
      "file": "8 KINEMATICS RELATIVE MOTION NOTES T25J1-min.pdf",
      "page": 4,
      "url": "/pdfpage/8%20KINEMATICS%20RELATIVE%20MOTION%20NOTES%20T25J1-min.pdf/4.png"
+    },
+    {
+     "n": 5,
+     "file": "8 KINEMATICS RELATIVE MOTION NOTES T25J1-min.pdf",
+     "page": 6,
+     "url": "/pdfpage/8%20KINEMATICS%20RELATIVE%20MOTION%20NOTES%20T25J1-min.pdf/6.png"
+    },
+    {
+     "n": 6,
+     "file": "8 KINEMATICS RELATIVE MOTION NOTES T25J1-min.pdf",
+     "page": 8,
+     "url": "/pdfpage/8%20KINEMATICS%20RELATIVE%20MOTION%20NOTES%20T25J1-min.pdf/8.png"
     }
    ],
    "formulas": [
@@ -409,6 +434,14 @@
     {
      "text": "The component of velocity parallel to a target line is useless for hitting it — only the perpendicular component closes the gap between a projectile and a line it must hit.",
      "source": 4
+    },
+    {
+     "text": "Subscript order is the sign: $\\vec{r}_{AB} = -\\vec{r}_{BA}$, $\\vec{v}_{AB} = -\\vec{v}_{BA}$ and $\\vec{a}_{AB} = -\\vec{a}_{BA}$, because position of $A$ as seen by $B$ points from $B$ to $A$; swapping observer reverses every relative vector.",
+     "source": 1
+    },
+    {
+     "text": "To change a velocity's direction in the shortest time with bounded acceleration, work in the frame of the initial velocity: the particle starts from rest there, the target velocity is the change $\\vec{v} - \\vec{u}$, and acceleration must stay along that change the whole time.",
+     "source": 5
     }
    ],
    "core": [
@@ -459,6 +492,24 @@
       "parallel to a target line is useless"
      ],
      "page": 4
+    },
+    {
+     "text": "Subscript order is the sign: $\\vec{r}_{AB} = -\\vec{r}_{BA}$, $\\vec{v}_{AB} = -\\vec{v}_{BA}$ and $\\vec{a}_{AB} = -\\vec{a}_{BA}$, because position of $A$ as seen by $B$ points from $B$ to $A$; swapping observer reverses every relative vector.",
+     "marks": [
+      "Subscript order is the sign",
+      "points from $B$ to $A$",
+      "reverses every relative vector"
+     ],
+     "page": 1
+    },
+    {
+     "text": "To change a velocity's direction in the shortest time with bounded acceleration, work in the frame of the initial velocity: the particle starts from rest there, the target velocity is the change $\\vec{v} - \\vec{u}$, and acceleration must stay along that change the whole time.",
+     "marks": [
+      "frame of the initial velocity",
+      "starts from rest",
+      "along that change"
+     ],
+     "page": 6
     }
    ],
    "callout": null,
@@ -472,10 +523,17 @@
      "pattern": "Projectile must hit a line $y = mx + c$ in the shortest possible time; find launch direction and minimum speed",
      "move": "Go to the freely falling frame: the projectile moves straight, the line rises with acceleration $g$; launch perpendicular to the line and demand a positive discriminant for the hitting time.",
      "page": 4
+    },
+    {
+     "pattern": "Smoke trail or flag direction given, wind blowing at a stated angle; find the vehicle's speed",
+     "move": "Go to the wind frame: the trail is stationary there and the vehicle moves along the trail direction, so close the triangle $\\vec{v} = \\vec{v}_w + \\vec{v}_{tw}$ and use the sine law; a flag flutters along wind as seen from the vehicle.",
+     "page": 8
     }
    ],
    "remember": [
-    "Overtaking is a collision problem: model the tail of the front vehicle and the head of the rear one as the two particles that must meet."
+    "Overtaking is a collision problem: model the tail of the front vehicle and the head of the rear one as the two particles that must meet.",
+    "$\\vec{v}_{AB}$ is $A$ minus $B$, never the other way: reversing the subtraction flips the apparent direction by $180^\\circ$ and turns approach into recession (p. 1).",
+    "The collision equation is a vector equation — both components must vanish at the same positive $t$; satisfying one component alone only means the particles share a coordinate, not a point (p. 2)."
    ],
    "subject": "Physics",
    "topic": "Relative Position, Velocity and Acceleration",
@@ -608,9 +666,21 @@
      "file": "8 KINEMATICS RELATIVE MOTION NOTES T25J1-min.pdf",
      "page": 9,
      "url": "/pdfpage/8%20KINEMATICS%20RELATIVE%20MOTION%20NOTES%20T25J1-min.pdf/9.png"
+    },
+    {
+     "n": 3,
+     "file": "8 KINEMATICS RELATIVE MOTION NOTES T25J1-min.pdf",
+     "page": 10,
+     "url": "/pdfpage/8%20KINEMATICS%20RELATIVE%20MOTION%20NOTES%20T25J1-min.pdf/10.png"
     }
    ],
-   "formulas": [],
+   "formulas": [
+    {
+     "tex": "d_{min} = \\frac{|\\vec{r}_{0AB} \\times \\vec{v}_{AB}|}{|\\vec{v}_{AB}|}",
+     "label": "Closest distance: perpendicular from fixed body to relative path",
+     "source": 2
+    }
+   ],
    "symbols": [],
    "concepts": [
     {
@@ -626,8 +696,12 @@
      "source": 2
     },
     {
-     "text": "In the notes' two-ship example, from the frame of B, ship B appears stationary while A appears to move with a constant velocity along a straight line — the closest distance and the time at which it occurs are then read off that one straight line.",
+     "text": "In the two-ship example, from the frame of B, ship B appears stationary while A appears to move with a constant velocity along a straight line — the closest distance and the time at which it occurs are then read off that one straight line.",
      "source": 1
+    },
+    {
+     "text": "The time of closest approach is the along-track distance to the foot of the perpendicular divided by the relative speed $|\\vec{v}_A - \\vec{v}_B|$; in the two-ship geometry this gives minimum distance $\\frac{ul}{\\sqrt{u^2+v^2}}$ at time $T = \\frac{lv}{u^2+v^2}$.",
+     "source": 2
     }
    ],
    "core": [
@@ -656,12 +730,21 @@
      "page": 9
     },
     {
-     "text": "In the notes' two-ship example, from the frame of B, ship B appears stationary while A appears to move with a constant velocity along a straight line — the closest distance and the time at which it occurs are then read off that one straight line.",
+     "text": "In the two-ship example, from the frame of B, ship B appears stationary while A appears to move with a constant velocity along a straight line — the closest distance and the time at which it occurs are then read off that one straight line.",
      "marks": [
       "appears stationary",
       "constant velocity along a straight line"
      ],
      "page": 8
+    },
+    {
+     "text": "The time of closest approach is the along-track distance to the foot of the perpendicular divided by the relative speed $|\\vec{v}_A - \\vec{v}_B|$; in the two-ship geometry this gives minimum distance $\\frac{ul}{\\sqrt{u^2+v^2}}$ at time $T = \\frac{lv}{u^2+v^2}$.",
+     "marks": [
+      "foot of the perpendicular",
+      "relative speed",
+      "minimum distance"
+     ],
+     "page": 9
     }
    ],
    "callout": null,
@@ -670,10 +753,17 @@
      "pattern": "Two ships on crossing courses; find closest distance of approach and when it occurs",
      "move": "Sit in one ship's frame: the other moves in a straight line with $\\vec v_A - \\vec v_B$; drop a perpendicular from the stationary ship to that line for the minimum distance.",
      "page": 9
+    },
+    {
+     "pattern": "Aircraft must fly a circle while wind blows radially; find the time for one round",
+     "move": "At each angle, one component of air speed cancels the wind component across the circle and the rest drives the tangential motion; integrate $dt = R\\,d\\theta/v_t$ and approximate for wind much slower than air speed.",
+     "page": 10
     }
    ],
    "remember": [
-    "Do not minimise the ground-frame separation component by component — switch frame first, then the minimum is one perpendicular."
+    "Do not minimise the ground-frame separation component by component — switch frame first, then the minimum is one perpendicular.",
+    "The straight-line relative path needs equal accelerations (both zero, or both $\\vec{g}$); with different accelerations the relative path curves and the perpendicular shortcut fails (p. 9).",
+    "If the foot of the perpendicular lies behind the starting point, the bodies are already separating — closest approach is now, and the formula's negative time must be rejected (p. 9)."
    ],
    "subject": "Physics",
    "topic": "Closest Approach Between Two Moving Bodies",
@@ -863,6 +953,14 @@
     {
      "text": "Points on the opposite bank at an angle greater than the minimum-drift angle are inaccessible, whatever the rowing direction — the boat simply cannot make enough headway across-and-upstream to reach them.",
      "source": 3
+    },
+    {
+     "text": "To reach a chosen point on the far bank, resolve the river velocity parallel and perpendicular to the desired ground track: one component of the rowing velocity must cancel the river's component across the track, and the remaining component along the track should point forwards, not backwards, unless a deliberate delay is wanted.",
+     "source": 3
+    },
+    {
+     "text": "Below the minimum-drift angle, the same landing point can be reached by two different rowing directions; the one giving the larger ground velocity crosses quicker to the same destination.",
+     "source": 3
     }
    ],
    "core": [
@@ -913,6 +1011,24 @@
       "whatever the rowing direction"
      ],
      "page": 12
+    },
+    {
+     "text": "To reach a chosen point on the far bank, resolve the river velocity parallel and perpendicular to the desired ground track: one component of the rowing velocity must cancel the river's component across the track, and the remaining component along the track should point forwards, not backwards, unless a deliberate delay is wanted.",
+     "marks": [
+      "desired ground track",
+      "cancel the river's component",
+      "point forwards"
+     ],
+     "page": 12
+    },
+    {
+     "text": "Below the minimum-drift angle, the same landing point can be reached by two different rowing directions; the one giving the larger ground velocity crosses quicker to the same destination.",
+     "marks": [
+      "two different rowing directions",
+      "larger ground velocity",
+      "crosses quicker"
+     ],
+     "page": 12
     }
    ],
    "callout": {
@@ -927,11 +1043,18 @@
      "pattern": "Boat crossing a river: shortest time, shortest path, or a stated landing point",
      "move": "Shortest time rows straight across ($\\theta = 0$ in the crossing-time formula); zero drift rows upstream at $\\sin\\theta = v_r/v_{br}$ if that is possible, else use the minimum-drift condition.",
      "page": 11
+    },
+    {
+     "pattern": "Boat or aircraft must reach a stated point in a flowing medium; find rowing/heading direction and crossing time",
+     "move": "Fix the ground track first, cancel the medium's component across that track with part of the relative velocity, and put the rest along the track; crossing time uses only the across-river component.",
+     "page": 13
     }
    ],
    "remember": [
     "Zero drift is impossible when $v_r > v_{br}$: switch to the minimum-drift condition, whose $\\sin\\theta$ is the reciprocal.",
-    "Points on the opposite bank at an angle greater than the minimum-drift angle are inaccessible, whatever the rowing direction."
+    "Points on the opposite bank at an angle greater than the minimum-drift angle are inaccessible, whatever the rowing direction.",
+    "Shortest time and shortest path are different goals: rowing straight across ($\\theta = 0$) minimises time but gives maximum drift, while zero drift takes longer because part of the rowing fights the current (pp. 10–11).",
+    "$\\theta$ here is measured from the perpendicular to the banks, not from the bank itself — swapping the reference turns $\\cos\\theta$ into $\\sin\\theta$ in the crossing time (p. 10)."
    ],
    "subject": "Physics",
    "topic": "River–Boat Problems",
@@ -1006,7 +1129,13 @@
      "url": "/pdfpage/8%20KINEMATICS%20RELATIVE%20MOTION%20NOTES%20T25J1-min.pdf/14.png"
     }
    ],
-   "formulas": [],
+   "formulas": [
+    {
+     "tex": "\\vec{v}_{rm} = \\vec{v}_r - \\vec{v}_m",
+     "label": "Rain velocity relative to the man",
+     "source": 1
+    }
+   ],
    "symbols": [],
    "concepts": [
     {
@@ -1014,7 +1143,7 @@
      "source": 1
     },
     {
-     "text": "The problem can be solved two ways — resolve into Cartesian components, or close the vector triangle and apply the sine law — and the notes present both methods for the same rain–man configuration.",
+     "text": "The problem can be solved two ways — resolve into Cartesian components, or close the vector triangle and apply the sine law — and both methods give the same rain–man configuration.",
      "source": 1
     },
     {
@@ -1023,6 +1152,10 @@
     },
     {
      "text": "The same relative velocity also decides impact questions: hailstones falling vertically appear to the driver of a car to arrive at an angle, and demanding that they appear to bounce vertically after striking the inclined windscreen fixes the vehicle's speed.",
+     "source": 2
+    },
+    {
+     "text": "Apparent direction must be read with its quadrant: resolving $\\vec{v}_{rm} = \\vec{v}_r - \\vec{v}_m$ into components fixes the signs of both parts, so an angle quoted from the vertical in front of the man is not the same vector as that angle behind him.",
      "source": 2
     }
    ],
@@ -1036,7 +1169,7 @@
      "page": 13
     },
     {
-     "text": "The problem can be solved two ways — resolve into Cartesian components, or close the vector triangle and apply the sine law — and the notes present both methods for the same rain–man configuration.",
+     "text": "The problem can be solved two ways — resolve into Cartesian components, or close the vector triangle and apply the sine law — and both methods give the same rain–man configuration.",
      "marks": [
       "Cartesian components",
       "close the vector triangle"
@@ -1058,6 +1191,15 @@
       "fixes the vehicle's speed"
      ],
      "page": 14
+    },
+    {
+     "text": "Apparent direction must be read with its quadrant: resolving $\\vec{v}_{rm} = \\vec{v}_r - \\vec{v}_m$ into components fixes the signs of both parts, so an angle quoted from the vertical in front of the man is not the same vector as that angle behind him.",
+     "marks": [
+      "read with its quadrant",
+      "signs of both parts",
+      "in front of the man"
+     ],
+     "page": 14
     }
    ],
    "callout": null,
@@ -1066,10 +1208,17 @@
      "pattern": "Rain falls at one angle but appears at another angle to a moving man; find the rain's actual velocity",
      "move": "Write $\\vec v_{rm} = \\vec v_r - \\vec v_m$ and either resolve into Cartesian components or close the vector triangle and apply the sine law.",
      "page": 13
+    },
+    {
+     "pattern": "Hail falling vertically appears to bounce vertically off an inclined windscreen; find the vehicle's speed",
+     "move": "Draw hail velocity relative to the driver, reflect it in the windscreen direction for the elastic bounce, and close the triangle: vehicle speed is $u\\tan 2\\theta$ for screen angle $\\theta$ to the horizontal.",
+     "page": 14
     }
    ],
    "remember": [
-    "The umbrella must be tilted along the rain's velocity relative to the man, not along the rain's true velocity."
+    "The umbrella must be tilted along the rain's velocity relative to the man, not along the rain's true velocity.",
+    "If the man speeds up, the rain appears to tilt further from the vertical even though the rain itself has not changed — apparent angle depends on the observer's velocity too (pp. 13–14).",
+    "The windscreen result $v_m = u\\tan 2\\theta$ needs $\\theta < 45^\\circ$ for a forward-moving vehicle; at or beyond $45^\\circ$ the required motion reverses sign (p. 14)."
    ],
    "subject": "Physics",
    "topic": "Rain–Man Problems",
@@ -1104,23 +1253,29 @@
     {
      "n": 1,
      "file": "8 KINEMATICS RELATIVE MOTION NOTES T25J1-min.pdf",
+     "page": 15,
+     "url": "/pdfpage/8%20KINEMATICS%20RELATIVE%20MOTION%20NOTES%20T25J1-min.pdf/15.png"
+    },
+    {
+     "n": 2,
+     "file": "8 KINEMATICS RELATIVE MOTION NOTES T25J1-min.pdf",
      "page": 17,
      "url": "/pdfpage/8%20KINEMATICS%20RELATIVE%20MOTION%20NOTES%20T25J1-min.pdf/17.png"
     },
     {
-     "n": 2,
+     "n": 3,
      "file": "8 KINEMATICS RELATIVE MOTION NOTES T25J1-min.pdf",
      "page": 18,
      "url": "/pdfpage/8%20KINEMATICS%20RELATIVE%20MOTION%20NOTES%20T25J1-min.pdf/18.png"
     },
     {
-     "n": 3,
+     "n": 4,
      "file": "8 KINEMATICS RELATIVE MOTION NOTES T25J1-min.pdf",
      "page": 19,
      "url": "/pdfpage/8%20KINEMATICS%20RELATIVE%20MOTION%20NOTES%20T25J1-min.pdf/19.png"
     },
     {
-     "n": 4,
+     "n": 5,
      "file": "8 KINEMATICS RELATIVE MOTION NOTES T25J1-min.pdf",
      "page": 20,
      "url": "/pdfpage/8%20KINEMATICS%20RELATIVE%20MOTION%20NOTES%20T25J1-min.pdf/20.png"
@@ -1130,30 +1285,38 @@
     {
      "tex": "v_s = \\vec{v}_{BA} \\cdot \\hat{AB}",
      "label": "Velocity of separation: relative velocity along the joining line",
-     "source": 1
+     "source": 2
     },
     {
      "tex": "\\omega = \\frac{v_{BA}\\sin\\theta}{l}",
      "label": "Angular velocity of one particle about the other",
-     "source": 2
+     "source": 3
     }
    ],
    "symbols": [],
    "concepts": [
     {
      "text": "Velocity of separation and angular velocity are just the two components of relative velocity: the component along the line joining the particles gives $dl/dt$, the component perpendicular to it, divided by $l$, gives the rate at which the joining line turns. Both can be found by superposing each particle's motion separately.",
-     "source": 1
-    },
-    {
-     "text": "Velocity of separation and of approach are signed scalars, not vectors — just the relative-velocity component along the joining line, $v_s = \\vec{v}_{BA} \\cdot \\hat{AB}$, positive when the separation is growing.",
-     "source": 1
-    },
-    {
-     "text": "The angular velocity of one particle about the other is $\\omega = \\frac{v_{BA}\\sin\\theta}{l}$, where $\\theta$ is the angle between the relative velocity and the joining line — only the perpendicular component of relative velocity turns the line.",
      "source": 2
     },
     {
-     "text": "For two objects connected by a taut inextensible string, the components of their velocities along the string are the same because their velocity of approach along the string must be zero; any point of the string can then be located by the section formula, and the midpoint's locus in the notes' example is a circle.",
+     "text": "Velocity of separation and of approach are signed scalars, not vectors — just the relative-velocity component along the joining line, $v_s = \\vec{v}_{BA} \\cdot \\hat{AB}$, positive when the separation is growing.",
+     "source": 2
+    },
+    {
+     "text": "The angular velocity of one particle about the other is $\\omega = \\frac{v_{BA}\\sin\\theta}{l}$, where $\\theta$ is the angle between the relative velocity and the joining line — only the perpendicular component of relative velocity turns the line.",
+     "source": 3
+    },
+    {
+     "text": "For two objects connected by a taut inextensible string, the components of their velocities along the string are the same because their velocity of approach along the string must be zero; any point of the string can then be located by the section formula, and the midpoint's locus in the worked example is a circle.",
+     "source": 5
+    },
+    {
+     "text": "Angular velocity of $A$ about $B$ and of $B$ about $A$ are the same thing, in the same sense: if the joining line turns clockwise by some angle for one particle, it turns clockwise by the same angle for the other.",
+     "source": 1
+    },
+    {
+     "text": "For a uniform elastic string joining the particles, distances scale proportionally, so the section formula gives the velocity of any point of the string from the end velocities, and every point has the same angular speed about every other point.",
      "source": 4
     }
    ],
@@ -1191,7 +1354,7 @@
      ]
     },
     {
-     "text": "For two objects connected by a taut inextensible string, the components of their velocities along the string are the same because their velocity of approach along the string must be zero; any point of the string can then be located by the section formula, and the midpoint's locus in the notes' example is a circle.",
+     "text": "For two objects connected by a taut inextensible string, the components of their velocities along the string are the same because their velocity of approach along the string must be zero; any point of the string can then be located by the section formula, and the midpoint's locus in the worked example is a circle.",
      "marks": [
       "velocity of approach along the string must be zero",
       "components of their velocities along the string are the same"
@@ -1205,6 +1368,24 @@
        "page": 20
       }
      ]
+    },
+    {
+     "text": "Angular velocity of $A$ about $B$ and of $B$ about $A$ are the same thing, in the same sense: if the joining line turns clockwise by some angle for one particle, it turns clockwise by the same angle for the other.",
+     "marks": [
+      "are the same thing",
+      "same sense",
+      "same angle"
+     ],
+     "page": 15
+    },
+    {
+     "text": "For a uniform elastic string joining the particles, distances scale proportionally, so the section formula gives the velocity of any point of the string from the end velocities, and every point has the same angular speed about every other point.",
+     "marks": [
+      "section formula",
+      "velocity of any point",
+      "same angular speed"
+     ],
+     "page": 19
     }
    ],
    "callout": null,
@@ -1213,10 +1394,17 @@
      "pattern": "Two collars joined by an inextensible string on perpendicular guides; one is pulled at speed $u$, find the other's velocity and acceleration",
      "move": "Distance is fixed, so velocity of approach along the string is zero: $v\\cos\\theta = u\\sin\\theta$ gives $v = u\\tan\\theta$; differentiate the velocity vector for the acceleration.",
      "page": 19
+    },
+    {
+     "pattern": "Two particles moving at stated angles to their joining line; find velocity of approach and angular velocity about each other",
+     "move": "Superpose the two motions separately: each particle contributes its own along-line component to approach and its own across-line component, divided by $l$, to angular velocity, with signs from the diagram.",
+     "page": 19
     }
    ],
    "remember": [
-    "Velocity of separation and of approach are signed scalars, not vectors — just the relative-velocity component along the joining line."
+    "Velocity of separation and of approach are signed scalars, not vectors — just the relative-velocity component along the joining line.",
+    "Velocity of approach is the negative of velocity of separation: approach positive means separation shrinking, so a sign error swaps closing for opening (pp. 15, 17).",
+    "Only the across-line component turns the joining line; a fast head-on approach along the line gives zero angular velocity however large the relative speed (p. 18)."
    ],
    "subject": "Physics",
    "topic": "Velocity of Separation and Angular Velocity of the Joining Line",
@@ -1355,9 +1543,21 @@
      "file": "8 KINEMATICS RELATIVE MOTION NOTES T25J1-min.pdf",
      "page": 23,
      "url": "/pdfpage/8%20KINEMATICS%20RELATIVE%20MOTION%20NOTES%20T25J1-min.pdf/23.png"
+    },
+    {
+     "n": 4,
+     "file": "8 KINEMATICS RELATIVE MOTION NOTES T25J1-min.pdf",
+     "page": 24,
+     "url": "/pdfpage/8%20KINEMATICS%20RELATIVE%20MOTION%20NOTES%20T25J1-min.pdf/24.png"
     }
    ],
-   "formulas": [],
+   "formulas": [
+    {
+     "tex": "T = \\frac{lv}{v^2-u^2}",
+     "label": "Pursuit convergence time, pursuer v, target u, separation l",
+     "source": 3
+    }
+   ],
    "symbols": [],
    "concepts": [
     {
@@ -1377,8 +1577,16 @@
      "source": 2
     },
     {
-     "text": "Since the pursuer's speed is constant, its tangential acceleration is zero and its acceleration is purely normal; in the three-particle chase the notes find the initial acceleration and the radius of curvature of the path from the rate of rotation of the joining line.",
+     "text": "Since the pursuer's speed is constant, its tangential acceleration is zero and its acceleration is purely normal; in the three-particle chase the initial acceleration and the radius of curvature of the path come from the rate of rotation of the joining line.",
      "source": 2
+    },
+    {
+     "text": "For a pursuer at speed $v$ chasing a target moving uniformly at speed $u$ from initial separation $l$, integrating the approach velocity $v - u\\cos\\theta$ and pairing it with the equal-coordinate condition at capture gives convergence time $T = \\frac{lv}{v^2-u^2}$, finite only for $v > u$.",
+     "source": 3
+    },
+    {
+     "text": "At equal speeds the chase settles instead of ending: the separation approaches a fixed final value with the velocities becoming almost collinear, and in the pursuer's frame the target's path is a parabola, $r = \\frac{l}{1+\\cos\\theta}$.",
+     "source": 4
     }
    ],
    "core": [
@@ -1415,7 +1623,7 @@
      "page": 21
     },
     {
-     "text": "Since the pursuer's speed is constant, its tangential acceleration is zero and its acceleration is purely normal; in the three-particle chase the notes find the initial acceleration and the radius of curvature of the path from the rate of rotation of the joining line.",
+     "text": "Since the pursuer's speed is constant, its tangential acceleration is zero and its acceleration is purely normal; in the three-particle chase the initial acceleration and the radius of curvature of the path come from the rate of rotation of the joining line.",
      "marks": [
       "tangential acceleration is zero",
       "purely normal"
@@ -1429,6 +1637,24 @@
        "page": 21
       }
      ]
+    },
+    {
+     "text": "For a pursuer at speed $v$ chasing a target moving uniformly at speed $u$ from initial separation $l$, integrating the approach velocity $v - u\\cos\\theta$ and pairing it with the equal-coordinate condition at capture gives convergence time $T = \\frac{lv}{v^2-u^2}$, finite only for $v > u$.",
+     "marks": [
+      "integrating the approach velocity",
+      "equal-coordinate condition",
+      "finite only for $v > u$"
+     ],
+     "page": 23
+    },
+    {
+     "text": "At equal speeds the chase settles instead of ending: the separation approaches a fixed final value with the velocities becoming almost collinear, and in the pursuer's frame the target's path is a parabola, $r = \\frac{l}{1+\\cos\\theta}$.",
+     "marks": [
+      "settles instead of ending",
+      "almost collinear",
+      "path is a parabola"
+     ],
+     "page": 24
     }
    ],
    "callout": null,
@@ -1445,7 +1671,9 @@
     }
    ],
    "remember": [
-    "A pursuer catches up in finite time only if $v > u$; at equal speeds the chase never ends."
+    "A pursuer catches up in finite time only if $v > u$; at equal speeds the chase never ends.",
+    "Path length in a chase is speed times time, $vT$, not the initial separation — the pursuer travels a curved path longer than the gap it closes (p. 21).",
+    "As the separation $l$ shrinks in the symmetric chase, angular velocity and normal acceleration grow like $1/l$ and radius of curvature shrinks like $l$ — initial values do not stay valid through the chase (pp. 21–22)."
    ],
    "subject": "Physics",
    "topic": "Pursuit Problems",
@@ -1455,8 +1683,111 @@
    "cached": false,
    "isTopicSheet": true,
    "chapterFile": "8 KINEMATICS RELATIVE MOTION NOTES T25J1-min.pdf",
-   "bankTopic": null,
-   "pyqs": []
+   "bankTopic": "Relative Motion in Two Dimension",
+   "pyqs": [
+    {
+     "qid": "m6qn64o3",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "integer"
+    },
+    {
+     "qid": "m6v42g89",
+     "exam": "jee-main",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lsc2sfsy",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6npzmwm",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "pluW1uWZzhcGoy2coR1krpltdw4",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "vqJtPg0eqiAK91QJmL1kmioyfet",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "FallPqJDbo23S96oK07k9k2k5hhu0w3",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "GKMvkPtNqzarOhl79djgy2xukfga79hh",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "UkRHjiSuqelinbY9pF7k9k2k5gya6di",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "integer"
+    },
+    {
+     "qid": "ZxjUBxMWqDW8EEUc0z7k9k2k5l8xvqh",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "hDRWmi5w2yihs2aXhHjgy2xukf6dfz1n",
+     "exam": "jee-main",
+     "year": 2020,
+     "type": "mcq"
+    },
+    {
+     "qid": "EX0cmRwaf0Nbuoj1pnaQd",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "IEMsrMGJtZxDTzgVgsHBJ",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "sdkRni7JNbzv7DlroNM0I",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "7tfsktGFYJZKOBp6KaCtV",
+     "exam": "jee-main",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "pBN5sjfn3CUEa9mv",
+     "exam": "jee-main",
+     "year": 2009,
+     "type": "mcq"
+    },
+    {
+     "qid": "K6sHbSdpjPN2aJY5",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    }
+   ]
   }
  }
 }
