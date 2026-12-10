@@ -146,3 +146,35 @@ def recover(email: str, redirect_to: str) -> tuple[int, dict[str, Any]]:
 def user_for_token(access_token: str) -> tuple[int, dict[str, Any]]:
     """Resolve an access token (e.g. from a recovery link) to its user."""
     return _call("GET", "/auth/v1/user", access_token=access_token)
+
+
+# --- Google OAuth (PKCE, server-side) ---------------------------------------
+# The app has no Supabase client in the browser by design: the server
+# starts the flow at Supabase's authorize endpoint with a PKCE
+# challenge, Supabase + Google do the dance, and the one-time code
+# comes back to our callback, where it is exchanged with the verifier
+# only our server holds (HttpOnly cookie). Same end state as
+# supabase-js signInWithOAuth({provider:'google'}) + PKCE, but the
+# session stays the app's own jeeguru_session cookie and no Supabase
+# token ever reaches the browser.
+
+def google_authorize_url(redirect_to: str, code_challenge: str) -> str:
+    """Supabase authorize URL for Google sign-in (PKCE S256)."""
+    from urllib.parse import urlencode
+    base, _key = _base_and_key()
+    query = urlencode({
+        "provider": "google",
+        "redirect_to": redirect_to,
+        "code_challenge": code_challenge,
+        "code_challenge_method": "s256",
+    })
+    return f"{base}/auth/v1/authorize?{query}"
+
+
+def exchange_pkce_code(auth_code: str, code_verifier: str) -> tuple[int, dict[str, Any]]:
+    """Exchange the callback's one-time code for the Supabase user.
+    200 body carries {user: {id, email, user_metadata, identities}};
+    the access/refresh tokens in the same body are deliberately
+    dropped by the caller — the app session is its own cookie."""
+    return _call("POST", "/auth/v1/token?grant_type=pkce",
+                 {"auth_code": auth_code, "code_verifier": code_verifier})

@@ -6,7 +6,17 @@ export interface LoginPageProps {
   onSignedIn?: (result: AuthResult) => void
 }
 
+const GOOGLE_MESSAGES: Record<string, string> = {
+  cancelled: 'Google sign-in was cancelled. You can try again, or log in with your email.',
+  failed: 'Google sign-in did not work. Try again, or log in with your email.',
+  unavailable: 'Google sign-in is unavailable right now. Log in with your email instead.',
+  exists: 'An account with this email already exists. Log in with your password instead.',
+  busy: 'Too many accounts created from this network. Try again later.',
+}
+
 export function LoginPage({ onSignedIn }: LoginPageProps) {
+  const googleMessage =
+    GOOGLE_MESSAGES[new URLSearchParams(window.location.search).get('google') ?? '']
   return (
     <AuthLayout
       title="Welcome back"
@@ -20,6 +30,11 @@ export function LoginPage({ onSignedIn }: LoginPageProps) {
         </>
       }
     >
+      {googleMessage ? (
+        <p role="alert" className="mb-4 text-ui text-error">
+          {googleMessage}
+        </p>
+      ) : null}
       <AuthForm
         submitLabel="Log in"
         pendingLabel="Logging in…"

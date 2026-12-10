@@ -1684,7 +1684,8 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", "application/json")
         self.send_header("Cache-Control", cache_control or "no-store")
         for k, v in (headers or {}).items():
-            self.send_header(k, v)
+            for value in (v if isinstance(v, list) else [v]):
+                self.send_header(k, value)
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
@@ -1724,7 +1725,12 @@ class Handler(BaseHTTPRequestHandler):
                 cookies[k.strip()] = v.strip()
         fwd = (self.headers.get("X-Forwarded-For") or "").split(",")[0].strip()
         ip = fwd or (self.client_address[0] if self.client_address else "0.0.0.0")
-        return cloud_auth.Request(body or {}, cookies, ip)
+        host = (self.headers.get("Host") or "").strip().lower()
+        origin = f"https://{host}" if host else ""
+        query = {k: v[0] for k, v in
+                 parse_qs(urlparse(self.path).query).items()}
+        return cloud_auth.Request(body or {}, cookies, ip,
+                                  origin=origin, query=query)
 
     def _cloud_unavailable(self):
         self._json({"message":
@@ -1745,6 +1751,16 @@ class Handler(BaseHTTPRequestHandler):
     def _cloud_send(self, result):
         status, headers, body = result
         self._json(body, status, headers=headers)
+
+    def _cloud_redirect(self, result):
+        status, headers, _body = result
+        self.send_response(status)
+        for k, v in (headers or {}).items():
+            for value in (v if isinstance(v, list) else [v]):
+                self.send_header(k, value)
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Content-Length", "0")
+        self.end_headers()
 
     def _cloud_account_id(self, mods):
         """Session cookie -> account id, writing 401/503 and returning
@@ -1893,6 +1909,19 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_error(404)
                 return
             self._file(p, "image/png")
+        elif u.path in ("/api/auth/google", "/api/auth/google/callback"):
+            mods = self._cloud_guard()
+            if mods:
+                handler = (mods[0].google_start
+                           if u.path == "/api/auth/google"
+                           else mods[0].google_callback)
+                try:
+                    self._cloud_redirect(handler(self._cloud_request()))
+                except Exception:
+                    self.send_response(302)
+                    self.send_header("Location", "/login?google=unavailable")
+                    self.send_header("Content-Length", "0")
+                    self.end_headers()
         elif u.path == "/api/auth/session":
             mods = self._cloud_guard()
             if mods:

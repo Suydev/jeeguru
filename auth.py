@@ -14,6 +14,8 @@ Framework-neutral handlers return ``(status, headers, body)``.
 """
 from __future__ import annotations
 
+import base64
+import hashlib
 import os
 import re
 import secrets as _secrets
@@ -68,6 +70,11 @@ class Request:
     json: dict[str, Any]
     cookies: Mapping[str, str]
     ip: str = "0.0.0.0"
+    # Public origin the student is on (for OAuth redirect_to); the
+    # web layer validates it against the known app domains.
+    origin: str = ""
+    # Query parameters (OAuth callback code/error).
+    query: Mapping[str, str] = None  # type: ignore[assignment]
 
 
 def now_utc() -> datetime:
@@ -599,3 +606,126 @@ def logout(req: Request):
             con.execute("DELETE FROM sessions WHERE id = %s", (sid,))
     return _response(200, {"authenticated": False},
                      {"Set-Cookie": _clear_cookie()})
+
+
+# --- Google sign-in (Supabase Auth OAuth, PKCE) ------------------------------
+# "Continue with Google" beside email+password. The browser only ever
+# follows redirects: /api/auth/google -> Supabase authorize -> Google
+# -> Supabase callback -> /api/auth/google/callback?code=... -> app
+# session cookie -> home. Account linking care:
+#   * Supabase links a verified Google identity to the existing Auth
+#     user with the same email automatically, so a returning email
+#     student lands on the SAME auth_user_id and therefore the same
+#     accounts row — chats, deck and settings untouched.
+#   * If the Google email matches an accounts row linked to a
+#     DIFFERENT auth user (unverified/manual edge), we never merge or
+#     duplicate: plain message, password login still works.
+#   * A brand-new Google student gets a fresh accounts row, exactly
+#     like email signup (same creation throttle).
+
+OAUTH_PKCE_COOKIE = "jeeguru_oauth_pkce"
+OAUTH_PKCE_MAX_AGE = 600
+# Origins allowed as OAuth redirect_to bases. Anything else falls
+# back to APP_BASE_URL, so a spoofed Host header cannot turn the
+# callback into an open redirect. Each origin's callback URL must
+# also be on the Supabase Auth redirect allowlist (dashboard config).
+OAUTH_ORIGINS = {
+    "https://jeeguru.vercel.app",
+    "https://jeerag.vercel.app",
+}
+
+
+def _oauth_origin(req: Request) -> str:
+    origin = (req.origin or "").rstrip("/")
+    return origin if origin in OAUTH_ORIGINS else APP_BASE_URL
+
+
+def _pkce_cookie(verifier: str) -> str:
+    return (f"{OAUTH_PKCE_COOKIE}={verifier}; Path=/api/auth/google; "
+            f"HttpOnly; Secure; SameSite=Lax; Max-Age={OAUTH_PKCE_MAX_AGE}")
+
+
+def _clear_pkce_cookie() -> str:
+    return (f"{OAUTH_PKCE_COOKIE}=; Path=/api/auth/google; HttpOnly; "
+            "Secure; SameSite=Lax; Max-Age=0")
+
+
+def _redirect(location: str, cookies: list[str] | None = None):
+    headers: dict[str, Any] = {"Location": location}
+    if cookies:
+        headers["Set-Cookie"] = cookies
+    return _response(302, {}, headers)
+
+
+def google_start(req: Request):
+    """GET /api/auth/google — begin Google sign-in (302 to Supabase)."""
+    if not supabase_auth.configured():
+        return _redirect("/login?google=unavailable")
+    verifier = _secrets.token_urlsafe(64)
+    challenge = base64.urlsafe_b64encode(
+        hashlib.sha256(verifier.encode()).digest()).rstrip(b"=").decode()
+    redirect_to = _oauth_origin(req) + "/api/auth/google/callback"
+    try:
+        url = supabase_auth.google_authorize_url(redirect_to, challenge)
+    except supabase_auth.SupabaseAuthUnavailable:
+        return _redirect("/login?google=unavailable")
+    return _redirect(url, [_pkce_cookie(verifier)])
+
+
+def _google_fail(reason: str):
+    return _redirect(f"/login?google={reason}", [_clear_pkce_cookie()])
+
+
+def google_callback(req: Request):
+    """GET /api/auth/google/callback?code=... — finish Google sign-in."""
+    query = req.query or {}
+    if query.get("error"):
+        # Student cancelled at Google, or Google refused. Plain words
+        # on the login page; the raw provider error never renders.
+        return _google_fail("cancelled")
+    code = str(query.get("code") or "")
+    verifier = str(req.cookies.get(OAUTH_PKCE_COOKIE) or "")
+    if not code or not verifier:
+        return _google_fail("failed")
+    if not supabase_auth.configured():
+        return _google_fail("unavailable")
+    try:
+        status, body = supabase_auth.exchange_pkce_code(code, verifier)
+    except supabase_auth.SupabaseAuthUnavailable:
+        return _google_fail("unavailable")
+    user = body.get("user") or {}
+    auth_user_id = str(user.get("id") or "")
+    email = _email_key(str(user.get("email") or ""))
+    if status != 200 or not auth_user_id or not _valid_email(email):
+        return _google_fail("failed")
+    with cloud_store.connect() as con:
+        account = con.execute(
+            "SELECT id, name, auth_user_id FROM accounts "
+            "WHERE auth_user_id = %s", (auth_user_id,)).fetchone()
+        if account is None:
+            by_email = con.execute(
+                "SELECT id, name, auth_user_id FROM accounts "
+                "WHERE lower(email) = %s", (email,)).fetchone()
+            if by_email is not None and by_email["auth_user_id"]:
+                # Same email, different Auth user: never merge, never
+                # duplicate. Password login reaches the real account.
+                return _google_fail("exists")
+            if by_email is not None:
+                # Unlinked row with this email (legacy edge): attach
+                # the Google identity to it, keeping all its data.
+                con.execute(
+                    "UPDATE accounts SET auth_user_id = %s WHERE id = %s",
+                    (auth_user_id, by_email["id"]))
+                account = by_email
+            else:
+                wait = _signup_wait(con, req.ip)
+                if wait:
+                    return _google_fail("busy")
+                _bump_attempt(con, _signup_key(req.ip), SIGNUP_WINDOW_SECONDS)
+                account = _insert_account(con, email, auth_user_id)
+        sid = _secrets.token_urlsafe(32)
+        expires_at = now_utc() + timedelta(days=SESSION_DAYS)
+        con.execute(
+            "INSERT INTO sessions (id, account_id, expires_at) "
+            "VALUES (%s, %s, %s)", (sid, account["id"], expires_at))
+    return _redirect("/", [_cookie(sid, expires_at), _clear_pkce_cookie()])
