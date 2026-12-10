@@ -2,12 +2,14 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 
 import type { ExchangeData } from '@/lib/exchange'
 import {
+  chatAccountScope,
   clearChats,
   deleteChat as removeChat,
   listChats,
   makeChatId,
   persistableExchanges,
   readChat,
+  subscribeChats,
   titleFor,
   writeChat,
   type ChatSummary,
@@ -42,8 +44,35 @@ export function useChatStore(): ChatStore {
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const createdAt = useRef<number>(Date.now())
   const pending = useRef<ExchangeData[] | null>(null)
+  const scopeRef = useRef<string | null>(chatAccountScope())
 
   const refresh = useCallback(() => setChats(listChats()), [])
+
+  // The list is a live view of the store, not a mount-time snapshot:
+  // a sign-in sync landing after the shell mounted (slow network), a
+  // delete applied from another device, or a write from another tab
+  // must refresh it without a reload or a local save.
+  useEffect(() => {
+    return subscribeChats(() => {
+      const scope = chatAccountScope()
+      if (scope !== scopeRef.current) {
+        // The account changed under this mounted store. Every real
+        // sign-in reloads the page, so this cannot happen today — but
+        // if one ever did, the old account's pending autosave must
+        // never land in the new account's store, and the active id
+        // must not point at a chat the new account cannot see.
+        scopeRef.current = scope
+        if (timer.current) {
+          clearTimeout(timer.current)
+          timer.current = null
+        }
+        pending.current = null
+        createdAt.current = Date.now()
+        setActiveId(makeChatId())
+      }
+      setChats(listChats())
+    })
+  }, [])
 
   const commit = useCallback(
     (exchanges: ExchangeData[], id: string) => {

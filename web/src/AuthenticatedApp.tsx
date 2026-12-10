@@ -121,6 +121,12 @@ const MODE_API: Record<Mode, 'quick' | 'auto' | 'deep'> = {
 }
 /** #30 — which chat to reopen after a reload, per device. */
 const LAST_CHAT_KEY = 'jeerag:chats:last-active:v1'
+
+/** The last-open chat is per account, like the chats themselves: the
+ *  bare key is the signed-out scratch value (and the pre-fix value). */
+function lastChatKey(accountId: string | null): string {
+  return accountId ? `${LAST_CHAT_KEY}:${accountId}` : LAST_CHAT_KEY
+}
 /** Which exchange's walk was open, per device — a reload mid-generation
  *  (the PWA auto-updates into new deployments) must reopen the walk
  *  instead of silently dropping the request the student was waiting on. */
@@ -548,7 +554,11 @@ function Shell() {
     restored.current = true
     let lastId: string | null = null
     try {
-      lastId = localStorage.getItem(LAST_CHAT_KEY)
+      lastId = localStorage.getItem(lastChatKey(pinAccountId))
+      // Pre-fix / signed-out value: it can only ever reopen a chat this
+      // account owns, because openChat reads under the account's scope —
+      // another account's id quietly restores nothing.
+      if (!lastId && pinAccountId) lastId = localStorage.getItem(LAST_CHAT_KEY)
     } catch {
       return
     }
@@ -582,11 +592,11 @@ function Shell() {
   useEffect(() => {
     if (!restored.current) return
     try {
-      localStorage.setItem(LAST_CHAT_KEY, activeChatId)
+      localStorage.setItem(lastChatKey(pinAccountId), activeChatId)
     } catch {
       // Storage pressure or private mode: the live chat still works.
     }
-  }, [activeChatId])
+  }, [activeChatId, pinAccountId])
 
   const patch = useCallback(
     (id: number, fn: (e: ExchangeData) => ExchangeData) => {

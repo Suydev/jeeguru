@@ -12,6 +12,7 @@ import {
   resolveRoute,
 } from '@/lib/routeGuard'
 import { configureAccountDeck } from '@/lib/deckStore'
+import { configureAccountChats } from '@/lib/chatStore'
 import { lazyWithReload } from '@/lib/lazyWithReload'
 import { configureDailyChallengeAccount } from '@/lib/dailyChallenge'
 import { configureDrillStateAccount } from '@/lib/pyqDrillState'
@@ -122,6 +123,7 @@ export default function App() {
 
   useLayoutEffect(() => {
     configureAccountDeck(accountId)
+    configureAccountChats(accountId)
     configureDailyChallengeAccount(accountId)
     configureDrillStateAccount(accountId)
     configureAccountNotebook(accountId)

@@ -15,6 +15,7 @@
  * working copy, the cloud is its backup and second-device mirror.
  */
 import {
+  chatAccountScope,
   deleteChat,
   listChats,
   readChat,
@@ -30,11 +31,19 @@ import {
   type ExchangeCloudRecord,
 } from '@/lib/cloudSync'
 
-const WATERMARK_KEY = 'jeerag:cloud-push:v1'
+const WATERMARK_BASE = 'jeerag:cloud-push:v1'
+
+/** The push watermark is per account, like the chat keys: a global one
+ *  would carry the first account's pushed ids (and its tombstones) into
+ *  the second account's push pass on a shared device. */
+function watermarkKey(): string {
+  const scope = chatAccountScope()
+  return scope ? `${WATERMARK_BASE}:${scope}` : WATERMARK_BASE
+}
 
 function loadWatermark(): Record<string, number> {
   try {
-    return JSON.parse(localStorage.getItem(WATERMARK_KEY) ?? '{}') as Record<
+    return JSON.parse(localStorage.getItem(watermarkKey()) ?? '{}') as Record<
       string,
       number
     >
@@ -45,7 +54,7 @@ function loadWatermark(): Record<string, number> {
 
 function saveWatermark(mark: Record<string, number>) {
   try {
-    localStorage.setItem(WATERMARK_KEY, JSON.stringify(mark))
+    localStorage.setItem(watermarkKey(), JSON.stringify(mark))
   } catch {
     return
   }
