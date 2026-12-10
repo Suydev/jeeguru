@@ -962,11 +962,24 @@ function Shell() {
   // Grounding honesty: when the latest finished answer found no
   // matching passages (the same state its header badges as "No
   // matches"), the composer footer must not keep claiming the answers
-  // are grounded in the sources.
+  // are grounded in the sources. The answer's own citations are part of
+  // the test: an answer that cites passages IS grounded in them, even
+  // when the retrieval bookkeeping recorded an empty set (a diverged
+  // context can survive a regenerate, a cache replay or a chat
+  // restore) — the footer must never contradict the answer above it.
   const lastExchange = exchanges[exchanges.length - 1]
+  const lastAnswerCited =
+    lastExchange?.ctx && lastExchange.phase === 'done'
+      ? prepareAnswer(
+          lastExchange.variants[lastExchange.variantIdx] ??
+            lastExchange.liveText,
+          lastExchange.ctx.passages,
+        ).citations.length
+      : 0
   const lastAnswerNoMatch = Boolean(
     lastExchange?.ctx &&
       lastExchange.phase === 'done' &&
+      lastAnswerCited === 0 &&
       lastExchange.ctx.passages.length === 0 &&
       (lastExchange.ctx.evidence?.label === 'EMPTY' ||
         lastExchange.ctx.evidence?.label === 'IRRELEVANT'),
