@@ -350,10 +350,12 @@ def login(req: Request):
     unconfigured = _auth_configured_or_503()
     if unconfigured:
         return unconfigured
+    # Phase 1 (one pipelined round trip): lock check + account lookup.
+    # The connection is RELEASED before the password check below —
+    # 2026-12-10 live login took 15 s submit->inside because this
+    # handler held the instance's only warm DB connection across the
+    # Supabase Auth HTTPS call while session/sync queued behind it.
     with cloud_store.connect() as con:
-        # Lock check + account lookup in ONE pipelined round trip
-        # (2026-12-10: login took 12-17 s live — serial round trips
-        # from a far region; every saved trip is student-visible).
         with con.pipeline():
             lock_cur = con.execute(
                 "SELECT key, failures, window_start FROM login_attempts "
@@ -362,44 +364,36 @@ def login(req: Request):
                 "SELECT id, name, auth_user_id FROM accounts "
                 "WHERE lower(email) = %s", (email,))
         rows = {r["key"]: r for r in lock_cur.fetchall()}
-        lock = None
-        pair_wait = _retry_after(rows.get(keys[0]))
-        if pair_wait:
-            lock = (423, pair_wait)
-        else:
-            ip_wait = _retry_after(rows.get(keys[1]),
-                                   limit=IP_MAX_FAILURES)
-            if ip_wait:
-                lock = (429, ip_wait)
-        if lock:
-            status, wait = lock
-            return _response(status, {
-                "message": "Too many wrong attempts. Try again later.",
-                "retryAfterSeconds": wait},
-                {"Retry-After": str(wait)})
         account = acct_cur.fetchone()
+    pair_wait = _retry_after(rows.get(keys[0]))
+    ip_wait = _retry_after(rows.get(keys[1]), limit=IP_MAX_FAILURES)
+    if pair_wait or ip_wait:
+        return _response(423 if pair_wait else 429, {
+            "message": "Too many wrong attempts. Try again later.",
+            "retryAfterSeconds": pair_wait or ip_wait},
+            {"Retry-After": str(pair_wait or ip_wait)})
+    # Phase 2 (no DB connection held): the password check itself.
+    # Unknown email / unclaimed legacy account runs the same check, so
+    # the answer keeps the same shape and cost as a wrong password.
+    try:
+        status, _body = supabase_auth.sign_in(email, password)
+    except supabase_auth.SupabaseAuthUnavailable:
         if account is None or not account["auth_user_id"]:
-            # Unknown email — or a legacy account that has not been
-            # claimed yet. Either way the answer is the same shape and
-            # cost as a wrong password, so nothing leaks about which
-            # emails hold accounts.
-            try:
-                supabase_auth.sign_in(email, password)
-            except supabase_auth.SupabaseAuthUnavailable:
-                pass
-            _record_failure(con, keys)
-            return _response(401, generic)
-        try:
-            status, _body = supabase_auth.sign_in(email, password)
-        except supabase_auth.SupabaseAuthUnavailable:
+            status = 0
+        else:
             return _response(503, {
                 "message": "Accounts are unavailable right now. Try again shortly."})
-        if status != 200:
+    if account is None or not account["auth_user_id"] or status != 200:
+        with cloud_store.connect() as con:
             _record_failure(con, keys)
-            return _response(401, generic)
-        con.execute("DELETE FROM login_attempts WHERE key = %s", (keys[0],))
-        return _new_session(con, account)
-
+        return _response(401, generic)
+    # Phase 3: clear the failure counter + open the session, pipelined.
+    with cloud_store.connect() as con:
+        with con.pipeline():
+            con.execute("DELETE FROM login_attempts WHERE key = %s",
+                        (keys[0],))
+            result = _new_session(con, account)
+        return result
 
 def claim(req: Request):
     """POST /api/auth/claim — the one-time step for accounts created

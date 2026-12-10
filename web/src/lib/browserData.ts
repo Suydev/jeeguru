@@ -172,6 +172,8 @@ let catalogPromise: Promise<{
   generation: string
   files: unknown[]
   bankMeta: Record<string, unknown>
+  topics?: TopicPieceRow[]
+  stats?: Record<string, unknown>
 }> | null = null
 let bankMetaPromise: Promise<BankMetaRow[]> | null = null
 
@@ -710,7 +712,21 @@ export async function preloadBrowserData(
   onProgress: (doneBytes: number, totalBytes: number) => void,
 ): Promise<'cached' | 'loaded'> {
   if (!browserDataEnabled()) return 'cached'
-  const manifest = await loadManifest()
+  // 2026-12-10 fresh-login defect: manifest/catalog/bank-meta all
+  // returned 200 yet the overlay landed FAILED — the failure was in
+  // the redundant second pass after download (catalogue re-fetched
+  // network-first, bank-meta gunzipped) and the error was swallowed
+  // unnamed. Every step below names itself in its error, pieces
+  // download side by side, and each piece is checked from the bytes
+  // already on device, never a second fetch.
+  let manifest: Manifest
+  try {
+    manifest = await loadManifest()
+  } catch (err) {
+    throw new Error(
+      `data map step "manifest" failed: ${err instanceof Error ? err.message : String(err)}`,
+    )
+  }
   const catalogPiece = manifest.pieces.find((p) => p.id === 'catalog')
   const metaPiece = manifest.pieces.find((p) => p.id === 'bank-meta')
   if (!catalogPiece || !metaPiece) return 'cached' // pre-Slice-2 payload
@@ -728,24 +744,154 @@ export async function preloadBrowserData(
     }
   }
   if (missing.length === 0) {
-    // Warm the in-memory copies so first surfaces are instant.
-    await Promise.all([loadCatalog(), loadBankMeta()])
+    // Warm the in-memory copies so first surfaces are instant. A parse
+    // failure here must not fail the gate: the pieces are on device
+    // and each surface falls back to the server on its own.
+    await Promise.allSettled([loadCatalog(), loadBankMeta()])
     return 'cached'
   }
   onProgress(Math.min(alreadyDone, total), total)
-  let finishedBytes = alreadyDone
-  for (const piece of missing) {
-    const partial = await partialGet(`${piece.id}:${piece.sha256}`)
-    const partialBytes = partial ? Math.min(partial.size, piece.bytes) : 0
-    const base = finishedBytes - partialBytes
-    await downloadPieceResumable(piece, (pieceDone) => {
-      onProgress(Math.min(base + pieceDone, total), total)
-    })
-    finishedBytes = base + piece.bytes
+  const perPiece = new Map<string, number>()
+  const reportProgress = () => {
+    const done = [...perPiece.values()].reduce((a, b) => a + b, 0)
+    onProgress(Math.min(done, total), total)
   }
-  catalogPromise = null
-  bankMetaPromise = null
-  await Promise.all([loadCatalog(), loadBankMeta()])
+  for (const piece of targets) {
+    perPiece.set(piece.id, missing.includes(piece) ? 0 : piece.bytes)
+  }
+  await Promise.all(
+    missing.map(async (piece) => {
+      try {
+        await downloadPieceResumable(piece, (pieceDone) => {
+          perPiece.set(piece.id, Math.min(pieceDone, piece.bytes))
+          reportProgress()
+        })
+      } catch (err) {
+        throw new Error(
+          `data map step "download ${piece.id}" failed: ${err instanceof Error ? err.message : String(err)}`,
+        )
+      }
+      perPiece.set(piece.id, piece.bytes)
+      reportProgress()
+    }),
+  )
+  // Check each piece from the bytes already on device — the old flow
+  // re-downloaded the catalogue here (loadCatalog is network-first)
+  // and any hiccup in that second pass failed the whole gate.
+  const cachedBlob = async (piece: Piece): Promise<Blob> => {
+    for (const candidate of dataUrls(piece.url)) {
+      const hit = await cacheGet(candidate)
+      if (hit) return hit.blob()
+    }
+    throw new Error(`piece ${piece.id} not in cache after download`)
+  }
+  try {
+    const catalog = JSON.parse(await (await cachedBlob(catalogPiece)).text()) as {
+      generation: string
+      files: unknown[]
+      bankMeta: Record<string, unknown>
+      topics?: TopicPieceRow[]
+      stats?: Record<string, unknown>
+    }
+    if (!Array.isArray(catalog.files) || catalog.files.length === 0) {
+      throw new Error('catalogue has no sheets')
+    }
+    catalogPromise = Promise.resolve(catalog)
+  } catch (err) {
+    throw new Error(
+      `data map step "check catalog" failed: ${err instanceof Error ? err.message : String(err)}`,
+    )
+  }
+  if (typeof DecompressionStream === 'undefined') {
+    // This browser cannot open gzip pieces; drills use the server
+    // fallback. The map is downloaded — do not fail the gate for it.
+    bankMetaPromise = null
+  } else {
+    try {
+      const stream = (await cachedBlob(metaPiece))
+        .stream()
+        .pipeThrough(new DecompressionStream('gzip'))
+      const payload = (await new Response(stream).json()) as {
+        rows: BankMetaRow[]
+      }
+      if (!Array.isArray(payload.rows) || payload.rows.length === 0) {
+        throw new Error('bank-meta piece empty')
+      }
+      bankMetaPromise = Promise.resolve(payload.rows)
+    } catch (err) {
+      throw new Error(
+        `data map step "check bank-meta" failed: ${err instanceof Error ? err.message : String(err)}`,
+      )
+    }
+  }
   onProgress(total, total)
   return 'loaded'
+}
+
+// --- topics, stats, page text (maximum GitHub, minimum Vercel) ---------
+// Restored 2026-12-10: a parallel landing truncated this section off
+// the end of the file while lib/api.ts still imports browserTopics /
+// browserPageText, which would have failed the next build.
+export interface TopicPieceRow {
+  file: string
+  chapter: string
+  topic: string
+  subject: string
+  kind: string
+  pages: number
+  text_pages: number
+  ocr_pages: number
+}
+
+/** /api/topics from the catalogue piece; throws until a publish carries
+ *  topics (caller falls back to the server route). */
+export async function browserTopics(
+  kind?: string,
+  signal?: AbortSignal,
+): Promise<TopicPieceRow[]> {
+  const catalog = await loadCatalog(signal)
+  if (!Array.isArray(catalog.topics) || catalog.topics.length === 0) {
+    throw new Error('catalogue has no topics yet')
+  }
+  return kind
+    ? catalog.topics.filter((t) => t.kind === kind)
+    : catalog.topics
+}
+
+export async function browserStats(signal?: AbortSignal) {
+  const catalog = await loadCatalog(signal)
+  if (!catalog.stats) throw new Error('catalogue has no stats yet')
+  return catalog.stats
+}
+
+/**
+ * One notes page's text from its text/ piece on GitHub — the PDF was
+ * pre-compiled to text in the pipeline, so no server compute is needed.
+ * Page is 1-based like /api/page. Author name + video links are stripped
+ * (student-visible rule); the server route returns them raw, so this is
+ * the one intentional difference.
+ */
+export async function browserPageText(
+  file: string,
+  page: number,
+  signal?: AbortSignal,
+): Promise<{ file: string; page: number; text: string }> {
+  const manifest = await loadManifest(signal)
+  const fid = manifest.fileIds?.[file]
+  if (!fid) throw new Error(`no text piece for ${file}`)
+  const url = await pieceUrl(`text:${fid}`, signal)
+  const payload = await fetchGzJson<{
+    file: string
+    pages: { page: number; text: string }[]
+  }>(url, signal)
+  const row = payload.pages.find((p) => p.page === page - 1)
+  if (!row) throw new Error(`page ${page} missing in text piece`)
+  const text = row.text
+    .split('\n')
+    .filter(
+      (line) =>
+        !/ambarish/i.test(line) && !/youtube\.com/i.test(line),
+    )
+    .join('\n')
+  return { file, page, text }
 }

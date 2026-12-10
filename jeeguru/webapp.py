@@ -428,7 +428,7 @@ def sse(event, data):
     return f"event: {event}\ndata: {json.dumps(data, default=str)}\n\n".encode()
 
 
-def _sse_heartbeat(wfile, lock, stop, interval=10.0, max_seconds=290.0):
+def _sse_heartbeat(wfile, lock, stop, interval=5.0, max_seconds=290.0):
     """Keep a long SSE stream alive while the model thinks.
 
     Walk generation takes ~2 minutes with long silences between stage
@@ -3569,11 +3569,25 @@ class Handler(BaseHTTPRequestHandler):
             send("status", {"stage": stage, "message": message})
 
         # Same idle-stream guard as the walk route: first-token silence
-        # on a slow lane must not read as a dropped connection. The
-        # thread ends when a write fails (stream over / client gone).
+        # on a slow lane must not read as a dropped connection. The stop
+        # event is set by send() on the terminal frame (done/error):
+        # before 2026-12-10 this route passed a fresh Event nobody set,
+        # so pings kept writing into a finished stream and a long
+        # first-token silence could still read client-side as
+        # "error decoding response body" at ~32 s with no retry.
+        _hb_stop = threading.Event()
+        _send_plain = send
+
+        def send(ev, data):  # noqa: F811 - wraps the send above
+            try:
+                _send_plain(ev, data)
+            finally:
+                if ev in ("done", "error", "no_llm"):
+                    _hb_stop.set()
+
         threading.Thread(
             target=_sse_heartbeat,
-            args=(self.wfile, _send_lock, threading.Event()),
+            args=(self.wfile, _send_lock, _hb_stop),
             daemon=True).start()
 
         progress("planning", "Preparing your evidence search")
@@ -3802,6 +3816,10 @@ class Handler(BaseHTTPRequestHandler):
                 # reach the answer area (the client renders its outage state).
                 send("error", {"message": "The teacher can't be reached right "
                                           "now — please try again in a moment."})
+            # Terminal frame always: without it the client reader hits
+            # a bare close and reports a transport failure instead of
+            # this honest error (2026-12-10 first-ask defect).
+            send("done", {})
 
     def explain_page_stream(self, body):
         """POST /api/explain-page — agent explainer for one scanned page.

@@ -215,7 +215,7 @@ export function AuthenticatedApp({ accountId }: { accountId: string | null }) {
     let live = true
     const timer = setTimeout(() => {
       if (live) setSynced(true)
-    }, 4000)
+    }, 1500)
     void Promise.all([
       syncOnSignIn(),
       // A deck that cannot be pulled must never block the shell: the panel
@@ -1112,8 +1112,42 @@ function Shell() {
         }
       }
     }
+    // Silent transport retry (2026-12-10 live first-ask defect): the
+    // server-side silent retry only covers an empty model turn. When
+    // the stream itself drops before any answer text arrives
+    // ("error decoding response body", ~32 s), retry the whole pass
+    // here up to twice instead of showing failure on the first ask.
+    // Never retry after answer text (would duplicate), after a
+    // terminal event (the server already answered honestly), after
+    // the student pressed Stop, or on an HTTP-status error.
+    const runPassRetry = async (extra: Parameters<typeof runPass>[0]) => {
+      for (let attempt = 0; ; attempt++) {
+        try {
+          await runPass(extra)
+          return
+        } catch (error) {
+          const message =
+            error instanceof Error && error.message ? error.message : ''
+          if (
+            attempt >= 2 ||
+            live.trim() ||
+            sawTerminalEvent ||
+            ctrl.signal.aborted ||
+            /\(\d{3}\)$/.test(message)
+          ) {
+            throw error
+          }
+          patch(id, (e) => ({
+            ...e,
+            statusText: 'Connection hiccup — trying again…',
+            orbState: 'searching' as OrbState,
+          }))
+          await new Promise((r) => setTimeout(r, 800 * (attempt + 1)))
+        }
+      }
+    }
     try {
-      await runPass({})
+      await runPassRetry({})
       const agentSearchRequests = agentSearchBox.requests
       if (
         agentSearchRequests &&
@@ -1157,7 +1191,7 @@ function Shell() {
               }
             }
           }
-          await runPass({
+          await runPassRetry({
             searchEvidence: evidence,
             agentSearch: 'fulfilled',
             webEvidence: found.length ? found : undefined,
@@ -1168,7 +1202,7 @@ function Shell() {
               : undefined,
           })
         } else {
-          await runPass({ agentSearch: 'unavailable' })
+          await runPassRetry({ agentSearch: 'unavailable' })
         }
       }
       const agentWebRequests =
@@ -1230,7 +1264,7 @@ function Shell() {
               webNote: `Web results saved on this device ${cacheAgeText(cacheAt)} — not re-searched.`,
             }))
           }
-          await runPass({ webEvidence: found, agentWeb: 'fulfilled' })
+          await runPassRetry({ webEvidence: found, agentWeb: 'fulfilled' })
         } else {
           // The providers honestly failed: the ask still completes,
           // notes-only, and the exchange carries the honest note.
@@ -1239,7 +1273,7 @@ function Shell() {
             webNote:
               'Web search unavailable for this question — answered from the notes only.',
           }))
-          await runPass({ agentWeb: 'unavailable' })
+          await runPassRetry({ agentWeb: 'unavailable' })
         }
       }
       patch(id, (e) => {

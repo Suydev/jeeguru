@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 
 import { LoadingData } from '@/components/shell/LoadingData'
 import { preloadBrowserData } from '@/lib/browserData'
+import { recordAppError } from '@/lib/errorLog'
 
 /**
  * First-load gate: downloads the study-data map (catalogue + drill
@@ -28,7 +29,15 @@ export function FirstLoadData() {
         if (!live) return
         setPhase(result === 'cached' ? 'gone' : 'done')
       })
-      .catch(() => {
+      .catch((err: unknown) => {
+        // Name the failing step in the error log — this catch used to
+        // swallow it, so a FAILED overlay left no trace of which piece
+        // or check broke (2026-12-10 fresh-login defect).
+        recordAppError(
+          'App',
+          'api',
+          `Loading data failed: ${err instanceof Error ? err.message : String(err)}`,
+        )
         if (live) setPhase('error')
       })
     return () => {
