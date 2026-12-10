@@ -25,7 +25,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PORT = 8627
 BASE = f"http://127.0.0.1:{PORT}"
-FROZEN_BASE = "https://idsuyiisgzmotsqr.public.blob.vercel-storage.com/pyq-img/v1"
+FROZEN_BASE = "https://suydev.github.io/jeeguru"
 
 
 def req(method, path, body=None, timeout=120):

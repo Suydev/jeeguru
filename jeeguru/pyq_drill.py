@@ -14,7 +14,10 @@ from typing import Any, Mapping, Sequence
 
 from . import config, pyq_bank
 
-PYQ_IMAGE_BASE_URL = "https://idsuyiisgzmotsqr.public.blob.vercel-storage.com/pyq-img/v1"
+# Bank figures live on GitHub Pages (data-site branch img/), never on Vercel
+# storage — the old Blob store is blocked (403) and the standing rule is
+# store nothing on Vercel; GitHub + device carry data.
+PYQ_IMAGE_BASE_URL = "https://suydev.github.io/jeeguru"
 _VALID_MODES = {"chapter", "paper", "exam", "mixed"}
 _FILTER_COLUMNS = {
     "qid": "qid",
@@ -600,7 +603,12 @@ def topic_question_counts(subject: str, chapter: str,
 def _image_base() -> str:
     cfg = config.load()
     configured = cfg.get("PYQ_IMAGE_BASE_URL") or cfg.get("pyq_image_base_url")
-    return str(os.environ.get("PYQ_IMAGE_BASE_URL") or configured or PYQ_IMAGE_BASE_URL).rstrip("/")
+    base = str(os.environ.get("PYQ_IMAGE_BASE_URL") or configured or PYQ_IMAGE_BASE_URL).rstrip("/")
+    # A stale env/config value may still point at the blocked Vercel Blob
+    # store; never emit those URLs — fall back to GitHub Pages.
+    if "blob.vercel-storage.com" in base:
+        return PYQ_IMAGE_BASE_URL
+    return base
 
 
 def get_question(qid: str, db_path: Path | str | None = None) -> dict[str, Any] | None:
