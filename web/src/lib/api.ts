@@ -292,6 +292,59 @@ export async function fetchProviderModels(
   return body.models ?? []
 }
 
+/** Shared-lane daily free limit (Settings → Model). */
+export interface FreeLimitKind { used: number; limit: number; remaining: number }
+export interface FreeLimitStatus {
+  applies: boolean
+  unavailable?: boolean
+  day: string
+  resets_at: string
+  answers: FreeLimitKind
+  walks: FreeLimitKind
+}
+
+export async function fetchFreeLimit(): Promise<FreeLimitStatus | null> {
+  try {
+    const res = await fetch('/api/free-limit', { cache: 'no-store' })
+    if (!res.ok) return null
+    return (await res.json()) as FreeLimitStatus
+  } catch {
+    return null
+  }
+}
+
+/** One live free model from OpenRouter (never hardcoded client-side). */
+export interface OpenRouterFreeModel {
+  id: string
+  name: string
+  context_length: number
+  tools: boolean
+  image: boolean
+  recommended: boolean
+  why: string
+}
+
+export interface OpenRouterFreeList {
+  models: OpenRouterFreeModel[]
+  source: string
+  keys_url: string
+  base_url: string
+  error?: string
+}
+
+export async function fetchOpenRouterFreeModels(): Promise<OpenRouterFreeList> {
+  const res = await fetch('/api/openrouter/free-models', { cache: 'no-store' })
+  const body = (await res.json().catch(() => ({}))) as Partial<OpenRouterFreeList>
+  if (!res.ok) throw new Error(body.error || 'Could not reach OpenRouter just now.')
+  return {
+    models: body.models ?? [],
+    source: body.source ?? 'unavailable',
+    keys_url: body.keys_url ?? 'https://openrouter.ai/keys',
+    base_url: body.base_url ?? 'https://openrouter.ai/api/v1',
+    error: body.error,
+  }
+}
+
 export interface ChatRequest {
   question: string
   mode: 'quick' | 'auto' | 'deep'

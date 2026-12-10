@@ -1118,6 +1118,27 @@ def _silent_account_id(handler) -> str | None:
         return None
 
 
+def _free_limit_gate(handler, body, kind, byo_cfg, account_id=None):
+    """Shared-lane daily free limit (free_limit.py, Suyash 2026-12-10).
+
+    Returns the plain-words reached message when today's allowance
+    is used up, else None after counting this use. A student's own
+    model never counts. A web-evidence re-post is the SAME ask
+    continuing, never a second count. Fail-open inside free_limit.
+    """
+    if byo_cfg or body.get("web_evidence"):
+        return None
+    try:
+        import free_limit
+        account_id = account_id or _silent_account_id(handler)
+        result = free_limit.check_and_count(account_id, kind)
+        if result.get("allowed"):
+            return None
+        return free_limit.reached_message(kind, result)
+    except Exception:
+        return None
+
+
 # Hosted build, session lookup failed after the gate passed: the query-log
 # handlers answer 503 rather than serving the shared log.
 _TRACKER_UNAVAILABLE = object()
@@ -2159,6 +2180,14 @@ class Handler(BaseHTTPRequestHandler):
                 self._json(payload,
                            cache_control="public, max-age=300, s-maxage=300")
         # --- end TRACK PYQ-DRILL R3 delegation ---
+        elif u.path == "/api/free-limit":
+            # Settings -> Model: today's shared-lane free allowance.
+            import free_limit
+            self._json(free_limit.status(_silent_account_id(self)))
+        elif u.path == "/api/openrouter/free-models":
+            # Live free-model list (never hardcoded; short cache).
+            from . import openrouter_free
+            self._json(openrouter_free.fetch_free_models())
         elif u.path == "/api/studio/job":
             # Guru Studio job snapshot for leave-and-return polling.
             # 404 "unknown" means this instance never saw (or recycled
@@ -2815,6 +2844,18 @@ class Handler(BaseHTTPRequestHandler):
             cfg = {**cfg, "_byo": byo_cfg, "llm_base_url": byo_cfg["base_url"],
                    "llm_model": byo_cfg["model"], "llm_api_key": "<browser-only>"}
         cfg = _apply_effort(cfg, body)
+        if not byo_cfg:
+            # Daily free walks: peek only here — a cached walk or a
+            # reconnect join must still serve at the cap. The count
+            # happens in walk.py when a fresh generation truly starts.
+            try:
+                import free_limit
+                _fl_account = _silent_account_id(self)
+                cfg["_free_limit_account"] = _fl_account
+                cfg["_free_limit_exhausted"] = not free_limit.peek(
+                    _fl_account, "walks")
+            except Exception:
+                cfg["_free_limit_exhausted"] = False
         # Pre-stream validation, so the honest non-stream states keep
         # their status codes: a malformed request is a 400 and a server
         # with no teacher configured is a 501, exactly as before.
@@ -3270,6 +3311,13 @@ class Handler(BaseHTTPRequestHandler):
                             "answer": hit["answer"]},
                            headers={"X-Jeeguru-Cache": "hit"})
                 return
+        limit_msg = _free_limit_gate(self, body, "answers", byo_cfg,
+                                     account_id=walk_account)
+        if limit_msg:
+            self._json({"question": question, "answer": limit_msg,
+                        "passages": [], "diagrams": [], "pyq": [],
+                        "pyq_candidates": [], "free_limit_reached": True})
+            return
         res = answer_retrieval(question, cfg, body)
         pending_web = _pending_web_requests(res, body)
         if pending_web:
@@ -3447,6 +3495,12 @@ class Handler(BaseHTTPRequestHandler):
             send("delta", {"t": cache_hit["answer"]})
             # The cached ctx's pyq IS the chosen set (see answer_json).
             send("done", {"pyq_choice": list(ctx.get("pyq", []))})
+            return
+        limit_msg = _free_limit_gate(self, body, "answers", byo_cfg,
+                                     account_id=walk_account)
+        if limit_msg:
+            send("delta", {"t": limit_msg})
+            send("done", {"pyq_choice": [], "free_limit_reached": True})
             return
         try:
             res = answer_retrieval(question, cfg, body, on_progress=progress,

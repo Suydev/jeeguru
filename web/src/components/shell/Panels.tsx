@@ -58,6 +58,7 @@ import {
 } from '@/lib/animPerf'
 import { QuestionText } from '@/components/question/QuestionText'
 import { YourDataSection } from './YourDataSection'
+import { FreeLimitSection, OpenRouterFreeSection } from './ModelLimitSections'
 import { AttemptTimeline } from '@/components/drill/AttemptTimeline'
 import PyqDrillStatsSection from '@/components/drill/PyqDrillStatsSection'
 import MasteryMap from '@/components/drill/MasteryMap'
@@ -1845,6 +1846,8 @@ export function SettingsDialog({
           </TabsContent>
 
           <TabsContent value="model" className="space-y-5 pt-4">
+            <FreeLimitSection />
+            <OpenRouterFreeSection />
             <ByoModelSection />
             <ErrorLogSection />
           </TabsContent>
