@@ -1,0 +1,213 @@
+# CLAUDE.md — JEE Guru knowledge base for agents
+
+Last updated: 2026-12-10. Read this first; it should answer most
+"where/what/how" questions without reading the whole repo. Deeper pages:
+`docs/knowledge/`. No changing numbers live here — counts/sizes point to
+living files (see "Where living numbers live").
+
+## What JEE Guru is
+
+A personal study agent for JEE Main + Advanced (Physics, Chemistry,
+Maths): "Study from the notes, with the evidence on every answer."
+Teacher answers grounded in the notes corpus with citations; PYQ drills
+from a real question bank; Concept Sheets; QIS whiteboard walks (solution
+hand-written live, voice-led, "your turn" gates); Guru Studio artefacts
+the agent builds for the student. Owner: Suyash. Live:
+https://jeeguru.vercel.app (jeerag.vercel.app kept alongside; old name
+jeerag — internal leftovers named below are deliberate).
+
+## Architecture (browser-first)
+
+Maximum work in the student's browser, minimum on Vercel (free tiers):
+
+- **Browser** (`web/` React PWA): UI, agent harness + tools by default,
+  searchable index only on device, content fetched as needed and cached
+  (no bulk filling — never ship whole notes/bank to the browser).
+- **GitHub** (`Suydev/jeeguru`): code + study content. `master` = app +
+  notes PDFs (`notes/`, `papers/`) + bank (`pyq-bank/`). `data-site`
+  branch = GitHub Pages payload (figures `img/`, diagrams `dia/`, index
+  pieces `idx/`, `bank/`, `text/`, sheets) at
+  https://suydev.github.io/jeeguru/ — keep under the Pages size limit.
+- **Vercel** (thin): sign-in, model pass-through (key hidden), cloud sync
+  copy. Store nothing new on Vercel. Auto-deploy OFF (see Deploy).
+- **Supabase** (slim): auth, chats (full text, never summaries), Doubt
+  Deck, error logs. PYQ data never in Supabase. JEE Guru has its OWN
+  Supabase project — never mix with Isotope's.
+- **Student Drive sync** (direction): agent memory files + artefacts sync
+  browser↔student's Google Drive directly; server never touches them.
+  Export/import bundle in Settings shares the same format.
+- Model lane: shared free lane (OpenRouter Ember) or student's own key
+  (BYO, browser-only, per account). Lane parity: no feature difference.
+  Voice: Microsoft Edge Neerja only; clips fetched ahead, captions +
+  honest note if clips fail.
+
+## Module map
+
+Root Python (Vercel entry + cloud): `app.py` re-exports `vercel_app.py`
+(WSGI bridge); `ask.py` ask pipeline glue; `auth.py` + `supabase_auth.py`
+sign-in; `cloud_store.py` + `sync.py` cloud sync; `attempts.py` drill
+attempts; `runs.py` agent runs; `walk_cache.py`/`walk_records.py` walk
+persistence; `error_logs.py` error records; `envcompat.py` dual-reads
+`JEEGURU_*`/`JEERAG_*` env names; `install.py`/`uninstall.py` local setup.
+`api/tts.py` voice-clip function. `vercel.json`: build, `/diagrams/*`
+rewrite to jsDelivr, auto-deploy disabled.
+
+`jeeguru/` package (server brain): `webapp.py` HTTP API + SSE;
+`agent_teacher.py` + `agent_prompt.md` + `tools.py` agent teacher;
+`guardrail.py` pre-retrieval refusals; `index.py` notes indexer;
+`retrieve.py`/`advanced_retrieve.py`/`contextual_retrieval.py`/
+`semantic.py`/`rerank.py` retrieval; `concept_sheet.py` sheets,
+`concept_card.py`/`concept_card_store.py` cards, `formulas.py`;
+`pyq_bank.py`/`pyq_drill.py`/`pyq_sources.py` bank + drills,
+`daily_challenge.py`; `walk.py` walk generation; `compaction.py` +
+`COMPACT.md` context compaction; `chat_export.py`; `browser_export.py`
+browser-data exporter; `websearch.py` provider-pluggable search;
+`speech.py`/`caption.py` voice text; `vision.py` photo questions;
+`data_quality.py` ingest lints; `review.py`/`tracker.py` study tracking;
+`eval.py`; `config.py`; `cli.py`; `mcp_server.py` MCP tools for external
+agents; `__init__.py`. Data sidecars: `derived_unique.json` (unique PYQ
+set), `extra_chapters.json` (dual chapter membership),
+`concept_topics.json`/`concept_links.json`/`concept_notes.json`.
+`jeeguru/static/` is the legacy zero-build UI (vendored KaTeX/marked) —
+the React app in `web/` is the product surface.
+
+`web/src/` (React PWA): `App.tsx`, `AuthenticatedApp.tsx`, `index.css`.
+Components by area: `shell` (sidebar, composer, panels, sources, page
+viewer), `drill`, `deck` (Doubt Deck), `daily`, `missed`, `notebook`,
+`qis` (walk player mount), `solution` (interactive walk UI), `studio`
+(Guru Studio), `question`, `account`, `voice`, `ui` (themed library
+primitives), `liquid-glass` + `liquid-glass-jeeguru` (vendored Apple
+Liquid Glass kit — theme hard, never default-theme).
+`web/src/lib/` key files: `api.ts`/`auth.ts`/`cloudBridge.ts`/
+`cloudSync.ts` server + sync; `browserData.ts` GitHub data fetching;
+`chatStore.ts`/`useChatStore.ts`/`chatBrief.ts`/`pinnedChats.ts` chats;
+`answerPipeline.ts`/`AnswerMarkdown.tsx`/`math.tsx`/`texRepair.ts`
+rendering; `agentStages.ts`/`exchange.ts` streaming stages;
+`conceptSheetStore.ts`/`conceptCardStore.ts`/`conceptCardApi.ts` sheets;
+`deckStore.ts`/`deckTypes.ts`/`deckViews.ts` deck;
+`notebookStore.ts`/`notebookTypes.ts`/`notebookViews.ts`/
+`notebookMeta.ts`/`notebookPrefs.ts` notebook;
+`pyqDrillState.ts`/`pyqScorer.ts`/`pyqAttemptStore.ts`/
+`pyqAttemptSync.ts`/`drillStats.ts`/`masteryMap.ts`/`attemptTimeline.ts`
+drills; `dailyChallenge.ts`/`dailyChallengeEngine.ts`;
+`missedConcepts.ts`/`missedCardStates.ts`; `studioStore.ts` Studio
+artefacts; `walkApi.ts`/`walkVoice.ts`/`walkRecord.ts` walks;
+`figures/` figure kit (see knowledge page); `webSearch.ts` browser web
+search; `tts.ts`; `imageAttach.ts`; `storageMigration.ts` jeerag→jeeguru
+storage copy-migration; `appUpdate.ts` silent auto-update;
+`animPerf.ts` adaptive animation; `wallpaper.ts`; `themeSweep.ts`;
+`bankTextNormalise.ts`; `sheetText.ts`/`sourceText.ts`;
+`moreLikeThis.ts`; `errorLog.ts`/`appErrorCapture.ts`/
+`appErrorBoundary.ts`; `routeGuard.ts`; `lazyWithReload.ts`;
+`statusBrief.ts`; `diagramViewer.tsx`; `utils.ts`.
+
+Data + docs: `pyq-bank/papers/` per-paper JSON = bank truth,
+`pyq-bank/meta.json`, `topic_taxonomy.json`, `topic_tags.json`,
+`bank/marking.json`; `data/index.db` built search index,
+`data/diagrams/` sheet diagrams; `notes/` + `papers/` PDFs on master;
+`migrations/` versioned DB schema (ledger `_jeerag_migrations` kept by
+design); `contracts/` payload contracts + examples; `tests/` checks
+(run relevant ones; spec change → update test to assert NEW behaviour);
+`scripts/publish_browser_data.py` data-site publisher,
+`scripts/export_jeeguru_cloud_backup.py`,
+`scripts/rebuild_jeeguru_cloud_db.py`; `docs/SETUP.md` setup-as-code +
+deploy + rename sequence, `docs/NOTES-FLOW.md`, `docs/ARCHITECTURE.md`,
+`docs/OPERATIONS.md`, `docs/REBUILD-DATABASE.md`, `docs/TOOLS.md`,
+`docs/IDEAS.md`;
+`.github/workflows/index.yml` notes→index→publish automation,
+`.github/workflows/ci.yml`.
+
+## Data shapes (essentials)
+
+- **Bank question**: id, exam/session/date, subject/chapter/topic tags,
+  stem + options + answer + solution (LaTeX), figure refs, marks.
+  Per-paper JSON is truth; served set derives from it. Unique set =
+  `derived_unique.json` (deduplicated; reasons saved, never deleted).
+  Dual membership via `extra_chapters.json`; attempts keyed by question
+  id, counted in every chapter it belongs to.
+- **Concept Sheet**: chapter → topics, each with core points, formulas,
+  patterns, 2–4 Remember traps, honest linked PYQs (unlinked named),
+  figures cut from note pages (never redrawn, never guessed captions).
+- **Walk (QIS)**: steps with handwriting lines, live-drawn figures,
+  voice clips, gates (options typeset like the board), detours that
+  return to the exact line. Generation completes server-side + caches;
+  stream heartbeats; cancel/re-press continues; drops auto-reconnect.
+- **Studio artefact**: id, kind, title, student's prompt verbatim, real
+  bank qids + honest pool count (never invented questions), createdAt.
+  Kinds grow (sets, sheets, PDFs, tests, QIS lecture series…).
+- **Agent memory files**: per-student .md folder (memory.md, soul.md,
+  user.md, study.md, agents.md, agent may add more): weaknesses,
+  patterns, last-chat pointers. No changing numbers inside — pointers
+  with last-updated; prune false/dead facts. Visible + editable by the
+  student; private sync only (Drive/device), never a public repo.
+
+## Teacher tools
+
+Agent teacher decides, never dead-ends ("no notes" is a detour).
+Tools (`jeeguru/tools.py`): `search_notes`, `search_pyqs`,
+`search_pyq_bank`, `find_similar_pyqs`, `make_practice_set`,
+`make_twin` (only on genuine bank emptiness), `build_paper`,
+`open_page`, `open_page_image`; plus browser web search chosen by the
+agent, Read Concept Sheet, past-chat search. Generation leads,
+retrieval supports; answers cite evidence; mechanism invisible (no
+tool/model words, no raw ids in prose).
+
+## Rules that bind every change
+
+- **Student screens: simple words only.** Plain errors + Try again.
+  Slow internet = one gentle toast. No mechanism text.
+- **Guardrail**: undress/sexualise-person requests refused instantly,
+  plainly, before retrieval, both lanes. Syllabus anatomy passes.
+- **Strip rule**: notes author's name + YouTube links removed from every
+  student-visible surface; search itself untouched.
+- **Student data**: own account only, enforced in data layer; actions
+  visible + reversible; agent adds, never silently deletes/overwrites.
+  BYO keys + Premium wallpaper stay on device.
+- **Honesty**: real questions only, honest counts, unlinked/gaps named;
+  watermarked figures replaced from official papers, never stripped.
+- **Design**: Quizrr concept-card presentation; Apple Liquid Glass kit
+  (shipped-iOS look, neutral tint, flat frosted blur banned); Charles
+  colour/type discipline; phone-first, touch targets ≥44px, no sideways
+  scroll; all visuals literal live pen drawing, no pop-in; organic
+  structures drawn real, never name/formula boxes; voice↔writing sync.
+- **Quality**: premium standard; optimisation never means cuts; cost =
+  free-tier headroom, reported beside quality proof; zero-doubt testing
+  (hand-tested, seen working, "should" banned from done claims);
+  verify as a user end-to-end before calling anything live.
+- **Depth rule**: every Concept Sheet topic depth-checked against its
+  own pages (mechanisms, contrasts, conditions, traps) — depth
+  evidence, not counts alone.
+
+## Push / deploy discipline
+
+- Pushes via the PAT helper only (repo `Suydev/jeeguru`, Contents +
+  Workflows — workflow files land this way). Re-read master + blob-diff
+  before landing; verify landed blobs. One push per large chunk.
+- **Auto-deploy OFF. Manual deploy only, significant chunks, Suyash's
+  word.** Present landed-vs-live plainly; never lobby. Store nothing
+  new on Vercel; old deployments auto-delete (retention).
+- Env names dual-read (`JEEGURU_*` preferred, `JEERAG_*` shim) until
+  dashboard rename completes. Secrets never in repo/chat/logs.
+
+## Where living numbers live (check last-updated before quoting)
+
+Bank size/audit → `pyq-bank/meta.json` + audit reports; unique count →
+`jeeguru/derived_unique.json`; sheet depth/traps → sheet payloads +
+scoreboard reports; data-site size → branch tree; quotas → provider
+dashboards. This KB intentionally carries none of them.
+
+## Yearly update pipeline
+
+New Main (Jan, Apr) + Advanced (May) papers each year: ingest official
+papers → audit vs official PDFs → topic tags → unique refine → clean
+figures (official first) → publish data-site → update exam-date config
+(99 Percentile Challenge tracks Main/Advanced dates; label expected
+dates honestly). Notes flow is automatic (`docs/NOTES-FLOW.md`): new
+PDF on master → index workflow → app. OCR: local Tesseract for typed
+notes; figures cut from pages, indexed with chapter/page ties.
+
+## Freshness
+
+`scripts/check_knowledge_base.py` verifies every path named here and in
+`docs/knowledge/` exists, and flags new top-level modules the KB does
+not mention. Run it in CI/publish; fix prose only when it flags.

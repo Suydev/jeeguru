@@ -1,0 +1,30 @@
+# Walk player (QIS) — knowledge page
+
+Last updated: 2026-12-10. Parent: `CLAUDE.md`.
+
+The walk is the Interactive Solution: the solution hand-written on a
+digital whiteboard as it goes — board never clears, voice (Neerja)
+leads the pen, "your turn" gates pause for the student, stuck detours
+return to the exact line. No notes/transcript artefact inside the walk.
+
+- Generation: `jeeguru/walk.py` builds steps/gates/detours/diagrams;
+  result caches (`walk_cache.py`, records in `walk_records.py`).
+  Generation completes server-side even if the student leaves.
+- Streaming: heartbeat lines keep the stream alive while the model
+  writes; client auto-reconnects on drops; cancel + re-press joins the
+  running build or serves cache — never restarts, never "unavailable"
+  while the server works. Plain-words errors + Try again.
+- Player: `web/src/components/qis/` mounts the player;
+  `web/src/components/solution/` holds walk UI, gates, detours;
+  `web/src/lib/walkApi.ts`, `walkVoice.ts`, `walkRecord.ts` wire API,
+  voice clips, progress. Voice clips fetched ahead and cached on
+  device; clip failure degrades to captions, never kills the walk.
+- Quality bars: gate options typeset maths like the board; proper
+  headings (no telegraphic labels); formulas checked before serving;
+  detours in short bullet lines + real diagrams, never walls of text;
+  concepts never empty/mirrored; rolling/incline walks must carry a
+  drawn figure; citations stripped from narration; voice↔writing sync
+  (offset beyond ~0.3s/line is a defect).
+- Studio QIS artefacts (lecture series) reuse this player and must
+  self-check: screenshot the rendered board, inspect figures, fix,
+  re-render, then deliver.
