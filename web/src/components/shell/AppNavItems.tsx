@@ -11,6 +11,7 @@ import {
   Pin,
   Plus,
   Search,
+  GalleryVertical,
   Settings,
   Sparkles,
 } from 'lucide-react'
@@ -46,6 +47,7 @@ export interface AppNavProps {
   notebookCount?: number
   onOpenStats: () => void
   onOpenStudio?: () => void
+  onOpenScroll?: () => void
   onOpenSettings: () => void
   /**
    * Additive chats region (Suyash, 2026-12-10): the student's own chats,
@@ -73,6 +75,7 @@ export type AppNavKey =
   | 'notebook'
   | 'stats'
   | 'studio'
+  | 'scroll'
   | 'settings'
 
 type ThemeValue = 'dark' | 'light' | 'scenery'
@@ -165,6 +168,7 @@ export function AppNavItems({
   notebookCount,
   onOpenStats,
   onOpenStudio,
+  onOpenScroll,
   onOpenSettings,
   chats,
   pinnedIds,
@@ -222,6 +226,9 @@ export function AppNavItems({
     ...(onOpenStudio
       ? [{ key: 'studio' as const, label: 'Guru Studio', icon: Sparkles, action: onOpenStudio }]
       : []),
+    ...(onOpenScroll
+      ? [{ key: 'scroll' as const, label: 'Scroll', icon: GalleryVertical, action: onOpenScroll }]
+      : []),
   ]
 
   // Muse-app grouping (Suyash, 2026-12-10): named sections instead of
@@ -229,7 +236,7 @@ export function AppNavItems({
   // label carries the hierarchy the flat list lacked.
   const byKey = (k: AppNavKey) => rows.find((r) => r.key === k)
   const sections: { label: string; rows: NavRow[] }[] = [
-    { label: 'Study', rows: ['pyq', 'daily', 'concepts', 'missed', 'deck'] },
+    { label: 'Study', rows: ['scroll', 'pyq', 'daily', 'concepts', 'missed', 'deck'] },
     { label: 'Create', rows: ['studio'] },
     { label: 'Library', rows: ['notebook', 'past', 'stats'] },
   ].map((sec) => ({

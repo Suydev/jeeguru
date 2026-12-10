@@ -85,6 +85,11 @@ const PanelsMount = lazyWithReload(async () => {
   return { default: m.default }
 })
 
+const ScrollFeed = lazyWithReload(async () => {
+  const m = await import('@/components/scroll/ScrollFeed')
+  return { default: m.ScrollFeed }
+})
+
 const AppNavDrawer = lazyWithReload(async () => {
   const m = await import('@/components/shell/AppNavDrawer')
   return { default: m.default }
@@ -254,6 +259,7 @@ function Shell() {
     useState<MoreLikeThisQueue | null>(null)
   const [statsOpen, setStatsOpen] = useState(false)
   const [studioOpen, setStudioOpen] = useState(false)
+  const [scrollOpen, setScrollOpen] = useState(false)
   const [deckOpen, setDeckOpen] = useState(false)
   const [notebookOpen, setNotebookOpen] = useState(false)
   const [missedOpen, setMissedOpen] = useState(false)
@@ -318,6 +324,7 @@ function Shell() {
   }
   const openStats = opener(setStatsOpen)
   const openStudio = opener(setStudioOpen)
+  const openScroll = () => setScrollOpen(true)
   const openDeck = opener(setDeckOpen)
   const openNotebook = opener(setNotebookOpen)
   const openMissed = opener(setMissedOpen)
@@ -1499,8 +1506,10 @@ function Shell() {
                 ? 'notebook'
                 : missedOpen
                   ? 'missed'
-                : studioOpen
-                  ? 'studio'
+                : scrollOpen
+                  ? 'scroll'
+                  : studioOpen
+                    ? 'studio'
                   : statsOpen
                     ? 'stats'
                   : settingsOpen
@@ -1520,6 +1529,7 @@ function Shell() {
     notebookCount: notebookCount || undefined,
     onOpenStats: openStats,
     onOpenStudio: openStudio,
+    onOpenScroll: openScroll,
     onOpenSettings: openSettings,
     chats: store.chats,
     pinnedIds,
@@ -1735,6 +1745,12 @@ function Shell() {
         />
       </div>
       </div>
+
+      {scrollOpen && (
+        <Suspense fallback={null}>
+          <ScrollFeed open={scrollOpen} onClose={() => setScrollOpen(false)} />
+        </Suspense>
+      )}
 
       {navMounted && (
         <Suspense fallback={null}>
