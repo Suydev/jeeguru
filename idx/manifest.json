@@ -1,8 +1,8 @@
 {
  "format": "jeeguru-browser-data-v2",
- "generation": "g-3f2ceef2fd8f",
- "builtFromCommit": "d89700c70623131d898f19d553d766d657c945d4",
- "sourceIndexSha256": "3f2ceef2fd8f00701b395d2b704e4563727f6b03b59a5f0a5f58ed8a9045800e",
+ "generation": "g-39962136dbb1",
+ "builtFromCommit": "c6be40b267d5d206e67897569ff72dba0f01fe28",
+ "sourceIndexSha256": "39962136dbb13d8504bee374f73247dfe513b78dedf61699435e787a30e6cdad",
  "fileIds": {
   "1 PRE CALCULUS BASIC MATHS NOTES T25J1-min.pdf": "1-pre-calculus-basic-maths-notes-t25j1-min-pdf",
   "10 CONSTRAINT RELATIONS AND SPRINGS T25J1-min.pdf": "10-constraint-relations-and-springs-t25j1-min-pdf",
@@ -148,14 +148,14 @@
  "pieces": [
   {
    "id": "notes-index",
-   "url": "idx/g-3f2ceef2fd8f/notes.db",
-   "sha256": "07dd187af8bbb742b0888e4a6212b72828f5461107491a5ea2e4376f4982f353",
+   "url": "idx/g-39962136dbb1/notes.db",
+   "sha256": "2b306793d511e1d89abef93b89850df76cc0035f8ae984c0a992294dc857edc1",
    "bytes": 18677760,
    "covers": "notes search index: chunks FTS (verbatim), diagrams, meaning model+vectors, files, cards"
   },
   {
    "id": "bank-index",
-   "url": "idx/g-3f2ceef2fd8f/bank.db",
+   "url": "idx/g-39962136dbb1/bank.db",
    "sha256": "61d8bcf4042109d5e0d380547cfbd76dab9d0d0ecbd6aa44276f02ee66d195c9",
    "bytes": 25280512,
    "covers": "bank search index: questions FTS, slim question metadata, papers, topic assignments, unique labels"
@@ -163,7 +163,7 @@
   {
    "id": "catalog",
    "url": "idx/catalog.json",
-   "sha256": "264dea968aa47442534cc1debe37ae90936c1c55d163cdba9fdd821deba461e1",
+   "sha256": "36700d2bb2d557735742604d8a27fde479cea405bf4dea621b4a1c5a8b777566",
    "bytes": 1043885,
    "covers": "files + sheets catalogue and drill meta (first paint)"
   },
@@ -1848,793 +1848,800 @@
    "covers": "full question records: physics/work-power-and-energy (204)"
   },
   {
+   "id": "bank-meta",
+   "url": "idx/g-39962136dbb1/bank-meta.json.gz",
+   "sha256": "26246a380fe94a8fd6eeb1bb1d5773392d4be091fcf192f5cf44fda3b51f0be8",
+   "bytes": 1234577,
+   "covers": "slim drill metadata for every question (filter/count/queue map)"
+  },
+  {
    "id": "sheet:1 PRE CALCULUS BASIC MATHS NOTES T25J1-min.pdf",
-   "url": "sheets/physics/physics-pre-calculus-basic-maths.e6c4e612.json.gz",
-   "sha256": "e6c4e6129ef6357c72212168908685480980b24a9fbedb5e2be685d6e3f00c2e",
-   "bytes": 2965,
+   "url": "sheets/physics/physics-pre-calculus-basic-maths.02e9f51f.json.gz",
+   "sha256": "02e9f51f5dc0e3228f5a5bf49f111cfbf300b35fc8b86f95150606f11d1bbdc6",
+   "bytes": 9777,
    "covers": "concept sheet: 1 PRE CALCULUS BASIC MATHS NOTES T25J1-min.pdf"
   },
   {
    "id": "sheet:10 CONSTRAINT RELATIONS AND SPRINGS T25J1-min.pdf",
-   "url": "sheets/physics/physics-constraint-relations-and-springs.f4d17df6.json.gz",
-   "sha256": "f4d17df6a753c3fdf917d4a5eaa8630e7e7db2e08cf79244510f5ae31622c7b7",
-   "bytes": 3359,
+   "url": "sheets/physics/physics-constraint-relations-and-springs.e53df14b.json.gz",
+   "sha256": "e53df14ba0131b32c41fda7c691532dc087a3aa59ed395a11fa0ba5162858804",
+   "bytes": 9771,
    "covers": "concept sheet: 10 CONSTRAINT RELATIONS AND SPRINGS T25J1-min.pdf"
   },
   {
    "id": "sheet:100 CHEMISTRY ISOMERISM NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-isomerism.ecb25b1f.json.gz",
-   "sha256": "ecb25b1f897403da0c28f14a54f7fcc57a768710ac8ff47cc0a511452d7cea90",
-   "bytes": 5353,
+   "url": "sheets/chemistry/chemistry-isomerism.4742b487.json.gz",
+   "sha256": "4742b487d68a5d0379d5c42022c63c91155f631d8a22daf9778b827250b55961",
+   "bytes": 50581,
    "covers": "concept sheet: 100 CHEMISTRY ISOMERISM NOTES BEST1-min.pdf"
   },
   {
    "id": "sheet:101 CHEMISTRY METALLURGY NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-metallurgy.b15f0d32.json.gz",
-   "sha256": "b15f0d3227bd5d9dcd99eb02cc576c749131431afff6eb454fd1afdfa8bde53e",
-   "bytes": 5217,
+   "url": "sheets/chemistry/chemistry-metallurgy.731d7545.json.gz",
+   "sha256": "731d7545be60722afe6b948485fa93da31d567380705bab3ecaa2478c9b0e809",
+   "bytes": 45605,
    "covers": "concept sheet: 101 CHEMISTRY METALLURGY NOTES BEST1-min.pdf"
   },
   {
    "id": "sheet:102 CHEMISTRY NOMENCLATURE OF ORGANIC COMPOUNDS NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-nomenclature-of-organic-compounds.c165ee14.json.gz",
-   "sha256": "c165ee14fe60684aefa7e9d06c695aee4f38ac6007dc3996e705f2f8390e9f71",
-   "bytes": 4733,
+   "url": "sheets/chemistry/chemistry-nomenclature-of-organic-compounds.27b9cef5.json.gz",
+   "sha256": "27b9cef568bcfbf6a0f7bc94e1907a4384aed0b658e64c69d297cd7f82f36f63",
+   "bytes": 35960,
    "covers": "concept sheet: 102 CHEMISTRY NOMENCLATURE OF ORGANIC COMPOUNDS NOTES BEST1-min.pdf"
   },
   {
    "id": "sheet:103 CHEMISTRY P BLOCK ELEMENTS NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-p-block-elements.174497ac.json.gz",
-   "sha256": "174497ac6c90ab35997ff37ac98f46c6a3cd86c5a30610393a87d8828753ce51",
-   "bytes": 6041,
+   "url": "sheets/chemistry/chemistry-p-block-elements.8664b149.json.gz",
+   "sha256": "8664b1497632f40d66c1c3f72cdd1df9ad7eea7437344d097103d32d5c0672d7",
+   "bytes": 68644,
    "covers": "concept sheet: 103 CHEMISTRY P BLOCK ELEMENTS NOTES BEST1-min.pdf"
   },
   {
    "id": "sheet:104 CHEMISTRY PERIODIC TABLE NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-periodic-table.a42be0a9.json.gz",
-   "sha256": "a42be0a911625f49b67cc25ade2aa33e3a7458d2588a55488b3de3fb0545320c",
-   "bytes": 6211,
+   "url": "sheets/chemistry/chemistry-periodic-table.a26bb9f6.json.gz",
+   "sha256": "a26bb9f639092bb00a1b35d633bf87ce0870720f17c774fe5f837b7a11f0bedc",
+   "bytes": 45259,
    "covers": "concept sheet: 104 CHEMISTRY PERIODIC TABLE NOTES BEST1-min.pdf"
   },
   {
    "id": "sheet:105 CHEMISTRY PHENOLS NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-phenols.89aaf66e.json.gz",
-   "sha256": "89aaf66e57259e7e581975209e9196b6b1512bd55eed35210871cf0e2c41875f",
-   "bytes": 5053,
+   "url": "sheets/chemistry/chemistry-phenols.85e476b7.json.gz",
+   "sha256": "85e476b7598a91dbcf62fe9422d565b6765bfda23e21d9ea20af0f3763065aaa",
+   "bytes": 26725,
    "covers": "concept sheet: 105 CHEMISTRY PHENOLS NOTES BEST1-min.pdf"
   },
   {
    "id": "sheet:106 CHEMISTRY POLYMERS NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-polymers.b487494a.json.gz",
-   "sha256": "b487494acef153f7b3e59bb90e0341064adce183164ef8983c3b2029691939bc",
-   "bytes": 5131,
+   "url": "sheets/chemistry/chemistry-polymers.d98d81ef.json.gz",
+   "sha256": "d98d81ef17c786f70eca7b596caf7de7767a6f0e95fe7bf0435318bc0a74e817",
+   "bytes": 30747,
    "covers": "concept sheet: 106 CHEMISTRY POLYMERS NOTES BEST1-min.pdf"
   },
   {
    "id": "sheet:107 CHEMISTRY PRACTICAL ORGANIC CHEMISTRY NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-practical-organic-chemistry.66776cd0.json.gz",
-   "sha256": "66776cd0fe1a519cb695847b4ce775343adb5cfad376e45ba1eeab17f4910c73",
-   "bytes": 4963,
+   "url": "sheets/chemistry/chemistry-practical-organic-chemistry.451169c9.json.gz",
+   "sha256": "451169c937014b2b315fe7acdae86221d17823fe803f3bd0465e3ab798b7cd92",
+   "bytes": 38457,
    "covers": "concept sheet: 107 CHEMISTRY PRACTICAL ORGANIC CHEMISTRY NOTES BEST1-min.pdf"
   },
   {
    "id": "sheet:108 CHEMISTRY QUALITATIVE ANALYSIS NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-qualitative-analysis.1f01520b.json.gz",
-   "sha256": "1f01520bc952bb14844b7370c084a2f8ec2c25e6ebba943dcbfdfe036ad102a6",
-   "bytes": 5221,
+   "url": "sheets/chemistry/chemistry-qualitative-analysis.6bb0d1be.json.gz",
+   "sha256": "6bb0d1be9e7c5e2f83f4e0c08776303a774c07e43c7b2fdd9acc20159ebd7a0a",
+   "bytes": 43618,
    "covers": "concept sheet: 108 CHEMISTRY QUALITATIVE ANALYSIS NOTES BEST1-min.pdf"
   },
   {
    "id": "sheet:109 CHEMISTRY REDOX REACTIONS NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-redox-reactions.32bce2f2.json.gz",
-   "sha256": "32bce2f23a13a31a920ed2735444324dfec5a5e775610231ff72ef54561e9062",
-   "bytes": 5075,
+   "url": "sheets/chemistry/chemistry-redox-reactions.b5970e41.json.gz",
+   "sha256": "b5970e4155aa237268027da195f86bd1ca0fa3f400b98c51d72b91fd4fc8164a",
+   "bytes": 35390,
    "covers": "concept sheet: 109 CHEMISTRY REDOX REACTIONS NOTES BEST1-min.pdf"
   },
   {
    "id": "sheet:11 FRICTION NOTES T25J1-min.pdf",
-   "url": "sheets/physics/physics-friction.3dade802.json.gz",
-   "sha256": "3dade802fc87609b5d1b7092eab487e0832d8a6aebec3e782eecb189b3a55a98",
-   "bytes": 3101,
+   "url": "sheets/physics/physics-friction.62c07fb7.json.gz",
+   "sha256": "62c07fb71e9432dc5cfe3a1d5620bfb831fee71d2cc71e93369777043d310479",
+   "bytes": 10103,
    "covers": "concept sheet: 11 FRICTION NOTES T25J1-min.pdf"
   },
   {
    "id": "sheet:110 CHEMISTRY S BLOCK ELEMENTS NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-s-block-elements.3248eb53.json.gz",
-   "sha256": "3248eb539ac4a9eccc2acf1c93b827197b25319ba197f9aa5b8954c43059bba3",
-   "bytes": 5373,
+   "url": "sheets/chemistry/chemistry-s-block-elements.afc27a00.json.gz",
+   "sha256": "afc27a00db7c319d617593f8b2d088ac17f8b54d00eed9489dd17cf76ad7afe8",
+   "bytes": 41175,
    "covers": "concept sheet: 110 CHEMISTRY S BLOCK ELEMENTS NOTES BEST1-min.pdf"
   },
   {
    "id": "sheet:111 CHEMISTRY SOLID STATE NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-solid-state.35513ca0.json.gz",
-   "sha256": "35513ca03ad69c3e43f3d3622f9324d23c1c518436fc9ff1073c4d1dae51f14c",
-   "bytes": 5010,
+   "url": "sheets/chemistry/chemistry-solid-state.f883f61c.json.gz",
+   "sha256": "f883f61ca8d6b5c46d3ad328a589e2d5bd96c3725e34d4cdb1a18192fae16451",
+   "bytes": 31549,
    "covers": "concept sheet: 111 CHEMISTRY SOLID STATE NOTES BEST1-min.pdf"
   },
   {
    "id": "sheet:112 CHEMISTRY SOLUTIONS AND COLLIGATIVE PROPERTIES NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-solutions-and-colligative-properties.0447045a.json.gz",
-   "sha256": "0447045aed99ed87b2f02afc48902fc3aea0bcbecde58beef69bbad00a3791f3",
-   "bytes": 5413,
+   "url": "sheets/chemistry/chemistry-solutions-and-colligative-properties.30986c2e.json.gz",
+   "sha256": "30986c2e6babc7c3d61d731413a1e312c224b2fc6e3c540c47bc0394ef1b8ce4",
+   "bytes": 41691,
    "covers": "concept sheet: 112 CHEMISTRY SOLUTIONS AND COLLIGATIVE PROPERTIES NOTES BEST1-min.pdf"
   },
   {
    "id": "sheet:113 CHEMISTRY SURFACE CHEMISTRY NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-surface-chemistry.63911362.json.gz",
-   "sha256": "63911362373d193bcc30df403b94bc941f53bafb7c9271a57e500f2c9f02fdaa",
-   "bytes": 4795,
+   "url": "sheets/chemistry/chemistry-surface-chemistry.3b591ddd.json.gz",
+   "sha256": "3b591ddda0835ab664e071176588d0afe61bde2054154090779fbcb080a4fbc8",
+   "bytes": 27931,
    "covers": "concept sheet: 113 CHEMISTRY SURFACE CHEMISTRY NOTES BEST1-min.pdf"
   },
   {
    "id": "sheet:114 CHEMISTRY THERMODYNAMICS NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-thermodynamics.84df71b1.json.gz",
-   "sha256": "84df71b16cfb84fa0a826b18e8fc16a8eacb606092c3dace1ac6b4f28d6d0520",
-   "bytes": 5023,
+   "url": "sheets/chemistry/chemistry-thermodynamics.cf0a1f5a.json.gz",
+   "sha256": "cf0a1f5a365f37f5e970ec620e5ca9026058e3749011a7bec854490b819c723f",
+   "bytes": 40927,
    "covers": "concept sheet: 114 CHEMISTRY THERMODYNAMICS NOTES BEST1-min.pdf"
   },
   {
    "id": "sheet:12 CIRCULAR MOTION NOTES T25J1-min.pdf",
-   "url": "sheets/physics/physics-circular-motion.dc5363ce.json.gz",
-   "sha256": "dc5363ce4dda425afdd3fd83473cf698f9994a08be2b488ee04a158cf0b7c749",
-   "bytes": 3157,
+   "url": "sheets/physics/physics-circular-motion.2fe77114.json.gz",
+   "sha256": "2fe77114a6bd4beab3a443345b86cc194651995d315ce58cd55c2b4709e33513",
+   "bytes": 10473,
    "covers": "concept sheet: 12 CIRCULAR MOTION NOTES T25J1-min.pdf"
   },
   {
    "id": "sheet:13 WORK POWER AND ENERGY T25J1-min.pdf",
-   "url": "sheets/physics/physics-work-power-and-energy.5617598b.json.gz",
-   "sha256": "5617598bfd2cc6d818cb2241db3ced9e1b89b1e6171895b71ad574da130e5c85",
-   "bytes": 3552,
+   "url": "sheets/physics/physics-work-power-and-energy.0968fa05.json.gz",
+   "sha256": "0968fa0588332b3bb767b765171b0a41adbf5e19da9a5bebd2cb78ceb97f9b58",
+   "bytes": 13407,
    "covers": "concept sheet: 13 WORK POWER AND ENERGY T25J1-min.pdf"
   },
   {
    "id": "sheet:14_EQUILIBRIUM_STABILITY_VERTICAL_CIRCLE_AND_VIRTUAL_WORK_T25J1-min.pdf",
-   "url": "sheets/physics/physics-equilibrium-stability-vertical-circle-and-virtual-work.61683ba2.json.gz",
-   "sha256": "61683ba2dc0326a6e495269f214a4b6a6ef96200e451e2029432244423d08d9c",
-   "bytes": 3974,
+   "url": "sheets/physics/physics-equilibrium-stability-vertical-circle-and-virtual-work.3a152e23.json.gz",
+   "sha256": "3a152e23d7c1c3aa18d855e811cd288e1d2df89d824444f0bf48ab141dc4ae25",
+   "bytes": 11944,
    "covers": "concept sheet: 14_EQUILIBRIUM_STABILITY_VERTICAL_CIRCLE_AND_VIRTUAL_WORK_T25J1-min.pdf"
   },
   {
    "id": "sheet:15 CENTRE OF MASS AND MOMENTUM NOTES T25J1-min.pdf",
-   "url": "sheets/physics/physics-centre-of-mass-and-momentum.769978a1.json.gz",
-   "sha256": "769978a1de39a71c332761ed4559cf35ab954ccdfee74e482aaac1bd406b3a4c",
-   "bytes": 3053,
+   "url": "sheets/physics/physics-centre-of-mass-and-momentum.83895c7a.json.gz",
+   "sha256": "83895c7a8f4dd240f6becfc85d7bfefa9ba76e0a66d1d41b1b78328a0d715a7b",
+   "bytes": 8949,
    "covers": "concept sheet: 15 CENTRE OF MASS AND MOMENTUM NOTES T25J1-min.pdf"
   },
   {
    "id": "sheet:16 IMPULSE AND COLLISIONS T25J1-min.pdf",
-   "url": "sheets/physics/physics-impulse-and-collisions.fa47b225.json.gz",
-   "sha256": "fa47b225ad367a9d8f0f5a6a04c12b1415fbf8a2ee6dacc0df5faa7d191410be",
-   "bytes": 3154,
+   "url": "sheets/physics/physics-impulse-and-collisions.1cbe85f8.json.gz",
+   "sha256": "1cbe85f8c7aca0f4ecbcbbc3ac5c76ab2c56c8ea5b53dbf4f9728f933d76a600",
+   "bytes": 7282,
    "covers": "concept sheet: 16 IMPULSE AND COLLISIONS T25J1-min.pdf"
   },
   {
    "id": "sheet:17 VARIABLE MASS SYSTEMS T25J1-min.pdf",
-   "url": "sheets/physics/physics-variable-mass-systems.97df6122.json.gz",
-   "sha256": "97df6122a7ee2fdb66a27d7244f06724b6190b1d6a124819ea42630ff9f462bb",
-   "bytes": 3164,
+   "url": "sheets/physics/physics-variable-mass-systems.5119e5a2.json.gz",
+   "sha256": "5119e5a2dd1426e318790677e9edf5aa2f528eedcd60873db87a8fbd389a2739",
+   "bytes": 7254,
    "covers": "concept sheet: 17 VARIABLE MASS SYSTEMS T25J1-min.pdf"
   },
   {
    "id": "sheet:18 ROTATIONAL STATICS T25J1-min.pdf",
-   "url": "sheets/physics/physics-rotational-statics.da3c20a6.json.gz",
-   "sha256": "da3c20a619731c6f70468a4db488b5b5d9aef188528f15bfbab6e5b01f97e3f7",
-   "bytes": 2956,
+   "url": "sheets/physics/physics-rotational-statics.611718f2.json.gz",
+   "sha256": "611718f27516d06bd0ae033ccd24f3f829875925d5f8067c6bdf4c32f28d2538",
+   "bytes": 10575,
    "covers": "concept sheet: 18 ROTATIONAL STATICS T25J1-min.pdf"
   },
   {
    "id": "sheet:19 FIXED AXIS ROTATION AND MOMENT OF INERTIA T25J1-min.pdf",
-   "url": "sheets/physics/physics-fixed-axis-rotation-and-moment-of-inertia.bbfe0d20.json.gz",
-   "sha256": "bbfe0d205c64c828e4dd47e87635ebe033fb1bb2136e812725bfbe1bd69b7144",
-   "bytes": 3542,
+   "url": "sheets/physics/physics-fixed-axis-rotation-and-moment-of-inertia.7d06c997.json.gz",
+   "sha256": "7d06c997c07008aa686768b183683c9ce45cade59b9eab328f03ded7c77fe927",
+   "bytes": 14186,
    "covers": "concept sheet: 19 FIXED AXIS ROTATION AND MOMENT OF INERTIA T25J1-min.pdf"
   },
   {
    "id": "sheet:2 DIFFERENTIATION NOTES T25J1-min.pdf",
-   "url": "sheets/physics/physics-differentiation.662874aa.json.gz",
-   "sha256": "662874aa3fc505af5f7ceb0fa9d082e0ee86401739f60f530ac540d759228082",
-   "bytes": 3203,
+   "url": "sheets/physics/physics-differentiation.d873ac06.json.gz",
+   "sha256": "d873ac06e7cbfd75520bdeb33ca9dff5ca4bb8028a0ee021e897745b427711e9",
+   "bytes": 11066,
    "covers": "concept sheet: 2 DIFFERENTIATION NOTES T25J1-min.pdf"
   },
   {
    "id": "sheet:20 ROTATION INSTANTANEOUS AXIS ROLLING AND SLIPPING T24J1-min.pdf",
-   "url": "sheets/physics/physics-rotation-instantaneous-axis-rolling-and-slipping.0bb212c5.json.gz",
-   "sha256": "0bb212c5bc4cb0e9d04a5a9461681f2d6c71eba36be326403a760de6f43407e5",
-   "bytes": 3565,
+   "url": "sheets/physics/physics-rotation-instantaneous-axis-rolling-and-slipping.a76aac96.json.gz",
+   "sha256": "a76aac96b882fa8606f998b3870bdb9e2294e5d55c8e713b2b92454715838985",
+   "bytes": 15283,
    "covers": "concept sheet: 20 ROTATION INSTANTANEOUS AXIS ROLLING AND SLIPPING T24J1-min.pdf"
   },
   {
    "id": "sheet:21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf",
-   "url": "sheets/physics/physics-angular-momentum-and-3d-rotation.51aa63bd.json.gz",
-   "sha256": "51aa63bdeb61928db603d40da2ae2053c4f250c4e82141683cb91f43a8d82427",
-   "bytes": 3201,
+   "url": "sheets/physics/physics-angular-momentum-and-3d-rotation.e7fcb295.json.gz",
+   "sha256": "e7fcb295230d71746bf0d55a98656c3e71bc5c1fe8ec90185225014c731a3135",
+   "bytes": 14147,
    "covers": "concept sheet: 21 ANGULAR MOMENTUM AND 3D ROTATION NOTES T25J1-min.pdf"
   },
   {
    "id": "sheet:22 FLUID STATICS T25J1-min.pdf",
-   "url": "sheets/physics/physics-fluid-statics.676bd1ca.json.gz",
-   "sha256": "676bd1caa3402c7ef0f90840f611a54b8b9771df06ad73f6250b34e98978f781",
-   "bytes": 3720,
+   "url": "sheets/physics/physics-fluid-statics.2d0c6145.json.gz",
+   "sha256": "2d0c6145056038eedd409eb9299ea63f08e27f80f18e8acdb6904323579880a7",
+   "bytes": 15218,
    "covers": "concept sheet: 22 FLUID STATICS T25J1-min.pdf"
   },
   {
    "id": "sheet:23 FLUID DYNAMICS T25J1-min.pdf",
-   "url": "sheets/physics/physics-fluid-dynamics.7cc066b5.json.gz",
-   "sha256": "7cc066b520e0c7ea2c61b478184fadde9f3c6891e628afe1087a56dc879cec3f",
-   "bytes": 3436,
+   "url": "sheets/physics/physics-fluid-dynamics.37794591.json.gz",
+   "sha256": "37794591cff4863997d48c8c67e3452311af59eb182f2753d745685b99e777c2",
+   "bytes": 15585,
    "covers": "concept sheet: 23 FLUID DYNAMICS T25J1-min.pdf"
   },
   {
    "id": "sheet:24 MECHANICAL PROPERTIES OF SOLIDS T25J1-min.pdf",
-   "url": "sheets/physics/physics-mechanical-properties-of-solids.5952b256.json.gz",
-   "sha256": "5952b2563c16bdf185be05d22272c39e67366a6137db0d161361ac278b65c461",
-   "bytes": 3943,
+   "url": "sheets/physics/physics-mechanical-properties-of-solids.99fc2f61.json.gz",
+   "sha256": "99fc2f61232bb243d9701e2b45441a32d912819104fa89147ffbc07bb0b3ef5a",
+   "bytes": 17819,
    "covers": "concept sheet: 24 MECHANICAL PROPERTIES OF SOLIDS T25J1-min.pdf"
   },
   {
    "id": "sheet:25 VISCOSITY NOTES T25J1-min.pdf",
-   "url": "sheets/physics/physics-viscosity.e26f7da4.json.gz",
-   "sha256": "e26f7da4bb9cd7578a98aa47a5db56b69f1b12527d4170c5917a33f4a3971598",
-   "bytes": 3714,
+   "url": "sheets/physics/physics-viscosity.7af37595.json.gz",
+   "sha256": "7af375953964d56eb42f9f20891b02445acfc727fe263263f7c4047023fb8772",
+   "bytes": 12863,
    "covers": "concept sheet: 25 VISCOSITY NOTES T25J1-min.pdf"
   },
   {
    "id": "sheet:26 SURFACE TENSION NOTES T24J1-min.pdf",
-   "url": "sheets/physics/physics-surface-tension.06ba5aed.json.gz",
-   "sha256": "06ba5aed6573383dc40cf9780f0a3d17a89d6079ea31c14212aa2b3fc41deb92",
-   "bytes": 3465,
+   "url": "sheets/physics/physics-surface-tension.7031b0a4.json.gz",
+   "sha256": "7031b0a49a88e8175cb8eec7e15feac612e23770af004dfe6cfb14c47ffc357c",
+   "bytes": 13078,
    "covers": "concept sheet: 26 SURFACE TENSION NOTES T24J1-min.pdf"
   },
   {
    "id": "sheet:27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf",
-   "url": "sheets/physics/physics-simple-harmonic-motion.51957996.json.gz",
-   "sha256": "519579965619b43d79a8e54184fb89a78b32e97b4af0b2c4e0e1d80f71232ce7",
-   "bytes": 3946,
+   "url": "sheets/physics/physics-simple-harmonic-motion.c66d7d1e.json.gz",
+   "sha256": "c66d7d1ed68a7eb62159c678c93b70719a1ed86e46122e0a09ae809671e3d7f4",
+   "bytes": 19694,
    "covers": "concept sheet: 27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf"
   },
   {
    "id": "sheet:28 DAMPED AND FORCED OSCILLATIONS NOTES T24J1-min.pdf",
-   "url": "sheets/physics/physics-damped-and-forced-oscillations.3ec2c6f5.json.gz",
-   "sha256": "3ec2c6f5cb5234b4c01b4ac28c5a8d604368acd02d893f52550de8c3685f1cf7",
-   "bytes": 3780,
+   "url": "sheets/physics/physics-damped-and-forced-oscillations.50b25003.json.gz",
+   "sha256": "50b25003900f72a4e7ecc33824d6384035766e347c00cc3ff5ec94d94043e435",
+   "bytes": 11115,
    "covers": "concept sheet: 28 DAMPED AND FORCED OSCILLATIONS NOTES T24J1-min.pdf"
   },
   {
    "id": "sheet:29 ERROR ANALYSIS NOTES T24J1-min.pdf",
-   "url": "sheets/physics/physics-error-analysis.2a59cdcc.json.gz",
-   "sha256": "2a59cdccf407bf82c1435eae2876c01eb328ecb1d6fc47ead890a6b5a1f0946d",
-   "bytes": 3187,
+   "url": "sheets/physics/physics-error-analysis.2c744e81.json.gz",
+   "sha256": "2c744e81505334e3e51373f9bca5a3cb6a96ffb05b0f9b6292efeabc70ea2a24",
+   "bytes": 13688,
    "covers": "concept sheet: 29 ERROR ANALYSIS NOTES T24J1-min.pdf"
   },
   {
    "id": "sheet:3 APPLICATION OF DERIVATIVES NOTES T25J1-min.pdf",
-   "url": "sheets/physics/physics-application-of-derivatives.ba5df3b8.json.gz",
-   "sha256": "ba5df3b88f5ba76adda79325da74b80c583efb7ee6bd648b8647a99686015204",
-   "bytes": 3155,
+   "url": "sheets/physics/physics-application-of-derivatives.18a94dbd.json.gz",
+   "sha256": "18a94dbdb9b0a8157a081caa24a5baf518e8d0da42b0f3d5049b379bc246328a",
+   "bytes": 16935,
    "covers": "concept sheet: 3 APPLICATION OF DERIVATIVES NOTES T25J1-min.pdf"
   },
   {
    "id": "sheet:30 UNITS AND DIMENSIONS T24J1-min.pdf",
-   "url": "sheets/physics/physics-units-and-dimensions.705f2e0a.json.gz",
-   "sha256": "705f2e0a1f065ab81635ad951626034358cf6861794dff3144ced47dd1181005",
-   "bytes": 3572,
+   "url": "sheets/physics/physics-units-and-dimensions.e8e7505b.json.gz",
+   "sha256": "e8e7505b91b1cca15b0177a578080f8618178c1d4afbbd89962808fb34f22687",
+   "bytes": 14514,
    "covers": "concept sheet: 30 UNITS AND DIMENSIONS T24J1-min.pdf"
   },
   {
    "id": "sheet:33 TEMPERATURE AND THERMOMETRY NOTES T24J1-min.pdf",
-   "url": "sheets/physics/physics-temperature-and-thermometry.a39a3895.json.gz",
-   "sha256": "a39a3895c83a54493a8bc288da20837db27f5b72f74e97bc8089565aff6199f1",
-   "bytes": 3354,
+   "url": "sheets/physics/physics-temperature-and-thermometry.61ec83ce.json.gz",
+   "sha256": "61ec83ce22581f944833c792d040de6e6c4c28c1cd4413cc7affd96a1b722cfb",
+   "bytes": 8224,
    "covers": "concept sheet: 33 TEMPERATURE AND THERMOMETRY NOTES T24J1-min.pdf"
   },
   {
    "id": "sheet:34 CALORIMETRY NOTES T24J1-min.pdf",
-   "url": "sheets/physics/physics-calorimetry.44db1335.json.gz",
-   "sha256": "44db133595cf1d6feea515911216be85f2bdcc6d0070cdd6b887913d6c4978ed",
-   "bytes": 3169,
+   "url": "sheets/physics/physics-calorimetry.6cfd4a71.json.gz",
+   "sha256": "6cfd4a71097661af7164703cd36a8ba712a7484c0893854be4efaa8c800d85ae",
+   "bytes": 12562,
    "covers": "concept sheet: 34 CALORIMETRY NOTES T24J1-min.pdf"
   },
   {
    "id": "sheet:35 THERMAL EXPANSION NOTES T24J1-min.pdf",
-   "url": "sheets/physics/physics-thermal-expansion.e37a471a.json.gz",
-   "sha256": "e37a471aa126eac183cf25da3cd85ecb6997346d96bf85159770758b40cbc0c9",
-   "bytes": 3521,
+   "url": "sheets/physics/physics-thermal-expansion.ea817957.json.gz",
+   "sha256": "ea817957061ccd1714ae2e613eedb1da5906ead61358ecb97e0b4ab6c40ba21c",
+   "bytes": 10990,
    "covers": "concept sheet: 35 THERMAL EXPANSION NOTES T24J1-min.pdf"
   },
   {
    "id": "sheet:36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf",
-   "url": "sheets/physics/physics-kinetic-theory-of-gases.6580edd8.json.gz",
-   "sha256": "6580edd85c50798f50f43648497c3919f6aa17206d9c02a512916e407ff3f6b8",
-   "bytes": 3690,
+   "url": "sheets/physics/physics-kinetic-theory-of-gases.a91bce99.json.gz",
+   "sha256": "a91bce9924fb7212d71c60e60209dfd6adeea1a12f898ad0283c8b1cba81e1f2",
+   "bytes": 17918,
    "covers": "concept sheet: 36 KINETIC THEORY OF GASES NOTES T24J1-min.pdf"
   },
   {
    "id": "sheet:37 THERMODYNAMICS (FIRST LAW)NOTES T24J1-min.pdf",
-   "url": "sheets/physics/physics-thermodynamics-first-law.63e25581.json.gz",
-   "sha256": "63e25581228d18acb44fd9e175c36122ba1fe9422d152c1f115a51219f5f8dfe",
-   "bytes": 3257,
+   "url": "sheets/physics/physics-thermodynamics-first-law.3fbe126f.json.gz",
+   "sha256": "3fbe126f9652773039ee865ef5e691fb425cc7e183ab3434f7c95c041e299c34",
+   "bytes": 15847,
    "covers": "concept sheet: 37 THERMODYNAMICS (FIRST LAW)NOTES T24J1-min.pdf"
   },
   {
    "id": "sheet:38 THERMODYNAMICS HEAT ENGINES AND SECOND LAW T24J1-min.pdf",
-   "url": "sheets/physics/physics-thermodynamics-heat-engines-and-second-law.5a86c56c.json.gz",
-   "sha256": "5a86c56c633846a528bd6706494087f3e83be58c97c172856c737d084fe378ec",
-   "bytes": 3385,
+   "url": "sheets/physics/physics-thermodynamics-heat-engines-and-second-law.2a4502c6.json.gz",
+   "sha256": "2a4502c65cbaabc39f1a947ec19de3b2329b443c41150a9f14c4c27af4ec5c7f",
+   "bytes": 13411,
    "covers": "concept sheet: 38 THERMODYNAMICS HEAT ENGINES AND SECOND LAW T24J1-min.pdf"
   },
   {
    "id": "sheet:39 HEAT TRANSFER NOTES T24J1-min.pdf",
-   "url": "sheets/physics/physics-heat-transfer.546f3329.json.gz",
-   "sha256": "546f332974a024839cdb350e84634942ea58532ee24b148835116a9f99e85d45",
-   "bytes": 3842,
+   "url": "sheets/physics/physics-heat-transfer.0a634723.json.gz",
+   "sha256": "0a6347236385a72701000d5f9b50035e2eea1e21b37fb493d4a5fc2234d5e0df",
+   "bytes": 16913,
    "covers": "concept sheet: 39 HEAT TRANSFER NOTES T24J1-min.pdf"
   },
   {
    "id": "sheet:4 INTEGRATION NOTES T25J1-min.pdf",
-   "url": "sheets/physics/physics-integration.9e10fb36.json.gz",
-   "sha256": "9e10fb36b832728d68641c1fef8be976a5ea3c1dbb1be667f07e519cdf7e62e3",
-   "bytes": 2862,
+   "url": "sheets/physics/physics-integration.95ba36d5.json.gz",
+   "sha256": "95ba36d5889ee89c56c83b6f757cbcb7c39b58db99fca1c02acb02d805717519",
+   "bytes": 19062,
    "covers": "concept sheet: 4 INTEGRATION NOTES T25J1-min.pdf"
   },
   {
    "id": "sheet:40 ELECTRIC FIELD NOTES T24J1-min.pdf",
-   "url": "sheets/physics/physics-electric-field.c5fa3774.json.gz",
-   "sha256": "c5fa3774873e54e5a8d3472a9880006155a0cfcdb3d90a55f6f4357fd4f92bde",
-   "bytes": 3507,
+   "url": "sheets/physics/physics-electric-field.9e5b1912.json.gz",
+   "sha256": "9e5b1912f44d18066d97f427e1be70983a5d4c4b4f9ca1f10837f38d35381f4d",
+   "bytes": 12158,
    "covers": "concept sheet: 40 ELECTRIC FIELD NOTES T24J1-min.pdf"
   },
   {
    "id": "sheet:41 ELECTRIC POTENTIAL NOTES T24J1-min.pdf",
-   "url": "sheets/physics/physics-electric-potential.86136072.json.gz",
-   "sha256": "86136072273985268cf54a086fa0f95f25ee5ec878b1056453c84e617aa01182",
-   "bytes": 3453,
+   "url": "sheets/physics/physics-electric-potential.8bf7f866.json.gz",
+   "sha256": "8bf7f866cc373ea4a089084a77bdabd8145c80da12a3e6783b4cbe6f29f99dc8",
+   "bytes": 11415,
    "covers": "concept sheet: 41 ELECTRIC POTENTIAL NOTES T24J1-min.pdf"
   },
   {
    "id": "sheet:42 ELECTRIC DIPOLE NOTES T24J1-min.pdf",
-   "url": "sheets/physics/physics-electric-dipole.28cdf3f5.json.gz",
-   "sha256": "28cdf3f575e1ebba24a5dfac16a75afb257f6ccc729e5b1dfe06cd0b33ee3228",
-   "bytes": 3292,
+   "url": "sheets/physics/physics-electric-dipole.f4f9790c.json.gz",
+   "sha256": "f4f9790c9f7868d51095b502d5dcb45eb2dacfd8e80a70724030ca35d309331d",
+   "bytes": 10610,
    "covers": "concept sheet: 42 ELECTRIC DIPOLE NOTES T24J1-min.pdf"
   },
   {
    "id": "sheet:43 GAUSS LAW NOTES T24 J1watermarked-min.pdf",
-   "url": "sheets/physics/physics-gauss-law.5a6cf029.json.gz",
-   "sha256": "5a6cf02982867cf3a5670458e2fb131316edfe7c1964104e865a0e361d4efa36",
-   "bytes": 3508,
+   "url": "sheets/physics/physics-gauss-law.4d53b042.json.gz",
+   "sha256": "4d53b0429a20a6d9cf949b20a46fe573c9b3da9527799bd3d60a03f4d1f1555f",
+   "bytes": 15229,
    "covers": "concept sheet: 43 GAUSS LAW NOTES T24 J1watermarked-min.pdf"
   },
   {
    "id": "sheet:44 CONDUCTORS NOTES T24J1-min.pdf",
-   "url": "sheets/physics/physics-conductors.ff424cc4.json.gz",
-   "sha256": "ff424cc4442136aecce83309395d0ee96fe344ed4da70a9786e7f0d29176a42a",
-   "bytes": 3412,
+   "url": "sheets/physics/physics-conductors.d908e51a.json.gz",
+   "sha256": "d908e51a71d689643933227240de702233c8f58d6f359a05b5b8462a54ab6397",
+   "bytes": 11446,
    "covers": "concept sheet: 44 CONDUCTORS NOTES T24J1-min.pdf"
   },
   {
    "id": "sheet:45 GRAVITATION NOTES T24J1-min.pdf",
-   "url": "sheets/physics/physics-gravitation.7dbae746.json.gz",
-   "sha256": "7dbae746fb49c307444ab5fa4bb40813ff8cc0cba03581f6cd7b90ea300b80dd",
-   "bytes": 3474,
+   "url": "sheets/physics/physics-gravitation.bd6fb477.json.gz",
+   "sha256": "bd6fb477553f33ec559fdafa13861924a28096df440110a074abf2559d6ad888",
+   "bytes": 18668,
    "covers": "concept sheet: 45 GRAVITATION NOTES T24J1-min.pdf"
   },
   {
    "id": "sheet:46 STRING WAVES NOTES T24J1-min.pdf",
-   "url": "sheets/physics/physics-string-waves.6844be78.json.gz",
-   "sha256": "6844be788e36d990947f19132530915f62daca2886db069f7d0e24c8b8b8f9ab",
-   "bytes": 3587,
+   "url": "sheets/physics/physics-string-waves.71300ca8.json.gz",
+   "sha256": "71300ca87adc04e046637573aa2d984ca443443941c890f99a62ca2f8713363a",
+   "bytes": 14297,
    "covers": "concept sheet: 46 STRING WAVES NOTES T24J1-min.pdf"
   },
   {
    "id": "sheet:47 SOUND WAVES T24J1-min.pdf",
-   "url": "sheets/physics/physics-sound-waves.d9ff4c7f.json.gz",
-   "sha256": "d9ff4c7fb362dbd0d2eded0612bc7c704f09f4c5d18bd5e250fe96de3886174b",
-   "bytes": 3467,
+   "url": "sheets/physics/physics-sound-waves.6b93311c.json.gz",
+   "sha256": "6b93311cf8de5713f280691e6c1b1a09aac46fd6736e9b23e8970e03b835bce0",
+   "bytes": 15124,
    "covers": "concept sheet: 47 SOUND WAVES T24J1-min.pdf"
   },
   {
    "id": "sheet:48 CAPACITANCE NOTES T24J1-min.pdf",
-   "url": "sheets/physics/physics-capacitance.4f1ebb39.json.gz",
-   "sha256": "4f1ebb397bd85fb7428373db44df4a6692eda9e4d9335ea5e4ffbfe790cfeb81",
-   "bytes": 3760,
+   "url": "sheets/physics/physics-capacitance.56252520.json.gz",
+   "sha256": "562525201e41bec20de5032ead1eca3d264ffc99a93d17cc4b780a3bdcf4c686",
+   "bytes": 14763,
    "covers": "concept sheet: 48 CAPACITANCE NOTES T24J1-min.pdf"
   },
   {
    "id": "sheet:49 DIELECTRICS LECTURE NOTES T24J1-min.pdf",
-   "url": "sheets/physics/physics-dielectrics.94ed0373.json.gz",
-   "sha256": "94ed0373e30972b2d34ac596152d35a83d4828feb9d68166e20c259284f1496e",
-   "bytes": 3462,
+   "url": "sheets/physics/physics-dielectrics.53705a8a.json.gz",
+   "sha256": "53705a8a1b49d6776b949793e74450675f4bb8e6d60341c280babd04b06c2ed7",
+   "bytes": 12730,
    "covers": "concept sheet: 49 DIELECTRICS LECTURE NOTES T24J1-min.pdf"
   },
   {
    "id": "sheet:5 VECTORS NOTES T25J1-min.pdf",
-   "url": "sheets/physics/physics-vectors.123c5174.json.gz",
-   "sha256": "123c5174406d1163e2000479c4c1e66fd4ab002267df1344aceaecc987cdae1a",
-   "bytes": 3201,
+   "url": "sheets/physics/physics-vectors.7326c0d9.json.gz",
+   "sha256": "7326c0d9f1e98f131034c1e660440a5265ac5b91c46415a921e4b8ce04881a25",
+   "bytes": 16581,
    "covers": "concept sheet: 5 VECTORS NOTES T25J1-min.pdf"
   },
   {
    "id": "sheet:50 CURRENT ELECTRICITY NOTES T24J1-min.pdf",
-   "url": "sheets/physics/physics-current-electricity.bb49edc6.json.gz",
-   "sha256": "bb49edc607e6265fb84b3bcbbd29631dbeff16b2bd3bd1ece3b2f9e984b39a9c",
-   "bytes": 3644,
+   "url": "sheets/physics/physics-current-electricity.c2eade80.json.gz",
+   "sha256": "c2eade800eaeed71cdc57ecc995adb089a0c5132c6be3c776b5b1f6db941249a",
+   "bytes": 17818,
    "covers": "concept sheet: 50 CURRENT ELECTRICITY NOTES T24J1-min.pdf"
   },
   {
    "id": "sheet:51 ELECTRICAL MEASURING INSTRUMENTS NOTES T24J1-min.pdf",
-   "url": "sheets/physics/physics-electrical-measuring-instruments.758d83e5.json.gz",
-   "sha256": "758d83e5d005d9d5a585351febf8cd5f496ea15434a169fd29037606b9042fec",
-   "bytes": 3310,
+   "url": "sheets/physics/physics-electrical-measuring-instruments.21f9be49.json.gz",
+   "sha256": "21f9be49a1dd9fb65bb5e9d46fe0a7fff92e67ca30750512a550a22e85a25250",
+   "bytes": 12159,
    "covers": "concept sheet: 51 ELECTRICAL MEASURING INSTRUMENTS NOTES T24J1-min.pdf"
   },
   {
    "id": "sheet:52 RC CIRCUITS NOTES T24J1-min.pdf",
-   "url": "sheets/physics/physics-rc-circuits.a16a10f5.json.gz",
-   "sha256": "a16a10f5423650ab453758590f548bdd9d76c87c021a25467f7216498b70a726",
-   "bytes": 3331,
+   "url": "sheets/physics/physics-rc-circuits.5854d982.json.gz",
+   "sha256": "5854d982614bbf52e55fba17affe6485f503f8871cc74e008e5c1e3ba4f85927",
+   "bytes": 10459,
    "covers": "concept sheet: 52 RC CIRCUITS NOTES T24J1-min.pdf"
   },
   {
    "id": "sheet:53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf",
-   "url": "sheets/physics/physics-magnetic-force-and-torque.87f1f3c3.json.gz",
-   "sha256": "87f1f3c3ece42073024403391da1aac48fe54edb2c2e382524c75d826c708074",
-   "bytes": 3544,
+   "url": "sheets/physics/physics-magnetic-force-and-torque.dab03cba.json.gz",
+   "sha256": "dab03cba9629ee4bfd0d298bedaf40f3ed73d069d2a9b74f4a022e3828256dd1",
+   "bytes": 15128,
    "covers": "concept sheet: 53 MAGNETIC FORCE AND TORQUE NOTES T24J1-min.pdf"
   },
   {
    "id": "sheet:54 MAGNETIC FIELD NOTES T24J1-min.pdf",
-   "url": "sheets/physics/physics-magnetic-field.ff66c9cc.json.gz",
-   "sha256": "ff66c9cc8b11073b02c5e293b4a2ad50288d71bd09c91d0a05e684bae564dcd3",
-   "bytes": 3879,
+   "url": "sheets/physics/physics-magnetic-field.827371d4.json.gz",
+   "sha256": "827371d4a60465abe6b8dce0200a47c44b0581b5244bb80b06fc54486b303228",
+   "bytes": 14153,
    "covers": "concept sheet: 54 MAGNETIC FIELD NOTES T24J1-min.pdf"
   },
   {
    "id": "sheet:55 EARTH\u2019S MAGNETISM AND MAGNETISM IN MATTER T24J1-min.pdf",
-   "url": "sheets/physics/physics-earth-s-magnetism-and-magnetism-in-matter.a3dff515.json.gz",
-   "sha256": "a3dff515542c42df32c546090ae24aaad5ca9ea073dcb08ee9dbf20e206d7e21",
-   "bytes": 3729,
+   "url": "sheets/physics/physics-earth-s-magnetism-and-magnetism-in-matter.2ebaff22.json.gz",
+   "sha256": "2ebaff221db7c2107cb1c323f0981a2bf76cf407e1cdc956513c76eaebd90581",
+   "bytes": 14133,
    "covers": "concept sheet: 55 EARTH\u2019S MAGNETISM AND MAGNETISM IN MATTER T24J1-min.pdf"
   },
   {
    "id": "sheet:56 ELECTROMAGNETIC INDUCTION NOTES T24J1-min.pdf",
-   "url": "sheets/physics/physics-electromagnetic-induction.62cb0d63.json.gz",
-   "sha256": "62cb0d63ec2804e6dffdf7041d03a09d1444fa9d94e4e2e5fa604ed7b04db1be",
-   "bytes": 3454,
+   "url": "sheets/physics/physics-electromagnetic-induction.4c6fe1a6.json.gz",
+   "sha256": "4c6fe1a6b9210d2ee35c5b28a505632ceae35e1c7a4730a089b39dc82482d3cc",
+   "bytes": 12821,
    "covers": "concept sheet: 56 ELECTROMAGNETIC INDUCTION NOTES T24J1-min.pdf"
   },
   {
    "id": "sheet:57 INDUCTANCE NOTES T24J1-min.pdf",
-   "url": "sheets/physics/physics-inductance.381953f9.json.gz",
-   "sha256": "381953f9862621eb9191f804ccb26a961ff32a00e7f1def2b1a3550352d81c22",
-   "bytes": 3525,
+   "url": "sheets/physics/physics-inductance.f55f7d63.json.gz",
+   "sha256": "f55f7d632b24c53be344bafdf221ca759dfdf0a932a9962026640e372df140dd",
+   "bytes": 12353,
    "covers": "concept sheet: 57 INDUCTANCE NOTES T24J1-min.pdf"
   },
   {
    "id": "sheet:58 ALTERNATING CURRENT NOTES T24J1-min.pdf",
-   "url": "sheets/physics/physics-alternating-current.6d89234e.json.gz",
-   "sha256": "6d89234e0f382c533647011ff4d60e550ea4182b1c6d78c3e719ecacfd2e4e25",
-   "bytes": 3823,
+   "url": "sheets/physics/physics-alternating-current.473b836f.json.gz",
+   "sha256": "473b836f04ab078892443a933b9b4b4b440a3176cfcc34d91d4208c84170fe0a",
+   "bytes": 14745,
    "covers": "concept sheet: 58 ALTERNATING CURRENT NOTES T24J1-min.pdf"
   },
   {
    "id": "sheet:59 ELECTROMAGNETIC WAVES T24J1-min.pdf",
-   "url": "sheets/physics/physics-electromagnetic-waves.b753d01a.json.gz",
-   "sha256": "b753d01a9025e0592e123c64e601b7946fa46c8a43911018b61c0cd7d9021161",
-   "bytes": 3270,
+   "url": "sheets/physics/physics-electromagnetic-waves.e9a21a80.json.gz",
+   "sha256": "e9a21a80e81f6a46e2c9d393457aa15e43057200471570c291d126a21ddd7310",
+   "bytes": 14344,
    "covers": "concept sheet: 59 ELECTROMAGNETIC WAVES T24J1-min.pdf"
   },
   {
    "id": "sheet:6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf",
-   "url": "sheets/physics/physics-kinematics-motion-in-1d.48df9677.json.gz",
-   "sha256": "48df9677ed2f100e6ca9c5440a57a502d0922933c7778bb39b288b9597a0e357",
-   "bytes": 3067,
+   "url": "sheets/physics/physics-kinematics-motion-in-1d.c1aea606.json.gz",
+   "sha256": "c1aea606b5c46ec26a35dde9419e7dabb23543e0df8e8f67caf835dc9ad21c6c",
+   "bytes": 11058,
    "covers": "concept sheet: 6 KINEMATICS MOTION IN 1D NOTES T25J1-min.pdf"
   },
   {
    "id": "sheet:60 REFLECTION OF LIGHT NOTES T25J1-min.pdf",
-   "url": "sheets/physics/physics-reflection-of-light.7412d87b.json.gz",
-   "sha256": "7412d87b5a72646336019bf2f427d0025a8893bc28e7663fa9585c6dcbe655ed",
-   "bytes": 3448,
+   "url": "sheets/physics/physics-reflection-of-light.6936ed66.json.gz",
+   "sha256": "6936ed66b361bc48d0448672cf7f3dee187a0925bb82a1cc8014f87d33cf7f85",
+   "bytes": 11035,
    "covers": "concept sheet: 60 REFLECTION OF LIGHT NOTES T25J1-min.pdf"
   },
   {
    "id": "sheet:61 GEOMETRICAL OPTICS SLABS,PRISMS AND DISPERSION T24J1-min.pdf",
-   "url": "sheets/physics/physics-geometrical-optics-slabs-prisms-and-dispersion.45f5163e.json.gz",
-   "sha256": "45f5163e5867f5b2f11b39b45f864f4cfaa143fe315a4917bf34d696e7cdd396",
-   "bytes": 3462,
+   "url": "sheets/physics/physics-geometrical-optics-slabs-prisms-and-dispersion.befdaa28.json.gz",
+   "sha256": "befdaa28eb95d1ffc91b597a226305dab4f921aa7105d1965471ec69ee134aac",
+   "bytes": 15338,
    "covers": "concept sheet: 61 GEOMETRICAL OPTICS SLABS,PRISMS AND DISPERSION T24J1-min.pdf"
   },
   {
    "id": "sheet:62 GEOMETRICAL OPTICS LENSES AND SPHERICAL SURFACES T24J1-min.pdf",
-   "url": "sheets/physics/physics-geometrical-optics-lenses-and-spherical-surfaces.fa2fa281.json.gz",
-   "sha256": "fa2fa281506d15baa82c1345ec144931da0a0727cd80e1549654ff75fde5a8b9",
-   "bytes": 3741,
+   "url": "sheets/physics/physics-geometrical-optics-lenses-and-spherical-surfaces.356668d8.json.gz",
+   "sha256": "356668d8c5a9a22962dcd4fce664a5ab82251549126c6ea62123593f22b9fc48",
+   "bytes": 14174,
    "covers": "concept sheet: 62 GEOMETRICAL OPTICS LENSES AND SPHERICAL SURFACES T24J1-min.pdf"
   },
   {
    "id": "sheet:63 WAVE OPTICS NOTES T24J1-min.pdf",
-   "url": "sheets/physics/physics-wave-optics.2f76fabc.json.gz",
-   "sha256": "2f76fabc2580ca3ccb85a3293eb32d1d3f163bff12c998dda3f16040dcbeb14a",
-   "bytes": 3923,
+   "url": "sheets/physics/physics-wave-optics.9f003863.json.gz",
+   "sha256": "9f0038639b724053120ae3aa3f6928afdbfeeb7be415f017b806ca6c452a39fd",
+   "bytes": 18978,
    "covers": "concept sheet: 63 WAVE OPTICS NOTES T24J1-min.pdf"
   },
   {
    "id": "sheet:64 POLARIZATION NOTES T24J1-min.pdf",
-   "url": "sheets/physics/physics-polarization.fd67f548.json.gz",
-   "sha256": "fd67f548fdebf27dd324d2fb314fb6269164628bea9afec0c45a594426f1fe77",
-   "bytes": 3488,
+   "url": "sheets/physics/physics-polarization.85c727ad.json.gz",
+   "sha256": "85c727ad33126e862a5f871e970355cba105b9b4747733809d1ccf72acd5c3ee",
+   "bytes": 9691,
    "covers": "concept sheet: 64 POLARIZATION NOTES T24J1-min.pdf"
   },
   {
    "id": "sheet:65 OPTICAL INSTRUMENTS NOTES  T24J1-min.pdf",
-   "url": "sheets/physics/physics-optical-instruments.d6a6a10b.json.gz",
-   "sha256": "d6a6a10bb4af282e14616fe7a4f63dcc81e0fa7edf40556bab4046f311a2b358",
-   "bytes": 3549,
+   "url": "sheets/physics/physics-optical-instruments.c0398cc7.json.gz",
+   "sha256": "c0398cc70715db9a3dc32642faf8c59ed9c4eafd936fb9dccf7bae89d76949be",
+   "bytes": 9999,
    "covers": "concept sheet: 65 OPTICAL INSTRUMENTS NOTES  T24J1-min.pdf"
   },
   {
    "id": "sheet:66 DUAL NATURE OF MATTER AND RADIATION T24J1-min.pdf",
-   "url": "sheets/physics/physics-dual-nature-of-matter-and-radiation.616da0d0.json.gz",
-   "sha256": "616da0d0a0e22f27ffd376186e0c189464b8ac15d22f9123b0401b9ccdbbc6d9",
-   "bytes": 3782,
+   "url": "sheets/physics/physics-dual-nature-of-matter-and-radiation.ca08e182.json.gz",
+   "sha256": "ca08e182817e1ee0f6e470b2c9c2d38e25ba44e3cca31be88c6febaac8d2e7ce",
+   "bytes": 14480,
    "covers": "concept sheet: 66 DUAL NATURE OF MATTER AND RADIATION T24J1-min.pdf"
   },
   {
    "id": "sheet:67 ATOMIC PHYSICS T24J1-min.pdf",
-   "url": "sheets/physics/physics-atomic-physics.3a2acf2b.json.gz",
-   "sha256": "3a2acf2b387ec59b229a4bc03e07a546ec486469ac2d67129780bc538e4239be",
-   "bytes": 3605,
+   "url": "sheets/physics/physics-atomic-physics.bacdc6d8.json.gz",
+   "sha256": "bacdc6d844947b5ac267dc53a0576ae321ad6e8b04acd14a669304ea50fcfbee",
+   "bytes": 12844,
    "covers": "concept sheet: 67 ATOMIC PHYSICS T24J1-min.pdf"
   },
   {
    "id": "sheet:68 X RAYS NOTES T24J1-min.pdf",
-   "url": "sheets/physics/physics-x-rays.1677f1b5.json.gz",
-   "sha256": "1677f1b5e1cde8e1934b083af76ae33b889395f0d4fb83ca74f87bf908fb2c1b",
-   "bytes": 3007,
+   "url": "sheets/physics/physics-x-rays.581d2f7d.json.gz",
+   "sha256": "581d2f7d1093ceeb266e0f17e313f34d0275813684b27cb95d8f49a8af99a0f5",
+   "bytes": 5518,
    "covers": "concept sheet: 68 X RAYS NOTES T24J1-min.pdf"
   },
   {
    "id": "sheet:69 NUCLEAR PHYSICS T24J1-min.pdf",
-   "url": "sheets/physics/physics-nuclear-physics.dfc140fb.json.gz",
-   "sha256": "dfc140fbc37f36281cca3495d55e5d49e1c27b88a4f3f17bf68262981d464c8a",
-   "bytes": 3503,
+   "url": "sheets/physics/physics-nuclear-physics.35179b38.json.gz",
+   "sha256": "35179b3875f56c0f2d0ed26c1226eae19b50a9793f2912f1dab6926b74de079e",
+   "bytes": 17139,
    "covers": "concept sheet: 69 NUCLEAR PHYSICS T24J1-min.pdf"
   },
   {
    "id": "sheet:7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf",
-   "url": "sheets/physics/physics-kinematics-motion-in-2d.4b137320.json.gz",
-   "sha256": "4b13732000cd45f78d4bf722cd724d54e9fdd4aa9319b34f66b8186d67acf52b",
-   "bytes": 3467,
+   "url": "sheets/physics/physics-kinematics-motion-in-2d.71d50f35.json.gz",
+   "sha256": "71d50f3500d3a13e16c8539306a5a8cd0b233bae454e46ff606a8c34d12ce575",
+   "bytes": 10999,
    "covers": "concept sheet: 7 KINEMATICS MOTION IN 2D NOTES T25J1-min.pdf"
   },
   {
    "id": "sheet:70 SEMICONDUCTORS BAND THEORY AND DIODES NOTES T24J1-min.pdf",
-   "url": "sheets/physics/physics-semiconductors-band-theory-and-diodes.995e6eed.json.gz",
-   "sha256": "995e6eed0476d786ec85fbd6cae242dd30d13a12fcdce497809356158d2fa225",
-   "bytes": 3919,
+   "url": "sheets/physics/physics-semiconductors-band-theory-and-diodes.6d47d4cc.json.gz",
+   "sha256": "6d47d4cc18d4953363af9c7980cefb2e517d77840a9f5e9f235ad2928a127a98",
+   "bytes": 14610,
    "covers": "concept sheet: 70 SEMICONDUCTORS BAND THEORY AND DIODES NOTES T24J1-min.pdf"
   },
   {
    "id": "sheet:71 TRANSISTORS AND LOGIC GATES T24J1-min.pdf",
-   "url": "sheets/physics/physics-transistors-and-logic-gates.8e1a5c29.json.gz",
-   "sha256": "8e1a5c2945678e84cb4e05a06e3f643db6be160edb30265cc0bc2356ed4e6cfd",
-   "bytes": 3383,
+   "url": "sheets/physics/physics-transistors-and-logic-gates.0373d51a.json.gz",
+   "sha256": "0373d51a15db820c717368212d3210c0cea5d6970578173b60edee1fba4c4ca0",
+   "bytes": 11262,
    "covers": "concept sheet: 71 TRANSISTORS AND LOGIC GATES T24J1-min.pdf"
   },
   {
    "id": "sheet:72 COMMUNICATION SYSTEMS T24J1-min.pdf",
-   "url": "sheets/physics/physics-communication-systems.eb2042e7.json.gz",
-   "sha256": "eb2042e753645548f72a660e4216d993b15982f6ff60d928de9f7c39f1708778",
-   "bytes": 3913,
+   "url": "sheets/physics/physics-communication-systems.5152f9c3.json.gz",
+   "sha256": "5152f9c3b22726c3a27e374dad4f693bddf5642dc99ac99bcc8a8c031959897a",
+   "bytes": 12810,
    "covers": "concept sheet: 72 COMMUNICATION SYSTEMS T24J1-min.pdf"
   },
   {
    "id": "sheet:73 Experimentsal Physics-min.pdf",
-   "url": "sheets/physics/physics-experimental-physics.6ebf9ad0.json.gz",
-   "sha256": "6ebf9ad07107e3168a4b564cbeb31f9307d368ab24e9699b5821564fd49d277e",
-   "bytes": 3381,
+   "url": "sheets/physics/physics-experimental-physics.d2e675f5.json.gz",
+   "sha256": "d2e675f5fa4c75e37c4969b4afe53f188f86131428a1138452cdd4ec507e83c9",
+   "bytes": 9056,
    "covers": "concept sheet: 73 Experimentsal Physics-min.pdf"
   },
   {
    "id": "sheet:74 CHEMISTRY ALCOHOLS NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-alcohols.835678d0.json.gz",
-   "sha256": "835678d05636a13efbabe0ccb6250a8a4100ccc366ce7c34c4e01f050c933550",
-   "bytes": 5813,
+   "url": "sheets/chemistry/chemistry-alcohols.2604f778.json.gz",
+   "sha256": "2604f778407edf07e276cbf95c36bec6e99b9e1219e9b4a1aeaf75f7a7315a9d",
+   "bytes": 39203,
    "covers": "concept sheet: 74 CHEMISTRY ALCOHOLS NOTES BEST1-min.pdf"
   },
   {
    "id": "sheet:75 CHEMISTRY ALDEHYDES AND KETONES NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-aldehydes-and-ketones.297085c4.json.gz",
-   "sha256": "297085c4d98207a5e5e6f1bfecf5047f5642bb8574b8b1fda9cbaae760b05dc7",
-   "bytes": 5816,
+   "url": "sheets/chemistry/chemistry-aldehydes-and-ketones.9b55d7fd.json.gz",
+   "sha256": "9b55d7fd04f63ec5586e04b334de2a75873dfcdd5651f3b6189569cc72d516e3",
+   "bytes": 57877,
    "covers": "concept sheet: 75 CHEMISTRY ALDEHYDES AND KETONES NOTES BEST1-min.pdf"
   },
   {
    "id": "sheet:76 CHEMISTRY ALKANES NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-alkanes.3a749ff7.json.gz",
-   "sha256": "3a749ff708ac074438912c07d278067841ee8e1f37c1510c768ea59b3ddb7e04",
-   "bytes": 5195,
+   "url": "sheets/chemistry/chemistry-alkanes.872da2e6.json.gz",
+   "sha256": "872da2e6c2b2a29fc44503fc3097dc4090fa46403bbcb8a0b633e113bba51e30",
+   "bytes": 35278,
    "covers": "concept sheet: 76 CHEMISTRY ALKANES NOTES BEST1-min.pdf"
   },
   {
    "id": "sheet:77 CHEMISTRY ALKENES AND ALKYNES NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-alkenes-and-alkynes.3e0430ee.json.gz",
-   "sha256": "3e0430ee0f42e2a6bdb15bcd95269834a5285d10c5d6fa5e5d95a7864e194746",
-   "bytes": 6422,
+   "url": "sheets/chemistry/chemistry-alkenes-and-alkynes.1d00fe78.json.gz",
+   "sha256": "1d00fe78e41b0bf20f41b2704e48703ee830f6b94874b1e1ea7cab7a79d0940e",
+   "bytes": 50974,
    "covers": "concept sheet: 77 CHEMISTRY ALKENES AND ALKYNES NOTES BEST1-min.pdf"
   },
   {
    "id": "sheet:78 CHEMISTRY ALKYL AND ARYL HALIDES NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-alkyl-and-aryl-halides.238763e0.json.gz",
-   "sha256": "238763e0963ddc99abc568fcf820576bcb5ee48ddc801b17b90a4f4085d08492",
-   "bytes": 6338,
+   "url": "sheets/chemistry/chemistry-alkyl-and-aryl-halides.e8bcdfc9.json.gz",
+   "sha256": "e8bcdfc9dfb546413b47e56348856b0e8c7ba38d5d87923d711e904dfe9002cc",
+   "bytes": 59101,
    "covers": "concept sheet: 78 CHEMISTRY ALKYL AND ARYL HALIDES NOTES BEST1-min.pdf"
   },
   {
    "id": "sheet:79 CHEMISTRY AMINES NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-amines.ce056337.json.gz",
-   "sha256": "ce0563379277af7ff02d2b828faae6704490e93ebae4b5bbe91e2a76639e1d68",
-   "bytes": 4891,
+   "url": "sheets/chemistry/chemistry-amines.a2e00b95.json.gz",
+   "sha256": "a2e00b954db8cb757ab292ea2076c763c18d0c989088825f4278049b942f935e",
+   "bytes": 45940,
    "covers": "concept sheet: 79 CHEMISTRY AMINES NOTES BEST1-min.pdf"
   },
   {
    "id": "sheet:8 KINEMATICS RELATIVE MOTION NOTES T25J1-min.pdf",
-   "url": "sheets/physics/physics-kinematics-relative-motion.92991a89.json.gz",
-   "sha256": "92991a8995da8f43b45083e91f286052e2840d13dab785524948882810c3c7e8",
-   "bytes": 3161,
+   "url": "sheets/physics/physics-kinematics-relative-motion.794c808e.json.gz",
+   "sha256": "794c808ecbd905a427c8d01e2094a5b2c9be24fbcbb7ce5eae60cabdbf7f312f",
+   "bytes": 9575,
    "covers": "concept sheet: 8 KINEMATICS RELATIVE MOTION NOTES T25J1-min.pdf"
   },
   {
    "id": "sheet:80 CHEMISTRY AMINO ACIDS NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-amino-acids.a1b92dae.json.gz",
-   "sha256": "a1b92dae20734a6cba5f00ac18ca34693cd792953615bc40ea2348ded6862150",
-   "bytes": 4001,
+   "url": "sheets/chemistry/chemistry-amino-acids.4f4f293d.json.gz",
+   "sha256": "4f4f293dd4678fec7f438b3f62d2c722d51a477d3ce2bef5042193688c881be7",
+   "bytes": 18840,
    "covers": "concept sheet: 80 CHEMISTRY AMINO ACIDS NOTES BEST1-min.pdf"
   },
   {
    "id": "sheet:81 CHEMISTRY ATOMIC STRUCTURE NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-atomic-structure.cffdeb8b.json.gz",
-   "sha256": "cffdeb8b4862bbe7f7194f9a3bf5a3a896722aa38227b13a567bfba559e20c26",
-   "bytes": 6415,
+   "url": "sheets/chemistry/chemistry-atomic-structure.1d63cb94.json.gz",
+   "sha256": "1d63cb94c8a6fde73116430385cf1a6a8a7fde96fe0bc681d8c3ef3f9dab26ff",
+   "bytes": 49624,
    "covers": "concept sheet: 81 CHEMISTRY ATOMIC STRUCTURE NOTES BEST1-min.pdf"
   },
   {
    "id": "sheet:82 CHEMISTRY BENZENE NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-benzene.04523a8c.json.gz",
-   "sha256": "04523a8c754caab35b65226652881a30a9885a7605ff72348737fdebdf662a75",
-   "bytes": 6095,
+   "url": "sheets/chemistry/chemistry-benzene.3db0980c.json.gz",
+   "sha256": "3db0980c53a8564d67fd276df9b5799bab4eb89c5621ab3210af6119129b6096",
+   "bytes": 36484,
    "covers": "concept sheet: 82 CHEMISTRY BENZENE NOTES BEST1-min.pdf"
   },
   {
    "id": "sheet:83 CHEMISTRY BORON AND CARBON FAMILY NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-boron-and-carbon-family.a51b20fc.json.gz",
-   "sha256": "a51b20fc23dcab1e930425c907e5cbe39967b35efa1d37e068588c80956046e0",
-   "bytes": 5544,
+   "url": "sheets/chemistry/chemistry-boron-and-carbon-family.1389afa1.json.gz",
+   "sha256": "1389afa1e5fb2ccd9809129d48551907f6135eb71b937967dc7c768205963e8c",
+   "bytes": 46181,
    "covers": "concept sheet: 83 CHEMISTRY BORON AND CARBON FAMILY NOTES BEST1-min.pdf"
   },
   {
    "id": "sheet:84 CHEMISTRY CARBOHYDRATES NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-carbohydrates.96d27599.json.gz",
-   "sha256": "96d27599a4afa95850d428a8988c420a4ab2808e8b54f5b13967f1b13f0e34fa",
-   "bytes": 4129,
+   "url": "sheets/chemistry/chemistry-carbohydrates.6af72152.json.gz",
+   "sha256": "6af721524d3be5e9a20e4c2b7f5b9f19a2f1a05b5760f4dc6c93bb90a416b6d3",
+   "bytes": 22064,
    "covers": "concept sheet: 84 CHEMISTRY CARBOHYDRATES NOTES BEST1-min.pdf"
   },
   {
    "id": "sheet:85 CHEMISTRY CARBOXYLIC ACIDS NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-carboxylic-acids.155e65ab.json.gz",
-   "sha256": "155e65ab3a820276527748cfc3b5f64499a4eff1c1b930d472ce8341cb9ba5d9",
-   "bytes": 4721,
+   "url": "sheets/chemistry/chemistry-carboxylic-acids.bd6ded30.json.gz",
+   "sha256": "bd6ded3068b3609173b396cb2d41df44988821560a0267655e5ca65b92c2b169",
+   "bytes": 31599,
    "covers": "concept sheet: 85 CHEMISTRY CARBOXYLIC ACIDS NOTES BEST1-min.pdf"
   },
   {
    "id": "sheet:86 CHEMISTRY CHEMICAL BONDING NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-chemical-bonding.fcba03a0.json.gz",
-   "sha256": "fcba03a08785cb75d575ffa99153c847ed1a24170c316e608bb14ef3021d99a0",
-   "bytes": 6938,
+   "url": "sheets/chemistry/chemistry-chemical-bonding.db926a9b.json.gz",
+   "sha256": "db926a9b1d79300fc86702fbb150aca86826ca16aacebce143bf4bf9d7e56d75",
+   "bytes": 73009,
    "covers": "concept sheet: 86 CHEMISTRY CHEMICAL BONDING NOTES BEST1-min.pdf"
   },
   {
    "id": "sheet:87 CHEMISTRY CHEMICAL EQUILIBRIUM NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-chemical-equilibrium.7596d357.json.gz",
-   "sha256": "7596d35793c3bdd9b19a7161420dd207b0974cfb3ede6b6d9fa23420756ef8cf",
-   "bytes": 5427,
+   "url": "sheets/chemistry/chemistry-chemical-equilibrium.5b4f7eab.json.gz",
+   "sha256": "5b4f7eab4efc1e1f2389d7e56d6e0707afe9e6e04eb6e7bbd631fc55c8b4cc6c",
+   "bytes": 41136,
    "covers": "concept sheet: 87 CHEMISTRY CHEMICAL EQUILIBRIUM NOTES BEST1-min.pdf"
   },
   {
    "id": "sheet:88 CHEMISTRY CHEMICAL KINETICS AND RADIOACTIVITY NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-chemical-kinetics-and-radioactivity.d85785f9.json.gz",
-   "sha256": "d85785f943e1f24dc40bcd8042eb0bf1a2380e6eac27590cf82f7f10ca17ffa9",
-   "bytes": 5881,
+   "url": "sheets/chemistry/chemistry-chemical-kinetics-and-radioactivity.e02104b7.json.gz",
+   "sha256": "e02104b754ca58217438ac2a9b01317ff8a40d9ba4a905df89ce62fd3059e8fb",
+   "bytes": 49722,
    "covers": "concept sheet: 88 CHEMISTRY CHEMICAL KINETICS AND RADIOACTIVITY NOTES BEST1-min.pdf"
   },
   {
    "id": "sheet:89 CHEMISTRY CHEMISTRY IN EVERYDAY LIFE NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-chemistry-in-everyday-life.2dfc16e6.json.gz",
-   "sha256": "2dfc16e6ae7eb00eab5cf41c69b5d258508d274b70539fc52097354cb2e7b09d",
-   "bytes": 4053,
+   "url": "sheets/chemistry/chemistry-chemistry-in-everyday-life.96a17dfa.json.gz",
+   "sha256": "96a17dfa8302ba422e2e75ea256ca3c5f3f7fc01449fcd0379a50d26c1918702",
+   "bytes": 22011,
    "covers": "concept sheet: 89 CHEMISTRY CHEMISTRY IN EVERYDAY LIFE NOTES BEST1-min.pdf"
   },
   {
    "id": "sheet:9 LAWS OF MOTION T25J1-min.pdf",
-   "url": "sheets/physics/physics-laws-of-motion.9de87355.json.gz",
-   "sha256": "9de87355933d31fab734a255be4e7140b555a40d51daf8d266558da001276bec",
-   "bytes": 3499,
+   "url": "sheets/physics/physics-laws-of-motion.23a7f510.json.gz",
+   "sha256": "23a7f5102b1e18222b9b0928389f56b6820ab6c3f1ac5a8f79c7287a5ab8343e",
+   "bytes": 12095,
    "covers": "concept sheet: 9 LAWS OF MOTION T25J1-min.pdf"
   },
   {
    "id": "sheet:90 CHEMISTRY COORDINATION COMPOUNDS NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-coordination-compounds.8aea8db2.json.gz",
-   "sha256": "8aea8db26d650c49b905eb5e0660b69dd79f26ce2bde762c09edd47773fcac85",
-   "bytes": 6674,
+   "url": "sheets/chemistry/chemistry-coordination-compounds.7781b836.json.gz",
+   "sha256": "7781b83641637b2b5a46435a2ccd1339bfd0d92d6dead39237da1dca3d20653c",
+   "bytes": 67675,
    "covers": "concept sheet: 90 CHEMISTRY COORDINATION COMPOUNDS NOTES BEST1-min.pdf"
   },
   {
    "id": "sheet:91 CHEMISTRY D AND F BLOCK ELEMENTS NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-d-and-f-block-elements.c195c1f5.json.gz",
-   "sha256": "c195c1f5b52a04045bec65a192495035df2e3f924100c508ffbd28e466018df1",
-   "bytes": 5600,
+   "url": "sheets/chemistry/chemistry-d-and-f-block-elements.163cfc0e.json.gz",
+   "sha256": "163cfc0e6b65de4af80935bb06a82127957231a08c827bba00a730b1c0ff01fa",
+   "bytes": 48156,
    "covers": "concept sheet: 91 CHEMISTRY D AND F BLOCK ELEMENTS NOTES BEST1-min.pdf"
   },
   {
    "id": "sheet:92 CHEMISTRY ELECTROCHEMISTRY NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-electrochemistry.0fff5216.json.gz",
-   "sha256": "0fff5216ce4e9040b9b8f2bee92ec93ff250bd5dbbb59ac50c627917bf53d43e",
-   "bytes": 5387,
+   "url": "sheets/chemistry/chemistry-electrochemistry.dc437da6.json.gz",
+   "sha256": "dc437da6e2046c35e15e1ee4159b6be0e7a32004ded8e6e0361acf74ea20c00a",
+   "bytes": 51411,
    "covers": "concept sheet: 92 CHEMISTRY ELECTROCHEMISTRY NOTES BEST1-min.pdf"
   },
   {
    "id": "sheet:93 CHEMISTRY ENVIRONMENTAL CHEMISTRY NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-environmental-chemistry.1517106a.json.gz",
-   "sha256": "1517106a5f3bd18f212bb85ddde5d3857a4c9f7a51be0b104ea65a630bce2bf6",
-   "bytes": 5162,
+   "url": "sheets/chemistry/chemistry-environmental-chemistry.e15af58e.json.gz",
+   "sha256": "e15af58e57379cf3349e89c308a270a2e51fc58130a929929430ad0f31e91bad",
+   "bytes": 26409,
    "covers": "concept sheet: 93 CHEMISTRY ENVIRONMENTAL CHEMISTRY NOTES BEST1-min.pdf"
   },
   {
    "id": "sheet:94 CHEMISTRY ETHERS NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-ethers.bd1af779.json.gz",
-   "sha256": "bd1af779f7fb8c44a140c14b33ae418589262c3b27943aa874a75ebc89136bcf",
-   "bytes": 4134,
+   "url": "sheets/chemistry/chemistry-ethers.238380b7.json.gz",
+   "sha256": "238380b7d4a711204402307857361b576d6fd3f535ac421998e5dc9aaf74d931",
+   "bytes": 18977,
    "covers": "concept sheet: 94 CHEMISTRY ETHERS NOTES BEST1-min.pdf"
   },
   {
    "id": "sheet:95 CHEMISTRY GASES AND LIQUID STATES NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-gases-and-liquid-states.9e20997e.json.gz",
-   "sha256": "9e20997eaa97ca051b8b8fb92eb6349fb7ed8a54f8837af62d4d42b770c91491",
-   "bytes": 4611,
+   "url": "sheets/chemistry/chemistry-gases-and-liquid-states.a296c924.json.gz",
+   "sha256": "a296c924232f13751821b6eeabc651b5ec7a1a637f2c0a82c718d071d4c0d4bf",
+   "bytes": 33238,
    "covers": "concept sheet: 95 CHEMISTRY GASES AND LIQUID STATES NOTES BEST1-min.pdf"
   },
   {
    "id": "sheet:96 CHEMISTRY GENERAL ORGANIC CHEMISTRY NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-general-organic-chemistry.11ebc1d8.json.gz",
-   "sha256": "11ebc1d8802d6f69abcfe25cec286a8080dc62f22a17614516d51407fd2d5a4d",
-   "bytes": 6230,
+   "url": "sheets/chemistry/chemistry-general-organic-chemistry.bad7c211.json.gz",
+   "sha256": "bad7c2114812f2bdef718920e398c1b485534ef86a10e0a7679756f4d54f83cb",
+   "bytes": 71696,
    "covers": "concept sheet: 96 CHEMISTRY GENERAL ORGANIC CHEMISTRY NOTES BEST1-min.pdf"
   },
   {
    "id": "sheet:97 CHEMISTRY GENERAL TOPICS AND MOLE CONCEPT NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-general-topics-and-mole-concept.4d0847ed.json.gz",
-   "sha256": "4d0847ed26c7d6a6c5bdcba9799e2dc15edbca7eb1c60f9dae8fac596793e88b",
-   "bytes": 5057,
+   "url": "sheets/chemistry/chemistry-general-topics-and-mole-concept.56126bde.json.gz",
+   "sha256": "56126bde6d2cb2ef266472b93b48b6418fd597f813ac4812ef3562a1d6901576",
+   "bytes": 42682,
    "covers": "concept sheet: 97 CHEMISTRY GENERAL TOPICS AND MOLE CONCEPT NOTES BEST1-min.pdf"
   },
   {
    "id": "sheet:98 CHEMISTRY HYDROGEN AND ITS COMPOUNDS NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-hydrogen-and-its-compounds.f28df232.json.gz",
-   "sha256": "f28df232fd891fc2448bfe7fc04a6db1e0eee3f12d93d8ad2ad49d3e99cbedd4",
-   "bytes": 3683,
+   "url": "sheets/chemistry/chemistry-hydrogen-and-its-compounds.47d42f0a.json.gz",
+   "sha256": "47d42f0a9b2cae5e211a86fb922c80b086ef76f40cdb29d00e275f125fdcfd39",
+   "bytes": 23158,
    "covers": "concept sheet: 98 CHEMISTRY HYDROGEN AND ITS COMPOUNDS NOTES BEST1-min.pdf"
   },
   {
    "id": "sheet:99 CHEMISTRY IONIC EQUILIBRIUM NOTES BEST1-min.pdf",
-   "url": "sheets/chemistry/chemistry-ionic-equilibrium.893533d2.json.gz",
-   "sha256": "893533d2a5b8073e43a5f679ca905f4bf4d0b1a32ece359a0518b744a801a779",
-   "bytes": 4656,
+   "url": "sheets/chemistry/chemistry-ionic-equilibrium.325c3c84.json.gz",
+   "sha256": "325c3c84cb26cb131c43e322d646609ce397e31ccd5fd6e5d3d546ac2d961c14",
+   "bytes": 41972,
    "covers": "concept sheet: 99 CHEMISTRY IONIC EQUILIBRIUM NOTES BEST1-min.pdf"
   },
   {
    "id": "dia-index",
-   "url": "idx/g-3f2ceef2fd8f/dia-index.json",
-   "sha256": "0bc1a66207deac6320452938ab1dc6a74728e038e0b532723ac70f415f3fa418",
+   "url": "idx/g-39962136dbb1/dia-index.json",
+   "sha256": "b56f55aef8e512238d006a30b3268c76a25ff768654efc446d1f22845baeb9ce",
    "bytes": 1934515,
    "covers": "diagram image index: notes-diagram path -> published dia/ URL"
   }
