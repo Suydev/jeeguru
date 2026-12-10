@@ -55,6 +55,7 @@ BATTERY = [
     "mnswhxjz",  # brace leak (Hyperbola)
     "ml7qknyw",  # image-only options (Electrochemistry plots)
     "jaoe38c1lsf1p9jn",  # <style> + table (EMI match) — CSS printed on Notebook cards, 2026-12-10
+    "mnsik6f1",  # 2026-12-10 hanging-maths screenshot (Rotational Motion cylinder)
 ]
 
 NODE_TESTS = ["bank_normalise_test.ts", "question_render_test.ts", "bank_excerpt_test.ts", "sheet_render_test.ts"]

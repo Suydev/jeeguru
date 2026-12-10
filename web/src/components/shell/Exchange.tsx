@@ -146,7 +146,6 @@ function PyqPracticeCard({
     ? prepareAnswer(q.solution_text, [])
     : null
   const correct = q.answer_text || (q.correct || []).join(', ')
-  const hasLint = (q.lint_flags || []).length > 0
   return (
     <div className="rounded-lg border border-border bg-panel p-3 text-ui">
       <p className="text-meta text-ink-2">
@@ -154,11 +153,6 @@ function PyqPracticeCard({
         {q.year ? ` · ${q.year}` : ''}
         {q.chapter ? ` · ${q.chapter}` : ''}
       </p>
-      {hasLint && (
-        <p className="mt-2 rounded-md border border-highlight/40 bg-highlight/10 px-2 py-1 text-meta text-highlight">
-          Formula lint flagged: {(q.lint_flags || []).join(', ')}. Displayed as bank text, not verified-clean.
-        </p>
-      )}
       <div data-question-stem className="mt-2 max-h-[40dvh] overflow-y-auto rounded-lg border border-border bg-raised p-3 font-serif text-body">
         <QuestionText text={q.stem_html || q.stem_text || ''} />
       </div>

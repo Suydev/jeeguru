@@ -16,6 +16,11 @@ import { prepareAnswer, texLooksValid } from '../src/lib/answerPipeline.ts'
 //   ml7qknyw  JEE Main 2026 Chemistry — prose stem, image-only options.
 //   mnsik6vv  JEE Main 2026 Chemistry — long table stem that spilled at
 //             phone width before the .tex-inline containment.
+//   mnsik6f1  JEE Main 2026 Rotational Motion — Suyash's 2026-12-10
+//             screenshot: its maths typeset fine all along; what hung
+//             was every inline formula's baseline (the .tex-inline
+//             scroll box) plus a 'Formula lint flagged' banner on a
+//             question whose flagged shape (\mathrm{s}^2) is valid TeX.
 //
 // For every fixture: all maths must lift out as structurally valid spans
 // and NO raw TeX signature (backslash command, stray $, placeholder) may
@@ -46,6 +51,10 @@ const FIXTURES: Record<string, { markdown: string; spans: number }> = {
   "mnsik6vv": {
     "markdown": "\\(\\text { Match List - I with List - II. }\\)\n\n\nList - I\nMass of substance List - II\nNumber of atoms \n\nA. 1.8 mg water I. \\(\n2 \\times 10^{-4} \\times \\mathrm{N}_{\\mathrm{A}}\n\\) B. 9.8 mg sulphuric acid II. \\(\n1.5 \\times 10^{-4} \\times \\mathrm{N}_{\\mathrm{A}}\n\\) C. 1.8 mg carbon III. \\(\n3 \\times 10^{-4} \\times \\mathrm{N}_{\\mathrm{A}}\n\\) D. 5.85 mg salt \\((\\mathrm{NaCl})\\) IV. \\(\n7 \\times 10^{-4} \\times \\mathrm{N}_{\\mathrm{A}}\n\\) \n\n\n\n\\(\\text { Choose the correct answer from the options given below : }\\)",
     "spans": 7
+  },
+  "mnsik6f1": {
+    "markdown": "A solid cylinder having radius \\(R\\) and length \\(L\\) is slipping on a rough horizontal plane. At time \\(t=0\\) the cylinder has a translational velocity \\(v_{\\mathrm{o}}=49 \\mathrm{~m} / \\mathrm{s}\\), perpendicular to its axis and a rotational velocity \\(v_{\\mathrm{o}} / 4 R\\) about the centre. The time taken by the cylinder to start rolling is \\(\\_\\_\\_\\_\\) seconds. (coefficient of kinetic friction \\(\\mu_K=0.25\\) and \\(g=9.8 \\mathrm{~m} / \\mathrm{s}^2\\) )",
+    "spans": 8
   }
 }
 

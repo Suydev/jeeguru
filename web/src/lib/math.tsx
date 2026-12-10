@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useLayoutEffect, useMemo, useRef, useState } from 'react'
 import katex from 'katex'
 
 import { repairTex } from '@/lib/texRepair'
@@ -52,6 +52,47 @@ export function Tex({
       }),
     [tex, display],
   )
+  const hostRef = useRef<HTMLSpanElement>(null)
+  const [wide, setWide] = useState(false)
+  // The scroll box (.tex-inline-wide) is an inline-block with non-visible
+  // overflow, and CSS takes such a box's baseline from its bottom margin
+  // edge — a formula inside it sits on its own bottom edge instead of the
+  // text baseline and hangs above the line, its descenders clipped (the
+  // 2026-12-10 screenshot: every inline formula raised, fractions shaved).
+  // So a formula that fits its line stays a plain inline box, where
+  // KaTeX's strut aligns it with the text; only a formula measured wider
+  // than its line gets the scroll box, so it stays reachable instead of
+  // spilling past the card edge (the 2026-12-09 screenshot class — pinned
+  // by check_question_render.py).
+  useLayoutEffect(() => {
+    if (display || wide) return
+    const host = hostRef.current
+    const parent = host?.parentElement
+    const inner = host?.firstElementChild as HTMLElement | null
+    if (!host || !parent || !inner) return
+    const check = () => {
+      if (
+        inner.getBoundingClientRect().width >
+        parent.getBoundingClientRect().width + 1
+      ) {
+        setWide(true)
+      }
+    }
+    check()
+    // A hidden-then-shown surface (the worked solution's <details>) and a
+    // container resize both change the widths after first paint.
+    const observer = new ResizeObserver(check)
+    observer.observe(parent)
+    // KaTeX's webfonts can land after first paint and widen a formula.
+    let cancelled = false
+    document.fonts?.ready.then(() => {
+      if (!cancelled) check()
+    })
+    return () => {
+      cancelled = true
+      observer.disconnect()
+    }
+  }, [display, wide, html])
   if (display) {
     return (
       <span
@@ -61,13 +102,10 @@ export function Tex({
       />
     )
   }
-  // Inline maths sits in a shrink-to-fit box capped at the container width:
-  // a formula wider than the line scrolls inside its own box instead of
-  // spilling past the card/page edge, where the student saw it cut off
-  // (the 2026-12-09 screenshot class — pinned by check_question_render.py).
   return (
     <span
-      className="tex-inline"
+      ref={hostRef}
+      className={wide ? 'tex-inline tex-inline-wide' : 'tex-inline'}
       role="math"
       dangerouslySetInnerHTML={{ __html: html }}
     />

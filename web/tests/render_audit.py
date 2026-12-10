@@ -57,6 +57,12 @@ AUDIT_JS = '''() => Array.from(document.querySelectorAll('[data-audit-segment]')
   };
   for (const node of el.querySelectorAll('*')) {
     if (node.closest('.katex-mathml')) continue;
+    // An SVG's internal geometry (a KaTeX glyph <path> in its own
+    // coordinate space, clipped by the <svg> viewport) is not layout:
+    // the <svg> element's own box — still checked — is what the student
+    // sees. Counting path extents flagged every \\oint / \\sqrt glyph
+    // once fitting formulas stopped sitting inside a scroll box.
+    if (node instanceof SVGElement && node.tagName !== 'svg') continue;
     const r = node.getBoundingClientRect();
     if (r.width > 0 && (r.right > box.right + 2 || r.left < box.left - 2) && !containedByScroller(node)) {
       spill.push(String(node.className || node.tagName).slice(0, 60));

@@ -360,18 +360,21 @@ html.scenery {
   overflow-x: auto;
   overflow-y: hidden;
 }
-/* Inline maths containment: shrink-to-fit up to the container width, then
-   scroll inside the formula's own box (see Tex in lib/math.tsx). A fitting
-   formula renders exactly as before; an over-wide one stays fully
-   reachable instead of being cut off at the screen edge. */
-.tex-inline {
+/* Inline maths containment (see Tex in lib/math.tsx): a fitting formula
+   stays a plain inline box (.tex-inline carries no box rules) so KaTeX's
+   strut aligns it with the text baseline. Only a formula measured wider
+   than its line gets the scroll box below — an inline-block with
+   non-visible overflow takes its baseline from its bottom margin edge,
+   so a fitting formula inside it hangs above the line. An over-wide one
+   stays fully reachable instead of being cut off at the screen edge. */
+.tex-inline-wide {
   display: inline-block;
   max-width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
   scrollbar-width: none;
 }
-.tex-inline::-webkit-scrollbar {
+.tex-inline-wide::-webkit-scrollbar {
   display: none;
 }
 .katex-display .katex {
