@@ -134,6 +134,54 @@ point, and 134 voice clips with English and Hindi bundles both present.
   all-or-nothing; a streaming design for walk generation is flagged in
   the records as its own future project, not a patch.
 
+## 5a. Walk quality rules (2026-12-10, from Suyash's live session)
+
+- **Voice can no longer lose its race.** The clip prefetch runs both
+  languages at once with a small pool of sections in flight, the mount
+  deadline is 30 s, and a walk that still opens silent says so under
+  the player ("Voice couldn't load this time") and logs it — silence
+  is never invisible again. The player gate carries a slow-but-healthy
+  voice stub so the race stays tested.
+- **Statement style on the board (manual B6–B8).** Board text never
+  ends with a colon and "::" never appears (the worked example writes
+  "mass m", not "mass m:"); a line may not name a diagram or figure it
+  does not carry; every equation is copied from, or derived on the
+  board from, the supplied answer — the checker flags a walk equation
+  that sits one symbol away from an answer equation (the
+  `fR = I_c m α` garble) and sends the walk back for regeneration.
+- **Detours are spoken lines, not paragraphs (manual D2).** A detour
+  body is 3–6 short sentences, one idea each; the player writes them
+  onto the board one at a time, like bullet points, and the voice
+  fetches exactly those sentences.
+- **Step headings are written on the board.** The adapter writes each
+  step's title as its own board line at the step's start (the studied
+  product writes its section headings the same way) and speaks it.
+- **Gate options typeset their maths.** Bare formula text in a gate
+  option, the gate prompt or the question panel is wrapped in $…$
+  automatically, so choices render exactly like board lines.
+- **Concepts and the seek rule (manual K1–K2).** Every walk carries
+  2–6 concept marks ({id, title, stepId}); the player's segments ARE
+  the concepts, and every seek — drag, segment tap, arrow keys — and
+  every resume lands on a concept start, never mid-concept. The saved
+  position stores the segment index (clip durations are estimates
+  until the audio loads, so a saved time can drift; an index cannot).
+  Walks without marks fall back to step starts as the snap points.
+- **Citations never reach the voice.** Citation markers are collected
+  for the evidence capsules, then stripped from board text AND
+  narration at generation; the serve path strips the whole payload
+  again, and the adapter's shared clean() strips once more — a cached
+  walk cannot serve a file name to the board or the voice.
+- **The board is the Space's board.** Flat matte #0c0f14, edge to
+  edge, no card frame (a later theme rule re-rounded it once; the
+  flat rule now carries the modal in its selector so it wins at any
+  order). Walk popups — the line menu, the detour banner, the steps
+  tip, the settings popover — and the controller strip share one
+  glass material recipe in the vendor styles; the kit's true canvas
+  glass conversion belongs to the Apple rebuild's Phase 3.
+- **The drag lens.** While scrubbing, a glass lens pill rides the
+  pointer over the segment rail and stretches with drag speed;
+  releasing lands on the concept start under it.
+
 ## 6. What the walk does not include
 
 - **No notes/transcript artefact in the walk** — by Suyash's order.

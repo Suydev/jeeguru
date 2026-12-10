@@ -11,10 +11,17 @@ by check_walk_qis.py; this one drives the extracted QIS player):
     (no notes shelf under the question, no phone notes-bar button, no
     notes window): the walk makes no notes for the student
     (owner's order, 2026-12-09).
-  QIS-NO-RESTART-ON-LATE-CLIPS — with the voice service slow, the
-    player mounts unvoiced after its 8 s timeout; when the clip
-    prefetch later resolves, the lesson must keep playing in place —
-    no runtime destroy/recreate, no walk-records POST while it is open.
+  QIS-NO-RESTART-ON-LATE-CLIPS — with the voice service failing, the
+    player mounts unvoiced; when the clip prefetch later resolves, the
+    lesson must keep playing in place — no runtime destroy/recreate,
+    no walk-records POST while it is open.
+  QIS-UNVOICED-NOTE — an unvoiced mount says so on the page
+    ([data-walk-unvoiced]) instead of playing silent without a word.
+  QIS-VOICE-SLOW-SUCCESS — with the voice service slow but working
+    (slow, the measured staging range is 1.7-5 s a clip), the walk mounts
+    VOICED: the mount waits for the prefetch (primary language first,
+    sections in parallel) instead of racing an 8 s timer that the
+    prefetch could never beat — the whole-walk-silence defect.
 
 Run:  <pw-venv>/bin/python tests/check_walk_qis_player.py
 """
@@ -71,6 +78,9 @@ WALK = {
               "keyPoints": ["Resolve by direction."]},
     "ending": {"confidencePrompt": "How sure are you now?"},
 }
+
+
+TINY_MP3_B64 = "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLjEwMgAAAAAAAAAAAAAA//OEwAAAAAAAAAAAAEluZm8AAAAPAAAADQAAAfgAbW1tbW1tbXl5eXl5eXl5hoaGhoaGhoaSkpKSkpKSnp6enp6enp6qqqqqqqqqqra2tra2trbDw8PDw8PDw8/Pz8/Pz8/P29vb29vb2+fn5+fn5+fn8/Pz8/Pz8/P/////////AAAAAExhdmM2Mi4yOAAAAAAAAAAAAAAAACQDkAAAAAAAAAH4wTosKwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//MUxAAAAANIAAAAAExBTUUzLjEwMFVV//MUxAsAAANIAAAAAFVVVVVVVVVVVVVV//MUxBYAAANIAAAAAFVVVVVVVVVVVVVV//MUxCEAAANIAAAAAFVVVVVVVVVVVVVV//MUxCwAAANIAAAAAFVVVVVVVVVVVVVV//MUxDcAAANIAAAAAFVVVVVVVVVVVVVV//MUxEIAAANIAAAAAFVVVVVVVVVVVVVV//MUxE0AAANIAAAAAFVVVVVVVVVVVVVV//MUxFgAAANIAAAAAFVVVVVVVVVVVVVV//MUxGMAAANIAAAAAFVVVVVVVVVVVVVV//MUxG4AAANIAAAAAFVVVVVVVVVVVVVV//MUxHkAAANIAAAAAFVVVVVVVVVVVVVV//MUxIQAAANIAAAAAFVVVVVVVVVVVVVV"
 
 
 def port_free(port: int) -> bool:
@@ -162,15 +172,18 @@ def main() -> int:
 
             page.route("**/api/walk-records", walk_records)
 
-            page.goto(BASE, wait_until="networkidle")
+            page.goto(BASE, wait_until="load", timeout=90000)
             page.evaluate("localStorage.clear()")
-            page.reload(wait_until="networkidle")
+            page.reload(wait_until="load", timeout=90000)
+            page.wait_for_selector('textarea[aria-label="Ask a question"]', timeout=90000)
             page.get_by_label("Ask a question").fill("Which force balances the weight?")
             page.get_by_label("Teach me step by step").click()
             # Attached, not visible: on the broken build the section is
             # present but 0px tall, and the height check below must be
-            # the thing that fails — not this wait.
-            page.wait_for_selector("[data-qis-player]", state="attached", timeout=30000)
+            # the thing that fails — not this wait. The wait is long:
+            # with every clip failing, the player mounts unvoiced at
+            # the voice deadline (30 s), not before.
+            page.wait_for_selector("[data-qis-player]", state="attached", timeout=75000)
             height = page.evaluate(
                 "() => document.querySelector('[data-qis-player]').getBoundingClientRect().height")
             check("QIS-PLAYER-VISIBLE", height > 100,
@@ -209,6 +222,76 @@ def main() -> int:
                   modal_still_open and counts["walk_records"] == 0,
                   f"modal open={modal_still_open}, walk-records POSTs while open="
                   f"{counts['walk_records']}, tts calls={counts['tts']}")
+            check("QIS-UNVOICED-NOTE",
+                  page.locator("[data-walk-unvoiced]").count() > 0,
+                  "an unvoiced mount shows the honest note under the player")
+
+            # Scenario 2: the voice service is slow (1.2 s a clip) but
+            # WORKS. The mount must wait for the prefetch and open
+            # voiced — no unvoiced note. (The 8 s timer this replaces
+            # made the whole walk silent on a healthy lane.)
+            import base64 as _b64
+            tiny_mp3 = _b64.b64decode(TINY_MP3_B64)
+            counts2 = {"tts": 0}
+
+            def ok_tts(route) -> None:
+                # 0.7 s a clip: route handlers serialise in the sync
+                # API, so the wall time is the SUM of the delays —
+                # on a real server these run in parallel at 1.7-5 s
+                # each and the concurrent prefetch still lands in a
+                # few seconds. Slow, successful, and well inside the
+                # voice deadline is the behaviour on trial.
+                counts2["tts"] += 1
+                time.sleep(0.7)
+                route.fulfill(status=200, content_type="audio/mpeg", body=tiny_mp3)
+
+            page2 = browser.new_page(viewport={"width": 1280, "height": 800})
+            page2.route("**/api/auth/session*", lambda route: route.fulfill(
+                status=200, content_type="application/json",
+                body=json.dumps({"authenticated": True,
+                                 "account": {"id": "acc_qis_player", "name": "QisPlayer"},
+                                 "expiresAt": "2099-01-01T00:00:00+00:00"})))
+            page2.route("**/api/sync/**", lambda route: route.fulfill(
+                status=200, content_type="application/json",
+                body=json.dumps({"collection": "chats",
+                                 "serverNow": "2026-12-07T00:00:00+00:00",
+                                 "records": [], "accepted": []})))
+            page2.route("**/api/chat", lambda route: route.fulfill(
+                status=200, content_type="text/event-stream",
+                body=('event: context\ndata: {"passages":[],"diagrams":[]}\n\n'
+                      f'event: delta\ndata: {json.dumps({"t": CHAT_ANSWER})}\n\n'
+                      'event: done\ndata: {"pyq_choice":[]}\n\n')))
+            page2.route("**/api/solution-walk", walk)
+            page2.route("**/api/tts", ok_tts)
+            page2.route("**/api/walk-records", walk_records)
+            page2.goto(BASE, wait_until="load", timeout=90000)
+            page2.evaluate("localStorage.clear()")
+            page2.reload(wait_until="load", timeout=90000)
+            page2.wait_for_selector('textarea[aria-label="Ask a question"]', timeout=90000)
+            page2.get_by_label("Ask a question").fill("Which force balances the weight?")
+            page2.get_by_label("Teach me step by step").click()
+            page2.wait_for_selector("[data-qis-player]", state="attached", timeout=60000)
+            # The ok_tts handler sleeps in the driver thread, so a click
+            # issued mid-prefetch can starve past a short timeout. Wait
+            # for the prefetch to go quiet first, then click.
+            quiet = 0
+            last = -1
+            for _ in range(90):
+                page2.wait_for_timeout(500)
+                if counts2["tts"] == last and counts2["tts"] >= 5:
+                    quiet += 1
+                    if quiet >= 4:
+                        break
+                else:
+                    quiet = 0
+                    last = counts2["tts"]
+            page2.get_by_text("Start Interactive Solution").click(timeout=30000)
+            page2.wait_for_selector(".l5-modal:not([hidden])", timeout=60000)
+            check("QIS-VOICE-SLOW-SUCCESS",
+                  page2.locator("[data-walk-unvoiced]").count() == 0 and counts2["tts"] >= 5,
+                  f"voiced mount on a slow-but-healthy voice service "
+                  f"(tts calls={counts2['tts']}, unvoiced note="
+                  f"{page2.locator('[data-walk-unvoiced]').count()})")
             browser.close()
     finally:
         preview.terminate()
