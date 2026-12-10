@@ -1298,3 +1298,97 @@ html.lg-refract .glass-shape-bar {
   background: var(--popover);
   border-bottom: 1px solid var(--border);
 }
+
+/* ── Animation levels (lib/animPerf) ─────────────────────────────────────
+   The level in use sits on <html data-anim-tier="full|balanced|smoother|
+   off">, set by lib/animPerf from the student's Settings pick (or the
+   device measurement under Auto). Balanced changes nothing here — its
+   only knob is the glass kit's pace. The two rules below are the CSS
+   side of the switchboard; Motion and the glass kit read the same
+   level in main.tsx / lib/animPerf.
+
+   Smoother: the CSS glass loses its light-bending layer (the SVG
+   filter backdrop pass — the one per-frame-expensive part) and keeps
+   the flat blur glass, exactly the first declaration in the glass
+   section above. The selectors outrank the html.lg-refract rules by
+   carrying the tier attribute as well as the gate class.
+
+   Off: the glass sits solid (the reduced-transparency treatment) and
+   every CSS animation/transition is stilled, mirroring the global
+   prefers-reduced-motion kill-switch — Off means off. */
+html[data-anim-tier="smoother"].lg-refract .glass-surface,
+html[data-anim-tier="smoother"].lg-refract .glass-surface-strong,
+html[data-anim-tier="smoother"].lg-refract .glass-shape-lg,
+html[data-anim-tier="smoother"].lg-refract .glass-shape-bar {
+  -webkit-backdrop-filter: blur(16px) saturate(1.55);
+  backdrop-filter: blur(16px) saturate(1.55);
+}
+
+html[data-anim-tier="off"] .glass-surface,
+html[data-anim-tier="off"] .glass-surface-strong,
+html[data-anim-tier="off"].lg-refract .glass-surface,
+html[data-anim-tier="off"].lg-refract .glass-surface-strong,
+html[data-anim-tier="off"].lg-refract .glass-shape-lg,
+html[data-anim-tier="off"].lg-refract .glass-shape-bar {
+  background: var(--bg-2);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+html[data-anim-tier="off"] *,
+html[data-anim-tier="off"] *::before,
+html[data-anim-tier="off"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* The glass kit's CSS surface, turned by the same level. The kit's
+   pace (setGlassTempo, called from lib/animPerf) already covers the
+   components that read tempo; these rules cover the kit's CSS-driven
+   motion — its swap/letter/toast time variables, its decorative
+   keyframes, and the dialog spring — which the pace knob does not
+   reach. Smoother: the kit's own reduced-motion recipe (a short
+   opacity fade in place of the spring and travel shapes) and its
+   decorative loops off. Off: the kit's time variables sit at zero
+   under the kill-switch above. (The kit's engine-drawn glass is
+   left as it is — at rest it draws one still frame; what stops at
+   Off is every animation around and inside it that CSS drives.) */
+html[data-anim-tier="smoother"] {
+  --glass-swap-time: 0.12s;
+  --glass-letter-time: 0.12s;
+}
+html[data-anim-tier="smoother"] [data-glass-tempo] {
+  --glass-swap-time: 0.12s !important;
+  --glass-letter-time: 0.12s !important;
+}
+html[data-anim-tier="smoother"] * {
+  --glass-toast-time: 0.18s !important;
+  --glass-toast-wait: 0s !important;
+  --glass-toast-leave: 0.1s !important;
+}
+html[data-anim-tier="off"] * {
+  --glass-toast-time: 0.01s !important;
+  --glass-toast-wait: 0s !important;
+  --glass-toast-leave: 0.01s !important;
+}
+html[data-anim-tier="smoother"] [data-glass-marquee],
+html[data-anim-tier="smoother"] [data-glass-draw],
+html[data-anim-tier="smoother"] [data-glass-spin],
+html[data-anim-tier="off"] [data-glass-marquee],
+html[data-anim-tier="off"] [data-glass-draw],
+html[data-anim-tier="off"] [data-glass-spin] {
+  animation: none !important;
+}
+html[data-anim-tier="smoother"] [role="dialog"] {
+  transition-property: opacity !important;
+  transition-duration: 0.15s !important;
+}
+html[data-anim-tier="off"] {
+  --glass-swap-time: 0.01s;
+  --glass-letter-time: 0.01s;
+}
+html[data-anim-tier="off"] [data-glass-tempo] {
+  --glass-swap-time: 0.01s !important;
+  --glass-letter-time: 0.01s !important;
+}

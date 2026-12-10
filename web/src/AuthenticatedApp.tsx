@@ -44,6 +44,7 @@ import { fileToAskImage, MAX_ATTACHMENTS } from '@/lib/imageAttach'
 import type { ConceptSheetTarget } from '@/components/shell/ConceptSheetDialog'
 import { lazyWithReload } from '@/lib/lazyWithReload'
 import { consumeUpdatedNotice, setUpdateBusy } from '@/lib/appUpdate'
+import { setToastSurfaceReady } from '@/lib/animPerf'
 import { useAuthSnapshot } from '@/lib/auth'
 import { pushLocalChats, syncOnSignIn } from '@/lib/cloudBridge'
 import { ThemeMeta } from '@/components/shell/ThemeMeta'
@@ -180,6 +181,13 @@ const UNREACHABLE =
 /** Merge cloud chats before mounting the signed-in shell, bounded at 4 s. */
 export function AuthenticatedApp({ accountId }: { accountId: string | null }) {
   const [synced, setSynced] = useState(false)
+
+  // This shell mounts the app's toast surface (below); the animation
+  // level's suggestions (lib/animPerf) hold until a surface exists.
+  useEffect(() => {
+    setToastSurfaceReady(true)
+    return () => setToastSurfaceReady(false)
+  }, [])
 
   useEffect(() => {
     let live = true

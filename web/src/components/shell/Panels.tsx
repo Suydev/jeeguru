@@ -45,6 +45,16 @@ import {
   setWallpaperChoice,
   useWallpaper,
 } from '@/lib/wallpaper'
+import {
+  ANIM_TIER_LABELS,
+  setAnimCalm,
+  setAnimMode,
+  useAnimCalm,
+  useAnimMode,
+  useDeviceVerdict,
+  useEffectiveTier,
+  type AnimMode,
+} from '@/lib/animPerf'
 import { QuestionText } from '@/components/question/QuestionText'
 import { AttemptTimeline } from '@/components/drill/AttemptTimeline'
 import PyqDrillStatsSection from '@/components/drill/PyqDrillStatsSection'
@@ -1503,6 +1513,82 @@ function WallpaperPicker() {
   )
 }
 
+const ANIM_CHOICES: { value: AnimMode; label: string; hint: string }[] = [
+  { value: 'auto', label: 'Auto', hint: 'Uses the level that fits this device' },
+  { value: 'full', label: 'Best look', hint: 'Every animation, as designed' },
+  { value: 'balanced', label: 'Balanced', hint: 'The full look, with quicker, lighter motion' },
+  { value: 'smoother', label: 'Smoother', hint: 'Calmer motion — easier on a struggling device' },
+  { value: 'off', label: 'Off', hint: 'No animation at all' },
+]
+
+/**
+ * Settings → General → Animations (lib/animPerf): the student's own
+ * control over the animation level — a plain on/off switch, the
+ * level list with Auto first, and one friendly line about how this
+ * device is coping. It reads and writes the lib/animPerf store; a
+ * pick applies everywhere at once and stays on this device.
+ */
+function AnimationsSection() {
+  const mode = useAnimMode()
+  const verdict = useDeviceVerdict()
+  const tier = useEffectiveTier()
+  const deviceLine =
+    verdict === 'strong'
+      ? 'This device: animations run well'
+      : verdict === 'struggling'
+        ? 'This device: animations feel heavy'
+        : verdict === 'fine'
+          ? 'This device: animations run fine'
+          : 'This device: still seeing how animations run'
+  return (
+    <section className="space-y-3" aria-labelledby="anim-heading">
+      <div className="flex items-center justify-between gap-4">
+        <div>
+          <h3 id="anim-heading" className="text-sm font-medium text-ink-1">
+            Animations
+          </h3>
+          <p className="mt-1 text-meta text-ink-3">
+            {deviceLine} · Right now: {ANIM_TIER_LABELS[tier]}
+          </p>
+        </div>
+        <Switch
+          id="set-anim-on"
+          checked={mode !== 'off'}
+          onCheckedChange={(checked) => setAnimMode(checked ? 'auto' : 'off')}
+          aria-label="Animations on or off"
+        />
+      </div>
+      <div
+        role="radiogroup"
+        aria-label="Animation level"
+        className="divide-y divide-border rounded-lg border border-border bg-panel"
+      >
+        {ANIM_CHOICES.map((choice) => {
+          const selected = mode === choice.value
+          return (
+            <button
+              key={choice.value}
+              type="button"
+              role="radio"
+              aria-checked={selected}
+              onClick={() => setAnimMode(choice.value)}
+              className="flex min-h-11 w-full items-center gap-2 px-3 py-2 text-left hover:bg-surface-2"
+            >
+              <span className="min-w-0 flex-1">
+                <span className={`block text-ui ${selected ? 'font-medium text-ink-1' : 'text-ink-2'}`}>
+                  {choice.label}
+                </span>
+                <span className="block text-meta text-ink-3">{choice.hint}</span>
+              </span>
+              {selected && <Check className="size-4 shrink-0" aria-hidden />}
+            </button>
+          )
+        })}
+      </div>
+    </section>
+  )
+}
+
 export function SettingsDialog({
   open,
   onOpenChange,
@@ -1511,7 +1597,12 @@ export function SettingsDialog({
   onOpenChange: (open: boolean) => void
 }) {
   const [voiceOn, setVoiceOn] = useState(voiceEnabled)
-  const [reduceMotion, setReduceMotion] = useState(false)
+  // The Reduce motion switch is the calm cap in lib/animPerf: while
+  // it is on, the animation level never rises above Smoother. (It
+  // used to only flip a data attribute nothing read, and forget
+  // itself on the next visit; now it is stored on the device.)
+  const reduceMotion = useAnimCalm()
+  const setReduceMotion = setAnimCalm
   // #38 — persisted by next-themes; `theme` is undefined until hydrated.
   const { theme, setTheme } = useTheme()
   const themeValue =
@@ -1583,6 +1674,8 @@ export function SettingsDialog({
             </div>
 
             {themeValue === 'scenery' ? <WallpaperPicker /> : null}
+
+            <AnimationsSection />
 
             <div className="flex items-center justify-between gap-4">
               <div>

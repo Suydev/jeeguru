@@ -1,4 +1,4 @@
-import { StrictMode } from 'react'
+import { StrictMode, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { ThemeProvider } from 'next-themes'
 import { MotionConfig } from 'motion/react'
@@ -8,6 +8,7 @@ import App from './App.tsx'
 import { AppErrorBoundary } from '@/lib/appErrorBoundary'
 import { installAppErrorCapture } from '@/lib/appErrorCapture'
 import { initAppUpdate } from '@/lib/appUpdate'
+import { initAnimPerf, useEffectiveTier } from '@/lib/animPerf'
 import { initWallpaper } from '@/lib/wallpaper'
 import { DiagramViewerProvider } from '@/lib/diagramViewer'
 
@@ -41,6 +42,26 @@ installAppErrorCapture()
 // first paint, so the mode never flashes the wrong photograph.
 initWallpaper()
 
+// Animation levels (lib/animPerf): apply the stored level before
+// first paint, then keep measuring how this device copes and offer
+// a better-fitting level once, at a safe moment, if it disagrees.
+initAnimPerf()
+
+/**
+ * Motion's calm switch, driven by the animation level: at Smoother
+ * and Off the level asks Motion for calm directly ("always": moving
+ * transforms drop out, opacity still fades); at the top levels the
+ * OS setting rules ("user"), exactly as before this feature.
+ */
+function AnimMotionConfig({ children }: { children: ReactNode }) {
+  const tier = useEffectiveTier()
+  return (
+    <MotionConfig reducedMotion={tier === 'smoother' || tier === 'off' ? 'always' : 'user'}>
+      {children}
+    </MotionConfig>
+  )
+}
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     {/* #38 — Dark by default, Light and Premium opt-in; persisted per
@@ -56,17 +77,17 @@ createRoot(document.getElementById('root')!).render(
     >
       {/* Above App so the fixture routes get the viewer too. */}
       <DiagramViewerProvider>
-        {/* reducedMotion="user": when the OS asks for calm, Motion drops
-            transform/layout animation app-wide (opacity still fades). The
-            CSS side is covered by the global kill-switch in index.css. */}
-        <MotionConfig reducedMotion="user">
+        {/* The animation level's Motion switchboard (AnimMotionConfig,
+            above): "user" at the top levels, "always" at Smoother/Off.
+            The CSS side is covered by the tier rules in index.css. */}
+        <AnimMotionConfig>
           {/* The shell's render-error boundary: a throw in the tree is
               recorded in the error log and shows a reload fallback
               instead of a blank page (lib/appErrorBoundary). */}
           <AppErrorBoundary>
             <App />
           </AppErrorBoundary>
-        </MotionConfig>
+        </AnimMotionConfig>
       </DiagramViewerProvider>
     </ThemeProvider>
   </StrictMode>,
