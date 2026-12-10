@@ -330,8 +330,13 @@ function plainMath(tex) {
     .replace(/\\[,;:!]/g, " ").replace(/[{}\\]/g, "");
 }
 function markSnippet(s) {
-  const plain = s.replace(/\$\$([^$]+)\$\$|\$([^$]+)\$/g,
+  let plain = s.replace(/\$\$([^$]+)\$\$|\$([^$]+)\$/g,
     (m, a, b) => plainMath(a || b));
+  /* A snippet window can cut a formula in half, leaving one lone $:
+     clean the dangling fragment too instead of showing raw TeX. */
+  plain = plain.replace(/\$([^$]+)$/, (m, a) => plainMath(a));
+  plain = plain.replace(/^([^$]{1,120})\$(\s)/, (m, a, b) =>
+    /\\|\^|_/.test(a) ? plainMath(a) + b : m);
   const esc = plain.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   return esc.replace(/«([^»]+)»/g, "<mark>$1</mark>");
 }
