@@ -19,6 +19,7 @@ import { configureDrillStateAccount } from '@/lib/pyqDrillState'
 import { configureAccountNotebook } from '@/lib/notebookStore'
 import { configureMissedCardStates } from '@/lib/missedCardStates'
 import { configureConceptCards } from '@/lib/conceptCardStore'
+import { configureAccountProvider } from '@/lib/api'
 
 const FixturePage = lazy(async () => {
   const m = await import('@/components/shell/FixturePage')
@@ -129,6 +130,7 @@ export default function App() {
     configureAccountNotebook(accountId)
     configureMissedCardStates(accountId)
     configureConceptCards(accountId)
+    configureAccountProvider(accountId)
   }, [accountId])
 
   useEffect(() => {

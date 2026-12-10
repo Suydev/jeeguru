@@ -161,9 +161,54 @@ export interface ProviderConfig {
 const PROVIDER_STORAGE_KEY = 'jeerag.provider'
 const FORMATS: ProviderFormat[] = ['openai-chat', 'openai-responses', 'anthropic']
 
+/**
+ * The config is per account, like every other personal store on this
+ * device (chats, notebook, deck…): it holds the student's own API key,
+ * so two accounts signing in on one device must never share it — the
+ * second account would ask on the first's key and bill, and could read
+ * the key back out of Settings. A signed-in account reads only
+ * `jeerag.provider:<accountId>`; the bare legacy key is the signed-out
+ * scratch scope.
+ */
+let providerAccountScope: string | null = null
+
+function providerStorageKey(): string {
+  return providerAccountScope
+    ? `${PROVIDER_STORAGE_KEY}:${providerAccountScope}`
+    : PROVIDER_STORAGE_KEY
+}
+
+/**
+ * Point the config at an account (or back at the signed-out scratch
+ * when the id is null). Called from the shell whenever the session
+ * changes, exactly like the other stores' configure* calls.
+ *
+ * Signing in adopts a config saved under the bare legacy key (the
+ * pre-scoping layout, or signed-out scratch): the move empties the
+ * bare key, so it is adopted exactly once and nobody's saved key
+ * vanishes on upgrade. If the account already has its own config,
+ * the bare one is dropped instead of overwriting it.
+ */
+export function configureAccountProvider(accountId: string | null): void {
+  const next = accountId && accountId.trim() ? accountId.trim() : null
+  if (next === providerAccountScope) return
+  providerAccountScope = next
+  if (next === null) return
+  try {
+    const legacy = localStorage.getItem(PROVIDER_STORAGE_KEY)
+    if (legacy === null) return
+    if (localStorage.getItem(providerStorageKey()) === null) {
+      localStorage.setItem(providerStorageKey(), legacy)
+    }
+    localStorage.removeItem(PROVIDER_STORAGE_KEY)
+  } catch {
+    /* storage unavailable: the scoped read below simply finds nothing */
+  }
+}
+
 export function loadProviderConfig(): ProviderConfig | null {
   try {
-    const raw = localStorage.getItem(PROVIDER_STORAGE_KEY)
+    const raw = localStorage.getItem(providerStorageKey())
     if (!raw) return null
     const v = JSON.parse(raw) as Partial<ProviderConfig>
     if (!v.baseUrl || !v.apiKey || !v.model || !FORMATS.includes(v.format as ProviderFormat)) return null
@@ -174,11 +219,11 @@ export function loadProviderConfig(): ProviderConfig | null {
 }
 
 export function saveProviderConfig(v: ProviderConfig): void {
-  localStorage.setItem(PROVIDER_STORAGE_KEY, JSON.stringify(v))
+  localStorage.setItem(providerStorageKey(), JSON.stringify(v))
 }
 
 export function clearProviderConfig(): void {
-  localStorage.removeItem(PROVIDER_STORAGE_KEY)
+  localStorage.removeItem(providerStorageKey())
 }
 
 /**
