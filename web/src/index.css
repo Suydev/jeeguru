@@ -36,6 +36,11 @@
   --highlight: #a5b4fc;
   --highlight-hover: #e0e7ff;
   --on-highlight: #1b2126;
+  /* Send action only (Suyash, 2026-12-10): Apple system blue circle,
+     white arrow, same in every theme family — dark uses the dark-mode
+     blue, light/Premium the light-mode blue. */
+  --send: #0a84ff;
+  --send-hover: #3395ff;
   /* — the one semantic colour — */
   --citation: #a5b4fc;
   /* — states — */
@@ -128,6 +133,8 @@
   --highlight: #9a7b1e;
   --highlight-hover: #86691a;
   --on-highlight: #ffffff;
+  --send: #007aff;
+  --send-hover: #0066d6;
   --citation: #1d6fd6;
   --success-text: #1e7a46;
   --success-solid: #277145;
@@ -188,6 +195,8 @@
   --highlight: #a11c49;
   --highlight-hover: #8c1840;
   --on-highlight: #ffffff;
+  --send: #007aff;
+  --send-hover: #0066d6;
   --citation: #9c1a4b;
   --success-text: #1e7a46;
   --success-solid: #277145;
@@ -306,6 +315,8 @@ html.scenery {
   --color-highlight: var(--highlight);
   --color-highlight-hover: var(--highlight-hover);
   --color-on-highlight: var(--on-highlight);
+  --color-send: var(--send);
+  --color-send-hover: var(--send-hover);
   --color-citation: var(--citation);
   --color-success: var(--success-text);
   --color-success-solid: var(--success-solid);

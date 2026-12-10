@@ -52,8 +52,6 @@ const MODE_SHORT: Record<Mode, string> = {
 
 const pressIcon =
   'transition-transform duration-[120ms] [transition-timing-function:var(--ease-out-expo)] active:scale-90 motion-reduce:transition-none motion-reduce:active:scale-100'
-const pressText =
-  'transition-transform duration-[120ms] [transition-timing-function:var(--ease-out-expo)] active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100'
 
 function Effects({ busy, children }: { busy: boolean; children: ReactNode }) {
   return (
@@ -76,15 +74,11 @@ function AskMenuFallback({ mode, effort }: { mode: Mode; effort: Effort }) {
     <Button
       variant="ghost"
       size="sm"
-      aria-label={`Answer mode: ${MODE_SHORT[mode]}`}
-      className={cn('h-9 gap-1.5 rounded-full px-2.5 text-ink-2 max-sm:h-11', pressText)}
+      aria-label={`Answer mode: ${MODE_SHORT[mode]}${effort !== 'auto' ? `, effort ${effort}` : ''}. Change answer mode and sources`}
+      className={cn('size-10 rounded-full text-ink-2 max-sm:size-11', pressIcon)}
       data-testid="composer-ask-menu"
     >
-      <MoreHorizontal className="size-4" aria-hidden />
-      <span className="text-ui font-medium max-[560px]:hidden">
-        {MODE_SHORT[mode]}
-        {effort !== 'auto' ? ` · ${effort[0].toUpperCase()}${effort.slice(1)}` : ''}
-      </span>
+      <MoreHorizontal className="size-5" aria-hidden />
     </Button>
   )
 }
@@ -509,11 +503,11 @@ export function Composer(props: ComposerProps) {
             }}
             disabled={!canSend}
             size="icon-lg"
-            className={cn('size-10 flex-none rounded-full max-sm:size-11', pressIcon)}
+            className={cn('size-11 flex-none rounded-full bg-send text-white hover:bg-send-hover disabled:bg-overlay disabled:text-ink-3 disabled:opacity-100', pressIcon)}
             aria-label="Send question"
-            title="Ask"
+            data-testid="composer-send"
           >
-            <ArrowUp aria-hidden />
+            <ArrowUp className="size-5" strokeWidth={2.5} aria-hidden />
           </Button>
         )}
       </div>

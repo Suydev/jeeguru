@@ -26,8 +26,8 @@ export interface ComposerAskMenuProps {
  * The composer's only control surface (Suyash, 2026-12-09): the two pill
  * toggle groups were deleted at every size, so answer mode AND source
  * scope both live behind this one ••• button on every screen. The trigger
- * stays quiet — the dots plus the current mode's short name, no pill — so
- * the selection is glanceable without opening anything.
+ * is icon-only (Suyash, 2026-12-10 — clean chat box, icons over text);
+ * the current mode and effort live in its accessible label.
  *
  * The panel grows FROM the button: the dropdown primitive is the
  * kit's liquid-glass menu (Apple rebuild OS-1), which swells out of
@@ -168,21 +168,16 @@ export default function ComposerAskMenu({
           <Button
             variant="ghost"
             size="sm"
-            aria-label={`Answer mode: ${current.name}. Change answer mode and sources`}
-            title="Answer mode and sources"
+            aria-label={`Answer mode: ${current.name}${effort !== 'auto' ? `, effort ${effort}` : ''}. Change answer mode and sources`}
             className={cn(
-              'h-9 gap-1.5 rounded-full px-3 text-ink-2 transition-transform duration-[120ms] [transition-timing-function:var(--ease-out-expo)] hover:text-foreground active:scale-[0.97] max-sm:h-11 max-sm:px-2 motion-reduce:transition-none motion-reduce:active:scale-100',
+              'size-10 rounded-full text-ink-2 transition-transform duration-[120ms] [transition-timing-function:var(--ease-out-expo)] hover:text-foreground active:scale-90 max-sm:size-11 motion-reduce:transition-none motion-reduce:active:scale-100',
               open && 'text-foreground',
             )}
             data-testid="composer-ask-menu"
           />
         }
       >
-        <MoreHorizontal className="size-4" aria-hidden />
-        <span className="text-ui font-medium max-[560px]:hidden">
-          {current.short}
-          {effort !== 'auto' ? ` · ${effort[0].toUpperCase()}${effort.slice(1)}` : ''}
-        </span>
+        <MoreHorizontal className="size-5" aria-hidden />
       </DropdownMenuTrigger>
       <DropdownMenuContent
         align="start"

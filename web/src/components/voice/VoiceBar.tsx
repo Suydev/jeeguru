@@ -155,9 +155,9 @@ export function VoiceBar(props: VoiceBarProps) {
           onClick={onSend}
           disabled={sendDisabled}
           aria-label="Send question"
-          className={cn('size-10 flex-none rounded-full max-sm:size-11', pressIcon)}
+          className={cn('size-11 flex-none rounded-full bg-send text-white hover:bg-send-hover disabled:bg-overlay disabled:text-ink-3 disabled:opacity-100', pressIcon)}
         >
-          <ArrowUp aria-hidden />
+          <ArrowUp className="size-5" strokeWidth={2.5} aria-hidden />
         </Button>
       </div>
     </motion.div>
