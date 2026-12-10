@@ -1182,6 +1182,44 @@ html.lg-refract .glass-shape-bar {
     max-width: 100% !important;
     margin: 0 !important;
   }
+  /* Letterhead: the landing page's own mark, wordmark and hero slogan.
+     The periwinkle lives only in the small atom tile; the rest is ink and
+     one quiet rule, so the brand leads without competing with the answer. */
+  .chat-print-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border-strong);
+    break-inside: avoid;
+    break-after: avoid;
+  }
+  .chat-print-brand-mark {
+    width: 40px;
+    height: 40px;
+    flex: none;
+    border-radius: 9px;
+  }
+  .chat-print-brand-copy {
+    min-width: 0;
+  }
+  .chat-print-wordmark {
+    margin: 0;
+    color: #1c1a17;
+    font-family: 'Inter Variable', 'Inter', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .chat-print-slogan {
+    margin: 5px 0 0;
+    color: #4a4438;
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 14px;
+    line-height: 1.35;
+  }
   .chat-print-root *,
   .chat-print-root *::before,
   .chat-print-root *::after {
@@ -1246,11 +1284,39 @@ html.lg-refract .glass-shape-bar {
 @page {
   size: A4;
   margin: 15mm 13mm 17mm;
+  @top-left {
+    content: 'jeerag';
+    font-family: 'Inter Variable', 'Inter', sans-serif;
+    font-size: 8.5pt;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    color: #6e675a;
+    vertical-align: bottom;
+    padding-bottom: 4mm;
+  }
+  @top-right {
+    content: 'Study from the notes, with the evidence on every answer.';
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 8pt;
+    color: #6e675a;
+    vertical-align: bottom;
+    padding-bottom: 4mm;
+  }
   @bottom-center {
     content: 'jeerag · page ' counter(page) ' of ' counter(pages);
     font-family: 'Inter Variable', 'Inter', sans-serif;
     font-size: 8.5pt;
     color: #6e675a;
+  }
+}
+
+/* Page 1 already carries the full letterhead in the sheet itself. */
+@page :first {
+  @top-left {
+    content: none;
+  }
+  @top-right {
+    content: none;
   }
 }
 

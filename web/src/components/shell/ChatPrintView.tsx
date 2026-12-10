@@ -387,11 +387,24 @@ export function ChatPrintView({
   return createPortal(
     <div ref={rootRef} className="chat-print-root" aria-hidden="true">
       <div className="w-full">
+        <header className="chat-print-brand">
+          <img
+            src="/icons/icon.svg"
+            alt=""
+            className="chat-print-brand-mark"
+          />
+          <div className="chat-print-brand-copy">
+            <p className="chat-print-wordmark">jeerag</p>
+            <p className="chat-print-slogan">
+              Study from the notes, with the evidence on every answer.
+            </p>
+          </div>
+        </header>
         <h1 className="font-serif text-question font-semibold">{job.title}</h1>
         <p className="mt-1 text-meta text-ink-2">
           {job.exchanges.length}{' '}
           {job.exchanges.length === 1 ? 'question' : 'questions'} · saved{' '}
-          {new Date(job.savedAt).toLocaleString('en-IN')} · jeerag
+          {new Date(job.savedAt).toLocaleString('en-IN')}
         </p>
         {job.exchanges.map((ex) => (
           <PrintExchange key={ex.id} data={ex} />
