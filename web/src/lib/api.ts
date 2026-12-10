@@ -257,6 +257,8 @@ export async function fetchProviderModels(
 export interface ChatRequest {
   question: string
   mode: 'quick' | 'auto' | 'deep'
+  /** Thinking effort — provider's real levels; omitted = auto. */
+  effort?: 'minimal' | 'low' | 'medium' | 'high' | 'xhigh' | 'max'
   kind: 'notes' | 'pyq' | null
   history: { role: 'user' | 'assistant'; content: string }[]
   /**

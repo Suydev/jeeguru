@@ -151,6 +151,7 @@ def manager(cfg: dict, base_cfg: dict | None = None):
         # ask-path cfgs never carry it, so their fallback is unchanged.
         "llm_no_complete_fallback": bool(
             base_cfg.get("llm_no_complete_fallback")),
+        "llm_effort": base_cfg.get("llm_effort"),
         "byo_paths": True,
     })
     return LLMManager([provider])

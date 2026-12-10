@@ -12,6 +12,7 @@ import {
   Plus,
   Search,
   Settings,
+  Sparkles,
 } from 'lucide-react'
 import { useTheme } from 'next-themes'
 import { useRef, type ComponentType } from 'react'
@@ -44,6 +45,7 @@ export interface AppNavProps {
   onOpenNotebook: () => void
   notebookCount?: number
   onOpenStats: () => void
+  onOpenStudio?: () => void
   onOpenSettings: () => void
   /**
    * Additive chats region (Suyash, 2026-12-10): the student's own chats,
@@ -70,6 +72,7 @@ export type AppNavKey =
   | 'deck'
   | 'notebook'
   | 'stats'
+  | 'studio'
   | 'settings'
 
 type ThemeValue = 'dark' | 'light' | 'scenery'
@@ -161,6 +164,7 @@ export function AppNavItems({
   onOpenNotebook,
   notebookCount,
   onOpenStats,
+  onOpenStudio,
   onOpenSettings,
   chats,
   pinnedIds,
@@ -215,10 +219,24 @@ export function AppNavItems({
       badgeLabel: notebookCount ? `${notebookCount} saved` : undefined,
     },
     { key: 'stats', label: 'Study stats', icon: BarChart3, action: onOpenStats },
+    ...(onOpenStudio
+      ? [{ key: 'studio' as const, label: 'Guru Studio', icon: Sparkles, action: onOpenStudio }]
+      : []),
   ]
 
+  // Muse-app grouping (Suyash, 2026-12-10): named sections instead of
+  // one long flat list. Every destination stays reachable; the section
+  // label carries the hierarchy the flat list lacked.
+  const byKey = (k: AppNavKey) => rows.find((r) => r.key === k)
+  const sections: { label: string; rows: NavRow[] }[] = [
+    { label: 'Study', rows: ['pyq', 'daily', 'concepts', 'missed', 'deck'] },
+    { label: 'Create', rows: ['studio'] },
+    { label: 'Library', rows: ['notebook', 'past', 'stats'] },
+  ].map((sec) => ({
+    label: sec.label,
+    rows: sec.rows.map((k) => byKey(k as AppNavKey)).filter((r): r is NavRow => !!r),
+  })).filter((sec) => sec.rows.length > 0)
   const primaryRows = rows.slice(0, 2)
-  const studyRows = rows.slice(2)
 
   const chatList = chats ?? []
   const pinnedSet = new Set(pinnedIds ?? [])
@@ -348,7 +366,7 @@ export function AppNavItems({
           <div className="flex flex-col gap-0.5">
             <h3
               id="sidebar-chats-pinned"
-              className="pb-1 pt-1 text-meta font-semibold text-ink-3"
+              className="px-3 pb-1 pt-1 text-[11px] font-semibold tracking-[0.08em] text-ink-3 uppercase"
             >
               Pinned
             </h3>
@@ -400,16 +418,21 @@ export function AppNavItems({
           <div className="flex flex-col gap-0.5">
             {primaryRows.map(renderRow)}
           </div>
-          <div className="flex flex-col gap-0.5 pt-2">
-            {studyRows.map(renderRow)}
-          </div>
+          {sections.map((sec) => (
+            <div key={sec.label} className="flex flex-col gap-0.5 pt-2.5">
+              <h3 className="px-3 pb-1 text-[11px] font-semibold tracking-[0.08em] text-ink-3 uppercase">
+                {sec.label}
+              </h3>
+              {sec.rows.map(renderRow)}
+            </div>
+          ))}
         </div>
 
         {/* Zone 2 — CHATS REGION. The only scroller. Stable gutter so
             the scrollbar never displaces row content. */}
         <div
           data-testid="sidebar-chats"
-          className="flex min-h-16 flex-1 flex-col px-3 py-2"
+          className="flex flex-col px-3 py-2"
         >
           {renderChatsRegion()}
         </div>

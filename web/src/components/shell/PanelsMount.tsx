@@ -10,6 +10,7 @@ import {
   StatsDialog,
 } from '@/components/shell/Panels'
 import { PastChatsSheet } from '@/components/shell/PastChatsSheet'
+import StudioPanel from '@/components/studio/StudioPanel'
 import { SourcesPanel } from '@/components/shell/SourcesPanel'
 import type { ChatContext } from '@/lib/api'
 import type { Citation } from '@/lib/answerPipeline'
@@ -38,6 +39,9 @@ export interface PanelsMountProps {
   onPastChatsChange: (open: boolean) => void
   statsOpen: boolean
   onStatsChange: (open: boolean) => void
+  studioOpen: boolean
+  onStudioChange: (open: boolean) => void
+  accountId: string | null
   deckOpen: boolean
   onDeckChange: (open: boolean) => void
   notebookOpen: boolean
@@ -160,6 +164,14 @@ export default function PanelsMount(props: PanelsMountProps) {
       />
 
       <StatsDialog open={props.statsOpen} onOpenChange={props.onStatsChange} />
+
+      <StudioPanel
+        open={props.studioOpen}
+        onOpenChange={props.onStudioChange}
+        accountId={props.accountId}
+        onAttemptPyq={props.onAttemptPyq}
+        onOpenConceptSheetAt={props.onOpenConceptSheetAt}
+      />
 
       <DeckPanel open={props.deckOpen} onOpenChange={props.onDeckChange} />
 

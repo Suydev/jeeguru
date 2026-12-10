@@ -270,6 +270,18 @@ class OpenAICompatibleProvider(LLMProvider):
             payload["max_tokens"] = int(self.default_max_tokens)
         if self.top_p is not None:
             payload["top_p"] = self.top_p
+        # Effort (Suyash, 2026-12-10): the student's chosen thinking
+        # level rides the call in the provider's own field —
+        # OpenRouter's reasoning.effort, OpenAI-style reasoning_effort
+        # elsewhere. Absent/"auto" sends nothing (provider default).
+        effort = str(self.cfg.get("llm_effort") or "").strip().lower()
+        if effort in ("minimal", "low", "medium", "high", "xhigh", "max"):
+            if "openrouter.ai" in (self.base_url or "").lower():
+                payload["reasoning"] = {"effort": effort}
+            else:
+                # OpenAI-style field tops out at high on most models.
+                payload["reasoning_effort"] = (
+                    "high" if effort in ("xhigh", "max") else effort)
         headers = {
             "Content-Type": "application/json",
             "Accept": "application/json",

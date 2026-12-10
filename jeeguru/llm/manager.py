@@ -66,7 +66,8 @@ class LLMManager:
             for p in raw_providers:
                 prov_name = p.get("provider") or "openai"
                 cls = get(prov_name)
-                providers.append(cls(p))
+                providers.append(cls({**p, "llm_effort": p.get(
+                    "llm_effort", cfg.get("llm_effort"))}))
         else:
             # Single provider — one entry per key for clean rotation
             prov_name = cfg.get("llm_provider") or "openai"
@@ -110,6 +111,8 @@ class LLMManager:
                     "llm_no_complete_fallback": bool(
                         cfg.get("llm_no_complete_fallback", False)
                     ),
+                    # Effort rides along too (same dropped-key trap).
+                    "llm_effort": cfg.get("llm_effort"),
                 }))
 
         if not providers:

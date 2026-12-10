@@ -233,6 +233,18 @@ class AnthropicProvider(LLMProvider):
             payload["system"] = system
         if self.top_p is not None:
             payload["top_p"] = self.top_p
+        # Effort maps to Anthropic's thinking budget; thinking
+        # requires temperature 1 and max_tokens above the budget.
+        effort = str(self.cfg.get("llm_effort") or "").strip().lower()
+        budgets = {"minimal": 1024, "low": 2048, "medium": 8192, "high": 16384, "xhigh": 24576, "max": 32768}
+        if effort in budgets:
+            budget = budgets[effort]
+            payload["thinking"] = {"type": "enabled",
+                                   "budget_tokens": budget}
+            payload["temperature"] = 1
+            payload.pop("top_p", None)
+            if payload["max_tokens"] <= budget:
+                payload["max_tokens"] = budget + 4096
         headers = self._headers()
         headers["Content-Type"] = "application/json"
         headers["Accept"] = "text/event-stream"

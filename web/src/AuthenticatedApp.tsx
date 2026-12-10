@@ -17,7 +17,7 @@ import {
   JG_OPTICS_PILL,
   JG_TINT,
 } from '@/components/liquid-glass-jeeguru/preset'
-import { Composer, type Mode, type Scope } from '@/components/shell/Composer'
+import { Composer, type Effort, type Mode, type Scope } from '@/components/shell/Composer'
 import { TopBar } from '@/components/shell/TopBar'
 import { AppSidebar } from '@/components/shell/AppSidebar'
 import {
@@ -136,6 +136,7 @@ const DRAFT_KEY = 'jeeguru:composer:draft:v1'
 /** #32 — retrieval mode and source scope, per device. */
 const MODE_KEY = 'jeeguru:composer:mode:v1'
 const SCOPE_KEY = 'jeeguru:composer:scope:v1'
+const EFFORT_KEY = 'jeeguru:composer:effort:v1'
 
 function readStored<T extends string>(key: string, allowed: readonly T[], fallback: T): T {
   try {
@@ -174,7 +175,7 @@ const SCOPE_KIND: Record<Scope, 'notes' | 'pyq' | null> = {
  * choice rides alongside as `scopeChoice`: chatStore persists exchanges by
  * spread, so it survives reload, and the eyebrow label is already free text.
  */
-type ScopedExchange = ExchangeData & { scopeChoice?: Scope }
+type ScopedExchange = ExchangeData & { scopeChoice?: Scope; effortChoice?: Effort }
 
 function scopeOf(e: ExchangeData): Scope {
   return (e as ScopedExchange).scopeChoice ?? e.scopeKey
@@ -246,6 +247,7 @@ function Shell() {
   const [moreLikeThisQueue, setMoreLikeThisQueue] =
     useState<MoreLikeThisQueue | null>(null)
   const [statsOpen, setStatsOpen] = useState(false)
+  const [studioOpen, setStudioOpen] = useState(false)
   const [deckOpen, setDeckOpen] = useState(false)
   const [notebookOpen, setNotebookOpen] = useState(false)
   const [missedOpen, setMissedOpen] = useState(false)
@@ -309,6 +311,7 @@ function Shell() {
     openConceptSheetFor({ bankChapter, bankSubject, topicHint })
   }
   const openStats = opener(setStatsOpen)
+  const openStudio = opener(setStudioOpen)
   const openDeck = opener(setDeckOpen)
   const openNotebook = opener(setNotebookOpen)
   const openMissed = opener(setMissedOpen)
@@ -364,6 +367,9 @@ function Shell() {
   const [scope, setScope] = useState<Scope>(() =>
     readStored<Scope>(SCOPE_KEY, ['notes', 'notes-pyq', 'pyq'], 'notes-pyq'),
   )
+  const [effort, setEffort] = useState<Effort>(() =>
+    readStored<Effort>(EFFORT_KEY, ['auto', 'minimal', 'low', 'medium', 'high', 'xhigh', 'max'], 'auto'),
+  )
   // #31 / #32 — persist as the student types or toggles. Draft writes are
   // debounced so a fast typist does not hit storage on every keystroke.
   useEffect(() => {
@@ -372,6 +378,7 @@ function Shell() {
   }, [draft])
   useEffect(() => writeStored(MODE_KEY, mode), [mode])
   useEffect(() => writeStored(SCOPE_KEY, scope), [scope])
+  useEffect(() => writeStored(EFFORT_KEY, effort), [effort])
   // Images staged in the composer for the next question (data URLs,
   // downscaled on this device by lib/imageAttach). Session-only: a
   // staged-but-unsent image is not part of any chat yet.
@@ -623,6 +630,7 @@ function Shell() {
       // Narrow field keeps TRACK-3's type honest; scopeChoice carries PYQ-only.
       scopeKey: scope === 'pyq' ? 'notes-pyq' : scope,
       scopeChoice: scope,
+      effortChoice: effort,
       phase: 'running',
       statusText: 'Preparing your evidence search',
       orbState: 'searching',
@@ -735,6 +743,11 @@ function Shell() {
           question: ex.question,
           images: ex.images,
           mode: MODE_API[ex.modeKey],
+          effort:
+            (ex as ScopedExchange).effortChoice &&
+            (ex as ScopedExchange).effortChoice !== 'auto'
+              ? ((ex as ScopedExchange).effortChoice as Exclude<Effort, 'auto'>)
+              : undefined,
           kind,
           history,
           web_evidence: extra.webEvidence,
@@ -1260,8 +1273,10 @@ function Shell() {
                 ? 'notebook'
                 : missedOpen
                   ? 'missed'
-                : statsOpen
-                  ? 'stats'
+                : studioOpen
+                  ? 'studio'
+                  : statsOpen
+                    ? 'stats'
                   : settingsOpen
                     ? 'settings'
                     : 'new'
@@ -1278,6 +1293,7 @@ function Shell() {
     onOpenMissedConcepts: openMissed,
     notebookCount: notebookCount || undefined,
     onOpenStats: openStats,
+    onOpenStudio: openStudio,
     onOpenSettings: openSettings,
     chats: store.chats,
     pinnedIds,
@@ -1473,6 +1489,8 @@ function Shell() {
           onModeChange={setMode}
           scope={scope}
           onScopeChange={setScope}
+          effort={effort}
+          onEffortChange={setEffort}
           busy={anyRunning}
           onSend={send}
           onGuidedSend={() => send(undefined, { autoWalk: true })}
@@ -1533,6 +1551,9 @@ function Shell() {
             onPastChatsChange={setPastChatsOpen}
             statsOpen={statsOpen}
             onStatsChange={setStatsOpen}
+            studioOpen={studioOpen}
+            onStudioChange={setStudioOpen}
+            accountId={pinAccountId}
             deckOpen={deckOpen}
             onDeckChange={setDeckOpen}
             notebookOpen={notebookOpen}

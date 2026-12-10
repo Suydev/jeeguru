@@ -11,13 +11,15 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { cn } from '@/lib/utils'
-import type { Mode, Scope } from './Composer'
+import type { Effort, Mode, Scope } from './Composer'
 
 export interface ComposerAskMenuProps {
   mode: Mode
   onModeChange: (m: Mode) => void
   scope: Scope
   onScopeChange: (s: Scope) => void
+  effort: Effort
+  onEffortChange: (e: Effort) => void
 }
 
 /*
@@ -85,6 +87,18 @@ const SCOPE_INFO: { value: Scope; name: string; desc: string }[] = [
   },
 ]
 
+// The levels the provider actually offers (OpenRouter/Ember:
+// minimal…max; other providers map to their nearest real level).
+const EFFORT_INFO: { value: Effort; name: string; desc: string }[] = [
+  { value: 'auto', name: 'Auto', desc: "The model's own default thinking." },
+  { value: 'minimal', name: 'Minimal', desc: 'Fastest — barely thinks.' },
+  { value: 'low', name: 'Low', desc: 'Faster, lighter thinking.' },
+  { value: 'medium', name: 'Medium', desc: 'Balanced thinking.' },
+  { value: 'high', name: 'High', desc: 'Deep thinking, more careful.' },
+  { value: 'xhigh', name: 'Extra high', desc: 'Very deep thinking — slower.' },
+  { value: 'max', name: 'Max', desc: 'Maximum thinking — slowest, most careful.' },
+]
+
 function GroupLabel({ children }: { children: string }) {
   return (
     <div className="px-3 pt-2.5 pb-1 text-meta font-medium tracking-[0.08em] text-ink-3 uppercase">
@@ -141,6 +155,8 @@ export default function ComposerAskMenu({
   onModeChange,
   scope,
   onScopeChange,
+  effort,
+  onEffortChange,
 }: ComposerAskMenuProps) {
   const current = MODE_INFO.find((m) => m.value === mode) ?? MODE_INFO[1]
   const [open, setOpen] = useState(false)
@@ -163,7 +179,10 @@ export default function ComposerAskMenu({
         }
       >
         <MoreHorizontal className="size-4" aria-hidden />
-        <span className="text-ui font-medium max-[340px]:hidden">{current.short}</span>
+        <span className="text-ui font-medium max-[340px]:hidden">
+          {current.short}
+          {effort !== 'auto' ? ` · ${effort[0].toUpperCase()}${effort.slice(1)}` : ''}
+        </span>
       </DropdownMenuTrigger>
       <DropdownMenuContent
         align="start"
@@ -195,6 +214,17 @@ export default function ComposerAskMenu({
               desc={s.desc}
               current={s.value === scope}
               onPick={() => onScopeChange(s.value)}
+            />
+          ))}
+          <DropdownMenuSeparator className="mx-3 my-1.5 bg-border-strong" />
+          <GroupLabel>Thinking effort</GroupLabel>
+          {EFFORT_INFO.map((e) => (
+            <Row
+              key={e.value}
+              name={e.name}
+              desc={e.desc}
+              current={e.value === effort}
+              onPick={() => onEffortChange(e.value)}
             />
           ))}
       </DropdownMenuContent>

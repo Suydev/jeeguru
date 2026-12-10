@@ -180,6 +180,9 @@ class OpenAIResponsesProvider(LLMProvider):
         limit = max_tokens or self.default_max_tokens
         if limit:
             body["max_output_tokens"] = int(limit)
+        effort = str(self.cfg.get("llm_effort") or "").strip().lower()
+        if effort in ("minimal", "low", "medium", "high", "xhigh", "max"):
+            body["reasoning"] = {"effort": "xhigh" if effort == "max" else effort}
         return body
 
     # --- LLMProvider ---------------------------------------------------

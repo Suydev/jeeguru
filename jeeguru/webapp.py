@@ -105,12 +105,12 @@ def _answer_cache_clear() -> None:
         pass
 
 
-def answer_cache_key(question: str, mode: str | None, kind: str | None) -> str:
+def answer_cache_key(question: str, mode: str | None, kind: str | None, effort: str | None = None) -> str:
     """Normalised (question, mode, scope) key: wording variants that
     normalise identically (case / spacing / punctuation) share an entry."""
     norm = re.sub(r"\s+", " ", str(question).strip().lower())
     norm = re.sub(r"[^\w\s]", "", norm)
-    raw = f"{mode or 'auto'}\x00{kind or ''}\x00{norm}"
+    raw = f"{mode or 'auto'}\x00{kind or ''}\x00{effort or 'auto'}\x00{norm}"
     return hashlib.sha256(raw.encode()).hexdigest()
 
 
@@ -187,6 +187,15 @@ _METRICS = {
 }
 _metrics_lock = threading.Lock()
 
+
+def _apply_effort(cfg: dict, body: dict) -> dict:
+    """Student-chosen thinking level (composer effort chip) into the
+    per-request llm config. Only the provider's real levels pass;
+    anything else (incl. "auto") leaves the provider default."""
+    effort = str(body.get("effort") or "").strip().lower()
+    if effort in ("minimal", "low", "medium", "high", "xhigh", "max"):
+        return {**cfg, "llm_effort": effort}
+    return cfg
 
 def _metrics_inc(key: str, value: float = 1.0) -> None:
     with _metrics_lock:
@@ -2565,6 +2574,7 @@ class Handler(BaseHTTPRequestHandler):
         if byo_cfg:
             cfg = {**cfg, "_byo": byo_cfg, "llm_base_url": byo_cfg["base_url"],
                    "llm_model": byo_cfg["model"], "llm_api_key": "<browser-only>"}
+        cfg = _apply_effort(cfg, body)
         # Pre-stream validation, so the honest non-stream states keep
         # their status codes: a malformed request is a 400 and a server
         # with no teacher configured is a 501, exactly as before.
@@ -2658,6 +2668,7 @@ class Handler(BaseHTTPRequestHandler):
         if byo_cfg:
             cfg = {**cfg, "_byo": byo_cfg, "llm_base_url": byo_cfg["base_url"],
                    "llm_model": byo_cfg["model"], "llm_api_key": "<browser-only>"}
+        cfg = _apply_effort(cfg, body)
         try:
             self._json(concept_card.card_for_request(body, cfg))
         except LookupError as e:
@@ -2731,6 +2742,7 @@ class Handler(BaseHTTPRequestHandler):
         if byo_cfg:
             cfg = {**cfg, "_byo": byo_cfg, "llm_base_url": byo_cfg["base_url"],
                    "llm_model": byo_cfg["model"], "llm_api_key": "<browser-only>"}
+        cfg = _apply_effort(cfg, body)
         if not (cfg.get("llm_base_url") or "").strip():
             self._json({"error": "no LLM endpoint configured"}, 503)
             return
@@ -2799,6 +2811,7 @@ class Handler(BaseHTTPRequestHandler):
         if byo_cfg:
             cfg = {**cfg, "_byo": byo_cfg, "llm_base_url": byo_cfg["base_url"],
                    "llm_model": byo_cfg["model"], "llm_api_key": "<browser-only>"}
+        cfg = _apply_effort(cfg, body)
         try:
             images = _clean_ask_images(body, cfg.get("llm_model") or "", cfg)
         except AskImagesError as e:
@@ -2825,7 +2838,7 @@ class Handler(BaseHTTPRequestHandler):
                 and not body.get("history_brief") \
                 and not body.get("web_evidence") and not images:
             cache_key = answer_cache_key(
-                question, body.get("mode") or "auto", body.get("kind") or None)
+                question, body.get("mode") or "auto", body.get("kind") or None, body.get("effort"))
             hit = _answer_cache_get(cache_key)
             if hit is not None and walk_account:
                 # The first walk check above had no PYQs yet, so it could
@@ -2947,6 +2960,7 @@ class Handler(BaseHTTPRequestHandler):
         if byo_cfg:
             cfg = {**cfg, "_byo": byo_cfg, "llm_base_url": byo_cfg["base_url"],
                    "llm_model": byo_cfg["model"], "llm_api_key": "<browser-only>"}
+        cfg = _apply_effort(cfg, body)
         # Attached images: validated against the model that will
         # actually receive them (BYO model when one is set). A refusal
         # here is a plain JSON 400 — streamChat surfaces its `error`
@@ -2974,7 +2988,7 @@ class Handler(BaseHTTPRequestHandler):
                 and not body.get("history_brief") \
                 and not body.get("web_evidence") and not images:
             cache_key = answer_cache_key(
-                question, body.get("mode") or "auto", body.get("kind") or None)
+                question, body.get("mode") or "auto", body.get("kind") or None, body.get("effort"))
             cache_hit = _answer_cache_get(cache_key)
         if cache_hit is not None and walk_account:
             # Same PYQ-only walk check as /api/answer: the first walk
@@ -3258,6 +3272,7 @@ class Handler(BaseHTTPRequestHandler):
         if byo_cfg:
             cfg = {**cfg, "_byo": byo_cfg, "llm_base_url": byo_cfg["base_url"],
                    "llm_model": byo_cfg["model"], "llm_api_key": "<browser-only>"}
+        cfg = _apply_effort(cfg, body)
         # A page explanation is one deliberate tap, not an interactive
         # chat turn: give the lane longer to produce its first token
         # than the chat path's 15 s budget, or a slow-but-alive lane
