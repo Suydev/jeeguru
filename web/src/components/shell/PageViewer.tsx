@@ -495,8 +495,14 @@ function ViewerBody({
   return (
     <>
       <DialogHeader>
-        <div className="flex min-w-0 items-start gap-2">
-          <div className="min-w-0 flex-1">
+        {/* Header chrome adjusts to the width it gets: on phones the
+            title row is title + close only — the X sits at the top-right
+            (the seat the Notebook bookmark used to hold) — and "Explain
+            this page" wraps to its own full-width row below, instead of
+            the three controls crushing the title into a sliver. From sm
+            up it is one row again: title · Explain · X. */}
+        <div className="flex min-w-0 flex-wrap items-start gap-2">
+          <div className="order-1 min-w-0 flex-1">
             <DialogTitle className="truncate">
               {target.file} · p.{page}
             </DialogTitle>
@@ -509,7 +515,7 @@ function ViewerBody({
             type="button"
             variant="outline"
             size="sm"
-            className="min-h-11 flex-none"
+            className="order-3 min-h-11 flex-none max-sm:w-full sm:order-2"
             aria-label="Explain this page"
             disabled={explain.state === 'running'}
             onClick={() => {
@@ -523,12 +529,19 @@ function ViewerBody({
             <Sparkles data-icon="inline-start" />
             {explain.state === 'running' ? 'Explaining…' : 'Explain this page'}
           </Button>
-          <PageBookmarkButton
-            file={target.file}
-            page={page}
-            excerpt={excerpt}
-            className="size-11 flex-none border border-input"
-          />
+          <DialogClose
+            render={
+              <Button
+                type="button"
+                variant="outline"
+                size="icon"
+                className="order-2 size-11 flex-none sm:order-3"
+                aria-label="Close page viewer"
+              />
+            }
+          >
+            <X />
+          </DialogClose>
         </div>
       </DialogHeader>
 
@@ -720,19 +733,18 @@ function ViewerBody({
           >
             {fullscreen ? <Minimize2 /> : <Expand />}
           </Button>
-          <DialogClose
-            render={
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon"
-                className="size-11 rounded-full"
-                aria-label="Close page viewer"
-              />
-            }
-          >
-            <X />
-          </DialogClose>
+          {/* The Notebook bookmark rides in the toolbar now, in the
+              seat the close (X) button used to hold — the X moved to
+              the header's top-right. Same 44px round seat in the glass
+              pill, so the cluster keeps its shape and tap targets;
+              the button keeps its own "Save to Notebook" name and
+              pressed state for screen readers. */}
+          <PageBookmarkButton
+            file={target.file}
+            page={page}
+            excerpt={excerpt}
+            className="size-11 flex-none rounded-full"
+          />
         </motion.div>
       </div>
     </>
