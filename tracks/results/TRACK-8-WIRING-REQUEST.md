@@ -1,6 +1,6 @@
 # TRACK-8 WIRING REQUEST — routes, shell, requirements
 
-Written by the Track-8 Fable build's spec (jeerag-t8-task.md step D) and
+Written by the Track-8 Fable build's spec (jeeguru-t8-task.md step D) and
 completed by the landing coordinator on 2026-12-07, who APPLIED the items
 marked RESOLVED-IN-LANDING directly (the resume-all order left no other
 owner available in the window; each change is additive and reversible).
@@ -8,7 +8,7 @@ Items marked HANDED remain for the named track, with exact contracts.
 
 ## For TRACK-3 (webapp.py) — RESOLVED-IN-LANDING
 
-Register these routes in `jeerag/webapp.py`'s Handler, adapting the
+Register these routes in `jeeguru/webapp.py`'s Handler, adapting the
 framework-neutral handlers in the repo-root modules `auth.py`,
 `sync.py`, `runs.py`, `cloud_store.py` (flat imports; repo root is on
 sys.path in both the local server and the Vercel WSGI bridge):
@@ -40,7 +40,7 @@ sync/runs → 404.
 
 `runs.py` is landed and exposed read-only (GET /api/runs/{id}) plus the
 client reattach in `web/src/lib/cloudSync.ts`. Still owed by Track 3,
-at these exact points in `jeerag/webapp.py`:
+at these exact points in `jeeguru/webapp.py`:
 
 - In `chat_stream` / `answer_json` (and `solution_walk_route`): when the
   request carries a signed-in session AND a `chatId` that exists in the
@@ -97,7 +97,7 @@ helpers, not at module top.
 
 ## For the flip/env owner — RESOLVED-IN-LANDING
 
-Vercel project `jeerag` env var `JEERAG_CLOUD_DATABASE_URL` =
+Vercel project `jeeguru` env var `JEEGURU_CLOUD_DATABASE_URL` =
 the Supabase transaction-pooler DSN for project `rpxceoxjsvfvfrgntten`
 (user `postgres.rpxceoxjsvfvfrgntten`, host
 `aws-1-ap-south-1.pooler.supabase.com`, port 6543, database `postgres`).

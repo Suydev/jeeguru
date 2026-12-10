@@ -254,7 +254,7 @@ class BrowserAuthStore {
       credentials: 'include',
     }).catch(() => undefined)
     // Cached Listen clips derive from this account's own chats — they
-    // leave with the account (the 'jeerag-audio' store in lib/tts).
+    // leave with the account (the 'jeeguru-audio' store in lib/tts).
     void clearAudioCache()
     this.set({ status: 'signed-out', session: null, error: null })
   }

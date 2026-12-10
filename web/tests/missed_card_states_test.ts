@@ -37,7 +37,7 @@ const K3 = 'physics::thermodynamics::heat-engines'
 check('signed-out scope is the default', () => {
   assert.equal(
     missedCardStatesStorageKey(),
-    'jeerag:missed-concepts:v1:signed-out',
+    'jeeguru:missed-concepts:v1:signed-out',
   )
   assert.deepEqual(missedCardStates(), {})
 })
@@ -88,7 +88,7 @@ check('accounts are isolated', () => {
   configureMissedCardStates('student-b')
   assert.equal(
     missedCardStatesStorageKey(),
-    'jeerag:missed-concepts:v1:student-b',
+    'jeeguru:missed-concepts:v1:student-b',
   )
   assert.deepEqual(missedCardStates(), {})
   setMissedCardState(K1, 'need-revision')

@@ -78,8 +78,8 @@ def _get_err(evs):
 def lane_ok():
     """True if plain streaming chat is reachable right now."""
     try:
-        from jeerag.llm.manager import llm_manager
-        from jeerag import config
+        from jeeguru.llm.manager import llm_manager
+        from jeeguru import config
         out = "".join(
             llm_manager(config.load()).chat(
                 [{"role": "user", "content": "Reply: ok"}], 0.0, 10)
@@ -101,9 +101,9 @@ def start_server():
     if alive():
         return None
 
-    env = dict(os.environ, JEERAG_PORT=str(PORT))
+    env = dict(os.environ, JEEGURU_PORT=str(PORT))
     proc = subprocess.Popen(
-        [sys.executable, "-m", "jeerag.webapp"],
+        [sys.executable, "-m", "jeeguru.webapp"],
         cwd=str(ROOT), env=env,
         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     for _ in range(80):
@@ -119,7 +119,7 @@ def start_server():
 # ---------------------------------------------------------------------------
 
 def check_tool_registration():
-    from jeerag import tools as _tools
+    from jeeguru import tools as _tools
     for name in ("open_page_image", "search_pyq_bank"):
         if name in _tools.SPEC:
             _ok(f"tool_registered:{name}")
@@ -128,7 +128,7 @@ def check_tool_registration():
 
 
 def check_tool_stages():
-    from jeerag import agent_teacher as at
+    from jeeguru import agent_teacher as at
     if not hasattr(at, "TOOL_STAGES"):
         _fail("TOOL_STAGES", "not found in agent_teacher"); return
     expected = {"search_notes": "searching", "search_pyq_bank": "searching",
@@ -141,7 +141,7 @@ def check_tool_stages():
 
 
 def check_expand_terms():
-    from jeerag import agent_teacher as at
+    from jeeguru import agent_teacher as at
     if not hasattr(at, "expand_terms"):
         _fail("expand_terms", "not found in agent_teacher"); return
     syns = at.expand_terms("rotational mechanics")
@@ -158,7 +158,7 @@ def check_expand_terms():
 
 def check_vision_fallback():
     """open_page_image with no vision model must return honest OCR fallback."""
-    from jeerag import tools as _tools
+    from jeeguru import tools as _tools
     res = _tools.execute(
         "open_page_image",
         {"file": "12 CIRCULAR MOTION NOTES T25J1-min.pdf", "page": 7})
@@ -172,7 +172,7 @@ def check_vision_fallback():
 
 def check_search_notes_conical():
     """search_notes must surface Circular Motion, not only Experimental Physics."""
-    from jeerag import tools as _tools
+    from jeeguru import tools as _tools
     r = _tools.execute("search_notes", {"query": "conical pendulum"})
     if not r.get("ok"):
         _fail("search_notes:conical", r); return
@@ -209,7 +209,7 @@ class _SearxStubHandler(BaseHTTPRequestHandler):
 def _scripted_agent(question, replies, execute=None, page_passage=None,
                     web_mode=None):
     """Drive the real bounded loop with deterministic planning responses."""
-    from jeerag import agent_teacher as at
+    from jeeguru import agent_teacher as at
     replies = list(replies)
     calls, events = [], []
 
@@ -247,7 +247,7 @@ def check_case6_web_stub():
     browser, with the tool event still fired. The legacy server mode
     keeps the direct SearXNG plumbing + WEB label verified.
     """
-    from jeerag import webapp
+    from jeeguru import webapp
     question = "when is JEE Main 2027 session 1 registration expected?"
     plan = ['TOOL web_search {"query": "JEE Main 2027 session 1 registration"}']
 
@@ -319,7 +319,7 @@ def check_case7_conical_notes_first():
     finds Circular Motion pp.6-7, the web step is never executed on the
     server, and it comes back as a pending request for the browser.
     """
-    from jeerag import agent_teacher as at
+    from jeeguru import agent_teacher as at
     question = "what is the time period of a conical pendulum, please derive the formula?"
     executed = []
     real_execute = at.tools.execute

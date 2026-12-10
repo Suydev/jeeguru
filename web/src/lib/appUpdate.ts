@@ -18,8 +18,8 @@ const APPLY_RETRY_MS = 30_000 // while busy, look again this often
 const GUARD_MS = 60_000 // one reload per minute at most — never a loop
 
 /** sessionStorage stamp of the last update reload (shared loop guard). */
-export const UPDATE_GUARD_KEY = 'jeerag:update-reload-at'
-const UPDATED_NOTICE_KEY = 'jeerag:updated-notice'
+export const UPDATE_GUARD_KEY = 'jeeguru:update-reload-at'
+const UPDATED_NOTICE_KEY = 'jeeguru:updated-notice'
 
 const blockers = new Set<string>()
 

@@ -27,7 +27,7 @@ headless frame pacing, not the app). Waiting for detach still proves
 the dialog really closes — one that never closes fails the wait.
 
 Run:  bugloop-r6/venv/bin/python web/tests/check_concept_sheet_close.py
-Needs the backend on 8613 and `vite preview` on 4183 (JEERAG_API_TARGET
+Needs the backend on 8613 and `vite preview` on 4183 (JEEGURU_API_TARGET
 pointing at the backend). The auth session + sync calls are stubbed.
 """
 from __future__ import annotations

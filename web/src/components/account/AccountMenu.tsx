@@ -18,7 +18,7 @@ export interface AccountMenuProps {
 
 /**
  * Account control (Apple rebuild OS-1): the kit's Liquid Glass menu
- * under jeerag's shared dropdown adapter. It was a centred dialog;
+ * under jeeguru's shared dropdown adapter. It was a centred dialog;
  * an account control is a menu in Apple's language — it swells out
  * of its button as real glass, the signed-in facts sit at the top
  * as a quiet header block (not rows), and Log out is the one

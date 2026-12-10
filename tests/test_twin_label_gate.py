@@ -1,6 +1,6 @@
 """Twin-gate label enforcement on finished answers (no network, no LLM).
 
-The OpenRouter proofs run (jeerag-agent-v2 REPORT, Test 4) caught the
+The OpenRouter proofs run (jeeguru-agent-v2 REPORT, Test 4) caught the
 teaching step inventing practice questions OUTSIDE the twin gate under
 an off-spec label ("Labelled generated practice for JEE style — these
 are not past papers."). The only permitted label for generated practice
@@ -13,7 +13,7 @@ import io
 import unittest
 from unittest.mock import Mock, patch
 
-from jeerag import agent_teacher, tracker, webapp  # noqa: F401  (tracker imported unpatched, as in test_answer_pipeline)
+from jeeguru import agent_teacher, tracker, webapp  # noqa: F401  (tracker imported unpatched, as in test_answer_pipeline)
 
 LABEL = agent_teacher.TWIN_LABEL
 OFF_SPEC = "Labelled generated practice for JEE style — these are not past papers."
@@ -111,8 +111,8 @@ class RouteWiringTests(unittest.TestCase):
                           return_value=stub_res(twin_authorised)), \
              patch.object(webapp, "_walk_context_for", return_value=""), \
              patch.object(webapp, "_silent_account_id", return_value=None), \
-             patch("jeerag.tracker.log_query"), \
-             patch("jeerag.llm.manager.llm_manager", return_value=manager):
+             patch("jeeguru.tracker.log_query"), \
+             patch("jeeguru.llm.manager.llm_manager", return_value=manager):
             handler.answer_json({"question": "muon catalysed fusion",
                                  "mode": "deep", "kind": "notes"})
         return handler._json.call_args.args[0]

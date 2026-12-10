@@ -3,7 +3,7 @@
 A generated walk depends only on (question, answer, kind) — never on
 the student. The first student to generate one pays the model calls;
 every later student with the same question reads it back here and the
-attempt echo is re-applied at serve time (jeerag/walk.py). Walks
+attempt echo is re-applied at serve time (jeeguru/walk.py). Walks
 generated on a student's own BYO provider enter this cache exactly
 like server-lane walks (Suyash's parity ruling, 2026-12-10: no feature
 or data difference because the model is ours or theirs).

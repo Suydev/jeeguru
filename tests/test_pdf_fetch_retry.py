@@ -21,7 +21,7 @@ from unittest import mock
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from jeerag import webapp as w  # noqa: E402
+from jeeguru import webapp as w  # noqa: E402
 
 RESULTS: list[tuple[str, bool]] = []
 

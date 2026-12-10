@@ -914,7 +914,7 @@ export function PyqPracticeDialog({
 /**
  * #20 — Study stats. Every number below is read from a real source:
  * `/api/tracker` for questions asked and topic usage, the Doubt Deck
- * snapshot for cards. Numbers jeerag does not yet record (PYQ accuracy,
+ * snapshot for cards. Numbers jeeguru does not yet record (PYQ accuracy,
  * marks lost, median time per PYQ) are named as not-yet-recorded rather
  * than shown as a zero, which would read as "you got nothing right".
  */
@@ -1260,7 +1260,7 @@ function ByoModelSection() {
  * images that would not load), each under an honest surface label.
  * The full history lives on this device (lib/errorLog, newest first,
  * up to 200); model failures and a once-a-day copy of each app
- * failure also sync to jeerag so the bugs behind them can be found
+ * failure also sync to jeeguru so the bugs behind them can be found
  * and fixed. On the JEE Guru free model the server may swap the
  * provider's error for a friendly line before it reaches the app, so
  * entries show what reached this device; errors from the student's

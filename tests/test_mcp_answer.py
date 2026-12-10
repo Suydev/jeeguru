@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import Mock, patch
 
-from jeerag import mcp_server
+from jeeguru import mcp_server
 
 CFG = {"llm_base_url": "http://example.invalid/v1", "llm_model": "test"}
 HITS = [{"file": "selected.pdf", "page": 3, "topic": "Friction",
@@ -27,7 +27,7 @@ class McpRagAnswerTests(unittest.TestCase):
                           return_value=dict(RESULT)) as search, \
              patch.object(mcp_server.advanced_retrieve, "build_advanced_context",
                           side_effect=AssertionError("second retrieval")) as extra, \
-             patch("jeerag.llm.manager.llm_manager", return_value=manager):
+             patch("jeeguru.llm.manager.llm_manager", return_value=manager):
             out = mcp_server.t_rag_answer("friction", k=4)
         search.assert_called_once()
         extra.assert_not_called()
@@ -44,7 +44,7 @@ class McpRagAnswerTests(unittest.TestCase):
         with patch.object(mcp_server.retrieve.config, "load", return_value=CFG), \
              patch.object(mcp_server.advanced_retrieve, "advanced_search",
                           return_value=dict(RESULT)), \
-             patch("jeerag.llm.manager.llm_manager", return_value=manager):
+             patch("jeeguru.llm.manager.llm_manager", return_value=manager):
             out = mcp_server.t_rag_answer("friction", k=4)
         self.assertEqual(out["passages"], HITS)
         self.assertIsNone(out["answer"])
@@ -64,9 +64,9 @@ class McpRagAnswerTests(unittest.TestCase):
     def test_provider_subpackage_is_packaged(self):
         root = Path(__file__).resolve().parent.parent
         pyproject = (root / "pyproject.toml").read_text()
-        self.assertIn("jeerag.llm.providers", pyproject)
+        self.assertIn("jeeguru.llm.providers", pyproject)
         # The provider registry must import from a source checkout too.
-        from jeerag.llm.providers import list_providers
+        from jeeguru.llm.providers import list_providers
         self.assertIn("openai", list_providers())
 
 

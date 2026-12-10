@@ -3,7 +3,7 @@
 Covers the normalised key, the in-memory LRU, TTL expiry, disk persistence
 across a cold memory (a fresh serverless instance), and the route-level
 contract for /api/answer and /api/chat: the second identical request is
-served from the cache with an X-Jeerag-Cache: hit header and never touches
+served from the cache with an X-Jeeguru-Cache: hit header and never touches
 retrieval or the LLM. History-shaped requests are never cached.
 
 Run: python -m unittest discover -s tests -p test_answer_cache.py -v
@@ -14,8 +14,8 @@ import time
 import unittest
 from unittest.mock import Mock, patch  # noqa: F401  (patch used via run_patched)
 
-from jeerag import webapp, tracker  # noqa: F401  (tracker imported unmocked)
-import jeerag.llm.manager  # noqa: F401  (import before config.load is patched)
+from jeeguru import webapp, tracker  # noqa: F401  (tracker imported unmocked)
+import jeeguru.llm.manager  # noqa: F401  (import before config.load is patched)
 
 CFG = {"llm_base_url": "http://example.invalid/v1", "top_k": 4}
 HITS = [{"file": "notes.pdf", "page": 3, "text": "Evidence on friction."}]
@@ -115,8 +115,8 @@ class RouteTests(unittest.TestCase):
         with patch.object(webapp.config, "load", return_value=CFG), \
              patch.object(webapp.advanced_retrieve, "advanced_search", search), \
              patch.object(webapp, "_related_pyq", return_value=[]), \
-             patch("jeerag.tracker.log_query"), \
-             patch("jeerag.llm.manager.llm_manager", return_value=manager):
+             patch("jeeguru.tracker.log_query"), \
+             patch("jeeguru.llm.manager.llm_manager", return_value=manager):
             fn(search)
 
     def test_answer_json_second_call_is_a_cache_hit(self):
@@ -137,7 +137,7 @@ class RouteTests(unittest.TestCase):
         self.assertNotIn("headers", h1.json_calls[0][2])
         obj, _, kw = h2.json_calls[0]
         self.assertEqual(obj["answer"], "The answer.")
-        self.assertEqual(kw["headers"], {"X-Jeerag-Cache": "hit"})
+        self.assertEqual(kw["headers"], {"X-Jeeguru-Cache": "hit"})
         self.assertTrue(obj["method"].endswith("(cached)"))
         self.assertEqual(manager.chat.call_count, 1)  # generated once only
 
@@ -171,7 +171,7 @@ class RouteTests(unittest.TestCase):
             self.assertEqual(search.call_count, 1)  # retrieved once only
 
         self.run_patched(manager, go)
-        self.assertEqual(h2.headers_sent.get("X-Jeerag-Cache"), "hit")
+        self.assertEqual(h2.headers_sent.get("X-Jeeguru-Cache"), "hit")
         stream = h2.wfile.getvalue().decode()
         self.assertIn("event: context", stream)
         self.assertIn("Streamed answer.", stream)
@@ -231,8 +231,8 @@ class WalkCacheTests(unittest.TestCase):
              patch.object(webapp, "_silent_account_id",
                           return_value="acct-1"), \
              patch.object(webapp, "_walk_context_for", side_effect=_walk), \
-             patch("jeerag.tracker.log_query"), \
-             patch("jeerag.llm.manager.llm_manager", return_value=manager):
+             patch("jeeguru.tracker.log_query"), \
+             patch("jeeguru.llm.manager.llm_manager", return_value=manager):
             fn(search)
 
     def test_answer_json_pyq_walk_bypasses_a_cache_hit(self):
@@ -297,7 +297,7 @@ class WalkCacheTests(unittest.TestCase):
             self.assertEqual(search.call_count, 2)  # retrieved twice
 
         self.run_patched(manager, [[], [{"qid": "X"}], []], walk_state, go)
-        self.assertNotIn("X-Jeerag-Cache", h2.headers_sent)
+        self.assertNotIn("X-Jeeguru-Cache", h2.headers_sent)
         stream = h2.wfile.getvalue().decode()
         self.assertIn("Walk-aware answer.", stream)
         self.assertNotIn("First answer.", stream)

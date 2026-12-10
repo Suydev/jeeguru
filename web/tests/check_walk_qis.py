@@ -166,7 +166,7 @@ def step_text(page) -> str:
 
 def fixture_page(page) -> None:
     page.goto(f"{BASE}/#/fixture/walk", wait_until="networkidle")
-    page.evaluate("localStorage.removeItem('jeerag:interactive-solution:v2:qis-check-walk')")
+    page.evaluate("localStorage.removeItem('jeeguru:interactive-solution:v2:qis-check-walk')")
     page.reload(wait_until="networkidle")
     page.wait_for_selector("[data-walk-player]")
 
@@ -328,8 +328,8 @@ def chips_live(browser, width: int, height: int) -> None:
     pick("Quick")
     pick("Notes")
     state = page.evaluate(
-        """() => ({quick: localStorage.getItem('jeerag:composer:mode:v1'),
-                   notes: localStorage.getItem('jeerag:composer:scope:v1'),
+        """() => ({quick: localStorage.getItem('jeeguru:composer:mode:v1'),
+                   notes: localStorage.getItem('jeeguru:composer:scope:v1'),
                    trigger: document.querySelector('[data-testid="composer-ask-menu"]')?.textContent?.trim()})""")
     changed = (state["quick"] == "quick" and state["notes"] == "notes"
                and state["trigger"] == "Quick")

@@ -13,7 +13,7 @@ import moleculeCore from './engine/molecule-core.js';
 import diagramEngine from './engine/diagram-engine.js';
 import board from './engine/board.js';
 // the Quizrr "Q" mark the CSS masks (%QMARK% in engine/styles.js): the app's own file, not a copy inside the player
-import qMarkUrl from './brand/jeerag.svg';
+import qMarkUrl from './brand/jeeguru.svg';
 import handMoves from './engine/hand-moves.js';
 import notebook from './engine/notebook.js';
 import feedback from './engine/feedback.js';

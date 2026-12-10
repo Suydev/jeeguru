@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 class Client:
     def __init__(self):
         self.p = subprocess.Popen(
-            [sys.executable, "-m", "jeerag.mcp_server"],
+            [sys.executable, "-m", "jeeguru.mcp_server"],
             cwd=str(ROOT), stdin=subprocess.PIPE, stdout=subprocess.PIPE,
             stderr=subprocess.DEVNULL, text=True, bufsize=1)
         self.n = 0
@@ -99,7 +99,7 @@ def main():
                                     "arguments": {"query": "cone of static friction", "k": 3}})
         diags = json.loads(content_text(res))
         print("DIAGRAM SEARCH:", len(diags), "hits", diags[0]["path"] if diags else "-")
-        assert diags, "caption index empty — run python -m jeerag.caption"
+        assert diags, "caption index empty — run python -m jeeguru.caption"
 
         res = c.send("tools/call", {"name": "list_topics", "arguments": {}})
         print("TOPICS rows:", len(json.loads(content_text(res))))
@@ -107,7 +107,7 @@ def main():
         res = c.send("resources/list")
         print("RESOURCES:", len(res["resources"]))
         assert res["resources"], "no resources"
-        uri = f"jeerag://notes/{p0['file']}/p{p0['page']}"
+        uri = f"jeeguru://notes/{p0['file']}/p{p0['page']}"
         res = c.send("resources/read", {"uri": uri})
         txt = res["contents"][0]["text"]
         print("RESOURCE READ:", uri, "→", len(txt), "chars")

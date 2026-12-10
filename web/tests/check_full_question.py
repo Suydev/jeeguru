@@ -22,7 +22,7 @@ from typing import Any
 PW_CANDIDATES = [
     Path('/tmp/pw-venv/bin/python'),
     Path('/home/hatch/workspace/tools/pw-venv/bin/python'),
-    Path('/home/hatch/workspace/jeerag-run/.venv/bin/python'),
+    Path('/home/hatch/workspace/jeeguru-run/.venv/bin/python'),
 ]
 BROWSER_CACHE = Path('/home/hatch/.cache/ms-playwright')
 if BROWSER_CACHE.exists():
@@ -71,7 +71,7 @@ def wait_url(url: str, timeout: float = 45) -> bool:
 def bank_json() -> list[dict[str, Any]]:
     code = r'''
 import json
-from jeerag import pyq_bank, retrieve
+from jeeguru import pyq_bank, retrieve
 queries = [
     'thermodynamics', 'compression spring', 'equal to', 'electrostatics',
     'rotational mechanics', 'magnetic field', 'modern physics', 'calculus',
@@ -351,7 +351,7 @@ def run_viewport(browser, tag: str, viewport: dict[str, int], records: list[dict
 def main() -> int:
     global RECORDS
     env = dict(os.environ)
-    env.setdefault('JEERAG_CONFIG', str(ROOT / '.fq-nollm.json'))
+    env.setdefault('JEEGURU_CONFIG', str(ROOT / '.fq-nollm.json'))
     RECORDS = bank_json()
     qids = [r.get('qid') for r in RECORDS]
     check('real-bank-records>=25', len(RECORDS) >= 25, f'{len(RECORDS)} records')
@@ -374,7 +374,7 @@ def main() -> int:
             launch_kwargs = {}
             chrome_paths = [
                 Path('/home/hatch/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome'),
-                Path('/home/hatch/workspace/jeerag-harness-r7-board/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome'),
+                Path('/home/hatch/workspace/jeeguru-harness-r7-board/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome'),
             ]
             for chrome in chrome_paths:
                 if chrome.exists():

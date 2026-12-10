@@ -116,8 +116,8 @@ def seed_script(qids):
         }
     envelope = json.dumps({"version": 1, "cards": cards})
     return (
-        "window.localStorage.setItem('jeerag:concept-cards:v1', %s);"
-        "window.localStorage.setItem('jeerag:concept-cards:v1.%s', %s);"
+        "window.localStorage.setItem('jeeguru:concept-cards:v1', %s);"
+        "window.localStorage.setItem('jeeguru:concept-cards:v1.%s', %s);"
         % (json.dumps(envelope), ACCOUNT_ID, json.dumps(envelope))
     )
 

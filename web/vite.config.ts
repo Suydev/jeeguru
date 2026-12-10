@@ -5,11 +5,14 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
-// The Python backend (jeerag.webapp) serves /api, /diagrams and
+// The Python backend (jeeguru.webapp) serves /api, /diagrams and
 // /pdfpage; in dev/preview we proxy to the local instance. Phase 5's
 // vercel.json routes the same paths in production — the client only
 // ever sees relative URLs.
-const apiTarget = process.env.JEERAG_API_TARGET ?? 'http://127.0.0.1:8613'
+const apiTarget =
+  process.env.JEEGURU_API_TARGET ??
+  process.env.JEERAG_API_TARGET ??
+  'http://127.0.0.1:8613'
 const proxy = {
   '/api': apiTarget,
   '/diagrams': apiTarget,
@@ -23,7 +26,7 @@ export default defineConfig({
   // sets VERCEL_GIT_COMMIT_SHA during its builds; anywhere else the
   // stamp is simply "dev".
   define: {
-    __JEERAG_BUILD__: JSON.stringify(
+    __JEEGURU_BUILD__: JSON.stringify(
       process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? 'dev'),
   },
   plugins: [

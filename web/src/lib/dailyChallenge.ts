@@ -8,9 +8,9 @@
  * TEST.md §6).
  *
  * Layout in localStorage:
- *   jeerag:daily-challenge:v2:<accountId>   one envelope per signed-in account
- *   jeerag:daily-challenge:v2:signed-out    the signed-out scratch envelope
- *   jeerag:daily-challenge:v1               legacy GLOBAL envelope (pre-fix)
+ *   jeeguru:daily-challenge:v2:<accountId>   one envelope per signed-in account
+ *   jeeguru:daily-challenge:v2:signed-out    the signed-out scratch envelope
+ *   jeeguru:daily-challenge:v1               legacy GLOBAL envelope (pre-fix)
  *
  * Migration: the legacy v1 envelope has no account id in it, so it can only
  * belong to whoever was using this browser before the upgrade. The first
@@ -21,9 +21,9 @@
  */
 import type { ScorerResult } from './pyqScorer'
 
-export const DAILY_CHALLENGE_LEGACY_KEY = 'jeerag:daily-challenge:v1'
-export const DAILY_CHALLENGE_LEGACY_CLAIM_KEY = 'jeerag:daily-challenge:v1:claimed-by'
-export const DAILY_CHALLENGE_KEY_PREFIX = 'jeerag:daily-challenge:v2:'
+export const DAILY_CHALLENGE_LEGACY_KEY = 'jeeguru:daily-challenge:v1'
+export const DAILY_CHALLENGE_LEGACY_CLAIM_KEY = 'jeeguru:daily-challenge:v1:claimed-by'
+export const DAILY_CHALLENGE_KEY_PREFIX = 'jeeguru:daily-challenge:v2:'
 export const DAILY_CHALLENGE_SIGNED_OUT_SCOPE = 'signed-out'
 export const DAILY_CHALLENGE_VERSION = 1 as const
 export const DAILY_QUESTION_COUNT = 20

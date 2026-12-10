@@ -12,9 +12,9 @@ from unittest import mock
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from jeerag import webapp  # noqa: E402
-from jeerag.llm.providers.anthropic import _split_system  # noqa: E402
-from jeerag.llm.providers.openai_responses import to_input_items  # noqa: E402
+from jeeguru import webapp  # noqa: E402
+from jeeguru.llm.providers.anthropic import _split_system  # noqa: E402
+from jeeguru.llm.providers.openai_responses import to_input_items  # noqa: E402
 
 PNG = "data:image/png;base64," + base64.b64encode(b"\x89PNG-tiny").decode()
 JPG = "data:image/jpeg;base64," + base64.b64encode(b"\xff\xd8\xff-jpg").decode()
@@ -83,7 +83,7 @@ class VisionGateMetadataTests(unittest.TestCase):
            "llm_model": "deepseek-v4.1-flash-free", "llm_api_key": "x"}
 
     def _limits(self, mods):
-        return mock.patch("jeerag.llm.limits.model_limits",
+        return mock.patch("jeeguru.llm.limits.model_limits",
                           return_value={"input_modalities": mods})
 
     def test_table_refusal_overturned_when_provider_states_image(self):
@@ -100,7 +100,7 @@ class VisionGateMetadataTests(unittest.TestCase):
                                          "deepseek-v4.1-flash-free", self.CFG)
 
     def test_silent_metadata_falls_back_to_the_table(self):
-        with mock.patch("jeerag.llm.limits.model_limits",
+        with mock.patch("jeeguru.llm.limits.model_limits",
                         return_value={}):
             with self.assertRaises(webapp.AskImagesError):
                 webapp._clean_ask_images({"images": [PNG]},
@@ -109,7 +109,7 @@ class VisionGateMetadataTests(unittest.TestCase):
     def test_vision_table_hit_needs_no_metadata_call(self):
         # A model the table already calls vision-capable is allowed
         # without a metadata fetch at all.
-        with mock.patch("jeerag.llm.limits.model_limits",
+        with mock.patch("jeeguru.llm.limits.model_limits",
                         side_effect=AssertionError("must not fetch")):
             self.assertEqual(
                 webapp._clean_ask_images({"images": [PNG]},
@@ -117,7 +117,7 @@ class VisionGateMetadataTests(unittest.TestCase):
                 [PNG])
 
     def test_unknown_model_attempted_without_metadata(self):
-        with mock.patch("jeerag.llm.limits.model_limits",
+        with mock.patch("jeeguru.llm.limits.model_limits",
                         side_effect=AssertionError("must not fetch")):
             self.assertEqual(
                 webapp._clean_ask_images({"images": [PNG]},

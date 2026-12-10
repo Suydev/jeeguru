@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""One-shot installer for jeerag.
+"""One-shot installer for jeeguru.
 
   python3 install.py            # venv + deps + build index if absent
-  python3 install.py --no-build # skip indexing (do it later: python -m jeerag.index)
+  python3 install.py --no-build # skip indexing (do it later: python -m jeeguru.index)
   python3 install.py --rebuild  # force full re-index
 """
 import argparse
@@ -36,15 +36,15 @@ def main():
         if args.rebuild:
             print("rebuilding index from scratch")
             subprocess.run(["rm", "-rf", str(ROOT / "data")])
-        run([str(PY), "-m", "jeerag.index"])
+        run([str(PY), "-m", "jeeguru.index"])
 
     print(
         "\nInstalled. Next:\n"
-        f"  web UI   : {PY} -m jeerag.webapp   → http://127.0.0.1:8613\n"
+        f"  web UI   : {PY} -m jeeguru.webapp   → http://127.0.0.1:8613\n"
         f"  CLI ask  : {PY} ask.py \"your question\"\n"
         "  MCP      : add to your agent's mcp config:\n"
-        '    {"mcpServers": {"jeerag": {"command": "' + str(PY) + '", '
-        '"args": ["-m", "jeerag.mcp_server"], "cwd": "' + str(ROOT) + '"}}}\n'
+        '    {"mcpServers": {"jeeguru": {"command": "' + str(PY) + '", '
+        '"args": ["-m", "jeeguru.mcp_server"], "cwd": "' + str(ROOT) + '"}}}\n'
     )
 
 

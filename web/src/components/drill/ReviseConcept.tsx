@@ -40,7 +40,7 @@ interface BlockProps {
 }
 
 /**
- * The Missed Concept block (Quizrr's solutions-page block, jeerag's build):
+ * The Missed Concept block (Quizrr's solutions-page block, jeeguru's build):
  * after a wrong or skipped attempt, offer the AI Revise Concept card for
  * this question. A stored card opens instantly; otherwise the first tap
  * generates it — and a failed generation says so, never fakes a card.

@@ -4,13 +4,13 @@ Round 0 freezes the data contracts for PYQ Drill. It is spec only: no app code i
 
 Approved Suyash decisions baked in:
 
-- Attempt history v1 is device-local under `jeerag:pyq-drill:v1`. Cloud sync is Round 8 as a new Track 8 cloud category named `drill_attempts`, approved by Suyash on 2026-12-07. Attempts are first-class records and must never be hidden inside settings or chats.
+- Attempt history v1 is device-local under `jeeguru:pyq-drill:v1`. Cloud sync is Round 8 as a new Track 8 cloud category named `drill_attempts`, approved by Suyash on 2026-12-07. Attempts are first-class records and must never be hidden inside settings or chats.
 - Gap records, meaning no option text, no correct option, no published answer, or unaligned official key, are excluded from scored drills by default. In browse/search they show an `Unscored` badge. A student is never marked wrong when the bank lacks a key.
 - Mixed mode default is last 5 years, JEE Main + JEE Advanced, all subjects, medium difficulty first, then adaptive.
 
 ## 1. Question payload
 
-The drill question payload is the display and checking record for one question. V1 may include `correct` and `answer` in the client payload because jeerag is a study app, not a secure test. If Round 3 chooses server checking, the server still uses these same fields and may omit them from the browser response.
+The drill question payload is the display and checking record for one question. V1 may include `correct` and `answer` in the client payload because jeeguru is a study app, not a secure test. If Round 3 chooses server checking, the server still uses these same fields and may omit them from the browser response.
 
 | Field | Type | Required | Source |
 |---|---|---:|---|
@@ -46,7 +46,7 @@ The drill question payload is the display and checking record for one question. 
 
 ## 2. Session object
 
-Stored under `jeerag:pyq-drill:v1` in v1. Round 8 syncs attempt/session data under `drill_attempts`, with account isolation, after Track 8 owns the cloud work.
+Stored under `jeeguru:pyq-drill:v1` in v1. Round 8 syncs attempt/session data under `drill_attempts`, with account isolation, after Track 8 owns the cloud work.
 
 | Field | Type | Required | Source/rule |
 |---|---|---:|---|

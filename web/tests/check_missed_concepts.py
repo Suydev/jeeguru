@@ -46,7 +46,7 @@ report("subject tabs are the three designed subjects",
 report("study states wired through the store",
        "useMissedCardStates" in panel and "setMissedCardState" in panel)
 report("states store is per-account local (Notebook pattern)",
-       "jeerag:missed-concepts:v1:" in src("src/lib/missedCardStates.ts")
+       "jeeguru:missed-concepts:v1:" in src("src/lib/missedCardStates.ts")
        and "configureMissedCardStates" in src("src/App.tsx"))
 report("panel mounted in the shell",
        "MissedConceptsPanel" in src("src/components/shell/PanelsMount.tsx"))

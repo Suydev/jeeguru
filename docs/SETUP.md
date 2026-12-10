@@ -1,7 +1,7 @@
-# SETUP — jeerag's settings and setup, as code
+# SETUP — jeeguru's settings and setup, as code
 
 Written 2026-12-10 on Suyash's order: not just the database tables — the
-**whole setup** must be recorded well enough that jeerag could be rebuilt
+**whole setup** must be recorded well enough that jeeguru could be rebuilt
 on a fresh Supabase account and a fresh Vercel account from this record
 alone. Everything below was read live from the running systems on
 2026-12-10 (Supabase Management API, Vercel API, the repo, and the
@@ -54,11 +54,11 @@ Live tables in the database today (14, `public` schema):
 
 ### Backups
 
-- Scheduled job `jeerag-cloud-db-backup`, daily at ~07:27 IST.
+- Scheduled job `jeeguru-cloud-db-backup`, daily at ~07:27 IST.
   Last run 2026-12-09 07:29 IST — succeeded. Next run 2026-12-10 ~07:27 IST.
 - Each run writes a full SQL dump (`dump.sql`) plus one CSV per table and
   a `manifest.json`. Local snapshots are kept in
-  `~/workspace/jeerag-t8-backup/out/` on the work machine (latest:
+  `~/workspace/jeeguru-t8-backup/out/` on the work machine (latest:
   2026-12-09, 2.1 MB and growing with the data); the job also uploads to
   Google Drive.
 
@@ -79,13 +79,13 @@ Live tables in the database today (14, `public` schema):
 
 ---
 
-## 2. Supabase — the jeerag project (captured live 2026-12-10)
+## 2. Supabase — the jeeguru project (captured live 2026-12-10)
 
 | Fact | Value |
 |---|---|
-| Account | jeerag's own dedicated Supabase account (never the Isotope one) |
-| Organisation | slug `vxcmexhgvnxifrhbwuvl`, name "jeerag" |
-| Project | name `jeerag`, ref `rpxceoxjsvfvfrgntten` |
+| Account | jeeguru's own dedicated Supabase account (never the Isotope one) |
+| Organisation | slug `vxcmexhgvnxifrhbwuvl`, name "jeeguru" |
+| Project | name `jeeguru`, ref `rpxceoxjsvfvfrgntten` |
 | Region | `ap-south-1` (Mumbai) |
 | Engine | Postgres 17 |
 | Status | ACTIVE_HEALTHY |
@@ -102,8 +102,8 @@ Live tables in the database today (14, `public` schema):
 | Password rules (Supabase Auth layer) | minimum length 6; no required character mix; leaked-password (HIBP) check off |
 | CAPTCHA | off |
 | Rate limits | email sent 2/hour · OTP 30 · verify 30 · token refresh 150 · anonymous 30 · SMS 30 |
-| Site URL | `https://jeerag.vercel.app` |
-| Redirect allow-list | `https://jeerag.vercel.app/reset-password`, `https://jeerag.vercel.app/login`, `https://jeerag.vercel.app/**` |
+| Site URL | `https://jeeguru.vercel.app` |
+| Redirect allow-list | `https://jeeguru.vercel.app/reset-password`, `https://jeeguru.vercel.app/login`, `https://jeeguru.vercel.app/**` |
 | MFA | TOTP enrol/verify are enabled in config; the app does not offer MFA to students today |
 | Email templates | all default Supabase wording (no custom templates switched on) |
 
@@ -123,7 +123,7 @@ code (`auth.py`, `supabase_auth.py`).
   full story in the staging connector notes). The exact pooler address
   for a fresh project comes from its dashboard (Connect → Transaction
   pooler); see Gap 6.
-- **Supabase Storage is not used.** No part of jeerag reads or writes
+- **Supabase Storage is not used.** No part of jeeguru reads or writes
   storage buckets — notes, diagrams and the question bank live in this
   GitHub repo; the database holds user data only.
 
@@ -134,12 +134,12 @@ code (`auth.py`, `supabase_auth.py`).
 | Fact | Value |
 |---|---|
 | Team | "elixirsuyashprabhu-8133's projects", id `team_6kuYGwkT9daxcsoDiNMx7uYX` |
-| Project | name `jeerag`, id `prj_Ug1X8zoHLVY3EhKxPjz0CYsSSl4T` |
+| Project | name `jeeguru`, id `prj_Ug1X8zoHLVY3EhKxPjz0CYsSSl4T` |
 | Framework preset | python |
 | Node version | 26.x |
-| Source | GitHub `Suydev/jeerag`, production branch `master`, auto-deploys on push |
+| Source | GitHub `Suydev/jeeguru`, production branch `master`, auto-deploys on push |
 | Build shape | driven by `vercel.json` in the repo (see §1) |
-| Domains | `jeerag.vercel.app` (verified) + the two default project domains (`jeerag-<team>.vercel.app`, `jeerag-git-master-<team>.vercel.app`) |
+| Domains | `jeeguru.vercel.app` (verified) + the two default project domains (`jeeguru-<team>.vercel.app`, `jeeguru-git-master-<team>.vercel.app`) |
 | Deployment protection | password protection **off**; Vercel SSO protection **on** for "all except custom domains"; trusted-IP restriction off |
 
 ### Environment variables — names, targets, types (values never recorded)
@@ -148,12 +148,12 @@ code (`auth.py`, `supabase_auth.py`).
 |---|---|---|---|
 | `SUPABASE_URL` | production, preview | plain | the new Supabase project's URL |
 | `SUPABASE_SERVICE_ROLE_KEY` | production, preview | sensitive (secret) | new project's Settings → API keys |
-| `JEERAG_CLOUD_DATABASE_URL` | present — see Gap 2 | secret | built from the new project's pooler address + database password |
-| `JEERAG_LLM_BASE_URL` | production | plain | `https://opencode2api-peach.vercel.app/v1` (the gateway) |
-| `JEERAG_LLM_MODEL` | production | plain | `deepseek-v4.1-flash-free` |
-| `JEERAG_LLM_API_KEY` | production | sensitive (secret) | the gateway's current personal key (Vercel env of the opencode2api project) |
-| `JEERAG_HYBRID_RETRIEVAL` | production | plain | `true` |
-| `JEERAG_GITHUB_TOKEN` | production | sensitive (secret) | the fine-grained GitHub PAT scoped to `Suydev/jeerag` |
+| `JEEGURU_CLOUD_DATABASE_URL` | present — see Gap 2 | secret | built from the new project's pooler address + database password |
+| `JEEGURU_LLM_BASE_URL` | production | plain | `https://opencode2api-peach.vercel.app/v1` (the gateway) |
+| `JEEGURU_LLM_MODEL` | production | plain | `deepseek-v4.1-flash-free` |
+| `JEEGURU_LLM_API_KEY` | production | sensitive (secret) | the gateway's current personal key (Vercel env of the opencode2api project) |
+| `JEEGURU_HYBRID_RETRIEVAL` | production | plain | `true` |
+| `JEEGURU_GITHUB_TOKEN` | production | sensitive (secret) | the fine-grained GitHub PAT scoped to `Suydev/jeeguru` |
 
 ## 4. Vercel — the staging project (captured live 2026-12-10)
 
@@ -163,37 +163,37 @@ proven work is then applied to the main account).
 | Fact | Value |
 |---|---|
 | Account | username `prabhusuyash6-4602`, Hobby (free) plan, team `team_LWAUy45W757IhYODSABBCdMb` |
-| Project | name `jeerag-staging`, id `prj_hwqV5hitV0sUdjAwJ3Ox9ZyxUjA3` |
+| Project | name `jeeguru-staging`, id `prj_hwqV5hitV0sUdjAwJ3Ox9ZyxUjA3` |
 | Framework / Node | python / 26.x |
-| Source | GitHub `Suydev/jeerag` (repo id 1453625928), production branch `master` |
-| Domain | `jeerag-staging.vercel.app` (verified) |
-| Database | points at the **real** jeerag database — Suyash's explicit choice (2026-12-09), so test accounts on staging must use clearly fake names |
+| Source | GitHub `Suydev/jeeguru` (repo id 1453625928), production branch `master` |
+| Domain | `jeeguru-staging.vercel.app` (verified) |
+| Database | points at the **real** jeeguru database — Suyash's explicit choice (2026-12-09), so test accounts on staging must use clearly fake names |
 
 Environment variables (7): `SUPABASE_URL` (production+preview, plain),
 `SUPABASE_SERVICE_ROLE_KEY` (production+preview, sensitive),
-`JEERAG_CLOUD_DATABASE_URL` (present — see Gap 2, secret),
-`JEERAG_LLM_BASE_URL` / `JEERAG_LLM_MODEL` / `JEERAG_HYBRID_RETRIEVAL`
-(production, plain), `JEERAG_LLM_API_KEY` (production, sensitive).
-**`JEERAG_GITHUB_TOKEN` is NOT set on staging** — no copy of the PAT
+`JEEGURU_CLOUD_DATABASE_URL` (present — see Gap 2, secret),
+`JEEGURU_LLM_BASE_URL` / `JEEGURU_LLM_MODEL` / `JEEGURU_HYBRID_RETRIEVAL`
+(production, plain), `JEEGURU_LLM_API_KEY` (production, sensitive).
+**`JEEGURU_GITHUB_TOKEN` is NOT set on staging** — no copy of the PAT
 exists outside its secure store; if staging ever needs to push to
 GitHub, Suyash pastes it in the staging project's Settings →
 Environment Variables himself.
 
 ---
 
-## 5. Scheduled jobs that belong to jeerag's operation
+## 5. Scheduled jobs that belong to jeeguru's operation
 
 These live in Muse's scheduler (not in any cloud dashboard), so this
 list *is* their record. Times are IST.
 
 | Job | Schedule | What it does |
 |---|---|---|
-| `jeerag-cloud-db-backup` | daily ~07:27 | full database backup (SQL dump + CSVs) to disk + Drive |
-| `jeerag-error-watch-daily` | daily ~08:44 | reads the server error log, fixes real bugs |
-| `fubrione-lane-watch` | hourly | checks teacher lanes; swaps jeerag onto the first lane that passes |
+| `jeeguru-cloud-db-backup` | daily ~07:27 | full database backup (SQL dump + CSVs) to disk + Drive |
+| `jeeguru-error-watch-daily` | daily ~08:44 | reads the server error log, fixes real bugs |
+| `fubrione-lane-watch` | hourly | checks teacher lanes; swaps jeeguru onto the first lane that passes |
 | `spidr-wall-watch` | every 2 hours | probes the SpidR wall; resumes downloads after cooldown |
-| `jeerag-unique-pyq-refine-loop` | every 2 hours | keeps refining the derived Unique PYQ set until Suyash says stop |
-| `jeerag-fresh-eyes-bugloop` | hourly | 24-hour fresh-eyes bug hunt (window ends ~2026-12-10 18:45 IST) |
+| `jeeguru-unique-pyq-refine-loop` | every 2 hours | keeps refining the derived Unique PYQ set until Suyash says stop |
+| `jeeguru-fresh-eyes-bugloop` | hourly | 24-hour fresh-eyes bug hunt (window ends ~2026-12-10 18:45 IST) |
 | `infinall-model-watch` | every 6 hours | watches the Opus 5.5 / Fable 5.2 model list |
 | `vercel-usage-watch` | daily ~10:49 | Vercel free-tier usage watch |
 | `supabase-usage-watch` | daily ~10:45 | Supabase usage watch (owned by the iso-clean goal — listed here because it is part of the same daily watch set) |
@@ -206,7 +206,7 @@ list *is* their record. Times are IST.
    applied but had no tracker rows. **Resolved 2026-12-10** by
    migration 0008, which backfilled the rows; the ledger now records
    all 9 migrations. Rebuild rule stands: apply all files in order.
-2. **`JEERAG_CLOUD_DATABASE_URL` target/type is not readable** through
+2. **`JEEGURU_CLOUD_DATABASE_URL` target/type is not readable** through
    either Vercel account's env-list API (the field comes back redacted).
    On rebuild: set it for production on the main project, and for
    production + preview on staging (per the staging setup record), then
@@ -230,7 +230,7 @@ list *is* their record. Times are IST.
    staging connector notes; on rebuild, copy the transaction-pooler
    connection string from the new project's dashboard.
 7. **GitHub Pages** (the `data-site` branch serving the static data
-   payload at `suydev.github.io/jeerag/`) is GitHub-side setup, not
+   payload at `suydev.github.io/jeeguru/`) is GitHub-side setup, not
    Vercel/Supabase: on a full rebuild, re-enable Pages on the
    `data-site` branch after the branch is published.
 8. **The scheduled jobs in §5** exist only in Muse's scheduler. A
@@ -244,12 +244,12 @@ list *is* their record. Times are IST.
 2. Apply every file in `migrations/` in filename order.
 3. Set the Auth config to §2's table (sign-up on, autoconfirm on,
    site URL + redirect list once the Vercel domain exists).
-4. Create the Vercel project from `Suydev/jeerag` (python preset,
-   production branch `master`); confirm `jeerag.vercel.app` (or the new
+4. Create the Vercel project from `Suydev/jeeguru` (python preset,
+   production branch `master`); confirm `jeeguru.vercel.app` (or the new
    domain) is attached.
 5. Set the eight environment variables from §3's table — plain values
    from this record, secrets fetched fresh per the table's last column.
-   `JEERAG_CLOUD_DATABASE_URL` must be the **pooler** address.
+   `JEEGURU_CLOUD_DATABASE_URL` must be the **pooler** address.
 6. Deploy; sign up a throwaway account; ask one question; confirm the
    chat saves (database round-trip works end to end).
 7. (Optional, staging) repeat 4–6 on the second Vercel account per §4.
@@ -275,7 +275,7 @@ account; token value never recorded — it lives in the
 ```text
 POST https://api.vercel.com/v13/deployments?teamId=team_LWAUy45W757IhYODSABBCdMb
 {
-  "name": "jeerag",
+  "name": "jeeguru",
   "project": "prj_hwqV5hitV0sUdjAwJ3Ox9ZyxUjA3",
   "target": "production",
   "gitSource": {"type": "github", "repoId": 1453625928, "ref": "master"}
@@ -284,7 +284,7 @@ POST https://api.vercel.com/v13/deployments?teamId=team_LWAUy45W757IhYODSABBCdMb
 
 Then poll `GET /v13/deployments/<id>?teamId=...` until `readyState`
 is `READY` (or `ERROR` — read the build logs, fix, redeploy), and
-confirm https://jeerag.vercel.app serves the new bundle (a recent
+confirm https://jeeguru.vercel.app serves the new bundle (a recent
 landed marker present in the served JS). Redeploying an existing
 deployment: same POST with `"deploymentId": "<id>"` and
 `forceNew=1` as a query parameter. If Vercel answers with the
@@ -292,3 +292,53 @@ deployment rate limit, wait for the window to lift — do not retry in
 a loop. Daily work is unchanged otherwise: push large verified
 chunks to `master` freely; they simply wait for the next manual
 deploy.
+
+## 9. Rename jeerag -> JEE Guru / jeeguru (2026-12-10) — sequence
+
+Student-visible name changed first (landed `91e860c2`); domain
+`jeeguru.vercel.app` added alongside `jeerag.vercel.app`. The internal
+rename (this section's landing) renames every remaining code name:
+Python package `jeerag/` -> `jeeguru/`, storage keys, IndexedDB and
+Cache Storage names (copy-migrated on first load, old names kept as
+fallback for one release — `web/src/lib/storageMigration.ts`), the
+session cookie (`jeeguru_session`, old `jeerag_session` still read),
+environment variables (code reads `JEEGURU_*`; `envcompat.py` +
+`jeeguru/__init__.py` copy any `JEERAG_*` still set, so nothing breaks
+before the dashboard step), hard-coded URLs (raw/jsDelivr/Pages now
+point at `Suydev/jeeguru` / `suydev.github.io/jeeguru/`), docs.
+Deliberately NOT renamed: the database migration ledger table
+`_jeerag_migrations` and the historical files in `migrations/`
+(append-only, checksummed), and `docs/setup-snapshot.json` (a captured
+record of the pre-rename state).
+
+External steps, IN THIS ORDER (code lands first, deploy last):
+
+1. Rename the GitHub repo `Suydev/jeerag` -> `Suydev/jeeguru`
+   (Settings -> General). GitHub redirects old web/raw/jsDelivr URLs,
+   but GitHub Pages does NOT redirect: `suydev.github.io/jeerag/`
+   dies and `suydev.github.io/jeeguru/` serves the data-site branch.
+   That is why the code already points at `/jeeguru/` — it must go
+   live in the deploy right after the repo rename, not before
+   (before the rename, `/jeeguru/` does not exist yet; walk question
+   figures would 404). Re-issue/extend the fine-grained PAT to the
+   renamed repo and update the connector + `JEEGURU_GITHUB_TOKEN`.
+2. Vercel (both projects): add the `JEEGURU_*` copies of every
+   `JEERAG_*` variable — `JEEGURU_CLOUD_DATABASE_URL`,
+   `JEEGURU_LLM_BASE_URL`, `JEEGURU_LLM_MODEL`, `JEEGURU_LLM_API_KEY`,
+   `JEEGURU_HYBRID_RETRIEVAL`, `JEEGURU_GITHUB_TOKEN` (production
+   project), plus `JEEGURU_APP_URL` = `https://jeeguru.vercel.app`
+   if `JEERAG_APP_URL` was ever set (otherwise the code default is
+   already the new domain). Keep the old names until the deploy is
+   verified, then delete them.
+3. Supabase Auth dashboard: Site URL -> `https://jeeguru.vercel.app`;
+   redirect allow-list -> `https://jeeguru.vercel.app/reset-password`,
+   `https://jeeguru.vercel.app/login`, `https://jeeguru.vercel.app/**`
+   (keep the old-domain entries until the deploy is verified). Email
+   templates are Supabase defaults and carry no app name, so no
+   template text changes.
+4. Manual deploy (§8), then live-verify as a student: sign-in still
+   works (old cookie accepted), chats/deck/settings survive on a
+   device that had them, walk question figures load from
+   `suydev.github.io/jeeguru/img/…`, diagrams load via the jsDelivr
+   rewrite, teacher answers, password-reset email link lands on the
+   new domain.

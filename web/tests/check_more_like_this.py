@@ -21,7 +21,7 @@ WEB = ROOT / "web"
 
 sys.path.insert(0, str(ROOT))
 
-from jeerag import pyq_bank, pyq_drill  # noqa: E402
+from jeeguru import pyq_bank, pyq_drill  # noqa: E402
 
 RESULTS: list[tuple[str, bool, str]] = []
 
@@ -153,7 +153,7 @@ def check_built_bundle() -> None:
         check("built bundle exists", False, "web/dist/assets missing; run npm build first")
         return
     js = "\n".join(path.read_text(errors="ignore") for path in assets.glob("*.js"))
-    check("bundle contains event channel", "jeerag:more-like-this" in js)
+    check("bundle contains event channel", "jeeguru:more-like-this" in js)
     check("bundle contains button copy", "more like this" in js.lower())
     leaked = any("check_more_like_this" in path.read_text(errors="ignore") for path in assets.glob("*.js"))
     check("gate file not bundled", not leaked)

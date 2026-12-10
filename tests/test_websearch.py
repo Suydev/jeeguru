@@ -1,4 +1,4 @@
-"""Offline tests for jeerag.websearch.
+"""Offline tests for jeeguru.websearch.
 
 No network: provider HTTP is exercised through local/stubbed responses only.
 Run: python tests/test_websearch.py
@@ -16,7 +16,7 @@ from urllib.error import HTTPError
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from jeerag import websearch  # noqa: E402
+from jeeguru import websearch  # noqa: E402
 
 
 _ENV_KEYS = ("SEARCH_PROVIDER", "SEARXNG_BASE_URL", "BRAVE_SEARCH_API_KEY")

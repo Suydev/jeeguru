@@ -1,13 +1,13 @@
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 
 import { GlassLayer, GlassSwap } from '@/components/liquid-glass/glass-layer'
-import { JG_BLUR, JG_OPTICS_PILL, JG_TINT } from '@/components/liquid-glass-jeerag/preset'
+import { JG_BLUR, JG_OPTICS_PILL, JG_TINT } from '@/components/liquid-glass-jeeguru/preset'
 
 /**
  * Glass status pill, docked in its own reserved band. While the teacher
  * works, this small capsule sits in a band of real layout space between
  * the thread and the composer (the band opens and closes with the pill),
- * carrying the jeerag mark and a 3–4 word brief of the current real stage
+ * carrying the jeeguru mark and a 3–4 word brief of the current real stage
  * (see lib/statusBrief — briefs come only from real backend stage events,
  * never timers).
  *

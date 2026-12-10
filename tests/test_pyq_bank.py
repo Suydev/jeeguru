@@ -9,7 +9,7 @@ import urllib.request
 from pathlib import Path
 from unittest.mock import patch
 
-from jeerag import pyq_bank, retrieve, webapp
+from jeeguru import pyq_bank, retrieve, webapp
 
 
 class TinyBankTests(unittest.TestCase):

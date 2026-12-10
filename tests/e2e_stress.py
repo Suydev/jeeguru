@@ -1,4 +1,4 @@
-"""Comprehensive end-to-end stress test for jeerag web app.
+"""Comprehensive end-to-end stress test for jeeguru web app.
 
 Runs 500+ test cases per iteration, 26 iterations. Covers:
 - Every HTTP route (GET/POST/DELETE)
@@ -100,10 +100,10 @@ def sse_events(path, body, timeout=30):
 def start_server(data_dir):
     # Hermetic: ignore a developer's config.json so LLM-backed paths are not
     # exercised by a suite that asserts no-LLM behavior.
-    env = dict(os.environ, JEERAG_DATA_DIR=str(data_dir), JEERAG_PORT=str(PORT),
-               JEERAG_CONFIG=str(Path(data_dir) / "no-llm-config.json"))
+    env = dict(os.environ, JEEGURU_DATA_DIR=str(data_dir), JEEGURU_PORT=str(PORT),
+               JEEGURU_CONFIG=str(Path(data_dir) / "no-llm-config.json"))
     p = subprocess.Popen(
-        [sys.executable, "-m", "jeerag.webapp"], cwd=str(ROOT), env=env,
+        [sys.executable, "-m", "jeeguru.webapp"], cwd=str(ROOT), env=env,
         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     for _ in range(100):
         try:
@@ -190,7 +190,7 @@ def run_iteration(iteration_num):
             # ===== 1. Health / stats / topics =====
             code, h = req("GET", "/api/health")
             check(code == 200 and h.get("ok"), f"iter{iteration_num} health ok")
-            check(h.get("service") == "jeerag-web", f"iter{iteration_num} health service")
+            check(h.get("service") == "jeeguru-web", f"iter{iteration_num} health service")
             check(h.get("index_ok"), f"iter{iteration_num} health index_ok")
             check("uptime_s" in h, f"iter{iteration_num} health uptime")
 
@@ -379,7 +379,7 @@ def run_iteration(iteration_num):
 
 def main():
     iterations = int(sys.argv[1]) if len(sys.argv) > 1 else 26
-    print(f"=== jeerag E2E stress test: {iterations} iterations ===")
+    print(f"=== jeeguru E2E stress test: {iterations} iterations ===")
     global FAILURES, PASSED, TOTAL
     t0 = time.time()
     for i in range(1, iterations + 1):

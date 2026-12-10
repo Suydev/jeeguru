@@ -18,7 +18,7 @@ def report(name, cond, detail=""):
 
 
 try:
-    from jeerag import daily_challenge as dc
+    from jeeguru import daily_challenge as dc
     a = dc.generate("2026-12-07")
     b = dc.generate("2026-12-07")
     c = dc.generate("2026-12-08")

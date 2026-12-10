@@ -36,7 +36,7 @@ from playwright.sync_api import sync_playwright
 
 WEB = Path(__file__).resolve().parent.parent
 FIXTURES = Path(os.environ.get(
-    "FIGFIXTURES", str(WEB.parent / "jeerag-figure-qis" / "fixtures")))
+    "FIGFIXTURES", str(WEB.parent / "jeeguru-figure-qis" / "fixtures")))
 SHOTS = Path(os.environ.get("FIGSHOTS", "/tmp/figshots"))
 PORT = int(os.environ.get("QIS_FIG_PORT", "4181"))
 BASE = f"http://127.0.0.1:{PORT}"

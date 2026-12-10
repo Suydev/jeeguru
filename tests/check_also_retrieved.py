@@ -2,7 +2,7 @@
 """Acceptance gate for the Sources-panel per-passage relevance floor."""
 from unittest.mock import patch
 
-from jeerag import retrieve, webapp
+from jeeguru import retrieve, webapp
 
 
 CFG = {

@@ -31,7 +31,7 @@ import unittest
 from pathlib import Path
 
 import walk_records
-from jeerag import compaction
+from jeeguru import compaction
 
 
 GOOD_RECORD = {
@@ -272,7 +272,7 @@ class RecordGuardTests(unittest.TestCase):
 
 class BuildMessagesTests(unittest.TestCase):
     def test_walk_block_present_and_history_untouched(self):
-        from jeerag import webapp
+        from jeeguru import webapp
         history = [{"role": "user", "content": "hi"},
                    {"role": "assistant", "content": "hello"}]
         before = copy.deepcopy(history)
@@ -287,7 +287,7 @@ class BuildMessagesTests(unittest.TestCase):
         self.assertEqual(history, before)           # stored chat untouched
 
     def test_no_walk_context_no_block(self):
-        from jeerag import webapp
+        from jeeguru import webapp
         messages = webapp.build_messages("q", [], {}, "NOTES", [])
         joined = "\n".join(m.get("content", "") for m in messages)
         self.assertNotIn("GUIDED WALK MEMORY", joined)

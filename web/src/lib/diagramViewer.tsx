@@ -19,7 +19,7 @@ import {
  * never carries it.
  *
  * The scan is shown as it was scanned. There is no sharpening, no
- * upscaling and no "enhance" control, because jeerag has no enhanced
+ * upscaling and no "enhance" control, because jeeguru has no enhanced
  * version of the page to show.
  */
 

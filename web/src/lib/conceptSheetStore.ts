@@ -24,7 +24,7 @@ export interface SavedConceptSheet {
   savedAt: number
 }
 
-const KEY = 'jeerag:concept-sheets:v1'
+const KEY = 'jeeguru:concept-sheets:v1'
 type SheetMap = Record<string, SavedConceptSheet>
 
 function load(): SheetMap {

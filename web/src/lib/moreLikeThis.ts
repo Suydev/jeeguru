@@ -7,7 +7,7 @@
  * existing PYQ Practice dialog through a window event.
  */
 
-export const MORE_LIKE_THIS_EVENT = 'jeerag:more-like-this'
+export const MORE_LIKE_THIS_EVENT = 'jeeguru:more-like-this'
 export const MORE_LIKE_THIS_SIZE = 5
 
 export interface MoreLikeThisSource {

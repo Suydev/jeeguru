@@ -19,7 +19,7 @@
  * removal is a separate lockfile change); nothing imports it any more.
  */
 import { GlassToaster } from "@/components/liquid-glass/glass-toast"
-import { JG_BLUR } from "@/components/liquid-glass-jeerag/preset"
+import { JG_BLUR } from "@/components/liquid-glass-jeeguru/preset"
 import { glassPlayAllowed, useDeviceVerdict, useEffectiveTier } from "@/lib/animPerf"
 
 export { toast } from "@/components/liquid-glass/glass-toast"

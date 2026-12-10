@@ -17,7 +17,7 @@ import { listAttempts, type AttemptRecord } from './pyqAttemptStore.ts'
  * used to mark the whole backlog synced while the server kept only the
  * first 500, silently losing the rest forever.
  */
-const SYNCED_KEY = 'jeerag:pyq-drill:synced:v1'
+const SYNCED_KEY = 'jeeguru:pyq-drill:synced:v1'
 /** Matches the server's MAX_RECORDS per POST (attempts.py). */
 const FLUSH_CHUNK = 500
 

@@ -17,7 +17,7 @@ from unittest.mock import patch
 
 import numpy as np
 
-from jeerag import retrieve, semantic
+from jeeguru import retrieve, semantic
 
 
 SCHEMA = """
@@ -122,7 +122,7 @@ def retrieval_config(data_dir: Path, hybrid: bool):
         "hybrid_semantic_pool": 8,
         "hybrid_semantic_threshold_pyq": 0.75,
     }
-    with patch("jeerag.retrieve.config.load", return_value=cfg):
+    with patch("jeeguru.retrieve.config.load", return_value=cfg):
         yield
 
 
@@ -250,7 +250,7 @@ class SemanticBuilderTests(unittest.TestCase):
 
     def test_builder_with_knob_off_leaves_schema_untouched(self):
         try:
-            from jeerag import index as index_mod
+            from jeeguru import index as index_mod
         except ImportError as exc:  # OCR deps absent on this machine
             self.skipTest(f"index builder deps unavailable: {exc}")
         with tempfile.TemporaryDirectory() as td:

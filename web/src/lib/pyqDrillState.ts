@@ -1,6 +1,6 @@
 import type { PickedAnswer, ScorerResult } from './pyqScorer'
 
-export const PYQ_DRILL_STATE_STORAGE_KEY = 'jeerag:pyq-drill:state:v1'
+export const PYQ_DRILL_STATE_STORAGE_KEY = 'jeeguru:pyq-drill:state:v1'
 export const PYQ_DRILL_STATE_VERSION = 1 as const
 export const PYQ_DRILL_STATE_SIGNED_OUT_SCOPE = 'signed-out'
 /** Unfinished sittings are kept per account; the store is pruned to the

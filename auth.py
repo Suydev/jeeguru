@@ -2,7 +2,7 @@
 
 Passwords live in Supabase Auth (built-in); this module verifies them
 through supabase_auth.py and keeps everything else from the original
-design: opaque session ids in the HttpOnly `jeerag_session` cookie,
+design: opaque session ids in the HttpOnly `jeeguru_session` cookie,
 per-(identifier, address) lockouts, and signup throttles. The accounts
 table is the permanent link/profile record — its text id never changes,
 so chats, settings and the Doubt Deck keyed by it are untouched by the
@@ -24,10 +24,18 @@ from typing import Any, Mapping, Optional
 from argon2 import PasswordHasher
 from argon2.exceptions import VerifyMismatchError, VerificationError
 
+import envcompat  # noqa: F401  (JEERAG_* -> JEEGURU_* env shim)
 import cloud_store
 import supabase_auth
 
-SESSION_COOKIE = "jeerag_session"
+SESSION_COOKIE = "jeeguru_session"
+# Pre-rename cookie (jeerag -> JEE Guru, 2026-12-10): still accepted on
+# read for one release so signed-in students are not logged out.
+LEGACY_SESSION_COOKIE = "jeerag_session"
+
+
+def _session_id(cookies) -> str | None:
+    return cookies.get(SESSION_COOKIE) or cookies.get(LEGACY_SESSION_COOKIE)
 SESSION_DAYS = 30
 MAX_FAILURES = 5
 LOCKOUT_SECONDS = 15 * 60
@@ -44,15 +52,15 @@ SIGNUP_WINDOW_SECONDS = 60 * 60
 RECOVER_MAX_PER_WINDOW = 5
 RECOVER_WINDOW_SECONDS = 60 * 60
 
-APP_BASE_URL = os.environ.get("JEERAG_APP_URL",
-                              "https://jeerag.vercel.app").rstrip("/")
+APP_BASE_URL = os.environ.get("JEEGURU_APP_URL",
+                              "https://jeeguru.vercel.app").rstrip("/")
 RESET_PAGE_URL = APP_BASE_URL + "/reset-password"
 
 _EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 
 _ph = PasswordHasher(time_cost=2, memory_cost=65536, parallelism=1)
 # Constant-time dummy used when the account does not exist (avoids user enumeration).
-_DUMMY_HASH = _ph.hash("jeerag-timing-equaliser")
+_DUMMY_HASH = _ph.hash("jeeguru-timing-equaliser")
 
 
 @dataclass(frozen=True)
@@ -236,7 +244,7 @@ def _create_or_recover_user(email: str, password: str):
     - the create answer can be lost in transit while the user IS
       created (a retry then hears "already registered");
     - an earlier attempt by the same student may have died halfway,
-      leaving an Auth user with no jeerag account row.
+      leaving an Auth user with no jeeguru account row.
 
     Both are resolved by signing in with the very password the student
     just chose: success proves the Auth user is this student's own
@@ -321,7 +329,7 @@ def signup(req: Request):
             row = _insert_account(con, email, auth_user_id)
         except Exception:
             if created_fresh:
-                # Never leave an Auth user with no jeerag account behind.
+                # Never leave an Auth user with no jeeguru account behind.
                 supabase_auth.admin_delete_user(auth_user_id)
             raise
         return _new_session(con, row)
@@ -555,7 +563,7 @@ def change_password(req: Request):
         except supabase_auth.SupabaseAuthUnavailable:
             return _response(503, {
                 "message": "Accounts are unavailable right now. Try again shortly."})
-        sid = req.cookies.get(SESSION_COOKIE)
+        sid = _session_id(req.cookies)
         con.execute("DELETE FROM sessions WHERE account_id = %s AND id <> %s",
                     (account["id"], sid))
     return _response(200, {"ok": True, "message": "Password changed."})
@@ -563,7 +571,7 @@ def change_password(req: Request):
 
 def current_account(con, cookies: Mapping[str, str]) -> Optional[dict[str, Any]]:
     """Return account dict for a live session cookie (touching last_seen_at)."""
-    sid = cookies.get(SESSION_COOKIE)
+    sid = _session_id(cookies)
     if not sid:
         return None
     return con.execute(
@@ -585,7 +593,7 @@ def session(req: Request):
 
 def logout(req: Request):
     """POST /api/auth/logout — returns (status, headers, body)."""
-    sid = req.cookies.get(SESSION_COOKIE)
+    sid = _session_id(req.cookies)
     if sid:
         with cloud_store.connect() as con:
             con.execute("DELETE FROM sessions WHERE id = %s", (sid,))

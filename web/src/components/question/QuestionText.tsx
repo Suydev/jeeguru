@@ -15,8 +15,8 @@ const NO_PASSAGES: Passage[] = []
 const NO_OPENED_KEYS = new Set<string>()
 const ignoreCitation = (_: Citation): void => {}
 
-/** Bank figures are published on the jeerag data site as img/<id>.webp. */
-const BANK_FIGURE_BASE = 'https://suydev.github.io/jeerag/'
+/** Bank figures are published on the jeeguru data site as img/<id>.webp. */
+const BANK_FIGURE_BASE = 'https://suydev.github.io/jeeguru/'
 
 /**
  * Stripping table tags leaves each cell on a line indented by the source

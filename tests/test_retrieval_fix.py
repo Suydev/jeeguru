@@ -15,7 +15,7 @@ Run: PYTHONPATH=. python3 tests/test_retrieval_fix.py
 import unittest
 from unittest.mock import patch
 
-from jeerag import advanced_retrieve as rag, retrieve
+from jeeguru import advanced_retrieve as rag, retrieve
 
 CFG = {"llm_base_url": "", "crag_enabled": False}
 

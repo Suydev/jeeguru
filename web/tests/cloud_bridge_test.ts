@@ -73,7 +73,7 @@ function seedChat(id: string, updatedAt: number): void {
 }
 
 function seedWatermark(mark: Record<string, number>): void {
-  mem.setItem('jeerag:cloud-push:v1', JSON.stringify(mark))
+  mem.setItem('jeeguru:cloud-push:v1', JSON.stringify(mark))
 }
 
 /** Fake server: pulls answer from the given tombstones; every PUT is recorded. */

@@ -1,4 +1,4 @@
-"""Offline tests for jeerag.pyq_sources — registry + answer-key parser.
+"""Offline tests for jeeguru.pyq_sources — registry + answer-key parser.
 
 No network, no PyMuPDF: covers everything that must hold everywhere. The
 live fetch path is exercised manually with --list --check / --fetch (and was
@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from jeerag import pyq_sources  # noqa: E402
+from jeeguru import pyq_sources  # noqa: E402
 
 
 def main():

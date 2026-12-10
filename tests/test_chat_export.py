@@ -12,7 +12,7 @@ Pins:
 import json
 import unittest
 
-from jeerag import chat_export
+from jeeguru import chat_export
 
 
 def _chat(cid="chat1", account="acc_A", created="2026-12-06T10:00:00+00:00",

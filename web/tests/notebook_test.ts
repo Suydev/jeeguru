@@ -52,7 +52,7 @@ const q = (qid: string, chapter = 'Electrostatics', subject = 'Physics'): Notebo
 check('signed-out scope is the default', () => {
   configureAccountNotebook(null)
   assert.equal(notebookAccountScope(), 'signed-out')
-  assert.equal(notebookStorageKey(), 'jeerag:notebook:v1:signed-out')
+  assert.equal(notebookStorageKey(), 'jeeguru:notebook:v1:signed-out')
   clearNotebook()
   assert.equal(notebookCount(), 0)
 })
@@ -80,14 +80,14 @@ check('saving never duplicates a sourceKey', () => {
 
 check('items persist in the envelope and reload', () => {
   toggleBookmark(q('q9'))
-  const raw = localStorage.getItem('jeerag:notebook:v1:signed-out')
+  const raw = localStorage.getItem('jeeguru:notebook:v1:signed-out')
   assert.ok(raw && raw.includes('"version":1') && raw.includes('question:q9'))
   assert.equal(listNotebookItems()[0]?.qid, 'q9')
 })
 
 check('accounts are isolated by scope', () => {
   configureAccountNotebook('account-a')
-  assert.equal(notebookStorageKey(), 'jeerag:notebook:v1:account-a')
+  assert.equal(notebookStorageKey(), 'jeeguru:notebook:v1:account-a')
   assert.equal(notebookCount(), 0) // signed-out items do not leak in
   toggleBookmark(q('qa'))
   configureAccountNotebook('account-b')
@@ -160,7 +160,7 @@ check('another tab emptying the notebook is honoured — no resurrection from me
 
 check('storage events for other keys and scopes are ignored', () => {
   toggleBookmark(q('xt2'))
-  handleNotebookStorageEvent({ key: 'jeerag:notebook:v1:someone-else' })
+  handleNotebookStorageEvent({ key: 'jeeguru:notebook:v1:someone-else' })
   handleNotebookStorageEvent({ key: 'unrelated:key' })
   assert.equal(isBookmarked('question:xt2'), true)
   clearNotebook()

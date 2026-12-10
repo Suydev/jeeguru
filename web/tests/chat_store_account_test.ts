@@ -8,10 +8,10 @@
  * Bug 2: the chat store was the one local store that was NOT scoped by
  * account — notebook, pinned chats, the deck registry, drill state, daily
  * challenge, missed cards and concept cards all key their storage by
- * account, but chats lived under the global `jeerag:chats:v2`. Two accounts
+ * account, but chats lived under the global `jeeguru:chats:v2`. Two accounts
  * signing in on one device shared one index, so the second account
  * inherited the first's chats locally and the sign-in import uploaded them
- * into its cloud. Chats must live under `jeerag:chats:v2:<accountId>`,
+ * into its cloud. Chats must live under `jeeguru:chats:v2:<accountId>`,
  * with the bare legacy keys as the signed-out scratch scope.
  *
  * Bug 1: the list was a mount-time snapshot — a sign-in sync landing after
@@ -110,8 +110,8 @@ await test('signed-out writes land under the bare legacy keys', () => {
   reset()
   seedChat('chat-scratch')
   assert.equal(chatAccountScope(), null)
-  assert.equal(chatIndexKey(), 'jeerag:chats:v2')
-  assert.equal(mem.getItem('jeerag:chats:v2')?.includes('chat-scratch'), true)
+  assert.equal(chatIndexKey(), 'jeeguru:chats:v2')
+  assert.equal(mem.getItem('jeeguru:chats:v2')?.includes('chat-scratch'), true)
   assert.equal(listChats().length, 1)
 })
 
@@ -120,9 +120,9 @@ await test('signing in adopts the scratch chats into the account scope', () => {
   seedChat('chat-scratch')
   configureAccountChats('acc-a')
   assert.equal(chatAccountScope(), 'acc-a')
-  assert.equal(chatIndexKey(), 'jeerag:chats:v2:acc-a')
-  assert.equal(mem.getItem('jeerag:chats:v2'), null, 'scratch index must be empty after adoption')
-  assert.equal(mem.getItem('jeerag:chat:v2:acc-a:chat-scratch')?.includes('Torque'), true)
+  assert.equal(chatIndexKey(), 'jeeguru:chats:v2:acc-a')
+  assert.equal(mem.getItem('jeeguru:chats:v2'), null, 'scratch index must be empty after adoption')
+  assert.equal(mem.getItem('jeeguru:chat:v2:acc-a:chat-scratch')?.includes('Torque'), true)
   assert.deepEqual(listChats().map((c) => c.id), ['chat-scratch'])
   assert.notEqual(readChat('chat-scratch'), null)
 })
@@ -165,13 +165,13 @@ await test('a chat already in the account scope is not duplicated by adoption', 
   configureAccountChats(null)
   // A stale duplicate under the scratch keys (same id, same chat).
   mem.setItem(
-    'jeerag:chats:v2',
+    'jeeguru:chats:v2',
     JSON.stringify([{ id: 'chat-a', title: 'What is torque?', createdAt: T0, updatedAt: T0 + 1000, exchangeCount: 1, settingsLabel: '' }]),
   )
-  mem.setItem('jeerag:chat:v2:chat-a', JSON.stringify({ id: 'chat-a', exchanges: [exchange()] }))
+  mem.setItem('jeeguru:chat:v2:chat-a', JSON.stringify({ id: 'chat-a', exchanges: [exchange()] }))
   configureAccountChats('acc-a')
   assert.deepEqual(listChats().map((c) => c.id), ['chat-a'], 'no duplicate row')
-  assert.equal(mem.getItem('jeerag:chats:v2'), null, 'scratch index drained')
+  assert.equal(mem.getItem('jeeguru:chats:v2'), null, 'scratch index drained')
 })
 
 await test('subscribers are notified on write, delete, clear and scope change', () => {

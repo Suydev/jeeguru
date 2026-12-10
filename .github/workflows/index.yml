@@ -7,16 +7,16 @@ on:
       - 'pyq-bank/**'
       - 'notes/**'
       - 'data/diagrams/**'
-      - 'jeerag/pyq_bank.py'
-      - 'jeerag/index.py'
-      - 'jeerag/retrieve.py'
-      - 'jeerag/mcp_server.py'
-      - 'jeerag/webapp.py'
-      - 'jeerag/config.py'
-      - 'jeerag/browser_export.py'
-      - 'jeerag/derived_unique.json'
-      - 'jeerag/concept_sheet.py'
-      - 'jeerag/pyq_drill.py'
+      - 'jeeguru/pyq_bank.py'
+      - 'jeeguru/index.py'
+      - 'jeeguru/retrieve.py'
+      - 'jeeguru/mcp_server.py'
+      - 'jeeguru/webapp.py'
+      - 'jeeguru/config.py'
+      - 'jeeguru/browser_export.py'
+      - 'jeeguru/derived_unique.json'
+      - 'jeeguru/concept_sheet.py'
+      - 'jeeguru/pyq_drill.py'
       - 'scripts/publish_browser_data.py'
       - '.github/workflows/index.yml'
   workflow_dispatch:
@@ -57,17 +57,17 @@ jobs:
 
       - name: Purge legacy OCR PYQ rows (superseded by pyq-bank)
         run: |
-          python -m jeerag.index --purge-pyq
+          python -m jeeguru.index --purge-pyq
 
       - name: Build notes index (resumable; skips already-indexed pages)
         run: |
-          python -m jeerag.index --notes-dir notes
+          python -m jeeguru.index --notes-dir notes
 
       - name: Build PYQ question bank (questions + questions_fts)
         env:
-          JEERAG_NOTES_DIR: ${{ github.workspace }}/papers/jee-main
+          JEEGURU_NOTES_DIR: ${{ github.workspace }}/papers/jee-main
         run: |
-          python -m jeerag.pyq_bank --bank-dir pyq-bank
+          python -m jeeguru.pyq_bank --bank-dir pyq-bank
 
       - name: Regenerate extra_chapters sidecar from the rebuilt bank
         run: |
@@ -75,9 +75,9 @@ jobs:
 
       - name: Export browser-data payload (browser-first Slice 1)
         env:
-          JEERAG_SOURCE_COMMIT: ${{ github.sha }}
+          JEEGURU_SOURCE_COMMIT: ${{ github.sha }}
         run: |
-          python -m jeerag.browser_export --db data/index.db --out browser-payload
+          python -m jeeguru.browser_export --db data/index.db --out browser-payload
 
       - name: Verify browser-data payload against its manifest
         run: |
@@ -91,7 +91,7 @@ jobs:
           for path in glob.glob('pyq-bank/papers/*.json') + glob.glob('pyq-bank/gapfill/*.json'):
               for q in json.load(open(path)):
                   bank.add(q['id'])
-          side = json.load(open('jeerag/derived_unique.json'))
+          side = json.load(open('jeeguru/derived_unique.json'))
           labelled = {k for k in side if k != '_meta'}
           print(f"derived_unique: {len(labelled)} labelled; "
                 f"orphans (labelled, not in bank): {len(labelled - bank)}")
@@ -101,11 +101,11 @@ jobs:
 
       - name: Show index stats
         env:
-          JEERAG_NOTES_DIR: ${{ github.workspace }}/papers/jee-main
+          JEEGURU_NOTES_DIR: ${{ github.workspace }}/papers/jee-main
         run: |
           python -c "
           import sys; sys.path.insert(0, '.')
-          from jeerag import retrieve
+          from jeeguru import retrieve
           print(retrieve.stats())
           "
 
@@ -173,7 +173,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/index.db data/diagrams/ papers/ jeerag/extra_chapters.json
+          git add data/index.db data/diagrams/ papers/ jeeguru/extra_chapters.json
           git commit -m "Build index (notes + PYQ bank) (${{ github.sha }})" || echo "nothing to commit"
           pushed=0
           for attempt in 1 2 3; do
@@ -206,7 +206,7 @@ jobs:
           python - <<'PY'
           import hashlib, json, os, sys, time, urllib.request
 
-          BASE = "https://suydev.github.io/jeerag/"
+          BASE = "https://suydev.github.io/jeeguru/"
           GEN = os.environ["EXPECTED_GEN"]
           BUST = "v=" + os.environ.get("GITHUB_RUN_ID", "x")
           expected = json.load(open("browser-payload/idx/manifest.json"))

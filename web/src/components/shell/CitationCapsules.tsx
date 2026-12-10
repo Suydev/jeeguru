@@ -7,7 +7,7 @@ import type { Citation } from '@/lib/answerPipeline'
 import { useDiagramViewer, type DiagramSlide } from '@/lib/diagramViewer'
 import { cn } from '@/lib/utils'
 import { GlassLayer } from '@/components/liquid-glass/glass-layer'
-import { JG_BLUR, JG_OPTICS_PILL, JG_TINT } from '@/components/liquid-glass-jeerag/preset'
+import { JG_BLUR, JG_OPTICS_PILL, JG_TINT } from '@/components/liquid-glass-jeeguru/preset'
 
 /**
  * The answer's sources as one row of small glass capsules — the list

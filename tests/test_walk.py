@@ -24,7 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from jeerag import llm, walk  # noqa: E402
+from jeeguru import llm, walk  # noqa: E402
 
 FENCE = '`' * 3
 PASSAGES = [
@@ -353,7 +353,7 @@ class GenerateWalkByoTests(unittest.TestCase):
     no server lane, and its failures name the real provider problem."""
 
     def setUp(self):
-        from jeerag.llm import byo
+        from jeeguru.llm import byo
         self._byo = byo
         self._manager = byo.manager
         self._configured = llm.configured
@@ -427,7 +427,7 @@ class GenerateWalkByoTests(unittest.TestCase):
         self.assertNotIn('attemptEcho', w1['opening'])
 
     def test_byo_failure_names_real_provider_error(self):
-        from jeerag.llm.base import LLMProviderError
+        from jeeguru.llm.base import LLMProviderError
         self._forbid_lane()
         mgr = _FakeManager(exc=LLMProviderError('HTTP 429: too many requests'))
         self._byo.manager = lambda byo_cfg, base_cfg=None: mgr
@@ -460,7 +460,7 @@ class RouteStatusContractTests(unittest.TestCase):
 
     def _route_source(self):
         for name in ('server.py', 'webapp.py'):
-            path = ROOT / 'jeerag' / name
+            path = ROOT / 'jeeguru' / name
             if path.exists() and 'solution-walk' in path.read_text():
                 return path.read_text()
         self.fail('solution-walk route not found')

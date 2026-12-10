@@ -1,5 +1,5 @@
 /**
- * The figure spec — the one "order slip" every jeerag surface uses.
+ * The figure spec — the one "order slip" every jeeguru surface uses.
  *
  * The model never draws. It writes a small spec (a SMILES string, a
  * parts list, a few numbers); the renderers in this folder turn the

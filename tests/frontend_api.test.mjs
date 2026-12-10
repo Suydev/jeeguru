@@ -1,7 +1,7 @@
 // Dependency-free frontend transport tests: node --test tests/frontend_api.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { sseChat } from '../jeerag/static/js/api.js';
+import { sseChat } from '../jeeguru/static/js/api.js';
 
 function streamResponse(text, size = 7) {
   const bytes = new TextEncoder().encode(text);

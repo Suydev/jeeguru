@@ -18,8 +18,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from jeerag.llm.base import LLMProviderError  # noqa: E402
-from jeerag.llm.manager import LLMManager, LLMManagerError  # noqa: E402
+from jeeguru.llm.base import LLMProviderError  # noqa: E402
+from jeeguru.llm.manager import LLMManager, LLMManagerError  # noqa: E402
 
 
 class FakeProvider:

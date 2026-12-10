@@ -10,8 +10,8 @@ import socket
 import unittest
 from unittest import mock
 
-from jeerag.llm import byo
-from jeerag.llm.base import LLMProviderError
+from jeeguru.llm import byo
+from jeeguru.llm.base import LLMProviderError
 
 KEYVAL = "sk-browser-fixture-123"
 
@@ -214,7 +214,7 @@ class BYOUrlSafetyTests(BYOBase):
     def test_private_opt_in_allows_local_provider(self):
         # A single-owner local install may point BYO at its own machine
         # (Ollama): the opt-in is explicit and off by default.
-        with mock.patch.dict(os.environ, {"JEERAG_BYO_ALLOW_PRIVATE": "1"}):
+        with mock.patch.dict(os.environ, {"JEEGURU_BYO_ALLOW_PRIVATE": "1"}):
             cfg = byo.parse({"baseUrl": "http://127.0.0.1:11434/v1",
                              "apiKey": KEYVAL, "format": "openai-chat",
                              "model": "llama3"})

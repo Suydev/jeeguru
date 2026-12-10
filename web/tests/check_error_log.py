@@ -16,7 +16,7 @@ Then it opens Settings → Model → Error log and asserts all of them
 are listed, a row expands to its full detail, the window scrolls, the
 server copy received the lean app-error shape (surface 'other'), and
 nothing overflows sideways at phone width. Screenshots land in
-$ERRORLOG_SHOTS (default ~/workspace/jeerag-errorlog2/shots).
+$ERRORLOG_SHOTS (default ~/workspace/jeeguru-errorlog2/shots).
 """
 from __future__ import annotations
 
@@ -33,9 +33,9 @@ from playwright.sync_api import sync_playwright
 WEB = Path(__file__).resolve().parent.parent
 PORT = int(os.environ.get("ERRORLOG_PORT", "4197"))
 BASE = f"http://127.0.0.1:{PORT}"
-STORE_KEY = "jeerag:model-errors:v1"
+STORE_KEY = "jeeguru:model-errors:v1"
 SHOTS = Path(os.environ.get(
-    "ERRORLOG_SHOTS", Path.home() / "workspace/jeerag-errorlog2/shots"))
+    "ERRORLOG_SHOTS", Path.home() / "workspace/jeeguru-errorlog2/shots"))
 RESULTS: list[tuple[str, bool, str]] = []
 
 

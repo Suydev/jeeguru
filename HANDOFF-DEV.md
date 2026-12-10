@@ -1,6 +1,6 @@
 # HANDOFF-DEV — brief for the next (frontier) model
 
-**Mission:** take jeerag from "working phone-side RAG" to a polished,
+**Mission:** take jeeguru from "working phone-side RAG" to a polished,
 published, multimodal study system. You have full creative latitude within
 the constraints below. Read order: this file → `PROMPT.md` (your master
 prompt) → `docs/TOOLS.md` → `docs/ARCHITECTURE.md` → `docs/IDEAS.md` →
@@ -23,7 +23,7 @@ prompt) → `docs/TOOLS.md` → `docs/ARCHITECTURE.md` → `docs/IDEAS.md` →
 
 ## You will run in Termux (bionic) — NOT this PRoot distro
 
-The repo currently lives at `/root/jeerag` inside a PRoot glibc distro
+The repo currently lives at `/root/jeeguru` inside a PRoot glibc distro
 (Termux app data at `/data/data/com.termux/...`). Notes are on shared
 storage: `/storage/emulated/0/JEE/Ambarish notes` ≡ Termux
 `~/storage/shared/JEE/Ambarish notes` (run `termux-setup-storage` once).
@@ -32,13 +32,13 @@ storage: `/storage/emulated/0/JEE/Ambarish notes` ≡ Termux
 A. **Copy repo+data** (fast, preserves everything):
 ```bash
 # from Termux (adjust rootfs path: proot-distro list / ~/rootfs/<distro>)
-cp -r ~/rootfs/root/jeerag ~/jeerag
-cp -r ~/rootfs/root/jeerag/data ~/jeerag/data   # ~300MB
+cp -r ~/rootfs/root/jeeguru ~/jeeguru
+cp -r ~/rootfs/root/jeeguru/data ~/jeeguru/data   # ~300MB
 ```
 Then rewrite the 2,458 absolute paths baked into the DB:
 ```sql
-UPDATE diagrams SET path = REPLACE(path, '/root/jeerag/', '/data/data/com.termux/files/home/jeerag/');
-UPDATE files    SET path = REPLACE(path, '/root/jeerag/', '/data/data/com.termux/files/home/jeerag/');
+UPDATE diagrams SET path = REPLACE(path, '/root/jeeguru/', '/data/data/com.termux/files/home/jeeguru/');
+UPDATE files    SET path = REPLACE(path, '/root/jeeguru/', '/data/data/com.termux/files/home/jeeguru/');
 ```
 (files.path points at PDFs on shared storage and usually stays valid.)
 Better long-term: patch `index.py`/`retrieve.py` to store **data-relative**
@@ -70,17 +70,17 @@ Never pip-install numpy/pillow over pkg builds.
 
 ## The creative core (your chance to shine — ranked, from docs/IDEAS.md)
 
-1. **Vision diagram captions** (`jeerag.caption`): resumable batch, `caption`
+1. **Vision diagram captions** (`jeeguru.caption`): resumable batch, `caption`
    column, FTS-indexed captions → text queries can finally FIND diagrams.
    Biggest quality leap.
 2. **On-demand vision re-OCR** of hot pages (`pages.latex` column) —
    fixes garbled formulas exactly where the student actually studies.
-3. **MCP resources** (`jeerag://notes/{file}/p{page}`) so agents natively
+3. **MCP resources** (`jeeguru://notes/{file}/p{page}`) so agents natively
    SEE note pages + images.
 4. **PYQ linkage**: index `JEE Adv Papers` + `JEE Main Shift Papers` (clean
    text layers!) in the same DB with `kind='pyq'`; answers cite notes AND
    past papers.
-5. **Formula sheets**: `jeerag.formulas "friction"` → LaTeX revision PDF via
+5. **Formula sheets**: `jeeguru.formulas "friction"` → LaTeX revision PDF via
    fitz (no new deps).
 6. **Original-page viewer** `/pdfpage/...` (120dpi, LRU cache, bounded disk).
 7. PWA-ify the UI; then GitHub: pyproject, console_scripts, LICENSE+NOTICE
@@ -105,6 +105,6 @@ Never pip-install numpy/pillow over pkg builds.
 `git log` shows a clean history; README quickstart works from a fresh Termux
 clone on this phone; ask a question in the UI → streamed answer with correct
 LaTeX, cited (file, p.N), and the right diagram shown; an MCP agent can
-search + fetch images unattended; `jeerag.caption` has run corpus-wide and
+search + fetch images unattended; `jeeguru.caption` has run corpus-wide and
 diagram search works from plain text; repo pushed to GitHub with LICENSE/
 NOTICE and the demo corpus.

@@ -329,7 +329,7 @@ export function parseWalk(payload: unknown, fallbackQuestion: string): Interacti
   return walk
 }
 
-/** The server's generic generation-failure wordings (jeerag/walk.py via
+/** The server's generic generation-failure wordings (jeeguru/walk.py via
  *  the route's 502) plus this module's own parse failures. From the
  *  student's seat all of them mean the same thing — the teacher could
  *  not produce the walk this time — so they surface as the one polite
@@ -345,7 +345,7 @@ function politeWalkFailure(message: string): string {
   return GENERIC_WALK_FAILURES.has(message) ? TEACHER_UNAVAILABLE : message
 }
 
-/** Backstop mirror of the server's guarantee (jeerag/walk.py): a walk
+/** Backstop mirror of the server's guarantee (jeeguru/walk.py): a walk
  *  that reaches the student always carries enough your-turn choice
  *  questions (at least ⌈steps÷3⌉, never fewer than 2, one inside the
  *  first three steps) and a reading section that writes the givens and

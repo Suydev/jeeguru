@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 const {
   CHATS_KEY, MAX_CHATS, MAX_ARCHIVE_BYTES,
   chatTitle, exchangeCount, loadChats, archiveChat, removeChat, trimChats,
-} = await import('../jeerag/static/js/history.js');
+} = await import('../jeeguru/static/js/history.js');
 
 function fakeStorage() {
   const m = new Map();

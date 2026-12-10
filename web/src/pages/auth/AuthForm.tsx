@@ -7,7 +7,7 @@ import { Label } from '@/components/ui/label'
 import type { AuthResult } from '@/lib/auth'
 import { pageMotionAllowed } from '@/lib/themeSweep'
 
-/** The sweep's colours, back of the wake to its front: jeerag's own
+/** The sweep's colours, back of the wake to its front: jeeguru's own
  *  indigo family (the kit's demo palette is not ours). */
 const SWEEP_COLORS = ['#141c33', '#2f4bb3', '#7d92e8', '#dfe6ff'] as const
 

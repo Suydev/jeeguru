@@ -1,7 +1,7 @@
-"""Route-level smoke test for jeerag.webapp — runs anywhere, no notes data.
+"""Route-level smoke test for jeeguru.webapp — runs anywhere, no notes data.
 
 Builds the one-file synthetic index (from test_synthetic), starts the real
-webapp subprocess pointed at it via JEERAG_DATA_DIR, and exercises every
+webapp subprocess pointed at it via JEEGURU_DATA_DIR, and exercises every
 route: health, stats, formulas, recent, page, providers, config, answer,
 cards (add/grade/delete), the SSE chat stream, and static serving::
 
@@ -49,11 +49,11 @@ def main():
     with tempfile.TemporaryDirectory() as td:
         data_dir = Path(td)
         make_index(data_dir)
-        env = dict(os.environ, JEERAG_DATA_DIR=str(data_dir),
-                   JEERAG_CONFIG=str(data_dir / "config.json"),
-                   JEERAG_PORT=str(PORT))
+        env = dict(os.environ, JEEGURU_DATA_DIR=str(data_dir),
+                   JEEGURU_CONFIG=str(data_dir / "config.json"),
+                   JEEGURU_PORT=str(PORT))
         p = subprocess.Popen(
-            [sys.executable, "-m", "jeerag.webapp"], cwd=str(ROOT), env=env,
+            [sys.executable, "-m", "jeeguru.webapp"], cwd=str(ROOT), env=env,
             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         try:
             # wait for the server to bind
@@ -68,7 +68,7 @@ def main():
 
             # --- health ---
             code, h = req("GET", "/api/health")
-            assert code == 200 and h["ok"] and h["service"] == "jeerag-web", h
+            assert code == 200 and h["ok"] and h["service"] == "jeeguru-web", h
             assert h["index"]["files"] == 4 and h["index_ok"], h
             assert h["llm"]["configured"] is False, h
             assert "uptime_s" in h, h

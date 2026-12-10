@@ -2,7 +2,7 @@
 """CLI demo of the retrieval core: python ask.py "question" """
 import sys
 
-from jeerag import retrieve
+from jeeguru import retrieve
 
 
 def main():

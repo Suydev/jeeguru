@@ -12,7 +12,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from jeerag import pyq_drill
+from jeeguru import pyq_drill
 
 
 def _record(qid, number):
@@ -47,7 +47,7 @@ class MixedDrillTests(unittest.TestCase):
             "numbered": _record("numbered", 7),
         }
         (self.root / "papers" / "tiny.json").write_text(json.dumps(records))
-        from jeerag import pyq_bank
+        from jeeguru import pyq_bank
         self.db = self.root / "index.db"
         pyq_bank.ingest(self.root, self.db)
 
@@ -100,7 +100,7 @@ class DuplicateChapterIdTests(unittest.TestCase):
                                    else "tie-chapter")
             records[qid] = record
         (self.root / "papers" / "tiny.json").write_text(json.dumps(records))
-        from jeerag import pyq_bank
+        from jeeguru import pyq_bank
         self.db = self.root / "index.db"
         pyq_bank.ingest(self.root, self.db)
 

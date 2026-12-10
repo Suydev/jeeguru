@@ -24,7 +24,7 @@ def check_misc(page, vp):
         page.get_by_role('button', name='Actions').click()
         page.get_by_role('option', name='Switch to light theme').click()
     page.wait_for_timeout(500)
-    stored = page.evaluate('() => localStorage.getItem("jeerag:theme:v1")')
+    stored = page.evaluate('() => localStorage.getItem("jeeguru:theme:v1")')
     meta = page.evaluate('() => document.querySelector("meta[name=theme-color]").content')
     page.reload(wait_until='networkidle')
     page.wait_for_timeout(500)

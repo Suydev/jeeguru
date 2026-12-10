@@ -8,25 +8,25 @@ PostgreSQL 16.15 instance that also serves the jail gate.
 
 ## Procedure (all steps actually executed)
 
-1. **Source database** `jeerag_t8_dev` (local Postgres), built earlier by
-   `scripts/rebuild_jeerag_cloud_db.py` from `migrations/`.
+1. **Source database** `jeeguru_t8_dev` (local Postgres), built earlier by
+   `scripts/rebuild_jeeguru_cloud_db.py` from `migrations/`.
 2. **Seeded a real user through the shipped handlers** (`auth.py`,
    `sync.py`, `runs.py` — no hand-written SQL): account `DrillUser`
    (id `acc_EezMcmKKnTWTtSSdUrS_v0p3AjqefnRw`), one chat
    ("Rotational mechanics doubt"), one exchange with a full answer
    payload, one generated walk item attached to that exchange, one Doubt
    Deck entry, and one run created → heartbeated → finished.
-3. **Export** with `scripts/export_jeerag_cloud_backup.py`:
-   dump directory `jeerag-cloud-20261206T185928Z`,
+3. **Export** with `scripts/export_jeeguru_cloud_backup.py`:
+   dump directory `jeeguru-cloud-20261206T185928Z`,
    `dump.sql` sha256
    `1c83b13a589d1ae7965462fc6172c9ac5374f40efd7f4be24724c6f8d909b9a3`.
    Row counts at dump time: accounts 8 · settings 0 · chats 5 ·
    exchanges 1 · generated_items 1 · deck_entries 2 · runs 3.
    (Sessions and login_attempts are deliberately excluded — see the
    export script header.)
-4. **Fresh scratch database** `jeerag_t8_restore` created empty, then
+4. **Fresh scratch database** `jeeguru_t8_restore` created empty, then
    rebuilt with the one command:
-   `scripts/rebuild_jeerag_cloud_db.py` → all three migrations APPLIED,
+   `scripts/rebuild_jeeguru_cloud_db.py` → all three migrations APPLIED,
    10 public tables.
 5. **Loaded the dump** (`psql -f dump.sql`, ON_ERROR_STOP) — clean.
 6. **Pointed the shipped handlers at the scratch database** and asserted:

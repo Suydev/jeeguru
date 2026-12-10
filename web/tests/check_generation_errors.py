@@ -38,9 +38,9 @@ from playwright.sync_api import sync_playwright
 
 WEB = Path(__file__).resolve().parent.parent
 API_PORT = 8639
-PORT = os.environ.get("JEERAG_GEN_PORT", "4197")
+PORT = os.environ.get("JEEGURU_GEN_PORT", "4197")
 BASE = f"http://127.0.0.1:{PORT}"
-SHOTS = Path(os.environ.get("JEERAG_GEN_SHOTS", Path(__file__).resolve().parent / "shots"))
+SHOTS = Path(os.environ.get("JEEGURU_GEN_SHOTS", Path(__file__).resolve().parent / "shots"))
 POLITE = "Teacher unavailable right now"
 RESULTS: list[tuple[str, bool, str]] = []
 
@@ -357,7 +357,7 @@ def drive_to_block_after_reload(page) -> None:
 def run() -> None:
     stub = ThreadingHTTPServer(("127.0.0.1", API_PORT), StubHandler)
     threading.Thread(target=stub.serve_forever, daemon=True).start()
-    env = dict(os.environ, JEERAG_API_TARGET=f"http://127.0.0.1:{API_PORT}")
+    env = dict(os.environ, JEEGURU_API_TARGET=f"http://127.0.0.1:{API_PORT}")
     proc = subprocess.Popen(
         [str(WEB / "node_modules/.bin/vite"), "preview", "--host", "127.0.0.1",
          "--port", PORT, "--strictPort"],

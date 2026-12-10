@@ -11,13 +11,13 @@ import { useSyncExternalStore } from 'react'
  * scope, an in-memory fallback when storage is unavailable — the
  * `configureAccountNotebook` pattern, mirrored on purpose.
  *
- *   jeerag:missed-concepts:v1:<accountId>   one envelope per account
- *   jeerag:missed-concepts:v1:signed-out    the signed-out scratch one
+ *   jeeguru:missed-concepts:v1:<accountId>   one envelope per account
+ *   jeeguru:missed-concepts:v1:signed-out    the signed-out scratch one
  *
  * Device-local only: no cloud sync (the Notebook cloud-sync decision
  * governs this too — PHASE3-SPEC §8).
  */
-export const MISSED_CARD_STATES_KEY_PREFIX = 'jeerag:missed-concepts:v1:'
+export const MISSED_CARD_STATES_KEY_PREFIX = 'jeeguru:missed-concepts:v1:'
 export const MISSED_CARD_STATES_SIGNED_OUT_SCOPE = 'signed-out'
 export const MISSED_CARD_STATES_VERSION = 1 as const
 

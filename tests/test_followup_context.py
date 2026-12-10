@@ -14,7 +14,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from jeerag import retrieve, webapp
+from jeeguru import retrieve, webapp
 
 VDW_Q = ("Derive the work done in a reversible process for a van der Waals "
          "gas: w = - integral of P_ext dV, with P_ext = P_gas = "

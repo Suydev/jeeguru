@@ -329,7 +329,7 @@ function ZoomStage({
         {/* The zoom cluster is one body of kit glass (GlassButtonGroup):
             the items are plain, the group swells/presses as one. Items
             carry an inline 44px floor — the kit's lg item is 40px and
-            jeerag's target rule is ≥44px. */}
+            jeeguru's target rule is ≥44px. */}
         <GlassButtonGroup aria-label="Zoom" size="lg" material="clear" tint={0.5}>
           <GlassButtonGroupItem
             aria-label="Zoom out"

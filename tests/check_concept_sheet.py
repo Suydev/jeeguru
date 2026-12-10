@@ -27,7 +27,7 @@ def _free_port() -> int:
 
 
 # OS-assigned port: parallel workstream gates must not collide on a fixed one.
-PORT = int(os.environ.get("JEERAG_TEST_PORT") or _free_port())
+PORT = int(os.environ.get("JEEGURU_TEST_PORT") or _free_port())
 BASE = f"http://127.0.0.1:{PORT}"
 
 
@@ -83,7 +83,7 @@ def assert_sheet(sheet: dict) -> None:
     source_url = str(first.get("url", ""))
     if not source_url.startswith("/pdfpage/") or not source_url.endswith(f"/{first['page']}.png"):
         fail("source link does not use the real page-image route")
-    from jeerag import retrieve
+    from jeeguru import retrieve
     con = retrieve.connect()
     try:
         for src in sheet["sources"]:
@@ -104,9 +104,9 @@ def assert_sheet(sheet: dict) -> None:
 
 
 def main() -> int:
-    env = dict(os.environ, PYTHONPATH=str(ROOT), JEERAG_CONFIG=str(ROOT / ".x-nollm.json"))
-    code = "from http.server import ThreadingHTTPServer; from jeerag.webapp import Handler; ThreadingHTTPServer(('127.0.0.1', int(__import__('os').environ['JEERAG_TEST_PORT'])), Handler).serve_forever()"
-    env["JEERAG_TEST_PORT"] = str(PORT)
+    env = dict(os.environ, PYTHONPATH=str(ROOT), JEEGURU_CONFIG=str(ROOT / ".x-nollm.json"))
+    code = "from http.server import ThreadingHTTPServer; from jeeguru.webapp import Handler; ThreadingHTTPServer(('127.0.0.1', int(__import__('os').environ['JEEGURU_TEST_PORT'])), Handler).serve_forever()"
+    env["JEEGURU_TEST_PORT"] = str(PORT)
     proc = subprocess.Popen([sys.executable, "-c", code], cwd=ROOT, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     try:
         wait(proc)

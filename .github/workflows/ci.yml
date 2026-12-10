@@ -33,29 +33,29 @@ jobs:
         run: python -m pip install .
 
       - name: Verify CLI module
-        run: python -m jeerag.cli --help
+        run: python -m jeeguru.cli --help
 
       - name: Verify installed console entry point
         run: |
           python - <<'PY'
           from importlib.metadata import distribution
 
-          dist = distribution("jeerag")
+          dist = distribution("jeeguru")
           matches = [
               entry
               for entry in dist.entry_points
-              if entry.group == "console_scripts" and entry.name == "jeerag"
+              if entry.group == "console_scripts" and entry.name == "jeeguru"
           ]
 
           assert len(matches) == 1, (
-              f"Expected one jeerag console entry point, found {len(matches)}"
+              f"Expected one jeeguru console entry point, found {len(matches)}"
           )
-          assert matches[0].value == "jeerag.cli:main", matches[0].value
-          print(f"jeerag entry point: {matches[0].value}")
+          assert matches[0].value == "jeeguru.cli:main", matches[0].value
+          print(f"jeeguru entry point: {matches[0].value}")
           PY
 
       - name: Check Python syntax
-        run: python -m compileall -q jeerag
+        run: python -m compileall -q jeeguru
 
       - name: Run retrieval smoke test
         run: python tests/test_synthetic.py
@@ -99,7 +99,7 @@ jobs:
         shell: bash
         run: |
           shopt -s nullglob
-          files=(jeerag/static/js/*.js)
+          files=(jeeguru/static/js/*.js)
 
           if ((${#files[@]} == 0)); then
             echo "No legacy JavaScript files found."
@@ -141,6 +141,6 @@ jobs:
 
       # NOTE: web/tests/run_checks.py is a local gate harness, not a CI step.
       # It imports Playwright (never installed here), reads this dev VM's
-      # ~/workspace/jeerag-run/config.json and .venv, and requires a healthy
+      # ~/workspace/jeeguru-run/config.json and .venv, and requires a healthy
       # backend already running on 127.0.0.1:8613 plus a live LLM gateway.
       # It cannot pass on a clean runner, so it stays a local-only check.

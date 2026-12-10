@@ -14,8 +14,8 @@ import unittest
 from collections import Counter
 from pathlib import Path
 
-from jeerag import daily_challenge as dc
-from jeerag import pyq_bank
+from jeeguru import daily_challenge as dc
+from jeeguru import pyq_bank
 
 
 def _record(qid, subject, topic, topic_id):

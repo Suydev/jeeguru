@@ -4,8 +4,8 @@ import json, sys, threading, time, unittest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from jeerag import llm, walk  # noqa: E402
-from jeerag.llm.providers.openai_compat import OpenAICompatibleProvider  # noqa: E402
+from jeeguru import llm, walk  # noqa: E402
+from jeeguru.llm.providers.openai_compat import OpenAICompatibleProvider  # noqa: E402
 
 PASSAGES = [{'file': 'N.pdf', 'page': i, 'text': 'x' * 2000} for i in range(1, 11)]
 _GATE = {'id': 'g', 'type': 'your-turn', 'prompt': 'Pick one?',

@@ -7,9 +7,9 @@ import { createRequire } from 'node:module';
 
 globalThis.window = {};
 const require = createRequire(import.meta.url);
-window.marked = require('../jeerag/static/vendor/marked.min.js');
+window.marked = require('../jeeguru/static/vendor/marked.min.js');
 
-const { mdToHtml, extractMath } = await import('../jeerag/static/js/markdown.js');
+const { mdToHtml, extractMath } = await import('../jeeguru/static/js/markdown.js');
 
 test('bracket delimiters survive marked verbatim', () => {
   const html = mdToHtml(String.raw`Inline \(E = mc^2\) and display \[\int_0^1 x^2 \, dx = \frac{1}{3}\]`);

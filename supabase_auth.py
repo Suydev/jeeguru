@@ -6,7 +6,7 @@ REST API with the project's service-role key, which lives ONLY in the
 environment (SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY, set in Vercel);
 it is never hardcoded, logged or committed. No Supabase user tokens are
 stored server-side: password checks go through the token endpoint and
-the app keeps issuing its own opaque jeerag_session cookie, so every
+the app keeps issuing its own opaque jeeguru_session cookie, so every
 downstream module (sync, runs, chats) is untouched.
 
 Stdlib only (urllib) — the serverless bundle gains no new dependency.

@@ -1,4 +1,4 @@
-"""Provider response reads are capped (jeerag.llm.base.read_capped).
+"""Provider response reads are capped (jeeguru.llm.base.read_capped).
 
 A completion is bounded by the model's own max_tokens and a /models
 listing is a few KB of ids, so a body past the caps can only come from
@@ -18,10 +18,10 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from jeerag.llm.base import (  # noqa: E402
+from jeeguru.llm.base import (  # noqa: E402
     LLMProviderError, MAX_COMPLETION_BODY_BYTES, MAX_ERROR_BODY_BYTES,
     read_capped)
-from jeerag.llm.providers import anthropic, openai_compat, openai_responses  # noqa: E402
+from jeeguru.llm.providers import anthropic, openai_compat, openai_responses  # noqa: E402
 
 BIG = "x" * 5_000_000
 

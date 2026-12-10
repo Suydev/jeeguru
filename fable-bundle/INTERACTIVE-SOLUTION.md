@@ -1,4 +1,4 @@
-# jeerag — Interactive Solution (feature spec)
+# jeeguru — Interactive Solution (feature spec)
 
 Requested by Suyash, 2026-12-05, modelled on Quizrr's QIS (Quizrr Interactive
 Solution) from its QFT papers. Suyash illustrated what he wants with two
@@ -6,7 +6,7 @@ AI-generated mockups (his words: the purplish styling is "AI slop" — the
 ANATOMY is the spec, the look is not):
 
 - `~/workspace/user/media_library/image/Screenshot_2026-12-05-15-10-46-36_96b26121e545231a3c569311a54cda96.jpg`
-  — Interactive Solution open inside jeerag: static friction, step 2 of 4.
+  — Interactive Solution open inside jeeguru: static friction, step 2 of 4.
 - `~/workspace/user/media_library/image/Screenshot_2026-12-05-15-12-35-58_96b26121e545231a3c569311a54cda96.jpg`
   — the same panel applied to a prism/refraction problem with MCQ options.
 
@@ -17,7 +17,7 @@ from the answer view). Instead of the whole solution appearing at once, the
 student walks a board: one step at a time, each step carrying its equation and
 its diagram, with a key-insight callout, evidence links to the student's own
 notes, and a "stuck on a step?" escape that explains more simply and returns to
-the exact same step. This is jeerag's teaching system made interactive — and it
+the exact same step. This is jeeguru's teaching system made interactive — and it
 is the same step/branch/resume engine Studify's whiteboard tutor is planned
 around.
 
@@ -35,7 +35,7 @@ around.
    at the same step.
 3. **Evidence strip.** Chips naming the exact notes the solution is built
    from (file + page, e.g. "11 FRICTION NOTES · p.24") with an "Evidence
-   linked" state — jeerag's differentiator vs Quizrr: every step is traceable
+   linked" state — jeeguru's differentiator vs Quizrr: every step is traceable
    to the student's own pages.
 4. **Question card (rail).** The question stays visible beside the board.
 5. **"Your notes from this lesson" card (rail).** Thumbnail of the source
@@ -51,7 +51,7 @@ around.
 8. **Language toggle.** Hinglish / English for the step text (and, with voice
    on, the narration) — the student's choice, remembered.
 
-## How jeerag produces it (backend/planning notes)
+## How jeeguru produces it (backend/planning notes)
 
 - The LLM generates the solution as a STRUCTURED step list, not prose:
   per step {statement, equation(s), diagram ref (corpus diagram id or page),

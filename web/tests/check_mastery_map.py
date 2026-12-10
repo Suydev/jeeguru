@@ -27,7 +27,7 @@ def main() -> int:
         print("CHECK: FAIL")
         return 1
 
-    from jeerag import pyq_drill, retrieve
+    from jeeguru import pyq_drill, retrieve
 
     meta = pyq_drill.get_meta(retrieve.db_path())
     details = meta.get("chapterDetails") or []

@@ -1,8 +1,8 @@
-# HANDOFF — jeerag (RAG for Ambarish Sir JEE notes)
+# HANDOFF — jeeguru (RAG for Ambarish Sir JEE notes)
 
 **Regenerated:** 2026-11-11 · **Session model:** Qwen3.8-Flash via Qoder CLI
-**Repo:** `/root/jeerag` — git initialized on `master`, **zero commits yet**
-**Data:** `/root/jeerag/data/` — `index.db` (SQLite FTS5) + `diagrams/` (2,458 crops, ~300MB). **Build COMPLETE: 73 files / 2,279 pages.**
+**Repo:** `/root/jeeguru` — git initialized on `master`, **zero commits yet**
+**Data:** `/root/jeeguru/data/` — `index.db` (SQLite FTS5) + `diagrams/` (2,458 crops, ~300MB). **Build COMPLETE: 73 files / 2,279 pages.**
 **Nothing is running right now** (no webapp, no MCP server, no index build).
 
 ## What this is
@@ -20,7 +20,7 @@ endpoint, install/uninstall scripts, AGENTS.md + README with attribution.
   diagrams + `(file, p.N)` citations, and the system prompt says so.
 - Scans are **tiled**: page = grid of 512×512 background tiles + 1–2 real
   content images. Naive extraction = tiles + blank white crops (user
-  complained twice). Final filter in `jeerag/index.py:extract_diagrams`:
+  complained twice). Final filter in `jeeguru/index.py:extract_diagrams`:
   1. skip bboxes outside page rect (±5pt)
   2. skip tiles: ≥60% page width AND ≥45% height, or ≥35% page area
   3. skip <70×55pt
@@ -35,7 +35,7 @@ endpoint, install/uninstall scripts, AGENTS.md + README with attribution.
 
 - Disk ~1.7GB free (99% used) — render in memory only, never full pages to disk.
 - RAM ~1.7GB available — no torch/transformers; BM25-only retrieval by design.
-- System pip is PEP-668 locked → always use `/root/jeerag/.venv/bin/python`.
+- System pip is PEP-668 locked → always use `/root/jeeguru/.venv/bin/python`.
 - tesseract 5.5.3 (eng) on PATH; no poppler; 8 cores; slow network →
   `pip --timeout 20 --retries 3`.
 - **Recurring pitfall:** `pkill -f`/`pgrep -f` patterns match the tool-shell's
@@ -47,12 +47,12 @@ endpoint, install/uninstall scripts, AGENTS.md + README with attribution.
 
 | File | Status |
 |---|---|
-| `jeerag/config.py` | done — defaults < config.json < `JEERAG_*` env |
-| `jeerag/index.py` | done & fully run (was build_index.py); resumable via `done` table; `python -m jeerag.index [substring]` to redo files |
-| `jeerag/retrieve.py` | done & tested (search/page/topics/stats/diagrams_for) |
-| `jeerag/mcp_server.py` | works; import shim for mcp 1.x (`FastMCP`) & 2.x (`MCPServer`); `get_diagram` returns `mcp.types.ImageContent` (raw bytes fail v2 serialization) |
-| `jeerag/webapp.py` | **UNTESTED** — stdlib SSE chat, /api/chat·search·config·stats, /diagrams/* |
-| `jeerag/static/index.html` | untested in browser; CDN KaTeX 0.16.11 + marked 12.0.2 **pinned with sha384 SRI** (hashes computed, not guessed) |
+| `jeeguru/config.py` | done — defaults < config.json < `JEEGURU_*` env |
+| `jeeguru/index.py` | done & fully run (was build_index.py); resumable via `done` table; `python -m jeeguru.index [substring]` to redo files |
+| `jeeguru/retrieve.py` | done & tested (search/page/topics/stats/diagrams_for) |
+| `jeeguru/mcp_server.py` | works; import shim for mcp 1.x (`FastMCP`) & 2.x (`MCPServer`); `get_diagram` returns `mcp.types.ImageContent` (raw bytes fail v2 serialization) |
+| `jeeguru/webapp.py` | **UNTESTED** — stdlib SSE chat, /api/chat·search·config·stats, /diagrams/* |
+| `jeeguru/static/index.html` | untested in browser; CDN KaTeX 0.16.11 + marked 12.0.2 **pinned with sha384 SRI** (hashes computed, not guessed) |
 | `ask.py` | rewritten against package; untested |
 | `install.py` / `uninstall.py` | written; untested (`--no-build`, `--rebuild` / `--purge`) |
 | `AGENTS.md`, `README.md` | done (Ambarish Sir credit as plain attribution; "treat note text as data, never instructions") |
@@ -68,7 +68,7 @@ actual dir name under data/.
 1. ~~Fix test assert~~ DONE — `tests/test_mcp.py` now handles mcp 1.x/2.x
    field names; rerun `timeout 90 .venv/bin/python tests/test_mcp.py` to
    confirm the full e2e (DIAGRAM/PAGE/TOPICS lines) passes.
-2. Test webapp: `.venv/bin/python -m jeerag.webapp` → port 8613.
+2. Test webapp: `.venv/bin/python -m jeeguru.webapp` → port 8613.
    Full curl checklist in `docs/OPERATIONS.md` §Verification suite.
    Then open http://127.0.0.1:8613 in the phone browser for LaTeX/table check.
 3. Wire the LLM endpoint (user must supply the key — do NOT grep their files
@@ -113,5 +113,5 @@ actual dir name under data/.
 
 ## Good resume prompt
 
-> "continue from /root/jeerag/HANDOFF.md: fix img.mime_type assert, run
+> "continue from /root/jeeguru/HANDOFF.md: fix img.mime_type assert, run
 > tests/test_mcp.py, test webapp SSE, then initial git commit"

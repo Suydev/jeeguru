@@ -1,9 +1,9 @@
 /**
  * webSearch — web search called DIRECTLY from the browser to free
- * providers. No jeerag server, no proxy, no middleman: the student's
+ * providers. No jeeguru server, no proxy, no middleman: the student's
  * own browser talks to the search provider, and only the RESULTS are
  * sent onward (as `web_evidence` in the /api/chat body) for the teacher
- * to cite. Mirrors the server contract in jeerag/websearch.py exactly:
+ * to cite. Mirrors the server contract in jeeguru/websearch.py exactly:
  *
  *   search -> { ok, provider, results: [{title, url, snippet}], source: 'web' }
  *   fetch  -> { ok, url, title, text, source: 'web' }
@@ -217,7 +217,7 @@ export function topicForm(question: string): string {
 // for the UI to label. Cache trouble must never break a search, so
 // every operation here swallows its own errors.
 
-const CACHE_NAME = 'jeerag-web-search-v1'
+const CACHE_NAME = 'jeeguru-web-search-v1'
 const CACHE_MAX_ENTRIES = 50
 
 interface CachedOutcome extends WebSearchOutcome {
@@ -226,7 +226,7 @@ interface CachedOutcome extends WebSearchOutcome {
 
 function cacheKey(query: string, k: number): string {
   const norm = query.toLowerCase().replace(/\s+/g, ' ').trim()
-  return `https://websearch.jeerag/cache?q=${encodeURIComponent(norm)}&k=${k}`
+  return `https://websearch.jeeguru/cache?q=${encodeURIComponent(norm)}&k=${k}`
 }
 
 async function readCache(

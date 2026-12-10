@@ -16,7 +16,7 @@ stay ungradable and be kept, as before.
 """
 from unittest.mock import patch
 
-from jeerag import agent_teacher, tools, webapp
+from jeeguru import agent_teacher, tools, webapp
 
 QUESTION = ("State Gauss's law and find the electric field due to a "
             "uniformly charged infinite wire.")

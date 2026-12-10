@@ -15,7 +15,7 @@ import unittest
 from http.client import HTTPConnection, HTTPSConnection
 from unittest.mock import patch
 
-from jeerag.llm.providers import openai_compat as oc
+from jeeguru.llm.providers import openai_compat as oc
 
 HTTPS_URL = "https://api.example.com/v1/chat/completions"
 HTTP_URL = "http://api.example.com:8080/v1/chat/completions"

@@ -103,7 +103,7 @@ def build_gate_entry() -> Path:
         import react from '@vitejs/plugin-react'
         import {{ defineConfig }} from 'vite'
 
-        const api = process.env.JEERAG_API_TARGET ?? 'http://127.0.0.1:8617'
+        const api = process.env.JEEGURU_API_TARGET ?? 'http://127.0.0.1:8617'
         const proxy = {{ '/api': api, '/diagrams': api, '/pdfpage': api }}
 
         export default defineConfig({{
@@ -132,7 +132,7 @@ def build_gate_entry() -> Path:
     result = subprocess.run(
         ["npx", "vite", "build", "--config", str(cfg_path)],
         cwd=str(WEB),
-        env={**os.environ, "JEERAG_API_TARGET": DECK_API},
+        env={**os.environ, "JEEGURU_API_TARGET": DECK_API},
         capture_output=True,
         text=True,
     )

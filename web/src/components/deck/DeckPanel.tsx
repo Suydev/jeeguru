@@ -18,8 +18,8 @@ import {
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { cn } from 'cn'
 
-import { GlassSelectField } from '@/components/liquid-glass-jeerag/glass-select-field'
-import { JG_BLUR, JG_OPTICS_PILL, JG_TINT } from '@/components/liquid-glass-jeerag/preset'
+import { GlassSelectField } from '@/components/liquid-glass-jeeguru/glass-select-field'
+import { JG_BLUR, JG_OPTICS_PILL, JG_TINT } from '@/components/liquid-glass-jeeguru/preset'
 import {
   GlassAccordion,
   GlassAccordionContent,
@@ -307,8 +307,8 @@ function ViewControls(p: {
         <div className="shrink-0">
           {/* The app's one sort control, as a glass pill: the kit's
               GlassSelect is a fixed-width labelled field, so the deck
-              uses the jeerag adapter built from the kit's own popup
-              pieces (liquid-glass-jeerag/glass-select-field.tsx). */}
+              uses the jeeguru adapter built from the kit's own popup
+              pieces (liquid-glass-jeeguru/glass-select-field.tsx). */}
           <GlassSelectField
             value={p.sort}
             onValueChange={(v) => {

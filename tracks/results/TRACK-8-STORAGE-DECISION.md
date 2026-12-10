@@ -2,12 +2,12 @@
 
 ## Decision
 
-jeerag's user data lives in Supabase Postgres on the **dedicated jeerag
-account** (connector `custom.supabase-jeerag` — never the Isotope org
+jeeguru's user data lives in Supabase Postgres on the **dedicated jeeguru
+account** (connector `custom.supabase-jeeguru` — never the Isotope org
 account):
 
-- Organisation: `jeerag` (`vxcmexhgvnxifrhbwuvl`)
-- Project: `jeerag`, ref `rpxceoxjsvfvfrgntten`, region **ap-south-1
+- Organisation: `jeeguru` (`vxcmexhgvnxifrhbwuvl`)
+- Project: `jeeguru`, ref `rpxceoxjsvfvfrgntten`, region **ap-south-1
   (Mumbai)**, Postgres 17, created 2026-12-06, status ACTIVE_HEALTHY at
   creation and re-verified at landing.
 - The account's Tokyo starter project (`fezjkpmpiaierqrwyyhl`) is
@@ -53,7 +53,7 @@ recoverable — see TRACK-8-RESTORE-DRILL.md).
 ## Connection
 
 Production connects through the **transaction-mode pooler** (port 6543)
-via the single env var `JEERAG_CLOUD_DATABASE_URL` on the Vercel jeerag
+via the single env var `JEEGURU_CLOUD_DATABASE_URL` on the Vercel jeeguru
 project. The value is set by the coordinator only; it is never committed,
 logged or written in any document.
 
@@ -86,8 +86,8 @@ exit open at every point.
 
 ## Backup
 
-`scripts/export_jeerag_cloud_backup.py` exports all user-data tables
+`scripts/export_jeeguru_cloud_backup.py` exports all user-data tables
 (SQL dump + CSVs + manifest with sha256s) — scheduled daily by the
 coordinator to the user's private Drive folder
-`jeerag-backups/cloud-db/` (RPO ≤ 24 h). Restore is proven:
+`jeeguru-backups/cloud-db/` (RPO ≤ 24 h). Restore is proven:
 TRACK-8-RESTORE-DRILL.md.

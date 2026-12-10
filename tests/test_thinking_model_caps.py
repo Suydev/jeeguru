@@ -13,7 +13,7 @@ failure; the same call at 8000 -> a clean plan in seconds).
 
 The fix is derivation, not a bigger fixed number (Suyash, 2026-12-09:
 "no cap on tokens — as per the context window it's treated"): every
-budget now comes from jeerag.llm.limits — the ACTIVE model's own
+budget now comes from jeeguru.llm.limits — the ACTIVE model's own
 maximum output, or its window minus the call's input. The stubs below
 behave like that reasoning model: any call whose cap fits inside the
 hidden-reasoning budget produces NO output (the manager's raise is
@@ -29,8 +29,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from jeerag import advanced_retrieve, agent_teacher, llm, walk, webapp  # noqa: E402
-from jeerag.llm import limits  # noqa: E402
+from jeeguru import advanced_retrieve, agent_teacher, llm, walk, webapp  # noqa: E402
+from jeeguru.llm import limits  # noqa: E402
 
 # Hidden reasoning the stub burns before it can emit anything.
 REASONING_BUDGET = 2000

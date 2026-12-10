@@ -3,7 +3,7 @@
 
 WALK-NO-REBUILD-LOOP proves a generated walk is requested once and stays
 ready across the autosave re-render that used to rebuild it every ~700 ms.
-Runs against the built app through vite preview on JEERAG_WALK_PORT (default 4186).
+Runs against the built app through vite preview on JEEGURU_WALK_PORT (default 4186).
 """
 import json
 import os
@@ -16,9 +16,9 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
-WEB = Path(os.environ.get("JEERAG_WALK_WEB", Path(__file__).resolve().parent.parent))
-DIST = Path(os.environ.get('JEERAG_WALK_OUTDIR', WEB / 'dist'))
-PORT = os.environ.get('JEERAG_WALK_PORT', '4186')
+WEB = Path(os.environ.get("JEEGURU_WALK_WEB", Path(__file__).resolve().parent.parent))
+DIST = Path(os.environ.get('JEEGURU_WALK_OUTDIR', WEB / 'dist'))
+PORT = os.environ.get('JEEGURU_WALK_PORT', '4186')
 BASE = 'http://127.0.0.1:' + PORT
 RESULTS = []
 

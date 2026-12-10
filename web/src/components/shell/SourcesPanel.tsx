@@ -50,7 +50,7 @@ function useDesktop(): boolean {
   return desktop
 }
 
-const WRONG_PAGES_KEY = 'jeerag:sources:wrong-pages:v1'
+const WRONG_PAGES_KEY = 'jeeguru:sources:wrong-pages:v1'
 
 function readWrongPages(): string[] {
   try {

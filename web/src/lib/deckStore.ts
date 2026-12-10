@@ -19,7 +19,7 @@ import {
 /**
  * Doubt Deck store — the one save/review contract every surface calls.
  *
- * Card content lives server-side (/api/cards, SM-2 in jeerag/review.py).
+ * Card content lives server-side (/api/cards, SM-2 in jeeguru/review.py).
  * The only thing kept on this device is a registry of source-key → card
  * id, so a repeat save does not create a duplicate (the backend has no
  * dedupe). Without localStorage the registry is in-memory: best-effort
@@ -32,8 +32,8 @@ export const PYQ_STEM_CAP = 300
 export const PYQ_NO_SOLUTION =
   'Work this from your notes — see the solution sidebar.'
 
-const REGISTRY_KEY = 'jeerag.deck.saved.v1'
-const LOCAL_IMPORT_KEY = 'jeerag.deck.local-imported.v1'
+const REGISTRY_KEY = 'jeeguru.deck.saved.v1'
+const LOCAL_IMPORT_KEY = 'jeeguru.deck.local-imported.v1'
 const memoryRegistry = new Map<string, DeckCardId>()
 
 let cachedSnapshot: DeckSnapshot | undefined

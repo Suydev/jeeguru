@@ -24,8 +24,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from jeerag import agent_teacher, tools, webapp  # noqa: E402
-from jeerag import advanced_retrieve  # noqa: E402
+from jeeguru import agent_teacher, tools, webapp  # noqa: E402
+from jeeguru import advanced_retrieve  # noqa: E402
 
 FAILURES: list[str] = []
 

@@ -5,7 +5,7 @@ Run: python -m unittest discover -s tests -p test_advanced_retrieve.py -v
 import unittest
 from unittest.mock import patch
 
-from jeerag import advanced_retrieve as rag, rerank
+from jeeguru import advanced_retrieve as rag, rerank
 
 CFG = {"llm_base_url": "", "crag_enabled": True}
 

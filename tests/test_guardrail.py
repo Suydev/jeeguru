@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from jeerag import guardrail  # noqa: E402
+from jeeguru import guardrail  # noqa: E402
 
 
 class Refused(unittest.TestCase):

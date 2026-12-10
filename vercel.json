@@ -11,7 +11,7 @@
   "rewrites": [
     {
       "source": "/diagrams/:path*",
-      "destination": "https://cdn.jsdelivr.net/gh/Suydev/jeerag@master/data/diagrams/:path*"
+      "destination": "https://cdn.jsdelivr.net/gh/Suydev/jeeguru@master/data/diagrams/:path*"
     }
   ],
   "buildCommand": "cd web && npm ci && npm run build",

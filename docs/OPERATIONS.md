@@ -1,4 +1,4 @@
-# OPERATIONS — runbook for jeerag on this device
+# OPERATIONS — runbook for jeeguru on this device
 
 Everything here was learned the hard way during the build; follow it and
 you won't repeat the 3 incidents (crashed build, self-killed shells,
@@ -7,23 +7,23 @@ you won't repeat the 3 incidents (crashed build, self-killed shells,
 ## Daily use
 
 ```bash
-cd /root/jeerag
-.venv/bin/python -m jeerag.webapp          # → http://127.0.0.1:8613 (phone browser)
+cd /root/jeeguru
+.venv/bin/python -m jeeguru.webapp          # → http://127.0.0.1:8613 (phone browser)
 .venv/bin/python ask.py "cone of static friction"   # CLI retrieval
-.venv/bin/python -m jeerag.mcp_server      # stdio MCP (registered in agent config, not run by hand)
+.venv/bin/python -m jeeguru.mcp_server      # stdio MCP (registered in agent config, not run by hand)
 ```
 
 MCP registration (any MCP client):
 ```json
-{"mcpServers": {"jeerag": {"command": "/root/jeerag/.venv/bin/python",
-  "args": ["-m", "jeerag.mcp_server"], "cwd": "/root/jeerag"}}}
+{"mcpServers": {"jeeguru": {"command": "/root/jeeguru/.venv/bin/python",
+  "args": ["-m", "jeeguru.mcp_server"], "cwd": "/root/jeeguru"}}}
 ```
 
 ## Adding/refreshing notes
 
 ```bash
-.venv/bin/python -m jeerag.index                 # resumable; skips done pages
-.venv/bin/python -m jeerag.index "FRICTION"      # substring filter
+.venv/bin/python -m jeeguru.index                 # resumable; skips done pages
+.venv/bin/python -m jeeguru.index "FRICTION"      # substring filter
 ```
 To *redo* an already-indexed file (no --force yet):
 ```sql
@@ -51,7 +51,7 @@ config.json (gitignored) or UI ⚙:
 1. **Disk is at 99%** (~1.7GB free). Before any experiment that writes:
    `df -h /`. Never render full pages to disk; the indexer keeps pixmaps in
    memory and writes only diagram crops. If a build fills the disk, Android
-   storage can get ugly — check `du -sh /root/jeerag/data` mid-run.
+   storage can get ugly — check `du -sh /root/jeeguru/data` mid-run.
 2. **`pkill -f` / `pgrep -f` self-match**: the tool-shell's command line
    contains your pattern → you kill or misread yourself (exit 137/143, false
    "RUNNING"). Kill by PID from `ps -o pid,cmd`, or run the loop from a

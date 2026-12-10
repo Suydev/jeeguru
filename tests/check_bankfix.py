@@ -3,7 +3,7 @@
 
 Round brief: repair the 3 flagged records in the vendored bank SOURCE with
 local evidence, or carry a documented-unfixable marker. This check queries the
-3 qids through the real drill API path (``jeerag.pyq_drill.get_question``, which
+3 qids through the real drill API path (``jeeguru.pyq_drill.get_question``, which
 reads ``data/index.db`` exactly as the server serves it) and asserts each one
 either serves non-corrupt text OR carries a ``bankfix-unfixable-*`` gapFlag.
 
@@ -34,7 +34,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from jeerag import config, pyq_bank, pyq_drill  # noqa: E402
+from jeeguru import config, pyq_bank, pyq_drill  # noqa: E402
 
 
 FIXABLE = {

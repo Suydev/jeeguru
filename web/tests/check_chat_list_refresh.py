@@ -93,7 +93,7 @@ EXS = list(EXS)
 
 # The fixed store scopes the index key by account; the unfixed store uses
 # the bare key. Read every chat-index key so the gate works on both trees.
-INDEX_KEYS = ["jeerag:chats:v2", f"jeerag:chats:v2:{ACCOUNT_ID}"]
+INDEX_KEYS = ["jeeguru:chats:v2", f"jeeguru:chats:v2:{ACCOUNT_ID}"]
 INDEX_READ = """() => {
   let total = 0
   const titles = []

@@ -112,7 +112,7 @@ def find_paper_files() -> list[Path]:
 
 
 def run_browser_gate() -> bool:
-    from jeerag.pyq_bank import ingest
+    from jeeguru.pyq_bank import ingest
 
     paper_files = find_paper_files()
     if not paper_files:

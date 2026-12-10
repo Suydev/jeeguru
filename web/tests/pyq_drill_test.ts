@@ -210,7 +210,7 @@ test('store: frozen key and versioned envelope', () => {
   clearAttempts()
   recordAttempt(example)
   const raw = JSON.parse(mem.getItem(PYQ_ATTEMPT_STORAGE_KEY)!)
-  assert.equal(PYQ_ATTEMPT_STORAGE_KEY, 'jeerag:pyq-drill:v1')
+  assert.equal(PYQ_ATTEMPT_STORAGE_KEY, 'jeeguru:pyq-drill:v1')
   assert.equal(raw.version, 1)
   assert.deepEqual(raw.attempts[0], example)
 })
@@ -254,10 +254,10 @@ for (const [label, raw] of [
   })
 }
 test('store: clear removes only its own key', () => {
-  mem.setItem('jeerag.deck.saved.v1', '{"k":1}')
+  mem.setItem('jeeguru.deck.saved.v1', '{"k":1}')
   clearAttempts()
   assert.equal(mem.getItem(PYQ_ATTEMPT_STORAGE_KEY), null)
-  assert.equal(mem.getItem('jeerag.deck.saved.v1'), '{"k":1}')
+  assert.equal(mem.getItem('jeeguru.deck.saved.v1'), '{"k":1}')
   assert.deepEqual(listAttempts(), [])
 })
 test('store: throwing storage degrades to memory, never throws', () => {

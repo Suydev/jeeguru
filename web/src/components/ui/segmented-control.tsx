@@ -10,9 +10,9 @@ import { cn } from "cn"
  * Behaviour is the UI SDK's radiogroup: one tab stop, arrow keys
  * move the selection.
  *
- * Jeerag finishes applied here, once, for every surface that uses
+ * Jeeguru finishes applied here, once, for every surface that uses
  * the shared control:
- * - the lens rests in jeerag's panel colour (the kit's default lens
+ * - the lens rests in jeeguru's panel colour (the kit's default lens
  *   is plain white / neutral grey);
  * - segment targets are at least 44px tall (the kit's largest size
  *   is 40px) via the scoped rule in index.css ("Apple rebuild OS-3").

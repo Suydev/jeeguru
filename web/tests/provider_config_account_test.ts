@@ -5,10 +5,10 @@
  * Test-only, never in the app bundle.
  *
  * The config holds the student's own API key but lived under one global
- * `jeerag.provider` key — the one personal store not scoped by account.
+ * `jeeguru.provider` key — the one personal store not scoped by account.
  * Two accounts signing in on one device shared it: the second account
  * asked on the first's key and bill, and could read the key back out of
- * Settings. It must live under `jeerag.provider:<accountId>`, with the
+ * Settings. It must live under `jeeguru.provider:<accountId>`, with the
  * bare legacy key adopted exactly once on sign-in so nobody's saved key
  * vanishes on upgrade.
  */
@@ -71,10 +71,10 @@ check('clear removes only the current account config', () => {
 
 check('legacy bare-key config is adopted once, then drained', () => {
   configureAccountProvider(null)
-  mem.setItem('jeerag.provider', JSON.stringify(B))
+  mem.setItem('jeeguru.provider', JSON.stringify(B))
   configureAccountProvider('account-c')
   assert.deepEqual(loadProviderConfig(), B)
-  assert.equal(mem.getItem('jeerag.provider'), null)
+  assert.equal(mem.getItem('jeeguru.provider'), null)
   configureAccountProvider(null)
   configureAccountProvider('account-d')
   assert.equal(loadProviderConfig(), null)
@@ -82,10 +82,10 @@ check('legacy bare-key config is adopted once, then drained', () => {
 
 check('legacy config never overwrites an account own config', () => {
   configureAccountProvider(null)
-  mem.setItem('jeerag.provider', JSON.stringify(B))
+  mem.setItem('jeeguru.provider', JSON.stringify(B))
   configureAccountProvider('account-a')
   assert.deepEqual(loadProviderConfig(), A)
-  assert.equal(mem.getItem('jeerag.provider'), null)
+  assert.equal(mem.getItem('jeeguru.provider'), null)
 })
 
 console.log(`provider_config_account_test: ${passed}/5 PASS`)

@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from jeerag.pyq_bank import html_to_text, ingest, sanitize_display_html, strip_images  # noqa: E402
+from jeeguru.pyq_bank import html_to_text, ingest, sanitize_display_html, strip_images  # noqa: E402
 
 QID = "jaoe38c1lsf1p9jn"
 CSS_MARKERS = ("border-collapse", ".tg", "<style", "&lt;style")

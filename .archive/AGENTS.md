@@ -1,4 +1,4 @@
-# AGENTS.md — jeerag (RAG over Ambarish Sir JEE notes)
+# AGENTS.md — jeeguru (RAG over Ambarish Sir JEE notes)
 
 Local retrieval system over 73 scanned PDFs (2,279 pages, 2,458 diagram crops)
 of IIT-JEE physics/maths notes. Two ways to use it: MCP tools (preferred) or
@@ -6,7 +6,7 @@ the HTTP API on `http://127.0.0.1:8613`.
 
 ## MCP server
 
-`python -m jeerag.mcp_server` (stdio). Tools:
+`python -m jeeguru.mcp_server` (stdio). Tools:
 
 | Tool | Use it for |
 |---|---|

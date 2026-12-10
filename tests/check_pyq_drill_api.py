@@ -67,9 +67,9 @@ def main():
     with tempfile.TemporaryDirectory() as td:
         cfg = Path(td) / "config.json"
         cfg.write_text(json.dumps({"data_dir": str(ROOT / "data")}))
-        env = dict(os.environ, JEERAG_CONFIG=str(cfg), JEERAG_PORT=str(PORT))
+        env = dict(os.environ, JEEGURU_CONFIG=str(cfg), JEEGURU_PORT=str(PORT))
         env.pop("PYQ_IMAGE_BASE_URL", None)
-        p = subprocess.Popen([sys.executable, "-m", "jeerag.webapp"], cwd=str(ROOT),
+        p = subprocess.Popen([sys.executable, "-m", "jeeguru.webapp"], cwd=str(ROOT),
                              env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         try:
             for _ in range(150):

@@ -40,7 +40,7 @@ it to a polished, published product — **by yourself, start to finish.**
 
 ## The project
 
-**jeerag** — RAG over 73 scanned IIT-JEE notes PDFs (Ambarish Sir
+**jeeguru** — RAG over 73 scanned IIT-JEE notes PDFs (Ambarish Sir
 Physics/Maths) running entirely on an Android phone. Index DONE & VERIFIED:
 2,279 pages, 2,279 FTS5 chunks, 2,458 diagram crops, SQLite. MCP server
 passes full e2e (all 5 tools incl. PNG round-trip). Web chat UI (KaTeX, SSE,
@@ -69,7 +69,7 @@ quit. Notes: `~/storage/shared/JEE/Ambarish notes`
 
 Copy from the PRoot rootfs (`proot-distro list` to find it):
 ```bash
-cp -r ~/rootfs/*/root/jeerag ~/jeerag
+cp -r ~/rootfs/*/root/jeeguru ~/jeeguru
 ```
 Then fix the 2,458 absolute diagram paths baked into the DB — and make the
 code store RELATIVE paths going forward (patch index.py/retrieve.py, then
@@ -97,16 +97,16 @@ SQL-rewrite to relative). Verify with `tests/test_mcp.py` + the curl suite
 
 ## STEP 3 — the multimodal leap (build in order; each resumable + tested)
 
-1. **Diagram captions** — `python -m jeerag.caption`: vision-model pass over
+1. **Diagram captions** — `python -m jeeguru.caption`: vision-model pass over
    crops → ≤25-word LaTeX-aware captions in `diagrams.caption`, indexed into
    FTS. Text queries can finally FIND diagrams. Validate on Friction before
    corpus-wide.
 2. **On-demand vision re-OCR** — `pages.latex` cache for hot pages; prefer
    it over garbled OCR in prompts.
-3. **MCP resources** — `jeerag://notes/{file}/p{page}` with text+images.
+3. **MCP resources** — `jeeguru://notes/{file}/p{page}` with text+images.
 4. **PYQ linkage** — index `JEE Adv Papers` + `JEE Main Shift Papers`
    (clean text!) as `kind='pyq'`; answers cite notes AND past papers.
-5. **Formula sheets** — `python -m jeerag.formulas "friction"` → LaTeX
+5. **Formula sheets** — `python -m jeeguru.formulas "friction"` → LaTeX
    revision PDF via fitz (no new deps).
 6. **Original-page viewer** — `/pdfpage/{file}/{page}.png`, 120dpi, 50-file
    LRU cache.
@@ -143,7 +143,7 @@ the last lines of RESUME.md.**
 git history shows checkpointed commits; README quickstart works from a fresh
 Termux clone on this phone; in Obscura-tested UI a question returns a
 streamed, cited `(file, p.N)`, LaTeX-perfect answer with the right diagram
-shown; MCP agent can search + fetch images unattended; `jeerag.caption` has
+shown; MCP agent can search + fetch images unattended; `jeeguru.caption` has
 run corpus-wide and diagram search works from plain text; docs/DECISIONS.md
 records your deviations and at least one self-invented feature; GitHub repo
 staged (pushed if creds allowed). If ANY item is impossible: commit

@@ -5,9 +5,9 @@ import { useSyncExternalStore } from 'react'
  * (theme value 'scenery'). Device-level, like the notebook prefs: it
  * describes how THIS device should look, never student data.
  *
- *   jeerag:wallpaper:v1   localStorage { choice } — a bundled id or
+ *   jeeguru:wallpaper:v1   localStorage { choice } — a bundled id or
  *                         'custom'.
- *   IndexedDB 'jeerag-wallpaper' / store 'photos' / key 'current' —
+ *   IndexedDB 'jeeguru-wallpaper' / store 'photos' / key 'current' —
  *                         the student's own photo, as a Blob.
  *
  * The custom photo NEVER leaves the device: it is read from the file
@@ -73,12 +73,12 @@ export const BUNDLED_WALLPAPERS: BundledWallpaper[] = [
 
 export const CUSTOM_WALLPAPER_ID = 'custom'
 export const DEFAULT_WALLPAPER_ID = 'sakura'
-export const WALLPAPER_CHOICE_KEY = 'jeerag:wallpaper:v1'
+export const WALLPAPER_CHOICE_KEY = 'jeeguru:wallpaper:v1'
 
 /** A 10 MB phone photo becomes at most this on its longest side. */
 export const MAX_WALLPAPER_DIMENSION = 1920
 
-const DB_NAME = 'jeerag-wallpaper'
+const DB_NAME = 'jeeguru-wallpaper'
 const STORE_NAME = 'photos'
 const CUSTOM_KEY = 'current'
 

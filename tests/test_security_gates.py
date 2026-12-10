@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT))
 
 import auth as cloud_auth  # noqa: E402
 import cloud_store  # noqa: E402
-from jeerag import webapp  # noqa: E402
+from jeeguru import webapp  # noqa: E402
 
 
 @contextmanager

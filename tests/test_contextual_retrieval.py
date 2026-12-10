@@ -1,6 +1,6 @@
 """Contextual retrieval must actually use its stored contexts.
 
-Two silent failures, both in jeerag/contextual_retrieval.py (the feature
+Two silent failures, both in jeeguru/contextual_retrieval.py (the feature
 is off by default, so nothing live changes — but the documented feature
 never worked at all):
 
@@ -18,7 +18,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from jeerag import contextual_retrieval, retrieve
+from jeeguru import contextual_retrieval, retrieve
 
 
 def _build_db(path: Path) -> dict[str, int]:

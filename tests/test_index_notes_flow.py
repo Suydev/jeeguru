@@ -1,4 +1,4 @@
-"""Notes-flow machinery tests (jeerag/index.py):
+"""Notes-flow machinery tests (jeeguru/index.py):
 
 - tags_for: new-pack names ("NN SUBJECT TOPIC NOTES BEST1-min.pdf") get
   the right chapter/topic/subject; old-corpus names keep exactly the
@@ -28,7 +28,7 @@ sys.path.insert(0, str(ROOT))
 import fitz  # noqa: E402
 from PIL import Image  # noqa: E402
 
-from jeerag.index import slug_for, tags_for  # noqa: E402
+from jeeguru.index import slug_for, tags_for  # noqa: E402
 
 
 class TagsForTest(unittest.TestCase):
@@ -92,7 +92,7 @@ def _rebuilt_pdf(path: Path, page_texts: list[str]):
 
 class FlowBuildTest(unittest.TestCase):
     def setUp(self):
-        self.tmp = Path(tempfile.mkdtemp(prefix="jeerag-flow-"))
+        self.tmp = Path(tempfile.mkdtemp(prefix="jeeguru-flow-"))
         self.notes = self.tmp / "notes"
         self.data = self.tmp / "data"
         self.notes.mkdir()
@@ -103,10 +103,10 @@ class FlowBuildTest(unittest.TestCase):
         self.cfg_path.write_text(json.dumps(cfg))
 
     def build(self) -> str:
-        env = dict(os.environ, JEERAG_CONFIG=str(self.cfg_path),
+        env = dict(os.environ, JEEGURU_CONFIG=str(self.cfg_path),
                    PYTHONPATH=str(ROOT))
         out = subprocess.run(
-            [sys.executable, "-m", "jeerag.index", "--notes-dir", str(self.notes)],
+            [sys.executable, "-m", "jeeguru.index", "--notes-dir", str(self.notes)],
             capture_output=True, text=True, env=env, cwd=str(ROOT))
         self.assertEqual(out.returncode, 0, out.stderr[-2000:])
         return out.stdout

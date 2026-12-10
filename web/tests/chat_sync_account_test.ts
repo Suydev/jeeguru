@@ -164,8 +164,8 @@ await test('the push watermark is per account', async () => {
   // A pushed its chat (watermark under A's key).
   const calls = installFetch()
   await pushLocalChats()
-  assert.equal(mem.getItem('jeerag:cloud-push:v1:acc-a')?.includes('chat-a'), true)
-  assert.equal(mem.getItem('jeerag:cloud-push:v1'), null, 'no global watermark is written')
+  assert.equal(mem.getItem('jeeguru:cloud-push:v1:acc-a')?.includes('chat-a'), true)
+  assert.equal(mem.getItem('jeeguru:cloud-push:v1'), null, 'no global watermark is written')
   // B's push pass starts from an empty watermark: nothing of A is pushed,
   // and no tombstone is raised for A's ids.
   configureAccountChats('acc-b')

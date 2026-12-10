@@ -8,7 +8,7 @@ chunk and every parsed SSE frame). Run directly by gate.sh.
 1. bridge: a handler flushing 6 SSE frames 30 ms apart must arrive as >=4
    chunks spread over time. The pristine adapter (BytesIO + ``[body]``)
    delivers 1 chunk at the end, so this FAILS there.
-2. real ask: the real jeerag handler + a local fake streaming LLM: planning
+2. real ask: the real jeeguru handler + a local fake streaming LLM: planning
    < 0.5 s, context after retrieval, deltas spread, no Content-Length.
 3. search TTFB: first vs warm /api/search after the import-time warm-up.
 """
@@ -24,10 +24,10 @@ from socketserver import ThreadingMixIn
 from wsgiref.simple_server import WSGIRequestHandler, WSGIServer, make_server
 
 # The adapter writes its own runtime config (live LLM lane by default) and
-# re-points JEERAG_CONFIG at it; pin a no-LLM lane before importing so no
+# re-points JEEGURU_CONFIG at it; pin a no-LLM lane before importing so no
 # search or warm-up ever reaches a real model. The real-ask proof patches
 # config.load to a local fake LLM explicitly.
-os.environ["JEERAG_LLM_BASE_URL"] = ""
+os.environ["JEEGURU_LLM_BASE_URL"] = ""
 
 import vercel_app  # noqa: E402
 
@@ -154,7 +154,7 @@ class _FakeLLM(BaseHTTPRequestHandler):
 
 
 def prove_real_ask():
-    from jeerag import config, webapp
+    from jeeguru import config, webapp
     llm = ThreadingHTTPServer(("127.0.0.1", 0), _FakeLLM)
     llm.daemon_threads = True
     threading.Thread(target=llm.serve_forever, daemon=True).start()
@@ -185,7 +185,7 @@ def prove_real_ask():
     assert r["status"] == 200
     assert r["headers"].get("content-type") == "text/event-stream"
     assert "content-length" not in r["headers"], r["headers"]
-    assert r["headers"].get("x-jeerag-adapter") == "wsgi1"
+    assert r["headers"].get("x-jeeguru-adapter") == "wsgi1"
     assert fr and fr[0]["stage"] == "planning" and fr[0]["t"] < 0.5, fr[:1]
     assert ctx is not None and len(deltas) >= 3, (ctx, deltas)
     assert deltas[0] >= ctx

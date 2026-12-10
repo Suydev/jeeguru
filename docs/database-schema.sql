@@ -1,4 +1,4 @@
--- database-schema.sql — the COMPLETE current structure of jeerag's
+-- database-schema.sql — the COMPLETE current structure of jeeguru's
 -- cloud database, as one SQL file. Generated 2026-12-10 from the live
 -- database's own catalog after the hardening pass (migration 0008),
 -- and verified: applying this file to an empty Postgres produces the

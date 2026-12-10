@@ -1,5 +1,5 @@
 /**
- * Browser-owned chat compaction (see jeerag/compaction.py for the
+ * Browser-owned chat compaction (see jeeguru/compaction.py for the
  * server half and the anti-double-compaction rule).
  *
  * The pattern (NextChat's summary buffer, hardened Cline-style):
@@ -24,7 +24,7 @@
  * model; an OpenAI tokenizer would still be an estimate, at ~1 MB).
  * The constants mirror the server config defaults
  * (history_recent_messages / history_compact_min_chars /
- * history_sent_max_chars in jeerag/config.py).
+ * history_sent_max_chars in jeeguru/config.py).
  */
 import { loadProviderConfig } from './api'
 
@@ -64,7 +64,7 @@ const MIN_FOLD_CHARS = 4000
  *  the fold, once it lands, replaces this blunt cut with a real brief. */
 const MAX_TAIL_MESSAGES = 40
 
-const DB_NAME = 'jeerag-briefs'
+const DB_NAME = 'jeeguru-briefs'
 const STORE = 'briefs'
 
 // --- tiny IndexedDB layer (mirrors lib/tts.ts's audio cache) ---------------

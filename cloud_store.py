@@ -4,7 +4,7 @@ TRACK-8 ACCOUNTS-CLOUD. Every other Track-8 module (auth, runs, sync) goes
 through here; no SQL lives anywhere else. Two rules this module exists to
 enforce:
 
-1. The DSN comes from the environment (JEERAG_CLOUD_DATABASE_URL) only.
+1. The DSN comes from the environment (JEEGURU_CLOUD_DATABASE_URL) only.
    No host, password or key is ever hardcoded, logged or committed.
 2. Per-account isolation is structural: every row-returning helper for
    user data takes an account_id and puts it in the WHERE clause. There is
@@ -22,6 +22,7 @@ import os
 from contextlib import contextmanager
 from typing import Any, Iterator, Optional
 
+import envcompat  # noqa: F401  (JEERAG_* -> JEEGURU_* env shim)
 import psycopg
 from psycopg.rows import dict_row
 
@@ -31,10 +32,10 @@ class CloudStoreUnavailable(RuntimeError):
 
 
 def dsn() -> str:
-    value = os.environ.get("JEERAG_CLOUD_DATABASE_URL", "").strip()
+    value = os.environ.get("JEEGURU_CLOUD_DATABASE_URL", "").strip()
     if not value:
         raise CloudStoreUnavailable(
-            "JEERAG_CLOUD_DATABASE_URL is not set")
+            "JEEGURU_CLOUD_DATABASE_URL is not set")
     return value
 
 
@@ -54,7 +55,7 @@ def connect() -> Iterator[psycopg.Connection]:
 
 
 def configured() -> bool:
-    return bool(os.environ.get("JEERAG_CLOUD_DATABASE_URL", "").strip())
+    return bool(os.environ.get("JEEGURU_CLOUD_DATABASE_URL", "").strip())
 
 
 # --- generic per-account helpers -------------------------------------------

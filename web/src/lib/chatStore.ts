@@ -13,8 +13,8 @@ import type { ExchangeData } from '@/lib/exchange'
 
 const VERSION = 2
 /** The pre-fix keys: also the signed-out scratch scope after this change. */
-const LEGACY_INDEX_KEY = `jeerag:chats:v${VERSION}`
-const LEGACY_BODY_PREFIX = `jeerag:chat:v${VERSION}:`
+const LEGACY_INDEX_KEY = `jeeguru:chats:v${VERSION}`
+const LEGACY_BODY_PREFIX = `jeeguru:chat:v${VERSION}:`
 const MAX_CHATS = 40
 
 /**
@@ -24,7 +24,7 @@ const MAX_CHATS = 40
  * the chat store was the one that did not: two accounts signing in on
  * one device shared one index, so the second account inherited the
  * first's chats locally and the sign-in import uploaded them into its
- * cloud. A signed-in account reads only `jeerag:chats:v2:<accountId>`;
+ * cloud. A signed-in account reads only `jeeguru:chats:v2:<accountId>`;
  * the bare legacy keys are the signed-out scratch scope.
  */
 let accountScope: string | null = null

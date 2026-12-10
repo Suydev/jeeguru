@@ -4,7 +4,7 @@ import json
 import unittest
 from unittest.mock import Mock, patch
 
-from jeerag import webapp, tracker
+from jeeguru import webapp, tracker
 
 CFG = {"llm_base_url": "http://example.invalid/v1", "top_k": 4}
 HITS = [{"file": "selected.pdf", "page": 3, "text": "Selected evidence on friction."}]
@@ -36,8 +36,8 @@ class AnswerPipelineTests(unittest.TestCase):
                      patch.object(webapp.advanced_retrieve, "advanced_search", return_value=dict(RESULT)) as search, \
                      patch.object(webapp.advanced_retrieve, "build_advanced_context") as extra_search, \
                      patch.object(webapp, "_related_pyq", return_value=[]), \
-                     patch("jeerag.tracker.log_query"), \
-                     patch("jeerag.llm.manager.llm_manager", return_value=manager):
+                     patch("jeeguru.tracker.log_query"), \
+                     patch("jeeguru.llm.manager.llm_manager", return_value=manager):
                     getattr(handler, route)({"question": "friction", "mode": "deep", "kind": "notes"})
                 search.assert_called_once()
                 extra_search.assert_not_called()
@@ -63,8 +63,8 @@ class AnswerPipelineTests(unittest.TestCase):
         with patch.object(webapp.config, "load", return_value=CFG), \
              patch.object(webapp.advanced_retrieve, "advanced_search", return_value=dict(RESULT)), \
              patch.object(webapp, "_related_pyq", return_value=[]), \
-             patch("jeerag.tracker.log_query"), \
-             patch("jeerag.llm.manager.llm_manager", return_value=manager):
+             patch("jeeguru.tracker.log_query"), \
+             patch("jeeguru.llm.manager.llm_manager", return_value=manager):
             handler.answer_json({"question": "friction", "mode": "deep", "kind": "notes"})
         out = handler._json.call_args.args[0]
         self.assertEqual(out["passages"], HITS)

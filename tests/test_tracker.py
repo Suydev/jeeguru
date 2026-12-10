@@ -1,4 +1,4 @@
-"""Per-account scoping for the query log (jeerag/tracker.py).
+"""Per-account scoping for the query log (jeeguru/tracker.py).
 
 The query log is shared by every student on a hosted instance, so each
 row carries the account that asked it and summary()/recent() only return
@@ -19,10 +19,10 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 _TD = tempfile.mkdtemp()
-os.environ["JEERAG_CONFIG"] = str(Path(_TD) / "config.json")
+os.environ["JEEGURU_CONFIG"] = str(Path(_TD) / "config.json")
 Path(_TD, "config.json").write_text(json.dumps({"data_dir": _TD}))
 
-from jeerag import tracker  # noqa: E402
+from jeeguru import tracker  # noqa: E402
 
 
 def _hits(*topics):
@@ -96,7 +96,7 @@ from unittest import mock  # noqa: E402
 
 import auth as cloud_auth  # noqa: E402
 import cloud_store  # noqa: E402
-from jeerag import webapp  # noqa: E402
+from jeeguru import webapp  # noqa: E402
 
 
 @contextmanager
@@ -118,7 +118,7 @@ def _get(path, configured, account):
     h.written = []
     h._json = lambda obj, code=200, headers=None, cache_control=None: \
         h.written.append((code, obj))
-    h.headers = {"Cookie": "jeerag_session=x"}
+    h.headers = {"Cookie": "jeeguru_session=x"}
     h.client_address = ("1.2.3.4", 1234)
     h.path = path
     with mock.patch.object(cloud_store, "configured",

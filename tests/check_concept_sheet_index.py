@@ -28,7 +28,7 @@ def _free_port() -> int:
         return s.getsockname()[1]
 
 
-PORT = int(os.environ.get("JEERAG_TEST_PORT") or _free_port())
+PORT = int(os.environ.get("JEEGURU_TEST_PORT") or _free_port())
 BASE = f"http://127.0.0.1:{PORT}"
 
 
@@ -56,23 +56,23 @@ def wait(proc: subprocess.Popen[str]) -> None:
 
 
 def main() -> int:
-    env = dict(os.environ, PYTHONPATH=str(ROOT), JEERAG_CONFIG=str(ROOT / ".x-nollm.json"))
-    code = "from http.server import ThreadingHTTPServer; from jeerag.webapp import Handler; ThreadingHTTPServer(('127.0.0.1', int(__import__('os').environ['JEERAG_TEST_PORT'])), Handler).serve_forever()"
-    env["JEERAG_TEST_PORT"] = str(PORT)
+    env = dict(os.environ, PYTHONPATH=str(ROOT), JEEGURU_CONFIG=str(ROOT / ".x-nollm.json"))
+    code = "from http.server import ThreadingHTTPServer; from jeeguru.webapp import Handler; ThreadingHTTPServer(('127.0.0.1', int(__import__('os').environ['JEEGURU_TEST_PORT'])), Handler).serve_forever()"
+    env["JEEGURU_TEST_PORT"] = str(PORT)
     proc = subprocess.Popen([sys.executable, "-c", code], cwd=ROOT, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     try:
         wait(proc)
         rows = get_json("/api/concept-sheets")
         if not isinstance(rows, list):
             fail("index is not a list")
-        notes = json.loads((ROOT / "jeerag" / "concept_notes.json").read_text(encoding="utf-8"))
+        notes = json.loads((ROOT / "jeeguru" / "concept_notes.json").read_text(encoding="utf-8"))
         if len(rows) != len(notes):
             fail(f"index has {len(rows)} rows, concept_notes.json has {len(notes)}")
         numbers = [r["chapterNo"] for r in rows]
         if numbers != sorted(numbers) or len(set(numbers)) != len(numbers):
             fail("rows are not in unique chapter-number order")
 
-        from jeerag import retrieve
+        from jeeguru import retrieve
         con = retrieve.connect()
         try:
             bank = {(r["chapter"].lower(), r["subject"].lower())

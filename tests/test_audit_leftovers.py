@@ -14,7 +14,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from jeerag import config, llm, retrieve, walk  # noqa: E402
+from jeeguru import config, llm, retrieve, walk  # noqa: E402
 
 
 SCHEMA = """

@@ -642,7 +642,7 @@ function wrapScriptGroupOver(text: string): string {
  * whole blob into one maths span and pages of SVG path data print where the
  * formula belonged. Recover the formula from the asciimath source; a blob
  * with no recoverable source is dropped whole, never printed. Mirrors
- * recover_rendered_mathjax in jeerag/pyq_bank.py.
+ * recover_rendered_mathjax in jeeguru/pyq_bank.py.
  */
 function asciimathToLatex(source: string): string {
   let tex = source.trim()
@@ -729,7 +729,7 @@ export function normaliseBankText(text: string): string {
  * Plain-text sibling of the stylesheet rule in normaliseBankText, for
  * EXCERPTS: card previews and other short plain-text slices of a stem
  * (Notebook rows, Doubt Deck saves). The server's stem_text no longer carries
- * code blocks (jeerag/pyq_bank.py strips them at ingest), but excerpts saved
+ * code blocks (jeeguru/pyq_bank.py strips them at ingest), but excerpts saved
  * earlier — and any excerpt cut from a longer text — can still hold one, and
  * an excerpt's 280/300-char cap usually cuts the block BEFORE its closing
  * tag, so an unclosed opener is removed through the end of the text. Closed

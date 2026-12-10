@@ -1,0 +1,505 @@
+#!/usr/bin/env python3
+"""Export the jeeguru browser-data payload from the built index.db.
+
+Browser-first architecture (DESIGN.md, ~/workspace/jeeguru-browser-backend):
+ONLY the index lives in the browser; content is fetched as needed from
+the GitHub data-site. This exporter is a build step (DESIGN §7.2) — it
+runs inside index.yml after the notes/bank builds and writes, under
+--out:
+
+  idx/manifest.json                     {generation, builtFromCommit,
+                                         pieces[], counts}
+  idx/catalog.json                      files/sheets catalogue + bank meta
+                                        (first paint)
+  idx/g-<gen>/notes.db                  chunks FTS VERBATIM (incl.
+                                        chunks_content — §4.2 ruling),
+                                        files, diagrams, diagram_fts,
+                                        semantic_model/vectors, cards
+  idx/g-<gen>/bank.db                   questions_fts (FULL stem+solution —
+                                        the server's ranking is bm25 over
+                                        stem+solution, weights (8,2,1,1,1);
+                                        stems-only fails the §8 parity
+                                        gate), question_meta (slim,
+                                        unscored precomputed by the
+                                        server's own rule), papers,
+                                        question_topics
+  idx/g-<gen>/dia-index.json            notes-diagram path -> published
+                                        dia/ URL (hash, bytes, format)
+  text/<file-id>.<hash8>.json.gz        per notes file: chunks + pages
+  bank/<subject>/<chapter>.<hash8>.json.gz   full question records
+  sheets/<subject>/<chapter>.<hash8>.json.gz concept_sheet.build() outputs
+  dia/<slug>/<name>.<hash8>.<ext>       notes diagrams, WebP-converted
+                                        (PNG kept where WebP is not
+                                        smaller; the choice is recorded
+                                        in dia-index.json)
+
+Parity by construction: catalogue/sheets/meta payloads are produced by
+the server's own code (concept_sheet.index/build, pyq_drill.get_meta,
+pyq_drill._is_unscored on raw rows, pyq_bank.row_to_question), and the
+index DBs carry the server's tables verbatim. The Slice 0 gate harness
+(notes 16/16, diagrams 8/8, bank 50/50, drills 107/107, WASM replay
+74/74) ran against this exporter's output; the in-repo move changed
+only path handling, and the built-in verify() below re-checks counts
+and bm25 parity probes on every run.
+
+Deterministic: fixed table/row order, gzip mtime=0, sorted JSON keys
+for exporter-made files, so unchanged inputs produce byte-identical
+pieces and hashes only move when content moved (§4.4).
+
+Usage (from the repo root, as index.yml runs it):
+  python -m jeeguru.browser_export --db data/index.db --out browser-payload
+"""
+import argparse
+import gzip
+import hashlib
+import json
+import os
+import sqlite3
+import sys
+import tempfile
+from pathlib import Path
+
+
+def slugify(text: str) -> str:
+    import re
+    s = re.sub(r"[^a-z0-9]+", "-", (text or "").lower()).strip("-")
+    return s or "x"
+
+
+class Slugger:
+    def __init__(self):
+        self.used = {}
+
+    def get(self, base: str, key: str) -> str:
+        base = slugify(base)[:80]
+        if base not in self.used:
+            self.used[base] = key
+            return base
+        if self.used[base] == key:
+            return base
+        h = hashlib.sha256(key.encode()).hexdigest()[:6]
+        slug = f"{base}-{h}"
+        self.used[slug] = key
+        return slug
+
+
+def gz_bytes(data: bytes) -> bytes:
+    return gzip.compress(data, compresslevel=9, mtime=0)
+
+
+def sha256(b: bytes) -> str:
+    return hashlib.sha256(b).hexdigest()
+
+
+def convert_diagram(src_bytes: bytes, src_ext: str):
+    """Return (out_bytes, out_ext). WebP lossless for raster sources;
+    the PNG is kept when the WebP is not smaller (line art, §3 row 5).
+    Non-PNG/JPEG sources pass through unchanged."""
+    ext = src_ext.lower().lstrip(".")
+    if ext not in ("png", "jpg", "jpeg"):
+        return src_bytes, ext or "bin"
+    import io
+    from PIL import Image
+    img = Image.open(io.BytesIO(src_bytes))
+    buf = io.BytesIO()
+    img.save(buf, "WEBP", lossless=True, method=4)
+    webp = buf.getvalue()
+    if ext == "png" and len(webp) >= len(src_bytes):
+        return src_bytes, "png"
+    return webp, "webp"
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__)
+    here = Path(__file__).resolve()
+    default_repo = here.parent.parent
+    ap.add_argument("--db", default="data/index.db",
+                    help="source index.db (default: data/index.db)")
+    ap.add_argument("--repo", default=str(default_repo),
+                    help="repo root holding jeeguru/ and data/ "
+                         "(default: the package's repo root)")
+    ap.add_argument("--out", default="browser-payload",
+                    help="output directory (default: browser-payload)")
+    ap.add_argument("--allow-missing-dia", action="store_true",
+                    help="warn instead of failing when a diagrams-table "
+                         "row has no file under data/ (partial local "
+                         "checkouts only; CI never passes this)")
+    args = ap.parse_args()
+
+    repo = Path(args.repo).resolve()
+    src_path = Path(args.db)
+    if not src_path.is_absolute():
+        src_path = repo / src_path
+    src_path = src_path.resolve()
+    out = Path(args.out)
+    if not out.is_absolute():
+        out = repo / out
+    out = out.resolve()
+
+    # The server modules resolve the DB through jeeguru.config (data_dir).
+    # Point them at THIS db with the production-shaped config Slice 0's
+    # gate used, before any jeeguru module is imported.
+    if "JEEGURU_CONFIG" not in os.environ:
+        cfg = {"data_dir": str(src_path.parent), "hybrid_retrieval": True,
+               "top_k": 200}
+        cfg_path = Path(tempfile.gettempdir()) / "jeeguru-browser-export-config.json"
+        cfg_path.write_text(json.dumps(cfg))
+        os.environ["JEEGURU_CONFIG"] = str(cfg_path)
+    sys.path.insert(0, str(repo))
+
+    from jeeguru import concept_sheet, pyq_bank, pyq_drill  # noqa: E402
+
+    src_bytes_hash = sha256(src_path.read_bytes())
+    gen = "g-" + src_bytes_hash[:12]
+    built_from = os.environ.get("JEEGURU_SOURCE_COMMIT", "unknown")
+
+    src = sqlite3.connect(f"file:{src_path}?mode=ro", uri=True)
+    src.row_factory = sqlite3.Row
+
+    out.mkdir(parents=True, exist_ok=True)
+    idx_dir = out / "idx" / gen
+    idx_dir.mkdir(parents=True, exist_ok=True)
+    pieces = []  # manifest entries
+
+    def register(piece_id, path: Path, covers: str):
+        data = path.read_bytes()
+        pieces.append({
+            "id": piece_id,
+            "url": str(path.relative_to(out)),
+            "sha256": sha256(data),
+            "bytes": len(data),
+            "covers": covers,
+        })
+        return data
+
+    def write_piece(rel: str, data: bytes) -> Path:
+        p = out / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_bytes(data)
+        return p
+
+    def ddl(name: str) -> str:
+        row = src.execute(
+            "SELECT sql FROM sqlite_master WHERE name=?", (name,)).fetchone()
+        return row[0]
+
+    # ------------------------------------------------------------------
+    # notes.db — chunks verbatim (design §4.2), semantic, diagrams, cards
+    # ------------------------------------------------------------------
+    notes_db_path = idx_dir / "notes.db"
+    if notes_db_path.exists():
+        notes_db_path.unlink()
+    nd = sqlite3.connect(notes_db_path)
+    nd.execute("ATTACH DATABASE ? AS src", (f"file:{src_path}?mode=ro",))
+    for table in ("files", "chunks", "diagrams", "diagram_fts",
+                  "semantic_model", "semantic_vectors", "cards"):
+        nd.execute(ddl(table))
+        if table == "chunks":
+            nd.execute("INSERT INTO chunks(rowid, text, topic, subject, file, page) "
+                       "SELECT rowid, text, topic, subject, file, page FROM src.chunks ORDER BY rowid")
+        elif table == "diagram_fts":
+            nd.execute("INSERT INTO diagram_fts(rowid, caption, file, page, path) "
+                       "SELECT rowid, caption, file, page, path FROM src.diagram_fts ORDER BY rowid")
+        elif table == "semantic_vectors":
+            nd.execute("INSERT INTO semantic_vectors(rowid, vec) SELECT rowid, vec FROM src.semantic_vectors ORDER BY rowid")
+        elif table == "semantic_model":
+            nd.execute("INSERT INTO semantic_model(key, value) SELECT key, value FROM src.semantic_model ORDER BY key")
+        elif table == "diagrams":
+            nd.execute("INSERT INTO diagrams SELECT * FROM src.diagrams ORDER BY id")
+        elif table == "files":
+            nd.execute("INSERT INTO files SELECT * FROM src.files ORDER BY file")
+        elif table == "cards":
+            nd.execute("INSERT INTO cards SELECT * FROM src.cards ORDER BY id")
+    nd.commit()
+    nd.execute("DETACH src")
+    nd.close()
+    register("notes-index", notes_db_path,
+             "notes search index: chunks FTS (verbatim), diagrams, meaning model+vectors, files, cards")
+
+    # ------------------------------------------------------------------
+    # bank.db — slim questions + full questions_fts + topics + papers
+    # ------------------------------------------------------------------
+    labels = {}
+    derived_path = repo / "jeeguru" / "derived_unique.json"
+    if derived_path.exists():
+        raw_labels = json.loads(derived_path.read_text())
+        if isinstance(raw_labels, dict):
+            labels = {qid: {"derived_class": (v or {}).get("class")}
+                      for qid, v in raw_labels.items()
+                      if isinstance(v, dict)}
+        else:
+            labels = {e["qid"]: e for e in raw_labels}
+    extra = {}
+    extra_path = repo / "jeeguru" / "extra_chapters.json"
+    if extra_path.exists():
+        extra = json.loads(extra_path.read_text())
+
+    bank_db_path = idx_dir / "bank.db"
+    if bank_db_path.exists():
+        bank_db_path.unlink()
+    bd = sqlite3.connect(bank_db_path)
+    bd.execute("ATTACH DATABASE ? AS src", (f"file:{src_path}?mode=ro",))
+    bd.execute(ddl("questions_fts"))
+    # The bank builder feeds the FTS the UNPACKED text (pyq_bank build path);
+    # the questions table stores stem/solution zlib-packed. Feed the same
+    # unpacked text or every bm25 score shifts (measured in Slice 0: probe
+    # scores moved from the -9.85 class to the -6.40 class when packed
+    # bytes were tokenised).
+    fts_rows = []
+    for r in src.execute(
+            "SELECT rowid AS _r, stem_text, solution_text, subject, chapter, topic "
+            "FROM questions ORDER BY rowid"):
+        fts_rows.append((
+            r["_r"],
+            pyq_bank._unpack_text(r["stem_text"]),
+            pyq_bank._unpack_text(r["solution_text"]),
+            r["subject"] or "", r["chapter"] or "", r["topic"] or "",
+        ))
+    bd.executemany(
+        "INSERT INTO questions_fts(rowid, stem_text, solution_text, subject, chapter, topic) "
+        "VALUES (?,?,?,?,?,?)", fts_rows)
+    # papers catalogue (paper_title/shift are constant per paper_key — measured)
+    bd.execute("""CREATE TABLE papers(
+        paper_key TEXT PRIMARY KEY, exam TEXT, source_exam TEXT, year INTEGER,
+        date TEXT, paper_title TEXT, shift TEXT)""")
+    bd.execute(
+        "INSERT INTO papers SELECT paper_key, MIN(exam), MIN(source_exam), MIN(year), "
+        "MIN(date), MIN(paper_title), MIN(shift) FROM src.questions GROUP BY paper_key")
+    # slim question metadata — no bodies; unscored precomputed by server rule
+    bd.execute("""CREATE TABLE question_meta(
+        qid TEXT PRIMARY KEY, rowid INTEGER, exam TEXT, source_exam TEXT,
+        year INTEGER, date TEXT, paper_key TEXT, paper INTEGER, session TEXT,
+        number INTEGER,
+        subject TEXT, chapter TEXT, chapter_id TEXT, topic TEXT, topic_id TEXT,
+        type TEXT, difficulty TEXT, marks REAL, neg_marks REAL,
+        unscored INTEGER, has_image INTEGER, derived_class TEXT,
+        extra_chapters TEXT)""")
+    rows = src.execute("SELECT *, rowid AS _rowid FROM questions ORDER BY rowid").fetchall()
+    meta_rows = []
+    for r in rows:
+        q = pyq_bank.row_to_question(r)
+        # server rule on the RAW row, exactly as get_meta/get_drill call it
+        unscored = 1 if pyq_drill._is_unscored(dict(r)) else 0
+        lab = labels.get(q["qid"]) or {}
+        ex = extra.get(q["qid"]) or []
+        meta_rows.append((
+            q["qid"], r["_rowid"], q.get("exam"), q.get("sourceExam"), q.get("year"),
+            q.get("date"), q.get("paperKey"), q.get("paper"), q.get("session"),
+            q.get("number"),
+            q.get("subject"), q.get("chapter"), q.get("chapterId"),
+            q.get("topic"), q.get("topicId"), q.get("type"), q.get("difficulty"),
+            q.get("marks"), q.get("negMarks"), unscored,
+            1 if q.get("imageRefs") else 0,
+            lab.get("derived_class"), ";".join(ex),
+        ))
+    bd.executemany("INSERT INTO question_meta VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", meta_rows)
+    bd.execute("CREATE INDEX qm_filters ON question_meta(subject, chapter_id, exam, year)")
+    bd.execute("CREATE INDEX qm_paper ON question_meta(paper_key)")
+    # question_topics verbatim (design §7.4: exporter carries it as-is)
+    bd.execute(ddl("question_topics"))
+    bd.execute("INSERT INTO question_topics SELECT * FROM src.question_topics ORDER BY qid, role")
+    bd.commit()
+    bd.execute("DETACH src")
+    bd.close()
+    register("bank-index", bank_db_path,
+             "bank search index: questions FTS, slim question metadata, papers, topic assignments, unique labels")
+
+    # ------------------------------------------------------------------
+    # catalogue — concept_sheet.index() + pyq_drill.get_meta(), verbatim
+    # ------------------------------------------------------------------
+    catalogue = {
+        "format": "jeeguru-catalog-v1",
+        "generation": gen,
+        "builtFromCommit": built_from,
+        "files": concept_sheet.index(),
+        "bankMeta": pyq_drill.get_meta(),
+    }
+    cat_path = write_piece("idx/catalog.json",
+                           json.dumps(catalogue, ensure_ascii=False, separators=(",", ":")).encode())
+    register("catalog", cat_path, "files + sheets catalogue and drill meta (first paint)")
+
+    # ------------------------------------------------------------------
+    # text/ pieces — per notes file content (chunks + pages)
+    # ------------------------------------------------------------------
+    file_slugs = Slugger()
+    file_ids = {}
+    for f in src.execute("SELECT file, subject, kind FROM files ORDER BY file"):
+        fid = file_slugs.get(f["file"], f["file"])
+        file_ids[f["file"]] = fid
+        chunks = [dict(r) for r in src.execute(
+            "SELECT rowid, page, topic, text FROM chunks WHERE file=? ORDER BY rowid", (f["file"],))]
+        pages = [dict(r) for r in src.execute(
+            "SELECT page, text FROM pages WHERE file=? ORDER BY page", (f["file"],))]
+        payload = {"file": f["file"], "fileId": fid, "subject": f["subject"],
+                   "kind": f["kind"], "chunks": chunks, "pages": pages}
+        data = gz_bytes(json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode())
+        h = sha256(data)[:8]
+        p = write_piece(f"text/{fid}.{h}.json.gz", data)
+        register(f"text:{fid}", p, f"notes content for {f['file']}")
+
+    # ------------------------------------------------------------------
+    # bank/ pieces — full records per (subject, chapter)
+    # ------------------------------------------------------------------
+    chap_slugs = Slugger()
+    groups = {}
+    for r in rows:
+        q = pyq_bank.row_to_question(r)
+        key = (q.get("subject") or "unknown", q.get("chapterId") or q.get("chapter") or "unknown")
+        groups.setdefault(key, []).append(q)
+    for (subject, chapter_id), grows in sorted(groups.items()):
+        slug = chap_slugs.get(f"{subject}-{chapter_id}", f"{subject}|{chapter_id}")
+        payload = {"subject": subject, "chapterId": chapter_id, "rows": grows}
+        data = gz_bytes(json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode())
+        h = sha256(data)[:8]
+        p = write_piece(f"bank/{slugify(subject)}/{slug}.{h}.json.gz", data)
+        register(f"bank:{subject}:{chapter_id}", p,
+                 f"full question records: {subject}/{chapter_id} ({len(grows)})")
+
+    # ------------------------------------------------------------------
+    # sheets/ pieces — concept_sheet.build() outputs verbatim
+    # ------------------------------------------------------------------
+    sheet_slugs = Slugger()
+    sheet_count = 0
+    for f in src.execute("SELECT file FROM files ORDER BY file"):
+        chapter_payload = concept_sheet.build(f["file"])
+        if not chapter_payload or chapter_payload.get("gap"):
+            continue
+        subject = chapter_payload.get("subject") or "unknown"
+        slug = sheet_slugs.get(f"{subject}-{chapter_payload.get('chapter')}",
+                               f"{subject}|{chapter_payload.get('chapter')}")
+        topics = {}
+        for t in (chapter_payload.get("concepts") or []):
+            name = t.get("topic") if isinstance(t, dict) else None
+            if name:
+                tp = concept_sheet.build(f["file"], name)
+                if tp and not tp.get("gap"):
+                    topics[name] = tp
+        payload = {"file": f["file"], "chapter": chapter_payload, "topics": topics}
+        data = gz_bytes(json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode())
+        h = sha256(data)[:8]
+        p = write_piece(f"sheets/{slugify(subject)}/{slug}.{h}.json.gz", data)
+        register(f"sheet:{f['file']}", p, f"concept sheet: {f['file']}")
+        sheet_count += 1
+
+    # ------------------------------------------------------------------
+    # dia/ pieces — notes diagrams, WebP-converted (§7.2)
+    # diagrams.path is relative to data/ (e.g. diagrams/<slug>/p4_1.png);
+    # published as dia/<slug>/<stem>.<hash8>.<ext>. The filename carries
+    # the content hash, so an unchanged diagram republishes as a no-op
+    # and a corrected one gets a new URL (§4.4). dia-index.json maps
+    # every diagrams-table path to its published URL.
+    # ------------------------------------------------------------------
+    dia_entries = {}
+    dia_missing = []
+    dia_rows = src.execute("SELECT id, path FROM diagrams ORDER BY id").fetchall()
+    for r in dia_rows:
+        rel = r["path"]  # diagrams/<slug>/<name>.<ext>
+        src_file = repo / "data" / rel
+        if not src_file.is_file():
+            dia_missing.append(rel)
+            continue
+        src_bytes = src_file.read_bytes()
+        out_bytes, out_ext = convert_diagram(src_bytes, src_file.suffix)
+        h = sha256(out_bytes)[:8]
+        parts = Path(rel).parts  # ('diagrams', '<slug>', '<name>.<ext>')
+        slug = parts[1] if len(parts) > 2 else "misc"
+        stem = Path(parts[-1]).stem
+        out_rel = f"dia/{slug}/{stem}.{h}.{out_ext}"
+        p = write_piece(out_rel, out_bytes)
+        dia_entries[rel] = {
+            "url": out_rel,
+            "sha256": sha256(out_bytes),
+            "bytes": len(out_bytes),
+            "format": out_ext,
+            "sourceSha256": sha256(src_bytes),
+        }
+    if dia_missing:
+        msg = (f"{len(dia_missing)} diagrams-table rows have no file under "
+               f"data/ (first: {dia_missing[0]})")
+        if args.allow_missing_dia:
+            print("WARNING (allowed):", msg)
+        else:
+            print("EXPORT FAILED:", msg)
+            sys.exit(1)
+    dia_index = {
+        "format": "jeeguru-dia-index-v1",
+        "generation": gen,
+        "entries": dia_entries,
+    }
+    dia_path = write_piece(f"idx/{gen}/dia-index.json",
+                           json.dumps(dia_index, ensure_ascii=False,
+                                      separators=(",", ":"), sort_keys=True).encode())
+    register("dia-index", dia_path,
+             "diagram image index: notes-diagram path -> published dia/ URL")
+
+    # ------------------------------------------------------------------
+    # manifest
+    # ------------------------------------------------------------------
+    counts = {
+        "chunks": src.execute("SELECT COUNT(*) FROM chunks").fetchone()[0],
+        "questions": src.execute("SELECT COUNT(*) FROM questions").fetchone()[0],
+        "files": src.execute("SELECT COUNT(*) FROM files").fetchone()[0],
+        "diagrams": src.execute("SELECT COUNT(*) FROM diagrams").fetchone()[0],
+        "sheets": sheet_count,
+    }
+    manifest = {
+        "format": "jeeguru-browser-data-v2",
+        "generation": gen,
+        "builtFromCommit": built_from,
+        "sourceIndexSha256": src_bytes_hash,
+        "fileIds": file_ids,
+        "counts": counts,
+        "pieces": pieces,
+    }
+    (out / "idx" / "manifest.json").write_text(json.dumps(manifest, indent=1))
+
+    # ------------------------------------------------------------------
+    # verify
+    # ------------------------------------------------------------------
+    problems = []
+    meta = catalogue["bankMeta"]
+    if meta["total"] != counts["questions"]:
+        problems.append(f"meta total {meta['total']} != {counts['questions']}")
+    chk = sqlite3.connect(f"file:{idx_dir}/bank.db?mode=ro", uri=True)
+    scored = chk.execute("SELECT COUNT(*) FROM question_meta WHERE unscored=0").fetchone()[0]
+    if scored != meta["scoredTotal"]:
+        problems.append(f"question_meta scored {scored} != meta scoredTotal {meta['scoredTotal']}")
+    qt = chk.execute("SELECT COUNT(*) FROM question_topics").fetchone()[0]
+    if qt != counts["questions"]:
+        problems.append(f"question_topics {qt} != questions {counts['questions']}")
+    chk.close()
+    if len(dia_entries) + len(dia_missing) != counts["diagrams"]:
+        problems.append(f"dia entries {len(dia_entries)} + missing {len(dia_missing)} "
+                        f"!= diagrams {counts['diagrams']}")
+    for probe, table in (('"conical" AND "pendulum"', "chunks"),
+                         ('"wave" AND "optics"', "chunks")):
+        a = src.execute(f"SELECT rowid, bm25({table}) FROM {table} WHERE {table} MATCH ? ORDER BY 2 LIMIT 20", (probe,)).fetchall()
+        ndb = sqlite3.connect(f"file:{notes_db_path}?mode=ro", uri=True)
+        b = ndb.execute(f"SELECT rowid, bm25({table}) FROM {table} WHERE {table} MATCH ? ORDER BY 2 LIMIT 20", (probe,)).fetchall()
+        ndb.close()
+        if [tuple(x) for x in a] != [tuple(x) for x in b]:
+            problems.append(f"notes bm25 parity failed: {probe}")
+    for probe in ('"torque"', '"ammonia"', '"integration"'):
+        a = src.execute("SELECT rowid, bm25(questions_fts, 8, 2, 1, 1, 1) FROM questions_fts WHERE questions_fts MATCH ? ORDER BY 2 LIMIT 20", (probe,)).fetchall()
+        bdb = sqlite3.connect(f"file:{bank_db_path}?mode=ro", uri=True)
+        b = bdb.execute("SELECT rowid, bm25(questions_fts, 8, 2, 1, 1, 1) FROM questions_fts WHERE questions_fts MATCH ? ORDER BY 2 LIMIT 20", (probe,)).fetchall()
+        bdb.close()
+        if [tuple(x) for x in a] != [tuple(x) for x in b]:
+            problems.append(f"bank bm25 parity failed (full): {probe}")
+    if problems:
+        print("VERIFY FAILED:")
+        for p in problems:
+            print(" -", p)
+        sys.exit(1)
+
+    idx_bytes = sum(p["bytes"] for p in pieces if p["id"] in ("notes-index", "bank-index", "catalog"))
+    total_bytes = sum(p["bytes"] for p in pieces)
+    print(f"OK gen {gen}: {len(pieces)} pieces, payload {total_bytes/1e6:.1f} MB, "
+          f"index pieces {idx_bytes/1e6:.2f} MB raw "
+          f"(notes {(notes_db_path.stat().st_size)/1e6:.2f}, bank {(bank_db_path.stat().st_size)/1e6:.2f}); "
+          f"dia files {len(dia_entries)}")
+    print("counts:", counts, "| scored:", scored, "| sheets:", sheet_count)
+
+
+if __name__ == "__main__":
+    main()

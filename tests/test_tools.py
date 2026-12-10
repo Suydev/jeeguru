@@ -11,7 +11,7 @@ import json
 import threading
 import unittest
 
-from jeerag import tools
+from jeeguru import tools
 
 
 def _capped(payload, timeout_s=5.0):

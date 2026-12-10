@@ -20,7 +20,7 @@ import { GlassLayer } from '@/components/liquid-glass/glass-layer'
 import {
   JG_BLUR,
   JG_OPTICS_PILL,
-} from '@/components/liquid-glass-jeerag/preset'
+} from '@/components/liquid-glass-jeeguru/preset'
 import { SegmentedControl } from '@/components/ui/segmented-control'
 import { applyThemeWithSweep } from '@/lib/themeSweep'
 import { cn } from '@/lib/utils'

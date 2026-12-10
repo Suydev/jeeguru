@@ -10,7 +10,7 @@ import { cn } from "cn"
 
 /**
  * Dropdown menu (Apple rebuild OS-1): the vendored kit's
- * GlassDropdownMenu under jeerag's long-standing component names, so
+ * GlassDropdownMenu under jeeguru's long-standing component names, so
  * every call site keeps its shape. The menu is real liquid glass: it
  * swells out of its control on a neck that thins and snaps (the kit's
  * stretch opening), its rows arrive one after another, and the
@@ -24,9 +24,9 @@ import { cn } from "cn"
  * - Item's `onClick` becomes the SDK item's `onSelect` (pointer and
  *   keyboard selection both run it, then the menu closes).
  * - Item's `variant="destructive"` becomes the kit's `destructive`.
- * Jeerag finishes: rows are at least 44px tall (the kit's are 40px)
+ * Jeeguru finishes: rows are at least 44px tall (the kit's are 40px)
  * via the scoped rule in index.css ("Apple rebuild OS-1"); content
- * defaults to jeerag's align=end / 6px offset.
+ * defaults to jeeguru's align=end / 6px offset.
  */
 
 function DropdownMenu({
@@ -50,7 +50,7 @@ function DropdownMenuTrigger({
   >) {
   if (render) {
     // The trigger is the kit's own glass button — never an asChild
-    // clone of jeerag's Button. Measured in the rig: the kit's glass
+    // clone of jeeguru's Button. Measured in the rig: the kit's glass
     // menu only exists when the opening control is the kit's anchor
     // (its own canvas host). asChild serves the plain SDK panel (no
     // glass, wrong text colour), and an anchor canvas injected into

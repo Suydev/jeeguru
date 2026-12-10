@@ -215,7 +215,7 @@ export function InteractiveSolutionPanel({
   if (status !== 'ready' || !walk) return null
 
   // The extracted QIS player renders the walk (web/src/vendor/qis). The previous
-  // jeerag player (InteractiveSolutionWalk) stays in the tree, unused here.
+  // jeeguru player (InteractiveSolutionWalk) stays in the tree, unused here.
   void onOpenNotes
   void renderStuckBranch
   return <PlayerWithVoice walk={fullWalk ?? walk} language={request?.language} className={className} onBackToAnswer={onBackToAnswer} recordContext={recordContext} />

@@ -11,8 +11,8 @@ import io
 import unittest
 from unittest.mock import Mock, patch
 
-from jeerag import webapp, tracker  # noqa: F401  (tracker imported unmocked)
-import jeerag.llm.manager  # noqa: F401  (import before config.load is patched)
+from jeeguru import webapp, tracker  # noqa: F401  (tracker imported unmocked)
+import jeeguru.llm.manager  # noqa: F401  (import before config.load is patched)
 
 CFG = {"llm_base_url": "http://example.invalid/v1", "top_k": 4}
 HITS = [{"file": "notes.pdf", "page": 3, "text": "Evidence on friction."}]
@@ -65,10 +65,10 @@ class ToolLoopTests(unittest.TestCase):
         with patch.object(webapp.config, "load", return_value=CFG), \
              patch.object(webapp.advanced_retrieve, "advanced_search", search), \
              patch.object(webapp, "_related_pyq", return_value=[]), \
-             patch("jeerag.tracker.log_query"), \
-             patch("jeerag.tools.execute",
+             patch("jeeguru.tracker.log_query"), \
+             patch("jeeguru.tools.execute",
                    return_value={"ok": True, "passages": []}), \
-             patch("jeerag.llm.manager.llm_manager", return_value=manager):
+             patch("jeeguru.llm.manager.llm_manager", return_value=manager):
             h.chat_stream(dict(body))
         stream = h.wfile.getvalue().decode()
         self.assertEqual(stream.count("event: tool\n"), 4)  # all rounds ran
@@ -92,10 +92,10 @@ class ToolLoopTests(unittest.TestCase):
         with patch.object(webapp.config, "load", return_value=CFG), \
              patch.object(webapp.advanced_retrieve, "advanced_search", search), \
              patch.object(webapp, "_related_pyq", return_value=[]), \
-             patch("jeerag.tracker.log_query"), \
-             patch("jeerag.tools.execute",
+             patch("jeeguru.tracker.log_query"), \
+             patch("jeeguru.tools.execute",
                    return_value={"ok": True, "passages": []}), \
-             patch("jeerag.llm.manager.llm_manager", return_value=manager):
+             patch("jeeguru.llm.manager.llm_manager", return_value=manager):
             h.chat_stream(dict(body))
         stream = h.wfile.getvalue().decode()
         self.assertEqual(stream.count("The answer is friction."), 1)
@@ -119,10 +119,10 @@ class ToolLoopTests(unittest.TestCase):
         with patch.object(webapp.config, "load", return_value=CFG), \
              patch.object(webapp.advanced_retrieve, "advanced_search", search), \
              patch.object(webapp, "_related_pyq", return_value=[]), \
-             patch("jeerag.tracker.log_query"), \
-             patch("jeerag.tools.execute",
+             patch("jeeguru.tracker.log_query"), \
+             patch("jeeguru.tools.execute",
                    return_value={"ok": True, "passages": []}), \
-             patch("jeerag.llm.manager.llm_manager", return_value=manager):
+             patch("jeeguru.llm.manager.llm_manager", return_value=manager):
             h.chat_stream(dict(body))
         stream = h.wfile.getvalue().decode()
         self.assertEqual(manager.chat.call_count, 1)

@@ -128,7 +128,7 @@ const CALORIE_MARKS = ['One calorie', '4.186']
     for (const t of (e.topics as Record<string, unknown>[]) || []) walk(`${owner}::${t.name}`, t)
   }
   for (const file of ['concept_notes.json', 'concept_topics.json', 'concept_links.json']) {
-    const data = JSON.parse(readFileSync(path.join(here, '../../jeerag', file), 'utf8'))
+    const data = JSON.parse(readFileSync(path.join(here, '../../jeeguru', file), 'utf8'))
     for (const [key, entry] of Object.entries(data)) walk(`${file}:${key}`, entry as Record<string, unknown>)
   }
   assert.ok(fields > 5000, `corpus scan covered ${fields} fields`)

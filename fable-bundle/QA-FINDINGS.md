@@ -1,4 +1,4 @@
-# jeerag live QA findings — 2026-12-05, 13:52–14:11 IST (browser pass on jeerag.vercel.app, build 429c230)
+# jeeguru live QA findings — 2026-12-05, 13:52–14:11 IST (browser pass on jeeguru.vercel.app, build 429c230)
 
 Context: two answers generated fine at the start (disc ratio, Bernoulli); from ~14:01 the
 gateway returned 429 "Free usage limit reached" and every generation failed
@@ -22,7 +22,7 @@ gateway returned 429 "Free usage limit reached" and every generation failed
   available in this build. The passage text is in the sources drawer." Prev/next navigate
   but every page shows it. FIX PROPERLY: the PDFs are public in the GitHub repo — fetch the
   one needed PDF on demand (raw/jsDelivr), cache in /tmp per instance, render the page with
-  PyMuPDF, serve it. A full verified local mirror also exists at ~/workspace/jeerag-full/.
+  PyMuPDF, serve it. A full verified local mirror also exists at ~/workspace/jeeguru-full/.
 - B4 PYQs stapled with NEGATIVE relevance scores (−11.5, −8.4, −7.4), no floor, no LLM
   judgement: theory Q on static friction got JEE Adv 2014 ladder Q8; Bernoulli got AC
   resonance + helium cylinder; moment of inertia got proton/photon + an EM tube question;

@@ -1,4 +1,4 @@
-"""Vercel adapter for jeerag (JEE notes RAG web app).
+"""Vercel adapter for jeeguru (JEE notes RAG web app).
 
 Why this shape: Vercel's current Python handling treats the project as a
 backend framework app. vercel.json rewrites into an /api function arrive
@@ -7,35 +7,35 @@ path is not recoverable, so instead this module is loaded as the project
 entrypoint (``app.py`` re-exports ``app``) and Vercel routes every request
 to it with the original path intact.
 
-``app`` is a thin WSGI bridge around jeerag's own
+``app`` is a thin WSGI bridge around jeeguru's own
 ``BaseHTTPRequestHandler``: each WSGI request is serialised back into a
-raw HTTP request, fed to an unmodified ``jeerag.webapp.Handler`` over an
+raw HTTP request, fed to an unmodified ``jeeguru.webapp.Handler`` over an
 in-memory connection, and the raw response is parsed back into WSGI.
-All application logic stays in the ``jeerag`` package.
+All application logic stays in the ``jeeguru`` package.
 
-Bootstrap (cold start, before jeerag is imported):
+Bootstrap (cold start, before jeeguru is imported):
 
-* jeerag reads its config from the JSON file named by ``JEERAG_CONFIG``
-  (see ``jeerag/config.py``). The bundle filesystem is read-only, so the
+* jeeguru reads its config from the JSON file named by ``JEEGURU_CONFIG``
+  (see ``jeeguru/config.py``). The bundle filesystem is read-only, so the
   config is generated in /tmp from environment variables.
-* jeerag's data dir must be writable (SQLite index reads + querylog.db
-  writes via ``jeerag/tracker.py``), so it also lives in /tmp. The search
+* jeeguru's data dir must be writable (SQLite index reads + querylog.db
+  writes via ``jeeguru/tracker.py``), so it also lives in /tmp. The search
   index (data/index.db, ~22 MB) is copied from the bundle when present,
-  otherwise downloaded once per instance from ``JEERAG_INDEX_URL``
-  (default: the copy committed in the public Suydev/jeerag repo).
-* The LLM API key comes only from the ``JEERAG_LLM_API_KEY`` project
+  otherwise downloaded once per instance from ``JEEGURU_INDEX_URL``
+  (default: the copy committed in the public Suydev/jeeguru repo).
+* The LLM API key comes only from the ``JEEGURU_LLM_API_KEY`` project
   environment variable and is written solely into the /tmp config.
 
 Diagram PNGs and the source PDFs are not bundled in v1: /diagrams/* and
-/pdfpage/* return jeerag's normal 404s, which the frontend handles
+/pdfpage/* return jeeguru's normal 404s, which the frontend handles
 gracefully (diagram chips open a page viewer with an error toast).
 
 TTS fast path: Vercel routes every request to this one entrypoint, so
 /api/tts.py never becomes its own function here. The split the voice
 study asked for is therefore done at this layer instead: POST /api/tts
 is served by the lightweight handler in api/tts.py (loaded by path —
-it imports only jeerag.speech and the cloud store), and the heavy
-bootstrap below (index copy, full jeerag.webapp import, warm-up search)
+it imports only jeeguru.speech and the cloud store), and the heavy
+bootstrap below (index copy, full jeeguru.webapp import, warm-up search)
 runs lazily on the first NON-TTS request. A fresh instance whose first
 request is a Listen press never pays for the search stack.
 """
@@ -47,18 +47,19 @@ import shutil
 import sys
 import threading
 import urllib.request
+import envcompat  # noqa: F401  (JEERAG_* -> JEEGURU_* env shim)
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-_WORK = Path("/tmp/jeerag")
+_WORK = Path("/tmp/jeeguru")
 _DATA_DIR = _WORK / "data"
 _CONFIG_PATH = _WORK / "config.json"
 _INDEX_URL = os.environ.get(
-    "JEERAG_INDEX_URL",
-    "https://raw.githubusercontent.com/Suydev/jeerag/master/data/index.db",
+    "JEEGURU_INDEX_URL",
+    "https://raw.githubusercontent.com/Suydev/jeeguru/master/data/index.db",
 )
 _INDEX_MIN_BYTES = 1_000_000  # a real index is ~22 MB; reject error pages
 
@@ -67,7 +68,7 @@ def _fetch_index(dst: Path) -> bool:
     """Download the search index to ``dst`` (atomic-ish via a temp file)."""
     tmp = dst.with_suffix(".db.part")
     try:
-        req = urllib.request.Request(_INDEX_URL, headers={"User-Agent": "jeerag-vercel"})
+        req = urllib.request.Request(_INDEX_URL, headers={"User-Agent": "jeeguru-vercel"})
         with urllib.request.urlopen(req, timeout=120) as resp, open(tmp, "wb") as fh:
             shutil.copyfileobj(resp, fh, length=1024 * 1024)
         if tmp.stat().st_size < _INDEX_MIN_BYTES:
@@ -102,15 +103,15 @@ def _bootstrap() -> None:
         "data_dir": str(_DATA_DIR),
         "top_k": 5,
         "llm_base_url": os.environ.get(
-            "JEERAG_LLM_BASE_URL", "https://opencode2api-peach.vercel.app/v1"),
+            "JEEGURU_LLM_BASE_URL", "https://opencode2api-peach.vercel.app/v1"),
         "llm_model": os.environ.get(
-            "JEERAG_LLM_MODEL", "deepseek-v4.1-flash-free"),
-        "llm_api_key": os.environ.get("JEERAG_LLM_API_KEY", ""),
+            "JEEGURU_LLM_MODEL", "deepseek-v4.1-flash-free"),
+        "llm_api_key": os.environ.get("JEEGURU_LLM_API_KEY", ""),
         # Shared Revise Concept cards (concept-cards branch). The token is
         # read only here, into the server-side /tmp config — it never
         # reaches the client bundle. Without it, cards still generate and
         # serve from memory/spool; branch pushes queue until it is set.
-        "concept_cards_github_token": os.environ.get("JEERAG_GITHUB_TOKEN", ""),
+        "concept_cards_github_token": os.environ.get("JEEGURU_GITHUB_TOKEN", ""),
         "llm_max_tokens": 16384,
         "llm_temperature": 0.7,
         "llm_first_event_timeout": 120,
@@ -124,9 +125,9 @@ def _bootstrap() -> None:
         "spaced_repeat": True,
     }
     _CONFIG_PATH.write_text(json.dumps(cfg, indent=2))
-    # jeerag.config resolves CONFIG_PATH from this env var at import time,
+    # jeeguru.config resolves CONFIG_PATH from this env var at import time,
     # so it must be set before the package is first imported.
-    os.environ["JEERAG_CONFIG"] = str(_CONFIG_PATH)
+    os.environ["JEEGURU_CONFIG"] = str(_CONFIG_PATH)
 
 
 def _warm_up() -> None:
@@ -137,7 +138,7 @@ def _warm_up() -> None:
     bootstrap instead; failures must never take the instance down.
     """
     try:
-        from jeerag import advanced_retrieve, config  # noqa: E402
+        from jeeguru import advanced_retrieve, config  # noqa: E402
         # Local work only: with no LLM configured the HyDE/expansion steps
         # short-circuit, so this never spends a model call at cold start.
         cfg = dict(config.load())
@@ -146,11 +147,11 @@ def _warm_up() -> None:
             "wave optics interference", k=1, mode="auto", cfg=cfg,
             use_loop=False)
     except Exception as e:  # noqa: BLE001
-        print(f"jeerag warm-up skipped: {type(e).__name__}: {e}", file=sys.stderr)
+        print(f"jeeguru warm-up skipped: {type(e).__name__}: {e}", file=sys.stderr)
 
 
 # --- lazy full-app bootstrap -------------------------------------------------
-# Importing jeerag.webapp pulls in the whole search stack, and _bootstrap
+# Importing jeeguru.webapp pulls in the whole search stack, and _bootstrap
 # copies/downloads the ~22 MB index; both used to run at module import,
 # so even a bare Listen press on a fresh instance waited behind them.
 # They now run once, on the first non-TTS request (see the docstring).
@@ -169,14 +170,14 @@ def _ensure_full_app() -> None:
         if _full_ready:
             return
         _bootstrap()
-        from jeerag.webapp import Handler as _JeeragHandler
-        from jeerag.webapp import SECURITY_HEADERS
+        from jeeguru.webapp import Handler as _JeeguruHandler
+        from jeeguru.webapp import SECURITY_HEADERS
 
-        class _H(_JeeragHandler):
-            """jeerag's request handler with a deployment marker header."""
+        class _H(_JeeguruHandler):
+            """jeeguru's request handler with a deployment marker header."""
 
             def end_headers(self):
-                self.send_header("X-Jeerag-Adapter", "wsgi1")
+                self.send_header("X-Jeeguru-Adapter", "wsgi1")
                 super().end_headers()
 
         _Handler = _H
@@ -200,7 +201,7 @@ def _serve_tts(environ, start_response):
                 import importlib.util
 
                 spec = importlib.util.spec_from_file_location(
-                    "jeerag_tts_lite", ROOT / "api" / "tts.py")
+                    "jeeguru_tts_lite", ROOT / "api" / "tts.py")
                 mod = importlib.util.module_from_spec(spec)
                 spec.loader.exec_module(mod)
                 _tts_app = mod.app
@@ -214,7 +215,7 @@ def _serve_tts(environ, start_response):
 # deployment build, so web/dist sits in the function bundle next to this
 # file. GET/HEAD requests for pages and built assets are served from it
 # here; every backend path (/api/*, /pdfpage/*, /diagrams/*, /static/*)
-# and all non-GET traffic still goes to jeerag's handler through the
+# and all non-GET traffic still goes to jeeguru's handler through the
 # bridge below. If web/dist is absent, _serve_dist returns None for
 # everything and the deployment behaves exactly as it did pre-swap.
 # ---------------------------------------------------------------------------
@@ -266,7 +267,7 @@ def _serve_dist(environ, start_response):
     headers = [("Content-Type", ctype),
                ("Content-Length", str(len(data))),
                ("Cache-Control", cache),
-               ("X-Jeerag-Adapter", "wsgi1-react")]
+               ("X-Jeeguru-Adapter", "wsgi1-react")]
     # Same browser security headers the API handler sends (webapp.py);
     # the app shell is the response clickjacking would target.
     headers.extend(_SECURITY_HEADERS)
@@ -298,7 +299,7 @@ class _MemConn:
     The handler runs in a worker thread; whatever it writes (and flushes)
     is put on ``self.q`` immediately so ``app`` can yield it to the client
     while the handler is still working. Once the client goes away
-    (``closed``), writes raise BrokenPipeError, which jeerag's SSE writer
+    (``closed``), writes raise BrokenPipeError, which jeeguru's SSE writer
     already turns into SystemExit, ending the worker cleanly.
     """
 

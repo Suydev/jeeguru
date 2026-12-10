@@ -1,7 +1,7 @@
-# TOOLS.md — every tool in jeerag, its contract, and how to install them
+# TOOLS.md — every tool in jeeguru, its contract, and how to install them
 
 Reference for humans and for the next AI developer. Two environments appear
-throughout: **PRoot** (this build, glibc, repo at `/root/jeerag`) and
+throughout: **PRoot** (this build, glibc, repo at `/root/jeeguru`) and
 **Termux** (bionic, repo wherever you clone it, notes at
 `~/storage/shared/JEE/Ambarish notes` after `termux-setup-storage`).
 
@@ -28,7 +28,7 @@ and reinstall from pkg.
 `python3 -m venv .venv` + `requirements.txt` (system pip is PEP-668 locked).
 tesseract 5.5.3 already on PATH.
 
-## 1. MCP tools (`python -m jeerag.mcp_server`, stdio)
+## 1. MCP tools (`python -m jeeguru.mcp_server`, stdio)
 
 | Tool | Input | Output | Notes |
 |---|---|---|---|
@@ -40,7 +40,7 @@ tesseract 5.5.3 already on PATH.
 
 Registration: see README §MCP. Client test: `tests/test_mcp.py`.
 
-## 2. HTTP API (`python -m jeerag.webapp`, 127.0.0.1:8613)
+## 2. HTTP API (`python -m jeeguru.webapp`, 127.0.0.1:8613)
 
 | Endpoint | Method | Contract |
 |---|---|---|
@@ -54,17 +54,17 @@ Registration: see README §MCP. Client test: `tests/test_mcp.py`.
 ## 3. CLI
 
 ```bash
-.venv/bin/python -m jeerag.index ["substring"]   # build/resume index
+.venv/bin/python -m jeeguru.index ["substring"]   # build/resume index
 .venv/bin/python ask.py "question"               # retrieval demo
 python3 install.py [--no-build|--rebuild]        # one-shot setup
 python3 uninstall.py [--purge]                   # teardown (keeps data by default)
 ```
 
-## 4. Internal Python API (`jeerag/retrieve.py`)
+## 4. Internal Python API (`jeeguru/retrieve.py`)
 
 `search(q,k) · build_context(hits) · diagrams_for(hits,limit) · page_text(file,page)
 · topics() · stats() · sanitize_query(q) · connect() · db_path()` — all
-config-driven via `jeerag/config.py` (defaults < config.json < `JEERAG_*` env).
+config-driven via `jeeguru/config.py` (defaults < config.json < `JEEGURU_*` env).
 
 ## 5. Data contracts
 
@@ -76,9 +76,9 @@ config-driven via `jeerag/config.py` (defaults < config.json < `JEERAG_*` env).
 
 ## 6. Tools that DON'T exist yet (build order — details in docs/IDEAS.md)
 
-1. `jeerag.caption` — vision-LLM diagram captioner (resumable, `caption` column).
-2. `jeerag.formulas` — formula-sheet generator (LaTeX → PDF via fitz).
-3. `jeerag.resources` — MCP resources (`jeerag://notes/{file}/p{page}`).
+1. `jeeguru.caption` — vision-LLM diagram captioner (resumable, `caption` column).
+2. `jeeguru.formulas` — formula-sheet generator (LaTeX → PDF via fitz).
+3. `jeeguru.resources` — MCP resources (`jeeguru://notes/{file}/p{page}`).
 4. `index --force <substring>` — clean redo of one file.
 5. `/pdfpage/{file}/{page}.png` on-demand original-page render (LRU, 120dpi).
 6. PYQ indexer for `JEE Adv Papers`/`JEE Main Shift Papers` folders (same

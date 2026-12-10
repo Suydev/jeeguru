@@ -45,8 +45,8 @@ const { installAppErrorCapture, isChunkLoadMessage, describeReason } =
   await import('../src/lib/appErrorCapture.ts')
 const { AppErrorBoundary } = await import('../src/lib/appErrorBoundary.ts')
 
-const STORE_KEY = 'jeerag:model-errors:v1'
-const QUEUE_KEY = 'jeerag:model-error-uploads:v1'
+const STORE_KEY = 'jeeguru:model-errors:v1'
+const QUEUE_KEY = 'jeeguru:model-error-uploads:v1'
 const queue = () =>
   JSON.parse(store.get(QUEUE_KEY) ?? '[]') as Array<Record<string, unknown>>
 

@@ -140,10 +140,10 @@ test('corrupt persisted state degrades to an empty envelope', () => {
 
 test('clear removes only drill state', () => {
   freshSession()
-  mem.setItem('jeerag:pyq-drill:v1', '{"version":1,"attempts":[]}')
+  mem.setItem('jeeguru:pyq-drill:v1', '{"version":1,"attempts":[]}')
   clearDrillState()
   assert.equal(mem.getItem(drillStateStorageKey()), null)
-  assert.notEqual(mem.getItem('jeerag:pyq-drill:v1'), null)
+  assert.notEqual(mem.getItem('jeeguru:pyq-drill:v1'), null)
 })
 
 const sampleProgress: DrillProgress = {

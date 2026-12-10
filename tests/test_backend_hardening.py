@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import Mock, patch
 
-from jeerag import retrieve, tracker, webapp  # noqa: F401  (tracker imported
+from jeeguru import retrieve, tracker, webapp  # noqa: F401  (tracker imported
 # up front: its module-level DB path must resolve before tests patch
 # config.load with a minimal CFG)
 
@@ -37,7 +37,7 @@ def hit(score, qid="bank-p", text="limiting friction equal to mu times the norma
 
 class RelatedPyqFloorTests(unittest.TestCase):
     def run_floor(self, hits):
-        with patch("jeerag.pyq_bank.search_questions", return_value=hits):
+        with patch("jeeguru.pyq_bank.search_questions", return_value=hits):
             return retrieve.related_pyq("why does limiting friction equal mu N")
 
     def test_non_overlapping_bank_rows_are_dropped(self):
@@ -96,8 +96,8 @@ class PyqDisplayRecordTests(unittest.TestCase):
     CAPPED = {"qid": "bank-a", "solution_text": "s" * 300 + "…"}
 
     def swap(self, chosen, full):
-        with patch("jeerag.pyq_bank.get_question", return_value=full) as get, \
-             patch("jeerag.retrieve.db_path", return_value=Path("unused.db")):
+        with patch("jeeguru.pyq_bank.get_question", return_value=full) as get, \
+             patch("jeeguru.retrieve.db_path", return_value=Path("unused.db")):
             out = webapp._full_pyq_records(chosen)
         return out, get
 
@@ -130,8 +130,8 @@ class AnswerRouteChoiceTests(unittest.TestCase):
              patch.object(webapp.advanced_retrieve, "advanced_search",
                           return_value=dict(RESULT)), \
              patch.object(webapp, "_related_pyq", return_value=list(CANDS)), \
-             patch("jeerag.tracker.log_query"), \
-             patch("jeerag.llm.manager.llm_manager", return_value=manager):
+             patch("jeeguru.tracker.log_query"), \
+             patch("jeeguru.llm.manager.llm_manager", return_value=manager):
             handler.answer_json({"question": "limiting friction", "mode": "auto"})
         return handler._json.call_args.args[0]
 
@@ -172,8 +172,8 @@ class AnswerRouteChoiceTests(unittest.TestCase):
              patch.object(webapp.advanced_retrieve, "advanced_search",
                           return_value=dict(RESULT)), \
              patch.object(webapp, "_related_pyq", return_value=list(CANDS)), \
-             patch("jeerag.tracker.log_query"), \
-             patch("jeerag.llm.manager.llm_manager", return_value=manager):
+             patch("jeeguru.tracker.log_query"), \
+             patch("jeeguru.llm.manager.llm_manager", return_value=manager):
             handler.chat_stream({"question": "limiting friction", "mode": "auto"})
         stream = handler.wfile.getvalue().decode()
         done = json.loads(stream.split("event: done\ndata: ")[1].split("\n\n")[0])

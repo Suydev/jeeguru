@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "jeerag"
+name = "jeeguru"
 version = "0.1.0"
 description = "RAG over scanned JEE physics/maths notes: BM25 search, diagram crops, MCP server, web chat"
 readme = "README.md"
@@ -30,16 +30,16 @@ dependencies = [
 mcp = ["mcp>=1.0"]
 
 [project.urls]
-Homepage = "https://github.com/suydev/jeerag"
+Homepage = "https://github.com/suydev/jeeguru"
 
 [project.scripts]
-jeerag = "jeerag.cli:main"
+jeeguru = "jeeguru.cli:main"
 
 [tool.setuptools]
-packages = ["jeerag", "jeerag.llm", "jeerag.llm.providers"]
+packages = ["jeeguru", "jeeguru.llm", "jeeguru.llm.providers"]
 
 [tool.setuptools.package-data]
-jeerag = ["agent_prompt.md",
+jeeguru = ["agent_prompt.md",
           "static/*.html", "static/*.webmanifest", "static/css/*.css",
           "static/js/*.js", "static/icons/*.png", "static/vendor/*.js",
           "static/vendor/*.css", "static/vendor/fonts/*"]

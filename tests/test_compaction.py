@@ -4,7 +4,7 @@ Pins Suyash's 2026-12-09 orders:
 - The teacher's reading caps are lifted: config top_k 200, passages at
   FULL text, diagrams up to the configured ceiling (300, not 6) —
   admitted until the active model's input budget fills
-  (jeerag.llm.limits).
+  (jeeguru.llm.limits).
 - Compaction changes only what is SENT to the model. The stored chat
   is never touched: assemble_history must not mutate the history it is
   given, and the brief is a derived cache (browser-owned on device;
@@ -22,7 +22,7 @@ import unittest
 import unittest.mock
 from pathlib import Path
 
-from jeerag import compaction, config, retrieve, webapp
+from jeeguru import compaction, config, retrieve, webapp
 
 
 def _turns(n_pairs, chars=300):
@@ -166,7 +166,7 @@ class LiftedCapsTests(unittest.TestCase):
     def test_config_defaults(self):
         # Suyash's ceilings (2026-12-09): 200 passages, 300 diagrams —
         # admitted until the active model's input budget fills
-        # (jeerag.llm.limits), never beyond its window.
+        # (jeeguru.llm.limits), never beyond its window.
         d = config.DEFAULTS
         self.assertEqual(d["top_k"], 200)
         self.assertEqual(d["diagram_limit"], 300)

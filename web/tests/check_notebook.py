@@ -30,7 +30,7 @@ def src(rel):
 
 
 report("store is per-account local envelope (Daily Challenge pattern)",
-       "jeerag:notebook:v1:" in src("src/lib/notebookStore.ts")
+       "jeeguru:notebook:v1:" in src("src/lib/notebookStore.ts")
        and "configureAccountNotebook" in src("src/App.tsx"))
 report("notebook never writes Doubt Deck state",
        "deckStore" not in src("src/lib/notebookStore.ts")

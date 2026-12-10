@@ -71,7 +71,7 @@ async function test(name: string, fn: () => Promise<void> | void) {
 
 await test('501 pending attempts flush in two calls and none is lost', async () => {
   clearAttempts()
-  mem.removeItem('jeerag:pyq-drill:synced:v1')
+  mem.removeItem('jeeguru:pyq-drill:synced:v1')
   posted.length = 0
   stored.length = 0
   for (let i = 0; i < 501; i += 1) recordAttempt(attempt(i))
@@ -88,7 +88,7 @@ await test('501 pending attempts flush in two calls and none is lost', async () 
 
 await test('a failed chunk leaves the rest unsynced for the next flush', async () => {
   clearAttempts()
-  mem.removeItem('jeerag:pyq-drill:synced:v1')
+  mem.removeItem('jeeguru:pyq-drill:synced:v1')
   posted.length = 0
   stored.length = 0
   for (let i = 0; i < 600; i += 1) recordAttempt(attempt(i))

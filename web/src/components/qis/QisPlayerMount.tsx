@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 
 import type { InteractiveSolutionWalkData } from '@/components/solution/types'
 import { WalkRecorder, type WalkRecordContext } from '@/lib/walkRecord'
-import { JEERAG_QIS_LESSON_KEY, QIS_PLAYER_VERSION, toQisBundle, toQisQuestion, type QisClips } from './lessonAdapter'
+import { JEEGURU_QIS_LESSON_KEY, QIS_PLAYER_VERSION, toQisBundle, toQisQuestion, type QisClips } from './lessonAdapter'
 
 interface QisRuntime {
   destroy(): void
@@ -81,7 +81,7 @@ export function QisPlayerMount({
   useEffect(() => {
     const remember = (lang: unknown) => {
       if (lang === 'en' || lang === 'hi') {
-        try { localStorage.setItem('jeerag.walkLang', lang) } catch { /* private mode */ }
+        try { localStorage.setItem('jeeguru.walkLang', lang) } catch { /* private mode */ }
       }
     }
     const onTrack = (event: Event) => {
@@ -130,9 +130,9 @@ export function QisPlayerMount({
       type: 'init',
       question,
       test: [question],
-      available: [JEERAG_QIS_LESSON_KEY],
-      user: { id: 'jeerag-local-student', tourDone: true },
-      context: { packId: 'jeerag', testId: walk.walkId, exam: 'JEE' },
+      available: [JEEGURU_QIS_LESSON_KEY],
+      user: { id: 'jeeguru-local-student', tourDone: true },
+      context: { packId: 'jeeguru', testId: walk.walkId, exam: 'JEE' },
       bundle,
       content: {},
       theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light',

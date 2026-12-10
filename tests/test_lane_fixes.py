@@ -17,7 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 class StripQidsTests(unittest.TestCase):
     def test_prose_shapes(self):
-        from jeerag.webapp import strip_qids, parse_pyq_choice
+        from jeeguru.webapp import strip_qids, parse_pyq_choice
         self.assertEqual(
             strip_qids("(JEE Main 2014, qid kMjbNAINowqU3Q4SdJzYM) shows this."),
             "(JEE Main 2014) shows this.")
@@ -33,8 +33,8 @@ class StripQidsTests(unittest.TestCase):
 
 class WalkBudgetTests(unittest.TestCase):
     def test_manager_passes_retry_budget(self):
-        from jeerag.llm.manager import LLMManager
-        from jeerag.walk import _walk_llm_cfg
+        from jeeguru.llm.manager import LLMManager
+        from jeeguru.walk import _walk_llm_cfg
         wcfg = _walk_llm_cfg({})
         self.assertEqual(wcfg["llm_retries"], 0)
         self.assertTrue(wcfg["llm_no_complete_fallback"])
@@ -66,7 +66,7 @@ class ProviderStatusTests(unittest.TestCase):
         srv = HTTPServer(("127.0.0.1", 0), Handler)
         threading.Thread(target=srv.serve_forever, daemon=True).start()
         try:
-            from jeerag.llm.providers.openai_compat import (
+            from jeeguru.llm.providers.openai_compat import (
                 OpenAICompatibleProvider)
             provider = OpenAICompatibleProvider({
                 "base_url": f"http://127.0.0.1:{srv.server_port}/v1",
@@ -83,7 +83,7 @@ class ProviderStatusTests(unittest.TestCase):
 
 class TopicCountsTests(unittest.TestCase):
     def test_batched_counts_match_scored_rule(self):
-        from jeerag import pyq_drill
+        from jeeguru import pyq_drill
         fd, path = tempfile.mkstemp(suffix=".db")
         os.close(fd)
         try:

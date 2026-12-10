@@ -58,8 +58,8 @@ export function Figure({
   const label = caption ?? (spec as FigureSpec)?.caption
   return (
     <figure className={className} data-figure-kind={kind} data-figure-facts={facts ? JSON.stringify(facts) : undefined}>
-      <style>{'.jeerag-figure-svg svg{width:100%;height:auto;display:block}'}</style>
-      <div className="jeerag-figure-svg" dangerouslySetInnerHTML={{ __html: inner }} />
+      <style>{'.jeeguru-figure-svg svg{width:100%;height:auto;display:block}'}</style>
+      <div className="jeeguru-figure-svg" dangerouslySetInnerHTML={{ __html: inner }} />
       {label ? <figcaption>{label}</figcaption> : null}
     </figure>
   )

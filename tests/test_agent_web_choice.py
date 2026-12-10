@@ -20,7 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from jeerag import agent_teacher, webapp  # noqa: E402
+from jeeguru import agent_teacher, webapp  # noqa: E402
 
 PASSAGE = {
     "file": "24 ELECTROSTATICS NOTES.pdf", "page": 8, "topic": "Gauss Law",

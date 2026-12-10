@@ -1,9 +1,9 @@
 /**
- * api — the jeerag backend contract, unchanged (REACT-PWA-PLAN:
+ * api — the jeeguru backend contract, unchanged (REACT-PWA-PLAN:
  * Architecture). /api/chat streams SSE: status → context → delta* →
  * done | error | no_llm. /api/answer is the one-shot JSON twin;
  * /api/search serves passage search. Base path is relative — vite's
- * dev/preview proxy targets the local backend (JEERAG_API_TARGET),
+ * dev/preview proxy targets the local backend (JEEGURU_API_TARGET),
  * and Phase 5's vercel.json routes the same paths in production.
  */
 
@@ -158,7 +158,7 @@ export interface ProviderConfig {
   model: string
 }
 
-const PROVIDER_STORAGE_KEY = 'jeerag.provider'
+const PROVIDER_STORAGE_KEY = 'jeeguru.provider'
 const FORMATS: ProviderFormat[] = ['openai-chat', 'openai-responses', 'anthropic']
 
 /**
@@ -167,7 +167,7 @@ const FORMATS: ProviderFormat[] = ['openai-chat', 'openai-responses', 'anthropic
  * so two accounts signing in on one device must never share it — the
  * second account would ask on the first's key and bill, and could read
  * the key back out of Settings. A signed-in account reads only
- * `jeerag.provider:<accountId>`; the bare legacy key is the signed-out
+ * `jeeguru.provider:<accountId>`; the bare legacy key is the signed-out
  * scratch scope.
  */
 let providerAccountScope: string | null = null
@@ -239,7 +239,7 @@ export function isLikelyChatModel(id: string): boolean {
   return !NON_CHAT_MODEL_RE.test(id)
 }
 
-/** /models via the jeerag proxy (providers block browser CORS). */
+/** /models via the jeeguru proxy (providers block browser CORS). */
 export async function fetchProviderModels(
   v: Pick<ProviderConfig, 'baseUrl' | 'apiKey' | 'format'>,
 ): Promise<string[]> {

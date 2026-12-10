@@ -2,7 +2,7 @@ import type { InteractiveSolutionWalkData, BoardLine, SolutionStep } from '@/com
 import { renderWalkFigures } from './figureToQis.ts'
 
 export const QIS_PLAYER_VERSION = '047a2d8ff504'
-export const JEERAG_QIS_LESSON_KEY = 'jeeragwalk00000000000001'
+export const JEEGURU_QIS_LESSON_KEY = 'jeeguruwalk00000000000001'
 
 export interface QisBundle {
   version: string
@@ -185,7 +185,7 @@ function playerOptions(walk: InteractiveSolutionWalkData): Array<{ id: string; t
 
 export function toQisQuestion(walk: InteractiveSolutionWalkData): Record<string, unknown> {
   return {
-    id: JEERAG_QIS_LESSON_KEY,
+    id: JEEGURU_QIS_LESSON_KEY,
     type: 'singleCorrect',
     subject: 'JEE',
     chapter: 'JEE Guru answer',
@@ -253,7 +253,7 @@ export function questionClauses(question: string): string[] {
   return clauses.slice(0, 6)
 }
 
-const BANK_FIGURE_BASE = 'https://suydev.github.io/jeerag/'
+const BANK_FIGURE_BASE = 'https://suydev.github.io/jeeguru/'
 
 /** Bank question HTML is content from the question bank, not markup to
  * trust blindly: style and script blocks go WITH their contents (the
@@ -345,7 +345,7 @@ interface LessonSink {
 
 /** A step's heading: the title written on the board as its own line
  * when the step starts (Quizrr writes its section headings on the
- * board; jeerag's adapter used to drop titles entirely, so a student
+ * board; jeeguru's adapter used to drop titles entirely, so a student
  * never saw where a new idea began). The title is also spoken when it
  * is speakable (a plain-words title — one carrying maths stays a
  * silent written heading). ONE source for the lesson and the voice
@@ -576,11 +576,11 @@ function makeLesson(walk: InteractiveSolutionWalkData, lang: 'en' | 'hi', clips:
     lesson: {
       format: 5,
       lang,
-      questionId: JEERAG_QIS_LESSON_KEY,
+      questionId: JEEGURU_QIS_LESSON_KEY,
       title: title(walk),
       poster: { title: title(walk), sub: 'JEE Guru guided walk' },
       estMinutes: Math.max(2, Math.ceil(items.length / 4)),
-      teacher: { id: 'jeerag', subject: 'JEE', branch: null, gender: 'male', name: 'JEE Guru', sharedClips: null },
+      teacher: { id: 'jeeguru', subject: 'JEE', branch: null, gender: 'male', name: 'JEE Guru', sharedClips: null },
       voice: { provider: 'edge', language: lang },
       question: {
         html: true,
@@ -701,7 +701,7 @@ export function toQisBundle(walk: InteractiveSolutionWalkData, clips: QisClips =
   const en = makeLesson(walk, 'en', clips.en ?? {})
   const hi = makeLesson(walk, 'hi', clips.hi ?? {})
   const now = Date.now()
-  const key = JEERAG_QIS_LESSON_KEY
+  const key = JEEGURU_QIS_LESSON_KEY
   // The player resolves a clip path through the bundle's clips map first;
   // an assets/audio/* path missing from it is reported missing and the line
   // loses its voice. Our clips are static files under the player folder.

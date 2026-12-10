@@ -2,10 +2,10 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { SolutionLanguage } from './types'
 
 const STORAGE_VERSION = 2
-const LANGUAGE_KEY = `jeerag:solution-language:v${STORAGE_VERSION}`
+const LANGUAGE_KEY = `jeeguru:solution-language:v${STORAGE_VERSION}`
 
 export function solutionProgressKey(walkId: string) {
-  return `jeerag:interactive-solution:v${STORAGE_VERSION}:${walkId}`
+  return `jeeguru:interactive-solution:v${STORAGE_VERSION}:${walkId}`
 }
 
 interface SavedProgress {

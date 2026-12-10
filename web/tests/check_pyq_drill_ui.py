@@ -35,7 +35,7 @@ WEB = Path(__file__).resolve().parent.parent
 ROOT = WEB.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-STORE_KEY = "jeerag:pyq-drill:v1"
+STORE_KEY = "jeeguru:pyq-drill:v1"
 RESULTS: list[tuple[str, bool, str]] = []
 
 
@@ -76,12 +76,12 @@ def start_backend(port: int) -> subprocess.Popen:
         config.write_text('{"llm_base_url": ""}\n', encoding="utf-8")
     env = dict(os.environ)
     env.update({
-        "JEERAG_PORT": str(port),
-        "JEERAG_CONFIG": ".x-nollm.json",
+        "JEEGURU_PORT": str(port),
+        "JEEGURU_CONFIG": ".x-nollm.json",
         "PYTHONPATH": str(ROOT),
     })
     return subprocess.Popen(
-        ["python3", "-m", "jeerag.webapp"], cwd=ROOT, env=env,
+        ["python3", "-m", "jeeguru.webapp"], cwd=ROOT, env=env,
         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
@@ -150,7 +150,7 @@ def run(backend: subprocess.Popen, backend_port: int, preview_port: int,
     check("web-build", True)
 
     preview_env = dict(os.environ)
-    preview_env["JEERAG_API_TARGET"] = api
+    preview_env["JEEGURU_API_TARGET"] = api
     preview = subprocess.Popen(
         [str(WEB / "node_modules/.bin/vite"), "preview", "--host", "127.0.0.1",
          "--port", str(preview_port), "--strictPort", "--bypass-lock"],

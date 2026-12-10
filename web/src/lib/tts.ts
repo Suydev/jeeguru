@@ -9,7 +9,7 @@
  *   per-request database trip), so a press no longer pays the monolith's
  *   cold start.
  * - A spoken script, not prose read aloud: the server's scriptifier
- *   (jeerag.speech.spoken_units) turns the text into what a teacher
+ *   (jeeguru.speech.spoken_units) turns the text into what a teacher
  *   SAYS — a framing line opens a long answer, headings become spoken
  *   signposts, a check-in closes each section, and every unit carries a
  *   kind whose prosody (rate/pitch) shapes its delivery: a check-in
@@ -20,7 +20,7 @@
  *   server's units are still being fetched; the clip is used only if
  *   its cache key matches the server unit's key exactly. The remaining
  *   units' audio is then fetched in parallel, not one by one.
- * - Clips are cached on the device: an IndexedDB store ('jeerag-audio',
+ * - Clips are cached on the device: an IndexedDB store ('jeeguru-audio',
  *   ~50 MB, least-recently-used eviction) keyed by the server's own
  *   unit key (voice + prosody + text), so a repeat press — or a sentence
  *   shared across answers — starts instantly. The first stored clip
@@ -36,7 +36,7 @@
  *   600 ms sentence-end slack) — and rests longer (900 ms) after a
  *   check-in, the way a teacher waits for the nod.
  * - Maths is spoken as words on every surface: the server linearises
- *   (jeerag/speech.py) before synthesis — never raw TeX.
+ *   (jeeguru/speech.py) before synthesis — never raw TeX.
  * - One voice, no substitutes: if the server voice cannot produce a
  *   unit's clip, playback stops and the surface says so ("Couldn't
  *   read this aloud"). The app never swaps in the browser's built-in
@@ -50,12 +50,12 @@
  *   highlight.
  *
  * The voice on/off preference is remembered in localStorage
- * ('jeerag.voice') and broadcast on VOICE_EVENT, as before.
+ * ('jeeguru.voice') and broadcast on VOICE_EVENT, as before.
  */
 import { useEffect, useState } from 'react'
 
-export const VOICE_KEY = 'jeerag.voice'
-export const VOICE_EVENT = 'jeerag-voice-change'
+export const VOICE_KEY = 'jeeguru.voice'
+export const VOICE_EVENT = 'jeeguru-voice-change'
 
 export function voiceEnabled(): boolean {
   try {
@@ -86,12 +86,12 @@ export function useVoiceEnabled(): boolean {
 
 // --- listen speed (same pattern as the voice on/off preference above) ------
 // How fast Listen reads aloud, chosen in Settings → Voice. Remembered in
-// localStorage ('jeerag.listen-speed') and broadcast on LISTEN_SPEED_EVENT
+// localStorage ('jeeguru.listen-speed') and broadcast on LISTEN_SPEED_EVENT
 // so any mounted Settings row stays in step. Applied in playAudio() as the
 // clip's playbackRate (pitch preserved), so it shapes every spoken unit.
 
-export const LISTEN_SPEED_KEY = 'jeerag.listen-speed'
-export const LISTEN_SPEED_EVENT = 'jeerag-listen-speed-change'
+export const LISTEN_SPEED_KEY = 'jeeguru.listen-speed'
+export const LISTEN_SPEED_EVENT = 'jeeguru-listen-speed-change'
 export const LISTEN_SPEED_MIN = 0.5
 export const LISTEN_SPEED_MAX = 2
 
@@ -157,7 +157,7 @@ function plainUnit(text: string): SpeechUnit {
   return { text, kind: 'body', keyTerms: [], rate: '+0%', pitch: '+0%', key: null }
 }
 
-// --- unit splitting (client mirror of jeerag.speech.speech_units) ----------
+// --- unit splitting (client mirror of jeeguru.speech.speech_units) ----------
 // Used only when the server has no 'units' mode (an older deployment): the
 // linearised text comes from mode:'text' and is split with the same rules.
 const MAX_UNIT_CHARS = 360
@@ -213,12 +213,12 @@ export function splitSpeechUnits(spoken: string): string[] {
   return units
 }
 
-// --- the on-device clip cache (IndexedDB 'jeerag-audio') ---------------------
+// --- the on-device clip cache (IndexedDB 'jeeguru-audio') ---------------------
 // Derived content, not student records — its own database, NOT the
 // student-data store; cleared on logout all the same (clips derive from
 // the student's own chats).
 
-const AUDIO_DB_NAME = 'jeerag-audio'
+const AUDIO_DB_NAME = 'jeeguru-audio'
 const AUDIO_STORE = 'clips'
 const AUDIO_CACHE_MAX_BYTES = 50 * 1024 * 1024
 
@@ -444,7 +444,7 @@ async function getUnitAudio(unit: SpeechUnit, signal: AbortSignal): Promise<Blob
 }
 
 // --- the fast first unit (L3) --------------------------------------------------
-// The scriptifier's framing line, mirrored from jeerag/speech.py: a long
+// The scriptifier's framing line, mirrored from jeeguru/speech.py: a long
 // answer's first unit is always this exact line, so its audio can be
 // fired the moment Listen is pressed — before the units call returns.
 const FRAME_TEXT = 'Chalo, isko step by step samajhte hain.'

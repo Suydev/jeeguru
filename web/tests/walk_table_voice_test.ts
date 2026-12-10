@@ -88,7 +88,7 @@ function tableWalk(): Record<string, unknown> {
   // And the table itself still renders, with its figure repointed.
   assert.ok(/<table/i.test(clean), 'table removed')
   assert.ok(
-    clean.includes('src="https://suydev.github.io/jeerag/img/q1.png"'),
+    clean.includes('src="https://suydev.github.io/jeeguru/img/q1.png"'),
     `bank figure not repointed: ${clean}`,
   )
 }

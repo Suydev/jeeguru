@@ -159,7 +159,7 @@ def check_viewer(page, vp):
     page.get_by_role('button', name='Wrong page').first.click()
     page.wait_for_timeout(400)
     marked = page.get_by_role('button', name='Marked wrong').count()
-    stored = page.evaluate('() => localStorage.getItem("jeerag:sources:wrong-pages:v1") || ""')
+    stored = page.evaluate('() => localStorage.getItem("jeeguru:sources:wrong-pages:v1") || ""')
     check(p + '#28 Wrong page marks the row and persists on this device',
           marked >= 1 and FILE_A in stored, 'marked=' + str(marked) + ' stored=' + stored[:60])
     page.keyboard.press('Escape')

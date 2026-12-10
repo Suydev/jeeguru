@@ -13,7 +13,7 @@ could land without ever becoming searchable.
 2. The **index workflow** (`.github/workflows/index.yml`) triggers on
    pushes touching `notes/**`, `data/diagrams/**`, `papers/**`,
    `pyq-bank/**` or the indexer code. In one job it: purges the legacy
-   OCR PYQ rows, **builds the notes index** (`python -m jeerag.index
+   OCR PYQ rows, **builds the notes index** (`python -m jeeguru.index
    --notes-dir notes`), rebuilds the PYQ bank tables, regenerates the
    `extra_chapters` sidecar, prints a `derived_unique` drift report,
    and commits `data/index.db` + `data/diagrams/` back to `master`.
@@ -24,7 +24,7 @@ could land without ever becoming searchable.
    `concept_notes.json` carries an entry under the exact file name).
    No manual step exists anywhere in this chain.
 
-## What the builder guarantees (`jeerag/index.py`)
+## What the builder guarantees (`jeeguru/index.py`)
 
 - **Changed-PDF guard.** Every indexed file stores a SHA-256 of its
   contents (`files.file_hash`). A PDF replaced under the same name is
@@ -60,7 +60,7 @@ way — no new machinery:
    sequence; the subject word is mandatory — it is what the builder
    reads).
 2. Cut figures, if any, in `data/diagrams/<slug>/` where
-   `<slug> = jeerag.index.slug_for(pdf name)`, named `p<page>_<n>.png`
+   `<slug> = jeeguru.index.slug_for(pdf name)`, named `p<page>_<n>.png`
    (1-based page), plus a `sidecar.json` in the same folder
    (`{"source": ..., "file": <pdf name>, "chapter": ..., "subject": ...,
    "figures": <count>}`). A chapter with no cut figures still gets its

@@ -13,7 +13,7 @@ import {
   JG_CLEAR_DIM,
   JG_OPTICS_CLEAR,
   JG_TINT_CLEAR,
-} from '@/components/liquid-glass-jeerag/preset'
+} from '@/components/liquid-glass-jeeguru/preset'
 import type { DiagramSlide } from '@/lib/diagramViewer'
 
 /**
@@ -188,7 +188,7 @@ export default function DiagramLightbox({
         descriptionMaxLines: 3,
       }}
       styles={{ root: ROOT_STYLE }}
-      className="jeerag-diagram-viewer"
+      className="jeeguru-diagram-viewer"
       labels={{
         Close: 'Close diagram',
         Previous: 'Previous diagram',

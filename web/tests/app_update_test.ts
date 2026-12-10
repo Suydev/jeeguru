@@ -46,11 +46,11 @@ assert.equal(reloadGuardAllows(1_000_000, 1_000_000 + 120_000), true)
 
 // --- the after-update note is shown exactly once ---
 assert.equal(consumeUpdatedNotice(), false)
-sessionStorage.setItem('jeerag:updated-notice', '1')
+sessionStorage.setItem('jeeguru:updated-notice', '1')
 assert.equal(consumeUpdatedNotice(), true)
 assert.equal(consumeUpdatedNotice(), false, 'second read must not repeat it')
 
 // The guard key is the one lazyWithReload shares.
-assert.equal(UPDATE_GUARD_KEY, 'jeerag:update-reload-at')
+assert.equal(UPDATE_GUARD_KEY, 'jeeguru:update-reload-at')
 
 console.log('app_update_test: all checks passed')

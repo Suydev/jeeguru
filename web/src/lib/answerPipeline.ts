@@ -3,7 +3,7 @@
  * citations, ready for react-markdown.
  *
  * The maths span protection is a port of the vanilla frontend's
- * extractMath (jeerag/static/js/markdown.js), the implementation the
+ * extractMath (jeeguru/static/js/markdown.js), the implementation the
  * Phase 0 backend pass verified end to end: markdown parsers know
  * nothing about TeX — left alone they eat the backslashes of \(...\),
  * collapse \\ row breaks inside environments, and pair underscores

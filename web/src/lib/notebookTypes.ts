@@ -1,10 +1,10 @@
 /**
- * Notebook item types — the bookmark unit for jeerag's Notebook.
+ * Notebook item types — the bookmark unit for jeeguru's Notebook.
  *
- * Modelled on Quizrr's notebooks (see ~/workspace/jeerag-notebook/STUDY.md):
+ * Modelled on Quizrr's notebooks (see ~/workspace/jeeguru-notebook/STUDY.md):
  * a bookmark is filed automatically into the notebook of its chapter — the
  * student never files anything by hand. Quizrr bookmarks questions only;
- * jeerag's surfaces justify four kinds, all reopening their source.
+ * jeeguru's surfaces justify four kinds, all reopening their source.
  */
 export type NotebookItemKind = 'question' | 'passage' | 'page' | 'concept'
 

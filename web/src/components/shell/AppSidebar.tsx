@@ -5,7 +5,7 @@ import { GlassLayer } from '@/components/liquid-glass/glass-layer'
 import {
   JG_BLUR,
   JG_OPTICS_BAR,
-} from '@/components/liquid-glass-jeerag/preset'
+} from '@/components/liquid-glass-jeeguru/preset'
 import { AppNavItems, type AppNavKey, type AppNavProps } from './AppNavItems'
 
 const SIDEBAR_WIDTH = 264

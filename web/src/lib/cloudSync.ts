@@ -208,7 +208,7 @@ export async function reattachRun<TResult = unknown>(
 
 export function rememberActiveRun(runId: string) {
   try {
-    localStorage.setItem('jeerag:active-run:v1', runId)
+    localStorage.setItem('jeeguru:active-run:v1', runId)
   } catch {
     return
   }
@@ -216,7 +216,7 @@ export function rememberActiveRun(runId: string) {
 
 export function forgetActiveRun() {
   try {
-    localStorage.removeItem('jeerag:active-run:v1')
+    localStorage.removeItem('jeeguru:active-run:v1')
   } catch {
     return
   }
@@ -224,7 +224,7 @@ export function forgetActiveRun() {
 
 export function readRememberedRunId(): string | null {
   try {
-    return localStorage.getItem('jeerag:active-run:v1')
+    return localStorage.getItem('jeeguru:active-run:v1')
   } catch {
     return null
   }

@@ -93,7 +93,7 @@ const SWAP_OUT = { duration: 0.13, ease: EASE_SHEET }
  *  study, 2026-12-10): their skeleton is a loading state — it replaces the
  *  shelf at once, pulses (~1.9 s cycle; the shared Skeleton pulse is 2 s),
  *  and the real page cross-fades in over it the moment it is ready.
- *  Jeerag's chapter data is already on device, so "ready" resolves at
+ *  Jeeguru's chapter data is already on device, so "ready" resolves at
  *  once; this constant is only the floor that keeps the skeleton from
  *  flashing past unreadably, and the swap additionally waits until the
  *  skeleton has painted a frame. Reduced motion skips it entirely. */
@@ -154,13 +154,13 @@ type NotebookViewMode = 'mine' | 'chapters'
 
 /**
  * The Notebook — everything the student bookmarked, filed automatically
- * into one notebook per chapter (Quizrr's model, jeerag's skin).
+ * into one notebook per chapter (Quizrr's model, jeeguru's skin).
  *
  * Material discipline (Apple WWDC25 "Meet Liquid Glass"): glass lives ONLY
  * on the floating control plane — the title/nav bar at the top and the
  * Practice dock at the bottom — where it lenses the content scrolling
  * beneath it. Everything in the content layer (chapter cards, the stats
- * ring, question rows, the settings row, the pager) sits on solid jeerag
+ * ring, question rows, the settings row, the pager) sits on solid jeeguru
  * surfaces: never glass, never glass-on-glass. Tint is spent on one place
  * only — the primary Practice action.
  */

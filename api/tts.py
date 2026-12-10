@@ -1,12 +1,12 @@
 """Lightweight /api/tts — the Listen voice as its own Vercel function.
 
 Why this exists (the voice study's L1+L2): /api/tts used to be served by
-the monolith (app.py -> jeerag.webapp), so every Listen press paid the
+the monolith (app.py -> jeeguru.webapp), so every Listen press paid the
 monolith's cold start — copy/download the ~22 MB search index, import the
 whole search stack, run a warm-up search — and then paid a brand-new
 Supabase Postgres connection to check the login cookie, on EVERY request
 (measured floor: ~2.5 s before any synthesis, twice before first sound).
-This function imports only jeerag.speech (pure text work) plus the cloud
+This function imports only jeeguru.speech (pure text work) plus the cloud
 store for the session check: no index, no search stack, no warm-up.
 
 The session cookie is an opaque id in the sessions table (it is not a
@@ -21,7 +21,7 @@ before. Worst case of the TTL: a session revoked elsewhere stays good
 for THIS read-only voice endpoint for under a minute.
 
 Response contract is identical to webapp.tts_route (same modes, same
-JSON, same audio), plus two headers: X-Jeerag-Tts: lite1 marks that this
+JSON, same audio), plus two headers: X-Jeeguru-Tts: lite1 marks that this
 function served the request, and audio responses carry X-Tts-Key — the
 unit's speech.unit_key, so the browser can file the clip in its
 IndexedDB cache under the very key the units payload announced.
@@ -41,10 +41,11 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from jeerag import speech  # noqa: E402  (pure: re/hashlib only)
+from jeeguru import speech  # noqa: E402  (pure: re/hashlib only)
 
-VOICE = os.environ.get("JEERAG_TTS_VOICE", "en-IN-NeerjaNeural")
-_SESSION_COOKIE = "jeerag_session"
+VOICE = os.environ.get("JEEGURU_TTS_VOICE", "en-IN-NeerjaNeural")
+_SESSION_COOKIE = "jeeguru_session"
+_LEGACY_SESSION_COOKIE = "jeerag_session"  # pre-rename, read fallback
 _SESSION_TTL = 60.0  # seconds a checked session id is trusted in-process
 
 _session_ok: dict[str, float] = {}  # sha256(session id) -> trust-until
@@ -57,7 +58,7 @@ _cache_lock = threading.Lock()
 
 
 def _cache_dir() -> Path:
-    d = Path(tempfile.gettempdir()) / "jeerag-tts"
+    d = Path(tempfile.gettempdir()) / "jeeguru-tts"
     d.mkdir(parents=True, exist_ok=True)
     return d
 
@@ -144,7 +145,7 @@ def _session_state(cookies: dict) -> str:
             return "local"  # local install: no accounts, gate stands down
     except Exception:
         return "down"
-    sid = cookies.get(_SESSION_COOKIE)
+    sid = cookies.get(_SESSION_COOKIE) or cookies.get(_LEGACY_SESSION_COOKIE)
     if not sid:
         return "no"
     digest = hashlib.sha256(sid.encode()).hexdigest()
@@ -176,7 +177,7 @@ def _respond(start_response, status, body: bytes, ctype: str,
              extra: list | None = None):
     headers = [("Content-Type", ctype),
                ("Content-Length", str(len(body))),
-               ("X-Jeerag-Tts", "lite1")]
+               ("X-Jeeguru-Tts", "lite1")]
     if extra:
         headers.extend(extra)
     start_response(status, headers)

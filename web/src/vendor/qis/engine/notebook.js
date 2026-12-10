@@ -3,8 +3,8 @@
 // Every Quizrr logo on the notes (the watermark, the page's top logo, the foot's logo, the phone's heading) is the app's own file
 // (apps/frontend/public/assets/img), not an address from the data, which a missing file made vanish without a word. The data still says
 // WHERE and HOW BIG (`watermark`, `logoTop`, `footer.logo` are only switches here). The watermark is the one light logo on any paper.
-import logoUrl from '../brand/jeerag.svg';
-import logoDarkUrl from '../brand/jeerag.svg';
+import logoUrl from '../brand/jeeguru.svg';
+import logoDarkUrl from '../brand/jeeguru.svg';
 const appLogo = (dark) => (dark ? logoDarkUrl : logoUrl);
 export default function (rt) {
   var fetch = rt.fetch,

@@ -1,6 +1,6 @@
-# jeerag web — React PWA
+# jeeguru web — React PWA
 
-The React 19 + Vite + TypeScript rebuild of the jeerag frontend. The Python
+The React 19 + Vite + TypeScript rebuild of the jeeguru frontend. The Python
 app keeps serving `/api/*`, `/pdfpage/*` and `/diagrams/*`; this app builds
 to `web/dist/`, which Vercel serves as static files (Phase 5 swap).
 

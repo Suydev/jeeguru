@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Publish + verify the jeerag browser-data payload (DESIGN.md §7).
+"""Publish + verify the jeeguru browser-data payload (DESIGN.md §7).
 
 Two jobs, one file, stdlib only:
 

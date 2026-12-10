@@ -88,21 +88,21 @@ def main():
     procs = []
     try:
         # bad-LLM backend on 8614 (retrieval fine, generation unreachable)
-        cfg = json.loads((Path.home() / "workspace/jeerag-run/config.json").read_text())
+        cfg = json.loads((Path.home() / "workspace/jeeguru-run/config.json").read_text())
         cfg["llm_base_url"] = "http://127.0.0.1:9/v1"
         cfg["port"] = 8614
-        bad = Path("/tmp/jeerag-badllm.json")
+        bad = Path("/tmp/jeeguru-badllm.json")
         bad.write_text(json.dumps(cfg))
-        env = dict(os.environ, JEERAG_CONFIG=str(bad))
+        env = dict(os.environ, JEEGURU_CONFIG=str(bad))
         procs.append(subprocess.Popen(
-            [str(Path.home() / "workspace/jeerag-run/.venv/bin/python"), "-m", "jeerag.webapp"],
-            cwd=Path.home() / "workspace/jeerag-run", env=env,
+            [str(Path.home() / "workspace/jeeguru-run/.venv/bin/python"), "-m", "jeeguru.webapp"],
+            cwd=Path.home() / "workspace/jeeguru-run", env=env,
             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL))
         # previews
         procs.append(subprocess.Popen(
             ["npm", "run", "preview", "--", "--port", "4173", "--host", "127.0.0.1", "--bypass-lock"],
             cwd=WEB, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL))
-        env2 = dict(os.environ, JEERAG_API_TARGET="http://127.0.0.1:8614")
+        env2 = dict(os.environ, JEEGURU_API_TARGET="http://127.0.0.1:8614")
         procs.append(subprocess.Popen(
             ["npm", "run", "preview", "--", "--port", "4174", "--host", "127.0.0.1", "--bypass-lock"],
             cwd=WEB, env=env2, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL))

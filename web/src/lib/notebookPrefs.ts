@@ -6,9 +6,9 @@ import { useSyncExternalStore } from 'react'
  * localStorage record; not per-account, because it describes how this
  * device should behave, not student data.
  *
- *   jeerag:notebook:prefs:v1   { autoStartTimer: boolean }
+ *   jeeguru:notebook:prefs:v1   { autoStartTimer: boolean }
  */
-export const NOTEBOOK_PREFS_KEY = 'jeerag:notebook:prefs:v1'
+export const NOTEBOOK_PREFS_KEY = 'jeeguru:notebook:prefs:v1'
 
 export interface NotebookPrefs {
   /** Start the practice timer automatically when a question opens. */

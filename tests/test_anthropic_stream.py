@@ -26,8 +26,8 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from jeerag.llm.base import LLMProviderError  # noqa: E402
-from jeerag.llm.providers import anthropic  # noqa: E402
+from jeeguru.llm.base import LLMProviderError  # noqa: E402
+from jeeguru.llm.providers import anthropic  # noqa: E402
 
 
 class FakeSSEResp:

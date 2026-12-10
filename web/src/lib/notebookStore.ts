@@ -13,13 +13,13 @@ import type { NotebookItem, NotebookItemInput } from '@/lib/notebookTypes'
  * key scoping plus a full cache reset on account switch, exactly like
  * `configureDailyChallengeAccount` / `configureAccountDeck`.
  *
- *   jeerag:notebook:v1:<accountId>   one envelope per signed-in account
- *   jeerag:notebook:v1:signed-out    the signed-out scratch envelope
+ *   jeeguru:notebook:v1:<accountId>   one envelope per signed-in account
+ *   jeeguru:notebook:v1:signed-out    the signed-out scratch envelope
  *
  * The Doubt Deck is a different store with a different job (graded SM-2
  * revision); nothing here reads or writes deck state.
  */
-export const NOTEBOOK_KEY_PREFIX = 'jeerag:notebook:v1:'
+export const NOTEBOOK_KEY_PREFIX = 'jeeguru:notebook:v1:'
 export const NOTEBOOK_SIGNED_OUT_SCOPE = 'signed-out'
 export const NOTEBOOK_VERSION = 1 as const
 
@@ -252,7 +252,7 @@ export function setNotebookItemNote(id: string, note: string): void {
  * envelope, and a write in one tab never re-renders the buttons already
  * mounted in another — the same question could read "Bookmarked" in one
  * tab and unsaved in the next until a reload (Suyash keeps several
- * jeerag tabs open; this is the desync he reported). Two wake-ups, one
+ * jeeguru tabs open; this is the desync he reported). Two wake-ups, one
  * shared refresh:
  *  - the browser fires a `storage` event in every OTHER tab when one
  *    tab writes the envelope;

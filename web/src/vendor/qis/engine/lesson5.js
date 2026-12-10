@@ -1,8 +1,8 @@
 // Ported from the old iframe player (js/lesson5.js); its UI is React (../ui), and the places that hand it over are marked "React:".
 /* eslint-disable */
 // the app's own logos (apps/frontend/public/assets/img), not copies inside the player; the bundler gives their addresses
-import logoUrl from '../brand/jeerag.svg';
-import logoDarkUrl from '../brand/jeerag.svg';
+import logoUrl from '../brand/jeeguru.svg';
+import logoDarkUrl from '../brand/jeeguru.svg';
 export default function (rt) {
   var fetch = rt.fetch,
     Audio = rt.Audio,
@@ -18211,7 +18211,7 @@ export default function (rt) {
             t += d;
           }
         });
-      // Concept marks (jeerag walk rule K1): when the lesson carries
+      // Concept marks (jeeguru walk rule K1): when the lesson carries
       // concepts — the item index where each concept begins — the
       // bar's segments ARE the concepts, so every seek the bar offers
       // lands on a concept start, never mid-concept. The adapter
@@ -18303,7 +18303,7 @@ export default function (rt) {
       for (var k = tl.segs.length - 1; k > 0; k--) if (t >= tl.segs[k].t0 - 1) return k;
       return 0;
     };
-    // Resume (jeerag walk rule): the playhead position is kept on
+    // Resume (jeeguru walk rule): the playhead position is kept on
     // this device per walk (keyed by a hash of the question text, the
     // one identity every language twin of a walk shares). A resumed
     // walk starts at a concept start — the saved time is snapped
@@ -18314,7 +18314,7 @@ export default function (rt) {
         if (!q) return null;
         var h = 5381;
         for (var i = 0; i < q.length; i++) h = ((h << 5) + h + q.charCodeAt(i)) | 0;
-        return 'jeerag.walkpos.' + (h >>> 0).toString(36);
+        return 'jeeguru.walkpos.' + (h >>> 0).toString(36);
       } catch (e) {
         return null;
       }
@@ -18491,7 +18491,7 @@ export default function (rt) {
             })
             .pop() || cands[0];
       if (ms < 0 && pick && now <= 250) pick = null; // already at the very start
-      // Concept snap (jeerag walk rule): a skip never lands
+      // Concept snap (jeeguru walk rule): a skip never lands
       // mid-concept — the pick drops to the start of the segment
       // (concept) holding it; a forward skip whose concept start is
       // at or before the current position takes the next concept

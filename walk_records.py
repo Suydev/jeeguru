@@ -15,7 +15,7 @@ Two rules shape the module:
    :func:`context_for`, which renders a few compact lines that
    webapp.build_messages weaves into the teaching prompt.
 2. The record lives OUTSIDE the chat history on purpose. It is fetched
-   fresh at ask time, so chat compaction (jeerag/compaction.py) can
+   fresh at ask time, so chat compaction (jeeguru/compaction.py) can
    never squeeze it away, and the stored chat never gains a copy.
 
 Handlers are framework-neutral, exactly like attempts.py / sync.py:

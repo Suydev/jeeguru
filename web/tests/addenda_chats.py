@@ -32,7 +32,7 @@ def check_past_chats(page, vp):
     s2 = {'id': 'uif-other', 'title': Q2, 'createdAt': now - 60000, 'updatedAt': now - 60000,
           'exchangeCount': 1, 'settingsLabel': 'Quick ' + DOT + ' Notes'}
     b2 = dict(s2, exchanges=[seeded_exchange(1, Q2, 'A stored answer about fields.')])
-    page.evaluate('([i, b]) => { localStorage.setItem("jeerag:chats:v2", i); localStorage.setItem("jeerag:chat:v2:uif-other", b); }',
+    page.evaluate('([i, b]) => { localStorage.setItem("jeeguru:chats:v2", i); localStorage.setItem("jeeguru:chat:v2:uif-other", b); }',
                   [json.dumps([s1, s2]), json.dumps(b2)])
     page.reload(wait_until='networkidle')
     page.wait_for_selector('main h2', timeout=15000)
@@ -102,7 +102,7 @@ def check_past_chats(page, vp):
     page.reload(wait_until='networkidle')
     page.wait_for_timeout(600)
     back = page.locator('main h2').count()
-    stored = page.evaluate('() => localStorage.getItem("jeerag:chats:v2") || "[]"')
+    stored = page.evaluate('() => localStorage.getItem("jeeguru:chats:v2") || "[]"')
     check(p + 'Addendum 3B deleting the open chat clears the thread and it stays gone',
           h2 == 0 and back == 0 and 'uif-other' not in stored, 'h2=' + str(h2) + ' after_reload=' + str(back))
     page.evaluate('() => localStorage.clear()')

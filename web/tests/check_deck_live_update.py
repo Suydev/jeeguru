@@ -31,9 +31,9 @@ PW_PY = Path("/home/hatch/workspace/tools/pw-venv/bin/python")
 try:
     from playwright.sync_api import sync_playwright
 except ModuleNotFoundError:
-    if not PW_PY.exists() or os.environ.get("JEERAG_DECK_LIVE_PW") == "1":
+    if not PW_PY.exists() or os.environ.get("JEEGURU_DECK_LIVE_PW") == "1":
         raise
-    child_env = {**os.environ, "JEERAG_DECK_LIVE_PW": "1"}
+    child_env = {**os.environ, "JEEGURU_DECK_LIVE_PW": "1"}
     raise SystemExit(subprocess.call([str(PW_PY), str(Path(__file__).resolve())], env=child_env))
 
 WEB = Path(__file__).resolve().parent.parent

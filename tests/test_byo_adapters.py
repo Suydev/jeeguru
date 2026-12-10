@@ -6,9 +6,9 @@ import json
 import unittest
 from unittest.mock import patch
 
-from jeerag.llm.providers.anthropic import AnthropicProvider
-from jeerag.llm.providers.openai_compat import OpenAICompatibleProvider
-from jeerag.llm.providers.openai_responses import OpenAIResponsesProvider
+from jeeguru.llm.providers.anthropic import AnthropicProvider
+from jeeguru.llm.providers.openai_compat import OpenAICompatibleProvider
+from jeeguru.llm.providers.openai_responses import OpenAIResponsesProvider
 
 MESSAGES = [
     {"role": "system", "content": "You are the teacher."},
@@ -79,7 +79,7 @@ class BYOAdapterFixtures(unittest.TestCase):
             "base_url": "https://gateway.test/v1", "model": "chat-model",
             "key": "browser-key", "llm_retries": 0,
         })
-        with patch("jeerag.llm.providers.openai_compat._post_streaming", post):
+        with patch("jeeguru.llm.providers.openai_compat._post_streaming", post):
             got = list(provider.stream_chat(MESSAGES, 0.3, 128))
 
         self.assertEqual(got, EXPECTED)
@@ -102,7 +102,7 @@ class BYOAdapterFixtures(unittest.TestCase):
             "base_url": "https://gateway.test/v1", "model": "response-model",
             "key": "browser-key",
         })
-        with patch("jeerag.llm.providers.openai_responses._open_connection",
+        with patch("jeeguru.llm.providers.openai_responses._open_connection",
                    return_value=(conn, "/v1/responses", {})):
             got = list(provider.stream_chat(MESSAGES, 0.3, 128))
 

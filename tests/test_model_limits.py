@@ -1,4 +1,4 @@
-"""jeerag.llm.limits — the model-derived budget resolver and the
+"""jeeguru.llm.limits — the model-derived budget resolver and the
 evidence admission gate (Suyash, 2026-12-09: budgets come from the
 model's own context window; reading ceilings are 200 passages and 300
 diagrams, admitted until the window's input budget fills).
@@ -19,7 +19,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from jeerag.llm import limits  # noqa: E402
+from jeeguru.llm import limits  # noqa: E402
 
 CFG = {"llm_base_url": "http://stub.invalid/v1", "llm_model": "stub-model",
        "llm_api_key": "x"}

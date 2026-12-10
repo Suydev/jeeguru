@@ -1,4 +1,4 @@
-"""Contract tests for the AI Revise Concept card (jeerag/concept_card.py).
+"""Contract tests for the AI Revise Concept card (jeeguru/concept_card.py).
 
 Covers the validation layer (normalise_card), generate_card with a stubbed
 LLM (no_llm sentinel, unreadable output, cache), and card_for_request's
@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from jeerag import concept_card, concept_card_store, llm, pyq_drill, retrieve  # noqa: E402
+from jeeguru import concept_card, concept_card_store, llm, pyq_drill, retrieve  # noqa: E402
 
 RECORD = {
     "qid": "q-test-1",
@@ -122,18 +122,18 @@ def isolate_store(testcase):
     """Point the shared store at a fresh FakeGitHub + temp spool dir."""
     fake = FakeGitHub()
     original_request = concept_card_store._request
-    original_dir = os.environ.get("JEERAG_CONCEPT_CARDS_DIR")
+    original_dir = os.environ.get("JEEGURU_CONCEPT_CARDS_DIR")
     concept_card_store._request = fake
-    os.environ["JEERAG_CONCEPT_CARDS_DIR"] = tempfile.mkdtemp()
+    os.environ["JEEGURU_CONCEPT_CARDS_DIR"] = tempfile.mkdtemp()
     concept_card_store._reset_for_tests()
 
     def cleanup():
         concept_card_store._request = original_request
         concept_card_store._reset_for_tests()
         if original_dir is None:
-            os.environ.pop("JEERAG_CONCEPT_CARDS_DIR", None)
+            os.environ.pop("JEEGURU_CONCEPT_CARDS_DIR", None)
         else:
-            os.environ["JEERAG_CONCEPT_CARDS_DIR"] = original_dir
+            os.environ["JEEGURU_CONCEPT_CARDS_DIR"] = original_dir
     testcase.addCleanup(cleanup)
     return fake
 
@@ -351,7 +351,7 @@ class SharedStoreTests(unittest.TestCase):
         # come from the branch alone.
         concept_card._cache.clear()
         concept_card_store._reset_for_tests()
-        os.environ["JEERAG_CONCEPT_CARDS_DIR"] = tempfile.mkdtemp()
+        os.environ["JEEGURU_CONCEPT_CARDS_DIR"] = tempfile.mkdtemp()
         again = concept_card.generate_card(rec, PASSAGES, cfg=dict(self.CFG))
         self.assertEqual(again["title"], card["title"])
         self.assertEqual(len(calls), 1)          # no second generation

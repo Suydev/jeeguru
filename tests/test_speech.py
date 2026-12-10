@@ -1,4 +1,4 @@
-"""Unit tests for jeerag.speech — the markdown+LaTeX → spoken English
+"""Unit tests for jeeguru.speech — the markdown+LaTeX → spoken English
 lineariser that feeds both the Edge TTS endpoint and the browser
 speechSynthesis fallback. Pure function: no network, no fixtures.
 
@@ -10,7 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from jeerag.speech import linearise, speech_units, tex_to_speech
+from jeeguru.speech import linearise, speech_units, tex_to_speech
 
 
 class TexToSpeechTests(unittest.TestCase):
@@ -208,14 +208,14 @@ class ProsodyContractTests(unittest.TestCase):
 
     def test_prosody_values_match_edge_tts_validation(self):
         import re
-        from jeerag.speech import UNIT_PROSODY
+        from jeeguru.speech import UNIT_PROSODY
         for kind, p in UNIT_PROSODY.items():
             self.assertRegex(p["rate"], r"^[+-]\d+%$", f"{kind} rate")
             if p["pitch"] != "+0%":
                 self.assertRegex(p["pitch"], r"^[+-]\d+Hz$", f"{kind} pitch")
 
     def test_spoken_units_carry_valid_prosody(self):
-        from jeerag.speech import spoken_units
+        from jeeguru.speech import spoken_units
         md = ("## Torque\nTorque is the turning effect of a force. "
               "It depends on the lever arm. The formula uses sine of the "
               "angle between them. Samajh aa gaya? The torque is "

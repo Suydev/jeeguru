@@ -31,7 +31,7 @@ import {
   type ExchangeCloudRecord,
 } from '@/lib/cloudSync'
 
-const WATERMARK_BASE = 'jeerag:cloud-push:v1'
+const WATERMARK_BASE = 'jeeguru:cloud-push:v1'
 
 /** The push watermark is per account, like the chat keys: a global one
  *  would carry the first account's pushed ids (and its tombstones) into

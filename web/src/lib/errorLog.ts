@@ -65,12 +65,12 @@ export interface ModelErrorExtra {
   status?: number
 }
 
-const KEY = 'jeerag:model-errors:v1'
+const KEY = 'jeeguru:model-errors:v1'
 const MAX_ENTRIES = 200
 
 /** Fired on window whenever the log changes, so an open Settings
  *  section refreshes itself instead of polling. */
-export const MODEL_ERRORS_CHANGED = 'jeerag:model-errors-changed'
+export const MODEL_ERRORS_CHANGED = 'jeeguru:model-errors-changed'
 
 function notifyChanged(): void {
   try {
@@ -222,7 +222,7 @@ export function currentModelLabel(
 // record, on app start, on tab-hide and on reconnect — real events,
 // never a hot spin.
 
-const UPLOAD_KEY = 'jeerag:model-error-uploads:v1'
+const UPLOAD_KEY = 'jeeguru:model-error-uploads:v1'
 const MAX_QUEUE = 50
 
 type UploadSurface = 'ask' | 'walk' | 'byo' | 'other'
@@ -239,12 +239,12 @@ interface ModelErrorUpload {
   context: Record<string, unknown>
 }
 
-declare const __JEERAG_BUILD__: string | undefined
+declare const __JEEGURU_BUILD__: string | undefined
 
 function buildStamp(): string {
   try {
-    return typeof __JEERAG_BUILD__ !== 'undefined' && __JEERAG_BUILD__
-      ? __JEERAG_BUILD__
+    return typeof __JEEGURU_BUILD__ !== 'undefined' && __JEEGURU_BUILD__
+      ? __JEEGURU_BUILD__
       : 'dev'
   } catch {
     return 'dev'

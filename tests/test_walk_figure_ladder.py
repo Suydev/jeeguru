@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The figure ladder, server side (jeerag/walk.py):
+"""The figure ladder, server side (jeeguru/walk.py):
 
 - a valid rolling / freehand / flow slip survives cleaning and the
   walk carries NO figure-drop record;
@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from jeerag.walk import normalise_walk, _violations, _personalise  # noqa: E402
+from jeeguru.walk import normalise_walk, _violations, _personalise  # noqa: E402
 
 
 def walk_with(figure, where="step"):

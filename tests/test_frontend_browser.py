@@ -43,9 +43,9 @@ class FrontendBrowserTests(unittest.TestCase):
             sock.bind(("127.0.0.1", 0))
             port = sock.getsockname()[1]
         cls.base = f"http://127.0.0.1:{port}"
-        env = dict(os.environ, JEERAG_DATA_DIR=str(data), JEERAG_PORT=str(port),
-                   JEERAG_CONFIG=str(data / "config.json"))
-        cls.server = subprocess.Popen([sys.executable, "-m", "jeerag.webapp"],
+        env = dict(os.environ, JEEGURU_DATA_DIR=str(data), JEEGURU_PORT=str(port),
+                   JEEGURU_CONFIG=str(data / "config.json"))
+        cls.server = subprocess.Popen([sys.executable, "-m", "jeeguru.webapp"],
                                      cwd=Path(__file__).resolve().parent.parent,
                                      env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         cls.addClassCleanup(cls.stop_server)

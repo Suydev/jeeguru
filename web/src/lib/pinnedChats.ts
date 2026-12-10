@@ -10,13 +10,13 @@
 const VERSION = 1
 
 function keyFor(accountId: string | null): string {
-  return `jeerag:pinned-chats:v${VERSION}:${accountId ?? 'signed-out'}`
+  return `jeeguru:pinned-chats:v${VERSION}:${accountId ?? 'signed-out'}`
 }
 
 function storage(): Storage | null {
   try {
     const s = window.localStorage
-    const probe = 'jeerag:pinned-chats:probe'
+    const probe = 'jeeguru:pinned-chats:probe'
     s.setItem(probe, '1')
     s.removeItem(probe)
     return s

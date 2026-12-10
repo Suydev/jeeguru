@@ -1,20 +1,20 @@
-# IDEAS & ROADMAP — things worth doing to jeerag
+# IDEAS & ROADMAP — things worth doing to jeeguru
 
 My honest opinions, ranked by (value ÷ effort) given this phone's limits.
 §1-3 are the big wins; §4-8 are study-product ideas; §9 is packaging.
 
 ## 1. MCP *resources* + multimodal answers (highest value, small work)
 
-Expose note pages as resources: `jeerag://notes/{file}/p{page}` returning text
+Expose note pages as resources: `jeeguru://notes/{file}/p{page}` returning text
 + embedded ImageContent. MCP clients that render resources (Claude Code, this
 CLI) would then *see* diagrams natively instead of us pasting paths. Also add
-`jeerag://topics` as a resource. ~40 lines on top of the existing tools.
+`jeeguru://topics` as a resource. ~40 lines on top of the existing tools.
 
 ## 2. Vision-LLM diagram captions (the missing half of "diagrams tagged")
 
 Right now diagrams are *found* but not *understood* — retrieval can't match
 "free body diagram of block on wedge" to the right crop without text.
-Plan: a `caption` column on `diagrams`; a batch job (`python -m jeerag.caption`)
+Plan: a `caption` column on `diagrams`; a batch job (`python -m jeeguru.caption`)
 that sends each crop to a vision-capable endpoint (OmniRush bridge? Gemini
 free tier?) with a strict prompt: "describe this physics/maths figure in ≤25
 words, LaTeX for symbols". 2,458 crops ≈ 1-2 credits-scale API job; resumable
@@ -62,14 +62,14 @@ instant, no ANN index needed at this size).
 - Normalize 0/1-based page convention (ARCHITECTURE §2).
 - Parallelize per-file (ProcessPool over files, not pages) — build is 55min,
   most of it serial crop-OCR; 4 workers → ~15min. Watch RAM (tesseract peak).
-- Watch mode: cron `python -m jeerag.index` nightly — it's already resumable,
+- Watch mode: cron `python -m jeeguru.index` nightly — it's already resumable,
   new PDFs in the folder get picked up free.
 - `diagrams` table: store `ink`, `words`, `kind` (line-drawing/text-block/photo)
   from the filter pass — enables "only FBDs" style filters later.
 
 ## 7. Study-product ideas (this is where it stops being a RAG demo)
 
-- **Formula sheet generator**: `python -m jeerag.formulas "friction"` →
+- **Formula sheet generator**: `python -m jeeguru.formulas "friction"` →
   pull chunks matching `/(result|formula|equation)/i` per topic, LLM-cleanup
   to LaTeX, print a revision PDF (fitz writes PDFs natively — zero new deps).
 - **Solved-example drill**: examples are already tagged blocks ("Example",
@@ -98,8 +98,8 @@ instant, no ANN index needed at this size).
 
 ## 9. Repo/GitHub packaging
 
-- pyproject.toml + console_scripts (`jeerag index|ask|web|mcp`) — user asked
-  for a GitHub repo; make `pip install jeerag` the story.
+- pyproject.toml + console_scripts (`jeeguru index|ask|web|mcp`) — user asked
+  for a GitHub repo; make `pip install jeeguru` the story.
 - Ship a **tiny demo corpus** (2 PDFs) + prebuilt demo index so the repo is
   usable without Ambarish's files; the real notes stay the user's private data
   (never commit PDFs — copyright + 1.1GB).

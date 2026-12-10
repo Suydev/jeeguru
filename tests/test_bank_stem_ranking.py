@@ -13,7 +13,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from jeerag import pyq_bank, retrieve
+from jeeguru import pyq_bank, retrieve
 
 
 def _record(qid, content, solution, number):

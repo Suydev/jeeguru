@@ -1,9 +1,9 @@
-"""Corpus tests for jeerag.speech maths reading — Suyash's standard
+"""Corpus tests for jeeguru.speech maths reading — Suyash's standard
 (2026-12-09): a formula must turn into the words a teacher would say,
 automatically. \\frac{q}{p} is "q divided by p", never raw KaTeX and
 never a dumb reading.
 
-Every case below is a formula of the kind that appears in real jeerag
+Every case below is a formula of the kind that appears in real jeeguru
 answers — the rotational-mechanics set is the one from Suyash's own
 chat (torque about a hinge, string-cut twins, R_A = mg/4), the rest are
 Gauss's law, SHM, derivatives, inverse trig, combinatorics and the
@@ -19,7 +19,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from jeerag.speech import linearise, tex_to_speech
+from jeeguru.speech import linearise, tex_to_speech
 
 CASES = [
     # --- fractions: divided by, natural names, grouping ---------------

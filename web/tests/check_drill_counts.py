@@ -48,15 +48,15 @@ def main():
     check("header and palette use served queue length", "queue?.qids.length ?? chapter?.count ?? session?.qids.length" in screen and "All {nf.format(total)} questions" in screen)
 
     if not (ROOT / "data/index.db").exists():
-        print("FAIL  data/index.db missing; run python -m jeerag.pyq_bank --db data/index.db")
+        print("FAIL  data/index.db missing; run python -m jeeguru.pyq_bank --db data/index.db")
         return 1
 
     with tempfile.TemporaryDirectory() as temp:
         config = Path(temp) / "count-config.json"
         config.write_text(json.dumps({"data_dir": str(ROOT / "data")}))
-        env = dict(os.environ, JEERAG_CONFIG=str(config), JEERAG_PORT=str(PORT))
+        env = dict(os.environ, JEEGURU_CONFIG=str(config), JEEGURU_PORT=str(PORT))
         process = subprocess.Popen(
-            [sys.executable, "-m", "jeerag.webapp"], cwd=ROOT, env=env,
+            [sys.executable, "-m", "jeeguru.webapp"], cwd=ROOT, env=env,
             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
         )
         try:

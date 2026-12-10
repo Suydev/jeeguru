@@ -37,7 +37,7 @@ export class ConceptCardFailedError extends Error {
   }
 }
 
-/** The server's generic generation-failure wordings (jeerag/concept_card.py
+/** The server's generic generation-failure wordings (jeeguru/concept_card.py
  *  via the route's 502) plus this module's own parse failure. From the
  *  student's seat all of them mean the same thing — the teacher could
  *  not produce the card this time — so they surface as the one polite

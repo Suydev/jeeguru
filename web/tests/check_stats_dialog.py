@@ -21,7 +21,7 @@ from playwright.sync_api import sync_playwright
 WEB = Path(__file__).resolve().parent.parent
 PORT = int(os.environ.get("STATSDLG_PORT", "4189"))
 BASE = f"http://127.0.0.1:{PORT}"
-STORE_KEY = "jeerag:pyq-drill:v1"
+STORE_KEY = "jeeguru:pyq-drill:v1"
 RESULTS: list[tuple[str, bool, str]] = []
 
 

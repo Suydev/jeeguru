@@ -1,4 +1,4 @@
-# ARCHITECTURE — jeerag, in depth
+# ARCHITECTURE — jeeguru, in depth
 
 RAG over 73 scanned JEE notes PDFs (Ambarish Sir): 2,279 pages, 2,458
 diagram crops, 2,279 FTS chunks. Everything runs on one Android phone
@@ -10,7 +10,7 @@ normal machine" too.
 
 ```
 PDFs (scanned, tiled images + OCR text layer)
-  └─ jeerag/index.py            per page:
+  └─ jeeguru/index.py            per page:
        ├─ text layer ≥30 chars? → use it (source='text')
        ├─ else → tesseract @200dpi in a ProcessPool (source='ocr')  [rare]
        ├─ extract_diagrams() → filtered crops @150dpi → data/diagrams/<slug>/pN_i.png
@@ -18,9 +18,9 @@ PDFs (scanned, tiled images + OCR text layer)
   └─ SQLite data/index.db
        files · pages · chunks(FTS5) · diagrams · done(progress)
   └─ consumers
-       jeerag/retrieve.py (shared core: BM25 + topic fallback + diagram join)
-         ├─ jeerag/mcp_server.py  (stdio MCP: 5 tools)
-         ├─ jeerag/webapp.py      (stdlib HTTP + SSE → static/index.html)
+       jeeguru/retrieve.py (shared core: BM25 + topic fallback + diagram join)
+         ├─ jeeguru/mcp_server.py  (stdio MCP: 5 tools)
+         ├─ jeeguru/webapp.py      (stdlib HTTP + SSE → static/index.html)
          └─ ask.py                (CLI)
 ```
 
@@ -93,7 +93,7 @@ Cost: tesseract runs per mid-ink crop → ~45s/file, ~55min for 73 files.
   Crash mid-file → nothing commits → rerun redoes exactly that file. Never
   delete `done` rows selectively without also deleting that file's `pages`+
   `chunks` rows (chunks have no PK — they append).
-- `python -m jeerag.index "FRICTION"` re-runs one file; to *redo* a finished
+- `python -m jeeguru.index "FRICTION"` re-runs one file; to *redo* a finished
   file you must delete its rows from done/pages/chunks/diagrams first
   (no `--force` flag yet — IDEAS §6).
 - Chapter ordering: filename regex `^(\d+)[_\s]+(.+)`; topic string strips the
@@ -132,7 +132,7 @@ Cost: tesseract runs per mid-ink crop → ~45s/file, ~55min for 73 files.
   read formulas instead of trusting garbled OCR; `list_topics` lets an agent
   route by chapter before searching. `instructions=` carries the
   "OCR is garbled, fetch diagrams, cite (file, p.N)" policy.
-- Not yet added (deliberate): a `jeerag://page/{file}/{page}` *resource* —
+- Not yet added (deliberate): a `jeeguru://page/{file}/{page}` *resource* —
   resources would make note pages first-class in MCP clients. See IDEAS §1.
 
 ## 8. LLM integration status

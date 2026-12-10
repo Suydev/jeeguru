@@ -12,7 +12,7 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * jeerag design tokens — DESIGN-DIRECTION.md §6/§7.
+ * jeeguru design tokens — DESIGN-DIRECTION.md §6/§7.
  * Quizrr dark surface ladder, one periwinkle accent, and mapped semantic
  * colours. The shadcn variables below are mapped onto these tokens; no stock
  * shadcn colours survive anywhere.
@@ -108,7 +108,7 @@
 
 /*
  * #38 — Light theme. Values are the shipped legacy `[data-theme="light"]`
- * paper ladder from jeerag/static/css/tokens.css, not new colours: the same
+ * paper ladder from jeeguru/static/css/tokens.css, not new colours: the same
  * warm paper surfaces, a darkened accent (#9A7B1E) so accent text/fills hold
  * ≥4.5:1 on paper, and citation blue restated for the light surface. Only
  * the raw ladder tokens are re-declared; shadcn + @theme vars follow.
@@ -294,7 +294,7 @@ html.scenery {
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  /* jeerag token colours, exposed as utilities */
+  /* jeeguru token colours, exposed as utilities */
   --color-panel: var(--bg-1);
   --color-raised: var(--bg-2);
   --color-overlay: var(--bg-3);
@@ -570,16 +570,16 @@ html.scenery {
    the surface rules so they win on elements carrying both classes. */
 html.lg-refract .glass-surface,
 html.lg-refract .glass-surface-strong {
-  -webkit-backdrop-filter: url("#jeerag-liquid-glass") blur(2px) saturate(1.5);
-  backdrop-filter: url("#jeerag-liquid-glass") blur(2px) saturate(1.5);
+  -webkit-backdrop-filter: url("#jeeguru-liquid-glass") blur(2px) saturate(1.5);
+  backdrop-filter: url("#jeeguru-liquid-glass") blur(2px) saturate(1.5);
 }
 
 /* The page viewer's wider floating bars carry this modifier: their
    lens map is baked for the bar's own proportions, so the rim bend
    stays even instead of stretching the pill map sideways. */
 html.lg-refract .glass-shape-lg {
-  -webkit-backdrop-filter: url("#jeerag-liquid-glass-lg") blur(2px) saturate(1.5);
-  backdrop-filter: url("#jeerag-liquid-glass-lg") blur(2px) saturate(1.5);
+  -webkit-backdrop-filter: url("#jeeguru-liquid-glass-lg") blur(2px) saturate(1.5);
+  backdrop-filter: url("#jeeguru-liquid-glass-lg") blur(2px) saturate(1.5);
 }
 
 /* The composer's wide bar (the chat box being redesigned) carries
@@ -587,8 +587,8 @@ html.lg-refract .glass-shape-lg {
    answers scrolling underneath bend at its rim. Baked ahead for the
    composer redesign; nothing wears it yet. */
 html.lg-refract .glass-shape-bar {
-  -webkit-backdrop-filter: url("#jeerag-liquid-glass-bar") blur(2px) saturate(1.5);
-  backdrop-filter: url("#jeerag-liquid-glass-bar") blur(2px) saturate(1.5);
+  -webkit-backdrop-filter: url("#jeeguru-liquid-glass-bar") blur(2px) saturate(1.5);
+  backdrop-filter: url("#jeeguru-liquid-glass-bar") blur(2px) saturate(1.5);
 }
 
 .glass-surface {
@@ -640,7 +640,7 @@ html.lg-refract .glass-shape-bar {
    adds composer-specific rules, nothing above it changes. Two
    reconciliations onto the strengthened glass (v3) were made at
    integration: the menu's bending uses the html.lg-refract gate
-   and the composer's #jeerag-liquid-glass-bar map (not the old
+   and the composer's #jeeguru-liquid-glass-bar map (not the old
    @supports url() check), and the accessibility kill-switches
    name the gated selector too, mirroring the glass section.
    ============================================================ */
@@ -1376,7 +1376,7 @@ html.lg-refract .glass-shape-bar {
 }
 
 /* === Apple rebuild OS-3: shared segmented control (kit GlassTabs) ===
-   The kit's largest segment is 40px tall; jeerag's floor for a tap
+   The kit's largest segment is 40px tall; jeeguru's floor for a tap
    target is 44px. The lens measures the segment's real box, so
    growing the segment grows the lens with it. */
 [data-jg-segmented] [role="radio"] {
@@ -1406,10 +1406,10 @@ html.lg-refract .glass-shape-bar {
   padding-inline: 0.5rem;
 }
 
-/* === Apple rebuild OS-1: kit menu rows at jeerag's tap floor ===
-   The kit's menu rows are a fixed 40px tall; jeerag's floor is 44px,
+/* === Apple rebuild OS-1: kit menu rows at jeeguru's tap floor ===
+   The kit's menu rows are a fixed 40px tall; jeeguru's floor is 44px,
    and two-line rows (the composer menu's mode rows) must grow with
-   their content. The kit item carries jeerag's data-slot hook. */
+   their content. The kit item carries jeeguru's data-slot hook. */
 [data-jg-menu-item] {
   height: auto;
   min-height: 44px;
@@ -1686,21 +1686,21 @@ html[data-anim-tier="off"] [data-glass-tempo] {
    buttons cannot be custom-rendered, so they take the same recipe as
    CSS here — one material across the whole chrome. Static paint only:
    reduced-motion safe by construction. */
-.jeerag-diagram-viewer .yarl__toolbar {
+.jeeguru-diagram-viewer .yarl__toolbar {
   background: rgb(0 0 0 / 0.35);
   border-radius: 0 0 0 20px;
   padding: 6px;
 }
-.jeerag-diagram-viewer .yarl__button {
+.jeeguru-diagram-viewer .yarl__button {
   border-radius: 999px;
   color: #fff;
   backdrop-filter: blur(2px) saturate(1.3);
   -webkit-backdrop-filter: blur(2px) saturate(1.3);
   box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.22);
 }
-.jeerag-diagram-viewer .yarl__button svg {
+.jeeguru-diagram-viewer .yarl__button svg {
   stroke-width: 2.5;
 }
-.jeerag-diagram-viewer [data-clear-control] {
+.jeeguru-diagram-viewer [data-clear-control] {
   box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.22), 0 4px 16px rgb(0 0 0 / 0.25);
 }

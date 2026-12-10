@@ -26,8 +26,8 @@ from playwright.sync_api import sync_playwright
 WEB = Path(__file__).resolve().parent.parent
 ROOT = WEB.parent
 SYS_PY = "/usr/bin/python3"
-DSN = os.environ.get("JEERAG_CLOUD_DATABASE_URL",
-                     "postgresql://jeerag_t8:localgate@127.0.0.1:5432/jeerag_t8_dev")
+DSN = os.environ.get("JEEGURU_CLOUD_DATABASE_URL",
+                     "postgresql://jeeguru_t8:localgate@127.0.0.1:5432/jeeguru_t8_dev")
 BASE = "http://127.0.0.1:4178"
 
 # Playwright looks for browsers relative to HOME; in a jail that may differ
@@ -52,7 +52,7 @@ def check(name: str, ok: bool, detail: str = "", blocked: bool = False) -> bool:
 
 def run_py(code: str, timeout: int = 60) -> tuple[int, str]:
     """Run Python code with the system interpreter (has psycopg + argon2-cffi)."""
-    env = dict(os.environ, JEERAG_CLOUD_DATABASE_URL=DSN)
+    env = dict(os.environ, JEEGURU_CLOUD_DATABASE_URL=DSN)
     r = subprocess.run([SYS_PY, "-c", code], capture_output=True, text=True,
                        timeout=timeout, cwd=str(ROOT), env=env)
     return r.returncode, (r.stdout + r.stderr).strip()
@@ -136,10 +136,10 @@ assert 'HttpOnly' in cook, 'HttpOnly missing'
 assert 'Secure' in cook, 'Secure missing'
 assert 'SameSite=Lax' in cook, 'SameSite=Lax missing'
 assert body['authenticated'] is True
-sid = cook.split('jeerag_session=')[1].split(';')[0]
+sid = cook.split('jeeguru_session=')[1].split(';')[0]
 assert len(sid) >= 32, 'session id suspiciously short'
 # login after logout
-auth.logout(auth.Request({}, {'jeerag_session': sid}))
+auth.logout(auth.Request({}, {'jeeguru_session': sid}))
 status2, hdrs2, body2 = auth.login(auth.Request({'name': name, 'password': 'hunter-2-gate'}, {}, '10.1.0.1'))
 assert status2 == 200
 cook2 = hdrs2.get('Set-Cookie', '')

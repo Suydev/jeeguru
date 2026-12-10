@@ -1,6 +1,6 @@
-# jeerag — RAG for scanned JEE notes
+# jeeguru — RAG for scanned JEE notes
 
-[![CI](https://github.com/suydev/jeerag/actions/workflows/ci.yml/badge.svg)](https://github.com/suydev/jeerag/actions/workflows/ci.yml)
+[![CI](https://github.com/suydev/jeeguru/actions/workflows/ci.yml/badge.svg)](https://github.com/suydev/jeeguru/actions/workflows/ci.yml)
 
 Ask questions over 73 scanned PDFs of **Ambarish Sir**'s IIT-JEE physics &
 maths notes (2,279 pages). Works fully offline for retrieval; answers stream
@@ -8,7 +8,7 @@ from any OpenAI-compatible endpoint you configure.
 
 ```
 ┌────────────┐   MCP tools    ┌──────────────┐
-│ any agent  │◄──────────────►│ jeerag.index │  SQLite FTS5 + diagram crops
+│ any agent  │◄──────────────►│ jeeguru.index │  SQLite FTS5 + diagram crops
 └────────────┘                └──────┬───────┘
 ┌────────────┐   SSE + LaTeX        │
 │ web chat   │◄─────────────────────►│
@@ -17,7 +17,7 @@ from any OpenAI-compatible endpoint you configure.
 
 ## What it does
 
-- **Indexing** (`python -m jeerag.index`) — reads each PDF's existing OCR text
+- **Indexing** (`python -m jeeguru.index`) — reads each PDF's existing OCR text
   layer (falls back to tesseract for blank pages), tags every chunk with
   file/chapter/topic/subject/page, and extracts **only real diagrams**:
   scanner background tiles, blank crops and text strips are rejected
@@ -25,7 +25,7 @@ from any OpenAI-compatible endpoint you configure.
 - **Retrieval** — SQLite FTS5 BM25, topic-name fallback, diagram lookup per hit.
 - **Web chat UI** — localhost page with KaTeX-rendered math, Markdown tables,
   inline diagram images, source citations, streaming answers, settings panel
-  for your LLM endpoint. Zero-build modular frontend under `jeerag/static/`
+  for your LLM endpoint. Zero-build modular frontend under `jeeguru/static/`
   (HTML + CSS design system + ES modules), fully offline — all libraries
   (KaTeX, marked, DOMPurify, fonts) are vendored in `static/vendor/`.
   Extras: ⌘K command palette, dark/light theme with accent colours, chat
@@ -100,15 +100,15 @@ indexed with `kind='pyq'` so they appear in the PYQ search tab, `/api/pyq`,
 and chat answers (the model gets a dedicated `PAST-YEAR QUESTIONS AND
 OFFICIAL ANSWER KEYS` context section).
 
-`jeerag/pyq_sources.py` is the fetcher for **official** sources only
+`jeeguru/pyq_sources.py` is the fetcher for **official** sources only
 (jeeadv.ac.in, jeemain.nta.nic.in) — coaching-institute "solutions" are
 copyrighted and deliberately not included:
 
 ```bash
-python -m jeerag.pyq_sources --list --check     # registry + live/Wayback probe
-python -m jeerag.pyq_sources --fetch-verified   # everything verified right now
-python -m jeerag.pyq_sources --fetch adv-2026-final-key-1
-python -m jeerag.pyq_sources --index papers/    # index fetched PDFs (kind=pyq)
+python -m jeeguru.pyq_sources --list --check     # registry + live/Wayback probe
+python -m jeeguru.pyq_sources --fetch-verified   # everything verified right now
+python -m jeeguru.pyq_sources --fetch adv-2026-final-key-1
+python -m jeeguru.pyq_sources --index papers/    # index fetched PDFs (kind=pyq)
 ```
 
 Dead URLs fall back to the Internet Archive automatically, so keys for past
@@ -119,7 +119,7 @@ JEE Advanced key PDFs embed `Answer Q8: ABC` lines which are parsed into
 ## Web UI layout
 
 ```
-jeerag/static/
+jeeguru/static/
 ├── index.html          markup only
 ├── css/                tokens (themes/accents) · base · components · chat · panels
 ├── js/                 ui · store · api · markdown · chat · panels · palette · toasts · theme · main
@@ -132,10 +132,10 @@ Shortcuts: `Enter` send · `Shift+Enter` newline · `Ctrl/⌘K` command palette 
 ## Install
 
 ```bash
-pip install jeerag           # or: python3 install.py (venv + deps + index)
-jeerag web                   # → open http://127.0.0.1:8613
-jeerag ask "cone of static friction"
-jeerag index                 # first run indexes ~73 PDFs (resumable)
+pip install jeeguru           # or: python3 install.py (venv + deps + index)
+jeeguru web                   # → open http://127.0.0.1:8613
+jeeguru ask "cone of static friction"
+jeeguru index                 # first run indexes ~73 PDFs (resumable)
 ```
 
 CLI subcommands: `index` `ask` `web` `mcp` `review` `formulas` `caption` `eval`.
@@ -144,7 +144,7 @@ From source (this repo):
 
 ```bash
 python3 install.py           # venv + deps + index
-python3 -m jeerag.webapp     # → open http://127.0.0.1:8613
+python3 -m jeeguru.webapp     # → open http://127.0.0.1:8613
 python3 ask.py "cone of static friction"
 ```
 
@@ -166,10 +166,10 @@ passages and diagrams — retrieval-only mode.
 ## MCP registration
 
 ```json
-{"mcpServers": {"jeerag": {
+{"mcpServers": {"jeeguru": {
   "command": ".venv/bin/python",
-  "args": ["-m", "jeerag.mcp_server"],
-  "cwd": "/path/to/jeerag"}}}
+  "args": ["-m", "jeeguru.mcp_server"],
+  "cwd": "/path/to/jeeguru"}}}
 ```
 
 ## Uninstall

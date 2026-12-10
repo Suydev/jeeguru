@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Remove jeerag venv and code artifacts. The index (data/) is KEPT unless --purge.
+"""Remove jeeguru venv and code artifacts. The index (data/) is KEPT unless --purge.
 
   python3 uninstall.py [--purge]
 """
@@ -17,7 +17,7 @@ def main():
                     help="also delete data/ (index.db + diagram crops)")
     args = ap.parse_args()
 
-    for d in (ROOT / ".venv", ROOT / "__pycache__", ROOT / "jeerag" / "__pycache__"):
+    for d in (ROOT / ".venv", ROOT / "__pycache__", ROOT / "jeeguru" / "__pycache__"):
         if d.exists():
             shutil.rmtree(d)
             print("removed", d)
@@ -26,7 +26,7 @@ def main():
         print("removed data/ (index + diagrams)")
     else:
         print("kept data/ — re-run install.py to reuse the index")
-    print("\nUninstalled. To finish: remove the 'jeerag' entry from your MCP config.")
+    print("\nUninstalled. To finish: remove the 'jeeguru' entry from your MCP config.")
 
 
 if __name__ == "__main__":

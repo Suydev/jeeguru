@@ -8,7 +8,7 @@ served the bank. The dialog now reads /api/pyq; this check drives the
 real dialog against a local backend carrying the production-shape
 index (19,100 bank questions) and asserts bank cards render.
 
-Starts its own backend (JEERAG_PORT) and vite preview; ports are
+Starts its own backend (JEEGURU_PORT) and vite preview; ports are
 env-overridable (PYQDLG_API_PORT, PYQDLG_PORT).
 """
 from __future__ import annotations
@@ -50,9 +50,9 @@ def wait_url(url: str, timeout: float = 40) -> bool:
 
 def main() -> int:
     env = dict(os.environ)
-    env["JEERAG_PORT"] = str(API_PORT)
+    env["JEEGURU_PORT"] = str(API_PORT)
     backend = subprocess.Popen(
-        ["/usr/bin/python3", "-m", "jeerag.webapp"], cwd=ROOT, env=env,
+        ["/usr/bin/python3", "-m", "jeeguru.webapp"], cwd=ROOT, env=env,
         stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT)
     preview = None
     try:
@@ -60,7 +60,7 @@ def main() -> int:
             check("backend-up", False, "local backend did not answer /api/health")
             return 1
         check("backend-up", True, f"port {API_PORT}")
-        env["JEERAG_API_TARGET"] = f"http://127.0.0.1:{API_PORT}"
+        env["JEEGURU_API_TARGET"] = f"http://127.0.0.1:{API_PORT}"
         preview = subprocess.Popen(
             [str(WEB / "node_modules/.bin/vite"), "preview", "--host", "127.0.0.1",
              "--port", str(PORT), "--strictPort"],

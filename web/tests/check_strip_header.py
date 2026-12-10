@@ -37,7 +37,7 @@ INDEX_DB = REPO / 'data' / 'index.db'
 SOURCE_TEXT_TS = WEB / 'src' / 'lib' / 'sourceText.ts'
 DOM_DRIVER = WEB / 'tests' / 'strip_header_dom.mjs'
 SHOTS = REPO / 'shots'
-WORKSPACE = Path(os.environ.get('JEERAG_WORKSPACE', '/home/hatch/workspace'))
+WORKSPACE = Path(os.environ.get('JEEGURU_WORKSPACE', '/home/hatch/workspace'))
 OBSCURA = Path(os.environ.get('OBSCURA_BIN', str(WORKSPACE / 'tools/obscura/release/obscura')))
 PUPPETEER = Path(os.environ.get(
     'PUPPETEER_CORE', str(WORKSPACE / 'obscura-proof/node_modules/puppeteer-core')))

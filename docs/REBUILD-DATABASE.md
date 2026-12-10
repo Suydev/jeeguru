@@ -1,4 +1,4 @@
-# REBUILD-DATABASE — how to rebuild jeerag's database from nothing
+# REBUILD-DATABASE — how to rebuild jeeguru's database from nothing
 
 Written 2026-12-10, after a full audit and hardening of the live
 database. Plain words on purpose: this is the note a human follows on
@@ -17,14 +17,14 @@ in from the latest backup in Google Drive.
 |---|---|
 | The structure (tables, rules, access locks) | `migrations/` in this repo — the living source |
 | The whole structure in one file (snapshot, for reading/emergencies) | `docs/database-schema.sql` |
-| The student data | Backups in Google Drive: `jeerag-backups/cloud-db/` (newest stamp) |
+| The student data | Backups in Google Drive: `jeeguru-backups/cloud-db/` (newest stamp) |
 | The settings record (accounts, keys' names, switches) | `docs/SETUP.md` + `docs/setup-snapshot.json` |
 | Secrets themselves | **Never in this repo.** A human fetches each one fresh — the list is in step 4 |
 
 ## Step 1 — Create the new project
 
-- In jeerag's own Supabase account (never the Isotope one): new
-  project, name `jeerag`, region **Mumbai (ap-south-1)**, Postgres 17.
+- In jeeguru's own Supabase account (never the Isotope one): new
+  project, name `jeeguru`, region **Mumbai (ap-south-1)**, Postgres 17.
 - Set a new database password when asked and keep it safe — step 4
   needs it.
 
@@ -35,8 +35,8 @@ pooler** address (dashboard → Connect → Transaction pooler — the
 direct address does not work for the app):
 
 ```
-JEERAG_CLOUD_DATABASE_URL=<the pooler address> \
-    python3 scripts/rebuild_jeerag_cloud_db.py
+JEEGURU_CLOUD_DATABASE_URL=<the pooler address> \
+    python3 scripts/rebuild_jeeguru_cloud_db.py
 ```
 
 The script applies every file in `migrations/` in order, each in its
@@ -47,7 +47,7 @@ already applied has been edited (history is never rewritten — a
 schema change is always a new numbered file).
 
 What you should end with: **9 migrations recorded, 14 public tables.**
-Check with `python3 scripts/rebuild_jeerag_cloud_db.py --check`.
+Check with `python3 scripts/rebuild_jeeguru_cloud_db.py --check`.
 
 No runner available? `docs/database-schema.sql` builds the same
 structure in one pass (it does not fill the ledger — prefer the
@@ -59,9 +59,9 @@ In the new project's dashboard → Authentication, set (full record in
 `docs/SETUP.md` §2):
 
 - Sign-up **on**; "Confirm email" **off** (new accounts work instantly).
-- Site URL: `https://jeerag.vercel.app`; redirect allow-list:
-  `https://jeerag.vercel.app/reset-password`,
-  `https://jeerag.vercel.app/login`, `https://jeerag.vercel.app/**`.
+- Site URL: `https://jeeguru.vercel.app`; redirect allow-list:
+  `https://jeeguru.vercel.app/reset-password`,
+  `https://jeeguru.vercel.app/login`, `https://jeeguru.vercel.app/**`.
 - Password minimum length 6; session JWT expiry 3600 s; refresh-token
   rotation on, reuse interval 10 s.
 - Email sending starts on Supabase's built-in sender (limit
@@ -75,17 +75,17 @@ Values are never written in this repo. The four a rebuild needs:
 
 | Secret | Where it goes | Where a fresh one comes from |
 |---|---|---|
-| Database password (set in step 1) | Inside `JEERAG_CLOUD_DATABASE_URL` | Chosen at project creation; resettable in the dashboard |
-| `JEERAG_CLOUD_DATABASE_URL` | Vercel env (production; staging: production + preview) | Built from the new project's pooler address + its database password |
+| Database password (set in step 1) | Inside `JEEGURU_CLOUD_DATABASE_URL` | Chosen at project creation; resettable in the dashboard |
+| `JEEGURU_CLOUD_DATABASE_URL` | Vercel env (production; staging: production + preview) | Built from the new project's pooler address + its database password |
 | `SUPABASE_SERVICE_ROLE_KEY` | Vercel env (production + preview) | New project → Settings → API keys |
-| `JEERAG_LLM_API_KEY` | Vercel env (production) | The gateway's current personal key (opencode2api project's Vercel env) |
-| `JEERAG_GITHUB_TOKEN` | Vercel env (production) | The fine-grained GitHub PAT scoped to `Suydev/jeerag` |
+| `JEEGURU_LLM_API_KEY` | Vercel env (production) | The gateway's current personal key (opencode2api project's Vercel env) |
+| `JEEGURU_GITHUB_TOKEN` | Vercel env (production) | The fine-grained GitHub PAT scoped to `Suydev/jeeguru` |
 
 The non-secret env values are listed in `docs/SETUP.md` §3.
 
 ## Step 5 — Bring the student data back
 
-- Take the **newest** stamp in Drive `jeerag-backups/cloud-db/`. It
+- Take the **newest** stamp in Drive `jeeguru-backups/cloud-db/`. It
   holds `dump.sql` (all user-data tables in one transaction),
   one CSV per table, and `manifest.json` (row counts + checksums —
   check the dump's hash against the manifest before loading).
@@ -121,7 +121,7 @@ The non-secret env values are listed in `docs/SETUP.md` §3.
 ## The access rules, and why they look empty
 
 Every table has **row-level security switched ON and no policies at
-all**. That is deliberate, not unfinished: jeerag's app never uses
+all**. That is deliberate, not unfinished: jeeguru's app never uses
 Supabase's data API — it connects straight to Postgres as the table
 owner — so the API roles (`anon`, `authenticated`) are meant to reach
 nothing. Since the 2026-12-10 hardening (migration `0008`), those

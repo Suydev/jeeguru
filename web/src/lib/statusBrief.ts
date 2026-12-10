@@ -41,7 +41,7 @@ export function statusBrief(
       return t
     case 'Writing the answer':
       return 'Writing your answer'
-    // Fallback-path progress messages (jeerag/webapp.py, advanced_retrieve.py).
+    // Fallback-path progress messages (jeeguru/webapp.py, advanced_retrieve.py).
     case 'Writing the explanation':
       return 'Writing your explanation'
     case 'Searching the local index':

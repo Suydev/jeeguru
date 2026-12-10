@@ -2,7 +2,7 @@
  * Missed Concept Cards — the derivation (Phase 3, slice 1).
  *
  * Turns a student's own practice/drill attempts into the concepts they
- * missed, grouped chapter → concept, joined to jeerag's own Concept
+ * missed, grouped chapter → concept, joined to jeeguru's own Concept
  * Sheets. Pure and client-side: no server calls, no marks, no test
  * framing anywhere — a question is "missed" only in the plain sense
  * that its latest attempt was not correct.

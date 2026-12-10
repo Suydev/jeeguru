@@ -1,4 +1,4 @@
-export const DRILL_STORE_KEY = 'jeerag:pyq-drill:v1'
+export const DRILL_STORE_KEY = 'jeeguru:pyq-drill:v1'
 export const RECENT_ACTIVITY_DAYS = 14
 export const MIN_ATTEMPTS_FOR_WEAK_ORDER = 2
 

@@ -16,7 +16,7 @@ import {
   JG_BLUR,
   JG_OPTICS_PILL,
   JG_TINT,
-} from '@/components/liquid-glass-jeerag/preset'
+} from '@/components/liquid-glass-jeeguru/preset'
 import { Composer, type Mode, type Scope } from '@/components/shell/Composer'
 import { TopBar } from '@/components/shell/TopBar'
 import { AppSidebar } from '@/components/shell/AppSidebar'
@@ -118,7 +118,7 @@ const MODE_API: Record<Mode, 'quick' | 'auto' | 'deep'> = {
   deep: 'deep',
 }
 /** #30 — which chat to reopen after a reload, per device. */
-const LAST_CHAT_KEY = 'jeerag:chats:last-active:v1'
+const LAST_CHAT_KEY = 'jeeguru:chats:last-active:v1'
 
 /** The last-open chat is per account, like the chats themselves: the
  *  bare key is the signed-out scratch value (and the pre-fix value). */
@@ -128,14 +128,14 @@ function lastChatKey(accountId: string | null): string {
 /** Which exchange's walk was open, per device — a reload mid-generation
  *  (the PWA auto-updates into new deployments) must reopen the walk
  *  instead of silently dropping the request the student was waiting on. */
-const WALK_OPEN_KEY = 'jeerag:walk:open:v1'
+const WALK_OPEN_KEY = 'jeeguru:walk:open:v1'
 /** Wide-screen sidebar collapsed or not, per device. */
-const SIDEBAR_KEY = 'jeerag:shell:sidebar:v1'
+const SIDEBAR_KEY = 'jeeguru:shell:sidebar:v1'
 /** #31 — the half-typed question, per device. */
-const DRAFT_KEY = 'jeerag:composer:draft:v1'
+const DRAFT_KEY = 'jeeguru:composer:draft:v1'
 /** #32 — retrieval mode and source scope, per device. */
-const MODE_KEY = 'jeerag:composer:mode:v1'
-const SCOPE_KEY = 'jeerag:composer:scope:v1'
+const MODE_KEY = 'jeeguru:composer:mode:v1'
+const SCOPE_KEY = 'jeeguru:composer:scope:v1'
 
 function readStored<T extends string>(key: string, allowed: readonly T[], fallback: T): T {
   try {
@@ -1034,7 +1034,7 @@ function Shell() {
       // by default): the next walk is generated in it from the start.
       let language: 'en' | 'hi' = 'en'
       try {
-        if (localStorage.getItem('jeerag.walkLang') === 'hi') language = 'hi'
+        if (localStorage.getItem('jeeguru.walkLang') === 'hi') language = 'hi'
       } catch { /* private mode: English */ }
       // When the question being walked is one of the bank questions the
       // teacher picked for this exchange, its real options ride along —

@@ -132,9 +132,9 @@ def seed_chat(page, exchanges: list[dict]) -> None:
     page.evaluate(
         """([cid, idx, body]) => {
           localStorage.clear();
-          localStorage.setItem('jeerag:chats:v2', idx);
-          localStorage.setItem('jeerag:chat:v2:' + cid, body);
-          localStorage.setItem('jeerag:chats:last-active:v1', cid);
+          localStorage.setItem('jeeguru:chats:v2', idx);
+          localStorage.setItem('jeeguru:chat:v2:' + cid, body);
+          localStorage.setItem('jeeguru:chats:last-active:v1', cid);
         }""",
         [cid, json.dumps([summary]), json.dumps(body)],
     )
@@ -150,13 +150,13 @@ def seed_chat(page, exchanges: list[dict]) -> None:
 def start_servers():
     """Backend + vite preview. Returns (backend, preview) or (None, None)."""
     env = dict(os.environ)
-    env["JEERAG_PORT"] = str(API_PORT)
-    backend = subprocess.Popen(["/usr/bin/python3", "-m", "jeerag.webapp"], cwd=ROOT,
+    env["JEEGURU_PORT"] = str(API_PORT)
+    backend = subprocess.Popen(["/usr/bin/python3", "-m", "jeeguru.webapp"], cwd=ROOT,
                                env=env, stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT)
     if not wait_url(f"http://127.0.0.1:{API_PORT}/api/health"):
         check("backend-up", False, "no /api/health")
         return backend, None
-    env["JEERAG_API_TARGET"] = f"http://127.0.0.1:{API_PORT}"
+    env["JEEGURU_API_TARGET"] = f"http://127.0.0.1:{API_PORT}"
     preview = subprocess.Popen(
         [str(WEB / "node_modules/.bin/vite"), "preview", "--host", "127.0.0.1",
          "--port", str(PORT), "--strictPort", "--bypass-lock"],

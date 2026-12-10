@@ -4,7 +4,7 @@
  * phone photo is several MB of pixels the teacher never needs, so each
  * image is downscaled to a sane maximum dimension and re-encoded to a
  * target size — the student's data and the ask payload stay small, and
- * the server's own caps (jeerag/webapp.py: MAX_IMAGE_BYTES) are met
+ * the server's own caps (jeeguru/webapp.py: MAX_IMAGE_BYTES) are met
  * with room to spare.
  */
 

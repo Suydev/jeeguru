@@ -160,7 +160,7 @@ def run() -> None:
 
             # Chat B must have been saved when we left it.
             index = page.evaluate(
-                "() => JSON.parse(localStorage.getItem('jeerag:chats:v2') || '[]')"
+                "() => JSON.parse(localStorage.getItem('jeeguru:chats:v2') || '[]')"
             )
             titles = [c.get("title", "") for c in index]
             check("chat B was saved on switch (store index)", Q2 in titles,

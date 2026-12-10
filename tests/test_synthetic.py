@@ -1,7 +1,7 @@
 """Retrieval smoke test on a synthetic index — runs anywhere, no notes data.
 
 Builds a one-file index.db with the real schema in a temp dir, points the
-package at it via JEERAG_DATA_DIR, and exercises retrieval plus a full MCP
+package at it via JEEGURU_DATA_DIR, and exercises retrieval plus a full MCP
 stdio round trip. Run: python tests/test_synthetic.py
 """
 import json
@@ -99,7 +99,7 @@ def make_index(data_dir: Path):
 
 def _make_bank(data_dir: Path):
     import json as _json
-    from jeerag import pyq_bank
+    from jeeguru import pyq_bank
 
     bank = data_dir / "bank"
     (bank / "papers").mkdir(parents=True, exist_ok=True)
@@ -131,11 +131,11 @@ def _make_bank(data_dir: Path):
 
 
 class McpClient:
-    """Minimal stdio JSON-RPC client against python -m jeerag.mcp_server."""
+    """Minimal stdio JSON-RPC client against python -m jeeguru.mcp_server."""
 
     def __init__(self, env):
         self.p = subprocess.Popen(
-            [sys.executable, "-m", "jeerag.mcp_server"], cwd=str(ROOT), env=env,
+            [sys.executable, "-m", "jeeguru.mcp_server"], cwd=str(ROOT), env=env,
             stdin=subprocess.PIPE, stdout=subprocess.PIPE,
             stderr=subprocess.DEVNULL, text=True, bufsize=1)
 
@@ -163,8 +163,8 @@ def main():
     with tempfile.TemporaryDirectory() as td:
         data_dir = Path(td)
         make_index(data_dir)
-        os.environ["JEERAG_DATA_DIR"] = str(data_dir)
-        from jeerag import retrieve
+        os.environ["JEEGURU_DATA_DIR"] = str(data_dir)
+        from jeeguru import retrieve
 
         hits = retrieve.search("moment of inertia")
         assert hits, "bm25 search returned nothing"
@@ -256,7 +256,7 @@ def main():
         print("synthetic retrieval: PASS")
 
         # --- New retrieval features (fallback mode, no LLM) ---
-        from jeerag import rerank, contextual_retrieval, advanced_retrieve
+        from jeeguru import rerank, contextual_retrieval, advanced_retrieve
         cfg = {}
 
         # rerank_passages with fallback scoring
@@ -301,7 +301,7 @@ def main():
         print("advanced_search (rag_fusion convex_combination): PASS")
 
         # convex_combination_fusion directly
-        from jeerag.rerank import convex_combination_fusion
+        from jeeguru.rerank import convex_combination_fusion
         fused = convex_combination_fusion(hits[:2], hits[:2], alpha=0.5, top_n=2)
         assert len(fused) <= 2, fused
         assert all("fusion" in h for h in fused), fused
@@ -310,15 +310,15 @@ def main():
         # Isolate from the developer's config.json: an LLM endpoint configured on
         # this machine must not turn the synthetic "no LLM" checks into calls
         # to a real provider.
-        env = dict(os.environ, JEERAG_DATA_DIR=str(data_dir),
-                   JEERAG_CONFIG=str(data_dir / "no-llm-config.json"))
+        env = dict(os.environ, JEEGURU_DATA_DIR=str(data_dir),
+                   JEEGURU_CONFIG=str(data_dir / "no-llm-config.json"))
         c = McpClient(env)
         try:
             init = c.call("initialize", {"protocolVersion": "2025-06-18",
                                          "capabilities": {},
                                          "clientInfo": {"name": "test",
                                                         "version": "0"}})
-            assert init["serverInfo"]["name"] == "jeerag", init
+            assert init["serverInfo"]["name"] == "jeeguru", init
             tools = c.call("tools/list")["tools"]
             names = {t["name"] for t in tools}
             assert "search_notes" in names and "list_topics" in names, names

@@ -1,6 +1,6 @@
-# Jeerag — Design Direction
+# Jeeguru — Design Direction
 
-*Redesign specification for the jeerag web app (evidence-first JEE study workspace).
+*Redesign specification for the jeeguru web app (evidence-first JEE study workspace).
 Synthesised from five parallel research briefs: AI chat interfaces, exam-prep apps,
 maths-heavy typesetting, dark design systems, and citation UX. Every pattern below is
 sourced; values marked (observed) are measured from live products, values marked
@@ -10,7 +10,7 @@ sourced; values marked (observed) are measured from live products, values marked
 
 ## 1. The direction
 
-**Jeerag should feel like a well-set textbook page that happens to answer back: a
+**Jeeguru should feel like a well-set textbook page that happens to answer back: a
 document, not a chat.** Each exchange is a document section — the student's question
 set as a heading (Perplexity's query-as-heading, not an SMS bubble), the answer set
 as a serif reading page with textbook-grade maths (KaTeX used the way LaTeX uses
@@ -117,7 +117,7 @@ Full column width, left-aligned, in-flow, permanent:
 When a question header has scrolled above the viewport while its answer is still
 on screen, pin a **40px bar** directly under the top bar: question truncated to
 one line (13px/500, `--text-2`), mode chip at right. It un-pins when the next
-question header arrives. (Inference: a jeerag-original extension of the Perplexity
+question header arrives. (Inference: a jeeguru-original extension of the Perplexity
 heading + NN/g lost-in-conversation findings; no studied product ships exactly
 this — validate in use. Never ship the sticky bar without the in-flow header:
 the saved record and Deck exports need the question attached to its answer.)
@@ -186,14 +186,14 @@ that breaks the prose flow (Quizrr/NTA/Embibe patterns):
 ## 5. Citations, sources & diagrams — one ladder, one home
 
 The verification ladder (Prompt Bench / NN/g / NotebookLM):
-**Marker → Preview → Passage → Audit list.** Jeerag today duplicates the middle
+**Marker → Preview → Passage → Audit list.** Jeeguru today duplicates the middle
 rungs across four surfaces. The redesign keeps **three**:
 
 ### 5.1 Inline citation marker (in the answer prose)
 - Replace the full `(file, p.21)` chip with an **18px-high numbered pill**:
   min-width 18px, radius 4px, **12px/500**, answer-scoped number in brackets —
   `[1]` — with the **OMR ring kept**: hollow ring = unopened, filled = opened
-  ("bubbled" is jeerag's best original idea; no competitor has it). Filled state
+  ("bubbled" is jeeguru's best original idea; no competitor has it). Filled state
   also swaps the number to `--on-accent` on accent fill. Accessible name:
   "Citation 2, Rotational Mechanics, page 21, checked".
 - Placement: end of the sentence/claim it supports — never paragraph-end dumps,
@@ -487,7 +487,7 @@ equal-weight numbers on one screen. Any streak is **weekly and mastery-gated**
 (a week counts when ≥1 topic reaches Proficient — Khan's 2024 redesign);
 there is no daily streak.
 **Dropped as vanity/fabrication:** total questions asked, topics touched,
-bare leaderboard rank, and any predicted percentile — jeerag has no cohort to
+bare leaderboard rank, and any predicted percentile — jeeguru has no cohort to
 calibrate one, and one invented number collapses trust in every citation the
 product shows.
 

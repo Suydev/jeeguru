@@ -1,6 +1,6 @@
 import type { AnswerSpec, PickedAnswer } from './pyqScorer.ts'
 
-export const PYQ_ATTEMPT_STORAGE_KEY = 'jeerag:pyq-drill:v1'
+export const PYQ_ATTEMPT_STORAGE_KEY = 'jeeguru:pyq-drill:v1'
 export const PYQ_ATTEMPT_STORE_VERSION = 1 as const
 
 export type AttemptCorrectAnswer =

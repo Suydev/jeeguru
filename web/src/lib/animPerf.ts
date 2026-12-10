@@ -26,7 +26,7 @@
  *     index.css (keyed on <html data-anim-tier="…">), which speaks
  *     to the kit's CSS surface — its --glass-swap/letter/toast time
  *     variables, its decorative keyframes, and dialog springs.
- *     Jeerag-owned wrappers that mount a kit "play" effect (the
+ *     Jeeguru-owned wrappers that mount a kit "play" effect (the
  *     toast page-lean, the action button's page sweep) read the
  *     level through useEffectiveTier and gate the effect with
  *     glassPlayAllowed below: the play happens at Best look only.
@@ -91,11 +91,11 @@ export const ANIM_TIER_LABELS: Record<AnimTier, string> = {
   off: 'Off',
 }
 
-const MODE_KEY = 'jeerag:anim-mode:v1'
-const CALM_KEY = 'jeerag:anim-calm:v1'
-const VERDICT_KEY = 'jeerag:anim-verdict:v1'
-const SUGGEST_KEY = 'jeerag:anim-suggest:v1'
-export const ANIM_EVENT = 'jeerag-anim-change'
+const MODE_KEY = 'jeeguru:anim-mode:v1'
+const CALM_KEY = 'jeeguru:anim-calm:v1'
+const VERDICT_KEY = 'jeeguru:anim-verdict:v1'
+const SUGGEST_KEY = 'jeeguru:anim-suggest:v1'
+export const ANIM_EVENT = 'jeeguru-anim-change'
 
 const TIER_RANK: Record<AnimTier, number> = { full: 3, balanced: 2, smoother: 1, off: 0 }
 
@@ -183,7 +183,7 @@ function capTier(tier: AnimTier, cap: AnimTier): AnimTier {
 /**
  * Whether a glass kit "play" effect may run at a level: the page
  * leaning in towards a toast, a page sweep on a theme change. These
- * are the kit's big set-pieces — jeerag wrappers that mount one read
+ * are the kit's big set-pieces — jeeguru wrappers that mount one read
  * the level (useEffectiveTier) and pass the effect's switch off
  * below Best look, so a calmer level keeps the components but drops
  * the play. Pure, so the rule is unit-tested.

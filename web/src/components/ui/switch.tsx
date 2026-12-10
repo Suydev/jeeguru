@@ -67,7 +67,7 @@ function Switch({
         disabled={disabled}
       />
       {/* OFF-state finish (Suyash, 2026-12-10): the kit's dark OFF
-          track sits too close to jeerag's dark panels, so the wide
+          track sits too close to jeeguru's dark panels, so the wide
           white knob read as a lone white pill — not a switch. His
           design: a WHITE capsule for the OFF track, the knob white
           on it but clearly separated (a whisper-grey gradient, a
