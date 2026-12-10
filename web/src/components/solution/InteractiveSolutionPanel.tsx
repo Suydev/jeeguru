@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import type { WalkRequest } from '@/lib/walkApi'
 import type { WalkRecordContext } from '@/lib/walkRecord'
 import { voiceEnabled } from '@/lib/tts'
+import { recordModelError } from '@/lib/errorLog'
 import { prefetchWalkClips } from '@/lib/walkVoice'
 import { QisPlayerMount } from '@/components/qis/QisPlayerMount'
 import type { QisClips } from '@/components/qis/lessonAdapter'
@@ -32,9 +33,10 @@ function Shell({ children, onBackToAnswer }: {
 /** The player, mounted once the walk's voice chunks are on their way.
  *  When the voice is on, every section's clips are prefetched in
  *  parallel before the player starts (bounded: if the voice service is
- *  slow, the walk opens unvoiced after a few seconds rather than
- *  keeping the student waiting — lines without clips play caption-only,
- *  as they always have). Voice off: the player opens at once. */
+ *  slow, the walk opens unvoiced after 30 s rather than keeping the
+ *  student waiting — lines without clips play caption-only, as they
+ *  always have, and a note under the player says so). Voice off: the
+ *  player opens at once. */
 function PlayerWithVoice({
   walk,
   language,
@@ -50,35 +52,68 @@ function PlayerWithVoice({
 }) {
   const [clips, setClips] = useState<QisClips | undefined>(undefined)
   const [ready, setReady] = useState(() => !voiceEnabled())
+  const [unvoiced, setUnvoiced] = useState(false)
   // The player mounts the moment ready flips true. A clips object that
   // arrives after that must never reach it: a new clips object rebuilds
   // the bundle, the mount effect re-runs, the runtime is destroyed and
   // recreated, and the student is thrown back to the start of the walk.
   const mountedRef = useRef(false)
+  const loggedRef = useRef(false)
   useEffect(() => {
     if (!voiceEnabled()) {
       setReady(true)
       return
     }
     let live = true
+    const noteUnvoiced = (why: string) => {
+      setUnvoiced(true)
+      if (!loggedRef.current) {
+        loggedRef.current = true
+        recordModelError('Walk', 'walk-voice', `Walk opened without voice: ${why}`, {
+          mode: 'walk',
+        })
+      }
+    }
+    // The deadline is a safety valve, not the normal path: the
+    // prefetch fetches sections concurrently and normally lands well
+    // inside it. At 8 s it fired on essentially every cold walk (a
+    // section-by-section prefetch of a full walk cannot beat it), and
+    // the whole walk then played silent with nothing shown — the
+    // student discovered it by ear. 30 s keeps a hung voice service
+    // from holding the walk hostage without silencing healthy ones.
     const timer = window.setTimeout(() => {
-      if (live) { mountedRef.current = true; setReady(true) }
-    }, 8_000)
+      if (live && !mountedRef.current) {
+        mountedRef.current = true
+        noteUnvoiced('voice clips did not arrive within 30 s')
+        setReady(true)
+      }
+    }, 30_000)
     const langs: Array<'en' | 'hi'> = language === 'hi' ? ['hi', 'en'] : ['en', 'hi']
     void prefetchWalkClips(walk, langs)
       .then((map) => {
         if (live) {
-          // Late clips (after the 8 s timeout mounted the player
+          window.clearTimeout(timer)
+          // Late clips (after the deadline mounted the player
           // unvoiced) are dropped, not applied: those lines play
           // caption-only, the documented fallback, and the walk keeps
           // the student's place instead of restarting from the top.
-          if (!mountedRef.current) setClips(map)
+          if (!mountedRef.current) {
+            setClips(map)
+            const primary = langs[0]
+            if (!map[primary] || Object.keys(map[primary]).length === 0) {
+              noteUnvoiced('every voice clip failed to load')
+            }
+          }
           mountedRef.current = true
           setReady(true)
         }
       })
       .catch(() => {
-        if (live) { mountedRef.current = true; setReady(true) }
+        if (live) {
+          mountedRef.current = true
+          noteUnvoiced('voice prefetch failed')
+          setReady(true)
+        }
       })
     return () => {
       live = false
@@ -93,7 +128,14 @@ function PlayerWithVoice({
       </div>
     </Shell>
   }
-  return <QisPlayerMount walk={walk} clips={clips} className={className} onBackToAnswer={onBackToAnswer} recordContext={recordContext} />
+  return <>
+    <QisPlayerMount walk={walk} clips={clips} className={className} onBackToAnswer={onBackToAnswer} recordContext={recordContext} />
+    {unvoiced && (
+      <p className="mt-2 text-ui text-ink-2" role="note" data-walk-unvoiced>
+        Voice couldn&rsquo;t load this time — the walk plays with captions.
+      </p>
+    )}
+  </>
 }
 
 export function InteractiveSolutionPanel({
