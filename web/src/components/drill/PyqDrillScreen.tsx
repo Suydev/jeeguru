@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { BookmarkPlus, Check, ChevronDown, ChevronLeft, ChevronRight, Clock3, Eye, EyeOff, Grid3X3, Route, X } from 'lucide-react'
-import { toast } from 'sonner'
+import { toast } from '@/components/ui/sonner'
 
 import { MissedConceptBlock } from '@/components/drill/ReviseConcept'
 import { ListenButton } from '@/components/voice/ListenButton'

@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { Square, Volume2 } from 'lucide-react'
-import { toast } from 'sonner'
+import { toast } from '@/components/ui/sonner'
 
 import { Button } from '@/components/ui/button'
+import { GlassReveal } from '@/components/liquid-glass/glass-layer'
 import { prefetchSpeech, speakText, useVoiceEnabled } from '@/lib/tts'
 
 /**
@@ -10,6 +11,12 @@ import { prefetchSpeech, speakText, useVoiceEnabled } from '@/lib/tts'
  * concept sheet, page explanation, worked solution) renders this, so the
  * voice — module, pacing, maths, remembered on/off — is identical
  * everywhere. Renders nothing when the voice is switched off in Settings.
+ *
+ * At rest the button is the speaker icon alone; the word opens beside
+ * the icon when the student reaches for it (hover, focus, or touch)
+ * through the kit's GlassReveal — the icon stays, the word grows out of
+ * nothing beside it, the kit's own motion for this. The accessible name
+ * is always the label, whatever is showing.
  */
 export function ListenButton({
   text,
@@ -24,6 +31,7 @@ export function ListenButton({
 }) {
   const voiceOn = useVoiceEnabled()
   const [listening, setListening] = useState(false)
+  const [reached, setReached] = useState(false)
   const ctrl = useRef<AbortController | null>(null)
   const wrapRef = useRef<HTMLSpanElement | null>(null)
 
@@ -89,16 +97,23 @@ export function ListenButton({
         size="sm"
         className={listening ? `text-highlight ${className ?? ''}` : `text-ink-2 ${className ?? ''}`}
         aria-pressed={listening}
+        aria-label={listening ? 'Stop' : label}
+        title={label}
         onClick={() => void toggle()}
+        onMouseEnter={() => setReached(true)}
+        onMouseLeave={() => setReached(false)}
+        onFocus={() => setReached(true)}
+        onBlur={() => setReached(false)}
+        onPointerDown={() => setReached(true)}
       >
         {listening ? (
           <>
             <Square data-icon="inline-start" /> Stop
           </>
         ) : (
-          <>
-            <Volume2 data-icon="inline-start" /> {label}
-          </>
+          <GlassReveal word={label} shown={reached} keep>
+            <Volume2 className="size-4" aria-hidden />
+          </GlassReveal>
         )}
       </Button>
     </span>

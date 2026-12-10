@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Check, ExternalLink, Flag } from 'lucide-react'
-import { toast } from 'sonner'
+import { toast } from '@/components/ui/sonner'
 
 import { Button } from '@/components/ui/button'
 import { PassageBookmarkButton } from '@/components/notebook/PassageBookmarkButton'

@@ -6,6 +6,8 @@ import type { DiagramRef, WebSourceItem } from '@/lib/api'
 import type { Citation } from '@/lib/answerPipeline'
 import { useDiagramViewer, type DiagramSlide } from '@/lib/diagramViewer'
 import { cn } from '@/lib/utils'
+import { GlassLayer } from '@/components/liquid-glass/glass-layer'
+import { JG_BLUR, JG_OPTICS_PILL, JG_TINT } from '@/components/liquid-glass-jeerag/preset'
 
 /**
  * The answer's sources as one row of small glass capsules — the list
@@ -63,6 +65,16 @@ function capsuleMotion(index: number) {
 
 const CAPSULE_CLASS =
   'glass-surface relative flex h-9 flex-none items-center gap-1.5 rounded-full pr-3 pl-2.5 text-meta font-medium text-foreground outline-none after:absolute after:inset-x-0 after:-inset-y-1 after:content-[""] focus-visible:ring-2 focus-visible:ring-ring'
+
+/** The kit engine's glass for one capsule (OS-4): a GlassLayer at the
+ *  calibrated pill preset, swell/pull off — Motion owns the press, the
+ *  engine owns the material. The .glass-surface class underneath is
+ *  the pre-glass / no-WebGL2 fallback look. */
+function CapsuleGlass() {
+  return (
+    <GlassLayer optics={JG_OPTICS_PILL} tint={JG_TINT} blur={JG_BLUR} swell={false} pull={false} />
+  )
+}
 
 export interface CitationCapsulesProps {
   citations: Citation[]
@@ -125,12 +137,14 @@ export function CitationCapsules({
             key={c.key}
             type="button"
             data-citation-capsule="page"
+            data-glass-host=""
             aria-label={`Open ${c.file}, page ${c.page}${checked ? ', checked' : ''}`}
             title={`${c.file} · p.${c.page}`}
             onClick={() => onOpenCitation(c)}
             className={CAPSULE_CLASS}
             {...capsuleMotion(i)}
           >
+            <CapsuleGlass />
             <FileText className="size-3.5 flex-none text-citation" aria-hidden />
             <span className="whitespace-nowrap">
               {clampLabel(shortFileLabel(c.file), 24)} · p.{c.page}
@@ -147,12 +161,14 @@ export function CitationCapsules({
           key={`diagram|${c.key}`}
           type="button"
           data-citation-capsule="diagram"
+          data-glass-host=""
           aria-label={`Open diagram from ${c.file}, page ${c.page}`}
           title={`Diagram · ${c.file} · p.${c.page}`}
           onClick={() => openDiagrams(gallery, index)}
           className={CAPSULE_CLASS}
           {...capsuleMotion(citations.length + j)}
         >
+          <CapsuleGlass />
           <ImageIcon className="size-3.5 flex-none text-citation" aria-hidden />
           <span className="whitespace-nowrap">Diagram · p.{c.page}</span>
         </motion.button>
@@ -174,11 +190,13 @@ export function CitationCapsules({
             target="_blank"
             rel="noreferrer"
             data-citation-capsule="web"
+            data-glass-host=""
             aria-label={`Open web source: ${label}`}
             title={item.url}
             className={cn(CAPSULE_CLASS, 'no-underline')}
             {...capsuleMotion(citations.length + diagramPages.length + i)}
           >
+            <CapsuleGlass />
             <Globe className="size-3.5 flex-none text-citation" aria-hidden />
             <span className="whitespace-nowrap">{clampLabel(label, 28)}</span>
           </motion.a>

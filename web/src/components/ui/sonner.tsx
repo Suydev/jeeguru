@@ -1,51 +1,32 @@
 "use client"
 
-import { useTheme } from "next-themes"
-import { Toaster as Sonner, type ToasterProps } from "sonner"
-import { CircleCheckIcon, InfoIcon, TriangleAlertIcon, OctagonXIcon, Loader2Icon } from "lucide-react"
+/**
+ * Toasts — the liquid-glass kit's GlassToaster stands where sonner stood
+ * (OS-4). Every `toast(...)` call in the app imports from here, so the
+ * swap is this one file: the kit's glass stack, bottom-centre like
+ * sonner's, with the page lean-in (gather) left ON — when a toast
+ * arrives the page leans in to meet it, the kit's signature motion.
+ *
+ * The old sonner props (position, style, className, theme) are accepted
+ * and deliberately unused: the stack's place is the kit's, its material
+ * is neutral glass in every theme, and sonner's colour variables have
+ * no meaning on glass. The `sonner` package stays in package.json (its
+ * removal is a separate lockfile change); nothing imports it any more.
+ */
+import { GlassToaster } from "@/components/liquid-glass/glass-toast"
+import { JG_BLUR } from "@/components/liquid-glass-jeerag/preset"
 
-const Toaster = ({ ...props }: ToasterProps) => {
-  const { theme = "system" } = useTheme()
-  /* Premium is a light-family theme; sonner only knows light/dark/system. */
-  const sonnerTheme = theme === "scenery" ? "light" : theme
+export { toast } from "@/components/liquid-glass/glass-toast"
 
-  return (
-    <Sonner
-      theme={sonnerTheme as ToasterProps["theme"]}
-      className="toaster group"
-      icons={{
-        success: (
-          <CircleCheckIcon className="size-4" />
-        ),
-        info: (
-          <InfoIcon className="size-4" />
-        ),
-        warning: (
-          <TriangleAlertIcon className="size-4" />
-        ),
-        error: (
-          <OctagonXIcon className="size-4" />
-        ),
-        loading: (
-          <Loader2Icon className="size-4 animate-spin" />
-        ),
-      }}
-      style={
-        {
-          "--normal-bg": "var(--popover)",
-          "--normal-text": "var(--popover-foreground)",
-          "--normal-border": "var(--border)",
-          "--border-radius": "var(--radius)",
-        } as React.CSSProperties
-      }
-      toastOptions={{
-        classNames: {
-          toast: "cn-toast",
-        },
-      }}
-      {...props}
-    />
-  )
+type ToasterProps = {
+  position?: string
+  style?: React.CSSProperties
+  className?: string
+  theme?: string
 }
+
+const Toaster = (_props: ToasterProps) => (
+  <GlassToaster side="bottom" align="center" blur={JG_BLUR} title="Notifications" />
+)
 
 export { Toaster }

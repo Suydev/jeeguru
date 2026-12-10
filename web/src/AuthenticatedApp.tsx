@@ -8,9 +8,15 @@ import {
   type CSSProperties,
 } from 'react'
 import { ArrowDown } from 'lucide-react'
-import { toast } from 'sonner'
+import { toast } from '@/components/ui/sonner'
 
 import { Toaster } from '@/components/ui/sonner'
+import { GlassLayer } from '@/components/liquid-glass/glass-layer'
+import {
+  JG_BLUR,
+  JG_OPTICS_PILL,
+  JG_TINT,
+} from '@/components/liquid-glass-jeerag/preset'
 import { Composer, type Mode, type Scope } from '@/components/shell/Composer'
 import { TopBar } from '@/components/shell/TopBar'
 import { AppSidebar } from '@/components/shell/AppSidebar'
@@ -1428,8 +1434,16 @@ function Shell() {
             type="button"
             onClick={scrollToLatest}
             data-testid="scroll-to-latest"
+            data-glass-host=""
             className="glass-surface absolute bottom-3 left-1/2 inline-flex min-h-11 -translate-x-1/2 items-center gap-2 rounded-full px-4 text-ui font-medium text-foreground"
           >
+            <GlassLayer
+              optics={JG_OPTICS_PILL}
+              tint={JG_TINT}
+              blur={JG_BLUR}
+              swell={false}
+              pull={false}
+            />
             <ArrowDown aria-hidden className="size-4" />
             Jump to latest
           </button>

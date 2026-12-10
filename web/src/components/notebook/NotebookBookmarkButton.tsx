@@ -1,5 +1,5 @@
 import { Bookmark, BookmarkCheck } from 'lucide-react'
-import { toast } from 'sonner'
+import { toast } from '@/components/ui/sonner'
 
 import { toggleBookmark, useIsBookmarked } from '@/lib/notebookStore'
 import type { NotebookItemInput } from '@/lib/notebookTypes'

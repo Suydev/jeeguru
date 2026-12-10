@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { BookMarked, BookOpenCheck, Check, Loader2, Sparkles, X } from 'lucide-react'
-import { toast } from 'sonner'
+import { toast } from '@/components/ui/sonner'
 
 import { NotebookBookmarkButton } from '@/components/notebook/NotebookBookmarkButton'
 import { QuestionText } from '@/components/question/QuestionText'

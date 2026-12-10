@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Layers } from 'lucide-react'
-import { toast } from 'sonner'
+import { toast } from '@/components/ui/sonner'
 
 import {
   MORE_LIKE_THIS_SIZE,

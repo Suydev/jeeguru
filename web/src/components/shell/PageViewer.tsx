@@ -21,6 +21,8 @@ import {
 import { motion } from 'motion/react'
 
 import { PageBookmarkButton } from '@/components/notebook/PageBookmarkButton'
+import { GlassLayer } from '@/components/liquid-glass/glass-layer'
+import { JG_BLUR, JG_OPTICS_BAR, JG_TINT } from '@/components/liquid-glass-jeerag/preset'
 import { Button } from '@/components/ui/button'
 import { ListenButton } from '@/components/voice/ListenButton'
 import { SolutionRichText } from '@/components/solution/SolutionRichText'
@@ -315,11 +317,13 @@ function ZoomStage({
       </div>
 
       <motion.div
+        data-glass-host=""
         initial={{ opacity: 0, scale: 0.92 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.15, ease: EASE_OUT_EXPO }}
         className="glass-surface-strong glass-shape-lg absolute top-3 right-3 flex gap-1 rounded-full p-1"
       >
+        <GlassLayer optics={JG_OPTICS_BAR} tint={JG_TINT} blur={JG_BLUR} swell={false} pull={false} />
         <Button
           type="button"
           variant="ghost"
@@ -671,11 +675,13 @@ function ViewerBody({
             the -50% centring (x) so its rise (y) can't fight it. */}
         <motion.div
           data-page-toolbar=""
+          data-glass-host=""
           initial={{ opacity: 0, x: '-50%', y: 12 }}
           animate={{ opacity: 1, x: '-50%', y: 0 }}
           transition={{ duration: 0.24, ease: EASE_SHEET }}
           className="glass-surface-strong glass-shape-lg absolute bottom-3 left-1/2 z-10 flex items-center gap-0.5 rounded-full p-1"
         >
+          <GlassLayer optics={JG_OPTICS_BAR} tint={JG_TINT} blur={JG_BLUR} swell={false} pull={false} />
           <Button
             type="button"
             variant="ghost"

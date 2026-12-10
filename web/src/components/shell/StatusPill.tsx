@@ -1,5 +1,8 @@
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 
+import { GlassLayer, GlassSwap } from '@/components/liquid-glass/glass-layer'
+import { JG_BLUR, JG_OPTICS_PILL, JG_TINT } from '@/components/liquid-glass-jeerag/preset'
+
 /**
  * Glass status pill, docked in its own reserved band. While the teacher
  * works, this small capsule sits in a band of real layout space between
@@ -13,11 +16,14 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
  * tick over — the pill used to float over the thread's bottom edge and
  * could cover the very line the student was waiting for.
  *
- * The glass is the app's shared Liquid Glass material
- * (.glass-surface-strong in index.css): a tinted surface colour from
- * jeerag's tokens plus real edge refraction, with the solid text-1 label
- * on top staying readable in either theme. It is non-interactive:
- * pointer-events-none, so it never takes a tap meant for the thread.
+ * The glass is the liquid-glass kit's engine material (OS-4): a
+ * GlassLayer at the calibrated pill preset refracts the thread behind
+ * the capsule; the .glass-surface-strong class underneath is the
+ * pre-glass / no-WebGL2 fallback look. When the stage changes, the new
+ * brief arrives through the kit's GlassSwap — its letters resolve out
+ * of a blur, the kit's own motion for a swapped word. It is
+ * non-interactive: pointer-events-none, so it never takes a tap meant
+ * for the thread.
  */
 export function StatusPill({ brief }: { brief: string | null }) {
   const reduce = useReducedMotion() === true
@@ -46,6 +52,7 @@ export function StatusPill({ brief }: { brief: string | null }) {
               <motion.div
                 role="status"
                 data-testid="status-pill"
+                data-glass-host=""
                 layout={!reduce}
                 initial={
                   reduce ? { opacity: 0 } : { opacity: 0, y: 6, scale: 0.97 }
@@ -61,8 +68,15 @@ export function StatusPill({ brief }: { brief: string | null }) {
                   // Same --ease-out-expo curve as the band itself.
                   ease: [0.16, 1, 0.3, 1],
                 }}
-                className="glass-surface-strong flex h-9 max-w-[calc(100vw-2rem)] items-center gap-2 rounded-[999px] px-3.5 whitespace-nowrap"
+                className="glass-surface-strong relative flex h-9 max-w-[calc(100vw-2rem)] items-center gap-2 rounded-[999px] px-3.5 whitespace-nowrap"
               >
+                <GlassLayer
+                  optics={JG_OPTICS_PILL}
+                  tint={JG_TINT}
+                  blur={JG_BLUR}
+                  swell={false}
+                  pull={false}
+                />
                 <span
                   aria-hidden
                   className="size-1.5 flex-none rounded-[999px] bg-highlight"
@@ -74,25 +88,8 @@ export function StatusPill({ brief }: { brief: string | null }) {
                   aria-hidden
                   className="h-3.5 w-px flex-none bg-border-strong"
                 />
-                <span className="block min-w-0 overflow-hidden">
-                  <AnimatePresence mode="popLayout" initial={false}>
-                    <motion.span
-                      key={brief}
-                      initial={reduce ? { opacity: 0 } : { opacity: 0, y: 5 }}
-                      animate={reduce ? { opacity: 1 } : { opacity: 1, y: 0 }}
-                      exit={reduce ? { opacity: 0 } : { opacity: 0, y: -5 }}
-                      transition={{
-                        duration: reduce ? 0.1 : 0.16,
-                        // Same --ease-out-expo curve as the pill itself.
-                        ease: [0.16, 1, 0.3, 1],
-                      }}
-                      className="flex items-center"
-                    >
-                      <span className="truncate text-ui text-ink-2">
-                        {brief}
-                      </span>
-                    </motion.span>
-                  </AnimatePresence>
+                <span className="block min-w-0 truncate overflow-hidden text-ui text-ink-2">
+                  <GlassSwap>{brief}</GlassSwap>
                 </span>
               </motion.div>
             </div>

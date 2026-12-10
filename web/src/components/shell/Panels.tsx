@@ -17,7 +17,7 @@ import {
   Sun,
   Zap,
 } from 'lucide-react'
-import { toast } from 'sonner'
+import { toast } from '@/components/ui/sonner'
 
 import {
   GlassSearch,
