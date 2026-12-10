@@ -1704,20 +1704,42 @@
   "concept": "Maxima and Minima",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Suppose $f(x)$ is a function satisfying the following conditions \n<br>(a) $f(0)=2,f(1)=1$,\n<br>(b) $f$ has a minimum value at $x=5/2$, and \n<br>(c) for all $x$,  $f'\\left( x \\right) = \\matrix{    {2ax} & {2ax - 1} & {2ax + b + 1}  \\cr     b & {b + 1} & { - 1}  \\cr     {2\\left( {ax + b} \\right)} & {2ax + 2b + 1} & {2ax + b}  \\cr   }$\n<br>where $a,b$ are some constants. Determine the constants $a, b$ and the function $f(x)$.",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$a=\\frac{1}{4},\\ b=-\\frac{5}{4},\\ f(x)=\\frac{1}{4}x^{2}-\\frac{5}{4}x+2$"
+   },
+   {
+    "id": "B",
+    "text": "$a=\\frac{1}{4},\\ b=-\\frac{5}{4},\\ f(x)=\\frac{1}{4}x^{2}-\\frac{5}{4}x-2$"
+   },
+   {
+    "id": "C",
+    "text": "$a=-\\frac{1}{4},\\ b=-\\frac{3}{4},\\ f(x)=-\\frac{1}{4}x^{2}-\\frac{3}{4}x+2$"
+   },
+   {
+    "id": "D",
+    "text": "$a=-\\frac{5}{4},\\ b=\\frac{1}{4},\\ f(x)=-\\frac{5}{4}x^{2}+\\frac{1}{4}x+2$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Simplify the determinant by the operation $R_{3}\\rightarrow R_{3}-R_{1}-2R_{2}$. The rows are $R_{1}=(2ax,2ax-1,2ax+b+1)$, $R_{2}=(b,b+1,-1)$ and $R_{3}=(2ax+2b,2ax+2b+1,2ax+b)$, so\n\n$R_{3}-R_{1}=(2b,2b+2,-1),R_{3}-R_{1}-2R_{2}=(0,0,1).$\n\nExpanding along the new third row,\n\n$f^{'}(x)=1\\cdot[2ax(b+1)-b(2ax-1)]=2ax+b.$\n\nIntegrating, $f(x)=ax^{2}+bx+c$. From $f(0)=2$, $c=2$. From $f(1)=1$, $a+b+2=1$, i.e. $a+b=-1$.\n\nSince $f$ has a minimum at $x=\\frac{5}{2}$, $f^{'}(\\frac{5}{2})=0$, i.e. $5a+b=0$.\n\nSubtracting, $4a=1$, so $a=\\frac{1}{4}$ and $b=-\\frac{5}{4}$. Then $f^{''}(x)=2a=\\frac{1}{2}>0$, which confirms the minimum at $x=\\frac{5}{2}$.\n\nHence, $a=\\frac{1}{4}$, $b=-\\frac{5}{4}$ and $f(x)=\\frac{1}{4}x^{2}-\\frac{5}{4}x+2$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "4KSPfwWyTmT9JH1N": {
   "id": "4KSPfwWyTmT9JH1N",

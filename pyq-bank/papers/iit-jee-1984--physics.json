@@ -19,22 +19,26 @@
   "topic": "Friction Force",
   "topicId": "friction-force",
   "concept": "Friction Force",
-  "type": "mcq",
+  "type": "integer",
   "difficulty": "easy",
-  "marks": 2.0,
-  "negMarks": 0.0,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "A block of mass 1 kg lies on a horizontal surface in a truck. The coefficient of static friction between the block and the surface is 0.6. If the acceleration of the truck is 5 m/$s^{2}$, the frictional force acting on the block is _________ newtons.",
   "options": [],
   "correct": [],
-  "answer": null,
+  "answer": "5",
   "answerSpec": {
-   "kind": "none"
+   "kind": "exact",
+   "value": 5
   },
-  "solution": "",
+  "solution": "For the block to move along with the truck, it must have the same acceleration $a=5^{2}$. The only horizontal force on the block is the friction exerted by the floor of the truck, so the friction needed is\n\n$f=ma=1\\times5=5$\n\nThe maximum (limiting) static friction that the surface can provide is\n\n$f_{\\max}=\\mu_{s}mg=0.6\\times1\\times9.8=5.88$\n\nSince the required friction, $5$ N, is less than $5.88$ N, the block does not slip relative to the truck. Static friction adjusts itself to the value needed, so the actual frictional force is $5$ N and not the limiting value.\n\nHence, the frictional force acting on the block is $5$ N.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "KYv30Uk9iUP8kj6I": {
   "id": "KYv30Uk9iUP8kj6I",
@@ -104,20 +108,42 @@
   "concept": "Relative Motion in Two Dimension",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 2.0,
-  "negMarks": 0.0,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Four person K, L, M, N are initially at the four corners of a square of side d. Each person now moves with a uniform speed $v$ in such a way that K always moves directly towards L, L directly towards M, M directly towards N, and N directly towards K. The four person will meet at a time _____________.",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{d}{v}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{d}{2v}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{2d}{v}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{v}{d}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "By symmetry, at every instant the four persons are at the corners of a square, which shrinks and rotates, and they finally meet at its centre.\n\nConsider K and L. The velocity of K is directed along KL, towards L, with magnitude $v$. The velocity of L is directed along LM, which is perpendicular to KL because KLMN is always a square. So the velocity of L has no component along the line KL.\n\nThe rate at which the separation KL decreases equals the component of the velocity of K along KL (towards L) minus the component of the velocity of L along KL (away from K):\n\n$-\\frac{d(KL)}{dt}=v-0=v$\n\nThis rate is constant. The separation decreases from $d$ to $0$, so the time taken is\n\n$t=\\frac{d}{v}$\n\nHence, the four persons meet after a time $\\frac{d}{v}$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "8rb8T8iCBNW9ku8Q": {
   "id": "8rb8T8iCBNW9ku8Q",

@@ -19,22 +19,26 @@
   "topic": "Arrhenius Equation",
   "topicId": "arrhenius-equation",
   "concept": "Arrhenius Equation",
-  "type": "mcq",
+  "type": "integer",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "A hydrogenation reaction is carried out at 500 K. If the same reaction is carried out in the presence of a catalyst at the same rate, the temperature required is 400 K. Calculate the activation energy of the reaction if the catalyst lowers the activation barrier by 20 kJ $mol^{-1}$.",
   "options": [],
   "correct": [],
-  "answer": null,
+  "answer": "100",
   "answerSpec": {
-   "kind": "none"
+   "kind": "exact",
+   "value": 100
   },
   "solution": "<p>From Arrhenius equation, $\\log k = \\log A - {{{E_a}} \\over {2.303RT}}$</p>\n<p>$\\therefore$ $\\log {k_{500}} = \\log A - {{{E_{{a_1}}}} \\over {2.303R{T_1}}}$, $\\log {k_{400}} = \\log A - {{{E_{{a_2}}}} \\over {2.303R{T_2}}}$</p>\n<p>Given, ${k_{500}} = {k_{400}}$ $\\therefore$ $\\log {k_{500}} = \\log {k_{400}}$</p>\n<p>or, ${{{E_{{a_1}}}} \\over {{T_1}}} = {{{E_{{a_2}}}} \\over {{T_2}}}$ or, ${{{E_{{a_1}}}} \\over {500}} = {{{E_{{a_2}}}} \\over {400}}$ or, ${{{E_{{a_1}}}} \\over {{E_{{a_2}}}}} = {{500} \\over {400}} = {5 \\over 4}$ ...... [1]</p>\n<p>According to given data, ${E_{{a_1}}} - {E_{{a_2}}} = 20$</p>\n<p>$\\therefore$ Substituting in equation [1], we get ${{{E_{{a_1}}}} \\over {{E_{{a_1}}} - 20}} = {5 \\over 4}$</p>\n<p>or, $4{E_{{a_1}}} - 5{E_{{a_1}}} - 100$ or, ${E_{{a_1}}} = 100$ kJ $mol^{-1}$</p>\n<p>$\\therefore$ ${E_{{a_2}}} = 100 - 20 = 80$ kJ $mol^{-1}$</p>",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "fy9NbvJ3qApdzmtE": {
   "id": "fy9NbvJ3qApdzmtE",

@@ -23,7 +23,7 @@
   "difficulty": "medium",
   "marks": 1.0,
   "negMarks": 0.25,
-  "content": "Iodine molecule dissociates into atoms after absorbing light of 4500 Å. If one quantum of radiation is absorbed by each molecule, calculate the kinetic energy of iodine atoms. (Bond energy of $I_{2}$ = 240 kJ $mol^{-1}$)",
+  "content": "Iodine molecule dissociates into atoms after absorbing light of 4500 \u00c5. If one quantum of radiation is absorbed by each molecule, calculate the kinetic energy of iodine atoms. (Bond energy of $I_{2}$ = 240 kJ $mol^{-1}$)",
   "options": [],
   "correct": [],
   "answer": null,
@@ -58,20 +58,42 @@
   "concept": "Redox Titration",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "A 5.0 $cm^{3}$ solution of $H_{2}O_{2}$ liberates 0.508 g of iodine from an acidified KI solution. Calculate the strength of $H_{2}O_{2}$ solution in terms of volume strength at STP.",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$4.48$ volumes"
+   },
+   {
+    "id": "B",
+    "text": "$22.4$ volumes"
+   },
+   {
+    "id": "C",
+    "text": "$2.24$ volumes"
+   },
+   {
+    "id": "D",
+    "text": "$8.96$ volumes"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Hydrogen peroxide oxidises iodide to iodine in acidic solution:\n\n$H_{2}O_{2}+2I^{-}+2H^{+}\\longrightarrow I_{2}+2H_{2}O$\n\nso 1 mol of H$2$O$2$ liberates 1 mol of I$2$.\n\nMoles of I$2$ liberated $=\\frac{0.508}{254}=2.0\\times10^{-3}$ mol. Hence 5.0 cm$3$ of the solution contains $2.0\\times10^{-3}$ mol of H$2$O$2$.\n\nOn decomposition, $2H_{2}O_{2}\\longrightarrow2H_{2}O+O_{2}$, this gives $1.0\\times10^{-3}$ mol of O$2$, whose volume at STP is\n\n$1.0\\times10^{-3}\\times22400=22.4^{3}$\n\nVolume strength is the volume of O$2$ at STP given by unit volume of the solution:\n\n$=\\frac{22.4}{5.0}=4.48$\n\nHence, the volume strength of the H$2$O$2$ solution is 4.48 volumes.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "Xsdcj941TvrqvK70": {
   "id": "Xsdcj941TvrqvK70",

@@ -497,20 +497,42 @@
   "concept": "Intercepts of a Circle",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "The point of intersection of the line 4x - 3y - 10 = 0 and the circle ${x^2} + {y^2} - 2x + 4y - 20 = 0$ are ........................and ...................",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$(4,2)$ and $(-2,-6)$"
+   },
+   {
+    "id": "B",
+    "text": "$(4,2)$ only"
+   },
+   {
+    "id": "C",
+    "text": "$(-2,-6)$ only"
+   },
+   {
+    "id": "D",
+    "text": "$(4,-6)$ and $(-2,2)$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "From the line $4x-3y-10=0$, $y=\\frac{4x-10}{3}$. Substituting in the equation of the circle,\n\n$x2+\\frac{(4x-10)^{2}}{9}-2x+\\frac{4(4x-10)}{3}-20=0$\n\nMultiplying by 9,\n\n$9x^{2}+16x^{2}-80x+100-18x+48x-120-180=0$\n\n$\\Rightarrow25x^{2}-50x-200=0\\Rightarrow x^{2}-2x-8=0\\Rightarrow(x-4)(x+2)=0$\n\nSo $x=4$ or $x=-2$. For $x=4$, $y=\\frac{16-10}{3}=2$; for $x=-2$, $y=\\frac{-8-10}{3}=-6$.\n\nHence, the points of intersection are $(4,2)$ and $(-2,-6)$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "reB2naCFVc2eASex": {
   "id": "reB2naCFVc2eASex",
@@ -1473,20 +1495,42 @@
   "concept": "Maxima and Minima",
   "type": "mcq",
   "difficulty": "hard",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Find the coordinates of the point on the curve $y = {x \\over {1 + {x^2}}}$ \n<br>where the tangent to the curve has the greatest slope.",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$(0,0)$"
+   },
+   {
+    "id": "B",
+    "text": "$\\left( \\sqrt{3}, \\frac{\\sqrt{3}}{4} \\right)$"
+   },
+   {
+    "id": "C",
+    "text": "$\\left( -\\sqrt{3}, -\\frac{\\sqrt{3}}{4} \\right)$"
+   },
+   {
+    "id": "D",
+    "text": "$\\left( \\sqrt{3}, -\\frac{\\sqrt{3}}{4} \\right)$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "The slope of the tangent at any point of $y=\\frac{x}{1+x^{2}}$ is\n\n$m(x)=\\frac{dy}{dx}=\\frac{(1+x^{2})-x(2x)}{(1+x^{2})^{2}}=\\frac{1-x^{2}}{(1+x^{2})^{2}}.$\n\nTo find where this slope is greatest, differentiate again:\n\n$m'(x)=\\frac{-2x(1+x^{2})^{2}-(1-x^{2})\\cdot2(1+x^{2})\\cdot2x}{(1+x^{2})^{4}}=\\frac{-2x(1+x^{2})-4x(1-x^{2})}{(1+x^{2})^{3}}=\\frac{2x(x^{2}-3)}{(1+x^{2})^{3}}.$\n\n$m^{'}(x)=0$ gives $x=0,\\pm\\sqrt{3}$. Near $x=0$ the factor $x^{2}-3$ is negative, so $m^{'}(x)>0$ just to the left of $0$ and $m^{'}(x)",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "zpanDSE6QVMDB2Rl": {
   "id": "zpanDSE6QVMDB2Rl",
@@ -1753,22 +1797,46 @@
   "topic": "Solving Trigonometric Equations",
   "topicId": "solving-trigonometric-equations",
   "concept": "Solving Trigonometric Equations",
-  "type": "mcq",
+  "type": "mcqm",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Find all solutions of $4{\\cos ^2}\\,x\\sin x - 2{\\sin ^2}x = 3\\sin x$",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$x=n\\pi$, $n\\in Z$"
+   },
+   {
+    "id": "B",
+    "text": "$x=n\\pi+(-1)^{n}\\frac{\\pi}{10}$, $n\\in Z$"
+   },
+   {
+    "id": "C",
+    "text": "$x=n\\pi-(-1)^{n}\\frac{3\\pi}{10}$, $n\\in Z$"
+   },
+   {
+    "id": "D",
+    "text": "$x=n\\pi+(-1)^{n}\\frac{\\pi}{5}$, $n\\in Z$"
+   }
+  ],
+  "correct": [
+   "A",
+   "B",
+   "C"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Writing $\\cos2x=1-\\sin2x$, the equation becomes\n\n$4\\sin x-4\\sin3x-2\\sin2x-3\\sin x=0\\Rightarrow\\sin x(4\\sin2x+2\\sin x-1)=0.$\n\n$\\sin x=0$ gives $x=n\\pi$.\n\nOtherwise $4\\sin2x+2\\sin x-1=0$, so $\\sin x=\\frac{-1\\pm\\sqrt{5}}{4}$; both values lie in $[-1,1]$.\n\nSince $\\sin\\frac{\\pi}{10}=\\frac{\\sqrt{5}-1}{4}$, the value $\\sin x=\\frac{\\sqrt{5}-1}{4}$ gives $x=n\\pi+(-1)^{n}\\frac{\\pi}{10}$.\n\nSince $\\sin\\frac{3\\pi}{10}=\\frac{\\sqrt{5}+1}{4}$, the value $\\sin x=-\\frac{\\sqrt{5}+1}{4}=\\sin(-\\frac{3\\pi}{10})$ gives $x=n\\pi-(-1)^{n}\\frac{3\\pi}{10}$.\n\nHence, the answer is $x=n\\pi$, $x=n\\pi+(-1)^{n}\\frac{\\pi}{10}$ or $x=n\\pi-(-1)^{n}\\frac{3\\pi}{10}$, where $n\\in Z$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "o6G351iVebDhtyVf": {
   "id": "o6G351iVebDhtyVf",
@@ -2408,7 +2476,7 @@
   "marks": 1.0,
   "negMarks": 0.25,
   "difficulty": "medium",
-  "content": "The normal to the curve $\\mathit{x}=\\mathit{a}(\\cos \\mathit{t}+\\mathit{t}\\sin \\mathit{t})$, $\\mathit{y}=\\mathit{a}(\\sin \\mathit{t}- \\mathit{t}\\cos \\mathit{t})$ at any point ${}^{′}\\mathit{t}\\,^{′}$ is such that ",
+  "content": "The normal to the curve $\\mathit{x}=\\mathit{a}(\\cos \\mathit{t}+\\mathit{t}\\sin \\mathit{t})$, $\\mathit{y}=\\mathit{a}(\\sin \\mathit{t}- \\mathit{t}\\cos \\mathit{t})$ at any point ${}^{\u2032}\\mathit{t}\\,^{\u2032}$ is such that ",
   "options": [
    {
     "id": "A",

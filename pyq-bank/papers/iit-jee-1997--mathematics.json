@@ -21,20 +21,42 @@
   "concept": "Classical Defininition of Probability",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "If $p$ and $q$ are chosen randomly from the set $\\left\\{ {1,2,3,4,5,6,7,8,9,10} \\right\\},$ with replacement, determine the probability that the roots of the equation ${x^2} + px + q = 0$ are real. ",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{31}{50}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{19}{50}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{2}{5}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{31}{100}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "The total number of ways to choose $p$ and $q$ with replacement from the set $\\{1,2,3,\\ldots,10\\}$ is\n\n$n(S)=10\\times10=100$\n\nFor the quadratic equation $x^{2}+px+q=0$ to have real roots, the discriminant must be non-negative:\n\n$D=p^{2}-4q\\ge0\\Longrightarrow q\\le\\frac{p^{2}}{4}$\n\nEvaluating the number of valid values of $q\\in\\{1,2,\\ldots,10\\}$ for each $p$:\n\nFor $p=1$, $q\\le0.25$, giving $0$ pairs.\n\nFor $p=2$, $q\\le1$, giving $1$ pair.\n\nFor $p=3$, $q\\le2.25$, giving $2$ pairs.\n\nFor $p=4$, $q\\le4$, giving $4$ pairs.\n\nFor $p=5$, $q\\le6.25$, giving $6$ pairs.\n\nFor $p=6$, $q\\le9$, giving $9$ pairs.\n\nFor each $p\\in\\{7,8,9,10\\}$, $\\frac{p^{2}}{4}\\ge12.25$, so all $10$ values of $q$ are admissible, giving $4\\times10=40$ pairs.\n\nThe total number of favorable pairs is\n\n$n(E)=0+1+2+4+6+9+40=62$\n\nTherefore, the required probability is\n\n$P(E)=\\frac{n(E)}{n(S)}=\\frac{62}{100}=\\frac{31}{50}$\n\nHence, the required probability is $\\frac{31}{50}$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "0dYaWjah7VTdh6u8": {
   "id": "0dYaWjah7VTdh6u8",
@@ -667,20 +689,42 @@
   "concept": "Solving Trigonometric Equations",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "The real roots of the equation $\\,{\\cos ^7}x + {\\sin ^4}x = 1$ in the interval $\\left( { - \\pi ,\\pi } \\right)$ are ...., ...., and ______.",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\left\\{ -\\frac{\\pi}{2}, 0, \\frac{\\pi}{2} \\right\\}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\left\\{ -\\frac{\\pi}{2}, \\frac{\\pi}{2} \\right\\}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\{ 0 \\}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\{ -\\pi, 0, \\pi \\}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Since $1-\\sin4x=(1-\\sin2x)(1+\\sin2x)=\\cos2x(1+\\sin2x)$, the equation becomes\n\n$\\cos7x=\\cos2x(1+\\sin2x)\\Rightarrow\\cos2x[\\cos5x-(1+\\sin2x)]=0.$\n\nIf $\\cos x=0$, then in $(-\\pi,\\pi)$, $x=-\\frac{\\pi}{2}$ or $\\frac{\\pi}{2}$.\n\nOtherwise $\\cos5x=1+\\sin2x$. Here $\\cos5x\\le1\\le1+\\sin2x$, so equality needs $\\cos x=1$ and $\\sin x=0$, which gives $x=0$ in $(-\\pi,\\pi)$.\n\nHence, the real roots are $-\\frac{\\pi}{2}$, $\\frac{\\pi}{2}$ and $0$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "KWstx9uWdymAuLy0": {
   "id": "KWstx9uWdymAuLy0",
@@ -889,7 +933,7 @@
   "marks": 2.0,
   "negMarks": 0.5,
   "difficulty": "medium",
-  "content": "If $\\mathit{g}(\\mathit{x})=∫{}^{\\mathit{x}0}\\cos \\,^{4}\\mathit{t}\\mathit{d}\\mathit{t},$ then $\\mathit{g}(\\mathit{x}+\\mathit{p})$ equals ",
+  "content": "If $\\mathit{g}(\\mathit{x})=\u222b{}^{\\mathit{x}0}\\cos \\,^{4}\\mathit{t}\\mathit{d}\\mathit{t},$ then $\\mathit{g}(\\mathit{x}+\\mathit{p})$ equals ",
   "options": [
    {
     "id": "A",
@@ -913,7 +957,7 @@
   ],
   "answer": null,
   "answerSpec": null,
-  "solution": "<p>Splitting the interval of integration at $\\mathit{p}$,</p>\n<p>$\\mathit{g}(\\mathit{x}+\\mathit{p})=∫{}^{\\mathit{p}0}\\cos \\,^{4}\\mathit{t}\\mathit{d}\\mathit{t}+∫{}\\,^{\\mathit{x}+\\mathit{p}_{\\mathit{p}}}\\cos \\,^{4}\\mathit{t}\\mathit{d}\\mathit{t}=\\mathit{g}(\\mathit{p})+∫{}\\,^{\\mathit{x}+\\mathit{p}_{\\mathit{p}}}\\cos \\,^{4}\\mathit{t}\\mathit{d}\\mathit{t}.$</p>\n<p>In the second integral put $\\mathit{t}=\\mathit{u}+\\mathit{p}$. Since $\\cos (\\mathit{u}+\\mathit{p})=- \\cos \\mathit{u}$, $\\cos ^{4}(\\mathit{u}+\\mathit{p})=\\cos \\,^{4}\\mathit{u}$, and the limits become $0$ and $\\mathit{x}$:</p>\n<p>$∫{}^{\\mathit{x}+\\mathit{p}_{\\mathit{p}}}\\cos \\,^{4}\\mathit{t}\\mathit{d}\\mathit{t}=∫{}\\,^{\\mathit{x}0}\\cos \\,^{4}\\mathit{u}\\mathit{d}\\mathit{u}=\\mathit{g}(\\mathit{x}).$</p>\n<p>So $\\mathit{g}(\\mathit{x}+\\mathit{p})=\\mathit{g}(\\mathit{x})+\\mathit{g}(\\mathit{p})$.</p>\n<p>Hence, option (A) is correct.</p>",
+  "solution": "<p>Splitting the interval of integration at $\\mathit{p}$,</p>\n<p>$\\mathit{g}(\\mathit{x}+\\mathit{p})=\u222b{}^{\\mathit{p}0}\\cos \\,^{4}\\mathit{t}\\mathit{d}\\mathit{t}+\u222b{}\\,^{\\mathit{x}+\\mathit{p}_{\\mathit{p}}}\\cos \\,^{4}\\mathit{t}\\mathit{d}\\mathit{t}=\\mathit{g}(\\mathit{p})+\u222b{}\\,^{\\mathit{x}+\\mathit{p}_{\\mathit{p}}}\\cos \\,^{4}\\mathit{t}\\mathit{d}\\mathit{t}.$</p>\n<p>In the second integral put $\\mathit{t}=\\mathit{u}+\\mathit{p}$. Since $\\cos (\\mathit{u}+\\mathit{p})=- \\cos \\mathit{u}$, $\\cos ^{4}(\\mathit{u}+\\mathit{p})=\\cos \\,^{4}\\mathit{u}$, and the limits become $0$ and $\\mathit{x}$:</p>\n<p>$\u222b{}^{\\mathit{x}+\\mathit{p}_{\\mathit{p}}}\\cos \\,^{4}\\mathit{t}\\mathit{d}\\mathit{t}=\u222b{}\\,^{\\mathit{x}0}\\cos \\,^{4}\\mathit{u}\\mathit{d}\\mathit{u}=\\mathit{g}(\\mathit{x}).$</p>\n<p>So $\\mathit{g}(\\mathit{x}+\\mathit{p})=\\mathit{g}(\\mathit{x})+\\mathit{g}(\\mathit{p})$.</p>\n<p>Hence, option (A) is correct.</p>",
   "images": [],
   "source": "examside",
   "sourceUrl": "https://questions.examside.com/past-years/year-wise/jee/jee-advanced/iit-jee-1997/Pgpfr7ybNHxinMAm",

@@ -399,28 +399,30 @@
   "concept": "Basic of Waves and Progressive Waves",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 3.0,
+  "marks": 4.0,
   "negMarks": 1.0,
   "content": "<p>A transverse harmonic disturbance is  produced in a string. The maximum  transverse velocity is 3 m/s and the maximum  transverse acceleration is 90 m/s$^2$ . If the wave velocity is 20 m/s, then find the waveform.</p>",
   "options": [
    {
     "id": "A",
-    "text": "$[y=(0.45) \\sin \\{[(30) t \\pm(1.5) x] \\pm \\phi\\}]$"
+    "text": "$y = 0.1 \\sin(30t + 1.5x + \\phi)$"
    },
    {
     "id": "B",
-    "text": "$[y=(0.5) \\sin \\{[(50) t \\pm(2.5) x] \\pm \\phi\\}]$"
+    "text": "$y = 0.1 \\sin(1.5t + 30x + \\phi)$"
    },
    {
     "id": "C",
-    "text": "$[y=(0.1) \\sin \\{[(30) t \\pm(1.5) x] \\pm \\phi\\}]$"
+    "text": "$y = 3 \\sin(30t + 1.5x + \\phi)$"
    },
    {
     "id": "D",
-    "text": "$[y=(0.2) \\sin \\{[(60) t \\pm(1.5) x] \\pm \\phi\\}]$"
+    "text": "$y = 0.1 \\sin(30t + 20x + \\phi)$"
    }
   ],
-  "correct": [],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
@@ -429,7 +431,10 @@
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "1lgdvyzix": {
   "id": "1lgdvyzix",
@@ -451,39 +456,26 @@
   "topic": "Doppler Effect",
   "topicId": "doppler-effect",
   "concept": "Doppler Effect",
-  "type": "mcq",
+  "type": "integer",
   "difficulty": "medium",
-  "marks": 3.0,
+  "marks": 4.0,
   "negMarks": 1.0,
   "content": "<p>A whistling train approaches a junction. An  observer standing at the junction observes  the frequency to be 2.2 kHz and 1.8 kHz  of the approaching and the receding train.  Find the speed of the train (speed of sound  = 300 m/s).</p>",
-  "options": [
-   {
-    "id": "A",
-    "text": "30"
-   },
-   {
-    "id": "B",
-    "text": "20"
-   },
-   {
-    "id": "C",
-    "text": "60"
-   },
-   {
-    "id": "D",
-    "text": "75"
-   }
-  ],
+  "options": [],
   "correct": [],
-  "answer": null,
+  "answer": "30",
   "answerSpec": {
-   "kind": "none"
+   "kind": "exact",
+   "value": 30
   },
   "solution": "<p>Let the speed of the train be V$_t$,</p>\n<p>Let $v$ be the actual frequency of the whistle.</p>\n<p>Speed of sound $\\mathrm{V}_{s}=300 \\mathrm{~m} / \\mathrm{s}$</p>\n<p>While train is approaching, $v_{2}=2.2 \\mathrm{~kHz}$</p>\n<p>$=2.2\\times10^3$ Hz</p>\n<p>$v_{2}=\\frac{\\mathrm{V}_{s}}{\\mathrm{~V}_{s}-\\mathrm{V}_{t}} \\times v$</p>\n<p>$2.2 \\times 10^{3}=\\frac{\\mathrm{V}_{s}}{\\mathrm{~V}_{s}-\\mathrm{V}_{t}} \\times v=\\frac{300}{300-\\mathrm{V}_{t}} \\times v$ ...... (i)</p>\n<p>While train is receding,</p>\n<p>$v_1=1.8$ kHz = $1.8\\times10^3$ Hz</p>\n<p>${v_1} = {{{V_s}} \\over {{V_s} + {V_t}}} \\times v$</p>\n<p>$1.8 \\times {10^3} = {{300} \\over {300 + {V_t}}} \\times v$ .... (ii)</p>\n<p>Dividing equation (i) by (ii)</p>\n<p>${{2.2 \\times {{10}^3}} \\over {1.8 \\times {{10}^3}}} = {{{{300} \\over {300 - {V_t}}} \\times v} \\over {{{300} \\over {300 + {V_t}}} \\times v}}$</p>\n<p>$= {{2.2} \\over {1.8}} = {{300 + {V_t}} \\over {300 - {V_t}}}$</p>\n<p>$660 - 2.2\\,{V_t} = 540 + 1.8\\,{V_t}$</p>\n<p>$2.2\\,{V_t} + 1.8\\,{V_t} = 660 - 540$</p>\n<p>$4{V_t} = 120$</p>\n<p>${V_t} = 30$ m/s</p>",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "1lge0lt4b": {
   "id": "1lge0lt4b",
@@ -885,28 +877,30 @@
   "concept": "Matter Waves",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 3.0,
+  "marks": 4.0,
   "negMarks": 1.0,
   "content": "<p>The potential energy of a particle of mass $m$  is given by</p>\n<p>$\\mathrm{U}(x)=\\left\\{\\begin{array}{cc}\\mathrm{E}_{0} & 0 \\leq x \\leq 1 \\\\ 0 & x>1\\end{array}\\right.$</p>\n<p>$\\lambda_{1}$ and $\\lambda_{2}$ are the de Broglie wavelengths of the particle, when $0 \\leq x \\leq 1$ and $x > 1$, respectively. If the total energy of particle is $2 \\mathrm{E}_{0}$, find $\\frac{\\lambda_{1}}{\\lambda_{2}}$.</p>",
   "options": [
    {
     "id": "A",
-    "text": "2"
+    "text": "$\\sqrt{2}$"
    },
    {
     "id": "B",
-    "text": "$\\sqrt2$"
+    "text": "$\\frac{1}{\\sqrt{2}}$"
    },
    {
     "id": "C",
-    "text": "$\\sqrt3$"
+    "text": "$2$"
    },
    {
     "id": "D",
-    "text": "3"
+    "text": "$1$"
    }
   ],
-  "correct": [],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
@@ -917,6 +911,9 @@
   "sourceUrl": "",
   "tags": [],
   "fillSource": "spidr-raw-recovery",
-  "fillNote": "excluded by original converter damage/image gate; stem flag was a false positive (see GAP-AUDIT)"
+  "fillNote": "excluded by original converter damage/image gate; stem flag was a false positive (see GAP-AUDIT)",
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  }
 }

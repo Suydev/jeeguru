@@ -21,20 +21,42 @@
   "concept": "Binomial Distribution",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "A man takes a step forward with probability $0.4$ and backwards with probability $0.6$ Find the probability that at the end of eleven steps he is one step away from the starting point.",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\binom{11}{5}(0.24)^{5}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\binom{11}{6}(0.4)^{6}(0.6)^{5}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\binom{11}{5}(0.24)^{6}$"
+   },
+   {
+    "id": "D",
+    "text": "$(0.24)^{5}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Let $X$ denote the number of forward steps taken in $11$ steps. The number of backward steps is $11-X$.\n\nThe net displacement from the starting point is $X-(11-X)=2X-11$.\n\nThe man is one step away from the starting point if the net displacement is either $1$ or $-1$.\n\nFor net displacement $+1$:\n\n$2X-11=1\\Longrightarrow X=6$\n\nFor net displacement $-1$:\n\n$2X-11=-1\\Longrightarrow X=5$\n\nGiven the probability of a forward step $p=0.4$ and that of a backward step $q=0.6$, the required probability is:\n\n$P=(_{6}^{11})p^{6}q^{5}+(_{5}^{11})p^{5}q^{6}$\n\nSince $(116)=(115)$,\n\n$P=(_{5}^{11})p^{5}q^{5}(p+q)$\n\nUsing $p+q=1$ and $pq=0.4\\times0.6=0.24$,\n\n$P=(_{5}^{11})(0.24)^{5}$\n\nSince $(_{5}^{11})=\\frac{11\\times10\\times9\\times8\\times7}{5\\times4\\times3\\times2\\times1}=462$,\n\n$P=462\\times(0.24)^{5}\\approx0.368$\n\nHence, the required probability is $(_{5}^{11})(0.24)^{5}$ (or $462\\times(0.24)^{5}$).",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "XR0mmbLQOhPXDCJF": {
   "id": "XR0mmbLQOhPXDCJF",
@@ -149,20 +171,42 @@
   "concept": "Argument of Complex Numbers",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "If the expression ${{\\left[ {\\sin \\left( {{x \\over 2}} \\right) + \\cos {x \\over 2} + i\\,\\tan \\left( x \\right)} \\right]} \\over {\\left[ {1 + 2\\,i\\,\\sin \\left( {{x \\over 2}} \\right)} \\right]}}$\n<p>is real, then the set of all possible values of $x$ is ..............</p>",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$x=2n\\pi$ or $x=n\\pi+\\frac{\\pi}{4}$, $n \\in Z$"
+   },
+   {
+    "id": "B",
+    "text": "$x=2n\\pi$, $n \\in Z$"
+   },
+   {
+    "id": "C",
+    "text": "$x=n\\pi+\\frac{\\pi}{4}$, $n \\in Z$"
+   },
+   {
+    "id": "D",
+    "text": "$x=n\\pi$ or $x=n\\pi+\\frac{\\pi}{4}$, $n \\in Z$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Multiplying the numerator and the denominator by $1-2i\\sin\\frac{x}{2}$, the denominator becomes the real number $1+4\\sin2\\frac{x}{2}$, and the numerator becomes\n\n$(\\sin\\frac{x}{2}+\\cos\\frac{x}{2}+i\\tan x)(1-2i\\sin\\frac{x}{2})$\n\nwhose imaginary part is $\\tan x-2\\sin\\frac{x}{2}(\\sin\\frac{x}{2}+\\cos\\frac{x}{2})$. The expression is real if and only if this is zero:\n\n$\\tan x=2\\sin2\\frac{x}{2}+2\\sin\\frac{x}{2}\\cos\\frac{x}{2}=(1-\\cos x)+\\sin x$\n\n$\\Rightarrow\\tan x-\\sin x=1-\\cos x\\Rightarrow\\frac{\\sin x(1-\\cos x)}{\\cos x}=1-\\cos x\\Rightarrow(1-\\cos x)(\\tan x-1)=0$\n\nSo either $\\cos x=1$, giving $x=2n\\pi$, or $\\tan x=1$, giving $x=n\\pi+\\frac{\\pi}{4}$, where $n$ is an integer. In both cases $\\cos x\\ne0$, so $\\tan x$ is defined.\n\nHence, the required set of values is $x=2n\\pi$ or $x=n\\pi+\\frac{\\pi}{4}$, $n\\in Z$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "fbIGzpqLw4KZpTnI": {
   "id": "fbIGzpqLw4KZpTnI",
@@ -351,20 +395,42 @@
   "concept": "Chord of Contact",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "The area of the triangle formed by the tangents from the point (4, 3) to the circle ${x^2} + {y^2} = 9$ and the line  joining their points of contact is...................",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{192}{25}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{24}{5}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{16}{5}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{9}{5}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Let the tangents from $P(4,3)$ touch $x^{2}+y^{2}=9$ at A and B. The chord of contact AB is\n\n$4x+3y=9$\n\nThe distance of P from AB is $\\frac{|16+9-9|}{5}=\\frac{16}{5}$.\n\nThe distance of the centre O from AB is $\\frac{9}{5}$, so\n\n$AB=2\\sqrt{9-}\\frac{81}{25}=2\\cdot\\frac{12}{5}=\\frac{24}{5}$\n\nArea of triangle PAB $=\\frac{1}{2}\\cdot\\frac{24}{5}\\cdot\\frac{16}{5}=\\frac{192}{25}$.\n\nHence, the required area is $\\frac{192}{25}$ sq units.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "qQcc3JaElCRvIKu2": {
   "id": "qQcc3JaElCRvIKu2",
@@ -789,20 +855,42 @@
   "concept": "Addition and Subtraction Formula",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "The sides of a triangle inscribed in a given circle subtend angles $\\alpha$, $\\beta$ and $\\gamma$ at the centre. The minimum value of the arithmetic mean of $cos\\left[ {\\alpha  + {\\pi  \\over 2}} \\right],\\,\\cos \\left[ {\\beta  + {\\pi  \\over 2}} \\right]$ and $cos\\left[ {\\gamma  + {\\pi  \\over 2}} \\right]$ is equal to _______.",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$-\\frac{\\sqrt{3}}{2}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{\\sqrt{3}}{2}$"
+   },
+   {
+    "id": "C",
+    "text": "$-\\frac{3\\sqrt{3}}{2}$"
+   },
+   {
+    "id": "D",
+    "text": "$-\\frac{\\sqrt{3}}{8}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "The three sides together subtend the complete angle at the centre, so $\\alpha+\\beta+\\gamma=2\\pi$. Since $\\cos(\\theta+\\frac{\\pi}{2})=-\\sin\\theta$, the arithmetic mean is\n\n$M=-\\frac{1}{3}(\\sin\\alpha+\\sin\\beta+\\sin\\gamma).$\n\nSo $M$ is least when $\\sin\\alpha+\\sin\\beta+\\sin\\gamma$ is greatest. Using $\\frac{\\alpha+\\beta}{2}=\\pi-\\frac{\\gamma}{2}$,\n\n$\\sin\\alpha+\\sin\\beta+\\sin\\gamma=2\\sin\\frac{\\gamma}{2}\\cos\\frac{\\alpha-\\beta}{2}-2\\sin\\frac{\\gamma}{2}\\cos\\frac{\\alpha+\\beta}{2}=4\\sin\\frac{\\alpha}{2}\\sin\\frac{\\beta}{2}\\sin\\frac{\\gamma}{2}.$\n\nThe angles $\\frac{\\alpha}{2},\\frac{\\beta}{2},\\frac{\\gamma}{2}$ are positive and add up to $\\pi$, so their sines are positive. Since A.M. $\\ge$ G.M., and since the sine function is concave on $[0,\\pi]$,\n\n$\\sin\\frac{\\alpha}{2}\\sin\\frac{\\beta}{2}\\sin\\frac{\\gamma}{2}\\le(\\frac{\\sin\\frac{\\alpha}{2}+\\sin\\frac{\\beta}{2}+\\sin\\frac{\\gamma}{2}}{3})3\\le(\\sin\\frac{\\pi}{3})3=\\frac{3\\sqrt{3}}{8},$\n\nwith equality when $\\alpha=\\beta=\\gamma=\\frac{2\\pi}{3}$, that is, for an equilateral triangle. Therefore $\\sin\\alpha+\\sin\\beta+\\sin\\gamma\\le\\frac{3\\sqrt{3}}{2}$ and\n\n$M\\ge-\\frac{1}{3}\\cdot\\frac{3\\sqrt{3}}{2}=-\\frac{\\sqrt{3}}{2}.$\n\nHence, the minimum value of the arithmetic mean is $-\\frac{\\sqrt{3}}{2}$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "pP1YNwl8lcHNKbQG": {
   "id": "pP1YNwl8lcHNKbQG",
@@ -880,20 +968,42 @@
   "concept": "Solving Trigonometric Equations",
   "type": "mcq",
   "difficulty": "easy",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "The solution set of the system of equations $X + Y = {{2\\pi } \\over 3},$ $cox\\,x + cos\\,y = {3 \\over 2},$ where x and y are real, is _____.",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\phi$ (the empty set)"
+   },
+   {
+    "id": "B",
+    "text": "All pairs $(x,y)$ with $x+y=\\frac{2\\pi}{3}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\left(\\frac{\\pi}{3},\\frac{\\pi}{3}\\right)$ only"
+   },
+   {
+    "id": "D",
+    "text": "All real pairs $(x,y)$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "The equations are $x+y=\\frac{2\\pi}{3}$ and $\\cos x+\\cos y=\\frac{3}{2}$. Using the sum formula,\n\n$\\cos x+\\cos y=2\\cos\\frac{x+y}{2}\\cos\\frac{x-y}{2}=2\\cos\\frac{\\pi}{3}\\cos\\frac{x-y}{2}=\\cos\\frac{x-y}{2}.$\n\nThe second equation then requires $\\cos\\frac{x-y}{2}=\\frac{3}{2}$, which is impossible, since $\\mid$ for real $x$ and $y$.\n\nHence, the solution set is the empty set $\\phi$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "aC9tSfSxIrCu3pQF": {
   "id": "aC9tSfSxIrCu3pQF",

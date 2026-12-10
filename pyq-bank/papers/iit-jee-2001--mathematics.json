@@ -58,20 +58,42 @@
   "concept": "Total Probability Theorem",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "An urn contains $m$ white and $n$ black balls. A ball is drawn at random and is put back into the urn along with $k$ additional balls of the same colour as that of the ball drawn. A ball is again drawn  at random. What is the probability that the ball drawn now is white?",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{m}{m+n}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{m+k}{m+n+k}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{m}{m+n+k}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{n}{m+n}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Let $W_{1}$ and $B_{1}$ denote the events of drawing a white ball and a black ball on the first draw, respectively. Let $W_{2}$ denote the event of drawing a white ball on the second draw.\n\nInitially, the urn contains $m$ white and $n$ black balls, so the total number of balls is $m+n$. Thus,\n\n$P(W_{1})=\\frac{m}{m+n},P(B_{1})=\\frac{n}{m+n}$\n\nIf the first ball drawn is white, it is replaced along with $k$ additional white balls. The urn then contains $m+k$ white balls and $n$ black balls, giving\n\n$P(W2\\mid W1)=\\frac{m+k}{m+n+k}$\n\nIf the first ball drawn is black, it is replaced along with $k$ additional black balls. The urn then contains $m$ white balls and $n+k$ black balls, giving\n\n$P(W2\\mid B1)=\\frac{m}{m+n+k}$\n\nBy the law of total probability,\n\n$P(W_{2})=P(W_{1})P(W_{2}\\mid W_{1})+P(B_{1})P(W_{2}\\mid B_{1})$\n\nOn substituting the probabilities,\n\n$P(W2)=(\\frac{m}{m+n})(\\frac{m+k}{m+n+k})+(\\frac{n}{m+n})(\\frac{m}{m+n+k})$\n\n$=\\frac{m(m+k)+mn}{(m+n)(m+n+k)}$\n\n$=\\frac{m(m+n+k)}{(m+n)(m+n+k)}=\\frac{m}{m+n}$\n\nHence, the required probability is $\\frac{m}{m+n}$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "BXy9xlks7qxO0at0": {
   "id": "BXy9xlks7qxO0at0",
@@ -95,20 +117,42 @@
   "concept": "Relation Between Roots and Coefficients",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Let $a,\\,b,\\,c$ be real numbers with $a \\ne 0$ and let $\\alpha ,\\,\\beta$ be the roots of the equation $a{x^2} + bx + c = 0$. Express the roots of ${a^3}{x^2} + abcx + {c^3} = 0$ in terms of $\\alpha ,\\,\\beta \\,$.",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\alpha^{2}\\beta$ and $\\alpha\\beta^{2}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\alpha^{3}\\beta$ and $\\alpha\\beta^{3}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\alpha^{2}\\beta^{2}$ and $\\alpha\\beta$"
+   },
+   {
+    "id": "D",
+    "text": "$-\\alpha^{2}\\beta$ and $-\\alpha\\beta^{2}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Given, $\\alpha$ and $\\beta$ are the roots of $ax^{2}+bx+c=0$.\n\nBy Vieta's formulas,\n\n$\\alpha+\\beta=-\\frac{b}{a}$\n\n$\\alpha\\beta=\\frac{c}{a}$\n\nThe given quadratic equation is\n\n$a^{3}x^{2}+abcx+c^{3}=0$\n\nDividing throughout by $a^{3}$ (as $a\\ne0$),\n\n$x^{2}+(\\frac{b}{a})(\\frac{c}{a})x+(\\frac{c}{a})^{3}=0$\n\nSubstituting $\\frac{b}{a}=-(\\alpha+\\beta)$ and $\\frac{c}{a}=\\alpha\\beta$,\n\n$x^{2}-(\\alpha+\\beta)(\\alpha\\beta)x+(\\alpha\\beta)^{3}=0$\n\n$x^{2}-(\\alpha^{2}\\beta+\\alpha\\beta^{2})x+(\\alpha^{2}\\beta)(\\alpha\\beta^{2})=0$\n\nThis factorises as\n\n$(x-\\alpha^{2}\\beta)(x-\\alpha\\beta^{2})=0$\n\n$\\therefore x=\\alpha^{2}\\beta x=\\alpha\\beta^{2}$\n\nHence, the roots of the equation are $\\alpha^{2}\\beta$ and $\\alpha\\beta^{2}$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "gLn0MssIJfpHLa0j": {
   "id": "gLn0MssIJfpHLa0j",
@@ -539,20 +583,42 @@
   "concept": "Locus",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Let $P$ be a point on the ellipse ${{{x^2}} \\over {{a^2}}} + {{{y^2}} \\over {{b^2}}} = 1,0 < b < a$. Let the line parallel to $y$-axis passing through $P$ meet the circle ${x^2} + {y^2} = {a^2}$ at the point $Q$ such that $P$ and $Q$ are on the same side of $x$-axis. For two positive real numbers $r$ and $s$, find the locus of the point $R$ on $PQ$ such that $PR$ : $RQ = r: s$ as $P$ varies over the ellipse.",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{x^{2}}{a^{2}}+\\frac{y^{2}(r+s)^{2}}{(bs+ar)^{2}}=1$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{x^{2}}{a^{2}}+\\frac{y^{2}(r+s)^{2}}{(as+br)^{2}}=1$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{x^{2}}{a^{2}}+\\frac{y^{2}}{b^{2}}=1$"
+   },
+   {
+    "id": "D",
+    "text": "$x^{2}+y^{2}=a^{2}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Let $P$ be $(a\\cos\\theta,b\\sin\\theta)$. The line through $P$ parallel to the $y$-axis is $x=a\\cos\\theta$; it meets the circle $x^{2}+y^{2}=a^{2}$ at $(a\\cos\\theta,\\pm a\\sin\\theta)$. Since $Q$ is on the same side of the $x$-axis as $P$, $Q$ is $(a\\cos\\theta,a\\sin\\theta)$.\n\nThe point $R(h,k)$ divides $PQ$ internally in the ratio $r:s$, so\n\n$h=\\frac{s\\cdot a\\cos\\theta+r\\cdot a\\cos\\theta}{r+s}=acos\\theta,k=\\frac{s\\cdot b\\sin\\theta+r\\cdot a\\sin\\theta}{r+s}=\\frac{(bs+ar)\\sin\\theta}{r+s}.$\n\nThus $\\cos\\theta=\\frac{h}{a}$ and $\\sin\\theta=\\frac{(r+s)k}{bs+ar}$. Eliminating $\\theta$ by $\\cos2\\theta+\\sin2\\theta=1$,\n\n$\\frac{h^{2}}{a^{2}}+\\frac{(r+s)^{2}k^{2}}{(bs+ar)^{2}}=1.$\n\nHence, the locus of $R$ is $\\frac{x^{2}}{a^{2}}+\\frac{y^{2}(r+s)^{2}}{(bs+ar)^{2}}=1$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "5ziRL8MSiFgsbFDh": {
   "id": "5ziRL8MSiFgsbFDh",

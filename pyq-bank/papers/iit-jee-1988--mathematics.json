@@ -112,20 +112,42 @@
   "concept": "Conditional Probability and Multiplication Theorem",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Urn $A$ contains $6$ red and $4$ black balls and urn $B$ contains $4$ red and $6$ black balls. One ball is drawn at random from urn $A$ and placed in urn $B$. The one ball is drawn at random from urn $B$ and placed in urn $A$. If one ball is now drawn at random from urn $A$, the probability that it is found to be red is ................",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{6}{11}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{32}{55}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{7}{11}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{5}{11}$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Initially, urn $A$ contains $6$ red and $4$ black balls, and urn $B$ contains $4$ red and $6$ black balls. Let $E_{1}$ and $E_{2}$ denote the events of transferring a red ball and a black ball, respectively, from urn $A$ to urn $B$. Then,\n\n$P(E_{1})=\\frac{6}{10},P(E_{2})=\\frac{4}{10}$\n\nWhen a red ball is transferred from urn $A$ to urn $B$, urn $B$ contains $5$ red and $6$ black balls. If a red ball is subsequently drawn from urn $B$ (with probability $\\frac{5}{11}$), urn $A$ ends up with $6$ red and $4$ black balls. If a black ball is drawn from urn $B$ (with probability $\\frac{6}{11}$), urn $A$ ends up with $5$ red and $5$ black balls. The conditional probability of drawing a red ball from urn $A$ is\n\n$P(R\\mid E1)=\\frac{5}{11}\\times\\frac{6}{10}+\\frac{6}{11}\\times\\frac{5}{10}=\\frac{60}{110}=\\frac{6}{11}$\n\nWhen a black ball is transferred from urn $A$ to urn $B$, urn $B$ contains $4$ red and $7$ black balls. If a red ball is subsequently drawn from urn $B$ (with probability $\\frac{4}{11}$), urn $A$ ends up with $7$ red and $3$ black balls. If a black ball is drawn from urn $B$ (with probability $\\frac{7}{11}$), urn $A$ ends up with $6$ red and $4$ black balls. The conditional probability of drawing a red ball from urn $A$ is\n\n$P(R\\mid E2)=\\frac{4}{11}\\times\\frac{7}{10}+\\frac{7}{11}\\times\\frac{6}{10}=\\frac{70}{110}=\\frac{7}{11}$\n\nBy the law of total probability, the probability of drawing a red ball from urn $A$ is\n\n$P(R)=P(E_{1})P(R\\mid E_{1})+P(E_{2})P(R\\mid E_{2})=\\frac{6}{10}\\times\\frac{6}{11}+\\frac{4}{10}\\times\\frac{7}{11}=\\frac{64}{110}=\\frac{32}{55}$\n\nHence, the required probability is $\\frac{32}{55}$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "LAvAL70wDyq70cmR": {
   "id": "LAvAL70wDyq70cmR",
@@ -240,20 +262,42 @@
   "concept": "Modulus of Complex Numbers",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "For any two complex numbers ${z_1},{z_2}$ and any real number a and b.\n<p>$\\,{\\left| {a{z_1} - b{z_2}} \\right|^2} + {\\left| {b{z_1} + a{z_2}} \\right|^2} = .........$</p>",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$(a^{2}+b^{2})(|z_{1}|^{2}+|z_{2}|^{2})$"
+   },
+   {
+    "id": "B",
+    "text": "$(a^{2}+b^{2})(|z_{1}|^{2}-|z_{2}|^{2})$"
+   },
+   {
+    "id": "C",
+    "text": "$(a^{2}-b^{2})(|z_{1}|^{2}+|z_{2}|^{2})$"
+   },
+   {
+    "id": "D",
+    "text": "$|z_{1}|^{2}+|z_{2}|^{2}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Using $|z|^{2}=z\u2013z$, with $a$ and $b$ real,\n\n$|az_{1}-bz_{2}|^{2}=(az_{1}-bz_{2})(az\u2013_{1}$\n\n$|bz_{1}+az_{2}|^{2}=(bz_{1}+az_{2})(bz\u2013_{1}$\n\nOn adding, the terms containing $ab$ cancel:\n\n$|az_{1}-bz_{2}|^{2}+|bz_{1}+az_{2}|^{2}=(a^{2}+b^{2})|z_{1}|^{2}+(a^{2}+b^{2})|z_{2}|^{2}$\n\nHence, the required value is $(a^{2}+b^{2})(|z_{1}|^{2}+|z_{2}|^{2})$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "hxwEMGu2TzROWp55": {
   "id": "hxwEMGu2TzROWp55",
@@ -576,20 +620,42 @@
   "concept": "Area of Triangle",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "If the angles of a triangle are ${30^ \\circ }$ and ${45^ \\circ }$ and the included side is $\\left( {\\sqrt 3  + 1} \\right)$ cms, then the area of the triangle is ...............",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{\\sqrt{3}+1}{2}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\sqrt{3}+1$"
+   },
+   {
+    "id": "C",
+    "text": "$\\sqrt{3}$"
+   },
+   {
+    "id": "D",
+    "text": "$1$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Let $B=30^{\\circ}$, $C=45^{\\circ}$ and let $BC=\\sqrt{3}+1$ cm be the side included between them. Let $AD=h$ be the altitude from $A$. Since $B$ and $C$ are acute, $D$ lies on $BC$, and\n\n$BD=h\\cot30^{\\circ}=\\sqrt{3}h,DC=h\\cot45^{\\circ}=h$\n\nSo\n\n$BD+DC=(\\sqrt{3}+1)h=\\sqrt{3}+1\\Rightarrow h=1$\n\nTherefore the area is\n\n$\\frac{1}{2}\\cdot BC\\cdot h=\\frac{1}{2}(\\sqrt{3}+1)\\cdot1=\\frac{\\sqrt{3+}1}{2}$\n\nHence, the area of the triangle is $\\frac{\\sqrt{3+}1}{2}$ sq. units.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "pR7R8duhY4yOZ7C5": {
   "id": "pR7R8duhY4yOZ7C5",
@@ -807,20 +873,42 @@
   "concept": "Algebra and Modulus of Vectors",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Let $OA$  $CB$ be a parallelogram with $O$ at the origin and $OC$ a diagonal. Let $D$ be the midpoint of $OA.$ Using vector methods prove that $BD$ and $CO$ intersect in the same ratio. Determine this ratio.",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$2:1$"
+   },
+   {
+    "id": "B",
+    "text": "$1:2$"
+   },
+   {
+    "id": "C",
+    "text": "$1:1$"
+   },
+   {
+    "id": "D",
+    "text": "$3:1$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Take $O$ as the origin and let $O\\rightarrow\\leftarrow A$, $O\\rightarrow\\leftarrow B$, which are non-collinear. Since $OACB$ is a parallelogram with diagonal $OC$, $O\\rightarrow\\leftarrow C$. The midpoint $D$ of $OA$ has position vector $\\frac{1}{2}a\u20d7$.\n\nLet $BD$ and $CO$ meet at $P$. A point of $BD$ has position vector\n\n$\\vec{b}+t(\\frac{1}{2}a\u20d7-\\vec{b})=\\frac{t}{2}a\u20d7+(1-t)\\vec{b},$\n\nand a point of $OC$ has position vector $s(a\u20d7+\\vec{b})$. Equating the coefficients of $a\u20d7$ and $\\vec{b}$,\n\n$\\frac{t}{2}=s,1-t=s\\Rightarrow t=\\frac{2}{3},s=\\frac{1}{3}.$\n\nSo $B\\rightarrow\\leftarrow P$, giving $BP:PD=2:1$; and $O\\rightarrow\\leftarrow P$, giving $CP:PO=2:1$.\n\nThus $P$ divides $BD$ and $CO$ in the same ratio.\n\nHence, the required ratio is $2:1$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "CNuF3j0e36sgtjEO": {
   "id": "CNuF3j0e36sgtjEO",
@@ -842,22 +930,26 @@
   "topic": "Conditional Permutations",
   "topicId": "conditional-permutations",
   "concept": "Conditional Permutations",
-  "type": "mcq",
+  "type": "integer",
   "difficulty": "easy",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Total number of ways in which six ' + ' and four ' - ' signs can be arranged in a line such that no two ' - ' signs occur together is.....................................",
   "options": [],
   "correct": [],
-  "answer": null,
+  "answer": "35",
   "answerSpec": {
-   "kind": "none"
+   "kind": "exact",
+   "value": 35
   },
-  "solution": "",
+  "solution": "The six identical '$+$' signs can be arranged in a line in $1$ way:\n\n$++++++$\n\nThis arrangement creates $7$ available spaces (including the two ends):\n\n$\\_+\\_+\\_+\\_+\\_+\\_+\\_$\n\nTo ensure that no two '$-$' signs occur together, each of the four identical '$-$' signs must occupy a distinct space.\n\nThe number of ways to choose $4$ spaces out of the $7$ available spaces is\n\n$(74)=\\frac{7!}{4!3!}=\\frac{7\\times6\\times5}{3\\times2\\times1}=35$\n\nHence, the required value is 35.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "cmHrBKIMkpgOsFqp": {
   "id": "cmHrBKIMkpgOsFqp",

@@ -275,22 +275,46 @@
   "topic": "Number of Common Tangents and Position of Two Circle",
   "topicId": "number-of-common-tangents-and-position-of-two-circle",
   "concept": "Number of Common Tangents and Position of Two Circle",
-  "type": "mcq",
+  "type": "mcqm",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Find the coordinates of the point at which the circles ${x^2}\\, + \\,{y^2} - \\,4x - \\,2y =  - 4\\,\\,and\\,\\,{x^2}\\, + \\,{y^2} - \\,12x - \\,8y =  - 36$ touch each other. Also find equations common tangests touching the circles in the distinct points.",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "The circles touch each other at $\\left( \\frac{14}{5}, \\frac{8}{5} \\right)$"
+   },
+   {
+    "id": "B",
+    "text": "$y = 0$ is a common tangent touching the circles at distinct points"
+   },
+   {
+    "id": "C",
+    "text": "$7y - 24x + 16 = 0$ is a common tangent touching the circles at distinct points"
+   },
+   {
+    "id": "D",
+    "text": "$x = \\frac{2}{3}$ is a common tangent touching the circles at distinct points"
+   }
+  ],
+  "correct": [
+   "A",
+   "B",
+   "C"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "The circle $x^{2}+y^{2}-4x-2y+4=0$ has centre $C_{1}(2,1)$ and radius $r_{1}=\\sqrt{4+1-4}=1$. The circle $x^{2}+y^{2}-12x-8y+36=0$ has centre $C_{2}(6,4)$ and radius $r_{2}=\\sqrt{36+16-36}=4$.\n\n$C_{1}C_{2}=\\sqrt{16+9}=5=r_{1}+r_{2}$, so the circles touch externally. The point of contact divides $C_{1}C_{2}$ internally in the ratio $r_{1}:r_{2}=1:4$:\n\n$(\\frac{1\\cdot6+4\\cdot2}{5},\\frac{1\\cdot4+4\\cdot1}{5})=(\\frac{14}{5},\\frac{8}{5})$\n\nThe common tangents that touch the circles at distinct points are the two direct common tangents. They pass through the point dividing $C_{1}C_{2}$ externally in the ratio $1:4$:\n\n$(\\frac{1\\cdot6-4\\cdot2}{1-4},\\frac{1\\cdot4-4\\cdot1}{1-4})=(\\frac{2}{3},0)$\n\nThe line $x=\\frac{2}{3}$ is at a distance $\\frac{4}{3}\\ne1$ from $C_{1}$, so it is not a tangent. Any other line through $(\\frac{2}{3},0)$ is $y=m(x-\\frac{2}{3})$, and it touches the first circle if\n\n$\\mid$\n\nSo $m=0$ or $m=\\frac{24}{7}$, giving the tangents $y=0$ and $7y=24x-16$, i.e. $7y-24x+16=0$. The distances of $C_{2}(6,4)$ from these lines are 4 and $\\frac{|144-28-16|}{25}=4$, so they touch the second circle as well.\n\nHence, the circles touch at $(\\frac{14}{5},\\frac{8}{5})$, and the required common tangents are $y=0$ and $7y-24x+16=0$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "4SatuwBptXb5D78E": {
   "id": "4SatuwBptXb5D78E",
@@ -533,20 +557,42 @@
   "concept": "Properties of Definite Integration",
   "type": "mcq",
   "difficulty": "hard",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Evaluate $\\int_2^3 {{{2{x^5} + {x^4} - 2{x^3} + 2{x^2} + 1} \\over {\\left( {{x^2} + 1} \\right)\\left( {{x^4} - 1} \\right)}}} dx.$",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{1}{2}\\log 6-\\frac{1}{10}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{1}{2}\\log 6+\\frac{1}{10}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\log 2-\\frac{1}{10}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{1}{2}\\log\\frac{3}{2}-\\frac{1}{10}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Since $x^{4}-1=(x^{2}+1)(x^{2}-1)$, the denominator is $(x^{2}+1)^{2}(x^{2}-1)$. The numerator regroups as\n\n$2x^{5}+x^{4}-2x^{3}+2x^{2}+1=2x(x^{4}-1)+(x^{2}+1)^{2}-2x(x^{2}-1)$\n\nDividing each part by $(x^{2}+1)^{2}(x^{2}-1)$,\n\n$\\frac{2x^{5}+x^{4}-2x^{3}+2x^{2}+1}{(x^{2}+1)(x^{4}-1)}=\\frac{2x}{x^{2}+1}+\\frac{1}{x^{2}-1}-\\frac{2x}{(x^{2}+1)^{2}}$\n\nFor $x>1$ an antiderivative is\n\n$\\log(x^{2}+1)+\\frac{1}{2}\\log\\frac{x-1}{x+1}+\\frac{1}{x^{2}+1}$\n\nBetween $2$ and $3$ the three parts give $\\log\\frac{10}{5}=\\log2$, $\\frac{1}{2}(\\log\\frac{2}{4}-\\log\\frac{1}{3})=\\frac{1}{2}\\log\\frac{3}{2}$ and $\\frac{1}{10}-\\frac{1}{5}=-\\frac{1}{10}$.\n\n$\\int23\\frac{2x^{5}+x^{4}-2x^{3}+2x^{2}+1}{(x^{2}+1)(x^{4}-1)}dx=\\frac{1}{2}\\log4+\\frac{1}{2}\\log\\frac{3}{2}-\\frac{1}{10}=\\frac{1}{2}\\log6-\\frac{1}{10}$\n\nHence, the answer is $\\frac{1}{2}\\log6-\\frac{1}{10}$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "wT1Wgtk9Kk4arJHf": {
   "id": "wT1Wgtk9Kk4arJHf",
@@ -607,20 +653,42 @@
   "concept": "Algebra and Modulus of Vectors",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "In a triangle $ABC, D$ and $E$ are points on $BC$ and $AC$ respectively, such that $BD=2DC$ and $AE=3EC.$ Let $P$ be the point of intersection of $AD$ and $BE.$ Find $BP/PE$ using vector methods. ",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{8}{11}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{8}{3}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{3}{11}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{3}{8}$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Take $A$ as the origin, with $A\\rightarrow\\leftarrow B$ and $A\\rightarrow\\leftarrow C$, which are non-collinear. Since $BD:DC=2:1$ and $AE:EC=3:1$,\n\n$A\\rightarrow\\leftarrow D$\n\nA point of $AD$ has position vector $\\lambda\\frac{\\vec{b}+2c\u20d7}{3}$, and a point of $BE$ has position vector\n\n$\\vec{b}+\\mu(\\frac{3}{4}c\u20d7-\\vec{b})=(1-\\mu)\\vec{b}+\\frac{3\\mu}{4}c\u20d7.$\n\nAt $P$ these are equal. Comparing the coefficients of $\\vec{b}$ and $c\u20d7$,\n\n$\\frac{\\lambda}{3}=1-\\mu,\\frac{2\\lambda}{3}=\\frac{3\\mu}{4}.$\n\nThe second gives $\\lambda=\\frac{9\\mu}{8}$; then $\\frac{3\\mu}{8}=1-\\mu$, so $\\mu=\\frac{8}{11}$.\n\nThus $B\\rightarrow\\leftarrow P$, so $BP=\\frac{8}{11}BE$ and $PE=\\frac{3}{11}BE$.\n\nHence, $BP/PE=8/3$, i.e. $BP:PE=8:3$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "ZAxDdfzpmifv5Edv": {
   "id": "ZAxDdfzpmifv5Edv",
@@ -1119,20 +1187,42 @@
   "concept": "Tangent and Normal",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Find the equation of the normal to the curve \n<br>$y = {\\left( {1 + x} \\right)^y} + {\\sin ^{ - 1}}\\left( {{{\\sin }^2}x} \\right)$  at $x=0$ ",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$x+y=1$"
+   },
+   {
+    "id": "B",
+    "text": "$y=x+1$"
+   },
+   {
+    "id": "C",
+    "text": "$x+y=0$"
+   },
+   {
+    "id": "D",
+    "text": "$y=-x$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "At $x=0$, $y=1^{y}+\\sin-^{1}(0)=1$, so the point on the curve is $(0,1)$.\n\nWrite $(1+x)y=ey\\ln(1+x)$ and differentiate the equation of the curve with respect to $x$:\n\n$\\frac{dy}{dx}=(1+x)y[\\frac{dy}{dx}\\ln(1+x)+\\frac{y}{1+x}]+\\frac{2\\sin x\\cos x}{\\sqrt{}1-\\sin4x}.$\n\nAt $(0,1)$, $\\ln(1+x)=0$ and $\\sin x=0$, so\n\n$(\\frac{dy}{dx})_{(0,1)}=1\\cdot[0+1]+0=1.$\n\nThe slope of the normal is therefore $-1$, and its equation is $y-1=-(x-0)$.\n\nHence, the required normal is $x+y=1$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "dtHknLilo3v5RtvS": {
   "id": "dtHknLilo3v5RtvS",
@@ -1193,7 +1283,7 @@
   "marks": 2.0,
   "negMarks": 0.5,
   "difficulty": "medium",
-  "content": "For $0<\\mathit{𝜙}<\\mathit{p}/2,$ if \n<br>$\\mathit{x}=∑{}_{\\mathit{n}=0\\infty}\\cos ^{2\\mathit{n}}\\mathit{𝜙},\\mathit{y}=∑{}_{\\mathit{n}=0\\infty}\\sin ^{2\\mathit{n}}\\mathit{𝜙},\\mathit{z}=∑{}_{\\mathit{n}=0\\infty}\\cos ^{2\\mathit{n}}\\mathit{𝜙}\\sin \\,^{2\\mathit{n}}\\mathit{𝜙}$ then ",
+  "content": "For $0<\\mathit{\ud835\udf19}<\\mathit{p}/2,$ if \n<br>$\\mathit{x}=\u2211{}_{\\mathit{n}=0\\infty}\\cos ^{2\\mathit{n}}\\mathit{\ud835\udf19},\\mathit{y}=\u2211{}_{\\mathit{n}=0\\infty}\\sin ^{2\\mathit{n}}\\mathit{\ud835\udf19},\\mathit{z}=\u2211{}_{\\mathit{n}=0\\infty}\\cos ^{2\\mathit{n}}\\mathit{\ud835\udf19}\\sin \\,^{2\\mathit{n}}\\mathit{\ud835\udf19}$ then ",
   "options": [
    {
     "id": "A",
@@ -1218,7 +1308,7 @@
   ],
   "answer": null,
   "answerSpec": null,
-  "solution": "<p>Given $0<\\mathit{𝜙}<\\mathit{p}/2$, the common ratio for each infinite geometric series lies strictly between $0$ and $1$.</p>\n<p>Evaluating the series for $\\mathit{x}$ and $\\mathit{y}$,</p>\n<p>$\\mathit{x}=∑{}_{\\mathit{n}=0\\infty}\\cos ^{2\\mathit{n}}\\mathit{𝜙}=\\frac{{}\\,^{1}}{{}_{1- cos2\\mathit{𝜙}}}=\\frac{{}^{1}}{{}_{sin2\\mathit{𝜙}}}$</p>\n<p>$\\mathit{y}=∑{}_{\\mathit{n}=0\\infty}\\sin ^{2\\mathit{n}}\\mathit{𝜙}=\\frac{{}\\,^{1}}{{}_{1- sin2\\mathit{𝜙}}}=\\frac{{}^{1}}{{}_{cos2\\mathit{𝜙}}}$</p>\n<p>This gives $\\sin ^{2}\\mathit{𝜙}=\\frac{{}\\,^{1}}{{}_{\\mathit{x}}}$ and $\\cos ^{2}\\mathit{𝜙}=\\frac{{}\\,^{1}}{{}_{\\mathit{y}}}$. Since $\\sin ^{2}\\mathit{𝜙}+\\cos \\,^{2}\\mathit{𝜙}=1$,</p>\n<p>$\\frac{{}^{1}}{{}_{\\mathit{x}}}+\\frac{{}^{1}}{{}_{\\mathit{y}}}=1⟹\\mathit{x}\\mathit{y}=\\mathit{x}+\\mathit{y}$</p>\n<p>Evaluating the series for $\\mathit{z}$,</p>\n<p>$\\mathit{z}=∑{}_{\\mathit{n}=0\\infty}(\\cos ^{2}\\mathit{𝜙}\\sin \\,^{2}\\mathit{𝜙})\\,^{\\mathit{n}}=\\frac{{}\\,^{1}}{{}_{1- cos2\\mathit{𝜙}sin2\\mathit{𝜙}}}=\\frac{{}^{1}}{{}_{1- \\frac{{}1}{{}_{\\mathit{x}\\mathit{y}}}}}=\\frac{{}^{\\mathit{x}\\mathit{y}}}{{}_{\\mathit{x}\\mathit{y}- 1}}$</p>\n<p>On rearranging,</p>\n<p>$\\mathit{z}(\\mathit{x}\\mathit{y}- 1)=\\mathit{x}\\mathit{y}⟹\\mathit{x}\\mathit{y}\\mathit{z}=\\mathit{x}\\mathit{y}+\\mathit{z}$</p>\n<p>Substituting $\\mathit{x}\\mathit{y}=\\mathit{x}+\\mathit{y}$ into this relation gives</p>\n<p>$\\mathit{x}\\mathit{y}\\mathit{z}=\\mathit{x}+\\mathit{y}+\\mathit{z}$</p>\n<p>Hence, the correct options are (B) and (C).</p>",
+  "solution": "<p>Given $0<\\mathit{\ud835\udf19}<\\mathit{p}/2$, the common ratio for each infinite geometric series lies strictly between $0$ and $1$.</p>\n<p>Evaluating the series for $\\mathit{x}$ and $\\mathit{y}$,</p>\n<p>$\\mathit{x}=\u2211{}_{\\mathit{n}=0\\infty}\\cos ^{2\\mathit{n}}\\mathit{\ud835\udf19}=\\frac{{}\\,^{1}}{{}_{1- cos2\\mathit{\ud835\udf19}}}=\\frac{{}^{1}}{{}_{sin2\\mathit{\ud835\udf19}}}$</p>\n<p>$\\mathit{y}=\u2211{}_{\\mathit{n}=0\\infty}\\sin ^{2\\mathit{n}}\\mathit{\ud835\udf19}=\\frac{{}\\,^{1}}{{}_{1- sin2\\mathit{\ud835\udf19}}}=\\frac{{}^{1}}{{}_{cos2\\mathit{\ud835\udf19}}}$</p>\n<p>This gives $\\sin ^{2}\\mathit{\ud835\udf19}=\\frac{{}\\,^{1}}{{}_{\\mathit{x}}}$ and $\\cos ^{2}\\mathit{\ud835\udf19}=\\frac{{}\\,^{1}}{{}_{\\mathit{y}}}$. Since $\\sin ^{2}\\mathit{\ud835\udf19}+\\cos \\,^{2}\\mathit{\ud835\udf19}=1$,</p>\n<p>$\\frac{{}^{1}}{{}_{\\mathit{x}}}+\\frac{{}^{1}}{{}_{\\mathit{y}}}=1\u27f9\\mathit{x}\\mathit{y}=\\mathit{x}+\\mathit{y}$</p>\n<p>Evaluating the series for $\\mathit{z}$,</p>\n<p>$\\mathit{z}=\u2211{}_{\\mathit{n}=0\\infty}(\\cos ^{2}\\mathit{\ud835\udf19}\\sin \\,^{2}\\mathit{\ud835\udf19})\\,^{\\mathit{n}}=\\frac{{}\\,^{1}}{{}_{1- cos2\\mathit{\ud835\udf19}sin2\\mathit{\ud835\udf19}}}=\\frac{{}^{1}}{{}_{1- \\frac{{}1}{{}_{\\mathit{x}\\mathit{y}}}}}=\\frac{{}^{\\mathit{x}\\mathit{y}}}{{}_{\\mathit{x}\\mathit{y}- 1}}$</p>\n<p>On rearranging,</p>\n<p>$\\mathit{z}(\\mathit{x}\\mathit{y}- 1)=\\mathit{x}\\mathit{y}\u27f9\\mathit{x}\\mathit{y}\\mathit{z}=\\mathit{x}\\mathit{y}+\\mathit{z}$</p>\n<p>Substituting $\\mathit{x}\\mathit{y}=\\mathit{x}+\\mathit{y}$ into this relation gives</p>\n<p>$\\mathit{x}\\mathit{y}\\mathit{z}=\\mathit{x}+\\mathit{y}+\\mathit{z}$</p>\n<p>Hence, the correct options are (B) and (C).</p>",
   "images": [],
   "source": "examside",
   "sourceUrl": "https://questions.examside.com/past-years/year-wise/jee/jee-advanced/iit-jee-1993/lUmLgljwac7IkgTN",

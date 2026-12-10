@@ -238,22 +238,45 @@
   "topic": "Number of Common Tangents and Position of Two Circle",
   "topicId": "number-of-common-tangents-and-position-of-two-circle",
   "concept": "Number of Common Tangents and Position of Two Circle",
-  "type": "mcq",
+  "type": "mcqm",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Two circles, each of radius 5 units, touch each other at (1, 2). If the equation of their common tangent is 4x + 3y = 10, find the equation of the circles. ",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$x^{2} + y^{2} - 10x - 10y + 25 = 0$"
+   },
+   {
+    "id": "B",
+    "text": "$x^{2} + y^{2} + 6x + 2y - 15 = 0$"
+   },
+   {
+    "id": "C",
+    "text": "$x^{2} + y^{2} - 10x - 10y - 25 = 0$"
+   },
+   {
+    "id": "D",
+    "text": "$x^{2} + y^{2} + 6x + 2y + 15 = 0$"
+   }
+  ],
+  "correct": [
+   "A",
+   "B"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "The point $(1,2)$ lies on $4x+3y=10$. Two equal circles touching each other at this point, with common tangent $4x+3y=10$, touch externally; their centres lie on the normal to this line at $(1,2)$, one on each side, each at a distance 5 from $(1,2)$.\n\nThe unit vector along the normal is $(\\frac{4}{5},\\frac{3}{5})$, so the centres are\n\n$(1,2)\\pm5(\\frac{4}{5},\\frac{3}{5})=(5,5)(-3,-1)$\n\nThe circles are $(x-5)^{2}+(y-5)^{2}=25$ and $(x+3)^{2}+(y+1)^{2}=25$, i.e.\n\n$x^{2}+y^{2}-10x-10y+25=0x^{2}+y^{2}+6x+2y-15=0$\n\nHence, the required circles are $x^{2}+y^{2}+6x+2y-15=0$ and $x^{2}+y^{2}-10x-10y+25=0$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "6eUYRDkU1CxKEGfE": {
   "id": "6eUYRDkU1CxKEGfE",
@@ -277,20 +300,42 @@
   "concept": "Normal to Parabola",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Three normals are drawn from the point $(c, 0)$ to the curve ${y^2} = x.$ Show that $c$ must be greater than $1/2$. One normal is always the $x$-axis. Find $c$ for which the other two normals are perpendicular to each other. ",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{3}{4}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{1}{2}$"
+   },
+   {
+    "id": "C",
+    "text": "$1$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{3}{2}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "The parabola $y^{2}=x$ is $y^{2}=4ax$ with $a=\\frac{1}{4}$. The normal at $(am^{2},-2am)$ is $y=mx-2am-am^{3}$, i.e.\n\n$y=mx-\\frac{m}{2}-\\frac{m^{3}}{4}$\n\nIt passes through $(c,0)$ if\n\n$mc-\\frac{m}{2}-\\frac{m^{3}}{4}=0\\Rightarrow m[m^{2}-(4c-2)]=0$\n\nThe root $m=0$ gives the normal $y=0$, so one normal is always the $x$-axis. The slopes of the other two normals are given by $m^{2}=4c-2$; these are real, distinct and non-zero only when $4c-2>0$. Thus three normals can be drawn only if $c>\\frac{1}{2}$.\n\nThe two slopes are $m_{1}=\\sqrt{4c-2}$ and $m_{2}=-\\sqrt{4c-2}$. For these normals to be perpendicular,\n\n$m_{1}m_{2}=-(4c-2)=-1\\Rightarrow c=\\frac{3}{4}$\n\nHence, the required value is $c=\\frac{3}{4}$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "OL73G0fvtO3fAemN": {
   "id": "OL73G0fvtO3fAemN",

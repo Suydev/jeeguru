@@ -255,22 +255,26 @@
   "topic": "Common Roots",
   "topicId": "common-roots",
   "concept": "Common Roots",
-  "type": "mcq",
+  "type": "integer",
   "difficulty": "easy",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "If the quadratic equations ${x^2} + ax + b = 0$  and ${x^2} + bx + a = 0$ $(a \\ne b)$ have a common root, then the numerical value of a + b is..........................",
   "options": [],
   "correct": [],
-  "answer": null,
+  "answer": "-1",
   "answerSpec": {
-   "kind": "none"
+   "kind": "exact",
+   "value": -1
   },
-  "solution": "",
+  "solution": "Let $\\alpha$ be the common root of the given equations.\n\nThen,\n\n$\\alpha^{2}+a\\alpha+b=0\\ldots$\n\n$\\alpha^{2}+b\\alpha+a=0\\ldots$\n\nSubtracting equation (ii) from equation (i),\n\n$(a-b)\\alpha+(b-a)=0$\n\n$(a-b)(\\alpha-1)=0$\n\nSince $a\\ne b$, it follows that $a-b\\ne0$, which gives\n\n$\\alpha=1$\n\nSubstituting $\\alpha=1$ into equation (i),\n\n$1^{2}+a(1)+b=0\\Longrightarrow a+b=-1$\n\nHence, the required value is $-1$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "UH7VjWZfqqlOWLWd": {
   "id": "UH7VjWZfqqlOWLWd",
@@ -385,20 +389,42 @@
   "concept": "Modulus Function",
   "type": "mcq",
   "difficulty": "hard",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "For $a \\le 0,$  determine all real roots of the equation ${x^2} - 2a\\left| {x - a} \\right| - 3{a^2} = 0$ ",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$x=a(1-\\sqrt{2})$ and $x=a(\\sqrt{6}-1)$"
+   },
+   {
+    "id": "B",
+    "text": "$x=a(1-\\sqrt{2})$ only"
+   },
+   {
+    "id": "C",
+    "text": "$x=a(\\sqrt{6}-1)$ only"
+   },
+   {
+    "id": "D",
+    "text": "$x=a(1+\\sqrt{2})$ and $x=-a(1+\\sqrt{6})$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "For $a\\le0$, $|a|=-a$.\n\nFor $x\\ge a$, $|x-a|=x-a$ and the equation becomes\n\n$x^{2}-2a(x-a)-3a^{2}=0\\Rightarrow x^{2}-2ax-a^{2}=0\\Rightarrow x=a\\pm\\sqrt{2}|a|=a(1\\mp\\sqrt{2)}$\n\nFor $x=a(1-\\sqrt{2)}$, $x-a=-\\sqrt{2}a\\ge0$, so it is admissible. For $x=a(1+\\sqrt{2)}$, $x-a=\\sqrt{2}a2$, so it is admissible. For $x=-a(1+\\sqrt{6)}$, $x-a=-a(2+\\sqrt{6)}>0$ when $a",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "rtzpGvS4iKnQ04hV": {
   "id": "rtzpGvS4iKnQ04hV",
@@ -550,20 +576,42 @@
   "concept": "Chord with A Given Middle Point",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "From the point A(0, 3) on the circle ${x^2} + 4x + {(y - 3)^2} = 0$, a chord AB is drawn and extended to a point M such that AM = 2AB. The equation of the locus of M is..........................",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$x^{2}+y^{2}+8x-6y+9=0$"
+   },
+   {
+    "id": "B",
+    "text": "$x^{2}+y^{2}-8x-6y+9=0$"
+   },
+   {
+    "id": "C",
+    "text": "$x^{2}+y^{2}+8x+6y+9=0$"
+   },
+   {
+    "id": "D",
+    "text": "$x^{2}+y^{2}+4x-6y+9=0$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "The circle $x^{2}+4x+(y-3)^{2}=0$ passes through $A(0,3)$. Since $AM=2AB$ with M on AB produced, B is the mid-point of AM.\n\nLet $M=(h,k)$. Then $B=(\\frac{h}{2},\\frac{k+3}{2})$, and B lies on the circle:\n\n$\\frac{h^{2}}{4}+2h+(\\frac{k+3}{2}-3)^{2}=0\\Rightarrow\\frac{h^{2}}{4}+2h+\\frac{(k-3)^{2}}{4}=0$\n\n$\\Rightarrow h^{2}+8h+k^{2}-6k+9=0$\n\nHence, the locus of M is $x^{2}+y^{2}+8x-6y+9=0$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "rQOVCWQbD0h6nQb0": {
   "id": "rQOVCWQbD0h6nQb0",
@@ -1239,22 +1287,26 @@
   "topic": "Differentiation of a Function With Respect to Another Function",
   "topicId": "differentiation-of-a-function-with-respect-to-another-function",
   "concept": "Differentiation of a Function With Respect to Another Function",
-  "type": "mcq",
+  "type": "integer",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "The derivative of ${\\sec ^{ - 1}}\\left( {{1 \\over {2{x^2} - 1}}} \\right)$ with respect to $\\sqrt {1 - {x^2}}$ at $x = {1 \\over 2}$ is ...............",
   "options": [],
   "correct": [],
-  "answer": null,
+  "answer": "4",
   "answerSpec": {
-   "kind": "none"
+   "kind": "exact",
+   "value": 4
   },
-  "solution": "",
+  "solution": "Let $u=\\sec-^{1}(\\frac{1}{2x^{2}-1})$ and $v=\\sqrt{1-x^{2}}$. Since $\\sec-^{1}t=\\cos-^{1}\\frac{1}{t}$,\n\n$u=\\cos-^{1}(2x^{2}-1).$\n\nPut $x=\\cos\\theta$. Near $x=\\frac{1}{2}$, $\\theta$ is near $\\frac{\\pi}{3}$, so $2\\theta\\in(0,\\pi)$ and\n\n$u=\\cos-^{1}(\\cos2\\theta)=2\\theta=2\\cos-^{1}x.$\n\nTherefore\n\n$\\frac{du}{dx}=-\\frac{2}{\\sqrt{}1-x^{2}},\\frac{dv}{dx}=-\\frac{x}{\\sqrt{}1-x^{2}},$\n\nand\n\n$\\frac{du}{dv}=\\frac{du/dx}{dv/dx}=\\frac{2}{x}.$\n\nAt $x=\\frac{1}{2}$, this equals $4$.\n\nHence, the required derivative is $4$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "mBMOOqJkHOHK0pWt": {
   "id": "mBMOOqJkHOHK0pWt",

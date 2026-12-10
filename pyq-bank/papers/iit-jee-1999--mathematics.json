@@ -1670,20 +1670,42 @@
   "concept": "Normal to Ellipse",
   "type": "mcq",
   "difficulty": "hard",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Find the co-ordinates of all the points $P$ on the ellipse ${{{x^2}} \\over {{a^2}}} + {{{y^2}} \\over {{b^2}}} = 1$, for which the area of the triangle $PON$ is maximum, where $O$ denotes the origin and $N$, the foot of the perpendicular from $O$ to the tangent at $P$. ",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\left( \\pm\\frac{a^{2}}{\\sqrt{a^{2}+b^{2}}}, \\pm\\frac{b^{2}}{\\sqrt{a^{2}+b^{2}}} \\right)$"
+   },
+   {
+    "id": "B",
+    "text": "$\\left( \\pm\\frac{a}{\\sqrt{a^{2}+b^{2}}}, \\pm\\frac{b}{\\sqrt{a^{2}+b^{2}}} \\right)$"
+   },
+   {
+    "id": "C",
+    "text": "$\\left( \\pm\\frac{b^{2}}{\\sqrt{a^{2}+b^{2}}}, \\pm\\frac{a^{2}}{\\sqrt{a^{2}+b^{2}}} \\right)$"
+   },
+   {
+    "id": "D",
+    "text": "$(\\pm a, 0)$ and $(0, \\pm b)$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Let $P$ be $(a\\cos\\theta,b\\sin\\theta)$. By the symmetry of the ellipse about both axes it is enough to take $00$,\n\n$\\frac{t}{b^{2}+a^{2}t^{2}}=\\frac{1}{bt2+a2t}\\le\\frac{1}{2ab},$\n\nsince by the A.M.-G.M. inequality $\\frac{b^{2}}{t}+a^{2}t\\ge2ab$, with equality only when $\\frac{b^{2}}{t}=a2t$, that is, $\\tan\\theta=\\frac{b}{a}$. So the area is maximum, equal to $\\frac{|a^{2}-b^{2}|}{4}$, when $\\tan\\theta=\\frac{b}{a}$.\n\nThen $\\cos\\theta=\\frac{a}{\\sqrt{}a^{2}+b^{2}}$ and $\\sin\\theta=\\frac{b}{\\sqrt{}a^{2}+b^{2}}$, so $P$ is $(\\frac{a^{2}}{\\sqrt{}a^{2}+b^{2}},\\frac{b^{2}}{\\sqrt{}a^{2}+b^{2}})$. By symmetry, the area has the same maximum value at the reflections of this point in the axes.\n\nHence, the area of triangle $PON$ is maximum at $P(\\frac{a^{2}}{\\sqrt{}a^{2}+b^{2}},\\frac{b^{2}}{\\sqrt{}a^{2}+b^{2}})$ in the first quadrant, and in all at the points $(\\pm\\frac{a^{2}}{\\sqrt{}a^{2}+b^{2}},\\pm\\frac{b^{2}}{\\sqrt{}a^{2}+b^{2}})$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "0SkAYosWzyRIUBI1": {
   "id": "0SkAYosWzyRIUBI1",

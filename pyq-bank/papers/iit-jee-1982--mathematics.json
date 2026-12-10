@@ -932,22 +932,45 @@
   "topic": "Vector or Cross Product of Two Vectors and Its Applications",
   "topicId": "vector-or-cross-product-of-two-vectors-and-its-applications",
   "concept": "Vector or Cross Product of Two Vectors and Its Applications",
-  "type": "mcq",
+  "type": "mcqm",
   "difficulty": "medium",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Find all values of $\\lambda$ such that $x, y, z,$\\, $\\ne$$(0,0,0)$ and \n<br>$\\left( {\\overrightarrow i  + \\overrightarrow j  + 3\\overrightarrow k } \\right)x + \\left( {3\\overrightarrow i  - 3\\overrightarrow j  + \\overrightarrow k } \\right)y + \\left( { - 4\\overrightarrow i  + 5\\overrightarrow j } \\right)z$\n<br>$= \\lambda \\left( {x\\overrightarrow i  \\times \\overrightarrow j \\,\\,y + \\overrightarrow k \\,z} \\right)$ where $\\overrightarrow i ,\\,\\,\\overrightarrow j ,\\,\\,\\overrightarrow k$ are unit vectors along the coordinate axes. ",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\lambda = 0$"
+   },
+   {
+    "id": "B",
+    "text": "$\\lambda = -1$"
+   },
+   {
+    "id": "C",
+    "text": "$\\lambda = 1$"
+   },
+   {
+    "id": "D",
+    "text": "$\\lambda = 2$"
+   }
+  ],
+  "correct": [
+   "A",
+   "B"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "The right-hand side of the given equation is $\\lambda(x\\hat{i}+y\\hat{j}+z\\hat{k})$. Comparing the coefficients of $\\hat{i}$, $\\hat{j}$ and $\\hat{k}$ on the two sides,\n\n$x+3y-4z=\\lambda x,x-3y+5z=\\lambda y,3x+y=\\lambda z,$\n\ni.e.\n\n$(1-\\lambda)x+3y-4z=0,x-(3+\\lambda)y+5z=0,3x+y-\\lambda z=0.$\n\nThis homogeneous system has a solution $(x,y,z)\\ne(0,0,0)$ if and only if the determinant of its coefficients is zero:\n\n$\\mid$\n\nExpanding along the first row,\n\n$(1-\\lambda)(\\lambda^{2}+3\\lambda-5)-3(-\\lambda-15)-4(10+3\\lambda)=0$\n\n$\\Rightarrow-\\lambda^{3}-2\\lambda^{2}+8\\lambda-5+3\\lambda+45-40-12\\lambda=0\\Rightarrow-\\lambda^{3}-2\\lambda^{2}-\\lambda=0\\Rightarrow\\lambda(\\lambda+1)^{2}=0.$\n\nHence, $\\lambda=0$ or $\\lambda=-1$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "LfTZmzRZDiIaBYgm": {
   "id": "LfTZmzRZDiIaBYgm",

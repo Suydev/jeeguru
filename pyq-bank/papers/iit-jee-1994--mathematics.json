@@ -311,20 +311,42 @@
   "concept": "Applications of Complex Numbers in Coordinate Geometry",
   "type": "mcq",
   "difficulty": "easy",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Suppose $Z_{1}$, $Z_{2}$, $Z_{3}$ are the vertices of an equilateral triangle inscribed in the circle $\\left| Z \\right| = 2.$ <b>If</b> $Z_{1}$ = $1 + i\\sqrt 3$ then Z<b>2</b> = ......., $Z_{3}$ =..............",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$Z_{2}=-2,\\ Z_{3}=1-i\\sqrt{3}$"
+   },
+   {
+    "id": "B",
+    "text": "$Z_{2}=-2,\\ Z_{3}=1+i\\sqrt{3}$"
+   },
+   {
+    "id": "C",
+    "text": "$Z_{2}=2,\\ Z_{3}=1-i\\sqrt{3}$"
+   },
+   {
+    "id": "D",
+    "text": "$Z_{2}=-2,\\ Z_{3}=-1-i\\sqrt{3}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Since the triangle is equilateral and inscribed in the circle $|Z|=2$, its circumcentre is the origin and its vertices are equally spaced on the circle. Each vertex is therefore obtained from the previous one by a rotation of $\\frac{2\\pi}{3}$ about the origin, that is, by multiplication by $e2\\pi i/3$.\n\nHere $Z_{1}=1+i\\sqrt{3}=2(\\cos\\frac{\\pi}{3}+i\\sin\\frac{\\pi}{3})=2e^{i\\pi/3}$, which indeed lies on $|Z|=2$.\n\n$Z_{2}=Z_{1}e^{2\\pi i/3}=2e^{i\\pi}=-2$\n\n$Z_{3}=Z_{1}e^{4\\pi i/3}=2e^{5\\pi i/3}=2(\\cos\\frac{5\\pi}{3}+i\\sin\\frac{5\\pi}{3})=1-i\\sqrt{3}$\n\nHence, $Z_{2}=-2$ and $Z_{3}=1-i\\sqrt{3}$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "8BygCs2y92h9nv4x": {
   "id": "8BygCs2y92h9nv4x",
@@ -348,20 +370,42 @@
   "concept": "Integration by Parts",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Find the indefinite integral $\\,\\int {\\cos 2\\theta {\\mkern 1mu} ln\\left( {{{\\cos \\theta  + \\sin \\theta } \\over {\\cos \\theta  - \\sin \\theta }}} \\right)} {\\mkern 1mu} d\\theta$",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{\\sin 2\\theta}{2}\\ln\\left(\\frac{\\cos\\theta+\\sin\\theta}{\\cos\\theta-\\sin\\theta}\\right)-\\frac{1}{2}\\ln|\\sec 2\\theta|+C$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{\\sin 2\\theta}{2}\\ln\\left(\\frac{\\cos\\theta+\\sin\\theta}{\\cos\\theta-\\sin\\theta}\\right)+\\frac{1}{2}\\ln|\\sec 2\\theta|+C$"
+   },
+   {
+    "id": "C",
+    "text": "$\\sin 2\\theta\\ln\\left(\\frac{\\cos\\theta+\\sin\\theta}{\\cos\\theta-\\sin\\theta}\\right)-\\frac{1}{2}\\ln|\\sec 2\\theta|+C$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{\\sin 2\\theta}{2}\\ln\\left(\\frac{\\cos\\theta+\\sin\\theta}{\\cos\\theta-\\sin\\theta}\\right)-\\ln|\\sec 2\\theta|+C$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Write $L=\\ln(\\frac{\\cos\\theta+\\sin\\theta}{\\cos\\theta-\\sin\\theta})=\\ln(\\cos\\theta+\\sin\\theta)-\\ln(\\cos\\theta-\\sin\\theta)$. Then\n\n$\\frac{dL}{d\\theta}=\\frac{\\cos\\theta-\\sin\\theta}{\\cos\\theta+\\sin\\theta}+\\frac{\\cos\\theta+\\sin\\theta}{\\cos\\theta-\\sin\\theta}=\\frac{(\\cos\\theta-\\sin\\theta)^{2}+(\\cos\\theta+\\sin\\theta)^{2}}{\\cos2\\theta-\\sin2\\theta}=\\frac{2}{\\cos2\\theta}$\n\nIntegrating by parts with $L$ as the first function and $\\cos2\\theta$ as the second,\n\n$\\int\\cos2\\theta Ld\\theta=\\frac{\\sin2\\theta}{2}L-\\int\\frac{\\sin2\\theta}{2}\\cdot\\frac{2}{\\cos2\\theta}d\\theta=\\frac{\\sin2\\theta}{2}L-\\int\\tan2\\theta d\\theta$\n\nand $\\int\\tan2\\theta d\\theta=\\frac{1}{2}\\ln|\\sec2\\theta|$.\n\nHence, the answer is $\\frac{\\sin2\\theta}{2}\\ln(\\frac{\\cos\\theta+\\sin\\theta}{\\cos\\theta-\\sin\\theta})-\\frac{1}{2}\\ln|\\sec2\\theta|+C$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "JVNXH7fe0czifnVP": {
   "id": "JVNXH7fe0czifnVP",
@@ -658,20 +702,42 @@
   "concept": "Tangent to Parabola",
   "type": "mcq",
   "difficulty": "easy",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "The point of intersection of the tangents at the ends of the latus rectum of the parabola ${y^2} = 4x$ is ...... .",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$(1, 0)$"
+   },
+   {
+    "id": "B",
+    "text": "$(1, 2)$"
+   },
+   {
+    "id": "C",
+    "text": "$(-1, 0)$"
+   },
+   {
+    "id": "D",
+    "text": "$(1, -2)$"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "For $y^{2}=4x$, $a=1$; the focus is $(1,0)$ and the ends of the latus rectum are $L(1,2)$ and $L^{'}(1,-2)$.\n\nThe tangent at $(x_{1},y_{1})$ is $yy_{1}=2(x+x_{1})$. So the tangents at $L$ and $L^{'}$ are\n\n$2y=2(x+1)\\Rightarrow y=x+1,-2y=2(x+1)\\Rightarrow y=-x-1$\n\nSolving, $x+1=-x-1$, so $x=-1$ and $y=0$. This point lies on the axis and on the directrix $x=-1$.\n\nHence, the required point is $(-1,0)$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "NLQNZrQbv5zOrcu2": {
   "id": "NLQNZrQbv5zOrcu2",
@@ -875,22 +941,26 @@
   "topic": "Projection Rule",
   "topicId": "projection-rule",
   "concept": "Projection Rule",
-  "type": "mcq",
+  "type": "integer",
   "difficulty": "medium",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "In a triangle $ABC$, $AD$ is the altitude from $A$. Given $b>c$, $\\angle C = {23^ \\circ }$ and $AD = {{abc} \\over {{b^2} - {c^2}}}$ then $\\angle B =$.................",
   "options": [],
   "correct": [],
-  "answer": null,
+  "answer": "113",
   "answerSpec": {
-   "kind": "none"
+   "kind": "exact",
+   "value": 113
   },
-  "solution": "",
+  "solution": "By the sine rule, $a=2R\\sin A$, $b=2R\\sin B$, $c=2R\\sin C$. Then\n\n$b^{2}-c^{2}=4R^{2}(\\sin2B-\\sin2C)=4R^{2}\\sin(B+C)\\sin(B-C)=4R^{2}\\sin A\\sin(B-C)$\n\nso that\n\n$\\frac{abc}{b^{2}-c^{2}}=\\frac{8R^{3}\\sin A\\sin B\\sin C}{4R^{2}\\sin A\\sin(B-C)}=\\frac{2R\\sin B\\sin C}{\\sin(B-C)}$\n\nThe altitude from $A$ is $AD=b\\sin C=2R\\sin B\\sin C$. So the given condition becomes\n\n$2R\\sin B\\sin C=\\frac{2R\\sin B\\sin C}{\\sin(B-C)}\\Rightarrow\\sin(B-C)=1$\n\nSince $b>c$, $B>C$, so $0",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "KRUEGFGmvdSZ9LIT": {
   "id": "KRUEGFGmvdSZ9LIT",
@@ -1409,20 +1479,42 @@
   "concept": "Maxima and Minima",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "The circle ${x^2} + {y^2} = 1$ cuts the $x$-axis at $P$ and $Q$. Another circle with centre at $Q$ and variable radius intersects the first circle at $R$ above the $x$-axis and the line segment $PQ$ at $S$. Find the maximum area of the triangle $QSR$. ",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{16\\sqrt{3}}{9}$ sq. units"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{4\\sqrt{3}}{9}$ sq. units"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{4\\sqrt{3}}{3}$ sq. units"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{2\\sqrt{3}}{9}$ sq. units"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "The circle $x^{2}+y^{2}=1$ meets the $x$-axis at $P(-1,0)$ and $Q(1,0)$. Let the second circle have centre $Q$ and radius $r$, $0\\frac{8}{3}$, so the maximum occurs at $r2=\\frac{8}{3}$:\n\n$Amax=\\frac{1}{4}\\cdot\\frac{8}{3}\\sqrt{4-}\\frac{8}{3}=\\frac{2}{3}\\cdot\\frac{2}{\\sqrt{}3}=\\frac{4\\sqrt{3}}{9}.$\n\nHence, the maximum area of triangle $QSR$ is $\\frac{4\\sqrt{3}}{9}$ sq. units.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "uUuNjj7qsBv3CkJa": {
   "id": "uUuNjj7qsBv3CkJa",
@@ -1608,20 +1700,42 @@
   "concept": "Area Bounded Between The Curves",
   "type": "mcq",
   "difficulty": "hard",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "In what ratio does the $x$-axis divide the area of the region \n<br>bounded by the parabolas $y = 4x - {x^2}$ and $y = {x^2} - x?$",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$121:4$"
+   },
+   {
+    "id": "B",
+    "text": "$4:121$"
+   },
+   {
+    "id": "C",
+    "text": "$125:4$"
+   },
+   {
+    "id": "D",
+    "text": "$121:125$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "$y=4x-x^{2}$ is a downward parabola cutting the $x$-axis at $x=0$ and $x=4$; $y=x^{2}-x$ is an upward parabola cutting it at $x=0$ and $x=1$. They meet where $4x-x^{2}=x^{2}-x$, i.e. $2x^{2}-5x=0$, so at $x=0$ and $x=\\frac{5}{2}$.\n\nThe region lies between $y=x^{2}-x$ (below) and $y=4x-x^{2}$ (above) for $0\\le x\\le\\frac{5}{2}$. Its total area is\n\n$A=\\int_{0}^{5/2}[(4x-x^{2})-(x^{2}-x)]dx=\\int_{0}^{5/2}(5x-2x^{2})dx=\\frac{125}{8}-\\frac{125}{12}=\\frac{125}{24}.$\n\nOn $[0,\\frac{5}{2}]$ the upper curve does not go below the $x$-axis, while the lower curve $y=x^{2}-x$ is below it for $0",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "EjJBu7AkUH61XCmH": {
   "id": "EjJBu7AkUH61XCmH",
@@ -2043,20 +2157,42 @@
   "concept": "Number of Combinations",
   "type": "mcq",
   "difficulty": "hard",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "A committee of 12 is to be formed from 9 women and 8 men. In how many ways this can be done if at least five women have to included in a committee? In how many of these committees? In how may  of these committees \n<br> (a) The women are in majority?\n<br> (b) The men are in majority?",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$6062$ committees; (a) $2702$; (b) $1008$"
+   },
+   {
+    "id": "B",
+    "text": "$6062$ committees; (a) $1008$; (b) $2702$"
+   },
+   {
+    "id": "C",
+    "text": "$6062$ committees; (a) $2702$; (b) $2352$"
+   },
+   {
+    "id": "D",
+    "text": "$6062$ committees; (a) $3360$; (b) $1008$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Let the committee have $w$ women and $12-w$ men. At least 5 women and at most 8 men give $5\\le w\\le9$.\n\nFor each $w$ the number of committees is $9Cw\\times8C12-w$:\n\n$w=5:126\\times8=1008$\n\n$w=6:84\\times28=2352$\n\n$w=7:36\\times56=2016$\n\n$w=8:9\\times70=630$\n\n$w=9:1\\times56=56$\n\nThe total number of committees is $1008+2352+2016+630+56=6062$.\n\n(a) Women are in majority when $w\\ge7$, giving $2016+630+56=2702$ committees.\n\n(b) Men are in majority when $12-w\\ge7$, that is only for $w=5$, giving $1008$ committees.\n\nHence, the answer is 6062; (a) 2702; (b) 1008.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "zHoDKd6z9gYyxtv3": {
   "id": "zHoDKd6z9gYyxtv3",

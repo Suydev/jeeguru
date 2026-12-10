@@ -585,20 +585,42 @@
   "concept": "Basic Theorems of a Circle",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "The abscissa of the two points A and B are the roots of the equation ${x^2}\\, + \\,2ax\\, - {b^2} = 0$ and their ordinates are the roots of the equation ${x^2}\\, + \\,2px\\, - {q^2} = 0$. Find the equation and the radius of the circle with AB as diameter.",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$x^{2}+y^{2}+2ax+2py-b^{2}-q^{2}=0$, radius $\\sqrt{a^{2}+p^{2}+b^{2}+q^{2}}$"
+   },
+   {
+    "id": "B",
+    "text": "$x^{2}+y^{2}+2ax+2py-b^{2}-q^{2}=0$, radius $\\sqrt{a^{2}+p^{2}-b^{2}-q^{2}}$"
+   },
+   {
+    "id": "C",
+    "text": "$x^{2}+y^{2}-2ax-2py-b^{2}-q^{2}=0$, radius $\\sqrt{a^{2}+p^{2}+b^{2}+q^{2}}$"
+   },
+   {
+    "id": "D",
+    "text": "$x^{2}+y^{2}+2ax+2py-b^{2}-q^{2}=0$, radius $a^{2}+p^{2}+b^{2}+q^{2}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Let $A=(x_{1},y_{1})$ and $B=(x_{2},y_{2})$. Then $x_{1},x_{2}$ are the roots of $x^{2}+2ax-b^{2}=0$ and $y_{1},y_{2}$ are the roots of $y^{2}+2py-q^{2}=0$, so\n\n$x_{1}+x_{2}=-2a,x_{1}x_{2}=-b^{2},y_{1}+y_{2}=-2p,y_{1}y_{2}=-q^{2}$\n\nThe circle on AB as diameter is\n\n$(x-x_{1})(x-x_{2})+(y-y_{1})(y-y_{2})=0$\n\n$\\Rightarrow x^{2}-(x_{1}+x_{2})x+x_{1}x_{2}+y^{2}-(y_{1}+y_{2})y+y_{1}y_{2}=0$\n\n$\\Rightarrow x^{2}+y^{2}+2ax+2py-b^{2}-q^{2}=0$\n\nIts centre is $(-a,-p)$ and its radius is $\\sqrt{a^{2}+p^{2}+b^{2}+q^{2}}$.\n\nHence, the required circle is $x^{2}+y^{2}+2ax+2py-b^{2}-q^{2}=0$ and its radius is $\\sqrt{a^{2}+p^{2}+b^{2}+q^{2}}$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "84ldVzGMepL3ufO3": {
   "id": "84ldVzGMepL3ufO3",
@@ -622,20 +644,42 @@
   "concept": "Tangent and Normal",
   "type": "mcq",
   "difficulty": "easy",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "The lines 3x - 4y + 4 = 0 and 6x - 8y - 7 = 0 are tangents to the same circle. The radius of this circle is ........................................",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{3}{4}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{3}{2}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{7}{2}$"
+   },
+   {
+    "id": "D",
+    "text": "$4$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Writing the second line as $3x-4y-\\frac{7}{2}=0$, the lines $3x-4y+4=0$ and $3x-4y-\\frac{7}{2}=0$ are parallel.\n\nA circle touching two parallel lines has the distance between them as its diameter. This distance is\n\n$\\mid$\n\nSo the diameter is $\\frac{3}{2}$ and the radius is $\\frac{3}{4}$.\n\nHence, the radius of the circle is $\\frac{3}{4}$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "DkgprKS4rFk4NWlN": {
   "id": "DkgprKS4rFk4NWlN",

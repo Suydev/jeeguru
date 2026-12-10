@@ -402,11 +402,30 @@
   "concept": "Inequalities",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Find the solution set of the system  $\\matrix{    {x + 2y + z = 1;}  \\cr     {2x - 3y - w = 2;}  \\cr     {x \\ge 0;\\,y \\ge 0;\\,z \\ge 0;\\,w \\ge 0.}  \\cr   }$ ",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\{ (1, 0, 0, 0) \\}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\{ (0, 0, 0, 0) \\}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\{ (1, 1, 0, 0) \\}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\{ (1, 0, 1, 0) \\}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
@@ -415,7 +434,10 @@
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "z7EHCZLasblN8tiV": {
   "id": "z7EHCZLasblN8tiV",
@@ -636,22 +658,26 @@
   "topic": "Arithmetic Progression (A.P)",
   "topicId": "arithmetic-progression-a-p",
   "concept": "Arithmetic Progression (A.P)",
-  "type": "mcq",
+  "type": "integer",
   "difficulty": "medium",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "The interior angles of a polygon are in arithmetic progression. The smallest angle is ${120^ \\circ }$, and the common difference is ${5^ \\circ }$, Find the number of sides of the polygon. ",
   "options": [],
   "correct": [],
-  "answer": null,
+  "answer": "9",
   "answerSpec": {
-   "kind": "none"
+   "kind": "exact",
+   "value": 9
   },
-  "solution": "",
+  "solution": "The sum of the interior angles of an $n$-sided polygon is $(n-2)\\times180^{\\circ}$.\n\nThe angles form an A.P. with first term $120^{\\circ}$ and common difference $5^{\\circ}$, so\n\n$\\frac{n}{2}[2(120)+(n-1)5]=180(n-2)$\n\n$5n^{2}+235n=360n-720\\Rightarrow n^{2}-25n+144=0\\Rightarrow(n-9)(n-16)=0$\n\nFor $n=16$, the 13th angle would be $120^{\\circ}+12\\times5^{\\circ}=180^{\\circ}$, which is impossible for an interior angle of a polygon, so $n=16$ is rejected.\n\nFor $n=9$, the angles run from $120^{\\circ}$ to $160^{\\circ}$, all less than $180^{\\circ}$, and their sum is $\\frac{9}{2}(120^{\\circ}+160^{\\circ})=1260^{\\circ}=7\\times180^{\\circ}$.\n\nHence, the answer is 9.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "4ZMiCTKErvSOzOpe": {
   "id": "4ZMiCTKErvSOzOpe",
@@ -675,20 +701,42 @@
   "concept": "Projection Rule",
   "type": "mcq",
   "difficulty": "easy",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "In a $\\Delta ABC,\\,\\angle A = {90^ \\circ }$ and $AD$ is an altitude. Complete the relation ${{BD} \\over {BA}} = {{AB} \\over {\\left( {....} \\right)}}$.",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$BC$"
+   },
+   {
+    "id": "B",
+    "text": "$AC$"
+   },
+   {
+    "id": "C",
+    "text": "$AB$"
+   },
+   {
+    "id": "D",
+    "text": "$BD$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Since $AD$ is the altitude, $\\angle ADB=90^{\\circ}$. In the right-angled triangle $ADB$,\n\n$\\frac{BD}{BA}=\\cos B$\n\nIn the triangle $ABC$, right-angled at $A$, the side $BC$ is the hypotenuse, so\n\n$\\cos B=\\frac{AB}{BC}$\n\nEquating the two expressions for $\\cos B$,\n\n$\\frac{BD}{BA}=\\frac{AB}{BC}$\n\nHence, the missing term is $BC$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "vel84QszlXzBw71k": {
   "id": "vel84QszlXzBw71k",
