@@ -29,6 +29,7 @@ import {
 } from '@/lib/answerPipeline'
 import type { ExchangeData } from '@/lib/exchange'
 import { statusBrief } from '@/lib/statusBrief'
+import { StatusPill } from '@/components/shell/StatusPill'
 import type { DiagramRef, Passage, PyqPick } from '@/lib/api'
 import { cn } from '@/lib/utils'
 import { prefetchSpeech, speakText, voiceEnabled, VOICE_EVENT } from '@/lib/tts'
@@ -374,10 +375,12 @@ export function ExchangeView({
   // status while it is the newest and no answer text has streamed yet —
   // whenever the pill has a brief for the current real stage, the in-flow
   // orb row below hides so the student never sees the same status twice.
+  const brief = statusBrief(
+    data.statusText,
+    data.ctx?.passages.length ?? null,
+  )
   const pillCarries =
-    Boolean(isLatest) &&
-    data.liveText.trim().length === 0 &&
-    statusBrief(data.statusText, data.ctx?.passages.length ?? null) !== null
+    Boolean(isLatest) && data.liveText.trim().length === 0 && brief !== null
   const running = data.phase === 'running'
   const hasAnswer =
     data.variants.length > 0 || (running && data.liveText.trim().length > 0)
@@ -403,7 +406,7 @@ export function ExchangeView({
         <div
           aria-hidden={!headerGone}
           className={cn(
-            'sticky top-0 z-30 -mx-4 h-10 border-b bg-background sm:-mx-6',
+            'recap-bar sticky top-0 z-30 -mx-4 h-10 border-b sm:-mx-6',
             headerGone
               ? 'border-border'
               : 'pointer-events-none border-transparent opacity-0',
@@ -427,7 +430,9 @@ export function ExchangeView({
         </div>
       )}
 
-      {running && !pillCarries ? (
+      {running && pillCarries ? (
+        <StatusPill brief={brief} inline />
+      ) : running ? (
         <div
           className="mt-3 flex h-8 items-center gap-2.5 text-meta text-ink-2"
           role="status"

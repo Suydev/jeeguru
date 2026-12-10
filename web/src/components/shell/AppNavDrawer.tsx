@@ -53,7 +53,7 @@ export default function AppNavDrawer({
             parent-child relationship the desktop sidebar uses. */}
         <div
           data-glass-host=""
-          className="sidebar-glass flex h-full flex-col pt-[env(safe-area-inset-top)]"
+          className="sidebar-glass flex h-full flex-col overflow-hidden rounded-r-[28px] pt-[env(safe-area-inset-top)]"
         >
           <GlassLayer material="tinted" tint={0.78} blur={JG_BLUR} optics={JG_OPTICS_BAR} />
           <SheetHeader className="flex h-[52px] flex-none flex-row items-center gap-2.5 px-4 py-0">

@@ -25,20 +25,33 @@ import { JG_BLUR, JG_OPTICS_PILL, JG_TINT } from '@/components/liquid-glass-jeer
  * non-interactive: pointer-events-none, so it never takes a tap meant
  * for the thread.
  */
-export function StatusPill({ brief }: { brief: string | null }) {
+export function StatusPill({
+  brief,
+  inline = false,
+}: {
+  brief: string | null
+  /** In-flow under the question (the loading state): no reserved band
+   *  at the thread's foot, so the pill never strands far from the
+   *  question it belongs to on a tall phone screen. */
+  inline?: boolean
+}) {
   const reduce = useReducedMotion() === true
   return (
     <div
       aria-live="polite"
-      className="pointer-events-none relative z-40 flex-none"
+      className={
+        inline
+          ? 'pointer-events-none relative z-40 mt-4 flex'
+          : 'pointer-events-none relative z-40 flex-none'
+      }
     >
       <AnimatePresence initial={false}>
         {brief && (
           <motion.div
             key="status-pill-band"
-            initial={{ height: 0 }}
-            animate={{ height: 48 }}
-            exit={{ height: 0 }}
+            initial={{ height: inline ? 'auto' : 0 }}
+            animate={{ height: inline ? 'auto' : 48 }}
+            exit={{ height: inline ? 'auto' : 0 }}
             transition={{
               duration: reduce ? 0.12 : 0.22,
               // Motion easing mirroring the app's --ease-out-expo token
@@ -48,7 +61,7 @@ export function StatusPill({ brief }: { brief: string | null }) {
             }}
             className="overflow-hidden"
           >
-            <div className="flex h-12 items-center justify-center">
+            <div className={inline ? 'flex items-center' : 'flex h-12 items-center justify-center'}>
               <motion.div
                 role="status"
                 data-testid="status-pill"

@@ -155,7 +155,7 @@ export default function ComposerAskMenu({
             aria-label={`Answer mode: ${current.name}. Change answer mode and sources`}
             title="Answer mode and sources"
             className={cn(
-              'h-9 gap-1.5 rounded-full px-3 text-ink-2 transition-transform duration-[120ms] [transition-timing-function:var(--ease-out-expo)] hover:text-foreground active:scale-[0.97] max-sm:h-11 motion-reduce:transition-none motion-reduce:active:scale-100',
+              'h-9 gap-1.5 rounded-full px-3 text-ink-2 transition-transform duration-[120ms] [transition-timing-function:var(--ease-out-expo)] hover:text-foreground active:scale-[0.97] max-sm:h-11 max-sm:px-2 motion-reduce:transition-none motion-reduce:active:scale-100',
               open && 'text-foreground',
             )}
             data-testid="composer-ask-menu"
@@ -163,7 +163,7 @@ export default function ComposerAskMenu({
         }
       >
         <MoreHorizontal className="size-4" aria-hidden />
-        <span className="text-ui font-medium">{current.short}</span>
+        <span className="text-ui font-medium max-[340px]:hidden">{current.short}</span>
       </DropdownMenuTrigger>
       <DropdownMenuContent
         align="start"

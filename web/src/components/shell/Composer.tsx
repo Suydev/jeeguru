@@ -81,13 +81,13 @@ function AskMenuFallback({ mode }: { mode: Mode }) {
       size="sm"
       aria-label={`Answer mode: ${MODE_SHORT[mode]}. Change answer mode and sources`}
       className={cn(
-        'h-9 gap-1.5 rounded-full px-3 text-ink-2 max-sm:h-11',
+        'h-9 gap-1.5 rounded-full px-3 text-ink-2 max-sm:h-11 max-sm:px-2',
         pressText,
       )}
       data-testid="composer-ask-menu"
     >
       <MoreHorizontal className="size-4" aria-hidden />
-      <span className="text-ui font-medium">{MODE_SHORT[mode]}</span>
+      <span className="text-ui font-medium max-[340px]:hidden">{MODE_SHORT[mode]}</span>
     </Button>
   )
 }
@@ -250,13 +250,13 @@ export function Composer({
             if (canSend) onSend()
           }
         }}
-        placeholder="Ask a Physics, Chemistry or Maths question…"
+        placeholder="Ask Physics, Chemistry or Maths…"
         rows={1}
         aria-label="Ask a question"
-        className="max-h-40 min-h-[46px] resize-none border-0 bg-transparent px-5 pt-4 text-body shadow-none focus-visible:ring-0 md:text-ui"
+        className="max-h-40 min-h-[46px] resize-none border-0 bg-transparent px-5 pt-4 text-body shadow-none focus-visible:ring-0 max-sm:px-4 max-sm:text-[15px] md:text-ui"
       />
 
-      <div className="flex items-center gap-2 px-3 pt-1 pb-2.5">
+      <div className="flex items-center gap-1 px-2 pt-1 pb-2.5 sm:gap-2 sm:px-3">
         <input
           ref={fileInputRef}
           type="file"
@@ -306,7 +306,7 @@ export function Composer({
             variant="ghost"
             aria-label="Find figures for this question"
             title="Find figures for this question"
-            className={cn('rounded-full text-ink-2 max-sm:size-11', pressIcon)}
+            className={cn('rounded-full text-ink-2 max-sm:size-11 max-[400px]:hidden', pressIcon)}
             data-testid="composer-figures"
           >
             <ImageIcon />
@@ -345,7 +345,8 @@ export function Composer({
               aria-label="Teach me step by step"
             >
               <span className="max-sm:hidden">Teach me step by step</span>
-              <span className="sm:hidden">Teach me</span>
+              <span className="sm:hidden max-[340px]:hidden">Teach me</span>
+              <span className="min-[341px]:hidden">Teach</span>
             </Button>
             {/* The one tinted element on the bar — Apple's "tint on the
                 primary action only". Round, finger-shaped, 44px on touch. */}

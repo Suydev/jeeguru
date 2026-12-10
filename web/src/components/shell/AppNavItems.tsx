@@ -228,7 +228,7 @@ export function AppNavItems({
 
   const rowClass = (opts: { isActive: boolean; accent?: boolean }) =>
     cn(
-      'group relative flex min-h-11 w-full items-center gap-2.5 rounded-[16px] px-3 text-left text-ui outline-none transition-[background-color,color,transform,box-shadow] duration-state ease-out focus-visible:ring-2 focus-visible:ring-highlight focus-visible:ring-offset-2 focus-visible:ring-offset-panel active:scale-[0.985] motion-reduce:transition-none motion-reduce:active:scale-100',
+      'group relative flex min-h-11 w-full items-center gap-2.5 [@media(max-height:700px)]:min-h-10 rounded-[16px] px-3 text-left text-ui outline-none transition-[background-color,color,transform,box-shadow] duration-state ease-out focus-visible:ring-2 focus-visible:ring-highlight focus-visible:ring-offset-2 focus-visible:ring-offset-panel active:scale-[0.985] motion-reduce:transition-none motion-reduce:active:scale-100',
       opts.isActive
         ? 'bg-highlight/10 font-medium text-foreground'
         : opts.accent
@@ -265,7 +265,7 @@ export function AppNavItems({
         {isActive ? (
           <span
             aria-hidden="true"
-            className="absolute left-0 top-1/2 h-5 w-0.5 -translate-y-1/2 rounded-r-full bg-highlight"
+            className="absolute left-1 top-1/2 h-5 w-0.5 -translate-y-1/2 rounded-r-full bg-highlight"
           />
         ) : null}
         <Icon className={iconClass} />
@@ -306,7 +306,7 @@ export function AppNavItems({
           {isOpen ? (
             <span
               aria-hidden="true"
-              className="absolute left-0 top-1/2 h-5 w-0.5 -translate-y-1/2 rounded-r-full bg-highlight"
+              className="absolute left-1 top-1/2 h-5 w-0.5 -translate-y-1/2 rounded-r-full bg-highlight"
             />
           ) : null}
           <span className="min-w-0 flex-1 truncate">{chat.title}</span>
@@ -390,17 +390,17 @@ export function AppNavItems({
     <>
       <nav
         aria-label="App"
-        className="flex min-h-0 flex-1 flex-col"
+        className="sidebar-chats-scroll flex min-h-0 flex-1 flex-col overflow-y-auto"
       >
         {/* Zone 1 — DESTINATIONS. Fixed; never scrolls. The two groups
             separate by space alone (the curve pass removed every
             hairline from the sidebar). Zone padding is 12px so the
             rows' 16px radius is concentric with the panel's 28px. */}
-        <div className="flex flex-none flex-col p-3">
+        <div className="flex flex-none flex-col p-3 pb-1">
           <div className="flex flex-col gap-0.5">
             {primaryRows.map(renderRow)}
           </div>
-          <div className="flex flex-col gap-0.5 pt-3">
+          <div className="flex flex-col gap-0.5 pt-2">
             {studyRows.map(renderRow)}
           </div>
         </div>
@@ -409,7 +409,7 @@ export function AppNavItems({
             the scrollbar never displaces row content. */}
         <div
           data-testid="sidebar-chats"
-          className="sidebar-chats-scroll flex min-h-0 flex-1 flex-col overflow-y-auto px-3 py-2"
+          className="flex min-h-16 flex-1 flex-col px-3 py-2"
         >
           {renderChatsRegion()}
         </div>
@@ -418,7 +418,7 @@ export function AppNavItems({
       {/* Zone 3 — FOOTER. Fixed. Settings row + three-mode theme control.
           Values (dark/light/scenery), labels (Dark/Light/Premium), one-tap
           wiring and next-themes integration are byte-identical to send 2. */}
-      <div className="flex flex-none flex-col gap-2 p-3">
+      <div className="flex flex-none flex-col gap-2 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
         {renderRow({
           key: 'settings',
           label: 'Settings',
@@ -437,6 +437,7 @@ export function AppNavItems({
           }}
         >
           <SegmentedControl
+            className="jg-seg-full w-full"
             aria-label="Appearance theme"
             options={THEME_MODES}
             value={selectedTheme}

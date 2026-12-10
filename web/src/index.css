@@ -230,6 +230,16 @@ html.scenery {
   .scenery body::before {
     background-image: var(--wallpaper-portrait, url("/sakura-portrait.webp"));
   }
+  /* On a phone the answer column covers nearly the whole screen, so
+     the busy photo sits directly behind serif text. A stronger veil
+     keeps the wallpaper present at the edges and behind the glass
+     while the reading surface stays calm. */
+  .scenery body::after {
+    background: linear-gradient(
+      rgba(252, 244, 240, 0.9),
+      rgba(250, 238, 240, 0.92)
+    );
+  }
 }
 
 /* The PYQ drill is a focused work surface: it keeps the plain solid
@@ -1373,6 +1383,29 @@ html.lg-refract .glass-shape-bar {
   min-height: 44px;
 }
 
+/* Full-width segmented (the nav theme bar): the kit control sizes to
+   its labels, which overflowed the phone drawer and clipped
+   "Premium" at the edge. This variant stretches to its container
+   and lets the segments share the width equally. */
+.jg-seg-full [role="radiogroup"] {
+  display: flex;
+  width: 100%;
+}
+/* Sticky question recap bar: fully opaque in every theme. It used
+   the canvas colour, which is translucent in Premium, so the answer
+   text showed through and mixed with the question title. */
+.recap-bar {
+  background-color: var(--bg-1);
+}
+.scenery .recap-bar {
+  background-color: #fdf8f3;
+}
+.jg-seg-full [role="radio"] {
+  flex: 1 1 0;
+  min-width: 0;
+  padding-inline: 0.5rem;
+}
+
 /* === Apple rebuild OS-1: kit menu rows at jeerag's tap floor ===
    The kit's menu rows are a fixed 40px tall; jeerag's floor is 44px,
    and two-line rows (the composer menu's mode rows) must grow with
@@ -1522,6 +1555,13 @@ html.lg-refract .glass-shape-bar {
    colour if the engine is unavailable. Dark and Light need no such
    rule: their scenes already match their text. */
 .scenery .sidebar-glass {
+  background-color: var(--bg-1);
+}
+/* Light gets the same backing: without it the engine's corner
+   refraction at the drawer's rounded top-right sampled outside the
+   scene and painted a dark triangular wedge behind the close
+   button. The theme's own panel colour keeps the tint light. */
+.light .sidebar-glass {
   background-color: var(--bg-1);
 }
 
