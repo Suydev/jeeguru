@@ -1,4 +1,5 @@
 import type { InteractiveSolutionWalkData, BoardLine, SolutionStep } from '@/components/solution/types'
+import { renderWalkFigures } from './figureToQis.ts'
 
 export const QIS_PLAYER_VERSION = '047a2d8ff504'
 export const JEERAG_QIS_LESSON_KEY = 'jeeragwalk00000000000001'
@@ -437,8 +438,19 @@ function makeLesson(walk: InteractiveSolutionWalkData, lang: 'en' | 'hi', clips:
       speak: [],
     },
     audio,
-    sidecar: { points, lines: {}, sides },
+    sidecar: { points, lines: {}, sides, ...figureSidecar(walk) },
   }
+}
+
+/** The walk's figures, rendered into the sidecar's diagrams + draws
+ *  (the player's own board-drawing contract) by the shared figure kit
+ *  (lib/figures) through its QIS adapter. A walk without figures —
+ *  or whose figures all fail their checks — contributes nothing:
+ *  its sidecar is exactly what it was before figures existed. */
+function figureSidecar(walk: InteractiveSolutionWalkData) {
+  const { diagrams, draws } = renderWalkFigures(walk)
+  if (!diagrams.length) return {}
+  return { diagrams, draws }
 }
 
 /** Every spoken line of the walk in one language, in play order — the

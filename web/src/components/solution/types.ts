@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import type { FigureSpec } from '@/lib/figures/spec'
 
 export type SolutionLanguage = 'en' | 'hi'
 export type BoardLineRole =
@@ -58,12 +59,28 @@ export interface StuckDetour {
   bodyHi?: string
 }
 
+/** A figure a section asks the board to draw: the shared figure
+ *  spec (lib/figures — the model writes the spec, checked code in
+ *  the browser draws it) plus the walk's own scheduling fields.
+ *  `line` names the line of the owning section the figure starts
+ *  drawing on (absent: the section's first line); `show` limits
+ *  which of the drawing's groups appear at this point, so a later
+ *  step can add the image and rays to a bench the reading set up;
+ *  `new` starts a fresh picture instead of adding to the current
+ *  one. */
+export type WalkFigureSpec = FigureSpec & {
+  line?: string
+  show?: string[]
+  new?: boolean
+}
+
 export interface SolutionStep {
   id: string
   title?: string
   titleHi?: string
   lines: BoardLine[]
   diagram?: SolutionDiagram
+  figure?: WalkFigureSpec
   stuck?: StuckDetour
   gate?: SolutionGate
 }
@@ -112,6 +129,7 @@ export interface WalkReading {
    *  the given data extracted, the find target, a diagram note. */
   lines: BoardLine[]
   diagram?: SolutionDiagram
+  figure?: WalkFigureSpec
 }
 
 export interface WalkIncomplete {

@@ -20,9 +20,10 @@ _cache=collections.OrderedDict()
 _lock=threading.Lock()
 _CITE_RE=re.compile(r'[(]([^()]+[.]pdf)[ ]*,[ ]*p[.][ ]*([0-9]{1,4})[)]',re.I)
 
-_WALK_SHAPE='''Each step: {id,title,titleHi?,lines,diagram?,stuck?,gate?}. Each line: {id,role,text?,textHi?,tex?,narration?,narrationHi?,referBackLineId?}; role is exactly one of given, find, derivation, correct, wrong, key-point. tex is raw TeX without dollar signs or citations; narration is what the teacher says while that line is written.
+_WALK_SHAPE='''Each step: {id,title,titleHi?,lines,diagram?,figure?,stuck?,gate?}. Each line: {id,role,text?,textHi?,tex?,narration?,narrationHi?,referBackLineId?}; role is exactly one of given, find, derivation, correct, wrong, key-point. tex is raw TeX without dollar signs or citations; narration is what the teacher says while that line is written.
 The board is continuous: each step appends only its new lines. Cite notes ONLY as a (file.pdf, p.N) marker at the very end of a line's narration, using only the supplied excerpts — never inside text or tex (rule 6 of the TEACHING MANUAL below).
 diagram may name only a file and page from DIAGRAMS AVAILABLE; omit it rather than guess.
+figure is a FIGURE SPEC (FIGURE RULES in the TEACHING MANUAL below): one small object naming a kind of figure plus the few numbers or names that kind needs — a SMILES string, a circuit parts list, a focal length. You never draw and never give pixel coordinates: checked code on the board computes the drawing (image positions, ray paths, force directions) from your numbers, and a spec that fails its check is dropped whole — the walk continues in words. The reading section may carry a figure too: it draws the question's own apparatus while the question is read.
 stuck is {lineId,title,titleHi?,body,bodyHi?}: a detour named for that step, tied to a real line in it, with a shorter simpler explanation from the same evidence.
 gate (at most one per step) is either {id,type:"your-turn",prompt,promptHi?,options,optionsHi?,correctIndex,hint?,hintHi?,wrongExplanation?,wrongExplanationHi?,correctExplanation?,correctExplanationHi?} with 2 to 5 full-row options and a valid 0-based correctIndex (hint is spoken only, never reveal the answer in it), or {id,type:"check-in",prompt,promptHi?} which collects feedback and must not reteach.
 HARD REQUIREMENT — choice questions: the walk MUST contain your-turn gates: at least one inside the first three steps, and at least one per three steps overall, never fewer than two in the whole walk. Check-in gates do not count toward this. A walk that breaks this is rejected and regenerated.
@@ -84,15 +85,42 @@ The Hinglish (*Hi) fields follow the same rules in Roman-script Hinglish: board 
 
 WORKED EXAMPLE — a complete walk that obeys every rule above. Copy its shape.
 Question it teaches: "A block of mass 2 kg rests on a rough horizontal surface. A horizontal force of 10 N is applied to the block. The coefficient of static friction is 0.4 and the coefficient of kinetic friction is 0.3. Take g = 10 m/s². The acceleration of the block is: A) 0 m/s² B) 2 m/s² C) 5 m/s² D) 1 m/s²"
-{"totalSteps": 3, "opening": {"intro": "This one looks like a straight friction calculation, but the real trick is checking first whether the block moves at all."}, "reading": {"lines": [{"id": "r1", "role": "given", "text": "mass m:", "tex": "m = 2\\\\ \\\\mathrm{kg}", "narration": "A block of mass two kilograms rests on a rough horizontal surface."}, {"id": "r2", "role": "given", "text": "applied force F:", "tex": "F = 10\\\\ \\\\mathrm{N}", "narration": "A horizontal force of ten newtons is applied to the block."}, {"id": "r3", "role": "given", "text": "static coefficient μₛ:", "tex": "\\\\mu_s = 0.4", "narration": "The coefficient of static friction is zero point four."}, {"id": "r4", "role": "given", "text": "kinetic coefficient μₖ:", "tex": "\\\\mu_k = 0.3", "narration": "The coefficient of kinetic friction is zero point three."}, {"id": "r5", "role": "given", "text": "g:", "tex": "g = 10\\\\ \\\\mathrm{m/s^2}", "narration": "And g is ten metres per second squared."}, {"id": "r6", "role": "find", "text": "find: acceleration a", "tex": "a = ?", "narration": "We have to find the acceleration of the block."}]}, "steps": [{"id": "s1", "title": "The friction ceiling: will it move?", "lines": [{"id": "s1l1", "role": "derivation", "text": "normal N:", "tex": "N = mg = 2 \\\\times 10 = 20\\\\ \\\\mathrm{N}", "narration": "Vertically nothing moves, so the normal reaction balances the weight: N equals m g, two times ten, twenty newtons. (11 FRICTION NOTES T25J1-min.pdf, p.4)"}, {"id": "s1l2", "role": "derivation", "text": "max static friction:", "tex": "f_{s,\\\\max} = \\\\mu_s N = 0.4 \\\\times 20 = 8\\\\ \\\\mathrm{N}", "narration": "Static friction can hold up to mu s times N — zero point four times twenty, eight newtons. That is the ceiling: below it, the block does not move at all."}], "gate": {"id": "s1g", "type": "your-turn", "prompt": "F = 10 N against a ceiling of 8 N — the block…?", "options": ["stays at rest", "starts moving"], "correctIndex": 1, "hint": "Compare the push with the ceiling — that comparison alone decides it.", "wrongExplanation": "Rest would need static friction to match the full ten newtons, but look back at the ceiling line — static friction stops at eight.", "correctExplanation": "Right — ten newtons beats the eight-newton ceiling, so the block breaks free and starts moving."}}, {"id": "s2", "title": "Moving means kinetic friction", "lines": [{"id": "s2l1", "role": "derivation", "text": "kinetic friction:", "tex": "f_k = \\\\mu_k N = 0.3 \\\\times 20 = 6\\\\ \\\\mathrm{N}", "narration": "Once it moves, static friction is gone; kinetic friction takes over at mu k times N — zero point three times twenty, six newtons, opposing the motion."}, {"id": "s2l2", "role": "derivation", "text": "net force:", "tex": "F_{net} = 10 - 6 = 4\\\\ \\\\mathrm{N}", "narration": "So the net force is ten minus six — four newtons in the direction of the push."}], "stuck": {"lineId": "s2l1", "title": "Why does friction drop once it moves?", "body": "Think of the two surfaces as tiny interlocking teeth. At rest the teeth settle into each other and grip hard, so static friction can rise all the way to its ceiling. Once the block slides, the teeth keep breaking contact and never fully settle, so the grip stays weaker. That is why the kinetic friction here is six newtons, below the static ceiling of eight."}, "gate": {"id": "s2g", "type": "your-turn", "prompt": "a = F_net / m = ?", "options": ["5 m/s²", "2 m/s²", "1 m/s²"], "correctIndex": 1, "hint": "Use the net force from the line above, not the full push.", "wrongExplanation": "That pick uses the wrong force. Look back at the net-force line — only the net force, after friction has taken its share, accelerates the block.", "correctExplanation": "Exactly — four newtons over two kilograms gives two metres per second squared."}}, {"id": "s3", "title": "Land the answer", "lines": [{"id": "s3l1", "role": "correct", "text": "∴ a = 2 m/s² → option B", "tex": "a = \\\\frac{4}{2} = 2\\\\ \\\\mathrm{m/s^2}", "narration": "Look back at the net-force line — its four newtons over the two-kilogram mass give the acceleration: two metres per second squared, which is option B.", "referBackLineId": "s2l2"}, {"id": "s3l2", "role": "key-point", "text": "∴ check the μₛN ceiling first", "narration": "The transferable test: before any friction calculation, compare the push with the static ceiling — it decides whether anything moves at all."}, {"id": "s3l3", "role": "key-point", "text": "∴ moving → μₖ, never μₛ", "narration": "And the trap: once the block moves, only the kinetic coefficient is allowed in the friction force."}]}], "keyPoints": ["Check the μₛN ceiling before calculating", "Moving means kinetic friction"], "insight": "The ceiling test decides the whole question before any arithmetic.", "notes": {"answer": "2 m/s²", "method": "Compare F with the static ceiling μₛN to test motion, then use μₖN for the moving friction and divide the net force by m.", "keyFormula": "f_{s,\\\\max} = \\\\mu_s N", "keyPoints": ["Check the μₛN ceiling first", "Moving → μₖ, never μₛ"]}, "ending": {"confidencePrompt": "How sure are you now that you would check the ceiling first?"}}
+{"totalSteps": 3, "opening": {"intro": "This one looks like a straight friction calculation, but the real trick is checking first whether the block moves at all."}, "reading": {"lines": [{"id": "r1", "role": "given", "text": "mass m:", "tex": "m = 2\\\\ \\\\mathrm{kg}", "narration": "A block of mass two kilograms rests on a rough horizontal surface."}, {"id": "r2", "role": "given", "text": "applied force F:", "tex": "F = 10\\\\ \\\\mathrm{N}", "narration": "A horizontal force of ten newtons is applied to the block."}, {"id": "r3", "role": "given", "text": "static coefficient μₛ:", "tex": "\\\\mu_s = 0.4", "narration": "The coefficient of static friction is zero point four."}, {"id": "r4", "role": "given", "text": "kinetic coefficient μₖ:", "tex": "\\\\mu_k = 0.3", "narration": "The coefficient of kinetic friction is zero point three."}, {"id": "r5", "role": "given", "text": "g:", "tex": "g = 10\\\\ \\\\mathrm{m/s^2}", "narration": "And g is ten metres per second squared."}, {"id": "r6", "role": "find", "text": "find: acceleration a", "tex": "a = ?", "narration": "We have to find the acceleration of the block."}]}, "steps": [{"id": "s1", "title": "The friction ceiling: will it move?", "lines": [{"id": "s1l1", "role": "derivation", "text": "normal N:", "tex": "N = mg = 2 \\\\times 10 = 20\\\\ \\\\mathrm{N}", "narration": "Vertically nothing moves, so the normal reaction balances the weight: N equals m g, two times ten, twenty newtons. (11 FRICTION NOTES T25J1-min.pdf, p.4)"}, {"id": "s1l2", "role": "derivation", "text": "max static friction:", "tex": "f_{s,\\\\max} = \\\\mu_s N = 0.4 \\\\times 20 = 8\\\\ \\\\mathrm{N}", "narration": "Static friction can hold up to mu s times N — zero point four times twenty, eight newtons. That is the ceiling: below it, the block does not move at all."}], "gate": {"id": "s1g", "type": "your-turn", "prompt": "F = 10 N against a ceiling of 8 N — the block…?", "options": ["stays at rest", "starts moving"], "correctIndex": 1, "hint": "Compare the push with the ceiling — that comparison alone decides it.", "wrongExplanation": "Rest would need static friction to match the full ten newtons, but look back at the ceiling line — static friction stops at eight.", "correctExplanation": "Right — ten newtons beats the eight-newton ceiling, so the block breaks free and starts moving."}}, {"id": "s2", "title": "Moving means kinetic friction", "lines": [{"id": "s2l1", "role": "derivation", "text": "kinetic friction:", "tex": "f_k = \\\\mu_k N = 0.3 \\\\times 20 = 6\\\\ \\\\mathrm{N}", "narration": "Once it moves, static friction is gone; kinetic friction takes over at mu k times N — zero point three times twenty, six newtons, opposing the motion."}, {"id": "s2l2", "role": "derivation", "text": "net force:", "tex": "F_{net} = 10 - 6 = 4\\\\ \\\\mathrm{N}", "narration": "So the net force is ten minus six — four newtons in the direction of the push."}], "stuck": {"lineId": "s2l1", "title": "Why does friction drop once it moves?", "body": "Think of the two surfaces as tiny interlocking teeth. At rest the teeth settle into each other and grip hard, so static friction can rise all the way to its ceiling. Once the block slides, the teeth keep breaking contact and never fully settle, so the grip stays weaker. That is why the kinetic friction here is six newtons, below the static ceiling of eight."}, "gate": {"id": "s2g", "type": "your-turn", "prompt": "a = F_net / m = ?", "options": ["5 m/s²", "2 m/s²", "1 m/s²"], "correctIndex": 1, "hint": "Use the net force from the line above, not the full push.", "wrongExplanation": "That pick uses the wrong force. Look back at the net-force line — only the net force, after friction has taken its share, accelerates the block.", "correctExplanation": "Exactly — four newtons over two kilograms gives two metres per second squared."}}, {"id": "s3", "title": "Land the answer", "lines": [{"id": "s3l1", "role": "correct", "text": "∴ a = 2 m/s² → option B", "tex": "a = \\\\frac{4}{2} = 2\\\\ \\\\mathrm{m/s^2}", "narration": "Look back at the net-force line — its four newtons over the two-kilogram mass give the acceleration: two metres per second squared, which is option B.", "referBackLineId": "s2l2"}, {"id": "s3l2", "role": "key-point", "text": "∴ check the μₛN ceiling first", "narration": "The transferable test: before any friction calculation, compare the push with the static ceiling — it decides whether anything moves at all."}, {"id": "s3l3", "role": "key-point", "text": "∴ moving → μₖ, never μₛ", "narration": "And the trap: once the block moves, only the kinetic coefficient is allowed in the friction force."}]}], "keyPoints": ["Check the μₛN ceiling before calculating", "Moving means kinetic friction"], "insight": "The ceiling test decides the whole question before any arithmetic.", "notes": {"answer": "2 m/s²", "method": "Compare F with the static ceiling μₛN to test motion, then use μₖN for the moving friction and divide the net force by m.", "keyFormula": "f_{s,\\\\max} = \\\\mu_s N", "keyPoints": ["Check the μₛN ceiling first", "Moving → μₖ, never μₛ"]}, "ending": {"confidencePrompt": "How sure are you now that you would check the ceiling first?"}}}
+
+FIGURE RULES (figure — a spec the board's checked code draws for you)
+FG1. A step (or the reading section) MAY carry ONE figure spec: an object with "kind" plus that kind's fields, listed in FG3 — nothing else exists. You write the spec; code in the student's browser validates it and computes the drawing. You MUST NEVER give pixel coordinates, path data, or freehand drawing instructions. A spec that fails its check (an impossible molecule, a circuit whose wires do not join up, a number out of range) is dropped whole and silently — the walk continues in words, so a figure must never carry information the narration does not also carry.
+FG2. A figure MAY carry "line": "<lineId>" (the line it starts drawing with; without it, the section's first line) and "show": [group names] — which parts of the drawing appear at this point. The narration of the lines a figure draws with MUST say what is being drawn ("so I draw the loop: the cell, the resistor and the ammeter joined in one ring") — the student hears the drawing happen.
+FG3. The kinds (only these exist) and their fields:
+ chem-structure {smiles, heavyAtoms?, rings?, stereoCentres?} — any molecule: write ONE SMILES string (isomeric SMILES with @ and / \ when the question's stereochemistry matters). The chemistry engine checks valence, rings and stereo before anything is drawn; heavyAtoms/rings/stereoCentres are your own claims about the molecule — if you state them, they are verified, and a wrong claim drops the figure.
+ chem-reaction {reaction} — a reaction scheme as reaction SMILES "reactants>>products" (reagents over the arrow are not expressible; name them in the narration).
+ lens {f, objectDistance, objectHeight?} — a convex lens bench. Give the focal length and object distance in the same units as the question; the code computes the image position and draws the standard rays to it. Groups: setup, object, image, rays.
+ mirror {f, objectDistance, objectHeight?, convex?} — a concave mirror (convex:true for convex). Same computed-image rule. Groups: setup, object, image, rays.
+ silvered-lens {f, objectDistance, objectHeight?} — a silvered plano-convex lens of focal length f: the code halves it to the effective mirror focal length and draws by mirror rules. Groups: setup, object, image, rays.
+ incline {angle, blockLabel?, hangingMass?, friction?, forces?} — a block on a slope of the given angle in degrees. forces names the free-body arrows to draw: weight, normal, component (the mg sin θ pull along the slope), tension, friction — directions are computed from the angle, never chosen by you. hangingMass:true adds the pulley at the slope's top and the hanging mass. Groups: slope, block, rope, forces.
+ circuit {elements:[{kind, a:[x,y], b:[x,y], label?}, ...]} — circuit parts on a small grid: kind is battery, cell, resistor, rheostat, capacitor, inductor, ammeter, voltmeter, galvanometer, switch, diode, bulb, wire or ground; a and b are the two grid points the part joins (small whole numbers, like [0,0] to [3,0]). EVERY end must meet another part's end — a loose end or a separate second network drops the whole figure, so trace the loop with your finger before writing it.
+ fischer {top, bottom, centres:[{left, right}, ...]} — a Fischer projection: the chain's top and bottom groups and, per centre, the left and right groups in order.
+ newman {front:[{label, angle} x3], back:[{label, angle} x3]} — a Newman projection: exactly three groups per carbon, angle in degrees (0 = right, growing counter-clockwise).
+ plot {expression, xMin, xMax, yMin?, yMax?, breaks?, asymptotes?, xlabel?, ylabel?, points?, conic?} — a graph. expression is maths in x with + - * / ^ brackets and abs, floor, frac, sqrt, sin, cos, tan, exp, log, min, max (for example "abs(x-2)" or "(x+1)/(x-1)"); declare every asymptote and break so the curve is never joined across it. conic {type:"ellipse"|"circle"|"parabola"|"hyperbola", a, b?} draws a conic from its parameters instead. Groups: axes, curve, marks.
+FG4. The reading section's figure draws the question's own apparatus while the question is read (the loop, the lens bench, the slope) — usually with "show" naming only the setup groups. A later step's figure with the same kind and numbers ADDS the groups it names in "show" to the same picture (the step that locates the image shows image and rays; the step that resolves forces shows forces). A figure with "new": true starts a fresh picture. A step that resolves forces on a slope MUST carry the incline figure showing its forces group.
+FG5. Draw only what the question needs, at the step where it is used. If a detail fits no kind, leave it out and carry it in words — a missing detail is a small loss; a wrong drawing is a defect. At most one figure per section.
+
+WORKED FIGURE FRAGMENTS — copy their shape.
+(a) A circuit in the reading section: the loop is traced on a grid, every end joined.
+reading: {"lines": [{"id": "r3", "role": "given", "text": "one series loop", "narration": "Battery, both resistances and the ammeter all sit in a single ring, so I draw the loop — the same current passes through every part of it."}], "figure": {"kind": "circuit", "line": "r3", "elements": [{"kind": "battery", "a": [0, 2], "b": [2, 2], "label": "E"}, {"kind": "resistor", "a": [2, 2], "b": [4, 2], "label": "r"}, {"kind": "resistor", "a": [4, 2], "b": [4, 0], "label": "R"}, {"kind": "ammeter", "a": [4, 0], "b": [2, 0]}, {"kind": "wire", "a": [2, 0], "b": [0, 0]}, {"kind": "wire", "a": [0, 0], "b": [0, 2]}]}}
+(b) A ray diagram: the reading sets the bench up; the step that locates the image adds image and rays to the same picture.
+reading: {"lines": [{"id": "r1", "role": "given", "text": "convex lens:", "tex": "f = +15\\ \\mathrm{cm}", "narration": "A convex lens of focal length fifteen centimetres — I draw the lens with its axis and focal points, and the object standing thirty centimetres to its left."}], "figure": {"kind": "lens", "f": 15, "objectDistance": 30, "objectHeight": 3, "show": ["setup", "object"]}}
+step: {"id": "s1", "title": "Two rays fix the image", "lines": [{"id": "s1l1", "role": "derivation", "text": "parallel ray → through F", "narration": "The parallel ray bends through the far focal point, and the central ray goes straight — the board draws both to the image the formula places at thirty centimetres."}, {"id": "s1l2", "role": "derivation", "text": "image at 2F, inverted", "narration": "Where they meet, the image stands: at two F on the other side, inverted and the same size."}], "figure": {"kind": "lens", "f": 15, "objectDistance": 30, "objectHeight": 3, "show": ["image", "rays"], "line": "s1l1"}}
+(c) An incline free-body picture: the reading draws slope and block; the resolving step adds the forces.
+reading: {"lines": [{"id": "r2", "role": "given", "text": "slope angle:", "tex": "\\theta = 30^\\circ", "narration": "The plane makes thirty degrees with the horizontal, and I have drawn the block sitting on the slope."}], "figure": {"kind": "incline", "angle": 30, "blockLabel": "2 kg", "show": ["slope", "block"]}}
+step: {"id": "s1", "title": "Split the weight on the picture", "lines": [{"id": "s1l1", "role": "derivation", "text": "weight down, normal out of the slope", "narration": "On the picture the board now draws the weight straight down, the normal reaction straight out of the slope, and the part of the weight that pulls the block along the surface."}], "figure": {"kind": "incline", "angle": 30, "forces": ["weight", "normal", "component"], "show": ["forces"], "line": "s1l1"}}
 '''
 
 WALK_SYSTEM_PROMPT='''Build a live JEE Interactive Solution from only the supplied answer and notes. Return one JSON object, no prose or fences.
-Top level: totalSteps, opening {intro,introHi?}, reading {lines,diagram?}, steps, keyPoints, keyPointsHi?, insight, insightHi?, notes {answer,method,keyFormula,keyPoints}, ending {confidencePrompt,nextQuestion?}, alternateSolutions?.
+Top level: totalSteps, opening {intro,introHi?}, reading {lines,diagram?,figure?}, steps, keyPoints, keyPointsHi?, insight, insightHi?, notes {answer,method,keyFormula,keyPoints}, ending {confidencePrompt,nextQuestion?}, alternateSolutions?.
 ''' + _WALK_SHAPE
 
 WALK_CHUNK1_PROMPT='''Build PART 1 of a live JEE Interactive Solution from only the supplied answer and notes. Return one JSON object, no prose or fences.
-Top level: opening {intro,introHi?}, reading {lines,diagram?}, steps, plan.
+Top level: opening {intro,introHi?}, reading {lines,diagram?,figure?}, steps, plan.
 steps holds ONLY the first 2 steps of the walk (3 at most), complete with their gates and detours; plan is the list of the remaining step titles, in order, so part 2 can continue exactly where this part stops.
 ''' + _WALK_SHAPE
 
@@ -311,6 +339,227 @@ def _clean_stuck(raw,ids):
         if val: out[field]=val
     return out
 
+# --- figures: the shared figure spec (web/src/lib/figures) --------
+# The model writes a small spec (a SMILES string, a circuit parts
+# list, a few numbers); checked code in the student's browser draws
+# it. This cleaner is the server-side mirror of the browser parser:
+# an unknown kind, a bad field or an unjoined circuit drops the whole
+# figure — a figure can vanish, never break the walk.
+FIGURE_KINDS={'chem-structure','chem-reaction','mechanism','lens','mirror','silvered-lens','incline','circuit','fischer','newman','plot'}
+FIGURE_CIRCUIT_PARTS={'battery','cell','resistor','rheostat','capacitor','inductor','ammeter','voltmeter','galvanometer','switch','diode','bulb','wire','ground'}
+FIGURE_FORCES={'weight','normal','component','tension','friction'}
+FIGURE_GROUPS={
+ 'lens':{'setup','object','image','rays'},'mirror':{'setup','object','image','rays'},
+ 'silvered-lens':{'setup','object','image','rays'},
+ 'incline':{'slope','block','rope','forces'},'plot':{'axes','curve','marks'},
+ 'fischer':{'fischer'},'newman':{'newman'},
+}
+_SMILES_OK=re.compile(r'^[A-Za-z0-9\[\]()\\/=#+@\-\.%%:]+$')
+_FIG_TEXT_BAD=re.compile(r'[<>{}$\\]')
+
+def _fig_label(v,limit=40):
+    val=_s(v)
+    if not val or len(val)>limit or _FIG_TEXT_BAD.search(val) or _CITE_RE.search(val): return None
+    return val
+
+def _fig_num(v,lo,hi):
+    if isinstance(v,bool) or not isinstance(v,(int,float)): return None
+    if v<lo or v>hi: return None
+    return v
+
+def _fig_point(v):
+    if not isinstance(v,(list,tuple)) or len(v)!=2: return None
+    x=_fig_num(v[0],-40,40); y=_fig_num(v[1],-40,40)
+    if x is None or y is None: return None
+    return [x,y]
+
+def _circuit_connected(elements):
+    """The browser's connectivity gate, mirrored: every node degree
+    >= 2 (an earth terminal excepted) and one connected network."""
+    deg={}; adj={}
+    def key(p): return f"{p[0]},{p[1]}"
+    def link(p,q):
+        deg[key(p)]=deg.get(key(p),0)+1
+        adj.setdefault(key(p),set()).add(key(q))
+    for e in elements:
+        link(e['a'],e['b']); link(e['b'],e['a'])
+    earth={key(e['b']) for e in elements if e['kind']=='ground'}
+    for k,d in deg.items():
+        if d<2 and k not in earth: return False
+    nodes=list(adj)
+    if not nodes: return False
+    seen={nodes[0]}; stack=[nodes[0]]
+    while stack:
+        n=stack.pop()
+        for m in adj.get(n,()):
+            if m not in seen: seen.add(m); stack.append(m)
+    return len(seen)==len(nodes)
+
+def _clean_figure(raw,line_ids):
+    if not isinstance(raw,dict): return None
+    kind=_s(raw.get('kind'))
+    if kind not in FIGURE_KINDS: return None
+    out={'kind':kind}
+    cap=_fig_label(raw.get('caption'))
+    if cap: out['caption']=cap
+    if kind=='chem-structure':
+        smi=_s(raw.get('smiles'))
+        if not smi or len(smi)>300 or not _SMILES_OK.match(smi): return None
+        out['smiles']=smi
+        for f in ('heavyAtoms','rings','stereoCentres'):
+            v=raw.get(f)
+            if v is not None:
+                if isinstance(v,bool) or not isinstance(v,int) or v<0 or v>200: return None
+                out[f]=v
+    elif kind=='chem-reaction':
+        rxn=_s(raw.get('reaction'))
+        if not rxn or len(rxn)>500 or '>>' not in rxn: return None
+        out['reaction']=rxn
+    elif kind=='mechanism':
+        frags=raw.get('fragments'); arrows=raw.get('arrows')
+        if not isinstance(frags,list) or not (1<=len(frags)<=4): return None
+        frags=[_s(f) for f in frags]
+        if any((not f) or len(f)>200 or not _SMILES_OK.match(f) for f in frags): return None
+        if not isinstance(arrows,list) or not (1<=len(arrows)<=6): return None
+        clean_arrows=[]
+        for a in arrows:
+            if not isinstance(a,dict): return None
+            ca={}
+            for end in ('from','to'):
+                r=a.get(end)
+                if not isinstance(r,dict): return None
+                frag=r.get('fragment')
+                if isinstance(frag,bool) or not isinstance(frag,int) or not (0<=frag<len(frags)): return None
+                cr={'fragment':frag}
+                if isinstance(r.get('atom'),int) and not isinstance(r.get('atom'),bool): cr['atom']=r['atom']
+                elif isinstance(r.get('element'),str) and re.fullmatch(r'[A-Z][a-z]?',r['element']): cr['element']=r['element']
+                elif isinstance(r.get('bond'),list) and len(r['bond'])==2 and all(isinstance(x,int) and not isinstance(x,bool) for x in r['bond']): cr['bond']=r['bond']
+                else: return None
+                ca[end]=cr
+            clean_arrows.append(ca)
+        out['fragments']=frags; out['arrows']=clean_arrows
+        labs=raw.get('labels')
+        if isinstance(labs,list):
+            labs=[_fig_label(x) for x in labs[:len(frags)]]
+            if all(labs): out['labels']=labs
+    elif kind in ('lens','mirror','silvered-lens'):
+        f=_fig_num(raw.get('f'),0.01,1000); u=_fig_num(raw.get('objectDistance'),0.01,1000)
+        if f is None or u is None: return None
+        out['f']=f; out['objectDistance']=u
+        h=_fig_num(raw.get('objectHeight'),0.01,100)
+        if h is not None: out['objectHeight']=h
+        if kind=='mirror' and raw.get('convex') is True: out['convex']=True
+    elif kind=='incline':
+        ang=_fig_num(raw.get('angle'),0.01,89.99)
+        if ang is None: return None
+        out['angle']=ang
+        lab=_fig_label(raw.get('blockLabel'))
+        if lab: out['blockLabel']=lab
+        if raw.get('hangingMass') is True: out['hangingMass']=True
+        if raw.get('friction') is True: out['friction']=True
+        forces=raw.get('forces')
+        if isinstance(forces,list):
+            forces=[f for f in forces if f in FIGURE_FORCES][:5]
+            if forces: out['forces']=forces
+    elif kind=='circuit':
+        elements=raw.get('elements')
+        if not isinstance(elements,list) or not (1<=len(elements)<=40): return None
+        clean=[]
+        for e in elements:
+            if not isinstance(e,dict): return None
+            pk=_s(e.get('kind'))
+            if pk not in FIGURE_CIRCUIT_PARTS: return None
+            a=_fig_point(e.get('a')); b=_fig_point(e.get('b'))
+            if a is None or b is None or a==b: return None
+            ce={'kind':pk,'a':a,'b':b}
+            lab=_fig_label(e.get('label'))
+            if lab: ce['label']=lab
+            clean.append(ce)
+        if not _circuit_connected(clean): return None
+        out['elements']=clean
+    elif kind=='fischer':
+        top=_fig_label(raw.get('top')); bottom=_fig_label(raw.get('bottom'))
+        centres=raw.get('centres')
+        if not top or not bottom or not isinstance(centres,list) or not (1<=len(centres)<=6): return None
+        cc=[]
+        for c in centres:
+            if not isinstance(c,dict): return None
+            left=_fig_label(c.get('left')); right=_fig_label(c.get('right'))
+            if not left or not right: return None
+            entry={'left':left,'right':right}
+            tag=_fig_label(c.get('tag'))
+            if tag: entry['tag']=tag
+            cc.append(entry)
+        out['top']=top; out['bottom']=bottom; out['centres']=cc
+    elif kind=='newman':
+        for side in ('front','back'):
+            groups=raw.get(side)
+            if not isinstance(groups,list) or len(groups)!=3: return None
+            cg=[]
+            for g in groups:
+                if not isinstance(g,dict): return None
+                lab=_fig_label(g.get('label')); ang=_fig_num(g.get('angle'),-360,720)
+                if not lab or ang is None: return None
+                cg.append({'label':lab,'angle':ang})
+            out[side]=cg
+    elif kind=='plot':
+        x0=_fig_num(raw.get('xMin'),-10000,10000); x1=_fig_num(raw.get('xMax'),-10000,10000)
+        if x0 is None or x1 is None or x0>=x1: return None
+        out['xMin']=x0; out['xMax']=x1
+        expr=_s(raw.get('expression'))
+        if expr:
+            if len(expr)>120 or re.search(r'[^A-Za-z0-9+\-*/^()., ]',expr): return None
+            out['expression']=expr
+        conic=raw.get('conic')
+        if isinstance(conic,dict) and conic.get('type') in ('ellipse','circle','parabola','hyperbola'):
+            a=_fig_num(conic.get('a'),0.01,10000)
+            if a is not None:
+                cc={'type':conic['type'],'a':a}
+                b=_fig_num(conic.get('b'),0.01,10000)
+                if b is not None: cc['b']=b
+                out['conic']=cc
+        for f in ('breaks','asymptotes'):
+            vals=raw.get(f)
+            if isinstance(vals,list):
+                vals=[_fig_num(v,-10000,10000) for v in vals[:8]]
+                vals=[v for v in vals if v is not None]
+                if vals: out[f]=vals
+        for f in ('yMin','yMax'):
+            v=_fig_num(raw.get(f),-100000,100000)
+            if v is not None: out[f]=v
+        for f in ('xlabel','ylabel'):
+            lab=_fig_label(raw.get(f))
+            if lab: out[f]=lab
+        pts=raw.get('points')
+        if isinstance(pts,list):
+            cp=[]
+            for p in pts[:12]:
+                if not isinstance(p,dict): continue
+                px=_fig_num(p.get('x'),-10000,10000); py=_fig_num(p.get('y'),-10000,10000)
+                if px is None or py is None: continue
+                entry={'x':px,'y':py}
+                lab=_fig_label(p.get('label'))
+                if lab: entry['label']=lab
+                if p.get('open') is True: entry['open']=True
+                cp.append(entry)
+            if cp: out['points']=cp
+        if 'expression' not in out and 'conic' not in out and 'points' not in out: return None
+    # Walk scheduling fields: which line it starts on, which of the
+    # drawing's groups appear here, and whether it opens a new picture.
+    lid=_s(raw.get('line'))
+    if lid and lid in line_ids: out['line']=lid
+    groups=FIGURE_GROUPS.get(kind)
+    if groups and isinstance(raw.get('show'),list):
+        show=[g for g in raw['show'] if g in groups]
+        if kind=='circuit':
+            show=[g for g in raw['show'] if g=='junctions' or (isinstance(g,str) and re.fullmatch(r'el\d+',g) and int(g[2:])<len(out.get('elements',[])))]
+        if show: out['show']=show
+    elif kind=='circuit' and isinstance(raw.get('show'),list):
+        show=[g for g in raw['show'] if g=='junctions' or (isinstance(g,str) and re.fullmatch(r'el\d+',g) and int(g[2:])<len(out.get('elements',[])))]
+        if show: out['show']=show
+    if raw.get('new') is True: out['new']=True
+    return out
+
 def _clean_steps(raw,diagrams,line_seen=None):
     out=[]; cited=[]; seen=set(); gate_seen=set(); index=_diagram_index(diagrams)
     if line_seen is None: line_seen=set()
@@ -329,6 +578,8 @@ def _clean_steps(raw,diagrams,line_seen=None):
         if stuck: step['stuck']=stuck
         gate=_clean_gate(x.get('gate'),sid,gate_seen)
         if gate: step['gate']=gate
+        fspec=_clean_figure(x.get('figure'),[z['id'] for z in lines])
+        if fspec: step['figure']=fspec
         out.append(step); cited.extend(refs)
     # validate referBackLineId against ALL line ids across all steps
     all_ids={line['id'] for step in out for line in step['lines']}
@@ -352,6 +603,8 @@ def _clean_reading(raw,diagrams,line_seen=None):
     out={'lines':lines}
     fig=_pick_diagram(raw.get('diagram'),_diagram_index(diagrams))
     if fig: out['diagram']=fig
+    fspec=_clean_figure(raw.get('figure'),[z['id'] for z in lines])
+    if fspec: out['figure']=fspec
     return out
 
 def _evidence(cited,passages):

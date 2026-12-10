@@ -14,6 +14,8 @@ import type {
 } from '@/components/solution/types'
 import { loadProviderConfig, TEACHER_UNAVAILABLE, timeoutSignal, type Passage } from '@/lib/api'
 import { currentModelLabel, recordModelError } from '@/lib/errorLog'
+import { parseFigureSpec } from '@/lib/figures/spec'
+import type { WalkFigureSpec } from '@/components/solution/types'
 
 export class WalkUnsupportedError extends Error {
   constructor() {
@@ -154,6 +156,30 @@ function parseGate(v: unknown): SolutionGate | undefined {
   return gate
 }
 
+/** A section's figure spec (lib/figures): the strict spec parser
+ *  decides whether it is well-formed; the walk's scheduling fields
+ *  (line / show / new) ride along unvalidated — the QIS adapter
+ *  clamps them against the section's real lines and groups. A spec
+ *  that fails parsing is dropped whole: the walk plays in words. */
+function parseFigure(v: unknown): WalkFigureSpec | undefined {
+  const r = record(v)
+  if (!r) return undefined
+  // The core parser is strict about fields, so the walk's own
+  // scheduling fields come off before it sees the spec.
+  const { line: _line, show: _show, new: _new, ...specOnly } = r
+  const parsed = parseFigureSpec(specOnly)
+  if (!parsed.ok) return undefined
+  const figure: WalkFigureSpec = { ...parsed.spec }
+  const line = str(r?.line)
+  if (line) figure.line = line
+  if (Array.isArray(r?.show)) {
+    const show = r.show.filter((g): g is string => typeof g === 'string')
+    if (show.length) figure.show = show
+  }
+  if (r?.new === true) figure.new = true
+  return figure
+}
+
 function parseSteps(v: unknown): SolutionStep[] {
   if (!Array.isArray(v)) return []
   const steps: SolutionStep[] = []
@@ -172,6 +198,7 @@ function parseSteps(v: unknown): SolutionStep[] {
       title: str(r.title),
       titleHi: str(r.titleHi ?? r.title_hi),
       diagram: parseDiagram(r.diagram),
+      figure: parseFigure(r.figure),
       stuck: parseStuck(r.stuck, lineIds),
       gate: parseGate(r.gate),
     }
@@ -208,6 +235,8 @@ function parseReading(v: unknown): WalkReading | undefined {
   const reading: WalkReading = { lines }
   const diagram = parseDiagram(r.diagram)
   if (diagram) reading.diagram = diagram
+  const figure = parseFigure(r.figure)
+  if (figure) reading.figure = figure
   return reading
 }
 
