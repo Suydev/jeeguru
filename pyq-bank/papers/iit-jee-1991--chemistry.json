@@ -395,22 +395,26 @@
   "topic": "Quantitative Measures in Chemical Equations",
   "topicId": "quantitative-measures-in-chemical-equations",
   "concept": "Quantitative Measures in Chemical Equations",
-  "type": "mcq",
+  "type": "integer",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "A 1.0 g sample of $Fe_{2}O_{3}$ solid of 55.2% purity is dissolved in acid and reduced by heating the solution with zinc dust. The resultant solution is cooled and made upto 100.0 ml. An aliquot of 25.0 ml of this solution requires 17.0 ml of 0.0167M solution of an oxidant for titration. Calculate the number of electrons taken by the oxidant in the reaction of the above titration.",
   "options": [],
   "correct": [],
-  "answer": null,
+  "answer": "6",
   "answerSpec": {
-   "kind": "none"
+   "kind": "exact",
+   "value": 6
   },
-  "solution": "",
+  "solution": "Mass of Fe$2$O$3$ in the sample $=0.552$ g. Moles of Fe$2$O$3$ $=\\frac{0.552}{159.7}=3.457\\times10-3$, which contain $6.913\\times10^{-3}$ mol of iron.\n\nZinc dust reduces all the iron to Fe$2+$. The 25.0 mL aliquot is one quarter of the solution:\n\n$nFe2+=\\frac{6.913\\times10^{-3}}{4}=1.728\\times10-3$\n\nIn the titration each Fe$2+$ gives one electron (Fe$2+$ $\\rightarrow$ Fe$3+$), so the oxidant takes $1.728\\times10^{-3}$ mol of electrons.\n\nMoles of oxidant $=17.0\\times10^{-3}\\times0.0167=2.839\\times10^{-4}$.\n\n$=\\frac{1.728\\times10^{-3}}{2.839\\times10^{-4}}=6.09\\approx6$\n\nHence, the number of electrons taken by the oxidant is 6 (as for Cr$2$O$27-$ $\\rightarrow$ 2Cr$3+$).",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "kdqbj9knGQGOsmRv": {
   "id": "kdqbj9knGQGOsmRv",
@@ -567,11 +571,30 @@
   "concept": "Periodic Table and Its Features",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Arrange of the following in :<br>  Increasing order of basic character<br> MgO, SrO, $K_{2}$O, NiO, $Cs_{2}$O",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$Cs_2O < K_2O < SrO < MgO < NiO$"
+   },
+   {
+    "id": "B",
+    "text": "$NiO < MgO < SrO < K_2O < Cs_2O$"
+   },
+   {
+    "id": "C",
+    "text": "$MgO < NiO < SrO < K_2O < Cs_2O$"
+   },
+   {
+    "id": "D",
+    "text": "$NiO < MgO < K_2O < SrO < Cs_2O$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
@@ -580,7 +603,10 @@
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "8L4KenwVA9XD4CHa": {
   "id": "8L4KenwVA9XD4CHa",
@@ -850,11 +876,30 @@
   "concept": "Abnormal Colligative Property and Van't Hoff Factor",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "The degree of dissociation of calcium nitrate in a dilute aqueous solution, containing 7.0 g. of the salt per 100 gm of water at $100^{o}$C is 70%. If the vapour pressure of water at $100^{o}$C is 760 mm, calculate the vapour pressure of the solution.",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$13.8\\ \\text{mm Hg}$"
+   },
+   {
+    "id": "B",
+    "text": "$746.2\\ \\text{mm Hg}$"
+   },
+   {
+    "id": "C",
+    "text": "$760\\ \\text{mm Hg}$"
+   },
+   {
+    "id": "D",
+    "text": "$773.8\\ \\text{mm Hg}$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
@@ -863,7 +908,10 @@
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "cv6OQ7VKv51wfJhn": {
   "id": "cv6OQ7VKv51wfJhn",

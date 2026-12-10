@@ -353,20 +353,42 @@
   "concept": "Quantum Mechanical Model of Atom",
   "type": "mcq",
   "difficulty": "hard",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Consider the hydrogen atom to be a proton embedded in a cavity of radius $a$_{0} (Bohr radius) whose charge is neutralised by the addition of an electron to the cavity in vacuum, infinitely slowly. Estimate the average total energy of an electron in it's ground state in a hydrogen atom as the work done in the above neutralisation process. Also, if the magnitude of the average kinetic energy is half the magnitude of the average potential energy, find the average potential energy.",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$E=-\\frac{e^{2}}{8\\pi\\epsilon_{0}a_{0}},\\ U=-\\frac{e^{2}}{4\\pi\\epsilon_{0}a_{0}}$"
+   },
+   {
+    "id": "B",
+    "text": "$E=-\\frac{e^{2}}{4\\pi\\epsilon_{0}a_{0}},\\ U=-\\frac{e^{2}}{8\\pi\\epsilon_{0}a_{0}}$"
+   },
+   {
+    "id": "C",
+    "text": "$E=-\\frac{e^{2}}{8\\pi\\epsilon_{0}a_{0}},\\ U=-\\frac{e^{2}}{8\\pi\\epsilon_{0}a_{0}}$"
+   },
+   {
+    "id": "D",
+    "text": "$E=\\frac{e^{2}}{8\\pi\\epsilon_{0}a_{0}},\\ U=\\frac{e^{2}}{4\\pi\\epsilon_{0}a_{0}}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "The electron's charge is spread over the cavity wall of radius $a_{0}$ and added in small steps $-dq$. When a charge $-q$ $(0\\le q\\le e)$ is already on the wall, the potential of the wall due to the proton and this charge is\n\n$V=\\frac{e-q}{4\\pi\\epsilon_{0}a_{0}}$\n\nBringing a further $-dq$ from infinity infinitely slowly needs work\n\n$dW=(-dq)V=-\\frac{(e-q)dq}{4\\pi\\epsilon_{0}a_{0}}$\n\n$W=-\\frac{1}{4\\pi\\epsilon_{0}a_{0}}\\int_{0}^{e}(e-q)dq=-\\frac{e^{2}}{8\\pi\\epsilon_{0}a_{0}}$\n\nThis work is the average total energy of the electron: $E=-\\frac{e^{2}}{8\\pi\\epsilon_{0}a_{0}}$.\n\nThe kinetic energy is positive and the potential energy negative, so $|K|=\\frac{1}{2}|U|$ gives $K=-\\frac{U}{2}$ and\n\n$E=K+U=\\frac{U}{2}\\Rightarrow U=2E=-\\frac{e^{2}}{4\\pi\\epsilon_{0}a_{0}}$\n\nHence, the answer is: average total energy $E=-\\frac{e^{2}}{8\\pi\\epsilon_{0}a_{0}}$ and average potential energy $U=-\\frac{e^{2}}{4\\pi\\epsilon_{0}a_{0}}$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "bBt8Gd9x5Xm2V8qo": {
   "id": "bBt8Gd9x5Xm2V8qo",
@@ -390,11 +412,30 @@
   "concept": "Hydrogen Spectrum",
   "type": "mcq",
   "difficulty": "easy",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Calculate the wave number for the shortest wavelength transition in the Balmer series of atomic hydrogen.",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$1.097 \\times 10^{7}\\ m^{-1}$"
+   },
+   {
+    "id": "B",
+    "text": "$1.524 \\times 10^{6}\\ m^{-1}$"
+   },
+   {
+    "id": "C",
+    "text": "$2.743 \\times 10^{6}\\ m^{-1}$"
+   },
+   {
+    "id": "D",
+    "text": "$2.743 \\times 10^{5}\\ m^{-1}$"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
@@ -403,7 +444,10 @@
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "kA28qFnPh5OT4B4t": {
   "id": "kA28qFnPh5OT4B4t",

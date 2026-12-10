@@ -804,20 +804,42 @@
   "concept": "Maxima and Minima",
   "type": "mcq",
   "difficulty": "easy",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "The set of all $x$ for which $in\\left( {1 + x} \\right) \\le x$ is equal to ..........",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$(-1, \\infty)$"
+   },
+   {
+    "id": "B",
+    "text": "$[-1, \\infty)$"
+   },
+   {
+    "id": "C",
+    "text": "$(0, \\infty)$"
+   },
+   {
+    "id": "D",
+    "text": "$(-\\infty, -1)$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Let $g(x)=x-\\ln(1+x)$, defined for $x>-1$.\n\n$g^{'}(x)=1-\\frac{1}{1+x}=\\frac{x}{1+x}.$\n\nSince $1+x>0$, $g^{'}(x)0$ for $x>0$, so $g$ has its least value at $x=0$.\n\nThus $g(x)\\ge g(0)=0$, i.e. $\\ln(1+x)\\le x$, for every $x>-1$; for example $x=-\\frac{1}{2}$ gives $\\ln\\frac{1}{2}\\approx-0.693\\le-0.5$.\n\nHence, the answer is $x>-1$, i.e. the interval $(-1,\\infty)$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "GkiPZbtfsLtScOR6": {
   "id": "GkiPZbtfsLtScOR6",
@@ -1072,20 +1094,42 @@
   "concept": "Solving Trigonometric Equations",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "The set of all $x$  in the interval $\\left[ {0,\\,\\pi } \\right]$ for which $2\\,{\\sin ^2}x - 3$ $\\sin x + 1 \\ge 0,$ is _____.",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\left[\\frac{\\pi}{6},\\frac{5\\pi}{6}\\right]$"
+   },
+   {
+    "id": "B",
+    "text": "$\\left[0,\\frac{\\pi}{6}\\right] \\cup \\left[\\frac{5\\pi}{6},\\pi\\right]$"
+   },
+   {
+    "id": "C",
+    "text": "$\\left[0,\\frac{\\pi}{6}\\right] \\cup \\left\\{\\frac{\\pi}{2}\\right\\} \\cup \\left[\\frac{5\\pi}{6},\\pi\\right]$"
+   },
+   {
+    "id": "D",
+    "text": "$[0,\\pi]$"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Factorising,\n\n$2\\sin2x-3\\sin x+1=(2\\sin x-1)(\\sin x-1)\\ge0.$\n\nSince $\\sin x-1\\le0$ for all $x$, either $\\sin x=1$, or $\\sin x-1",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "gGcvbQmM970U5bYG": {
   "id": "gGcvbQmM970U5bYG",

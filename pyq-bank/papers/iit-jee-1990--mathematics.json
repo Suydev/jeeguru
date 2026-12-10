@@ -711,20 +711,42 @@
   "concept": "Vector or Cross Product of Two Vectors and Its Applications",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Let $\\overrightarrow A  = 2\\overrightarrow i  + \\overrightarrow k ,\\,\\overrightarrow B  = \\overrightarrow i  + \\overrightarrow j  + \\overrightarrow k ,$ and $\\overrightarrow C  = 4\\overrightarrow i  - 3\\overrightarrow j  + 7\\overrightarrow k .$ Determine a vector $\\overrightarrow R .$ Satisfying $\\overrightarrow R  \\times \\overrightarrow B  = \\overrightarrow C  \\times \\overrightarrow B$ and $\\overrightarrow R \\,.\\,\\overrightarrow A  = 0$ ",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$-\\hat{i}-8\\hat{j}+2\\hat{k}$"
+   },
+   {
+    "id": "B",
+    "text": "$9\\hat{i}+2\\hat{j}+12\\hat{k}$"
+   },
+   {
+    "id": "C",
+    "text": "$4\\hat{i}-3\\hat{j}+7\\hat{k}$"
+   },
+   {
+    "id": "D",
+    "text": "$2\\hat{i}-8\\hat{j}-\\hat{k}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "From $\\vec{R}\\times\\vec{B}=\\vec{C}\\times\\vec{B}$,\n\n$(\\vec{R}-\\vec{C})\\times\\vec{B}=\\vec{0},$\n\nso $\\vec{R}-\\vec{C}$ is parallel to $\\vec{B}$, and $\\vec{R}=\\vec{C}+t\\vec{B}$ for some scalar $t$:\n\n$\\vec{R}=(4+t)\\hat{i}+(t-3)\\hat{j}+(7+t)\\hat{k}.$\n\nNow $\\vec{R}\\cdot\\vec{A}=0$ with $\\vec{A}=2\\hat{i}+\\hat{k}$ gives\n\n$2(4+t)+(7+t)=0\\Rightarrow3t+15=0\\Rightarrow t=-5.$\n\nHence, $\\vec{R}=-\\hat{i}-8\\hat{j}+2\\hat{k}$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "nBApCnhjTh6WESy2": {
   "id": "nBApCnhjTh6WESy2",

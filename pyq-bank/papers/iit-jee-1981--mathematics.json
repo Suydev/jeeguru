@@ -339,22 +339,45 @@
   "topic": "Family of Circle",
   "topicId": "family-of-circle",
   "concept": "Family of Circle",
-  "type": "mcq",
+  "type": "mcqm",
   "difficulty": "hard",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Find the equations of the circle passing through (- 4, 3) and touching the lines $x + y = 2$ and $x - y = 2$.",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$x^{2}+y^{2}+2(10+\\sqrt{54})x+55+8\\sqrt{54}=0$"
+   },
+   {
+    "id": "B",
+    "text": "$x^{2}+y^{2}+2(10-\\sqrt{54})x+55-8\\sqrt{54}=0$"
+   },
+   {
+    "id": "C",
+    "text": "$x^{2}+y^{2}+2(10+\\sqrt{54})x+55-8\\sqrt{54}=0$"
+   },
+   {
+    "id": "D",
+    "text": "$x^{2}+y^{2}+2(10-\\sqrt{54})x+55+8\\sqrt{54}=0$"
+   }
+  ],
+  "correct": [
+   "A",
+   "B"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "A centre $(h,k)$ equidistant from $x+y=2$ and $x-y=2$ satisfies $|h+k-2|=|h-k-2|$, so $k=0$ or $h=2$.\n\nCase $h=2$: the radius is $\\frac{|k|}{\\sqrt{}2}$ and passing through $(-4,3)$ needs $36+(3-k)^{2}=\\frac{k^{2}}{2}$, i.e. $k^{2}-12k+90=0$, whose discriminant $144-360",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "ujVHvexWAjXwImUg": {
   "id": "ujVHvexWAjXwImUg",
@@ -905,22 +928,26 @@
   "topic": "Dearrangement",
   "topicId": "dearrangement",
   "concept": "Dearrangement",
-  "type": "mcq",
+  "type": "integer",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Five balls of different colours are to be placed in there boxes of different size. Each box can hold all five. In how many different ways can be place the balls so that no box remains emply?",
   "options": [],
   "correct": [],
-  "answer": null,
+  "answer": "150",
   "answerSpec": {
-   "kind": "none"
+   "kind": "exact",
+   "value": 150
   },
-  "solution": "",
+  "solution": "The total number of ways to distribute 5 distinct balls into 3 distinct boxes without restriction is $3^{5}=243$.\n\nBy the principle of inclusion-exclusion, the number of ways in which at least one box remains empty is:\n\n$(_{1}^{3})2^{5}-(_{2}^{3})1^{5}=3(32)-3(1)=93$\n\nTherefore, the number of ways to place the balls such that no box remains empty is:\n\n$243-93=150$\n\nHence, the required number of ways is 150.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "YXGEF0zMpEOWhkBv": {
   "id": "YXGEF0zMpEOWhkBv",
@@ -942,22 +969,26 @@
   "topic": "Properties of Inverse Trigonometric Functions",
   "topicId": "properties-of-inverse-trigonometric-functions",
   "concept": "Properties of Inverse Trigonometric Functions",
-  "type": "mcq",
+  "type": "integer",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Let $a, b, c$ be positive real numbers Let \n<br>$\\theta  = {\\tan ^{ - 1}}\\sqrt {{{a\\left( {a + b + c} \\right)} \\over {bc}}}  + {\\tan ^{ - 1}}\\sqrt {{{b\\left( {a + b + c} \\right)} \\over {ca}}}$ $+ {\\,\\,\\tan ^{ - 1}}\\sqrt {{{c\\left( {a + b + c} \\right)} \\over {ab}}}$\n<p>Then $\\tan \\theta  =$ ____________</p>",
   "options": [],
   "correct": [],
-  "answer": null,
+  "answer": "0",
   "answerSpec": {
-   "kind": "none"
+   "kind": "exact",
+   "value": 0
   },
-  "solution": "",
+  "solution": "Let $s=a+b+c$ and let\n\n$x=\\sqrt{,}\\frac{as}{bc}y=\\sqrt{,}\\frac{bs}{ca}z=\\sqrt{}\\frac{cs}{ab}$\n\nso that $\\theta=\\tan-^{1}x+\\tan-^{1}y+\\tan-^{1}z$ and\n\n$\\tan\\theta=\\frac{x+y+z-xyz}{1-(xy+yz+zx)}$\n\nNow $x=a\\sqrt{}\\frac{s}{abc}$, $y=b\\sqrt{}\\frac{s}{abc}$, $z=c\\sqrt{}\\frac{s}{abc}$, so\n\n$x+y+z=(a+b+c)\\sqrt{}\\frac{s}{abc}=\\sqrt{,}\\frac{s^{3}}{abc}xyz=\\sqrt{}\\frac{as\\cdot bs\\cdot cs}{bc\\cdot ca\\cdot ab}=\\sqrt{}\\frac{s^{3}}{abc}$\n\nTherefore the numerator $x+y+z-xyz=0$.\n\nAlso $xy=\\sqrt{}\\frac{as\\cdot bs}{bc\\cdot ca}=\\frac{s}{c}$, and similarly $yz=\\frac{s}{a}$, $zx=\\frac{s}{b}$. Since $\\frac{s}{c}>1$, the denominator $1-s(\\frac{1}{a}+\\frac{1}{b}+\\frac{1}{c})$ is negative, and so it is non-zero.\n\nThus $\\tan\\theta=0$.\n\nHence, the required value is $0$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "znJu9dMrm2o9A2VZ": {
   "id": "znJu9dMrm2o9A2VZ",

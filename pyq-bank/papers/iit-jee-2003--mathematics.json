@@ -117,20 +117,42 @@
   "concept": "Nature of Roots",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "If ${x^2} + \\left( {a - b} \\right)x + \\left( {1 - a - b} \\right) = 0$ where $a,\\,b\\, \\in \\,R$ then find the values of a for which equation has unequal real roots for all values of $b$.",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$a > 1$"
+   },
+   {
+    "id": "B",
+    "text": "$a < 1$"
+   },
+   {
+    "id": "C",
+    "text": "$a \\ge 1$"
+   },
+   {
+    "id": "D",
+    "text": "All real $a$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "The given quadratic equation in $x$ is\n\n$x^{2}+(a-b)x+(1-a-b)=0$\n\nFor the equation to have unequal real roots, its discriminant $D$ must be strictly positive:\n\n$D=(a-b)^{2}-4(1)(1-a-b)>0$\n\nExpanding and rearranging as a quadratic expression in $b$,\n\n$b^{2}+(4-2a)b+(a^{2}+4a-4)>0$\n\nSince the coefficient of $b^{2}$ is $1>0$, this inequality holds for all $b\\in R$ if and only if the discriminant of the quadratic in $b$, denoted by $D_{b}$, is strictly negative:\n\n$D_{b}1$\n\nHence, the required values of $a$ are given by $a>1$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "Xmai0TJAAmT4bVSX": {
   "id": "Xmai0TJAAmT4bVSX",

@@ -21,20 +21,42 @@
   "concept": "Bayes Theorem",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "A box contains $N$ coins, $m$ of which are fair and the rest are biased. The probability of getting a head when a fair coin is tossed is $1/2$, while it is $2/3$ when a biased coin is tossed. A coin is drawn from the box at random and is tossed twice. The first time it shows head and the second time it shows tail. what is the probability that the coin drawn is fair?",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{9m}{8N+m}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{8m}{9N-m}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{m}{8N+m}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{9m}{8N}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Let $E_{1}$ and $E_{2}$ denote the events that the drawn coin is fair and biased, respectively. Let $A$ denote the event of obtaining a head on the first toss and a tail on the second toss.\n\nThe prior probabilities are:\n\n$P(E_{1})=\\frac{m}{N},P(E_{2})=\\frac{N-m}{N}$\n\nSince successive tosses of the coin are independent,\n\n$P(A\\mid E_{1})=\\frac{1}{2}\\times(1-\\frac{1}{2})=\\frac{1}{4}$\n\n$P(A\\mid E_{2})=\\frac{2}{3}\\times(1-\\frac{2}{3})=\\frac{2}{9}$\n\nBy Bayes' theorem,\n\n$P(E^{1}\\mid A)=\\frac{P(E_{1})P(A\\mid E_{1})}{P(E_{1})P(A\\mid E_{1})+P(E_{2})P(A\\mid E_{2})}$\n\nOn substituting the respective probabilities,\n\n$P(E^{1}\\mid A)=\\frac{\\frac{m}{N}\\times\\frac{1}{4}}{Nm\\times14+NN-m\\times29}=\\frac{\\frac{m}{4}}{m4+2(N9-m)}=\\frac{9m}{9m+8(N-m)}=\\frac{9m}{8N+m}$\n\nHence, the required probability is $\\frac{9m}{8N+m}$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "3ZdV5HMuO5Ddgrc4": {
   "id": "3ZdV5HMuO5Ddgrc4",
@@ -260,20 +282,42 @@
   "concept": "Area Bounded Between The Curves",
   "type": "mcq",
   "difficulty": "hard",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Find the area of the region bounded by the curves $y = {x^2},y = \\left| {2 - {x^2}} \\right|$ and $y=2,$ which lies to the right of the line $x=1.$",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{4 - 2\\sqrt{2}}{3}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{20}{3} - 4\\sqrt{2}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{16 - 10\\sqrt{2}}{3}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{20}{3}$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "For $x\\ge1$: $y=x^{2}$ rises from $(1,1)$ and meets $y=2$ at $(\\sqrt{2,}2)$. The curve $y=\\mid$ is $y=2-x^{2}$ for $1\\le x\\le\\sqrt{2}$, falling from $(1,1)$ to $(\\sqrt{2,}0)$, and $y=x^{2}-2$ for $x\\ge\\sqrt{2}$, rising from $(\\sqrt{2,}0)$ to meet $y=2$ at $(2,2)$. The curves $y=x^{2}$ and $y=2-x^{2}$ meet at $(1,1)$, which is on the line $x=1$.\n\nSo the region to the right of $x=1$ is bounded by the arc of $y=x^{2}$ from $(1,1)$ to $(\\sqrt{2,}2)$, the segment of $y=2$ from $(\\sqrt{2,}2)$ to $(2,2)$, and the curve $y=\\mid$ from $(2,2)$ through $(\\sqrt{2,}0)$ back to $(1,1)$. Its area is\n\n$A=\\int_{1}^{\\sqrt{}2}[x^{2}-(2-x^{2})]dx+\\int_{\\sqrt{}2}^{2}[2-(x^{2}-2)]dx.$\n\n$\\int_{1}^{\\sqrt{}2}(2x^{2}-2)dx=[\\frac{2x^{3}}{3}-2x]_{1}^{\\sqrt{}2}=(\\frac{4\\sqrt{2}}{3}-2\\sqrt{2)}-(\\frac{2}{3}-2)=\\frac{4-2\\sqrt{2}}{3}$\n\n$\\int_{\\sqrt{}2}^{2}(4-x^{2})dx=[4x-\\frac{x^{3}}{3}]_{\\sqrt{}2}^{2}=(8-\\frac{8}{3})-(4\\sqrt{2}-\\frac{2\\sqrt{2}}{3})=\\frac{16-10\\sqrt{2}}{3}$\n\n$A=\\frac{20-12\\sqrt{2}}{3}=\\frac{20}{3}-4\\sqrt{2.}$\n\nHence, the required area is $(\\frac{20}{3}-4\\sqrt{2)}$ sq. units.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "nwSu9KhEgBPBgdXK": {
   "id": "nwSu9KhEgBPBgdXK",
@@ -536,19 +580,19 @@
   "marks": 4.0,
   "negMarks": 1.0,
   "difficulty": "medium",
-  "content": "If the pair of lines $\\mathit{a}\\mathit{x}^{2}+2\\mathit{ℎ}\\mathit{x}\\mathit{y}+\\mathit{b}\\mathit{y}\\,^{2}+2\\mathit{g}\\mathit{x}+2\\mathit{f}\\mathit{y}+\\mathit{c}=0$ intersect on the $\\mathit{y}$ axis then ",
+  "content": "If the pair of lines $\\mathit{a}\\mathit{x}^{2}+2\\mathit{\u210e}\\mathit{x}\\mathit{y}+\\mathit{b}\\mathit{y}\\,^{2}+2\\mathit{g}\\mathit{x}+2\\mathit{f}\\mathit{y}+\\mathit{c}=0$ intersect on the $\\mathit{y}$ axis then ",
   "options": [
    {
     "id": "A",
-    "text": "$2\\mathit{f}\\mathit{g}\\mathit{ℎ}=\\mathit{b}\\mathit{g}^{2}+\\mathit{c}\\mathit{ℎ}\\,^{2}$ "
+    "text": "$2\\mathit{f}\\mathit{g}\\mathit{\u210e}=\\mathit{b}\\mathit{g}^{2}+\\mathit{c}\\mathit{\u210e}\\,^{2}$ "
    },
    {
     "id": "B",
-    "text": "$\\mathit{b}\\mathit{g}^{2}\\neq \\mathit{c}\\mathit{ℎ}\\,^{2}$ "
+    "text": "$\\mathit{b}\\mathit{g}^{2}\\neq \\mathit{c}\\mathit{\u210e}\\,^{2}$ "
    },
    {
     "id": "C",
-    "text": "$\\mathit{a}\\mathit{b}\\mathit{c}=2\\mathit{f}\\mathit{g}\\mathit{ℎ}$ "
+    "text": "$\\mathit{a}\\mathit{b}\\mathit{c}=2\\mathit{f}\\mathit{g}\\mathit{\u210e}$ "
    },
    {
     "id": "D",
@@ -560,7 +604,7 @@
   ],
   "answer": null,
   "answerSpec": null,
-  "solution": "<p>Let the two lines meet at the point $(0,\\mathit{k})$ of the $\\mathit{y}$-axis. The point of intersection of the pair of lines satisfies $\\mathit{a}\\mathit{x}+\\mathit{ℎ}\\mathit{y}+\\mathit{g}=0$ and $\\mathit{ℎ}\\mathit{x}+\\mathit{b}\\mathit{y}+\\mathit{f}=0$, so</p>\n<p>$\\mathit{ℎ}\\mathit{k}+\\mathit{g}=0,\\mathit{b}\\mathit{k}+\\mathit{f}=0\\Rightarrow \\mathit{g}=- \\mathit{ℎ}\\mathit{k},\\mathit{f}=- \\mathit{b}\\mathit{k}.$</p>\n<p>The point $(0,\\mathit{k})$ lies on the lines, so $\\mathit{b}\\mathit{k}^{2}+2\\mathit{f}\\mathit{k}+\\mathit{c}=0$, which gives $\\mathit{c}=- \\mathit{b}\\mathit{k}^{2}- 2\\mathit{f}\\mathit{k}=- \\mathit{b}\\mathit{k}\\,^{2}+2\\mathit{b}\\mathit{k}\\,^{2}=\\mathit{b}\\mathit{k}\\,^{2}$.</p>\n<p>$\\mathit{b}\\mathit{g}^{2}+\\mathit{c}\\mathit{ℎ}\\,^{2}=\\mathit{b}\\mathit{ℎ}\\,^{2}\\mathit{k}\\,^{2}+\\mathit{b}\\mathit{ℎ}\\,^{2}\\mathit{k}\\,^{2}=2\\mathit{b}\\mathit{ℎ}\\,^{2}\\mathit{k}\\,^{2},2\\mathit{f}\\mathit{g}\\mathit{ℎ}=2(- \\mathit{b}\\mathit{k})(- \\mathit{ℎ}\\mathit{k})\\mathit{ℎ}=2\\mathit{b}\\mathit{ℎ}\\,^{2}\\mathit{k}\\,^{2},$</p>\n<p>so $2\\mathit{f}\\mathit{g}\\mathit{ℎ}=\\mathit{b}\\mathit{g}^{2}+\\mathit{c}\\mathit{ℎ}\\,^{2}$, and (A) holds.</p>\n<p>Also $\\mathit{b}\\mathit{g}^{2}=\\mathit{b}\\mathit{ℎ}\\,^{2}\\mathit{k}\\,^{2}=\\mathit{c}\\mathit{ℎ}\\,^{2}$, so (B) is false. Option (C) fails in general: $\\mathit{x}^{2}- \\mathit{y}\\,^{2}+2\\mathit{y}- 1=0$, that is, $\\mathit{x}=\\pm (\\mathit{y}- 1)$, meets the $\\mathit{y}$-axis at $(0,1)$, but $\\mathit{a}\\mathit{b}\\mathit{c}=1$ while $2\\mathit{f}\\mathit{g}\\mathit{ℎ}=0$.</p>\n<p>Hence, the correct option is (A).</p>",
+  "solution": "<p>Let the two lines meet at the point $(0,\\mathit{k})$ of the $\\mathit{y}$-axis. The point of intersection of the pair of lines satisfies $\\mathit{a}\\mathit{x}+\\mathit{\u210e}\\mathit{y}+\\mathit{g}=0$ and $\\mathit{\u210e}\\mathit{x}+\\mathit{b}\\mathit{y}+\\mathit{f}=0$, so</p>\n<p>$\\mathit{\u210e}\\mathit{k}+\\mathit{g}=0,\\mathit{b}\\mathit{k}+\\mathit{f}=0\\Rightarrow \\mathit{g}=- \\mathit{\u210e}\\mathit{k},\\mathit{f}=- \\mathit{b}\\mathit{k}.$</p>\n<p>The point $(0,\\mathit{k})$ lies on the lines, so $\\mathit{b}\\mathit{k}^{2}+2\\mathit{f}\\mathit{k}+\\mathit{c}=0$, which gives $\\mathit{c}=- \\mathit{b}\\mathit{k}^{2}- 2\\mathit{f}\\mathit{k}=- \\mathit{b}\\mathit{k}\\,^{2}+2\\mathit{b}\\mathit{k}\\,^{2}=\\mathit{b}\\mathit{k}\\,^{2}$.</p>\n<p>$\\mathit{b}\\mathit{g}^{2}+\\mathit{c}\\mathit{\u210e}\\,^{2}=\\mathit{b}\\mathit{\u210e}\\,^{2}\\mathit{k}\\,^{2}+\\mathit{b}\\mathit{\u210e}\\,^{2}\\mathit{k}\\,^{2}=2\\mathit{b}\\mathit{\u210e}\\,^{2}\\mathit{k}\\,^{2},2\\mathit{f}\\mathit{g}\\mathit{\u210e}=2(- \\mathit{b}\\mathit{k})(- \\mathit{\u210e}\\mathit{k})\\mathit{\u210e}=2\\mathit{b}\\mathit{\u210e}\\,^{2}\\mathit{k}\\,^{2},$</p>\n<p>so $2\\mathit{f}\\mathit{g}\\mathit{\u210e}=\\mathit{b}\\mathit{g}^{2}+\\mathit{c}\\mathit{\u210e}\\,^{2}$, and (A) holds.</p>\n<p>Also $\\mathit{b}\\mathit{g}^{2}=\\mathit{b}\\mathit{\u210e}\\,^{2}\\mathit{k}\\,^{2}=\\mathit{c}\\mathit{\u210e}\\,^{2}$, so (B) is false. Option (C) fails in general: $\\mathit{x}^{2}- \\mathit{y}\\,^{2}+2\\mathit{y}- 1=0$, that is, $\\mathit{x}=\\pm (\\mathit{y}- 1)$, meets the $\\mathit{y}$-axis at $(0,1)$, but $\\mathit{a}\\mathit{b}\\mathit{c}=1$ while $2\\mathit{f}\\mathit{g}\\mathit{\u210e}=0$.</p>\n<p>Hence, the correct option is (A).</p>",
   "images": [],
   "source": "examside",
   "sourceUrl": "https://questions.examside.com/past-years/year-wise/jee/jee-advanced/iit-jee-2002/72wIawbAmvBDrM3a",

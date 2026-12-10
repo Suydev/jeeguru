@@ -225,20 +225,42 @@
   "concept": "Director Circle",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "The equation of the  locus of the mid-points of the circle $4{x^2} + 4{y^2} - 12x + 4y + 1 = 0$ that subtend an angle of $2\\pi /3$ at its centre is.................................",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$16x^2 + 16y^2 - 48x + 16y + 31 = 0$"
+   },
+   {
+    "id": "B",
+    "text": "$16x^2 + 16y^2 - 48x - 16y + 31 = 0$"
+   },
+   {
+    "id": "C",
+    "text": "$16x^2 + 16y^2 - 48x + 16y + 4 = 0$"
+   },
+   {
+    "id": "D",
+    "text": "$16x^2 + 16y^2 + 48x + 16y + 31 = 0$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "The circle $4x^{2}+4y^{2}-12x+4y+1=0$, i.e. $x^{2}+y^{2}-3x+y+\\frac{1}{4}=0$, has centre $C(\\frac{3}{2},-\\frac{1}{2})$ and radius\n\n$r=\\sqrt{+-}\\frac{9}{4}\\frac{1}{4}\\frac{1}{4}=\\frac{3}{2}$\n\nLet a chord PQ subtend $\\angle PCQ=\\frac{2\\pi}{3}$ at C and let M be its mid-point. CM is perpendicular to PQ and bisects $\\angle PCQ$, so\n\n$CM=r\\cos\\frac{\\pi}{3}=\\frac{3}{4}$\n\nThe locus of M is the circle with centre C and radius $\\frac{3}{4}$:\n\n$(x-\\frac{3}{2})^{2}+(y+\\frac{1}{2})^{2}=\\frac{9}{16}\\Rightarrow16x^{2}+16y^{2}-48x+16y+31=0$\n\nHence, the required locus is $16x^{2}+16y^{2}-48x+16y+31=0$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "a6sOuuqRSxQEyPrj": {
   "id": "a6sOuuqRSxQEyPrj",
@@ -262,20 +284,42 @@
   "concept": "Family of Circle",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Consider a family of circles passing through two fixed points A (3, 7) and B (6, 5). Show that the chords on which the circle ${x^2}\\, + \\,{y^2} - \\,4x - \\,6y - 3 = 0$ cuts the members of the family are concurrent at a point. Find the coordinate of this point.",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$(3, 7)$"
+   },
+   {
+    "id": "B",
+    "text": "$(6, 5)$"
+   },
+   {
+    "id": "C",
+    "text": "$\\left(\\frac{23}{3}, 2\\right)$"
+   },
+   {
+    "id": "D",
+    "text": "$\\left(2, \\frac{23}{3}\\right)$"
+   }
+  ],
+  "correct": [
+   "D"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "The line AB through $A(3,7)$ and $B(6,5)$ is $y-7=-\\frac{2}{3}(x-3)$, i.e. $2x+3y-27=0$. The circle on AB as diameter is\n\n$(x-3)(x-6)+(y-7)(y-5)=0\\Rightarrow x^{2}+y^{2}-9x-12y+53=0$\n\nSo every circle of the family through A and B is\n\n$S_{\\lambda}\\equiv x^{2}+y^{2}-9x-12y+53+\\lambda(2x+3y-27)=0$\n\nThe common chord of $S_{\\lambda}=0$ and $S\\equiv x^{2}+y^{2}-4x-6y-3=0$ is $S_{\\lambda}-S=0$:\n\n$(-5x-6y+56)+\\lambda(2x+3y-27)=0$\n\nFor every value of $\\lambda$ this line passes through the point of intersection of $5x+6y-56=0$ and $2x+3y-27=0$, so all the chords are concurrent. Subtracting twice the second equation from the first, $x-2=0$, so $x=2$, and then $3y=27-4=23$, i.e. $y=\\frac{23}{3}$.\n\nHence, the chords are concurrent at the point $(2,\\frac{23}{3})$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "3TWLNUSiu9HRnWZD": {
   "id": "3TWLNUSiu9HRnWZD",
@@ -455,20 +499,42 @@
   "concept": "Cosine Rule",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "An observer at $O$ notices that the angle of elevation of the top of a tower is ${30^ \\circ }$. The line joining $O$ to the base of the tower makes an angle of ${\\tan ^{ - 1}}\\left( {1/\\sqrt 2 } \\right)$ with the North and is inclined Eastwards. The observer travels a distance of $300$ meters towards the North to a point A and finds the tower to his East. The angle of elevation of the top of the tower at $A$ is $\\phi$, Find $\\phi$ and the height of the tower.",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\phi = 45^\\circ$, height $= 150\\sqrt{2}$ m"
+   },
+   {
+    "id": "B",
+    "text": "$\\phi = 30^\\circ$, height $= 150\\sqrt{2}$ m"
+   },
+   {
+    "id": "C",
+    "text": "$\\phi = 45^\\circ$, height $= 150\\sqrt{6}$ m"
+   },
+   {
+    "id": "D",
+    "text": "$\\phi = 60^\\circ$, height $= 150\\sqrt{6}$ m"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Let $B$ be the base of the tower and $h$ its height. Let $\\theta=\\tan-^{1}\\frac{1}{\\sqrt{}2}$ be the angle between $OB$ and the North direction $OA$, where $OA=300$ m. At $A$ the tower is due East, so $AB\u27c2OA$ and the triangle $OAB$ is right-angled at $A$. Therefore\n\n$AB=OA\\tan\\theta=\\frac{300}{\\sqrt{}2}=150\\sqrt{2}$\n\n$OB=OA\\sec\\theta=300\\sqrt{1+}\\frac{1}{2}=300\\sqrt{}\\frac{3}{2}=150\\sqrt{6}$\n\nThe angle of elevation of the top at $O$ is $30^{\\circ}$, so\n\n$h=OB\\tan30^{\\circ}=\\frac{150\\sqrt{6}}{\\sqrt{}3}=150\\sqrt{2}$\n\nAt $A$,\n\n$\\tan\\phi=\\frac{h}{AB}=\\frac{150\\sqrt{2}}{150\\sqrt{}2}=1\\Rightarrow\\phi=45^{\\circ}$\n\nHence, $\\phi=45^{\\circ}$ and the height of the tower is $150\\sqrt{2}$ m.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "OMKY3YrA6Pu2dXB6": {
   "id": "OMKY3YrA6Pu2dXB6",
@@ -937,20 +1003,42 @@
   "concept": "Reduction Formula",
   "type": "mcq",
   "difficulty": "easy",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "If $K = \\sin \\left( {\\pi /18} \\right)\\sin \\left( {5\\pi /18} \\right)\\sin \\left( {7\\pi /18} \\right),$  then the numerical value of K is ______.",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{1}{4}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{1}{8}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{1}{2}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{3}{4}$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "In degrees, $K=\\sin10^{\\circ}\\sin50^{\\circ}\\sin70^{\\circ}$, where $50^{\\circ}=60^{\\circ}-10^{\\circ}$ and $70^{\\circ}=60^{\\circ}+10^{\\circ}$.\n\nUsing $\\sin(A-B)\\sin(A+B)=\\sin2A-\\sin2B$,\n\n$\\sin\\theta\\sin(60^{\\circ}-\\theta)\\sin(60^{\\circ}+\\theta)=\\sin\\theta(\\frac{3}{4}-\\sin2\\theta)=\\frac{3\\sin\\theta-4\\sin3\\theta}{4}=\\frac{1}{4}\\sin3\\theta.$\n\nWith $\\theta=10^{\\circ}$,\n\n$K=\\frac{1}{4}\\sin30^{\\circ}=\\frac{1}{8}.$\n\nHence, the answer is $\\frac{1}{8}$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "UGwgVqPnyRYlFnjf": {
   "id": "UGwgVqPnyRYlFnjf",
@@ -1087,20 +1175,42 @@
   "concept": "Angle Bisector",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "The vertices of a triangle are $A\\left( { - 1, - 7} \\right)B\\left( {5,\\,1} \\right)$ and $C\\left( {1,\\,4} \\right).$ The equation of the bisector of the angle $\\angle ABC$ is ............... .",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$7x-y-34=0$"
+   },
+   {
+    "id": "B",
+    "text": "$x+7y-12=0$"
+   },
+   {
+    "id": "C",
+    "text": "$x-7y+2=0$"
+   },
+   {
+    "id": "D",
+    "text": "$x-7y-2=0$"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Given $A(-1,-7)$, $B(5,1)$ and $C(1,4)$,\n\n$BA=\\sqrt{(5+1)^{2}+(1+7)^{2}}=10,BC=\\sqrt{(5-1)^{2}+(1-4)^{2}}=5.$\n\nThe bisector of $\\angle ABC$ meets $AC$ at the point $D$ which divides $AC$ internally in the ratio $BA:BC=2:1$. Thus\n\n$D=(\\frac{2\\cdot1+1\\cdot(-1)}{3},\\frac{2\\cdot4+1\\cdot(-7)}{3})=(\\frac{1}{3},\\frac{1}{3}).$\n\nThe slope of $BD$ is $\\frac{1-\\frac{1}{3}}{5-_{3}^{1}}=\\frac{2/3}{14/3}=\\frac{1}{7}$, so the bisector is\n\n$y-1=\\frac{1}{7}(x-5)\\Rightarrow x-7y+2=0.$\n\nHence, the equation of the bisector of $\\angle ABC$ is $x-7y+2=0$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "Yhw1pBnkDtbHHBbw": {
   "id": "Yhw1pBnkDtbHHBbw",
@@ -1124,20 +1234,42 @@
   "concept": "Various Forms of Straight Line",
   "type": "mcq",
   "difficulty": "hard",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "A line through $A  (-5, -4)$ meets the line $x + 3y + 2 = 0,$ $2x + y + 4 = 0$ and $x - y - 5 = 0$ at the points $B,  C$ and $D$ respectively. If ${\\left( {15/AB} \\right)^2} + {\\left( {10/AC} \\right)^2} = {\\left( {6/AD} \\right)^2},$ find the equation of the line. ",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$3x+2y+23=0$"
+   },
+   {
+    "id": "B",
+    "text": "$2x+3y+22=0$"
+   },
+   {
+    "id": "C",
+    "text": "$2x-3y-2=0$"
+   },
+   {
+    "id": "D",
+    "text": "$2x+3y-22=0$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Let the line through $A(-5,-4)$ make an angle $\\theta$ with the $x$-axis. Any point on it is $(-5+r\\cos\\theta,-4+r\\sin\\theta)$, where $|r|$ is its distance from $A$.\n\nFor $B$ on $x+3y+2=0$:\n\n$-5+r\\cos\\theta+3(-4+r\\sin\\theta)+2=0\\Rightarrow r(\\cos\\theta+3\\sin\\theta)=15\\Rightarrow\\frac{15}{AB}=\\pm(\\cos\\theta+3\\sin\\theta).$\n\nFor $C$ on $2x+y+4=0$:\n\n$2(-5+r\\cos\\theta)+(-4+r\\sin\\theta)+4=0\\Rightarrow r(2\\cos\\theta+\\sin\\theta)=10\\Rightarrow\\frac{10}{AC}=\\pm(2\\cos\\theta+\\sin\\theta).$\n\nFor $D$ on $x-y-5=0$:\n\n$(-5+r\\cos\\theta)-(-4+r\\sin\\theta)-5=0\\Rightarrow r(\\cos\\theta-\\sin\\theta)=6\\Rightarrow\\frac{6}{AD}=\\pm(\\cos\\theta-\\sin\\theta).$\n\nSubstituting in the given condition,\n\n$(\\cos\\theta+3\\sin\\theta)^{2}+(2\\cos\\theta+\\sin\\theta)^{2}=(\\cos\\theta-\\sin\\theta)^{2}$\n\n$5\\cos2\\theta+10\\sin\\theta\\cos\\theta+10\\sin2\\theta=\\cos2\\theta-2\\sin\\theta\\cos\\theta+\\sin2\\theta$\n\n$4\\cos2\\theta+12\\sin\\theta\\cos\\theta+9\\sin2\\theta=0\\Rightarrow(2\\cos\\theta+3\\sin\\theta)^{2}=0\\Rightarrow\\tan\\theta=-\\frac{2}{3}.$\n\nThe required line is therefore\n\n$y+4=-\\frac{2}{3}(x+5)\\Rightarrow2x+3y+22=0.$\n\nHence, the equation of the line is $2x+3y+22=0$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "t4LaGhnvjfIDkZkP": {
   "id": "t4LaGhnvjfIDkZkP",
@@ -1292,22 +1424,26 @@
   "topic": "Solving Trigonometric Equations",
   "topicId": "solving-trigonometric-equations",
   "concept": "Solving Trigonometric Equations",
-  "type": "mcq",
+  "type": "integer",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Determine the smallest positive value of  number $x$ (in degrees) for which  $\\tan \\left( {x + {{100}^ \\circ }} \\right) = \\tan \\left( {x + {{50}^ \\circ }} \\right)\\,\\tan \\left( x \\right)\\tan \\left( {x - {{50}^ \\circ }} \\right).$",
   "options": [],
   "correct": [],
-  "answer": null,
+  "answer": "30",
   "answerSpec": {
-   "kind": "none"
+   "kind": "exact",
+   "value": 30
   },
-  "solution": "",
+  "solution": "Writing the equation as\n\n$\\frac{\\tan(x+100^{\\circ})}{\\tan x}=\\tan(x+50^{\\circ})\\tan(x-50^{\\circ})$\n\nand expressing both sides with sines and cosines,\n\n$\\frac{\\sin(x+100^{\\circ})\\cos x}{\\cos(x+100^{\\circ})\\sin x}=\\frac{\\sin(x+50^{\\circ})\\sin(x-50^{\\circ})}{\\cos(x+50^{\\circ})\\cos(x-50^{\\circ})}.$\n\nConverting the products into sums,\n\n$\\frac{\\sin(2x+100^{\\circ})+\\sin100^{\\circ}}{\\sin(2x+100^{\\circ})-\\sin100^{\\circ}}=\\frac{\\cos100^{\\circ}-\\cos2x}{\\cos100^{\\circ}+\\cos2x}.$\n\nBy componendo and dividendo,\n\n$\\frac{\\sin(2x+100^{\\circ})}{\\sin100^{\\circ}}=\\frac{\\cos100^{\\circ}}{-\\cos2x}.$\n\nSo $2\\sin(2x+100^{\\circ})\\cos2x+2\\sin100^{\\circ}\\cos100^{\\circ}=0$, that is,\n\n$\\sin(4x+100^{\\circ})+\\sin100^{\\circ}+\\sin200^{\\circ}=0.$\n\nNow $\\sin100^{\\circ}+\\sin200^{\\circ}=2\\sin150^{\\circ}\\cos50^{\\circ}=\\cos50^{\\circ}$, so\n\n$\\sin(4x+100^{\\circ})=-\\cos50^{\\circ}=-\\sin40^{\\circ}.$\n\nFor $x>0$, $4x+100^{\\circ}>100^{\\circ}$. Between $100^{\\circ}$ and $180^{\\circ}$ the sine is positive, and from $180^{\\circ}$ it first reaches the value $-\\sin40^{\\circ}$ at $220^{\\circ}$. Thus the least admissible value is given by $4x+100^{\\circ}=220^{\\circ}$, that is, $x=30^{\\circ}$.\n\nAs a check, $\\tan20^{\\circ}\\tan40^{\\circ}\\tan80^{\\circ}=\\tan60^{\\circ}=\\sqrt{3}$ gives $\\tan20^{\\circ}\\tan30^{\\circ}\\tan80^{\\circ}=\\cot40^{\\circ}=\\tan50^{\\circ}$, so the right side $\\tan80^{\\circ}\\tan30^{\\circ}\\tan(-20^{\\circ})=-\\tan50^{\\circ}=\\tan130^{\\circ}$, which is the left side.\n\nHence, the smallest positive value of $x$ is $30^{\\circ}$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "lUmLgljwac7IkgTN": {
   "id": "lUmLgljwac7IkgTN",

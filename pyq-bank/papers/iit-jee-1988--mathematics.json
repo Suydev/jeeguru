@@ -994,22 +994,26 @@
   "topic": "Dearrangement",
   "topicId": "dearrangement",
   "concept": "Dearrangement",
-  "type": "mcq",
+  "type": "integer",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "There are four balls of different colours and four boxes of colours, same as those of the balls. The number of ways in which the balls, one each in a box, could be placed such that a ball does not go to a box of its own colour is....................... ",
   "options": [],
   "correct": [],
-  "answer": null,
+  "answer": "9",
   "answerSpec": {
-   "kind": "none"
+   "kind": "exact",
+   "value": 9
   },
-  "solution": "",
+  "solution": "The number of derangements of $n$ distinct objects is given by\n\n$Dn=n!(1-\\frac{1}{1!}+\\frac{1}{2!}-\\frac{1}{3!}+\\cdots+\\frac{(-1)^{n}}{n!})$\n\nFor $n=4$,\n\n$D4=4!(\\frac{1}{2!}-\\frac{1}{3!}+\\frac{1}{4!})$\n\n$D_{4}=24(\\frac{1}{2}-\\frac{1}{6}+\\frac{1}{24})=12-4+1=9$\n\nHence, the required value is 9.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "gwWTrl3aziPD7G4v": {
   "id": "gwWTrl3aziPD7G4v",
@@ -1033,20 +1037,42 @@
   "concept": "Area Bounded Between The Curves",
   "type": "mcq",
   "difficulty": "hard",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Find the area of the region bounded by the curve $C:y=$ \n<br>$\\tan x,$ tangent drawn to $C$ at $x = {\\pi  \\over 4}$ and the $x$-axis.",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\dfrac{1}{2}\\left[\\log 2 - \\dfrac{1}{2}\\right]$"
+   },
+   {
+    "id": "B",
+    "text": "$\\dfrac{1}{2}\\log 2$"
+   },
+   {
+    "id": "C",
+    "text": "$\\dfrac{1}{4}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\dfrac{1}{2}\\left[\\log 2 + \\dfrac{1}{2}\\right]$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "At $x=\\frac{\\pi}{4}$, $y=\\tan\\frac{\\pi}{4}=1$ and $\\frac{dy}{dx}=\\sec2\\frac{\\pi}{4}=2$. The tangent at $P(\\frac{\\pi}{4},1)$ is\n\n$y-1=2(x-\\frac{\\pi}{4}),$\n\nwhich meets the $x$-axis at $T(\\frac{\\pi}{4}-\\frac{1}{2},0)$, where $\\frac{\\pi}{4}-\\frac{1}{2}>0$. Since $\\frac{d^{2}y}{dx^{2}}=2\\sec2x\\tan x>0$ on $(0,\\frac{\\pi}{2})$, the curve lies above this tangent.\n\nThe region is bounded by the arc $OP$ of the curve, the tangent $PT$ and the segment $TO$ of the $x$-axis. Let $M(\\frac{\\pi}{4},0)$ be the foot of the ordinate of $P$. The required area is the area under the curve from $x=0$ to $x=\\frac{\\pi}{4}$ minus the area of triangle $TMP$:\n\n$\\int_{0}^{\\pi/4}\\tan xdx=[\\log\\sec x]_{0}^{\\pi/4}=\\log\\sqrt{2}=\\frac{1}{2}\\log2,$\n\n$\\triangle TMP=\\frac{1}{2}\\cdot TM\\cdot MP=\\frac{1}{2}\\cdot\\frac{1}{2}\\cdot1=\\frac{1}{4}.$\n\nRequired area $=\\frac{1}{2}\\log2-\\frac{1}{4}=\\frac{1}{2}[\\log2-\\frac{1}{2}]$.\n\nHence, the required area is $\\frac{1}{2}[\\log2-\\frac{1}{2}]$ sq. units.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "k58JInbp9E2KPW7g": {
   "id": "k58JInbp9E2KPW7g",
@@ -1070,20 +1096,42 @@
   "concept": "Angle Between Two Lines",
   "type": "mcq",
   "difficulty": "hard",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Lines${L_1} = ax + by + c = 0$ and ${L_2} = lx + my + n = 0$ intersect at the point $P$ and make an angle $\\theta$ with each other. Find the equation of a line $L$ different from ${L_2}$ which passes through $P$ and makes the same angle $\\theta$ with ${L_1}$. ",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$(a^{2}+b^{2})(lx+my+n)-2(al+bm)(ax+by+c)=0$"
+   },
+   {
+    "id": "B",
+    "text": "$(a^{2}+b^{2})(lx+my+n)+2(al+bm)(ax+by+c)=0$"
+   },
+   {
+    "id": "C",
+    "text": "$(a^{2}+b^{2})(ax+by+c)-2(al+bm)(lx+my+n)=0$"
+   },
+   {
+    "id": "D",
+    "text": "$lx+my+n=0$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Every line through $P$, the point of intersection of $L_{1}=0$ and $L_{2}=0$, can be written as\n\n$(lx+my+n)+\\lambda(ax+by+c)=0,$\n\nwith normal vector $(l+\\lambda a,m+\\lambda b)$. Write $u=a^{2}+b^{2}$, $v=l^{2}+m^{2}$ and $k=al+bm$. The angle between two lines is the angle between their normals (up to a supplement), so this line makes the same angle with $L_{1}$ as $L_{2}$ does if and only if the squares of the cosines are equal:\n\n$\\frac{[a(l+\\lambda a)+b(m+\\lambda b)]^{2}}{(l+\\lambda a)^{2}+(m+\\lambda b)^{2}}=\\frac{(al+bm)^{2}}{l^{2}+m^{2}},\\frac{(k+\\lambda u)^{2}}{v+2\\lambda k+\\lambda^{2}u}=\\frac{k^{2}}{v}.$\n\nCross-multiplying, $v(k+\\lambda u)^{2}=k^{2}(v+2\\lambda k+\\lambda^{2}u)$, which simplifies to\n\n$2\\lambda k(uv-k^{2})+\\lambda^{2}u(uv-k^{2})=0\\Rightarrow\\lambda(uv-k^{2})(2k+\\lambda u)=0.$\n\nHere $uv-k^{2}=(a^{2}+b^{2})(l^{2}+m^{2})-(al+bm)^{2}=(am-bl)^{2}\\ne0$, because $L_{1}$ and $L_{2}$ intersect and so are not parallel. The root $\\lambda=0$ gives $L_{2}$ itself, which is excluded. So\n\n$\\lambda=-\\frac{2k}{u}=-\\frac{2(al+bm)}{a^{2}+b^{2}}.$\n\nSubstituting this value and multiplying by $a^{2}+b^{2}$ gives the line $L$, which is the mirror image of $L_{2}$ in $L_{1}$.\n\nHence, the required line is $(a^{2}+b^{2})(lx+my+n)-2(al+bm)(ax+by+c)=0$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "eHu4L3MYkdlhTEPd": {
   "id": "eHu4L3MYkdlhTEPd",
@@ -1372,22 +1420,45 @@
   "topic": "Maxima and Minima",
   "topicId": "maxima-and-minima",
   "concept": "Maxima and Minima",
-  "type": "mcq",
+  "type": "mcqm",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Investigate  for maxima and minimum the function  $f\\left( x \\right) = \\int\\limits_1^x {\\left[ {2\\left( {t - 1} \\right){{\\left( {t - 2} \\right)}^3} + 3{{\\left( {t - 1} \\right)}^2}{{\\left( {t - 2} \\right)}^2}} \\right]} dt$",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$f$ has a maximum at $x=1$"
+   },
+   {
+    "id": "B",
+    "text": "$f$ has a minimum at $x=\\frac{7}{5}$"
+   },
+   {
+    "id": "C",
+    "text": "$f$ has an extremum at $x=2$"
+   },
+   {
+    "id": "D",
+    "text": "$f$ has a minimum at $x=1$"
+   }
+  ],
+  "correct": [
+   "A",
+   "B"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "By the fundamental theorem of calculus,\n\n$f^{'}(x)=2(x-1)(x-2)^{3}+3(x-1)^{2}(x-2)^{2}=(x-1)(x-2)^{2}\\{2(x-2)+3(x-1)\\}=(x-1)(x-2)^{2}(5x-7).$\n\n$f^{'}(x)=0$ at $x=1,\\frac{7}{5},2$. Since $(x-2)^{2}\\ge0$, for $x\\ne2$ the sign of $f^{'}(x)$ is that of $(x-1)(5x-7)$: $f^{'}(x)>0$ for $x0$ for $\\frac{7}{5}2$.\n\nSo $f^{'}$ changes from positive to negative at $x=1$ (maximum), from negative to positive at $x=\\frac{7}{5}$ (minimum), and does not change sign at $x=2$ (no extremum).\n\nThe integrand is $\\frac{d}{dt}[(t-1)^{2}(t-2)^{3}]$, so $f(x)=(x-1)^{2}(x-2)^{3}$. The maximum value is $f(1)=0$ and the minimum value is $f(\\frac{7}{5})=\\frac{4}{25}\\cdot(-\\frac{27}{125})=-\\frac{108}{3125}$.\n\nHence, $f$ has a maximum at $x=1$ and a minimum at $x=\\frac{7}{5}$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "vwF3xwlVOXXxFlVz": {
   "id": "vwF3xwlVOXXxFlVz",

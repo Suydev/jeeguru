@@ -1311,20 +1311,42 @@
   "concept": "Condition of Concurrency",
   "type": "mcq",
   "difficulty": "easy",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "The set of lines $ax + by + c = 0,$ where $3a + 2b + 4c = 0$ is concurrent at the point ..........",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\left(\\frac{3}{4},\\frac{1}{2}\\right)$"
+   },
+   {
+    "id": "B",
+    "text": "$\\left(\\frac{1}{2},\\frac{3}{4}\\right)$"
+   },
+   {
+    "id": "C",
+    "text": "$(3, 2)$"
+   },
+   {
+    "id": "D",
+    "text": "$\\left(-\\frac{3}{4},-\\frac{1}{2}\\right)$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Dividing the condition $3a+2b+4c=0$ by $4$,\n\n$a\\cdot\\frac{3}{4}+b\\cdot\\frac{1}{2}+c=0.$\n\nThis says that $x=\\frac{3}{4}$, $y=\\frac{1}{2}$ satisfies $ax+by+c=0$ for every $a,b,c$ of the set. So every line of the set passes through the point $(\\frac{3}{4},\\frac{1}{2})$.\n\nHence, the lines are concurrent at $(\\frac{3}{4},\\frac{1}{2})$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "iBZLaKN16zUEte9p": {
   "id": "iBZLaKN16zUEte9p",
@@ -1348,20 +1370,42 @@
   "concept": "Various Forms of Straight Line",
   "type": "mcq",
   "difficulty": "easy",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "$y = {10^x}$ is the reflection of ${\\log _{10}}\\,x$ in the line whose equation is ...........",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$y = x$"
+   },
+   {
+    "id": "B",
+    "text": "$y = -x$"
+   },
+   {
+    "id": "C",
+    "text": "$x = 0$"
+   },
+   {
+    "id": "D",
+    "text": "$y = 0$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "A point $(p,q)$ lies on $y=\\log1_{0}x$ if and only if $q=\\log1_{0}p$, i.e. $p=10^{q}$, which means that the point $(q,p)$ lies on $y=10^{x}$.\n\nThe point $(q,p)$ is the image of $(p,q)$ in the line $y=x$: the segment joining them has slope $-1$, so it is perpendicular to $y=x$, and its midpoint $(\\frac{p+q}{2},\\frac{p+q}{2})$ lies on $y=x$.\n\nSo the functions $y=10^{x}$ and $y=\\log1_{0}x$ are inverses of each other, and the graph of each is the reflection of the other in $y=x$.\n\nHence, the required line is $y=x$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "jxyqIcLHP3MaQzom": {
   "id": "jxyqIcLHP3MaQzom",
@@ -1385,20 +1429,42 @@
   "concept": "Differentiation of Composite Function",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "If  $y = f\\left( {{{2x - 1} \\over {{x^2} + 1}}} \\right)$  and $f'\\left( x \\right) = \\sin {x^2}$, then ${{dy} \\over {dx}} = ..........$ ",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{2+2x-2x^{2}}{(x^{2}+1)^{2}}\\sin\\left(\\frac{2x-1}{x^{2}+1}\\right)^{2}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{2+2x-2x^{2}}{(x^{2}+1)^{2}}\\sin\\left(\\frac{2x-1}{x^{2}+1}\\right)$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{2-2x-2x^{2}}{(x^{2}+1)^{2}}\\sin\\left(\\frac{2x-1}{x^{2}+1}\\right)^{2}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{2+2x-2x^{2}}{x^{2}+1}\\sin\\left(\\frac{2x-1}{x^{2}+1}\\right)^{2}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Let $u=\\frac{2x-1}{x^{2}+1}$, so that $y=f(u)$. By the chain rule,\n\n$\\frac{dy}{dx}=f'(u)\\frac{du}{dx}=\\sin(u2)\\frac{du}{dx}.$\n\nBy the quotient rule,\n\n$\\frac{du}{dx}=\\frac{2(x^{2}+1)-(2x-1)\\cdot2x}{(x^{2}+1)^{2}}=\\frac{2+2x-2x^{2}}{(x^{2}+1)^{2}}.$\n\nHence, $\\frac{dy}{dx}=\\frac{2+2x-2x^{2}}{(x^{2}+1)^{2}}\\sin(\\frac{2x-1}{x^{2}+1})2$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "oW7fb3uBqoiJVlMa": {
   "id": "oW7fb3uBqoiJVlMa",

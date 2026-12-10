@@ -1635,20 +1635,42 @@
   "concept": "Tangent and Normal",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "A curve $C$ has the property that if the tangent drawn at any point $P$ on $C$ meets the co-ordinate axes at $A$ and $B$, then $P$ is the mid-point of $AB$. The curve passes through the point $(1, 1)$. Determine the equation of the curve. ",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$xy=1$"
+   },
+   {
+    "id": "B",
+    "text": "$xy=-1$"
+   },
+   {
+    "id": "C",
+    "text": "$xy=2$"
+   },
+   {
+    "id": "D",
+    "text": "$y=x$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Let $P(x,y)$ be any point of $C$ and $y'=\\frac{dy}{dx}$. The tangent at $P$ is\n\n$Y-y=y^{'}(X-x).$\n\nIt meets the $x$-axis at $A(x-\\frac{y}{y^{'}},0)$ and the $y$-axis at $B(0,y-xy^{'})$.\n\nSince $P$ is the mid-point of $AB$, $x=\\frac{1}{2}(x-\\frac{y}{y^{'}})$, i.e.\n\n$x=-\\frac{y}{y^{'}}\\Rightarrow\\frac{dy}{dx}=-\\frac{y}{x}.$\n\nThe condition on the ordinates, $y=\\frac{1}{2}(y-xy^{'})$, gives the same equation.\n\nSeparating the variables, $\\frac{dy}{y}+\\frac{dx}{x}=0$, so $\\ln|x|+\\ln|y|=$, i.e. $xy=c$. Since the curve passes through $(1,1)$, $c=1$.\n\nHence, the equation of the curve is $xy=1$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "yXl7paSFoheNjSjE": {
   "id": "yXl7paSFoheNjSjE",

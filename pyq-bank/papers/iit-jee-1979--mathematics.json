@@ -274,20 +274,42 @@
   "concept": "Common Roots",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 3.0,
+  "marks": 4.0,
   "negMarks": 1.0,
   "content": "If $\\alpha ,\\,\\beta$ are the roots of ${x^2} + px + q = 0$ and $\\gamma ,\\,\\delta$ are the roots of ${x^2} + rx + s = 0,$ evaluate $\\left( {\\alpha  - \\gamma } \\right)\\left( {\\alpha  - \\delta } \\right)\\left( {\\beta  - \\gamma } \\right)$ $\\left( {\\beta  - \\delta } \\right)$ in terms of $p,\\,q,\\,r$ and $s$. \n<p>deduce the condition that the equations have a common root.</p> ",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$(s - q)^2 + (p - r)(ps - qr)$"
+   },
+   {
+    "id": "B",
+    "text": "$(s - q)^2 + (p - r)(qr - ps)$"
+   },
+   {
+    "id": "C",
+    "text": "$(s - q)^2 + (r - p)(ps - qr)$"
+   },
+   {
+    "id": "D",
+    "text": "$(s - q)^2 + (p - r)(ps + qr)$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Given, $\\alpha$ and $\\beta$ are the roots of $x^{2}+px+q=0$, and $\\gamma$ and $\\delta$ are the roots of $x^{2}+rx+s=0$.\n\nTherefore,\n\n$x^{2}+px+q=(x-\\alpha)(x-\\beta)$\n\n$x^{2}+rx+s=(x-\\gamma)(x-\\delta)$\n\nwith $\\alpha+\\beta=-p$ and $\\alpha\\beta=q$.\n\nEvaluating $x^{2}+rx+s=(x-\\gamma)(x-\\delta)$ at $x=\\alpha$ and $x=\\beta$,\n\n$(\\alpha-\\gamma)(\\alpha-\\delta)=\\alpha^{2}+r\\alpha+s$\n\n$(\\beta-\\gamma)(\\beta-\\delta)=\\beta^{2}+r\\beta+s$\n\nSince $\\alpha$ and $\\beta$ satisfy $x^{2}+px+q=0$,\n\n$\\alpha^{2}=-p\\alpha-q,\\beta^{2}=-p\\beta-q$\n\nSubstituting these relations into the expressions gives\n\n$(\\alpha-\\gamma)(\\alpha-\\delta)=-p\\alpha-q+r\\alpha+s=(r-p)\\alpha+(s-q)$\n\n$(\\beta-\\gamma)(\\beta-\\delta)=-p\\beta-q+r\\beta+s=(r-p)\\beta+(s-q)$\n\nMultiplying these two equations,\n\n$(\\alpha-\\gamma)(\\alpha-\\delta)(\\beta-\\gamma)(\\beta-\\delta)=[(r-p)\\alpha+(s-q)][(r-p)\\beta+(s-q)]$\n\n$=(r-p)^{2}\\alpha\\beta+(r-p)(s-q)(\\alpha+\\beta)+(s-q)^{2}$\n\nOn substituting $\\alpha+\\beta=-p$ and $\\alpha\\beta=q$,\n\n$(\\alpha-\\gamma)(\\alpha-\\delta)(\\beta-\\gamma)(\\beta-\\delta)=q(r-p)^{2}-p(r-p)(s-q)+(s-q)^{2}$\n\n$=(s-q)^{2}+(r-p)[q(r-p)-p(s-q)]$\n\n$=(s-q)^{2}+(r-p)(qr-ps)$\n\n$=(s-q)^{2}+(p-r)(ps-qr)$\n\nFor the two quadratic equations to have a common root, at least one factor in the product must vanish, which requires\n\n$(\\alpha-\\gamma)(\\alpha-\\delta)(\\beta-\\gamma)(\\beta-\\delta)=0$\n\nHence, the expression evaluates to $(s-q)^{2}+(p-r)(ps-qr)$, and the condition for a common root is $(s-q)^{2}=(p-r)(qr-ps)$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "5uFiGPGEWYFWCBlo": {
   "id": "5uFiGPGEWYFWCBlo",
@@ -860,20 +882,42 @@
   "concept": "Integration by Substitution",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 3.0,
+  "marks": 4.0,
   "negMarks": 1.0,
   "content": "Evaluate $\\int {{{{x^2}dx} \\over {{{\\left( {a + bx} \\right)}^2}}}}$ ",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{1}{b^{3}}\\left[a+bx-2a\\log|a+bx|-\\frac{a^{2}}{a+bx}\\right]+C$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{1}{b^{3}}\\left[a+bx-2a\\log|a+bx|+\\frac{a^{2}}{a+bx}\\right]+C$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{1}{b^{2}}\\left[a+bx-2a\\log|a+bx|-\\frac{a^{2}}{a+bx}\\right]+C$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{1}{b^{3}}\\left[a+bx-a\\log|a+bx|-\\frac{a^{2}}{a+bx}\\right]+C$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Put $a+bx=t$, so that $x=\\frac{t-a}{b}$ and $dx=\\frac{dt}{b}$. Then\n\n$\\int\\frac{x^{2}dx}{(a+bx)^{2}}=\\frac{1}{b^{3}}\\int\\frac{(t-a)^{2}}{t^{2}}dt=\\frac{1}{b^{3}}\\int(1-\\frac{2a}{t}+\\frac{a^{2}}{t^{2}})dt$\n\n$=\\frac{1}{b^{3}}[t-2a\\log|t|-\\frac{a^{2}}{t}]+C.$\n\nHence, $\\int\\frac{x^{2}dx}{(a+bx)^{2}}=\\frac{1}{b^{3}}[a+bx-2a\\log|a+bx|-\\frac{a^{2}}{a+bx}]+C$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "qifghulqPV2FcOxo": {
   "id": "qifghulqPV2FcOxo",

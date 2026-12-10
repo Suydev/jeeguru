@@ -347,20 +347,42 @@
   "concept": "Maxima and Minima",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Let $(h, k)$ be a fixed point, where $h > 0,k > 0.$. A straight line passing through this point cuts the possitive direction of the coordinate axes at the points $P$ and $Q$. Find the minimum area of the triangle $OPQ$, $O$ being the origin. ",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$2hk$"
+   },
+   {
+    "id": "B",
+    "text": "$hk$"
+   },
+   {
+    "id": "C",
+    "text": "$4hk$"
+   },
+   {
+    "id": "D",
+    "text": "$\\dfrac{hk}{2}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "A line through $(h,k)$ meeting both positive axes has negative slope; let it be $-m$, $m>0$:\n\n$y-k=-m(x-h).$\n\nIt meets the axes at $P(h+\\frac{k}{m},0)$ and $Q(0,k+mh)$. The area of triangle $OPQ$ is\n\n$A=\\frac{1}{2}(h+\\frac{k}{m})(k+mh)=\\frac{1}{2}(2hk+h^{2}m+\\frac{k^{2}}{m}).$\n\n$\\frac{dA}{dm}=\\frac{1}{2}(h^{2}-\\frac{k^{2}}{m^{2}})=0\\Rightarrow m=\\frac{k}{h}(m>0),$\n\nand $\\frac{d^{2}A}{dm^{2}}=\\frac{k^{2}}{m^{3}}>0$, so $A$ is minimum there:\n\n$A_{\\min}=\\frac{1}{2}(2hk+hk+hk)=2hk.$\n\nHence, the minimum area of triangle $OPQ$ is $2hk$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "khuFONA3Z4H1hLT7": {
   "id": "khuFONA3Z4H1hLT7",
@@ -438,20 +460,42 @@
   "concept": "Solving Trigonometric Equations",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Find the smallest positive number $p$ for which the equation $\\cos \\left( {p\\,\\sin x} \\right) = \\sin \\left( {p\\cos x} \\right)$ has a solution $x\\, \\in \\,\\left[ {0,2\\pi } \\right]$. ",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{\\pi}{4}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{\\pi\\sqrt{2}}{4}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{\\pi}{2}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{\\pi}{\\sqrt{2}}$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Writing $\\sin(p\\cos x)=\\cos(\\frac{\\pi}{2}-p\\cos x)$, the equation becomes\n\n$\\cos(p\\sin x)=\\cos(\\frac{\\pi}{2}-p\\cos x)\\Rightarrow p\\sin x=2n\\pi\\pm(\\frac{\\pi}{2}-p\\cos x),n\\in Z.$\n\nThis gives\n\n$p(\\sin x+\\cos x)=2n\\pi+\\frac{\\pi}{2}p(\\sin x-\\cos x)=2n\\pi-\\frac{\\pi}{2}.$\n\nNow $|\\sin x\\pm\\cos x|=\\sqrt{2}\\mid$, while $\\mid$ for every integer $n$. So for $p>0$ either equation requires\n\n$\\sqrt{2}p\\ge\\frac{\\pi}{2}\\Rightarrow p\\ge\\frac{\\pi}{2\\sqrt{}2}=\\frac{\\pi\\sqrt{2}}{4}.$\n\nThis value is attained: for $p=\\frac{\\pi}{2\\sqrt{}2}$ and $x=\\frac{\\pi}{4}$, $p\\sin x=p\\cos x=\\frac{\\pi}{4}$, and $\\cos\\frac{\\pi}{4}=\\sin\\frac{\\pi}{4}$.\n\nHence, the smallest positive value of $p$ is $\\frac{\\pi\\sqrt{2}}{4}$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "30HVHB7BdAfwX6GG": {
   "id": "30HVHB7BdAfwX6GG",

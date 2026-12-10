@@ -67,19 +67,41 @@
   "concept": "Dimensions of Physical Quantities",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 2.0,
-  "negMarks": 0.0,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "A gas bubble, from an explosion under water, oscillates with a period T proportional to $p^{a}d^{b}E^{c}$. Where 'P' is the static pressure, 'd' is the density of water and 'E' is the total energy of the explosion. Find the value of a, b and c.",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$a = -\\dfrac{5}{6},\\ b = \\dfrac{1}{2},\\ c = \\dfrac{1}{3}$"
+   },
+   {
+    "id": "B",
+    "text": "$a = \\dfrac{5}{6},\\ b = \\dfrac{1}{2},\\ c = \\dfrac{1}{3}$"
+   },
+   {
+    "id": "C",
+    "text": "$a = -\\dfrac{5}{6},\\ b = -\\dfrac{1}{2},\\ c = \\dfrac{1}{3}$"
+   },
+   {
+    "id": "D",
+    "text": "$a = -\\dfrac{5}{6},\\ b = \\dfrac{1}{2},\\ c = -\\dfrac{1}{3}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "The dimensions of the quantities involved are\n\n$[p]=[^{-1-2}],[d]=[^{-3}],[E]=[^{2-2}]$\n\nand the period has dimensions $[001]$. Since $T\\propto p^{a}d^{b}E^{c}$,\n\n$[001]=[-1-2]a[-3]b[2-2]c$\n\nEquating the powers of M, L and T on the two sides:\n\n$:a+b+c=0$\n\n$:-a-3b+2c=0$\n\n$:-2a-2c=1$\n\nThe third equation gives $a+c=-\\frac{1}{2}$, and then the first gives $b=\\frac{1}{2}$. With $b=\\frac{1}{2}$ the second equation becomes $-a+2c=\\frac{3}{2}$. Adding this to $a+c=-\\frac{1}{2}$ gives $3c=1$, so $c=\\frac{1}{3}$ and\n\n$a=-\\frac{1}{2}-\\frac{1}{3}=-\\frac{5}{6}$\n\nHence, $a=-\\frac{5}{6}$, $b=\\frac{1}{2}$ and $c=\\frac{1}{3}$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  }
 }

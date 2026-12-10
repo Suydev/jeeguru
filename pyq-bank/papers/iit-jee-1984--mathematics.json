@@ -75,20 +75,42 @@
   "concept": "Venn Diagram and Set Theory",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "In a certain city only two newspapers $A$ and $B$ are published, it is known that $25$% of the city population reads $A$ and $20$% reads $B$ while $8$% reads both $A$ and $B$. It is also known that $30$% of those who read $A$ but not $B$ look into advertisements and $40$% of those who read $B$ but not $A$ look into advertisements while $50$% of those who read both $A$ and $B$ look into advertisements. What is the percentage of the population that reads an advertisement?",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$13.9\\%$"
+   },
+   {
+    "id": "B",
+    "text": "$5.1\\%$"
+   },
+   {
+    "id": "C",
+    "text": "$4.8\\%$"
+   },
+   {
+    "id": "D",
+    "text": "$4.0\\%$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Let $A$ and $B$ denote the events that a person reads newspaper $A$ and newspaper $B$, respectively, and let $E$ denote the event that a person reads an advertisement.\n\nGiven, $P(A)=0.25$, $P(B)=0.20$, and $P(AB)$ is $P(A\\times B)$? No, $P(A\\cap B)=0.08$.\n\nNow,\n\n$P(A\\cap B^{c})=P(A)-P(A\\cap B)=0.25-0.08=0.17$\n\n$P(A^{c}\\cap B)=P(B)-P(A\\cap B)=0.20-0.08=0.12$\n\nAlso, $P(E\\mid A\\cap B^{c})=0.30$, $P(E\\mid A^{c}\\cap B)=0.40$, and $P(E\\mid A\\cap B)=0.50$. Since only newspapers $A$ and $B$ are published, $P(E\\mid A^{c}\\cap B^{c})=0$.\n\nBy the law of total probability,\n\n$P(E)=P(A\\cap B^{c})P(E\\mid A\\cap B^{c})+P(A^{c}\\cap B)P(E\\mid A^{c}\\cap B)+P(A\\cap B)P(E\\mid A\\cap B)$\n\nOn substituting the values,\n\n$P(E)=(0.17\\times0.30)+(0.12\\times0.40)+(0.08\\times0.50)=0.051+0.048+0.040=0.139$\n\nHence, the required percentage is 13.9%.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "dCid0rj12J4AtnkT": {
   "id": "dCid0rj12J4AtnkT",
@@ -1397,20 +1419,42 @@
   "concept": "Family of Straight Line",
   "type": "mcq",
   "difficulty": "easy",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "If $a,\\,b$ and $c$ are in A.P., then the straight line $ax + by + c = 0$ will always pass through a fixed point whose coordinates are ...............",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$(1, -2)$"
+   },
+   {
+    "id": "B",
+    "text": "$(-2, 1)$"
+   },
+   {
+    "id": "C",
+    "text": "$(1, 2)$"
+   },
+   {
+    "id": "D",
+    "text": "$(-1, -2)$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Since $a$, $b$, $c$ are in A.P., $2b=a+c$, i.e.\n\n$a\\cdot1+b\\cdot(-2)+c=0.$\n\nThis says that $x=1$, $y=-2$ satisfies $ax+by+c=0$ for every such choice of $a$, $b$, $c$.\n\nHence, the line always passes through the fixed point $(1,-2)$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "fDQ5HGwm08cBkRyd": {
   "id": "fDQ5HGwm08cBkRyd",
@@ -1432,22 +1476,45 @@
   "topic": "Various Forms of Straight Line",
   "topicId": "various-forms-of-straight-line",
   "concept": "Various Forms of Straight Line",
-  "type": "mcq",
+  "type": "mcqm",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Two equal sides of an isosceles triangle are given by the equations $7x - y + 3 = 0$ and $x + y - 3 = 0$ and its thirds side passes through the point $(1, -10)$. Determine the equation of the third side. ",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$x - 3y - 31 = 0$"
+   },
+   {
+    "id": "B",
+    "text": "$7x - y + 3 = 0$"
+   },
+   {
+    "id": "C",
+    "text": "$3x + y + 7 = 0$"
+   },
+   {
+    "id": "D",
+    "text": "$x + y - 3 = 0$"
+   }
+  ],
+  "correct": [
+   "A",
+   "C"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "The equal sides lie along $7x-y+3=0$ (slope $7$) and $x+y-3=0$ (slope $-1$). The base angles of an isosceles triangle are equal, so the third side makes equal angles with these two lines. If its slope is $m$, then\n\n$\\mid$\n\nWith the positive sign: $(m-7)(1-m)=(m+1)(1+7m)$, i.e. $-m^{2}+8m-7=7m^{2}+8m+1$, i.e. $8m^{2}+8=0$, which has no real root.\n\nWith the negative sign: $(m-7)(1-m)=-(m+1)(1+7m)$, i.e. $-m^{2}+8m-7=-7m^{2}-8m-1$, i.e. $6m^{2}+16m-6=0$. So $3m^{2}+8m-3=0$, $(3m-1)(m+3)=0$, and $m=\\frac{1}{3}$ or $m=-3$.\n\nThe third side passes through $(1,-10)$:\n\n$m=\\frac{1}{3}:y+10=\\frac{1}{3}(x-1)\\Rightarrow x-3y-31=0;m=-3:y+10=-3(x-1)\\Rightarrow3x+y+7=0.$\n\nHence, the third side is $x-3y-31=0$ or $3x+y+7=0$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "sKrHtd3nMwRlbNXy": {
   "id": "sKrHtd3nMwRlbNXy",

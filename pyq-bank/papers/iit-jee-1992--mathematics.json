@@ -21,11 +21,30 @@
   "concept": "Conditional Probability and Multiplication Theorem",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "A lot contains $50$ defective and $50$ non defective bulbs. Two bulbs are drawn at random, one at a time, with replacement. The events $A, B, C$ are defined as \n<br>$A=$ (the first bulbs is defective)\n<br>$B=$ (the second bulbs is non-defective)\n<br>$C=$ (the two bulbs are both defective or both non defective) \n<br>Determine whether \n<br>(i) $\\,\\,\\,\\,\\,$ $A, B, C$ are pairwise independent\n<br>(ii)$\\,\\,\\,\\,\\,$ $A, B, C$ are independent ",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "(i) Yes, $A, B, C$ are pairwise independent; (ii) No, they are not independent"
+   },
+   {
+    "id": "B",
+    "text": "(i) Yes, $A, B, C$ are pairwise independent; (ii) Yes, they are independent"
+   },
+   {
+    "id": "C",
+    "text": "(i) No, $A, B, C$ are not pairwise independent; (ii) Yes, they are independent"
+   },
+   {
+    "id": "D",
+    "text": "(i) No, $A, B, C$ are not pairwise independent; (ii) No, they are not independent"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
@@ -34,7 +53,10 @@
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "7SvBBXmpjs712jvX": {
   "id": "7SvBBXmpjs712jvX",
@@ -479,22 +501,26 @@
   "topic": "Properties of Definite Integration",
   "topicId": "properties-of-definite-integration",
   "concept": "Properties of Definite Integration",
-  "type": "mcq",
+  "type": "integer",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Determine a positive integer $n \\le 5,$ such that  $\\int\\limits_0^1 {{e^x}{{\\left( {x - 1} \\right)}^n}dx = 16 - 6e}$",
   "options": [],
   "correct": [],
-  "answer": null,
+  "answer": "3",
   "answerSpec": {
-   "kind": "none"
+   "kind": "exact",
+   "value": 3
   },
-  "solution": "",
+  "solution": "Let $I_{n}=\\int_{0}^{1}e^{x}(x-1)^{n}dx$. Integrating by parts with $e^{x}$ as the second function, for $n\\ge1$,\n\n$I_{n}=[e^{x}(x-1)^{n}]_{0}^{1}-n\\int_{0}^{1}e^{x}(x-1)^{n-1}dx=-(-1)^{n}-nI_{n-1}.$\n\nAlso $I_{0}=\\int_{0}^{1}e^{x}dx=e-1$. Using the reduction formula,\n\n$I_{1}=1-(e-1)=2-e,$\n\n$I_{2}=-1-2(2-e)=2e-5,$\n\n$I_{3}=1-3(2e-5)=16-6e.$\n\nContinuing, $I_{4}=-1-4(16-6e)=24e-65$ and $I_{5}=1-5(24e-65)=326-120e$, so no other $n\\le5$ gives $16-6e$.\n\nHence, the required value is $n=3$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "6t1XYGf4YVfSrblF": {
   "id": "6t1XYGf4YVfSrblF",
@@ -590,22 +616,45 @@
   "topic": "Vector or Cross Product of Two Vectors and Its Applications",
   "topicId": "vector-or-cross-product-of-two-vectors-and-its-applications",
   "concept": "Vector or Cross Product of Two Vectors and Its Applications",
-  "type": "mcq",
+  "type": "mcqm",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "A unit vector coplanar with $\\overrightarrow i  + \\overrightarrow j  + 2\\overrightarrow k$ and $\\overrightarrow i  + 2\\overrightarrow j  + \\overrightarrow k$ and perpendicular to $\\overrightarrow i  + \\overrightarrow j  + \\overrightarrow k$ is ...........",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\dfrac{\\hat{j} - \\hat{k}}{\\sqrt{2}}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\dfrac{-\\hat{j} + \\hat{k}}{\\sqrt{2}}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\dfrac{\\hat{j} + \\hat{k}}{\\sqrt{2}}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\dfrac{\\hat{i} - \\hat{j}}{\\sqrt{2}}$"
+   }
+  ],
+  "correct": [
+   "A",
+   "B"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Let $a\u20d7=\\hat{i}+\\hat{j}+2\\hat{k}$, $\\vec{b}=\\hat{i}+2\\hat{j}+\\hat{k}$ and $c\u20d7=\\hat{i}+\\hat{j}+\\hat{k}$. A vector coplanar with $a\u20d7$ and $\\vec{b}$ has the form\n\n$\u20d7r=\\lambda a\u20d7+\\mu\\vec{b}=(\\lambda+\\mu)\\hat{i}+(\\lambda+2\\mu)\\hat{j}+(2\\lambda+\\mu)\\hat{k}.$\n\nThe condition $\u20d7r\\cdot c\u20d7=0$ gives\n\n$(\\lambda+\\mu)+(\\lambda+2\\mu)+(2\\lambda+\\mu)=0\\Rightarrow4\\lambda+4\\mu=0\\Rightarrow\\mu=-\\lambda.$\n\nThen $\u20d7r=\\lambda(a\u20d7-\\vec{b})=\\lambda(-\\hat{j}+\\hat{k})$. Its magnitude is $\\sqrt{2}|\\lambda|$, so $\u20d7r$ is a unit vector for $\\lambda=\\pm\\frac{1}{\\sqrt{}2}$.\n\nHence, the required unit vector is $\\frac{\\hat{j}-\\hat{k}}{\\sqrt{}2}$ or $\\frac{-\\hat{j}+\\hat{k}}{\\sqrt{}2}$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "oLiND91FjNmuTKKh": {
   "id": "oLiND91FjNmuTKKh",
@@ -999,11 +1048,30 @@
   "concept": "Area Bounded Between The Curves",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Sketch the region bounded by the curves $y = {x^2}$ and \n<br>$y = {2 \\over {1 + {x^2}}}.$ Find the area.",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\pi-\\frac{2}{3}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\pi+\\frac{2}{3}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{\\pi}{2}-\\frac{1}{3}$"
+   },
+   {
+    "id": "D",
+    "text": "$2\\pi-\\frac{2}{3}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
@@ -1012,6 +1080,9 @@
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  }
 }

@@ -278,20 +278,42 @@
   "concept": "Inequalities",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Find all real values of $x$ which satisfy ${x^2} - 3x + 2 > 0$ and ${x^2} - 2x - 4 \\le 0$ ",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$x\\in[1-\\sqrt{5},\\,1)\\cup(2,\\,1+\\sqrt{5}]$"
+   },
+   {
+    "id": "B",
+    "text": "$x\\in[1-\\sqrt{5},\\,1+\\sqrt{5}]$"
+   },
+   {
+    "id": "C",
+    "text": "$x\\in(-\\infty,1)\\cup(2,\\infty)$"
+   },
+   {
+    "id": "D",
+    "text": "$x\\in(1-\\sqrt{5},\\,1]\\cup[2,\\,1+\\sqrt{5})$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "The first inequality factorises as\n\n$x^{2}-3x+2=(x-1)(x-2)>0\\Rightarrow x2$\n\nThe second inequality, by completing the square, is\n\n$x^{2}-2x-4=(x-1)^{2}-5\\le0\\Rightarrow|x-1|\\le\\sqrt{5}\\Rightarrow1-\\sqrt{5}\\le x\\le1+\\sqrt{5}$\n\nSince $1-\\sqrt{5}\\approx-1.242$, both pieces of the first set meet the interval $[1-\\sqrt{5,}1+\\sqrt{5]}$, and the common values are\n\n$x\\in[1-\\sqrt{5,}1)\\cup(2,1+\\sqrt{5]}$\n\nHence, the answer is $x\\in[1-\\sqrt{5,}1)\\cup(2,1+\\sqrt{5]}$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "iLSI0Tb4dddz2Xlk": {
   "id": "iLSI0Tb4dddz2Xlk",
@@ -812,22 +834,45 @@
   "topic": "Plane in Space",
   "topicId": "plane-in-space",
   "concept": "Plane in Space",
-  "type": "mcq",
+  "type": "mcqm",
   "difficulty": "easy",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "The unit vector perpendicular to the plane determined by $P\\left( {1, - 1,2} \\right),\\,Q\\left( {2,0, - 1} \\right)$ and $R\\left( {0,2,1} \\right)$ is ...........",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{2\\hat{i}+\\hat{j}+\\hat{k}}{\\sqrt{6}}$"
+   },
+   {
+    "id": "B",
+    "text": "$-\\frac{2\\hat{i}+\\hat{j}+\\hat{k}}{\\sqrt{6}}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{\\hat{i}+2\\hat{j}+\\hat{k}}{\\sqrt{6}}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{2\\hat{i}+\\hat{j}+\\hat{k}}{\\sqrt{96}}$"
+   }
+  ],
+  "correct": [
+   "A",
+   "B"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "A vector perpendicular to the plane $PQR$ is $P\\rightarrow\\leftarrow Q$.\n\n$P\\rightarrow\\leftarrow Q$\n\n$P\\rightarrow\\leftarrow R$\n\n$P\\rightarrow\\leftarrow Q$\n\nIts magnitude is $\\sqrt{64+16+16}=\\sqrt{96}=4\\sqrt{6}$. A unit normal may point to either side of the plane, so the unit vectors perpendicular to the plane are\n\n$\\pm\\frac{8\\hat{i}+4\\hat{j}+4\\hat{k}}{4\\sqrt{}6}=\\pm\\frac{2\\hat{i}+\\hat{j}+\\hat{k}}{\\sqrt{}6}.$\n\nHence, the required unit vector is $\\pm\\frac{2\\hat{i}+\\hat{j}+\\hat{k}}{\\sqrt{}6}$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "lb21IMCmndV1WwHn": {
   "id": "lb21IMCmndV1WwHn",
@@ -2361,22 +2406,46 @@
   "topic": "Properties of Inverse Trigonometric Functions",
   "topicId": "properties-of-inverse-trigonometric-functions",
   "concept": "Properties of Inverse Trigonometric Functions",
-  "type": "mcq",
+  "type": "mcqm",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Find all the solution of $4$ ${\\cos ^2}x\\sin x - 2{\\sin ^2}x = 3\\sin x$",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$x = n\\pi$, $n$ any integer"
+   },
+   {
+    "id": "B",
+    "text": "$x = n\\pi + (-1)^n\\dfrac{\\pi}{10}$, $n$ any integer"
+   },
+   {
+    "id": "C",
+    "text": "$x = n\\pi + (-1)^n\\left(-\\dfrac{3\\pi}{10}\\right)$, $n$ any integer"
+   },
+   {
+    "id": "D",
+    "text": "$x = n\\pi + (-1)^n\\dfrac{\\pi}{5}$, $n$ any integer"
+   }
+  ],
+  "correct": [
+   "A",
+   "B",
+   "C"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "The equation can be written as\n\n$4\\cos2x\\sin x-2\\sin2x-3\\sin x=0\\Rightarrow\\sin x(4\\cos2x-2\\sin x-3)=0$\n\nCase 1: $\\sin x=0$, which gives $x=n\\pi$.\n\nCase 2: $4\\cos2x-2\\sin x-3=0$. Writing $\\cos2x=1-\\sin2x$,\n\n$4-4\\sin2x-2\\sin x-3=0\\Rightarrow4\\sin2x+2\\sin x-1=0$\n\n$sinx=\\frac{-2\\pm\\sqrt{4+16}}{8}=\\frac{-1\\pm\\sqrt{5}}{4}$\n\nBoth values lie in $[-1,1]$. Recall $\\sin\\frac{\\pi}{10}=\\sin18^{\\circ}=\\frac{\\sqrt{5-}1}{4}$ and $\\sin\\frac{3\\pi}{10}=\\sin54^{\\circ}=\\cos36^{\\circ}=\\frac{\\sqrt{5+}1}{4}$.\n\nIf $\\sin x=\\frac{\\sqrt{5-}1}{4}=\\sin\\frac{\\pi}{10}$, then $x=n\\pi+(-1)^{n}\\frac{\\pi}{10}$.\n\nIf $\\sin x=-\\frac{\\sqrt{5+}1}{4}=\\sin(-\\frac{3\\pi}{10})$, then $x=n\\pi+(-1)^{n}(-\\frac{3\\pi}{10})$.\n\nHence, all the solutions are $x=n\\pi$, $x=n\\pi+(-1)^{n}\\frac{\\pi}{10}$ and $x=n\\pi+(-1)^{n}(-\\frac{3\\pi}{10})$, where $n$ is any integer.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "vq72PhJ1WJyxV7uJ": {
   "id": "vq72PhJ1WJyxV7uJ",
@@ -2446,20 +2515,42 @@
   "concept": "Locus",
   "type": "mcq",
   "difficulty": "easy",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Given the points $A\\left( {0,4} \\right)$ and $B\\left( {0, - 4} \\right)$, the equation of the locus of the point $P\\left( {x,y} \\right)$ such that $\\left| {AP - BP} \\right| = 6$ is .............",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{y^{2}}{9}-\\frac{x^{2}}{7}=1$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{x^{2}}{9}-\\frac{y^{2}}{7}=1$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{y^{2}}{9}+\\frac{x^{2}}{7}=1$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{y^{2}}{7}-\\frac{x^{2}}{9}=1$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Here $AP=\\sqrt{x^{2}+(y-4)^{2}}$ and $BP=\\sqrt{x^{2}+(y+4)^{2}}$, so\n\n$BP^{2}-AP^{2}=(y+4)^{2}-(y-4)^{2}=16y.$\n\nGiven $|AP-BP|=6$, write $BP-AP=6\\epsilon$ with $\\epsilon=\\pm1$. Then $BP+AP=\\frac{16y}{6\\epsilon}=\\frac{8y}{3\\epsilon}$, and adding the two relations,\n\n$2BP=6\\epsilon+\\frac{8y}{3\\epsilon}\\Rightarrow BP=3\\epsilon+\\frac{4y}{3\\epsilon}.$\n\nSquaring, with $\\epsilon^{2}=1$,\n\n$x^{2}+y^{2}+8y+16=9+8y+\\frac{16y^{2}}{9}\\Rightarrow x^{2}-\\frac{7y^{2}}{9}+7=0\\Rightarrow\\frac{y^{2}}{9}-\\frac{x^{2}}{7}=1.$\n\nThis is the hyperbola with foci $A$ and $B$, transverse axis $2a=6$ along the $y$-axis, $ae=4$ and $b^{2}=16-9=7$.\n\nHence, the required locus is $\\frac{y^{2}}{9}-\\frac{x^{2}}{7}=1$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "JcORLEBrYQo0fF22": {
   "id": "JcORLEBrYQo0fF22",

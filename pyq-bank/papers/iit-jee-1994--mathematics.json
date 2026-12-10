@@ -75,20 +75,42 @@
   "concept": "Conditional Probability and Multiplication Theorem",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "If two events $A$ and $B$ are such that $P\\,\\,\\left( {{A^c}} \\right)\\,\\, = \\,\\,0.3,\\,\\,P\\left( B \\right) = 0.4$ and $P\\left( {A \\cap {B^c}} \\right) = 0.5,$  then $P\\left( {B/\\left( {A \\cup {B^c}} \\right)} \\right.$$\\left. \\, \\right] =$ ............",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{1}{4}$"
+   },
+   {
+    "id": "B",
+    "text": "$0.2$"
+   },
+   {
+    "id": "C",
+    "text": "$0.8$"
+   },
+   {
+    "id": "D",
+    "text": "$0.5$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Given, $P(A^{c})=0.3$, $P(B)=0.4$, and $P(A\\cap B^{c})=0.5$.\n\n$P(A)=1-P(A^{c})=1-0.3=0.7$\n\n$P(B^{c})=1-P(B)=1-0.4=0.6$\n\nSince $P(A)=P(A\\cap B)+P(A\\cap B^{c})$,\n\n$P(A\\cap B)=P(A)-P(A\\cap B^{c})=0.7-0.5=0.2$\n\nBy the distributive property of sets,\n\n$B\\cap(A\\cup B^{c})=(B\\cap A)\\cup(B\\cap B^{c})=(A\\cap B)\\cup\\emptyset=A\\cap B$\n\nThe probability of the condition is\n\n$P(A\\cup B^{c})=P(A)+P(B^{c})-P(A\\cap B^{c})=0.7+0.6-0.5=0.8$\n\nTherefore,\n\n$P(B\\mid A\\cup Bc)=\\frac{P(B\\cap(A\\cup B^{c}))}{P(A\\cup B^{c})}=\\frac{P(A\\cap B)}{P(A\\cup B^{c})}=\\frac{0.2}{0.8}=\\frac{1}{4}$\n\nHence, the required value is $\\frac{1}{4}$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "r2Vj0NarQialwc7E": {
   "id": "r2Vj0NarQialwc7E",

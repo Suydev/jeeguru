@@ -21,20 +21,42 @@
   "concept": "Permutation and Combination Based Problem",
   "type": "mcq",
   "difficulty": "hard",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "An unbiased die, with faces numbered $1,2,3,4,5,6,$ is thrown $n$ times and the list of $n$ numbers showing up is noted. What is the probability that, among the numbers $1,2,3,4,5,6,$ only three numbers appear in this list?",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{20(3^{n}-3\\cdot2^{n}+3)}{6^{n}}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{20(3^{n}-3\\cdot2^{n})}{6^{n}}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{3^{n}-3\\cdot2^{n}+3}{6^{n}}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{20(3^{n}-2^{n}+3)}{6^{n}}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "The total number of possible outcomes when an unbiased six-faced die is thrown $n$ times is $6^{n}$.\n\nThe number of ways to choose exactly three numbers from the set $\\{1,2,3,4,5,6\\}$ is\n\n$(63)=\\frac{6\\times5\\times4}{3\\times2\\times1}=20$\n\nFor any fixed selection of three numbers, say $\\{a,b,c\\}$, the number of sequences of length $n$ formed by these numbers such that each of $a$, $b$, and $c$ appears at least once is determined by the principle of inclusion-exclusion:\n\n$3^{n}-(_{1}^{3})2^{n}+(_{2}^{3})1^{n}=3^{n}-3\\cdot2^{n}+3$\n\nTherefore, the total number of favourable outcomes is\n\n$(_{3}^{6})(3^{n}-3\\cdot2^{n}+3)=20(3^{n}-3\\cdot2^{n}+3)$\n\nHence, the required probability is $\\frac{(_{3}^{6})(3^{n}-3\\cdot2^{n}+3)}{6^{n}}=\\frac{20(3^{n}-3\\cdot2^{n}+3)}{6^{n}}$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "7DaadSO2Dd1oUP75": {
   "id": "7DaadSO2Dd1oUP75",
