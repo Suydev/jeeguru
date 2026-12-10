@@ -185,10 +185,50 @@ test('sittings are isolated per account scope', () => {
 })
 
 test('sitting ids are stable per chapter and per queue', () => {
-  assert.equal(chapterSittingId('ch-9'), 'chapter:ch-9')
+  assert.equal(chapterSittingId('ch-9', 'physics'), 'chapter:physics:ch-9')
   assert.equal(queueSittingId(['q1', 'q2'], 'Paper'), queueSittingId(['q1', 'q2'], 'Paper'))
   assert.notEqual(queueSittingId(['q1', 'q2'], 'Paper'), queueSittingId(['q2', 'q1'], 'Paper'))
   assert.notEqual(queueSittingId(['q1', 'q2'], 'Paper'), queueSittingId(['q1', 'q2'], 'Other'))
+})
+
+test('the same chapter id in two subjects is two sittings, never one', () => {
+  // Thermodynamics is a Chemistry chapter (293 questions) and a Physics
+  // chapter (19 questions) under the one id 'thermodynamics'. A sitting
+  // id keyed by the chapter id alone hands the Physics drill the
+  // Chemistry sitting: a bogus "45 of 19 checked" resume offer, a jump
+  // to a question never reached, and the completion check then wipes
+  // the Chemistry sitting's saved progress.
+  const chem = chapterSittingId('thermodynamics', 'chemistry')
+  const phys = chapterSittingId('thermodynamics', 'physics')
+  assert.notEqual(chem, phys)
+  assert.equal(chapterSittingId('thermodynamics', 'chemistry'), chem)
+  assert.equal(chapterSittingId('thermodynamics', 'physics'), phys)
+  assert.notEqual(
+    chapterSittingId('vector-algebra', 'mathematics'),
+    chapterSittingId('vector-algebra', 'physics'),
+  )
+})
+
+test('a sitting saved for one subject never resumes in the other', () => {
+  mem.clear()
+  configureDrillStateAccount('account-a')
+  clearDrillState()
+  const chemQids = Array.from({ length: 5 }, (_, i) => `chem-q${i}`)
+  const physQids = Array.from({ length: 3 }, (_, i) => `phys-q${i}`)
+  const chemId = chapterSittingId('thermodynamics', 'chemistry')
+  startSession({ sessionId: chemId, mode: 'chapter', filters: { chapterId: 'thermodynamics', subject: 'chemistry' }, seed: 1, questionIds: chemQids, nowIso: iso0 })
+  saveProgress(chemId, {
+    checked: {},
+    pending: {},
+    accumulatedMs: {},
+    skipped: [],
+    attemptSessionId: 'chem-attempt',
+  }, iso1)
+  // Opening the Physics chapter must find no sitting at all: the
+  // Chemistry sitting lives under its own id now.
+  assert.equal(getSession(chapterSittingId('thermodynamics', 'physics')), null)
+  assert.equal(getSession(chemId)?.progress?.attemptSessionId, 'chem-attempt')
+  configureDrillStateAccount(null)
 })
 
 test('throwing storage falls back to memory', () => {

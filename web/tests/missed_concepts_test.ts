@@ -114,6 +114,19 @@ const ATTEMPTS: AttemptRecord[] = [
   }),
   // q7: correct first try -> never missed.
   attempt({ qid: 'q7', isCorrect: true, score: 4, checkedAt: '2026-12-09T10:30:00.000Z' }),
+  // q8: unscored (no key — a gap record): the student self-checks, so
+  // there is no verdict. It must not count as missed, and it can never
+  // be cleared by a later correct attempt because the scorer can never
+  // mark this question — counting it would pin the concept forever.
+  attempt({
+    qid: 'q8', score: null, maxScore: null,
+    checkedAt: '2026-12-09T10:35:00.000Z',
+  }),
+  // q9: unscored twice — still no miss, still no uncarded count.
+  attempt({
+    qid: 'q9', topicId: 'van-de-graaff', score: null, maxScore: null,
+    checkedAt: '2026-12-09T10:40:00.000Z',
+  }),
 ]
 
 const links = buildSheetTopicLinks(INDEX)
@@ -152,6 +165,18 @@ check('uncarded misses are counted honestly, never carded', () => {
   assert.equal(result.uncarded.topics, 2)
   assert.equal(result.totalCards, 3)
   assert.equal(result.totalMissedQuestions, 5) // q2 q3 q4 q5 q6
+})
+
+check('unscored attempts carry no verdict and never become missed concepts', () => {
+  // q8 is a gap record on a linked topic: no verdict, so it must not
+  // join the Coulomb card — and re-answering can never clear it, since
+  // the scorer can never mark this question.
+  const coulomb = result.chapters[0]?.concepts.find((c) => c.topicId === 'coulomb-s-law')
+  assert.deepEqual(coulomb?.missedQids, ['q2'])
+  // q9 is unscored on an unlinked topic: it must not inflate the
+  // uncarded count either.
+  assert.equal(result.uncarded.questions, 2)
+  assert.equal(result.totalMissedQuestions, 5)
 })
 
 check('subject summaries cover all three subjects, zeros included', () => {

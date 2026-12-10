@@ -197,6 +197,14 @@ export function deriveMissedConcepts(
   let totalMissedQuestions = 0
 
   for (const attempt of latest.values()) {
+    // An unscored attempt carries no verdict — the question has no key
+    // (a gap record), so the student only self-checks it. It is not a
+    // miss, and it can never be cleared by a later correct attempt
+    // because the scorer can never mark this question; counting it
+    // would pin its concept on the surface forever. Scored-ness is a
+    // property of the question, so skipping unscored rows leaves the
+    // latest scored verdict to decide.
+    if (attempt.score == null || attempt.maxScore == null) continue
     if (attempt.isCorrect) continue
     totalMissedQuestions += 1
     const subject = subjectDisplay(attempt.subject)

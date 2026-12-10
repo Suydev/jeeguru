@@ -67,9 +67,20 @@ export function drillStateStorageKey(): string {
 }
 
 /** Stable sitting identity for a chapter drill: reopening the chapter
- * finds the same sitting instead of minting a new one every visit. */
-export function chapterSittingId(chapterId: string): string {
-  return `chapter:${chapterId}`
+ * finds the same sitting instead of minting a new one every visit.
+ * The subject is part of the id: two subjects share a chapter id
+ * (Thermodynamics is Chemistry and Physics; Vector Algebra is
+ * Mathematics and Physics), and an id alone would hand each subject
+ * the other's sitting — a bogus resume offer, a jump to a question
+ * never reached, and the completion check then wiping the other
+ * subject's saved progress. */
+export function chapterSittingId(chapterId: string, subject: string): string {
+  const subjectKey = subject
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '')
+  return `chapter:${subjectKey}:${chapterId}`
 }
 
 /** Stable sitting identity for an explicit question queue (a paper, a

@@ -189,7 +189,7 @@ export default function PyqDrillScreen({ chapter, session, onExit, onWalk, onOpe
   useEffect(() => {
     if (!queue || begunRef.current) return
     begunRef.current = true
-    const id = chapter ? chapterSittingId(chapter.id) : queueSittingId(queue.qids, session?.title ?? '')
+    const id = chapter ? chapterSittingId(chapter.id, chapter.subject) : queueSittingId(queue.qids, session?.title ?? '')
     const existing = getSession(id)
     const p = existing?.status === 'active' ? existing.progress : undefined
     const worthResuming = !!existing && existing.status === 'active' && !!p && (

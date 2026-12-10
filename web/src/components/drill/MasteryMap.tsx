@@ -5,7 +5,7 @@ import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
 import { fetchPyqMeta, type PyqChapterMeta } from '@/lib/api'
 import { aggregateDrillStats } from '@/lib/drillStats'
-import { buildMasteryTiles, type MasteryBand } from '@/lib/masteryMap'
+import { buildMasteryTiles, resolveTileChapter, type MasteryBand } from '@/lib/masteryMap'
 import { listAttempts } from '@/lib/pyqAttemptStore'
 
 export interface MasteryMapProps {
@@ -104,7 +104,7 @@ export default function MasteryMap({ onPickChapter, onBack, className }: Mastery
       {!loading && !error && (
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3" aria-live="polite">
           {tiles.map((tile) => (
-            <button key={tile.id} type="button" onClick={() => onPickChapter(chapters.find((chapter) => chapter.id === tile.id)!)}
+            <button key={`${tile.id}::${tile.subject}`} type="button" onClick={() => onPickChapter(resolveTileChapter(chapters, tile)!)}
               aria-label={`${tile.name}, ${tile.label}, ${tile.bankCount} questions. Start drill`}
               className={cn('min-h-28 rounded-xl border p-3 text-left transition-colors hover:border-border-interactive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-highlight', BAND_CLASS[tile.band])}>
               <span className="block text-lg font-semibold tabular-nums">{tile.label}</span>

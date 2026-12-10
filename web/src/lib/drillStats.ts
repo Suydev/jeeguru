@@ -59,6 +59,11 @@ export interface DrillOverallStats {
 export interface DrillGroupStats {
   id: string
   label: string
+  /** The subject this group counts, when the group is chapter- or
+   * topic-scoped. Two subjects share a chapter id (Thermodynamics,
+   * Vector Algebra), so a chapter group without its subject would pool
+   * both subjects' attempts into one accuracy. */
+  subject?: string
   attempted: number
   scored: number
   unscored: number
@@ -102,6 +107,7 @@ export interface DrillStats {
 interface MutableGroup {
   id: string
   label: string
+  subject?: string
   attempted: number
   scored: number
   unscored: number
@@ -191,6 +197,7 @@ function freezeGroup(g: MutableGroup): DrillGroupStats {
   return {
     id: g.id,
     label: g.label,
+    ...(g.subject !== undefined ? { subject: g.subject } : {}),
     attempted: g.attempted,
     scored: g.scored,
     unscored: g.unscored,
@@ -244,32 +251,46 @@ export function aggregateDrillStats(
   for (const attempt of attempts) {
     scoreAttempt(attempt, overallGroup)
 
+    // Chapter identity is (subject, chapter id): two subjects share an
+    // id, so grouping by the id alone pooled both subjects' attempts
+    // into one accuracy and one tile. The group's id stays the chapter
+    // id; the subject rides on the group so lookups and list keys can
+    // tell the two apart.
+    const subject = (attempt.subject ?? '')
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/(^-|-$)/g, '')
+    const chapterKey = `${subject}::${attempt.chapterId}`
     const chapterLabel = maps.chapters?.[attempt.chapterId] ?? attempt.chapterId
-    let chapter = chapters.get(attempt.chapterId)
+    let chapter = chapters.get(chapterKey)
     if (!chapter) {
-      chapter = blankGroup(attempt.chapterId, chapterLabel)
-      chapters.set(attempt.chapterId, chapter)
+      chapter = { ...blankGroup(attempt.chapterId, chapterLabel), subject }
+      chapters.set(chapterKey, chapter)
     }
     scoreAttempt(attempt, chapter)
 
     // Dual chapter membership: this attempt also counts toward every
     // extra chapter the question belongs to. It is the same attempt of
     // the same question (keyed by qid), seen from another chapter.
+    // Extra chapters are same-subject as the attempt (the sidecar only
+    // carries Practical Physics), so the attempt's subject scopes them.
     for (const extraId of maps.extraChapters?.[attempt.qid] ?? []) {
       if (!extraId || extraId === attempt.chapterId) continue
-      let extra = chapters.get(extraId)
+      const extraKey = `${subject}::${extraId}`
+      let extra = chapters.get(extraKey)
       if (!extra) {
-        extra = blankGroup(extraId, maps.chapters?.[extraId] ?? extraId)
-        chapters.set(extraId, extra)
+        extra = { ...blankGroup(extraId, maps.chapters?.[extraId] ?? extraId), subject }
+        chapters.set(extraKey, extra)
       }
       scoreAttempt(attempt, extra)
     }
 
     const topicLabel = maps.topics?.[attempt.topicId] ?? attempt.topicId
-    const topicKey = `${attempt.chapterId}::${attempt.topicId}`
+    const topicKey = `${subject}::${attempt.chapterId}::${attempt.topicId}`
     let topic = topics.get(topicKey)
     if (!topic) {
-      topic = { ...blankGroup(attempt.topicId, topicLabel), chapterId: attempt.chapterId }
+      topic = { ...blankGroup(attempt.topicId, topicLabel), chapterId: attempt.chapterId, subject }
       topics.set(topicKey, topic)
     }
     scoreAttempt(attempt, topic)

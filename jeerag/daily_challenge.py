@@ -110,11 +110,15 @@ def generate(date_key: str, db_path: Path | str | None = None) -> dict[str, Any]
     date_key = str(date_key).strip()
     rows = _scored(_rows(db_path))
 
-    by_topic: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    by_topic: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
     for row in rows:
         topic_id = str(row.get("topic_id") or "").strip()
         if topic_id:
-            by_topic[topic_id].append(row)
+            # Buckets are (topic, subject): a topic id spans subjects
+            # (Photoelectric Effect is Physics and Chemistry), and a
+            # shared bucket would let one subject's round-robin draw the
+            # other subject's questions, breaking the 7 / 7 / 6 split.
+            by_topic[(topic_id, _subject_of(row))].append(row)
     for bucket in by_topic.values():
         bucket.sort(key=lambda row: str(row.get("qid")))
 
@@ -141,7 +145,7 @@ def generate(date_key: str, db_path: Path | str | None = None) -> dict[str, Any]
             for item in topics:
                 if taken >= quota:
                     break
-                pool = [row for row in by_topic.get(item["topicId"], [])
+                pool = [row for row in by_topic.get((item["topicId"], item["subject"]), [])
                         if str(row["qid"]) not in used]
                 if not pool:
                     continue

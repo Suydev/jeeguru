@@ -36,11 +36,14 @@ export function buildMasteryTiles(
 ): MasteryTile[] {
   const byId = new Map<string, DrillGroupStats>()
   for (const stat of stats) {
-    byId.set(keyOf(stat.id), stat)
+    // A chapter's stats live under its subject + id: two subjects share
+    // a chapter id (Thermodynamics, Vector Algebra), and an id-only
+    // lookup hands both tiles the same pooled accuracy.
+    byId.set(statKey(stat.subject ?? '', stat.id), stat)
     byId.set(keyOf(stat.label), stat)
   }
   return chapters.map((chapter) => {
-    const stat = byId.get(keyOf(chapter.id)) ?? byId.get(keyOf(chapter.name))
+    const stat = byId.get(statKey(chapter.subject, chapter.id)) ?? byId.get(keyOf(chapter.name))
     const accuracy = stat?.accuracy ?? null
     return {
       id: chapter.id,
@@ -54,4 +57,23 @@ export function buildMasteryTiles(
       label: masteryLabel(accuracy),
     }
   })
+}
+
+/** The chapter a mastery tile opens: the tile's own subject's chapter.
+ * Resolving by id alone opened the wrong subject's chapter for the two
+ * ids two subjects share — the first id match in the subject-sorted
+ * list is the other subject's chapter. */
+export function resolveTileChapter(
+  chapters: readonly PyqChapterMeta[],
+  tile: MasteryTile,
+): PyqChapterMeta | undefined {
+  return chapters.find(
+    (chapter) => chapter.id === tile.id && chapter.subject === tile.subject,
+  )
+}
+
+/** Lookup key for one subject's stats: the subject slug joined to the
+ * chapter id, in the same slug shape as the keys above. */
+function statKey(subject: string, id: string): string {
+  return keyOf(subject ? `${subject}::${id}` : id)
 }

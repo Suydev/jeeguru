@@ -22,6 +22,13 @@ function pct(value: number | null): string {
   return `${Math.round(value * 100)}%`
 }
 
+/** Chapter rows carry the subject: two subjects share a chapter id, so
+ * two rows can otherwise read identically. */
+function subjectSuffix(subject: string | undefined): string {
+  if (!subject) return ''
+  return ` · ${subject === 'mathematics' ? 'Maths' : subject[0].toUpperCase() + subject.slice(1)}`
+}
+
 function seconds(value: number | null): string {
   if (value == null) return '—'
   if (value < 60) return `${Math.round(value)}s`
@@ -99,11 +106,11 @@ export default function DrillStatsView({ stats, className }: DrillStatsViewProps
           <div className="space-y-2">
             {weakest.map((chapter) => (
               <div
-                key={chapter.id}
+                key={`${chapter.id}::${chapter.subject ?? ''}`}
                 className="grid grid-cols-[1fr_auto] gap-3 rounded-lg border border-border bg-raised/50 p-3"
               >
                 <div className="min-w-0">
-                  <div className="truncate text-sm font-medium">{chapter.label}</div>
+                  <div className="truncate text-sm font-medium">{chapter.label}{subjectSuffix(chapter.subject)}</div>
                   <div className="text-meta text-muted-foreground">
                     {chapter.attempted} attempted · {seconds(chapter.avgSecondsPerQuestion)} avg
                   </div>
@@ -181,9 +188,9 @@ function StatsTable({ groups, firstColumn }: { groups: DrillGroupStats[]; firstC
         </thead>
         <tbody className="divide-y divide-border">
           {groups.map((group) => (
-            <tr key={group.id}>
+            <tr key={`${group.id}::${group.subject ?? ''}`}>
               <td className="max-w-[18rem] py-2 pr-3">
-                <span className="block truncate font-medium">{group.label}</span>
+                <span className="block truncate font-medium">{group.label}{subjectSuffix(group.subject)}</span>
                 <span className="text-meta text-muted-foreground">
                   {group.scored} scored · {group.unscored} unscored
                 </span>
