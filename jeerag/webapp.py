@@ -1083,6 +1083,25 @@ def _silent_account_id(handler) -> str | None:
         return None
 
 
+# Hosted build, session lookup failed after the gate passed: the query-log
+# handlers answer 503 rather than serving the shared log.
+_TRACKER_UNAVAILABLE = object()
+
+
+def _tracker_account_id(handler):
+    """Account id scoping the query-log reads.
+
+    Local install (no account system): None — the whole log is the
+    owner's own history. Hosted build: the signed-in account's id, or
+    _TRACKER_UNAVAILABLE when the session lookup fails after the gate
+    passed, so the handler fails closed instead of leaking the log.
+    """
+    if not handler._cloud_configured():
+        return None
+    account_id = _silent_account_id(handler)
+    return account_id if account_id else _TRACKER_UNAVAILABLE
+
+
 def _walk_context_for(handler, body: dict, question: str, pyq=None,
                       account_id: str | None = None) -> str:
     """The compact walk-memory block for one ask ("" when none).
@@ -1872,7 +1891,7 @@ class Handler(BaseHTTPRequestHandler):
                 method = "basic_bm25"
                 reranked = False
             from .tracker import log_query
-            log_query(q, hits, "search")
+            log_query(q, hits, "search", account_id=_silent_account_id(self))
             # Search results are corpus-global (never per-user): a short
             # shared cache lets repeat searches skip the function entirely.
             self._json({"passages": hits, "diagrams": diags,
@@ -1985,7 +2004,8 @@ class Handler(BaseHTTPRequestHandler):
             self._json(metrics_snapshot())
         elif u.path == "/api/tracker":
             # Topic counts come from the server query log — students'
-            # questions, so hosted callers must be signed in.
+            # questions, so hosted callers must be signed in. The log is
+            # shared on the instance: only the caller's own rows count.
             if not self._session_gate():
                 return
             from .tracker import summary
@@ -1994,7 +2014,11 @@ class Handler(BaseHTTPRequestHandler):
             except (TypeError, ValueError):
                 self._json({"error": "days must be an integer"}, 400)
                 return
-            self._json(summary(days))
+            account_id = _tracker_account_id(self)
+            if account_id is _TRACKER_UNAVAILABLE:
+                self._json({"error": "Study history is unavailable right now."}, 503)
+                return
+            self._json(summary(days, account_id=account_id))
         elif u.path == "/api/health":
             cfg = config.load()
             try:
@@ -2064,7 +2088,7 @@ class Handler(BaseHTTPRequestHandler):
                             "gap": f"Concept sheet unavailable: {type(e).__name__}: {e}"}, 500)
         elif u.path == "/api/recent":
             # The recent-question log is students' own words — hosted
-            # callers must be signed in.
+            # callers must be signed in, and only ever see their own.
             if not self._session_gate():
                 return
             from .tracker import recent
@@ -2072,7 +2096,11 @@ class Handler(BaseHTTPRequestHandler):
                 lim = int(parse_qs(u.query).get("limit", ["10"])[0])
             except ValueError:
                 lim = 10
-            self._json({"queries": recent(lim)})
+            account_id = _tracker_account_id(self)
+            if account_id is _TRACKER_UNAVAILABLE:
+                self._json({"error": "Study history is unavailable right now."}, 503)
+                return
+            self._json({"queries": recent(lim, account_id=account_id)})
         elif u.path == "/api/page":
             # OCR text of one page (the text behind every /pdfpage/ image)
             qs = parse_qs(u.query)
@@ -2725,7 +2753,8 @@ class Handler(BaseHTTPRequestHandler):
                     cache_key = None
             if hit is not None:
                 from .tracker import log_query
-                log_query(question, hit["ctx"].get("passages", []), "answer")
+                log_query(question, hit["ctx"].get("passages", []), "answer",
+                          account_id=walk_account)
                 self._json({**_cached_ctx(hit), "question": question,
                             "answer": hit["answer"]},
                            headers={"X-Jeerag-Cache": "hit"})
@@ -2746,7 +2775,7 @@ class Handler(BaseHTTPRequestHandler):
                                              pyq=pyq,
                                              account_id=walk_account)
         from .tracker import log_query
-        log_query(question, hits, "answer")
+        log_query(question, hits, "answer", account_id=walk_account)
         out = {**res, "question": question, "answer": None}
         # No not-covered short-circuit: the teaching call always runs.
         # res["notes_covered"] steers the prompt (beyond-notes teaching
@@ -2890,7 +2919,8 @@ class Handler(BaseHTTPRequestHandler):
             ctx = _cached_ctx(cache_hit)
             send("context", ctx)
             from .tracker import log_query
-            log_query(question, ctx.get("passages", []), "chat")
+            log_query(question, ctx.get("passages", []), "chat",
+                      account_id=walk_account)
             send("delta", {"t": cache_hit["answer"]})
             # The cached ctx's pyq IS the chosen set (see answer_json).
             send("done", {"pyq_choice": list(ctx.get("pyq", []))})
@@ -2919,7 +2949,7 @@ class Handler(BaseHTTPRequestHandler):
                                              account_id=walk_account)
         send("context", res)
         from .tracker import log_query
-        log_query(question, hits, "chat")
+        log_query(question, hits, "chat", account_id=walk_account)
         # No not-covered short-circuit: the teaching call always runs
         # (see answer_json). The context event above still carries the
         # honest coverage metadata for the UI's cited-count badge.
