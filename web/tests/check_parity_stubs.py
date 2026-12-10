@@ -281,10 +281,21 @@ def main() -> int:
             page.keyboard.press("Control+k")
             dialog = page.get_by_role("dialog", name="Command palette")
             dialog.wait_for(timeout=10000)
+            # GlassSearch palette: entries live behind the Actions layer.
+            page.wait_for_function(
+                "document.querySelector('button[aria-label=\"Actions\"]') && "
+                "!document.querySelector('button[aria-label=\"Actions\"]').hasAttribute('aria-hidden')",
+                timeout=15000)
+            page.get_by_role("button", name="Actions").click()
+            page.get_by_role("option", name="PYQ Practice").wait_for(timeout=15000)
             text = dialog.inner_text()
             check("palette-entries",
                   "PYQ Practice" in text and "Explain why static friction is self-adjusting" in text,
                   text[:200].replace("\n", " | "))
+            # Leave the Actions layer (first Escape clears the layer, the
+            # palette stays open) so typing searches every layer again.
+            page.keyboard.press("Escape")
+            page.wait_for_timeout(400)
             dialog.get_by_placeholder("Search notes, chats, actions\u2026").fill("torque")
             page.get_by_text("Mechanics.pdf \u00b7 p.12").wait_for(timeout=8000)
             page.get_by_text("Mechanics.pdf \u00b7 p.12").click()

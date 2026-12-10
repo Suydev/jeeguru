@@ -167,6 +167,14 @@ def check_shell(page: Page, vp: str) -> None:
     # #14 - palette entries; keyboard path to the PYQ home.
     page.keyboard.press("Control+k")
     page.get_by_placeholder(PALETTE_INPUT).wait_for(timeout=15000)
+    # GlassSearch palette: the entries live behind the Actions layer —
+    # wait for its droplet to bud out of the field, then open the layer.
+    page.wait_for_function(
+        "document.querySelector('button[aria-label=\"Actions\"]') && "
+        "!document.querySelector('button[aria-label=\"Actions\"]').hasAttribute('aria-hidden')",
+        timeout=15000)
+    page.get_by_role("button", name="Actions").click()
+    page.get_by_role("option", name="PYQ Practice").wait_for(timeout=15000)
     txt = page.locator('[role="dialog"]').first.inner_text()
     # The palette entry carries the nav destination's current name,
     # "PYQ Practice" (the sidebar/palette label since the nav redesign);

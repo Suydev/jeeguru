@@ -16,6 +16,12 @@ def check_misc(page, vp):
         toggle.first.click()
     else:
         page.keyboard.press('Control+k')
+        # GlassSearch palette: the theme action lives in the Actions layer.
+        page.wait_for_function(
+            "document.querySelector('button[aria-label=\"Actions\"]') && "
+            "!document.querySelector('button[aria-label=\"Actions\"]').hasAttribute('aria-hidden')",
+            timeout=15000)
+        page.get_by_role('button', name='Actions').click()
         page.get_by_role('option', name='Switch to light theme').click()
     page.wait_for_timeout(500)
     stored = page.evaluate('() => localStorage.getItem("jeerag:theme:v1")')
@@ -34,15 +40,18 @@ def check_misc(page, vp):
     field = page.get_by_placeholder(PALETTE_INPUT)
     field.wait_for(timeout=10000)
     page.wait_for_timeout(2500)
-    q = field.input_value()
-    group = page.get_by_test_id('palette-figures')
-    check(p + '#40 composer figures button searches the draft in /api/diagrams',
-          q == 'friction' and group.count() == 1, 'query=' + repr(q) + ' groups=' + str(group.count()))
-    if group.count():
-        # Skip the transient 'figures unavailable' placeholder (aria-disabled=true)
-        # that can render on the first paint before the real hits arrive.
-        hit = group.locator('[role=option]:not([aria-disabled="true"]), button:not([disabled])').first
-        hit.wait_for(timeout=10000)
+    # GlassSearch palette: the draft rides as the Figures layer's search —
+    # the field itself stays empty; the /api/diagrams request carries the
+    # draft, the Figures chip is up in the field, and figure hits are
+    # listed as options.
+    reqs = page.evaluate('() => performance.getEntriesByType("resource").map(r => r.name).filter(n => n.includes("/api/diagrams"))')
+    chip = page.get_by_role('button', name='Remove Figures layer')
+    seeded = any('q=friction' in u for u in reqs)
+    check(p + '#40 composer figures button seeds the palette figures search with the draft',
+          seeded and chip.count() == 1,
+          'diagrams=' + str(reqs) + ' chip=' + str(chip.count()))
+    hit = page.locator('[data-testid="command-palette"] [role="option"]').first
+    if hit.count():
         hit.click()
         page.wait_for_timeout(1200)
         lb = page.locator('.yarl__root, .yarl__container').count()
@@ -50,7 +59,7 @@ def check_misc(page, vp):
         shot(page, vp + '-figure-viewer')
         page.keyboard.press('Escape')
     else:
-        check(p + '#40 figure opens in the existing diagram viewer', False, 'no figure group')
+        check(p + '#40 figure opens in the existing diagram viewer', False, 'no figure option')
     page.keyboard.press('Escape')
     page.wait_for_timeout(300)
 

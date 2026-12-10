@@ -15,18 +15,15 @@ import {
   BookOpenCheck,
   Moon,
   Sun,
+  Zap,
 } from 'lucide-react'
 import { toast } from 'sonner'
 
 import {
-  Command,
-  CommandDialog,
-  CommandEmpty,
-  CommandGroup,
-  CommandInput,
-  CommandItem,
-  CommandList,
-} from '@/components/ui/command'
+  GlassSearch,
+  type GlassSearchItem,
+  type GlassSearchLayer,
+} from '@/components/liquid-glass/glass-search'
 import {
   Dialog,
   DialogContent,
@@ -161,79 +158,6 @@ export function CommandPalette({
   /** Open the concept sheets at one chapter (palette concept results). */
   onOpenConceptSheetFor?: (target: ConceptSheetTarget) => void
 }) {
-  const [query, setQuery] = useState('')
-  const [hits, setHits] = useState<NoteHit[]>([])
-  const [searching, setSearching] = useState(false)
-  const [searchError, setSearchError] = useState<string | null>(null)
-  // #40 — corpus-wide figures from /api/diagrams, beside the passages.
-  const [figures, setFigures] = useState<FigureHit[]>([])
-  const [figuresFailed, setFiguresFailed] = useState(false)
-  const { openDiagrams } = useDiagramViewer()
-  const { resolvedTheme, setTheme } = useTheme()
-
-  const trimmed = query.trim()
-
-  useEffect(() => {
-    if (open && initialQuery) setQuery(initialQuery)
-  }, [open, initialQuery])
-
-  useEffect(() => {
-    if (!open) {
-      setQuery('')
-      setHits([])
-      setFigures([])
-      setFiguresFailed(false)
-      setSearching(false)
-      setSearchError(null)
-      return
-    }
-
-    if (trimmed.length < 2) {
-      setFigures([])
-      setFiguresFailed(false)
-      setHits([])
-      setSearching(false)
-      setSearchError(null)
-      return
-    }
-
-    const ctrl = new AbortController()
-    const timer = window.setTimeout(() => {
-      setSearching(true)
-      setSearchError(null)
-
-      void searchNotes(trimmed, 'notes', ctrl.signal)
-        .then((res) => {
-          setHits(toHits(res.passages))
-          setSearching(false)
-        })
-        .catch(() => {
-          if (!ctrl.signal.aborted) {
-            setHits([])
-            setSearchError('Source search is unavailable right now.')
-            setSearching(false)
-          }
-        })
-
-      void searchFigures(trimmed, ctrl.signal)
-        .then((res) => {
-          setFigures(res)
-          setFiguresFailed(false)
-        })
-        .catch(() => {
-          if (!ctrl.signal.aborted) {
-            setFigures([])
-            setFiguresFailed(true)
-          }
-        })
-    }, 220)
-
-    return () => {
-      ctrl.abort()
-      window.clearTimeout(timer)
-    }
-  }, [open, trimmed])
-
   // Concept-note chapters matching the query (the sheet library index,
   // fetched once when the palette first opens).
   const [sheetIndex, setSheetIndex] = useState<ConceptSheetIndexRow[] | null>(null)
@@ -245,19 +169,114 @@ export function CommandPalette({
       .catch(() => undefined)
     return () => ctrl.abort()
   }, [open, sheetIndex, onOpenConceptSheetFor])
-  const sheetMatches = useMemo(() => {
-    if (!sheetIndex || trimmed.length < 2) return []
-    const q = trimmed.toLowerCase()
-    const parts = q.split(/\s+/)
-    const named = (r: ConceptSheetIndexRow) =>
-      `${r.chapter} ${r.title} ${r.topic}`.toLowerCase().includes(q) ? 0 : 1
-    return sheetIndex
-      .filter((r) => r.covered && parts.every((p) => r.searchText.includes(p)))
-      .sort((a, b) => named(a) - named(b) || a.chapterNo - b.chapterNo)
-      .slice(0, 4)
-  }, [sheetIndex, trimmed])
 
-  const run = (fn: () => void) => () => {
+  // A fresh search surface per open (keyed remount): the seed and the
+  // per-open result stashes below start clean every time, while the
+  // dialog's own exit animation still sees the surface it had.
+  const [openCount, setOpenCount] = useState(0)
+  const wasOpen = useRef(false)
+  if (open && !wasOpen.current) {
+    wasOpen.current = true
+    setOpenCount((c) => c + 1)
+  }
+  if (!open) wasOpen.current = false
+
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogHeader className="sr-only">
+        <DialogTitle>Command palette</DialogTitle>
+        <DialogDescription>Search notes, chats and actions</DialogDescription>
+      </DialogHeader>
+      <DialogContent
+        showCloseButton={false}
+        className="top-1/3 translate-y-0 gap-0 overflow-visible rounded-none bg-transparent p-0 shadow-none ring-0"
+      >
+        {/* The palette IS the glass search field (GlassSearch): one body
+            of liquid glass that grows into its layered results — Notes,
+            Figures, Actions, Sheets. The dialog around it only supplies
+            the dim, the focus trap and the name; it paints nothing. */}
+        <PaletteSearch
+          key={openCount}
+          seed={initialQuery?.trim() ?? ''}
+          sheetIndex={sheetIndex}
+          starters={starters}
+          onOpenChange={onOpenChange}
+          onNewChat={onNewChat}
+          onOpenPastChats={onOpenPastChats}
+          onOpenDeck={onOpenDeck}
+          onOpenNotebook={onOpenNotebook}
+          onOpenStats={onOpenStats}
+          onOpenSettings={onOpenSettings}
+          onOpenConceptSheet={onOpenConceptSheet}
+          onOpenPyqPractice={onOpenPyqPractice}
+          onAskFromPalette={onAskFromPalette}
+          onOpenPage={onOpenPage}
+          onOpenConceptSheetFor={onOpenConceptSheetFor}
+        />
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+/**
+ * The palette's search surface, remounted on every open. GlassSearch owns
+ * its field text, so the #40 seed (the composer's draft, handed in as
+ * `initialQuery`) cannot be typed into the field for the student — it
+ * rides the layers instead: the palette opens looking in the Figures
+ * layer, and until the student types, every layer's search runs on the
+ * seeded draft, which is exactly the result set the old pre-filled field
+ * produced. The moment the student types, their own words take over.
+ */
+function PaletteSearch({
+  seed,
+  sheetIndex,
+  starters,
+  onOpenChange,
+  onNewChat,
+  onOpenPastChats,
+  onOpenDeck,
+  onOpenNotebook,
+  onOpenStats,
+  onOpenSettings,
+  onOpenConceptSheet,
+  onOpenPyqPractice,
+  onAskFromPalette,
+  onOpenPage,
+  onOpenConceptSheetFor,
+}: {
+  seed: string
+  sheetIndex: ConceptSheetIndexRow[] | null
+  starters: { kind: string; prompt: string }[]
+  onOpenChange: (open: boolean) => void
+  onNewChat: () => void
+  onOpenPastChats: () => void
+  onOpenDeck: () => void
+  onOpenNotebook?: () => void
+  onOpenStats: () => void
+  onOpenSettings: () => void
+  onOpenConceptSheet: () => void
+  onOpenPyqPractice?: () => void
+  onAskFromPalette?: (prompt: string) => void
+  onOpenPage?: (file: string, page: number, excerpt: string) => void
+  onOpenConceptSheetFor?: (target: ConceptSheetTarget) => void
+}) {
+  const [query, setQuery] = useState('')
+  const [searchError, setSearchError] = useState<string | null>(null)
+  const [figuresFailed, setFiguresFailed] = useState(false)
+  const hitsRef = useRef(new Map<string, NoteHit>())
+  const figuresRef = useRef<FigureHit[]>([])
+  const typedRef = useRef(false)
+  const { openDiagrams } = useDiagramViewer()
+  const { resolvedTheme, setTheme } = useTheme()
+
+  // What a layer's search actually runs on: the student's words once
+  // they type; before that, the seed (the composer's draft, #40).
+  const effective = (q: string) => {
+    const t = q.trim()
+    return t || (typedRef.current ? '' : seed)
+  }
+
+  const run = (fn: () => void) => {
     onOpenChange(false)
     fn()
   }
@@ -284,7 +303,10 @@ export function CommandPalette({
     })
   }
 
-  const openFigure = (index: number) => {
+  const openFigure = (path: string) => {
+    const figures = figuresRef.current
+    const index = figures.findIndex((f) => f.path === path)
+    if (index < 0) return
     const slides = figures.map((f) => {
       const caption = f.caption ? readableSource(f.caption).text : ''
       return {
@@ -298,184 +320,182 @@ export function CommandPalette({
     openDiagrams(slides, index)
   }
 
-  const noteGroupLabel = useMemo(() => {
-    if (trimmed.length < 2) return 'Sources'
-    if (searching) return 'Searching sources'
-    return `Sources for “${trimmed}”`
-  }, [searching, trimmed])
+  const actionItems: GlassSearchItem[] = [
+    { value: 'new-chat', label: 'New chat', icon: <Plus /> },
+    { value: 'past-chats', label: 'Past chats', icon: <FileText /> },
+    { value: 'deck', label: 'Doubt Deck', icon: <Layers /> },
+    ...(onOpenNotebook
+      ? [{ value: 'notebook', label: 'Notebook', icon: <NotebookText /> } as GlassSearchItem]
+      : []),
+    { value: 'stats', label: 'Study stats', icon: <BarChart3 /> },
+    { value: 'concept-sheet', label: 'Concept sheet', icon: <BookMarked /> },
+    { value: 'settings', label: 'Settings', icon: <Settings /> },
+    ...(onOpenPyqPractice
+      ? [{ value: 'pyq', label: 'PYQ Practice', icon: <BookOpenCheck /> } as GlassSearchItem]
+      : []),
+    {
+      value: 'theme',
+      label: resolvedTheme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme',
+      icon: resolvedTheme === 'dark' ? <Sun /> : <Moon />,
+    },
+    // #19 — the welcome starters ride the Actions layer: asking one is
+    // an action, and typing finds them by their words like anything else.
+    ...(onAskFromPalette
+      ? starters.map(
+          (s) =>
+            ({
+              value: `starter:${s.kind}`,
+              label: s.prompt,
+              description: s.kind,
+              icon: <Search />,
+              keywords: [s.kind],
+            }) as GlassSearchItem,
+        )
+      : []),
+  ]
+
+  const runAction = (value: string) => {
+    if (value.startsWith('starter:')) {
+      const starter = starters.find((s) => `starter:${s.kind}` === value)
+      if (starter) run(() => onAskFromPalette?.(starter.prompt))
+      return
+    }
+    switch (value) {
+      case 'new-chat': run(onNewChat); break
+      case 'past-chats': run(onOpenPastChats); break
+      case 'deck': run(onOpenDeck); break
+      case 'notebook': if (onOpenNotebook) run(onOpenNotebook); break
+      case 'stats': run(onOpenStats); break
+      case 'concept-sheet': run(onOpenConceptSheet); break
+      case 'settings': run(onOpenSettings); break
+      case 'pyq': if (onOpenPyqPractice) run(onOpenPyqPractice); break
+      case 'theme':
+        run(() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark'))
+        break
+    }
+  }
+
+  const layers: GlassSearchLayer[] = [
+    {
+      value: 'actions',
+      label: 'Actions',
+      icon: <Zap />,
+      items: actionItems,
+    },
+    {
+      value: 'notes',
+      label: 'Notes',
+      icon: <FileText />,
+      search: async (q, signal) => {
+        const query = effective(q)
+        if (query.length < 2) return []
+        try {
+          const res = await searchNotes(query, 'notes', signal)
+          const hits = toHits(res.passages)
+          hitsRef.current = new Map(hits.map((h) => [h.key, h]))
+          setSearchError(null)
+          return hits.map((h) => ({
+            value: h.key,
+            label: `${h.file} · p.${h.page}`,
+            description: readableSource(h.text).text,
+            icon: <FileText />,
+          }))
+        } catch {
+          if (!signal.aborted) {
+            setSearchError('Source search is unavailable right now.')
+          }
+          return []
+        }
+      },
+    },
+    {
+      value: 'figures',
+      label: 'Figures',
+      icon: <ImageIcon />,
+      search: async (q, signal) => {
+        const query = effective(q)
+        if (query.length < 2) return []
+        try {
+          const res = await searchFigures(query, signal)
+          figuresRef.current = res
+          setFiguresFailed(false)
+          return res.map((f) => ({
+            value: f.path,
+            label: `${f.file} · p.${f.page}`,
+            description: f.caption ? readableSource(f.caption).text : undefined,
+            icon: (
+              <img
+                src={f.url}
+                alt=""
+                loading="lazy"
+                className="size-7 rounded-md border border-border bg-white object-contain"
+              />
+            ),
+          }))
+        } catch {
+          if (!signal.aborted) setFiguresFailed(true)
+          return []
+        }
+      },
+    },
+    {
+      value: 'sheets',
+      label: 'Sheets',
+      icon: <BookMarked />,
+      search: async (q) => {
+        const query = effective(q)
+        if (!sheetIndex || query.length < 2) return []
+        const lq = query.toLowerCase()
+        const parts = lq.split(/\s+/)
+        const named = (r: ConceptSheetIndexRow) =>
+          `${r.chapter} ${r.title} ${r.topic}`.toLowerCase().includes(lq) ? 0 : 1
+        return sheetIndex
+          .filter((r) => r.covered && parts.every((p) => r.searchText.includes(p)))
+          .sort((a, b) => named(a) - named(b) || a.chapterNo - b.chapterNo)
+          .slice(0, 4)
+          .map((row) => ({
+            value: row.file,
+            label: row.title || row.chapter,
+            description: `${row.subject} · ${row.chapter} · ${row.counts.formulas} formulas`,
+            icon: <BookMarked />,
+          }))
+      },
+    },
+  ]
+
+  const emptyMessage =
+    searchError ??
+    (figuresFailed
+      ? 'Figure search is unavailable right now.'
+      : effective(query).length < 2
+        ? 'Type two characters to search your indexed notes.'
+        : 'No matching source passages found.')
 
   return (
-    <CommandDialog
-      open={open}
-      onOpenChange={onOpenChange}
-      title="Command palette"
-      description="Search notes, chats and actions"
-    >
-      <Command shouldFilter={false}>
-        <CommandInput
-          value={query}
-          onValueChange={setQuery}
-          placeholder="Search notes, chats, actions…"
-        />
-        <CommandList className="scroll-edge-hard">
-          <CommandEmpty>
-            {trimmed.length < 2
-              ? 'Type two characters to search your indexed notes.'
-              : searchError ?? 'No matching source passages found.'}
-          </CommandEmpty>
-
-          <CommandGroup heading="Actions">
-            <CommandItem onSelect={run(onNewChat)}>
-              <Plus /> New chat
-            </CommandItem>
-            <CommandItem onSelect={run(onOpenPastChats)}>
-              <FileText /> Past chats
-            </CommandItem>
-            <CommandItem onSelect={run(onOpenDeck)}>
-              <Layers /> Doubt Deck
-            </CommandItem>
-            {onOpenNotebook && (
-              <CommandItem onSelect={run(onOpenNotebook)}>
-                <NotebookText /> Notebook
-              </CommandItem>
-            )}
-            <CommandItem onSelect={run(onOpenStats)}>
-              <BarChart3 /> Study stats
-            </CommandItem>
-            <CommandItem onSelect={run(onOpenConceptSheet)}>
-              <BookMarked /> Concept sheet
-            </CommandItem>
-            <CommandItem onSelect={run(onOpenSettings)}>
-              <Settings /> Settings
-            </CommandItem>
-            {onOpenPyqPractice && (
-              <CommandItem onSelect={run(onOpenPyqPractice)}>
-                <BookOpenCheck /> PYQ Practice
-              </CommandItem>
-            )}
-            <CommandItem
-              onSelect={run(() =>
-                setTheme(resolvedTheme === 'dark' ? 'light' : 'dark'),
-              )}
-            >
-              {resolvedTheme === 'dark' ? <Sun /> : <Moon />}
-              {resolvedTheme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-            </CommandItem>
-          </CommandGroup>
-
-          {sheetMatches.length > 0 && (
-            <CommandGroup heading="Concept notes">
-              {sheetMatches.map((row) => (
-                <CommandItem
-                  key={row.file}
-                  value={`concept note ${row.chapter} ${row.title}`}
-                  onSelect={run(() => onOpenConceptSheetFor?.({ file: row.file }))}
-                >
-                  <BookMarked />
-                  <span className="min-w-0">
-                    <span className="block truncate">{row.title || row.chapter}</span>
-                    <span className="block truncate text-meta text-ink-3">
-                      {row.subject} · {row.chapter} · {row.counts.formulas} formulas
-                    </span>
-                  </span>
-                </CommandItem>
-              ))}
-            </CommandGroup>
-          )}
-
-          {trimmed.length < 2 && onAskFromPalette && starters.length > 0 && (
-            <CommandGroup heading="Start with a question">
-              {starters.map((s) => (
-                <CommandItem
-                  key={s.kind}
-                  value={`starter ${s.prompt}`}
-                  onSelect={run(() => onAskFromPalette(s.prompt))}
-                >
-                  <Search />
-                  <span className="min-w-0 truncate">
-                    <span className="text-ink-3">{s.kind} · </span>
-                    {s.prompt}
-                  </span>
-                </CommandItem>
-              ))}
-            </CommandGroup>
-          )}
-
-          <CommandGroup heading={noteGroupLabel}>
-            {trimmed.length < 2 && (
-              <CommandItem disabled>
-                <Search /> Search inside the notes
-              </CommandItem>
-            )}
-
-            {searching && (
-              <CommandItem disabled>
-                <Search /> Searching the notes…
-              </CommandItem>
-            )}
-
-            {!searching &&
-              hits.map((hit) => (
-                <CommandItem
-                  key={hit.key}
-                  value={`${hit.file} ${hit.page} ${hit.text}`}
-                  onSelect={() => askFromHit(hit)}
-                >
-                  <FileText />
-                  <span className="min-w-0">
-                    <span className="block truncate">
-                      {hit.file} · p.{hit.page}
-                    </span>
-                    <span className="block truncate text-meta text-ink-3">
-                      {readableSource(hit.text).text}
-                    </span>
-                  </span>
-                </CommandItem>
-              ))}
-          </CommandGroup>
-
-          {trimmed.length >= 2 && (figures.length > 0 || figuresFailed) ? (
-            <CommandGroup
-              heading={`Figures for “${trimmed}”`}
-              data-testid="palette-figures"
-            >
-              {figuresFailed ? (
-                <CommandItem disabled>
-                  <ImageIcon /> Figure search is unavailable right now.
-                </CommandItem>
-              ) : null}
-              {figures.map((f, i) => {
-                const caption = f.caption ? readableSource(f.caption).text : ''
-                return (
-                  <CommandItem
-                    key={f.path}
-                    value={`figure ${f.path}`}
-                    onSelect={() => openFigure(i)}
-                  >
-                    <img
-                      src={f.url}
-                      alt=""
-                      loading="lazy"
-                      className="size-10 flex-none rounded-md border border-border bg-white object-contain"
-                    />
-                    <span className="min-w-0">
-                      <span className="block truncate">
-                        {f.file} · p.{f.page}
-                      </span>
-                      {caption ? (
-                        <span className="block truncate text-meta text-ink-3">
-                          {caption}
-                        </span>
-                      ) : null}
-                    </span>
-                  </CommandItem>
-                )
-              })}
-            </CommandGroup>
-          ) : null}
-        </CommandList>
-      </Command>
-    </CommandDialog>
+    <div data-testid="command-palette">
+      <GlassSearch
+        label="Search notes, chats, actions"
+        placeholder="Search notes, chats, actions…"
+        layers={layers}
+        defaultLayer={seed ? 'figures' : null}
+        onQueryChange={(q) => {
+          setQuery(q)
+          if (q.trim()) typedRef.current = true
+        }}
+        onAction={(item, layer) => {
+          if (layer.value === 'actions') runAction(item.value)
+          else if (layer.value === 'notes') {
+            const hit = hitsRef.current.get(item.value)
+            if (hit) askFromHit(hit)
+          } else if (layer.value === 'figures') openFigure(item.value)
+          else if (layer.value === 'sheets') {
+            run(() => onOpenConceptSheetFor?.({ file: item.value }))
+          }
+        }}
+        empty={emptyMessage}
+        className="w-full"
+      />
+    </div>
   )
 }
 
