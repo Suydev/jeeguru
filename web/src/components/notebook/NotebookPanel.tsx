@@ -57,6 +57,7 @@ import {
 import {
   buildNotebookGroups,
   findNotebook,
+  matchesStanding,
   notebookQuestionStats,
   NOTEBOOK_SORTS,
   sortNotebooks,
@@ -64,6 +65,7 @@ import {
   type ChapterNotebook,
   type NotebookSort,
   type QuestionStatus,
+  type StandingFilter,
 } from '@/lib/notebookViews'
 import { cn } from '@/lib/utils'
 
@@ -859,8 +861,6 @@ export function pageWindow(current: number, pageCount: number): number[] {
   return Array.from({ length: 5 }, (_, i) => start + i)
 }
 
-type StandingFilter = 'all' | QuestionStatus
-
 const STATUS_LABEL: Record<QuestionStatus, string> = {
   correct: 'Correct',
   partial: 'Partially correct',
@@ -920,7 +920,7 @@ function ChapterNotebookView({
     () =>
       filter === 'all'
         ? questions
-        : questions.filter((i) => statusOf(i) === filter),
+        : questions.filter((i) => matchesStanding(statusOf(i), filter)),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [questions, filter, status],
   )

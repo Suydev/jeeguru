@@ -64,7 +64,7 @@ function snapshotFromCloud(records: CloudDeckRecord[]): DeckSnapshot {
     .filter((record) => !record.deletedAt && record.status !== 'deleted')
     .map((record) => ({ ...record.payload, id: record.id }))
     .filter((card) => card.question && card.answer)
-  const today = new Date().toISOString().slice(0, 10)
+  const today = deckLocalDate()
   return {
     due: cards
       .filter((card) => card.due <= today)
@@ -378,8 +378,27 @@ async function refreshQuietly() {
   }
 }
 
+/**
+ * The student's own calendar date (YYYY-MM-DD), never UTC's. Due dates
+ * are day-granular in the student's day: mixing a UTC "today" with a
+ * local "+N days" made a card graded at 01:00 IST with a 1-day interval
+ * come due again the same morning (its due string was that same local
+ * date, and UTC rolled onto it at 05:30 IST).
+ */
+export function deckLocalDate(at: Date = new Date()): string {
+  const pad = (n: number) => String(n).padStart(2, '0')
+  return `${at.getFullYear()}-${pad(at.getMonth() + 1)}-${pad(at.getDate())}`
+}
+
+/** The local calendar date `days` after `from` (see deckLocalDate). */
+export function deckDateAfter(days: number, from: Date = new Date()): string {
+  const d = new Date(from)
+  d.setDate(d.getDate() + days)
+  return deckLocalDate(d)
+}
+
 function today(): string {
-  return new Date().toISOString().slice(0, 10)
+  return deckLocalDate()
 }
 
 function nowIso(): string {
@@ -387,9 +406,7 @@ function nowIso(): string {
 }
 
 function isoDateAfter(days: number): string {
-  const d = new Date()
-  d.setDate(d.getDate() + days)
-  return d.toISOString().slice(0, 10)
+  return deckDateAfter(days)
 }
 
 function newCloudId(key: string): string {

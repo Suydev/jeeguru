@@ -108,13 +108,16 @@ function parseEnvelope(raw: string | null): Envelope | null {
   if (!raw) return null
   try {
     const value = JSON.parse(raw) as Envelope
-    if (
-      value?.version !== NOTEBOOK_VERSION ||
-      !Array.isArray(value.items) ||
-      !value.items.every(validItem)
-    ) {
+    if (value?.version !== NOTEBOOK_VERSION || !Array.isArray(value.items)) {
       return null
     }
+    // One unreadable item (a shape from another build, a half-written
+    // record) must not take every bookmark with it: keep the readable
+    // items and drop only the bad one. An envelope where NOTHING is
+    // readable stays unreadable, so the refresh path keeps the local
+    // copy instead of emptying it.
+    const readable = value.items.filter(validItem)
+    if (value.items.length > 0 && readable.length === 0) return null
     // Heal previews saved before the stem_text fixes (2026-12-10): a stored
     // preview can still carry a <style> block's CSS as prose, or the raw
     // TeX of its maths ($O_{2}$, $\Delta H$) from before previews learned
@@ -122,7 +125,7 @@ function parseEnvelope(raw: string | null): Envelope | null {
     // later write persists, so this runs once.
     return {
       ...value,
-      items: value.items.map((item) => ({
+      items: readable.map((item) => ({
         ...item,
         preview: stemToReadableText(stripBankCodeBlocks(item.preview)),
       })),

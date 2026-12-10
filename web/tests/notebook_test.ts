@@ -13,7 +13,7 @@ import {
   setNotebookItemNote,
   toggleBookmark,
 } from '../src/lib/notebookStore.ts'
-import { buildNotebookGroups, chapterNameFromFile, findNotebook, notebookQuestionStats, NOTEBOOK_SORTS, sortNotebooks, statusByQid } from '../src/lib/notebookViews.ts'
+import { buildNotebookGroups, chapterNameFromFile, findNotebook, matchesStanding, notebookQuestionStats, NOTEBOOK_SORTS, sortNotebooks, statusByQid } from '../src/lib/notebookViews.ts'
 import type { NotebookItemInput } from '../src/lib/notebookTypes.ts'
 import type { AttemptRecord } from '../src/lib/pyqAttemptStore.ts'
 
@@ -310,6 +310,34 @@ check('chapter name derives from the notes file name', () => {
   assert.equal(chapterNameFromFile('34 CALORIMETRY NOTES T24J1-min.pdf'), 'Calorimetry')
   assert.equal(chapterNameFromFile('43 GAUSS LAW NOTES T24 J1watermarked-min.pdf'), 'Gauss Law')
   assert.equal(chapterNameFromFile('27 SIMPLE HARMONIC MOTION NOTES T24J1-min.pdf'), 'Simple Harmonic Motion')
+})
+
+
+check('one unreadable stored item does not take every bookmark with it', () => {
+  configureAccountNotebook(null)
+  clearNotebook()
+  const good = {
+    id: 'nb_good_1', kind: 'question', sourceKey: 'question:good1',
+    subject: 'Physics', chapter: 'Electrostatics', title: 'JEE · good1',
+    preview: 'A charge is placed…', note: '', createdAt: '2026-12-10T00:00:00.000Z',
+    qid: 'good1',
+  }
+  // page: null is not a shape this build writes — the kind of record a
+  // different build (or a half-written envelope) can leave behind.
+  const bad = { ...good, id: 'nb_bad_1', sourceKey: 'question:bad1', qid: 'bad1', page: null }
+  localStorage.setItem(notebookStorageKey(), JSON.stringify({ version: 1, items: [good, bad] }))
+  handleNotebookStorageEvent({ key: notebookStorageKey() })
+  assert.equal(notebookCount(), 1)
+  assert.equal(isBookmarked('question:good1'), true)
+  clearNotebook()
+})
+
+check('the correct filter shows partial-credit questions its count includes', () => {
+  assert.equal(matchesStanding('correct', 'correct'), true)
+  assert.equal(matchesStanding('partial', 'correct'), true)
+  assert.equal(matchesStanding('wrong', 'correct'), false)
+  assert.equal(matchesStanding('partial', 'wrong'), false)
+  assert.equal(matchesStanding('none', 'all'), true)
 })
 
 console.log(fails === 0 ? 'ALL PASS' : `${fails} FAILURES`)

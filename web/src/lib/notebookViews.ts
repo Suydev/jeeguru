@@ -246,6 +246,24 @@ export function statusByQid(
   return out
 }
 
+export type StandingFilter = 'all' | QuestionStatus
+
+/**
+ * Does a question's standing belong under a filter chip? The
+ * "Attempted correct" chip counts correct + partial as one bucket
+ * (notebookQuestionStats), so its filter must show both — filtering on
+ * 'correct' alone hid every partial-credit question behind a count
+ * that included it.
+ */
+export function matchesStanding(
+  status: QuestionStatus,
+  filter: StandingFilter,
+): boolean {
+  if (filter === 'all') return true
+  if (filter === 'correct') return status === 'correct' || status === 'partial'
+  return status === filter
+}
+
 export interface NotebookQuestionStats {
   total: number
   /** Correct + partially correct — one "got it" bucket, like Quizrr. */
