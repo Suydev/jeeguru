@@ -112,20 +112,42 @@
   "concept": "Binomial Distribution",
   "type": "mcq",
   "difficulty": "hard",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "A lot contains $20$ articles. The probability that the lot contains exactly $2$ defective articles is $0.4$ and the probability that the lot contains exactly $3$ defective articles is $0.6$. Articles are drawn from the lot at random one by one without replacement and are tested till all defective articles are found. What is the probability that the testing procedure ends at the twelth testing. ",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{99}{1900}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{11}{475}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{11}{380}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{11}{190}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Let $E_{1}$ and $E_{2}$ denote the events that the lot contains 2 and 3 defective articles, respectively. Given,\n\n$P(E_{1})=0.4=\\frac{2}{5},P(E_{2})=0.6=\\frac{3}{5}$\n\nLet $A$ be the event that the testing procedure terminates at the twelfth test.\n\nWhen the lot contains 2 defective articles, the procedure ends at the 12th test if exactly 1 defective article is drawn in the first 11 tests and the 12th article drawn is defective. Assigning positions to the 2 defective articles among the 20 available,\n\n$P(A\\mid E1)=\\frac{(111)}{(202)}=\\frac{11}{190}$\n\nWhen the lot contains 3 defective articles, the procedure ends at the 12th test if exactly 2 defective articles are drawn in the first 11 tests and the 12th article drawn is defective. Assigning positions to the 3 defective articles among the 20 available,\n\n$P(A\\mid E2)=\\frac{(112)}{(203)}=\\frac{55}{1140}=\\frac{11}{228}$\n\nBy the law of total probability,\n\n$P(A)=P(E_{1})P(A\\mid E_{1})+P(E_{2})P(A\\mid E_{2})$\n\n$P(A)=\\frac{2}{5}\\times\\frac{11}{190}+\\frac{3}{5}\\times\\frac{11}{228}=\\frac{11}{475}+\\frac{11}{380}=\\frac{44+55}{1900}=\\frac{99}{1900}$\n\nHence, the required probability is $\\frac{99}{1900}$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "C0NWVQMye3QZ3vwx": {
   "id": "C0NWVQMye3QZ3vwx",
@@ -296,22 +318,26 @@
   "topic": "Algebraic Equations of Higher Degree",
   "topicId": "algebraic-equations-of-higher-degree",
   "concept": "Algebraic Equations of Higher Degree",
-  "type": "mcq",
+  "type": "integer",
   "difficulty": "easy",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "The solution of equation ${\\log _7}\\,{\\log _5}\\,\\left( {\\sqrt {x + 5}  + \\sqrt x } \\right) = 0$ is ........................",
   "options": [],
   "correct": [],
-  "answer": null,
+  "answer": "4",
   "answerSpec": {
-   "kind": "none"
+   "kind": "exact",
+   "value": 4
   },
-  "solution": "",
+  "solution": "Given the equation,\n\n$\\log7\\log5(\\sqrt{x+5}+\\sqrt{x)}=0$\n\nFrom the definition of logarithms,\n\n$\\log5(\\sqrt{x+5}+\\sqrt{x)}=7^{0}=1$\n\n$\\Rightarrow\\sqrt{x+5}+\\sqrt{x}=5^{1}=5$\n\nRearranging the terms,\n\n$\\sqrt{x+5}=5-\\sqrt{x}$\n\nSquaring both sides,\n\n$x+5=25-10\\sqrt{x}+x$\n\n$\\Rightarrow10\\sqrt{x}=20$\n\n$\\Rightarrow\\sqrt{x}=2$\n\n$\\Rightarrow x=4$\n\nFor $x=4$, the argument of the logarithm is $\\sqrt{9}+\\sqrt{4}=5>0$ and $\\log55=1>0$, so the solution is valid.\n\nHence, the required value is 4.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "To0DDbesMXUiHdji": {
   "id": "To0DDbesMXUiHdji",
@@ -670,22 +696,26 @@
   "topic": "Geometric Progression (G.P)",
   "topicId": "geometric-progression-g-p",
   "concept": "Geometric Progression (G.P)",
-  "type": "mcq",
+  "type": "integer",
   "difficulty": "easy",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "The solution of the equation $lo{g_7}$ $lo{g_5}$ $\\left( {\\sqrt {x + 5}  + \\sqrt x } \\right) = 0$ is ............. ",
   "options": [],
   "correct": [],
-  "answer": null,
+  "answer": "4",
   "answerSpec": {
-   "kind": "none"
+   "kind": "exact",
+   "value": 4
   },
   "solution": "",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "PZX9sEnZghtjHWjE": {
   "id": "PZX9sEnZghtjHWjE",
@@ -800,11 +830,30 @@
   "concept": "Properties of Definite Integration",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Evaluate : $\\int\\limits_0^\\pi  {{{x\\,dx} \\over {1 + \\cos \\,\\alpha \\,\\sin x}},0 < \\alpha  < \\pi }$ ",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{\\pi\\alpha}{\\sin\\alpha}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{2\\pi\\alpha}{\\sin\\alpha}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{2\\alpha}{\\sin\\alpha}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\alpha$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
@@ -813,7 +862,10 @@
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "SK2shcv9ck9pTEQY": {
   "id": "SK2shcv9ck9pTEQY",
@@ -1088,22 +1140,26 @@
   "topic": "Conditional Combinations",
   "topicId": "conditional-combinations",
   "concept": "Conditional Combinations",
-  "type": "mcq",
+  "type": "integer",
   "difficulty": "easy",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "A box contains two white balls, three black balls and four red balls. In how many ways can three balls be drawn from the box if at least one black ball is to be included in the draw?",
   "options": [],
   "correct": [],
-  "answer": null,
+  "answer": "64",
   "answerSpec": {
-   "kind": "none"
+   "kind": "exact",
+   "value": 64
   },
-  "solution": "",
+  "solution": "The total number of balls in the box is $2+3+4=9$, comprising $3$ black balls and $6$ non-black balls (white and red).\n\nThe total number of ways to draw $3$ balls from the $9$ balls without restriction is\n\n$(93)=\\frac{9\\times8\\times7}{3\\times2\\times1}=84$\n\nThe number of ways to draw $3$ balls such that no black ball is included (all $3$ balls chosen from the $6$ non-black balls) is\n\n$(63)=\\frac{6\\times5\\times4}{3\\times2\\times1}=20$\n\nTherefore, the number of ways to draw $3$ balls containing at least one black ball is\n\n$(_{3}^{9})-(_{3}^{6})=84-20=64$\n\nHence, the required number of ways is 64.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "ObFZvEvTDXg1rKTm": {
   "id": "ObFZvEvTDXg1rKTm",

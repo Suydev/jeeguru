@@ -21,20 +21,42 @@
   "concept": "Venn Diagram and Set Theory",
   "type": "mcq",
   "difficulty": "easy",
-  "marks": 1.0,
-  "negMarks": 0.0,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "$P\\left( {A \\cup B} \\right) = P\\left( {A \\cap B} \\right)$ if and only if the relation between $P(A)$ and $P(B)$ is .............",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$P(A) = P(B)$"
+   },
+   {
+    "id": "B",
+    "text": "$P(A \\cap B) = 0$"
+   },
+   {
+    "id": "C",
+    "text": "$P(A) = 1 - P(B)$"
+   },
+   {
+    "id": "D",
+    "text": "$P(A \\cup B) = 1$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "By the addition theorem of probability,\n\n$P(A\\cup B)=P(A)+P(B)-P(A\\cap B)$\n\nSubstituting $P(A\\cup B)=P(A\\cap B)$ gives\n\n$[P(A)-P(A\\cap B)]+[P(B)-P(A\\cap B)]=0$\n\nSince $A\\cap B\\subseteq A$ and $A\\cap B\\subseteq B$, the monotonicity of probability gives\n\n$P(A)-P(A\\cap B)\\ge0P(B)-P(A\\cap B)\\ge0$\n\nThe sum of two non-negative terms is zero if and only if each term is zero. Therefore,\n\n$P(A)=P(B)=P(A\\cap B)=P(A\\cup B)$\n\nThis establishes the forward implication $P(A\\cup B)=P(A\\cap B)\\Rightarrow P(A)=P(B)$.\n\nThe converse does not hold, as $P(A)=P(B)$ does not imply $P(A\\cup B)=P(A\\cap B)$. For example, if $\\Omega=\\{1,2\\}$ with uniform probability, the events $A=\\{1\\}$ and $B=\\{2\\}$ satisfy $P(A)=P(B)=1/2$, but $P(A\\cup B)=1\\ne0=P(A\\cap B)$.\n\nHence, the required relation is $P(A)=P(B)$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "WdKARsU0ciwneH0r": {
   "id": "WdKARsU0ciwneH0r",
@@ -200,20 +222,42 @@
   "concept": "Algebraic Equations of Higher Degree",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.0,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Solve for $x$ ;   ${\\left( {5 + 2\\sqrt 6 } \\right)^{{x^2} - 3}} + {\\left( {5 - 2\\sqrt 6 } \\right)^{{x^2} - 3}} = 10$ ",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$x = \\pm 2, \\pm \\sqrt{2}$"
+   },
+   {
+    "id": "B",
+    "text": "$x = \\pm 2$"
+   },
+   {
+    "id": "C",
+    "text": "$x = \\pm \\sqrt{2}$"
+   },
+   {
+    "id": "D",
+    "text": "$x = 2, \\sqrt{2}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Given,\n\n$(5+2\\sqrt{6)}x^{2-3}+(5-2\\sqrt{6)}x^{2-3}=10$\n\nSince $(5+2\\sqrt{6)}(5-2\\sqrt{6)}=25-24=1$,\n\n$5-2\\sqrt{6}=\\frac{1}{5+2\\sqrt{}6}$\n\nLet $y=(5+2\\sqrt{6)}x^{2-3}$. The equation becomes\n\n$y+\\frac{1}{y}=10\\Longrightarrow y^{2}-10y+1=0$\n\nSolving for $y$,\n\n$y=\\frac{10\\pm\\sqrt{100-4}}{2}=5\\pm2\\sqrt{6}$\n\nFor $y=5+2\\sqrt{6}$,\n\n$(5+2\\sqrt{6)}x^{2-3}=(5+2\\sqrt{6)}1\\Longrightarrow x^{2}-3=1\\Longrightarrow x^{2}=4\\Longrightarrow x=\\pm2$\n\nFor $y=5-2\\sqrt{6}=(5+2\\sqrt{6)}-^{1}$,\n\n$(5+2\\sqrt{6)}x^{2-3}=(5+2\\sqrt{6)}-^{1}\\Longrightarrow x^{2}-3=-1\\Longrightarrow x^{2}=2\\Longrightarrow x=\\pm\\sqrt{2}$\n\nHence, the solutions are $x=\\pm2,\\pm\\sqrt{2}$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "ajEgg0U81yTDImn3": {
   "id": "ajEgg0U81yTDImn3",
@@ -574,20 +618,42 @@
   "concept": "Chord with A Given Middle Point",
   "type": "mcq",
   "difficulty": "easy",
-  "marks": 1.0,
-  "negMarks": 0.0,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "From the origin chords are drawn to the circle ${(x - 1)^2} + {y^2} = 1$. The equation of the locus of the mid-points of these chords is.............",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$x^{2}+y^{2}-x=0$"
+   },
+   {
+    "id": "B",
+    "text": "$x^{2}+y^{2}+x=0$"
+   },
+   {
+    "id": "C",
+    "text": "$x^{2}+y^{2}-2x=0$"
+   },
+   {
+    "id": "D",
+    "text": "$(x-1)^{2}+y^{2}=1$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "The circle $(x-1)^{2}+y^{2}=1$ passes through the origin O. Let a chord OQ have mid-point $M(h,k)$. Then $Q=(2h,2k)$, and since Q lies on the circle,\n\n$(2h-1)^{2}+(2k)^{2}=1\\Rightarrow4h^{2}-4h+4k^{2}=0\\Rightarrow h^{2}+k^{2}-h=0$\n\nHence, the locus of the mid-points is $x^{2}+y^{2}-x=0$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "ZwPv1j4Aw8U7VRFC": {
   "id": "ZwPv1j4Aw8U7VRFC",
@@ -739,20 +805,42 @@
   "concept": "Cosine Rule",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.0,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "The set of all real numbers $a$ such that ${a^2} + 2a,2a + 3$ and ${a^2} + 3a + 8$ are the sides of a triangle is ...........",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$(5, \\infty)$"
+   },
+   {
+    "id": "B",
+    "text": "$(0, \\infty)$"
+   },
+   {
+    "id": "C",
+    "text": "$\\left(-\\frac{11}{3}, \\infty\\right)$"
+   },
+   {
+    "id": "D",
+    "text": "$\\left(-\\frac{3}{2}, \\infty\\right)$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Let the sides be $x=a^{2}+2a$, $y=2a+3$ and $z=a^{2}+3a+8$. Each must be positive, and the sum of any two must exceed the third.\n\nPositivity: $z=(a+\\frac{3}{2})^{2}+\\frac{23}{4}>0$ for every $a$; $y>0$ requires $a>-\\frac{3}{2}$; $x=a(a+2)>0$ requires $a0$. Together these give $a>0$.\n\nThe triangle inequalities give\n\n$x+y>z\\Rightarrow a^{2}+4a+3>a^{2}+3a+8\\Rightarrow a>5$\n\n$x+z>y\\Rightarrow2a^{2}+3a+5>0$\n\nwhich holds for all real $a$, since the discriminant $9-40x\\Rightarrow3a+11>0\\Rightarrow a>-\\frac{11}{3}$\n\nAll the conditions hold together exactly when $a>5$.\n\nHence, the required set is $(5,\\infty)$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "aKna1yDvO10fKTpM": {
   "id": "aKna1yDvO10fKTpM",
@@ -811,22 +899,26 @@
   "topic": "Mediun and Angle Bisector",
   "topicId": "mediun-and-angle-bisector",
   "concept": "Mediun and Angle Bisector",
-  "type": "mcq",
+  "type": "integer",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.0,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "In a triangle $ABC$, the median to the side $BC$ is of length  ${1 \\over {\\sqrt {11 - 6\\sqrt 3 } }}$ and it divides the angle $A$ into angles ${30^ \\circ }$ and ${45^ \\circ }$. Find the length of the side $BC$. ",
   "options": [],
   "correct": [],
-  "answer": null,
+  "answer": "2",
   "answerSpec": {
-   "kind": "none"
+   "kind": "exact",
+   "value": 2
   },
-  "solution": "",
+  "solution": "Let $AD$ be the median, with $\\angle BAD=30^{\\circ}$ and $\\angle DAC=45^{\\circ}$, so that $A=75^{\\circ}$. (Interchanging the two parts of the angle only interchanges $B$ and $C$, and leaves $BC$ unchanged.)\n\nSince $D$ is the mid-point of $BC$, the triangles $ABD$ and $ADC$ have equal bases and the same height, so their areas are equal:\n\n$\\frac{1}{2}AB\\cdot AD\\sin30^{\\circ}=\\frac{1}{2}AC\\cdot AD\\sin45^{\\circ}\\Rightarrow\\frac{c}{2}=\\frac{b}{\\sqrt{}2}\\Rightarrow c=\\sqrt{2}b$\n\nThe length of the median is given by $4AD^{2}=2b^{2}+2c^{2}-a^{2}$, and by the cosine rule $a^{2}=b^{2}+c^{2}-2bc\\cos A$. Using $\\cos75^{\\circ}=\\frac{\\sqrt{6-}\\sqrt{2}}{4}$, we have $2bc\\cos75^{\\circ}=2\\sqrt{2}b^{2}\\cdot\\frac{\\sqrt{6-}\\sqrt{2}}{4}=(\\sqrt{3}-1)b^{2}$. Therefore\n\n$a^{2}=3b^{2}-(\\sqrt{3}-1)b^{2}=(4-\\sqrt{3)}b^{2}$\n\n$4AD^{2}=b^{2}+c^{2}+2bc\\cos75^{\\circ}=3b^{2}+(\\sqrt{3}-1)b^{2}=(2+\\sqrt{3)}b^{2}$\n\nGiven $AD2=\\frac{1}{11-6\\sqrt{}3}$, the last relation gives\n\n$b2=\\frac{4}{(2+\\sqrt{}3)(11-6\\sqrt{}3)}=\\frac{4}{22-12\\sqrt{}3+11\\sqrt{}3-18}=\\frac{4}{4-\\sqrt{}3}$\n\nTherefore\n\n$a^{2}=(4-\\sqrt{3)}\\cdot\\frac{4}{4-\\sqrt{}3}=4\\Rightarrow a=2$\n\nHence, the length of the side $BC$ is $2$ units.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "KFA7OU4qU3B8WmYV": {
   "id": "KFA7OU4qU3B8WmYV",
@@ -850,20 +942,42 @@
   "concept": "Ex-Circle",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.0,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "In a triangle $ABC$, if cot $A$, cot $B$, cot $C$ are in A.P., then ${a^2},{b^2},{c^2}$, are in ............... progression.",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "Arithmetic progression"
+   },
+   {
+    "id": "B",
+    "text": "Geometric progression"
+   },
+   {
+    "id": "C",
+    "text": "Harmonic progression"
+   },
+   {
+    "id": "D",
+    "text": "$a, b, c$ are in arithmetic progression"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Since $\\cos A=\\frac{b^{2}+c^{2}-a^{2}}{2bc}$ and $\\sin A=\\frac{2\\Delta}{bc}$, where $\\Delta$ is the area,\n\n$\\cot A=\\frac{b^{2}+c^{2}-a^{2}}{4\\Delta},\\cot B=\\frac{c^{2}+a^{2}-b^{2}}{4\\Delta},\\cot C=\\frac{a^{2}+b^{2}-c^{2}}{4\\Delta}$\n\nSince $\\cot A$, $\\cot B$, $\\cot C$ are in A.P., $2\\cot B=\\cot A+\\cot C$, so\n\n$2(c^{2}+a^{2}-b^{2})=(b^{2}+c^{2}-a^{2})+(a^{2}+b^{2}-c^{2})=2b^{2}$\n\n$\\Rightarrow c^{2}+a^{2}-b^{2}=b^{2}\\Rightarrow2b^{2}=a^{2}+c^{2}$\n\nHence, $a^{2}$, $b^{2}$, $c^{2}$ are in arithmetic progression.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "rOyG8ITJiRpblmvM": {
   "id": "rOyG8ITJiRpblmvM",
@@ -978,20 +1092,42 @@
   "concept": "Properties of Definite Integration",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.0,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Evaluate the following : $\\,\\,\\int\\limits_0^{\\pi /2} {{{x\\sin x\\cos x} \\over {{{\\cos }^4}x + {{\\sin }^4}x}}} dx$",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{\\pi^{2}}{16}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{\\pi^{2}}{8}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{\\pi^{2}}{4}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{\\pi}{4}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Let $I=\\int0\\pi/2\\frac{x\\sin x\\cos x}{\\cos4x+\\sin4x}dx$. Replacing $x$ by $\\frac{\\pi}{2}-x$ interchanges $\\sin x$ and $\\cos x$, which leaves $\\frac{\\sin x\\cos x}{\\cos4x+\\sin4x}$ unchanged. So\n\n$I=\\int0\\pi/2\\frac{(\\frac{\\pi}{2}-x)\\sin x\\cos x}{\\cos4x+\\sin4x}dx$\n\nAdding the two expressions and dividing numerator and denominator by $\\cos4x$,\n\n$2I=\\frac{\\pi}{2}\\int0\\pi/2\\frac{\\sin x\\cos x}{\\cos4x+\\sin4x}dx=\\frac{\\pi}{2}\\int0\\pi/2\\frac{\\tan x\\sec2x}{1+\\tan4x}dx$\n\nPut $u=\\tan2x$, $du=2\\tan x\\sec2xdx$; $u$ runs from $0$ to $\\infty$:\n\n$2I=\\frac{\\pi}{2}\\cdot\\frac{1}{2}\\int0\\infty\\frac{du}{1+u^{2}}=\\frac{\\pi}{4}[\\tan-1u]\\infty0=\\frac{\\pi}{4}\\cdot\\frac{\\pi}{2}=\\frac{\\pi^{2}}{8}$\n\nHence, the required value is $\\frac{\\pi^{2}}{16}$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "PIzowv17TMTJ8Eka": {
   "id": "PIzowv17TMTJ8Eka",
@@ -1087,22 +1223,26 @@
   "topic": "Scalar and Vector Triple Product",
   "topicId": "scalar-and-vector-triple-product",
   "concept": "Scalar and Vector Triple Product",
-  "type": "mcq",
+  "type": "integer",
   "difficulty": "easy",
-  "marks": 1.0,
-  "negMarks": 0.0,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "If $\\overrightarrow A \\overrightarrow {\\,B} \\overrightarrow {\\,C}$ are three non-coplannar vectors, then - \n<br>${{\\overrightarrow A .\\overrightarrow B  \\times \\overrightarrow C } \\over {\\overrightarrow C  \\times \\overrightarrow A .\\overrightarrow B }} + {{\\overrightarrow B .\\overrightarrow A  \\times \\overrightarrow C } \\over {\\overrightarrow C .\\overrightarrow A  \\times \\overrightarrow B }} =$ ................",
   "options": [],
   "correct": [],
-  "answer": null,
+  "answer": "0",
   "answerSpec": {
-   "kind": "none"
+   "kind": "exact",
+   "value": 0
   },
-  "solution": "",
+  "solution": "Write $[\\vec{A}\\vec{B}\\vec{C}]=\\vec{A}\\cdot\\vec{B}\\times\\vec{C}$, which is non-zero since the vectors are non-coplanar. A scalar triple product is unchanged by a cyclic change of the vectors and changes sign when two of them are interchanged.\n\nIn the first term, $\\vec{C}\\times\\vec{A}\\cdot\\vec{B}=\\vec{B}\\cdot\\vec{C}\\times\\vec{A}=[\\vec{B}\\vec{C}\\vec{A}]=[\\vec{A}\\vec{B}\\vec{C}]$, so\n\n$\\frac{\\vec{A}\\cdot\\vec{B}\\times\\vec{C}}{\\vec{C}\\times\\vec{A}\\cdot\\vec{B}}=\\frac{[\\vec{A}\\vec{B}\\vec{C}]}{[\\vec{A}\\vec{B}\\vec{C}]}=1.$\n\nIn the second term, $\\vec{B}\\cdot\\vec{A}\\times\\vec{C}=[\\vec{B}\\vec{A}\\vec{C}]=-[\\vec{A}\\vec{B}\\vec{C}]$ and $\\vec{C}\\cdot\\vec{A}\\times\\vec{B}=[\\vec{C}\\vec{A}\\vec{B}]=[\\vec{A}\\vec{B}\\vec{C}]$, so\n\n$\\frac{\\vec{B}\\cdot\\vec{A}\\times\\vec{C}}{\\vec{C}\\cdot\\vec{A}\\times\\vec{B}}=\\frac{-[\\vec{A}\\vec{B}\\vec{C}]}{[\\vec{A}\\vec{B}\\vec{C}]}=-1.$\n\nHence, the required value is $1+(-1)=0$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "ks3G4EJXq6f5J2KK": {
   "id": "ks3G4EJXq6f5J2KK",

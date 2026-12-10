@@ -147,22 +147,46 @@
   "topic": "Conjugate of Complex Numbers",
   "topicId": "conjugate-of-complex-numbers",
   "concept": "Conjugate of Complex Numbers",
-  "type": "mcq",
+  "type": "mcqm",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Find all non-zero complex numbers Z satisfying $\\overline Z  = i{Z^2}$. ",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$Z=i$"
+   },
+   {
+    "id": "B",
+    "text": "$Z=\\frac{\\sqrt{3}}{2}-\\frac{i}{2}$"
+   },
+   {
+    "id": "C",
+    "text": "$Z=-\\frac{\\sqrt{3}}{2}-\\frac{i}{2}$"
+   },
+   {
+    "id": "D",
+    "text": "$Z=-i$"
+   }
+  ],
+  "correct": [
+   "A",
+   "B",
+   "C"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Taking moduli in $Z\u2013$ gives $|Z|=|Z|^{2}$. Since $Z\\ne0$, $|Z|=1$, so $ZZ\u2013$ and $Z\u2013$.\n\nThe equation becomes $\\frac{1}{Z}=iZ2$, that is,\n\n$Z^{3}=\\frac{1}{i}=-i=\\cos(-\\frac{\\pi}{2})+i\\sin(-\\frac{\\pi}{2})$\n\nIts three cube roots are\n\n$Z=\\cos\\frac{2k\\pi-\\frac{\\pi}{2}}{3}+i\\sin\\frac{2k\\pi-\\frac{\\pi}{2}}{3},k=0,1,2$\n\nwith arguments $-\\frac{\\pi}{6}$, $\\frac{\\pi}{2}$ and $\\frac{7\\pi}{6}$ respectively:\n\n$Z=\\frac{\\sqrt{3}}{2}-\\frac{i}{2},Z=i,Z=-\\frac{\\sqrt{3}}{2}-\\frac{i}{2}$\n\nEach of these satisfies the given equation; for example, $Z=i$ gives $Z\u2013$ and $iZ^{2}=i(-1)=-i$.\n\nHence, the required numbers are $Z=i$ and $Z=\\pm\\frac{\\sqrt{3}}{2}-\\frac{i}{2}$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "ROdXllslKWJSMGvp": {
   "id": "ROdXllslKWJSMGvp",
@@ -186,20 +210,42 @@
   "concept": "Cube Roots of Unity",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "The value of the expression\n<br>$1 \\bullet \\left( {2 - \\omega } \\right)\\left( {2 - {\\omega ^2}} \\right) + 2 \\bullet \\left( {3 - \\omega } \\right)\\left( {3 - {\\omega ^2}} \\right) + \\,....... + \\left( {n - 1} \\right).\\left( {n - \\omega } \\right)\\left( {n - {\\omega ^2}} \\right),$\n<p>where $\\omega$ is an imaginary cube root of unity, is..........</p>",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{1}{4}n(n-1)(n^{2}+3n+4)$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{1}{4}n(n+1)(n^{2}+3n+4)$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{n^{2}(n+1)^{2}}{4}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{1}{4}(n-1)(n^{2}+3n+4)$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Since $\\omega+\\omega^{2}=-1$ and $\\omega^{3}=1$, for any number $k$\n\n$(k-\\omega)(k-\\omega^{2})=k^{2}-k(\\omega+\\omega^{2})+\\omega^{3}=k^{2}+k+1$\n\nThe $r$th term of the expression is $r(r+1-\\omega)(r+1-\\omega^{2})$, $r=1,2,\\ldots,n-1$. Putting $k=r+1$,\n\n$T_{r}=r[(r+1)^{2}+(r+1)+1]=r(r^{2}+3r+3)=r^{3}+3r^{2}+3r=(r+1)^{3}-1$\n\nTherefore the required sum is\n\n$S=\\sum_{r=1}^{n-1}[(r+1)^{3}-1]=(2^{3}+3^{3}+\\cdots+n^{3})-(n-1)=\\frac{n^{2}(n+1)^{2}}{4}-1-(n-1)=\\frac{n^{2}(n+1)^{2}}{4}-n$\n\n$S=\\frac{n[n(n+1)^{2}-4]}{4}=\\frac{n(n^{3}+2n^{2}+n-4)}{4}=\\frac{n(n-1)(n^{2}+3n+4)}{4}$\n\nsince $n^{3}+2n^{2}+n-4$ vanishes at $n=1$ and $n^{3}+2n^{2}+n-4=(n-1)(n^{2}+3n+4)$.\n\nHence, the value of the expression is $\\frac{1}{4}n(n-1)(n^{2}+3n+4)$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "T4mzM9TQ2ut30jeo": {
   "id": "T4mzM9TQ2ut30jeo",
@@ -314,20 +360,42 @@
   "concept": "Intercepts of a Circle",
   "type": "mcq",
   "difficulty": "easy",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "The  intercept on the line y = x by the circle ${x^2} + {y^2} - 2x = 0$ is AB. Equation of the circle with AB as a diameter is................................",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$x^{2}+y^{2}-x-y=0$"
+   },
+   {
+    "id": "B",
+    "text": "$x^{2}+y^{2}-x=0$"
+   },
+   {
+    "id": "C",
+    "text": "$x^{2}+y^{2}-2x=0$"
+   },
+   {
+    "id": "D",
+    "text": "$x^{2}+y^{2}+x+y=0$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Putting $y=x$ in $x^{2}+y^{2}-2x=0$ gives $2x^{2}-2x=0$, so $x=0$ or $x=1$. Thus $A=(0,0)$ and $B=(1,1)$.\n\nThe circle with AB as diameter is\n\n$(x-0)(x-1)+(y-0)(y-1)=0\\Rightarrow x^{2}+y^{2}-x-y=0$\n\nHence, the required circle is $x^{2}+y^{2}-x-y=0$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "LEo5MjNZcu8qBOg9": {
   "id": "LEo5MjNZcu8qBOg9",
@@ -820,20 +888,42 @@
   "concept": "Newton-Lebnitz Rule of Differentiation",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "If for nonzero $x$, $af(x)+$ $bf\\left( {{1 \\over x}} \\right) = {1 \\over x} - 5$ where $a \\ne b,$ then \n<br>$\\int_1^2 {f\\left( x \\right)dx}  = .......$",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{1}{a^{2}-b^{2}}\\left[a(\\log 2-5)+\\frac{7b}{2}\\right]$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{1}{a-b}\\left[a(\\log 2-5)+\\frac{7b}{2}\\right]$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{1}{a^{2}-b^{2}}\\left[a(\\log 2-5)-\\frac{7b}{2}\\right]$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{1}{a^{2}-b^{2}}\\left[a(\\log 2+5)+\\frac{7b}{2}\\right]$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Given\n\n$af(x)+bf(\\frac{1}{x})=\\frac{1}{x}-5.(1)$\n\nReplacing $x$ by $\\frac{1}{x}$,\n\n$af(\\frac{1}{x})+bf(x)=x-5.(2)$\n\nMultiplying (1) by $a$ and (2) by $b$ and subtracting, the terms in $f(\\frac{1}{x})$ cancel:\n\n$(a^{2}-b^{2})f(x)=\\frac{a}{x}-5a-bx+5b\\Rightarrow f(x)=\\frac{1}{a^{2}-b^{2}}[\\frac{a}{x}-bx-5(a-b)].$\n\nTherefore\n\n$\\int_{1}^{2}f(x)dx=\\frac{1}{a^{2}-b^{2}}[a\\log x-\\frac{bx^{2}}{2}-5(a-b)x]_{1}^{2}=\\frac{1}{a^{2}-b^{2}}[a\\log2-\\frac{3b}{2}-5a+5b].$\n\nHence, the required value is $\\frac{1}{a^{2}-b^{2}}[a(\\log2-5)+\\frac{7b}{2}]$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "QkQDm2hCVER3dKRg": {
   "id": "QkQDm2hCVER3dKRg",
@@ -1079,20 +1169,42 @@
   "concept": "Solving Trigonometric Equations",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "General value of $\\theta$ satisfying the equation ${\\tan ^2}\\theta  + \\sec \\,2\\,\\theta  = 1$ is _________.",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\theta = n\\pi$ or $\\theta = n\\pi \\pm \\frac{\\pi}{3}$, where $n$ is any integer"
+   },
+   {
+    "id": "B",
+    "text": "$\\theta = n\\pi$, where $n$ is any integer"
+   },
+   {
+    "id": "C",
+    "text": "$\\theta = n\\pi \\pm \\frac{\\pi}{3}$, where $n$ is any integer"
+   },
+   {
+    "id": "D",
+    "text": "$\\theta = 2n\\pi \\pm \\frac{\\pi}{3}$, where $n$ is any integer"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Let $t=\\tan2\\theta$. Then $\\cos2\\theta=\\frac{1-t}{1+t}$, so $\\sec2\\theta=\\frac{1+t}{1-t}$, with $t\\ne1$. The equation becomes\n\n$t+\\frac{1+t}{1-t}=1\\Rightarrow1+t=(1-t)^{2}\\Rightarrow t^{2}-3t=0\\Rightarrow t=0t=3.$\n\n$\\tan2\\theta=0$ gives $\\theta=n\\pi$, and $\\tan2\\theta=3=\\tan2\\frac{\\pi}{3}$ gives $\\theta=n\\pi\\pm\\frac{\\pi}{3}$. Neither value makes $t=1$, so both are admissible.\n\nHence, the general value of $\\theta$ is $n\\pi$ or $n\\pi\\pm\\frac{\\pi}{3}$, where $n$ is any integer.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "N5GBB38qAm8ITNZg": {
   "id": "N5GBB38qAm8ITNZg",
@@ -1190,20 +1302,42 @@
   "concept": "Locus",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "A rectangle $PQRS$ has its side $PQ$ parallel to the line $y = mx$ and vertices $P, Q$ and $S$ on the lines $y = a, x = b$ and $x = -b,$ respectively. Find the locus of the vertex $R$. ",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$x(m^{2}-1)-my+(m^{2}+1)b+am=0$"
+   },
+   {
+    "id": "B",
+    "text": "$x(m^{2}-1)+my+(m^{2}+1)b+am=0$"
+   },
+   {
+    "id": "C",
+    "text": "$x(m^{2}+1)-my+(m^{2}-1)b+am=0$"
+   },
+   {
+    "id": "D",
+    "text": "$x(m^{2}-1)-my+(m^{2}+1)b-am=0$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Let $P=(p,a)$ on $y=a$, $Q=(b,q)$ on $x=b$ and $S=(-b,s)$ on $x=-b$.\n\nSince $PQ$ is parallel to $y=mx$, its slope is $m$:\n\n$q-a=m(b-p).$\n\nSince $PS\u27c2PQ$, the slope of $PS$ is $-\\frac{1}{m}$:\n\n$s-a=-\\frac{1}{m}(-b-p)=\\frac{b+p}{m}.$\n\nThe diagonals $PR$ and $QS$ of the rectangle bisect each other. If $R=(x,y)$, then $x+p=b+(-b)$ and $y+a=q+s$, so\n\n$x=-p,y=q+s-a=a+m(b-p)+\\frac{b+p}{m}.$\n\nPutting $p=-x$,\n\n$y=a+m(b+x)+\\frac{b-x}{m}\\Rightarrow my=am+m^{2}b+m^{2}x+b-x.$\n\nHence, the locus of $R$ is $x(m^{2}-1)-my+(m^{2}+1)b+am=0$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "GwZMhRMInrc25Ddh": {
   "id": "GwZMhRMInrc25Ddh",
@@ -1225,22 +1359,26 @@
   "topic": "Differentiation of Implicit Function",
   "topicId": "differentiation-of-implicit-function",
   "concept": "Differentiation of Implicit Function",
-  "type": "mcq",
+  "type": "integer",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "If $x{e^{xy}} = y + {\\sin ^2}x,$ then at $x = 0,{{dy} \\over {dx}} = ..............$ ",
   "options": [],
   "correct": [],
-  "answer": null,
+  "answer": "1",
   "answerSpec": {
-   "kind": "none"
+   "kind": "exact",
+   "value": 1
   },
-  "solution": "",
+  "solution": "At $x=0$: $0\\cdot e^{0}=y+0$, so $y=0$.\n\nDifferentiating $xe^{xy}=y+\\sin2x$ with respect to $x$,\n\n$e^{xy}+xe^{xy}(y+x\\frac{dy}{dx})=\\frac{dy}{dx}+2\\sin x\\cos x.$\n\nAt $x=0$, $y=0$ this gives $1+0=\\frac{dy}{dx}+0$.\n\nHence, at $x=0$, $\\frac{dy}{dx}=1$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "61BmL9jjFBCS46Cu": {
   "id": "61BmL9jjFBCS46Cu",

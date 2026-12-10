@@ -499,22 +499,26 @@
   "topic": "Hydrogen Spectrum",
   "topicId": "hydrogen-spectrum",
   "concept": "Hydrogen Spectrum",
-  "type": "mcq",
+  "type": "integer",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Calculate the wavelength in Angstrom of the photon that is emitted when an electron in the Bohr orbit, n = 2 returns to the orbit, n = 1 in the hydrogen atom. The ionization potential of the ground state hydrogen atom is 2.17 $\\times$ $10^{-11}$ erg per atom.",
   "options": [],
   "correct": [],
-  "answer": null,
+  "answer": "1220",
   "answerSpec": {
-   "kind": "none"
+   "kind": "exact",
+   "value": 1220
   },
-  "solution": "",
+  "solution": "The ionisation potential is the energy needed to remove the electron from the ground state (n = 1), so $E_{1}=-2.17\\times10^{-11}$ erg. In the Bohr model $E_{n}=E_{1}/n^{2}$, so $E_{2}=E_{1}/4$.\n\n$\\Delta E=E_{2}-E_{1}=2.17\\times10^{-11}(1-\\frac{1}{4})=1.6275\\times10^{-11}$\n\n$\\lambda=\\frac{hc}{\\Delta E}=\\frac{6.62\\times10^{-27}\\times3\\times10^{10}}{1.6275\\times10^{-11}}=1.220\\times10-5$\n\nSince 1 \u00c5 $=10^{-8}$ cm, $\\lambda=1220$ \u00c5.\n\nHence, the wavelength of the emitted photon is 1220 \u00c5.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "1SFTctBuZx8UJcLK": {
   "id": "1SFTctBuZx8UJcLK",
@@ -810,11 +814,30 @@
   "concept": "Graham's Law of Diffusion",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "At room temparature, ammonia gas at 1 atm pressure and hydrogen chloride gas at P atm pressure are allowed to effuse through identical pin holes from opposite ends of a glass tube of one metre length and of uniform cross-section. Ammonium chloride is first formed at a distance of  $60\\text{ cm}$ from the end through which HCL gas is sent in. What is the value of P?",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$4.83$ atm"
+   },
+   {
+    "id": "B",
+    "text": "$1.05$ atm"
+   },
+   {
+    "id": "C",
+    "text": "$0.95$ atm"
+   },
+   {
+    "id": "D",
+    "text": "$2.15$ atm"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
@@ -823,7 +846,10 @@
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "8OwiznjlE0layfsp": {
   "id": "8OwiznjlE0layfsp",

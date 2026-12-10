@@ -121,20 +121,42 @@
   "concept": "Conditional Probability and Multiplication Theorem",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "A pair of fair dice is rolled together till a sum of either $5$ or $7$ is obtained. Then the probability that $5$ comes before $7$ is ...............",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{1}{9}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{2}{5}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{3}{5}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{13}{18}$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Let $A$ be the event of obtaining a sum of $5$, and $B$ be the event of obtaining a sum of $7$ in a single roll of a pair of fair dice.\n\nThe outcomes giving a sum of $5$ are $(1,4),(2,3),(3,2),(4,1)$, and the outcomes giving a sum of $7$ are $(1,6),(2,5),(3,4),(4,3),(5,2),(6,1)$.\n\nThus, the probabilities in a single roll are\n\n$P(A)=\\frac{4}{36},P(B)=\\frac{6}{36}$\n\nLet $C$ be the event that neither a sum of $5$ nor a sum of $7$ is obtained:\n\n$P(C)=1-P(A)-P(B)=1-\\frac{10}{36}=\\frac{26}{36}$\n\nThe event that a sum of $5$ appears before a sum of $7$ occurs if $A$ occurs on the first roll, or $C$ occurs on the first roll and $A$ on the second, and so on. Therefore, the required probability is\n\n$P=P(A)+P(C)P(A)+P(C)^{2}P(A)+\\ldots$\n\nSumming this infinite geometric series,\n\n$P=\\frac{P(A)}{1-P(C)}=\\frac{P(A)}{P(A)+P(B)}=\\frac{\\frac{4}{36}}{364+366}=\\frac{4}{10}=\\frac{2}{5}$\n\nHence, the required probability is $\\frac{2}{5}$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "HcuKD0jGWCZAAfuk": {
   "id": "HcuKD0jGWCZAAfuk",
@@ -158,20 +180,42 @@
   "concept": "Total Probability Theorem",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Suppose the probability for A to win a game against B is $0.4.$ If $A$ has an option of playing either a \"best of $3$ games\" or a \"best of $5$ games\" match against $B$, which option should be choose so that the probability of his winning the match is higher ? (No game ends in a draw).",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "Best of $3$ games"
+   },
+   {
+    "id": "B",
+    "text": "Best of $5$ games"
+   },
+   {
+    "id": "C",
+    "text": "Both matches give the same probability of $A$ winning"
+   },
+   {
+    "id": "D",
+    "text": "Neither match can be won by $A$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Let $p=0.4$ be the probability that A wins a game, and $q=1-p=0.6$ be the probability that B wins a game.\n\nIn a \"best of 3 games\" match, A wins the match by winning at least 2 games out of 3. The probability that A wins is:\n\n$P_{3}=(_{2}^{3})p^{2}q+(_{3}^{3})p^{3}$\n\n$P_{3}=3(0.4)^{2}(0.6)+(0.4)^{3}=0.288+0.064=0.352$\n\nIn a \"best of 5 games\" match, A wins the match by winning at least 3 games out of 5. The probability that A wins is:\n\n$P_{5}=(_{3}^{5})p^{3}q^{2}+(_{4}^{5})p^{4}q+(_{5}^{5})p^{5}$\n\n$P_{5}=10(0.4)^{3}(0.6)^{2}+5(0.4)^{4}(0.6)+(0.4)^{5}$\n\n$P_{5}=0.2304+0.0768+0.01024=0.31744$\n\nSince $P_{3}>P_{5}$, the probability of A winning the match is higher in a best of 3 games match.\n\nHence, A should choose a best of 3 games match.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "plvLu3udXy4t8ZF8": {
   "id": "plvLu3udXy4t8ZF8",
@@ -934,20 +978,42 @@
   "concept": "Algebra and Modulus of Vectors",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "In a triangle $OAB,E$ is the midpoint of $BO$ and $D$ is a point on $AB$ such that $AD:DB=2:1.$ If $OD$ and $AE$ intersect at $P,$ determine the ratio $OP:PD$ using vector methods. ",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$3 : 2$"
+   },
+   {
+    "id": "B",
+    "text": "$2 : 3$"
+   },
+   {
+    "id": "C",
+    "text": "$3 : 5$"
+   },
+   {
+    "id": "D",
+    "text": "$2 : 5$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Take $O$ as the origin, with $O\\rightarrow\\leftarrow A$ and $O\\rightarrow\\leftarrow B$, which are non-collinear. Then $E$, the midpoint of $BO$, has position vector $\\frac{1}{2}\\vec{b}$, and $D$, which divides $AB$ internally in the ratio $2:1$, has position vector\n\n$d\u20d7=\\frac{1\\cdot a\u20d7+2\\cdot\\vec{b}}{2+1}=\\frac{a\u20d7+2\\vec{b}}{3}.$\n\nA point of $OD$ has position vector $\\lambda\\vec{d}=\\frac{\\lambda}{3}a\u20d7+\\frac{2\\lambda}{3}\\vec{b}$, and a point of $AE$ has position vector $a\u20d7+\\mu(\\frac{1}{2}\\vec{b}-a\u20d7)=(1-\\mu)a\u20d7+\\frac{\\mu}{2}\\vec{b}$.\n\nAt $P$ these coincide, so\n\n$\\frac{\\lambda}{3}=1-\\mu,\\frac{2\\lambda}{3}=\\frac{\\mu}{2}.$\n\nThe second gives $\\mu=\\frac{4\\lambda}{3}$; then $\\frac{\\lambda}{3}=1-\\frac{4\\lambda}{3}$, so $\\lambda=\\frac{3}{5}$.\n\nThus $O\\rightarrow\\leftarrow P$, i.e. $OP=\\frac{3}{5}OD$ and $PD=\\frac{2}{5}OD$.\n\nHence, $OP:PD=3:2$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "61JW4tIIg0mJs87R": {
   "id": "61JW4tIIg0mJs87R",

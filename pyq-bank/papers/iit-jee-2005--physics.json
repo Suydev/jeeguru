@@ -21,19 +21,41 @@
   "concept": "Vernier Calipers",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 3.0,
+  "marks": 4.0,
   "negMarks": 1.0,
   "content": "The side of a cube is measured by vernier callipers (10 divisions of a vernier scale coincide with 9 divisions of main scale, where 1 division of main scale is 1 mm). The main scale reads 10 mm and first division of vernier scale coincides with the main scale. Mass of the cube is 2.736 g. Find the density of the cube in appropriate significant figures.",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$2.66\\ \\mathrm{g\\,cm^{-3}}$"
+   },
+   {
+    "id": "B",
+    "text": "$2.74\\ \\mathrm{g\\,cm^{-3}}$"
+   },
+   {
+    "id": "C",
+    "text": "$26.6\\ \\mathrm{g\\,cm^{-3}}$"
+   },
+   {
+    "id": "D",
+    "text": "$2.66\\ \\mathrm{kg\\,m^{-3}}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "1 division of main scale = 1 mm\n\nNumber of division in vernier scale = 10\n\nMass of cube = 2.736 g\n\nLeast count of vernier callipers = (1 main scale \ndivision) $-$ (1 vernier scale division)\n\n$===110.1mmmmmm--0.9\\frac{9}{10}mmmm$\n\nLength of the cube as measured by vernier \ncallipers\n\n$====101010.11.01mmmmmmcm++(0.11\\times mm0.1mm)$\n\ndensity of the material of the cube $=$\n\n$\\rho\\rho===2.662.66\\frac{2.736g}{(1.01\\times g)^{3}/10cmcm_{3}^{3}kg^{3}}/m_{3}.$",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  }
 }

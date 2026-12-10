@@ -250,20 +250,42 @@
   "concept": "Family of Circle",
   "type": "mcq",
   "difficulty": "easy",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Let $C_1$ and $C_2$ be two circles with $C_2$ lying inside $C_1$. A circle C lying inside $C_1$ touches $C_1$ internally and $C_2$ externally. Identify the locus of the centre of C.",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "An ellipse"
+   },
+   {
+    "id": "B",
+    "text": "A hyperbola"
+   },
+   {
+    "id": "C",
+    "text": "A parabola"
+   },
+   {
+    "id": "D",
+    "text": "A straight line"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Let $C_{1}$ have centre $O_{1}$ and radius $r_{1}$, and $C_{2}$ have centre $O_{2}$ and radius $r_{2}$. Since $C_{2}$ lies inside $C_{1}$, $O_{1}O_{2}",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "Iguf0h2HqppH7xeQ": {
   "id": "Iguf0h2HqppH7xeQ",
@@ -324,20 +346,42 @@
   "concept": "AM, GM and HM",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Let ${a_1}$, ${a_2}$,.....,${a_n}$ be positive real numbers in geometric progression. For each n, let ${A_n}$, ${G_n}$, ${H_n}$ be respectively, the arithmetic mean , geometric mean, and harmonic mean of ${a_1}$,${a_2}$......,${a_n}$. Find an expression for the geometric mean of ${G_1}$,${G_2}$,.....,${G_n}$ in terms of ${A_1}$,${A_2}$,.....,${A_n}$,${H_n}$,${H_1}$,${H_2}$,........,${H_n}$.",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$(A_1A_2\\cdots A_nH_1H_2\\cdots H_n)^{1/(2n)}$"
+   },
+   {
+    "id": "B",
+    "text": "$(A_1A_2\\cdots A_nH_1H_2\\cdots H_n)^{1/n}$"
+   },
+   {
+    "id": "C",
+    "text": "$(A_1A_2\\cdots A_nH_1H_2\\cdots H_n)^{1/2}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\left(\\frac{A_1A_2\\cdots A_n}{H_1H_2\\cdots H_n}\\right)^{1/(2n)}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Let $a_{j}=ar^{j-1}$ with $a>0$, $r>0$. The geometric mean of the first $k$ terms is\n\n$Gk=(akr0+1+\\cdots+(k-1))1/k=ar(k-1)/2.$\n\nFor $r\\ne1$, the arithmetic and harmonic means of the first $k$ terms are\n\n$A_{k}=\\frac{a(r^{k}-1)}{k(r-1)},\\frac{1}{H_{k}}=\\frac{1}{ka}j\\sum_{=1}^{k}r^{-(j-1)}=\\frac{r^{k}-1}{kar^{k-1}(r-1)}.$\n\nMultiplying, $AkHk=a2rk-1=G2k$; for $r=1$, $A_{k}=G_{k}=H_{k}=a$ and the same relation holds.\n\nTherefore\n\n$(G1G2\\cdots Gn)1/n=(\\prod nk=1\\sqrt{A_{k}H_{k})}1/n=(A1A2\\cdots AnH1H2\\cdots Hn)1/(2n).$\n\nHence, the answer is $G=(A_{1}A_{2}\\cdots A_{n}H_{1}H_{2}\\cdots H_{n})^{1/(2n)}$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "HqqxWUDZwOcgR0bf": {
   "id": "HqqxWUDZwOcgR0bf",

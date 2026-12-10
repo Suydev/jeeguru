@@ -21,19 +21,41 @@
   "concept": "Relative Motion in Two Dimension",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 3.0,
+  "marks": 4.0,
   "negMarks": 1.0,
   "content": "Two guns, situated on the top of a hill of height 10 m, fire one shot each with the same speed $5\\sqrt 3$ m $s^{-1}$ at some interval of time. One gun fires horizontally and other fires upwards at an angle of $60^\\circ$ with the horizontal. The shots collide in air at a point P. Find \n<p>(i) the time interval between the firings, and</p>\n<p>(ii) the coordinates of the point P.</p> Take origin of the coordinate system at the foot of the hill right below the muzzle and trajectories in x-y plane.",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$1$ s; $\\left(5\\sqrt{3}, 5\\right)$ m"
+   },
+   {
+    "id": "B",
+    "text": "$2$ s; $\\left(5\\sqrt{3}, 5\\right)$ m"
+   },
+   {
+    "id": "C",
+    "text": "$1$ s; $\\left(5\\sqrt{3}, 10\\right)$ m"
+   },
+   {
+    "id": "D",
+    "text": "$1$ s; $\\left(10\\sqrt{3}, 5\\right)$ m"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Take the origin at the foot of the hill, the $x$-axis horizontal and the $y$-axis vertically upward, so that both muzzles are at $(0,10)$ m. Take $g=10^{2}$.\n\nGun 1 fires horizontally with speed $5\\sqrt{3}$ m/s. If its shot has been in flight for a time $t_{1}$ when the shots collide,\n\n$x_{1}=5\\sqrt{3}t_{1},y_{1}=10-5t_{1}^{2}$\n\nGun 2 fires at $60^{\\circ}$ above the horizontal, with horizontal component $5\\sqrt{3}\\cos60^{\\circ}=\\frac{5\\sqrt{3}}{2}$ m/s and vertical component $5\\sqrt{3}\\sin60^{\\circ}=7.5$ m/s. If its shot has been in flight for a time $t_{2}$,\n\n$x_{2}=\\frac{5\\sqrt{3}}{2}t_{2},y_{2}=10+7.5t_{2}-5t_{2}^{2}$\n\nAt the collision $x_{1}=x_{2}$:\n\n$5\\sqrt{3}t_{1}=\\frac{5\\sqrt{3}}{2}t_{2}\\Rightarrow t_{2}=2t_{1}$\n\nand $y_{1}=y_{2}$:\n\n$10-5t_{1}^{2}=10+7.5(2t_{1})-5(2t_{1})^{2}$\n\n$15t_{1}^{2}-15t_{1}=0\\Rightarrow t_{1}=1,t_{2}=2$\n\n(i) The shot fired at $60^{\\circ}$ has been in the air $1$ s longer, so this gun fires first, and the time interval between the firings is $t_{2}-t_{1}=1$ s.\n\n(ii) The point of collision is\n\n$x=5\\sqrt{3}\\times1=5\\sqrt{3},y=10-5(1)^{2}=5$\n\nThe second shot gives the same point: $x_{2}=\\frac{5\\sqrt{3}}{2}\\times2=5\\sqrt{3}$ m and $y_{2}=10+15-20=5$ m.\n\nHence, the time interval between the firings is $1$ s and the point P is $(5\\sqrt{3,}5)$ in metres.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  }
 }

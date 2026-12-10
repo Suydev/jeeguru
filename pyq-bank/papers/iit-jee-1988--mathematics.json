@@ -419,22 +419,45 @@
   "topic": "Radical Axis",
   "topicId": "radical-axis",
   "concept": "Radical Axis",
-  "type": "mcq",
+  "type": "mcqm",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "If the circle ${C_1}:{x^2} + {y^2} = 16$ intersects another circle ${C_2}$ of radius 5 in such a manner that common chord is of maximum lenght and has a slope equal to 3/4, then the coordinates of the centre of ${C_2}$ are.............................",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\left(-\\frac{9}{5}, \\frac{12}{5}\\right)$"
+   },
+   {
+    "id": "B",
+    "text": "$\\left(\\frac{9}{5}, -\\frac{12}{5}\\right)$"
+   },
+   {
+    "id": "C",
+    "text": "$\\left(\\frac{9}{5}, \\frac{12}{5}\\right)$"
+   },
+   {
+    "id": "D",
+    "text": "$\\left(-\\frac{9}{5}, -\\frac{12}{5}\\right)$"
+   }
+  ],
+  "correct": [
+   "A",
+   "B"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "The common chord of two circles is a chord of each, so its length cannot exceed 8, the diameter of $C_{1}$. Since $C_{2}$ has the larger radius 5, the maximum is attained when the common chord is a diameter of $C_{1}$. It then passes through the origin and has slope $\\frac{3}{4}$:\n\n$3x-4y=0$\n\nThe mid-point of this chord is the origin O, and the line of centres is perpendicular to the common chord through its mid-point. So the centre of $C_{2}$ lies on $4x+3y=0$.\n\nThe half-chord is 4 and the radius of $C_{2}$ is 5, so the distance of the centre of $C_{2}$ from the chord, i.e. from O, is $\\sqrt{25-16}=3$. The points of $4x+3y=0$ at distance 3 from O are\n\n$\\pm3(-\\frac{3}{5},\\frac{4}{5})=(-\\frac{9}{5},\\frac{12}{5})(\\frac{9}{5},-\\frac{12}{5})$\n\nHence, the centre of $C_{2}$ is $(-\\frac{9}{5},\\frac{12}{5})$ or $(\\frac{9}{5},-\\frac{12}{5})$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "lxTs0cLpitX5nKVQ": {
   "id": "lxTs0cLpitX5nKVQ",
@@ -1238,20 +1261,42 @@
   "concept": "Scalar or Dot Product of Two Vectors and Its Applications",
   "type": "mcq",
   "difficulty": "easy",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "The components of a vector $\\overrightarrow a$ along and perpendicular to a non-zero vector $\\overrightarrow b$ are ......and .....respectively.",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "Along: $\\frac{\\overrightarrow a \\cdot \\overrightarrow b}{|\\overrightarrow b|^{2}}\\overrightarrow b$; Perpendicular: $\\overrightarrow a - \\frac{\\overrightarrow a \\cdot \\overrightarrow b}{|\\overrightarrow b|^{2}}\\overrightarrow b$"
+   },
+   {
+    "id": "B",
+    "text": "Along: $\\overrightarrow a - \\frac{\\overrightarrow a \\cdot \\overrightarrow b}{|\\overrightarrow b|^{2}}\\overrightarrow b$; Perpendicular: $\\frac{\\overrightarrow a \\cdot \\overrightarrow b}{|\\overrightarrow b|^{2}}\\overrightarrow b$"
+   },
+   {
+    "id": "C",
+    "text": "Along: $\\frac{\\overrightarrow a \\cdot \\overrightarrow b}{|\\overrightarrow b|^{2}}\\overrightarrow b$; Perpendicular: $\\frac{\\overrightarrow a \\cdot \\overrightarrow b}{|\\overrightarrow b|^{2}}\\overrightarrow b - \\overrightarrow a$"
+   },
+   {
+    "id": "D",
+    "text": "Along: $(\\overrightarrow a \\cdot \\overrightarrow b)\\overrightarrow b$; Perpendicular: $\\overrightarrow a - (\\overrightarrow a \\cdot \\overrightarrow b)\\overrightarrow b$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "The component of $a\u20d7$ along $\\vec{b}$ is its projection on the unit vector $\\hat{b}=\\frac{\\vec{b}}{|\\vec{b}|}$:\n\n$(a\u20d7\\cdot\\hat{b})\\hat{b}=(\\frac{a\u20d7\\cdot\\vec{b}}{|\\vec{b}|^{2}})\\vec{b}$\n\nThe component perpendicular to $\\vec{b}$ is the rest of $a\u20d7$:\n\n$a\u20d7-(\\frac{a\u20d7\\cdot\\vec{b}}{|\\vec{b}|^{2}})\\vec{b}$\n\nIts dot product with $\\vec{b}$ is $a\u20d7\\cdot\\vec{b}-\\frac{a\u20d7\\cdot\\vec{b}}{|\\vec{b}|^{2}}|\\vec{b}|^{2}=0$, so it is indeed perpendicular to $\\vec{b}$.\n\nHence, the answer is $(\\frac{a\u20d7\\cdot\\vec{b}}{|\\vec{b}|^{2}})\\vec{b}$ and $a\u20d7-(\\frac{a\u20d7\\cdot\\vec{b}}{|\\vec{b}|^{2}})\\vec{b}$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "2uZAsjBVV9YSKWLW": {
   "id": "2uZAsjBVV9YSKWLW",

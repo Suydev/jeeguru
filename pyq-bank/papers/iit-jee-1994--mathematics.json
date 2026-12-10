@@ -1021,20 +1021,42 @@
   "concept": "Circumcenter, Incenter and Orthocenter",
   "type": "mcq",
   "difficulty": "easy",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "A circle is inscribed in an equilateral triangle of side $a$.  The area of any square inscribed in this circle is ..............",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{a^{2}}{6}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{a^{2}}{3}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{\\sqrt{3}}{4}a^{2}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{a^{2}}{12}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "For the equilateral triangle of side $a$, the area is $\\Delta=\\frac{\\sqrt{3}}{4}a2$ and the semi-perimeter is $s=\\frac{3a}{2}$, so the radius of the inscribed circle is\n\n$r=\\frac{\\Delta}{s}=\\frac{\\sqrt{3}a^{2}/4}{3a/2}=\\frac{a}{2\\sqrt{}3}$\n\nA square inscribed in a circle has its diagonal equal to the diameter, here $2r=\\frac{a}{\\sqrt{}3}$. The area of a square with diagonal $d$ is $\\frac{d^{2}}{2}$, so the area of the square is\n\n$\\frac{1}{2}\\cdot\\frac{a^{2}}{3}=\\frac{a^{2}}{6}$\n\nHence, the area of any square inscribed in the circle is $\\frac{a^{2}}{6}$ sq. units.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "hmcPsN6NLyQFSHP0": {
   "id": "hmcPsN6NLyQFSHP0",
@@ -1204,22 +1226,26 @@
   "topic": "Problems Based on Binomial Co-Efficient and Collection of Binomial Co-Efficient",
   "topicId": "problems-based-on-binomial-co-efficient-and-collection-of-binomial-co-efficient",
   "concept": "Problems Based on Binomial Co-Efficient and Collection of Binomial Co-Efficient",
-  "type": "mcq",
+  "type": "integer",
   "difficulty": "medium",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Let $n$ be positive integer. If the coefficients of 2nd, 3rd, and 4th terms in the expansion of ${\\left( {1 + x} \\right)^n}$ are in A.P., then the value of $n$ is ................",
   "options": [],
   "correct": [],
-  "answer": null,
+  "answer": "7",
   "answerSpec": {
-   "kind": "none"
+   "kind": "exact",
+   "value": 7
   },
-  "solution": "",
+  "solution": "In the expansion of $(1+x)^{n}$, the general term is given by\n\n$Tr+1=(nr)xr$\n\nFor a 4th term to exist, $n\\ge3$. The coefficients of the 2nd, 3rd, and 4th terms are $(_{1}^{n})$, $(_{2}^{n})$, and $(_{3}^{n})$, respectively.\n\nSince these coefficients are in arithmetic progression,\n\n$2(_{2}^{n})=(_{1}^{n})+(_{3}^{n})$\n\n$2\\times\\frac{n(n-1)}{2}=n+\\frac{n(n-1)(n-2)}{6}$\n\nDividing throughout by $n$ (as $n\\ge3$),\n\n$n-1=1+\\frac{(n-1)(n-2)}{6}$\n\n$6(n-1)=6+n^{2}-3n+2$\n\n$n^{2}-9n+14=0$\n\n$(n-2)(n-7)=0$\n\nSince $n\\ge3$, the admissible value is $n=7$.\n\nHence, the required value is 7.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "GBDcRHnAlTm8aPj2": {
   "id": "GBDcRHnAlTm8aPj2",
@@ -2120,20 +2146,42 @@
   "concept": "Maxima and Minima",
   "type": "mcq",
   "difficulty": "easy",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Let $P$ be a variable point on the ellipse ${{{x^2}} \\over {{a^2}}} + {{{y^2}} \\over {{b^2}}} = 1$ with foci ${F_1}$ and ${F_2}$. If $A$ is the area of the triangle $P{F_1}{F_2}$ then the maximum value of $A$ is ..........",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$abe$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{1}{2}abe$"
+   },
+   {
+    "id": "C",
+    "text": "$ab$"
+   },
+   {
+    "id": "D",
+    "text": "$2abe$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Taking $a>b$, the foci are $F_{1}(-ae,0)$ and $F_{2}(ae,0)$ with $b^{2}=a^{2}(1-e^{2})$, so $F_{1}F_{2}=2ae$.\n\nFor $P(a\\cos\\theta,b\\sin\\theta)$ on the ellipse, the height of the triangle on the base $F_{1}F_{2}$ is $|b\\sin\\theta|$, so\n\n$A=\\frac{1}{2}\\cdot2ae\\cdot b|\\sin\\theta|=abe|\\sin\\theta|.$\n\n$A$ is greatest when $|\\sin\\theta|=1$, i.e. when $P$ is an end of the minor axis:\n\n$A_{\\max}=abe=b\\sqrt{a^{2}-b^{2}.}$\n\nHence, the answer is $abe$, where $e$ is the eccentricity of the ellipse.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "EtSwSHGxemP8JLuz": {
   "id": "EtSwSHGxemP8JLuz",

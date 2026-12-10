@@ -75,20 +75,42 @@
   "concept": "Conditional Probability and Multiplication Theorem",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "$A$ and $B$ are two candidates seeking admission in $IIT.$ The probability that $A$ is selected is $0.5$ and the probability that both $A$ and $B$ are selected is atmost $0.3$. Is it possible that the  probability of $B$ getting selected is $0.9$ ?",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "Yes, because $0.9<1$ and a probability may take any value below $1$"
+   },
+   {
+    "id": "B",
+    "text": "No, because $P(A\\cup B)=1.4-P(A\\cap B)\\ge 1.1>1$, which is impossible"
+   },
+   {
+    "id": "C",
+    "text": "Yes, if $A$ and $B$ are independent events"
+   },
+   {
+    "id": "D",
+    "text": "No, because $P(B)$ can never exceed $P(A)$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Let $A$ and $B$ denote the events that candidates $A$ and $B$ are selected, respectively.\n\nGiven,\n\n$P(A)=0.5P(A\\cap B)\\le0.3$\n\nFor any two events $A$ and $B$,\n\n$P(A\\cup B)=P(A)+P(B)-P(A\\cap B)$\n\nIf $P(B)=0.9$, then\n\n$P(A\\cup B)=0.5+0.9-P(A\\cap B)=1.4-P(A\\cap B)$\n\nSince $P(A\\cap B)\\le0.3$,\n\n$P(A\\cup B)\\ge1.4-0.3=1.1$\n\nHowever, the probability of any event cannot exceed $1$, so $P(A\\cup B)\\le1$, which is a contradiction.\n\nHence, it is not possible that the probability of $B$ getting selected is $0.9$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "r1eLJWSYCz6UHRfE": {
   "id": "r1eLJWSYCz6UHRfE",
@@ -897,20 +919,42 @@
   "concept": "Binomial Theorem for Any Index",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "The larger of ${99^{50}} + {100^{50}}$ and ${101^{50}}$ is ..............",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$101^{50}$"
+   },
+   {
+    "id": "B",
+    "text": "$99^{50}+100^{50}$"
+   },
+   {
+    "id": "C",
+    "text": "$100^{50}$"
+   },
+   {
+    "id": "D",
+    "text": "$99^{50}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Consider the difference $101^{50}-99^{50}$.\n\nUsing the binomial theorem,\n\n$101^{50}=(100+1)^{50}=100^{50}+(_{1}^{50})100^{49}+(_{2}^{50})100^{48}+\\cdots+1$\n\nand\n\n$99^{50}=(100-1)^{50}=100^{50}-(_{1}^{50})100^{49}+(_{2}^{50})100^{48}-\\cdots+1$\n\nSubtracting the two expansions,\n\n$101^{50}-99^{50}=2[(_{1}^{50})100^{49}+(_{3}^{50})100^{47}+\\cdots+(_{49}^{50})100]$\n\nEvaluating the first term inside the bracket,\n\n$2\\times(_{1}^{50})100^{49}=2\\times50\\times100^{49}=100^{50}$\n\nTherefore,\n\n$101^{50}-99^{50}=100^{50}+2[(_{3}^{50})100^{47}+\\cdots+(_{49}^{50})100]$\n\nSince the remaining terms are strictly positive,\n\n$101^{50}-99^{50}>100^{50}\\Longrightarrow101^{50}>99^{50}+100^{50}$\n\nHence, the larger value is $101^{50}$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "42DIC0q2mVG78B2u": {
   "id": "42DIC0q2mVG78B2u",
@@ -1413,22 +1457,26 @@
   "topic": "Problems Based on Binomial Co-Efficient and Collection of Binomial Co-Efficient",
   "topicId": "problems-based-on-binomial-co-efficient-and-collection-of-binomial-co-efficient",
   "concept": "Problems Based on Binomial Co-Efficient and Collection of Binomial Co-Efficient",
-  "type": "mcq",
+  "type": "integer",
   "difficulty": "easy",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "The sum of the coefficients of the plynomial ${\\left( {1 + x - 3{x^2}} \\right)^{2163}}$ is ...............",
   "options": [],
   "correct": [],
-  "answer": null,
+  "answer": "-1",
   "answerSpec": {
-   "kind": "none"
+   "kind": "exact",
+   "value": -1
   },
-  "solution": "",
+  "solution": "Let $P(x)=(1+x-3x^{2})^{2163}$.\n\nThe sum of the coefficients of a polynomial $P(x)$ is obtained by substituting $x=1$.\n\n$=P(1)=(1+1-3(1)^{2})^{2163}=(-1)^{2163}=-1$\n\nHence, the required value is $-1$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "u4Bc6hhxR8pAXi9c": {
   "id": "u4Bc6hhxR8pAXi9c",

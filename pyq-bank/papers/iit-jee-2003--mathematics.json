@@ -58,20 +58,42 @@
   "concept": "Conditional Probability and Multiplication Theorem",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "$A$ is targeting to $B, B$ and $C$ are targeting to $A.$ Probability of hitting the target by $A,B$ and $C$ are  ${2 \\over 3},{1 \\over 2}$ and ${1 \\over 3}$ respectively. If $A$ is hit then find the probability that $B$ hits the target and $C$ does not. ",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{1}{3}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{1}{2}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{2}{3}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{1}{6}$"
+   }
+  ],
+  "correct": [
+   "B"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Let $B$ and $C$ denote the events that $B$ and $C$ hit their respective targets.\n\nGiven, $P(B)=\\frac{1}{2}$ and $P(C)=\\frac{1}{3}$.\n\nSince both $B$ and $C$ are targeting $A$, the event that $A$ is hit is $E=B\\cup C$.\n\nAssuming the events $B$ and $C$ are independent, the probability that $A$ is hit is\n\n$P(E)=1-P(B^{c})P(C^{c})=1-(1-\\frac{1}{2})(1-\\frac{1}{3})=1-\\frac{1}{3}=\\frac{2}{3}$\n\nThe event that $B$ hits the target and $C$ does not is $B\\cap C^{c}$. Since $B\\cap C^{c}\\subset E$,\n\n$P(B\\cap C^{c})=P(B)P(C^{c})=\\frac{1}{2}\\times(1-\\frac{1}{3})=\\frac{1}{3}$\n\nTherefore, the conditional probability that $B$ hits the target and $C$ does not, given that $A$ is hit, is\n\n$P(B\\cap C^{c}\\mid E)=\\frac{P(B\\cap C^{c})}{P(E)}=\\frac{1/3}{2/3}=\\frac{1}{2}$\n\nHence, the required probability is $\\frac{1}{2}$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "hhq22EivYUSP6rjo": {
   "id": "hhq22EivYUSP6rjo",

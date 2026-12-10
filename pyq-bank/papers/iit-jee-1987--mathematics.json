@@ -580,22 +580,45 @@
   "topic": "Scalar or Dot Product of Two Vectors and Its Applications",
   "topicId": "scalar-or-dot-product-of-two-vectors-and-its-applications",
   "concept": "Scalar or Dot Product of Two Vectors and Its Applications",
-  "type": "mcq",
+  "type": "mcqm",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Let $b = 4\\widehat i + 3\\widehat j$ and $\\overrightarrow c$ be two vectors perpendicular to each other in the $xy$-plane. All vectors in the same plane having projecttions $1$ and $2$ along $\\overrightarrow b$ and $\\overrightarrow c,$ respectively, are given by ...........",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$2\\widehat i-\\widehat j$"
+   },
+   {
+    "id": "B",
+    "text": "$-\\frac{2}{5}\\widehat i+\\frac{11}{5}\\widehat j$"
+   },
+   {
+    "id": "C",
+    "text": "$2\\widehat i+\\widehat j$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{11}{5}\\widehat i-\\frac{2}{5}\\widehat j$"
+   }
+  ],
+  "correct": [
+   "A",
+   "B"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Since $c\u20d7$ lies in the $xy$-plane and is perpendicular to $\\vec{b}=4\\hat{i}+3\\hat{j}$, it is parallel to $3\\hat{i}-4\\hat{j}$. Taking $c\u20d7$ in the direction of $3\\hat{i}-4\\hat{j}$,\n\n$\u02c6b=\\frac{4\\hat{i}+3\\hat{j}}{5},c\u02c6=\\frac{3\\hat{i}-4\\hat{j}}{5}.$\n\nLet $\u20d7r=x\\hat{i}+y\\hat{j}$ be a vector in the $xy$-plane. Its projections along $\\vec{b}$ and $c\u20d7$ are $\u20d7r\\cdot\\hat{b}$ and $\u20d7r\\cdot c\u02c6$, so\n\n$\\frac{4x+3y}{5}=1,\\frac{3x-4y}{5}=2,$\n\ni.e. $4x+3y=5$ and $3x-4y=10$. Multiplying the first by $4$, the second by $3$ and adding, $25x=50$, so $x=2$ and then $y=-1$.\n\nIf $c\u20d7$ is taken in the opposite direction, $c\u02c6=\\frac{-3\\hat{i}+4\\hat{j}}{5}$, the second equation becomes $-3x+4y=10$ and the vector is $-\\frac{2}{5}\\hat{i}+\\frac{11}{5}\\hat{j}$.\n\nHence, with $c\u20d7$ along $3\\hat{i}-4\\hat{j}$, the required vector is $2\\hat{i}-\\hat{j}$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "Pr1ZbrHoYAtRuDTj": {
   "id": "Pr1ZbrHoYAtRuDTj",
@@ -818,20 +841,42 @@
   "concept": "Maxima and Minima",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Find the point on the curve $\\,\\,\\,4{x^2} + {a^2}{y^2} = 4{a^2},\\,\\,\\,4 < {a^2} < 8$ \n<br>that is farthest from the point $(0, -2)$.",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$(0, 2)$"
+   },
+   {
+    "id": "B",
+    "text": "$(0, -2)$"
+   },
+   {
+    "id": "C",
+    "text": "$(a, 0)$"
+   },
+   {
+    "id": "D",
+    "text": "$(-a, 0)$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "The curve is the ellipse $\\frac{x^{2}}{a^{2}}+\\frac{y^{2}}{4}=1$, and any point on it is $(a\\cos\\theta,2\\sin\\theta)$. Its distance $D$ from $(0,-2)$ satisfies\n\n$D^{2}=a^{2}\\cos2\\theta+(2\\sin\\theta+2)^{2}=(4-a^{2})\\sin2\\theta+8\\sin\\theta+a^{2}+4.$\n\nPut $s=\\sin\\theta$, $-1\\le s\\le1$, and $g(s)=(4-a^{2})s^{2}+8s+a^{2}+4$. Then\n\n$g^{'}(s)=8-2(a^{2}-4)s.$\n\nSince $00$. Thus $g$ is increasing on $[-1,1]$ and is greatest at $s=1$, i.e. at $\\theta=\\frac{\\pi}{2}$, where $D^{2}=16$.\n\nThe corresponding point is $(a\\cos\\frac{\\pi}{2},2\\sin\\frac{\\pi}{2})=(0,2)$, at distance $4$ from $(0,-2)$.\n\nHence, the farthest point is $(0,2)$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "13SQeuYv5Tw7nzJ8": {
   "id": "13SQeuYv5Tw7nzJ8",

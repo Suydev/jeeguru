@@ -237,20 +237,42 @@
   "concept": "Graph and Sign of Quadratic Expression",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "For what values of $m,$ does the system of equations  $\\matrix{    {3x + my = m}  \\cr     {2x - 5y = 20}  \\cr   }$\n<p>has solution satisfying the conditions $x > 0,\\,y > 0.$</p> ",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$(-\\infty,-\\frac{15}{2})\\cup(30,\\infty)$"
+   },
+   {
+    "id": "B",
+    "text": "$(30,\\infty)$"
+   },
+   {
+    "id": "C",
+    "text": "$(-\\infty,-\\frac{15}{2})$"
+   },
+   {
+    "id": "D",
+    "text": "$(-\\frac{15}{2},30)$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "The system is $3x+my=m$ and $2x-5y=20$, with determinant\n\n$D=\\mid$\n\nFor $m=-\\frac{15}{2}$, multiplying the first equation by $\\frac{2}{3}$ gives $2x-5y=-5$, which contradicts $2x-5y=20$; so $m\\ne-\\frac{15}{2}$.\n\nWith $D_{x}=\\mid$ and $D_{y}=\\mid$, Cramer's rule gives\n\n$x=\\frac{25m}{2m+15},y=\\frac{2m-60}{2m+15}$\n\n$x>0$ requires $m(2m+15)>0$, that is, $m0$.\n\n$y>0$ requires $(m-30)(2m+15)>0$, that is, $m30$.\n\nBoth conditions hold together exactly when $m30$.\n\nHence, the answer is $m\\in(-\\infty,-\\frac{15}{2})\\cup(30,\\infty)$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "NLKT5k3pV7OTUzK8": {
   "id": "NLKT5k3pV7OTUzK8",
@@ -274,20 +296,42 @@
   "concept": "Graph and Sign of Quadratic Expression",
   "type": "mcq",
   "difficulty": "easy",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Let $y = \\sqrt {{{\\left( {x + 1} \\right)\\left( {x - 3} \\right)} \\over {\\left( {x - 2} \\right)}}}$ \n<p>Find all the real values of $x,$ for which $y$ takes real values.</p>",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$[-1,2)\\cup[3,\\infty)$"
+   },
+   {
+    "id": "B",
+    "text": "$[-1,2]\\cup[3,\\infty)$"
+   },
+   {
+    "id": "C",
+    "text": "$(-\\infty,-1]\\cup(2,3]$"
+   },
+   {
+    "id": "D",
+    "text": "$[-1,\\infty)$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "For $y$ to be real, the expression under the root must be defined and non-negative:\n\n$\\frac{(x+1)(x-3)}{x-2}\\ge0,x\\ne2$\n\nThe factors change sign at $x=-1$, $x=2$ and $x=3$.\n\nFor $x0$ while $(x-3)$ and $(x-2)$ are negative, so the expression is positive.\n\nFor $23$ all three factors are positive, so the expression is positive.\n\nThe expression is zero at $x=-1$ and $x=3$, which are included, and undefined at $x=2$, which is excluded.\n\nHence, the answer is $x\\in[-1,2)\\cup[3,\\infty)$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "twumHnPAzdPnr7ZF": {
   "id": "twumHnPAzdPnr7ZF",

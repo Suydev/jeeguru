@@ -1104,20 +1104,42 @@
   "concept": "Half Angle Formulae",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "A bird flies in a circle on a horizontal plane. An observer stands at a point on the ground. Suppose ${60^ \\circ }$ and ${30^ \\circ }$ are the maximum and the minimum angles of elevation of the bird and that they occur when the bird is at the points $P$ and $Q$ respectively on its path. Let $\\theta$ be the angle of elevation of the bird when it is a point on the are of the circle exactly midway between $P$ and $Q$. Find the numerical value of  ${\\tan ^2}\\theta$. (Assume that the observer is not inside the vertical projection of the path of the bird.)",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{3}{5}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{5}{3}$"
+   },
+   {
+    "id": "C",
+    "text": "$3$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{1}{3}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Let the bird fly at the height $h$ above the ground, on a circle whose vertical projection on the ground is a circle with centre $C$ and radius $\\rho$. Let the observer be at $O$, outside this circle, with $OC=d$. When the projection of the bird is at a point $X$, the tangent of its angle of elevation is $\\frac{h}{OX}$, so the elevation is greatest when $OX$ is least and least when $OX$ is greatest.\n\nSo the projections $P^{'}$ and $Q^{'}$ of $P$ and $Q$ are the points of the projected circle nearest to and farthest from $O$. They lie on the line $OC$ at the ends of a diameter, with $OP^{'}=d-\\rho$ and $OQ^{'}=d+\\rho$. Therefore\n\n$d-\\rho=h\\cot60^{\\circ}=\\frac{h}{\\sqrt{}3},d+\\rho=h\\cot30^{\\circ}=\\sqrt{3}h$\n\n$\\Rightarrow d=\\frac{2h}{\\sqrt{}3},\\rho=\\frac{h}{\\sqrt{}3}$\n\nThe point of the arc midway between $P^{'}$ and $Q^{'}$ is a point $R^{'}$ with $CR^{'}\u27c2OC$. In the right-angled triangle $OCR^{'}$,\n\n$OR'2=d2+\\rho2=\\frac{4h^{2}}{3}+\\frac{h^{2}}{3}=\\frac{5h^{2}}{3}$\n\nSo the angle of elevation $\\theta$ at this point satisfies\n\n$\\tan2\\theta=\\frac{h^{2}}{OR^{'2}}=\\frac{3}{5}$\n\nHence, the numerical value of $\\tan2\\theta$ is $\\frac{3}{5}$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "mX3JpsIfd2tWKGI0": {
   "id": "mX3JpsIfd2tWKGI0",

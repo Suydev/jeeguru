@@ -75,20 +75,42 @@
   "concept": "Bayes Theorem",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "In a test an examine either guesses or copies or knows the answer to a multiple choice question with four choices. The probability that he make a guess is $1/3$ and the probability that he  copies the answer is $1/6$. The probability that his answer is correct given that he copied it, is $1/8$. Find the probability that he knew the answer to the questions given that he correctly answered it. ",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{24}{29}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{1}{2}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{29}{24}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{4}{29}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Let $E_{1}$, $E_{2}$, and $E_{3}$ denote the events that the examinee guesses, copies, and knows the answer, respectively, and let $A$ denote the event that the answer is correct.\n\nSince the events $E_{1}$, $E_{2}$, and $E_{3}$ are mutually exclusive and exhaustive,\n\n$P(E_{1})=\\frac{1}{3},P(E_{2})=\\frac{1}{6}$\n\n$P(E_{3})=1-(\\frac{1}{3}+\\frac{1}{6})=\\frac{1}{2}$\n\nFor a question with four choices, the probability of guessing the correct answer is $P(A\\mid E_{1})=\\frac{1}{4}$.\n\nGiven, the probability of answering correctly by copying is $P(A\\mid E_{2})=\\frac{1}{8}$.\n\nIf the examinee knows the answer, it is answered correctly with certainty, so $P(A\\mid E_{3})=1$.\n\nBy Bayes' theorem,\n\n$P(E3\\mid A)=\\frac{P(E_{3})P(A\\mid E_{3})}{P(E_{1})P(A\\mid E_{1})+P(E_{2})P(A\\mid E_{2})+P(E_{3})P(A\\mid E_{3})}$\n\nOn substituting the values,\n\n$P(E^{3}\\mid A)=\\frac{\\frac{1}{2}\\times^{1}}{(13\\times14)+(16\\times18)+(12\\times1)}=\\frac{\\frac{1}{2}}{121^{+}481^{+}12}$\n\n$P(E_{3}\\mid A)=\\frac{\\frac{1}{2}}{4+148+24}=\\frac{\\frac{1}{2}}{2948}=\\frac{24}{29}$\n\nHence, the required probability is $\\frac{24}{29}$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "qvW8mOeBnFBdqHeO": {
   "id": "qvW8mOeBnFBdqHeO",
@@ -470,20 +492,42 @@
   "concept": "Cosine Rule",
   "type": "mcq",
   "difficulty": "hard",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "The sides of a triangle are three consecutive natural numbers and its largest angle is twice the smallest one. Determine the sides of the triangle.",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$2, 3, 4$"
+   },
+   {
+    "id": "B",
+    "text": "$3, 4, 5$"
+   },
+   {
+    "id": "C",
+    "text": "$4, 5, 6$"
+   },
+   {
+    "id": "D",
+    "text": "$5, 6, 7$"
+   }
+  ],
+  "correct": [
+   "C"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Let the sides be $n-1$, $n$, $n+1$, where $n$ is a natural number; the triangle inequality $(n-1)+n>n+1$ requires $n>2$. The smallest angle $\\theta$ is opposite $n-1$ and the largest angle $2\\theta$ is opposite $n+1$.\n\nBy the sine rule,\n\n$\\frac{n+1}{\\sin2\\theta}=\\frac{n-1}{\\sin\\theta}\\Rightarrow\\frac{n+1}{2\\sin\\theta\\cos\\theta}=\\frac{n-1}{\\sin\\theta}\\Rightarrow cos\\theta=\\frac{n+1}{2(n-1)}$\n\nBy the cosine rule for the angle opposite $n-1$,\n\n$\\cos\\theta=\\frac{n^{2}+(n+1)^{2}-(n-1)^{2}}{2n(n+1)}=\\frac{n^{2}+4n}{2n(n+1)}=\\frac{n+4}{2(n+1)}$\n\nEquating the two values,\n\n$(n+1)^{2}=(n+4)(n-1)\\Rightarrow n^{2}+2n+1=n^{2}+3n-4\\Rightarrow n=5$\n\nCheck: for the sides $4,5,6$, $\\cos\\theta=\\frac{3}{4}$, and $\\cos2\\theta=2\\cdot\\frac{9}{16}-1=\\frac{1}{8}$, which equals $\\frac{16+25-36}{2\\cdot4\\cdot5}$, the cosine of the angle opposite $6$.\n\nHence, the sides of the triangle are $4,5,6$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "aJwLOe7Z1gCxUapt": {
   "id": "aJwLOe7Z1gCxUapt",
@@ -655,20 +699,42 @@
   "concept": "Conditional Permutations",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Eighteen guests have to be seated, half on each side of a long table. Four particular guests desire to sit on one particular side and three others on the other side. Determine the number of ways in which the sitting arrangements can be made.",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\binom{11}{5}(9!)^{2}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\binom{11}{5} \\times 9!$"
+   },
+   {
+    "id": "C",
+    "text": "$(9!)^{2}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\binom{18}{9}(9!)^{2}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Let the two sides of the table be denoted as Side A and Side B, each containing 9 seats.\n\nSince 4 particular guests must sit on one particular side (say, Side A) and 3 particular guests on the other side (Side B), the number of remaining guests is\n\n$18-(4+3)=11$\n\nSide A requires $9-4=5$ more guests, who must be chosen from the remaining 11 guests. The number of ways to choose these 5 guests is\n\n$(115)$\n\nThe remaining $11-5=6$ guests are automatically assigned to the remaining 6 seats on Side B.\n\nThe 9 guests on Side A can be arranged among the 9 seats on that side in $9!$ ways, and similarly, the 9 guests on Side B can be arranged in $9!$ ways.\n\nTherefore, the total number of sitting arrangements is\n\n$(_{5}^{11})\\times9!\\times9!=\\frac{11!}{5!6!}(9!)^{2}$\n\nHence, the required number of ways is $(115)(9!)^{2}$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "QcBGnPxvDE0bPLnZ": {
   "id": "QcBGnPxvDE0bPLnZ",
@@ -692,20 +758,42 @@
   "concept": "Family of Straight Line",
   "type": "mcq",
   "difficulty": "easy",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Let the algebraic sum of the perpendicular distances from the points $\\left( {2,0} \\right),\\,\\left( {0,\\,2} \\right)$ $\\left( {1,\\,1} \\right)$ to a variable straight line be zero; then the line passes through a fixed point whose cordinates are ...............",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$(1, 1)$"
+   },
+   {
+    "id": "B",
+    "text": "$(2, 0)$"
+   },
+   {
+    "id": "C",
+    "text": "$(0, 2)$"
+   },
+   {
+    "id": "D",
+    "text": "$(0, 0)$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Let the variable line be $ax+by+c=0$. The perpendicular distances, with sign, of $(2,0)$, $(0,2)$ and $(1,1)$ from it are\n\n$\\frac{2a+c}{\\sqrt{}a^{2}+b^{2}},\\frac{2b+c}{\\sqrt{}a^{2}+b^{2}},\\frac{a+b+c}{\\sqrt{}a^{2}+b^{2}}.$\n\nTheir algebraic sum is zero, so\n\n$(2a+c)+(2b+c)+(a+b+c)=0\\Rightarrow3a+3b+3c=0\\Rightarrow a+b+c=0.$\n\nThis means that $(1,1)$ satisfies $ax+by+c=0$ for every such line.\n\nHence, the line passes through the fixed point $(1,1)$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "IOvbbouKAlnm8XeN": {
   "id": "IOvbbouKAlnm8XeN",
@@ -729,20 +817,42 @@
   "concept": "Angle Between Two Lines",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Show that all chords of the curve $3{x^2} - {y^2} - 2x + 4y = 0,$ which subtend a right angle at the origin, pass through a fixed point. Find the coordinates of the point. ",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$(1, -2)$"
+   },
+   {
+    "id": "B",
+    "text": "$(1, 2)$"
+   },
+   {
+    "id": "C",
+    "text": "$(-1, 2)$"
+   },
+   {
+    "id": "D",
+    "text": "$(2, -4)$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "The origin $O$ lies on the curve. Let a chord $PQ$ that subtends a right angle at $O$ be $lx+my=1$ (it does not pass through $O$). Making the equation of the curve homogeneous with the help of this chord,\n\n$3x^{2}-y^{2}-(2x-4y)(lx+my)=0,$\n\ni.e. $(3-2l)x^{2}+(4l-2m)xy+(4m-1)y^{2}=0$. This homogeneous equation represents the pair of lines $OP$ and $OQ$.\n\nThe lines are perpendicular if and only if the sum of the coefficients of $x^{2}$ and $y^{2}$ is zero:\n\n$(3-2l)+(4m-1)=0\\Rightarrow l=1+2m.$\n\nSo every such chord is $(1+2m)x+my=1$, i.e.\n\n$(x-1)+m(2x+y)=0.$\n\nFor every value of $m$ this line passes through the point of intersection of $x-1=0$ and $2x+y=0$, which is $(1,-2)$.\n\nHence, all such chords pass through the fixed point $(1,-2)$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "O3p9jrJU0hHZyNun": {
   "id": "O3p9jrJU0hHZyNun",
@@ -877,20 +987,42 @@
   "concept": "Vector or Cross Product of Two Vectors and Its Applications",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Given that $\\overrightarrow a  = \\left( {1,1,1} \\right),\\,\\,\\overrightarrow c  = \\left( {0,1, - 1} \\right),\\,\\overrightarrow a .\\overrightarrow b  = 3$ and $\\overrightarrow a  \\times \\overrightarrow b  = \\overrightarrow c ,$ then $\\overrightarrow b \\, =$.........",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{5\\hat{i}+2\\hat{j}+2\\hat{k}}{3}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{2\\hat{i}+5\\hat{j}+2\\hat{k}}{3}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{5\\hat{i}+2\\hat{j}-2\\hat{k}}{3}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{5\\hat{i}-2\\hat{j}+2\\hat{k}}{3}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Let $\\vec{b}=x\\hat{i}+y\\hat{j}+z\\hat{k}$. Then $a\u20d7\\cdot\\vec{b}=3$ gives\n\n$x+y+z=3.$\n\nAlso\n\n$a\u20d7\\times\\vec{b}=\\mid$\n\nEquating this to $c\u20d7=\\hat{j}-\\hat{k}$,\n\n$z-y=0,x-z=1,y-x=-1.$\n\nSo $y=z$ and $x=z+1$. Substituting in $x+y+z=3$ gives $3z+1=3$, so $z=\\frac{2}{3}$, and then $y=\\frac{2}{3}$, $x=\\frac{5}{3}$.\n\nHence, $\u20d7b=\\frac{5\\hat{i}+2\\hat{j}+2\\hat{k}}{3}$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "VdXqrba4qHwRFWBf": {
   "id": "VdXqrba4qHwRFWBf",

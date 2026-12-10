@@ -130,22 +130,45 @@
   "topic": "Solution of Differential Equations by Method of Separation Variables and Homogeneous",
   "topicId": "solution-of-differential-equations-by-method-of-separation-variables-and-homogeneous",
   "concept": "Solution of Differential Equations by Method of Separation Variables and Homogeneous",
-  "type": "mcq",
+  "type": "mcqm",
   "difficulty": "hard",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Let $y=f(x)$ be a curve passing through $(1,1)$ such that the triangle formed by the coordinate axes and the tangent at any point of the curve lies in the first quadrant and has area $2.$ From the differential equation and determine all such possible curves.",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$x + y = 2$"
+   },
+   {
+    "id": "B",
+    "text": "$xy = 1$"
+   },
+   {
+    "id": "C",
+    "text": "$x + y = 1$"
+   },
+   {
+    "id": "D",
+    "text": "$xy = 2$"
+   }
+  ],
+  "correct": [
+   "A",
+   "B"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Let $p=\\frac{dy}{dx}$ at a point $(x,y)$ of the curve. The tangent there is $Y-y=p(X-x)$, which meets the axes at\n\n$A(x-\\frac{y}{p},0),B(0,y-px).$\n\nFor the triangle $OAB$ to lie in the first quadrant both intercepts must be positive, which requires $p0$, the differential equation of the curves is\n\n$y=px+2\\sqrt{-p,}p=\\frac{dy}{dx}.$\n\nThis is Clairaut's equation. Differentiating with respect to $x$,\n\n$p=p+x\\frac{dp}{dx}-\\frac{1}{\\sqrt{}-p}\\frac{dp}{dx}\\Rightarrow\\frac{dp}{dx}(x-\\frac{1}{\\sqrt{}-p})=0.$\n\nCase 1: $\\frac{dp}{dx}=0$, so $p=c$ (a constant) and $y=cx+2\\sqrt{-c}$. Through $(1,1)$: $1=c+2\\sqrt{-c}$. Putting $\\sqrt{-c}=t$, $t^{2}-2t+1=0$, so $t=1$ and $c=-1$. The curve is $y=-x+2$, i.e. $x+y=2$.\n\nCase 2: $x=\\frac{1}{\\sqrt{}-p}$, so $p=-\\frac{1}{x^{2}}$ with $x>0$. Then $y=-\\frac{1}{x}+\\frac{2}{x}=\\frac{1}{x}$, i.e. $xy=1$, which also passes through $(1,1)$.\n\nBoth curves satisfy the condition. For $x+y=2$ the tangent is the line itself, with intercepts $2$ and $2$, and the area is $\\frac{1}{2}\\cdot2\\cdot2=2$. For $xy=1$ ($x>0$) the tangent at $(x,\\frac{1}{x})$ has intercepts $2x$ and $\\frac{2}{x}$, and the area is $\\frac{1}{2}\\cdot2x\\cdot\\frac{2}{x}=2$.\n\nHence, the required curves are $x+y=2$ and $xy=1$ ($x,y>0$).",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "UjYdlEyjgSemQMI1": {
   "id": "UjYdlEyjgSemQMI1",
@@ -169,20 +192,42 @@
   "concept": "Locus",
   "type": "mcq",
   "difficulty": "hard",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Show that the locus of a point that divides a chord of slope $2$ of the parabola ${y^2} = 4x$ internally in the ratio $1:2$ is a parabola. Find the vertex of this parabola. ",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\left(\\frac{2}{9}, \\frac{8}{9}\\right)$"
+   },
+   {
+    "id": "B",
+    "text": "$\\left(\\frac{8}{9}, \\frac{2}{9}\\right)$"
+   },
+   {
+    "id": "C",
+    "text": "$\\left(\\frac{1}{9}, \\frac{8}{9}\\right)$"
+   },
+   {
+    "id": "D",
+    "text": "$\\left(-\\frac{2}{9}, \\frac{8}{9}\\right)$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Let the ends of the chord be $A(t_{1}^{2},2t_{1})$ and $B(t_{2}^{2},2t_{2})$. Its slope is\n\n$\\frac{2t_{1}-2t_{2}}{t21-t22}=\\frac{2}{t_{1}+t_{2}}=2\\Rightarrow t1+t2=1$\n\nLet $P(h,k)$ divide $AB$ internally in the ratio $1:2$. Then\n\n$h=\\frac{2t_{1}^{2}+t_{2}^{2}}{3},k=\\frac{4t_{1}+2t_{2}}{3}$\n\nWith $t_{2}=1-t_{1}$, $k=\\frac{2t_{1}+2}{3}$, so $t1=\\frac{3k-2}{2}$, and\n\n$3h=2t_{1}^{2}+(1-t_{1})^{2}=3t_{1}^{2}-2t_{1}+1$\n\nSubstituting $t1=\\frac{3k-2}{2}$,\n\n$3h=\\frac{3(3k-2)^{2}}{4}-(3k-2)+1\\Rightarrow4h=(3k-2)^{2}-4k+4=9k^{2}-16k+8$\n\nCompleting the square, $9k^{2}-16k+8=9(k-\\frac{8}{9})^{2}+\\frac{8}{9}$, so\n\n$9(k-\\frac{8}{9})^{2}=4h-\\frac{8}{9}\\Rightarrow(k-\\frac{8}{9})^{2}=\\frac{4}{9}(h-\\frac{2}{9})$\n\nThe locus is therefore\n\n$(y-\\frac{8}{9})^{2}=\\frac{4}{9}(x-\\frac{2}{9})$\n\nwhich is of the form $Y^{2}=4AX$ with $X=x-\\frac{2}{9}$, $Y=y-\\frac{8}{9}$ and $A=\\frac{1}{9}$, i.e. a parabola.\n\nHence, the locus is a parabola whose vertex is $(\\frac{2}{9},\\frac{8}{9})$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "IMAqxMTO8L4D2vf4": {
   "id": "IMAqxMTO8L4D2vf4",
@@ -243,20 +288,42 @@
   "concept": "Properties of Definite Integration",
   "type": "mcq",
   "difficulty": "hard",
-  "marks": 2.0,
-  "negMarks": 0.5,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Evaluate the definite integral : $\\int\\limits_{ - 1/\\sqrt 3 }^{1/\\sqrt 3 } {\\left( {{{{x^4}} \\over {1 - {x^4}}}} \\right){{\\cos }^{ - 1}}\\left( {{{2x} \\over {1 + {x^2}}}} \\right)} dx$",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{\\pi}{12}\\left[\\pi + 3\\log_{e}(2 + \\sqrt{3}) - 4\\sqrt{3}\\right]$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{\\pi}{12}\\left[\\pi + 3\\log_{e}(2 + \\sqrt{3}) + 4\\sqrt{3}\\right]$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{\\pi}{6}\\left[\\pi + 3\\log_{e}(2 + \\sqrt{3}) - 4\\sqrt{3}\\right]$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{\\pi}{12}\\left[\\pi - 3\\log_{e}(2 + \\sqrt{3}) - 4\\sqrt{3}\\right]$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Let $I=\\int_{-1/\\sqrt{}3}^{1/\\sqrt{}3}\\frac{x^{4}}{1-x^{4}}\\cos-^{1}(\\frac{2x}{1+x^{2}})dx$. Replacing $x$ by $-x$ (the interval is symmetric) and using $\\cos-^{1}(-y)=\\pi-\\cos-^{1}y$,\n\n$I=\\int-1/1\\sqrt{33}/\\sqrt{}\\frac{x^{4}}{1-x^{4}}[\\pi-\\cos-1(\\frac{2x}{1+x^{2}})]dx.$\n\nAdding the two forms,\n\n$2I=\\pi\\int-1/1\\sqrt{33}/\\sqrt{3}\\frac{x^{4}}{1-x^{4}}dx=2\\pi\\int01/\\sqrt{}\\frac{x^{4}}{1-x^{4}}dx,$\n\nas the integrand is even. So $I=\\pi\\int_{0}^{1/\\sqrt{}3}\\frac{x^{4}}{1-x^{4}}dx$. Now\n\n$\\frac{x^{4}}{1-x^{4}}=-1+\\frac{1}{1-x^{4}}=-1+\\frac{1}{2}[\\frac{1}{1-x^{2}}+\\frac{1}{1+x^{2}}].$\n\nTherefore\n\n$\\int01/\\sqrt{3}\\frac{x^{4}}{1-x^{4}}dx=[-x+\\frac{1}{4}\\log e\\frac{1+x}{1-x}+\\frac{1}{2}\\tan-1x]10/\\sqrt{3}=-\\frac{1}{\\sqrt{}3}+\\frac{1}{4}\\log e\\frac{\\sqrt{3+}1}{\\sqrt{}3-1}+\\frac{\\pi}{12}.$\n\nSince $\\frac{\\sqrt{3}+1}{\\sqrt{}3-1}=\\frac{(\\sqrt{3}+1)^{2}}{2}=2+\\sqrt{3}$,\n\n$I=\\pi[\\frac{\\pi}{12}+\\frac{1}{4}\\log e(2+\\sqrt{3)}-\\frac{1}{\\sqrt{}3}]=\\frac{\\pi}{12}[\\pi+3\\log e(2+\\sqrt{3)}-4\\sqrt{3]}.$\n\nHence, the required value is $\\frac{\\pi}{12}[\\pi+3\\log e(2+\\sqrt{3)}-4\\sqrt{3]}$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "fRkVATSmIBkoirbT": {
   "id": "fRkVATSmIBkoirbT",

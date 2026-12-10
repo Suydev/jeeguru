@@ -129,20 +129,42 @@
   "concept": "Binomial Distribution",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "Numbers are selected at random, one at a time, from the two- digit numbers $00, 01, 02 ......, 99$ with replacement. An event $E$ occurs if only if the product of the two digits of a selected number is $18$. If four numbers are selected, find probability that the event $E$ occurs at least $3$ times.",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{97}{390625}$"
+   },
+   {
+    "id": "B",
+    "text": "$\\frac{96}{390625}$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{1}{390625}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\frac{1}{25}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "The total number of possible outcomes in a single selection from the numbers $00,01,02,\\ldots,99$ is $100$.\n\nEvent $E$ occurs when the product of the two digits of the selected number is $18$. The favorable numbers are $29,36,63,$ and $92$, giving $4$ favorable outcomes.\n\nThe probability of event $E$ occurring in a single trial is\n\n$p=\\frac{4}{100}=\\frac{1}{25}$\n\nand the probability of event $E$ not occurring is\n\n$q=1-p=1-\\frac{1}{25}=\\frac{24}{25}$\n\nSince the numbers are selected with replacement, the number of times $E$ occurs in $n=4$ trials follows a binomial distribution. The probability that event $E$ occurs at least $3$ times is given by\n\n$P(X\\ge3)=P(X=3)+P(X=4)$\n\nUsing the binomial probability formula,\n\n$P(X=3)=(_{3}^{4})p^{3}q=4(\\frac{1}{25})^{3}(\\frac{24}{25})=\\frac{96}{25^{4}}$\n\n$P(X=4)=(_{4}^{4})p^{4}=1(\\frac{1}{25})^{4}=\\frac{1}{25^{4}}$\n\nOn adding these probabilities,\n\n$P(X\\ge3)=\\frac{96+1}{25^{4}}=\\frac{97}{390625}$\n\nHence, the required probability is $\\frac{97}{390625}$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "zSUYU3VCdSqisIq1": {
   "id": "zSUYU3VCdSqisIq1",
@@ -390,22 +412,26 @@
   "topic": "Cosine Rule",
   "topicId": "cosine-rule",
   "concept": "Cosine Rule",
-  "type": "mcq",
+  "type": "integer",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "If in a triangle $ABC$, ${{2\\cos A} \\over a} + {{\\cos B} \\over b} + {{2\\cos C} \\over c} = {a \\over {bc}} + {b \\over {ca}},$ then the value of the angle $A$ is .................... degrees.",
   "options": [],
   "correct": [],
-  "answer": null,
+  "answer": "90",
   "answerSpec": {
-   "kind": "none"
+   "kind": "exact",
+   "value": 90
   },
-  "solution": "",
+  "solution": "Multiplying the given relation by $abc$,\n\n$2bc\\cos A+ca\\cos B+2ab\\cos C=a^{2}+b^{2}$\n\nBy the cosine rule, $2bc\\cos A=b^{2}+c^{2}-a^{2}$, $2ca\\cos B=c^{2}+a^{2}-b^{2}$ and $2ab\\cos C=a^{2}+b^{2}-c^{2}$. So\n\n$(b^{2}+c^{2}-a^{2})+\\frac{c^{2}+a^{2}-b^{2}}{2}+(a^{2}+b^{2}-c^{2})=a^{2}+b^{2}$\n\n$\\Rightarrow2b^{2}+\\frac{c^{2}+a^{2}-b^{2}}{2}=a^{2}+b^{2}\\Rightarrow4b^{2}+c^{2}+a^{2}-b^{2}=2a^{2}+2b^{2}\\Rightarrow b^{2}+c^{2}=a^{2}$\n\nBy the converse of Pythagoras' theorem, the angle opposite the side $a$ is a right angle.\n\nHence, the value of the angle $A$ is $90^{\\circ}$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "fPjdleoe8mZl8xo5": {
   "id": "fPjdleoe8mZl8xo5",
@@ -948,20 +974,42 @@
   "concept": "Addition and Subtraction Formula",
   "type": "mcq",
   "difficulty": "medium",
-  "marks": 1.0,
-  "negMarks": 0.25,
+  "marks": 4.0,
+  "negMarks": 1.0,
   "content": "If $A > 0,B > 0\\,$ and $A + B = \\pi /3,$ then the maximum value of tan A tan B is _______.",
-  "options": [],
-  "correct": [],
+  "options": [
+   {
+    "id": "A",
+    "text": "$\\frac{1}{3}$"
+   },
+   {
+    "id": "B",
+    "text": "$1$"
+   },
+   {
+    "id": "C",
+    "text": "$\\frac{1}{\\sqrt{3}}$"
+   },
+   {
+    "id": "D",
+    "text": "$\\sqrt{3}$"
+   }
+  ],
+  "correct": [
+   "A"
+  ],
   "answer": null,
   "answerSpec": {
    "kind": "none"
   },
-  "solution": "",
+  "solution": "Using $2\\sin A\\sin B=\\cos(A-B)-\\cos(A+B)$ and $2\\cos A\\cos B=\\cos(A-B)+\\cos(A+B)$ with $\\cos(A+B)=\\cos\\frac{\\pi}{3}=\\frac{1}{2}$,\n\n$\\tan A\\tan B=\\frac{\\cos(A-B)-\\frac{1}{2}}{\\cos(A-B)+_{2}^{1}}=1-\\frac{1}{\\cos(A-B)+_{2}^{1}}.$\n\nSince $A,B>0$ and $A+B=\\frac{\\pi}{3}$, $|A-B|0$. The expression therefore increases as $\\cos(A-B)$ increases, and it is greatest when $\\cos(A-B)=1$, that is, $A=B=\\frac{\\pi}{6}$. Then\n\n$\\tan A\\tan B=1-\\frac{1}{32}=\\frac{1}{3}=\\tan2\\frac{\\pi}{6}.$\n\nHence, the maximum value of $\\tan A\\tan B$ is $\\frac{1}{3}$.",
   "images": [],
   "source": "spidr",
   "sourceUrl": "",
-  "tags": []
+  "tags": [],
+  "convertedFromSubjective": true,
+  "conversionNote": "Converted from the original subjective question of this paper (conversion ruling, 2026-12-10): this objective form was built from the question and its worked solution, and the correct answer is exactly the solution's result. The original question text and the full solution are kept unchanged. Marks follow the standard drill scheme for this format (+4/-1), not the original paper's scheme.",
+  "marksSource": "Converted subjective question (2026-12-10): +4/-1 standard drill scheme per the conversion ruling; see conversionNote."
  },
  "6bL0kT0LCObGd7Ha": {
   "id": "6bL0kT0LCObGd7Ha",
