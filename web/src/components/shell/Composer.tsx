@@ -4,6 +4,7 @@ import {
   BookOpen,
   Footprints,
   Lightbulb,
+  Mic,
   MoreHorizontal,
   Search,
   Square,
@@ -15,6 +16,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import {
   lazy,
   Suspense,
+  useEffect,
   useRef,
   useState,
   type ReactNode,
@@ -23,7 +25,9 @@ import {
 
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
+import { VoiceBar } from '@/components/voice/VoiceBar'
 import { imageFilesFromTransfer } from '@/lib/imageAttach'
+import { useSpeechInput } from '@/lib/speechInput'
 import { cn } from '@/lib/utils'
 
 const BorderBeam = lazy(async () => ({
@@ -77,7 +81,7 @@ function AskMenuFallback({ mode, effort }: { mode: Mode; effort: Effort }) {
       data-testid="composer-ask-menu"
     >
       <MoreHorizontal className="size-4" aria-hidden />
-      <span className="text-ui font-medium max-[380px]:hidden">
+      <span className="text-ui font-medium max-[560px]:hidden">
         {MODE_SHORT[mode]}
         {effort !== 'auto' ? ` · ${effort[0].toUpperCase()}${effort.slice(1)}` : ''}
       </span>
@@ -205,6 +209,26 @@ export function Composer(props: ComposerProps) {
   const chipPrev = useRef<{ mode: Mode; scope: Scope; effort: Effort } | null>(null)
   const [pickerForced, setPickerForced] = useState(false)
   const reduceMotion = useReducedMotion()
+  const speech = useSpeechInput({ lang: 'en-IN' })
+  const voiceBase = useRef('')
+  const [pendingVoiceSend, setPendingVoiceSend] = useState<string | null>(null)
+
+  const spoken = [speech.transcript, speech.interim].filter(Boolean).join(' ').trim()
+  const settleVoice = () => {
+    const combined = [voiceBase.current.trim(), spoken].filter(Boolean).join(' ')
+    speech.stop()
+    speech.reset()
+    onValueChange(combined)
+    return combined
+  }
+  // Voice send: wait until the settled text is the composer's value,
+  // then send through the normal path.
+  useEffect(() => {
+    if (pendingVoiceSend !== null && value === pendingVoiceSend) {
+      setPendingVoiceSend(null)
+      if (pendingVoiceSend.trim() || attachments.length > 0) onSend()
+    }
+  }, [pendingVoiceSend, value, attachments.length, onSend])
 
   // @ picker: an @ at a word boundary near the end opens it; the text
   // after @ filters. Forced open from the + menu's Plugins row.
@@ -438,6 +462,24 @@ export function Composer(props: ComposerProps) {
           />
         </div>
 
+        {speech.supported && !busy ? (
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon-lg"
+            aria-label="Speak your question"
+            data-testid="composer-mic"
+            onClick={() => {
+              voiceBase.current = value
+              speech.reset()
+              speech.start()
+            }}
+            className={cn('size-10 flex-none rounded-full text-ink-2 max-sm:size-11', pressIcon)}
+          >
+            <Mic aria-hidden />
+          </Button>
+        ) : null}
+
         <Suspense fallback={<AskMenuFallback mode={mode} effort={effort} />}>
           <ComposerAskMenu
             mode={mode}
@@ -483,7 +525,31 @@ export function Composer(props: ComposerProps) {
       <div className="mx-auto w-full max-w-[860px] px-3 pt-2 pb-3 sm:px-6 sm:pb-4">
         <div className={cn('composer-glow relative', busy && 'is-busy', dragOver && 'is-dropping')}>
           {picker}
-          <Effects busy={busy}>{box}</Effects>
+          {speech.state === 'listening' ? (
+            <AnimatePresence mode="wait">
+              <VoiceBar
+                key="voice"
+                transcript={speech.transcript}
+                interim={speech.interim}
+                seconds={speech.seconds}
+                levels={speech.levels}
+                onDiscard={() => speech.discard()}
+                onStop={() => {
+                  settleVoice()
+                  inputRef?.current?.focus()
+                }}
+                onSend={() => setPendingVoiceSend(settleVoice())}
+                sendDisabled={!spoken && !voiceBase.current.trim() && attachments.length === 0}
+              />
+            </AnimatePresence>
+          ) : (
+            <Effects busy={busy}>{box}</Effects>
+          )}
+          {speech.state === 'error' && speech.error ? (
+            <p role="alert" className="mt-2 text-center text-meta text-ink-2">
+              {speech.error}
+            </p>
+          ) : null}
         </div>
         <p className="mt-2 hidden text-center text-meta text-ink-3 sm:block">
           Enter to send · Shift+Enter for a new line · @ for plugins · Ctrl+K for commands —{' '}

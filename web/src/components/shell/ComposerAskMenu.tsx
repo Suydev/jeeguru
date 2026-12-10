@@ -179,7 +179,7 @@ export default function ComposerAskMenu({
         }
       >
         <MoreHorizontal className="size-4" aria-hidden />
-        <span className="text-ui font-medium max-[340px]:hidden">
+        <span className="text-ui font-medium max-[560px]:hidden">
           {current.short}
           {effort !== 'auto' ? ` · ${effort[0].toUpperCase()}${effort.slice(1)}` : ''}
         </span>
