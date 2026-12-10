@@ -14,5 +14,11 @@
       "destination": "https://cdn.jsdelivr.net/gh/Suydev/jeerag@master/data/diagrams/:path*"
     }
   ],
-  "buildCommand": "cd web && npm ci && npm run build"
+  "buildCommand": "cd web && npm ci && npm run build",
+  "git": {
+    "deploymentEnabled": {
+      "*": false,
+      "master": true
+    }
+  }
 }
