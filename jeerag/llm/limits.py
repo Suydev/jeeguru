@@ -129,11 +129,29 @@ def _lane(cfg: dict):
     return base, model, key
 
 
+def _entry_modalities(entry: dict):
+    """Input modalities the provider states for this model, if any.
+
+    Shapes seen in the wild: a top-level ``input_modalities`` list
+    (opencode2api), ``architecture.input_modalities`` (OpenRouter),
+    ``metadata.input_modalities`` (opencode2api's nested copy). None
+    when the provider says nothing — callers fall back to their own
+    guess, they must never treat silence as text-only.
+    """
+    for src in (entry, entry.get("architecture") or {},
+                entry.get("metadata") or {}):
+        mods = src.get("input_modalities")
+        if isinstance(mods, list):
+            return [str(m).lower() for m in mods]
+    return None
+
+
 def _fetch_metadata(base: str, model: str, key: str):
     """GET {base}/models and pick the active model's entry.
 
-    Returns ``(context_tokens, max_output_tokens, detail)`` with either
-    token field possibly None; raises on transport/parse failure.
+    Returns ``(context_tokens, max_output_tokens, detail,
+    input_modalities)`` with the token fields and the modalities
+    possibly None; raises on transport/parse failure.
     """
     req = urllib.request.Request(base + "/models", method="GET")
     if key:
@@ -146,7 +164,7 @@ def _fetch_metadata(base: str, model: str, key: str):
     if entry is None and len(entries) == 1:
         entry = entries[0]
     if entry is None:
-        return None, None, f"model {model!r} not in /models ({len(entries)} listed)"
+        return None, None, f"model {model!r} not in /models ({len(entries)} listed)", None
     top = entry.get("top_provider") or {}
     context = entry.get("context_length") or top.get("context_length")
     max_out = (top.get("max_completion_tokens")
@@ -154,7 +172,8 @@ def _fetch_metadata(base: str, model: str, key: str):
                or entry.get("max_output_tokens"))
     return (int(context) if context else None,
             int(max_out) if max_out else None,
-            "provider /models metadata")
+            "provider /models metadata",
+            _entry_modalities(entry))
 
 
 def model_limits(cfg: dict | None) -> dict:
@@ -163,21 +182,30 @@ def model_limits(cfg: dict | None) -> dict:
     Never raises. ``source`` is ``"metadata"`` when rung 1 decided the
     context, ``"env"`` when the override did, ``"default"`` when the
     stated default did; ``detail`` says what happened, in plain words.
+    ``input_modalities`` is the provider's own statement of what the
+    model takes (``["text", "image"]`` when it can see images), or
+    None when the provider says nothing — callers must fall back to
+    their own guess then, never treat silence as text-only.
     """
     cfg = cfg or {}
     base, model, key = _lane(cfg)
     context = max_out = None
     detail = ""
+    modalities = None
     if base and model:
         cache_key = (base, model)
         now = time.monotonic()
         with _cache_lock:
             hit = _cache.get(cache_key)
         if hit and now - hit[0] < hit[1]:
-            context, max_out, detail = hit[2], hit[3], hit[4]
+            context, max_out, detail, modalities = hit[2], hit[3], hit[4], hit[5]
         else:
             try:
-                context, max_out, detail = _fetch_metadata(base, model, key)
+                fetched = _fetch_metadata(base, model, key)
+                # The fourth value (input modalities) is optional: older
+                # stubs return the 3-tuple, which simply means unknown.
+                context, max_out, detail = fetched[:3]
+                modalities = fetched[3] if len(fetched) > 3 else None
                 ttl = _CACHE_TTL
             except Exception as e:  # noqa: BLE001 — fallback is the design
                 detail = f"metadata fetch failed ({type(e).__name__}: {e})"
@@ -185,7 +213,8 @@ def model_limits(cfg: dict | None) -> dict:
                             detail, model, base)
                 ttl = _CACHE_TTL_FAIL
             with _cache_lock:
-                _cache[cache_key] = (now, ttl, context, max_out, detail)
+                _cache[cache_key] = (now, ttl, context, max_out, detail,
+                                     modalities)
     else:
         detail = "no lane configured (no base_url/model)"
     source = "metadata" if context else None
@@ -205,7 +234,8 @@ def model_limits(cfg: dict | None) -> dict:
                         "using the stated default context of %d tokens",
                         model or "?", context)
     return {"context_tokens": context, "max_output_tokens": max_out,
-            "source": source, "model": model, "detail": detail}
+            "source": source, "model": model, "detail": detail,
+            "input_modalities": modalities}
 
 
 def output_cap(cfg: dict | None, messages=None) -> int:

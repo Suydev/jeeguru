@@ -101,6 +101,20 @@ class ResolverOrderTests(unittest.TestCase):
         self.assertEqual(cap, 200_000 - 10_000 - limits.SAFETY_MARGIN_TOKENS)
         self.assertGreater(cap, 0)
 
+    def test_input_modalities_surface_from_metadata(self):
+        # The vision gate reads this: a model whose provider states
+        # image input is vision-capable even when the name table says
+        # otherwise. The fourth fetch value is optional — a 3-tuple
+        # stub (the shape every older stub returns) means unknown.
+        limits._fetch_metadata = lambda base, model, key: (
+            200_000, 32_000, "stub metadata", ["text", "image"])
+        lim = limits.model_limits(dict(CFG))
+        self.assertEqual(lim["input_modalities"], ["text", "image"])
+        limits._clear_cache()
+        self._stub(200_000, 32_000)
+        lim = limits.model_limits(dict(CFG))
+        self.assertIsNone(lim["input_modalities"])
+
 
 class FetchCapTests(unittest.TestCase):
     """The /models metadata fetch never buffers an unbounded body: a

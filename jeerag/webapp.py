@@ -1435,12 +1435,30 @@ _TEXT_ONLY_MODEL_RE = re.compile(
     r"deepseek|mixtral|llama-3\.[13]\b", re.I)
 
 
-def model_can_see_images(model: str) -> bool:
-    """Best-known vision capability for a model id (see the lists above)."""
+def model_can_see_images(model: str, cfg: dict | None = None) -> bool:
+    """Best-known vision capability for a model id (see the lists above).
+
+    The name table is only a guess, and it goes stale: it calls every
+    deepseek text-only, but deepseek-v4.1-flash-free — the live default
+    — states image input in the provider's own /models metadata. Before
+    refusing on the table's word, ask the provider (jeerag.llm.limits)
+    what the model actually takes; the provider's answer wins, and the
+    table is only the fallback when the provider says nothing. A model
+    the table already calls vision-capable, or one it has no opinion
+    on, is allowed without a metadata fetch at all.
+    """
     m = str(model or "")
     if _VISION_MODEL_RE.search(m):
         return True
     if _TEXT_ONLY_MODEL_RE.search(m):
+        if cfg is not None:
+            try:
+                from jeerag.llm import limits
+                mods = limits.model_limits(cfg).get("input_modalities")
+            except Exception:
+                mods = None
+            if mods is not None:
+                return "image" in mods
         return False
     return True
 
@@ -1449,13 +1467,15 @@ class AskImagesError(ValueError):
     """Student-facing reason an ask's images cannot be used."""
 
 
-def _clean_ask_images(body, model: str = "") -> list[str]:
+def _clean_ask_images(body, model: str = "", cfg: dict | None = None) -> list[str]:
     """Validate the ask's ``images`` field; return data URLs or raise.
 
     Raises AskImagesError with a student-safe message on any problem —
     including the text-only-model case, where the honest outcome is a
     clear line BEFORE generation, never a teacher answering a question
-    it could not see.
+    it could not see. ``cfg`` (the request config) lets the vision
+    gate check the provider's own /models metadata before refusing
+    on the name table's word — see :func:`model_can_see_images`.
     """
     raw = body.get("images")
     if not raw:
@@ -1491,7 +1511,7 @@ def _clean_ask_images(body, model: str = "") -> list[str]:
                 "Those images together are too large — try fewer, or "
                 "plainer screenshots.")
         out.append(item)
-    if out and not model_can_see_images(model):
+    if out and not model_can_see_images(model, cfg):
         raise AskImagesError(
             "The model in use can't look at images, so your photo "
             "wasn't sent to the teacher. Type the question instead — "
@@ -2662,7 +2682,7 @@ class Handler(BaseHTTPRequestHandler):
             cfg = {**cfg, "_byo": byo_cfg, "llm_base_url": byo_cfg["base_url"],
                    "llm_model": byo_cfg["model"], "llm_api_key": "<browser-only>"}
         try:
-            images = _clean_ask_images(body, cfg.get("llm_model") or "")
+            images = _clean_ask_images(body, cfg.get("llm_model") or "", cfg)
         except AskImagesError as e:
             self._json({"error": str(e)}, 400)
             return
@@ -2813,7 +2833,7 @@ class Handler(BaseHTTPRequestHandler):
         # here is a plain JSON 400 — streamChat surfaces its `error`
         # text to the student and into Settings → Model errors.
         try:
-            images = _clean_ask_images(body, cfg.get("llm_model") or "")
+            images = _clean_ask_images(body, cfg.get("llm_model") or "", cfg)
         except AskImagesError as e:
             self._json({"error": str(e)}, 400)
             return

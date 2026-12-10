@@ -7,6 +7,7 @@ import base64
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -64,6 +65,64 @@ class CleanImages(unittest.TestCase):
         self.assertFalse(webapp.model_can_see_images("mixtral-8x7b"))
         self.assertTrue(webapp.model_can_see_images("gemini-2.5-flash"))
         self.assertTrue(webapp.model_can_see_images(""))
+
+
+class VisionGateMetadataTests(unittest.TestCase):
+    """The name table is only a guess: the provider's own /models
+    metadata is the truth about what a model can see.
+
+    The live default (deepseek-v4.1-flash-free) is called text-only by
+    the table, but the gateway's own /models entry for it states
+    ``input_modalities: ["text", "image"]`` — the table's refusal
+    dead-ended the whole image-ask feature for every default-lane
+    student (live: POST /api/answer with an image -> 400 "The model
+    in use can't look at images"). The gate must ask the provider
+    before refusing on the table's word.
+    """
+    CFG = {"llm_base_url": "http://stub.invalid/v1",
+           "llm_model": "deepseek-v4.1-flash-free", "llm_api_key": "x"}
+
+    def _limits(self, mods):
+        return mock.patch("jeerag.llm.limits.model_limits",
+                          return_value={"input_modalities": mods})
+
+    def test_table_refusal_overturned_when_provider_states_image(self):
+        with self._limits(["text", "image"]):
+            self.assertEqual(
+                webapp._clean_ask_images({"images": [PNG]},
+                                         "deepseek-v4.1-flash-free", self.CFG),
+                [PNG])
+
+    def test_text_only_metadata_confirms_the_refusal(self):
+        with self._limits(["text"]):
+            with self.assertRaises(webapp.AskImagesError):
+                webapp._clean_ask_images({"images": [PNG]},
+                                         "deepseek-v4.1-flash-free", self.CFG)
+
+    def test_silent_metadata_falls_back_to_the_table(self):
+        with mock.patch("jeerag.llm.limits.model_limits",
+                        return_value={}):
+            with self.assertRaises(webapp.AskImagesError):
+                webapp._clean_ask_images({"images": [PNG]},
+                                         "deepseek-v4.1-flash-free", self.CFG)
+
+    def test_vision_table_hit_needs_no_metadata_call(self):
+        # A model the table already calls vision-capable is allowed
+        # without a metadata fetch at all.
+        with mock.patch("jeerag.llm.limits.model_limits",
+                        side_effect=AssertionError("must not fetch")):
+            self.assertEqual(
+                webapp._clean_ask_images({"images": [PNG]},
+                                         "claude-sonnet-4", self.CFG),
+                [PNG])
+
+    def test_unknown_model_attempted_without_metadata(self):
+        with mock.patch("jeerag.llm.limits.model_limits",
+                        side_effect=AssertionError("must not fetch")):
+            self.assertEqual(
+                webapp._clean_ask_images({"images": [PNG]},
+                                         "some-new-model-1", self.CFG),
+                [PNG])
 
 
 class BuildMessages(unittest.TestCase):
