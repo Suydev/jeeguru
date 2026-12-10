@@ -20339,5 +20339,630 @@
     "Cubic crystal system is the most symmetrical crystal system; triclinic is the most unsymmetrical."
    ]
   }
+ },
+ "112 CHEMISTRY SOLUTIONS AND COLLIGATIVE PROPERTIES NOTES BEST1-min.pdf": {
+  "chapter": "Solutions and Colligative Properties",
+  "subject": "Chemistry",
+  "topic": "How much solute a solution holds, how gases and volatile liquids mix, and the four properties that count solute particles instead of asking what they are.",
+  "title": "Colligative properties count particles, not identities: every formula in this chapter is bookkeeping of moles.",
+  "core": [
+   {
+    "text": "A solution is a homogeneous mixture of two or more chemically non-reacting substances; the component present in the largest amount by mass is the solvent, every other component is a solute, and a solution with one solute is a binary solution.",
+    "marks": [
+     "homogeneous mixture",
+     "largest amount by mass",
+     "binary solution"
+    ],
+    "page": 3
+   },
+   {
+    "text": "Concentration is stated many ways — % w/w, % w/v, % v/v, g/L, molarity, molality, normality, mole fraction and ppm — and molarity depends on temperature because volume does, while mass-based terms do not.",
+    "marks": [
+     "molarity depends on temperature",
+     "mass-based terms do not"
+    ],
+    "page": 5
+   },
+   {
+    "text": "Henry's law fixes gas solubility: at a given temperature the solubility of a gas in a liquid is directly proportional to its pressure, $p = K_H X$, and a higher $K_H$ means a lower solubility.",
+    "marks": [
+     "directly proportional to its pressure",
+     "$p = K_H X$",
+     "higher $K_H$ means a lower solubility"
+    ],
+    "page": 12
+   },
+   {
+    "text": "Raoult's law fixes vapour pressure over a volatile mixture: each component contributes its mole fraction times its pure vapour pressure, $P_T = X_A P_A^\\circ + X_B P_B^\\circ$, and the vapour is richer in the more volatile component.",
+    "marks": [
+     "$P_T = X_A P_A^\\circ + X_B P_B^\\circ$",
+     "richer in the more volatile component"
+    ],
+    "page": 22
+   },
+   {
+    "text": "A solution obeying Raoult's law at all compositions with $\\Delta H_{mix} = 0$ and $\\Delta V_{mix} = 0$ is ideal; weaker A-B attraction gives positive deviation and higher pressure, stronger A-B attraction gives negative deviation and lower pressure, and an extremum in the curve is an azeotrope.",
+    "marks": [
+     "ideal",
+     "positive deviation",
+     "negative deviation",
+     "azeotrope"
+    ],
+    "page": 24
+   },
+   {
+    "text": "Colligative properties depend only on the relative number of solute particles: relative lowering of vapour pressure, elevation in boiling point, depression in freezing point and osmotic pressure are the four.",
+    "marks": [
+     "relative number of solute particles",
+     "osmotic pressure are the four"
+    ],
+    "page": 36
+   },
+   {
+    "text": "A non-volatile solute lowers vapour pressure in exact proportion to its mole fraction: $\\frac{P^\\circ - P_s}{P^\\circ} = X_A$, and $\\frac{\\Delta P}{P_s} = \\frac{n_A}{n_B}$ is the form that yields molar masses.",
+    "marks": [
+     "$\\frac{P^\\circ - P_s}{P^\\circ} = X_A$",
+     "yields molar masses"
+    ],
+    "page": 37
+   },
+   {
+    "text": "Boiling point rises and freezing point falls in proportion to molality: $\\Delta T_b = K_b \\times m$ and $\\Delta T_f = K_f \\times m$, with $K_b$ and $K_f$ constants of the solvent alone (water: 0.52 and 1.86).",
+    "marks": [
+     "$\\Delta T_b = K_b \\times m$",
+     "constants of the solvent alone",
+     "0.52 and 1.86"
+    ],
+    "page": 38
+   },
+   {
+    "text": "Osmosis drives solvent through a semipermeable membrane toward the solution, and the pressure that just stops it obeys the van't Hoff law $\\pi = CRT$ — the most sensitive of the four properties for very large molecules.",
+    "marks": [
+     "semipermeable membrane",
+     "$\\pi = CRT$",
+     "most sensitive of the four"
+    ],
+    "page": 45
+   },
+   {
+    "text": "When solute particles associate or dissociate, every colligative value scales by the van't Hoff factor $i = \\frac{\\text{normal molecular weight}}{\\text{observed molecular mass}}$: $i < 1$ for association, $i > 1$ for dissociation, $i = 1$ for a non-electrolyte.",
+    "marks": [
+     "van't Hoff factor",
+     "$i < 1$ for association",
+     "$i > 1$ for dissociation"
+    ],
+    "page": 49
+   }
+  ],
+  "formulas": [
+   {
+    "tex": "M = \\frac{n}{V(\\text{in L})}",
+    "label": "Molarity",
+    "page": 5,
+    "symbols": {
+     "n": "moles of solute",
+     "V": "volume of solution"
+    }
+   },
+   {
+    "tex": "m = \\frac{w_2 \\times 1000}{M_2 \\times w_1}",
+    "label": "Molality",
+    "page": 8,
+    "symbols": {
+     "w_2": "mass of solute",
+     "M_2": "molar mass of solute",
+     "w_1": "mass of solvent"
+    }
+   },
+   {
+    "tex": "p = K_H X",
+    "label": "Henry's law for a dissolved gas",
+    "page": 12,
+    "symbols": {
+     "K_H": "Henry's law constant",
+     "X": "mole fraction of the gas"
+    }
+   },
+   {
+    "tex": "\\ln\\left(\\frac{p_2}{p_1}\\right) = -\\frac{\\Delta H_v}{R}\\left(\\frac{1}{T_2} - \\frac{1}{T_1}\\right)",
+    "label": "Clausius-Clapeyron equation for vapour pressure",
+    "page": 18,
+    "symbols": {
+     "\\Delta H_v": "molar enthalpy of vaporisation"
+    }
+   },
+   {
+    "tex": "P_T = X_A P_A^\\circ + X_B P_B^\\circ",
+    "label": "Raoult's law: total pressure over a volatile mixture",
+    "page": 22,
+    "symbols": {}
+   },
+   {
+    "tex": "\\frac{P^\\circ - P_s}{P^\\circ} = \\frac{n_A}{n_A + n_B} = X_A",
+    "label": "Relative lowering of vapour pressure",
+    "page": 37,
+    "symbols": {}
+   },
+   {
+    "tex": "\\Delta T_b = K_b \\times m",
+    "label": "Elevation in boiling point",
+    "page": 38,
+    "symbols": {
+     "K_b": "molal elevation constant",
+     "m": "molality"
+    }
+   },
+   {
+    "tex": "K_b = \\frac{RT_b^2}{1000L_v}",
+    "label": "Molal elevation constant from solvent data",
+    "page": 39,
+    "symbols": {
+     "L_v": "latent heat of vaporisation per gram"
+    }
+   },
+   {
+    "tex": "\\Delta T_f = K_f \\times m",
+    "label": "Depression in freezing point",
+    "page": 40,
+    "symbols": {
+     "K_f": "molal depression constant",
+     "m": "molality"
+    }
+   },
+   {
+    "tex": "K_f = \\frac{RT_f^2}{1000L_f}",
+    "label": "Molal depression constant from solvent data",
+    "page": 41,
+    "symbols": {
+     "L_f": "latent heat of fusion per gram"
+    }
+   },
+   {
+    "tex": "\\pi = CRT",
+    "label": "Osmotic pressure of a dilute solution",
+    "page": 46,
+    "symbols": {
+     "C": "molar concentration",
+     "T": "absolute temperature"
+    }
+   },
+   {
+    "tex": "i = \\frac{\\text{normal molecular weight}}{\\text{observed molecular mass}}",
+    "label": "van't Hoff factor",
+    "page": 49,
+    "symbols": {}
+   }
+  ],
+  "patterns": [
+   {
+    "pattern": "Find the molar mass of an unknown solute from any one colligative measurement",
+    "move": "Pick the matching formula (relative lowering, ΔTb, ΔTf or π = CRT), insert the measured change and solve for m in w/m — osmotic pressure suits very large molar masses",
+    "page": 38
+   },
+   {
+    "pattern": "Find the composition of the vapour over a Raoult mixture",
+    "move": "Partial pressure from the liquid side, PA = XA PA°, then vapour mole fraction yA = PA/PT; the vapour always leans toward the more volatile component",
+    "page": 23
+   },
+   {
+    "pattern": "Pressure is lowered over a mixture: first bubble, last drop, or half vaporised",
+    "move": "First bubble uses liquid composition in PT = xAPA° + xBPB°; last drop treats the overall composition as vapour composition in 1/P = yA/PA° + yB/PB°",
+    "page": 31
+   },
+   {
+    "pattern": "Steam distillation data: boiling point, vapour pressures and collected weights of an immiscible pair",
+    "move": "PT = PA° + PB° at boiling, and the distillate weight ratio is WA/WB = PA°MA/PB°MB — solve for the unknown molar mass",
+    "page": 33
+   },
+   {
+    "pattern": "Convert a measured colligative effect into a degree of dissociation or association",
+    "move": "Form i = normal mass/observed mass, then α = (i − 1)/(n − 1) for dissociation or i = 1 − α + α/n for association (dimer: i = 1 − α/2)",
+    "page": 51
+   }
+  ],
+  "remember": [
+   "Molarity depends on temperature because volume does; % w/w does not depend on temperature.",
+   "Higher KH means lower gas solubility — He (144.97 kbar) barely dissolves in water, CO2 (1.67 kbar) dissolves well.",
+   "ΔP/P° equals XA exactly; ΔP/Ps equals nA/nB. The denominator decides which formula you are in.",
+   "Kb and Kf belong to the solvent, never the solute: water carries Kb = 0.52 and Kf = 1.86.",
+   "Association gives i < 1 and a too-large observed molar mass; dissociation gives i > 1 and a too-small one.",
+   "An azeotrope distils unchanged in composition — ordinary distillation cannot separate past it."
+  ],
+  "callout": {
+   "title": "What colligative means",
+   "lines": [
+    "Colligative property ∝ number of particles/molecules/ions ∝ number of moles of solute ∝ mole fraction of solute ∝ 1/molar mass of solute."
+   ]
+  }
+ },
+ "113 CHEMISTRY SURFACE CHEMISTRY NOTES BEST1-min.pdf": {
+  "callout": {
+   "lines": [
+    "Extent of adsorption (x/m) = mass of gas adsorbed (gm) / mass of adsorbent taken (gm).",
+    "For a fixed mass of adsorbent, the more mass of gas accumulated, the larger x/m becomes."
+   ],
+   "title": "Extent of adsorption"
+  },
+  "chapter": "Surface Chemistry",
+  "core": [
+   {
+    "marks": [
+     "only at the surface",
+     "the substance accumulated is the adsorbate",
+     "provides the surface is the adsorbent"
+    ],
+    "page": 3,
+    "text": "Adsorption is the increase in the concentration of a substance only at the surface of another substance: the substance accumulated is the adsorbate and the substance which provides the surface is the adsorbent, as when $H_2$ gas accumulates on a Pt electrode."
+   },
+   {
+    "marks": [
+     "non-zero net force",
+     "it is an exothermic process",
+     "extent decreases as temperature rises"
+    ],
+    "page": 4,
+    "text": "A surface particle of the adsorbent has a non-zero net force on it while a bulk particle has $f_{net} = 0$, so surface particles naturally attract and hold adsorbate particles; because adsorption involves attraction, it is an exothermic process and its extent decreases as temperature rises."
+   },
+   {
+    "marks": [
+     "$(\\Delta S)_{ads} < 0$",
+     "favourable at low temperature"
+    ],
+    "page": 5,
+    "text": "During adsorption the movement of gas particles becomes restricted, so $(\\Delta S)_{ads} < 0$ alongside $\\Delta H_{ads} < 0$; in $\\Delta G = \\Delta H - T\\Delta S$ the entropy term works against adsorption, so adsorption is favourable at low temperature."
+   },
+   {
+    "marks": [
+     "weak van der Waals forces",
+     "forms multilayers",
+     "strong chemical bonds",
+     "highly specific"
+    ],
+    "page": 5,
+    "text": "Physisorption works through weak van der Waals forces with $|\\Delta H_{ads}| = 20$ to $40\\ kJ$, forms multilayers, is reversible and non-specific; chemisorption forms strong chemical bonds with $|\\Delta H_{ads}| = 80$ to $240\\ kJ$, is a monolayer phenomenon, irreversible and highly specific."
+   },
+   {
+    "marks": [
+     "Freundlich isotherm",
+     "slope $\\frac{1}{n}$",
+     "intercept $\\log k$"
+    ],
+    "page": 8,
+    "text": "Before saturation, the extent of adsorption follows the Freundlich isotherm $\\frac{x}{m} = kP^{1/n}$, whose logarithmic plot is a straight line of slope $\\frac{1}{n}$ and intercept $\\log k$."
+   },
+   {
+    "marks": [
+     "Langmuir isotherm",
+     "at high pressure $\\frac{x}{m} \\propto P^0$",
+     "surface saturating"
+    ],
+    "page": 9,
+    "text": "The Langmuir isotherm $\\frac{x}{m} = \\frac{ap}{1 + bp}$ covers the full pressure range Freundlich cannot: at low pressure $\\frac{x}{m} \\propto P^1$ and at high pressure $\\frac{x}{m} \\propto P^0$, the surface saturating at a constant value."
+   },
+   {
+    "marks": [
+     "heterogeneous system",
+     "dispersed phase",
+     "dispersion medium",
+     "between $10^{-9}\\ m$ and $10^{-6}\\ m$"
+    ],
+    "page": 13,
+    "text": "A colloid is a heterogeneous system in which one substance, the dispersed phase, is dispersed into another, the dispersion medium, with particle diameter between $10^{-9}\\ m$ and $10^{-6}\\ m$ — bigger than a true solution, smaller than a suspension."
+   },
+   {
+    "marks": [
+     "this charge is what stabilises a hydrophobic sol",
+     "coagulation",
+     "Hardy-Schulze rule"
+    ],
+    "page": 30,
+    "text": "Colloidal particles carry a charge, and this charge is what stabilises a hydrophobic sol; adding an electrolyte destroys the sol by coagulation, and the coagulating power of the active ion rises steeply with its valency — the Hardy-Schulze rule."
+   }
+  ],
+  "formulas": [
+   {
+    "label": "Extent of adsorption",
+    "page": 6,
+    "symbols": {
+     "x/m": "extent of adsorption"
+    },
+    "tex": "\\frac{x}{m} = \\frac{\\text{mass of gas adsorbed (gm)}}{\\text{mass of adsorbent taken (gm)}}"
+   },
+   {
+    "label": "Adsorption-desorption dynamic equilibrium",
+    "page": 4,
+    "symbols": {},
+    "tex": "\\text{Adsorbent} + \\text{Adsorbate} \\xrightleftharpoons[\\text{desorption}]{\\text{Adsorption}} \\text{Adsorbed}"
+   },
+   {
+    "label": "Free energy change on adsorption (both ΔH and ΔS negative)",
+    "page": 5,
+    "symbols": {},
+    "tex": "\\Delta G = \\Delta H - T\\Delta S"
+   },
+   {
+    "label": "Freundlich adsorption isotherm",
+    "page": 8,
+    "symbols": {
+     "k": "constant for the gas-adsorbent pair at a given temperature",
+     "n": "constant greater than 1"
+    },
+    "tex": "\\frac{x}{m} = kP^{\\frac{1}{n}}"
+   },
+   {
+    "label": "Freundlich isotherm in straight-line (log) form",
+    "page": 9,
+    "symbols": {},
+    "tex": "\\log\\frac{x}{m} = \\log k + \\frac{1}{n}\\log P"
+   },
+   {
+    "label": "Langmuir adsorption isotherm",
+    "page": 9,
+    "symbols": {
+     "a": "positive constant (not a van der Waals constant)",
+     "b": "positive constant (not a van der Waals constant)"
+    },
+    "tex": "\\frac{x}{m} = \\frac{ap}{1 + bp}"
+   },
+   {
+    "label": "Freundlich isotherm for adsorption from solution",
+    "page": 10,
+    "symbols": {
+     "C": "equilibrium concentration of the solute"
+    },
+    "tex": "\\frac{x}{m} = kC^{1/n}"
+   },
+   {
+    "label": "Sulphur sol formed by oxidation of H2S (a condensation preparation)",
+    "page": 27,
+    "symbols": {},
+    "tex": "2HNO_3 + 3H_2S \\rightarrow 3S + 4H_2O + 2NO"
+   },
+   {
+    "label": "Electron transfer from a metal surface to adsorbed oxygen",
+    "page": 13,
+    "symbols": {},
+    "tex": "O_2 + e^- \\rightarrow O_2^-"
+   }
+  ],
+  "patterns": [
+   {
+    "move": "More temperature means lesser x/m at the same pressure, so the lowest curve is the hottest",
+    "page": 8,
+    "pattern": "Several adsorption isotherm curves at different temperatures are drawn on one graph and the temperature order is asked"
+   },
+   {
+    "move": "Match against log(x/m) = log k + (1/n) log P: the slope is 1/n and the intercept is log k",
+    "page": 12,
+    "pattern": "A log(x/m) versus log P plot is given and its slope or intercept is asked"
+   },
+   {
+    "move": "A steadily falling curve with temperature is physisorption; a curve that first rises (activation barrier being crossed) and then falls is chemisorption",
+    "page": 13,
+    "pattern": "Curves of amount adsorbed against temperature or pressure must be labelled physisorption or chemisorption"
+   },
+   {
+    "move": "Apply Hardy-Schulze: pick the ion of opposite charge to the sol with the highest valency — for a negative sol the highest-valency cation, for a positive sol the highest-valency anion",
+    "page": 30,
+    "pattern": "Choose the electrolyte that coagulates a given sol in the lowest concentration"
+   },
+   {
+    "move": "The longer the hydrophobic carbon chain of the surfactant ion, the lower its CMC — pick the longest chain",
+    "page": 17,
+    "pattern": "Which surfactant forms micelles at the lowest molar concentration?"
+   }
+  ],
+  "remember": [
+   "Adsorption is only at the surface; absorption goes into the bulk — and sorption means both together.",
+   "Physisorption can turn into chemisorption at higher temperature.",
+   "Physical adsorption forms multimolecular layers; chemisorption stops at a monolayer, which is why the Langmuir isotherm suits chemisorption.",
+   "Catalysts are more effective in finely powdered form because powdering gives more surface area.",
+   "Lower the gold number, higher the protective power of a protective colloid; gelatin, with gold number 0.005–0.01, protects best.",
+   "Colloidal solution of gold is called purple of Cassius.",
+   "More easily liquefiable gases (higher critical temperature, like NH3) are adsorbed most strongly by charcoal."
+  ],
+  "subject": "Chemistry",
+  "title": "Surfaces are hungry: unbalanced forces at a surface pull matter onto it, and that one fact runs adsorption, heterogeneous catalysis and the whole world of colloids.",
+  "topic": "Action at surfaces: gases and solutes collect on solid surfaces by adsorption, and particles of colloidal size dispersed in a medium behave unlike both true solutions and suspensions."
+ },
+ "114 CHEMISTRY THERMODYNAMICS NOTES BEST1-min.pdf": {
+  "chapter": "Thermodynamics",
+  "subject": "Chemistry",
+  "topic": "Energy bookkeeping for physical and chemical change: state functions versus path functions, the first law, work in every kind of process, entropy and the second law, and Gibbs energy as the referee of equilibrium.",
+  "title": "Track the state functions by endpoints and the path functions by the road taken — that one split runs the whole chapter.",
+  "core": [
+   {
+    "text": "Thermodynamics is the study of energy and its exchange during physical and chemical processes, and it also gives information about the spontaneity of a process under certain conditions, theoretically.",
+    "marks": [
+     "study of energy and its exchange",
+     "spontaneity of a process"
+    ],
+    "page": 3
+   },
+   {
+    "text": "A state function's change between two states is the same for all paths and depends only on the initial and final states, while heat $q$ and work $w$ are path functions whose values depend on the path followed.",
+    "marks": [
+     "same for all paths",
+     "heat $q$ and work $w$ are path functions"
+    ],
+    "page": 5
+   },
+   {
+    "text": "The first law is conservation of energy: for a process exchanging heat and work, $\\Delta U = q + w$, and for the isolated universe $dU = 0$, so the total energy of the universe remains conserved.",
+    "marks": [
+     "$\\Delta U = q + w$",
+     "total energy of the universe remains conserved"
+    ],
+    "page": 15
+   },
+   {
+    "text": "PV work is always reckoned with the external pressure: $dw = -P_{ext}.dV$, so expansion gives $dw < 0$ (work done by the system) and the reversible limit replaces $P_{ext}$ by $P_{gas}$.",
+    "marks": [
+     "$dw = -P_{ext}.dV$",
+     "work done by the system"
+    ],
+    "page": 18
+   },
+   {
+    "text": "Enthalpy is defined by $H = U + PV$; at constant pressure $\\Delta H = q_p$, the heat exchanged at constant pressure, just as at constant volume $\\Delta U = q_v$.",
+    "marks": [
+     "$H = U + PV$",
+     "$\\Delta H = q_p$"
+    ],
+    "page": 33
+   },
+   {
+    "text": "For a reaction or phase change involving ideal gases, $\\Delta H = \\Delta U + \\Delta n_g RT$, where $\\Delta n_g$ counts only the gaseous moles, products minus reactants.",
+    "marks": [
+     "$\\Delta H = \\Delta U + \\Delta n_g RT$",
+     "counts only the gaseous moles"
+    ],
+    "page": 37
+   },
+   {
+    "text": "Entropy is the measure of randomness or disorder among particles: $(S)_{solid} < (S)_{liquid} << (S)_{gas}$, and a reaction with $\\Delta n_g > 0$ has $\\Delta S > 0$.",
+    "marks": [
+     "measure of randomness or disorder",
+     "$(S)_{solid} < (S)_{liquid} << (S)_{gas}$"
+    ],
+    "page": 48
+   },
+   {
+    "text": "The second law runs on the universe: $(\\Delta S)_{univ} > 0$ means spontaneous, $(\\Delta S)_{univ} = 0$ means equilibrium, and $(\\Delta S)_{univ} < 0$ means non-spontaneous.",
+    "marks": [
+     "$(\\Delta S)_{univ} > 0$ means spontaneous",
+     "equilibrium"
+    ],
+    "page": 50
+   },
+   {
+    "text": "At equilibrium $\\Delta G = 0$, which turns $\\Delta G = \\Delta G^{\\circ} + RT \\ln Q^{\\circ}$ into $\\Delta G^{\\circ} = -RT \\ln K_{eq}$: the size of $K_{eq}$ now reads off the extent of reaction.",
+    "marks": [
+     "$\\Delta G^{\\circ} = -RT \\ln K_{eq}$",
+     "extent of reaction"
+    ],
+    "page": 69
+   }
+  ],
+  "formulas": [
+   {
+    "tex": "\\Delta U = q + w",
+    "label": "First law of thermodynamics",
+    "page": 15,
+    "symbols": {
+     "q": "heat exchanged",
+     "w": "work done"
+    }
+   },
+   {
+    "tex": "dw = -P_{ext}.dV",
+    "label": "PV work for a very small volume change",
+    "page": 18,
+    "symbols": {}
+   },
+   {
+    "tex": "W_{irr} = -P_{ext}.\\Delta V",
+    "label": "Irreversible work against constant external pressure",
+    "page": 19,
+    "symbols": {}
+   },
+   {
+    "tex": "W_{rev} = -nRT\\ln\\frac{V_2}{V_1} = -nRT\\ln\\frac{P_1}{P_2}",
+    "label": "Reversible isothermal work for an ideal gas",
+    "page": 19,
+    "symbols": {}
+   },
+   {
+    "tex": "w = -\\Delta n_g RT",
+    "label": "Work in a reaction or phase change at constant pressure",
+    "page": 20,
+    "symbols": {}
+   },
+   {
+    "tex": "C_{P,M} - C_{V,M} = R",
+    "label": "Mayer's relation for an ideal gas",
+    "page": 12,
+    "symbols": {}
+   },
+   {
+    "tex": "\\Delta U = nC_{v,m}\\Delta T",
+    "label": "Internal energy change of an ideal gas",
+    "page": 31,
+    "symbols": {}
+   },
+   {
+    "tex": "\\Delta H = nC_{p,m}\\Delta T",
+    "label": "Enthalpy change of an ideal gas",
+    "page": 35,
+    "symbols": {}
+   },
+   {
+    "tex": "PV^{\\gamma} = \\text{constant}",
+    "label": "Reversible adiabatic process of an ideal gas",
+    "page": 40,
+    "symbols": {}
+   },
+   {
+    "tex": "dS = \\frac{dq_{rev}}{T}",
+    "label": "Definition of entropy change",
+    "page": 55,
+    "symbols": {}
+   },
+   {
+    "tex": "\\eta = \\frac{T_2 - T_1}{T_2}",
+    "label": "Efficiency of a Carnot engine",
+    "page": 54,
+    "symbols": {}
+   },
+   {
+    "tex": "\\ln\\frac{K_2}{K_1} = \\frac{\\Delta H^{\\circ}}{R}\\left(\\frac{1}{T_1} - \\frac{1}{T_2}\\right)",
+    "label": "van't Hoff equation: K at two temperatures",
+    "page": 71,
+    "symbols": {}
+   }
+  ],
+  "patterns": [
+   {
+    "pattern": "A reaction at constant pressure and work done on or by the system is asked",
+    "move": "Compute Delta n_g from gaseous moles only, then w = -Delta n_g RT: negative Delta n_g means work is done on the system",
+    "page": 21
+   },
+   {
+    "pattern": "A P-V diagram or cycle is given and the work is asked",
+    "move": "A graph means a reversible process: |w| is the area under the curve, and for a cycle the area enclosed, negative if clockwise and positive if anticlockwise",
+    "page": 23
+   },
+   {
+    "pattern": "An adiabatic ideal-gas process is described as sudden, fast or against constant external pressure",
+    "move": "Do not use PV^gamma = constant; go to the first law with nCv,m(T2 - T1) = -Pext(V2 - V1) to find the final temperature",
+    "page": 40
+   },
+   {
+    "pattern": "Entropy change of the surroundings in an irreversible process is asked",
+    "move": "The surroundings always move reversibly, so use (Delta S)_surr = -q_irr / T_surr, getting q_irr from the first law — never just negate (Delta S)_sys",
+    "page": 60
+   },
+   {
+    "pattern": "The temperature dependence of K is asked, or a ln K versus 1/T graph is shown",
+    "move": "Slope is -Delta H°/R and intercept is Delta S°/R: a positive slope means exothermic, and ln(K2/K1) = (Delta H°/R)(1/T1 - 1/T2) connects two temperatures",
+    "page": 70
+   }
+  ],
+  "remember": [
+   "Between system and surroundings, energy can be exchanged as heat or work only.",
+   "A reversible reaction is not a thermodynamically reversible process — in fact all reactions are irreversible processes.",
+   "Isobaric is the only process for which reversible and irreversible paths give the same value of work.",
+   "Reversible and irreversible adiabatic processes started from the same initial state can never end at the same final state.",
+   "Free expansion of an ideal gas is isothermal and adiabatic simultaneously: q = 0, w = 0, Delta U = 0, Delta H = 0.",
+   "In any adiabatic expansion or compression of an ideal gas, the final temperature is always greater for the irreversible path.",
+   "All spontaneous processes are irreversible in nature."
+  ],
+  "callout": {
+   "title": "Points to remember",
+   "lines": [
+    "Between system & surroundings, energy can be exchanged as heat or work only.",
+    "Earth is an open system."
+   ]
+  }
  }
 }
