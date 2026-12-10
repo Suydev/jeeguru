@@ -65,8 +65,15 @@ export async function fileToAskImage(file: File): Promise<string> {
   let scale = Math.min(1, MAX_DIM / Math.max(1, longest))
 
   // Small-enough originals keep their exact bytes — a crisp PNG
-  // screenshot under the cap is better than any re-encode.
-  if (scale === 1 && file.size <= 800_000) {
+  // screenshot under the cap is better than any re-encode. Only the
+  // formats the server accepts ride through unchanged: anything else
+  // (GIF, BMP, ...) is re-encoded below, because the server rejects
+  // it and the student would only get "couldn't be read".
+  const sendable =
+    file.type === 'image/jpeg' ||
+    file.type === 'image/png' ||
+    file.type === 'image/webp'
+  if (sendable && scale === 1 && file.size <= 800_000) {
     const original = await readAsDataUrl(file)
     if (original.length <= MAX_DATA_URL_CHARS) return original
   }
