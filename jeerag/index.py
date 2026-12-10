@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build the JEE-notes RAG index: text-layer extraction + tesseract OCR fallback,
 diagram detection, chunking with topic/page tags into SQLite (FTS5)."""
+import hashlib
 import json
 import os
 import re
@@ -45,6 +46,19 @@ PHYSICS_WORDS = {
 }
 
 
+# Explicit subject words carried in a file name's subject slot
+# ("74 CHEMISTRY ALCOHOLS NOTES BEST1-min.pdf"). The 2026 notes pack and
+# every later intake name their files this way; the old corpus never does,
+# so checking these first leaves old files' subjects byte-identical while
+# a Chemistry file can no longer fall through to the physics default.
+SUBJECT_WORDS = (
+    ("CHEMISTRY", "chemistry"),
+    ("MATHEMATICS", "maths"),
+    ("MATHS", "maths"),
+    ("PHYSICS", "physics"),
+)
+
+
 def tags_for(pdf_path: Path, kind: str = DEFAULT_KIND):
     name = pdf_path.stem.upper()
     stem = pdf_path.stem
@@ -61,13 +75,26 @@ def tags_for(pdf_path: Path, kind: str = DEFAULT_KIND):
             topic = stem
     else:
         chapter, topic = "", stem
-    topic_clean = re.sub(r"\s*T\d{2}J\d+\s*(-min)?", "", topic, flags=re.I).strip()
+    topic_clean = re.sub(r"\s*(?:T\d{2}J\d+|BEST\d+)\s*(-min)?", "", topic, flags=re.I).strip()
     topic_clean = re.sub(r"[_\s]+", " ", topic_clean)
-    subject = "physics"
-    for word, subj in PHYSICS_WORDS.items():
+    # New-pack topics open with the subject word ("CHEMISTRY ALCOHOLS
+    # NOTES"); strip that one leading word so topics read like the old
+    # corpus's ("ALCOHOLS NOTES", cf. "FRICTION NOTES"). Old topics never
+    # start with a subject word, so theirs are unchanged.
+    topic_clean = re.sub(
+        r"^(?:CHEMISTRY|MATHEMATICS|MATHS|PHYSICS)\s+", "", topic_clean,
+        flags=re.I)
+    subject = None
+    for word, subj in SUBJECT_WORDS:
         if word in name:
             subject = subj
             break
+    if subject is None:
+        subject = "physics"
+        for word, subj in PHYSICS_WORDS.items():
+            if word in name:
+                subject = subj
+                break
     if kind == "pyq" and subject == "physics":
         # PYQ papers span physics+chemistry+maths; mark as mixed unless a subject word wins
         subject = "mixed"
@@ -97,6 +124,9 @@ def init_db():
     cols = {r[1] for r in con.execute("PRAGMA table_info(files)")}
     if "kind" not in cols:
         con.execute("ALTER TABLE files ADD COLUMN kind TEXT DEFAULT 'notes'")
+    # Migration: content hash per file (the changed-PDF guard in main()).
+    if "file_hash" not in cols:
+        con.execute("ALTER TABLE files ADD COLUMN file_hash TEXT")
     con.commit()
     return con
 
@@ -207,6 +237,84 @@ def slug_for(pdf_path: Path) -> str:
     return re.sub(r"[^A-Za-z0-9]+", "_", pdf_path.stem).strip("_")[:60]
 
 
+# A chapter whose diagram images were cut and landed as source artefacts
+# (the rebuilt-PDF intakes: the pack, NCERT, any later source) carries a
+# sidecar.json in its diagram folder. It marks the folder's images as
+# landed data — not build outputs — and the PDF's text layer as verified,
+# so the build registers the images and never re-OCRs the pages.
+SIDECAR_NAME = "sidecar.json"
+_DIAGRAM_FILE_RE = re.compile(r"^p(\d+)_(\d+)\.png$")
+
+
+def has_sidecar(pdf_path: Path) -> bool:
+    return (DIAGRAM_DIR / slug_for(pdf_path) / SIDECAR_NAME).exists()
+
+
+def file_digest(pdf_path: Path) -> str:
+    h = hashlib.sha256()
+    with open(pdf_path, "rb") as fh:
+        for block in iter(lambda: fh.read(1 << 20), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def purge_file_rows(con, file: str, slug: str) -> dict:
+    """Drop one file's indexed rows so it can be indexed fresh (the
+    changed-PDF case). Diagram rows always go. Diagram image files are
+    build outputs for stock-indexed files and are deleted with their
+    rows so the re-index re-extracts them; for sidecar files the images
+    are landed artefacts — the files stay and register_sidecar_diagrams
+    rebuilds their rows from what is on disk."""
+    counts = {}
+    for table in ("chunks", "pages", "done", "diagrams"):
+        counts[table] = con.execute(
+            f"DELETE FROM {table} WHERE file=?", (file,)).rowcount
+    d = DIAGRAM_DIR / slug
+    if d.is_dir() and not (d / SIDECAR_NAME).exists():
+        for img in d.glob("*.png"):
+            try:
+                img.unlink()
+            except OSError:
+                pass
+    con.commit()
+    return counts
+
+
+def register_sidecar_diagrams(con, pdf_path: Path) -> int:
+    """Register a sidecar chapter's landed diagram images in the diagrams
+    table. Idempotent: the file's rows are rebuilt from the images on
+    disk on every build, so a corrected landing (images added, removed
+    or replaced alongside its PDF) is reflected exactly. Pages are
+    stored 0-based, matching extract_diagrams. Returns the row count."""
+    file = pdf_path.name
+    slug = slug_for(pdf_path)
+    d = DIAGRAM_DIR / slug
+    if not (d / SIDECAR_NAME).exists():
+        return 0
+    con.execute("DELETE FROM diagrams WHERE file=?", (file,))
+    n = 0
+    for img in sorted(d.glob("p*.png")):
+        m = _DIAGRAM_FILE_RE.match(img.name)
+        if not m:
+            continue
+        try:
+            with Image.open(img) as im:
+                w, h = im.size
+        except Exception:
+            continue
+        rel = Path("diagrams") / slug / img.name  # portable, as extract_diagrams stores
+        con.execute(
+            "INSERT INTO diagrams(file, page, path, w, h) VALUES(?,?,?,?,?)",
+            (file, int(m.group(1)) - 1, str(rel), w, h))
+        n += 1
+    con.execute(
+        "UPDATE pages SET n_diagrams=(SELECT COUNT(*) FROM diagrams "
+        "WHERE diagrams.file=pages.file AND diagrams.page=pages.page) "
+        "WHERE file=?", (file,))
+    con.commit()
+    return n
+
+
 def chunk_text(text, max_chars=1500, overlap_chars=150):
     """Split text into overlapping chunks at blank-line boundaries.
 
@@ -239,7 +347,7 @@ def chunk_text(text, max_chars=1500, overlap_chars=150):
     return parts
 
 
-def process_pdf(pdf_path, kind: str = DEFAULT_KIND):
+def process_pdf(pdf_path, kind: str = DEFAULT_KIND, force_text: bool = False):
     con = init_db_conn()
     file = pdf_path.name
     done = {r[0] for r in con.execute("SELECT page FROM done WHERE file=?", (file,))}
@@ -251,12 +359,15 @@ def process_pdf(pdf_path, kind: str = DEFAULT_KIND):
     if not todo:
         doc.close()
         return file, n, 0
-    # text-layer pages processed here, OCR pages fanned out to workers
+    # text-layer pages processed here, OCR pages fanned out to workers.
+    # A sidecar (rebuilt) PDF's text layer is verified text, however
+    # short — a title page may carry only a few characters — so its
+    # pages never fall through to the OCR path.
     ocr_targets = []
     for pageno in todo:
         page = doc[pageno]
         text = page.get_text().strip()
-        if len(text) < MIN_CHARS_FOR_TEXT_LAYER:
+        if len(text) < MIN_CHARS_FOR_TEXT_LAYER and not force_text:
             ocr_targets.append(pageno)
             continue
         diags = extract_diagrams(page, slug, con, file, pageno)
@@ -403,16 +514,35 @@ def main():
         key=lambda p: (int(m.group(1)) if (m := re.match(r"^(\d+)", p.stem)) else 999, p.name))
     print(f"{len(files)} PDFs (kind={kind}) from {notes_dir}, OCR dpi={OCR_DPI}, workers={WORKERS}", flush=True)
     for pdf in files:
+        # Changed-PDF guard: the done table keys on (file name, page), so
+        # a corrected PDF under the same name would be skipped forever
+        # and its old text would stay searchable. Compare content hashes
+        # instead: a changed file is purged and indexed fresh. A file
+        # with no stored hash (first run after this guard landed) keeps
+        # today's skip behaviour — no mass re-index — and simply records
+        # its hash below.
+        digest = file_digest(pdf)
+        row = con.execute(
+            "SELECT file_hash FROM files WHERE file=?", (pdf.name,)).fetchone()
+        stored_hash = row[0] if row else None
+        if stored_hash and stored_hash != digest:
+            counts = purge_file_rows(con, pdf.name, slug_for(pdf))
+            print(f"[rehash] {pdf.name}: content changed, re-indexing ({counts})", flush=True)
         done = {r[0] for r in con.execute("SELECT page FROM done WHERE file=?", (pdf.name,))}
         doc = fitz.open(pdf)
         todo = [p for p in range(len(doc)) if p not in done]
         n_total = len(doc)
         doc.close()
         if not todo:
+            con.execute("UPDATE files SET file_hash=? WHERE file=?", (digest, pdf.name))
+            con.commit()
+            n_reg = register_sidecar_diagrams(con, pdf)
+            if n_reg:
+                print(f"[diagrams] {pdf.name}: {n_reg} sidecar diagrams registered", flush=True)
             print(f"[skip] {pdf.name}: already indexed", flush=True)
             continue
         print(f"[start] {pdf.name}: {len(todo)}/{n_total} pages pending", flush=True)
-        result = process_pdf(pdf, kind)
+        result = process_pdf(pdf, kind, force_text=has_sidecar(pdf))
         _, n, n_ocr = result
         if n_ocr:
             args2 = [(str(pdf), p) for p in todo if True]
@@ -440,6 +570,11 @@ def main():
                 (pdf.name, str(pdf), chapter, topic, subject, kind, pdf.name, pdf.name, pdf.name))
             con3.commit()
             con3.close()
+        con.execute("UPDATE files SET file_hash=? WHERE file=?", (digest, pdf.name))
+        con.commit()
+        n_reg = register_sidecar_diagrams(con, pdf)
+        if n_reg:
+            print(f"[diagrams] {pdf.name}: {n_reg} sidecar diagrams registered", flush=True)
         print(f"[done] {pdf.name}", flush=True)
 
     # Build vectors only after every PDF transaction has committed, so rowids
