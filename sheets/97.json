@@ -373,7 +373,9 @@
    "Molarity uses volume of solution; molality uses mass of solvent — mixing the two denominators is the classic error",
    "On dilution the amount of solute never changes; only solvent, volume and every concentration value change",
    "If initial moles ÷ coefficient is equal for all reactants, there is no limiting reagent — everything finishes together",
-   "In eudiometry, volumes of solids and liquids count as zero and gas volume ratios equal mole ratios at constant T and P"
+   "In eudiometry, volumes of solids and liquids count as zero and gas volume ratios equal mole ratios at constant T and P",
+   "Coefficients are mole ratios, never mass ratios — cross every reaction in moles",
+   "POAC and limiting reagent are the two master keys: one conserved element, or the reactant that finishes first"
   ],
   "subject": "Chemistry",
   "topic": "Counting matter — from the laws of chemical combination through the mole to concentrations, stoichiometry and reaction arithmetic",
@@ -386,10 +388,10 @@
     "name": "Matter and Its Classification",
     "title": "Matter is anything with mass and volume — and it sorts into pure substances and mixtures",
     "counts": {
-     "core": 4,
+     "core": 6,
      "formulas": 0,
-     "patterns": 1,
-     "remember": 2
+     "patterns": 2,
+     "remember": 4
     },
     "pyqCount": 0
    },
@@ -397,10 +399,10 @@
     "name": "Dalton's Atomic Theory",
     "title": "Dalton made the atom a scientific idea: indivisible, identical per element, never created or destroyed",
     "counts": {
-     "core": 3,
+     "core": 4,
      "formulas": 0,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 4
     },
     "pyqCount": 0
    },
@@ -408,10 +410,10 @@
     "name": "Law of Conservation of Mass",
     "title": "Lavoisier: in a chemical change, total mass before equals total mass after",
     "counts": {
-     "core": 2,
+     "core": 3,
      "formulas": 1,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 17
    },
@@ -419,10 +421,10 @@
     "name": "Law of Definite Proportion",
     "title": "Proust: a compound's composition is constant, whatever its source or method of preparation",
     "counts": {
-     "core": 3,
+     "core": 4,
      "formulas": 0,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 17
    },
@@ -430,10 +432,10 @@
     "name": "Law of Multiple Proportions",
     "title": "Dalton: fixed mass of one element, the other's masses stand in a simple whole-number ratio",
     "counts": {
-     "core": 3,
+     "core": 4,
      "formulas": 1,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 17
    },
@@ -441,10 +443,10 @@
     "name": "Law of Reciprocal Proportions",
     "title": "Richter: two elements' weights against a fixed third match the ratio in which they combine with each other",
     "counts": {
-     "core": 2,
+     "core": 3,
      "formulas": 0,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 17
    },
@@ -452,10 +454,10 @@
     "name": "Gay-Lussac's Law and Avogadro's Hypothesis",
     "title": "Gases combine in simple volume ratios — because equal volumes hold equal numbers of molecules",
     "counts": {
-     "core": 3,
+     "core": 4,
      "formulas": 1,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 17
    },
@@ -463,10 +465,10 @@
     "name": "The Mole and Avogadro's Number",
     "title": "One mole is $N_A$ unit particles — the counting unit that makes atoms weighable",
     "counts": {
-     "core": 3,
+     "core": 4,
      "formulas": 1,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 67
    },
@@ -474,10 +476,10 @@
     "name": "Counting Atoms, Ions and Charge from Moles",
     "title": "Multiply moles by what each formula unit carries — atoms per molecule, charge per ion",
     "counts": {
-     "core": 3,
+     "core": 4,
      "formulas": 1,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 67
    },
@@ -485,10 +487,10 @@
     "name": "Molar Mass and Moles from Mass",
     "title": "Molar mass is the atomic or molecular mass in grams — and $m = nM$ runs every weighing problem",
     "counts": {
-     "core": 4,
+     "core": 5,
      "formulas": 2,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 67
    },
@@ -496,10 +498,10 @@
     "name": "Ideal Gas Equation",
     "title": "$PV = nRT$ — one equation linking pressure, volume, moles and temperature of a gas",
     "counts": {
-     "core": 4,
-     "formulas": 2,
-     "patterns": 1,
-     "remember": 1
+     "core": 5,
+     "formulas": 3,
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 67
    },
@@ -507,10 +509,10 @@
     "name": "STP and Molar Volume",
     "title": "At STP one mole of gas is 22.4 L (1 atm) or 22.7 L (1 bar) — know your convention",
     "counts": {
-     "core": 3,
+     "core": 4,
      "formulas": 1,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 67
    },
@@ -518,10 +520,10 @@
     "name": "Vapour Density",
     "title": "Vapour density compares a gas with hydrogen at the same T and P — molar mass is twice the VD",
     "counts": {
-     "core": 2,
+     "core": 3,
      "formulas": 2,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 67
    },
@@ -529,10 +531,10 @@
     "name": "Average Molecular Mass of a Gas Mixture",
     "title": "$M_{mix}$ is total mass over total moles — the one molar mass a mixture behaves with",
     "counts": {
-     "core": 4,
+     "core": 5,
      "formulas": 1,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 67
    },
@@ -540,10 +542,10 @@
     "name": "Average Atomic Mass and Isotopes",
     "title": "An element's atomic mass is the abundance-weighted average of its isotopes",
     "counts": {
-     "core": 4,
+     "core": 5,
      "formulas": 1,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 67
    },
@@ -551,10 +553,10 @@
     "name": "Empirical and Molecular Formula",
     "title": "Empirical formula is the simplest atom ratio; molecular formula is that ratio scaled by n",
     "counts": {
-     "core": 4,
+     "core": 5,
      "formulas": 2,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 67
    },
@@ -562,10 +564,10 @@
     "name": "Solutions: Solute, Solvent and Types",
     "title": "A solution is solute plus one solvent; in dilute solutions the solution's mass and volume are the solvent's",
     "counts": {
-     "core": 3,
+     "core": 4,
      "formulas": 0,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 85
    },
@@ -573,10 +575,10 @@
     "name": "Mole Fraction",
     "title": "Mole fraction is one component's share of total moles — and all shares sum to 1",
     "counts": {
-     "core": 2,
+     "core": 3,
      "formulas": 2,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 85
    },
@@ -584,10 +586,10 @@
     "name": "Percentage Concentration Terms",
     "title": "% w/w weighs against solution mass, % v/v measures volume, % w/v mixes grams with 100 mL",
     "counts": {
-     "core": 3,
+     "core": 4,
      "formulas": 3,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 85
    },
@@ -595,10 +597,10 @@
     "name": "Parts Per Million (ppm)",
     "title": "ppm counts grams of solute per million grams of solution — the term for trace amounts",
     "counts": {
-     "core": 1,
-     "formulas": 1,
+     "core": 2,
+     "formulas": 2,
      "patterns": 1,
-     "remember": 1
+     "remember": 3
     },
     "pyqCount": 85
    },
@@ -606,10 +608,10 @@
     "name": "Molarity",
     "title": "Molarity counts moles of solute per litre of solution — and molarity × volume gives moles (or millimoles)",
     "counts": {
-     "core": 2,
+     "core": 3,
      "formulas": 2,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 85
    },
@@ -617,10 +619,10 @@
     "name": "Molality",
     "title": "Molality counts moles of solute per kilogram of solvent — the solvent, not the solution",
     "counts": {
-     "core": 2,
+     "core": 3,
      "formulas": 1,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 85
    },
@@ -628,10 +630,10 @@
     "name": "Converting Between Concentration Terms",
     "title": "Density is the bridge: fix a basis, rebuild moles, masses and volume, then state the new term",
     "counts": {
-     "core": 4,
+     "core": 5,
      "formulas": 1,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 85
    },
@@ -639,10 +641,10 @@
     "name": "Dilution of Solutions",
     "title": "Dilution adds solvent only: solute amount is frozen, so $M_1V_1 = M_2V_2$",
     "counts": {
-     "core": 3,
+     "core": 4,
      "formulas": 1,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 85
    },
@@ -650,10 +652,10 @@
     "name": "Mixing of Non-Reacting Solutions",
     "title": "On mixing, total the moles of each species and divide by the final volume",
     "counts": {
-     "core": 5,
+     "core": 6,
      "formulas": 1,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 85
    },
@@ -661,10 +663,10 @@
     "name": "Stoichiometry and Mole Ratios",
     "title": "Balance first, then travel given moles → coefficient ratio → required moles",
     "counts": {
-     "core": 4,
+     "core": 5,
      "formulas": 3,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 68
    },
@@ -672,10 +674,10 @@
     "name": "Limiting Reagent",
     "title": "The reactant with the least moles ÷ coefficient finishes first and caps everything",
     "counts": {
-     "core": 4,
+     "core": 5,
      "formulas": 2,
-     "patterns": 2,
-     "remember": 2
+     "patterns": 3,
+     "remember": 4
     },
     "pyqCount": 68
    },
@@ -683,10 +685,10 @@
     "name": "Percentage Yield",
     "title": "% yield compares what you actually got with what the limiting reagent promised",
     "counts": {
-     "core": 3,
+     "core": 4,
      "formulas": 2,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 68
    },
@@ -694,10 +696,10 @@
     "name": "Problems Involving Mixtures",
     "title": "One component reacts, the other watches — set up one equation per measured quantity",
     "counts": {
-     "core": 2,
+     "core": 3,
      "formulas": 1,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 68
    },
@@ -705,10 +707,10 @@
     "name": "Principle of Atom Conservation (POAC)",
     "title": "Atoms are neither created nor destroyed — equate one element across the whole chain",
     "counts": {
-     "core": 4,
+     "core": 5,
      "formulas": 1,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 68
    },
@@ -716,10 +718,10 @@
     "name": "POAC in Element Estimation",
     "title": "Combustion, Carius, sulphur and Kjeldahl estimations are all POAC on one element",
     "counts": {
-     "core": 6,
+     "core": 7,
      "formulas": 2,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 68
    },
@@ -727,10 +729,10 @@
     "name": "Sequential Reactions",
     "title": "In a chain, one step's product is the next step's reactant — carry the moles through, yields included",
     "counts": {
-     "core": 3,
+     "core": 4,
      "formulas": 2,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 68
    },
@@ -738,10 +740,10 @@
     "name": "Parallel Reactions",
     "title": "One reactant, several simultaneous paths — the split is set by what runs out and what each path consumes",
     "counts": {
-     "core": 3,
+     "core": 4,
      "formulas": 1,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 68
    },
@@ -749,10 +751,10 @@
     "name": "Volume Strength of Hydrogen Peroxide",
     "title": "Volume strength is the litres of $O_2$ (at STP) one litre of the $H_2O_2$ solution releases — 11.35 × molarity",
     "counts": {
-     "core": 4,
+     "core": 5,
      "formulas": 3,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 85
    },
@@ -760,10 +762,10 @@
     "name": "Eudiometry",
     "title": "Gas reactions read by volume: at constant T and P, volume ratios are mole ratios — watch the contraction",
     "counts": {
-     "core": 6,
+     "core": 7,
      "formulas": 2,
-     "patterns": 1,
-     "remember": 2
+     "patterns": 2,
+     "remember": 4
     },
     "pyqCount": 68
    }
@@ -801,6 +803,14 @@
     {
      "text": "A homogeneous mixture has the same composition throughout with indistinguishable components, like gases, liquid solutions, alloys and air. A heterogeneous mixture has non-uniform composition, like sand and water.",
      "source": 1
+    },
+    {
+     "text": "The earliest picture of matter was five basic elements — earth, fire, water, air and sky — from which the wide variety of objects was supposed to be built; it was a philosophical view, never an experimental result.",
+     "source": 1
+    },
+    {
+     "text": "Plasma is the physical state in which a substance is present in ionic form under extreme conditions, alongside solid, liquid, gas and the colloidal state.",
+     "source": 1
     }
    ],
    "core": [
@@ -835,6 +845,22 @@
       "non-uniform composition"
      ],
      "page": 3
+    },
+    {
+     "text": "The earliest picture of matter was five basic elements — earth, fire, water, air and sky — from which the wide variety of objects was supposed to be built; it was a philosophical view, never an experimental result.",
+     "marks": [
+      "five basic elements",
+      "never an experimental result"
+     ],
+     "page": 3
+    },
+    {
+     "text": "Plasma is the physical state in which a substance is present in ionic form under extreme conditions, alongside solid, liquid, gas and the colloidal state.",
+     "marks": [
+      "present in ionic form under extreme conditions",
+      "colloidal state"
+     ],
+     "page": 3
     }
    ],
    "callout": null,
@@ -843,11 +869,18 @@
      "pattern": "A substance is named and its class — element, compound, homogeneous or heterogeneous mixture — is asked",
      "move": "Ask two questions: is the composition fixed and uniform throughout, and can it be broken into simpler substances?",
      "page": 3
+    },
+    {
+     "pattern": "Alloys, air or a liquid solution look perfectly uniform and are offered as compounds",
+     "move": "Uniform appearance only makes a homogeneous mixture; a compound needs a fixed ratio of masses of its constituents",
+     "page": 3
     }
    ],
    "remember": [
     "Colloidal state sits at particle size between $10\\text{Å}$ and $2000\\text{Å}$",
-    "Air is nearly homogeneous — a mixture, not a compound"
+    "Air is nearly homogeneous — a mixture, not a compound",
+    "Alloys and air are homogeneous mixtures, not compounds — uniform look does not mean fixed composition",
+    "An element cannot be decomposed further; a compound can, but only into elements in a fixed ratio by mass"
    ],
    "subject": "Chemistry",
    "topic": "Matter and Its Classification",
@@ -887,6 +920,10 @@
     {
      "text": "Atoms cannot be created or destroyed by any chemical process. This single postulate is what later becomes the law of conservation of mass and the Principle of Atom Conservation.",
      "source": 1
+    },
+    {
+     "text": "Dalton's theory was the first theory on the structure of matter, replacing the philosophical views of parmanus and atoms that were never put to experimental tests.",
+     "source": 1
     }
    ],
    "core": [
@@ -913,6 +950,14 @@
       "Principle of Atom Conservation"
      ],
      "page": 3
+    },
+    {
+     "text": "Dalton's theory was the first theory on the structure of matter, replacing the philosophical views of parmanus and atoms that were never put to experimental tests.",
+     "marks": [
+      "first theory on the structure of matter",
+      "never put to experimental tests"
+     ],
+     "page": 3
     }
    ],
    "callout": null,
@@ -921,10 +966,18 @@
      "pattern": "A statement about atoms is given and the postulate or law behind it is asked",
      "move": "Match the statement: identical atoms → element purity; indestructible atoms → conservation of mass and POAC",
      "page": 3
+    },
+    {
+     "pattern": "A postulate is quoted and the conservation law it leads to is asked",
+     "move": "'Atoms cannot be created or destroyed by any chemical process' is the postulate behind conservation of mass and POAC",
+     "page": 3
     }
    ],
    "remember": [
-    "POAC is based on Dalton's idea that atoms are conserved in a reaction"
+    "POAC is based on Dalton's idea that atoms are conserved in a reaction",
+    "The qualifier matters: atoms cannot be created or destroyed by any chemical process",
+    "Dalton said all atoms of an element are identical, yet chlorine's $^{35}Cl$ and $^{37}Cl$ differ in mass — that is why average atomic mass exists",
+    "Atoms of different elements are different in nature — identity of atoms is per element, not universal"
    ],
    "subject": "Chemistry",
    "topic": "Dalton's Atomic Theory",
@@ -966,6 +1019,10 @@
     {
      "text": "For $H_2(g) + \\frac{1}{2}O_2(g) \\rightarrow H_2O(l)$: 1 mole $H_2$ (2 g) plus half a mole of $O_2$ (16 g) gives 18 g before reaction, and 1 mole of water is 18 g after reaction — the masses match exactly.",
      "source": 1
+    },
+    {
+     "text": "The laws of chemical combination were formulated by Lavoisier, Dalton and other scientists to describe the composition of matter and chemical reactions.",
+     "source": 1
     }
    ],
    "core": [
@@ -984,6 +1041,14 @@
       "18 g after reaction"
      ],
      "page": 4
+    },
+    {
+     "text": "The laws of chemical combination were formulated by Lavoisier, Dalton and other scientists to describe the composition of matter and chemical reactions.",
+     "marks": [
+      "laws of chemical combination",
+      "composition of matter"
+     ],
+     "page": 4
     }
    ],
    "callout": null,
@@ -992,10 +1057,17 @@
      "pattern": "Reactant masses are given and the mass of a product (or a missing reactant) is asked",
      "move": "Set total mass of reactants equal to total mass of products and solve for the unknown mass",
      "page": 4
+    },
+    {
+     "pattern": "A reaction is written with a fractional coefficient such as $\\frac{1}{2}O_2$ and masses must be checked",
+     "move": "Half a mole of $O_2$ still weighs 16 g — fractional coefficients change the mole count, never the mass balance",
+     "page": 4
     }
    ],
    "remember": [
-    "The law is about a chemical change — atoms rearrange, mass does not appear or vanish"
+    "The law is about a chemical change — atoms rearrange, mass does not appear or vanish",
+    "Count every participant, gases included: $\\frac{1}{2}$ mole of $O_2$ is 16 g in the balance, not 32 g",
+    "Mass before equals mass after only when all reactants and all products are included in the account"
    ],
    "subject": "Chemistry",
    "topic": "Law of Conservation of Mass",
@@ -1138,6 +1210,10 @@
     {
      "text": "Two oxide samples prove the law: 1.80 g metal with 1.2 g oxygen and 1.50 g metal with 1.0 g oxygen both give metal : oxygen $= 1.5$ — the proportion of weights is fixed in both samples.",
      "source": 1
+    },
+    {
+     "text": "Constant composition is a statement about proportion by weight: in both oxide samples the ratio of weight of metal to weight of oxygen came out the same, 1.5, even though the sample sizes differed.",
+     "source": 1
     }
    ],
    "core": [
@@ -1164,6 +1240,14 @@
       "proportion of weights is fixed"
      ],
      "page": 4
+    },
+    {
+     "text": "Constant composition is a statement about proportion by weight: in both oxide samples the ratio of weight of metal to weight of oxygen came out the same, 1.5, even though the sample sizes differed.",
+     "marks": [
+      "proportion by weight",
+      "sample sizes differed"
+     ],
+     "page": 4
     }
    ],
    "callout": null,
@@ -1172,10 +1256,17 @@
      "pattern": "Two samples of the same compound prepared differently are given with element masses",
      "move": "Compute the mass ratio of the elements in each sample; equal ratios illustrate the law of definite proportion",
      "page": 4
+    },
+    {
+     "pattern": "Percentage composition of a compound from two different sources is compared",
+     "move": "Convert each source to the same mass ratio; identical ratios mean one compound, whatever the source or preparation",
+     "page": 4
     }
    ],
    "remember": [
-    "Constant composition is what separates a compound from a mixture"
+    "Constant composition is what separates a compound from a mixture",
+    "Source and method of preparation are irrelevant — tap, river or sea water all keep the same $2:1$ molar ratio",
+    "Do not confuse the molar ratio ($2:1$ in water) with the mass ratio — the law fixes both, but they are different numbers"
    ],
    "subject": "Chemistry",
    "topic": "Law of Definite Proportion",
@@ -1324,6 +1415,10 @@
     {
      "text": "Simple ratio here means a ratio between small natural numbers such as $1:1$, $1:2$, $1:3$. This simple ratio later becomes the valency and then the oxidation state of the element.",
      "source": 1
+    },
+    {
+     "text": "The simple ratio is read only after reducing: oxygen masses 16 g and 32 g against a fixed 12 g of carbon reduce to $1:2$, a ratio of small natural numbers.",
+     "source": 1
     }
    ],
    "core": [
@@ -1350,6 +1445,14 @@
       "valency and then the oxidation state"
      ],
      "page": 5
+    },
+    {
+     "text": "The simple ratio is read only after reducing: oxygen masses 16 g and 32 g against a fixed 12 g of carbon reduce to $1:2$, a ratio of small natural numbers.",
+     "marks": [
+      "only after reducing",
+      "small natural numbers"
+     ],
+     "page": 5
     }
    ],
    "callout": null,
@@ -1358,10 +1461,17 @@
      "pattern": "Masses of one element combining with a fixed mass of another across two compounds are given",
      "move": "Divide the two combining masses; a small whole-number ratio confirms the law of multiple proportions",
      "page": 5
+    },
+    {
+     "pattern": "Two compounds of the same pair of elements are given with different combining masses",
+     "move": "Fix one element's mass in both compounds first, then divide the other element's two masses and reduce to small whole numbers",
+     "page": 5
     }
    ],
    "remember": [
-    "Always fix the mass of one element first — the ratio appears only against a constant mass"
+    "Always fix the mass of one element first — the ratio appears only against a constant mass",
+    "The law needs two or more compounds of the same two elements — one compound alone shows nothing",
+    "Never take the ratio of raw masses from unequal samples: fix the mass of one element first, then compare"
    ],
    "subject": "Chemistry",
    "topic": "Law of Multiple Proportions",
@@ -1506,6 +1616,10 @@
     {
      "text": "From $NH_3$ and $H_2O$: 1 g of hydrogen combines with 4.67 g of nitrogen and 8.01 g of oxygen, a ratio of $1:1.7$. In $N_2O_3$ nitrogen and oxygen combine directly in the ratio $36.85:63.15 = 1:1.7$ — the same ratio, as the law demands.",
      "source": 2
+    },
+    {
+     "text": "The law allows the direct ratio to be the same as the ratio against the fixed third element, or a simple ratio of it — equality is not compulsory.",
+     "source": 1
     }
    ],
    "core": [
@@ -1524,6 +1638,14 @@
       "the same ratio"
      ],
      "page": 6
+    },
+    {
+     "text": "The law allows the direct ratio to be the same as the ratio against the fixed third element, or a simple ratio of it — equality is not compulsory.",
+     "marks": [
+      "or a simple ratio of it",
+      "equality is not compulsory"
+     ],
+     "page": 5
     }
    ],
    "callout": null,
@@ -1532,10 +1654,17 @@
      "pattern": "Percentage compositions of three compounds (A–C, B–C and A–B) are given to verify a law",
      "move": "Find the weights of A and B per fixed weight of C, take their ratio, and compare with the A:B ratio in their own compound",
      "page": 5
+    },
+    {
+     "pattern": "Weights combining with a fixed weight of a third element are given, and the direct compound is asked about",
+     "move": "Take the ratio against the fixed third element, then compare it with the ratio in the direct compound — same or simple multiple confirms the law",
+     "page": 6
     }
    ],
    "remember": [
-    "The third element is the bridge: fix its weight, compare the other two, then check their direct compound"
+    "The third element is the bridge: fix its weight, compare the other two, then check their direct compound",
+    "Fix the third element's weight (1 g of hydrogen in the worked case) before comparing the other two",
+    "'Same or a simple ratio' — do not reject the law just because the two ratios are simple multiples, not identical"
    ],
    "subject": "Chemistry",
    "topic": "Law of Reciprocal Proportions",
@@ -1684,6 +1813,10 @@
     {
      "text": "At STP — temperature $0^{\\circ}C$ or 273 K and pressure 1 bar — the volume of one mole of gas is 22.7 litres, the molar volume.",
      "source": 1
+    },
+    {
+     "text": "Elements combine in a simple ratio of atoms, while gases combine in a simple ratio of their volumes — Avogadro's hypothesis is the bridge, because equal volumes hold equal numbers of molecules.",
+     "source": 1
     }
    ],
    "core": [
@@ -1712,6 +1845,14 @@
       "molar volume"
      ],
      "page": 6
+    },
+    {
+     "text": "Elements combine in a simple ratio of atoms, while gases combine in a simple ratio of their volumes — Avogadro's hypothesis is the bridge, because equal volumes hold equal numbers of molecules.",
+     "marks": [
+      "simple ratio of atoms",
+      "equal numbers of molecules"
+     ],
+     "page": 6
     }
    ],
    "callout": null,
@@ -1720,10 +1861,17 @@
      "pattern": "Volumes of reacting gases are given and a product volume is asked at the same T and P",
      "move": "Use the balanced equation's coefficients directly as volume ratios — no mole conversion needed",
      "page": 6
+    },
+    {
+     "pattern": "Gas volumes react and one product volume is double a reactant volume, as in $H_2 + Cl_2 \\rightarrow 2HCl$",
+     "move": "Read coefficients as volumes only at the same temperature and pressure: 1 vol + 1 vol gives 2 vol",
+     "page": 6
     }
    ],
    "remember": [
-    "Avogadro counts molecules, not atoms — a diatomic gas volume holds molecules of two atoms each"
+    "Avogadro counts molecules, not atoms — a diatomic gas volume holds molecules of two atoms each",
+    "Combining volumes hold only when all measurements are at the same temperature and pressure",
+    "Volume ratios are for gases; solids and liquids do not enter Gay-Lussac's law"
    ],
    "subject": "Chemistry",
    "topic": "Gay-Lussac's Law and Avogadro's Hypothesis",
@@ -1883,6 +2031,10 @@
     {
      "text": "Moles and particle counts convert both ways: moles $\\times N_A$ gives the number of unit particles, and the number of particles divided by $N_A$ gives moles.",
      "source": 1
+    },
+    {
+     "text": "The unit particle is named by the substance: 1 mole of Ca is $6.02 \\times 10^{23}$ atoms of Ca, while 1 mole of $O_3$ is $N_A$ molecules but $3N_A$ atoms of O.",
+     "source": 1
     }
    ],
    "core": [
@@ -1908,6 +2060,14 @@
       "divided by $N_A$ gives moles"
      ],
      "page": 7
+    },
+    {
+     "text": "The unit particle is named by the substance: 1 mole of Ca is $6.02 \\times 10^{23}$ atoms of Ca, while 1 mole of $O_3$ is $N_A$ molecules but $3N_A$ atoms of O.",
+     "marks": [
+      "unit particle is named by the substance",
+      "$3N_A$ atoms of O"
+     ],
+     "page": 7
     }
    ],
    "callout": {
@@ -1922,10 +2082,17 @@
      "pattern": "A particle count is removed from or added to a mole sample and remaining moles are asked",
      "move": "Convert the particle count to moles by dividing by $N_A$, then add or subtract in moles",
      "page": 8
+    },
+    {
+     "pattern": "Moles of a polyatomic substance are given and atoms of one element inside it are asked",
+     "move": "Moles of molecules first, then multiply by atoms of that element per molecule, then by $N_A$ if a count is wanted",
+     "page": 7
     }
    ],
    "remember": [
-    "Always name the unit particle — mole of molecules, mole of atoms and mole of ions are different counts"
+    "Always name the unit particle — mole of molecules, mole of atoms and mole of ions are different counts",
+    "One mole is anchored to exactly 12 grams of pure $C^{12}$ — that sample defines the count $N_A$",
+    "$N_A$ is a count, not a mass: a mole of He and a mole of $O_3$ hold the same number of particles at very different masses"
    ],
    "subject": "Chemistry",
    "topic": "The Mole and Avogadro's Number",
@@ -2380,6 +2547,10 @@
     {
      "text": "Charge scales the same way: 5 g-ions of $CO_3^{2-}$ are 5 moles of ions, each carrying $2 \\times 1.6 \\times 10^{-19}$ C, giving a total charge of $9.6 \\times 10^5$ C.",
      "source": 2
+    },
+    {
+     "text": "In $CH_3COOH$ the hydrogen count per molecule is 4, not 3 — the COOH hydrogen counts too, which is why 2.5 moles carry 10 gram-atoms of hydrogen.",
+     "source": 2
     }
    ],
    "core": [
@@ -2406,6 +2577,14 @@
       "$9.6 \\times 10^5$ C"
      ],
      "page": 9
+    },
+    {
+     "text": "In $CH_3COOH$ the hydrogen count per molecule is 4, not 3 — the COOH hydrogen counts too, which is why 2.5 moles carry 10 gram-atoms of hydrogen.",
+     "marks": [
+      "hydrogen count per molecule is 4, not 3",
+      "10 gram-atoms of hydrogen"
+     ],
+     "page": 9
     }
    ],
    "callout": null,
@@ -2414,10 +2593,17 @@
      "pattern": "Total atoms, gram-atoms of one element, or total ionic charge in a given amount is asked",
      "move": "Get moles of formula units, then multiply by the per-unit count — atoms of that element, or charge number for coulombs",
      "page": 9
+    },
+    {
+     "pattern": "Total charge in coulombs from a stated number of g-ions is asked",
+     "move": "Moles of ions $\\times N_A \\times$ charge number $\\times 1.6 \\times 10^{-19}$ C — the charge number of $CO_3^{2-}$ is 2, not 1",
+     "page": 9
     }
    ],
    "remember": [
-    "g-molecule means moles of molecules; g-ion means moles of ions; gram-atom means moles of atoms"
+    "g-molecule means moles of molecules; g-ion means moles of ions; gram-atom means moles of atoms",
+    "Total atoms = moles $\\times N_A \\times$ atoms per formula unit — forgetting the last factor is the standard slip",
+    "For charge, multiply by the ion's charge number as well: $CO_3^{2-}$ carries two electron charges per ion"
    ],
    "subject": "Chemistry",
    "topic": "Counting Atoms, Ions and Charge from Moles",
@@ -2900,6 +3086,10 @@
     {
      "text": "An element's share inside a compound comes through moles: 3 g of urea is $\\frac{3}{60} = \\frac{1}{20}$ mole, carrying $2 \\times \\frac{1}{20}$ mole of N atoms, i.e. 1.4 g of nitrogen.",
      "source": 3
+    },
+    {
+     "text": "Counting atoms by weighing works at tiny scales too: $1.2 \\times 10^{-3}$ g of carbon is $10^{-4}$ mole, i.e. $6.02 \\times 10^{19}$ carbon atoms in a pencil signature.",
+     "source": 2
     }
    ],
    "core": [
@@ -2934,6 +3124,14 @@
       "1.4 g of nitrogen"
      ],
      "page": 12
+    },
+    {
+     "text": "Counting atoms by weighing works at tiny scales too: $1.2 \\times 10^{-3}$ g of carbon is $10^{-4}$ mole, i.e. $6.02 \\times 10^{19}$ carbon atoms in a pencil signature.",
+     "marks": [
+      "$10^{-4}$ mole",
+      "$6.02 \\times 10^{19}$ carbon atoms"
+     ],
+     "page": 11
     }
    ],
    "callout": {
@@ -2948,10 +3146,17 @@
      "pattern": "Mass of one element inside a weighed compound sample is asked",
      "move": "Moles of compound → multiply by atoms of that element per formula → multiply by its atomic mass",
      "page": 12
+    },
+    {
+     "pattern": "Mass of a few atoms of an unknown element is given and its atomic mass is asked",
+     "move": "Scale up to $N_A$ atoms: mass of one mole = (mass given $\\div$ atoms given) $\\times N_A$",
+     "page": 11
     }
    ],
    "remember": [
-    "Molar mass carries units g mol$^{-1}$; atomic mass is the same number without the weighing"
+    "Molar mass carries units g mol$^{-1}$; atomic mass is the same number without the weighing",
+    "$M$ grams of a substance is exactly 1 mole of it — molar mass in grams is the one-mole mass",
+    "An element's mass inside a compound goes through moles of compound and atoms per formula, never through a direct mass fraction guess"
    ],
    "subject": "Chemistry",
    "topic": "Molar Mass and Moles from Mass",
@@ -3396,6 +3601,11 @@
      "tex": "PM = dRT",
      "label": "Molar mass from gas density",
      "source": 1
+    },
+    {
+     "tex": "P = cRT",
+     "label": "Pressure from molar concentration of the gas",
+     "source": 1
     }
    ],
    "symbols": [
@@ -3436,6 +3646,10 @@
     {
      "text": "The equation also reveals atomicity: 62 g of gaseous phosphorus at 0.5 atm in 22.4 L at $0^{\\circ}$C fits $PV = nRT$ only with molar mass $31x$ giving $x = 4$ — phosphorus vapour is $P_4$.",
      "source": 2
+    },
+    {
+     "text": "At 400 K the product $RT$ is 32.8 L atm per mole, so at 1 atm one mole of gas occupies 32.8 L — the molar volume grows with temperature.",
+     "source": 1
     }
    ],
    "core": [
@@ -3470,6 +3684,14 @@
       "phosphorus vapour is $P_4$"
      ],
      "page": 13
+    },
+    {
+     "text": "At 400 K the product $RT$ is 32.8 L atm per mole, so at 1 atm one mole of gas occupies 32.8 L — the molar volume grows with temperature.",
+     "marks": [
+      "$RT$ is 32.8",
+      "molar volume grows with temperature"
+     ],
+     "page": 12
     }
    ],
    "callout": {
@@ -3484,10 +3706,17 @@
      "pattern": "A gas sample's mass, pressure, volume and temperature are given and pressure, atomicity or molar mass is asked",
      "move": "Convert mass to moles (with unknown $x$ in the molar mass if atomicity is asked), insert in $PV = nRT$ and solve",
      "page": 13
+    },
+    {
+     "pattern": "Volume is given in $\\text{dm}^3$ in an ideal-gas problem",
+     "move": "$1\\ \\text{dm}^3 = 1$ L, so use the number directly with $R = 0.0821$ L atm mol$^{-1}$ K$^{-1}$",
+     "page": 13
     }
    ],
    "remember": [
-    "Temperature always enters in kelvin — add 273 to the Celsius value before using $PV = nRT$"
+    "Temperature always enters in kelvin — add 273 to the Celsius value before using $PV = nRT$",
+    "$R = 0.0821$ pairs with pressure in atm and volume in litres — mismatched units break $PV = nRT$",
+    "$PM = dRT$ is the density route: gas density plus T and P gives molar mass without weighing a mole"
    ],
    "subject": "Chemistry",
    "topic": "Ideal Gas Equation",
@@ -3942,6 +4171,10 @@
     {
      "text": "That fixed molar volume makes 22.4 L at STP a direct mole measure — 4 g of He, 32 g of $O_2$ and 28 g of $N_2$ each fill exactly one molar volume.",
      "source": 1
+    },
+    {
+     "text": "The volume of one mole of gas at STP is a fact tied to convention: old-convention questions expect 22.4 L, new-convention questions 22.7 L.",
+     "source": 2
     }
    ],
    "core": [
@@ -3969,6 +4202,14 @@
       "one molar volume"
      ],
      "page": 14
+    },
+    {
+     "text": "The volume of one mole of gas at STP is a fact tied to convention: old-convention questions expect 22.4 L, new-convention questions 22.7 L.",
+     "marks": [
+      "tied to convention",
+      "22.4 L"
+     ],
+     "page": 15
     }
    ],
    "callout": null,
@@ -3977,10 +4218,17 @@
      "pattern": "Several gas samples under mixed conditions are compared for number of atoms or molecules",
      "move": "Reduce every sample to moles — by $\\frac{V}{22.4}$ at STP or $\\frac{PV}{RT}$ otherwise — then multiply by atoms per molecule",
      "page": 15
+    },
+    {
+     "pattern": "Gas samples at STP and at other T and P are compared for total atoms",
+     "move": "STP samples: moles $= V/22.4$; non-STP samples: moles $= PV/RT$; then multiply by atoms per molecule before comparing",
+     "page": 15
     }
    ],
    "remember": [
-    "A density at STP plus $PM = dRT$ identifies the gas: density $\\frac{2}{11.35}$ g/L gives $M \\approx 4$ — helium"
+    "A density at STP plus $PM = dRT$ identifies the gas: density $\\frac{2}{11.35}$ g/L gives $M \\approx 4$ — helium",
+    "22.4 L per mole holds only at STP — at 300 K or 2 atm, go back to $PV = nRT$",
+    "Comparing atoms, not molecules: $O_3$ carries 3 atoms per molecule, so equal moles need not mean equal atoms"
    ],
    "subject": "Chemistry",
    "topic": "STP and Molar Volume",
@@ -4411,6 +4659,12 @@
     {
      "n": 2,
      "file": "97 CHEMISTRY GENERAL TOPICS AND MOLE CONCEPT NOTES BEST1-min.pdf",
+     "page": 18,
+     "url": "/pdfpage/97%20CHEMISTRY%20GENERAL%20TOPICS%20AND%20MOLE%20CONCEPT%20NOTES%20BEST1-min.pdf/18.png"
+    },
+    {
+     "n": 3,
+     "file": "97 CHEMISTRY GENERAL TOPICS AND MOLE CONCEPT NOTES BEST1-min.pdf",
      "page": 24,
      "url": "/pdfpage/97%20CHEMISTRY%20GENERAL%20TOPICS%20AND%20MOLE%20CONCEPT%20NOTES%20BEST1-min.pdf/24.png"
     }
@@ -4436,6 +4690,10 @@
     {
      "text": "Since $d = \\frac{PM}{RT}$ for any gas at the same T and P, the density ratio collapses to the molar mass ratio: vapour density $= \\frac{(M)_{gas}}{(M)_{H_2}} = \\frac{\\text{Molecular mass}}{2}$.",
      "source": 1
+    },
+    {
+     "text": "Vapour density also applies to a gas mixture through its average molar mass: $(\\text{V.D.})_{mix} = \\frac{M_{mix}}{2}$.",
+     "source": 2
     }
    ],
    "core": [
@@ -4454,6 +4712,14 @@
       "\\frac{\\text{Molecular mass}}{2}$"
      ],
      "page": 16
+    },
+    {
+     "text": "Vapour density also applies to a gas mixture through its average molar mass: $(\\text{V.D.})_{mix} = \\frac{M_{mix}}{2}$.",
+     "marks": [
+      "gas mixture",
+      "$(\\text{V.D.})_{mix} = \\frac{M_{mix}}{2}$"
+     ],
+     "page": 18
     }
    ],
    "callout": {
@@ -4468,10 +4734,17 @@
      "pattern": "Vapour density is given and molecular formula or molar mass is asked",
      "move": "Double the VD to get molar mass, then combine with the empirical formula through $n = \\frac{\\text{molecular mass}}{\\text{empirical formula mass}}$",
      "page": 24
+    },
+    {
+     "pattern": "Vapour density of a mixture is asked from its composition",
+     "move": "Find $M_{mix}$ as total mass over total moles first, then halve it for the vapour density",
+     "page": 18
     }
    ],
    "remember": [
-    "VD works because hydrogen's molar mass is 2 — the reference gas is built into the factor of 2"
+    "VD works because hydrogen's molar mass is 2 — the reference gas is built into the factor of 2",
+    "Both densities must be measured at the same temperature and pressure, or the ratio means nothing",
+    "Vapour density is half the molar mass — doubling VD, not VD itself, gives the molar mass"
    ],
    "subject": "Chemistry",
    "topic": "Vapour Density",
@@ -4936,6 +5209,10 @@
     {
      "text": "Given $M_{mix}$, composition follows by algebra: a $NO_2$–$NO$ mixture with $M_{mix} = 34$ over 100 moles gives $34 = \\frac{46x + 30(100-x)}{100}$, so $x = 25$ — 25% $NO_2$ by mole.",
      "source": 3
+    },
+    {
+     "text": "Average molecular mass is defined for two or more non-reacting gases, and the mixture is always homogeneous.",
+     "source": 1
     }
    ],
    "core": [
@@ -4971,6 +5248,14 @@
       "25% $NO_2$ by mole"
      ],
      "page": 19
+    },
+    {
+     "text": "Average molecular mass is defined for two or more non-reacting gases, and the mixture is always homogeneous.",
+     "marks": [
+      "non-reacting gases",
+      "always homogeneous"
+     ],
+     "page": 17
     }
    ],
    "callout": null,
@@ -4979,10 +5264,17 @@
      "pattern": "A gas mixture's average molar mass or vapour density is given or asked",
      "move": "Build total mass and total moles separately (converting % by mass through a 100 g basis if needed), then divide",
      "page": 18
+    },
+    {
+     "pattern": "Composition is given as percent by mass and $M_{mix}$ or vapour density is asked",
+     "move": "Take a 100 g basis, convert each mass to moles, then $M_{mix}$ = 100 g over total moles",
+     "page": 18
     }
    ],
    "remember": [
-    "$M_{mix}$ has units g mol$^{-1}$ — it is a true molar mass, of the mixture as a whole"
+    "$M_{mix}$ has units g mol$^{-1}$ — it is a true molar mass, of the mixture as a whole",
+    "$M_{mix}$ is mole-weighted, not a simple average of molar masses — equal masses of two gases are not equal moles",
+    "Air's average molecular weight 29 comes from 78% $N_2$ and 21% $O_2$ by mole, not from averaging 28 and 32"
    ],
    "subject": "Chemistry",
    "topic": "Average Molecular Mass of a Gas Mixture",
@@ -5447,6 +5739,10 @@
     {
      "text": "The formula also runs in reverse: chlorine averaging 35.5 with 75% $^{35}Cl$ forces the other isotope's mass number through $35.5 = \\frac{75(35) + 25A}{100}$, giving $A = 37$.",
      "source": 3
+    },
+    {
+     "text": "The average sits closer to the more abundant isotope: chlorine averages 35.5, nearer $^{35}Cl$ at ~75%, and copper averages 63.55, nearer $^{63}Cu$ at 69%.",
+     "source": 2
     }
    ],
    "core": [
@@ -5482,6 +5778,14 @@
       "$A = 37$"
      ],
      "page": 21
+    },
+    {
+     "text": "The average sits closer to the more abundant isotope: chlorine averages 35.5, nearer $^{35}Cl$ at ~75%, and copper averages 63.55, nearer $^{63}Cu$ at 69%.",
+     "marks": [
+      "closer to the more abundant isotope",
+      "nearer $^{63}Cu$"
+     ],
+     "page": 20
     }
    ],
    "callout": {
@@ -5496,10 +5800,17 @@
      "pattern": "Isotope abundances and the average atomic mass are linked, with one quantity unknown",
      "move": "Take 100 atoms as the basis, write the weighted sum with the unknown, and solve the single equation",
      "page": 21
+    },
+    {
+     "pattern": "Average atomic mass and one isotope's abundance are given, the other isotope is unknown",
+     "move": "Take 100 atoms, write the weighted sum with the unknown mass number, and solve the one equation",
+     "page": 21
     }
    ],
    "remember": [
-    "Abundance here is by number of atoms (by mole), not by mass, unless the problem says so"
+    "Abundance here is by number of atoms (by mole), not by mass, unless the problem says so",
+    "Average atomic mass need not be a whole number — 35.5 for chlorine and 63.55 for copper are the real values",
+    "Weight by abundance (number of atoms), never by simply averaging the isotope masses"
    ],
    "subject": "Chemistry",
    "topic": "Average Atomic Mass and Isotopes",
@@ -5974,6 +6285,10 @@
     {
      "text": "Vapour density supplies the molar mass when it is not given: a nitrogen oxide with N:O $= 7:16$ by mass has empirical formula $NO_2$, and VD 46 gives molar mass 92, so $n = 2$ and the formula is $N_2O_4$.",
      "source": 3
+    },
+    {
+     "text": "The multiplier $n$ in molecular formula $=$ empirical formula $\\times n$ is a positive integer, found from molecular mass over empirical formula mass.",
+     "source": 1
     }
    ],
    "core": [
@@ -6009,6 +6324,14 @@
       "formula is $N_2O_4$"
      ],
      "page": 24
+    },
+    {
+     "text": "The multiplier $n$ in molecular formula $=$ empirical formula $\\times n$ is a positive integer, found from molecular mass over empirical formula mass.",
+     "marks": [
+      "positive integer",
+      "empirical formula mass"
+     ],
+     "page": 22
     }
    ],
    "callout": null,
@@ -6017,10 +6340,17 @@
      "pattern": "Element masses or mass ratios in a compound are given, with molar mass or VD, and the molecular formula is asked",
      "move": "Masses → moles of atoms → simplest ratio (empirical formula) → n from molar mass → multiply through",
      "page": 23
+    },
+    {
+     "pattern": "Mass ratio of elements and vapour density are given and the molecular formula is asked",
+     "move": "Mass ratio to moles of atoms to empirical formula; molar mass $= 2 \\times$ VD; then $n$ and multiply through",
+     "page": 24
     }
    ],
    "remember": [
-    "Divide all mole values by the smallest one to expose the simplest ratio; only then round to whole numbers"
+    "Divide all mole values by the smallest one to expose the simplest ratio; only then round to whole numbers",
+    "Convert masses to moles of atoms before taking the ratio — a $7:16$ mass ratio of N to O is a $1:2$ atom ratio, not $7:16$",
+    "Empirical formula alone cannot identify the compound: $NH_2$ and $N_2H_4$ share it, molar mass decides"
    ],
    "subject": "Chemistry",
    "topic": "Empirical and Molecular Formula",
@@ -6463,6 +6793,10 @@
     {
      "text": "Mass always adds: $W_{solution} = W_{solute} + W_{solvent}$. Volume may or may not add — $V_{solution}$ can differ from $V_{solute} + V_{solvent}$. In dilute solutions solute is negligible, so $W_{solution} = W_{solvent}$ and $V_{solution} = V_{solvent}$; in aqueous solution, water is the solvent.",
      "source": 1
+    },
+    {
+     "text": "Binary, ternary and quaternary count the solutes — 1, 2 and 3 solutes respectively — while the solvent stays exactly one in every case.",
+     "source": 1
     }
    ],
    "core": [
@@ -6490,6 +6824,14 @@
       "water is the solvent"
      ],
      "page": 25
+    },
+    {
+     "text": "Binary, ternary and quaternary count the solutes — 1, 2 and 3 solutes respectively — while the solvent stays exactly one in every case.",
+     "marks": [
+      "count the solutes",
+      "solvent stays exactly one"
+     ],
+     "page": 25
     }
    ],
    "callout": {
@@ -6505,10 +6847,17 @@
      "pattern": "A solution problem gives solute and solvent amounts in mixed units",
      "move": "First fix what is solute and what is the single solvent, add masses always, and treat volumes as additive only when the problem allows",
      "page": 25
+    },
+    {
+     "pattern": "A solution's solute and solvent masses or volumes must be separated before a concentration term is applied",
+     "move": "Masses always add; volumes add only if allowed — in dilute solution take solution mass and volume as the solvent's",
+     "page": 25
     }
    ],
    "remember": [
-    "Volumes of solute and solvent need not add up to the solution volume — masses always do"
+    "Volumes of solute and solvent need not add up to the solution volume — masses always do",
+    "One solvent, many solutes: the solvent count is always one, however many solutes dissolve",
+    "The dilute-solution shortcut $W_{solution} = W_{solvent}$ is an approximation for solute much smaller than solvent, not a definition"
    ],
    "subject": "Chemistry",
    "topic": "Solutions: Solute, Solvent and Types",
@@ -7072,6 +7421,10 @@
     {
      "text": "For a binary solution the two mole fractions close the account: $X_{solute} + X_{solvent} = 1$. So $X_{solute} = 0.1 = \\frac{1}{10}$ means 1 mole of solute against $10 - 1 = 9$ moles of solvent.",
      "source": 1
+    },
+    {
+     "text": "Each mole fraction is less than 1, because its numerator is only part of the total moles in the denominator.",
+     "source": 1
     }
    ],
    "core": [
@@ -7090,6 +7443,14 @@
       "9$ moles of solvent"
      ],
      "page": 26
+    },
+    {
+     "text": "Each mole fraction is less than 1, because its numerator is only part of the total moles in the denominator.",
+     "marks": [
+      "less than 1",
+      "total moles"
+     ],
+     "page": 26
     }
    ],
    "callout": null,
@@ -7098,10 +7459,17 @@
      "pattern": "A mole fraction like 0.1 or 0.05 is given and moles, molarity or mass ratios are asked",
      "move": "Read the fraction as a mole ratio on a convenient basis — $X = \\frac{1}{20}$ means 1 mole solute with 19 moles solvent — then compute masses and volume from density",
      "page": 33
+    },
+    {
+     "pattern": "Mole fraction is given and molarity is asked, with solution density supplied",
+     "move": "Read $X$ as a mole basis (1 mole solute with 19 moles solvent for $X = 0.05$), build masses, get volume from density, then molarity",
+     "page": 33
     }
    ],
    "remember": [
-    "Mole fraction has no unit and no temperature dependence — it is built only from moles"
+    "Mole fraction has no unit and no temperature dependence — it is built only from moles",
+    "The denominator is total moles, not moles of solvent: $X_{solute} = 0.1$ means 1 mole solute against 9 moles solvent",
+    "Mole fractions of all components sum to 1 — use the closure to get the solvent share without a second calculation"
    ],
    "subject": "Chemistry",
    "topic": "Mole Fraction",
@@ -7680,6 +8048,10 @@
     {
      "text": "% (w/v) is the mass of solute in grams in 100 ml of solution — an $x\\%$ (w/v) solution means $x$ gram of solute in 100 ml of solution. Because it mixes mass with volume, density is the bridge between % w/v and % w/w.",
      "source": 2
+    },
+    {
+     "text": "For an $x\\%$ w/w solution, $x$ g of solute sits in 100 g of solution, so the solvent is $(100 - x)$ g — not 100 g.",
+     "source": 1
     }
    ],
    "core": [
@@ -7705,6 +8077,14 @@
       "density is the bridge"
      ],
      "page": 27
+    },
+    {
+     "text": "For an $x\\%$ w/w solution, $x$ g of solute sits in 100 g of solution, so the solvent is $(100 - x)$ g — not 100 g.",
+     "marks": [
+      "solvent is $(100 - x)$ g",
+      "not 100 g"
+     ],
+     "page": 26
     }
    ],
    "callout": null,
@@ -7713,10 +8093,17 @@
      "pattern": "One percentage term and the solution density are given and another percentage term is asked",
      "move": "Take 100 ml (or 100 g) of solution as basis, get solution mass from density, and restate the same solute amount in the target term",
      "page": 30
+    },
+    {
+     "pattern": "% w/v and density are given and % w/w is asked",
+     "move": "100 ml of solution holds the % w/v grams of solute; density gives the mass of that 100 ml; restate solute over solution mass",
+     "page": 30
     }
    ],
    "remember": [
-    "Read the second letter carefully: /w means per mass of solution, /v means per volume of solution"
+    "Read the second letter carefully: /w means per mass of solution, /v means per volume of solution",
+    "% w/v mixes grams with 100 ml of solution — density is compulsory to reach any mass-based term",
+    "% v/v is ml of solute per 100 ml of solution, not per 100 ml of solvent"
    ],
    "subject": "Chemistry",
    "topic": "Percentage Concentration Terms",
@@ -8258,12 +8645,21 @@
      "tex": "\\text{ppm} = \\frac{W_{solute} \\text{ (g)}}{W_{solution} \\text{ (g)}} \\times 10^6",
      "label": "Parts per million",
      "source": 1
+    },
+    {
+     "tex": "\\text{ppm} = \\%\\,w/w \\times 10^4",
+     "label": "ppm from percent by weight",
+     "source": 1
     }
    ],
    "symbols": [],
    "concepts": [
     {
      "text": "Parts per million is defined as the mass of solute in grams in $10^6$ g of solution. An $x$ ppm solution means $x$ g of solute in $10^6$ g of solution, with $(10^6 - x)$ g of solvent.",
+     "source": 1
+    },
+    {
+     "text": "ppm is % w/w scaled up: the same mass fraction is multiplied by $10^6$ instead of 100, which is why it suits trace amounts.",
      "source": 1
     }
    ],
@@ -8273,6 +8669,14 @@
      "marks": [
       "in $10^6$ g of solution",
       "$(10^6 - x)$ g of solvent"
+     ],
+     "page": 27
+    },
+    {
+     "text": "ppm is % w/w scaled up: the same mass fraction is multiplied by $10^6$ instead of 100, which is why it suits trace amounts.",
+     "marks": [
+      "multiplied by $10^6$ instead of 100",
+      "trace amounts"
      ],
      "page": 27
     }
@@ -8286,7 +8690,9 @@
     }
    ],
    "remember": [
-    "ppm is a mass–mass term here: solute grams per $10^6$ g of solution, not per litre"
+    "ppm is a mass–mass term here: solute grams per $10^6$ g of solution, not per litre",
+    "In $x$ ppm, solvent is $(10^6 - x)$ g — the $10^6$ g is solution, not solvent",
+    "ppm here is mass per mass of solution; do not read it as grams per litre"
    ],
    "subject": "Chemistry",
    "topic": "Parts Per Million (ppm)",
@@ -8827,6 +9233,12 @@
      "file": "97 CHEMISTRY GENERAL TOPICS AND MOLE CONCEPT NOTES BEST1-min.pdf",
      "page": 29,
      "url": "/pdfpage/97%20CHEMISTRY%20GENERAL%20TOPICS%20AND%20MOLE%20CONCEPT%20NOTES%20BEST1-min.pdf/29.png"
+    },
+    {
+     "n": 3,
+     "file": "97 CHEMISTRY GENERAL TOPICS AND MOLE CONCEPT NOTES BEST1-min.pdf",
+     "page": 30,
+     "url": "/pdfpage/97%20CHEMISTRY%20GENERAL%20TOPICS%20AND%20MOLE%20CONCEPT%20NOTES%20BEST1-min.pdf/30.png"
     }
    ],
    "formulas": [
@@ -8850,6 +9262,10 @@
     {
      "text": "Molarity times volume of solution gives the amount of solute: with volume in litres you get moles, with volume in mL you get millimoles — the millimole shortcut that powers most mixing and reaction calculations.",
      "source": 1
+    },
+    {
+     "text": "The notation $[X] = y$ M means the molarity of solution of X is $y$ moles per litre of solution.",
+     "source": 1
     }
    ],
    "core": [
@@ -8868,6 +9284,14 @@
       "millimoles"
      ],
      "page": 28
+    },
+    {
+     "text": "The notation $[X] = y$ M means the molarity of solution of X is $y$ moles per litre of solution.",
+     "marks": [
+      "$[X] = y$ M",
+      "moles per litre of solution"
+     ],
+     "page": 28
     }
    ],
    "callout": null,
@@ -8876,10 +9300,17 @@
      "pattern": "Molecules of solute in a stated volume are given and molarity is asked",
      "move": "Divide molecules by $N_A$ to get moles, divide litres of solution into it — $6.02 \\times 10^{20}$ urea molecules in 100 ml give $10^{-3}$ mole in 0.1 L, i.e. 0.01 M",
      "page": 29
+    },
+    {
+     "pattern": "Moles of solute and mass of solvent plus density are given and molarity is asked",
+     "move": "Build solution mass (solute + solvent), divide by density for solution volume, then moles over litres",
+     "page": 30
     }
    ],
    "remember": [
-    "Molarity changes with temperature because the litre of solution expands — molality and mole fraction do not"
+    "Molarity changes with temperature because the litre of solution expands — molality and mole fraction do not",
+    "The litre in molarity is litre of solution — dissolving in 1 litre of solvent does not make a 1 M solution",
+    "Molarity $\\times$ volume in mL gives millimoles directly; that shortcut avoids $10^{-3}$ errors in mixing problems"
    ],
    "subject": "Chemistry",
    "topic": "Molarity",
@@ -9443,6 +9874,10 @@
     {
      "text": "Molality converts to mole fraction through the solvent's moles: a 5.2 molal $CH_3OH$ solution has 5.2 moles of solute per $\\frac{1000}{18} = 55.5$ moles of water, so $X_{CH_3OH} = \\frac{5.2}{5.2 + 55.5} \\approx 0.086$.",
      "source": 2
+    },
+    {
+     "text": "Molality's symbol is $m$ with units mol kg$^{-1}$ (molal), distinct from molarity's M — the two symbols are a classic source of swapped denominators.",
+     "source": 1
     }
    ],
    "core": [
@@ -9461,6 +9896,14 @@
       "$X_{CH_3OH} = \\frac{5.2}{5.2 + 55.5} \\approx 0.086$"
      ],
      "page": 31
+    },
+    {
+     "text": "Molality's symbol is $m$ with units mol kg$^{-1}$ (molal), distinct from molarity's M — the two symbols are a classic source of swapped denominators.",
+     "marks": [
+      "units mol kg$^{-1}$",
+      "swapped denominators"
+     ],
+     "page": 28
     }
    ],
    "callout": null,
@@ -9469,10 +9912,17 @@
      "pattern": "Molality is given and mole fraction is asked (or the reverse)",
      "move": "Use the 1 kg solvent basis: solvent moles = $\\frac{1000}{M_{solvent}}$, solute moles = molality, then form the fraction",
      "page": 31
+    },
+    {
+     "pattern": "Molality and mole fraction must be interconverted for an aqueous solution",
+     "move": "1 kg of water is 55.5 moles; solute moles equal the molality on that basis, then form the mole fraction",
+     "page": 31
     }
    ],
    "remember": [
-    "The denominator is kilograms of solvent alone — solution mass must have the solute subtracted first"
+    "The denominator is kilograms of solvent alone — solution mass must have the solute subtracted first",
+    "$x$ molal means $x$ moles in 1 kg of solvent — solution mass must have solute subtracted before use",
+    "Molality needs no density and no volume: it is built from moles and solvent mass only"
    ],
    "subject": "Chemistry",
    "topic": "Molality",
@@ -10025,6 +10475,12 @@
      "file": "97 CHEMISTRY GENERAL TOPICS AND MOLE CONCEPT NOTES BEST1-min.pdf",
      "page": 32,
      "url": "/pdfpage/97%20CHEMISTRY%20GENERAL%20TOPICS%20AND%20MOLE%20CONCEPT%20NOTES%20BEST1-min.pdf/32.png"
+    },
+    {
+     "n": 5,
+     "file": "97 CHEMISTRY GENERAL TOPICS AND MOLE CONCEPT NOTES BEST1-min.pdf",
+     "page": 33,
+     "url": "/pdfpage/97%20CHEMISTRY%20GENERAL%20TOPICS%20AND%20MOLE%20CONCEPT%20NOTES%20BEST1-min.pdf/33.png"
     }
    ],
    "formulas": [
@@ -10051,6 +10507,10 @@
     {
      "text": "Molarity-to-molality conversion needs the solvent mass inside one litre: a 3.2 M solution of $H_2X$ (molar mass 80) in a solvent of density 0.4 g/ml with no volume change has 1000 ml of solvent weighing 400 g, so molality $= \\frac{3.2}{0.400} = 8$ mol kg$^{-1}$.",
      "source": 4
+    },
+    {
+     "text": "Mole fraction converts to molarity through a mole basis plus density: $X_{urea} = 0.05$ means 1 mole urea with 19 moles water, 402 g of solution, and density 1.2 g/ml then fixes the volume and the molarity 2.98 M.",
+     "source": 5
     }
    ],
    "core": [
@@ -10085,6 +10545,14 @@
       "= 8$ mol kg$^{-1}$"
      ],
      "page": 32
+    },
+    {
+     "text": "Mole fraction converts to molarity through a mole basis plus density: $X_{urea} = 0.05$ means 1 mole urea with 19 moles water, 402 g of solution, and density 1.2 g/ml then fixes the volume and the molarity 2.98 M.",
+     "marks": [
+      "mole basis plus density",
+      "molarity 2.98 M"
+     ],
+     "page": 33
     }
    ],
    "callout": null,
@@ -10093,10 +10561,17 @@
      "pattern": "Two concentration terms are stated equal (molarity = molality) and a molecular-weight ratio is asked",
      "move": "Set solute moles to 1 on a mole-fraction basis, write both terms with unknown molar masses X and Y, equate and solve — here giving $\\frac{X}{Y} = \\frac{9}{1}$",
      "page": 32
+    },
+    {
+     "pattern": "Molarity is given and molality is asked for a solution in a non-aqueous solvent",
+     "move": "Fix 1 litre of solution; solvent mass comes from its volume and density only when no volume change on dissolution is stated",
+     "page": 32
     }
    ],
    "remember": [
-    "Never convert molarity without density or a volume route — molarity lives on solution volume, the other terms live on mass"
+    "Never convert molarity without density or a volume route — molarity lives on solution volume, the other terms live on mass",
+    "Choose the basis the given term defines: 100 g for % w/w, 100 ml for % w/v, 1 litre for molarity, 1 kg solvent for molality",
+    "'No change in volume upon dissolution' is a stated gift, not a default — without it, solvent volume is not solution volume"
    ],
    "subject": "Chemistry",
    "topic": "Converting Between Concentration Terms",
@@ -10674,6 +11149,10 @@
     {
      "text": "The same conservation works through % w/v: diluting 50 ml of conc. $HNO_3$ (76% w/v) to 19% w/v quadruples the volume to 200 ml, because the solute mass per 100 ml falls by the factor 4.",
      "source": 3
+    },
+    {
+     "text": "On dilution the values of all concentration terms decrease, because solvent and solution amounts increase while solute amount stays constant.",
+     "source": 1
     }
    ],
    "core": [
@@ -10701,6 +11180,14 @@
       "200 ml"
      ],
      "page": 35
+    },
+    {
+     "text": "On dilution the values of all concentration terms decrease, because solvent and solution amounts increase while solute amount stays constant.",
+     "marks": [
+      "all concentration terms decrease",
+      "solute amount stays constant"
+     ],
+     "page": 33
     }
    ],
    "callout": {
@@ -10715,10 +11202,17 @@
      "pattern": "A volume of water to add for a target molarity is asked",
      "move": "Find the final volume $V_2$ from $M_1V_1 = M_2V_2$, then subtract: water added $= V_2 - V_1$ (450 ml in the 0.65 M → 0.20 M HCl case)",
      "page": 34
+    },
+    {
+     "pattern": "Concentrated acid in % w/v must be diluted to a target % w/v",
+     "move": "Solute mass is conserved, so volume scales inversely with % w/v: 76% to 19% means four times the volume",
+     "page": 35
     }
    ],
    "remember": [
-    "$V_2$ is the final solution volume, never just the water added"
+    "$V_2$ is the final solution volume, never just the water added",
+    "$M_1V_1 = M_2V_2$ works because millimoles of solute are conserved — it is not a volume-conservation law",
+    "Water added $= V_2 - V_1$; reporting $V_2$ itself as the water added is the standard slip"
    ],
    "subject": "Chemistry",
    "topic": "Dilution of Solutions",
@@ -11265,6 +11759,12 @@
      "file": "97 CHEMISTRY GENERAL TOPICS AND MOLE CONCEPT NOTES BEST1-min.pdf",
      "page": 37,
      "url": "/pdfpage/97%20CHEMISTRY%20GENERAL%20TOPICS%20AND%20MOLE%20CONCEPT%20NOTES%20BEST1-min.pdf/37.png"
+    },
+    {
+     "n": 4,
+     "file": "97 CHEMISTRY GENERAL TOPICS AND MOLE CONCEPT NOTES BEST1-min.pdf",
+     "page": 43,
+     "url": "/pdfpage/97%20CHEMISTRY%20GENERAL%20TOPICS%20AND%20MOLE%20CONCEPT%20NOTES%20BEST1-min.pdf/43.png"
     }
    ],
    "formulas": [
@@ -11300,6 +11800,10 @@
     {
      "text": "Non-ideal mixing is considered only when the individual densities and the final density are all given: then masses still add ($W_f = W_1 + W_2 + \\ldots$) and $V_f = \\frac{V_1d_1 + V_2d_2 + \\ldots}{d_f}$.",
      "source": 1
+    },
+    {
+     "text": "Mixing bases counts hydroxide from every source: NaOH and $Ba(OH)_2$ mixed with water give $[OH^-]$ from $(0.2 \\times 100) + (0.1 \\times 100) \\times 2$ millimoles over 500 ml, water's own dissociation being negligible beside the alkalis.",
+     "source": 2
     }
    ],
    "core": [
@@ -11342,6 +11846,14 @@
       "$V_f = \\frac{V_1d_1 + V_2d_2 + \\ldots}{d_f}$"
      ],
      "page": 35
+    },
+    {
+     "text": "Mixing bases counts hydroxide from every source: NaOH and $Ba(OH)_2$ mixed with water give $[OH^-]$ from $(0.2 \\times 100) + (0.1 \\times 100) \\times 2$ millimoles over 500 ml, water's own dissociation being negligible beside the alkalis.",
+     "marks": [
+      "hydroxide from every source",
+      "water's own dissociation being negligible"
+     ],
+     "page": 36
     }
    ],
    "callout": null,
@@ -11350,10 +11862,17 @@
      "pattern": "Several solutions are mixed and one ion's final concentration is asked",
      "move": "Sum (molarity × volume × ions per formula) over every source for that ion, then divide by the total volume",
      "page": 37
+    },
+    {
+     "pattern": "Acid and base solutions are mixed and final $[H^+]$ or $[OH^-]$ is asked",
+     "move": "That is a reaction, not simple mixing: neutralise by the ratio first, then divide the leftover millimoles by total volume",
+     "page": 43
     }
    ],
    "remember": [
-    "Water added in a mixing problem only dilutes — it adds volume but zero moles of every solute"
+    "Water added in a mixing problem only dilutes — it adds volume but zero moles of every solute",
+    "Mixing formulas here are for non-reacting combinations — acid plus base needs limiting-reagent treatment instead",
+    "Non-ideal mixing (volumes not adding) is used only when all densities including the final density are given"
    ],
    "subject": "Chemistry",
    "topic": "Mixing of Non-Reacting Solutions",
@@ -11936,6 +12455,10 @@
     {
      "text": "Worked: 43.5 g $MnO_2$ is 0.5 mole; $4HCl + MnO_2 \\rightarrow MnCl_2 + 2H_2O + Cl_2$ demands 4 moles HCl per mole $MnO_2$, so 2 moles $= 73$ g of HCl are needed. For 12.6 g $HNO_3$ (0.2 mole), the 3:2 ratio demands 0.3 mole $NO_2$, i.e. $0.3 \\times 22.4 = 6.72$ L at STP.",
      "source": 2
+    },
+    {
+     "text": "In a titration the ratio does the work: 35 ml of 0.1 M HCl is 3.5 millimoles, the 1:2 ratio gives 1.75 millimoles of $Ba(OH)_2$ in 25 ml, i.e. 0.07 M.",
+     "source": 3
     }
    ],
    "core": [
@@ -11970,6 +12493,14 @@
       "6.72$ L at STP"
      ],
      "page": 38
+    },
+    {
+     "text": "In a titration the ratio does the work: 35 ml of 0.1 M HCl is 3.5 millimoles, the 1:2 ratio gives 1.75 millimoles of $Ba(OH)_2$ in 25 ml, i.e. 0.07 M.",
+     "marks": [
+      "ratio does the work",
+      "0.07 M"
+     ],
+     "page": 39
     }
    ],
    "callout": null,
@@ -11978,10 +12509,17 @@
      "pattern": "Mass of one participant is given and mass or STP volume of another is asked",
      "move": "Mass → moles of the given, cross by the coefficient ratio, then moles → mass or × 22.4 L for the required gas",
      "page": 39
+    },
+    {
+     "pattern": "An unknown molarity is found from the volume of a known solution that reacts completely",
+     "move": "Millimoles of known $\\times$ coefficient ratio $=$ millimoles of unknown; divide by its volume in ml",
+     "page": 39
     }
    ],
    "remember": [
-    "Coefficients are mole ratios, not mass ratios — never cross a reaction in grams directly"
+    "Coefficients are mole ratios, not mass ratios — never cross a reaction in grams directly",
+    "Coefficients may be scaled or fractional ($\\frac{1}{2}H_2 \\rightarrow H$) — the ratio among them is what stays constant",
+    "Cross every reaction in moles: given amount to moles, coefficient ratio, then to the required amount"
    ],
    "subject": "Chemistry",
    "topic": "Stoichiometry and Mole Ratios",
@@ -12426,6 +12964,12 @@
      "file": "97 CHEMISTRY GENERAL TOPICS AND MOLE CONCEPT NOTES BEST1-min.pdf",
      "page": 42,
      "url": "/pdfpage/97%20CHEMISTRY%20GENERAL%20TOPICS%20AND%20MOLE%20CONCEPT%20NOTES%20BEST1-min.pdf/42.png"
+    },
+    {
+     "n": 4,
+     "file": "97 CHEMISTRY GENERAL TOPICS AND MOLE CONCEPT NOTES BEST1-min.pdf",
+     "page": 43,
+     "url": "/pdfpage/97%20CHEMISTRY%20GENERAL%20TOPICS%20AND%20MOLE%20CONCEPT%20NOTES%20BEST1-min.pdf/43.png"
     }
    ],
    "formulas": [
@@ -12457,6 +13001,10 @@
     {
      "text": "With 0.64 kg of each reactant in $CH_4 + 2O_2 \\rightarrow CO_2 + 2H_2O$, the moles are 40 of $CH_4$ but only 20 of $O_2$, so $O_2$ limits: it forms 20 moles (360 g) of water, consumes 10 moles of $CH_4$ and leaves 480 g of $CH_4$ unreacted.",
      "source": 2
+    },
+    {
+     "text": "Equal volumes of 0.1 M $H_2SO_4$ and 0.1 M KOH do not neutralise: KOH is limiting by the 1:2 ratio, half the acid remains, and final $[H^+] = 0.05$ M.",
+     "source": 4
     }
    ],
    "core": [
@@ -12493,6 +13041,14 @@
       "480 g of $CH_4$ unreacted"
      ],
      "page": 41
+    },
+    {
+     "text": "Equal volumes of 0.1 M $H_2SO_4$ and 0.1 M KOH do not neutralise: KOH is limiting by the 1:2 ratio, half the acid remains, and final $[H^+] = 0.05$ M.",
+     "marks": [
+      "do not neutralise",
+      "final $[H^+] = 0.05$ M"
+     ],
+     "page": 43
     }
    ],
    "callout": {
@@ -12512,11 +13068,18 @@
      "pattern": "Total moles or vapour density of the final gas mixture after a limiting-reagent reaction is asked",
      "move": "Finish the reaction from the L.R., add leftover excess gas moles to product moles, then use $M_{mix}$ and VD $= \\frac{M_{mix}}{2}$",
      "page": 42
+    },
+    {
+     "pattern": "Equal moles or equal volumes of two reactants are given and the limiting reagent is asked",
+     "move": "Compare initial moles divided by coefficient, not the amounts themselves — equal amounts can still leave one limiting",
+     "page": 43
     }
    ],
    "remember": [
     "The limiting reagent is not the one present in the smallest amount — it is the smallest moles ÷ coefficient",
-    "Leftover excess reagent stays in the final mixture and counts in totals like final moles and $M_{mix}$"
+    "Leftover excess reagent stays in the final mixture and counts in totals like final moles and $M_{mix}$",
+    "If initial moles $\\div$ coefficient is equal for all reactants, there is no limiting reagent — all finish simultaneously",
+    "Leftover excess reagent stays in the final mixture and counts in final moles, $M_{mix}$ and solution nature"
    ],
    "subject": "Chemistry",
    "topic": "Limiting Reagent",
@@ -12982,6 +13545,10 @@
     {
      "text": "Yield can be tiny: 21 g Li (3 moles) with excess $N_2$ theoretically gives 1 mole (35 g) of $Li_3N$ by $6Li + N_2 \\rightarrow 2Li_3N$, but only 0.35 g formed — a yield of $\\frac{0.35}{35} \\times 100 = 1\\%$.",
      "source": 2
+    },
+    {
+     "text": "Theoretical amount is a stoichiometry result first: 100 g cyclohexanol is 1 mole and promises 1 mole of cyclohexene before the 75% yield is applied.",
+     "source": 2
     }
    ],
    "core": [
@@ -13008,6 +13575,14 @@
       "= 1\\%$"
      ],
      "page": 44
+    },
+    {
+     "text": "Theoretical amount is a stoichiometry result first: 100 g cyclohexanol is 1 mole and promises 1 mole of cyclohexene before the 75% yield is applied.",
+     "marks": [
+      "stoichiometry result first",
+      "before the 75% yield is applied"
+     ],
+     "page": 44
     }
    ],
    "callout": {
@@ -13022,10 +13597,17 @@
      "pattern": "A yield percentage and a starting amount are given, and the actual product mass is asked (or the reverse)",
      "move": "Compute the theoretical amount from stoichiometry first, then scale by yield/100 — never apply the percentage before the ratio step",
      "page": 44
+    },
+    {
+     "pattern": "Observed product mass and reactant amounts are given and % yield is asked",
+     "move": "Find the limiting reagent, compute theoretical product from it, then observed over theoretical times 100",
+     "page": 44
     }
    ],
    "remember": [
-    "Theoretical amount always comes from the limiting reagent when more than one reactant is given"
+    "Theoretical amount always comes from the limiting reagent when more than one reactant is given",
+    "Apply the yield percentage after the mole-ratio step, never to the starting mass directly",
+    "Observed and theoretical amounts must be in the same unit — both moles or both grams — before dividing"
    ],
    "subject": "Chemistry",
    "topic": "Percentage Yield",
@@ -13482,6 +14064,10 @@
     {
      "text": "When both components react, use two equations: for an Al–Mg alloy of 39 g evolving 44.8 L $H_2$ at STP, mass gives $27x + 24y = 39$ and hydrogen gives $\\frac{3x}{2} + y = 2$; solving gives $y = 0.5$ mole Mg and 1 mole Al — 66.67% Al by moles.",
      "source": 2
+    },
+    {
+     "text": "Composition can be asked by moles, not mass: the Al–Mg alloy is 66.67% Al by moles (1 mole Al against 0.5 mole Mg), a different number from its mass percent.",
+     "source": 2
     }
    ],
    "core": [
@@ -13500,6 +14086,14 @@
       "66.67% Al by moles"
      ],
      "page": 45
+    },
+    {
+     "text": "Composition can be asked by moles, not mass: the Al–Mg alloy is 66.67% Al by moles (1 mole Al against 0.5 mole Mg), a different number from its mass percent.",
+     "marks": [
+      "by moles, not mass",
+      "66.67% Al by moles"
+     ],
+     "page": 45
     }
    ],
    "callout": null,
@@ -13508,10 +14102,17 @@
      "pattern": "A two-component mixture is given with total mass and one reaction measurement (reagent used or gas evolved)",
      "move": "Let the moles be x and y; write the mass equation and the reaction-measurement equation, then solve the pair",
      "page": 45
+    },
+    {
+     "pattern": "A mixture has one inert component and one reacting component",
+     "move": "The reagent measurement fixes the reacting component alone; the inert part is total mass minus that component",
+     "page": 44
     }
    ],
    "remember": [
-    "Identify which components actually react with the given reagent — an inert component appears only in the mass equation"
+    "Identify which components actually react with the given reagent — an inert component appears only in the mass equation",
+    "Two unknowns need two equations: one from total mass, one from the reaction measurement",
+    "Gas evolved at STP converts by 22.4 L per mole before it enters the second equation"
    ],
    "subject": "Chemistry",
    "topic": "Problems Involving Mixtures",
@@ -13982,6 +14583,10 @@
     {
      "text": "POAC chains through intermediates untouched: phosphorus in $NaH_2PO_4$ ends in weighed $Mg_2P_2O_7$, and $\\frac{w}{120} \\times 1 = \\frac{3.33}{222} \\times 2$ gives the original $NaH_2PO_4$ as 3.6 g — the middle precipitate steps never need writing.",
      "source": 3
+    },
+    {
+     "text": "The multiplier beside each mole count is the atoms of the conserved element per formula: carbon in $K_2Zn_3[Fe(CN)_6]_2$ carries a factor of 12, not 1.",
+     "source": 2
     }
    ],
    "core": [
@@ -14016,6 +14621,14 @@
       "3.6 g"
      ],
      "page": 48
+    },
+    {
+     "text": "The multiplier beside each mole count is the atoms of the conserved element per formula: carbon in $K_2Zn_3[Fe(CN)_6]_2$ carries a factor of 12, not 1.",
+     "marks": [
+      "atoms of the conserved element per formula",
+      "factor of 12, not 1"
+     ],
+     "page": 47
     }
    ],
    "callout": {
@@ -14030,10 +14643,17 @@
      "pattern": "A sample is converted through several steps and only an end product is weighed (CaCl2 → CaCO3 → CaO)",
      "move": "Choose the element present in both the starting material and the final weighed product, equate its atom-moles, and read off the starting mass",
      "page": 48
+    },
+    {
+     "pattern": "Only the final weighed product of a multi-step conversion is given",
+     "move": "Skip every intermediate: equate atom-moles of the element shared by the starting material and the weighed product",
+     "page": 48
     }
    ],
    "remember": [
-    "POAC needs an element that appears in exactly one given and one required substance — that uniqueness is what makes the equation solvable"
+    "POAC needs an element that appears in exactly one given and one required substance — that uniqueness is what makes the equation solvable",
+    "POAC needs no balanced equation and no intermediate steps — one conserved element connects given to required",
+    "Forget the atoms-per-formula multiplier and the answer is wrong by exactly that factor"
    ],
    "subject": "Chemistry",
    "topic": "Principle of Atom Conservation (POAC)",
@@ -14529,6 +15149,10 @@
     {
      "text": "POAC even finds a molar mass: 6 g of the silver salt of a tribasic acid giving 4.32 g Ag on heating gives, by POAC on Ag, the acid's molar mass as 129 g/mol.",
      "source": 3
+    },
+    {
+     "text": "In Kjeldahl estimation the acid traps ammonia by $2NH_3 + H_2SO_4 \\rightarrow (NH_4)_2SO_4$, so 10 millimoles of acid mean 20 millimoles of $NH_3$ and hence of nitrogen.",
+     "source": 5
     }
    ],
    "core": [
@@ -14579,6 +15203,14 @@
       "129 g/mol"
      ],
      "page": 51
+    },
+    {
+     "text": "In Kjeldahl estimation the acid traps ammonia by $2NH_3 + H_2SO_4 \\rightarrow (NH_4)_2SO_4$, so 10 millimoles of acid mean 20 millimoles of $NH_3$ and hence of nitrogen.",
+     "marks": [
+      "10 millimoles of acid mean 20 millimoles",
+      "hence of nitrogen"
+     ],
+     "page": 53
     }
    ],
    "callout": null,
@@ -14587,10 +15219,17 @@
      "pattern": "An organic compound is burned or converted and a single product (CO2, H2O, BaSO4, AgBr) is weighed",
      "move": "Apply POAC on the element shared by the compound and the weighed product; its mass in the product is its mass in the compound",
      "page": 52
+    },
+    {
+     "pattern": "A tribasic acid's silver salt is heated and the silver obtained is weighed",
+     "move": "POAC on Ag with 3 Ag per salt formula gives the salt's molar mass, then subtract 3 H to reach the acid's molar mass",
+     "page": 51
     }
    ],
    "remember": [
-    "Every classical estimation — C/H by combustion, S as $BaSO_4$, halogen as AgX, N by Kjeldahl — is one POAC equation in disguise"
+    "Every classical estimation — C/H by combustion, S as $BaSO_4$, halogen as AgX, N by Kjeldahl — is one POAC equation in disguise",
+    "Combustion analysis reads carbon from $CO_2$ and hydrogen from $H_2O$ only — oxygen in the compound is not read off the $CO_2$",
+    "Carius halogen comes from the AgX weighed: bromine mass is $\\frac{141}{188} \\times 80$ mg, not the full 141 mg"
    ],
    "subject": "Chemistry",
    "topic": "POAC in Element Estimation",
@@ -15062,6 +15701,10 @@
     {
      "text": "Step yields multiply through the chain: starting from 3 moles $NH_3$, 90% conversion gives 2.7 moles NO, 80% gives 2.16 moles $NO_2$, and 85% with the 3:2 ratio gives $\\frac{2}{3} \\times 2.16 \\times 0.85 = 1.22$ moles of $HNO_3$ (about 77 g).",
      "source": 3
+    },
+    {
+     "text": "A chain can be collapsed into one net equation: $A \\rightarrow 2B + 3C$ with $B \\rightarrow 2C + D$ nets $A \\rightarrow 7C + 2D$, counting C from both steps.",
+     "source": 1
     }
    ],
    "core": [
@@ -15088,6 +15731,14 @@
       "1.22$ moles of $HNO_3$"
      ],
      "page": 56
+    },
+    {
+     "text": "A chain can be collapsed into one net equation: $A \\rightarrow 2B + 3C$ with $B \\rightarrow 2C + D$ nets $A \\rightarrow 7C + 2D$, counting C from both steps.",
+     "marks": [
+      "collapsed into one net equation",
+      "counting C from both steps"
+     ],
+     "page": 54
     }
    ],
    "callout": {
@@ -15102,10 +15753,17 @@
      "pattern": "A multi-step preparation gives the final product amount and asks for starting material (or a by-product total)",
      "move": "Track one unknown x of starting moles through each step's ratio to the final product, equate, then answer every part from that x",
      "page": 55
+    },
+    {
+     "pattern": "Each step of a chain carries its own percentage yield",
+     "move": "Multiply the yields through the chain with each step's mole ratio — yields compound, they do not add",
+     "page": 56
     }
    ],
    "remember": [
-    "By-products form at every step — a 'total KCl produced' question sums all three steps, not just the last"
+    "By-products form at every step — a 'total KCl produced' question sums all three steps, not just the last",
+    "Step yields multiply: 90%, then 80%, then 85% leaves far less than any single step suggests",
+    "Track one unknown $x$ of starting moles through every ratio; every part of the question then answers from that $x$"
    ],
    "subject": "Chemistry",
    "topic": "Sequential Reactions",
@@ -15536,11 +16194,17 @@
     {
      "n": 1,
      "file": "97 CHEMISTRY GENERAL TOPICS AND MOLE CONCEPT NOTES BEST1-min.pdf",
+     "page": 50,
+     "url": "/pdfpage/97%20CHEMISTRY%20GENERAL%20TOPICS%20AND%20MOLE%20CONCEPT%20NOTES%20BEST1-min.pdf/50.png"
+    },
+    {
+     "n": 2,
+     "file": "97 CHEMISTRY GENERAL TOPICS AND MOLE CONCEPT NOTES BEST1-min.pdf",
      "page": 57,
      "url": "/pdfpage/97%20CHEMISTRY%20GENERAL%20TOPICS%20AND%20MOLE%20CONCEPT%20NOTES%20BEST1-min.pdf/57.png"
     },
     {
-     "n": 2,
+     "n": 3,
      "file": "97 CHEMISTRY GENERAL TOPICS AND MOLE CONCEPT NOTES BEST1-min.pdf",
      "page": 58,
      "url": "/pdfpage/97%20CHEMISTRY%20GENERAL%20TOPICS%20AND%20MOLE%20CONCEPT%20NOTES%20BEST1-min.pdf/58.png"
@@ -15550,22 +16214,26 @@
     {
      "tex": "2C + O_2 \\rightarrow 2CO, \\qquad C + O_2 \\rightarrow CO_2",
      "label": "The two parallel paths of carbon combustion",
-     "source": 2
+     "source": 3
     }
    ],
    "symbols": [],
    "concepts": [
     {
      "text": "Parallel reactions are reactions in which a substance reacts or decomposes in more than one way at the same time — one reactant branching to $P_1$, $P_2$ and $P_3$.",
-     "source": 1
+     "source": 2
     },
     {
      "text": "Standard examples: $N_2 + H_2$ can give $NH_3$, $N_2H_2$ or $N_2H_4$, and $C + O_2$ can give $CO$ or $CO_2$ — the same pair of reactants, competing products.",
-     "source": 1
+     "source": 2
     },
     {
      "text": "With 24 g carbon (2 moles, the limiting reagent) and 96 g $O_2$ (3 moles), carbon first burns by $2C + O_2 \\rightarrow 2CO$ consuming 1 mole $O_2$; the 2 moles of CO then burn on by $2CO + O_2 \\rightarrow 2CO_2$ using 1 more mole, leaving a final mixture of 2 moles $CO_2$ and 1 mole $O_2$.",
-     "source": 2
+     "source": 3
+    },
+    {
+     "text": "When both paths run together, POAC on carbon and on oxygen gives two equations for the $CO$–$CO_2$ split, fixing the mass ratio $\\frac{w_{CO}}{w_{CO_2}} = \\frac{21}{11}$.",
+     "source": 1
     }
    ],
    "core": [
@@ -15592,6 +16260,14 @@
       "final mixture of 2 moles $CO_2$ and 1 mole $O_2$"
      ],
      "page": 58
+    },
+    {
+     "text": "When both paths run together, POAC on carbon and on oxygen gives two equations for the $CO$–$CO_2$ split, fixing the mass ratio $\\frac{w_{CO}}{w_{CO_2}} = \\frac{21}{11}$.",
+     "marks": [
+      "two equations for the $CO$–$CO_2$ split",
+      "mass ratio"
+     ],
+     "page": 50
     }
    ],
    "callout": {
@@ -15606,10 +16282,17 @@
      "pattern": "A reactant can follow two paths and the final mixture composition is asked",
      "move": "Decide which reagent limits overall, run the paths in the order the conditions force, and account for any product that reacts further",
      "page": 58
+    },
+    {
+     "pattern": "Carbon burns partly to CO and partly to $CO_2$ with both amounts unknown",
+     "move": "Let the two product moles be x and y; POAC on C and POAC on O give the pair of equations",
+     "page": 50
     }
    ],
    "remember": [
-    "A parallel-reaction product may itself react on (CO → CO2) — check for a follow-up step before closing the account"
+    "A parallel-reaction product may itself react on (CO → CO2) — check for a follow-up step before closing the account",
+    "Parallel paths compete for the same reactant — the split is set by what runs out and what each path consumes",
+    "Check whether a parallel product reacts further (CO burning on to $CO_2$) before closing the final mixture"
    ],
    "subject": "Chemistry",
    "topic": "Parallel Reactions",
@@ -16090,6 +16773,10 @@
     {
      "text": "Directly from gas volume: 500 ml of solution producing 2 moles of $H_2O$ on decomposition means 1 mole of $O_2$ $= 22.7$ L, so volume strength $= \\frac{22.7}{0.5} = 45.4$.",
      "source": 3
+    },
+    {
+     "text": "Volume strength is a special concentration term used only for $H_2O_2$ solution, and it is a unitless quantity.",
+     "source": 1
     }
    ],
    "core": [
@@ -16123,6 +16810,14 @@
       "= 45.4$"
      ],
      "page": 61
+    },
+    {
+     "text": "Volume strength is a special concentration term used only for $H_2O_2$ solution, and it is a unitless quantity.",
+     "marks": [
+      "only for $H_2O_2$ solution",
+      "unitless quantity"
+     ],
+     "page": 59
     }
    ],
    "callout": {
@@ -16137,10 +16832,17 @@
      "pattern": "A peroxide solution is described by volume strength, molarity or % strength and one must be converted to another",
      "move": "Pass through molarity: VS ÷ 11.35 (or 11.2, old) gives molarity; molarity × 34 g gives grams per litre for % w/v",
      "page": 60
+    },
+    {
+     "pattern": "Decomposition of a stated volume of peroxide solution gives moles of water or oxygen",
+     "move": "$H_2O_2 \\rightarrow H_2O + \\frac{1}{2}O_2$: moles of $O_2$ are half the moles of $H_2O_2$, then $\\times 22.7$ L at STP over solution volume",
+     "page": 61
     }
    ],
    "remember": [
-    "Match the factor to the convention: 11.35 pairs with 22.7 L (1 bar), 11.2 pairs with 22.4 L (1 atm)"
+    "Match the factor to the convention: 11.35 pairs with 22.7 L (1 bar), 11.2 pairs with 22.4 L (1 atm)",
+    "Each mole of $H_2O_2$ releases only half a mole of $O_2$ — that half is where 11.35 (not 22.7) comes from",
+    "'11.2 volume' solution is 1 M by the old convention and 3.4% w/v — volume strength is not a percentage"
    ],
    "subject": "Chemistry",
    "topic": "Volume Strength of Hydrogen Peroxide",
@@ -16741,6 +17443,10 @@
     {
      "text": "With both $CO_2$ volume and $O_2$ consumed, the full formula follows: 5 ml of hydrocarbon giving 15 ml $CO_2$ needs $5x = 15$ so $x = 3$, and 20 ml $O_2$ used gives $5(x + \\frac{y}{4}) = 20$ so $y = 4$ — the hydrocarbon is $C_3H_4$.",
      "source": 4
+    },
+    {
+     "text": "Monitoring is done in gas volumes because at constant temperature and pressure $V \\propto n$, so the stoichiometric ratio gives the volume ratio for gases directly.",
+     "source": 1
     }
    ],
    "core": [
@@ -16793,6 +17499,14 @@
       "the hydrocarbon is $C_3H_4$"
      ],
      "page": 64
+    },
+    {
+     "text": "Monitoring is done in gas volumes because at constant temperature and pressure $V \\propto n$, so the stoichiometric ratio gives the volume ratio for gases directly.",
+     "marks": [
+      "$V \\propto n$",
+      "volume ratio for gases directly"
+     ],
+     "page": 61
     }
    ],
    "callout": {
@@ -16807,11 +17521,18 @@
      "pattern": "A gaseous hydrocarbon is burned in measured oxygen and CO2 volume / contraction / O2 used are given",
      "move": "Write volumes in place of moles in $C_xH_y + (x + \\frac{y}{4})O_2 \\rightarrow xCO_2 + \\frac{y}{2}H_2O$, set up one equation per measurement, solve for x and y",
      "page": 64
+    },
+    {
+     "pattern": "A gas mixture is passed through an absorbent and the volume drop is measured",
+     "move": "The drop is the absorbed gas: KOH/NaOH for $CO_2$ and HCl, alkaline pyrogallol for $O_2$, turpentine oil for $O_3$, anhydrous $CaCl_2$ for $H_2O(g)$, water for $NH_3$ and HCl",
+     "page": 62
     }
    ],
    "remember": [
     "Water formed in combustion counts as zero volume (liquid) unless the conditions keep it gaseous",
-    "Leftover oxygen and inert nitrogen stay in $V_2$ — contraction is not just about the products formed"
+    "Leftover oxygen and inert nitrogen stay in $V_2$ — contraction is not just about the products formed",
+    "Default conditions unless stated: room temperature and pressure, air as 20% $O_2$ + 80% $N_2$, $N_2$ non-reactive",
+    "In combustion $V_1$ includes the required $O_2$ volume, and leftover $O_2$ and $N_2$ stay in $V_2$"
    ],
    "subject": "Chemistry",
    "topic": "Eudiometry",

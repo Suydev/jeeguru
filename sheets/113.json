@@ -301,7 +301,9 @@
    "Catalysts are more effective in finely powdered form because powdering gives more surface area.",
    "Lower the gold number, higher the protective power of a protective colloid; gelatin, with gold number 0.005–0.01, protects best.",
    "Colloidal solution of gold is called purple of Cassius.",
-   "More easily liquefiable gases (higher critical temperature, like NH3) are adsorbed most strongly by charcoal."
+   "More easily liquefiable gases (higher critical temperature, like NH3) are adsorbed most strongly by charcoal.",
+   "Adsorption always has $\\Delta H < 0$ and $\\Delta S < 0$, so low temperature favours it",
+   "Coagulation needs the opposite-sign ion, and higher valency wins: compare anions for a positive sol, cations for a negative one"
   ],
   "subject": "Chemistry",
   "topic": "Action at surfaces: gases and solutes collect on solid surfaces by adsorption, and particles of colloidal size dispersed in a medium behave unlike both true solutions and suspensions.",
@@ -314,10 +316,10 @@
     "name": "Adsorption: adsorbate, adsorbent and why surfaces attract",
     "title": "A surface particle feels an unbalanced pull, and that pull is what drags adsorbate onto the surface.",
     "counts": {
-     "core": 4,
+     "core": 6,
      "formulas": 0,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 52
    },
@@ -325,10 +327,10 @@
     "name": "Desorption, adsorption equilibrium, and adsorption vs absorption vs sorption",
     "title": "Adsorption and desorption race each other until their rates match — and neither is the same as soaking into the bulk.",
     "counts": {
-     "core": 4,
+     "core": 5,
      "formulas": 1,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 52
    },
@@ -336,10 +338,10 @@
     "name": "Thermodynamics of adsorption: ΔH, ΔS and ΔG",
     "title": "Adsorption releases heat but imprisons the gas — so only low temperature keeps ΔG negative.",
     "counts": {
-     "core": 4,
+     "core": 5,
      "formulas": 1,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 52
    },
@@ -347,10 +349,10 @@
     "name": "Physisorption vs chemisorption",
     "title": "Weak forces, many layers, easily reversed — or strong bonds, one layer, and no way back.",
     "counts": {
-     "core": 4,
+     "core": 5,
      "formulas": 0,
-     "patterns": 2,
-     "remember": 1
+     "patterns": 3,
+     "remember": 3
     },
     "pyqCount": 52
    },
@@ -358,10 +360,10 @@
     "name": "Extent of adsorption x/m: nature of adsorbate and adsorbent",
     "title": "Easily liquefiable gases stick best — and each gas wants its own kind of surface.",
     "counts": {
-     "core": 4,
+     "core": 5,
      "formulas": 1,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 52
    },
@@ -369,10 +371,10 @@
     "name": "Surface area and temperature: adsorption isobars",
     "title": "More surface, more adsorption; more heat, less — except chemisorption must first climb its activation barrier.",
     "counts": {
-     "core": 3,
+     "core": 4,
      "formulas": 0,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 52
    },
@@ -380,10 +382,10 @@
     "name": "Pressure and the shape of the adsorption isotherm",
     "title": "First proportional to pressure, then to a fractional power, then flat — the surface fills up in three acts.",
     "counts": {
-     "core": 3,
+     "core": 4,
      "formulas": 0,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 52
    },
@@ -391,10 +393,10 @@
     "name": "Freundlich adsorption isotherm",
     "title": "One empirical power law, x/m = kP^(1/n), fits the middle of the isotherm — and its log plot is a straight line.",
     "counts": {
-     "core": 2,
+     "core": 3,
      "formulas": 2,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 52
    },
@@ -402,10 +404,10 @@
     "name": "Langmuir adsorption isotherm",
     "title": "Langmuir fixes Freundlich's failure at high pressure: the monolayer fills and x/m levels off at a/b.",
     "counts": {
-     "core": 4,
+     "core": 5,
      "formulas": 2,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 52
    },
@@ -413,10 +415,10 @@
     "name": "Adsorption from solution",
     "title": "Charcoal pulls solutes out of solution too — Freundlich's law works again, with concentration in place of pressure.",
     "counts": {
-     "core": 4,
+     "core": 5,
      "formulas": 2,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 52
    },
@@ -424,10 +426,10 @@
     "name": "Applications of adsorption",
     "title": "One surface trick, many jobs: vacuum, gas masks, dry air, clean solutions, separated gases and sharp end-points.",
     "counts": {
-     "core": 5,
+     "core": 6,
      "formulas": 0,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 52
    },
@@ -435,10 +437,10 @@
     "name": "Heterogeneous catalysis as an application of adsorption",
     "title": "Reactants adsorb on the solid catalyst's surface, and the reaction speeds up right there.",
     "counts": {
-     "core": 3,
+     "core": 4,
      "formulas": 0,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 5
    },
@@ -446,10 +448,10 @@
     "name": "Colloids: dispersed phase, dispersion medium and the size ladder",
     "title": "Between true solution and suspension sits the colloid: too big to dissolve, too small to settle.",
     "counts": {
-     "core": 4,
+     "core": 5,
      "formulas": 0,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 70
    },
@@ -457,10 +459,10 @@
     "name": "Classification of colloids by physical state of DP and DM",
     "title": "Eight combinations of solid, liquid and gas name every colloid — solid sol, sol, aerosol, gel, emulsion, foam.",
     "counts": {
-     "core": 5,
+     "core": 6,
      "formulas": 0,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 70
    },
@@ -468,10 +470,10 @@
     "name": "Lyophilic vs lyophobic colloids",
     "title": "Solvent-loving sols make themselves and forgive; solvent-hating sols need special methods and never come back.",
     "counts": {
-     "core": 4,
+     "core": 5,
      "formulas": 0,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 70
    },
@@ -479,10 +481,10 @@
     "name": "Classification by charge, and by type of dispersed particle",
     "title": "Every sol particle carries one sign of charge — and a particle may be one big molecule or a crowd of small ones.",
     "counts": {
-     "core": 5,
+     "core": 6,
      "formulas": 0,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 70
    },
@@ -490,10 +492,10 @@
     "name": "Associated colloids: micelles, CMC and Kraft temperature",
     "title": "Soap ions drift alone when dilute, then suddenly cluster into micelles — above the CMC and above the Kraft temperature.",
     "counts": {
-     "core": 5,
+     "core": 6,
      "formulas": 1,
-     "patterns": 2,
-     "remember": 1
+     "patterns": 3,
+     "remember": 4
     },
     "pyqCount": 70
    },
@@ -501,10 +503,10 @@
     "name": "Preparation of colloids: dispersion methods",
     "title": "Break the big down: grind it, vaporise it in an arc, or shake it apart with ultrasound.",
     "counts": {
-     "core": 4,
+     "core": 5,
      "formulas": 0,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 70
    },
@@ -512,10 +514,10 @@
     "name": "Peptization",
     "title": "A fresh precipitate plus a pinch of the right electrolyte shakes back into a sol.",
     "counts": {
-     "core": 3,
+     "core": 4,
      "formulas": 0,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 70
    },
@@ -523,10 +525,10 @@
     "name": "Purification of colloids: dialysis and electro-dialysis",
     "title": "A membrane lets the small impurities walk out and keeps the colloidal particles in.",
     "counts": {
-     "core": 4,
+     "core": 5,
      "formulas": 0,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 70
    },
@@ -534,10 +536,10 @@
     "name": "Purification of colloids: ultrafiltration and ultra-centrifugation",
     "title": "Shrink the filter's pores with collodion, or spin the particles down — two more ways to clean a sol.",
     "counts": {
-     "core": 4,
+     "core": 5,
      "formulas": 0,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 70
    },
@@ -545,10 +547,10 @@
     "name": "Properties of colloidal solutions: Tyndall effect and Brownian movement",
     "title": "Colloidal particles are big enough to scatter light and to be knocked about by the medium's molecules.",
     "counts": {
-     "core": 5,
+     "core": 6,
      "formulas": 0,
-     "patterns": 2,
-     "remember": 1
+     "patterns": 3,
+     "remember": 4
     },
     "pyqCount": 70
    },
@@ -556,10 +558,10 @@
     "name": "Charge and stability of sols",
     "title": "Adsorbed common ions dress each particle in one sign of charge, and like charges keep the sol apart and alive.",
     "counts": {
-     "core": 3,
+     "core": 4,
      "formulas": 0,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 70
    },
@@ -567,10 +569,10 @@
     "name": "Coagulation and the Hardy-Schulze rule",
     "title": "Add an electrolyte and the sol falls — and the ion with the opposite charge and highest valency does it with the least material.",
     "counts": {
-     "core": 6,
+     "core": 7,
      "formulas": 0,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 4
     },
     "pyqCount": 70
    },
@@ -578,10 +580,10 @@
     "name": "Protective colloids and gold number",
     "title": "A lyophilic colloid wrapped around a lyophobic one shields it — and the gold number measures how little shield is enough.",
     "counts": {
-     "core": 3,
+     "core": 4,
      "formulas": 0,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 70
    }
@@ -625,6 +627,14 @@
     {
      "text": "Since adsorption involves attraction, it is an exothermic process, and because it is exothermic, on increase of temperature the extent of adsorption decreases.",
      "source": 2
+    },
+    {
+     "text": "Gases diffuse rapidly, so a gas–gas interface is not possible; interfaces are written solid-gas or solid/gas, separating bulk phases whose particle size also matters.",
+     "source": 1
+    },
+    {
+     "text": "Hydrogen gas accumulating on a platinum electrode is the standard picture: $H_2$ is the adsorbate, the Pt surface the adsorbent.",
+     "source": 1
     }
    ],
    "core": [
@@ -660,6 +670,22 @@
       "extent of adsorption decreases"
      ],
      "page": 4
+    },
+    {
+     "text": "Gases diffuse rapidly, so a gas–gas interface is not possible; interfaces are written solid-gas or solid/gas, separating bulk phases whose particle size also matters.",
+     "marks": [
+      "gas–gas interface is not possible",
+      "solid-gas or solid/gas"
+     ],
+     "page": 3
+    },
+    {
+     "text": "Hydrogen gas accumulating on a platinum electrode is the standard picture: $H_2$ is the adsorbate, the Pt surface the adsorbent.",
+     "marks": [
+      "Hydrogen gas accumulating on a platinum electrode",
+      "$H_2$ is the adsorbate"
+     ],
+     "page": 3
     }
    ],
    "callout": null,
@@ -668,10 +694,17 @@
      "pattern": "A gas accumulating on a metal electrode or solid is described; name the phenomenon and the two parties",
      "move": "Accumulation only at a surface is adsorption; the accumulated substance is the adsorbate, the surface provider the adsorbent",
      "page": 3
+    },
+    {
+     "pattern": "Corrosion, dissolution or crystallisation is named and its branch of chemistry is asked",
+     "move": "Processes at surfaces or interfaces belong to surface chemistry",
+     "page": 3
     }
    ],
    "remember": [
-    "Adsorption is a surface-only phenomenon — if the substance goes through the whole bulk, it is not adsorption."
+    "Adsorption is a surface-only phenomenon — if the substance goes through the whole bulk, it is not adsorption.",
+    "Adsorbate is mostly a gas and adsorbent a solid or liquid — do not swap the two names",
+    "The surface particle's unbalanced pull is the cause; a bulk particle's net force is zero"
    ],
    "subject": "Chemistry",
    "topic": "Adsorption: adsorbate, adsorbent and why surfaces attract",
@@ -1046,6 +1079,10 @@
     {
      "text": "Sorption is the process that involves both adsorption and absorption together.",
      "source": 2
+    },
+    {
+     "text": "At equilibrium the two rates match: adsorption slows as the surface fills while desorption speeds up as more adsorbate sits on the surface.",
+     "source": 1
     }
    ],
    "core": [
@@ -1079,6 +1116,14 @@
       "both adsorption and absorption"
      ],
      "page": 5
+    },
+    {
+     "text": "At equilibrium the two rates match: adsorption slows as the surface fills while desorption speeds up as more adsorbate sits on the surface.",
+     "marks": [
+      "adsorption slows as the surface fills",
+      "desorption speeds up"
+     ],
+     "page": 4
     }
    ],
    "callout": null,
@@ -1087,10 +1132,17 @@
      "pattern": "Gas masks containing activated charcoal remove poisonous gases — adsorption, absorption or sorption?",
      "move": "The charcoal holds the gases on its surface only, so the principle is adsorption",
      "page": 22
+    },
+    {
+     "pattern": "Water vapour with silica gel versus water vapour with $CaCl_2$ must be classified",
+     "move": "On silica gel it is adsorption (surface); into $CaCl_2$ it is absorption (bulk); both together would be sorption",
+     "page": 4
     }
    ],
    "remember": [
-    "Physical adsorption turns into desorption on increase of temperature, because high temperature weakens the bond between adsorbate and adsorbent."
+    "Physical adsorption turns into desorption on increase of temperature, because high temperature weakens the bond between adsorbate and adsorbent.",
+    "Rate test separates them: adsorption rate decreases with time, absorption proceeds at constant rate",
+    "Sorption means both together — it is not a synonym for adsorption"
    ],
    "subject": "Chemistry",
    "topic": "Desorption, adsorption equilibrium, and adsorption vs absorption vs sorption",
@@ -1459,6 +1511,10 @@
     {
      "text": "Physical adsorption is therefore accompanied by a decrease in the entropy of the system and a decrease in enthalpy, with the value of $T\\Delta S$ negative.",
      "source": 2
+    },
+    {
+     "text": "The sign pattern is fixed: $\\Delta H_{ads} < 0$ and $\\Delta S_{ads} < 0$, so $T\\Delta S$ is negative and $-T\\Delta S$ in $\\Delta G$ is positive.",
+     "source": 1
     }
    ],
    "core": [
@@ -1492,6 +1548,14 @@
       "decrease in enthalpy"
      ],
      "page": 23
+    },
+    {
+     "text": "The sign pattern is fixed: $\\Delta H_{ads} < 0$ and $\\Delta S_{ads} < 0$, so $T\\Delta S$ is negative and $-T\\Delta S$ in $\\Delta G$ is positive.",
+     "marks": [
+      "sign pattern is fixed",
+      "$-T\\Delta S$ in $\\Delta G$ is positive"
+     ],
+     "page": 5
     }
    ],
    "callout": null,
@@ -1500,10 +1564,17 @@
      "pattern": "Statements about the signs of ΔH, ΔS and TΔS in physical adsorption must be judged together",
      "move": "Adsorption always gives ΔH < 0 and ΔS < 0, so all such statements hold at once",
      "page": 23
+    },
+    {
+     "pattern": "Adsorption is claimed to be favoured by raising the temperature",
+     "move": "With $\\Delta S$ negative, raising T makes $-T\\Delta S$ more positive and $\\Delta G$ less negative — low temperature favours adsorption",
+     "page": 5
     }
    ],
    "remember": [
-    "Adsorption is always exothermic — there is no endothermic adsorption in these notes."
+    "Adsorption is always exothermic — there is no endothermic adsorption in these notes.",
+    "Entropy falls because gas movement becomes restricted on the surface",
+    "Only low temperature keeps $\\Delta G$ negative against the positive $-T\\Delta S$ term"
    ],
    "subject": "Chemistry",
    "topic": "Thermodynamics of adsorption: ΔH, ΔS and ΔG",
@@ -1850,11 +1921,17 @@
     {
      "n": 3,
      "file": "113 CHEMISTRY SURFACE CHEMISTRY NOTES BEST1-min.pdf",
+     "page": 12,
+     "url": "/pdfpage/113%20CHEMISTRY%20SURFACE%20CHEMISTRY%20NOTES%20BEST1-min.pdf/12.png"
+    },
+    {
+     "n": 4,
+     "file": "113 CHEMISTRY SURFACE CHEMISTRY NOTES BEST1-min.pdf",
      "page": 13,
      "url": "/pdfpage/113%20CHEMISTRY%20SURFACE%20CHEMISTRY%20NOTES%20BEST1-min.pdf/13.png"
     },
     {
-     "n": 4,
+     "n": 5,
      "file": "113 CHEMISTRY SURFACE CHEMISTRY NOTES BEST1-min.pdf",
      "page": 22,
      "url": "/pdfpage/113%20CHEMISTRY%20SURFACE%20CHEMISTRY%20NOTES%20BEST1-min.pdf/22.png"
@@ -1878,6 +1955,10 @@
     {
      "text": "Because of its high activation energy chemisorption is very slow, but chemisorption is more exothermic than physisorption.",
      "source": 2
+    },
+    {
+     "text": "A potential-energy curve with $|\\Delta H_{ads}|$ around 150 kJ mol$^{-1}$ belongs to chemisorption, far above the 20–40 kJ physisorption range.",
+     "source": 3
     }
    ],
    "core": [
@@ -1916,6 +1997,14 @@
       "more exothermic than physisorption"
      ],
      "page": 6
+    },
+    {
+     "text": "A potential-energy curve with $|\\Delta H_{ads}|$ around 150 kJ mol$^{-1}$ belongs to chemisorption, far above the 20–40 kJ physisorption range.",
+     "marks": [
+      "150 kJ mol$^{-1}$ belongs to chemisorption",
+      "20–40 kJ physisorption range"
+     ],
+     "page": 12
     }
    ],
    "callout": null,
@@ -1929,10 +2018,17 @@
      "pattern": "Oxygen is adsorbed on a metal surface with electron transfer from metal to O2 — physical or chemical?",
      "move": "Electron transfer means chemical adsorption: heat is released, the extra electron enters the antibonding π* orbital of O2, its bond order falls and its bond length increases",
      "page": 13
+    },
+    {
+     "pattern": "Statements mix up temperature effects: physisorption rising with T, chemisorption falling",
+     "move": "Reject it: physisorption falls as T rises; chemisorption first rises over its activation barrier, and physisorption may convert into chemisorption at high temperature",
+     "page": 6
     }
    ],
    "remember": [
-    "Physisorption: 20–40 kJ, multilayer, reversible, non-specific. Chemisorption: 80–240 kJ, monolayer, irreversible, highly specific."
+    "Physisorption: 20–40 kJ, multilayer, reversible, non-specific. Chemisorption: 80–240 kJ, monolayer, irreversible, highly specific.",
+    "Chemisorption is slow because of high activation energy, yet more exothermic than physisorption — slow does not mean weak",
+    "Heating can convert physisorption into chemisorption; the two are not sealed boxes"
    ],
    "subject": "Chemistry",
    "topic": "Physisorption vs chemisorption",
@@ -2307,6 +2403,10 @@
     {
      "text": "More easily liquefiable gases are readily adsorbed by charcoal, which is why $NH_3$ is adsorbed by charcoal far more strongly than $CO$, $N_2$ or $H_2$.",
      "source": 3
+    },
+    {
+     "text": "For a fixed mass of adsorbent, more mass of gas accumulated means a larger $\\frac{x}{m}$ — the extent is per gram of adsorbent, not a total.",
+     "source": 1
     }
    ],
    "core": [
@@ -2343,6 +2443,14 @@
       "$NH_3$"
      ],
      "page": 23
+    },
+    {
+     "text": "For a fixed mass of adsorbent, more mass of gas accumulated means a larger $\\frac{x}{m}$ — the extent is per gram of adsorbent, not a total.",
+     "marks": [
+      "per gram of adsorbent",
+      "not a total"
+     ],
+     "page": 6
     }
    ],
    "callout": {
@@ -2356,10 +2464,17 @@
      "pattern": "Rank gases by how strongly charcoal adsorbs them",
      "move": "The most easily liquefiable gas — the one with the highest critical temperature and strongest intermolecular forces — is adsorbed most",
      "page": 23
+    },
+    {
+     "pattern": "A polar gas and a non-polar gas must be matched to activated charcoal or a transition metal",
+     "move": "High intermolecular attraction (polar) suits activated charcoal; low attraction (non-polar) suits a transition metal",
+     "page": 7
     }
    ],
    "remember": [
-    "IMAF means intermolecular attraction force: the stronger it is, the more a gas is adsorbed."
+    "IMAF means intermolecular attraction force: the stronger it is, the more a gas is adsorbed.",
+    "Easily liquefiable means high critical temperature and strong intermolecular forces — such gases adsorb most, $NH_3$ over $CO$, $N_2$, $H_2$ on charcoal",
+    "The right adsorbent depends on the gas: there is no single best surface for every adsorbate"
    ],
    "subject": "Chemistry",
    "topic": "Extent of adsorption x/m: nature of adsorbate and adsorbent",
@@ -2702,6 +2817,12 @@
      "file": "113 CHEMISTRY SURFACE CHEMISTRY NOTES BEST1-min.pdf",
      "page": 13,
      "url": "/pdfpage/113%20CHEMISTRY%20SURFACE%20CHEMISTRY%20NOTES%20BEST1-min.pdf/13.png"
+    },
+    {
+     "n": 3,
+     "file": "113 CHEMISTRY SURFACE CHEMISTRY NOTES BEST1-min.pdf",
+     "page": 22,
+     "url": "/pdfpage/113%20CHEMISTRY%20SURFACE%20CHEMISTRY%20NOTES%20BEST1-min.pdf/22.png"
     }
    ],
    "formulas": [],
@@ -2718,6 +2839,10 @@
     {
      "text": "For chemisorption the isobar first rises with temperature, because more particles cross the threshold barrier so $\\frac{x}{m}$ increases, and then falls as the exothermic equilibrium takes over and $\\frac{x}{m}$ decreases.",
      "source": 1
+    },
+    {
+     "text": "Finely powdered catalysts are more effective precisely because powdering increases surface area, and extent of adsorption grows with surface area.",
+     "source": 3
     }
    ],
    "core": [
@@ -2745,6 +2870,14 @@
       "then falls"
      ],
      "page": 7
+    },
+    {
+     "text": "Finely powdered catalysts are more effective precisely because powdering increases surface area, and extent of adsorption grows with surface area.",
+     "marks": [
+      "powdering increases surface area",
+      "extent of adsorption grows with surface area"
+     ],
+     "page": 22
     }
    ],
    "callout": null,
@@ -2753,10 +2886,17 @@
      "pattern": "An amount-adsorbed versus temperature curve at constant pressure falls throughout, or rises then falls — name the adsorption type",
      "move": "Falling throughout is physisorption; rising first (activation energy) then falling is chemisorption",
      "page": 13
+    },
+    {
+     "pattern": "An isobar for chemisorption is drawn falling from the start",
+     "move": "Chemisorption's isobar rises first as particles cross the threshold barrier, then falls; only physisorption falls throughout",
+     "page": 7
     }
    ],
    "remember": [
-    "Isobar = temperature varied at constant pressure. Isotherm = pressure varied at constant temperature."
+    "Isobar = temperature varied at constant pressure. Isotherm = pressure varied at constant temperature.",
+    "Chemisorption isobar: rise (activation barrier) then fall (exothermic equilibrium) — the hump is the signature",
+    "Isobars vary temperature at constant pressure; isotherms vary pressure at constant temperature"
    ],
    "subject": "Chemistry",
    "topic": "Surface area and temperature: adsorption isobars",
@@ -3109,6 +3249,10 @@
     {
      "text": "At a fixed pressure, the isotherm lying lowest belongs to the highest temperature, because more temperature means lesser $\\frac{x}{m}$.",
      "source": 1
+    },
+    {
+     "text": "Beyond the saturation pressure $P_s$ the surface is full and $\\frac{x}{m}$ stays constant however much pressure rises.",
+     "source": 1
     }
    ],
    "core": [
@@ -3136,6 +3280,14 @@
       "more temperature means lesser $\\frac{x}{m}$"
      ],
      "page": 8
+    },
+    {
+     "text": "Beyond the saturation pressure $P_s$ the surface is full and $\\frac{x}{m}$ stays constant however much pressure rises.",
+     "marks": [
+      "surface is full",
+      "stays constant however much pressure rises"
+     ],
+     "page": 8
     }
    ],
    "callout": null,
@@ -3144,10 +3296,17 @@
      "pattern": "Three isotherms T1, T2, T3 are stacked on one graph; give their temperature order",
      "move": "The topmost curve is the coldest: x/m falls as T rises, so read the order off the stacking",
      "page": 8
+    },
+    {
+     "pattern": "The moderate-pressure regime's exponent must be stated",
+     "move": "$\\frac{x}{m} \\propto P^{1/n}$ with $n > 1$, so growth is slower than proportional to pressure",
+     "page": 8
     }
    ],
    "remember": [
-    "The isotherm has three regimes: P^1 at low pressure, P^(1/n) in the middle, P^0 (flat) after saturation."
+    "The isotherm has three regimes: P^1 at low pressure, P^(1/n) in the middle, P^0 (flat) after saturation.",
+    "At fixed pressure the lowest isotherm is the hottest: more temperature, lesser $\\frac{x}{m}$",
+    "Three regimes in order: $P^1$ low, $P^{1/n}$ moderate, $P^0$ after saturation"
    ],
    "subject": "Chemistry",
    "topic": "Pressure and the shape of the adsorption isotherm",
@@ -3528,6 +3687,10 @@
     {
      "text": "Taking logarithms gives $\\ln\\left(\\frac{x}{m}\\right) = \\frac{1}{n}\\ln P + \\ln k$, a straight line whose slope is $\\frac{1}{n} > 0$ and whose intercept is $\\ln k > 0$, with $\\tan\\theta = \\frac{1}{n}$.",
      "source": 2
+    },
+    {
+     "text": "The constants $k$ and $n$ are positive and depend on the gas and the adsorbent at a certain temperature — change any of these and the isotherm changes.",
+     "source": 1
     }
    ],
    "core": [
@@ -3548,6 +3711,14 @@
       "intercept is $\\ln k > 0$"
      ],
      "page": 9
+    },
+    {
+     "text": "The constants $k$ and $n$ are positive and depend on the gas and the adsorbent at a certain temperature — change any of these and the isotherm changes.",
+     "marks": [
+      "depend on the gas and the adsorbent",
+      "at a certain temperature"
+     ],
+     "page": 8
     }
    ],
    "callout": null,
@@ -3556,10 +3727,17 @@
      "pattern": "For the linear plot of log(x/m) versus log p, identify the slope and the intercept",
      "move": "Slope is 1/n and intercept is log k — not log(1/n), and k itself is never the slope",
      "page": 12
+    },
+    {
+     "pattern": "Slope and intercept of a $\\log(x/m)$ versus $\\log P$ plot are offered as $k$, $\\log k$ or $1/n$",
+     "move": "Slope is $1/n$ and intercept is $\\log k$; $k$ itself is neither",
+     "page": 12
     }
    ],
    "remember": [
-    "In the Freundlich log plot, slope = 1/n and intercept = log k. Mixing these two up is the standard trap."
+    "In the Freundlich log plot, slope = 1/n and intercept = log k. Mixing these two up is the standard trap.",
+    "Freundlich explains the curve only before saturation — it fails in the high-pressure range",
+    "With $n > 1$ the log-plot slope $1/n$ is positive but less than 1"
    ],
    "subject": "Chemistry",
    "topic": "Freundlich adsorption isotherm",
@@ -3942,6 +4120,10 @@
     {
      "text": "The Langmuir isotherm deals with the monomolecular layer, so it is best suited to chemisorption.",
      "source": 2
+    },
+    {
+     "text": "Langmuir's constants $a$ and $b$ are positive constants of the isotherm, not van der Waals constants.",
+     "source": 1
     }
    ],
    "core": [
@@ -3978,6 +4160,14 @@
       "best suited to chemisorption"
      ],
      "page": 24
+    },
+    {
+     "text": "Langmuir's constants $a$ and $b$ are positive constants of the isotherm, not van der Waals constants.",
+     "marks": [
+      "not van der Waals constants",
+      "positive constants of the isotherm"
+     ],
+     "page": 9
     }
    ],
    "callout": null,
@@ -3986,10 +4176,17 @@
      "pattern": "Pick the correct Langmuir equation out of the Freundlich and solution forms",
      "move": "Langmuir is the fraction ap/(1 + bp); kP^(1/n) is Freundlich and kC^(1/n) is adsorption from solution",
      "page": 24
+    },
+    {
+     "pattern": "The saturation value of $\\frac{x}{m}$ in the Langmuir equation is asked",
+     "move": "At high pressure $\\frac{x}{m} = \\frac{ap}{bp} = \\frac{a}{b}$, the monolayer capacity",
+     "page": 24
     }
    ],
    "remember": [
-    "Langmuir at low P behaves like Freundlich's first regime (∝ P), and at high P it saturates at a/b."
+    "Langmuir at low P behaves like Freundlich's first regime (∝ P), and at high P it saturates at a/b.",
+    "Langmuir suits chemisorption because it is built on a monomolecular layer",
+    "Low pressure: $\\frac{x}{m} \\propto P$; high pressure: $\\frac{x}{m} = a/b$ constant — one equation, both regimes"
    ],
    "subject": "Chemistry",
    "topic": "Langmuir adsorption isotherm",
@@ -4362,6 +4559,10 @@
     {
      "text": "The observations are explained by Freundlich's equation with concentration in place of pressure, $\\frac{x}{m} = kC^{1/n}$, where $C$ is the equilibrium concentration; its log form $\\log\\frac{x}{m} = \\log k + \\frac{1}{n}\\log C$ again plots as a straight line.",
      "source": 1
+    },
+    {
+     "text": "In $\\frac{x}{m} = kC^{1/n}$, $C$ is the equilibrium concentration after adsorption is complete, not the starting concentration.",
+     "source": 1
     }
    ],
    "core": [
@@ -4398,6 +4599,14 @@
       "plots as a straight line"
      ],
      "page": 10
+    },
+    {
+     "text": "In $\\frac{x}{m} = kC^{1/n}$, $C$ is the equilibrium concentration after adsorption is complete, not the starting concentration.",
+     "marks": [
+      "equilibrium concentration after adsorption is complete",
+      "not the starting concentration"
+     ],
+     "page": 10
     }
    ],
    "callout": null,
@@ -4406,10 +4615,17 @@
      "pattern": "Equal volumes of acetic acid solutions of different concentrations are shaken with equal charcoal; find x for each flask",
      "move": "x comes from the change between initial and final concentration, then the values are checked against the Freundlich straight line in log(x/m) versus log C",
      "page": 10
+    },
+    {
+     "pattern": "Litmus solution shaken with charcoal turns colourless and the reason is asked",
+     "move": "The dye is adsorbed from solution onto the charcoal surface, exactly as acetic acid is partly removed from its solution",
+     "page": 10
     }
    ],
    "remember": [
-    "Aqueous methylene blue adsorbed on activated charcoal at 25°C: the enthalpy decreases with adsorption — it stays an exothermic surface process, not one needing activation."
+    "Aqueous methylene blue adsorbed on activated charcoal at 25°C: the enthalpy decreases with adsorption — it stays an exothermic surface process, not one needing activation.",
+    "Adsorption from solution still weakens on heating and strengthens with more surface area",
+    "$x$ is found from the fall in concentration between initial and final solution, not measured directly"
    ],
    "subject": "Chemistry",
    "topic": "Adsorption from solution",
@@ -4776,6 +4992,10 @@
     {
      "text": "Chromatographic analysis is based on adsorption and finds a number of applications in various analytical and industrial fields.",
      "source": 2
+    },
+    {
+     "text": "Heterogeneous catalysis is itself listed among adsorption's applications: reactants adsorb on the solid catalyst surface and the rate of reaction increases.",
+     "source": 1
     }
    ],
    "core": [
@@ -4820,6 +5040,14 @@
       "Chromatographic analysis is based on adsorption"
      ],
      "page": 12
+    },
+    {
+     "text": "Heterogeneous catalysis is itself listed among adsorption's applications: reactants adsorb on the solid catalyst surface and the rate of reaction increases.",
+     "marks": [
+      "reactants adsorb on the solid catalyst surface",
+      "rate of reaction increases"
+     ],
+     "page": 11
     }
    ],
    "callout": null,
@@ -4828,10 +5056,17 @@
      "pattern": "Match a job — high vacuum, humidity control, decolourising, inert-gas separation — to its adsorbent",
      "move": "Charcoal for vacuum and gas masks, silica/alumina gel for moisture, animal charcoal for colour, coconut charcoal for inert gases",
      "page": 11
+    },
+    {
+     "pattern": "Sulphide ore must be separated from silica, or a dye endpoint must be sharpened",
+     "move": "Froth floatation with pine oil separates the sulphide ore; silver halide precipitates adsorbing eosin or fluorescein act as adsorption indicators",
+     "page": 11
     }
    ],
    "remember": [
-    "Adsorption indicators work because silver halide precipitates adsorb dyes like eosin and fluorescein and change colour at the end point."
+    "Adsorption indicators work because silver halide precipitates adsorb dyes like eosin and fluorescein and change colour at the end point.",
+    "Inert gases Ar, Kr and Xe are separated on coconut charcoal at different temperatures because their degrees of adsorption differ",
+    "Chromatographic analysis rests on adsorption — different substances stick to different extents"
    ],
    "subject": "Chemistry",
    "topic": "Applications of adsorption",
@@ -5196,6 +5431,10 @@
     {
      "text": "A catalyst remains unchanged chemically at the end of a chemical reaction, and catalysts are more effective in finely powdered state because the powder provides more surface area.",
      "source": 3
+    },
+    {
+     "text": "The named industrial cases pair process with catalyst: Haber's ammonia process on iron, contact-process $H_2SO_4$, and hydrogenation of oils on finely divided nickel.",
+     "source": 1
     }
    ],
    "core": [
@@ -5224,18 +5463,33 @@
       "more surface area"
      ],
      "page": 23
+    },
+    {
+     "text": "The named industrial cases pair process with catalyst: Haber's ammonia process on iron, contact-process $H_2SO_4$, and hydrogenation of oils on finely divided nickel.",
+     "marks": [
+      "Haber's ammonia process on iron",
+      "hydrogenation of oils on finely divided nickel"
+     ],
+     "page": 11
     }
    ],
    "callout": null,
    "patterns": [
     {
      "pattern": "Why is a catalyst most effective as a fine powder, a rough surface or in colloidal state?",
-     "move": "All of these maximise surface area, and surface area is what adsorption — and so the catalysis — feeds on",
+     "move": "Finely powdered state: powdering provides the most surface area, and adsorption — hence the catalysis — feeds on surface area",
+     "page": 22
+    },
+    {
+     "pattern": "A catalyst's effectiveness in powdered, rough or colloidal form is compared",
+     "move": "Finely powdered state wins in the given answer because it provides the most surface area for adsorption",
      "page": 22
     }
    ],
    "remember": [
-    "A catalyst takes part in the reaction but comes out unchanged in mass and chemical composition at the end."
+    "A catalyst takes part in the reaction but comes out unchanged in mass and chemical composition at the end.",
+    "Finely divided nickel, not a nickel block: catalysis feeds on surface area",
+    "A catalyst participates yet remains unchanged chemically at the end of the reaction"
    ],
    "subject": "Chemistry",
    "topic": "Heterogeneous catalysis as an application of adsorption",
@@ -5328,6 +5582,10 @@
     {
      "text": "Since volume scales as $d^3$, the volume of a colloidal particle over that of a solute particle in a true solution is about $\\frac{V_c}{V_s} \\approx 10^3$.",
      "source": 2
+    },
+    {
+     "text": "A true solution is homogeneous, while colloid and suspension are heterogeneous systems — the size ladder and the homogeneity ladder change at the same boundary.",
+     "source": 1
     }
    ],
    "core": [
@@ -5365,6 +5623,14 @@
       "$\\frac{V_c}{V_s} \\approx 10^3$"
      ],
      "page": 14
+    },
+    {
+     "text": "A true solution is homogeneous, while colloid and suspension are heterogeneous systems — the size ladder and the homogeneity ladder change at the same boundary.",
+     "marks": [
+      "true solution is homogeneous",
+      "colloid and suspension are heterogeneous"
+     ],
+     "page": 13
     }
    ],
    "callout": null,
@@ -5373,10 +5639,17 @@
      "pattern": "A liquid passes through filter paper, scatters a beam of light and leaves no residue — solution, suspension or sol?",
      "move": "Scattering (Tyndall) with no residue on the filter means a colloidal sol: too big to be a true solution, too small to be caught as a suspension",
      "page": 26
+    },
+    {
+     "pattern": "Particle diameter is given and the system must be named",
+     "move": "At most $10^{-9}$ m: true solution; $10^{-9}$ to $10^{-6}$ m: colloid; $10^{-6}$ to $10^{-5}$ m: suspension",
+     "page": 13
     }
    ],
    "remember": [
-    "Colloidal particle size range is also quoted as 10–1000 Å; colloidal sols are heterogeneous, never homogeneous."
+    "Colloidal particle size range is also quoted as 10–1000 Å; colloidal sols are heterogeneous, never homogeneous.",
+    "A colloidal system has two phases — dispersed phase and dispersion medium — never one",
+    "Colloidal particles pass filter paper yet scatter light: no residue plus Tyndall means sol, not true solution"
    ],
    "subject": "Chemistry",
    "topic": "Colloids: dispersed phase, dispersion medium and the size ladder",
@@ -5857,6 +6130,10 @@
     {
      "text": "Fog is liquid dispersed in gas, coloured (ruby) glass is a solid sol with both dispersed phase and dispersion medium solid, and a dispersion of $AgCl$ in water is a hydrophobic sol, not an emulsion or an alcosol.",
      "source": 2
+    },
+    {
+     "text": "The table has eight combinations, not nine: gas in gas is missing, because gases mix into a homogeneous mixture instead of forming a colloid.",
+     "source": 1
     }
    ],
    "core": [
@@ -5902,6 +6179,14 @@
       "hydrophobic sol"
      ],
      "page": 25
+    },
+    {
+     "text": "The table has eight combinations, not nine: gas in gas is missing, because gases mix into a homogeneous mixture instead of forming a colloid.",
+     "marks": [
+      "eight combinations, not nine",
+      "gas in gas is missing"
+     ],
+     "page": 14
     }
    ],
    "callout": null,
@@ -5910,10 +6195,17 @@
      "pattern": "Name the colloid type from a DP/DM pair, or the pair from an example like fog, dust storm, paints or coloured glass",
      "move": "Fix DP first, then DM, then read the table: fog = liquid in gas, paints = solid in liquid, coloured glass = solid in solid",
      "page": 26
+    },
+    {
+     "pattern": "Fog, smoke, paints or coloured glass must be placed in the DP/DM table",
+     "move": "Fix dispersed phase first, then medium: fog liquid-in-gas, smoke solid-in-gas, paints solid-in-liquid, coloured glass solid-in-solid",
+     "page": 25
     }
    ],
    "remember": [
-    "Smoke and fog are both aerosols — smoke is solid in gas, fog is liquid in gas."
+    "Smoke and fog are both aerosols — smoke is solid in gas, fog is liquid in gas.",
+    "Water as medium makes an aquasol/hydrosol; alcohol as medium makes an alcosol — $AgCl$ in water is a hydrophobic sol, not an alcosol",
+    "Emulsion is liquid in liquid (milk, butter); gel is liquid in solid (cheese); foam is gas in liquid"
    ],
    "subject": "Chemistry",
    "topic": "Classification of colloids by physical state of DP and DM",
@@ -6390,6 +6682,10 @@
     {
      "text": "Lyophobic sols are also called irreversible colloids: on evaporation of the solvent the residue cannot be easily transformed back into the colloidal state by ordinary means — clay, platinum and $Fe(OH)_3$ sols in water are examples, and sulphur sol is hydrophobic while starch sol is hydrophilic.",
      "source": 3
+    },
+    {
+     "text": "Lyophobic sols need stabilising agents precisely because there is no natural attraction between dispersed phase and dispersion medium.",
+     "source": 1
     }
    ],
    "core": [
@@ -6429,6 +6725,14 @@
       "starch sol is hydrophilic"
      ],
      "page": 25
+    },
+    {
+     "text": "Lyophobic sols need stabilising agents precisely because there is no natural attraction between dispersed phase and dispersion medium.",
+     "marks": [
+      "need stabilising agents",
+      "no natural attraction"
+     ],
+     "page": 14
     }
    ],
    "callout": null,
@@ -6437,10 +6741,17 @@
      "pattern": "Pick the hydrophobic (lyophobic) sol out of gum, gelatin, starch and sulphur",
      "move": "The organic, solvent-loving names are hydrophilic; the inorganic one — sulphur — is hydrophobic",
      "page": 25
+    },
+    {
+     "pattern": "Clay, platinum or $Fe(OH)_3$ sol in water is offered as a reversible colloid",
+     "move": "These are lyophobic and irreversible: after evaporation the residue cannot be brought back to a sol by ordinary means",
+     "page": 25
     }
    ],
    "remember": [
-    "When water is the dispersion medium, lyophilic is called hydrophilic and lyophobic is called hydrophobic."
+    "When water is the dispersion medium, lyophilic is called hydrophilic and lyophobic is called hydrophobic.",
+    "Lyophilic: simple mixing, naturally stable, reversible. Lyophobic: special methods, stabiliser needed, irreversible",
+    "Generally organic sols are lyophilic (starch, gelatin); generally inorganic sols are lyophobic (metals, sulphides) — sulphur sol is hydrophobic, starch sol hydrophilic"
    ],
    "subject": "Chemistry",
    "topic": "Lyophilic vs lyophobic colloids",
@@ -6915,6 +7226,10 @@
     {
      "text": "$As_2S_3$ sol is a negative colloid, while a ferric hydroxide sol made by adding $FeCl_3$ to excess hot water is positively charged, $Fe(OH)_3/Fe^{3+}$, due to adsorption of $Fe^{3+}$ ions.",
      "source": 2
+    },
+    {
+     "text": "The dispersion medium carries an equal and opposite charge to the dispersed particles, so the sol as a whole stays neutral.",
+     "source": 1
     }
    ],
    "core": [
@@ -6961,6 +7276,14 @@
       "adsorption of $Fe^{3+}$ ions"
      ],
      "page": 29
+    },
+    {
+     "text": "The dispersion medium carries an equal and opposite charge to the dispersed particles, so the sol as a whole stays neutral.",
+     "marks": [
+      "equal and opposite charge",
+      "sol as a whole stays neutral"
+     ],
+     "page": 15
     }
    ],
    "callout": {
@@ -6975,10 +7298,17 @@
      "pattern": "Which substance gives a positively charged sol — gold, a metal sulphide, ferric hydroxide or an acidic dye?",
      "move": "Metal hydroxides are positive sols; metals, metal sulphides and acidic dyes are negative",
      "page": 29
+    },
+    {
+     "pattern": "Starch sol and sulphur sol must be classified by particle type",
+     "move": "Starch is macromolecular — one particle already colloidal in size; sulphur is multimolecular — nearly 1000 S atoms aggregate into one particle",
+     "page": 15
     }
    ],
    "remember": [
-    "Metal hydroxide and metal oxide sols are positive; metal and metal sulphide sols are negative."
+    "Metal hydroxide and metal oxide sols are positive; metal and metal sulphide sols are negative.",
+    "Macromolecular: the single molecule is already colloidal. Multimolecular: many small atoms or molecules aggregate",
+    "Haemoglobin and basic dyes give positive sols; acidic dyes and gum give negative sols"
    ],
    "subject": "Chemistry",
    "topic": "Classification by charge, and by type of dispersed particle",
@@ -7465,6 +7795,10 @@
     {
      "text": "If the length of the surfactant ion is larger, the CMC will be lesser, and vice-versa; at the CMC the conductivity of a surfactant solution decreases.",
      "source": 2
+    },
+    {
+     "text": "Surface tension tells the story: a surfactant solution's surface tension falls sharply then stays constant at the CMC, unlike KCl (slight rise) or methanol (gentle fall).",
+     "source": 3
     }
    ],
    "core": [
@@ -7511,6 +7845,14 @@
       "conductivity of a surfactant solution decreases"
      ],
      "page": 16
+    },
+    {
+     "text": "Surface tension tells the story: a surfactant solution's surface tension falls sharply then stays constant at the CMC, unlike KCl (slight rise) or methanol (gentle fall).",
+     "marks": [
+      "falls sharply then stays constant at the CMC",
+      "unlike KCl"
+     ],
+     "page": 17
     }
    ],
    "callout": null,
@@ -7524,10 +7866,18 @@
      "pattern": "Surface tension versus concentration curves for KCl, CH3OH and a surfactant must be matched",
      "move": "The surfactant's curve falls sharply then goes constant (micelles form at the CMC); KCl's rises slightly and methanol's falls gently",
      "page": 17
+    },
+    {
+     "pattern": "Conductivity behaviour at the CMC is asked alongside micelle formation",
+     "move": "Micelles form above the CMC and at the CMC the conductivity of the surfactant solution decreases — both statements true, neither explaining the other",
+     "page": 16
     }
    ],
    "remember": [
-    "Micelles form only above the CMC and above Kraft's temperature — both conditions together."
+    "Micelles form only above the CMC and above Kraft's temperature — both conditions together.",
+    "Longer surfactant chain, lower CMC: the longest-chain surfactant micellises at the lowest concentration",
+    "Micelle formation is favourable at high temperature ($\\Delta H > 0$, $\\Delta S > 0$) — the opposite temperature sense from adsorption",
+    "At low concentration surfactant ions sit at the surface, tails out; only near the CMC do about 100 ions cluster into a spherical micelle"
    ],
    "subject": "Chemistry",
    "topic": "Associated colloids: micelles, CMC and Kraft temperature",
@@ -8004,6 +8354,10 @@
     {
      "text": "In ultrasonic dispersion, ultrasonic waves — high frequency sound waves generated by quartz crystal discs linked to a high frequency generator — disperse substances like metal oxides, sulphur and mercury into colloidal solutions.",
      "source": 2
+    },
+    {
+     "text": "Condensation builds colloidal particles from small ones, as when $H_2S$ is oxidised by nitric acid to give a sulphur sol: $2HNO_3 + 3H_2S \\rightarrow 3S + 4H_2O + 2NO$.",
+     "source": 3
     }
    ],
    "core": [
@@ -8044,6 +8398,14 @@
       "metal oxides, sulphur and mercury"
      ],
      "page": 18
+    },
+    {
+     "text": "Condensation builds colloidal particles from small ones, as when $H_2S$ is oxidised by nitric acid to give a sulphur sol: $2HNO_3 + 3H_2S \\rightarrow 3S + 4H_2O + 2NO$.",
+     "marks": [
+      "Condensation builds colloidal particles from small ones",
+      "sulphur sol"
+     ],
+     "page": 27
     }
    ],
    "callout": null,
@@ -8052,10 +8414,17 @@
      "pattern": "Which chemical equation represents formation of a colloidal solution by condensation?",
      "move": "Look for small molecules reacting to build colloidal-sized particles — H2S oxidised by HNO3 gives a sulphur sol",
      "page": 27
+    },
+    {
+     "pattern": "Colloidal graphite or Indian ink preparation is described and the stabiliser is asked",
+     "move": "Mechanical dispersion through a colloid mill, with tannin stabilising colloidal graphite and gum arabic stabilising lampblack",
+     "page": 18
     }
    ],
    "remember": [
-    "Bredig's arc is dispersion, not condensation: bulk metal is vaporised and re-condensed into colloidal particles."
+    "Bredig's arc is dispersion, not condensation: bulk metal is vaporised and re-condensed into colloidal particles.",
+    "Dispersion breaks big particles down; condensation merges small particles up — check the direction before naming the method",
+    "Bredig's arc needs an ice bath and a little strong electrolyte like KOH to stabilise the metal sol"
    ],
    "subject": "Chemistry",
    "topic": "Preparation of colloids: dispersion methods",
@@ -8528,6 +8897,10 @@
     {
      "text": "For an $AgCl$ precipitate, $NaCl$ as peptizing agent gives an $AgCl.Cl^-$ sol (negatively charged), while $AgNO_3$ gives an $AgCl.Ag^+$ sol (positively charged).",
      "source": 2
+    },
+    {
+     "text": "Only a fresh precipitate peptizes: shaking it with the dispersion medium and a small amount of strong electrolyte converts it back into a sol.",
+     "source": 1
     }
    ],
    "core": [
@@ -8554,6 +8927,14 @@
       "$AgCl.Ag^+$ sol"
      ],
      "page": 19
+    },
+    {
+     "text": "Only a fresh precipitate peptizes: shaking it with the dispersion medium and a small amount of strong electrolyte converts it back into a sol.",
+     "marks": [
+      "Only a fresh precipitate peptizes",
+      "small amount of strong electrolyte"
+     ],
+     "page": 18
     }
    ],
    "callout": {
@@ -8567,10 +8948,17 @@
      "pattern": "The redispersal of a freshly precipitated substance into a sol by adding an electrolyte with a common ion — name the process",
      "move": "That is peptization, the reverse direction of coagulation",
      "page": 27
+    },
+    {
+     "pattern": "The same $AgCl$ precipitate is peptized by NaCl in one case and $AgNO_3$ in another; the sol charges are asked",
+     "move": "Common ion decides: $Cl^-$ gives negative $AgCl.Cl^-$ sol, $Ag^+$ gives positive $AgCl.Ag^+$ sol",
+     "page": 19
     }
    ],
    "remember": [
-    "The charge of a peptized sol is the charge of the common ion adsorbed: Cl- makes AgCl sol negative, Ag+ makes it positive."
+    "The charge of a peptized sol is the charge of the common ion adsorbed: Cl- makes AgCl sol negative, Ag+ makes it positive.",
+    "The peptizing agent must furnish an ion common to the precipitate — any electrolyte will not do",
+    "Peptization is redispersal of a fresh precipitate, the reverse direction of coagulation"
    ],
    "subject": "Chemistry",
    "topic": "Peptization",
@@ -9047,6 +9435,10 @@
     {
      "text": "Dialysis is quite slow, but it can be made faster by applying an electric field when the soluble impurities are only an electrolyte; dialysis in the presence of an electric field is called electro-dialysis, and the ions migrate out to the oppositely charged electrodes.",
      "source": 2
+    },
+    {
+     "text": "Electro-dialysis works only when the soluble impurities are electrolytes, because the electric field moves ions to the oppositely charged electrodes.",
+     "source": 2
     }
    ],
    "core": [
@@ -9085,6 +9477,14 @@
       "migrate out to the oppositely charged electrodes"
      ],
      "page": 20
+    },
+    {
+     "text": "Electro-dialysis works only when the soluble impurities are electrolytes, because the electric field moves ions to the oppositely charged electrodes.",
+     "marks": [
+      "only when the soluble impurities are electrolytes",
+      "oppositely charged electrodes"
+     ],
+     "page": 20
     }
    ],
    "callout": null,
@@ -9093,10 +9493,17 @@
      "pattern": "The separation of colloids by passing through a semi-permeable membrane is called what?",
      "move": "Membrane plus diffusion of impurities out is dialysis; add an electric field and it becomes electro-dialysis",
      "page": 27
+    },
+    {
+     "pattern": "Dialysis is too slow and a faster membrane method is asked for",
+     "move": "Apply an electric field: electro-dialysis, provided the impurity is an electrolyte",
+     "page": 20
     }
    ],
    "remember": [
-    "Never remove all the electrolyte: a trace of it is what keeps the sol stable."
+    "Never remove all the electrolyte: a trace of it is what keeps the sol stable.",
+    "Purification removes excess electrolyte, not all of it — a trace is essential to stabilise the sol",
+    "Small molecules and ions pass the membrane; colloidal particles cannot — that size gap is the whole method"
    ],
    "subject": "Chemistry",
    "topic": "Purification of colloids: dialysis and electro-dialysis",
@@ -9561,6 +9968,10 @@
     {
      "text": "In ultra-centrifugation the impure sol is rotated at very high speeds in an ultra-centrifuge: the colloidal particles settle at the bottom of the tube while the impurities remain in the solution, and the separated particles are mixed with an appropriate dispersing medium to give the pure sol.",
      "source": 1
+    },
+    {
+     "text": "In ultra-centrifugation the colloidal particles settle at the bottom of the tube while impurities remain in the solution above them.",
+     "source": 1
     }
    ],
    "core": [
@@ -9596,6 +10007,14 @@
       "impurities remain in the solution"
      ],
      "page": 21
+    },
+    {
+     "text": "In ultra-centrifugation the colloidal particles settle at the bottom of the tube while impurities remain in the solution above them.",
+     "marks": [
+      "settle at the bottom of the tube",
+      "impurities remain in the solution"
+     ],
+     "page": 21
     }
    ],
    "callout": null,
@@ -9604,10 +10023,17 @@
      "pattern": "Why does a colloidal sol pass through ordinary filter paper but not through ultra-filter paper?",
      "move": "Ordinary pores are bigger than colloidal particles; collodion impregnation shrinks the pores below colloidal size",
      "page": 21
+    },
+    {
+     "pattern": "A sol must be freed from solvent and soluble solutes by filtration",
+     "move": "Ultrafiltration: collodion-impregnated paper holds back colloidal particles; pressure or suction speeds the slow process",
+     "page": 21
     }
    ],
    "remember": [
-    "Collodion = 4% nitro-cellulose in alcohol + ether — the standard ultra-filter recipe."
+    "Collodion = 4% nitro-cellulose in alcohol + ether — the standard ultra-filter recipe.",
+    "Ordinary filter paper cannot hold a sol — its pores are too large until collodion shrinks them",
+    "After ultrafiltration the particles on the paper are stirred with fresh medium to recover the pure sol"
    ],
    "subject": "Chemistry",
    "topic": "Purification of colloids: ultrafiltration and ultra-centrifugation",
@@ -10088,6 +10514,10 @@
     {
      "text": "Adsorption, the Tyndall effect and flocculation are properties shown by sols; paramagnetism is not a property represented by sols.",
      "source": 2
+    },
+    {
+     "text": "Suspensions and emulsions also scatter light; among sugar solution, gold sol, emulsion and suspension, only the true sugar solution shows no Tyndall effect.",
+     "source": 1
     }
    ],
    "core": [
@@ -10131,6 +10561,14 @@
       "paramagnetism is not"
      ],
      "page": 28
+    },
+    {
+     "text": "Suspensions and emulsions also scatter light; among sugar solution, gold sol, emulsion and suspension, only the true sugar solution shows no Tyndall effect.",
+     "marks": [
+      "only the true sugar solution shows no Tyndall effect",
+      "scatter light"
+     ],
+     "page": 27
     }
    ],
    "callout": null,
@@ -10144,10 +10582,18 @@
      "pattern": "Classify a named colloid property — Brownian movement, Tyndall effect — as electrical, optical, mechanical or colligative",
      "move": "Brownian movement is mechanical, Tyndall is optical, osmotic pressure is colligative",
      "page": 28
+    },
+    {
+     "pattern": "Average molecular mass of a colloid must be measured",
+     "move": "Use osmotic pressure measurement, the colligative route — Tyndall and flocculation do not give molar mass",
+     "page": 28
     }
    ],
    "remember": [
-    "Tyndall effect is shown only by colloidal solutions, because of the large size of colloidal particles."
+    "Tyndall effect is shown only by colloidal solutions, because of the large size of colloidal particles.",
+    "Brownian movement is a mechanical property (ceaseless zigzag motion); Tyndall effect is optical",
+    "Paramagnetism is not a property represented by sols — adsorption, Tyndall effect and flocculation are",
+    "Blue sky is scattering of light by colloidal dust particles in air"
    ],
    "subject": "Chemistry",
    "topic": "Properties of colloidal solutions: Tyndall effect and Brownian movement",
@@ -10614,6 +11060,10 @@
     {
      "text": "The charge itself comes from selective adsorption: when $FeCl_3$ is added to excess hot water, a positively charged sol of ferric hydroxide forms due to adsorption of $Fe^{3+}$ ions, written $Fe(OH)_3/Fe^{3+}$.",
      "source": 2
+    },
+    {
+     "text": "A hydrophobic sol's stability comes from the charge on its particles, not from solvation or particle size.",
+     "source": 1
     }
    ],
    "core": [
@@ -10642,6 +11092,14 @@
       "$Fe(OH)_3/Fe^{3+}$"
      ],
      "page": 29
+    },
+    {
+     "text": "A hydrophobic sol's stability comes from the charge on its particles, not from solvation or particle size.",
+     "marks": [
+      "stability comes from the charge on its particles",
+      "not from solvation or particle size"
+     ],
+     "page": 28
     }
    ],
    "callout": null,
@@ -10650,10 +11108,17 @@
      "pattern": "What keeps a lyophobic sol from settling — solvation, particle size, or the charge on the particles?",
      "move": "The charge (and the electrical double layer it builds) is the stabiliser for lyophobic sols",
      "page": 29
+    },
+    {
+     "pattern": "$FeCl_3$ added to excess hot water gives a sol whose charge and formula are asked",
+     "move": "Adsorption of $Fe^{3+}$ makes a positively charged sol, written $Fe(OH)_3/Fe^{3+}$",
+     "page": 29
     }
    ],
    "remember": [
-    "Lyophilic sols are stabilised mainly by solvation; lyophobic sols live or die by their charge."
+    "Lyophilic sols are stabilised mainly by solvation; lyophobic sols live or die by their charge.",
+    "The electrical double layer from adsorbed common ions is what stabilises a lyophobic sol",
+    "$As_2S_3$ sol is negative; $Fe(OH)_3$ sol is positive — sign follows the adsorbed ion"
    ],
    "subject": "Chemistry",
    "topic": "Charge and stability of sols",
@@ -11132,6 +11597,10 @@
     {
      "text": "Addition of an electrolyte is a method used for sol destruction, since the electrolyte coagulates the sol.",
      "source": 2
+    },
+    {
+     "text": "Coagulating power depends on both sign and magnitude of the active ion's charge: opposite sign to the sol, and higher valency precipitates far more strongly.",
+     "source": 1
     }
    ],
    "core": [
@@ -11184,6 +11653,14 @@
       "electrolyte coagulates the sol"
      ],
      "page": 31
+    },
+    {
+     "text": "Coagulating power depends on both sign and magnitude of the active ion's charge: opposite sign to the sol, and higher valency precipitates far more strongly.",
+     "marks": [
+      "both sign and magnitude",
+      "higher valency precipitates far more strongly"
+     ],
+     "page": 30
     }
    ],
    "callout": null,
@@ -11192,10 +11669,18 @@
      "pattern": "Which electrolyte has the highest coagulating power for a ferric hydroxide (positive) sol — NaCl, BaCl2, K2CrO4 or K3[Fe(CN)6]?",
      "move": "The sol is positive, so compare anions: [Fe(CN)6]3- has the highest valency, so K3[Fe(CN)6] wins",
      "page": 30
+    },
+    {
+     "pattern": "Lowest concentration needed to coagulate a positively charged sol is asked among several electrolytes",
+     "move": "Compare anions only: $[Fe(CN)_6]^{4-}$ from $K_4[Fe(CN)_6]$ has the highest valency, so the lowest concentration suffices",
+     "page": 31
     }
    ],
    "remember": [
-    "Hardy-Schulze: coagulating power shoots up with valency of the active ion — the ion whose sign is opposite to the sol's."
+    "Hardy-Schulze: coagulating power shoots up with valency of the active ion — the ion whose sign is opposite to the sol's.",
+    "Ferric chloride stops bleeding because $Fe^{3+}$ coagulates blood, a negatively charged sol",
+    "For a positive sol compare anions, for a negative sol compare cations — the same-sign ion does nothing",
+    "Adding electrolyte destroys a sol by coagulation; dialysis and diffusion through a membrane do not"
    ],
    "subject": "Chemistry",
    "topic": "Coagulation and the Hardy-Schulze rule",
@@ -11656,6 +12141,10 @@
     {
      "text": "The colloidal solution of gold is called purple of Cassius.",
      "source": 1
+    },
+    {
+     "text": "Gelatin protects gold sol, $As_2S_3$ sol and $Fe(OH)_3$ sol alike, with a gold number of only 0.005–0.01.",
+     "source": 1
     }
    ],
    "core": [
@@ -11683,6 +12172,14 @@
       "purple of Cassius"
      ],
      "page": 31
+    },
+    {
+     "text": "Gelatin protects gold sol, $As_2S_3$ sol and $Fe(OH)_3$ sol alike, with a gold number of only 0.005–0.01.",
+     "marks": [
+      "protects gold sol",
+      "gold number of only 0.005–0.01"
+     ],
+     "page": 31
     }
    ],
    "callout": null,
@@ -11691,10 +12188,17 @@
      "pattern": "Rank protective colloids by their gold numbers",
      "move": "Invert the numbers: the smallest gold number belongs to the strongest protector",
      "page": 31
+    },
+    {
+     "pattern": "Protective colloids with different gold numbers must be ranked",
+     "move": "Invert the ranking: lowest gold number means highest protective power",
+     "page": 31
     }
    ],
    "remember": [
-    "Gold number and protective power run in opposite directions — small gold number, big protection."
+    "Gold number and protective power run in opposite directions — small gold number, big protection.",
+    "Purple of Cassius is the colloidal solution of gold — the sol the gold number is measured against",
+    "Small gold number, strong protection: gelatin's 0.005–0.01 makes it the strongest protector here"
    ],
    "subject": "Chemistry",
    "topic": "Protective colloids and gold number",

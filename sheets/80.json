@@ -302,7 +302,7 @@
      "core": 3,
      "formulas": 2,
      "patterns": 1,
-     "remember": 1
+     "remember": 3
     },
     "pyqCount": 80
    },
@@ -312,8 +312,8 @@
     "counts": {
      "core": 4,
      "formulas": 0,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 4
     },
     "pyqCount": 80
    },
@@ -321,10 +321,10 @@
     "name": "The Twenty Amino Acids: Side Chains, Symbols and Codes",
     "title": "Twenty R groups, twenty names — and a one-letter code for each",
     "counts": {
-     "core": 3,
+     "core": 4,
      "formulas": 2,
      "patterns": 1,
-     "remember": 1
+     "remember": 3
     },
     "pyqCount": 80
    },
@@ -334,8 +334,8 @@
     "counts": {
      "core": 4,
      "formulas": 3,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 80
    },
@@ -346,7 +346,7 @@
      "core": 3,
      "formulas": 3,
      "patterns": 1,
-     "remember": 1
+     "remember": 3
     },
     "pyqCount": 80
    },
@@ -356,8 +356,8 @@
     "counts": {
      "core": 3,
      "formulas": 2,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 80
    },
@@ -368,7 +368,7 @@
      "core": 2,
      "formulas": 1,
      "patterns": 1,
-     "remember": 1
+     "remember": 3
     },
     "pyqCount": 80
    },
@@ -379,7 +379,7 @@
      "core": 2,
      "formulas": 0,
      "patterns": 1,
-     "remember": 1
+     "remember": 3
     },
     "pyqCount": 80
    },
@@ -390,7 +390,7 @@
      "core": 2,
      "formulas": 0,
      "patterns": 1,
-     "remember": 1
+     "remember": 3
     },
     "pyqCount": 80
    },
@@ -398,10 +398,10 @@
     "name": "Tertiary and Quaternary Structure, and Denaturation",
     "title": "Folding can be undone by heat and acid; the sequence cannot",
     "counts": {
-     "core": 3,
+     "core": 4,
      "formulas": 0,
      "patterns": 1,
-     "remember": 1
+     "remember": 3
     },
     "pyqCount": 80
    },
@@ -409,10 +409,10 @@
     "name": "Nucleic Acids: Components, Nucleoside and Nucleotide",
     "title": "Sugar + base is a nucleoside; add phosphate and it becomes a nucleotide",
     "counts": {
-     "core": 3,
+     "core": 4,
      "formulas": 1,
      "patterns": 1,
-     "remember": 1
+     "remember": 3
     },
     "pyqCount": 47
    },
@@ -423,7 +423,7 @@
      "core": 3,
      "formulas": 0,
      "patterns": 1,
-     "remember": 1
+     "remember": 3
     },
     "pyqCount": 47
    },
@@ -433,8 +433,8 @@
     "counts": {
      "core": 3,
      "formulas": 2,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 47
    },
@@ -445,7 +445,7 @@
      "core": 3,
      "formulas": 1,
      "patterns": 1,
-     "remember": 1
+     "remember": 3
     },
     "pyqCount": 80
    },
@@ -456,7 +456,7 @@
      "core": 3,
      "formulas": 0,
      "patterns": 1,
-     "remember": 1
+     "remember": 3
     },
     "pyqCount": 47
    },
@@ -467,7 +467,7 @@
      "core": 2,
      "formulas": 1,
      "patterns": 1,
-     "remember": 1
+     "remember": 3
     },
     "pyqCount": 80
    },
@@ -477,8 +477,8 @@
     "counts": {
      "core": 3,
      "formulas": 1,
-     "patterns": 1,
-     "remember": 1
+     "patterns": 2,
+     "remember": 3
     },
     "pyqCount": 80
    }
@@ -579,7 +579,9 @@
     }
    ],
    "remember": [
-    "Never draw the amino acid as plain $H_2N-\\ldots-COOH$ in water — the zwitter ion is the real form."
+    "Never draw the amino acid as plain $H_2N-\\ldots-COOH$ in water — the zwitter ion is the real form.",
+    "The Greek letter only locates the $NH_2$ group relative to the $COOH$ — and every amino acid in the human body is the $\\alpha$ kind.",
+    "Salt-like behaviour from one small molecule: high water solubility, crystalline solid, high melting point — all because the proton has already moved inside the molecule."
    ],
    "subject": "Chemistry",
    "topic": "Amino Acids and the Zwitter Ion",
@@ -1154,10 +1156,18 @@
      "pattern": "An amino acid structure is given and its family (neutral/acidic/basic) or essential status is asked",
      "move": "Read the side chain in the structure: an extra $COOH$ makes it acidic, an extra $NH_2$ makes it basic, a plain hydrocarbon R leaves it neutral.",
      "page": 4
+    },
+    {
+     "pattern": "Which amino acid is optically inactive, and which L-amino acid breaks the S-configuration rule?",
+     "move": "Glycine has no chiral centre, so it is optically inactive; cysteine is the lone R-configuration L-amino acid.",
+     "page": 4
     }
    ],
    "remember": [
-    "In the 20-amino-acid table the essential ones are starred: arginine, lysine, threonine, methionine, phenylalanine, tryptophan (and others marked *) — count and symbols are favourite one-markers."
+    "In the 20-amino-acid table the essential ones are starred: arginine, lysine, threonine, methionine, phenylalanine, tryptophan (and others marked *) — count and symbols are favourite one-markers.",
+    "Glycine is the only optically inactive amino acid (no chiral centre); cysteine is the only L-amino acid with R configuration — the rest are S.",
+    "Aspartic and glutamic acids are acidic because R carries a second $COOH$; their amides asparagine and glutamine carry $-CONH_2$ instead, so do not file them as acidic.",
+    "Essential means the body cannot make it: 10 of the 20 must come through the diet."
    ],
    "subject": "Chemistry",
    "topic": "Classification: Neutral, Acidic, Basic — and Essential Amino Acids",
@@ -1695,6 +1705,10 @@
     {
      "text": "Side chains worth spotting on sight: serine $HO-CH_2-$, cysteine $HS-CH_2-$, methionine $H_3C-S-CH_2-CH_2-$, arginine's guanidino chain $HN=C(NH_2)-NH-(CH_2)_3-$, and glutamine and asparagine are the amides of glutamic and aspartic acid, carrying $H_2N-CO-$ in the side chain.",
      "source": 1
+    },
+    {
+     "text": "Leucine and isoleucine differ only in where the branch sits: leucine's side chain is $(H_3C)_2CH-CH_2-$, isoleucine's is $H_3C-CH_2-CH(CH_3)-$ — same atoms, different skeleton.",
+     "source": 1
     }
    ],
    "core": [
@@ -1729,6 +1743,14 @@
       "glutamine and asparagine are the amides of glutamic and aspartic acid"
      ],
      "page": 5
+    },
+    {
+     "text": "Leucine and isoleucine differ only in where the branch sits: leucine's side chain is $(H_3C)_2CH-CH_2-$, isoleucine's is $H_3C-CH_2-CH(CH_3)-$ — same atoms, different skeleton.",
+     "marks": [
+      "differ only in where the branch sits",
+      "same atoms, different skeleton"
+     ],
+     "page": 5
     }
    ],
    "callout": null,
@@ -1740,7 +1762,9 @@
     }
    ],
    "remember": [
-    "One-letter codes are not always the first letter: Lys is K, Arg is R, Asn is N, Gln is Q, Trp is W, Phe is F."
+    "One-letter codes are not always the first letter: Lys is K, Arg is R, Asn is N, Gln is Q, Trp is W, Phe is F.",
+    "Proline is the odd one out in the table: the whole structure is drawn, because its nitrogen is part of the five-membered ring.",
+    "Tyrosine is just phenylalanine with a para $-OH$ on the ring; serine ($HO-CH_2-$), cysteine ($HS-CH_2-$) and methionine ($H_3C-S-CH_2-CH_2-$) are told apart by O versus S in the side chain."
    ],
    "subject": "Chemistry",
    "topic": "The Twenty Amino Acids: Side Chains, Symbols and Codes",
@@ -2267,6 +2291,12 @@
     {
      "n": 5,
      "file": "80 CHEMISTRY AMINO ACIDS NOTES BEST1-min.pdf",
+     "page": 20,
+     "url": "/pdfpage/80%20CHEMISTRY%20AMINO%20ACIDS%20NOTES%20BEST1-min.pdf/20.png"
+    },
+    {
+     "n": 6,
+     "file": "80 CHEMISTRY AMINO ACIDS NOTES BEST1-min.pdf",
      "page": 23,
      "url": "/pdfpage/80%20CHEMISTRY%20AMINO%20ACIDS%20NOTES%20BEST1-min.pdf/23.png"
     }
@@ -2309,7 +2339,7 @@
     },
     {
      "text": "Hence when the pH is below the isoelectric point the cation predominates and migrates to the cathode, while at pH above the isoelectric point the anion predominates and migrates to the anode. In short, the amino acid in water acts as an ampholyte: with $OH^-$ its cation form behaves as an acid, and its zwitter ion can also accept a proton and behave as a base.",
-     "source": 5
+     "source": 6
     }
    ],
    "core": [
@@ -2360,10 +2390,17 @@
      "pattern": "'The pH at which an amino acid does not migrate in an electric field is called…'",
      "move": "It is the isoelectric point — the pH of zero net charge; 'iso-electronic' and 'neutralisation point' are distractors.",
      "page": 19
+    },
+    {
+     "pattern": "Individual amino acids can be distinguished by which property?",
+     "move": "Their isoelectric points — each amino acid has its own pI, the pH of zero net charge.",
+     "page": 20
     }
    ],
    "remember": [
-    "At pI: [cation] = [anion], net charge zero, zwitter-ion concentration maximum — all three statements travel together."
+    "At pI: [cation] = [anion], net charge zero, zwitter-ion concentration maximum — all three statements travel together.",
+    "Below pI the cation predominates and migrates to the cathode; above pI the anion predominates and migrates to the anode — at pI itself there is no migration at all.",
+    "Individual amino acids are distinguished by their isoelectric points, not by carbylamine reaction or reduction."
    ],
    "subject": "Chemistry",
    "topic": "Isoelectric Point: Where Net Charge Is Zero",
@@ -2949,7 +2986,9 @@
     }
    ],
    "remember": [
-    "Acidic amino acid: average the two LOW $pK_a$ values. Basic amino acid: average the two HIGH $pK_a$ values. The odd one out is never used."
+    "Acidic amino acid: average the two LOW $pK_a$ values. Basic amino acid: average the two HIGH $pK_a$ values. The odd one out is never used.",
+    "Write the charge ladder first, then average: the two $pK_a$ values used are always the ones either side of the zero-charge form.",
+    "For a basic amino acid the ladder starts at $(+2)$, so the $COOH$ $pK_a$ (the lowest) is the one left out."
    ],
    "subject": "Chemistry",
    "topic": "Calculating the Isoelectric Point",
@@ -3546,10 +3585,17 @@
      "pattern": "'The sequence in which $\\alpha$-amino acids are linked to one another in a protein molecule is called…'",
      "move": "Sequence order is the primary structure; any option naming secondary, tertiary or quaternary structure is describing folding, not sequence.",
      "page": 20
+    },
+    {
+     "pattern": "A tripeptide hydrolyses to three named amino acids — how many sequences could it have had?",
+     "move": "Count permutations of the three residues: $3! = 6$ sequences (SAT, STA, ATS, AST, TAS, TSA).",
+     "page": 10
     }
    ],
    "remember": [
-    "Read and write every peptide N-terminal → C-terminal; GA and AG are different dipeptides."
+    "Read and write every peptide N-terminal → C-terminal; GA and AG are different dipeptides.",
+    "Hydrolysis gives back the pieces but not the order: a tripeptide hydrolysing to serine, alanine and threonine could have been any of 6 sequences.",
+    "Each peptide bond costs exactly one $H_2O$ — $OH$ from one $COOH$, $H$ from the next $NH_2$."
    ],
    "subject": "Chemistry",
    "topic": "Peptide Bonds and the Primary Structure",
@@ -4116,7 +4162,9 @@
     }
    ],
    "remember": [
-    "Repetition is allowed in the $X^n$ count — GG and AA are included."
+    "Repetition is allowed in the $X^n$ count — GG and AA are included.",
+    "Do not swap X and n: 10 kinds of amino acid in an octapeptide give $10^8$, not $8^{10}$.",
+    "$X^n$ counts free choice at every position; once hydrolysis fixes which residues are present, switch to permutations."
    ],
    "subject": "Chemistry",
    "topic": "Counting Polypeptides: The $X^n$ Rule",
@@ -4668,7 +4716,9 @@
     }
    ],
    "remember": [
-    "Enzymes are globular proteins — that one fact links this table to the enzyme topic."
+    "Enzymes are globular proteins — that one fact links this table to the enzyme topic.",
+    "Keratin (hair) and myosin (muscles) are fibrous; insulin, albumin and haemoglobin are globular — the example lists are asked as often as the definitions.",
+    "Fibrous chains are held together by H-bonding and sulphur linkages, which is why they stay linear and insoluble."
    ],
    "subject": "Chemistry",
    "topic": "Fibrous versus Globular Proteins",
@@ -5230,7 +5280,9 @@
     }
    ],
    "remember": [
-    "Helix = intra, sheet = inter — the single most-tested line of this topic."
+    "Helix = intra, sheet = inter — the single most-tested line of this topic.",
+    "Both secondary structures are held by H-bonding between $C=O$ and $NH$ — the trap is only whether the partners sit in the same chain (helix) or in neighbouring chains (sheet).",
+    "Secondary structure is a regular folding pattern of the chain, not the sequence: sequence is primary structure."
    ],
    "subject": "Chemistry",
    "topic": "Secondary Structure: Alpha-Helix and Beta-Pleated Sheet",
@@ -5757,6 +5809,10 @@
     {
      "text": "On denaturation/hydrolysis the secondary and tertiary structures are destroyed, while the primary structure — the polypeptide chain itself — survives denaturation; only hydrolysis breaks the chain down to amino acids.",
      "source": 2
+    },
+    {
+     "text": "Heating with acid unfolds the tertiary structure: the hydrophobic interior is exposed and the protein becomes water-insoluble, while the primary chain itself remains.",
+     "source": 1
     }
    ],
    "core": [
@@ -5799,6 +5855,14 @@
       "the primary structure — the polypeptide chain itself — survives denaturation"
      ],
      "page": 12
+    },
+    {
+     "text": "Heating with acid unfolds the tertiary structure: the hydrophobic interior is exposed and the protein becomes water-insoluble, while the primary chain itself remains.",
+     "marks": [
+      "hydrophobic interior is exposed",
+      "protein becomes water-insoluble"
+     ],
+     "page": 11
     }
    ],
    "callout": null,
@@ -5810,7 +5874,9 @@
     }
    ],
    "remember": [
-    "Sickle-cell anaemia is caused by defective haemoglobin — a primary-structure defect with quaternary consequences."
+    "Sickle-cell anaemia is caused by defective haemoglobin — a primary-structure defect with quaternary consequences.",
+    "Tertiary structure folds one chain (hydrophobic parts inside, hydrophilic parts outside); quaternary structure assembles more than one folded chain.",
+    "Denaturation destroys secondary and tertiary structure but leaves the primary sequence intact — only hydrolysis cuts the chain into amino acids."
    ],
    "subject": "Chemistry",
    "topic": "Tertiary and Quaternary Structure, and Denaturation",
@@ -6315,6 +6381,12 @@
      "file": "80 CHEMISTRY AMINO ACIDS NOTES BEST1-min.pdf",
      "page": 12,
      "url": "/pdfpage/80%20CHEMISTRY%20AMINO%20ACIDS%20NOTES%20BEST1-min.pdf/12.png"
+    },
+    {
+     "n": 2,
+     "file": "80 CHEMISTRY AMINO ACIDS NOTES BEST1-min.pdf",
+     "page": 13,
+     "url": "/pdfpage/80%20CHEMISTRY%20AMINO%20ACIDS%20NOTES%20BEST1-min.pdf/13.png"
     }
    ],
    "formulas": [
@@ -6337,6 +6409,10 @@
     {
      "text": "The sugar is a five-membered ring: ribose is the five-membered ring sugar of RNA, and removing an oxygen at the 2-position gives deoxyribose, the sugar of DNA.",
      "source": 1
+    },
+    {
+     "text": "In a nucleotide the order of joining is fixed: $H_3PO_4$ joins the sugar, and the base joins the sugar at its $C_1$ — phosphate never attaches directly to the base.",
+     "source": 2
     }
    ],
    "core": [
@@ -6379,6 +6455,14 @@
        "page": 12
       }
      ]
+    },
+    {
+     "text": "In a nucleotide the order of joining is fixed: $H_3PO_4$ joins the sugar, and the base joins the sugar at its $C_1$ — phosphate never attaches directly to the base.",
+     "marks": [
+      "$H_3PO_4$ joins the sugar",
+      "phosphate never attaches directly to the base"
+     ],
+     "page": 13
     }
    ],
    "callout": null,
@@ -6390,7 +6474,9 @@
     }
    ],
    "remember": [
-    "Nucleoside = sugar + base only. The 't' in nucleotide stands with the phosphate — if $H_3PO_4$ is there, it is a nucleotide."
+    "Nucleoside = sugar + base only. The 't' in nucleotide stands with the phosphate — if $H_3PO_4$ is there, it is a nucleotide.",
+    "Deoxyribose is ribose with one oxygen removed at the 2-position — that single missing O is the DNA/RNA sugar difference.",
+    "DNA is the heredity molecule: cell → nucleus → chromosomes → DNA and RNA."
    ],
    "subject": "Chemistry",
    "topic": "Nucleic Acids: Components, Nucleoside and Nucleotide",
@@ -6766,7 +6852,9 @@
     }
    ],
    "remember": [
-    "Purines are the big bases (two rings) with the short names: A and G. Pyrimidines are single-ring: C, T, U."
+    "Purines are the big bases (two rings) with the short names: A and G. Pyrimidines are single-ring: C, T, U.",
+    "Thymine is methylated uracil: uracil is pyrimidine + two $OH$, thymine adds a $CH_3$, cytosine swaps one $OH$ for $NH_2$.",
+    "Adenine is purine + $NH_2$ only; guanine is purine + $NH_2$ + $OH$ — the extra $OH$ is the whole difference."
    ],
    "subject": "Chemistry",
    "topic": "Nitrogen Bases: Pyrimidines and Purines",
@@ -7150,10 +7238,17 @@
      "pattern": "A DNA/RNA comparison statement is given — pick the correct one",
      "move": "Check all three differences together — sugar, the T/U base, and single versus double strand; one wrong pairing in the options is the usual trap.",
      "page": 14
+    },
+    {
+     "pattern": "How many hydrogen bonds hold a stated stretch of paired bases together?",
+     "move": "Score each pair separately: 3 for every G–C pair, 2 for every A–T pair, then add.",
+     "page": 14
     }
    ],
    "remember": [
-    "G≡C is the stronger pair (3 H-bonds); A=T has only 2."
+    "G≡C is the stronger pair (3 H-bonds); A=T has only 2.",
+    "DNA controls, RNA synthesises protein — and the base alphabets differ by exactly one letter: T in DNA, U in RNA.",
+    "Count H-bonds by the pair, not the strand: G≡C has 3, A=T has 2."
    ],
    "subject": "Chemistry",
    "topic": "DNA versus RNA",
@@ -7525,7 +7620,9 @@
     }
    ],
    "remember": [
-    "Enzyme = globular protein + catalyst that lowers activation energy; it is not consumed."
+    "Enzyme = globular protein + catalyst that lowers activation energy; it is not consumed.",
+    "Oxidoreductases do both halves of a redox pair: they oxidise one unit and reduce another.",
+    "Order matters in a hydrolysis chain: diastase takes starch to maltose first, maltase takes maltose to glucose second — swapping X and Y is the standard wrong option."
    ],
    "subject": "Chemistry",
    "topic": "Enzymes",
@@ -8083,7 +8180,9 @@
     }
    ],
    "remember": [
-    "Mnemonic from the notes: FADEK for the fat-soluble set — A, D, E, K."
+    "Mnemonic from the notes: FADEK for the fat-soluble set — A, D, E, K.",
+    "The B group is not one vitamin: $B_1$ → beri-beri, $B_2$ → cheilosis, $B_6$ → convulsions, $B_{12}$ → anaemia.",
+    "Vitamin D deficiency gives two named conditions together — rickets and osteomalacia; vitamin E gives muscle weakness and fragility of RBCs."
    ],
    "subject": "Chemistry",
    "topic": "Vitamins and Deficiency Diseases",
@@ -8437,7 +8536,9 @@
     }
    ],
    "remember": [
-    "Biuret test needs peptide bonds: it detects the polypeptide chain, not single amino acids."
+    "Biuret test needs peptide bonds: it detects the polypeptide chain, not single amino acids.",
+    "The test is named after biuret itself, made by heating urea to $180^{\\circ}C$ — the simplest compound that answers it.",
+    "The violet colour is a coordination complex with $Cu^{2+}$, not a precipitate: violet solution means peptide bonds are present."
    ],
    "subject": "Chemistry",
    "topic": "Biuret Test for Proteins",
@@ -9010,10 +9111,17 @@
      "pattern": "How many of a listed set of peptides are positively charged at pH = 7.0?",
      "move": "At pH 7 the terminal $NH_3^+$ and $COO^-$ cancel; the net charge is decided purely by the ionisable side chains — count lysine-type (+) against aspartate/glutamate-type (−).",
      "page": 30
+    },
+    {
+     "pattern": "Glycine is prepared from a halo-acetic acid with excess $NH_3$ then hydrolysis — chloro or bromo starting acid?",
+     "move": "Both work: chloroacetic acid and bromoacetic acid both give glycine by this route.",
+     "page": 20
     }
    ],
    "remember": [
-    "Halo-acetic acid + excess $NH_3$, then hydrolysis, is the exercise route to glycine — both chloro and bromo starting acids work."
+    "Halo-acetic acid + excess $NH_3$, then hydrolysis, is the exercise route to glycine — both chloro and bromo starting acids work.",
+    "At pH 7 an amide side chain ($CH_2CONH_2$) is neutral, a $CH_2COOH$ side chain is negative and a $(CH_2)_4NH_2$ side chain is positive — only the ionisable side chains decide the peptide's charge.",
+    "Alanine with nitrous acid loses its $NH_2$ group as $N_2$ gas — the amino group is replaced, with $N_2$ and $H_2O$ released."
    ],
    "subject": "Chemistry",
    "topic": "Exercise Patterns: Amino-Acid Behaviour Under Questions",

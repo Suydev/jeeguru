@@ -290,10 +290,10 @@
     "name": "Ethers: introduction and IUPAC nomenclature",
     "title": "Name an ether as an alkoxyalkane: the smaller group rides with the oxygen, the larger carries the parent name.",
     "counts": {
-     "core": 3,
+     "core": 4,
      "formulas": 2,
      "patterns": 1,
-     "remember": 2
+     "remember": 4
     },
     "pyqCount": 24
    },
@@ -304,7 +304,7 @@
      "core": 3,
      "formulas": 0,
      "patterns": 1,
-     "remember": 1
+     "remember": 3
     },
     "pyqCount": 24
    },
@@ -315,7 +315,7 @@
      "core": 4,
      "formulas": 0,
      "patterns": 1,
-     "remember": 1
+     "remember": 4
     },
     "pyqCount": 24
    },
@@ -326,7 +326,7 @@
      "core": 3,
      "formulas": 0,
      "patterns": 1,
-     "remember": 1
+     "remember": 3
     },
     "pyqCount": 24
    },
@@ -334,12 +334,12 @@
     "name": "Organometallic compounds: the ionic character ladder",
     "title": "The more electropositive the metal, the more ionic the C-M bond — and the wilder the reagent.",
     "counts": {
-     "core": 4,
+     "core": 5,
      "formulas": 0,
      "patterns": 2,
-     "remember": 2
+     "remember": 4
     },
-    "pyqCount": 24
+    "pyqCount": 73
    },
    {
     "name": "Retrosynthetic analysis with Grignard reagents",
@@ -348,9 +348,9 @@
      "core": 3,
      "formulas": 1,
      "patterns": 1,
-     "remember": 1
+     "remember": 3
     },
-    "pyqCount": 24
+    "pyqCount": 73
    },
    {
     "name": "Cleavage of ethers: oxonium salts and the first step",
@@ -359,7 +359,7 @@
      "core": 2,
      "formulas": 1,
      "patterns": 1,
-     "remember": 1
+     "remember": 3
     },
     "pyqCount": 24
    },
@@ -367,10 +367,10 @@
     "name": "SN1 cleavage of ethers",
     "title": "When one side can form a stable carbocation, the C-O bond breaks on its own and the halide just collects the cation.",
     "counts": {
-     "core": 3,
+     "core": 4,
      "formulas": 1,
      "patterns": 1,
-     "remember": 1
+     "remember": 3
     },
     "pyqCount": 24
    },
@@ -381,7 +381,7 @@
      "core": 4,
      "formulas": 2,
      "patterns": 1,
-     "remember": 2
+     "remember": 4
     },
     "pyqCount": 24
    },
@@ -392,7 +392,7 @@
      "core": 3,
      "formulas": 1,
      "patterns": 1,
-     "remember": 1
+     "remember": 3
     },
     "pyqCount": 24
    },
@@ -403,7 +403,7 @@
      "core": 3,
      "formulas": 0,
      "patterns": 1,
-     "remember": 1
+     "remember": 3
     },
     "pyqCount": 24
    },
@@ -414,7 +414,7 @@
      "core": 4,
      "formulas": 1,
      "patterns": 1,
-     "remember": 1
+     "remember": 3
     },
     "pyqCount": 24
    },
@@ -425,7 +425,7 @@
      "core": 3,
      "formulas": 1,
      "patterns": 1,
-     "remember": 1
+     "remember": 3
     },
     "pyqCount": 24
    },
@@ -436,7 +436,7 @@
      "core": 3,
      "formulas": 1,
      "patterns": 1,
-     "remember": 1
+     "remember": 3
     },
     "pyqCount": 24
    },
@@ -447,7 +447,7 @@
      "core": 2,
      "formulas": 1,
      "patterns": 1,
-     "remember": 1
+     "remember": 3
     },
     "pyqCount": 24
    },
@@ -458,7 +458,7 @@
      "core": 4,
      "formulas": 2,
      "patterns": 1,
-     "remember": 1
+     "remember": 4
     },
     "pyqCount": 24
    },
@@ -469,7 +469,7 @@
      "core": 3,
      "formulas": 1,
      "patterns": 1,
-     "remember": 1
+     "remember": 4
     },
     "pyqCount": 24
    },
@@ -480,7 +480,7 @@
      "core": 4,
      "formulas": 2,
      "patterns": 1,
-     "remember": 1
+     "remember": 4
     },
     "pyqCount": 24
    },
@@ -491,7 +491,7 @@
      "core": 3,
      "formulas": 0,
      "patterns": 1,
-     "remember": 1
+     "remember": 3
     },
     "pyqCount": 24
    }
@@ -542,6 +542,10 @@
     {
      "text": "Methyl phenyl ether is called anisole, and its IUPAC name is methoxybenzene; ethylene oxide is a cyclic ether, the epoxide.",
      "source": 1
+    },
+    {
+     "text": "A phenyl group carrying a long chain flips the naming pattern: $C_6H_5-O-(CH_2)_6-CH_3$ is 1-phenoxyheptane, the phenoxy group riding on the heptane parent.",
+     "source": 2
     }
    ],
    "core": [
@@ -568,6 +572,14 @@
       "methoxybenzene"
      ],
      "page": 3
+    },
+    {
+     "text": "A phenyl group carrying a long chain flips the naming pattern: $C_6H_5-O-(CH_2)_6-CH_3$ is 1-phenoxyheptane, the phenoxy group riding on the heptane parent.",
+     "marks": [
+      "1-phenoxyheptane",
+      "phenoxy group riding on the heptane parent"
+     ],
+     "page": 4
     }
    ],
    "callout": null,
@@ -580,7 +592,9 @@
    ],
    "remember": [
     "Ethyl phenyl ether is phenetole; its IUPAC name is ethoxybenzene.",
-    "1,2-Dimethoxyethane is CH3-O-CH2-CH2-OCH3 — an ether at both ends."
+    "1,2-Dimethoxyethane is CH3-O-CH2-CH2-OCH3 — an ether at both ends.",
+    "Ethylene oxide is a cyclic ether — the epoxide ring — not an open-chain ether like diethyl ether.",
+    "In an alkoxyalkane name the smaller group takes the -oxy ending; the larger group keeps the parent hydrocarbon name."
    ],
    "subject": "Chemistry",
    "topic": "Ethers: introduction and IUPAC nomenclature",
@@ -802,7 +816,9 @@
     }
    ],
    "remember": [
-    "When the phenyl group carries the longer chain, the name flips to phenoxyalkane instead of alkoxybenzene."
+    "When the phenyl group carries the longer chain, the name flips to phenoxyalkane instead of alkoxybenzene.",
+    "Phenyl isopentyl ether is 3-methylbutoxybenzene in IUPAC — the branched butoxy chain, not the phenyl ring, carries the numbering story (p.4).",
+    "Methyl vinyl ether is methoxyethene: an unsaturated ether still names as an alkoxyalkene."
    ],
    "subject": "Chemistry",
    "topic": "The ether name table: common names versus IUPAC names",
@@ -1052,7 +1068,10 @@
     }
    ],
    "remember": [
-    "Ethers are fairly soluble in common organic solvents such as alcohol, benzene and chloroform."
+    "Ethers are fairly soluble in common organic solvents such as alcohol, benzene and chloroform.",
+    "Numbers fix the order: n-heptane $98^\\circ C$, methyl n-pentyl ether $110^\\circ C$, n-hexyl alcohol $157^\\circ C$ — the ether sits with the alkane, far below the alcohol.",
+    "An ether's water solubility comes from hydrogen bonding to water, not between ether molecules — about 8 g per 100 g of water for diethyl ether, falling as molecular mass rises.",
+    "The $C-O-C$ angle is about $110^\\circ$, not $180^\\circ$ — that bend is why the two C-O dipoles fail to cancel."
    ],
    "subject": "Chemistry",
    "topic": "General properties of ethers",
@@ -1279,7 +1298,9 @@
     }
    ],
    "remember": [
-    "Crown ether naming: total ring atoms first, oxygen atoms second."
+    "Crown ether naming: total ring atoms first, oxygen atoms second.",
+    "In x-crown-y the first number counts every ring atom and the second counts only the oxygens: 15-crown-5 has a 15-membered ring, not 15 oxygens.",
+    "Crown ethers may be regarded as condensation polymers of ethylene glycol — the -CH2CH2-O- unit repeats around the ring."
    ],
    "subject": "Chemistry",
    "topic": "Crown ethers",
@@ -1474,6 +1495,10 @@
     {
      "text": "The organometallics of lithium and magnesium, of intermediate ionic character, are easy to prepare and are used as synthetic reagents; DiBAL-H, $(i-Bu)_2AlH$, ethylmagnesium iodide and ethyl lithium are standard examples.",
      "source": 1
+    },
+    {
+     "text": "The entrance test is a direct metal-carbon bond: in the worked exercise $CH_3CH_2ONa$, $NaNH_2$ and LDA are all rejected because their metal is joined to oxygen or nitrogen, and only DiBAL-H and $CH_3MgBr$, with metal bonded to carbon, count as organometallic.",
+     "source": 2
     }
    ],
    "core": [
@@ -1516,6 +1541,14 @@
        "page": 6
       }
      ]
+    },
+    {
+     "text": "The entrance test is a direct metal-carbon bond: in the worked exercise $CH_3CH_2ONa$, $NaNH_2$ and LDA are all rejected because their metal is joined to oxygen or nitrogen, and only DiBAL-H and $CH_3MgBr$, with metal bonded to carbon, count as organometallic.",
+     "marks": [
+      "only DiBAL-H and $CH_3MgBr$",
+      "metal bonded to carbon"
+     ],
+     "page": 7
     }
    ],
    "callout": {
@@ -1539,7 +1572,9 @@
    ],
    "remember": [
     "More electropositive the metal, more ionic the C-M bond.",
-    "Sodium alkoxides are not organometallic — the metal touches oxygen, not carbon."
+    "Sodium alkoxides are not organometallic — the metal touches oxygen, not carbon.",
+    "The entrance test is strict: in the p.7 exercise only DiBAL-H and CH3MgBr qualify — CH3CH2ONa, NaNH2 and LDA all fail because their metal sits on oxygen or nitrogen, not carbon.",
+    "Organosodium and organopotassium compounds are inflammable in air and react violently with water; tetraethyl lead and diethyl mercury are the calm, covalent end of the ladder."
    ],
    "subject": "Chemistry",
    "topic": "Organometallic compounds: the ionic character ladder",
@@ -1549,148 +1584,442 @@
    "cached": false,
    "isTopicSheet": true,
    "chapterFile": "94 CHEMISTRY ETHERS NOTES BEST1-min.pdf",
-   "bankTopic": "Properties, Preparation and Uses of Ethers",
+   "bankTopic": "Properties, Preparation and Uses of Alcohols",
    "pyqs": [
     {
-     "qid": "ml8t8qb2",
+     "qid": "ml8t8mc3",
      "exam": "jee-main",
      "year": 2026,
      "type": "mcq"
     },
     {
-     "qid": "mnsik95h",
+     "qid": "ml98p3bx",
      "exam": "jee-main",
      "year": 2026,
      "type": "mcq"
     },
     {
-     "qid": "m6qrqq20",
+     "qid": "ml98p5ln",
      "exam": "jee-main",
-     "year": 2025,
-     "type": "integer"
+     "year": 2026,
+     "type": "mcq"
     },
     {
-     "qid": "m6w9ofzi",
+     "qid": "mnswhqzb",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnt2t6zz",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6t9xwxk",
      "exam": "jee-main",
      "year": 2025,
      "type": "mcq"
     },
     {
-     "qid": "m9e5ja21",
-     "exam": "jee-main",
-     "year": 2025,
-     "type": "mcq"
-    },
-    {
-     "qid": "mb1nveun",
+     "qid": "mawvtggn",
      "exam": "jee-advanced",
      "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "maxff5kw",
+     "exam": "jee-advanced",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lscqdzy7",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lscrltrw",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lse7anlk",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv7v4rn5",
+     "exam": "jee-main",
+     "year": 2024,
      "type": "integer"
     },
     {
-     "qid": "lv7v4rl6",
+     "qid": "lv9s2spq",
      "exam": "jee-main",
      "year": 2024,
      "type": "mcq"
     },
     {
-     "qid": "lv9s2sux",
-     "exam": "jee-main",
-     "year": 2024,
-     "type": "mcq"
-    },
-    {
-     "qid": "1ldyfjszm",
+     "qid": "1ldo2zs1k",
      "exam": "jee-main",
      "year": 2023,
      "type": "mcq"
     },
     {
-     "qid": "1lgq4gt4t",
+     "qid": "1ldojp9ui",
      "exam": "jee-main",
      "year": 2023,
      "type": "mcq"
     },
     {
-     "qid": "1lgyh8qi0",
+     "qid": "1ldsc9ica",
      "exam": "jee-main",
      "year": 2023,
      "type": "mcq"
     },
     {
-     "qid": "1l6nwu2qw",
+     "qid": "1ldsdbhpa",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldsduqv0",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgp2ilme",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgp38f1x",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgsz0375",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgv0ysut",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgv0zddq",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgvurueq",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh02rkk8",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh03g9az",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh334lwn",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "ldo8k1qk",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l54zeapq",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5bdivfj",
      "exam": "jee-main",
      "year": 2022,
      "type": "mcq"
     },
     {
-     "qid": "0lrrUO9zxzwxOhGM3r1kmirty7g",
+     "qid": "1l5w6amo7",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6e1l880",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6e1u9l1",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6gqtvmh",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6mddnrr",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6rkwll0",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krq6uo5j",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1krt39d4z",
      "exam": "jee-main",
      "year": 2021,
      "type": "mcq"
     },
     {
-     "qid": "1kteci83s",
+     "qid": "1krurtlf4",
      "exam": "jee-main",
      "year": 2021,
      "type": "mcq"
     },
     {
-     "qid": "NOW4JMyNZMngBFGBGajgy2xukevlpd4e",
+     "qid": "1ks1goqui",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ks1i6qcq",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kte9oknz",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktiauoy6",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "3S1G0WJPmCpX2z10Ng1klurc923",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "E36Nb9UgyKdJvIbRBu1kltad830",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "xsynSPB8peLQHp5nqg1kludyyt8",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "9es9FKJsogZ8zetFKjjgy2xukf93vbhw",
      "exam": "jee-main",
      "year": 2020,
      "type": "mcq"
     },
     {
-     "qid": "Ql8hoht3jdmCkzmjUj7k9k2k5hkvdf5",
+     "qid": "IgBn4j6zm4S8sypUKIjgy2xukfcfw0ni",
      "exam": "jee-main",
      "year": 2020,
      "type": "mcq"
     },
     {
-     "qid": "dNrvBHTF6tk0VbIIE07k9k2k5eoyyxh",
+     "qid": "ORn23E9xAOc8ukbSldjgy2xukfcemrnn",
      "exam": "jee-main",
      "year": 2020,
      "type": "mcq"
     },
     {
-     "qid": "oNXmg8E38aW7ulbSxpjgy2xukeygdviv",
-     "exam": "jee-main",
-     "year": 2020,
-     "type": "mcq"
-    },
-    {
-     "qid": "pa4skd6pqvIlYlynZixya",
+     "qid": "0T30OIGXiLWPby3zBj4re",
      "exam": "jee-main",
      "year": 2019,
      "type": "mcq"
     },
     {
-     "qid": "c4MAYWLebM3oCPFwVKzpd",
+     "qid": "TrlneZKh7RxFxu9KmlPd3",
      "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "gU9Ji3pAYwt6nyngcc14k",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "24gp2b6hIkRCL19c",
+     "exam": "jee-advanced",
      "year": 2018,
      "type": "mcq"
     },
     {
-     "qid": "1l17ovzg8",
+     "qid": "SBG3Pwr42Miq7v2n",
      "exam": "jee-advanced",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "ttW233XnNZepmqXNTrAx7",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "0xVdcFmwK7EJXT4nkWYJI",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "fnDYX5xkFBLnTgdb",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "tdjhEQYgwwe1qxvNtV9Ih",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l0vzyuwd",
+     "exam": "jee-advanced",
+     "year": 2015,
+     "type": "integer"
+    },
+    {
+     "qid": "jIFtaNeZrGrvSnIr",
+     "exam": "jee-main",
      "year": 2014,
      "type": "mcq"
     },
     {
-     "qid": "1l1ndhlxh",
-     "exam": "jee-advanced",
+     "qid": "OF4fQ69S9QNL7Qbo",
+     "exam": "jee-main",
      "year": 2013,
      "type": "mcq"
     },
     {
-     "qid": "plPnh9m4gar6Qxf5",
+     "qid": "1lewqrnf0",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "F20jceMYLocIsmNj",
+     "exam": "jee-main",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfz04xgy",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfz05kgx",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfz0gunu",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "TI4fYt2BBabwcPlc",
+     "exam": "jee-main",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "x42SILnIb5lar5l6",
      "exam": "jee-main",
      "year": 2006,
      "type": "mcq"
     },
     {
-     "qid": "rKpvjN3h9RhkMatE",
+     "qid": "2nHqBAvmBhJ6Guml",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "M7I9T2V8qoOi1qGw",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "ck76sYgqmIYWnnqD",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "wD7xPfbcf8ctAFRK",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "4sIot5QGUtwc9g6c",
      "exam": "jee-main",
      "year": 2003,
      "type": "mcq"
@@ -1767,7 +2096,9 @@
     }
    ],
    "remember": [
-    "Work-up after a Grignard addition here uses aqueous NH4Cl, a mild proton source."
+    "Work-up after a Grignard addition here uses aqueous NH4Cl, a mild proton source.",
+    "One target, three disconnections: the same tertiary alcohol comes from pentan-3-one + PhMgBr, propiophenone + EtMgBr, or methyl benzoate + 2 EtMgBr.",
+    "The ester disconnection is the only one that spends two moles of Grignard reagent — the ester carbonyl accepts two groups."
    ],
    "subject": "Chemistry",
    "topic": "Retrosynthetic analysis with Grignard reagents",
@@ -1777,148 +2108,442 @@
    "cached": false,
    "isTopicSheet": true,
    "chapterFile": "94 CHEMISTRY ETHERS NOTES BEST1-min.pdf",
-   "bankTopic": "Properties, Preparation and Uses of Ethers",
+   "bankTopic": "Properties, Preparation and Uses of Alcohols",
    "pyqs": [
     {
-     "qid": "ml8t8qb2",
+     "qid": "ml8t8mc3",
      "exam": "jee-main",
      "year": 2026,
      "type": "mcq"
     },
     {
-     "qid": "mnsik95h",
+     "qid": "ml98p3bx",
      "exam": "jee-main",
      "year": 2026,
      "type": "mcq"
     },
     {
-     "qid": "m6qrqq20",
+     "qid": "ml98p5ln",
      "exam": "jee-main",
-     "year": 2025,
-     "type": "integer"
+     "year": 2026,
+     "type": "mcq"
     },
     {
-     "qid": "m6w9ofzi",
+     "qid": "mnswhqzb",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "mnt2t6zz",
+     "exam": "jee-main",
+     "year": 2026,
+     "type": "mcq"
+    },
+    {
+     "qid": "m6t9xwxk",
      "exam": "jee-main",
      "year": 2025,
      "type": "mcq"
     },
     {
-     "qid": "m9e5ja21",
-     "exam": "jee-main",
-     "year": 2025,
-     "type": "mcq"
-    },
-    {
-     "qid": "mb1nveun",
+     "qid": "mawvtggn",
      "exam": "jee-advanced",
      "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "maxff5kw",
+     "exam": "jee-advanced",
+     "year": 2025,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lscqdzy7",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lscrltrw",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "jaoe38c1lse7anlk",
+     "exam": "jee-main",
+     "year": 2024,
+     "type": "mcq"
+    },
+    {
+     "qid": "lv7v4rn5",
+     "exam": "jee-main",
+     "year": 2024,
      "type": "integer"
     },
     {
-     "qid": "lv7v4rl6",
+     "qid": "lv9s2spq",
      "exam": "jee-main",
      "year": 2024,
      "type": "mcq"
     },
     {
-     "qid": "lv9s2sux",
-     "exam": "jee-main",
-     "year": 2024,
-     "type": "mcq"
-    },
-    {
-     "qid": "1ldyfjszm",
+     "qid": "1ldo2zs1k",
      "exam": "jee-main",
      "year": 2023,
      "type": "mcq"
     },
     {
-     "qid": "1lgq4gt4t",
+     "qid": "1ldojp9ui",
      "exam": "jee-main",
      "year": 2023,
      "type": "mcq"
     },
     {
-     "qid": "1lgyh8qi0",
+     "qid": "1ldsc9ica",
      "exam": "jee-main",
      "year": 2023,
      "type": "mcq"
     },
     {
-     "qid": "1l6nwu2qw",
+     "qid": "1ldsdbhpa",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ldsduqv0",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgp2ilme",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgp38f1x",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgsz0375",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lgv0ysut",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgv0zddq",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "1lgvurueq",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh02rkk8",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh03g9az",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lh334lwn",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "integer"
+    },
+    {
+     "qid": "ldo8k1qk",
+     "exam": "jee-main",
+     "year": 2023,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l54zeapq",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "integer"
+    },
+    {
+     "qid": "1l5bdivfj",
      "exam": "jee-main",
      "year": 2022,
      "type": "mcq"
     },
     {
-     "qid": "0lrrUO9zxzwxOhGM3r1kmirty7g",
+     "qid": "1l5w6amo7",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6e1l880",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6e1u9l1",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6gqtvmh",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6mddnrr",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l6rkwll0",
+     "exam": "jee-main",
+     "year": 2022,
+     "type": "mcq"
+    },
+    {
+     "qid": "1krq6uo5j",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "integer"
+    },
+    {
+     "qid": "1krt39d4z",
      "exam": "jee-main",
      "year": 2021,
      "type": "mcq"
     },
     {
-     "qid": "1kteci83s",
+     "qid": "1krurtlf4",
      "exam": "jee-main",
      "year": 2021,
      "type": "mcq"
     },
     {
-     "qid": "NOW4JMyNZMngBFGBGajgy2xukevlpd4e",
+     "qid": "1ks1goqui",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ks1i6qcq",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1kte9oknz",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "1ktiauoy6",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "3S1G0WJPmCpX2z10Ng1klurc923",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "E36Nb9UgyKdJvIbRBu1kltad830",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "xsynSPB8peLQHp5nqg1kludyyt8",
+     "exam": "jee-main",
+     "year": 2021,
+     "type": "mcq"
+    },
+    {
+     "qid": "9es9FKJsogZ8zetFKjjgy2xukf93vbhw",
      "exam": "jee-main",
      "year": 2020,
      "type": "mcq"
     },
     {
-     "qid": "Ql8hoht3jdmCkzmjUj7k9k2k5hkvdf5",
+     "qid": "IgBn4j6zm4S8sypUKIjgy2xukfcfw0ni",
      "exam": "jee-main",
      "year": 2020,
      "type": "mcq"
     },
     {
-     "qid": "dNrvBHTF6tk0VbIIE07k9k2k5eoyyxh",
+     "qid": "ORn23E9xAOc8ukbSldjgy2xukfcemrnn",
      "exam": "jee-main",
      "year": 2020,
      "type": "mcq"
     },
     {
-     "qid": "oNXmg8E38aW7ulbSxpjgy2xukeygdviv",
-     "exam": "jee-main",
-     "year": 2020,
-     "type": "mcq"
-    },
-    {
-     "qid": "pa4skd6pqvIlYlynZixya",
+     "qid": "0T30OIGXiLWPby3zBj4re",
      "exam": "jee-main",
      "year": 2019,
      "type": "mcq"
     },
     {
-     "qid": "c4MAYWLebM3oCPFwVKzpd",
+     "qid": "TrlneZKh7RxFxu9KmlPd3",
      "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "gU9Ji3pAYwt6nyngcc14k",
+     "exam": "jee-main",
+     "year": 2019,
+     "type": "mcq"
+    },
+    {
+     "qid": "24gp2b6hIkRCL19c",
+     "exam": "jee-advanced",
      "year": 2018,
      "type": "mcq"
     },
     {
-     "qid": "1l17ovzg8",
+     "qid": "SBG3Pwr42Miq7v2n",
      "exam": "jee-advanced",
+     "year": 2018,
+     "type": "mcq"
+    },
+    {
+     "qid": "ttW233XnNZepmqXNTrAx7",
+     "exam": "jee-main",
+     "year": 2017,
+     "type": "mcq"
+    },
+    {
+     "qid": "0xVdcFmwK7EJXT4nkWYJI",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "fnDYX5xkFBLnTgdb",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "tdjhEQYgwwe1qxvNtV9Ih",
+     "exam": "jee-main",
+     "year": 2016,
+     "type": "mcq"
+    },
+    {
+     "qid": "1l0vzyuwd",
+     "exam": "jee-advanced",
+     "year": 2015,
+     "type": "integer"
+    },
+    {
+     "qid": "jIFtaNeZrGrvSnIr",
+     "exam": "jee-main",
      "year": 2014,
      "type": "mcq"
     },
     {
-     "qid": "1l1ndhlxh",
-     "exam": "jee-advanced",
+     "qid": "OF4fQ69S9QNL7Qbo",
+     "exam": "jee-main",
      "year": 2013,
      "type": "mcq"
     },
     {
-     "qid": "plPnh9m4gar6Qxf5",
+     "qid": "1lewqrnf0",
+     "exam": "jee-advanced",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "F20jceMYLocIsmNj",
+     "exam": "jee-main",
+     "year": 2010,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfz04xgy",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfz05kgx",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "1lfz0gunu",
+     "exam": "jee-advanced",
+     "year": 2008,
+     "type": "mcq"
+    },
+    {
+     "qid": "TI4fYt2BBabwcPlc",
+     "exam": "jee-main",
+     "year": 2007,
+     "type": "mcq"
+    },
+    {
+     "qid": "x42SILnIb5lar5l6",
      "exam": "jee-main",
      "year": 2006,
      "type": "mcq"
     },
     {
-     "qid": "rKpvjN3h9RhkMatE",
+     "qid": "2nHqBAvmBhJ6Guml",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "M7I9T2V8qoOi1qGw",
+     "exam": "jee-main",
+     "year": 2005,
+     "type": "mcq"
+    },
+    {
+     "qid": "ck76sYgqmIYWnnqD",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "wD7xPfbcf8ctAFRK",
+     "exam": "jee-main",
+     "year": 2004,
+     "type": "mcq"
+    },
+    {
+     "qid": "4sIot5QGUtwc9g6c",
      "exam": "jee-main",
      "year": 2003,
      "type": "mcq"
@@ -1988,7 +2613,9 @@
     }
    ],
    "remember": [
-    "Heating dialkyl ethers with very strong acids (HI, HBr, H2SO4) breaks the carbon-oxygen bond."
+    "Heating dialkyl ethers with very strong acids (HI, HBr, H2SO4) breaks the carbon-oxygen bond.",
+    "Protonation is an equilibrium: the oxonium salt forms reversibly, $Et-O-Et + HBr \\rightleftharpoons Et-\\overset{+}{O}H-Et + Br^-$.",
+    "H2SO4 is on the cleavage list too: heating dialkyl ethers with HI, HBr or H2SO4 breaks the carbon-oxygen bond."
    ],
    "subject": "Chemistry",
    "topic": "Cleavage of ethers: oxonium salts and the first step",
@@ -2169,6 +2796,12 @@
      "file": "94 CHEMISTRY ETHERS NOTES BEST1-min.pdf",
      "page": 11,
      "url": "/pdfpage/94%20CHEMISTRY%20ETHERS%20NOTES%20BEST1-min.pdf/11.png"
+    },
+    {
+     "n": 4,
+     "file": "94 CHEMISTRY ETHERS NOTES BEST1-min.pdf",
+     "page": 12,
+     "url": "/pdfpage/94%20CHEMISTRY%20ETHERS%20NOTES%20BEST1-min.pdf/12.png"
     }
    ],
    "formulas": [
@@ -2191,6 +2824,10 @@
     {
      "text": "Benzyl phenyl ether cleaves the same way: protonation, then the benzyl cation $Ph-\\overset{+}{C}H_2$ forms because it is resonance-stabilised, giving $Ph-CH_2-I$ plus phenol.",
      "source": 3
+    },
+    {
+     "text": "Cyclic ethers open by the same rule: protonated 2,2-dimethyltetrahydrofuran loses its tertiary-side bond to a carbocation, and $I^-$ capture gives the open chain with iodine on the tertiary carbon and the $-OH$ at the other end of the chain.",
+     "source": 4
     }
    ],
    "core": [
@@ -2225,6 +2862,14 @@
       "resonance-stabilised"
      ],
      "page": 11
+    },
+    {
+     "text": "Cyclic ethers open by the same rule: protonated 2,2-dimethyltetrahydrofuran loses its tertiary-side bond to a carbocation, and $I^-$ capture gives the open chain with iodine on the tertiary carbon and the $-OH$ at the other end of the chain.",
+     "marks": [
+      "2,2-dimethyltetrahydrofuran",
+      "iodine on the tertiary carbon"
+     ],
+     "page": 12
     }
    ],
    "callout": null,
@@ -2236,7 +2881,9 @@
     }
    ],
    "remember": [
-    "Cleavage is more rapid when it can take place by an SN1 pathway."
+    "Cleavage is more rapid when it can take place by an SN1 pathway.",
+    "Benzyl is primary yet goes SN1: the benzyl cation is resonance-stabilised, so benzyl phenyl ether gives Ph-CH2-I plus phenol.",
+    "A ring ether can open by SN1 as well: 2,2-dimethyltetrahydrofuran opens to the chain with iodine on the tertiary carbon and -OH at the far end (p.12)."
    ],
    "subject": "Chemistry",
    "topic": "SN1 cleavage of ethers",
@@ -2496,7 +3143,9 @@
    ],
    "remember": [
     "Only a substitution product is obtained: the halide ions and water present are too weak as bases for E2, and any alkene from E1 would add HBr or HI to the same alkyl halide.",
-    "Concentrated HCl cannot cleave ethers because Cl- is too poor a nucleophile."
+    "Concentrated HCl cannot cleave ethers because Cl- is too poor a nucleophile.",
+    "On the SN2 path HI beats HBr, because $I^-$ is the better nucleophile; on the SN1 path the halide identity matters far less.",
+    "No elimination side-product appears: any alkene formed by E1 would simply add HBr or HI and land as the same alkyl halide."
    ],
    "subject": "Chemistry",
    "topic": "SN2 cleavage of ethers",
@@ -2749,7 +3398,9 @@
     }
    ],
    "remember": [
-    "Diphenyl ether gives no reaction with conc. HI: both C-O bonds are aryl-oxygen bonds."
+    "Diphenyl ether gives no reaction with conc. HI: both C-O bonds are aryl-oxygen bonds.",
+    "With HBr, p-methylanisole gives 4-methylphenol plus bromomethane — the bromine leaves on the methyl carbon, never on the ring.",
+    "A vinyl ether is the odd one out: 1-methoxycyclohex-1-ene with HI gives cyclohexanone (through its enol) plus CH3I, not a phenol-type product."
    ],
    "subject": "Chemistry",
    "topic": "Cleavage of alkyl aryl ethers",
@@ -2982,7 +3633,9 @@
     }
    ],
    "remember": [
-    "Ether is a bivalent functional group — the higher alkyl group decides the mechanism."
+    "Ether is a bivalent functional group — the higher alkyl group decides the mechanism.",
+    "The 2° group is the only reagent-dependent case in the table: concentrated acid pushes SN2, dilute acid allows SN1.",
+    "A 1° group that can form a resonance-stabilised cation jumps the queue to SN1 — benzyl behaves like a tertiary group, not like a primary one."
    ],
    "subject": "Chemistry",
    "topic": "The cleavage decision table: which side, which mechanism",
@@ -3234,7 +3887,9 @@
     }
    ],
    "remember": [
-    "Phenol itself and diphenyl ether both answer 'no reaction' in both cases."
+    "Phenol itself and diphenyl ether both answer 'no reaction' in both cases.",
+    "Methyl isopropyl ether in excess HI ends as CH3I plus 2-iodopropane (with water) — the propan-2-ol of case 1 does not survive case 2 (p.17).",
+    "A bridged bicyclic group on oxygen with a phenyl partner answers no reaction in both cases (p.17) — some ethers refuse HI entirely."
    ],
    "subject": "Chemistry",
    "topic": "Conc. HI cleavage drill: one mole versus excess",
@@ -3483,7 +4138,9 @@
     }
    ],
    "remember": [
-    "Protonated epoxides are so reactive that even poor nucleophiles such as water and alcohols open them."
+    "Protonated epoxides are so reactive that even poor nucleophiles such as water and alcohols open them.",
+    "Ethylene oxide starts about 25 kcal/mol above diethyl ether — that stored strain energy is what the ring opening releases.",
+    "The trans-2-butene products are a pair of enantiomers, not a meso form; only the cis-alkene gives the meso epoxide."
    ],
    "subject": "Chemistry",
    "topic": "Epoxides and the stereochemistry of epoxidation",
@@ -3711,7 +4368,9 @@
     }
    ],
    "remember": [
-    "Acidic opening regiochemistry is decided by carbocation character, not by sterics."
+    "Acidic opening regiochemistry is decided by carbocation character, not by sterics.",
+    "The regiochemistry rule is stated for nucleophiles other than water: with methanol the nucleophile lands on the more substituted carbon of propylene oxide (p.14).",
+    "Mechanism picture: attack at the more substituted carbon passes through a developing secondary carbocation; attack at the other carbon would develop a primary one — that energy gap picks the major product."
    ],
    "subject": "Chemistry",
    "topic": "Acid-catalysed opening of epoxides",
@@ -3941,7 +4600,9 @@
     }
    ],
    "remember": [
-    "Grignard reagents open epoxides at the less substituted carbon, following the basic-conditions rule."
+    "Grignard reagents open epoxides at the less substituted carbon, following the basic-conditions rule.",
+    "The alkoxide formed on ring opening picks up its proton afterwards — from the solvent, or from acid added after the reaction is over.",
+    "Methylamine opens propylene oxide at the CH2 carbon, giving $CH_3-CH(OH)-CH_2NHCH_3$ — the nitrogen ends on the less substituted carbon."
    ],
    "subject": "Chemistry",
    "topic": "Epoxide opening by nucleophiles under basic conditions",
@@ -4194,7 +4855,10 @@
     }
    ],
    "remember": [
-    "Acid dehydration of alcohols only gives symmetrical ethers cleanly — mixed ethers come from Williamson."
+    "Acid dehydration of alcohols only gives symmetrical ethers cleanly — mixed ethers come from Williamson.",
+    "Dehydration costs one water molecule for every pair of alcohol molecules — and it can only join two identical halves cleanly.",
+    "The Williamson transition state is $RO^{\\delta-} \\cdots R^{\\delta+} \\cdots X^{\\delta-}$: bond forming and bond breaking happen together, the SN2 signature.",
+    "The alkoxide partner may be sodium or potassium — either metal works, the halide's class is what decides success."
    ],
    "subject": "Chemistry",
    "topic": "Preparation of ethers: dehydration of alcohols and Williamson synthesis",
@@ -4438,7 +5102,10 @@
     }
    ],
    "remember": [
-    "The alkene-plus-alcohol route gives very good yields with alkenes that can produce stable carbocations, and is very useful for preparing mixed ethers."
+    "The alkene-plus-alcohol route gives very good yields with alkenes that can produce stable carbocations, and is very useful for preparing mixed ethers.",
+    "The silver oxide route demands dry Ag2O and heat: $2CH_3CH_2Br + Ag_2O$ gives diethyl ether plus 2AgBr.",
+    "Alkoxymercuration places -OR and -HgOAc across the double bond first; NaBH4 then replaces the mercury group by hydrogen — the -OR stays on the more substituted carbon.",
+    "The alkene-plus-alcohol route gives very good yields only with alkenes that can produce stable carbocations (p.20) — a plain terminal alkene is a poor candidate."
    ],
    "subject": "Chemistry",
    "topic": "Preparation of ethers: three more routes",
@@ -4702,7 +5369,10 @@
     }
    ],
    "remember": [
-    "A primary alkyl group in a protonated ether tends to undergo SN2 displacement; a tertiary group tends to undergo SN1."
+    "A primary alkyl group in a protonated ether tends to undergo SN2 displacement; a tertiary group tends to undergo SN1.",
+    "Two sulphuric acid faces: concentrated acid salts and cleaves, while dilute H2SO4 under pressure hydrolyses the ether back to two alcohols.",
+    "Cleavage is vigorous-conditions only — concentrated HI or HBr and high temperatures; bases, oxidising agents and reducing agents leave the ether linkage alone.",
+    "Etherates form with FeCl3 and AlCl3 as well as BF3 and Grignard reagents — any Lewis acid can take the oxygen lone pair."
    ],
    "subject": "Chemistry",
    "topic": "Reactions of ethers: oxonium salts, hydrolysis and etherates",
@@ -4924,7 +5594,9 @@
     }
    ],
    "remember": [
-    "Anisole reacts like phenol toward electrophiles, but the oxygen is protected as -OCH3, so no phenol-style oxidation or tribromo precipitate chemistry appears."
+    "Anisole reacts like phenol toward electrophiles, but the oxygen is protected as -OCH3, so no phenol-style oxidation or tribromo precipitate chemistry appears.",
+    "Bromination uses $Br_2$ in $CS_2$ and nitration the $HNO_3 + H_2SO_4$ mixture — both stop at the ortho plus para monosubstituted pair for anisole.",
+    "The -OR group directs ortho/para like phenol's -OH, but the ring oxygen is alkylated, so the products are bromo- and nitro-anisoles, not phenols."
    ],
    "subject": "Chemistry",
    "topic": "Electrophilic substitution in aromatic ethers",
