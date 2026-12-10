@@ -24,6 +24,7 @@ interface Manifest {
   generation: string
   counts: Record<string, number>
   pieces: Piece[]
+  fileIds?: Record<string, string>
 }
 
 export interface BankMetaRow {
@@ -180,6 +181,8 @@ export function loadCatalog(signal?: AbortSignal) {
     generation: string
     files: unknown[]
     bankMeta: Record<string, unknown>
+    topics?: TopicPieceRow[]
+    stats?: Record<string, unknown>
   }>('idx/catalog.json', { networkFirst: true, signal }).catch((err) => {
     catalogPromise = null
     throw err
@@ -510,4 +513,69 @@ export async function preloadBrowserData(
   await Promise.all([loadCatalog(), loadBankMeta()])
   onProgress(total, total)
   return 'loaded'
+}
+
+// --- topics, stats, page text (maximum GitHub, minimum Vercel) ---------
+export interface TopicPieceRow {
+  file: string
+  chapter: string
+  topic: string
+  subject: string
+  kind: string
+  pages: number
+  text_pages: number
+  ocr_pages: number
+}
+
+/** /api/topics from the catalogue piece; throws until a publish carries
+ *  topics (caller falls back to the server route). */
+export async function browserTopics(
+  kind?: string,
+  signal?: AbortSignal,
+): Promise<TopicPieceRow[]> {
+  const catalog = await loadCatalog(signal)
+  if (!Array.isArray(catalog.topics) || catalog.topics.length === 0) {
+    throw new Error('catalogue has no topics yet')
+  }
+  return kind
+    ? catalog.topics.filter((t) => t.kind === kind)
+    : catalog.topics
+}
+
+export async function browserStats(signal?: AbortSignal) {
+  const catalog = await loadCatalog(signal)
+  if (!catalog.stats) throw new Error('catalogue has no stats yet')
+  return catalog.stats
+}
+
+/**
+ * One notes page's text from its text/ piece on GitHub — the PDF was
+ * pre-compiled to text in the pipeline, so no server compute is needed.
+ * Page is 1-based like /api/page. Author name + video links are stripped
+ * (student-visible rule); the server route returns them raw, so this is
+ * the one intentional difference.
+ */
+export async function browserPageText(
+  file: string,
+  page: number,
+  signal?: AbortSignal,
+): Promise<{ file: string; page: number; text: string }> {
+  const manifest = await loadManifest(signal)
+  const fid = manifest.fileIds?.[file]
+  if (!fid) throw new Error(`no text piece for ${file}`)
+  const url = await pieceUrl(`text:${fid}`, signal)
+  const payload = await fetchGzJson<{
+    file: string
+    pages: { page: number; text: string }[]
+  }>(url, signal)
+  const row = payload.pages.find((p) => p.page === page - 1)
+  if (!row) throw new Error(`page ${page} missing in text piece`)
+  const text = row.text
+    .split('\n')
+    .filter(
+      (line) =>
+        !/ambarish/i.test(line) && !/youtube\.com/i.test(line),
+    )
+    .join('\n')
+  return { file, page, text }
 }

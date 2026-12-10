@@ -310,12 +310,28 @@ def main() -> None:
     # ------------------------------------------------------------------
     # catalogue — concept_sheet.index() + pyq_drill.get_meta(), verbatim
     # ------------------------------------------------------------------
+    # topics + stats verbatim from the files table (same SQL as
+    # retrieve.topics()/stats()) so /api/topics and /api/stats can be
+    # answered in the browser from the catalogue alone.
+    topic_rows = [dict(r) for r in src.execute(
+        "SELECT file, chapter, topic, subject, kind, pages, text_pages,"
+        " ocr_pages FROM files ORDER BY CAST(chapter AS INT)")]
     catalogue = {
         "format": "jeeguru-catalog-v1",
         "generation": gen,
         "builtFromCommit": built_from,
         "files": concept_sheet.index(),
         "bankMeta": pyq_drill.get_meta(),
+        "topics": topic_rows,
+        "stats": {
+            "files": src.execute("SELECT COUNT(*) c FROM files").fetchone()["c"],
+            "pages": src.execute("SELECT COUNT(*) c FROM pages").fetchone()["c"],
+            "chunks": src.execute("SELECT COUNT(*) c FROM chunks").fetchone()["c"],
+            "diagrams": src.execute(
+                "SELECT COUNT(*) c FROM diagrams").fetchone()["c"],
+            "by_kind": [dict(r) for r in src.execute(
+                "SELECT kind, COUNT(*) c FROM files GROUP BY kind")],
+        },
     }
     cat_path = write_piece("idx/catalog.json",
                            json.dumps(catalogue, ensure_ascii=False, separators=(",", ":")).encode())

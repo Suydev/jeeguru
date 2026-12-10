@@ -17,8 +17,10 @@ import {
   browserDataEnabled,
   browserDrillQueue,
   browserDrillQuestion,
+  browserPageText,
   browserPyqMeta,
   browserSheet,
+  browserTopics,
   browserSheetIndex,
 } from './browserData'
 
@@ -625,6 +627,10 @@ export interface ConceptSheet {
   chapterFile?: string
 }
 export async function fetchTopics(signal?: AbortSignal): Promise<TopicRow[]> {
+  const fromBrowser = await tryBrowser(signal, () =>
+    browserTopics('notes', signal),
+  )
+  if (fromBrowser) return fromBrowser as unknown as TopicRow[]
   const res = await fetch('/api/topics?kind=notes', { signal })
   if (!res.ok) throw new Error('chapters unavailable')
   return (await res.json()) as TopicRow[]
@@ -1376,4 +1382,22 @@ export async function deleteStudioMemory(): Promise<void> {
     throw new StudioMemoryUnavailableError()
   }
   if (!res.ok) throw await memoryError(res, 'deleted')
+}
+
+/** One notes page's text: GitHub text/ piece first, /api/page fallback. */
+export async function fetchPageText(
+  file: string,
+  page: number,
+  signal?: AbortSignal,
+): Promise<{ file: string; page: number; text: string }> {
+  const fromBrowser = await tryBrowser(signal, () =>
+    browserPageText(file, page, signal),
+  )
+  if (fromBrowser) return fromBrowser
+  const res = await fetch(
+    `/api/page?file=${encodeURIComponent(file)}&page=${page}`,
+    { signal },
+  )
+  if (!res.ok) throw new Error('page text unavailable')
+  return (await res.json()) as { file: string; page: number; text: string }
 }
