@@ -41,7 +41,7 @@ export interface ModelErrorEntry {
   /** Surface label: a ModelErrorWhere for model failures, an
    *  AppErrorWhere for app failures. */
   where: string
-  /** Model + provider label in use, e.g. "deepseek-v4.1-flash-free (opencode2api-peach.vercel.app)" or "jeerag free model". Empty for app failures. */
+  /** Model + provider label in use, e.g. "deepseek-v4.1-flash-free (opencode2api-peach.vercel.app)" or "JEE Guru free model". Empty for app failures. */
   model: string
   /** The real error text, as it reached the app. */
   message: string
@@ -209,7 +209,7 @@ export function currentModelLabel(
   } catch {
     /* fall through to the default label */
   }
-  return { where: 'Ask', model: 'jeerag free model' }
+  return { where: 'Ask', model: 'JEE Guru free model' }
 }
 
 // --- the server copy: an upload queue --------------------------------------
@@ -260,14 +260,14 @@ function newDedupeKey(): string {
 }
 
 /** The Settings model label -> (model, host, byo, kind). The labels
- *  are built in exactly three shapes: "jeerag free model",
+ *  are built in exactly three shapes: "JEE Guru free model" (older entries say "jeerag free model"),
  *  "model-id (host)", and for the model-list fetch "host (model
  *  list)". Anything unrecognised is kept whole as the model. */
 function parseModelLabel(
   where: string,
   label: string,
 ): { model: string; host: string; byo: boolean; kind?: string } {
-  if (label === 'jeerag free model') {
+  if (label === 'JEE Guru free model' || label === 'jeerag free model') {
     return { model: label, host: '', byo: false }
   }
   const match = /^(.*?)\s*\(([^()]*)\)\s*$/.exec(label)

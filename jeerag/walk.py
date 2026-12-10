@@ -1525,7 +1525,7 @@ def generate_walk(question,answer,passages,diagrams,kind=None,cfg=None,attempt=N
             errors.append(_TooFewSteps('walk failed the gate/reading guarantee'))
             break
     last=errors[-1]
-    if isinstance(last,_Unreadable): raise RuntimeError('The walk came back in a form jeerag could not read.')
+    if isinstance(last,_Unreadable): raise RuntimeError('The walk came back in a form JEE Guru could not read.')
     if isinstance(last,_TooFewSteps): raise RuntimeError('No usable steps were generated for this question.')
     raise _generation_failure(cfg,last)
 

@@ -267,7 +267,7 @@ class OpenAICompatibleProvider(LLMProvider):
         # OpenRouter attribution headers (harmless elsewhere)
         if "openrouter.ai" in (self.base_url or "").lower():
             headers["HTTP-Referer"] = "http://127.0.0.1:8613"
-            headers["X-Title"] = "jeerag"
+            headers["X-Title"] = "JEE Guru"
 
         last_err: LLMProviderError | None = None
         max_retries = int(self.cfg.get("llm_retries", 3))

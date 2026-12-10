@@ -61,7 +61,7 @@ export class AppErrorBoundary extends Component<
             'mt-2 inline-flex min-h-11 items-center justify-center rounded-lg bg-primary px-4 text-ui font-medium text-primary-foreground',
           onClick: () => window.location.reload(),
         },
-        'Reload jeerag',
+        'Reload JEE Guru',
       ),
     )
   }

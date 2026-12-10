@@ -66,7 +66,7 @@ export function QisPlayerMount({
     try {
       navigator.mediaSession.metadata = new MediaMetadata({
         title: walk.question,
-        artist: 'jeerag — guided walk',
+        artist: 'JEE Guru — guided walk',
       })
     } catch { /* a browser without media sessions: the walk still plays */ }
     return () => {

@@ -59,7 +59,7 @@ export default function AppNavDrawer({
           <SheetHeader className="flex h-[52px] flex-none flex-row items-center gap-2.5 px-4 py-0">
             <img src="/icons/icon.svg" alt="" className="size-7 rounded-md" />
             <SheetTitle className="select-none text-ui font-semibold tracking-tight">
-              jeerag
+              JEE Guru
             </SheetTitle>
           </SheetHeader>
           <AppNavItems {...nav} onNavigate={() => onOpenChange(false)} />

@@ -37,8 +37,8 @@ export default defineConfig({
       registerType: 'prompt',
       includeAssets: ['icons/icon.svg'],
       manifest: {
-        name: 'jeerag — JEE Notes RAG',
-        short_name: 'jeerag',
+        name: 'JEE Guru',
+        short_name: 'JEE Guru',
         description:
           'Your evidence-first study workspace — answers grounded in your own notes.',
         theme_color: '#1b2126',

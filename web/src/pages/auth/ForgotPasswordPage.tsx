@@ -26,7 +26,7 @@ export function ForgotPasswordPage() {
       if (result.ok) {
         setSentMessage(
           result.message ??
-            'If that email has a jeerag account, a password reset link is on its way.',
+            'If that email has a JEE Guru account, a password reset link is on its way.',
         )
       } else {
         setError(result.message ?? 'That did not work. Try again.')

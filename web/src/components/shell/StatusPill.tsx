@@ -95,7 +95,7 @@ export function StatusPill({
                   className="size-1.5 flex-none rounded-[999px] bg-highlight"
                 />
                 <span className="flex-none text-ui font-semibold tracking-tight text-foreground">
-                  jeerag
+                  JEE Guru
                 </span>
                 <span
                   aria-hidden

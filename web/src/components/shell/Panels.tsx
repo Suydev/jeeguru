@@ -1170,7 +1170,7 @@ function ByoModelSection() {
     setPickerOpen(false)
     setFetchError(null)
     setActive(null)
-    toast('Using jeerag free model')
+    toast('Using JEE Guru free model')
   }
 
   return (
@@ -1246,7 +1246,7 @@ function ByoModelSection() {
       </div>
 
       <p className="rounded-lg border border-border bg-surface-2 px-3 py-2 text-meta text-ink-2" role="status">
-        {active ? <>Active model: <span className="font-medium text-ink-1">{active.model}</span> · {BYO_FORMATS.find((item) => item.value === active.format)?.label}</> : 'Active model: jeerag free model'}
+        {active ? <>Active model: <span className="font-medium text-ink-1">{active.model}</span> · {BYO_FORMATS.find((item) => item.value === active.format)?.label}</> : 'Active model: JEE Guru free model'}
       </p>
     </section>
   )
@@ -1261,7 +1261,7 @@ function ByoModelSection() {
  * The full history lives on this device (lib/errorLog, newest first,
  * up to 200); model failures and a once-a-day copy of each app
  * failure also sync to jeerag so the bugs behind them can be found
- * and fixed. On the jeerag free model the server may swap the
+ * and fixed. On the JEE Guru free model the server may swap the
  * provider's error for a friendly line before it reaches the app, so
  * entries show what reached this device; errors from the student's
  * own model arrive exactly as their provider sent them.
@@ -1298,7 +1298,7 @@ function ErrorLogSection() {
       </div>
       <p className="text-meta text-ink-3">
         Every error the app hits — model calls and the app itself — recorded on this device,
-        newest first. Tap an entry for the full detail. On the jeerag free model the server may
+        newest first. Tap an entry for the full detail. On the JEE Guru free model the server may
         replace the provider's error with a friendly line before it reaches the app, so this log
         shows what reached this device; errors from your own model arrive exactly as your provider
         sent them.

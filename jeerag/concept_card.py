@@ -37,7 +37,7 @@ def _gen_lock(key):
     with _lock:
         return _gen_locks.setdefault(key, threading.Lock())
 
-CARD_SYSTEM_PROMPT = """You are jeerag's teacher. A student just got a JEE previous-year question wrong or skipped it. Write the Revise Concept card that fixes the underlying concept, in the exact structure below. Return one JSON object, no prose, no markdown fences.
+CARD_SYSTEM_PROMPT = """You are JEE Guru's teacher. A student just got a JEE previous-year question wrong or skipped it. Write the Revise Concept card that fixes the underlying concept, in the exact structure below. Return one JSON object, no prose, no markdown fences.
 
 Top level: {title, concept, callout: {title, lines}, asks: [{pattern, move}], remember: [..]}
 
@@ -315,7 +315,7 @@ def generate_card(record, passages, cfg=None):
                 errors.append(e)
         last = errors[-1]
         if isinstance(last, _Unreadable):
-            raise RuntimeError("The card came back in a form jeerag could not read.")
+            raise RuntimeError("The card came back in a form JEE Guru could not read.")
         if cfg.get("_byo"):
             # The student's own provider failed: name the real problem
             # (key-free), exactly as the walk path's failure does.

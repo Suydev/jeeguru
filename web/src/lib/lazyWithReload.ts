@@ -28,7 +28,7 @@ function ChunkLoadError() {
         'flex min-h-40 items-center justify-center p-6 text-center text-ui text-muted-foreground',
       role: 'alert',
     },
-    'This part of jeerag could not load. Check your connection, then close and reopen the app.',
+    'This part of JEE Guru could not load. Check your connection, then close and reopen the app.',
   )
 }
 

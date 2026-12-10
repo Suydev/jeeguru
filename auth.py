@@ -456,7 +456,7 @@ def forgot_password(req: Request):
     so the endpoint cannot be used to probe who studies here."""
     email = _email_key(str(req.json.get("email") or ""))
     generic = {"ok": True, "message":
-               "If that email has a jeerag account, a password reset "
+               "If that email has a JEE Guru account, a password reset "
                "link is on its way."}
     if not _valid_email(email) or not supabase_auth.configured():
         return _response(200, generic)

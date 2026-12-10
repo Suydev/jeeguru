@@ -16,10 +16,10 @@ export function AuthLayout({ title, description, children, footer }: AuthLayoutP
         <a
           href="/"
           className="mb-6 inline-flex items-center gap-2 text-ui font-semibold text-foreground outline-none focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-ring"
-          aria-label="jeerag home"
+          aria-label="JEE Guru home"
         >
           <img src="/icons/icon.svg" alt="" className="size-7 rounded-md" />
-          jeerag
+          JEE Guru
         </a>
         <Card className="gap-6 rounded-xl border border-border bg-panel py-6 shadow-none ring-0">
           <CardHeader className="gap-2 px-6">

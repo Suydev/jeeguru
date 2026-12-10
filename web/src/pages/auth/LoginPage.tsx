@@ -13,7 +13,7 @@ export function LoginPage({ onSignedIn }: LoginPageProps) {
       description="Sign in with your email to your study workspace."
       footer={
         <>
-          New to jeerag?{' '}
+          New to JEE Guru?{' '}
           <a className="text-citation underline-offset-4 hover:underline" href="/signup">
             Create an account
           </a>

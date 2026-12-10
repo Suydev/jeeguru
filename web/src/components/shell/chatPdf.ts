@@ -16,5 +16,5 @@ export function pdfFileName(title: string): string {
     .trim()
     .replace(/\s+/g, '-')
     .slice(0, 60)
-  return `${base || 'jeerag-chat'}.pdf`
+  return `${base || 'jee-guru-chat'}.pdf`
 }

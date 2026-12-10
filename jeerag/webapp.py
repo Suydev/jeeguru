@@ -3226,7 +3226,7 @@ class Handler(BaseHTTPRequestHandler):
         looked = False
         saw_image = False
         system = (
-            "You are jeerag's page explainer: a JEE teacher reading ONE "
+            "You are JEE Guru's page explainer: a JEE teacher reading ONE "
             "scanned page of the student's own notes with them. You are "
             "given the page's extracted text. Extraction from handwriting "
             "is imperfect — trust the structure, and if a formula or a "

@@ -45,7 +45,7 @@ export class ConceptCardFailedError extends Error {
  *  teach from) are NOT in this set and keep their own wording. */
 const GENERIC_CARD_FAILURES = new Set([
   'The card could not be generated this time.',
-  'The card came back in a form jeerag could not read.',
+  'The card came back in a form JEE Guru could not read.',
 ])
 
 function politeCardFailure(message: string): string {
@@ -71,11 +71,11 @@ function record(v: unknown): Record<string, unknown> | undefined {
 
 export function parseConceptCard(payload: unknown, fallbackQid: string): ConceptCard {
   const r = record(payload)
-  if (!r) throw new ConceptCardFailedError('The card came back in a form jeerag could not read.')
+  if (!r) throw new ConceptCardFailedError('The card came back in a form JEE Guru could not read.')
   const title = str(r.title)
   const concept = str(r.concept)
   if (!title || !concept) {
-    throw new ConceptCardFailedError('The card came back in a form jeerag could not read.')
+    throw new ConceptCardFailedError('The card came back in a form JEE Guru could not read.')
   }
   const asks = (Array.isArray(r.asks) ? r.asks : [])
     .map((row) => {
@@ -88,7 +88,7 @@ export function parseConceptCard(payload: unknown, fallbackQid: string): Concept
     .slice(0, 5)
   const remember = strings(r.remember, 5)
   if (asks.length < 2 || remember.length < 2) {
-    throw new ConceptCardFailedError('The card came back in a form jeerag could not read.')
+    throw new ConceptCardFailedError('The card came back in a form JEE Guru could not read.')
   }
   const calloutRecord = record(r.callout)
   const calloutLines = calloutRecord ? strings(calloutRecord.lines, 4) : []

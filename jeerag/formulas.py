@@ -162,7 +162,7 @@ def build_html(topic, sections, notes_dir=""):
     esc = html.escape
     parts = [f"<h1>{esc(topic.title())} — revision sheet</h1>",
              f'<p class="meta">Recovered from {len(sections)} note pages · '
-             f'Ambarish Sir Physics · jeerag</p>']
+             f'Physics notes · JEE Guru</p>']
     for s in sections:
         parts.append(f'<h2>{esc(s["topic"] or Path(s["file"]).stem)}</h2>')
         parts.append(f'<p class="cite">{esc(s["file"])} · p.{s["page"]}</p>')

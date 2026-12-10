@@ -540,7 +540,7 @@ def resource_list():
 def resource_read(uri: str):
     if uri == "jeerag://notes":
         rows = retrieve.topics()
-        md = ["# jeerag notes index", "",
+        md = ["# JEE Guru notes index", "",
               f"{len(rows)} PDFs. Page links: `jeerag://notes/<file>/p<N>`.", ""]
         for r in rows:
             md.append(f"- **{r['file']}** — {(r.get('topic') or '?')} "

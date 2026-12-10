@@ -162,7 +162,7 @@ assert.deepEqual(AppErrorBoundary.getDerivedStateFromError(), { failed: true })
   boundary.state = { failed: true }
   const { renderToStaticMarkup } = await import('react-dom/server')
   const html = renderToStaticMarkup(boundary.render() as never)
-  assert.ok(html.includes('Reload jeerag'), 'fallback offers the reload')
+  assert.ok(html.includes('Reload JEE Guru'), 'fallback offers the reload')
   assert.ok(html.includes('Something went wrong'), 'fallback is honest, not blank')
 }
 

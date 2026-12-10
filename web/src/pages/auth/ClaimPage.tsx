@@ -59,7 +59,7 @@ export function ClaimPage({ onClaimed }: ClaimPageProps) {
   return (
     <AuthLayout
       title="Welcome back — one quick step"
-      description="jeerag logins now use email. Prove this is your account with your old name and password, then add your email. Your chats and Doubt Deck stay exactly as they are."
+      description="JEE Guru logins now use email. Prove this is your account with your old name and password, then add your email. Your chats and Doubt Deck stay exactly as they are."
       footer={
         <>
           Already set up?{' '}

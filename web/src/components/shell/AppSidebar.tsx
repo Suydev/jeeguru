@@ -131,7 +131,7 @@ export function AppSidebar(props: AppNavProps & { active: AppNavKey }) {
             <div className="flex h-[52px] flex-none items-center gap-2.5 px-4">
               <img src="/icons/icon.svg" alt="" className="size-7 rounded-md" />
               <span className="select-none text-ui font-semibold tracking-tight">
-                jeerag
+                JEE Guru
               </span>
             </div>
 

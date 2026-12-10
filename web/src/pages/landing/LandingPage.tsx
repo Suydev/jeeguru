@@ -32,11 +32,11 @@ export function LandingPage() {
         <div className="mx-auto flex w-full max-w-[800px] items-center justify-between px-4 sm:px-6">
           <a
             href="/"
-            aria-label="jeerag home"
+            aria-label="JEE Guru home"
             className="flex min-h-11 items-center gap-2 rounded-sm text-ui font-semibold tracking-tight outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <img src="/icons/icon.svg" alt="" className="size-7 rounded-md" />
-            jeerag
+            JEE Guru
           </a>
           <a
             href="/login"
@@ -58,7 +58,7 @@ export function LandingPage() {
             <span className={MARK}>the evidence on every answer</span>.
           </h1>
           <p className="max-w-[60ch] text-pretty text-body text-ink-2">
-            Ask a physics, chemistry or maths question. jeerag searches the notes
+            Ask a physics, chemistry or maths question. JEE Guru searches the notes
             and answers from what they say.
           </p>
           <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -85,7 +85,7 @@ export function LandingPage() {
           </p>
         </section>
 
-        <section aria-label="What jeerag does">
+        <section aria-label="What JEE Guru does">
           <ol className="grid gap-x-8 gap-y-6 border-t border-border pt-6 sm:grid-cols-3">
             {POINTS.map((point, index) => (
               <li key={point.title} className="flex flex-col gap-2">
@@ -105,7 +105,7 @@ export function LandingPage() {
 
       <footer className="border-t border-border">
         <p className="mx-auto max-w-[800px] px-4 py-4 text-center text-meta text-ink-3 sm:px-6">
-          jeerag — a study workspace for JEE Main and Advanced.
+          JEE Guru — a study workspace for JEE Main and Advanced.
         </p>
       </footer>
     </div>

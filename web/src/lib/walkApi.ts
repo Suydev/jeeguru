@@ -271,7 +271,7 @@ function parseNotes(v: unknown, evidence: SolutionEvidenceChip[], keyPoints: str
 
 export function parseWalk(payload: unknown, fallbackQuestion: string): InteractiveSolutionWalkData {
   const r = record(payload)
-  if (!r) throw new WalkFailedError('The walk came back in a form jeerag could not read.')
+  if (!r) throw new WalkFailedError('The walk came back in a form JEE Guru could not read.')
   const steps = parseSteps(r.steps)
   if (!steps.length) throw new WalkFailedError('No usable steps were generated for this question.')
   const evidence = parseEvidence(r.evidence)
@@ -337,7 +337,7 @@ export function parseWalk(payload: unknown, fallbackQuestion: string): Interacti
  *  request) are NOT in this set and keep their own wording. */
 const GENERIC_WALK_FAILURES = new Set([
   'The walk could not be generated this time.',
-  'The walk came back in a form jeerag could not read.',
+  'The walk came back in a form JEE Guru could not read.',
   'No usable steps were generated for this question.',
 ])
 
@@ -484,7 +484,7 @@ export async function fetchWalk(req: WalkRequest, opts: FetchWalkOptions = {}): 
       } else if (event === 'walk') {
         try { result = checked(data) } catch (error) {
           streamError = {
-            message: error instanceof Error ? error.message : 'The walk came back in a form jeerag could not read.',
+            message: error instanceof Error ? error.message : 'The walk came back in a form JEE Guru could not read.',
           }
         }
       } else if (event === 'error') {

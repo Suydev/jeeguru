@@ -62,7 +62,7 @@ export function ResetPasswordPage() {
   return (
     <AuthLayout
       title="Set a new password"
-      description="Pick a new password for your jeerag account."
+      description="Pick a new password for your JEE Guru account."
       footer={
         <>
           Need a fresh link?{' '}

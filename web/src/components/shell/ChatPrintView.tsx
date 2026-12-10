@@ -394,7 +394,7 @@ export function ChatPrintView({
             className="chat-print-brand-mark"
           />
           <div className="chat-print-brand-copy">
-            <p className="chat-print-wordmark">jeerag</p>
+            <p className="chat-print-wordmark">JEE Guru</p>
             <p className="chat-print-slogan">
               Study from the notes, with the evidence on every answer.
             </p>
